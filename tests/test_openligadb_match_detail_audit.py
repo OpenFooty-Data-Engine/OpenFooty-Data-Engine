@@ -122,3 +122,28 @@ def test_audit_spaces_every_request_by_configured_delay():
         "/getmatchdata/85382",
     ]
     assert delays == [60, 60, 60, 60, 60]
+
+
+def test_goal_order_does_not_create_semantic_payload_mismatch():
+    season = match_payload()
+    single = deepcopy(season)
+    single["goals"] = [season["goals"][0], season["goals"][2], season["goals"][1]]
+    calls = []
+
+    def fetcher(path: str):
+        calls.append(path)
+        payload = [season] if path.endswith("/2026") else single
+        return response(payload, f"2026-11-17T00:00:0{len(calls)}Z")
+
+    report = run_audit(
+        repetitions=1,
+        delay_seconds=0,
+        fetcher=fetcher,
+        sleeper=lambda _: None,
+    )
+    run = report["runs"][0]
+    assert run["payloads_match"] is False
+    assert run["semantic_payloads_match"] is True
+    assert run["semantic_differing_json_paths"] == []
+    assert report["all_endpoint_pairs_match"] is False
+    assert report["all_endpoint_pairs_semantically_match"] is True
