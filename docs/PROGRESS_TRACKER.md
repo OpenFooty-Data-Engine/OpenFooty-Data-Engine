@@ -43,6 +43,10 @@ The 2026-11-17 combined artifact contained 2,916 fixtures and 441 completed resu
 
 The first combined artifact contains 1,066 OpenLigaDB observations (PL 380, La Liga 380, Bundesliga 306). All 290 result-bearing observations preserve `HalfTime` and `After90Minutes` kinds, but every observation remains unverified. A full 20-team roster audit of `la1` against the official LALIGA EA SPORTS 2026/27 club register found four foreign clubs (AFC Ajax, AZ Alkmaar, Excelsior Rotterdam, SC Cambuur) and four missing official clubs (Athletic Club, Atlético de Madrid, CA Osasuna, FC Barcelona). After alias normalization, only 16/20 roster entries align; 140/380 `la1` fixtures involve at least one foreign club. Official roster: https://www.laliga.com/en-US/laliga-easports/clubs. The earlier ten-row sample is superseded and is not broad qualification evidence. No OpenLigaDB records are promoted.
 
+### OpenLigaDB Premier League and Bundesliga roster checks
+
+Alias-normalized provider roster comparison against official 2026/27 lists aligned Premier League 20/20 and Bundesliga 18/18. Official lists: https://www.premierleague.com/en/news/4365156 and https://www.bundesliga.com/en/bundesliga/clubs. These are roster-only checks and do not verify fixtures, kickoffs or scores. La Liga remains 16/20, with four foreign clubs and 140/380 fixtures involving at least one foreign club.
+
 ### OpenLigaDB coverage finding
 
 The corrected qualification artifact from Actions run `44053171617` parsed all four catalogue fields for all 88 catalogue rows and found 88 distinct shortcuts. For the configured target competitions it observed:
