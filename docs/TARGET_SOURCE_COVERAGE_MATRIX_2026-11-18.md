@@ -1,0 +1,65 @@
+# Combined target-source coverage and qualification matrix
+
+Reviewed: 2026-11-18. OpenLigaDB live probe observed 2026-11-17.
+
+This matrix combines current-season source discovery across the OpenFootball public Git family and OpenLigaDB. A source candidate is not an approved source, and fixture/result presence does not establish accuracy or prediction readiness.
+
+| # | Target competition | Current source evidence | Current status |
+|---:|---|---|---|
+| 1 | England — Premier League | OpenFootball JSON; OpenLigaDB `pl`: 380 rows, 100 finished, 280 future, latest finished 2026-11-08 | Candidate; OpenLigaDB has one previously identified score conflict; independently reconcile before promotion |
+| 2 | England — Championship | OpenFootball JSON 2026/27 | Existing source-family candidate; no new independent source |
+| 3 | Spain — La Liga | OpenFootball JSON; OpenLigaDB `la1`: 380 rows, 109 finished, 261 future, latest finished 2026-11-02 | Held; existing audit found 140/380 contaminated fixture rows; freshness also exceeds 14 days |
+| 4 | Spain — Segunda División | No current 2026/27 candidate found in screened sources | Missing |
+| 5 | Germany — Bundesliga | OpenFootball JSON; OpenLigaDB `bl1`: 306 rows, 81 finished, 225 future, latest finished 2026-11-08 | Candidate; needs independent score/identity reconciliation |
+| 6 | Germany — 2. Bundesliga | OpenLigaDB `bl2`: 306 rows, 99 finished, 207 future, latest finished 2026-11-08 | New candidate; no independent reconciliation yet |
+| 7 | Italy — Serie A | OpenFootball JSON; OpenLigaDB shortcut `it1` absent from 2026 catalogue | Existing source-family candidate; no OpenLigaDB feed found |
+| 8 | Italy — Serie B | No current 2026/27 candidate found in screened sources | Missing |
+| 9 | France — Ligue 1 | OpenFootball JSON and duplicate Football.TXT file; OpenLigaDB shortcut `fr1` absent | Existing source-family candidate; Football.TXT file is stale |
+| 10 | France — Ligue 2 | No current 2026/27 candidate found in screened sources | Missing |
+| 11 | Europe — UEFA Champions League | OpenLigaDB `ucl`: 144 rows, 72 finished, 72 future, latest finished 2026-11-04 | New candidate; all 72 finished matches have After90Minutes results; one duplicate conflicting halftime record |
+| 12 | Europe — UEFA Europa League | OpenLigaDB `uel2026`: 144 rows, 72 finished, 72 future, latest finished 2026-11-05 | New candidate; all 72 finished matches have After90Minutes results, but one match has conflicting duplicate full-time rows (2-1 and 0-0); quarantine that match |
+| 13 | Europe — UEFA Conference League | OpenLigaDB `uecl2026`: 108 rows, 54 finished, 54 future, latest finished 2026-11-05 | New candidate; all 54 finished matches have After90Minutes results; one duplicate conflicting halftime record |
+| 14 | Netherlands — Eredivisie | OpenFootball JSON and duplicate Football.TXT file; OpenLigaDB shortcut `nl1` absent | Existing source-family candidate; Football.TXT file is stale |
+| 15 | Portugal — Primeira Liga | OpenFootball JSON and duplicate Football.TXT file; OpenLigaDB shortcut `pt1` absent | Existing source-family candidate; Football.TXT file is stale |
+| 16 | Scotland — Premiership | OpenFootball Football.TXT: 198 fixtures, 42 results; latest result 2026-09-20 | New source-family candidate; stale |
+| 17 | Türkiye — Süper Lig | OpenFootball Football.TXT: 306 fixtures, 36 results; latest result 2026-09-07 | New source-family candidate; stale |
+| 18 | Saudi Arabia — Saudi Pro League | No current 2026/27 candidate found in screened sources | Missing |
+| 19 | International — FIFA World Cup | OpenLigaDB `wm26`: 104 finished matches, latest 2026-07-19 | Historical candidate held: 95 finished matches have no After90Minutes result; all 104 carry `resultTypeKind=Unknown` in addition to halftime rows. Do not infer the Unknown type's meaning |
+| 20 | Africa — Africa Cup of Nations | No current 2027 candidate found in screened sources | Missing |
+
+## Coverage summary
+
+- OpenFootball has current-season files for 10/20 unique domestic targets: the original eight JSON competitions plus Scotland and Türkiye. Three Football.TXT files (Ligue 1, Eredivisie, Primeira Liga) duplicate the existing JSON competitions.
+- OpenLigaDB's read-only 2026 probe found eight available target shortcuts: Premier League, La Liga, Bundesliga, 2. Bundesliga, Champions League, Europa League, Conference League and World Cup.
+- Three OpenLigaDB competitions overlap OpenFootball's existing targets (Premier League, La Liga, Bundesliga). Five additional target competitions are newly covered by an independent provider: 2. Bundesliga, Champions League, Europa League, Conference League and World Cup.
+- Combined candidate coverage is therefore **15/20 target competitions**. Five targets remain without a current-season candidate in the screened sources: Segunda División, Serie B, Ligue 2, Saudi Pro League and AFCON 2027.
+- This is source-discovery coverage, not 15 prediction-ready competitions. OpenFootball's five text files fail freshness; OpenLigaDB remains community-entered and requires independent reconciliation.
+
+## OpenLigaDB result semantics
+
+The probe calls the public `/getresulttypes` endpoint and records the provider's `resultTypeKind` mapping:
+
+| ID | Kind | Provider label | Treatment |
+|---:|---|---|---|
+| 1 | `HalfTime` | Halbzeit | Half-time only; not the final result |
+| 2 | `After90Minutes` | nach 90 Minuten | Regulation-time score for 1X2 result evaluation |
+| 3 | `Unknown` | nach Nachspielzeit | Unresolved; do not infer or train on it |
+| 4 | `AfterExtraTime` | nach Verlaengerung | Extra-time result; keep separate from 90-minute outcome |
+| 5 | `AfterPenalties` | nach Elfmeterschießen | Penalty decision; keep separate from 90-minute outcome |
+
+The probe must use `resultTypeKind`, not assume numeric IDs have stable semantics. The 2026 World Cup sample shows why: all 104 matches have an Unknown result row, but only 9 After90Minutes, 9 AfterExtraTime and 4 AfterPenalties. The 95 matches without After90Minutes remain unresolved for regulation-time model evaluation.
+
+The expanded probe also records duplicate result kinds and exact score evidence. In the 2026/27 UEFA sample:
+- UCL match 87412 (Viking vs Bayern, 2026-10-13) has duplicate halftime scores 2-0 and 0-0.
+- UEL match 87778 (AZ Alkmaar vs Hapoel Beer Sheva, 2026-10-15) has duplicate halftime rows and conflicting After90Minutes scores 2-1 and 0-0.
+- UECL match 88290 (Brighton vs FK Kauno Žalgiris, 2026-10-15) has duplicate halftime scores 2-0 and 0-0.
+
+These records are not silently resolved. The UEL match must be quarantined; the UCL/UECL halftime duplicates are recorded for manual review while their regulation-time result coverage remains complete in this probe.
+
+## Rights, access and limitations
+
+- OpenFootball's regional repositories are dedicated CC0, but all are one source family and cannot independently corroborate each other. Five current-season text files remain quarantined because their file and result freshness fail the 14-day gate.
+- OpenLigaDB publishes ODbL 1.0 terms, allows commercial use with attribution and share-alike obligations for distributed modified databases, and currently exposes its API without registration or an API key. Private internal storage and derived forecasts are distinct from redistributing raw/modified databases; preserve attribution and do not redistribute raw data without following ODbL.
+- OpenLigaDB data is community-entered, not editorially reviewed, and the provider disclaims accuracy, completeness and timeliness guarantees. The probe is read-only and does not activate any competition.
+- OpenLigaDB provides fixtures, scores and goal/result details, not the broad possession, shots, corners, passing and tactical data required for Layer 7.
+- Layer 7 remains BLOCKED. No source in this matrix is approved as a full match-statistics feed.
