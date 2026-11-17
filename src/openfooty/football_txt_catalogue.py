@@ -19,6 +19,9 @@ def load_text_competitions(path: str | Path) -> dict:
     if not catalogue.get("ref"):
         raise ValueError("Football.TXT catalogue must declare a Git ref")
 
+    if not isinstance(catalogue.get("freshness_max_age_days"), int) or catalogue["freshness_max_age_days"] < 1:
+        raise ValueError("freshness_max_age_days must be a positive integer")
+
     entries = catalogue.get("competitions")
     if not isinstance(entries, list) or not entries:
         raise ValueError("Football.TXT catalogue must contain competitions")
@@ -28,7 +31,7 @@ def load_text_competitions(path: str | Path) -> dict:
     for entry in entries:
         required = (
             "competition_id", "name", "country", "season_id", "season_start_year",
-            "repository", "path", "licence", "status",
+            "repository", "path", "licence", "status", "expected_match_count",
         )
         if any(entry.get(field) in (None, "") for field in required):
             raise ValueError(f"Football.TXT entry missing required fields: {required}")
@@ -40,6 +43,8 @@ def load_text_competitions(path: str | Path) -> dict:
             raise ValueError("New Football.TXT entries must remain candidate until qualified")
         if not isinstance(entry["season_start_year"], int):
             raise ValueError("season_start_year must be an integer")
+        if not isinstance(entry["expected_match_count"], int) or entry["expected_match_count"] < 1:
+            raise ValueError("expected_match_count must be a positive integer")
         if entry["competition_id"] in seen_ids:
             raise ValueError(f"Duplicate competition_id: {entry['competition_id']}")
         source_path = (entry["repository"], entry["path"])
