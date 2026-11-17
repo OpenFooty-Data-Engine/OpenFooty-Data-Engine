@@ -364,3 +364,19 @@ The diagnostic uses exact competition, calendar date and ordered home/away ident
 Implementation: src/openfooty/cross_source_audit.py, invoked by openfooty audit-openligadb. The daily collection workflow now generates openligadb_cross_source_audit.json and openligadb_cross_source_audit.csv in the same artifact as the raw provider observations. The report explicitly retains source_status=probe_only and prediction_ready=false; it does not alter canonical CSVs or provider observations.
 
 Decision: OpenLigaDB remains probe_only and quarantined. This is a repeatable cross-source diagnostic, not a source-accuracy certificate, legal approval, fixture-time verification, or permission to promote records.
+
+### Football Charts — historical dataset discovered; live API held (reviewed 2026-11-17)
+
+- Dataset: https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing and DOI https://doi.org/10.5281/zenodo.22295583.
+- The published historical results/goal-timing snapshot is licensed CC BY 4.0 with attribution. Its README describes roughly 77,000 matches across about 92 leagues and 42 countries, covering three recent completed seasons through July 2026. It contains full-time/half-time scores and goal minutes; it is not a current 2026/27 fixture feed.
+- The dataset README documents known data-quality limitations, including rows where goal-minute counts disagree with full-time scores. Those records require independent validation before use.
+- The Football Charts API documents keyless REST access at 25 requests/day per IP and coverage of current and previous seasons across 98 leagues. However, its published terms restrict free use to personal/research projects with attribution, prohibit raw-data redistribution, and require its Commercial plan for an app, site, bot or channel used by other people. The free API does not satisfy this project's public prediction-app use case. Do not infer that the historical snapshot's CC BY 4.0 licence also applies to API responses or API access terms.
+- The provider's about page describes results and goal timings as its own data collected match-by-match, but the reviewed material does not identify the underlying match-data suppliers or establish independence from OpenFootball, OpenLigaDB or other providers. The API is updated daily but is not live; its documentation says upcoming fixtures are only a few days ahead.
+- Decision: historical snapshot = discovered / held for possible historical-only evaluation after provenance and quality review; live API = excluded from the public-app pipeline under the current free-tier terms. No API requests, dataset download, scraping, CSV ingestion, adapter, or prediction use was performed. Do not count this candidate as an independent current-season source or as a source that has passed M2.
+
+References reviewed:
+- https://www.football-charts.com/developers
+- https://www.football-charts.com/about
+- https://www.football-charts.com/csv-downloads
+- https://www.football-charts.com/data/quality
+- https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing
