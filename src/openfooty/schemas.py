@@ -1,0 +1,25 @@
+"""Versioned CSV contracts for normalized football datasets."""
+
+SCHEMA_VERSION = "1"
+
+COMMON_PROVENANCE = (
+    "source_id",
+    "source_url",
+    "retrieved_at_utc",
+    "parser_version",
+    "source_record_id",
+    "record_hash",
+)
+
+SCHEMAS = {
+    "competitions": ("competition_id", "name", "country", "competition_type", "gender", "age_group", "is_active", *COMMON_PROVENANCE),
+    "seasons": ("season_id", "competition_id", "season_name", "start_date", "end_date", "is_current", *COMMON_PROVENANCE),
+    "teams": ("team_id", "name", "country", "gender", "age_group", *COMMON_PROVENANCE),
+    "team_aliases": ("team_id", "source_team_id", "alias", "competition_id", "season_id", *COMMON_PROVENANCE),
+    "fixtures": ("fixture_id", "competition_id", "season_id", "home_team_id", "away_team_id", "kickoff_utc", "status", "venue", "round", *COMMON_PROVENANCE),
+    "results": ("fixture_id", "home_score", "away_score", "result_status", *COMMON_PROVENANCE),
+    "standings": ("competition_id", "season_id", "team_id", "position", "played", "won", "drawn", "lost", "goals_for", "goals_against", "goal_difference", "points", *COMMON_PROVENANCE),
+    "match_statistics": ("fixture_id", "team_id", "statistic", "value", "unit", *COMMON_PROVENANCE),
+    "source_observations": ("observation_id", "dataset", "entity_key", "field_name", "observed_value", "observed_at_utc", *COMMON_PROVENANCE),
+    "collection_runs": ("run_id", "mode", "source_id", "competition_id", "dataset", "started_at_utc", "finished_at_utc", "status", "records_seen", "records_written", "error_summary"),
+}
