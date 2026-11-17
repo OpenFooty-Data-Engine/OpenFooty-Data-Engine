@@ -307,3 +307,25 @@ Reference URLs:
 All six stored final scores matched the independent references consulted. This is a small, manually selected sample, not a random or exhaustive audit. The review checked match date/team pairing and final score only; it did not validate exact kickoff times, all result semantics, season-wide completeness, or every source record. It does not establish an error rate or prediction readiness.
 
 Decision: retain OpenLigaDB as probe_only with provider observations quarantined. No result, fixture, standings, or team-performance data is promoted. Continue the broader fixture/kickoff/score audit. The separate La Liga roster contamination finding (four foreign clubs and 140/380 affected fixtures) remains unresolved.
+
+
+### OpenLigaDB / OpenFootball overlapping-result reconciliation — 2026-11-17 (cross-source evidence, not source validation)
+
+A local, read-only comparison was run against artifact 14316714630. OpenLigaDB observations were joined to OpenFootball canonical fixture/result rows by exact fixture date and ordered home/away team identity after documented club-name alias normalization. This deliberately did not compare kickoff clock times because the OpenFootball fixture artifact has no timezone field; it also does not treat OpenFootball as ground truth.
+
+| Competition | Exact date + ordered-team overlaps | Matching final scores | Score conflicts |
+|---|---:|---:|---:|
+| Premier League | 40 | 39 | 1 |
+| Bundesliga | 33 | 33 | 0 |
+| La Liga | 42 | 42 | 0 |
+| **Total** | **115** | **114** | **1** |
+
+The sole score conflict is OpenLigaDB match ID 86558, AFC Bournemouth vs Brentford, 2026-09-12. OpenLigaDB's After90Minutes result is 2–1; the overlapping OpenFootball result is 2–2. Independent primary/authoritative references from Brentford FC and the Premier League, plus BBC Sport and Sky Sports, confirm the final score was 2–2:
+- https://www.brentfordfc.com/en/matches/mens/bournemouth-v-brentford-premier-league-20260912
+- https://www.premierleague.com/en/match/2645225/bournemouth-vs-brentford/highlights
+- https://www.bbc.com/sport/football/live/cj62e519x7zpt
+- https://www.skysports.com/football/bournemouth-vs-brentford/stats/559475
+
+This is direct evidence of at least one incorrect OpenLigaDB result in the sampled overlapping set. The 114 agreements are cross-source agreement only, not independent proof of correctness. The sample is bounded by available OpenFootball result rows (whose own collection audit reports stale latest results and many missing past results), and exact kickoff time/timezone was not checked. The comparison does not validate all 290 OpenLigaDB result-bearing rows or all 1,066 observations.
+
+Decision: retain OpenLigaDB as probe_only; all observations remain quarantined. Never overwrite or select a result solely by provider priority. Store both source observations, flag conflicts, and require independent adjudication before any canonical result or prediction use. This supplements the separate LaLiga roster failure (four Dutch clubs; 140/380 fixtures affected).
