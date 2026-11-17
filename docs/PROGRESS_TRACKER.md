@@ -1,6 +1,6 @@
 # OpenFooty Data Engine — Progress Tracker
 
-Last reconciled: 2026-11-17 (UTC; PR #42 merged; OpenLigaDB six-match score spot-check recorded)  
+Last reconciled: 2026-11-17 (UTC; PR #43 merged; 115-match OpenLigaDB/OpenFootball overlap audit recorded)  
 Repository: [Cyber-Ghorst/OpenFooty-Data-Engine](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine)
 
 This tracker records implementation separately from verification. Statuses are evidence-based and must not be upgraded merely because code has been committed.
@@ -105,3 +105,11 @@ For every layer status change, record the evidence: commit/PR, test or workflow 
 - **OpenLigaDB representative score spot-check:** manually compared six completed observations from artifact 14316714630 against independent published match references: three Premier League and three Bundesliga; all six stored final scores matched. This is sample evidence only. Exact kickoff times, season-wide completeness, all result semantics, and the full observation set remain unverified. Keep every observation quarantined and source status at probe_only; do not promote or train on these rows.
 - **La Liga remains excluded from qualification:** the previously confirmed four foreign clubs and 140/380 fixtures involving at least one foreign club remain unresolved.
 - **Next acceptance work:** broaden the OpenLigaDB fixture/kickoff/score reconciliation, preserve source-native provenance, and continue M2 candidate qualification without relaxing the no-key, rights, independence, or coverage gates. See the detailed spot-check in SOURCE_REGISTER.md.
+
+
+### Continuation update — PR #43 merged; expanded OpenLigaDB audit (2026-11-17)
+
+- **PR #43 — merged:** documentation-only evidence for the six-match manual score spot-check is now on main. CI Tests run #225 passed before merge; merge commit: 81035dac7fa966926c51d661a502fbe48dedaf44. The GitHub connector has not yet returned a post-merge workflow run for this commit, so post-merge CI is not claimed.
+- **Cross-source result reconciliation:** exact date + ordered home/away identity matching (with team aliases) found 115 overlaps between OpenLigaDB and OpenFootball in the 2026/27 PL, Bundesliga and LaLiga artifact rows: 40 PL, 33 Bundesliga, 42 LaLiga. 114 final scores agree; one does not. OpenLigaDB match 86558, AFC Bournemouth–Brentford (2026-09-12), reports 2–1 while OpenFootball reports 2–2. Brentford FC and Premier League official match pages, plus BBC Sport and Sky Sports, confirm 2–2. This demonstrates a real provider score error; agreements are not proof of correctness. Kickoff clock/timezone was not compared because the OpenFootball artifact lacks timezone metadata. Full evidence is in SOURCE_REGISTER.md.
+- **LaLiga contamination follow-up:** issue #44 tracks the 4 foreign clubs, 140/380 affected fixtures, four missing official clubs and required roster-validation gate. Racing Santander is treated as an alias of Real Racing Club de Santander, not as contamination.
+- **Current decision:** OpenLigaDB remains probe_only; all 1,066 provider observations stay quarantined. No canonical mapping, score promotion, training or prediction use.
