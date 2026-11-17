@@ -1,6 +1,6 @@
 """Versioned CSV contracts for normalized football datasets."""
 
-SCHEMA_VERSION = "3"
+SCHEMA_VERSION = "4"
 
 COMMON_PROVENANCE = (
     "source_id",
@@ -49,5 +49,12 @@ SCHEMAS = {
         "match_results_json", "result_type_ids_json", "result_type_catalogue_json", "last_update_utc",
         "result_verification_status", "source_url", "retrieved_at_utc",
         "parser_version", "source_record_id", "record_hash",
+    ),
+    # Derived identity-membership decisions are separate from immutable provider observations.
+    "provider_roster_audits": (
+        "source_id", "league_shortcut", "league_season", "match_id",
+        "team1_id", "team1_name", "team2_id", "team2_name",
+        "roster_status", "roster_issues_json", "reference_id", "reference_url",
+        "source_url", "retrieved_at_utc", "parser_version", "source_record_id", "record_hash",
     ),
 }
