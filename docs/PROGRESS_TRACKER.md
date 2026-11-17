@@ -1,6 +1,6 @@
 # OpenFooty Data Engine — Progress Tracker
 
-Last reconciled: 2026-11-17 (UTC; M1 repeatability, Layer 10 schedule probe, and M2 candidate review reconciled; PR #37 merged)  
+Last reconciled: 2026-11-17 (UTC; M1 repeatability, Layer 10 schedule probe, and M2 candidate review reconciled; PRs #37 and #38 merged)  
 Repository: [Cyber-Ghorst/OpenFooty-Data-Engine](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine)
 
 This tracker records implementation separately from verification. Statuses are evidence-based and must not be upgraded merely because code has been committed.
@@ -64,7 +64,7 @@ These are provider-returned observations, not independently verified facts. Open
 4. **Competition expansion:** build a per-competition coverage matrix for all 20 targets. Do not label a competition supported based on catalogue presence alone.
 5. **Match-statistics source discovery:** keep the dataset empty until upstream rights and access conditions are verified.
 6. **PR #37 — additional M2 candidate screen (MERGED):** documentation-only changes excluding Flashscore/Sofascore pending express permission and excluding footballapi.org under its key/bulk-use terms. Merged to main as `61c1932d193acb0150f538fbf30f644d5a1b0307`; PR workflow run #210 (`44109814068`) passed. The current documentation branch records why open-matchday, xGTables, BTTS.football, Apify wrappers, and football.json mirrors do not provide a qualifying independent source.
-7. **Scheduled-trigger acceptance:** the one-time probe and temporary five-minute probe produced no `schedule`-event run in the checked Actions history. The temporary probe was removed (commit `d6dfbbe7`) to avoid excess scheduled invocations; the normal daily 06:15 UTC schedule remains configured. Verify its next natural run before marking scheduled execution accepted.
+7. **PR #38 — CSV mirrors and aggregators screen (MERGED):** documentation-only review merged to `main` as `243a8ecd6d735a3a9561edf9f3acb24b9e297cb0`; CI run #212 (`44110183881`) passed unit tests, Ruff, and the live OpenFootball smoke test. The review excludes open-matchday (non-commercial/restricted upstream lineage), xGTables (Sportmonks downstream), BTTS.football (no independent current-season feed), reviewed Apify wrappers/paid aggregation, and football.json mirrors (same OpenFootball lineage). No ingestion or source promotion was made. **New discovery follow-up:** SportScore remains held pending written clarification of endpoint scope and private long-term CSV/model-training rights; no probe or ingestion is approved. A World Cup-specific feed is not broad competition coverage and has no established reuse grant.\n8. **Scheduled-trigger acceptance:** the one-time probe and temporary five-minute probe produced no `schedule`-event run in the checked Actions history. The temporary probe was removed (commit `d6dfbbe7`) to avoid excess scheduled invocations; the normal daily 06:15 UTC schedule remains configured. Verify its next natural run before marking scheduled execution accepted.
 
 ## Milestone issues
 
