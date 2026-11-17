@@ -54,13 +54,20 @@ For each candidate, record:
 - Its README describes the compilation as informational/non-commercial and names Football-Data.co.uk among its data sources for match statistics. Football-Data.co.uk is explicitly excluded above because its terms prohibit automated AI/data-training use.
 - Decision: do not ingest the compilation or use it as a mirror for excluded provider data. Its other upstream sources must be assessed individually before any independent adapter is considered.
 
-### OpenLigaDB — outside current adapter scope
+### OpenLigaDB — probed, outside current adapter scope
 
 - Website and terms: https://www.openligadb.de/ and https://www.openligadb.de/en/terms-of-use
+- API documentation: https://api.openligadb.de/index.html
 - Data licence: ODbL 1.0, with attribution and share-alike obligations for redistributed modified databases.
-- Access: its public service is currently available without registration or an API key, but its documented interface is an API rather than a website-page dataset. The terms require conservative polling, caching, a descriptive User-Agent, and backoff.
-- Coverage/quality: community-entered fixtures, results, scorers, and tables; coverage is selective and the operator gives no accuracy/completeness warranty. It does not supply the match-statistics dataset needed for this milestone.
-- Decision: do not add an API adapter under the current website-adapters-only architecture. Reconsider only if the project scope is explicitly expanded to permitted no-key public APIs.
+- Access: the documented public API is available without registration or an API key. Its terms require conservative polling, caching, a descriptive User-Agent, and backoff. This is an API, not a website-page dataset.
+- Corrected live probe: GitHub Actions run `44053171617` on 2026-11-17 retrieved the 2026 catalogue. All four documented catalogue fields were populated for all 88 rows; 88 distinct shortcuts were returned.
+- Target competition coverage observed in that probe:
+  - Premier League (`pl`): 380 match rows; 100 finished flags and 100 rows with result objects; 280 upcoming rows with explicit UTC kickoffs; latest finished match 2026-11-08 16:30 UTC.
+  - La Liga (`la1`): 380 match rows; 109 finished flags and 109 rows with result objects; 261 upcoming rows with explicit UTC kickoffs; latest finished match 2026-11-02 20:00 UTC.
+  - Bundesliga (`bl1`): 306 match rows; 81 finished flags and 81 rows with result objects; 225 upcoming rows with explicit UTC kickoffs; latest finished match 2026-11-08 18:30 UTC.
+  - The configured Serie A (`it1`), Ligue 1 (`fr1`), Eredivisie (`nl1`), and Primeira Liga (`pt1`) shortcuts were not present in the returned 2026 catalogue.
+- Quality limitations: the provider describes the records as community-entered and disclaims accuracy, completeness, and timeliness guarantees. The probe observed result type IDs 1 and 2 but has not yet independently verified their score semantics or reconciled representative scores/team identities against a separate permitted reference. The feed does not provide the detailed match-statistics dataset required by the match-statistics milestone.
+- **Decision: hold; do not activate.** Keep this candidate probe-only and outside the current website-adapters-only architecture. Do not ingest CSVs, create canonical links, or use it for predictions unless the project owner explicitly expands scope to permitted no-key public APIs and all independent reconciliation gates pass.
 
 
 ### Official league websites — restricted / held
