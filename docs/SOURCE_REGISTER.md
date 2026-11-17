@@ -35,6 +35,50 @@ For each candidate, record:
 - request interval and caching rules
 - parser test evidence and known gaps
 
+
+## Reviewed candidates — not eligible for activation
+
+### Cornerflick public match exports — held
+
+- Data page: https://cornerflick.com/data
+- Advertised datasets: downloadable per-match JSON, timeline CSV, lineups CSV, and team-statistics CSV; the published compilation is offered under CC BY 4.0.
+- Rights limitation: Cornerflick states that the CC BY 4.0 licence covers its compilation, while underlying match facts remain subject to the data providers' terms. A reviewed Premier League match record identifies API-Football as its provider.
+- Access limitation: the public data page is discoverable, but the intended automated-access/robots policy and provider-level permission for this AI data-engine use have not been verified.
+- Decision: hold. Do not ingest or mirror its match statistics unless the provider rights and automated-access permission are independently confirmed in writing or replaced by an eligible source. A downstream compilation licence does not override upstream restrictions.
+
+### open-matchday — excluded
+
+- Repository: https://github.com/oladeeayo/open-matchday
+- Advertises no-key CSVs for 75 competitions, including results, fixtures, and match statistics.
+- Its README describes the compilation as informational/non-commercial and names Football-Data.co.uk among its data sources for match statistics. Football-Data.co.uk is explicitly excluded above because its terms prohibit automated AI/data-training use.
+- Decision: do not ingest the compilation or use it as a mirror for excluded provider data. Its other upstream sources must be assessed individually before any independent adapter is considered.
+
+### OpenLigaDB — outside current adapter scope
+
+- Website and terms: https://www.openligadb.de/ and https://www.openligadb.de/en/terms-of-use
+- Data licence: ODbL 1.0, with attribution and share-alike obligations for redistributed modified databases.
+- Access: its public service is currently available without registration or an API key, but its documented interface is an API rather than a website-page dataset. The terms require conservative polling, caching, a descriptive User-Agent, and backoff.
+- Coverage/quality: community-entered fixtures, results, scorers, and tables; coverage is selective and the operator gives no accuracy/completeness warranty. It does not supply the match-statistics dataset needed for this milestone.
+- Decision: do not add an API adapter under the current website-adapters-only architecture. Reconsider only if the project scope is explicitly expanded to permitted no-key public APIs.
+
+
+### Official league websites — restricted / held
+
+- Premier League: https://www.premierleague.com/en/terms-and-conditions limits downloads to reasonable private/personal use and prohibits creating a database or reproducing/reusing/redistributing website content without prior written approval. Do not build a Premier League scraper from these pages without written permission.
+- Bundesliga: https://www.bundesliga.com/en/bundesliga/info/legal-notices expressly reserves text-and-data-mining rights and prohibits automated programmes/bots from accessing, analysing, or downloading website content, specifically including AI training. Do not automate extraction from these pages.
+- Other official league sites (including La Liga, Serie A, and Ligue 1) have not yet been individually reviewed; do not assume they permit automated collection.
+
+### StatsBomb Open Data — research-only / held
+
+- Repository: https://github.com/hudl/open-data
+- Provides selected competition/season match, event, lineup, and selected 360 JSON data. Its repository describes the release as intended for research projects and genuine interest in football analytics, with attribution/logo requirements.
+- Coverage is selected and historical rather than a broad current-season feed for all configured top competitions.
+- Decision: do not promote it into the general collector/product pipeline without a separate licence review confirming that the intended prediction-app use is permitted. It may be suitable for a separately governed research evaluation, not as a general no-key website adapter.
+
+## Match-statistics milestone status
+
+No eligible, provider-cleared website source for broad current top-league match statistics has been verified yet. Keep `match_statistics.csv` empty rather than substituting restricted aggregations, undocumented endpoints, or estimated values. Continue source discovery under the same access, rights, provenance, and no-evasion rules.
+
 ## Promotion criteria
 
 A source can move from `discovered` to `access_checked`, `parser_tested`, `validated`, and finally `active` only when each stage has evidence. A dataset or competition is not counted as supported just because a repository lists its name.
