@@ -148,3 +148,9 @@ def test_run_probe_does_not_treat_wrong_field_casing_as_unavailable_competitions
     assert report["decision"] == "probe_only_schema_mismatch"
     assert report["errors"][0]["scope"] == "catalogue"
     assert "leagueShortcut" in report["errors"][0]["error"]
+
+
+def test_candidate_shortcuts_include_current_season_second_division_and_uefa_competitions():
+    from openfooty.openligadb_probe import CANDIDATE_SHORTCUTS
+
+    assert {"bl2", "ucl2026", "uel2026", "uecl2026"} <= set(CANDIDATE_SHORTCUTS)
