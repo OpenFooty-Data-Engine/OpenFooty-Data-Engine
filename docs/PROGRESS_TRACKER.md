@@ -1,6 +1,6 @@
 # OpenFooty Data Engine — Progress Tracker
 
-Last reconciled: 2026-11-17 (UTC)  
+Last reconciled: 2026-11-17 (UTC; M1/M2 continuation review)  
 Repository: [Cyber-Ghorst/OpenFooty-Data-Engine](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine)
 
 This tracker records implementation separately from verification. Statuses are evidence-based and must not be upgraded merely because code has been committed.
@@ -46,8 +46,8 @@ These are provider-returned observations, not independently verified facts. Open
 
 ## Immediate priorities
 
-1. **M1 — first combined collection artifact:** manually run the GitHub Actions workflow **Collect Football Data** on `main`; inspect the artifact for canonical CSVs, `provider_match_observations.csv`, audit output, row counts, provenance, and cache persistence. The recorded latest check said this workflow had not yet run; if it has since run, update this tracker with the run ID and evidence.
-2. **M2 — independent source qualification:** continue searching for a source with independent upstream lineage, explicit reuse rights compatible with this project's intended use, permitted automated access, and current 2026/27 coverage. Do not count OpenFootball mirrors or datasets derived from excluded Football-Data.co.uk as independent sources.
+1. **M1 — first combined collection artifact (BLOCKED ON MANUAL DISPATCH):** the combined `Collect Football Data` workflow was inspected on `main` and is configured to run OpenFootball collection followed by quarantined OpenLigaDB observations, preserving the OpenLigaDB cache and uploading `data/processed/*` as a 90-day artifact. The available GitHub connection cannot dispatch Actions for this private repository or enumerate its runs. A repository owner must trigger the workflow once; then inspect the artifact for all expected CSVs, `provider_match_observations.csv`, `collection_audit.json` (if emitted by the collector), row counts, provenance, and cache persistence. Do not record M1 acceptance until the actual run and artifact are inspected.
+2. **M2 — independent source qualification (NO NEW SOURCE PASSED):** the 2026-11-17 continuation review reconfirmed that OpenFootball mirrors/footballcsv are not independent, open-matchday is excluded due non-commercial terms and restricted upstream lineage, and StatsBomb remains research-only/held. Sporting Events advertises commercial use with attribution, but its football dataset page reported 171 events and a last update of 2026-08-04; match-level coverage, upstream lineage, automated-access permission, and current freshness are unverified. It is held as an event-calendar lead, not an eligible match-data source. Continue screening without relaxing the source gates.
 3. **OpenLigaDB verification:** independently reconcile representative teams, fixtures, UTC kickoffs, and final-score semantics; repeat collection on separate days to measure freshness and corrections. Keep observations quarantined until all gates pass.
 4. **Competition expansion:** build a per-competition coverage matrix for all 20 targets. Do not label a competition supported based on catalogue presence alone.
 5. **Match-statistics source discovery:** keep the dataset empty until upstream rights and access conditions are verified.
