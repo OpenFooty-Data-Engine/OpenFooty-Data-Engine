@@ -1,6 +1,6 @@
 # OpenFooty Data Engine — Progress Tracker
 
-Last reconciled: 2026-11-17 (UTC; PR #80 merged; OpenLigaDB diagnostic request cadence corrected; endpoint re-audit pending)  
+Last reconciled: 2026-11-17 (UTC; PRs #82 and #83 merged; repeated match 85382 endpoint audit completed)  
 Repository: [Cyber-Ghorst/OpenFooty-Data-Engine](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine)
 
 This tracker records implementation separately from verification. Statuses are evidence-based and must not be upgraded merely because code has been committed.
@@ -292,3 +292,13 @@ For every layer status change, record the evidence: commit/PR, test or workflow 
 - Added a regression test asserting the six-request order and all five configured waits. PR Actions run #44154323709 passed Python tests, Ruff, Git transport verification, live OpenFootball source smoke test, and artifact upload (artifact ID `14360122747`). The merge commit is `f45f0497281f18ae3a8ca2018d2c6d62690cdaa9`.
 - **Important distinction:** this validates the diagnostic implementation and its request spacing, not the live OpenLigaDB endpoint comparison. The focused audit workflow remains manual (`workflow_dispatch`) and has not yet been run. No new OpenLigaDB requests or data changes were made by PR #80.
 - Match 85382's goal-event discrepancy remains unresolved; all 380 La Liga observations remain quarantined and unverified. Issue #77 remains open for provider explanation and correction evidence.
+
+
+### Continuation update — OpenLigaDB match 85382 audit completed; PRs #82/#83 merged (2026-11-17)
+
+- **PR #82 — MERGED:** added the maintainer-facing OpenLigaDB La Liga contamination report draft, including all 140 affected match IDs, provenance limitations, and quarantine safeguards. Merged as `144c0fb5d674bfa7f1b51634ecfd07de15aefb13`; PR CI run #304 (`44155453208`) passed. The draft is stored in `docs/OPENLIGADB_MAINTAINER_REPORT_DRAFT_2026-11-17.md`; it has not been submitted to OpenLigaDB. Creating an external issue was blocked by GitHub integration permissions (403); no external issue/email was sent.
+- **Repeated match 85382 endpoint audit — PASSED:** Actions run `44155045595` completed successfully and uploaded artifact `14360133868`. Three paired requests were made with 60-second spacing (six HTTP 200 responses). The season and single-match endpoints returned the same three goal records with identical fields by `goalID`; only order differed: season `148052, 148054, 148053`, single-match `148052, 148053, 148054`. Thus the earlier positional comparison was misleading; no per-goal content mismatch was found. This does not establish that the fixture belongs to La Liga or independently verify its result.
+- **PR #83 — MERGED:** audit output now distinguishes exact JSON equality from semantic goal-event equality ordered by stable `goalID`; a regression test covers reordered arrays. The maintainer draft now links the completed audit and corrects its interpretation. Merged as `b2777e962bc2504c180135f3bd18f63615c22259`. PR workflow run #306 (`44156489936`) passed unit tests, formatting/lint, and live OpenFootball smoke test/artifact upload. Post-merge `main` run `44156627047` also passed both jobs and uploaded live-source smoke artifact `14361466503`.
+- Issue #77 was updated with the audit finding and merge evidence. **All 380 OpenLigaDB La Liga observations remain quarantined and unverified**; no provider observations were changed, no canonical mappings or score promotions were made, and no standings/training/predictions use these records.
+- **Remaining OpenLigaDB gates:** investigate why 140 fixtures involving four Eredivisie clubs appear in the `la1` season; independently verify fixture membership, kickoffs/time zones, completeness and correction latency; retain quarantine until each gate passes. External maintainer notification remains pending permission/access.
+- **Fresh OpenFootball smoke evidence:** the post-merge live source audit passed with 8 competitions, 2,916 fixture rows, 441 completed-result rows, 156 teams, and zero errors. It still emitted 16 warnings: all eight competitions' latest result was 2026-09-20 (58 days before the 2026-11-17 snapshot), and 447 past-dated fixtures lacked results. This is structural/source retrieval success, not current prediction readiness; OpenFootball remains `parser_tested`.
