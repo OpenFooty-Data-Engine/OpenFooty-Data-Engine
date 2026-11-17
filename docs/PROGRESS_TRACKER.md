@@ -1,6 +1,6 @@
 # OpenFooty Data Engine — Progress Tracker
 
-Last reconciled: 2026-11-17 (UTC; M1 repeatability, Layer 10 schedule probe, and M2 candidate review reconciled)  
+Last reconciled: 2026-11-17 (UTC; M1 repeatability, Layer 10 schedule probe, and M2 candidate review reconciled; PR #37 merged)  
 Repository: [Cyber-Ghorst/OpenFooty-Data-Engine](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine)
 
 This tracker records implementation separately from verification. Statuses are evidence-based and must not be upgraded merely because code has been committed.
@@ -63,7 +63,8 @@ These are provider-returned observations, not independently verified facts. Open
 3. **OpenLigaDB verification:** investigate the confirmed La Liga roster contamination (four foreign clubs and 140/380 affected fixtures), verify league/season identity across the other two available competitions, reconcile fixture/kickoff identities and `After90Minutes` scores against independent permitted references, and repeat collections to measure corrections. Keep all observations quarantined until every gate passes.
 4. **Competition expansion:** build a per-competition coverage matrix for all 20 targets. Do not label a competition supported based on catalogue presence alone.
 5. **Match-statistics source discovery:** keep the dataset empty until upstream rights and access conditions are verified.
-6. **Scheduled-trigger acceptance:** the one-time probe and temporary five-minute probe produced no `schedule`-event run in the checked Actions history. The temporary probe was removed (commit `d6dfbbe7`) to avoid excess scheduled invocations; the normal daily 06:15 UTC schedule remains configured. Verify its next natural run before marking scheduled execution accepted.
+6. **PR #37 — additional M2 candidate screen (MERGED):** documentation-only changes excluding Flashscore/Sofascore pending express permission and excluding footballapi.org under its key/bulk-use terms. Merged to main as `61c1932d193acb0150f538fbf30f644d5a1b0307`; PR workflow run #210 (`44109814068`) passed. The current documentation branch records why open-matchday, xGTables, BTTS.football, Apify wrappers, and football.json mirrors do not provide a qualifying independent source.
+7. **Scheduled-trigger acceptance:** the one-time probe and temporary five-minute probe produced no `schedule`-event run in the checked Actions history. The temporary probe was removed (commit `d6dfbbe7`) to avoid excess scheduled invocations; the normal daily 06:15 UTC schedule remains configured. Verify its next natural run before marking scheduled execution accepted.
 
 ## Milestone issues
 
