@@ -127,7 +127,7 @@ def main() -> None:
         print("CSV row counts: " + ", ".join(f"{dataset}={count}" for dataset, count in sorted(row_counts.items())))
         _write_audit(store, catalogue, args.data_dir)
     elif args.command == "collect-openfootball-text":
-        from datetime import datetime, timezone
+        from datetime import date, datetime, timezone
 
         from .adapters.openfootball_text import OpenFootballTextAdapter
         from .adapters.openfootball_text_git import OpenFootballTextGitSource
