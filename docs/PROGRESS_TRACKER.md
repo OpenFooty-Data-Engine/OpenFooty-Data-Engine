@@ -320,3 +320,8 @@ For every layer status change, record the evidence: commit/PR, test or workflow 
 - PR Actions run (`44157326940`) passed unit tests, formatting/lint, Git transport verification, live OpenFootball collection/audit, and artifact upload (artifact `14361971326`).
 - Post-merge `main` run `44157449171` also passed both test and live OpenFootball smoke-test jobs and uploaded artifact `14361307534`.
 - This is documentation/source-qualification evidence only. The international-results candidate remains held and is not ingested or used for prediction.
+
+
+### Documentation reconciliation — match 85382 evidence (2026-11-17)
+
+The qualification and source-register summaries have been aligned with the completed repeated audit (run `44155045595`, artifact `14360133868`). The earlier 139/140 exact raw-payload hash result remains historically correct, but its positional goal-event diff was misleading: both endpoints returned the same goal records and per-goal fields by `goalID`, in different array order. No goal-event content mismatch was found. The La Liga competition contamination remains unresolved, and all 380 observations remain quarantined.

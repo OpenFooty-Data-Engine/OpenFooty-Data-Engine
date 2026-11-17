@@ -27,9 +27,9 @@ The read-only provenance audit compared the 140 affected records in the retained
 
 Evidence artifact: [OpenLigaDB provenance audit artifact](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/actions/runs/44141785002/artifacts/14355166916)
 
-## Separate match 85382 event-level mismatch
+## Separate match 85382 goal-array ordering difference
 
-Match 85382 (Real Sociedad vs AZ Alkmaar; 2026-09-13) has matching core fixture/result fields between the season and single-match endpoints, including a 0-3 full-time result.
+Match 85382 (Real Sociedad vs AZ Alkmaar; 2026-09-13) has matching core fixture/result fields between the season and single-match endpoints, including a 0-3 full-time result. A repeated audit found no difference in the actual goal-event records.
 
 The first provenance comparison reported positional differences under `goals[1]` and `goals[2]`. A repeated read-only audit then queried the season and single-match endpoints three times, with 60 seconds between every request. All six requests returned HTTP 200.
 
@@ -46,7 +46,7 @@ Repeated audit artifact: [match 85382 endpoint comparison](https://github.com/Cy
 1. Is it expected that the 2026 `la1` season response contains fixtures involving AFC Ajax, AZ Alkmaar, Excelsior Rotterdam and SC Cambuur?
 2. Can you determine whether these records were assigned to the wrong league, copied/merged from another competition, or affected by another provider-side data issue?
 3. Is a correction planned? If so, when should consumers re-run the comparison?
-4. For match 85382, which endpoint's goal-event payload should consumers treat as authoritative?
+4. Does OpenLigaDB define a stable ordering guarantee for the `goals` array, or should consumers always match events by `goalID`?
 
 ## Affected match IDs
 

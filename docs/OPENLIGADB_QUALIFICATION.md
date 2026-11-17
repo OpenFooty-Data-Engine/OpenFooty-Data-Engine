@@ -162,11 +162,11 @@ Findings:
 - **140/140** matched the retained CSV on the compared core fields: league identity, match ID, UTC kickoff, finished flag, team IDs/names, result JSON and last-update time.
 - The fresh season and single-match endpoints agreed on those core fields for **140/140** records.
 - The original retained CSV's raw record hash matched neither fresh endpoint for any of the 140 rows. The CSV does not retain the full original raw JSON, so the fields responsible for these baseline hash differences cannot be identified from the retained artifact.
-- Fresh season and single-match full raw payload hashes agreed for **139/140** records.
-- Match **85382** was the sole full-payload discrepancy. Recursive JSON comparison located differences only under `goals[1]` and `goals[2]`, involving goal IDs, scorer IDs/names, comments, overtime flags and `scoreTeam2`. The core fixture/result fields still matched. Treat goal-event data for this match as unresolved.
+- Fresh season and single-match full raw payload hashes agreed for **139/140** records in the initial comparison.
+- Match **85382** was the sole full-payload hash discrepancy. The initial recursive comparison reported differences at positional paths `goals[1]` and `goals[2]`; a subsequent repeated audit established that the same three goal records and their fields were present in both endpoints, but in a different array order. See the follow-up below.
 
 Interpretation:
-The same out-of-roster fixture identities are present in both provider-native endpoints and match the persisted CSV's compared fields. This supports a provider-response contamination diagnosis rather than a CSV parser/upsert transformation. It does not identify how the records entered OpenLigaDB's database. The 85382 goal-event discrepancy is a separate endpoint-consistency issue.
+The same out-of-roster fixture identities are present in both provider-native endpoints and match the persisted CSV's compared fields. This supports a provider-response contamination diagnosis rather than a CSV parser/upsert transformation. It does not identify how the records entered OpenLigaDB's database. The apparent match 85382 event discrepancy was later resolved as array ordering, not differing goal-event content.
 
 The full match-level evidence, raw hashes, projections, differing JSON paths and safety flags are in Actions artifact [`openligadb-laliga-contamination-provenance-44140706673`](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/actions/runs/44141785002/artifacts/14355166916).
 
@@ -175,4 +175,17 @@ Safety remains unchanged: no source rows were modified, filtered, mapped or prom
 
 ### Successful refined provenance rerun — 2026-11-17
 
-The summary-key regression in the first refined workflow run was corrected in PR #75. The full 140-match probe then completed successfully in Actions run #3 (run ID 44141785002), with all 140 per-match requests completed and the report artifact uploaded (artifact ID 14355166916). The findings remained unchanged: 140/140 core-field agreement, 0/140 baseline raw-hash matches, 139/140 fresh full-payload hash matches, and one goal-event-only raw discrepancy on match 85382. The successful artifact link above supersedes the earlier diagnostic-run link.
+The summary-key regression in the first refined workflow run was corrected in PR #75. The full 140-match probe then completed successfully in Actions run #3 (run ID 44141785002), with all 140 per-match requests completed and the report artifact uploaded (artifact ID 14355166916). The findings remained unchanged for the initial comparison: 140/140 core-field agreement, 0/140 baseline raw-hash matches, 139/140 fresh full-payload hash matches, and one positional goal-array discrepancy on match 85382. The subsequent repeated audit below clarifies that this was only ordering.
+
+
+### Follow-up — repeated match 85382 endpoint audit (2026-11-17)
+
+Actions run [#44155045595](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/actions/runs/44155045595), artifact [#14360133868](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/actions/runs/44155045595/artifacts/14360133868), repeated the season and individual-match endpoint comparison three times, with 60 seconds between each request. All six requests returned HTTP 200.
+
+Both endpoints returned the same three goal records, with identical fields when matched by stable `goalID`. Only array order differed:
+- Season endpoint: `148052, 148054, 148053`
+- Individual-match endpoint: `148052, 148053, 148054`
+
+Therefore the original positional JSON diff was misleading: no goal-event content mismatch was found. Exact raw JSON equality remains false because the arrays are ordered differently. The follow-up is read-only and does not validate the match's La Liga competition assignment or independently verify its 0-3 score. Compare goal events by `goalID`, not array index.
+
+The 140 fixture observations remain a separate competition-identity contamination finding; all 380 La Liga observations remain quarantined and unverified.
