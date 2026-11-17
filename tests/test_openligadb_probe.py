@@ -21,6 +21,7 @@ def test_summarize_league_preserves_provider_evidence_without_claiming_validatio
                     {
                         "resultTypeID": 2,
                         "resultName": "Endergebnis",
+                        "resultTypeKind": "After90Minutes",
                         "pointsTeam1": 2,
                         "pointsTeam2": 1,
                     }
