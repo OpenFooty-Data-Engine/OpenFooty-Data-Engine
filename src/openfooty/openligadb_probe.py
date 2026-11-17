@@ -10,7 +10,7 @@ from __future__ import annotations
 import hashlib
 import json
 import sys
-from collections import Counter
+from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
@@ -110,6 +110,23 @@ def summarize_league(
         )
         for match in matches
     )
+    result_kind_match_ids: dict[str, list[int]] = defaultdict(list)
+    duplicate_result_type_kind_matches: dict[str, list[int]] = {}
+    for match in matches:
+        match_kinds = Counter(
+            result.get("resultTypeKind")
+            for result in match.get("matchResults", [])
+            if isinstance(result, dict)
+            and isinstance(result.get("resultTypeKind"), str)
+            and result.get("resultTypeKind")
+        )
+        for kind, count in match_kinds.items():
+            match_id = match.get("matchID")
+            if match_id is not None:
+                result_kind_match_ids[kind].append(match_id)
+            if count > 1 and match_id is not None:
+                duplicate_result_type_kind_matches.setdefault(kind, []).append(match_id)
+
     finished_with_after_penalties = sum(
         match.get("matchIsFinished") is True
         and any(
@@ -171,6 +188,22 @@ def summarize_league(
         "finished_with_after_90_minutes": finished_with_after_90_minutes,
         "finished_with_after_extra_time": finished_with_after_extra_time,
         "finished_with_after_penalties": finished_with_after_penalties,
+        "finished_without_after_90_minutes": len(finished) - finished_with_after_90_minutes,
+        "finished_with_unknown_result_kind": sum(
+            match.get("matchIsFinished") is True
+            and any(
+                isinstance(result, dict) and result.get("resultTypeKind") == "Unknown"
+                for result in match.get("matchResults", [])
+            )
+            for match in matches
+        ),
+        "matches_by_result_type_kind": {
+            kind: len(match_ids) for kind, match_ids in sorted(result_kind_match_ids.items())
+        },
+        "duplicate_result_type_kind_matches": {
+            kind: sorted(match_ids)
+            for kind, match_ids in sorted(duplicate_result_type_kind_matches.items())
+        },
         "upcoming_rows_with_explicit_utc_kickoff": len(upcoming),
         "latest_finished_match_utc": (
             latest_finished[0].isoformat().replace("+00:00", "Z")
