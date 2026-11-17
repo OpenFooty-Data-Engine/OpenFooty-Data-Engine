@@ -33,7 +33,7 @@ This matrix applies the 20 target competitions in `PROJECT_GUIDELINES.md`. It di
 - **2 additional** target competitions have current 2026/27 Football.TXT files: Scotland and Türkiye.
 - Three other Football.TXT files in the new parser catalogue (Ligue 1, Eredivisie, Primeira Liga) duplicate competitions already represented by the JSON adapter; they do not increase unique competition coverage.
 - The World Cup 2026 archive is available, but group/knockout formats and extra-time/penalty semantics need separate parser qualification.
-- No current 2026/27 files were found for the other seven targets (Segunda División, 2. Bundesliga, Serie B, Ligue 2, UEFA Europa League, UEFA Conference League, Saudi Pro League, AFCON 2027); UEFA Champions League and Saudi Pro League have only older-season evidence in the inspected repositories.
+- No current 2026/27 files were found for the other eight targets (Segunda División, 2. Bundesliga, Serie B, Ligue 2, UEFA Europa League, UEFA Conference League, Saudi Pro League, AFCON 2027); UEFA Champions League and Saudi Pro League have only older-season evidence in the inspected repositories.
 
 The current source-family candidate count is therefore **10/20 unique target competitions with current-season domestic files**, plus a historical World Cup archive awaiting parser qualification. This is not 10/20 prediction-ready competitions.
 
