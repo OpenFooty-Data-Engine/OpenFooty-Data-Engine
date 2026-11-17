@@ -7,8 +7,9 @@ these source files do not consistently declare a timezone.
 from __future__ import annotations
 
 import hashlib
+from collections.abc import Mapping
 from datetime import date
-from typing import Any, Mapping
+from typing import Any
 
 
 SOURCE_ID = "openfootball_football_json"
@@ -46,7 +47,7 @@ class OpenFootballAdapter:
         """Normalize one season JSON object into competition, season, team, fixture, result rows."""
         matches = payload.get("matches")
         if not isinstance(matches, list):
-            raise ValueError("OpenFootball payload must contain a matches array")
+            raise TypeError("OpenFootball payload must contain a matches array")
 
         competition_name = str(payload.get("name") or competition_id).strip()
         valid_dates: list[date] = []
