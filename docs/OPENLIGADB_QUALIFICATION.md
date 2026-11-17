@@ -168,6 +168,11 @@ Findings:
 Interpretation:
 The same out-of-roster fixture identities are present in both provider-native endpoints and match the persisted CSV's compared fields. This supports a provider-response contamination diagnosis rather than a CSV parser/upsert transformation. It does not identify how the records entered OpenLigaDB's database. The 85382 goal-event discrepancy is a separate endpoint-consistency issue.
 
-The full match-level evidence, raw hashes, projections, differing JSON paths and safety flags are in Actions artifact [`openligadb-laliga-contamination-provenance-44140706673`](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/actions/runs/44140706673/artifacts/14355420268).
+The full match-level evidence, raw hashes, projections, differing JSON paths and safety flags are in Actions artifact [`openligadb-laliga-contamination-provenance-44140706673`](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/actions/runs/44141785002/artifacts/14355166916).
 
 Safety remains unchanged: no source rows were modified, filtered, mapped or promoted. All 380 La Liga observations remain quarantined and `result_verification_status=unverified`; no canonical fixture/result, standings, training or prediction use is authorized.
+
+
+### Successful refined provenance rerun — 2026-11-17
+
+The summary-key regression in the first refined workflow run was corrected in PR #75. The full 140-match probe then completed successfully in Actions run #3 (run ID 44141785002), with all 140 per-match requests completed and the report artifact uploaded (artifact ID 14355166916). The findings remained unchanged: 140/140 core-field agreement, 0/140 baseline raw-hash matches, 139/140 fresh full-payload hash matches, and one goal-event-only raw discrepancy on match 85382. The successful artifact link above supersedes the earlier diagnostic-run link.
