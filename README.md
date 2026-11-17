@@ -2,6 +2,11 @@
 
 An independent, no-API-key football data collection system. It gathers publicly accessible football information from permitted web pages, normalizes it, and stores auditable CSV datasets for downstream analysis and prediction.
 
+## Project governance
+
+- [Project Guidelines](PROJECT_GUIDELINES.md) — mission, target competitions, data requirements, source qualification, architecture, and completion rules.
+- [Layer Progress Tracker](docs/PROGRESS_TRACKER.md) — evidence-based status for all 12 development layers and immediate priorities.
+
 ## Operating principles
 
 - No paid or key-based sports APIs; permitted public website and documented no-key API adapters.
