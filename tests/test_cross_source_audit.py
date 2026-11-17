@@ -1,7 +1,7 @@
 import csv
 import json
 
-from openfooty.cross_source_audit import _date_utc, _score_after_90, build_audit
+from openfooty.cross_source_audit import _date_utc, _score_after_90, build_audit, write_audit
 
 
 def _write_csv(path, rows):
