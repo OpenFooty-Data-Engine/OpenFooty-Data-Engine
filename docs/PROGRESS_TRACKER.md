@@ -262,3 +262,11 @@ For every layer status change, record the evidence: commit/PR, test or workflow 
 - Full provider-native match IDs, kickoff timestamps, scores and official matchday links are recorded in [OPENLIGADB_LALIGA_COMPLETED_SCORE_RECONCILIATION_2026-11-17.md](OPENLIGADB_LALIGA_COMPLETED_SCORE_RECONCILIATION_2026-11-17.md).
 - **Decision:** this completes score cross-checking for the 69 clean completed La Liga rows in this artifact only. All 380 observations remain quarantined and `result_verification_status=unverified`. No canonical mappings, result promotion, standings, training or prediction use is authorized.
 - Remaining gates: 140 out-of-roster fixture rows / 40 contaminated completed scores; kickoff UTC/timezone verification; provider correction latency and full-season completeness. Observe the natural scheduled collection on 2026-11-18 at 06:15 UTC (09:15 EAT).
+
+
+### Provider contamination identity check — 2026-11-17
+
+- Rechecked source metadata for the 380 OpenLigaDB La Liga observations: `league_shortcut=la1`, `league_id=4936`, `league_name=LaLiga EA Sports 2026/2027`, season `2026`.
+- The public OpenLigaDB 2026 catalogue independently lists LaLiga as `la1` / ID 4936 and Eredivisie separately as `ERE` / ID 6027. Therefore the observed contamination is not explained by a simple wrong league ID in the retained snapshot.
+- The four out-of-roster clubs (Ajax, AZ, Excelsior Rotterdam, SC Cambuur) are listed by the official Eredivisie organisation as Eredivisie clubs. This supports a cross-league contamination diagnosis within the La Liga fixture records, but does not identify whether the fault is in the upstream API, source editing, caching or our collection/import path.
+- Next diagnostic: compare provider-native single-match retrieval for affected IDs with the original collection response and persisted CSV rows; retain raw evidence and do not rewrite or drop observations.
