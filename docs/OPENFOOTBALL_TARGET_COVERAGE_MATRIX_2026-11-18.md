@@ -46,7 +46,7 @@ All these repositories belong to the OpenFootball project family. They can expan
 ## Next gaps to qualify
 
 1. Add Türkiye to the isolated Football.TXT candidate run and record file/result freshness.
-2. Investigate whether a permitted independent source can supply the seven missing current-season targets.
+2. Investigate whether a permitted independent source can supply the eight missing current-season targets.
 3. Review the World Cup archive's group/knockout parser requirements separately.
 4. Keep SportScore held until written permission clarifies automated API use and private retention/model-training rights.
 5. Continue OpenLigaDB's provider-native result and identity reconciliation separately; it currently exposes PL, La Liga and Bundesliga, not the other four target domestic competitions.
