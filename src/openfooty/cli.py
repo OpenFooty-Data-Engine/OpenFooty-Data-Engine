@@ -172,6 +172,22 @@ def main() -> None:
             written = {}
             for dataset, records in rows.items():
                 written[dataset] = store.upsert(dataset, records, keys[dataset])
+            source_file_modified = source.file_last_commit_at(
+                item["repository"], item["path"]
+            )
+            source_file_modified_dt = datetime.fromisoformat(source_file_modified)
+            source_age_days = (
+                datetime.now(timezone.utc) - source_file_modified_dt.astimezone(timezone.utc)
+            ).days
+            fixture_dates = [row["kickoff_date"] for row in rows["fixtures"]]
+            fixture_date_by_id = {
+                row["fixture_id"]: row["kickoff_date"] for row in rows["fixtures"]
+            }
+            result_dates = [
+                fixture_date_by_id[row["fixture_id"]]
+                for row in rows["results"]
+                if row["fixture_id"] in fixture_date_by_id
+            ]
             report["competitions"].append({
                 "competition_id": item["competition_id"],
                 "season_id": item["season_id"],
@@ -179,13 +195,27 @@ def main() -> None:
                 "path": item["path"],
                 "licence": item["licence"],
                 "source_commit": source.commit_sha(item["repository"]),
+                "source_file_last_modified_at_utc": source_file_modified,
+                "source_age_days": source_age_days,
+                "freshness_max_age_days": catalogue["freshness_max_age_days"],
+                "freshness_status": (
+                    "fresh" if source_age_days <= catalogue["freshness_max_age_days"] else "stale"
+                ),
                 "source_url": source.source_url(
                     item["repository"], item["path"], ref=catalogue["ref"]
                 ),
                 "retrieved_at_utc": retrieved_at,
                 "rows_written": written,
+                "expected_fixture_count": item["expected_match_count"],
                 "fixtures_parsed": len(rows["fixtures"]),
+                "fixture_count_matches_expected": (
+                    len(rows["fixtures"]) == item["expected_match_count"]
+                ),
+                "fixture_date_start": min(fixture_dates) if fixture_dates else "",
+                "fixture_date_end": max(fixture_dates) if fixture_dates else "",
                 "results_parsed": len(rows["results"]),
+                "result_date_start": min(result_dates) if result_dates else "",
+                "result_date_end": max(result_dates) if result_dates else "",
                 "scheduled_fixtures": sum(
                     row["status"] == "scheduled" for row in rows["fixtures"]
                 ),
