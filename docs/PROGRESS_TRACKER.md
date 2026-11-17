@@ -1,6 +1,6 @@
 # OpenFooty Data Engine — Progress Tracker
 
-Last reconciled: 2026-11-17 (UTC; PR #51 merged; Football Charts source screen recorded)  
+Last reconciled: 2026-11-17 (UTC; PR #54 merged; historical international-results audit recorded; PR #56 reconciliation refreshed)  
 Repository: [Cyber-Ghorst/OpenFooty-Data-Engine](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine)
 
 This tracker records implementation separately from verification. Statuses are evidence-based and must not be upgraded merely because code has been committed.
@@ -167,3 +167,12 @@ For every layer status change, record the evidence: commit/PR, test or workflow 
 - **Validation:** PR-head Actions run #253 (`44125537173`) passed the Python test suite, Ruff, Git transport verification, and the live OpenFootball collection/audit smoke test. The smoke-test artifact `openfooty-live-source-smoke-44125537173` (artifact ID `14347152413`) was uploaded.
 - **Decision unchanged:** the international-results repository remains `discovered` / `held` for historical-only evaluation. Its CC0 statement is promising, but record-level upstream rights/provenance, the conflicting Tahiti–New Caledonia duplicate, and awarded-result semantics still prevent promotion. No adapter, canonical ingestion, training, or prediction use is authorized.
 - **Scheduled collection remains pending:** PR #54's live smoke test is not the daily combined collection's `schedule` event. The next natural scheduled acceptance checkpoint remains 2026-11-18 at 06:15 UTC (09:15 EAT), including cache restoration, cross-source JSON/CSV audit generation, and artifact upload.
+
+
+### Continuation update — PR #54 merged; historical-results audit and next operational checkpoint (2026-11-17)
+
+- **PR #54 — MERGED:** the read-only audit of `martj42/international_results` is on `main` as merge commit `38b661ec64708da0cc7144affdd3e2995cae9dc5`. Final-head Actions run #253 (`44125537173`) passed both the Python test/Ruff job and the live OpenFootball source smoke-test job, including CSV/audit artifact upload. No separate post-merge workflow run has been confirmed.
+- **Historical-source decision unchanged:** the archive remains `discovered` / `held` for historical-only evaluation. Its CC0 declaration is promising, but row-level upstream provenance/rights remain unverified; the conflicting Tahiti–New Caledonia duplicate and the 2025 AFCON awarded-result semantics require explicit handling. It supplies no upcoming fixtures or kickoff times and receives no future-fixture or prediction-readiness credit.
+- **M1 repeatability remains PASSED:** combined run #44060793385 and repeat run #44079406971 succeeded. The repeat restored cache/state, skipped unchanged OpenLigaDB markers, retained all 1,066 observations byte-for-byte, wrote/updated zero observations, and uploaded its artifact. Do not repeat M1 unless a regression or cache/schema change warrants it.
+- **Next operational checkpoint:** observe the natural daily `schedule` event for **2026-11-18 06:15 UTC (09:15 East Africa Time)**. Verify the combined collection succeeds, cache/state is restored, the OpenLigaDB cross-source audit JSON and CSV are generated, and expected CSV/report outputs are included in the uploaded artifact. A PR push, smoke-test workflow, or manual dispatch does not satisfy scheduled-trigger acceptance. Layer 10 schedule acceptance remains pending until the actual scheduled run is inspected.
+- **Next development priority:** continue M2 independent-source qualification and OpenLigaDB identity/result verification without relaxing the strict no-key, rights, source-lineage, freshness, and coverage gates. Keep all OpenLigaDB observations and held historical-source rows out of canonical prediction inputs.
