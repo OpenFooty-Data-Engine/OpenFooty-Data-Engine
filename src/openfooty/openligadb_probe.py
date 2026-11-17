@@ -10,14 +10,23 @@ from __future__ import annotations
 import hashlib
 import json
 import sys
-from collections import Counter
+from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 API_ROOT = "https://api.openligadb.de"
 SEASON = 2026
-CANDIDATE_SHORTCUTS = ("pl", "la1", "bl1", "it1", "fr1", "nl1", "pt1")
+CANDIDATE_SHORTCUTS = (
+    "pl", "la1", "bl1", "bl2", "it1", "fr1", "nl1", "pt1",
+    "ucl", "uel2026", "uecl2026", "wm26",
+)
+EXCLUDED_DUPLICATE_SHORTCUTS = {
+    "ucl2026": "duplicate Champions League catalogue row; 32 rows, zero finished flags and zero upcoming UTC kickoffs in the 2026-11-17 probe",
+    "wm2026": "duplicate World Cup catalogue row; 72 rows versus 104 for wm26 in the 2026-11-17 probe",
+    "wm2026_xlife": "partial World Cup duplicate; 48 rows and only 3 finished flags in the 2026-11-17 probe",
+    "wc2026": "empty World Cup duplicate; zero match rows in the 2026-11-17 probe",
+}
 USER_AGENT = "OpenFootyDataEngine/0.1 (read-only source qualification; contact: project maintainers)"
 CATALOGUE_FIELDS = ("leagueId", "leagueName", "leagueShortcut", "leagueSeason")
 
@@ -68,6 +77,8 @@ def summarize_league(
         if isinstance(match.get("matchResults"), list) and match["matchResults"]
     ]
     result_type_counts: Counter[str] = Counter()
+    result_type_kind_counts: Counter[str] = Counter()
+    result_type_kind_missing = 0
     for match in matches:
         result_rows = match.get("matchResults")
         if not isinstance(result_rows, list):
@@ -77,6 +88,82 @@ def summarize_league(
                 result_type = result.get("resultTypeID")
                 label = str(result_type) if result_type is not None else "missing"
                 result_type_counts[label] += 1
+                kind = result.get("resultTypeKind")
+                if isinstance(kind, str) and kind:
+                    result_type_kind_counts[kind] += 1
+                else:
+                    result_type_kind_missing += 1
+
+    finished_with_after_90_minutes = sum(
+        match.get("matchIsFinished") is True
+        and any(
+            isinstance(result, dict) and result.get("resultTypeKind") == "After90Minutes"
+            for result in match.get("matchResults", [])
+        )
+        for match in matches
+    )
+    finished_with_after_extra_time = sum(
+        match.get("matchIsFinished") is True
+        and any(
+            isinstance(result, dict) and result.get("resultTypeKind") == "AfterExtraTime"
+            for result in match.get("matchResults", [])
+        )
+        for match in matches
+    )
+    result_kind_match_ids: dict[str, list[int]] = defaultdict(list)
+    duplicate_result_type_kind_matches: dict[str, list[int]] = {}
+    for match in matches:
+        match_kinds = Counter(
+            result.get("resultTypeKind")
+            for result in match.get("matchResults", [])
+            if isinstance(result, dict)
+            and isinstance(result.get("resultTypeKind"), str)
+            and result.get("resultTypeKind")
+        )
+        for kind, count in match_kinds.items():
+            match_id = match.get("matchID")
+            if match_id is not None:
+                result_kind_match_ids[kind].append(match_id)
+            if count > 1 and match_id is not None:
+                duplicate_result_type_kind_matches.setdefault(kind, []).append(match_id)
+
+    finished_with_after_penalties = sum(
+        match.get("matchIsFinished") is True
+        and any(
+            isinstance(result, dict) and result.get("resultTypeKind") == "AfterPenalties"
+            for result in match.get("matchResults", [])
+        )
+        for match in matches
+    )
+
+    duplicate_result_type_kind_evidence = []
+    for match in matches:
+        result_rows = [
+            result for result in match.get("matchResults", [])
+            if isinstance(result, dict) and result.get("resultTypeKind")
+        ]
+        kind_counts = Counter(result["resultTypeKind"] for result in result_rows)
+        team1 = match.get("team1") if isinstance(match.get("team1"), dict) else {}
+        team2 = match.get("team2") if isinstance(match.get("team2"), dict) else {}
+        for kind, count in kind_counts.items():
+            if count > 1:
+                duplicate_result_type_kind_evidence.append({
+                    "match_id": match.get("matchID"),
+                    "kickoff_utc": match.get("matchDateTimeUTC"),
+                    "team1_name": team1.get("teamName"),
+                    "team2_name": team2.get("teamName"),
+                    "result_type_kind": kind,
+                    "result_rows": [
+                        {
+                            "result_type_id": result.get("resultTypeID"),
+                            "result_name": result.get("resultName"),
+                            "points_team1": result.get("pointsTeam1"),
+                            "points_team2": result.get("pointsTeam2"),
+                        }
+                        for result in result_rows
+                        if result.get("resultTypeKind") == kind
+                    ],
+                })
 
     dated_finished = [
         (parsed, match)
@@ -108,6 +195,11 @@ def summarize_league(
                 for result in match.get("matchResults", [])
                 if isinstance(result, dict)
             ] if isinstance(match.get("matchResults"), list) else [],
+            "result_type_kinds": [
+                result.get("resultTypeKind")
+                for result in match.get("matchResults", [])
+                if isinstance(result, dict)
+            ] if isinstance(match.get("matchResults"), list) else [],
         })
 
     return {
@@ -120,6 +212,28 @@ def summarize_league(
         "finished_flag_rows": len(finished),
         "finished_with_result_rows": len(finished_with_result_rows),
         "result_type_id_counts": dict(sorted(result_type_counts.items())),
+        "result_type_kind_counts": dict(sorted(result_type_kind_counts.items())),
+        "result_type_kind_missing_rows": result_type_kind_missing,
+        "finished_with_after_90_minutes": finished_with_after_90_minutes,
+        "finished_with_after_extra_time": finished_with_after_extra_time,
+        "finished_with_after_penalties": finished_with_after_penalties,
+        "finished_without_after_90_minutes": len(finished) - finished_with_after_90_minutes,
+        "finished_with_unknown_result_kind": sum(
+            match.get("matchIsFinished") is True
+            and any(
+                isinstance(result, dict) and result.get("resultTypeKind") == "Unknown"
+                for result in match.get("matchResults", [])
+            )
+            for match in matches
+        ),
+        "matches_by_result_type_kind": {
+            kind: len(match_ids) for kind, match_ids in sorted(result_kind_match_ids.items())
+        },
+        "duplicate_result_type_kind_matches": {
+            kind: sorted(match_ids)
+            for kind, match_ids in sorted(duplicate_result_type_kind_matches.items())
+        },
+        "duplicate_result_type_kind_evidence": duplicate_result_type_kind_evidence,
         "upcoming_rows_with_explicit_utc_kickoff": len(upcoming),
         "latest_finished_match_utc": (
             latest_finished[0].isoformat().replace("+00:00", "Z")
@@ -171,6 +285,15 @@ def run_probe(fetcher=fetch_json) -> dict:
             "Some catalogue rows have no leagueShortcut; only explicit shortcuts are considered."
         )
 
+    global_result_types = []
+    if has_shortcut_evidence:
+        try:
+            global_result_types = fetcher("/getresulttypes")
+            if not isinstance(global_result_types, list):
+                raise TypeError("result types endpoint must return a JSON array")
+        except (HTTPError, URLError, TimeoutError, RuntimeError, TypeError, ValueError) as error:
+            errors.append({"scope": "result_types", "error": str(error)})
+
     catalogue_leagues = [
         {
             "league_id": item.get("leagueId"),
@@ -213,6 +336,8 @@ def run_probe(fetcher=fetch_json) -> dict:
         "catalogue_field_coverage": catalogue_field_coverage,
         "catalogue_schema_warnings": catalogue_schema_warnings,
         "catalogue_leagues": catalogue_leagues,
+        "global_result_types": global_result_types,
+        "excluded_duplicate_shortcuts": EXCLUDED_DUPLICATE_SHORTCUTS,
         "catalogue_shortcuts": sorted(by_shortcut),
         "candidate_shortcuts": list(CANDIDATE_SHORTCUTS),
         "available_candidate_shortcuts": [
@@ -229,8 +354,8 @@ def run_probe(fetcher=fetch_json) -> dict:
         "limitations": [
             "Community-entered data is not editorially reviewed.",
             "Provider terms disclaim accuracy, completeness, and timeliness guarantees.",
+            "Use resultTypeKind=After90Minutes for regulation-time scores; AfterExtraTime and AfterPenalties are separate knockout outcomes.",
             "A finished flag or result row is not an independently verified score.",
-            "ResultTypeID values are evidence only and require documented semantic verification.",
             "Payload hashes support repeat-run comparison but do not establish source accuracy.",
             "No source activation, canonical identity mapping, or prediction use is authorized by this probe.",
         ],

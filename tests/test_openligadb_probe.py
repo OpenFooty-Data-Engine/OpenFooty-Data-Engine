@@ -21,6 +21,7 @@ def test_summarize_league_preserves_provider_evidence_without_claiming_validatio
                     {
                         "resultTypeID": 2,
                         "resultName": "Endergebnis",
+                        "resultTypeKind": "After90Minutes",
                         "pointsTeam1": 2,
                         "pointsTeam2": 1,
                     }
@@ -50,11 +51,16 @@ def test_summarize_league_preserves_provider_evidence_without_claiming_validatio
     assert report["finished_flag_rows"] == 2
     assert report["finished_with_result_rows"] == 1
     assert report["result_type_id_counts"] == {"2": 1}
+    assert report["result_type_kind_counts"] == {"After90Minutes": 1}
+    assert report["finished_with_after_90_minutes"] == 1
+    assert report["finished_with_after_extra_time"] == 0
+    assert report["finished_with_after_penalties"] == 0
     assert report["sample_match_ids"] == [101, 102, 103]
     assert report["sample_match_evidence"][0]["team1_id"] == 10
     assert report["sample_match_evidence"][0]["team1_name"] == "Alpha"
     assert report["sample_match_evidence"][0]["team2_id"] == 20
     assert report["sample_match_evidence"][0]["team2_name"] == "Beta"
+    assert report["sample_match_evidence"][0]["result_type_kinds"] == ["After90Minutes"]
     assert report["latest_finished_match_utc"] == "2026-08-15T14:00:00Z"
     assert report["latest_finished_match_last_update"] == "2026-08-15T17:00:00Z"
     assert report["timezone_missing_or_unparseable_rows"] == 1
@@ -66,6 +72,8 @@ def test_run_probe_uses_only_available_candidate_shortcuts_and_does_not_ingest()
 
     def fake_fetch(path):
         calls.append(path)
+        if path == "/getresulttypes":
+            return [{"resultTypeID": 2, "resultTypeKind": "After90Minutes"}]
         if path == "/getavailableleagues/2026":
             return [
                 {
@@ -105,6 +113,7 @@ def test_run_probe_uses_only_available_candidate_shortcuts_and_does_not_ingest()
 
     assert calls == [
         "/getavailableleagues/2026",
+        "/getresulttypes",
         "/getmatchdata/pl/2026",
         "/getmatchdata/la1/2026",
     ]
@@ -118,6 +127,7 @@ def test_run_probe_uses_only_available_candidate_shortcuts_and_does_not_ingest()
     )
     assert len(report["catalogue_payload_sha256"]) == 64
     assert report["decision"] == "discovered_only_requires_independent_reconciliation"
+    assert report["global_result_types"] == [{"resultTypeID": 2, "resultTypeKind": "After90Minutes"}]
     assert len(report["league_reports"]) == 2
 
 
@@ -148,3 +158,48 @@ def test_run_probe_does_not_treat_wrong_field_casing_as_unavailable_competitions
     assert report["decision"] == "probe_only_schema_mismatch"
     assert report["errors"][0]["scope"] == "catalogue"
     assert "leagueShortcut" in report["errors"][0]["error"]
+
+
+def test_candidate_shortcuts_include_current_season_second_division_and_uefa_competitions():
+    from openfooty.openligadb_probe import CANDIDATE_SHORTCUTS, EXCLUDED_DUPLICATE_SHORTCUTS
+
+    assert {"bl2", "ucl", "uel2026", "uecl2026", "wm26"} <= set(CANDIDATE_SHORTCUTS)
+    assert not {"ucl2026", "wm2026", "wm2026_xlife", "wc2026"} & set(CANDIDATE_SHORTCUTS)
+    assert set(EXCLUDED_DUPLICATE_SHORTCUTS) == {"ucl2026", "wm2026", "wm2026_xlife", "wc2026"}
+
+
+def test_summarize_league_flags_duplicate_result_kinds_and_missing_regulation_scores():
+    report = summarize_league(
+        {"leagueId": 999, "leagueName": "Test Cup", "leagueShortcut": "testcup"},
+        [
+            {
+                "matchID": 9001,
+                "matchIsFinished": True,
+                "matchResults": [
+                    {"resultTypeKind": "After90Minutes", "resultTypeID": 2, "pointsTeam1": 1, "pointsTeam2": 0},
+                    {"resultTypeKind": "After90Minutes", "resultTypeID": 2, "pointsTeam1": 2, "pointsTeam2": 1},
+                ],
+            },
+            {
+                "matchID": 9002,
+                "matchIsFinished": True,
+                "matchResults": [
+                    {"resultTypeKind": "Unknown", "resultTypeID": 3},
+                ],
+            },
+        ],
+        observed_at_utc="2026-11-17T10:00:00Z",
+    )
+    assert report["finished_without_after_90_minutes"] == 1
+    assert report["finished_with_unknown_result_kind"] == 1
+    assert report["matches_by_result_type_kind"] == {
+        "After90Minutes": 1,
+        "Unknown": 1,
+    }
+    assert report["duplicate_result_type_kind_matches"] == {
+        "After90Minutes": [9001],
+    }
+    assert report["duplicate_result_type_kind_evidence"][0]["result_rows"] == [
+        {"result_type_id": 2, "result_name": None, "points_team1": 1, "points_team2": 0},
+        {"result_type_id": 2, "result_name": None, "points_team1": 2, "points_team2": 1},
+    ]
