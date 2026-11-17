@@ -17,7 +17,7 @@ from urllib.request import Request, urlopen
 
 API_ROOT = "https://api.openligadb.de"
 SEASON = 2026
-CANDIDATE_SHORTCUTS = ("pl", "la1", "bl1", "it1", "fr1", "nl1", "pt1")
+CANDIDATE_SHORTCUTS = ("pl", "la1", "bl1", "bl2", "it1", "fr1", "nl1", "pt1", "ucl2026", "uel2026", "uecl2026")
 USER_AGENT = "OpenFootyDataEngine/0.1 (read-only source qualification; contact: project maintainers)"
 CATALOGUE_FIELDS = ("leagueId", "leagueName", "leagueShortcut", "leagueSeason")
 
