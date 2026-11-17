@@ -1,7 +1,45 @@
 """Command-line entry point."""
 
 import argparse
+import json
 from pathlib import Path
+
+
+def _derive_performance(store, catalogue) -> dict[str, list[dict[str, str]]]:
+    from .derived import derive_standings_and_performance
+
+    derived = derive_standings_and_performance(
+        store.read("fixtures"),
+        store.read("results"),
+        store.read("teams"),
+    )
+    for dataset, records in derived.items():
+        store.write(dataset, records)
+    return derived
+
+
+def _write_audit(store, catalogue, data_dir: str) -> dict:
+    from .audit import audit_collection
+
+    report = audit_collection(store, catalogue)
+    report_path = Path(data_dir) / "collection_audit.json"
+    report_path.write_text(
+        json.dumps(report, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    print(json.dumps(report["summary"], sort_keys=True))
+    if not report["summary"]["passed"]:
+        for error in report["errors"]:
+            print(f"AUDIT ERROR: {error}")
+        raise SystemExit(1)
+    return report
+
+
+def _load_catalogue():
+    from .catalogue import load_competitions
+
+    config = Path(__file__).resolve().parents[2] / "config" / "openfootball_competitions.toml"
+    return load_competitions(config)
 
 
 def main() -> None:
@@ -15,10 +53,16 @@ def main() -> None:
 
     collect_parser = subparsers.add_parser(
         "collect-openfootball",
-        help="Collect the configured OpenFootball season files into CSV datasets",
+        help="Collect configured OpenFootball files and derive standings/performance",
     )
     collect_parser.add_argument("--cache-dir", default="data/cache/sources")
     collect_parser.add_argument("--data-dir", default="data/processed")
+
+    derive_parser = subparsers.add_parser(
+        "derive-performance",
+        help="Rebuild provisional standings and team-performance CSVs from stored results",
+    )
+    derive_parser.add_argument("--data-dir", default="data/processed")
 
     args = parser.parse_args()
 
@@ -28,28 +72,18 @@ def main() -> None:
         for name, columns in SCHEMAS.items():
             print(f"{name}: {', '.join(columns)}")
     elif args.command == "catalogue":
-        from .catalogue import load_competitions
-
-        config = Path(__file__).resolve().parents[2] / "config" / "openfootball_competitions.toml"
-        catalogue = load_competitions(config)
+        catalogue = _load_catalogue()
         for item in catalogue["competitions"]:
             print(
                 f"{item['competition_id']}: {item['name']} "
                 f"({item['season_id']}; {item['path']})"
             )
     elif args.command == "collect-openfootball":
-        import json
-
         from .adapters.openfootball import OpenFootballAdapter
-        from .audit import audit_collection
         from .adapters.openfootball_git import OpenFootballGitSource
-        from .catalogue import load_competitions
         from .csv_store import CsvStore
 
-        config_path = (
-            Path(__file__).resolve().parents[2] / "config" / "openfootball_competitions.toml"
-        )
-        catalogue = load_competitions(config_path)
+        catalogue = _load_catalogue()
         source = OpenFootballGitSource(args.cache_dir)
         store = CsvStore(args.data_dir)
         adapter = OpenFootballAdapter()
@@ -75,31 +109,35 @@ def main() -> None:
                 store.upsert(dataset, records, keys[dataset])
             print(f"Collected {item['name']} ({item['season_id']})")
 
+        _derive_performance(store, catalogue)
         row_counts = {
             dataset: len(store.read(dataset))
-            for dataset in ("competitions", "seasons", "teams", "fixtures", "results")
+            for dataset in (
+                "competitions", "seasons", "teams", "fixtures", "results",
+                "standings", "team_performance",
+            )
         }
         print("CSV row counts: " + ", ".join(
             f"{dataset}={count}" for dataset, count in sorted(row_counts.items())
         ))
+        _write_audit(store, catalogue, args.data_dir)
+    elif args.command == "derive-performance":
+        from .csv_store import CsvStore
 
-        report = audit_collection(store, catalogue)
-        report_path = Path(args.data_dir) / "collection_audit.json"
-        report_path.write_text(
-            json.dumps(report, indent=2, sort_keys=True) + "\n",
-            encoding="utf-8",
+        catalogue = _load_catalogue()
+        store = CsvStore(args.data_dir)
+        derived = _derive_performance(store, catalogue)
+        print(
+            "Derived CSV row counts: "
+            + ", ".join(f"{name}={len(rows)}" for name, rows in sorted(derived.items()))
         )
-        print(json.dumps(report["summary"], sort_keys=True))
-        if not report["summary"]["passed"]:
-            for error in report["errors"]:
-                print(f"AUDIT ERROR: {error}")
-            raise SystemExit(1)
+        _write_audit(store, catalogue, args.data_dir)
     elif args.command == "status":
         from . import __version__
 
         print(
             f"OpenFooty Data Engine {__version__}: CSV foundation ready; "
-            "OpenFootball candidate adapter available."
+            "OpenFootball candidate adapter and derived standings/performance available."
         )
     else:
         parser.print_help()
