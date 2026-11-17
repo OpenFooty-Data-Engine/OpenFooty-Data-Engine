@@ -15,7 +15,9 @@ def test_summarize_league_preserves_provider_evidence_without_claiming_validatio
                 "MatchIsFinished": True,
                 "MatchDateTimeUTC": "2026-08-15T14:00:00Z",
                 "LastUpdateDateTime": "2026-08-15T17:00:00Z",
-                "MatchResults": [{"PointsTeam1": 2, "PointsTeam2": 1}],
+                "Team1": {"TeamId": 10, "TeamName": "Alpha"},
+                "Team2": {"TeamId": 20, "TeamName": "Beta"},
+                "MatchResults": [{"ResultTypeID": 2, "PointsTeam1": 2, "PointsTeam2": 1}],
             },
             {
                 "MatchID": 102,
@@ -35,8 +37,12 @@ def test_summarize_league_preserves_provider_evidence_without_claiming_validatio
 
     assert report["league_id"] == 8
     assert report["match_rows"] == 3
+    assert len(report["match_payload_sha256"]) == 64
     assert report["finished_flag_rows"] == 2
     assert report["finished_with_result_rows"] == 1
+    assert report["result_type_id_counts"] == {"2": 1}
+    assert report["sample_match_evidence"][0]["team1_id"] == 10
+    assert report["sample_match_evidence"][0]["team2_id"] == 20
     assert report["latest_finished_match_utc"] == "2026-08-15T14:00:00Z"
     assert report["timezone_missing_or_unparseable_rows"] == 1
     assert report["status"] == "probe_only_not_validated"
@@ -77,5 +83,6 @@ def test_run_probe_uses_only_available_candidate_shortcuts_and_does_not_ingest()
     ]
     assert report["available_candidate_shortcuts"] == ["pl", "la1"]
     assert "bl1" in report["unavailable_candidate_shortcuts"]
+    assert len(report["catalogue_payload_sha256"]) == 64
     assert report["decision"] == "discovered_only_requires_independent_reconciliation"
     assert len(report["league_reports"]) == 2
