@@ -4,7 +4,7 @@ An independent, no-API-key football data collection system. It gathers publicly 
 
 ## Operating principles
 
-- No paid or key-based sports APIs; website adapters only.
+- No paid or key-based sports APIs; permitted public website and documented no-key API adapters.
 - Both scheduled background collection and user-triggered on-demand collection.
 - Broad top-competition coverage, enabled only when a source is validated.
 - Preserve source URL, retrieval time, source name, parser version, and source record identity.
@@ -14,7 +14,7 @@ An independent, no-API-key football data collection system. It gathers publicly 
 
 ## Architecture
 
-Public football websites → source adapters → fetch policy/rate limiter/raw evidence → parsers → validation/entity resolution → CSV repository.
+Public football websites and documented no-key APIs → source adapters → source-specific fetch policy/rate limiter/cache/raw evidence → parsers → validation/entity resolution → CSV repository.
 
 Core datasets: competitions, seasons, teams, team aliases, fixtures, results, standings, team performance, match statistics, source observations, and collection runs. Standings and team performance are currently derived from completed, validated results; they are provisional calculations, not official league tables. Optional player availability data is collected only where publicly supported and verified.
 
@@ -59,4 +59,18 @@ By default, the Git cache is stored under `data/cache/sources` and normalized CS
 
 A daily GitHub Actions workflow and manual trigger are provided in `Collect Football Data`; resulting CSV files are uploaded as 90-day artifacts. See [Collection Operations](docs/COLLECTION_OPERATIONS.md).
 
-The initial milestone now provides schemas, CSV persistence, validation, live retrieval, and the first adapter. The collector also derives provisional standings and team-performance CSVs from completed results, preserving source provenance and documenting its ranking method. Additional website-specific adapters are added only after their access rules and data coverage are verified.
+The initial milestone now provides schemas, CSV persistence, validation, live retrieval, and the first adapter. The collector also derives provisional standings and team-performance CSVs from completed results, preserving source provenance and documenting its ranking method. Additional website and API adapters are added only after their access rules, licence, polling requirements and data coverage are verified.
+
+## Second source: OpenLigaDB (quarantined API observations)
+
+The project owner has explicitly expanded the scope to include permitted no-key public APIs. OpenLigaDB is the first API adapter. It currently returns 2026-season Premier League, La Liga and Bundesliga catalogue entries among the seven configured candidate shortcuts. The adapter polls documented group change markers and stores provider-native match payloads in `provider_match_observations.csv`, separately from canonical `fixtures.csv` and `results.csv`.
+
+OpenLigaDB is community-entered and does not guarantee accuracy, completeness or timeliness. Every result remains marked `unverified`; no OpenLigaDB observation is promoted into canonical fixtures/results, derived standings, or predictions. Attribution is recorded, and any redistribution of a modified database must comply with ODbL 1.0 share-alike requirements. Team logos and crests are not covered by that licence.
+
+Run manually:
+
+```bash
+openfooty collect-openligadb
+```
+
+Use `--force` to refresh every available candidate league. The change-marker state is stored in `data/cache/openligadb_state.json`; retain this cache between scheduled runs so unchanged season payloads are not repeatedly downloaded. See [OpenLigaDB qualification](docs/OPENLIGADB_QUALIFICATION.md) and [Collection Operations](docs/COLLECTION_OPERATIONS.md).
