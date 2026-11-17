@@ -8,7 +8,7 @@ The probe is deliberately not an ingestion adapter. It does not write CSV files,
 
 ## Run
 
-A GitHub Actions workflow named **Qualify OpenLigaDB Source** runs weekly on Sunday at 07:30 UTC and can also be started manually with `workflow_dispatch`. It uploads the JSON report as a 90-day artifact, including a report from a failed probe where available.
+A GitHub Actions workflow named **Qualify OpenLigaDB Source** runs weekly on Sunday at 07:30 UTC, on main-branch changes to the probe/workflow/tests, and can also be started manually with `workflow_dispatch`. It uploads the JSON report as a 90-day artifact, including a report from a failed probe where available.
 
 From the repository root:
 
@@ -16,7 +16,7 @@ From the repository root:
 python -m openfooty.openligadb_probe
 ```
 
-The command makes one season-catalogue request and, for each configured candidate shortcut actually present in that catalogue, one season-match request. It prints a JSON report to stdout and exits nonzero if a requested candidate endpoint fails.
+The command makes one season-catalogue request and, for each configured candidate shortcut actually present in that catalogue, one season-match request. It prints a JSON report to stdout and exits nonzero if a requested candidate endpoint fails. The report includes deterministic SHA-256 hashes of the catalogue and each league payload, a sample of provider-native match/team IDs, and a count of the provider's result-type IDs. These are evidence for repeat-run comparison and later semantic review; they do not establish that a score is a full-time result.
 
 The probe currently checks season start year 2026 and the candidate shortcuts `pl`, `la1`, `bl1`, `it1`, `fr1`, `nl1`, and `pt1`. Availability is determined from the provider's live season catalogue; absent shortcuts are reported as unavailable, not guessed or substituted.
 
