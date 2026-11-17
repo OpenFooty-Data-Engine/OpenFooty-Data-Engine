@@ -11,8 +11,10 @@ This register distinguishes data feeds that have a clear reuse grant from ordina
 - Format: static JSON and Football.TXT files hosted in public Git repositories; no sports API key required.
 - Data: fixtures and results; coverage spans the major European domestic leagues and several world competitions, with separate regional repositories.
 - Update caveat: football.json states its latest season files are auto-updated daily from upstream Football.TXT, but also notes upstream Football.TXT inputs are not currently updated automatically every day. Treat freshness as measured, not assumed.
-- Proposed use: first source adapter for historical fixtures/results and whatever future fixtures are actually present in each season file.
-- Status: `discovered`; license appears compatible; adapter/parser and per-competition freshness not yet tested.
+- Verified 2026-27 files: `en.1.json` (380 match rows), `de.1.json` (306), `es.1.json` (380), `it.1.json` (380), and `fr.1.json` (306). These counts describe rows in the source files, not independently verified fixture completeness.
+- Proposed use: first source adapter for historical fixtures/results and future fixtures actually present in each season file.
+- Retrieval design: use a shallow public Git clone (no GitHub API key) and sparse-checkout only the requested season folder. Do not crawl GitHub HTML or use the GitHub `/raw/` web route; GitHub's robots.txt disallows those web paths. The raw.githubusercontent.com host did not publish a robots.txt at review time.
+- Status: `discovered`; CC0/public-domain license evidence found and current-season files located. Git-transport retrieval, parser validation against the live files, and freshness monitoring still need implementation and testing.
 
 ## Excluded — Football-Data.co.uk
 
