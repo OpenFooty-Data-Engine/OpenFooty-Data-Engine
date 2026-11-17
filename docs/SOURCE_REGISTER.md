@@ -190,3 +190,43 @@ Reference: https://footballapi.org/terms
 #### Screening outcome
 
 None of these candidates passes the existing M2 acceptance gates. No adapter, provider observation, CSV ingestion, canonical mapping, source promotion or prediction use is authorized by this review. Continue searching for independently maintained sources whose own rights and access rules expressly permit automated collection, durable storage and the intended analytics/AI use.
+
+
+### Additional M2 lineage screen — CSV mirrors and aggregators (reviewed 2026-11-17)
+
+#### open-matchday — excluded (reconfirmed)
+
+- The repository advertises 75 competitions, daily CSV publication, fixtures/results and match statistics, but its own README explicitly limits the compilation to informational, non-commercial use.
+- Its source table names Football-Data.co.uk, ESPN, FotMob, Soccerway, OpenLigaDB and fixturedownload; the README expressly warns that the compilation's terms do not override upstream provider rights. Its match-statistics coverage is attributed in part to Football-Data.co.uk, which this project excludes.
+- Decision: do not ingest or count it as an eligible source. A downloadable CSV does not grant commercial/AI reuse rights to upstream data.
+- Reference: https://github.com/oladeeayo/open-matchday
+
+#### xGTables — not independent; upstream is Sportmonks
+
+- Its 2026/27 football tables and fixture downloads explicitly state that data is provided by Sportmonks.
+- It is a downstream publication of an existing provider, not a distinct source that can independently corroborate Sportmonks or OpenFootball.
+- Decision: do not count it as an independent provider. No ingestion is approved.
+- Reference: https://www.xgtables.io/data/
+
+#### BTTS.football — not an independent current-season source
+
+- Its data-source disclosure says historical completed-season tables use OpenFootball, while the in-progress season and ten-season history use a paid feed. It does not provide an independent no-key source for the current season.
+- Decision: do not count it as an independent no-key source. Derived statistics are not permission to collect underlying match-level data.
+- Reference: https://btts.football/data-sources/
+
+#### Apify football fixture actors — not independent and/or not free for scheduled engine use
+
+- The reviewed conserving_celerytop/open-football-fixtures-api actor states that it reads public-domain OpenFootball files. It is a wrapper around the existing OpenFootball lineage, not an independent provider.
+- The reviewed boliveira/football-open-data actor advertises a per-1,000-row charge and aggregates open-licensed sources. It does not meet the no-cost direct-source objective and still requires upstream lineage and licence checks per source.
+- Decision: discovery/processing wrappers do not create source independence. Do not add either actor as a provider or pay for access.
+- References: https://apify.com/conserving_celerytop/open-football-fixtures-api ; https://apify.com/boliveira/football-open-data
+
+#### football.json and its downstream mirrors — same OpenFootball lineage
+
+- The football.json README states that its daily 05:00 UTC regeneration consumes upstream OpenFootball Football.TXT datasets, and that the upstream files themselves are not automatically updated daily.
+- Daily regeneration of a mirror is not evidence of daily source freshness. Do not count it as independent corroboration or as a freshness fix.
+- Reference: https://github.com/openfootball/football.json
+
+#### Screening outcome
+
+No candidate in this screen passed the M2 independence, rights, access, current-season freshness and reconciliation gates. Do not ingest any of these datasets or promote their competitions. Keep searching for an independently maintained source with express permission for automated collection, durable private storage and the intended analytics/AI use.
