@@ -37,3 +37,22 @@ def test_upsert_requires_natural_key(tmp_path):
         assert "Missing natural key" in str(error)
     else:
         raise AssertionError("Missing key should be rejected")
+
+
+def test_append_preserves_previous_observations(tmp_path):
+    store = CsvStore(tmp_path)
+    first = {"observation_id": "obs-1", "dataset": "fixtures", "entity_key": "fixture-1"}
+    second = {"observation_id": "obs-2", "dataset": "fixtures", "entity_key": "fixture-1"}
+    assert store.append("source_observations", [first]) == 1
+    assert store.append("source_observations", [second]) == 2
+    assert len(store.read("source_observations")) == 2
+
+
+def test_upsert_recalculates_record_hash_after_update(tmp_path):
+    store = CsvStore(tmp_path)
+    store.upsert("teams", [{"team_id": "ars", "name": "Arsenal"}], ("team_id",))
+    before = store.read("teams")[0]["record_hash"]
+    store.upsert("teams", [{"team_id": "ars", "name": "Arsenal FC"}], ("team_id",))
+    after = store.read("teams")[0]["record_hash"]
+    assert before != after
+    assert store.read("teams")[0]["name"] == "Arsenal FC"
