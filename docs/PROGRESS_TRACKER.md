@@ -70,6 +70,12 @@ These are provider-returned observations, not independently verified facts. Open
 - [Issue #3 — M1: Validate first live OpenFootball collection and CSV artifacts](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/3)
 - [Issue #11 — M2: Qualify a genuinely independent, permitted no-key football data source](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/11)
 
+
+
+### Additional M2 candidate — SportScore (held)
+
+The 2026-11-17 screen found a documented no-key API and API-specific terms that permit caching and derived analytics, with a visible dofollow attribution link required for the free tier. However, the terms prohibit raw-response mirroring and bulk-dataset redistribution; the project-specific permission for private long-term CSV archival/model training is unclear. The free-tier terms expressly describe `/api/widget/`, while the API reference also lists `/api/v1/` routes. No coverage/freshness probe or result reconciliation has been performed. Keep SportScore at `discovered` / `held`; seek written clarification before any adapter or ingestion. See [SOURCE_REGISTER.md](SOURCE_REGISTER.md#sportscore-public-api--discovered-held-pending-scope-clarification-reviewed-2026-11-17).
+
 ## Status-change rule
 
 For every layer status change, record the evidence: commit/PR, test or workflow run, artifact/report, source review, and remaining caveats. A layer becomes `COMPLETE` only after all acceptance criteria in [PROJECT_GUIDELINES.md](../PROJECT_GUIDELINES.md) and the original project specification are satisfied.
