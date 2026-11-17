@@ -11,7 +11,7 @@ A separate multi-repository retriever, conservative Football.TXT Level 1 parser,
 
 This is the same OpenFootball source family as the existing JSON adapter, not independent corroboration. The parser records local kickoff time without assigning a timezone, leaves missing scores empty, and only parses the supported match schedule/result subset. The collector report records repository commit SHA, source URL, retrieval time and per-competition counts.
 
-Current status: implementation prepared; unit tests and CI have not yet run on GitHub. Do not mark Layer 2 or Layer 3 complete, activate the source, merge candidate data into canonical CSVs, or use it for model training until CI, live parser smoke checks, freshness measurement and independent permitted reconciliation pass. Layer 7 remains BLOCKED.
+Current status: initial CI passed (73 tests at the first PR revision; corrected score-layout regression test added afterward) and the live candidate smoke parsed all 1,116 expected fixtures across four files, including 212 completed results. The Scottish score-between-teams format was detected and fixed. Freshness qualification failed: three files last changed 2026-09-21 and one 2026-10-01, all older than the configured 14-day threshold at the 2026-11-18 review. Keep the source stale/held; do not activate it, merge candidate CSVs into canonical data, or use it for model training. Re-run final CI on the latest parser/report changes. Layer 7 remains BLOCKED.
 
 ## Layer status
 
