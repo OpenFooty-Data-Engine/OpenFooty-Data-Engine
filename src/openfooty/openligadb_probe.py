@@ -17,7 +17,16 @@ from urllib.request import Request, urlopen
 
 API_ROOT = "https://api.openligadb.de"
 SEASON = 2026
-CANDIDATE_SHORTCUTS = ("pl", "la1", "bl1", "bl2", "it1", "fr1", "nl1", "pt1", "ucl", "uel2026", "uecl2026", "wm26")\nEXCLUDED_DUPLICATE_SHORTCUTS = {\n    "ucl2026": "duplicate Champions League catalogue row; 32 rows, zero finished flags and zero upcoming UTC kickoffs in the 2026-11-17 probe",\n    "wm2026": "duplicate World Cup catalogue row; 72 rows versus 104 for wm26 in the 2026-11-17 probe",\n    "wm2026_xlife": "partial World Cup duplicate; 48 rows and only 3 finished flags in the 2026-11-17 probe",\n    "wc2026": "empty World Cup duplicate; zero match rows in the 2026-11-17 probe",\n}
+CANDIDATE_SHORTCUTS = (
+    "pl", "la1", "bl1", "bl2", "it1", "fr1", "nl1", "pt1",
+    "ucl", "uel2026", "uecl2026", "wm26",
+)
+EXCLUDED_DUPLICATE_SHORTCUTS = {
+    "ucl2026": "duplicate Champions League catalogue row; 32 rows, zero finished flags and zero upcoming UTC kickoffs in the 2026-11-17 probe",
+    "wm2026": "duplicate World Cup catalogue row; 72 rows versus 104 for wm26 in the 2026-11-17 probe",
+    "wm2026_xlife": "partial World Cup duplicate; 48 rows and only 3 finished flags in the 2026-11-17 probe",
+    "wc2026": "empty World Cup duplicate; zero match rows in the 2026-11-17 probe",
+}
 USER_AGENT = "OpenFootyDataEngine/0.1 (read-only source qualification; contact: project maintainers)"
 CATALOGUE_FIELDS = ("leagueId", "leagueName", "leagueShortcut", "leagueSeason")
 
@@ -68,6 +77,8 @@ def summarize_league(
         if isinstance(match.get("matchResults"), list) and match["matchResults"]
     ]
     result_type_counts: Counter[str] = Counter()
+    result_type_kind_counts: Counter[str] = Counter()
+    result_type_kind_missing = 0
     for match in matches:
         result_rows = match.get("matchResults")
         if not isinstance(result_rows, list):
@@ -77,6 +88,36 @@ def summarize_league(
                 result_type = result.get("resultTypeID")
                 label = str(result_type) if result_type is not None else "missing"
                 result_type_counts[label] += 1
+                kind = result.get("resultTypeKind")
+                if isinstance(kind, str) and kind:
+                    result_type_kind_counts[kind] += 1
+                else:
+                    result_type_kind_missing += 1
+
+    finished_with_after_90_minutes = sum(
+        match.get("matchIsFinished") is True
+        and any(
+            isinstance(result, dict) and result.get("resultTypeKind") == "After90Minutes"
+            for result in match.get("matchResults", [])
+        )
+        for match in matches
+    )
+    finished_with_after_extra_time = sum(
+        match.get("matchIsFinished") is True
+        and any(
+            isinstance(result, dict) and result.get("resultTypeKind") == "AfterExtraTime"
+            for result in match.get("matchResults", [])
+        )
+        for match in matches
+    )
+    finished_with_after_penalties = sum(
+        match.get("matchIsFinished") is True
+        and any(
+            isinstance(result, dict) and result.get("resultTypeKind") == "AfterPenalties"
+            for result in match.get("matchResults", [])
+        )
+        for match in matches
+    )
 
     dated_finished = [
         (parsed, match)
@@ -120,6 +161,11 @@ def summarize_league(
         "finished_flag_rows": len(finished),
         "finished_with_result_rows": len(finished_with_result_rows),
         "result_type_id_counts": dict(sorted(result_type_counts.items())),
+        "result_type_kind_counts": dict(sorted(result_type_kind_counts.items())),
+        "result_type_kind_missing_rows": result_type_kind_missing,
+        "finished_with_after_90_minutes": finished_with_after_90_minutes,
+        "finished_with_after_extra_time": finished_with_after_extra_time,
+        "finished_with_after_penalties": finished_with_after_penalties,
         "upcoming_rows_with_explicit_utc_kickoff": len(upcoming),
         "latest_finished_match_utc": (
             latest_finished[0].isoformat().replace("+00:00", "Z")
@@ -166,6 +212,15 @@ def run_probe(fetcher=fetch_json) -> dict:
                 "Check the provider JSON field names against the documented schema."
             ),
         })
+    global_result_types = []
+    if has_shortcut_evidence:
+        try:
+            global_result_types = fetcher("/getresulttypes")
+            if not isinstance(global_result_types, list):
+                raise TypeError("result types endpoint must return a JSON array")
+        except (HTTPError, URLError, TimeoutError, RuntimeError, TypeError, ValueError) as error:
+            errors.append({"scope": "result_types", "error": str(error)})
+
     elif catalogue_field_coverage["leagueShortcut"] < len(catalogue_items):
         catalogue_schema_warnings.append(
             "Some catalogue rows have no leagueShortcut; only explicit shortcuts are considered."
@@ -213,6 +268,8 @@ def run_probe(fetcher=fetch_json) -> dict:
         "catalogue_field_coverage": catalogue_field_coverage,
         "catalogue_schema_warnings": catalogue_schema_warnings,
         "catalogue_leagues": catalogue_leagues,
+        "global_result_types": global_result_types,
+        "excluded_duplicate_shortcuts": EXCLUDED_DUPLICATE_SHORTCUTS,
         "catalogue_shortcuts": sorted(by_shortcut),
         "candidate_shortcuts": list(CANDIDATE_SHORTCUTS),
         "available_candidate_shortcuts": [
@@ -229,8 +286,8 @@ def run_probe(fetcher=fetch_json) -> dict:
         "limitations": [
             "Community-entered data is not editorially reviewed.",
             "Provider terms disclaim accuracy, completeness, and timeliness guarantees.",
+            "Use resultTypeKind=After90Minutes for regulation-time scores; AfterExtraTime and AfterPenalties are separate knockout outcomes.",
             "A finished flag or result row is not an independently verified score.",
-            "Use resultTypeKind=After90Minutes for regulation-time scores; AfterExtraTime and AfterPenalties are separate knockout outcomes.",\n            "A finished flag or result row is not an independently verified score.",
             "Payload hashes support repeat-run comparison but do not establish source accuracy.",
             "No source activation, canonical identity mapping, or prediction use is authorized by this probe.",
         ],
