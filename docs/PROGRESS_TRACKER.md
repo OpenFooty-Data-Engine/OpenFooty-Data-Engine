@@ -1,6 +1,6 @@
 # OpenFooty Data Engine — Progress Tracker
 
-Last reconciled: 2026-11-17 (UTC; PR #43 merged; 115-match OpenLigaDB/OpenFootball overlap audit recorded)  
+Last reconciled: 2026-11-17 (UTC; PR #48 merged; expanded 120-score OpenLigaDB/OpenFootball audit; automated audit PR in progress)  
 Repository: [Cyber-Ghorst/OpenFooty-Data-Engine](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine)
 
 This tracker records implementation separately from verification. Statuses are evidence-based and must not be upgraded merely because code has been committed.
