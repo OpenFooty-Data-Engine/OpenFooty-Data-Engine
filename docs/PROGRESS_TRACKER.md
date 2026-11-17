@@ -201,3 +201,11 @@ For every layer status change, record the evidence: commit/PR, test or workflow 
 - **Coverage:** 1,413/2,916 fixtures (48.46%) have a source-provided time; 1,503 (51.54%) do not. Coverage ranges from Premier League 380/380 to La Liga 90/380. The normalized `kickoff_time_local` populated counts exactly match the raw source files.
 - **Timezone limitation:** no `kickoff_timezone` is populated for any of the 2,916 rows. A supplied local clock value is not an exact UTC kickoff instant. Missing times remain blank; no default time or timezone may be inferred.
 - **Decision:** no source or competition status changes. OpenFootball remains `parser_tested`; the time-coverage audit is not an accuracy or prediction-readiness certification. Full method and competition counts are in [OPENFOOTBALL_KICKOFF_TIME_COVERAGE_2026-11-17.md](OPENFOOTBALL_KICKOFF_TIME_COVERAGE_2026-11-17.md).
+
+
+### Continuation update — OpenLigaDB full Premier League/Bundesliga fixture-pairing and date comparison (2026-11-17)
+
+- **Read-only comparison:** compared the complete 2026/27 Premier League and Bundesliga fixture sets in artifact `14327160033` (run `44079406971`). After conservative club-name normalization, all 686 ordered home/away pairings matched one-to-one: Premier League 380/380; Bundesliga 306/306.
+- **Calendar-date differences:** 66 pairings have different dates between providers: Premier League 32/380 (348 same-date), Bundesliga 34/306 (272 same-date). Offsets range from -1 to +2 days. These differences are unresolved, not automatically attributed to either provider.
+- **Kickoff limitation:** OpenLigaDB supplies UTC timestamps for all 686 rows. OpenFootball supplies local times for all 380 Premier League rows and 108/306 Bundesliga rows, but no timezone for any row. Direct wall-clock-to-UTC comparison is not valid.
+- **Decision:** this strengthens ordered fixture-pair coverage evidence but does not prove schedule accuracy or resolve the 66 date differences. OpenLigaDB remains `probe_only`; observations stay quarantined. No canonical mappings or prediction inputs are created. Full method and limitations are in [OPENLIGADB_FULL_FIXTURE_DATE_RECONCILIATION_2026-11-17.md](OPENLIGADB_FULL_FIXTURE_DATE_RECONCILIATION_2026-11-17.md).
