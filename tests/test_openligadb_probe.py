@@ -176,8 +176,8 @@ def test_summarize_league_flags_duplicate_result_kinds_and_missing_regulation_sc
                 "matchID": 9001,
                 "matchIsFinished": True,
                 "matchResults": [
-                    {"resultTypeKind": "After90Minutes", "resultTypeID": 2},
-                    {"resultTypeKind": "After90Minutes", "resultTypeID": 2},
+                    {"resultTypeKind": "After90Minutes", "resultTypeID": 2, "pointsTeam1": 1, "pointsTeam2": 0},
+                    {"resultTypeKind": "After90Minutes", "resultTypeID": 2, "pointsTeam1": 2, "pointsTeam2": 1},
                 ],
             },
             {
@@ -199,3 +199,7 @@ def test_summarize_league_flags_duplicate_result_kinds_and_missing_regulation_sc
     assert report["duplicate_result_type_kind_matches"] == {
         "After90Minutes": [9001],
     }
+    assert report["duplicate_result_type_kind_evidence"][0]["result_rows"] == [
+        {"result_type_id": 2, "result_name": None, "points_team1": 1, "points_team2": 0},
+        {"result_type_id": 2, "result_name": None, "points_team1": 2, "points_team2": 1},
+    ]
