@@ -1,5 +1,13 @@
 from openfooty.roster_validation import (
+    BUNDESLIGA_2026_ALIASES,
+    BUNDESLIGA_2026_REFERENCE_ID,
+    BUNDESLIGA_2026_REFERENCE_URL,
+    BUNDESLIGA_2026_TEAMS,
     LALIGA_2026_TEAMS,
+    PREMIER_LEAGUE_2026_ALIASES,
+    PREMIER_LEAGUE_2026_REFERENCE_ID,
+    PREMIER_LEAGUE_2026_REFERENCE_URL,
+    PREMIER_LEAGUE_2026_TEAMS,
     audit_competition_roster,
     normalize_team_name,
 )
@@ -94,3 +102,50 @@ def test_laliga_contamination_flags_exactly_140_of_380_fixtures():
     assert sum(row["roster_status"] == "HELD_OUT_OF_ROSTER_TEAM" for row in audits) == 140
     assert sum(row["roster_status"] == "HELD_COMPETITION_ROSTER_MISMATCH" for row in audits) == 240
     assert all(row["roster_status"].startswith("HELD_") for row in audits)
+
+
+
+def test_premier_league_2026_roster_matches_official_register_with_aliases():
+    rows = [
+        _row(index + 1, team, PREMIER_LEAGUE_2026_TEAMS[(index + 1) % 20])
+        for index, team in enumerate(PREMIER_LEAGUE_2026_TEAMS)
+    ]
+    rows[0]["team1_name"] = "Bournemouth"
+    rows[1]["team1_name"] = "Brighton"
+    summary, audits = audit_competition_roster(
+        rows,
+        expected_teams=PREMIER_LEAGUE_2026_TEAMS,
+        aliases=PREMIER_LEAGUE_2026_ALIASES,
+        reference_id=PREMIER_LEAGUE_2026_REFERENCE_ID,
+        reference_url=PREMIER_LEAGUE_2026_REFERENCE_URL,
+    )
+    assert summary["status"] == "PASS"
+    assert summary["expected_team_count"] == 20
+    assert summary["observed_team_count"] == 20
+    assert summary["missing_expected_teams"] == []
+    assert summary["unexpected_teams"] == []
+    assert len(audits) == 20
+    assert all(row["roster_status"] == "ROSTER_MATCH" for row in audits)
+
+
+def test_bundesliga_2026_roster_matches_official_register_with_aliases():
+    rows = [
+        _row(index + 1, team, BUNDESLIGA_2026_TEAMS[(index + 1) % 18])
+        for index, team in enumerate(BUNDESLIGA_2026_TEAMS)
+    ]
+    rows[0]["team1_name"] = "Bayern Munich"
+    rows[1]["team1_name"] = "Gladbach"
+    summary, audits = audit_competition_roster(
+        rows,
+        expected_teams=BUNDESLIGA_2026_TEAMS,
+        aliases=BUNDESLIGA_2026_ALIASES,
+        reference_id=BUNDESLIGA_2026_REFERENCE_ID,
+        reference_url=BUNDESLIGA_2026_REFERENCE_URL,
+    )
+    assert summary["status"] == "PASS"
+    assert summary["expected_team_count"] == 18
+    assert summary["observed_team_count"] == 18
+    assert summary["missing_expected_teams"] == []
+    assert summary["unexpected_teams"] == []
+    assert len(audits) == 18
+    assert all(row["roster_status"] == "ROSTER_MATCH" for row in audits)

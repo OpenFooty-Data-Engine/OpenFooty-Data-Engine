@@ -18,7 +18,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 from ..csv_store import CsvStore
-from ..roster_validation import audit_competition_roster
+from ..roster_validation import COMPETITION_ROSTERS, audit_competition_roster
 
 SOURCE_ID = "openligadb"
 PARSER_VERSION = "1"
@@ -263,15 +263,28 @@ class OpenLigaDBAdapter:
             records_written_or_updated = len(observation_keys)
         records_retained = len(store.read("provider_match_observations"))
 
-        # Re-audit persisted La Liga observations on every run, including runs
-        # where the provider change marker is unchanged. Raw provider rows are
-        # never removed or rewritten by this separate derived audit dataset.
-        la_liga_observations = [
-            row for row in store.read("provider_match_observations")
-            if row.get("league_shortcut") == "la1"
-            and row.get("league_season") == str(SEASON)
-        ]
-        roster_summary, roster_rows = audit_competition_roster(la_liga_observations)
+        # Re-audit every supported persisted competition on every run,
+        # including when its provider change marker is unchanged. The roster
+        # references are manually maintained season registers; no league-site
+        # crawling is performed. Raw provider observations remain untouched.
+        persisted_observations = store.read("provider_match_observations")
+        roster_summaries = []
+        roster_rows = []
+        for shortcut, roster_config in COMPETITION_ROSTERS.items():
+            competition_observations = [
+                row for row in persisted_observations
+                if row.get("league_shortcut") == shortcut
+                and row.get("league_season") == str(SEASON)
+            ]
+            if not competition_observations:
+                continue
+            summary, audit_records = audit_competition_roster(
+                competition_observations,
+                **roster_config,
+            )
+            roster_summaries.append(summary)
+            roster_rows.extend(audit_records)
+
         if roster_rows:
             store.upsert(
                 "provider_roster_audits",
@@ -291,7 +304,7 @@ class OpenLigaDBAdapter:
             "records_seen": len(all_rows),
             "records_written_or_updated": records_written_or_updated,
             "records_retained": records_retained,
-            "roster_audits": [roster_summary],
+            "roster_audits": roster_summaries,
             "roster_audit_rows_written_or_updated": len(roster_rows),
             "prediction_ready": False,
             "result_verification_status": "unverified",

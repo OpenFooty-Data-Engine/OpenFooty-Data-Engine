@@ -74,6 +74,89 @@ LALIGA_2026_ALIASES = {
 }
 
 
+PREMIER_LEAGUE_2026_REFERENCE_ID = "premier-league-2026-27-official-clubs"
+PREMIER_LEAGUE_2026_REFERENCE_URL = "https://www.premierleague.com/en/news/4365156"
+PREMIER_LEAGUE_2026_TEAMS = (
+    "AFC Bournemouth", "Arsenal", "Aston Villa", "Brentford",
+    "Brighton & Hove Albion", "Chelsea", "Coventry City", "Crystal Palace",
+    "Everton", "Fulham", "Hull City", "Ipswich Town", "Leeds United",
+    "Liverpool", "Manchester City", "Manchester United", "Newcastle United",
+    "Nottingham Forest", "Sunderland", "Tottenham Hotspur",
+)
+PREMIER_LEAGUE_2026_ALIASES = {
+    "Bournemouth": "AFC Bournemouth",
+    "Brighton": "Brighton & Hove Albion",
+    "Man City": "Manchester City",
+    "Man United": "Manchester United",
+    "Manchester Utd": "Manchester United",
+    "Nott'm Forest": "Nottingham Forest",
+    "Notts Forest": "Nottingham Forest",
+    "Spurs": "Tottenham Hotspur",
+}
+
+BUNDESLIGA_2026_REFERENCE_ID = "bundesliga-2026-27-official-clubs"
+BUNDESLIGA_2026_REFERENCE_URL = "https://www.bundesliga.com/en/bundesliga/clubs"
+BUNDESLIGA_2026_TEAMS = (
+    "FC Bayern München", "Borussia Dortmund", "RB Leipzig", "VfB Stuttgart",
+    "TSG Hoffenheim", "Bayer 04 Leverkusen", "Sport-Club Freiburg",
+    "Eintracht Frankfurt", "FC Augsburg", "1. FSV Mainz 05",
+    "1. FC Union Berlin", "Borussia Mönchengladbach", "Hamburger SV",
+    "1. FC Köln", "SV Werder Bremen", "FC Schalke 04", "SV Elversberg",
+    "SC Paderborn 07",
+)
+BUNDESLIGA_2026_ALIASES = {
+    "Bayern": "FC Bayern München",
+    "Bayern Munich": "FC Bayern München",
+    "FC Bayern": "FC Bayern München",
+    "Dortmund": "Borussia Dortmund",
+    "Leipzig": "RB Leipzig",
+    "Stuttgart": "VfB Stuttgart",
+    "Hoffenheim": "TSG Hoffenheim",
+    "Bayer Leverkusen": "Bayer 04 Leverkusen",
+    "Leverkusen": "Bayer 04 Leverkusen",
+    "Freiburg": "Sport-Club Freiburg",
+    "SC Freiburg": "Sport-Club Freiburg",
+    "Mainz": "1. FSV Mainz 05",
+    "Mainz 05": "1. FSV Mainz 05",
+    "Union Berlin": "1. FC Union Berlin",
+    "Gladbach": "Borussia Mönchengladbach",
+    "M'gladbach": "Borussia Mönchengladbach",
+    "Hamburg": "Hamburger SV",
+    "Cologne": "1. FC Köln",
+    "Köln": "1. FC Köln",
+    "Werder Bremen": "SV Werder Bremen",
+    "Schalke": "FC Schalke 04",
+    "Schalke 04": "FC Schalke 04",
+    "Elversberg": "SV Elversberg",
+    "Paderborn": "SC Paderborn 07",
+    "Augsburg": "FC Augsburg",
+    "Frankfurt": "Eintracht Frankfurt",
+}
+
+# The adapter audits only these season-specific competitions. Official roster
+# references were transcribed manually; the collector never crawls league sites.
+COMPETITION_ROSTERS = {
+    "la1": {
+        "expected_teams": LALIGA_2026_TEAMS,
+        "aliases": LALIGA_2026_ALIASES,
+        "reference_id": LALIGA_2026_REFERENCE_ID,
+        "reference_url": LALIGA_2026_REFERENCE_URL,
+    },
+    "pl": {
+        "expected_teams": PREMIER_LEAGUE_2026_TEAMS,
+        "aliases": PREMIER_LEAGUE_2026_ALIASES,
+        "reference_id": PREMIER_LEAGUE_2026_REFERENCE_ID,
+        "reference_url": PREMIER_LEAGUE_2026_REFERENCE_URL,
+    },
+    "bl1": {
+        "expected_teams": BUNDESLIGA_2026_TEAMS,
+        "aliases": BUNDESLIGA_2026_ALIASES,
+        "reference_id": BUNDESLIGA_2026_REFERENCE_ID,
+        "reference_url": BUNDESLIGA_2026_REFERENCE_URL,
+    },
+}
+
+
 def normalize_team_name(value: object) -> str:
     """Normalize accents, case and punctuation without guessing identities."""
     text = unicodedata.normalize("NFKD", str(value or ""))
