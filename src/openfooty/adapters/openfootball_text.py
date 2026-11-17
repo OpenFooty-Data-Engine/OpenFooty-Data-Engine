@@ -5,17 +5,16 @@ from __future__ import annotations
 import hashlib
 import re
 from datetime import date, datetime
-from typing import Any
 
 
 SOURCE_ID = "openfootball_football_txt"
 PARSER_VERSION = "1"
 _WEEKDAY_MONTH_DATE = re.compile(
-    r"^(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\\s+"
-    r"(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\\s+(\\d{1,2})(?:\\s+(\\d{4}))?$"
+    r"^(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+"
+    r"(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(\d{1,2})(?:\s+(\d{4}))?$"
 )
-_SCORE = re.compile(r"\\s+(\\d{1,2})-(\\d{1,2})(?:\\s+\\((\\d{1,2})-(\\d{1,2})\\))?\\s*$")
-_TIME = re.compile(r"^(\\d{1,2}:\\d{2})\\s+(.+)$")
+_SCORE = re.compile(r"\s+(\d{1,2})-(\d{1,2})(?:\s+\((\d{1,2})-(\d{1,2})\))?\s*$")
+_TIME = re.compile(r"^(\d{1,2}:\d{2})\s+(.+)$")
 
 
 def _stable_id(prefix: str, *parts: str) -> str:
@@ -86,7 +85,7 @@ class OpenFootballTextAdapter:
             if not line or line.startswith("#") or line.startswith("="):
                 continue
             if line.startswith(("▪", "::")):
-                current_round = re.sub(r"^(?:▪|::)\\s*", "", line).strip()
+                current_round = re.sub(r"^(?:▪|::)\s*", "", line).strip()
                 continue
             date_match = _WEEKDAY_MONTH_DATE.fullmatch(line)
             if date_match:
