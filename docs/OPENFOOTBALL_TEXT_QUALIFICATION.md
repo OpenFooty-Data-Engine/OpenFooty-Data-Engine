@@ -37,7 +37,7 @@ The `openfootball_text` parser supports the Level 1 match schedule/result subset
 - matchday/round headings;
 - weekday/month/day dates, with optional year;
 - explicit local kickoff times;
-- home/away team names separated by `v`;
+- home/away team names separated by `v`, or completed-match scores placed between the home and away team names;
 - full-time scores and optional half-time scores;
 - optional venue text following `@`.
 
@@ -61,6 +61,22 @@ openfooty collect-openfootball-text \
 ```
 
 Outputs include candidate `competitions.csv`, `seasons.csv`, `teams.csv`, `fixtures.csv`, `results.csv`, and `openfootball_text_collection_report.json`. The report records per-competition source commit, URL, retrieval time, row counts, scheduled-fixture count and `candidate_quarantine` status.
+
+## First live parser and freshness probe (2026-11-18)
+
+The first successful live candidate run parsed all declared fixtures from the four files:
+
+| Competition | Expected fixtures | Parsed fixtures | Parsed results | File last changed (UTC) | Freshness |
+|---|---:|---:|---:|---|---|
+| Ligue 1 | 306 | 306 | 45 | 2026-09-21 10:36 | stale |
+| Eredivisie | 306 | 306 | 63 | 2026-09-21 10:36 | stale |
+| Primeira Liga | 306 | 306 | 62 | 2026-09-21 10:36 | stale |
+| Scottish Premiership | 198 | 198 | 42 | 2026-10-01 15:06 | stale |
+| **Total** | **1,116** | **1,116** | **212** | — | **stale** |
+
+The first probe initially under-counted Scottish fixtures because the file uses the completed-match layout `Home Team 1-0 Away Team`, rather than `Home Team v Away Team 1-0`. That format variant was added to the parser and a regression test; the corrected live run now returns 198 fixtures and 42 results for Scotland. The final counts above come from the corrected run.
+
+The configured freshness threshold is 14 days. At the 2026-11-18 review, all four files exceed it: three were last changed on 2026-09-21 (58 days old) and the Scottish file on 2026-10-01 (48 days old). Fixture counts match the files' declared season totals, but the result counts are incomplete and stale relative to the review date. Therefore, these datasets are useful as structurally parsed candidate schedule/result history, but **not as a current live-results feed and not prediction-ready**. The source is held pending a fresher source update and repeated freshness monitoring.
 
 ## Limitations and promotion gates
 
