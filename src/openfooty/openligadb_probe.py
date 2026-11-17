@@ -200,6 +200,17 @@ def summarize_league(
                 for result in match.get("matchResults", [])
                 if isinstance(result, dict)
             ] if isinstance(match.get("matchResults"), list) else [],
+            "result_scores": [
+                {
+                    "result_type_id": result.get("resultTypeID"),
+                    "result_type_kind": result.get("resultTypeKind"),
+                    "result_name": result.get("resultName"),
+                    "points_team1": result.get("pointsTeam1"),
+                    "points_team2": result.get("pointsTeam2"),
+                }
+                for result in match.get("matchResults", [])
+                if isinstance(result, dict)
+            ] if isinstance(match.get("matchResults"), list) else [],
         })
 
     return {

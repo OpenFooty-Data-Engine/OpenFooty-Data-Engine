@@ -61,6 +61,9 @@ def test_summarize_league_preserves_provider_evidence_without_claiming_validatio
     assert report["sample_match_evidence"][0]["team2_id"] == 20
     assert report["sample_match_evidence"][0]["team2_name"] == "Beta"
     assert report["sample_match_evidence"][0]["result_type_kinds"] == ["After90Minutes"]
+    assert report["sample_match_evidence"][0]["result_scores"] == [
+        {"result_type_id": 2, "result_type_kind": "After90Minutes", "result_name": "Endergebnis", "points_team1": 2, "points_team2": 1}
+    ]
     assert report["latest_finished_match_utc"] == "2026-08-15T14:00:00Z"
     assert report["latest_finished_match_last_update"] == "2026-08-15T17:00:00Z"
     assert report["timezone_missing_or_unparseable_rows"] == 1
