@@ -57,4 +57,6 @@ openfooty collect-openfootball
 
 By default, the Git cache is stored under `data/cache/sources` and normalized CSV files under `data/processed`. These paths can be changed with `--cache-dir` and `--data-dir`.
 
+A daily GitHub Actions workflow and manual trigger are provided in `Collect Football Data`; resulting CSV files are uploaded as 90-day artifacts. See [Collection Operations](docs/COLLECTION_OPERATIONS.md).
+
 The first milestone establishes schemas, CSV persistence, validation, and the adapter contract. Additional website-specific adapters are added only after their access rules and data coverage are verified.
