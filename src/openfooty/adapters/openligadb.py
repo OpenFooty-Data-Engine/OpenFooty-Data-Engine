@@ -1,0 +1,262 @@
+"""OpenLigaDB public no-key API adapter.
+
+Provider-native match observations are deliberately quarantined from canonical
+fixtures/results. The provider is community-entered; result objects are retained
+as evidence but never promoted to verified scores by this adapter.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import random
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Callable
+from urllib.error import HTTPError, URLError
+from urllib.request import Request, urlopen
+
+from .csv_store import CsvStore
+
+SOURCE_ID = "openligadb"
+PARSER_VERSION = "1"
+API_ROOT = "https://api.openligadb.de"
+SEASON = 2026
+CANDIDATE_SHORTCUTS = ("pl", "la1", "bl1", "it1", "fr1", "nl1", "pt1")
+USER_AGENT = (
+    "OpenFootyDataEngine/0.2 "
+    "(+https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine; contact: repository maintainer)"
+)
+
+
+def fetch_json(path: str, *, timeout: int = 25, opener=urlopen):
+    """Fetch a documented public endpoint with bounded retry/backoff."""
+    request = Request(
+        f"{API_ROOT}{path}",
+        headers={"Accept": "application/json", "User-Agent": USER_AGENT},
+    )
+    for attempt in range(3):
+        try:
+            with opener(request, timeout=timeout) as response:
+                if response.status != 200:
+                    raise RuntimeError(f"HTTP {response.status} for {path}")
+                return json.loads(response.read().decode("utf-8"))
+        except HTTPError as error:
+            if error.code != 429 and error.code < 500:
+                raise
+            if attempt == 2:
+                raise
+            retry_after = error.headers.get("Retry-After")
+            delay = (
+                float(retry_after)
+                if retry_after and retry_after.isdigit()
+                else (2 ** attempt) + random.random()
+            )
+            time.sleep(min(delay, 30))
+        except (URLError, TimeoutError):
+            if attempt == 2:
+                raise
+            time.sleep((2 ** attempt) + random.random())
+    raise RuntimeError(f"Unable to retrieve {path}")
+
+
+def _utc_now() -> str:
+    return datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+
+
+def _hash(value: object) -> str:
+    payload = json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def _group_order_id(group: dict) -> str | None:
+    value = group.get("groupOrderID", group.get("groupOrderId"))
+    return str(value) if value is not None else None
+
+
+def _last_changed_text(value: object) -> str:
+    if isinstance(value, str):
+        return value
+    if isinstance(value, dict):
+        return str(value.get("lastChangeDateTime") or value.get("dateTime") or value)
+    return str(value)
+
+
+def parse_match_observations(
+    league: dict,
+    matches: list,
+    *,
+    retrieved_at_utc: str,
+    result_type_catalogue: list | None = None,
+) -> list[dict[str, str]]:
+    """Preserve provider-native match/result payloads without canonical mapping."""
+    rows = []
+    for match in matches:
+        if not isinstance(match, dict):
+            continue
+        team1 = match.get("team1") if isinstance(match.get("team1"), dict) else {}
+        team2 = match.get("team2") if isinstance(match.get("team2"), dict) else {}
+        results = match.get("matchResults")
+        if not isinstance(results, list):
+            results = []
+        result_type_ids_for_match = [
+            str(result["resultTypeID"])
+            for result in results
+            if isinstance(result, dict) and result.get("resultTypeID") is not None
+        ]
+        match_id = match.get("matchID")
+        if match_id is None:
+            continue
+        rows.append({
+            "source_id": SOURCE_ID,
+            "league_id": str(league.get("leagueId") or ""),
+            "league_name": str(league.get("leagueName") or ""),
+            "league_shortcut": str(league.get("leagueShortcut") or ""),
+            "league_season": str(league.get("leagueSeason") or ""),
+            "match_id": str(match_id),
+            "kickoff_utc": str(match.get("matchDateTimeUTC") or ""),
+            "match_finished_flag": str(match.get("matchIsFinished") is True).lower(),
+            "team1_id": str(team1.get("teamId") or ""),
+            "team1_name": str(team1.get("teamName") or ""),
+            "team2_id": str(team2.get("teamId") or ""),
+            "team2_name": str(team2.get("teamName") or ""),
+            "match_results_json": json.dumps(results, sort_keys=True, ensure_ascii=False),
+            "result_type_ids_json": json.dumps(result_type_ids_for_match),
+            "last_update_utc": str(match.get("lastUpdateDateTime") or ""),
+            "result_verification_status": "unverified",
+            "source_url": (
+                f"{API_ROOT}/getmatchdata/"
+                f"{league.get('leagueShortcut')}/{league.get('leagueSeason')}"
+            ),
+            "retrieved_at_utc": retrieved_at_utc,
+            "parser_version": PARSER_VERSION,
+            "source_record_id": str(match_id),
+            "record_hash": _hash(match),
+        })
+    return rows
+
+
+class OpenLigaDBAdapter:
+    source_id = SOURCE_ID
+    parser_version = PARSER_VERSION
+
+    def __init__(
+        self,
+        *,
+        fetcher: Callable[[str], object] = fetch_json,
+        sleeper: Callable[[float], None] = time.sleep,
+    ):
+        self.fetcher = fetcher
+        self.sleeper = sleeper
+
+    def collect(
+        self,
+        store: CsvStore,
+        *,
+        state_path: str | Path,
+        force: bool = False,
+    ) -> dict:
+        """Poll group change markers and refresh changed seasons into a quarantined CSV."""
+        state_file = Path(state_path)
+        state_file.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            state = json.loads(state_file.read_text(encoding="utf-8"))
+        except (FileNotFoundError, json.JSONDecodeError):
+            state = {"last_changed": {}}
+
+        catalogue = self.fetcher(f"/getavailableleagues/{SEASON}")
+        if not isinstance(catalogue, list):
+            raise TypeError("OpenLigaDB season catalogue must be a JSON array")
+        by_shortcut = {
+            str(row.get("leagueShortcut", "")).casefold(): row
+            for row in catalogue
+            if isinstance(row, dict) and row.get("leagueShortcut")
+        }
+        # This endpoint documents the semantic kinds for result IDs. We preserve
+        # result payloads unchanged until independent score reconciliation.
+        result_types = self.fetcher("/getresulttypes")
+        if not isinstance(result_types, list):
+            result_types = []
+
+        updated = []
+        skipped = []
+        all_rows = []
+        changed_state = dict(state.get("last_changed", {}))
+        for shortcut in CANDIDATE_SHORTCUTS:
+            league = by_shortcut.get(shortcut)
+            if league is None:
+                skipped.append({"shortcut": shortcut, "reason": "not_in_season_catalogue"})
+                continue
+            groups = self.fetcher(f"/getavailablegroups/{shortcut}/{SEASON}")
+            if not isinstance(groups, list):
+                raise TypeError(f"Group catalogue for {shortcut} must be a JSON array")
+            markers = {}
+            for group in groups:
+                if not isinstance(group, dict):
+                    continue
+                group_id = _group_order_id(group)
+                if group_id is None:
+                    continue
+                marker = self.fetcher(
+                    f"/getlastchangedate/{shortcut}/{SEASON}/{group_id}"
+                )
+                markers[group_id] = _last_changed_text(marker)
+                # Keep the request rate comfortably below the provider's stated limit.
+                self.sleeper(0.25)
+            state_key = f"{shortcut}:{SEASON}"
+            prior = changed_state.get(state_key, {})
+            has_change = force or not prior or markers != prior
+            if not has_change:
+                skipped.append({
+                    "shortcut": shortcut,
+                    "reason": "unchanged_since_last_poll",
+                })
+                continue
+            self.sleeper(1.0)
+            matches = self.fetcher(f"/getmatchdata/{shortcut}/{SEASON}")
+            if not isinstance(matches, list):
+                raise TypeError(f"Match data for {shortcut} must be a JSON array")
+            retrieved_at = _utc_now()
+            rows = parse_match_observations(
+                league,
+                matches,
+                retrieved_at_utc=retrieved_at,
+                result_type_catalogue=result_types,
+            )
+            all_rows.extend(rows)
+            updated.append({
+                "shortcut": shortcut,
+                "match_rows": len(rows),
+                "finished_flags": sum(
+                    row["match_finished_flag"] == "true" for row in rows
+                ),
+                "result_objects": sum(
+                    row["match_results_json"] != "[]" for row in rows
+                ),
+            })
+            changed_state[state_key] = markers
+
+        if all_rows:
+            store.upsert(
+                "provider_match_observations",
+                all_rows,
+                ("source_id", "league_shortcut", "league_season", "match_id"),
+            )
+        state_file.write_text(
+            json.dumps({"last_changed": changed_state}, indent=2, sort_keys=True) + "\n",
+            encoding="utf-8",
+        )
+        return {
+            "source_id": SOURCE_ID,
+            "season": SEASON,
+            "updated_competitions": updated,
+            "skipped_competitions": skipped,
+            "records_seen": len(all_rows),
+            "records_written_or_updated": len(store.read("provider_match_observations")),
+            "prediction_ready": False,
+            "result_verification_status": "unverified",
+            "attribution": (
+                "Data from OpenLigaDB (www.openligadb.de), licensed under ODbL 1.0"
+            ),
+        }
