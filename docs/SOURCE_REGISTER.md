@@ -14,7 +14,8 @@ This register distinguishes data feeds that have a clear reuse grant from ordina
 - Verified 2026-27 files: `en.1.json` (380 match rows), `de.1.json` (306), `es.1.json` (380), `it.1.json` (380), and `fr.1.json` (306). These counts describe rows in the source files, not independently verified fixture completeness.
 - Proposed use: first source adapter for historical fixtures/results and future fixtures actually present in each season file.
 - Retrieval design: use a shallow public Git clone (no GitHub API key) and sparse-checkout only the requested season folder. Do not crawl GitHub HTML or use the GitHub `/raw/` web route; GitHub's robots.txt disallows those web paths. The raw.githubusercontent.com host did not publish a robots.txt at review time.
-- Status: `discovered`; CC0/public-domain license evidence found and current-season files located. Git-transport retrieval, parser validation against the live files, and freshness monitoring still need implementation and testing.
+- **Status: `parser_tested`.** Public Git retrieval and parsing of all five configured 2026/27 files were verified in GitHub Actions on 2026-11-17. The live collection produced 5 competitions, 5 seasons, 96 teams, 1,752 fixtures, and 233 completed results. The integrity audit passed with zero errors and zero warnings. The CI artifact contains the normalized CSV files and `collection_audit.json`.
+- **Not yet `validated` or `active`:** this is one successful live run, not a freshness trend. Repeated scheduled runs, source-update monitoring, and independent identity/coverage corroboration remain outstanding. Do not describe standings, match statistics, injuries, or unconfigured competitions as supported by this adapter.
 
 ## Excluded — Football-Data.co.uk
 
