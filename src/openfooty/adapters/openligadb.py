@@ -17,7 +17,7 @@ from typing import Callable
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-from .csv_store import CsvStore
+from ..csv_store import CsvStore
 
 SOURCE_ID = "openligadb"
 PARSER_VERSION = "1"
