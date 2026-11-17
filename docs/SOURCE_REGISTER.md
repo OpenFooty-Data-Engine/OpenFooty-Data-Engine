@@ -18,6 +18,14 @@ This register distinguishes data feeds that have a clear reuse grant from ordina
 - **Freshness failure:** the retrieved artifact's latest completed result in every competition was 2026-09-20, although it was retrieved on 2026-11-17. There were 447 fixtures dated before 2026-11-17 without result rows. GitHub commit history for all eight configured JSON files shows the latest update at 2026-09-22 09:33:49 UTC. A successful fetch therefore does not mean the source is current.
 - **Not yet `validated` or `active`:** repeated fresh collections, source-update monitoring, and independent identity/coverage corroboration remain outstanding. Keep the 21-day result-age audit warning visible. Do not use stale or uncorroborated results as current prediction inputs. Do not describe standings, match statistics, injuries, or unconfigured competitions as supported by this adapter.
 
+### OpenFootball regional Football.TXT extension — parser-tested candidates, freshness held
+
+- A separate multi-repository collector and Football.TXT parser were merged in PR #112 (commit `a149a65f`). The candidate catalogue now includes five 2026/27 files: France Ligue 1, Netherlands Eredivisie, Portugal Primeira Liga, Scotland Premiership and Türkiye Süper Lig.
+- Three files duplicate competitions already represented in the existing eight-file JSON catalogue. Only Scotland and Türkiye increase unique target competition coverage. All five remain in the same OpenFootball source family; they are not independent corroboration.
+- The first live probe of the initial four files parsed 1,116/1,116 declared fixtures and 212 completed results. The corrected parser supports both score placements (score after away team and score between team names). The fifth Türkiye file is being added for the next live candidate probe.
+- All four files in the first probe were last modified 2026-10-15 14:36 UTC, and their latest completed result was 2026-09-20. Both file-age and result-age exceed the configured 14-day threshold. These observations remain in the separate candidate quarantine store, not canonical CSVs.
+- Decision: parser/structure qualification only; freshness failed. No activation, canonical promotion, model training or prediction use. See [20-target coverage matrix](OPENFOOTBALL_TARGET_COVERAGE_MATRIX_2026-11-18.md) and [Football.TXT qualification](OPENFOOTBALL_TEXT_QUALIFICATION.md).
+
 ## Excluded — Football-Data.co.uk
 
 - URL: https://www.football-data.co.uk/data.php
