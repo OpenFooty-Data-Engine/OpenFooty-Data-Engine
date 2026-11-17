@@ -1,6 +1,6 @@
 # OpenFooty Data Engine — Progress Tracker
 
-Last reconciled: 2026-11-17 (UTC; M1 repeatability acceptance reconciled)  
+Last reconciled: 2026-11-17 (UTC; M1 repeatability and Layer 10 schedule probe reconciled)  
 Repository: [Cyber-Ghorst/OpenFooty-Data-Engine](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine)
 
 This tracker records implementation separately from verification. Statuses are evidence-based and must not be upgraded merely because code has been committed.
@@ -18,7 +18,7 @@ This tracker records implementation separately from verification. Statuses are e
 | 7 | Match statistics | BLOCKED | No eligible, provider-cleared broad current-season match-statistics source has passed rights and access review. Keep match-statistics datasets empty rather than importing restricted, estimated, or unclear-lineage data. |
 | 8 | Player information | NOT STARTED | No player, squad, injury, suspension, or availability adapter has passed source qualification. |
 | 9 | Identity and data verification | IN PROGRESS | Source-native IDs, provenance, hashes, structural integrity checks, and held/unverified observations are present. The first combined artifact was inspected. A full OpenLigaDB La Liga roster audit found four Dutch clubs, four missing official clubs, and 140/380 fixtures involving at least one foreign club. Broader team/fixture/kickoff/score reconciliation and an unresolved-identity workflow remain outstanding. |
-| 10 | Automated collection | IMPLEMENTED | Daily scheduled and manual GitHub Actions workflows are present. M1 manual run #44060793385 and repeat run #44079406971 both succeeded. Repeat run restored the prior cache, skipped unchanged PL/La Liga/Bundesliga markers, retained all 1,066 observations byte-for-byte, wrote/updated zero observations, and uploaded artifact #14327160033. Normal daily schedule is configured. The one-time scheduled probe produced no `schedule`-event run in the checked Actions history and has been removed to avoid a recurring annual probe; scheduled-trigger acceptance remains unverified. |
+| 10 | Automated collection | IN PROGRESS | Manual collection and repeatability are verified: M1 runs #44060793385 and #44079406971 succeeded; the repeat restored cache, skipped unchanged PL/La Liga/Bundesliga markers, retained all 1,066 observations byte-for-byte, wrote/updated zero observations, and uploaded artifact #14327160033. PR #33 merged as a five-minute schedule probe, but no `schedule`-event run appeared in the checked Actions history (204 runs checked). Its push-triggered smoke run #44104893970 passed and uploaded artifact #14338955174; that is not scheduled acceptance. The temporary probe has been removed in commit `d6dfbbe7`; normal daily 06:15 UTC and manual triggers remain. Scheduled-trigger acceptance is still unverified. |
 | 11 | Diagnostics and reporting | IN PROGRESS | Workflow artifacts preserve CSVs and audit output. Audit v4 now reports fixture-catalogue coverage separately from overall and past-result coverage, plus past/future fixture counts. Run-level source/competition outcome reporting and repeat-run reliability remain open. |
 | 12 | Production readiness | IN PROGRESS | Unit tests, lint, live OpenFootball smoke checks, combined collection, and M1 repeatability have passed. OpenFootball freshness is unacceptable for current predictions; OpenLigaDB has confirmed La Liga roster contamination; independent reconciliation, coverage acceptance, scheduled-trigger acceptance (probe not observed), and end-to-end verification remain open. |
 
@@ -32,8 +32,7 @@ This tracker records implementation separately from verification. Statuses are e
 
 ### First combined collection evidence
 
-Actions run `44060793385` completed on `main` via manual dispatch and uploaded artifact `openfooty-csv-44060793385` (ID `14316714630`). It contained 2,916 OpenFootball fixtures, 441 results, 156 teams, and 1,066 quarantined OpenLigaDB observations. Repeat run `44079406971` completed successfully on `main`, restored cache `openligadb-state-44060793385`, skipped unchanged PL/La Liga/Bundesliga markers, retained all 1,066 observations byte-for-byte (SHA-256 `5dc0a07e40d4eda6af019ab2145a83ba874aaf3ab10b877369d5acf0675363d6`), wrote/updated zero observations, and uploaded artifact `14327160033`. M1 first-run and repeatability acceptance is PASSED. See [the full audit](COLLECTION_REPEATABILITY_AUDIT_2026-11-17.md).
-
+Actions run `44060793385` completed on `main` via manual dispatch and uploaded artifact `openfooty-csv-44060793385` (ID `14316714630`). It contained 2,916 OpenFootball fixtures, 441 results, 156 teams, and 1,066 quarantined OpenLigaDB observations. Repeat run `44079406971` completed successfully on `main`, restored cache `openligadb-state-44060793385`, skipped unchanged PL/La Liga/Bundesliga markers, retained all 1,066 provider observations byte-for-byte (SHA-256 `5dc0a07e40d4eda6af019ab2145a83ba874aaf3ab10b877369d5acf0675363d6`), wrote/updated zero observations, and uploaded artifact `14327160033`. M1 first-run and repeatability acceptance is PASSED. See [the full audit](COLLECTION_REPEATABILITY_AUDIT_2026-11-17.md).
 
 ### OpenFootball freshness finding
 
@@ -64,7 +63,7 @@ These are provider-returned observations, not independently verified facts. Open
 3. **OpenLigaDB verification:** investigate the confirmed La Liga roster contamination (four foreign clubs and 140/380 affected fixtures), verify league/season identity across the other two available competitions, reconcile fixture/kickoff identities and `After90Minutes` scores against independent permitted references, and repeat collections to measure corrections. Keep all observations quarantined until every gate passes.
 4. **Competition expansion:** build a per-competition coverage matrix for all 20 targets. Do not label a competition supported based on catalogue presence alone.
 5. **Match-statistics source discovery:** keep the dataset empty until upstream rights and access conditions are verified.
-6. **Scheduled-trigger acceptance:** the one-time probe cron was not observed in the available Actions run history and has been removed to avoid an unintended annual rerun. The normal daily 06:15 UTC schedule remains configured; verify its next natural run before marking scheduled execution accepted.
+6. **Scheduled-trigger acceptance:** the one-time probe and temporary five-minute probe produced no `schedule`-event run in the checked Actions history. The temporary probe was removed (commit `d6dfbbe7`) to avoid excess scheduled invocations; the normal daily 06:15 UTC schedule remains configured. Verify its next natural run before marking scheduled execution accepted.
 
 ## Milestone issues
 
