@@ -105,3 +105,21 @@ A source can move from `discovered` to `access_checked`, `parser_tested`, `valid
 - Missing qualification evidence: upstream data lineage, exact robots/access permission for automated repeated retrieval, update history, current November 2026 freshness, and complete match-level home/away fixture coverage have not been verified.
 - Decision: hold as a possible event-calendar reference only. Do not ingest as a match fixture/results source or count it toward competition coverage until the missing evidence is established.
 
+
+### Fixture Download — excluded for intended engine use (reviewed 2026-11-17)
+
+- Terms: https://fixturedownload.com/terms
+- The terms reserve copyright in the site's materials and expressly prohibit reproducing, republishing, uploading, transmitting, distributing, commercially exploiting, or storing the content in another website/electronic retrieval system without express written permission. The permitted exception is local downloads/extracts for personal, non-commercial use.
+- Data type: fixture schedules/downloads are advertised, but the terms do not grant the automated collection, long-term CSV storage, onward use, or AI/prediction use required by this project.
+- Access review: direct robots.txt retrieval was not verifiable in this review. This does not change the decision because the published terms already fail the intended-use gate.
+- Decision: exclude unless the provider grants explicit written permission covering automated retrieval, storage, and the project's intended use. Do not use its data through open-matchday or another mirror as a workaround.
+
+### Sporting Events football dataset — held; event calendar only (re-reviewed 2026-11-17)
+
+- Dataset page: https://sporting-events.org/data/football/; catalogue: https://sporting-events.org/data/.
+- The catalogue advertises free personal and commercial use with attribution. Its current catalogue snapshot lists 653 football events, but the linked football detail page exposed by this review still states 171 fixtures and “Last updated: 4 Aug 2026”. Treat this internal discrepancy as unresolved, not as evidence of 653 current match fixtures.
+- The detail-page preview is dominated by competition opening-weekend and matchday-level event titles (for example, “Premier League 2026-27 Opening Weekend”, “La Liga 2026-27 Opening Weekend”, and UEFA matchday group events), not demonstrated individual home/away club fixtures. It therefore does not satisfy the project's match-level fixture requirement in the evidence reviewed.
+- Its published column reference says home_team/away_team are populated “where applicable”; this confirms the dataset is a general event calendar, not a guaranteed complete club fixture feed.
+- The data page describes CSV/JSON downloads and regenerated event dates, but no exact automated-access permission or robots.txt rule was verified in this review. The direct robots.txt retrieval was unavailable to the review tool; do not infer permission from that failure.
+- Decision: hold as an event-calendar reference only. Do not count it as match-level coverage, build a collector adapter, or use it to validate match fixtures/results until a fresh downloadable snapshot, source lineage, robots/access rules, and comprehensive per-match coverage are independently verified.
+
