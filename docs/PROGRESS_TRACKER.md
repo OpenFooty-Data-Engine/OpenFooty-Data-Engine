@@ -1,6 +1,6 @@
 # OpenFooty Data Engine — Progress Tracker
 
-Last reconciled: 2026-11-17 (UTC; PR #58 merged; downstream-aggregator and Sporting Events follow-up screens recorded)  
+Last reconciled: 2026-11-17 (UTC; PR #80 merged; OpenLigaDB diagnostic request cadence corrected; endpoint re-audit pending)  
 Repository: [Cyber-Ghorst/OpenFooty-Data-Engine](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine)
 
 This tracker records implementation separately from verification. Statuses are evidence-based and must not be upgraded merely because code has been committed.
@@ -284,3 +284,11 @@ For every layer status change, record the evidence: commit/PR, test or workflow 
 
 
 - The corrected audit workflow completed successfully on its second full execution: Actions run #3 / 44141785002, artifact 14355166916. The successful artifact is linked in the qualification report. Results reproduced the first refined report: 140/140 core-field matches; 139/140 fresh full-payload hashes agree; match 85382 differs only in goal-event metadata. The CLI summary-key defect is fixed.
+
+
+### Continuation update — PR #80 merged; OpenLigaDB diagnostic cadence corrected (2026-11-17)
+
+- **PR #80 — MERGED:** the repeated match-85382 endpoint audit now spaces every provider request by 60 seconds, including the boundary between repetitions. Three paired repetitions therefore make six requests with five 60-second waits; the existing 10-minute workflow timeout accommodates the planned run and request timeouts.
+- Added a regression test asserting the six-request order and all five configured waits. PR Actions run #44154323709 passed Python tests, Ruff, Git transport verification, live OpenFootball source smoke test, and artifact upload (artifact ID `14360122747`). The merge commit is `f45f0497281f18ae3a8ca2018d2c6d62690cdaa9`.
+- **Important distinction:** this validates the diagnostic implementation and its request spacing, not the live OpenLigaDB endpoint comparison. The focused audit workflow remains manual (`workflow_dispatch`) and has not yet been run. No new OpenLigaDB requests or data changes were made by PR #80.
+- Match 85382's goal-event discrepancy remains unresolved; all 380 La Liga observations remain quarantined and unverified. Issue #77 remains open for provider explanation and correction evidence.
