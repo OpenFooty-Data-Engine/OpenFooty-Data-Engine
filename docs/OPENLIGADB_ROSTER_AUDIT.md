@@ -61,3 +61,19 @@ The captured OpenLigaDB `la1` payload has:
 A conservative ordered home/away pairing comparison against the same-season OpenFootball La Liga file found 110/380 pairings present in both datasets (101 with the same calendar date and 9 with a date difference). The other 270 do not have an ordered-pair match in that file: 140 contain an out-of-roster OpenLigaDB participant, and 130 contain only roster-listed participants but still disagree on the ordered pairing. OpenFootball is itself only `parser_tested` and is not ground truth; these are cross-source discrepancies, not proof that either provider is correct.
 
 **Safety decision unchanged:** do not filter and promote the 240 fixtures that happen to contain only roster-listed clubs. The 130 additional ordered-pair discrepancies show that participant membership alone is insufficient. Keep all 380 OpenLigaDB La Liga observations quarantined until official fixture-by-fixture reconciliation and broader result verification are complete. No canonical mappings, standings, training, or predictions are authorized.
+
+
+## Official full-season fixture-pairing reconciliation — 2026-11-17
+
+The retained OpenLigaDB `la1` artifact was compared with the official LALIGA EA SPORTS 2026/27 calendar (https://www.laliga.com/calendar-2026-2027/laliga-easports), using the official season club register (https://www.laliga.com/en-US/laliga-easports/clubs) and explicit deterministic provider-name aliases.
+
+- The official calendar contains 38 matchdays and 380 ordered home/away pairings. Structural checks found 20 clubs, 19 home and 19 away pairings per club, and 380 unique pairings.
+- The OpenLigaDB snapshot contains 380 unique provider match IDs and 380 unique ordered pairings.
+- **240/380 provider pairings match the official LALIGA calendar exactly.** These are precisely the 240 rows whose two participants are on the official season roster.
+- **140/380 provider pairings do not match the official calendar.** All 140 contain at least one of AFC Ajax, AZ Alkmaar, Excelsior Rotterdam or SC Cambuur. Each foreign club appears 19 times at home and 19 times away.
+- No unmatched provider pairing has two participants who both belong to the official LALIGA roster. Four official clubs (Athletic Club, Atlético de Madrid, CA Osasuna and FC Barcelona) are absent from the provider roster.
+- This official reference resolves the earlier 130 roster-only pairing discrepancies against OpenFootball: those pairings are present in the official LALIGA calendar. OpenFootball is not ground truth for this comparison.
+
+The complete methodology, artifact/file SHA-256 values, and all 140 held OpenLigaDB match IDs are in [OPENLIGADB_LALIGA_OFFICIAL_FIXTURE_RECONCILIATION_2026-11-17.md](OPENLIGADB_LALIGA_OFFICIAL_FIXTURE_RECONCILIATION_2026-11-17.md).
+
+**Decision remains conservative:** all 380 observations stay in the provider evidence/quarantine layer. The 240 matches are corroborated for ordered fixture-pair identity only; kickoff instants, scores, result semantics, completeness and correction latency are not verified. The 140 contaminated rows remain held. No canonical mapping, result promotion, standings, training or prediction use is authorized.
