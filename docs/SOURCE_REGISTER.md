@@ -471,3 +471,6 @@ The 380-row snapshot carries the expected `la1` / league ID 4936 / season 2026 i
 The retained 2026 La Liga snapshot's 140 out-of-roster records were compared against fresh season-level and single-match API responses. All 140 records matched on core fixture identity, kickoff, status, result JSON and last-update fields across the retained CSV and both endpoints. This supports contamination in the provider-native responses rather than a local CSV transformation. It does not establish how the records entered the provider database.
 
 The raw-payload audit found that none of the 140 retained hashes matched the fresh payload hashes; the retained CSV lacks the original full JSON needed to attribute these differences. Current season and single-match raw payloads agreed for 139/140 records. Match 85382 differed only in goal-event metadata under `goals[1]` and `goals[2]`; core fixture/result fields matched. Keep its goal-event evidence unresolved. No data is promoted; all OpenLigaDB rows remain quarantined.
+
+
+The corrected, successful full provenance rerun is Actions run 44141785002 (artifact 14355166916). It reproduced 140/140 core-field matches and the single goal-event raw-payload discrepancy on match 85382; see the qualification report for the complete evidence.
