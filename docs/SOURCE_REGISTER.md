@@ -61,6 +61,13 @@ For each candidate, record:
 - Coverage/quality: community-entered fixtures, results, scorers, and tables; coverage is selective and the operator gives no accuracy/completeness warranty. It does not supply the match-statistics dataset needed for this milestone.
 - Decision: do not add an API adapter under the current website-adapters-only architecture. Reconsider only if the project scope is explicitly expanded to permitted no-key public APIs.
 
+
+### Official league websites — restricted / held
+
+- Premier League: https://www.premierleague.com/en/terms-and-conditions limits downloads to reasonable private/personal use and prohibits creating a database or reproducing/reusing/redistributing website content without prior written approval. Do not build a Premier League scraper from these pages without written permission.
+- Bundesliga: https://www.bundesliga.com/en/bundesliga/info/legal-notices expressly reserves text-and-data-mining rights and prohibits automated programmes/bots from accessing, analysing, or downloading website content, specifically including AI training. Do not automate extraction from these pages.
+- Other official league sites (including La Liga, Serie A, and Ligue 1) have not yet been individually reviewed; do not assume they permit automated collection.
+
 ### StatsBomb Open Data — research-only / held
 
 - Repository: https://github.com/hudl/open-data
