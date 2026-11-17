@@ -88,6 +88,18 @@ def extract_match(response: dict | list) -> dict:
     raise ValueError(f"Single-match response did not contain match {MATCH_ID}")
 
 
+
+def normalize_goal_order(match: dict) -> dict:
+    """Return a comparison copy with goal events ordered by provider goal ID."""
+    normalized = dict(match)
+    goals = normalized.get("goals")
+    if isinstance(goals, list) and all(
+        isinstance(goal, dict) and goal.get("goalID") is not None for goal in goals
+    ):
+        normalized["goals"] = sorted(goals, key=lambda goal: str(goal["goalID"]))
+    return normalized
+
+
 def run_audit(*, repetitions: int = 3, delay_seconds: float = 60.0, fetcher=fetch_json,
               sleeper=time.sleep) -> dict:
     if repetitions < 1:
@@ -109,6 +121,10 @@ def run_audit(*, repetitions: int = 3, delay_seconds: float = 60.0, fetcher=fetc
             "season_payload_sha256": canonical_hash(season_match),
             "single_payload_sha256": canonical_hash(single_match),
             "payloads_match": season_match == single_match,
+            "semantic_payloads_match": normalize_goal_order(season_match) == normalize_goal_order(single_match),
+            "semantic_differing_json_paths": differing_paths(
+                normalize_goal_order(season_match), normalize_goal_order(single_match)
+            ),
             "differing_json_paths": differing_paths(season_match, single_match),
             "season_match_payload": season_match,
             "single_match_payload": single_match,
@@ -128,6 +144,9 @@ def run_audit(*, repetitions: int = 3, delay_seconds: float = 60.0, fetcher=fetc
         "season_payload_stable_across_repetitions": len(season_hashes) == 1,
         "single_payload_stable_across_repetitions": len(single_hashes) == 1,
         "all_endpoint_pairs_match": all(item["payloads_match"] for item in runs),
+        "all_endpoint_pairs_semantically_match": all(
+            item["semantic_payloads_match"] for item in runs
+        ),
         "conclusion_limit": (
             "Endpoint consistency only. This report does not establish which "
             "payload is correct or whether the fixture belongs to La Liga."
@@ -156,6 +175,7 @@ def main() -> int:
         "report": str(output),
         "repetitions": report["repetitions"],
         "all_endpoint_pairs_match": report["all_endpoint_pairs_match"],
+        "all_endpoint_pairs_semantically_match": report["all_endpoint_pairs_semantically_match"],
         "season_payload_stable": report["season_payload_stable_across_repetitions"],
         "single_payload_stable": report["single_payload_stable_across_repetitions"],
     }, indent=2))
