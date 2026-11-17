@@ -345,3 +345,22 @@ Decision: retain OpenLigaDB as probe_only; all observations remain quarantined. 
 #### Screening outcome
 
 This candidate is a useful lead because it advertises keyless public fixture/result endpoints, but it does not currently satisfy the M2 rights, lineage, access and independently measured coverage gates. The M2 outcome remains unchanged: no new independent source is validated or active.
+
+### Expanded OpenLigaDB / OpenFootball reconciliation — 2026-11-17 (reproducible diagnostic; not validation)
+
+A second, more explicit alias pass was run against artifact openfooty-first-run.zip (artifact ID 14316714630). It expanded the Premier League alias set used in the earlier 115-row comparison and reproduced the full overlap with a deterministic, read-only script. The expanded pass identified five additional Premier League result overlaps that the earlier alias set had not matched. The updated comparison is:
+
+| Competition | Exact date + ordered-team fixture overlaps | Completed score comparisons | Agreements | Conflicts |
+|---|---:|---:|---:|---:|
+| Premier League | 348 | 45 | 44 | 1 |
+| Bundesliga | 272 | 33 | 33 | 0 |
+| La Liga | 224 | 42 | 42 | 0 |
+| **Total** | **844** | **120** | **119** | **1** |
+
+The 844 fixture overlaps include scheduled fixtures and are not a coverage/completeness measure. Only 120 rows had an explicit OpenLigaDB After90Minutes score and an OpenFootball final score for comparison. The sole conflict remains OpenLigaDB match 86558, AFC Bournemouth–Brentford, 2026-09-12: OpenLigaDB 2–1 versus OpenFootball 2–2. The independently cited Brentford FC and Premier League match pages, BBC Sport and Sky Sports support 2–2 (see the references in the preceding reconciliation entry). The 119 agreements are not proof of correctness; OpenFootball is not ground truth and its own artifact is stale/incomplete.
+
+The diagnostic uses exact competition, calendar date and ordered home/away identity with an explicit, season-scoped alias table; it excludes ambiguous duplicate keys and does not fuzzy-match unknown teams. It uses only the After90Minutes result kind, never halftime, extra-time or penalty results. The La Liga pass leaves 140 provider observation rows unmatched at the team-identity stage, corresponding to the previously identified foreign-team contamination. OpenFootball kickoff timezone is blank in this artifact, so exact kickoff instants cannot be reconciled from these files.
+
+Implementation: src/openfooty/cross_source_audit.py, invoked by openfooty audit-openligadb. The daily collection workflow now generates openligadb_cross_source_audit.json and openligadb_cross_source_audit.csv in the same artifact as the raw provider observations. The report explicitly retains source_status=probe_only and prediction_ready=false; it does not alter canonical CSVs or provider observations.
+
+Decision: OpenLigaDB remains probe_only and quarantined. This is a repeatable cross-source diagnostic, not a source-accuracy certificate, legal approval, fixture-time verification, or permission to promote records.

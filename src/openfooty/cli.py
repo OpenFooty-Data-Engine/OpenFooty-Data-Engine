@@ -67,6 +67,13 @@ def main() -> None:
     api_parser.add_argument("--state-file", default="data/cache/openligadb_state.json")
     api_parser.add_argument("--force", action="store_true", help="Refresh all available candidate leagues")
 
+    reconcile_parser = subparsers.add_parser(
+        "audit-openligadb",
+        help="Compare quarantined OpenLigaDB observations with OpenFootball fixtures/results",
+    )
+    reconcile_parser.add_argument("--data-dir", default="data/processed")
+    reconcile_parser.add_argument("--output-dir", default="data/processed")
+
     args = parser.parse_args()
 
     if args.command == "datasets":
@@ -128,6 +135,11 @@ def main() -> None:
             encoding="utf-8",
         )
         print(json.dumps(report, sort_keys=True))
+    elif args.command == "audit-openligadb":
+        from .cross_source_audit import write_audit
+
+        summary = write_audit(Path(args.data_dir), Path(args.output_dir))
+        print(json.dumps(summary, indent=2, sort_keys=True))
     elif args.command == "status":
         from . import __version__
         print(
