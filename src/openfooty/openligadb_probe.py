@@ -212,6 +212,11 @@ def run_probe(fetcher=fetch_json) -> dict:
                 "Check the provider JSON field names against the documented schema."
             ),
         })
+    elif catalogue_field_coverage["leagueShortcut"] < len(catalogue_items):
+        catalogue_schema_warnings.append(
+            "Some catalogue rows have no leagueShortcut; only explicit shortcuts are considered."
+        )
+
     global_result_types = []
     if has_shortcut_evidence:
         try:
@@ -220,11 +225,6 @@ def run_probe(fetcher=fetch_json) -> dict:
                 raise TypeError("result types endpoint must return a JSON array")
         except (HTTPError, URLError, TimeoutError, RuntimeError, TypeError, ValueError) as error:
             errors.append({"scope": "result_types", "error": str(error)})
-
-    elif catalogue_field_coverage["leagueShortcut"] < len(catalogue_items):
-        catalogue_schema_warnings.append(
-            "Some catalogue rows have no leagueShortcut; only explicit shortcuts are considered."
-        )
 
     catalogue_leagues = [
         {
