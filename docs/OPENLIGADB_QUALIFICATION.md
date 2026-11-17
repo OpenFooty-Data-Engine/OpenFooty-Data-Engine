@@ -33,6 +33,24 @@ The adapter:
 
 The change-marker cache and observation CSV must both be persisted between scheduled runs. If either is missing, the adapter deliberately performs a fresh collection. Routine polling is intentionally limited to the current group; the weekly qualification probe performs the broader season review.
 
+## Result semantics — mandatory before score reconciliation
+
+OpenLigaDB announced the additive `resultTypeKind` field on 2026-08-10. Do not infer score meaning from `resultTypeID` alone: the provider explicitly documents that a per-match `resultTypeKind` can differ from the legacy numeric ID or its global catalogue entry.
+
+The semantic kinds are:
+
+- `HalfTime`: half-time score.
+- `After90Minutes`: regulation-time score; use this for league tables and 90-minute match outcomes.
+- `AfterExtraTime`: score after extra time.
+- `AfterPenalties`: penalty-shootout score; use it for progression/winner questions, not as a replacement for the 90-minute score.
+- `Unknown` or a missing kind: unresolved; do not guess from the numeric ID or silently substitute another result slot.
+
+For a knockout match, preserve each result slot separately. If the `After90Minutes` value is absent or unknown, leave the regulation-time score unresolved. A highest `resultOrderID` can describe the final progression outcome, but it is not a substitute for the 90-minute score.
+
+The current adapter already retains the complete per-match `matchResults` JSON and the global `/getresulttypes` catalogue in `provider_match_observations.csv`. It does not select or promote a score. A regression test now ensures that a per-match `After90Minutes` kind is preserved even when the legacy numeric catalogue labels that ID `Unknown`. All observations remain unverified pending independent reconciliation.
+
+Provider reference: https://github.com/OpenLigaDB/OpenLigaDB-Samples/discussions/136
+
 ## Quarantine and non-promotion rules
 
 - No canonical team IDs or fixture IDs are created.
