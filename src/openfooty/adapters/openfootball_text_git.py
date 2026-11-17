@@ -100,12 +100,24 @@ class OpenFootballTextGitSource:
     def retrieved_at_utc() -> str:
         return datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
 
-    def file_last_commit_at(self, repository: str, path: str) -> str:
+    def file_last_commit_at(
+        self, repository: str, path: str, ref: str = "master"
+    ) -> str:
         repository = self.validate_repository(repository)
         relative = self.validate_path(path)
+        ref = self.validate_ref(ref)
         checkout = self.cache_root / repository.replace("/", "-")
         if not (checkout / ".git").is_dir():
             raise OpenFootballTextFetchError(f"Repository has not been fetched: {repository}")
+
+        # A depth-1 clone cannot reveal the last commit that changed an individual
+        # file; git log would incorrectly report the shallow HEAD. Fetch history
+        # before using path-specific commit time as freshness evidence.
+        is_shallow = self._git([
+            "-C", str(checkout), "rev-parse", "--is-shallow-repository"
+        ])
+        if is_shallow == "true":
+            self._git(["-C", str(checkout), "fetch", "--unshallow", "origin", ref])
         return self._git([
             "-C", str(checkout), "log", "-1", "--format=%cI", "--", relative.as_posix()
         ])
