@@ -8,7 +8,8 @@ GitHub Actions workflow: `.github/workflows/collect-football-data.yml`
 - Uses the configured OpenFootball 2026/27 candidate catalogue.
 - Performs a shallow public Git clone; no sports API key or GitHub API token is required.
 - Writes normalized CSV files under `data/processed/`.
-- Uploads the CSV files as a workflow artifact retained for 90 days.
+- Uploads the normalized CSV files and `collection_audit.json` as a workflow artifact retained for 90 days.
+- Runs an integrity audit for expected fixture counts, duplicate identifiers, fixture/team/result relationships, required provenance, and timezone preservation. The collector exits unsuccessfully when audit errors are found.
 - Uses a concurrency group so scheduled and manually triggered runs do not overlap.
 
 ## On-demand collection
