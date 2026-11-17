@@ -459,3 +459,8 @@ A systematic sample of ten matches selected at approximately even chronological 
 ### OpenLigaDB La Liga completed-score reconciliation — 2026-11-17
 
 All 69 completed observations whose ordered pairings match the official 2026/27 LALIGA calendar were compared using only `After90Minutes` against official LALIGA matchday results for matchdays 1–11. **69/69 exact score agreements; zero disagreements.** The 40 completed observations involving out-of-roster clubs remain held, as do all 140 contaminated fixture rows. Kickoff UTC/timezone values, provider correction behavior and full-season completeness remain unverified. All 380 observations remain quarantined and unverified. Full match-level comparison: [OPENLIGADB_LALIGA_COMPLETED_SCORE_RECONCILIATION_2026-11-17.md](OPENLIGADB_LALIGA_COMPLETED_SCORE_RECONCILIATION_2026-11-17.md).
+
+
+### OpenLigaDB La Liga contamination — catalogue identity checked (2026-11-17)
+
+The 380-row snapshot carries the expected `la1` / league ID 4936 / season 2026 identity. OpenLigaDB's public 2026 catalogue lists LaLiga as `la1` / 4936 and Eredivisie separately as `ERE` / 6027. The four out-of-roster teams (AFC Ajax, AZ Alkmaar, Excelsior Rotterdam, SC Cambuur) are listed by the official Eredivisie organisation. This supports cross-league contamination within the fixture records, but does not prove whether the fault is upstream, in source editing, caching or our collector/import path. Next: compare provider-native single-match retrieval for affected IDs with raw collection evidence. No records are to be filtered or rewritten.
