@@ -1,6 +1,6 @@
 # OpenFooty Data Engine — Progress Tracker
 
-Last reconciled: 2026-11-17 (UTC; PRs #82 and #83 merged; repeated match 85382 endpoint audit completed)  
+Last reconciled: 2026-11-17 (UTC; PRs #82–#84 merged; OpenLigaDB endpoint audit and international-results cross-checks updated)  
 Repository: [Cyber-Ghorst/OpenFooty-Data-Engine](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine)
 
 This tracker records implementation separately from verification. Statuses are evidence-based and must not be upgraded merely because code has been committed.
@@ -312,3 +312,11 @@ For every layer status change, record the evidence: commit/PR, test or workflow 
 - CAS heard Senegal's appeal on 8 October 2026 and expects a reasoned award at the end of November 2026. As of 17 November, the case remains pending. Do not reinterpret the AFCON final row as an ordinary played score.
 - Full expanded evidence and official links are in [INTERNATIONAL_RESULTS_AUDIT_2026-11-17.md](INTERNATIONAL_RESULTS_AUDIT_2026-11-17.md).
 - **Decision unchanged:** keep this candidate `discovered` / `held` for historical-only evaluation. The CC0 licence is promising, but record-level upstream lineage remains unverified, the 1974 Tahiti–New Caledonia duplicate has conflicting scores, and the schema does not distinguish awarded results. No adapter, ingestion, canonical mapping, training or prediction use.
+
+
+### Post-merge evidence — PR #84 (2026-11-17)
+
+- PR #84 merged to `main` as `894159299b10c8cc10592f2949f69c8305605ffc`.
+- PR Actions run #? (`44157326940`) passed unit tests, formatting/lint, Git transport verification, live OpenFootball collection/audit, and artifact upload (artifact `14361971326`).
+- Post-merge `main` run `44157449171` also passed both test and live OpenFootball smoke-test jobs and uploaded artifact `14361307534`.
+- This is documentation/source-qualification evidence only. The international-results candidate remains held and is not ingested or used for prediction.
