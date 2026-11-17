@@ -155,3 +155,38 @@ A source can move from `discovered` to `access_checked`, `parser_tested`, `valid
 - Project-specific unresolved point: the engine's required workflow stores collected records in long-lived CSV datasets for downstream analytics/model evaluation. The published terms allow caching and derived analytics but do not clearly answer whether private long-term CSV archival and model-training use of bulk fixture/result records are permitted, or whether that would constitute prohibited bulk mirroring. Obtain written clarification from SportScore before implementing an adapter or storing its records.
 - Coverage has not yet been independently probed. The docs describe date-scoped fixtures and team schedules, but no 20-competition current-season coverage matrix, source-native update cadence, result reconciliation, or player/injury availability qualification has been completed. Do not count this source toward configured, observed, validated or active competition coverage yet.
 - Decision: `discovered` / `held`; no ingestion, CSV writes, source promotion, or prediction use. Reassess only after written confirmation of endpoint scope, internal storage/model-training permission, attribution obligations and the intended request cadence, followed by a read-only coverage/freshness probe and independent fixture/result reconciliation.
+
+
+### Additional M2 candidate screen — Flashscore, Sofascore and Football API (reviewed 2026-11-17)
+
+#### Flashscore / third-party Flashscore scraper — excluded pending express written consent
+
+- Candidate wrapper: https://github.com/clearfetch/flashscore-football-scraper. Its README advertises broad fixtures/results and detailed match statistics and says it retrieves Flashscore's feed without a login or API key.
+- This repository is a third-party scraper, not an independently licensed data provider. Its technical ability to read a public feed does not establish permission to collect or reuse the underlying data.
+- Flashscore's published Terms of Use state that the service is for personal use, prohibit automated requests that burden its servers, and prohibit embedding, aggregating, scraping or recreating site content without express consent. The terms also protect database content against extraction/re-utilisation of a substantial part without express consent.
+- Flashscore's own FAQ identifies Opta as its primary football data provider, so the scraper is not an independent source of football facts either.
+- Decision: **exclude from implementation unless Flashscore/Livesport provides explicit written permission** covering automated retrieval, long-term CSV storage, derived analytics and AI/prediction use. Do not reverse-engineer or call internal feeds.
+
+References:
+- Flashscore/Livesport Terms of Use: https://www.livesport.eu/terms-of-use/en
+- Flashscore data FAQ: https://www.flashscore.com/faq/data/
+- Third-party scraper README: https://github.com/clearfetch/flashscore-football-scraper
+
+#### Sofascore — excluded pending express written consent
+
+- Sofascore's Terms & Conditions, sections 2.8–2.9, protect its database against extraction or reuse of a substantial part without express consent and prohibit automated requests that overload its servers, reverse engineering, and scraping/aggregation/reproduction without consent.
+- Decision: **not an eligible website adapter** under current permissions. Reconsider only if written permission explicitly covers the project's collection and intended reuse.
+
+Reference: https://www.sofascore.com/terms-and-conditions
+
+#### Football API (footballapi.org) — not eligible for the no-key CSV engine
+
+- The published terms dated 2026-10-21 set the complimentary plan at 10 calls/minute and 50 calls/day using a complimentary key; this is not a keyless source.
+- The terms prohibit reselling, redistributing or republishing the data in bulk, downloading it in bulk to rebuild the collection, or using it to build a competing product. Those restrictions conflict with this engine's portable long-lived CSV repository and intended downstream data use.
+- Decision: **exclude** from this project. Do not create an account or request a key as a workaround.
+
+Reference: https://footballapi.org/terms
+
+#### Screening outcome
+
+None of these candidates passes the existing M2 acceptance gates. No adapter, provider observation, CSV ingestion, canonical mapping, source promotion or prediction use is authorized by this review. Continue searching for independently maintained sources whose own rights and access rules expressly permit automated collection, durable storage and the intended analytics/AI use.
