@@ -243,10 +243,21 @@ def audit_collection(
         result_age_days = (
             (audit_date - latest_result_date).days if latest_result_date else None
         )
-        past_without_results = sum(
+        past_fixture_count = sum(
             fixture["fixture_id"] in fixture_dates
             and fixture_dates[fixture["fixture_id"]] < audit_date
-            and fixture["fixture_id"] not in results_by_fixture
+            for fixture in competition_fixtures
+        )
+        past_fixtures_with_results = sum(
+            fixture["fixture_id"] in fixture_dates
+            and fixture_dates[fixture["fixture_id"]] < audit_date
+            and fixture["fixture_id"] in results_by_fixture
+            for fixture in competition_fixtures
+        )
+        past_without_results = past_fixture_count - past_fixtures_with_results
+        future_fixture_count = sum(
+            fixture["fixture_id"] in fixture_dates
+            and fixture_dates[fixture["fixture_id"]] > audit_date
             for fixture in competition_fixtures
         )
         future_without_results = sum(
@@ -254,6 +265,12 @@ def audit_collection(
             and fixture_dates[fixture["fixture_id"]] > audit_date
             and fixture["fixture_id"] not in results_by_fixture
             for fixture in competition_fixtures
+        )
+        fixture_catalogue_coverage = round(actual / expected * 100, 2) if expected else None
+        result_coverage = round(len(competition_results) / actual * 100, 2) if actual else None
+        past_result_coverage = (
+            round(past_fixtures_with_results / past_fixture_count * 100, 2)
+            if past_fixture_count else None
         )
 
         if latest_result_date is None:
@@ -274,13 +291,21 @@ def audit_collection(
             "name": item["name"],
             "expected_source_rows": expected,
             "normalized_fixture_rows": actual,
+            # Keep the legacy field for compatibility, but name its meaning explicitly.
+            "coverage_percent": fixture_catalogue_coverage,
+            "fixture_catalogue_coverage_percent": fixture_catalogue_coverage,
             "completed_results": len(competition_results),
             "fixtures_without_results": actual - len(competition_results),
+            "result_coverage_percent": result_coverage,
+            "past_fixture_count": past_fixture_count,
+            "past_fixtures_with_results": past_fixtures_with_results,
+            "past_fixtures_without_results": past_without_results,
+            "past_result_coverage_percent": past_result_coverage,
+            "future_fixture_count": future_fixture_count,
             "latest_completed_result_date": (
                 latest_result_date.isoformat() if latest_result_date else None
             ),
             "latest_result_age_days": result_age_days,
-            "past_fixtures_without_results": past_without_results,
             "future_fixtures_without_results": future_without_results,
             "standings_rows": sum(row["competition_id"] == competition_id for row in standings),
             "team_performance_rows": sum(
