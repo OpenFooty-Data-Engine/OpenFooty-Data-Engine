@@ -100,12 +100,19 @@ For each candidate, record:
 
 #### Independent spot-checks (2026-11-18)
 
-A manual, read-only cross-check against official UEFA matchday pages confirms the final scores for three flagged samples:
-- UCL Viking vs Bayern, 2026-10-13: UEFA confirms 3-3; duplicate halftime values in OpenLigaDB remain unresolved.
-- UEL AZ Alkmaar vs Hapoel Beer Sheva, 2026-10-15: UEFA confirms 2-1; the duplicate OpenLigaDB 0-0 After90Minutes row is wrong for this match. Keep raw evidence and quarantine until the correction is formally reconciled.
+PR #116 merged as `73685ee695fd7eb1f67368d9a686e245392c994c`; the probe now includes score-level sample rows to support manual comparison. Read-only checks against official DFB/Bundesliga and UEFA pages confirm these five clean samples:
+- 2. Bundesliga match 83509, VfL Bochum 0-1 Hertha BSC (2026-08-07), confirmed by [DFB matchday data](https://datencenter.dfb.de/competitions/3/seasons/current/matchday).
+- 2. Bundesliga match 83513, 1. FC Heidenheim 4-3 VfL Osnabrück (2026-08-08), confirmed by [DFB matchday data](https://datencenter.dfb.de/competitions/3/seasons/current/matchday).
+- UCL match 87388, Club Brugge 2-3 Aston Villa (2026-09-08), confirmed by [UEFA results](https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--champions-league-league-phase-fixtures-and-results/).
+- UEL match 87762, Omonia 1-0 Celta (2026-09-16), confirmed by [UEFA results](https://www.uefa.com/uefaeuropaleague/news/02a8-2174cafa5bb6-82bbc20c9b92-1000--2026-27-europa-league-all-the-league-phase-fixtures-and-results/).
+- UECL match 88279, Lugano 3-2 Crvena Zvezda (2026-10-15), confirmed by [UEFA results](https://www.uefa.com/uefaconferenceleague/news/02a8-2174cb200f25-b94693ddff4e-1000--2026-27-conference-league-all-the-league-phase-fixtures/).
+
+Three anomaly spot-checks also confirm the final scores:
+- UCL Viking vs Bayern, 2026-10-13: UEFA confirms 3-3; duplicate halftime values remain unresolved.
+- UEL AZ Alkmaar vs Hapoel Beer Sheva, 2026-10-15: UEFA confirms 2-1; the duplicate OpenLigaDB 0-0 After90Minutes row is wrong for this match. Preserve the raw conflict and quarantine pending formal reconciliation.
 - UECL Brighton vs Kauno Žalgiris, 2026-10-15: UEFA confirms 4-0; duplicate halftime values remain unresolved.
 
-These three spot-checks verify only the final score for these matches; they do not validate whole competitions, all fixture identities, kickoffs, halftime scores, or the rest of the provider feed. Evidence pages: [UCL](https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--champions-league-league-phase-fixtures-and-results/), [UEL](https://www.uefa.com/uefaeuropaleague/news/02a8-2174cafa5bb6-82bbc20c9b92-1000--2026-27-europa-league-all-the-league-phase-fixtures-and-results/), [UECL](https://www.uefa.com/uefaconferenceleague/news/02a8-2174cb200f25-b94693ddff4e-1000--2026-27-conference-league-all-the-league-phase-fixtures/).
+These eight checks verify only final scores for the listed matches; they do not validate whole competitions, all fixture identities, kickoff times, halftime scores, or the rest of the provider feed. The UEL conflicting 0-0 result is quarantined, not silently overwritten.
 
 ### Official league websites — restricted / held
 
