@@ -17,7 +17,7 @@ from urllib.request import Request, urlopen
 
 API_ROOT = "https://api.openligadb.de"
 SEASON = 2026
-CANDIDATE_SHORTCUTS = ("pl", "la1", "bl1", "bl2", "it1", "fr1", "nl1", "pt1", "ucl", "ucl2026", "uel2026", "uecl2026", "wm26", "wm2026", "wm2026_xlife", "wc2026")
+CANDIDATE_SHORTCUTS = ("pl", "la1", "bl1", "bl2", "it1", "fr1", "nl1", "pt1", "ucl", "uel2026", "uecl2026", "wm26")\nEXCLUDED_DUPLICATE_SHORTCUTS = {\n    "ucl2026": "duplicate Champions League catalogue row; 32 rows, zero finished flags and zero upcoming UTC kickoffs in the 2026-11-17 probe",\n    "wm2026": "duplicate World Cup catalogue row; 72 rows versus 104 for wm26 in the 2026-11-17 probe",\n    "wm2026_xlife": "partial World Cup duplicate; 48 rows and only 3 finished flags in the 2026-11-17 probe",\n    "wc2026": "empty World Cup duplicate; zero match rows in the 2026-11-17 probe",\n}
 USER_AGENT = "OpenFootyDataEngine/0.1 (read-only source qualification; contact: project maintainers)"
 CATALOGUE_FIELDS = ("leagueId", "leagueName", "leagueShortcut", "leagueSeason")
 
@@ -230,7 +230,7 @@ def run_probe(fetcher=fetch_json) -> dict:
             "Community-entered data is not editorially reviewed.",
             "Provider terms disclaim accuracy, completeness, and timeliness guarantees.",
             "A finished flag or result row is not an independently verified score.",
-            "ResultTypeID values are evidence only and require documented semantic verification.",
+            "Use resultTypeKind=After90Minutes for regulation-time scores; AfterExtraTime and AfterPenalties are separate knockout outcomes.",\n            "A finished flag or result row is not an independently verified score.",
             "Payload hashes support repeat-run comparison but do not establish source accuracy.",
             "No source activation, canonical identity mapping, or prediction use is authorized by this probe.",
         ],
