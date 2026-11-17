@@ -91,6 +91,25 @@ TEAM_ALIASES = {
     },
 }
 
+DETAIL_FIELDS = (
+    "competition",
+    "match_date_key",
+    "openligadb_match_id",
+    "openligadb_home",
+    "openligadb_away",
+    "openligadb_kickoff_utc",
+    "openligadb_finished",
+    "openligadb_after90_home",
+    "openligadb_after90_away",
+    "openfootball_fixture_id",
+    "openfootball_kickoff_date",
+    "openfootball_kickoff_time_local",
+    "openfootball_kickoff_timezone",
+    "openfootball_home_score",
+    "openfootball_away_score",
+    "score_comparison",
+)
+
 
 def normalize_name(value: object) -> str:
     text = unicodedata.normalize("NFKD", str(value or ""))
@@ -279,18 +298,19 @@ def build_audit(data_dir: Path) -> tuple[dict[str, Any], list[dict[str, str]]]:
 
 def write_audit(data_dir: Path, output_dir: Path) -> dict[str, Any]:
     summary, details = build_audit(data_dir)
+    summary["generated_at_utc"] = (
+        datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+    )
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "openligadb_cross_source_audit.json").write_text(
-        json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+        json.dumps(summary, indent=2, sort_keys=True) + "\\n", encoding="utf-8"
     )
-    fields = list(details[0]) if details else []
     with (output_dir / "openligadb_cross_source_audit.csv").open(
         "w", encoding="utf-8", newline=""
     ) as handle:
-        writer = csv.DictWriter(handle, fieldnames=fields)
-        if fields:
-            writer.writeheader()
-            writer.writerows(details)
+        writer = csv.DictWriter(handle, fieldnames=DETAIL_FIELDS)
+        writer.writeheader()
+        writer.writerows(details)
     return summary
 
 
