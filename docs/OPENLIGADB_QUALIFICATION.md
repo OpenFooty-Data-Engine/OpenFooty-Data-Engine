@@ -8,6 +8,8 @@ The probe is deliberately not an ingestion adapter. It does not write CSV files,
 
 ## Run
 
+A GitHub Actions workflow named **Qualify OpenLigaDB Source** runs weekly on Sunday at 07:30 UTC and can also be started manually with `workflow_dispatch`. It uploads the JSON report as a 90-day artifact, including a report from a failed probe where available.
+
 From the repository root:
 
 ```bash
