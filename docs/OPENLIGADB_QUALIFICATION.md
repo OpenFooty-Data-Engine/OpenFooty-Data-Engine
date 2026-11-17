@@ -1,48 +1,66 @@
-# OpenLigaDB qualification probe
+# OpenLigaDB qualification and adapter status
 
-## Purpose
+## Scope decision
 
-OpenLigaDB is a candidate no-key public football-data API. It is not a website-page adapter and must remain a separate, read-only source candidate until the project owner accepts the broader source scope and the data passes independent reconciliation.
+On 2026-11-17 the project owner explicitly authorized expansion from website-only collection to documented public APIs that require no API key, subscription or payment. OpenLigaDB is the first API adapter. It is permitted to collect provider-native observations, but those observations remain quarantined from canonical fixtures/results and the prediction pipeline.
 
-The probe is deliberately not an ingestion adapter. It does not write CSV files, create canonical team/competition links, or make any competition prediction-ready.
+## Live catalogue evidence
 
-## Run
+The corrected probe in GitHub Actions run `44053171617` parsed all four documented lower-camel-case catalogue fields for all 88 returned catalogue rows and found 88 distinct shortcuts. Of the seven configured target shortcuts, the 2026 catalogue contained:
+- Premier League (`pl`): 380 matches, 100 finished flags/result rows, 280 future fixtures with explicit UTC kickoffs.
+- La Liga (`la1`): 380 matches, 109 finished flags/result rows, 261 future fixtures with explicit UTC kickoffs.
+- Bundesliga (`bl1`): 306 matches, 81 finished flags/result rows, 225 future fixtures with explicit UTC kickoffs.
+- Serie A (`it1`), Ligue 1 (`fr1`), Eredivisie (`nl1`) and Primeira Liga (`pt1`) were absent from that catalogue response.
 
-A GitHub Actions workflow named **Qualify OpenLigaDB Source** runs weekly on Sunday at 07:30 UTC, on main-branch changes to the probe/workflow/tests, and can also be started manually with `workflow_dispatch`. It uploads the JSON report as a 90-day artifact, including a report from a failed probe where available.
+These are provider-returned counts, not independently verified fixture or score counts.
 
-From the repository root:
+## Adapter operation
+
+Run from the repository root:
 
 ```bash
-python -m openfooty.openligadb_probe
+openfooty collect-openligadb
 ```
 
-The command makes one season-catalogue request and, for each configured candidate shortcut actually present in that catalogue, one season-match request. It prints a JSON report to stdout and exits nonzero if a requested candidate endpoint fails. The report includes deterministic SHA-256 hashes of the catalogue and each league payload, a complete compact inventory of the provider-returned season catalogue (league ID, name, shortcut, and season), a sample of provider-native match/team IDs, and a count of the provider's result-type IDs. These are evidence for repeat-run comparison and later semantic review; they do not establish that a score is a full-time result.
+The adapter:
+1. Reads the documented 2026 season catalogue.
+2. Reads the global result-type catalogue as semantic reference data.
+3. Retrieves each available target league's group list.
+4. Polls `getlastchangedate` for each group and fetches the full season payload only when a change is detected (or `--force` is supplied).
+5. Uses staggered requests and bounded exponential backoff, with a descriptive User-Agent.
+6. Upserts provider-native match observations to `provider_match_observations.csv` using the source ID, league shortcut, season and provider match ID.
+7. Persists change-marker state in `data/cache/openligadb_state.json`.
 
-The probe currently checks season start year 2026 and the candidate shortcuts `pl`, `la1`, `bl1`, `it1`, `fr1`, `nl1`, and `pt1`. Availability is determined from the provider's live season catalogue; absent shortcuts are reported as unavailable, not guessed or substituted. The full catalogue inventory makes it possible to distinguish genuinely unsupported competitions from a mismatch in the candidate shortcut list.
+The change-marker cache and observation CSV must both be persisted between scheduled runs. If the cache is missing, the adapter deliberately performs a fresh collection.
 
-## Provider conditions and risks
+## Quarantine and non-promotion rules
 
-- API access is currently documented as free and without registration or an API key.
-- Data is licensed under ODbL 1.0. Public attribution is required; redistribution of an adapted database invokes share-alike obligations.
-- Team names, crests, logos, and externally hosted team images are not covered by the data licence.
-- The provider asks consumers to poll `getlastchangedate` before downloading full data, cache responses, stagger requests, and use exponential backoff for HTTP 429/5xx.
-- During live matches, the provider asks for no more than one request every 30–60 seconds per league; outside live matches, only a few requests per day are usually needed.
-- Data is entered by registered users and is not editorially reviewed. The provider disclaims accuracy, completeness, and timeliness guarantees.
+- No canonical team IDs or fixture IDs are created.
+- No rows are written to canonical `fixtures.csv` or `results.csv`.
+- Raw `matchResults` JSON and result-type IDs are retained, with the result-type catalogue, for audit and later reconciliation.
+- Every row has `result_verification_status=unverified`.
+- No OpenLigaDB observation may feed derived standings, team performance, model training, or predictions at this stage.
+- Team names, logos and crests must not be treated as licensed brand assets.
 
-Official references:
-- API documentation: https://api.openligadb.de/index.html
-- Data licence: https://www.openligadb.de/en/license
+## Provider terms and licence
+
 - API terms: https://www.openligadb.de/en/terms-of-use
+- Data licence: https://www.openligadb.de/en/license
+- API documentation: https://api.openligadb.de/index.html
+- API access is currently free without registration or an API key.
+- Poll change markers, cache responses, stagger requests, use a descriptive User-Agent and exponential backoff for HTTP 429/5xx.
+- During live matches, the provider asks for no more than one request every 30–60 seconds per league; outside live matches, only a few requests per day are usually enough.
+- Public attribution is mandatory. Redistribution of a modified database invokes ODbL 1.0 share-alike obligations.
 
-## Acceptance gate before adapter implementation
+The provider states that its data is entered and maintained by registered users without editorial review and carries no accuracy, completeness or timeliness warranty.
 
-1. Run the probe and retain the raw report as a dated qualification artifact.
-2. Verify current-season competition catalogue and source-native match/team/league identifiers.
-3. Confirm the API's exact current-season fixture counts and distinguish future fixtures from finished matches.
-4. Inspect result types and ensure final scores are taken only from the appropriate full-time result record; do not infer a score from a finished flag.
-5. Reconcile a representative sample of fixtures, kickoff instants, teams, and final scores against a genuinely independent, permitted reference.
-6. Repeat the probe on separate days to measure update latency and missing-result behaviour.
-7. Document ODbL attribution and share-alike handling before redistributing any adapted database.
-8. Only then propose a separate adapter. Keep the provider at `discovered` or `access_checked` until all evidence passes.
+## Remaining acceptance gates
 
-A probe success is not source validation. No OpenLigaDB record may enter the prediction pipeline solely because the API returned HTTP 200 or a structurally valid JSON response.
+1. Pass adapter unit tests and the full project CI.
+2. Run the live collection and retain the CSV/report artifact.
+3. Reconcile representative provider-native teams, fixtures and kickoff instants against an independent permitted source.
+4. Reconcile full-time score semantics using the documented result-type catalogue and an independent permitted reference.
+5. Repeat collections on separate days to measure freshness, missing results and correction behaviour.
+6. Only after those gates pass, propose a separate promotion/mapping PR. No automatic promotion is allowed.
+
+A structurally valid API response is not proof of data correctness. Until the gates pass, OpenLigaDB is a quarantined observation source, not a validated or prediction-ready source.
