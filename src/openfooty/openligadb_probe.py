@@ -148,6 +148,16 @@ def run_probe(fetcher=fetch_json) -> dict:
     if not isinstance(catalogue, list):
         raise TypeError("OpenLigaDB league catalogue must be a JSON array")
 
+    catalogue_leagues = [
+        {
+            "league_id": item.get("LeagueId"),
+            "league_name": item.get("LeagueName"),
+            "league_shortcut": item.get("LeagueShortcut"),
+            "league_season": item.get("LeagueSeason"),
+        }
+        for item in catalogue
+        if isinstance(item, dict)
+    ]
     by_shortcut = {
         str(item.get("LeagueShortcut", "")).casefold(): item
         for item in catalogue
@@ -178,6 +188,12 @@ def run_probe(fetcher=fetch_json) -> dict:
         "observed_at_utc": observed_at,
         "catalogue_rows": len(catalogue),
         "catalogue_payload_sha256": _payload_sha256(catalogue),
+        "catalogue_leagues": catalogue_leagues,
+        "catalogue_shortcuts": sorted({
+            str(item.get("LeagueShortcut", "")).casefold()
+            for item in catalogue
+            if isinstance(item, dict) and item.get("LeagueShortcut")
+        }),
         "candidate_shortcuts": list(CANDIDATE_SHORTCUTS),
         "available_candidate_shortcuts": [
             row["league_shortcut"] for row in reports
