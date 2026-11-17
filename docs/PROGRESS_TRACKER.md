@@ -17,6 +17,16 @@ Three text files duplicate competitions already present in the original eight-fi
 
 All OpenFootball regional repositories remain one source family, not independent corroboration. Candidate output is isolated under `data/candidates/openfootball_text`; the collector never writes to canonical `data/processed`. Layer 7 remains BLOCKED.
 
+## OpenLigaDB expanded target discovery — PR #114 pending merge
+
+PR #114 extends the read-only OpenLigaDB probe to 2. Bundesliga, UEFA Champions League, Europa League, Conference League and World Cup 2026. The latest live probe found eight available target shortcuts: `pl`, `la1`, `bl1`, `bl2`, `ucl`, `uel2026`, `uecl2026`, `wm26`. Four configured shortcuts (`it1`, `fr1`, `nl1`, `pt1`) were absent from the 2026 catalogue.
+
+Live 2026 counts: PL 380/100 finished; La Liga 380/109; Bundesliga 306/81; 2. Bundesliga 306/99; UCL 144/72; UEL 144/72; UECL 108/54; World Cup 104/104. All finished club matches had at least one `After90Minutes` result. The public `/getresulttypes` endpoint maps HalfTime, After90Minutes, Unknown, AfterExtraTime and AfterPenalties; the probe now uses `resultTypeKind`, not numeric IDs.
+
+Quality issues found: UCL match 87412 has conflicting duplicate halftime scores; UEL match 87778 has conflicting duplicate After90Minutes scores (2-1 and 0-0) and duplicate halftime rows; UECL match 88290 has conflicting duplicate halftime scores. Quarantine the UEL match and retain all duplicate evidence. The World Cup `wm26` sample has 104 Unknown result-kind rows; 95 finished matches lack After90Minutes and must not be used until semantics are clarified. Duplicate catalogue shortcuts `ucl2026`, `wm2026`, `wm2026_xlife`, and `wc2026` are excluded from recurring probes.
+
+Combined discovery coverage is 15/20 target competitions, not prediction readiness: 10 current-season OpenFootball candidates plus five unique OpenLigaDB targets (2.Bundesliga, UCL, UEL, UECL, World Cup). Five target gaps remain (Segunda División, Serie B, Ligue 2, Saudi Pro League, AFCON 2027). OpenLigaDB remains probe-only, user-entered and unverified; it supplies no detailed possession/shots/corners/tactical feed. Layer 7 remains BLOCKED.
+
 ## Layer status
 
 | Layer | Scope | Status | Current evidence / remaining acceptance work |
