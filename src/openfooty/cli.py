@@ -175,10 +175,9 @@ def main() -> None:
             source_file_modified = source.file_last_commit_at(
                 item["repository"], item["path"]
             )
-            source_file_modified_dt = datetime.fromisoformat(source_file_modified)
-            source_age_days = (
-                datetime.now(timezone.utc) - source_file_modified_dt.astimezone(timezone.utc)
-            ).days
+            source_file_modified_dt = datetime.fromisoformat(source_file_modified).astimezone(timezone.utc)
+            source_file_modified_utc = source_file_modified_dt.isoformat(timespec="seconds").replace("+00:00", "Z")
+            source_age_days = (datetime.now(timezone.utc) - source_file_modified_dt).days
             fixture_dates = [row["kickoff_date"] for row in rows["fixtures"]]
             fixture_date_by_id = {
                 row["fixture_id"]: row["kickoff_date"] for row in rows["fixtures"]
@@ -188,6 +187,18 @@ def main() -> None:
                 for row in rows["results"]
                 if row["fixture_id"] in fixture_date_by_id
             ]
+            latest_result_date = max(result_dates) if result_dates else ""
+            latest_result_age_days = (
+                (datetime.now(timezone.utc).date() - date.fromisoformat(latest_result_date)).days
+                if latest_result_date else None
+            )
+            freshness_status = (
+                "fresh"
+                if source_age_days <= catalogue["freshness_max_age_days"]
+                and latest_result_age_days is not None
+                and latest_result_age_days <= catalogue["freshness_max_age_days"]
+                else "stale"
+            )
             report["competitions"].append({
                 "competition_id": item["competition_id"],
                 "season_id": item["season_id"],
@@ -195,12 +206,10 @@ def main() -> None:
                 "path": item["path"],
                 "licence": item["licence"],
                 "source_commit": source.commit_sha(item["repository"]),
-                "source_file_last_modified_at_utc": source_file_modified,
+                "source_file_last_modified_at_utc": source_file_modified_utc,
                 "source_age_days": source_age_days,
                 "freshness_max_age_days": catalogue["freshness_max_age_days"],
-                "freshness_status": (
-                    "fresh" if source_age_days <= catalogue["freshness_max_age_days"] else "stale"
-                ),
+                "freshness_status": freshness_status,
                 "source_url": source.source_url(
                     item["repository"], item["path"], ref=catalogue["ref"]
                 ),
@@ -215,7 +224,8 @@ def main() -> None:
                 "fixture_date_end": max(fixture_dates) if fixture_dates else "",
                 "results_parsed": len(rows["results"]),
                 "result_date_start": min(result_dates) if result_dates else "",
-                "result_date_end": max(result_dates) if result_dates else "",
+                "result_date_end": latest_result_date,
+                "latest_result_age_days": latest_result_age_days,
                 "scheduled_fixtures": sum(
                     row["status"] == "scheduled" for row in rows["fixtures"]
                 ),
