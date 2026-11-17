@@ -380,3 +380,13 @@ References reviewed:
 - https://www.football-charts.com/csv-downloads
 - https://www.football-charts.com/data/quality
 - https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing
+
+### martj42 international results — historical World Cup / AFCON candidate (reviewed 2026-11-17)
+
+- Repository: https://github.com/martj42/international_results (`master`); pinned commit `b0948cb558c927c357db4067eac5b37b96d0e4bb` (2026-10-31T10:12:59Z).
+- Licence: repository includes CC0 1.0. README says records were gathered from Wikipedia, RSSSF and individual football associations, but supplies no record-level citations. The repository is separate from the OpenFootball project family, but the rights/provenance of every upstream contribution cannot be established from the available material.
+- Read-only audit report: [INTERNATIONAL_RESULTS_AUDIT_2026-11-17.md](INTERNATIONAL_RESULTS_AUDIT_2026-11-17.md). Retrieval timestamp: 2026-11-17T19:20:00+03:00. The report records pinned Git blob SHAs and SHA-256 hashes for the CSV files.
+- Actual `results.csv`: 49,940 rows from 1872-11-30 to 2026-10-06, not the README's stale 49,459 rows through 2024. It contains 1,068 FIFA World Cup final-tournament rows, 8,771 World Cup qualifying rows, 845 African Cup of Nations final-tournament rows and 2,387 AFCON qualifying rows. The 2026 World Cup has 104 rows; the 2025 AFCON edition has 52 rows across December 2025 and January 2026.
+- Quality findings: no missing scores or malformed dates, but one conflicting duplicate key (Tahiti–New Caledonia, 1974-02-17: 2-1 and 1-2). The CSV has no source-native match IDs, kickoff times, time zones, or upcoming fixtures. `shootouts.csv` has 700 rows, with 431 blank first-shooter values. `goalscorers.csv` has 47,914 rows and a nine-column schema that differs from the README; scorer/assist fields are incomplete.
+- A targeted five-match official FIFA/CAF spot-check found four ordinary played scores matching and one AFCON 2025 final row that matches CAF's later 3-0 forfeit ruling but not the played 1-0 Senegal result. The source schema has no outcome-type field to distinguish these semantics.
+- Decision: `discovered` / `held` for historical-only evaluation. Not validated, not active, not a future-fixture source, and no competition coverage credit. Do not add an adapter, ingest into canonical CSVs, train, or predict from this source until upstream rights/provenance, duplicate handling, and awarded-result semantics are resolved.
