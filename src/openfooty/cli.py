@@ -38,7 +38,10 @@ def main() -> None:
                 f"({item['season_id']}; {item['path']})"
             )
     elif args.command == "collect-openfootball":
+        import json
+
         from .adapters.openfootball import OpenFootballAdapter
+        from .audit import audit_collection
         from .adapters.openfootball_git import OpenFootballGitSource
         from .catalogue import load_competitions
         from .csv_store import CsvStore
@@ -77,6 +80,18 @@ def main() -> None:
         print("CSV upsert totals: " + ", ".join(
             f"{dataset}={count}" for dataset, count in sorted(totals.items())
         ))
+
+        report = audit_collection(store, catalogue)
+        report_path = Path(args.data_dir) / "collection_audit.json"
+        report_path.write_text(
+            json.dumps(report, indent=2, sort_keys=True) + "\\n",
+            encoding="utf-8",
+        )
+        print(json.dumps(report["summary"], sort_keys=True))
+        if not report["summary"]["passed"]:
+            for error in report["errors"]:
+                print(f"AUDIT ERROR: {error}")
+            raise SystemExit(1)
     elif args.command == "status":
         from . import __version__
 
