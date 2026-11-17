@@ -123,6 +123,7 @@ def parse_match_observations(
             "team2_name": str(team2.get("teamName") or ""),
             "match_results_json": json.dumps(results, sort_keys=True, ensure_ascii=False),
             "result_type_ids_json": json.dumps(result_type_ids_for_match),
+            "result_type_catalogue_json": json.dumps(result_type_catalogue or [], sort_keys=True, ensure_ascii=False),
             "last_update_utc": str(match.get("lastUpdateDateTime") or ""),
             "result_verification_status": "unverified",
             "source_url": (
