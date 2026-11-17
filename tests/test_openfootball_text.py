@@ -1,0 +1,104 @@
+from pathlib import Path
+
+import pytest
+
+from openfooty.adapters.openfootball_text import OpenFootballTextAdapter
+from openfooty.adapters.openfootball_text_git import OpenFootballTextGitSource
+
+
+def _parse(text):
+    return OpenFootballTextAdapter().parse_season(
+        text,
+        competition_id="test-league",
+        competition_name="Test League",
+        country="Testland",
+        season_id="test-league:2026-27",
+        season_start_year=2026,
+        source_url="https://raw.githubusercontent.com/openfootball/europe/master/test/2026-27_test.txt",
+        retrieved_at_utc="2026-11-18T10:00:00Z",
+    )
+
+
+def test_parses_finished_and_scheduled_fixtures_without_imputing_scores():
+    parsed = _parse(
+        "= Test League 2026/27\n"
+        "▪ Matchday 1\n"
+        "  Fri Aug 21 2026\n"
+        "    20:45  Home FC  v Away FC  2-1 (1-0)\n"
+        "  Sat Aug 22\n"
+        "    15:00  Third FC v Fourth FC\n"
+    )
+
+    assert len(parsed["fixtures"]) == 2
+    assert parsed["fixtures"][0]["status"] == "finished"
+    assert parsed["fixtures"][1]["status"] == "scheduled"
+    assert len(parsed["results"]) == 1
+    assert parsed["results"][0]["home_score"] == "2"
+    assert parsed["results"][0]["half_time_away_score"] == "0"
+    assert parsed["fixtures"][1]["kickoff_date"] == "2026-08-22"
+    assert parsed["fixtures"][1]["kickoff_time_local"] == "15:00"
+
+
+def test_infers_year_rollover_when_source_omits_year():
+    parsed = _parse(
+        "▪ Matchday 1\n"
+        "  Fri Dec 25 2026\n"
+        "    12:00  Winter FC v Holiday FC\n"
+        "  Sat Jan 2\n"
+        "    12:00  New Year FC v January FC\n"
+    )
+    assert [row["kickoff_date"] for row in parsed["fixtures"]] == [
+        "2026-12-25", "2027-01-02"
+    ]
+
+
+def test_parses_score_without_half_time_score_and_keeps_provenance():
+    parsed = _parse(
+        "▪ Final\n"
+        "  Sun May 2 2027\n"
+        "    18:00  Home FC v Away FC  1-0 @ City Stadium\n"
+    )
+    fixture = parsed["fixtures"][0]
+    result = parsed["results"][0]
+    assert fixture["venue"] == "City Stadium"
+    assert result["home_score"] == "1"
+    assert result["half_time_home_score"] == ""
+    assert fixture["source_id"] == "openfootball_football_txt"
+    assert fixture["source_url"].startswith("https://raw.githubusercontent.com/openfootball/")
+
+
+def test_rejects_empty_or_unparseable_content():
+    with pytest.raises(ValueError):
+        _parse("   ")
+    with pytest.raises(ValueError):
+        _parse("No fixture rows here")
+
+
+@pytest.mark.parametrize("repository", [
+    "attacker/world",
+    "openfootball/../secrets",
+    "openfootball/world.git/../../private",
+])
+def test_repository_allowlist_rejects_other_paths(repository):
+    with pytest.raises(ValueError):
+        OpenFootballTextGitSource.validate_repository(repository)
+
+
+@pytest.mark.parametrize("path", [
+    "../secret.txt",
+    "/absolute/file.txt",
+    "season/../../secret.txt",
+    "season/matches.json",
+])
+def test_source_path_validation_rejects_unsafe_or_wrong_format(path):
+    with pytest.raises(ValueError):
+        OpenFootballTextGitSource.validate_path(path)
+
+
+def test_source_url_is_raw_file_url():
+    assert OpenFootballTextGitSource.source_url(
+        "openfootball/europe", "france/2026-27_fr1.txt"
+    ) == (
+        "https://raw.githubusercontent.com/openfootball/europe/master/"
+        "france/2026-27_fr1.txt"
+    )
