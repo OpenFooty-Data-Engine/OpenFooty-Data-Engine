@@ -83,7 +83,7 @@ The eight configured 2026/27 domestic league files are the Premier League, Champ
 
 ## OpenLigaDB public API observations
 
-The scheduled **Collect Football Data** workflow now runs the OpenLigaDB no-key API adapter after the OpenFootball collection. It polls the documented group change markers and retrieves full season payloads only when those markers change. The workflow caches both `data/cache/openligadb_state.json` and `data/processed/provider_match_observations.csv` across runs, then uploads the provider-native observations with the other CSV artifacts for 90 days.
+The scheduled **Collect Football Data** workflow now runs the OpenLigaDB no-key API adapter after the OpenFootball collection. It polls one documented current-group change marker per available league each daily run and retrieves the full season payload only when that marker changes. The weekly qualification probe separately inspects the full candidate season payloads. This keeps routine API polling conservative. The workflow caches both `data/cache/openligadb_state.json` and `data/processed/provider_match_observations.csv` across runs, then uploads the provider-native observations with the other CSV artifacts for 90 days.
 
 The OpenLigaDB output is deliberately separate from canonical `fixtures.csv` and `results.csv`. Its raw result payloads, provider-native team IDs and match IDs, result-type catalogue, source URL, retrieval time and hash are retained in `provider_match_observations.csv`. All rows are marked `result_verification_status=unverified`; they do not feed derived standings/team performance or predictions.
 
