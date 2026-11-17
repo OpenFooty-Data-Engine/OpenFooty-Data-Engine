@@ -303,7 +303,7 @@ def write_audit(data_dir: Path, output_dir: Path) -> dict[str, Any]:
     )
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "openligadb_cross_source_audit.json").write_text(
-        json.dumps(summary, indent=2, sort_keys=True) + "\\n", encoding="utf-8"
+        json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
     with (output_dir / "openligadb_cross_source_audit.csv").open(
         "w", encoding="utf-8", newline=""
