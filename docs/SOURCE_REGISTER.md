@@ -1,6 +1,6 @@
 # Public Source Register
 
-Last reviewed: 2026-11-17
+Last reviewed: 2026-11-18
 
 This register distinguishes data feeds that have a clear reuse grant from ordinary sports websites whose automated-access and reuse rules still need review. A public URL is not, by itself, permission to crawl or republish its contents.
 
