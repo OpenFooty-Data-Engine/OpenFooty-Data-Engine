@@ -35,6 +35,8 @@ This tracker records implementation separately from verification. Statuses are e
 Actions run `44060793385` completed on `main` via manual dispatch. It uploaded artifact `openfooty-csv-44060793385` (ID `14316714630`), containing eight CSV datasets and two JSON reports. The artifact contains 2,916 OpenFootball fixtures, 441 results, 156 teams, and 1,066 OpenLigaDB observations. Both collector steps and artifact upload succeeded. M1 first-run execution/artifact delivery are verified; repeat-run cache persistence and unchanged-marker behavior remain open. See [the full audit](COMBINED_COLLECTION_AUDIT_2026-11-17.md).
 
 
+### OpenFootball freshness finding
+
 The 2026-11-17 combined artifact contained 2,916 fixtures and 441 completed results across eight competitions. The latest completed result in every competition was 2026-09-20 (58 days old), and 447 past-dated fixtures had no result row. Result rows cover 15.12% of all fixture rows and 49.66% of past-dated fixtures. The old audit `coverage_percent=100` represented fixture-catalogue coverage, not result completeness; audit v4 adds explicit result-coverage fields. Keep the source at `parser_tested`, not `validated` or `active`.
 
 ### OpenLigaDB La Liga roster failure
