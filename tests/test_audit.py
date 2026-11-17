@@ -75,7 +75,14 @@ def test_audit_warns_when_results_are_stale_and_past_fixtures_are_unreported(tmp
     assert report["summary"]["passed"] is True
     assert detail["latest_completed_result_date"] == "2026-09-20"
     assert detail["latest_result_age_days"] == 58
+    assert detail["past_fixture_count"] == 2
+    assert detail["past_fixtures_with_results"] == 1
     assert detail["past_fixtures_without_results"] == 1
+    assert detail["past_result_coverage_percent"] == 50.0
+    assert detail["fixture_catalogue_coverage_percent"] == 100.0
+    assert detail["coverage_percent"] == 100.0  # legacy alias: fixture catalogue only
+    assert detail["result_coverage_percent"] == 50.0
+    assert detail["future_fixture_count"] == 0
     assert detail["future_fixtures_without_results"] == 0
     assert any("freshness threshold" in warning for warning in report["warnings"])
     assert any("past-dated fixtures without results" in warning for warning in report["warnings"])
