@@ -41,12 +41,12 @@ def test_parses_finished_and_scheduled_fixtures_without_imputing_scores():
 
 def test_parses_score_between_home_and_away_team_names():
     parsed = _parse(
-        "▪ 1st Phase - 1\\n"
-        "  Fri Jul 31 2026\\n"
-        "    20:00   Dundee United  1-1 (1-0)  Rangers\\n"
-        "  Sat Aug 1\\n"
-        "    15:00   Falkirk  0-2 (0-1)  St. Mirren\\n"
-        "    17:30   Aberdeen  2-1 (0-1)  Heart of Midlothian\\n"
+        "▪ 1st Phase - 1\n"
+        "  Fri Jul 31 2026\n"
+        "    20:00   Dundee United  1-1 (1-0)  Rangers\n"
+        "  Sat Aug 1\n"
+        "    15:00   Falkirk  0-2 (0-1)  St. Mirren\n"
+        "    17:30   Aberdeen  2-1 (0-1)  Heart of Midlothian\n"
     )
     assert len(parsed["fixtures"]) == 3
     assert len(parsed["results"]) == 3
