@@ -166,3 +166,36 @@ def test_candidate_shortcuts_include_current_season_second_division_and_uefa_com
     assert {"bl2", "ucl", "uel2026", "uecl2026", "wm26"} <= set(CANDIDATE_SHORTCUTS)
     assert not {"ucl2026", "wm2026", "wm2026_xlife", "wc2026"} & set(CANDIDATE_SHORTCUTS)
     assert set(EXCLUDED_DUPLICATE_SHORTCUTS) == {"ucl2026", "wm2026", "wm2026_xlife", "wc2026"}
+
+
+def test_summarize_league_flags_duplicate_result_kinds_and_missing_regulation_scores():
+    report = summarize_league(
+        {"leagueId": 999, "leagueName": "Test Cup", "leagueShortcut": "testcup"},
+        [
+            {
+                "matchID": 9001,
+                "matchIsFinished": True,
+                "matchResults": [
+                    {"resultTypeKind": "After90Minutes", "resultTypeID": 2},
+                    {"resultTypeKind": "After90Minutes", "resultTypeID": 2},
+                ],
+            },
+            {
+                "matchID": 9002,
+                "matchIsFinished": True,
+                "matchResults": [
+                    {"resultTypeKind": "Unknown", "resultTypeID": 3},
+                ],
+            },
+        ],
+        observed_at_utc="2026-11-17T10:00:00Z",
+    )
+    assert report["finished_without_after_90_minutes"] == 1
+    assert report["finished_with_unknown_result_kind"] == 1
+    assert report["matches_by_result_type_kind"] == {
+        "After90Minutes": 1,
+        "Unknown": 1,
+    }
+    assert report["duplicate_result_type_kind_matches"] == {
+        "After90Minutes": [9001],
+    }
