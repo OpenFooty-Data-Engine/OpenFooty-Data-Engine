@@ -31,7 +31,7 @@ The adapter:
 6. Upserts provider-native match observations to `provider_match_observations.csv` using the source ID, league shortcut, season and provider match ID.
 7. Persists change-marker state in `data/cache/openligadb_state.json`.
 
-The change-marker cache and observation CSV must both be persisted between scheduled runs. If the cache is missing, the adapter deliberately performs a fresh collection.
+The change-marker cache and observation CSV must both be persisted between scheduled runs. If either is missing, the adapter deliberately performs a fresh collection. Routine polling is intentionally limited to the current group; the weekly qualification probe performs the broader season review.
 
 ## Quarantine and non-promotion rules
 
