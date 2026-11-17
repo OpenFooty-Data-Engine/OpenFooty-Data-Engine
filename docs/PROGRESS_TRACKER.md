@@ -1,6 +1,6 @@
 # OpenFooty Data Engine — Progress Tracker
 
-Last reconciled: 2026-11-17 (UTC; PR #49 merged; automated OpenLigaDB cross-source audit added)  
+Last reconciled: 2026-11-17 (UTC; PR #51 merged; Football Charts source screen recorded)  
 Repository: [Cyber-Ghorst/OpenFooty-Data-Engine](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine)
 
 This tracker records implementation separately from verification. Statuses are evidence-based and must not be upgraded merely because code has been committed.
@@ -143,3 +143,11 @@ For every layer status change, record the evidence: commit/PR, test or workflow 
 - **New M2 candidate — Football Charts:** its historical match/goal-timing dataset is published CC BY 4.0, but covers completed seasons only through July 2026 and documents quality caveats. Its live API offers a no-key tier, but the free terms are personal/research only, prohibit raw redistribution, and require a commercial plan for apps used by others. Upstream match-data lineage is not clear in the reviewed materials. Decision: historical snapshot held for possible historical-only review; live API excluded from the public-app pipeline. No probe or ingestion performed. See SOURCE_REGISTER.md.
 - **M2 outcome unchanged:** no new independent current-season source has passed. OpenFootball remains parser_tested; OpenLigaDB remains probe_only/quarantined.
 - **Next operational checkpoint:** the first natural scheduled collection after PR #49 merge is due 2026-11-18 at 06:15 UTC (09:15 EAT). Confirm schedule event, successful collection, audit JSON/CSV generation, and artifact upload before marking Layer 10 schedule acceptance.
+
+
+### Continuation update — PR #51 merged; Football Charts source decision reconciled (2026-11-17)
+
+- **PR #51 — merged:** the source-register review of Football Charts is now on `main` as commit `29d43a3b1ae7370a01842b3849b1b8ee8547fd06`. The PR-head Actions run #249 (`44122702908`) passed both the Python test/Ruff job and the live OpenFootball source smoke test; the smoke-test CSV/audit artifact `openfooty-live-source-smoke-44122702908` (artifact ID `14345517667`) was uploaded. This is PR validation evidence; it is not the scheduled combined collection run.
+- **Football Charts decision:** the historical CC BY 4.0 snapshot remains held for possible historical-only evaluation after provenance and data-quality review. The free API remains excluded from this public-app pipeline under its personal/research-only terms and commercial-use restriction. Unclear upstream lineage prevents treating it as independent corroboration. No API call, dataset download, scraping, adapter, CSV ingestion, or prediction use was performed.
+- **M2 outcome unchanged:** no new independent current-season source has passed. OpenFootball remains `parser_tested` with a material freshness warning; OpenLigaDB remains `probe_only` and quarantined, including the unresolved La Liga roster contamination. No records are promoted to canonical prediction inputs.
+- **Next operational checkpoint:** observe the natural daily `schedule` event for **2026-11-18 06:15 UTC (09:15 East Africa Time)**. Verify that the combined collection actually starts, cache/state is restored, the OpenLigaDB cross-source audit JSON and CSV are generated, and all expected outputs are included in the uploaded artifact. A PR push, smoke-test workflow, or manual dispatch does not satisfy scheduled-trigger acceptance. Layer 10 schedule acceptance remains pending until this evidence is inspected.
