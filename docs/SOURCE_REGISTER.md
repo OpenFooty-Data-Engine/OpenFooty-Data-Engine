@@ -123,3 +123,23 @@ A source can move from `discovered` to `access_checked`, `parser_tested`, `valid
 - The data page describes CSV/JSON downloads and regenerated event dates, but no exact automated-access permission or robots.txt rule was verified in this review. The direct robots.txt retrieval was unavailable to the review tool; do not infer permission from that failure.
 - Decision: hold as an event-calendar reference only. Do not count it as match-level coverage, build a collector adapter, or use it to validate match fixtures/results until a fresh downloadable snapshot, source lineage, robots/access rules, and comprehensive per-match coverage are independently verified.
 
+## Additional candidate screening — 2026-11-17
+
+### OpenFootball football.db / community index repositories — not independent
+
+- The OpenFootball support material describes `football.db` as a volunteer-maintained public-domain dataset with no fixed update schedule or guarantee; updates depend on community contributions. It belongs to the same OpenFootball project family and therefore cannot independently corroborate OpenFootball fixture or result freshness.
+- The `withqwerty/open-football` repository is a curated index of datasets and tools, not an independent match-data provider. It points back to already reviewed sources, including OpenFootball, footballcsv, and restricted Football-Data.co.uk.
+- Decision: do not count either item as a new provider or independent corroboration. OpenFootball family repositories may still be evaluated as coverage extensions, but must retain the same family-level provenance and freshness caveats.
+- References: https://github.com/openfootball/help ; https://github.com/withqwerty/open-football
+
+### FootballAPIs catalogue — not a match-data source
+
+- https://footballapis.com/api/ describes itself as a read-only catalogue of football-data API providers, plans, endpoints, and reachability checks. Its published JSON describes providers rather than publishing fixtures, results, or match statistics.
+- Decision: useful as a discovery index only. It does not itself qualify as an independent football-data source. Any listed provider must be reviewed individually against the project's no-key, rights, access, freshness, and coverage gates.
+
+### Screening outcome
+
+- No newly reviewed candidate in this pass qualifies as an independent current-season match-data source with verified permission for the project's intended automated and prediction/AI use.
+- `open-matchday` remains excluded because its README states non-commercial use only and discloses restricted upstream providers, including Football-Data.co.uk for match statistics.
+- OpenLigaDB remains the strongest documented no-key API candidate under the approved scope expansion, but remains quarantined: the La Liga competition roster is contaminated and a Premier League score conflict has been independently corroborated. It is not promoted to `validated` or `active`.
+- Next gate: continue with read-only, source-native OpenLigaDB reconciliation and screen genuinely independent sources; do not lower the acceptance criteria to fill the provider count.
