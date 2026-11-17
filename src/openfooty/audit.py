@@ -266,8 +266,12 @@ def audit_collection(
             and fixture["fixture_id"] not in results_by_fixture
             for fixture in competition_fixtures
         )
-        fixture_catalogue_coverage = round(actual / expected * 100, 2) if expected else None
-        result_coverage = round(len(competition_results) / actual * 100, 2) if actual else None
+        fixture_catalogue_coverage = (
+            round(actual / expected * 100, 2) if expected else None
+        )
+        result_coverage = (
+            round(len(competition_results) / actual * 100, 2) if actual else None
+        )
         past_result_coverage = (
             round(past_fixtures_with_results / past_fixture_count * 100, 2)
             if past_fixture_count else None
