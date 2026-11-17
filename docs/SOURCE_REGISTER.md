@@ -474,3 +474,40 @@ The raw-payload audit found that none of the 140 retained hashes matched the fre
 
 
 The corrected, successful full provenance rerun is Actions run 44141785002 (artifact 14355166916). It reproduced 140/140 core-field matches and one raw-payload hash difference on match 85382. The subsequent repeated endpoint audit (run 44155045595, artifact 14360133868) established that the only semantic difference was goal-array ordering; all three goal records matched by `goalID`. See the qualification report for the complete evidence.
+
+
+## Historical research candidates — qualification queue opened 2026-11-18
+
+These datasets are being evaluated separately from production source adapters. They do not solve the missing current-season fixtures/results or broad current-season match-statistics feeds. No dataset files have been ingested into project CSVs.
+
+### Wyscout Soccer Match Event Dataset — held for file-level rights and quality audit
+
+- Original collection: https://figshare.com/collections/Soccer_match_event_dataset/4415000
+- Processed reference repository: https://github.com/koenvo/wyscout-soccer-match-event-dataset
+- The processed repository lists 1,941 matches: Ligue 1, Premier League, Serie A and La Liga (380 each), Bundesliga (306) for 2017/18, men's FIFA World Cup 2018 (64), and UEFA Euro 2016 (51). It links to original Figshare files for players, teams, matches and zipped events.
+- Secondary repositories report CC BY 4.0, but exact item-level Figshare licences/versions must be checked before downloading or retaining any data. A downstream repository README is not sufficient rights evidence.
+- Candidate value: historical event, player, team, match and tactical-feature research. It is not a current-season feed and does not supply 2026/27 fixtures or current match statistics.
+- Qualification: [Issue #104](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/104). No files downloaded; no adapter, ingestion, training or prediction use.
+
+### Schochastics football results — held for historical benchmark audit
+
+- Repository: https://github.com/schochastics/football-data
+- README states ODC-BY licensing and describes 1,237,935 matches across 207 domestic top-tier leagues and 20 international tournaments, 1888–2023, in Parquet format. Codebook includes team identifiers/country fields and F/E/P full-time markers.
+- Maintainer warns about older historical errors and unresolved team merges/splits/dissolutions. No current-season 2026/27 fixtures/results are demonstrated.
+- Qualification: [Issue #105](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/105). Verify exact licence, pinned file, schema, duplicates, identity anomalies and stratified score samples before any use.
+
+### BrazilianFootball CBF match dockets — held for underlying data-rights audit
+
+- Repository: https://github.com/BrazilianFootball/Data
+- README describes CBF electronic match-docket records for Copa do Brasil and Série A–D, 2013–2025, and documents incomplete seasons (including 2025 Série A 375/380, Série B 375/380, and Copa do Brasil 121/122). It also documents added-time event timestamps being assigned to the last minute of the relevant half.
+- GitHub's MIT label applies to the repository code unless the data rights are separately established; it does not by itself grant rights to CBF-derived records or automated extraction.
+- Qualification: [Issue #106](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/106). No data downloaded or ingested.
+
+### Afriskaut Dynasty Scouting League 2024 — held for schema-only review
+
+- Repository: https://github.com/Afriskaut/dynasty-scouting-league-2024-open-data
+- Repository states Apache-2.0 and describes JSONL match events, match metadata, lineups and a custom 497 x 328 coordinate system with accompanying event definitions.
+- Afriskaut describes the competition as a pre-professional youth league for players aged 16–19. Identifiable player/lineup data is excluded from project collection and retention pending a separate privacy/use review. Any initial assessment is aggregate-only and schema-focused.
+- Qualification: [Issue #107](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/107).
+
+**Status boundary:** all four remain discovered/held. These are historical/research candidates only; none earns current-season competition coverage, source activation, canonical record promotion, or prediction readiness. The Layer 7 current-season statistics blocker and M2 independent current-season provider objective remain unchanged.
