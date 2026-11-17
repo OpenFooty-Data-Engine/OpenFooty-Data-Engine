@@ -1,13 +1,17 @@
-"""Post-collection integrity and coverage audit for normalized football datasets."""
+"""Post-collection integrity, coverage, and freshness audit."""
 
 from __future__ import annotations
 
 from collections import Counter
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from typing import Any
 
 from .csv_store import CsvStore
 from .schemas import SCHEMA_VERSION
+
+# Three weeks allows for normal international breaks while still flagging a
+# source that has stopped publishing current-season results.
+MAX_RESULT_AGE_DAYS = 21
 
 
 def audit_collection(
@@ -16,7 +20,7 @@ def audit_collection(
     *,
     retrieved_at_utc: str | None = None,
 ) -> dict[str, Any]:
-    """Validate source rows, derived performance snapshots, relationships, and provenance."""
+    """Validate source rows, derived snapshots, relationships, provenance, and freshness."""
     competitions = store.read("competitions")
     seasons = store.read("seasons")
     teams = store.read("teams")
@@ -27,6 +31,10 @@ def audit_collection(
 
     errors: list[str] = []
     warnings: list[str] = []
+    audit_time = datetime.fromisoformat(
+        (retrieved_at_utc or datetime.now(timezone.utc).isoformat()).replace("Z", "+00:00")
+    )
+    audit_date = audit_time.date()
     expected_competition_ids = {
         item["competition_id"] for item in catalogue["competitions"]
     }
@@ -70,6 +78,14 @@ def audit_collection(
             errors.append(f"Fixture {fixture.get('fixture_id')} has identical participants")
         if not fixture.get("kickoff_date"):
             errors.append(f"Fixture {fixture.get('fixture_id')} has no kickoff date")
+        else:
+            try:
+                date.fromisoformat(fixture["kickoff_date"])
+            except ValueError:
+                errors.append(
+                    f"Fixture {fixture.get('fixture_id')} has invalid kickoff date "
+                    f"{fixture.get('kickoff_date')!r}"
+                )
         if fixture.get("kickoff_timezone"):
             warnings.append(
                 f"Fixture {fixture.get('fixture_id')} has a timezone value; verify source evidence"
@@ -195,11 +211,9 @@ def audit_collection(
         competition_fixtures = [
             row for row in fixtures if row["competition_id"] == competition_id
         ]
+        competition_fixture_ids = {row["fixture_id"] for row in competition_fixtures}
         competition_results = [
-            row for row in results
-            if row["fixture_id"] in {
-                fixture["fixture_id"] for fixture in competition_fixtures
-            }
+            row for row in results if row["fixture_id"] in competition_fixture_ids
         ]
         expected = int(item["expected_match_count"])
         actual = len(competition_fixtures)
@@ -207,6 +221,40 @@ def audit_collection(
             errors.append(
                 f"{competition_id} fixture count mismatch: expected {expected}, got {actual}"
             )
+
+        result_dates = [
+            date.fromisoformat(fixture["kickoff_date"])
+            for fixture in competition_fixtures
+            if fixture["fixture_id"] in results_by_fixture
+        ]
+        latest_result_date = max(result_dates) if result_dates else None
+        result_age_days = (
+            (audit_date - latest_result_date).days if latest_result_date else None
+        )
+        past_without_results = sum(
+            date.fromisoformat(fixture["kickoff_date"]) < audit_date
+            and fixture["fixture_id"] not in results_by_fixture
+            for fixture in competition_fixtures
+        )
+        future_without_results = sum(
+            date.fromisoformat(fixture["kickoff_date"]) > audit_date
+            and fixture["fixture_id"] not in results_by_fixture
+            for fixture in competition_fixtures
+        )
+
+        if latest_result_date is None:
+            warnings.append(f"{competition_id} has no completed results in the collected season")
+        elif result_age_days > MAX_RESULT_AGE_DAYS:
+            warnings.append(
+                f"{competition_id} latest completed result is {result_age_days} days old "
+                f"({latest_result_date.isoformat()}); freshness threshold is "
+                f"{MAX_RESULT_AGE_DAYS} days"
+            )
+        if past_without_results:
+            warnings.append(
+                f"{competition_id} has {past_without_results} past-dated fixtures without results"
+            )
+
         competition_report.append({
             "competition_id": competition_id,
             "name": item["name"],
@@ -214,6 +262,12 @@ def audit_collection(
             "normalized_fixture_rows": actual,
             "completed_results": len(competition_results),
             "fixtures_without_results": actual - len(competition_results),
+            "latest_completed_result_date": (
+                latest_result_date.isoformat() if latest_result_date else None
+            ),
+            "latest_result_age_days": result_age_days,
+            "past_fixtures_without_results": past_without_results,
+            "future_fixtures_without_results": future_without_results,
             "standings_rows": sum(row["competition_id"] == competition_id for row in standings),
             "team_performance_rows": sum(
                 row["competition_id"] == competition_id for row in team_performance
@@ -222,10 +276,14 @@ def audit_collection(
         })
 
     return {
-        "audit_version": "2",
+        "audit_version": "3",
         "schema_version": SCHEMA_VERSION,
         "source_id": catalogue["source_id"],
         "retrieved_at_utc": retrieved_at_utc or datetime.now(timezone.utc).isoformat(),
+        "freshness_policy": {
+            "max_completed_result_age_days": MAX_RESULT_AGE_DAYS,
+            "warning_only": True,
+        },
         "summary": {
             "competitions": len(competitions),
             "seasons": len(seasons),
