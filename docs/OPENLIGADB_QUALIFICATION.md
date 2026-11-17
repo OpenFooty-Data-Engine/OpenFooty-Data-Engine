@@ -132,3 +132,16 @@ The provider states that its data is entered and maintained by registered users 
 6. Only after those gates pass, propose a separate promotion/mapping PR. No automatic promotion is allowed.
 
 A structurally valid API response is not proof of data correctness. Until the gates pass, OpenLigaDB is a quarantined observation source, not a validated or prediction-ready source.
+
+
+## Additional official score spot-check — 2026-11-17
+
+A read-only review of the repeat-collection artifact selected five completed Premier League matches and five completed Bundesliga matches at approximately even chronological intervals. Each score was extracted only from the per-match `After90Minutes` result kind and compared with official club/league match reports.
+
+- Premier League: 5/5 additional scores agreed.
+- Bundesliga: 5/5 additional scores agreed.
+- Detailed provider-native match IDs, kickoff timestamps, scores, official references, and methodology: [OPENLIGADB_OFFICIAL_SCORE_SPOTCHECK_2026-11-17.md](OPENLIGADB_OFFICIAL_SCORE_SPOTCHECK_2026-11-17.md).
+- This is a small systematic spot-check, not a random sample or full-season validation. It does not establish all fixture pairings, kickoff instants, source freshness, or correction reliability.
+- The previously documented AFC Bournemouth vs Brentford conflict (OpenLigaDB 2-1 vs official 2-2) remains unresolved and must remain held. The ten additional agreements do not erase that conflict.
+
+Decision unchanged: OpenLigaDB remains `probe_only`; all observations stay quarantined. No canonical mappings, score promotion, derived standings, training, or prediction use is authorized.

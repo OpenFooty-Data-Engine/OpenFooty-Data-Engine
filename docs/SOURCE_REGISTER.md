@@ -437,3 +437,10 @@ References reviewed:
 - https://sporting-events.org/data/
 - https://sporting-events.org/data/football/
 - https://sporting-events.org/data/premier-league/
+
+
+### OpenLigaDB official score spot-check — 10 additional observations (2026-11-17)
+
+The read-only spot-check report [OPENLIGADB_OFFICIAL_SCORE_SPOTCHECK_2026-11-17.md](OPENLIGADB_OFFICIAL_SCORE_SPOTCHECK_2026-11-17.md) documents ten completed matches from the repeat artifact (five Premier League, five Bundesliga), selected at approximately even chronological intervals and compared against official club/league match reports. All ten `After90Minutes` scores agreed with the independent references.
+
+This is targeted sample evidence only, not full-season validation or a provider-wide accuracy estimate. The earlier AFC Bournemouth vs Brentford conflict remains: OpenLigaDB match 86558 reports 2-1 while official match reporting records 2-2. Preserve and hold that conflict. OpenLigaDB remains probe-only and quarantined; no source/record promotion is made.

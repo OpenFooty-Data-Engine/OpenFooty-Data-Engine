@@ -186,3 +186,11 @@ For every layer status change, record the evidence: commit/PR, test or workflow 
 - **M1 repeatability remains PASSED:** do not repeat it without a regression or a material collection/cache/schema change.
 - **Next operational checkpoint:** inspect the natural daily scheduled collection at **2026-11-18 06:15 UTC (09:15 EAT)**. Verify the schedule event, restored cache, successful combined collection, cross-source JSON/CSV reports and uploaded artifact. A push, PR smoke test, or manual dispatch is not scheduled-trigger acceptance.
 - **Next development priority:** continue M2 independent-source qualification and OpenLigaDB fixture/season/score verification. Keep all OpenLigaDB observations quarantined; no source or record is promoted.
+
+
+### Continuation update — OpenLigaDB official score spot-check (2026-11-17)
+
+- **New read-only verification:** the repeat artifact was sampled at approximately even chronological intervals: five completed Premier League and five completed Bundesliga observations. The `After90Minutes` score for all ten matched official club/league reports (10/10). Detailed match IDs, kickoff timestamps, source scores, official references and methodology are in [OPENLIGADB_OFFICIAL_SCORE_SPOTCHECK_2026-11-17.md](OPENLIGADB_OFFICIAL_SCORE_SPOTCHECK_2026-11-17.md).
+- **Known conflict remains:** OpenLigaDB match 86558 (AFC Bournemouth vs Brentford, 2026-09-12) reports 2-1 while official reports record 2-2. Do not silently correct or promote this record.
+- **Decision unchanged:** this targeted sample strengthens the Premier League/Bundesliga score evidence but does not establish full fixture/kickoff accuracy, completeness, freshness, correction reliability or dataset-wide accuracy. La Liga remains contaminated. OpenLigaDB stays `probe_only`; every observation remains quarantined.
+- **Next qualification priority:** reconcile complete Premier League and Bundesliga fixture pairings/kickoff instants, quantify score discrepancies beyond the targeted sample, investigate the La Liga season/league contamination, and measure changes over separate scheduled collections. Do not create canonical mappings or prediction inputs.
