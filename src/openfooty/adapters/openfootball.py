@@ -7,7 +7,6 @@ these source files do not consistently declare a timezone.
 from __future__ import annotations
 
 import hashlib
-import re
 from datetime import date
 from typing import Any, Mapping
 
@@ -79,8 +78,8 @@ class OpenFootballAdapter:
                 continue
             valid_dates.append(parsed_date)
 
-            home_id = _stable_id("openfootball:team", home_name)
-            away_id = _stable_id("openfootball:team", away_name)
+            home_id = _stable_id("openfootball:team", country, home_name)
+            away_id = _stable_id("openfootball:team", country, away_name)
             for team_id, team_name in ((home_id, home_name), (away_id, away_name)):
                 teams[team_id] = {
                     "team_id": team_id,
@@ -102,7 +101,6 @@ class OpenFootballAdapter:
                 local_time,
                 home_name,
                 away_name,
-                str(index),
             )
             score = match.get("score") if isinstance(match.get("score"), Mapping) else {}
             full_time = _valid_score(score.get("ft"))
