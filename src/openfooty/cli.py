@@ -53,7 +53,6 @@ def main() -> None:
         source = OpenFootballGitSource(args.cache_dir)
         store = CsvStore(args.data_dir)
         adapter = OpenFootballAdapter()
-        totals: dict[str, int] = {}
 
         for item in catalogue["competitions"]:
             payload = source.fetch_json_file(item["path"], ref=catalogue["ref"])
@@ -73,18 +72,21 @@ def main() -> None:
                 "results": ("fixture_id",),
             }
             for dataset, records in rows.items():
-                written = store.upsert(dataset, records, keys[dataset])
-                totals[dataset] = totals.get(dataset, 0) + written
+                store.upsert(dataset, records, keys[dataset])
             print(f"Collected {item['name']} ({item['season_id']})")
 
-        print("CSV upsert totals: " + ", ".join(
-            f"{dataset}={count}" for dataset, count in sorted(totals.items())
+        row_counts = {
+            dataset: len(store.read(dataset))
+            for dataset in ("competitions", "seasons", "teams", "fixtures", "results")
+        }
+        print("CSV row counts: " + ", ".join(
+            f"{dataset}={count}" for dataset, count in sorted(row_counts.items())
         ))
 
         report = audit_collection(store, catalogue)
         report_path = Path(args.data_dir) / "collection_audit.json"
         report_path.write_text(
-            json.dumps(report, indent=2, sort_keys=True) + "\n",
+            json.dumps(report, indent=2, sort_keys=True) + "\\n",
             encoding="utf-8",
         )
         print(json.dumps(report["summary"], sort_keys=True))
