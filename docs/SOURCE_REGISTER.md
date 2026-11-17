@@ -254,3 +254,29 @@ No candidate in this screen passed the M2 independence, rights, access, current-
 #### Screening outcome
 
 No newly reviewed candidate passes all M2 gates. SportScore remains held pending written clarification and a later read-only coverage/freshness probe; TheSportsDB fails the strict no-key condition. Do not relax the source requirements or promote either candidate.
+
+### Additional M2 rights screen — official league sites and WorldFootball.net (reviewed 2026-11-17)
+
+#### Premier League official website — excluded absent prior written approval
+
+- Official terms: https://www.premierleague.com/en/terms-and-conditions .
+- The terms reserve copyright, database and related rights in the website and its content. They permit reasonable private/personal downloading and forwarding for private/personal use, but prohibit other reproduction, reuse or redistribution, including creating a database containing material downloaded or otherwise obtained from the site, and prohibit commercial use, unless prior written approval is obtained.
+- The official statistics clarification identifies Opta/Stats Perform as the collector of Premier League performance data; this is not a grant to extract or reuse those statistics.
+- Decision: exclude from automated CSV collection and prediction/AI use unless the Premier League provides express written permission covering automated extraction, durable storage, and intended downstream use. No scraping or probing performed.
+
+#### Bundesliga official website — excluded for automated collection and AI training
+
+- Official legal notice: https://www.bundesliga.com/en/bundesliga/info/legal-notices ; registered-content terms: https://www.bundesliga.com/en/bundesliga/info/terms-of-use-services .
+- The legal notice expressly reserves text-and-data-mining rights and says automated programmes, bots or similar technologies may not access, analyse or download website content, specifically including use for training AI systems.
+- The registered-content terms repeat the automated-access/TDM restriction for registered products and content.
+- Decision: exclude automated extraction and AI-training use. Do not attempt to route around the restriction via browser automation, undocumented endpoints or third-party mirrors.
+
+#### WorldFootball.net — excluded for intended project use
+
+- Official terms: https://www.worldfootball.net/terms/ .
+- The terms restrict platform/content use to personal, non-commercial purposes unless express permission is granted.
+- Decision: exclude from the project's automated, durable CSV collection and downstream prediction/AI use absent express written permission. No scraping or probing performed.
+
+#### Screening outcome
+
+These official sites are useful for human reference and, where applicable, manual verification under their terms; they are not qualifying automated collection sources for this project on the reviewed terms. No adapter, scrape, CSV ingestion, or source promotion is authorized. Continue screening for sources with affirmative reuse permission rather than treating public visibility as permission.
