@@ -1,0 +1,41 @@
+name: Audit OpenLigaDB Match 85382 Goal Events
+on:
+  workflow_dispatch:
+    inputs:
+      repetitions:
+        description: Number of paired season/single endpoint retrievals
+        required: true
+        default: "3"
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: openligadb-match-85382-goal-audit
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install engine and test dependencies
+        run: python -m pip install -e ".[dev]"
+      - name: Run focused tests
+        run: pytest -q tests/test_openligadb_match_detail_audit.py
+      - name: Run read-only repeated endpoint audit
+        run: |
+          python -m openfooty.openligadb_match_detail_audit \
+            --output data/qualification/openligadb_match_85382_goal_audit.json \
+            --repetitions "${{ inputs.repetitions }}" \
+            --delay-seconds 1.1
+      - name: Upload raw endpoint evidence and comparison
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: openligadb-match-85382-goal-audit-${{ github.run_id }}
+          path: data/qualification/openligadb_match_85382_goal_audit.json
+          if-no-files-found: error
+          retention-days: 90
