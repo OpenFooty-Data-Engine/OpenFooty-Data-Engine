@@ -66,6 +66,20 @@ A daily GitHub Actions workflow and manual trigger are provided in `Collect Foot
 
 The initial milestone now provides schemas, CSV persistence, validation, live retrieval, and the first adapter. The collector also derives provisional standings and team-performance CSVs from completed results, preserving source provenance and documenting its ranking method. Additional website and API adapters are added only after their access rules, licence, polling requirements and data coverage are verified.
 
+## Additional OpenFootball regional repositories (candidate quarantine)
+
+The same OpenFootball project family publishes Football.TXT datasets in the CC0-dedicated `openfootball/europe` and `openfootball/world` repositories. A separate multi-repository Git retriever and conservative Football.TXT Level 1 parser are available for candidate qualification. The first 2026/27 catalogue contains Ligue 1, Eredivisie, Primeira Liga and Scottish Premiership.
+
+These repositories are **not independent sources** from `openfootball/football.json`. Candidate data is written to `data/candidates/openfootball_text`, separate from canonical `data/processed` datasets. It is not activated, independently verified, or prediction-ready. The first live probe parsed all 1,116 declared fixtures, but all four files failed the 14-day freshness screen (last file updates: 2026-09-21 or 2026-10-01); their 212 parsed results are incomplete for current use.
+
+Run the candidate collector:
+
+```bash
+openfooty collect-openfootball-text
+```
+
+The run report preserves repository commit, file URL, retrieval time, parser version and fixture/result counts. The parser leaves missing scores empty and kickoff timezones unspecified. It does not provide the match statistics required by Layer 7. See [Football.TXT qualification](docs/OPENFOOTBALL_TEXT_QUALIFICATION.md).
+
 ## Second source: OpenLigaDB (quarantined API observations)
 
 The project owner has explicitly expanded the scope to include permitted no-key public APIs. OpenLigaDB is the first API adapter. It currently returns 2026-season Premier League, La Liga and Bundesliga catalogue entries among the seven configured candidate shortcuts. The adapter polls documented group change markers and stores provider-native match payloads in `provider_match_observations.csv`, separately from canonical `fixtures.csv` and `results.csv`.

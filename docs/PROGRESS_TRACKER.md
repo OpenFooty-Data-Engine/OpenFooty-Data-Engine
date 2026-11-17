@@ -1,9 +1,17 @@
 # OpenFooty Data Engine — Progress Tracker
 
-Last reconciled: 2026-11-18 (UTC; PRs #99–#102 merged; La Liga kickoff evidence cumulative count reconciled)  
+Last reconciled: 2026-11-18 (UTC; Issue #111 Football.TXT adapter implementation prepared on feature branch; CI/merge pending)  
 Repository: [Cyber-Ghorst/OpenFooty-Data-Engine](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine)
 
 This tracker records implementation separately from verification. Statuses are evidence-based and must not be upgraded merely because code has been committed.
+
+## Issue #111 — OpenFootball Football.TXT expansion (implementation pending CI)
+
+A separate multi-repository retriever, conservative Football.TXT Level 1 parser, candidate catalogue loader, and CLI collection command have been added on `feature/issue-111-football-txt-adapter`. The initial candidate catalogue registers four 2026/27 competitions: Ligue 1, Eredivisie, Primeira Liga and Scottish Premiership. Candidate CSVs are isolated under `data/candidates/openfootball_text`; canonical `data/processed` files are not modified by this command.
+
+This is the same OpenFootball source family as the existing JSON adapter, not independent corroboration. The parser records local kickoff time without assigning a timezone, leaves missing scores empty, and only parses the supported match schedule/result subset. The collector report records repository commit SHA, source URL, retrieval time and per-competition counts.
+
+Current status: initial CI passed (73 tests at the first PR revision; corrected score-layout regression test added afterward) and the live candidate smoke parsed all 1,116 expected fixtures across four files, including 212 completed results. The Scottish score-between-teams format was detected and fixed. Freshness qualification failed: all four files last changed 2026-10-15 14:36 UTC (33 days before the 2026-11-17 live run), and their latest completed result is 2026-09-20 (58 days old); both file-age and latest-result-age checks exceed the 14-day threshold. Keep the source stale/held; do not activate it, merge candidate CSVs into canonical data, or use it for model training. Re-run final CI on the latest parser/report changes. Layer 7 remains BLOCKED.
 
 ## Layer status
 
