@@ -39,6 +39,26 @@ def test_parses_finished_and_scheduled_fixtures_without_imputing_scores():
     assert parsed["fixtures"][1]["kickoff_time_local"] == "15:00"
 
 
+def test_parses_score_between_home_and_away_team_names():
+    parsed = _parse(
+        "▪ 1st Phase - 1\\n"
+        "  Fri Jul 31 2026\\n"
+        "    20:00   Dundee United  1-1 (1-0)  Rangers\\n"
+        "  Sat Aug 1\\n"
+        "    15:00   Falkirk  0-2 (0-1)  St. Mirren\\n"
+        "    17:30   Aberdeen  2-1 (0-1)  Heart of Midlothian\\n"
+    )
+    assert len(parsed["fixtures"]) == 3
+    assert len(parsed["results"]) == 3
+    assert parsed["fixtures"][0]["home_team_id"] in {
+        row["team_id"] for row in parsed["teams"] if row["name"] == "Dundee United"
+    }
+    assert parsed["results"][0]["home_score"] == "1"
+    assert parsed["results"][0]["away_score"] == "1"
+    assert parsed["results"][0]["half_time_home_score"] == "1"
+    assert parsed["results"][0]["half_time_away_score"] == "0"
+
+
 def test_infers_year_rollover_when_source_omits_year():
     parsed = _parse(
         "▪ Matchday 1\n"
