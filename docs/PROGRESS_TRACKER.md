@@ -1,6 +1,6 @@
 # OpenFooty Data Engine — Progress Tracker
 
-Last reconciled: 2026-11-18 (UTC; PRs #112, #113 and #114 merged; OpenLigaDB expanded probe completed; independent reconciliation pending)  
+Last reconciled: 2026-11-18 (UTC; PRs #112, #113, #114 and #116 merged; initial official score spot-checks completed; full reconciliation pending)  
 Repository: [Cyber-Ghorst/OpenFooty-Data-Engine](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine)
 
 This tracker records implementation separately from verification. Statuses are evidence-based and must not be upgraded merely because code has been committed.
@@ -24,6 +24,8 @@ PR #114 merged to `main` as `4da851656800ede7a24411cd1dc51e4477c31602`. It exten
 Live 2026 counts: PL 380/100 finished; La Liga 380/109; Bundesliga 306/81; 2. Bundesliga 306/99; UCL 144/72; UEL 144/72; UECL 108/54; World Cup 104/104. All finished club matches had at least one `After90Minutes` result. The public `/getresulttypes` endpoint maps HalfTime, After90Minutes, Unknown, AfterExtraTime and AfterPenalties; the probe now uses `resultTypeKind`, not numeric IDs.
 
 Quality issues found: UCL match 87412 has conflicting duplicate halftime scores; UEL match 87778 has conflicting duplicate After90Minutes scores (2-1 and 0-0) and duplicate halftime rows; UECL match 88290 has conflicting duplicate halftime scores. Quarantine the UEL match and retain all duplicate evidence. The World Cup `wm26` sample has 104 Unknown result-kind rows; 95 finished matches lack After90Minutes and must not be used until semantics are clarified. Duplicate catalogue shortcuts `ucl2026`, `wm2026`, `wm2026_xlife`, and `wc2026` are excluded from recurring probes.
+
+PR #116 merged as `73685ee695fd7eb1f67368d9a686e245392c994c`; sampled match evidence now includes exact score rows. Initial official spot-checks confirm five clean results across 2. Bundesliga, UCL, UEL and UECL, plus the final scores for three previously flagged anomaly matches. The UEL duplicate 0-0 After90Minutes row is disproven by UEFA's 2-1 result and remains quarantined; UCL/UECL halftime conflicts remain unresolved. These eight checks are sample evidence only, not whole-competition approval. Issue #115 tracks the remaining reconciliation work.
 
 Combined discovery coverage is 15/20 target competitions, not prediction readiness: 10 current-season OpenFootball candidates plus five unique OpenLigaDB targets (2.Bundesliga, UCL, UEL, UECL, World Cup). Five target gaps remain (Segunda División, Serie B, Ligue 2, Saudi Pro League, AFCON 2027). OpenLigaDB remains probe-only, user-entered and unverified; it supplies no detailed possession/shots/corners/tactical feed. Layer 7 remains BLOCKED.
 
