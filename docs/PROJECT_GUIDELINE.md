@@ -1,0 +1,85 @@
+# OpenFooty Data Engine — Project Guideline
+
+**Objective:** build a reliable independent football data collector requiring no sports API keys and storing normalized football data in CSV files.
+
+## 1. Non-negotiable requirements
+
+1. No paid sports APIs, subscription feeds, or API keys.
+2. Collect from public websites only where automated access is permitted.
+3. Support scheduled and user-triggered/on-demand collection.
+4. Cover top domestic leagues and major international competitions through a configurable catalogue.
+5. Store data in documented, versioned CSV schemas.
+6. Preserve provenance for every collected observation.
+7. Missing, ambiguous, or conflicting values must be explicit; never guess or silently fill them.
+8. Keep collection, normalization, storage, and prediction logic separate.
+9. Never bypass authentication, paywalls, CAPTCHAs, robots restrictions, rate limits, or other access controls.
+10. New functionality requires tests and documented operational impact.
+
+## 2. Data scope and priority
+
+1. Competition and season catalogue
+2. Teams and team aliases
+3. Upcoming fixtures and fixture status
+4. Completed match results and scores
+5. League standings
+6. Match-level statistics, limited to fields actually published
+7. Player availability, injuries, and suspensions (optional and source-dependent)
+8. Collection-run and source-observation audit records
+
+A competition is not supported merely because its name appears on a page. Track support per dataset/source using statuses such as `discovered`, `access_checked`, `parser_tested`, `validated`, and `active`.
+
+## 3. Collection modes and cadence
+
+- Scheduled mode: recurring refreshes, with separate cadences for fixtures, results, standings, and metadata.
+- On-demand mode: refresh a competition, season, team, match, or date window.
+- Use conservative configurable defaults per source.
+- Apply per-domain rate limiting, bounded exponential backoff, caching, and `Retry-After` handling.
+- Avoid overlapping jobs for the same source/competition scope unless explicitly supported.
+
+## 4. Source adapter contract
+
+Every adapter declares its stable source ID and public base URL, dataset types, competition/season coverage and evidence URLs, access-policy review date/result, minimum request interval, concurrency limit, parser version, known gaps, and unsupported fields.
+
+Adapters return normalized records plus source evidence. Do not activate an adapter until its access rules, parser output, and identity assumptions have been checked against observable page content.
+
+## 5. CSV storage contract
+
+Use UTF-8 CSV with a header row, ISO-8601 UTC timestamps, stable column order, and empty cells for unknown values. Keep one canonical row per entity/current state where appropriate; preserve repeated source observations in append-only audit files.
+
+Common provenance fields: `source_id`, `source_url`, `retrieved_at_utc`, `parser_version`, `source_record_id` (when available), and `record_hash`.
+
+Core files: `competitions.csv`, `seasons.csv`, `teams.csv`, `team_aliases.csv`, `fixtures.csv`, `results.csv`, `standings.csv`, `match_statistics.csv`, `source_observations.csv`, and `collection_runs.csv`.
+
+Optional datasets require a documented schema and verified source support. Do not overload one CSV with unrelated data types.
+
+## 6. Identity and conflict handling
+
+- Keep source-native IDs separate from canonical IDs.
+- Never join teams based on name alone when ambiguous.
+- Use competition, country, season, gender/age category, and context for resolution.
+- Preserve competing source observations; do not overwrite evidence with unverified values.
+- Quarantine ambiguous mappings for review.
+
+## 7. Quality gates
+
+Every PR must test schema validation, stable CSV headers/encoding, deduplication/idempotence, atomic writes, provenance completeness, missing-value handling, parser fixtures from permitted public pages, and rate limiting/retries.
+
+A source/competition is production-ready only when access policy, parser, coverage, freshness, and identity mapping are verified. Report coverage by dataset, not only competition count.
+
+## 8. Security, ethics, and operations
+
+No API keys are required. Never commit cookies, session tokens, personal data, or browser profiles. Do not scrape private/authenticated pages. Respect terms, robots.txt, copyright, and attribution. Use a descriptive user agent once configured, keep request volume low, cache aggressively, and avoid logging sensitive headers.
+
+## 9. Milestones
+
+- M0 — Repository foundation: docs, package layout, schemas, CSV repository, tests, CI.
+- M1 — Source discovery: identify candidate public sites, verify permitted access, record evidence and coverage.
+- M2 — First adapters: implement a small number of high-quality adapters; validate fixtures, results, standings.
+- M3 — Multi-source coverage: independent corroboration and safe entity resolution.
+- M4 — Scheduler and on-demand interface: configurable jobs, locks, run history, CLI/UI triggers.
+- M5 — Data-quality monitoring: freshness, completeness, duplicates, conflicts, parser drift, source health.
+- M6 — Prediction-app integration: read-only consumption interface; do not alter prediction model weights as part of collector work.
+
+## 10. Definition of done
+
+A feature is complete only when code, tests, documentation, and reproducible validation results are present. Never claim a source, league, or dataset is supported without current evidence. Report blockers and unverified assumptions explicitly.
