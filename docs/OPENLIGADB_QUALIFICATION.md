@@ -35,6 +35,14 @@ Official calendar: https://www.laliga.com/calendar-2026-2027/laliga-easports
 
 This confirms a competition/team-identity failure, not a club-name formatting issue. The earlier first-ten sample alignment (8/10 for La Liga) is not representative and must not be used as broad qualification evidence. Keep all OpenLigaDB observations quarantined; do not create canonical team/fixture mappings or use any provider scores for standings, training or predictions.
 
+## Premier League and Bundesliga roster checks — 2026-11-17
+
+Alias-normalized roster comparison against official 2026/27 league club lists found:
+- Premier League: 20/20 provider clubs align with the official list (https://www.premierleague.com/en/news/4365156).
+- Bundesliga: 18/18 provider clubs align with the official list (https://www.bundesliga.com/en/bundesliga/clubs).
+
+These checks establish roster-level correspondence only. They do not independently validate fixture pairings, kickoff instants, finished flags or result scores. The La Liga roster contamination documented above remains a hard source qualification failure.
+
 ## Historical first-ten fixture sample — superseded by full-roster audit
 
 The qualification artifact from Actions run `44053171617` contains ten sample match records for each available target competition. These were compared with the OpenFootball live-source smoke artifact from run `44070147138`, using the UTC date and ordered home/away identities after normalizing common club-name variants:
