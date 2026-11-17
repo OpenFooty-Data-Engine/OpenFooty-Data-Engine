@@ -39,9 +39,9 @@ python -m openfooty --help
 pytest
 ```
 
-## First source candidate
+## First source: OpenFootball
 
-The initial catalogue registers the 2026/27 files for the Premier League, Bundesliga, La Liga, Serie A, and Ligue 1 from the CC0/public-domain OpenFootball project. Files are retrieved with a shallow public Git clone (Git must be installed); no sports API key or GitHub API token is required. This source remains a candidate until the access/retrieval and data-quality checks are completed.
+The catalogue registers eight 2026/27 domestic competitions from the CC0/public-domain OpenFootball project: Premier League, Championship, Bundesliga, La Liga, Serie A, Ligue 1, Eredivisie, and Primeira Liga. Files are retrieved with a shallow public Git clone (Git must be installed); no sports API key or GitHub API token is required. All eight files have passed live retrieval, parser, and integrity checks. The source remains `parser_tested`, not `active`, until repeated freshness monitoring and independent identity/coverage corroboration are completed.
 
 List the configured competitions:
 
@@ -59,4 +59,4 @@ By default, the Git cache is stored under `data/cache/sources` and normalized CS
 
 A daily GitHub Actions workflow and manual trigger are provided in `Collect Football Data`; resulting CSV files are uploaded as 90-day artifacts. See [Collection Operations](docs/COLLECTION_OPERATIONS.md).
 
-The first milestone establishes schemas, CSV persistence, validation, and the adapter contract. The collector also derives provisional standings and team-performance CSVs from completed results, preserving source provenance and documenting its ranking method. Additional website-specific adapters are added only after their access rules and data coverage are verified.
+The initial milestone now provides schemas, CSV persistence, validation, live retrieval, and the first adapter. The collector also derives provisional standings and team-performance CSVs from completed results, preserving source provenance and documenting its ranking method. Additional website-specific adapters are added only after their access rules and data coverage are verified.
