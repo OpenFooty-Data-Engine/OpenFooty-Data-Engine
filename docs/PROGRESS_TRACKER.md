@@ -1,6 +1,6 @@
 # OpenFooty Data Engine — Progress Tracker
 
-Last reconciled: 2026-11-18 (UTC; PRs #112 and #113 merged; five-file candidate probe completed; freshness held)  
+Last reconciled: 2026-11-18 (UTC; PRs #112, #113 and #114 merged; OpenLigaDB expanded probe completed; independent reconciliation pending)  
 Repository: [Cyber-Ghorst/OpenFooty-Data-Engine](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine)
 
 This tracker records implementation separately from verification. Statuses are evidence-based and must not be upgraded merely because code has been committed.
@@ -17,9 +17,9 @@ Three text files duplicate competitions already present in the original eight-fi
 
 All OpenFootball regional repositories remain one source family, not independent corroboration. Candidate output is isolated under `data/candidates/openfootball_text`; the collector never writes to canonical `data/processed`. Layer 7 remains BLOCKED.
 
-## OpenLigaDB expanded target discovery — PR #114 pending merge
+## OpenLigaDB expanded target discovery — PR #114 merged
 
-PR #114 extends the read-only OpenLigaDB probe to 2. Bundesliga, UEFA Champions League, Europa League, Conference League and World Cup 2026. The latest live probe found eight available target shortcuts: `pl`, `la1`, `bl1`, `bl2`, `ucl`, `uel2026`, `uecl2026`, `wm26`. Four configured shortcuts (`it1`, `fr1`, `nl1`, `pt1`) were absent from the 2026 catalogue.
+PR #114 merged to `main` as `4da851656800ede7a24411cd1dc51e4477c31602`. It extends the read-only OpenLigaDB probe to 2. Bundesliga, UEFA Champions League, Europa League, Conference League and World Cup 2026. The latest live probe found eight available target shortcuts: `pl`, `la1`, `bl1`, `bl2`, `ucl`, `uel2026`, `uecl2026`, `wm26`. Four configured shortcuts (`it1`, `fr1`, `nl1`, `pt1`) were absent from the 2026 catalogue.
 
 Live 2026 counts: PL 380/100 finished; La Liga 380/109; Bundesliga 306/81; 2. Bundesliga 306/99; UCL 144/72; UEL 144/72; UECL 108/54; World Cup 104/104. All finished club matches had at least one `After90Minutes` result. The public `/getresulttypes` endpoint maps HalfTime, After90Minutes, Unknown, AfterExtraTime and AfterPenalties; the probe now uses `resultTypeKind`, not numeric IDs.
 
