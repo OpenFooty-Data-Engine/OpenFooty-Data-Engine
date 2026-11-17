@@ -454,3 +454,8 @@ The retained 2026 `la1` snapshot was checked against the official LALIGA EA SPOR
 ### OpenLigaDB La Liga official score spot-check — 2026-11-17
 
 A systematic sample of ten matches selected at approximately even chronological intervals from the 69 completed observations whose participants and ordered fixture pairings match the official 2026/27 LALIGA roster/calendar was checked against official LALIGA matchday result pages or a match page. Only `After90Minutes` values were used. All ten scores agreed (10/10). This is a targeted sample, not full-season validation. The remaining 59 clean completed scores, 40 contaminated completed observations, kickoff instants, time zones and provider correction latency remain unverified. All OpenLigaDB observations remain quarantined and unverified. See [OPENLIGADB_LALIGA_SCORE_SPOTCHECK_2026-11-17.md](OPENLIGADB_LALIGA_SCORE_SPOTCHECK_2026-11-17.md).
+
+
+### OpenLigaDB La Liga completed-score reconciliation — 2026-11-17
+
+All 69 completed observations whose ordered pairings match the official 2026/27 LALIGA calendar were compared using only `After90Minutes` against official LALIGA matchday results for matchdays 1–11. **69/69 exact score agreements; zero disagreements.** The 40 completed observations involving out-of-roster clubs remain held, as do all 140 contaminated fixture rows. Kickoff UTC/timezone values, provider correction behavior and full-season completeness remain unverified. All 380 observations remain quarantined and unverified. Full match-level comparison: [OPENLIGADB_LALIGA_COMPLETED_SCORE_RECONCILIATION_2026-11-17.md](OPENLIGADB_LALIGA_COMPLETED_SCORE_RECONCILIATION_2026-11-17.md).
