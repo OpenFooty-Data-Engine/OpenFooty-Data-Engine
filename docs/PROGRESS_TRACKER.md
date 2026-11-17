@@ -252,3 +252,13 @@ For every layer status change, record the evidence: commit/PR, test or workflow 
 - **Decision:** all OpenLigaDB observations remain quarantined and `unverified`; no score promotion, canonical mapping, standings, training or prediction use is authorized.
 - Full method and ten match-level references: [OPENLIGADB_LALIGA_SCORE_SPOTCHECK_2026-11-17.md](OPENLIGADB_LALIGA_SCORE_SPOTCHECK_2026-11-17.md).
 - Next: verify the remaining 59 clean completed La Liga scores against official match centres; separately investigate the 40 contaminated completed rows and 140 out-of-roster fixtures. Continue to observe the natural scheduled collection on 2026-11-18 at 06:15 UTC (09:15 EAT).
+
+
+### Continuation update — complete clean La Liga score reconciliation (2026-11-17)
+
+- The earlier 10-match spot-check was expanded to all completed OpenLigaDB La Liga rows whose participants and ordered pairings match the official LALIGA 2026/27 roster/calendar.
+- Compared all **69/69** `After90Minutes` scores against the official LALIGA result pages for matchdays 1–11. **69 agreed; zero disagreements; zero missing official score references.**
+- The 40 completed observations involving the four out-of-roster clubs remain excluded and unresolved. The other 171 roster-clean observations are not marked completed in the retained snapshot.
+- Full provider-native match IDs, kickoff timestamps, scores and official matchday links are recorded in [OPENLIGADB_LALIGA_COMPLETED_SCORE_RECONCILIATION_2026-11-17.md](OPENLIGADB_LALIGA_COMPLETED_SCORE_RECONCILIATION_2026-11-17.md).
+- **Decision:** this completes score cross-checking for the 69 clean completed La Liga rows in this artifact only. All 380 observations remain quarantined and `result_verification_status=unverified`. No canonical mappings, result promotion, standings, training or prediction use is authorized.
+- Remaining gates: 140 out-of-roster fixture rows / 40 contaminated completed scores; kickoff UTC/timezone verification; provider correction latency and full-season completeness. Observe the natural scheduled collection on 2026-11-18 at 06:15 UTC (09:15 EAT).
