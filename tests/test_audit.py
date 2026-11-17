@@ -100,7 +100,7 @@ def test_audit_checks_derived_standings_and_team_performance(tmp_path):
         }],
     }
     report = audit_collection(store, catalogue)
-    assert report["summary"]["passed"] is True
+    assert report["summary"]["passed"] is True, report["errors"]
     assert report["summary"]["standings"] == 2
     assert report["summary"]["team_performance"] == 2
 
