@@ -2,7 +2,7 @@ name: Tests
 
 on:
   push:
-    branches: [main, "feat/**"]
+    branches: [main, "feat/**", "ci/**"]
   pull_request:
     branches: [main]
 
@@ -24,3 +24,28 @@ jobs:
         run: pytest -q
       - name: Check formatting and lint
         run: ruff check .
+
+  source-smoke:
+    name: Live OpenFootball source smoke test
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install collector
+        run: python -m pip install -e .
+      - name: Verify Git transport
+        run: git --version
+      - name: Collect and audit configured source files
+        run: openfooty collect-openfootball
+      - name: Upload live-source CSV and audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: openfooty-live-source-smoke-${{ github.run_id }}
+          path: data/processed/*
+          if-no-files-found: warn
+          retention-days: 90
