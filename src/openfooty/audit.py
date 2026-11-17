@@ -92,6 +92,17 @@ def audit_collection(
             )
 
     results_by_fixture = {row["fixture_id"]: row for row in results}
+    fixture_dates: dict[str, date] = {}
+    for fixture in fixtures:
+        try:
+            fixture_dates[fixture["fixture_id"]] = date.fromisoformat(
+                fixture["kickoff_date"]
+            )
+        except (KeyError, ValueError):
+            # The invalid/missing date is already reported above; keep the audit
+            # running so other integrity and freshness findings are still returned.
+            continue
+
     for fixture in fixtures:
         has_result = fixture["fixture_id"] in results_by_fixture
         if fixture.get("status") == "finished" and not has_result:
@@ -223,21 +234,24 @@ def audit_collection(
             )
 
         result_dates = [
-            date.fromisoformat(fixture["kickoff_date"])
+            fixture_dates[fixture["fixture_id"]]
             for fixture in competition_fixtures
             if fixture["fixture_id"] in results_by_fixture
+            and fixture["fixture_id"] in fixture_dates
         ]
         latest_result_date = max(result_dates) if result_dates else None
         result_age_days = (
             (audit_date - latest_result_date).days if latest_result_date else None
         )
         past_without_results = sum(
-            date.fromisoformat(fixture["kickoff_date"]) < audit_date
+            fixture["fixture_id"] in fixture_dates
+            and fixture_dates[fixture["fixture_id"]] < audit_date
             and fixture["fixture_id"] not in results_by_fixture
             for fixture in competition_fixtures
         )
         future_without_results = sum(
-            date.fromisoformat(fixture["kickoff_date"]) > audit_date
+            fixture["fixture_id"] in fixture_dates
+            and fixture_dates[fixture["fixture_id"]] > audit_date
             and fixture["fixture_id"] not in results_by_fixture
             for fixture in competition_fixtures
         )
