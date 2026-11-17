@@ -1,17 +1,21 @@
 # OpenFooty Data Engine — Progress Tracker
 
-Last reconciled: 2026-11-18 (UTC; Issue #111 Football.TXT adapter implementation prepared on feature branch; CI/merge pending)  
+Last reconciled: 2026-11-18 (UTC; PR #112 merged; Türkiye candidate and 20-target matrix follow-up in PR #113)  
 Repository: [Cyber-Ghorst/OpenFooty-Data-Engine](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine)
 
 This tracker records implementation separately from verification. Statuses are evidence-based and must not be upgraded merely because code has been committed.
 
-## Issue #111 — OpenFootball Football.TXT expansion (implementation pending CI)
+## Issue #111 — OpenFootball regional Football.TXT extension (partially complete)
 
-A separate multi-repository retriever, conservative Football.TXT Level 1 parser, candidate catalogue loader, and CLI collection command have been added on `feature/issue-111-football-txt-adapter`. The initial candidate catalogue registers four 2026/27 competitions: Ligue 1, Eredivisie, Primeira Liga and Scottish Premiership. Candidate CSVs are isolated under `data/candidates/openfootball_text`; canonical `data/processed` files are not modified by this command.
+PR #112 merged to `main` as `a149a65f95f89dc64ae19c479602cb16df0f413d`. It adds a separate multi-repository Git retriever, Football.TXT parser, candidate catalogue loader, quarantine-only CLI collector, freshness reporting, tests and documentation. Post-merge Actions run #369 passed unit tests, Ruff, and the existing OpenFootball live-source smoke test. The PR validation run #367 passed 74 tests and Ruff; its Football.TXT live smoke parsed all 1,116/1,116 declared fixtures from the initial four files and uploaded the candidate CSV/report artifact.
 
-This is the same OpenFootball source family as the existing JSON adapter, not independent corroboration. The parser records local kickoff time without assigning a timezone, leaves missing scores empty, and only parses the supported match schedule/result subset. The collector report records repository commit SHA, source URL, retrieval time and per-competition counts.
+The first four candidate files were Ligue 1, Eredivisie, Primeira Liga and Scotland. Three duplicate competitions already present in the original eight-file JSON catalogue; only Scotland adds unique target coverage. The corrected parser handles both score layouts. Full Git history shows the four files were last modified 2026-09-21 (Ligue 1/Eredivisie/Primeira Liga) and 2026-10-01 (Scotland); their latest completed result was 2026-09-20 (58 days before the 2026-11-17 live run). Both source-file age and result age fail the configured 14-day freshness threshold. Keep them stale/held; no canonical data, model-training or prediction use.
 
-Current status: initial CI passed (73 tests at the first PR revision; corrected score-layout regression test added afterward) and the live candidate smoke parsed all 1,116 expected fixtures across four files, including 212 completed results. The Scottish score-between-teams format was detected and fixed. Freshness qualification failed: all four files last changed 2026-10-15 14:36 UTC (33 days before the 2026-11-17 live run), and their latest completed result is 2026-09-20 (58 days old); both file-age and latest-result-age checks exceed the 14-day threshold. Keep the source stale/held; do not activate it, merge candidate CSVs into canonical data, or use it for model training. Re-run final CI on the latest parser/report changes. Layer 7 remains BLOCKED.
+A 20-target coverage matrix was added at `docs/OPENFOOTBALL_TARGET_COVERAGE_MATRIX_2026-11-18.md`. It confirms eight current-season JSON targets, one new Football.TXT target (Scotland) in the first run, and identifies Türkiye as another current-season file candidate. Eight target competitions have no current-season OpenFootball file in the inspected repositories; the Champions League has only 2025/26 files, while the 2026 World Cup archive needs a separate parser for timezone/extra-time/penalty notation. The initial four-file probe did not increase total unique coverage by four.
+
+PR #113 adds Türkiye's 2026/27 Süper Lig file to the candidate-only catalogue and documents the complete 20-target matrix. Its live smoke passed: five files parsed 1,422/1,422 declared fixtures and 248 completed results; Türkiye contributed 306 fixtures and 36 results. Full Git history shows Türkiye's file was last changed 2026-10-06, and its latest completed result is 2026-09-07 (71 days old). All five files fail the 14-day freshness screen. Expected unique current-season domestic file coverage is 10/20, not prediction-ready coverage. Issue #111 remains open until the remaining target matrix and qualification work are resolved.
+
+All OpenFootball regional repositories remain one source family, not independent corroboration. Candidate output is isolated under `data/candidates/openfootball_text`; the collector never writes to canonical `data/processed`. Layer 7 remains BLOCKED.
 
 ## Layer status
 

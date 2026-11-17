@@ -130,6 +130,31 @@ def test_candidate_catalogue_contains_only_cc0_quarantined_entries():
     config = Path(__file__).resolve().parents[1] / "config" / "openfootball_text_candidates.toml"
     catalogue = load_text_competitions(config)
     assert catalogue["source_family_id"] == "openfootball"
-    assert len(catalogue["competitions"]) == 4
+    assert len(catalogue["competitions"]) == 5
     assert {item["licence"] for item in catalogue["competitions"]} == {"CC0-1.0"}
     assert {item["status"] for item in catalogue["competitions"]} == {"candidate"}
+
+
+def test_file_freshness_uses_full_git_history_for_path_specific_commit(tmp_path, monkeypatch):
+    cache = tmp_path / "cache"
+    checkout = cache / "openfootball-europe"
+    (checkout / ".git").mkdir(parents=True)
+    source = OpenFootballTextGitSource(cache)
+    calls = []
+    responses = iter([
+        "true",
+        "",
+        "2026-09-21T10:36:00+00:00",
+    ])
+
+    def fake_git(arguments):
+        calls.append(arguments)
+        return next(responses)
+
+    monkeypatch.setattr(source, "_git", fake_git)
+    modified = source.file_last_commit_at(
+        "openfootball/europe", "france/2026-27_fr1.txt", ref="master"
+    )
+    assert modified == "2026-09-21T10:36:00+00:00"
+    assert any("--unshallow" in call for call in calls)
+    assert calls[-1][-2:] == ["--", "france/2026-27_fr1.txt"]
