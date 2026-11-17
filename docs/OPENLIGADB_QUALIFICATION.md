@@ -14,6 +14,27 @@ The corrected probe in GitHub Actions run `44053171617` parsed all four document
 
 These are provider-returned counts, not independently verified fixture or score counts.
 
+## Preliminary fixture reconciliation — 2026-11-17
+
+The qualification artifact from Actions run `44053171617` contains ten sample match records for each available target competition. These were compared with the OpenFootball live-source smoke artifact from run `44070147138`, using the UTC date and ordered home/away identities after normalizing common club-name variants:
+
+| Competition | Sample rows aligned |
+|---|---:|
+| Premier League | 10/10 |
+| La Liga | 8/10 |
+| Bundesliga | 10/10 |
+
+This is a small, first-record sample rather than a random or exhaustive audit. OpenFootball is itself only `parser_tested`, not an established ground truth, so the comparison is a discrepancy detector rather than proof that every matching row is correct.
+
+Two La Liga sample records disagree with the official league schedule:
+
+- OpenLigaDB match `85341` reports AZ Alkmaar vs FC Malaga on 2026-08-19. The official La Liga Matchday 1 record lists Atlético de Madrid vs Málaga CF on that date: https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-1
+- OpenLigaDB match `85347` reports AFC Ajax vs FC Sevilla on 2026-08-22. The official La Liga Matchday 2 record lists Athletic Club vs Sevilla FC: https://www.laliga.com/laliga-easports/resultados/2026-27/jornada-2
+
+These are fixture/team-identity discrepancies, not merely club-name formatting differences. The qualification artifact does not include the sample matches' score values, so this comparison does not validate any OpenLigaDB result score.
+
+Decision: retain the source at `probe_only` and keep all provider observations quarantined. Resolve the two discrepancies and expand fixture, kickoff, and score reconciliation before considering any canonical mapping or promotion.
+
 ## Adapter operation
 
 Run from the repository root:
