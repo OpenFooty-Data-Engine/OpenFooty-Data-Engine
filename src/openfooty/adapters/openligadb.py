@@ -161,6 +161,9 @@ class OpenLigaDBAdapter:
         """Poll group change markers and refresh changed seasons into a quarantined CSV."""
         state_file = Path(state_path)
         state_file.parent.mkdir(parents=True, exist_ok=True)
+        # A change-marker cache without its matching observation CSV cannot
+        # reconstruct the full dataset, so force a complete refresh in that case.
+        force = force or not store.path_for("provider_match_observations").exists()
         try:
             state = json.loads(state_file.read_text(encoding="utf-8"))
         except (FileNotFoundError, json.JSONDecodeError):
