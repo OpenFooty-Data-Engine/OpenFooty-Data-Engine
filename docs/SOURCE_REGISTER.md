@@ -90,3 +90,13 @@ No eligible, provider-cleared website source for broad current top-league match 
 ## Promotion criteria
 
 A source can move from `discovered` to `access_checked`, `parser_tested`, `validated`, and finally `active` only when each stage has evidence. A dataset or competition is not supported merely because its name appears in a repository.
+
+
+### Sporting Events football fixture dataset — held (reviewed 2026-11-17)
+
+- Dataset page: https://sporting-events.org/data/football/
+- General licence statement: the site advertises free personal and commercial use with attribution.
+- Observed dataset detail: the football page listed 171 football events and stated “Last updated: 4 Aug 2026”. Its preview includes competition-opening-weekend and matchday-level event titles rather than a demonstrated comprehensive row for every individual club fixture. The broader sports data index lists Premier League, La Liga, Serie A, Ligue 1, Bundesliga and selected UEFA event calendars, but this does not establish full-season fixture coverage.
+- Missing qualification evidence: upstream data lineage, exact robots/access permission for automated repeated retrieval, update history, current November 2026 freshness, and complete match-level home/away fixture coverage have not been verified.
+- Decision: hold as a possible event-calendar reference only. Do not ingest as a match fixture/results source or count it toward competition coverage until the missing evidence is established.
+
