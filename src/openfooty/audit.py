@@ -161,7 +161,8 @@ def audit_collection(
                 "away_goals_for", "away_goals_against", "clean_sheets", "failed_to_score",
             )
             values = {field: int(row[field]) for field in fields}
-            if min(values.values()) < 0:
+            non_negative = [value for field, value in values.items() if field != "goal_difference"]
+            if min(non_negative) < 0:
                 raise ValueError("negative statistic")
             played = values["matches_played"]
             if values["wins"] + values["draws"] + values["losses"] != played:
