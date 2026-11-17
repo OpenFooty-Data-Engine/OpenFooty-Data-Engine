@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 import subprocess
+from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath
 
 
@@ -94,6 +95,10 @@ class OpenFootballTextGitSource:
         relative = OpenFootballTextGitSource.validate_path(path)
         ref = OpenFootballTextGitSource.validate_ref(ref)
         return f"https://raw.githubusercontent.com/{repository}/{ref}/{relative.as_posix()}"
+
+    @staticmethod
+    def retrieved_at_utc() -> str:
+        return datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
 
     def commit_sha(self, repository: str) -> str:
         repository = self.validate_repository(repository)
