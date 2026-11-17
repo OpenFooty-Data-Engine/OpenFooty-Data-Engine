@@ -5,7 +5,6 @@ these source files do not consistently declare a timezone.
 """
 
 from datetime import date
-
 import hashlib
 
 
