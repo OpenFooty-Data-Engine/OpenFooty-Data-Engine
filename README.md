@@ -39,4 +39,22 @@ python -m openfooty --help
 pytest
 ```
 
-The first milestone establishes schemas, CSV persistence, validation, and the adapter contract. Website-specific adapters are added only after their pages, access rules, and data coverage are verified.
+## First source candidate
+
+The initial catalogue registers the 2026/27 files for the Premier League, Bundesliga, La Liga, Serie A, and Ligue 1 from the CC0/public-domain OpenFootball project. Files are retrieved with a shallow public Git clone (Git must be installed); no sports API key or GitHub API token is required. This source remains a candidate until the access/retrieval and data-quality checks are completed.
+
+List the configured competitions:
+
+```bash
+openfooty catalogue
+```
+
+Collect the configured season into CSV files:
+
+```bash
+openfooty collect-openfootball
+```
+
+By default, the Git cache is stored under `data/cache/sources` and normalized CSV files under `data/processed`. These paths can be changed with `--cache-dir` and `--data-dir`.
+
+The first milestone establishes schemas, CSV persistence, validation, and the adapter contract. Additional website-specific adapters are added only after their access rules and data coverage are verified.
