@@ -1,4 +1,4 @@
-from openfooty.schemas import SCHEMAS, SCHEMA_VERSION
+from openfooty.schemas import SCHEMA_VERSION, SCHEMAS
 
 
 def test_all_datasets_have_unique_columns():
