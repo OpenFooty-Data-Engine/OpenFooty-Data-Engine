@@ -1,0 +1,51 @@
+# Candidate-only Football.TXT catalogue. All entries share the OpenFootball source family.
+# CC0 evidence: https://github.com/openfootball/europe and https://github.com/openfootball/world
+# Presence here does not mean the competition is independently validated or prediction-ready.
+
+source_family_id = "openfootball"
+source_id = "openfootball_football_txt"
+ref = "master"
+
+[[competitions]]
+competition_id = "fr-ligue-1"
+name = "French Ligue 1"
+country = "France"
+season_id = "fr-ligue-1:2026-27"
+season_start_year = 2026
+repository = "openfootball/europe"
+path = "france/2026-27_fr1.txt"
+licence = "CC0-1.0"
+status = "candidate"
+
+[[competitions]]
+competition_id = "nl-eredivisie"
+name = "Netherlands Eredivisie"
+country = "Netherlands"
+season_id = "nl-eredivisie:2026-27"
+season_start_year = 2026
+repository = "openfootball/europe"
+path = "netherlands/2026-27_nl1.txt"
+licence = "CC0-1.0"
+status = "candidate"
+
+[[competitions]]
+competition_id = "pt-primeira-liga"
+name = "Portuguese Primeira Liga"
+country = "Portugal"
+season_id = "pt-primeira-liga:2026-27"
+season_start_year = 2026
+repository = "openfootball/europe"
+path = "portugal/2026-27_pt1.txt"
+licence = "CC0-1.0"
+status = "candidate"
+
+[[competitions]]
+competition_id = "sco-premiership"
+name = "Scottish Premiership"
+country = "Scotland"
+season_id = "sco-premiership:2026-27"
+season_start_year = 2026
+repository = "openfootball/europe"
+path = "scotland/2026-27_sco1.txt"
+licence = "CC0-1.0"
+status = "candidate"
