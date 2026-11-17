@@ -88,12 +88,14 @@ def extract_match(response: dict | list) -> dict:
     raise ValueError(f"Single-match response did not contain match {MATCH_ID}")
 
 
-def run_audit(*, repetitions: int = 3, delay_seconds: float = 1.1, fetcher=fetch_json,
+def run_audit(*, repetitions: int = 3, delay_seconds: float = 60.0, fetcher=fetch_json,
               sleeper=time.sleep) -> dict:
     if repetitions < 1:
         raise ValueError("repetitions must be at least 1")
     runs = []
     for index in range(repetitions):
+        if index > 0 and delay_seconds > 0:
+            sleeper(delay_seconds)
         season_response = fetcher(SEASON_PATH)
         season_match = extract_match(season_response)
         if delay_seconds > 0:
@@ -138,7 +140,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True)
     parser.add_argument("--repetitions", type=int, default=3)
-    parser.add_argument("--delay-seconds", type=float, default=1.1)
+    parser.add_argument("--delay-seconds", type=float, default=60.0)
     args = parser.parse_args()
     report = run_audit(
         repetitions=args.repetitions,
