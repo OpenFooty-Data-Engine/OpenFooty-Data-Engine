@@ -390,3 +390,34 @@ References reviewed:
 - Quality findings: no missing scores or malformed dates, but one conflicting duplicate key (Tahiti–New Caledonia, 1974-02-17: 2-1 and 1-2). The CSV has no source-native match IDs, kickoff times, time zones, or upcoming fixtures. `shootouts.csv` has 700 rows, with 431 blank first-shooter values. `goalscorers.csv` has 47,914 rows and a nine-column schema that differs from the README; scorer/assist fields are incomplete.
 - A targeted five-match official FIFA/CAF spot-check found four ordinary played scores matching and one AFCON 2025 final row that matches CAF's later 3-0 forfeit ruling but not the played 1-0 Senegal result. The source schema has no outcome-type field to distinguish these semantics.
 - Decision: `discovered` / `held` for historical-only evaluation. Not validated, not active, not a future-fixture source, and no competition coverage credit. Do not add an adapter, ingest into canonical CSVs, train, or predict from this source until upstream rights/provenance, duplicate handling, and awarded-result semantics are resolved.
+
+
+### Additional M2 downstream-aggregator screen — 4Futbol, Mon Sport Info, FootballRank and SportDex (reviewed 2026-11-17)
+
+#### 4Futbol — not an independent source
+
+- Source disclosure: https://www.4futbol.com/data-sources/ identifies OpenLigaDB (ODbL 1.0) and OpenFootball (CC0) as the underlying sources for its football scores, scorers, fixtures and tables.
+- Its disclosure describes OpenLigaDB as community-entered, without editorial verification or a guarantee of accuracy, and OpenFootball as volunteer-maintained and updated approximately weekly.
+- Decision: do not count 4Futbol as a new independent provider or corroborating source. Its displayed records inherit the same upstream lineage and limitations already recorded for OpenLigaDB and OpenFootball. No adapter, scraping, download or ingestion was performed.
+
+#### Mon Sport Info — OpenFootball-derived export, not independent
+
+- Dataset page: https://www.mon-sport-info.com/en/catalogue/matchs-championnats
+- The page advertises downloadable CSV/JSON records for 13 European leagues, but explicitly identifies openfootball / football.db as the source and CC0 as the licence. The page reports an update date of 2026-07-21.
+- Decision: this is a downstream export of the existing OpenFootball family, not an independent current-season source. It cannot corroborate OpenFootball freshness or scores and receives no new coverage credit. No download or ingestion was performed.
+
+#### FootballRank — mixed-source dashboard, not an eligible independent feed
+
+- Source page: https://economics-ai.etsii.upm.es/radar/sports/football/
+- Its provenance panel identifies football-data.co.uk for domestic-league historical results/statistics, OpenFootball plus footballcsv for Champions League coverage, and Kaggle / martj42 for international results.
+- Decision: this is a derived research dashboard, not a demonstrated primary provider with a separate reusable data grant. Its listed domestic feed inherits the project's existing Football-Data.co.uk exclusion; its OpenFootball/footballcsv and martj42 components inherit the lineage and rights/provenance limitations already recorded in this register. No adapter, download or ingestion was performed.
+
+#### SportDex — discovery catalogue only
+
+- Catalogue: https://sportdex.net/apis/
+- It indexes football data APIs and describes OpenFootball as a public-domain, no-key dataset provider; it does not itself publish the underlying match fixture/result records as a separate provider.
+- Decision: useful for discovering candidates, but not an independent football-data source and not eligible for ingestion or coverage credit.
+
+#### Screening outcome
+
+This screen found no new independent source that meets the project's strict no-key, rights, lineage, current-season coverage, freshness and corroboration gates. M2 remains open; no source status is promoted. The source register's existing quarantine and exclusion decisions remain unchanged.
