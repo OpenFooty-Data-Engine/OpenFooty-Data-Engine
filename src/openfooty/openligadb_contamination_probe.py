@@ -134,6 +134,29 @@ def differing_fields(left: dict, right: dict) -> list[str]:
     ]
 
 
+def differing_payload_paths(left, right, prefix: str = "") -> list[str]:
+    """Return JSON paths that differ between two raw provider payloads."""
+    if isinstance(left, dict) and isinstance(right, dict):
+        paths = []
+        for key in sorted(set(left) | set(right)):
+            path = f"{prefix}.{key}" if prefix else str(key)
+            if key not in left or key not in right:
+                paths.append(path)
+            else:
+                paths.extend(differing_payload_paths(left[key], right[key], path))
+        return paths
+    if isinstance(left, list) and isinstance(right, list):
+        paths = []
+        for index in range(max(len(left), len(right))):
+            path = f"{prefix}[{index}]"
+            if index >= len(left) or index >= len(right):
+                paths.append(path)
+            else:
+                paths.extend(differing_payload_paths(left[index], right[index], path))
+        return paths
+    return [] if left == right else [prefix]
+
+
 def run_probe(
     baseline_path: str | Path,
     *,
@@ -216,25 +239,34 @@ def run_probe(
             if season_projection and single_projection
             else []
         )
+        baseline_hash = baseline.get("record_hash", "")
+        season_hash = payload_hash(bulk_match) if bulk_match else None
+        single_hash = payload_hash(single_match) if single_match else None
+        raw_payload_difference_paths = (
+            differing_payload_paths(bulk_match, single_match)
+            if bulk_match is not None and single_match is not None
+            else []
+        )
 
         if single_error or bulk_match is None:
             status = "RETRIEVAL_INCOMPLETE"
         elif season_single_diffs:
-            status = "SEASON_SINGLE_ENDPOINT_DISAGREEMENT"
-        elif not baseline_season_diffs and not baseline_single_diffs:
-            status = "UNCHANGED_BASELINE_AND_ENDPOINTS_AGREE"
+            status = "SEASON_SINGLE_PROJECTION_DISAGREEMENT"
+        elif baseline_season_diffs or baseline_single_diffs:
+            status = "BASELINE_PROJECTION_CHANGED"
+        elif baseline_hash == season_hash == single_hash:
+            status = "RAW_AND_PROJECTION_MATCH"
         else:
-            status = "PROVIDER_RECORD_CHANGED_SINCE_BASELINE"
+            status = "PROJECTION_MATCH_RAW_HASH_DIFFERENCE"
 
         observations.append(
             {
                 "match_id": match_id,
-                "baseline_record_hash": baseline.get("record_hash", ""),
-                "season_record_hash": (
-                    payload_hash(bulk_match) if bulk_match else None
-                ),
-                "single_record_hash": (
-                    payload_hash(single_match) if single_match else None
+                "baseline_record_hash": baseline_hash,
+                "season_record_hash": season_hash,
+                "single_record_hash": single_hash,
+                "raw_payload_difference_paths_season_vs_single": (
+                    raw_payload_difference_paths
                 ),
                 "baseline_projection": baseline_projection,
                 "season_projection": season_projection,
@@ -259,14 +291,22 @@ def run_probe(
     all_endpoints_agree = (
         len(observations) == len(contaminated)
         and all(
-            row["status"]
-            in {
-                "UNCHANGED_BASELINE_AND_ENDPOINTS_AGREE",
-                "PROVIDER_RECORD_CHANGED_SINCE_BASELINE",
-            }
+            row["status"] != "RETRIEVAL_INCOMPLETE"
             and not row["season_vs_single_differing_fields"]
             for row in observations
         )
+    )
+    baseline_hash_matches_season = sum(
+        row["baseline_record_hash"] == row["season_record_hash"]
+        for row in observations
+    )
+    baseline_hash_matches_single = sum(
+        row["baseline_record_hash"] == row["single_record_hash"]
+        for row in observations
+    )
+    season_hash_matches_single = sum(
+        row["season_record_hash"] == row["single_record_hash"]
+        for row in observations
     )
     return {
         "probe": "openligadb_laliga_single_match_provenance",
@@ -297,14 +337,30 @@ def run_probe(
         "season_endpoint_rows": len(season_payload),
         "season_endpoint_match_ids_unique": len(season_by_id),
         "status_counts": status_counts,
-        "all_single_and_season_endpoints_agree": all_endpoints_agree,
+        "raw_hash_agreement": {
+            "baseline_matches_fresh_season": baseline_hash_matches_season,
+            "baseline_matches_single_match": baseline_hash_matches_single,
+            "fresh_season_matches_single_match": season_hash_matches_single,
+            "fresh_season_single_raw_payload_mismatch_ids": [
+                row["match_id"]
+                for row in observations
+                if row["season_record_hash"] != row["single_record_hash"]
+            ],
+        },
+        "all_single_and_season_endpoints_agree_on_compared_fields": (
+            all_endpoints_agree
+        ),
         "interpretation": (
-            "If fresh season and single-match endpoints agree on the same "
-            "out-of-roster records, the contamination is present in "
-            "provider-native responses, not introduced by our CSV parsing/"
-            "upsert path. If they disagree, endpoint inconsistency requires "
-            "investigation. This does not establish how records entered the "
-            "provider database."
+            "Core comparison fields include league identity, match ID, kickoff, "
+            "finished flag, team IDs/names, result JSON and last-update time. "
+            "A core-field match does not mean the full raw payload is unchanged. "
+            "The retained CSV stores a raw-payload hash but not the original "
+            "full JSON, so baseline hash differences cannot be field-attributed. "
+            "Current season/single raw JSON differences are reported by JSON "
+            "path. Matching out-of-roster core records in both live endpoints "
+            "supports provider-response contamination rather than CSV "
+            "transformation, but does not establish how the records entered "
+            "the provider database."
         ),
         "safety": {
             "read_only": True,
