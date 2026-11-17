@@ -133,8 +133,8 @@ def audit_collection(
             goal_difference = int(row["goal_difference"])
             points = int(row["points"])
             position = int(row["position"])
-            if min(played, won, drawn, lost, goals_for, goals_against, position) < 0:
-                raise ValueError("negative value")
+            if min(played, won, drawn, lost, goals_for, goals_against) < 0 or position < 1:
+                raise ValueError("negative statistic or invalid position")
             if won + drawn + lost != played:
                 raise ValueError("W/D/L do not sum to played")
             if points != won * 3 + drawn:
@@ -177,8 +177,14 @@ def audit_collection(
                     raise ValueError(f"home/away {suffix} do not sum to total")
             if values["clean_sheets"] > played or values["failed_to_score"] > played:
                 raise ValueError("clean sheets or failed-to-score exceed matches played")
-            if not row.get("form_last_5", "") <= row.get("form_last_10", "") and False:
-                raise ValueError("unreachable")
+            form_5 = row.get("form_last_5", "")
+            form_10 = row.get("form_last_10", "")
+            if len(form_5) > 5 or len(form_10) > 10:
+                raise ValueError("form window exceeds its configured length")
+            if any(code not in "WDL" for code in form_5 + form_10):
+                raise ValueError("form contains an unsupported result code")
+            if form_5 != form_10[-5:]:
+                raise ValueError("last-five form does not match the last-five suffix of last-ten form")
         except (KeyError, ValueError) as error:
             errors.append(f"team_performance[{index}] is invalid: {error}")
 
