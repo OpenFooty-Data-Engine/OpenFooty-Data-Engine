@@ -49,3 +49,33 @@ jobs:
           path: data/processed/*
           if-no-files-found: warn
           retention-days: 90
+
+  football-txt-candidate-smoke:
+    name: Live Football.TXT candidate smoke test
+    if: github.event_name == 'pull_request' && github.head_ref == 'feature/issue-111-football-txt-adapter'
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install collector
+        run: python -m pip install -e .
+      - name: Verify Git transport
+        run: git --version
+      - name: Collect Football.TXT candidates into quarantine
+        run: |
+          openfooty collect-openfootball-text \
+            --config config/openfootball_text_candidates.toml \
+            --cache-dir data/cache/sources \
+            --data-dir data/candidates/openfootball_text
+      - name: Upload candidate CSVs and provenance report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: openfootball-text-candidates-${{ github.run_id }}
+          path: data/candidates/openfootball_text/
+          if-no-files-found: warn
+          retention-days: 90
