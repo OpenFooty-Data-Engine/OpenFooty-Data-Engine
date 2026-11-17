@@ -31,16 +31,15 @@ Evidence artifact: [OpenLigaDB provenance audit artifact](https://github.com/Cyb
 
 Match 85382 (Real Sociedad vs AZ Alkmaar; 2026-09-13) has matching core fixture/result fields between the season and single-match endpoints, including a 0-3 full-time result.
 
-The raw goal-event objects differ at:
-- `goals[1].comment`
-- `goals[1].goalGetterID`
-- `goals[1].goalGetterName`
-- `goals[1].goalID`
-- `goals[1].isOvertime`
-- `goals[1].scoreTeam2`
-- the corresponding six fields under `goals[2]`
+The first provenance comparison reported positional differences under `goals[1]` and `goals[2]`. A repeated read-only audit then queried the season and single-match endpoints three times, with 60 seconds between every request. All six requests returned HTTP 200.
 
-The report requests clarification on which event representation is authoritative and whether one endpoint is stale or otherwise differs in event-level data.
+The endpoints consistently returned the same three goal records and identical per-goal fields when matched by `goalID`, but the array order differed:
+- Season endpoint: `148052, 148054, 148053`
+- Individual-match endpoint: `148052, 148053, 148054`
+
+The raw payload hashes therefore differ, but the repeated audit found no event-content mismatch after matching records by `goalID`. The initial positional comparison was misleading; consumers should compare goal records by their stable `goalID`, not by array index. This does not verify the fixture's competition assignment or the correctness of the score against an independent source.
+
+Repeated audit artifact: [match 85382 endpoint comparison](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/actions/runs/44155045595/artifacts/14360133868).
 
 ## Questions for maintainers
 
@@ -61,7 +60,7 @@ The 140 affected match IDs from the retained audit artifact are:
 
 OpenFooty has kept all 380 observations from this `la1` season quarantined, with result verification status `unverified`. No canonical mappings were created; no scores were promoted; no standings were derived; and no models were trained or predictions generated from these observations.
 
-The focused follow-up diagnostic is read-only and spaces requests conservatively. A separate repeated endpoint audit was launched under Actions run [#44155045595](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/actions/runs/44155045595); its result is pending at the time of this draft.
+The focused follow-up diagnostic is read-only and spaces requests conservatively. The repeated endpoint audit completed successfully under Actions run [#44155045595](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/actions/runs/44155045595). It was read-only, made three paired comparisons with 60-second spacing, and uploaded the evidence artifact linked above. The audit confirmed stable endpoint-specific payloads and identical goal records by `goalID`, with ordering as the only observed difference.
 
 ## Suggested submission destination
 
