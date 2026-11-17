@@ -1,6 +1,6 @@
 # OpenFooty Data Engine — Progress Tracker
 
-Last reconciled: 2026-11-17 (UTC; PRs #37–#39 merged; PR #39 tracker correction and post-merge CI run #216 verified)  
+Last reconciled: 2026-11-17 (UTC; PR #42 merged; OpenLigaDB six-match score spot-check recorded)  
 Repository: [Cyber-Ghorst/OpenFooty-Data-Engine](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine)
 
 This tracker records implementation separately from verification. Statuses are evidence-based and must not be upgraded merely because code has been committed.
@@ -97,3 +97,11 @@ For every layer status change, record the evidence: commit/PR, test or workflow 
 - **Bundesliga official website:** its legal notice expressly reserves TDM rights and prohibits automated programmes/bots from accessing, analysing or downloading content, specifically including AI training. Exclude automated access and AI-training use.
 - **WorldFootball.net:** its terms limit use to personal, non-commercial purposes absent express permission. Exclude it from this automated durable CSV/prediction project.
 - **Scope:** these are terms-based exclusions; no scraping, probing, or access-control testing was performed. Do not use browser automation or mirrors to bypass these restrictions. The M2 outcome remains unchanged: no new source validated or active. See [SOURCE_REGISTER.md](SOURCE_REGISTER.md#additional-m2-rights-screen--official-league-sites-and-worldfootballnet-reviewed-2026-11-17).
+
+
+### Continuation update — PR #42 merged and OpenLigaDB score spot-check (2026-11-17)
+
+- **PR #42 — official-site rights screen (MERGED):** merged to main as 0c062eee7b390b74e6ce5c7b95eaa2fc01aba6df. Its pull-request Actions run #222 completed successfully. Premier League website reuse/database restrictions, Bundesliga automated-access/TDM restrictions, and WorldFootball.net's personal/non-commercial limitation are recorded in the source register. No scraping or bypass was performed.
+- **OpenLigaDB representative score spot-check:** manually compared six completed observations from artifact 14316714630 against independent published match references: three Premier League and three Bundesliga; all six stored final scores matched. This is sample evidence only. Exact kickoff times, season-wide completeness, all result semantics, and the full observation set remain unverified. Keep every observation quarantined and source status at probe_only; do not promote or train on these rows.
+- **La Liga remains excluded from qualification:** the previously confirmed four foreign clubs and 140/380 fixtures involving at least one foreign club remain unresolved.
+- **Next acceptance work:** broaden the OpenLigaDB fixture/kickoff/score reconciliation, preserve source-native provenance, and continue M2 candidate qualification without relaxing the no-key, rights, independence, or coverage gates. See the detailed spot-check in SOURCE_REGISTER.md.

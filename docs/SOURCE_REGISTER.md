@@ -280,3 +280,30 @@ No newly reviewed candidate passes all M2 gates. SportScore remains held pending
 #### Screening outcome
 
 These official sites are useful for human reference and, where applicable, manual verification under their terms; they are not qualifying automated collection sources for this project on the reviewed terms. No adapter, scrape, CSV ingestion, or source promotion is authorized. Continue screening for sources with affirmative reuse permission rather than treating public visibility as permission.
+
+
+### OpenLigaDB representative score spot-check — 2026-11-17 (partial evidence; not validation)
+
+A read-only review of the first combined collection artifact (openfooty-csv-44060793385, artifact ID 14316714630) selected six completed OpenLigaDB observations from the Premier League and Bundesliga. The stored rows all remain result_verification_status=unverified; this review does not change that field or authorize ingestion/promotion.
+
+| Competition | OpenLigaDB match ID | Fixture (source order) | Stored UTC kickoff | Stored After90Minutes score | Independent comparison reference |
+|---|---:|---|---|---:|---|
+| Premier League | 86618 | Arsenal — Hull City | 2026-11-07 15:00Z | 1–0 | Sky Sports 2026-11-07 scores; RTÉ Premier League results |
+| Premier League | 86626 | Nottingham Forest — Manchester City | 2026-11-07 17:30Z | 3–1 | Sky Sports 2026-11-07 scores; RTÉ Premier League results |
+| Premier League | 86625 | Manchester United — Aston Villa | 2026-11-08 16:30Z | 4–4 | Manchester United official match report |
+| Bundesliga | 83228 | Borussia Dortmund — SV Elversberg | 2026-11-07 14:30Z | 2–1 | DFB data centre; Bundesliga official match report |
+| Bundesliga | 83233 | 1. FSV Mainz 05 — FC Bayern München | 2026-11-07 14:30Z | 1–2 | CBS Sports Bundesliga schedule |
+| Bundesliga | 83231 | TSG Hoffenheim — FC Schalke 04 | 2026-11-08 18:30Z | 2–1 | Football Web Pages German Bundesliga results |
+
+Reference URLs:
+- https://www.skysports.com/football-scores-fixtures/2026-11-07
+- https://www.rte.ie/sport/results/soccer/premier-league/36781/results/
+- https://www.manutd.com/en/matches/mens-team/manchester-united-v-aston-villa-fc-premier-league-20261108
+- https://datencenter.dfb.de/en/data-center/bundesliga/2026-2027/9/2419395
+- https://www.bundesliga.com/en/bundesliga/news/borussia-dortmund-elversberg-match-report-highlights-matchday-9-39919
+- https://www.cbssports.com/soccer/bundesliga/schedule/20261107/
+- https://www.footballwebpages.co.uk/german-bundesliga/fixtures-results
+
+All six stored final scores matched the independent references consulted. This is a small, manually selected sample, not a random or exhaustive audit. The review checked match date/team pairing and final score only; it did not validate exact kickoff times, all result semantics, season-wide completeness, or every source record. It does not establish an error rate or prediction readiness.
+
+Decision: retain OpenLigaDB as probe_only with provider observations quarantined. No result, fixture, standings, or team-performance data is promoted. Continue the broader fixture/kickoff/score audit. The separate La Liga roster contamination finding (four foreign clubs and 140/380 affected fixtures) remains unresolved.
