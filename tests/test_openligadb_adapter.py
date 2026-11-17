@@ -13,7 +13,7 @@ def _league(shortcut="pl"):
     }
 
 
-def test_parse_keeps_provider_scores_unverified_and_source_native():
+def test_parse_preserves_result_type_kind_and_keeps_scores_unverified():
     rows = parse_match_observations(
         _league(),
         [{
@@ -23,20 +23,43 @@ def test_parse_keeps_provider_scores_unverified_and_source_native():
             "team1": {"teamId": 10, "teamName": "Alpha"},
             "team2": {"teamId": 20, "teamName": "Beta"},
             "matchResults": [
-                {"resultTypeID": 2, "pointsTeam1": 2, "pointsTeam2": 1}
+                {
+                    "resultTypeID": 3,
+                    "resultTypeKind": "After90Minutes",
+                    "resultOrderID": 2,
+                    "pointsTeam1": 2,
+                    "pointsTeam2": 1,
+                },
+                {
+                    "resultTypeID": 5,
+                    "resultTypeKind": "AfterPenalties",
+                    "resultOrderID": 4,
+                    "pointsTeam1": 4,
+                    "pointsTeam2": 3,
+                },
             ],
         }],
         retrieved_at_utc="2026-11-17T10:00:00Z",
+        # The provider documents that per-match kind is authoritative even
+        # where the legacy numeric catalogue does not express that meaning.
+        result_type_catalogue=[
+            {"id": 3, "name": "nach Nachspielzeit", "kind": "Unknown"},
+            {"id": 5, "name": "nach Elfmeterschießen", "kind": "AfterPenalties"},
+        ],
     )
     assert len(rows) == 1
     row = rows[0]
     assert row["match_id"] == "123"
     assert row["team1_id"] == "10"
     assert row["team2_name"] == "Beta"
-    assert json.loads(row["match_results_json"])[0]["pointsTeam1"] == 2
+    match_results = json.loads(row["match_results_json"])
+    assert match_results[0]["resultTypeID"] == 3
+    assert match_results[0]["resultTypeKind"] == "After90Minutes"
+    assert match_results[0]["pointsTeam1"] == 2
+    assert match_results[1]["resultTypeKind"] == "AfterPenalties"
+    assert json.loads(row["result_type_catalogue_json"])[0]["kind"] == "Unknown"
     assert row["result_verification_status"] == "unverified"
     assert row["source_record_id"] == "123"
-    assert json.loads(row["result_type_catalogue_json"]) == []
 
 
 def test_collection_polls_change_markers_and_skips_unchanged(tmp_path):
