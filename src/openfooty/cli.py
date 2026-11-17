@@ -173,7 +173,7 @@ def main() -> None:
             for dataset, records in rows.items():
                 written[dataset] = store.upsert(dataset, records, keys[dataset])
             source_file_modified = source.file_last_commit_at(
-                item["repository"], item["path"]
+                item["repository"], item["path"], ref=catalogue["ref"]
             )
             source_file_modified_dt = datetime.fromisoformat(source_file_modified).astimezone(timezone.utc)
             source_file_modified_utc = source_file_modified_dt.isoformat(timespec="seconds").replace("+00:00", "Z")
