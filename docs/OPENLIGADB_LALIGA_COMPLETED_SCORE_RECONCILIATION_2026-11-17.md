@@ -13,7 +13,7 @@ This audit expands the earlier ten-match sample to every completed OpenLigaDB La
 
 ## Result
 
-<badge color="success">69/69 exact score agreements</badge>
+**69/69 exact score agreements**
 
 | Population | Count |
 |---|---:|
