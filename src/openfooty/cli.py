@@ -198,7 +198,7 @@ def main() -> None:
         report["collection_finished_at_utc"] = datetime.now(timezone.utc).isoformat()
         report_path = Path(args.data_dir) / "openfootball_text_collection_report.json"
         report_path.write_text(
-            json.dumps(report, indent=2, sort_keys=True) + "\\n", encoding="utf-8"
+            json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8"
         )
         print(json.dumps({
             "competitions": len(report["competitions"]),
