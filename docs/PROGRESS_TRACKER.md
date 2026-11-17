@@ -241,3 +241,14 @@ For every layer status change, record the evidence: commit/PR, test or workflow 
 - **Decision:** retain all 380 raw observations in quarantine. The 240 are corroborated for pairing identity only, not kickoff instants, scores, status or completeness. The 140 contaminated rows remain held. No canonical mappings, result promotion, standings, training or prediction inputs are authorized.
 - Full method, snapshot hashes and 140 held provider-native IDs: [OPENLIGADB_LALIGA_OFFICIAL_FIXTURE_RECONCILIATION_2026-11-17.md](OPENLIGADB_LALIGA_OFFICIAL_FIXTURE_RECONCILIATION_2026-11-17.md).
 - Next: verify official kickoff instants and completed scores for the 240 matching pairings; separately investigate the 140 contaminated rows. Continue to observe the natural scheduled collection on 2026-11-18 at 06:15 UTC (09:15 EAT); manual runs do not satisfy schedule acceptance.
+
+
+### Continuation update — La Liga official score spot-check (2026-11-17)
+
+- PR #66 merged to `main` as `64071d865cac60bb626d59336b2d361bd79743e9`. PR-head Actions run #275 passed tests, Ruff, Git transport verification, live OpenFootball collection/audit smoke test and artifact upload. Post-merge main run #276 also completed successfully.
+- Using the same retained OpenLigaDB artifact (run 44079406971, artifact 14327160033), identified 69 completed observations among the 240 official-roster fixture-pair matches.
+- Selected ten clean completed matches at approximately even chronological intervals. Extracted only `resultTypeKind == After90Minutes` and compared each score with the official LALIGA 2026/27 matchday results or match page. Result: **10/10 agreed**.
+- This is targeted sample evidence only. The remaining 59 clean completed scores, 40 contaminated completed observations, kickoff instants, time zones, correction latency and completeness remain unverified.
+- **Decision:** all OpenLigaDB observations remain quarantined and `unverified`; no score promotion, canonical mapping, standings, training or prediction use is authorized.
+- Full method and ten match-level references: [OPENLIGADB_LALIGA_SCORE_SPOTCHECK_2026-11-17.md](OPENLIGADB_LALIGA_SCORE_SPOTCHECK_2026-11-17.md).
+- Next: verify the remaining 59 clean completed La Liga scores against official match centres; separately investigate the 40 contaminated completed rows and 140 out-of-roster fixtures. Continue to observe the natural scheduled collection on 2026-11-18 at 06:15 UTC (09:15 EAT).
