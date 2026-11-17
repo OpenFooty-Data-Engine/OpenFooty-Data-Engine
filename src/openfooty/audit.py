@@ -311,11 +311,10 @@ def audit_collection(
             "team_performance_rows": sum(
                 row["competition_id"] == competition_id for row in team_performance
             ),
-            "coverage_percent": round(actual / expected * 100, 2) if expected else None,
         })
 
     return {
-        "audit_version": "3",
+        "audit_version": "4",
         "schema_version": SCHEMA_VERSION,
         "source_id": catalogue["source_id"],
         "retrieved_at_utc": retrieved_at_utc or datetime.now(timezone.utc).isoformat(),
