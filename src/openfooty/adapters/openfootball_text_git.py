@@ -100,6 +100,16 @@ class OpenFootballTextGitSource:
     def retrieved_at_utc() -> str:
         return datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
 
+    def file_last_commit_at(self, repository: str, path: str) -> str:
+        repository = self.validate_repository(repository)
+        relative = self.validate_path(path)
+        checkout = self.cache_root / repository.replace("/", "-")
+        if not (checkout / ".git").is_dir():
+            raise OpenFootballTextFetchError(f"Repository has not been fetched: {repository}")
+        return self._git([
+            "-C", str(checkout), "log", "-1", "--format=%cI", "--", relative.as_posix()
+        ])
+
     def commit_sha(self, repository: str) -> str:
         repository = self.validate_repository(repository)
         checkout = self.cache_root / repository.replace("/", "-")
