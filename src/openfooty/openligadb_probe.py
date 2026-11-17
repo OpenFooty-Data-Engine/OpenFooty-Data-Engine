@@ -1,14 +1,16 @@
 """Read-only qualification probe for OpenLigaDB's keyless public API.
 
 This module does not ingest or normalize provider data. It inventories selected
-2026/27 league-season payloads and reports source-native identifiers and
-freshness indicators for human review before any adapter is approved.
+2026/27 league-season payloads and reports source-native identifiers, payload
+hashes, result-type evidence, and freshness indicators for human review.
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
+from collections import Counter
 from datetime import datetime, timezone
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
@@ -44,13 +46,37 @@ def _parse_datetime(value: object) -> datetime | None:
     return parsed.astimezone(timezone.utc)
 
 
-def summarize_league(league: dict, matches: list, *, observed_at_utc: str) -> dict:
-    """Summarize only explicit provider fields; never infer missing scores/times."""
+def _payload_sha256(payload: object) -> str:
+    """Hash deterministic JSON bytes so a retrieved payload can be compared later."""
+    encoded = json.dumps(
+        payload, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+    ).encode("utf-8")
+    return hashlib.sha256(encoded).hexdigest()
+
+
+def summarize_league(
+    league: dict,
+    matches: list,
+    *,
+    observed_at_utc: str,
+) -> dict:
+    """Summarize explicit provider fields without validating or inferring scores."""
     finished = [match for match in matches if match.get("MatchIsFinished") is True]
     finished_with_result_rows = [
         match for match in finished
         if isinstance(match.get("MatchResults"), list) and match["MatchResults"]
     ]
+    result_type_counts: Counter[str] = Counter()
+    for match in matches:
+        result_rows = match.get("MatchResults")
+        if not isinstance(result_rows, list):
+            continue
+        for result in result_rows:
+            if isinstance(result, dict):
+                result_type = result.get("ResultTypeID")
+                label = str(result_type) if result_type is not None else "missing"
+                result_type_counts[label] += 1
+
     dated_finished = [
         (parsed, match)
         for match in finished
@@ -64,14 +90,35 @@ def summarize_league(league: dict, matches: list, *, observed_at_utc: str) -> di
         and kickoff > future_utc
         and match.get("MatchIsFinished") is not True
     ]
+    sample_match_evidence = []
+    for match in matches[:10]:
+        team1 = match.get("Team1") if isinstance(match.get("Team1"), dict) else {}
+        team2 = match.get("Team2") if isinstance(match.get("Team2"), dict) else {}
+        sample_match_evidence.append({
+            "match_id": match.get("MatchID"),
+            "kickoff_utc": match.get("MatchDateTimeUTC"),
+            "finished_flag": match.get("MatchIsFinished"),
+            "team1_id": team1.get("TeamId"),
+            "team1_name": team1.get("TeamName"),
+            "team2_id": team2.get("TeamId"),
+            "team2_name": team2.get("TeamName"),
+            "result_type_ids": [
+                result.get("ResultTypeID")
+                for result in match.get("MatchResults", [])
+                if isinstance(result, dict)
+            ] if isinstance(match.get("MatchResults"), list) else [],
+        })
+
     return {
         "league_id": league.get("LeagueId"),
         "league_name": league.get("LeagueName"),
         "league_shortcut": league.get("LeagueShortcut"),
         "league_season": league.get("LeagueSeason"),
         "match_rows": len(matches),
+        "match_payload_sha256": _payload_sha256(matches),
         "finished_flag_rows": len(finished),
         "finished_with_result_rows": len(finished_with_result_rows),
+        "result_type_id_counts": dict(sorted(result_type_counts.items())),
         "upcoming_rows_with_explicit_utc_kickoff": len(upcoming),
         "latest_finished_match_utc": (
             latest_finished[0].isoformat().replace("+00:00", "Z")
@@ -84,6 +131,7 @@ def summarize_league(league: dict, matches: list, *, observed_at_utc: str) -> di
             match.get("MatchID") for match in matches[:5]
             if match.get("MatchID") is not None
         ],
+        "sample_match_evidence": sample_match_evidence,
         "timezone_missing_or_unparseable_rows": sum(
             1 for match in matches
             if _parse_datetime(match.get("MatchDateTimeUTC")) is None
@@ -129,6 +177,7 @@ def run_probe(fetcher=fetch_json) -> dict:
         "api_root": API_ROOT,
         "observed_at_utc": observed_at,
         "catalogue_rows": len(catalogue),
+        "catalogue_payload_sha256": _payload_sha256(catalogue),
         "candidate_shortcuts": list(CANDIDATE_SHORTCUTS),
         "available_candidate_shortcuts": [
             row["league_shortcut"] for row in reports
@@ -141,6 +190,8 @@ def run_probe(fetcher=fetch_json) -> dict:
             "Community-entered data is not editorially reviewed.",
             "Provider terms disclaim accuracy, completeness, and timeliness guarantees.",
             "A finished flag or result row is not an independently verified score.",
+            "ResultTypeID values are evidence only and require documented semantic verification.",
+            "Payload hashes support repeat-run comparison but do not establish source accuracy.",
             "No source activation, canonical identity mapping, or prediction use is authorized by this probe.",
         ],
     }
