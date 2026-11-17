@@ -13,6 +13,7 @@
 - Artifact size: 405,810 bytes
 - Artifact retention: until 2027-02-15
 - Both collection commands, the audit, and artifact upload completed successfully.
+- First-run cache behavior: no prior cache was found (expected for the initial run); the post-job cache action saved `openligadb-state-44060793385` successfully at 10:01:00 UTC.
 
 The downloaded artifact contains eight CSV datasets and two JSON reports:
 - `competitions.csv`
@@ -86,10 +87,19 @@ Official 2026/27 calendar reference: https://www.laliga.com/calendar-2026-2027/l
 
 This is a competition/team-identity failure, not a harmless naming variation. It supersedes the earlier small first-ten sample comparison as the relevant qualification finding. Do not create team links, canonical fixtures, standings, scores, training examples or predictions from these observations.
 
+## Premier League and Bundesliga roster checks
+
+The same provider-native team rosters were checked against the official 2026/27 competition club lists, using common provider-name aliases:
+
+- Premier League: 20/20 provider clubs correspond to the official Premier League roster. Official list: https://www.premierleague.com/en/news/4365156
+- Bundesliga: 18/18 provider clubs correspond to the official Bundesliga roster. Official list: https://www.bundesliga.com/en/bundesliga/clubs
+
+These are team-roster checks only. They do not validate individual fixtures, kickoff times, result scores, or the accuracy of the provider's finished flags. The La Liga roster failure remains decisive: that competition has only 16/20 roster identities aligned and 140/380 fixtures involving foreign clubs.
+
 ## Acceptance decision
 
 - **M1 first-run execution and artifact delivery: VERIFIED.** The manual combined workflow ran successfully and the artifact was downloaded and inspected.
-- **M1 repeatability/cache persistence: OPEN.** One run cannot prove that the next run restores the saved change-marker state and observation CSV correctly. Verify a second scheduled/manual run and inspect whether unchanged markers skip full-season retrieval while preserving all prior observations.
+- **M1 first-run cache save: VERIFIED; repeat restore: OPEN.** The first run had the expected cache miss and successfully saved cache key `openligadb-state-44060793385`. A second run is still required to prove that this cache is restored, unchanged markers skip full-season retrieval, and all prior observations are retained.
 - **OpenFootball current-data qualification: NOT PASSED.** The 58-day stale result snapshot and 447 missing past results remain blockers.
 - **OpenLigaDB qualification: NOT PASSED.** Its La Liga competition roster is materially contaminated; all observations remain quarantined.
 - **Prediction readiness: NO.** Neither source is approved as an active prediction feed.

@@ -20,7 +20,7 @@ The combined workflow completed successfully on `main` in [Actions run 440607933
 
 Artifact `openfooty-csv-44060793385` (ID `14316714630`) was downloaded and inspected. It contains eight CSV datasets and two JSON reports. OpenLigaDB contributed 1,066 provider-native observations: 380 Premier League, 380 La Liga and 306 Bundesliga rows. Of these, 100, 109 and 81 respectively contain result objects. All 290 result-bearing rows preserve per-match `HalfTime` and `After90Minutes` kinds. No compound-key duplicates, missing match IDs/kickoffs/team IDs/team names, or malformed result JSON were found. These are structural findings only; all rows remain unverified and `prediction_ready=false`.
 
-The cache restore step and its post-job action completed, but one run cannot establish repeat persistence or unchanged-marker behavior. M1's first execution and artifact delivery are verified; a second run is still required to accept cache persistence.
+The first run had the expected cache miss and successfully saved cache key `openligadb-state-44060793385` at 10:01:00 UTC. M1's first execution, artifact delivery and cache save are verified; a second run is still required to prove cache restoration, unchanged-marker skip behavior and persistence of all existing observations.
 
 Full artifact evidence and OpenFootball freshness metrics are recorded in [docs/COMBINED_COLLECTION_AUDIT_2026-11-17.md](COMBINED_COLLECTION_AUDIT_2026-11-17.md).
 
@@ -34,6 +34,14 @@ Official roster: https://www.laliga.com/en-US/laliga-easports/clubs
 Official calendar: https://www.laliga.com/calendar-2026-2027/laliga-easports
 
 This confirms a competition/team-identity failure, not a club-name formatting issue. The earlier first-ten sample alignment (8/10 for La Liga) is not representative and must not be used as broad qualification evidence. Keep all OpenLigaDB observations quarantined; do not create canonical team/fixture mappings or use any provider scores for standings, training or predictions.
+
+## Premier League and Bundesliga roster checks — 2026-11-17
+
+Alias-normalized roster comparison against official 2026/27 league club lists found:
+- Premier League: 20/20 provider clubs align with the official list (https://www.premierleague.com/en/news/4365156).
+- Bundesliga: 18/18 provider clubs align with the official list (https://www.bundesliga.com/en/bundesliga/clubs).
+
+These checks establish roster-level correspondence only. They do not independently validate fixture pairings, kickoff instants, finished flags or result scores. The La Liga roster contamination documented above remains a hard source qualification failure.
 
 ## Historical first-ten fixture sample — superseded by full-roster audit
 
