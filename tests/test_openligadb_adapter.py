@@ -91,12 +91,20 @@ def test_collection_polls_change_markers_and_skips_unchanged(tmp_path):
     adapter = OpenLigaDBAdapter(fetcher=fake_fetch, sleeper=lambda _: None)
     first = adapter.collect(store, state_path=state_path)
     assert first["records_seen"] == 1
+    assert first["records_written_or_updated"] == 1
+    assert first["records_retained"] == 1
     assert first["prediction_ready"] is False
-    assert len(store.read("provider_match_observations")) == 1
+    observations_path = store.path_for("provider_match_observations")
+    observations_before = observations_path.read_bytes()
 
     calls.clear()
-    second = adapter.collect(store, state_path=state_path)
+    # Re-create the store to simulate a new workflow process restoring its CSV.
+    restored_store = CsvStore(tmp_path / "csv")
+    second = adapter.collect(restored_store, state_path=state_path)
     assert second["records_seen"] == 0
+    assert second["records_written_or_updated"] == 0
+    assert second["records_retained"] == 1
+    assert observations_path.read_bytes() == observations_before
     assert second["skipped_competitions"][0]["reason"] == "unchanged_since_last_poll"
     assert "/getmatchdata/pl/2026" not in calls
 
