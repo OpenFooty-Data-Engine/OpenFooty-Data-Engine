@@ -44,3 +44,27 @@ country = "France"
 season_id = "fr-ligue-1:2026-27"
 path = "2026-27/fr.1.json"
 expected_match_count = 306
+
+[[competitions]]
+competition_id = "eng-championship"
+name = "English Championship"
+country = "England"
+season_id = "eng-championship:2026-27"
+path = "2026-27/en.2.json"
+expected_match_count = 552
+
+[[competitions]]
+competition_id = "nl-eredivisie"
+name = "Netherlands Eredivisie"
+country = "Netherlands"
+season_id = "nl-eredivisie:2026-27"
+path = "2026-27/nl.1.json"
+expected_match_count = 306
+
+[[competitions]]
+competition_id = "pt-primeira-liga"
+name = "Portuguese Primeira Liga"
+country = "Portugal"
+season_id = "pt-primeira-liga:2026-27"
+path = "2026-27/pt.1.json"
+expected_match_count = 306
