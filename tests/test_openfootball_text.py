@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import pytest
 
 from openfooty.adapters.openfootball_text import OpenFootballTextAdapter
@@ -100,3 +102,14 @@ def test_source_url_is_raw_file_url():
         "https://raw.githubusercontent.com/openfootball/europe/master/"
         "france/2026-27_fr1.txt"
     )
+
+
+def test_candidate_catalogue_contains_only_cc0_quarantined_entries():
+    from openfooty.football_txt_catalogue import load_text_competitions
+
+    config = Path(__file__).resolve().parents[1] / "config" / "openfootball_text_candidates.toml"
+    catalogue = load_text_competitions(config)
+    assert catalogue["source_family_id"] == "openfootball"
+    assert len(catalogue["competitions"]) == 4
+    assert {item["licence"] for item in catalogue["competitions"]} == {"CC0-1.0"}
+    assert {item["status"] for item in catalogue["competitions"]} == {"candidate"}
