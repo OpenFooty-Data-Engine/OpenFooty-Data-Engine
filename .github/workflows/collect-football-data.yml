@@ -1,11 +1,6 @@
 name: Collect Football Data
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - "ops/collection-repeatability-probe-2026-11-17.txt"
   schedule:
     # One-time schedule acceptance probe; remove after the run is verified.
     - cron: "20 12 17 11 *"
