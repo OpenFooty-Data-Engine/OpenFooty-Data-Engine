@@ -56,6 +56,17 @@ The expanded probe also records duplicate result kinds and exact score evidence.
 
 These records are not silently resolved. The UEL match must be quarantined; the UCL/UECL halftime duplicates are recorded for manual review while their regulation-time result coverage remains complete in this probe.
 
+## Initial independent spot-checks
+
+After PR #116 added score-level sample evidence, five clean OpenLigaDB samples were compared with official competition sources:
+- 2. Bundesliga match 83509, VfL Bochum 0-1 Hertha BSC (2026-08-07), confirmed by [DFB matchday data](https://datencenter.dfb.de/competitions/3/seasons/current/matchday).
+- 2. Bundesliga match 83513, 1. FC Heidenheim 4-3 VfL Osnabrück (2026-08-08), confirmed by [DFB matchday data](https://datencenter.dfb.de/competitions/3/seasons/current/matchday).
+- UCL match 87388, Club Brugge 2-3 Aston Villa (2026-09-08), confirmed by [UEFA results](https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--champions-league-league-phase-fixtures-and-results/).
+- UEL match 87762, Omonia 1-0 Celta (2026-09-16), confirmed by [UEFA results](https://www.uefa.com/uefaeuropaleague/news/02a8-2174cafa5bb6-82bbc20c9b92-1000--2026-27-europa-league-all-the-league-phase-fixtures-and-results/).
+- UECL match 88279, Lugano 3-2 Crvena Zvezda (2026-10-15), confirmed by [UEFA results](https://www.uefa.com/uefaconferenceleague/news/02a8-2174cb200f25-b94693ddff4e-1000--2026-27-conference-league-all-the-league-phase-fixtures/).
+
+The three previously flagged anomalies also have independently confirmed final scores: Viking 3-3 Bayern; AZ Alkmaar 2-1 Hapoel Beer Sheva; Brighton 4-0 Kauno Žalgiris. The UEL duplicate 0-0 After90Minutes row is wrong and remains quarantined; the UCL/UECL halftime conflicts remain unresolved. These spot-checks do not validate whole competitions or all fixtures, kickoffs, halftime scores, team identities, or the rest of the feed.
+
 ## Rights, access and limitations
 
 - OpenFootball's regional repositories are dedicated CC0, but all are one source family and cannot independently corroborate each other. Five current-season text files remain quarantined because their file and result freshness fail the 14-day gate.
