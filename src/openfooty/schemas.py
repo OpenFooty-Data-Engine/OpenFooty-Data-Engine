@@ -1,6 +1,6 @@
 """Versioned CSV contracts for normalized football datasets."""
 
-SCHEMA_VERSION = "1"
+SCHEMA_VERSION = "2"
 
 COMMON_PROVENANCE = (
     "source_id",
@@ -22,7 +22,22 @@ SCHEMAS = {
         *COMMON_PROVENANCE,
     ),
     "results": ("fixture_id", "home_score", "away_score", "half_time_home_score", "half_time_away_score", "result_status", *COMMON_PROVENANCE),
-    "standings": ("competition_id", "season_id", "team_id", "position", "played", "won", "drawn", "lost", "goals_for", "goals_against", "goal_difference", "points", *COMMON_PROVENANCE),
+    "standings": (
+        "competition_id", "season_id", "team_id", "position", "played", "won", "drawn",
+        "lost", "goals_for", "goals_against", "goal_difference", "points",
+        "ranking_method", "is_official", *COMMON_PROVENANCE,
+    ),
+    "team_performance": (
+        "competition_id", "season_id", "team_id",
+        "matches_played", "wins", "draws", "losses", "goals_for", "goals_against",
+        "goal_difference", "points",
+        "home_matches_played", "home_wins", "home_draws", "home_losses",
+        "home_goals_for", "home_goals_against",
+        "away_matches_played", "away_wins", "away_draws", "away_losses",
+        "away_goals_for", "away_goals_against",
+        "clean_sheets", "failed_to_score", "average_goals_for", "average_goals_against",
+        "form_last_5", "form_last_10", *COMMON_PROVENANCE,
+    ),
     "match_statistics": ("fixture_id", "team_id", "statistic", "value", "unit", *COMMON_PROVENANCE),
     "source_observations": ("observation_id", "dataset", "entity_key", "field_name", "observed_value", "observed_at_utc", *COMMON_PROVENANCE),
     "collection_runs": ("run_id", "mode", "source_id", "competition_id", "dataset", "started_at_utc", "finished_at_utc", "status", "records_seen", "records_written", "error_summary"),

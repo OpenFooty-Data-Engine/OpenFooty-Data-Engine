@@ -24,9 +24,9 @@
 5. League standings
 6. Match-level statistics, limited to fields actually published
 7. Player availability, injuries, and suspensions (optional and source-dependent)
-8. Collection-run and source-observation audit records
+8. Team performance summaries (overall/home/away record, goals, clean sheets, and last-five/last-ten form) derived only from completed validated results\n9. Collection-run and source-observation audit records
 
-A competition is not supported merely because its name appears on a page. Track support per dataset/source using statuses such as `discovered`, `access_checked`, `parser_tested`, `validated`, and `active`.
+A competition is not supported merely because its name appears on a page. Track support per dataset/source using statuses such as `discovered`, `access_checked`, `parser_tested`, `validated`, and `active`. Calculated standings must be labelled provisional and include their deterministic ranking method; never imply they are official when competition-specific tie-break rules are unavailable.
 
 ## 3. Collection modes and cadence
 
@@ -74,7 +74,7 @@ No API keys are required. Never commit cookies, session tokens, personal data, o
 
 - M0 — Repository foundation: docs, package layout, schemas, CSV repository, tests, CI.
 - M1 — Source discovery: identify candidate public sites, verify permitted access, record evidence and coverage.
-- M2 — First adapters: implement a small number of high-quality adapters; validate fixtures, results, standings.
+- M2 — First adapters: implement a small number of high-quality adapters; validate fixtures and results, then derive provisional standings/team performance with full provenance.
 - M3 — Multi-source coverage: independent corroboration and safe entity resolution.
 - M4 — Scheduler and on-demand interface: configurable jobs, locks, run history, CLI/UI triggers.
 - M5 — Data-quality monitoring: freshness, completeness, duplicates, conflicts, parser drift, source health.
