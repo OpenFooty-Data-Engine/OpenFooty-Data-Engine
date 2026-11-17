@@ -13,6 +13,14 @@ This is a read-only comparison of the retained OpenLigaDB 2026-season `la1` obse
 
 The official calendar was transcribed as 38 matchdays with ten ordered home/away pairings per matchday. Internal structural checks confirmed 380 unique pairings, exactly 20 official clubs, and 19 home plus 19 away fixtures for every club. Explicit deterministic aliases were applied to provider spellings (including `FC Getafe`, `FC Sevilla`, `FC Malaga`, `FC Valencia`, `FC Villareal`, `Espanyol Barcelona`, `Deportivo Alaves`, `Deportivo A Coruña`, and `RC Celta`). No fuzzy matching was used.
 
+## Provider catalogue identity and contamination context
+
+The retained La Liga observations carry `league_shortcut=la1`, `league_id=4936`, `league_name=LaLiga EA Sports 2026/2027` and `league_season=2026`. The OpenLigaDB public 2026 league catalogue independently lists LaLiga EA Sports 2026/2027 as shortcut `la1`, league ID 4936, and lists Eredivisie separately as shortcut `ERE`, league ID 6027: https://openligadb.de/Leagues?season=2026.
+
+The four out-of-roster clubs (AFC Ajax, AZ Alkmaar, Excelsior Rotterdam and SC Cambuur) are named as Eredivisie clubs by the official league organisation: https://eredivisie.nl/meer/merk/schrijfwijzen/.
+
+This supports a **cross-league contamination diagnosis inside the fixture records returned under the correctly identified La Liga season**. It does not prove which upstream process introduced the contamination, whether the source API response itself was mixed, or whether a later cache/import stage merged records. Do not attribute root cause until provider-native per-match retrieval and collection logs are independently compared.
+
 ## Results
 
 | Check | Result |
