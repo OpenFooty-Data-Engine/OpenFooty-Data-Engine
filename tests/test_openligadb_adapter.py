@@ -47,8 +47,8 @@ def test_collection_polls_change_markers_and_skips_unchanged(tmp_path):
             return [_league()]
         if path == "/getresulttypes":
             return [{"id": 2, "kind": "After90Minutes"}]
-        if path == "/getavailablegroups/pl/2026":
-            return [{"groupOrderID": 1}]
+        if path == "/getcurrentgroup/pl":
+            return {"groupOrderID": 1, "groupName": "Matchday 1"}
         if path == "/getlastchangedate/pl/2026/1":
             return "2026-11-17T09:00:00Z"
         if path == "/getmatchdata/pl/2026":
@@ -85,8 +85,8 @@ def test_collection_refreshes_when_group_marker_changes(tmp_path):
             return [_league()]
         if path == "/getresulttypes":
             return []
-        if path == "/getavailablegroups/pl/2026":
-            return [{"groupOrderID": 1}]
+        if path == "/getcurrentgroup/pl":
+            return {"groupOrderID": 1, "groupName": "Matchday 1"}
         if path == "/getlastchangedate/pl/2026/1":
             return marker["value"]
         if path == "/getmatchdata/pl/2026":
