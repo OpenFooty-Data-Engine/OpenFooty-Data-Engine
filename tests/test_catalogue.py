@@ -5,13 +5,14 @@ import pytest
 from openfooty.catalogue import load_competitions
 
 
-def test_load_registered_openfootball_top_five_competitions():
+def test_load_registered_openfootball_competitions():
     project_root = Path(__file__).resolve().parents[1]
     catalogue = load_competitions(project_root / "config" / "openfootball_competitions.toml")
     entries = catalogue["competitions"]
-    assert len(entries) == 5
+    assert len(entries) == 8
     assert {entry["competition_id"] for entry in entries} == {
-        "eng-pl", "de-bundesliga", "es-laliga", "it-serie-a", "fr-ligue-1"
+        "eng-pl", "de-bundesliga", "es-laliga", "it-serie-a", "fr-ligue-1",
+        "eng-championship", "nl-eredivisie", "pt-primeira-liga",
     }
 
 
