@@ -98,7 +98,6 @@ For every layer status change, record the evidence: commit/PR, test or workflow 
 - **WorldFootball.net:** its terms limit use to personal, non-commercial purposes absent express permission. Exclude it from this automated durable CSV/prediction project.
 - **Scope:** these are terms-based exclusions; no scraping, probing, or access-control testing was performed. Do not use browser automation or mirrors to bypass these restrictions. The M2 outcome remains unchanged: no new source validated or active. See [SOURCE_REGISTER.md](SOURCE_REGISTER.md#additional-m2-rights-screen--official-league-sites-and-worldfootballnet-reviewed-2026-11-17).
 
-
 ### Continuation update — PR #42 merged and OpenLigaDB score spot-check (2026-11-17)
 
 - **PR #42 — official-site rights screen (MERGED):** merged to main as 0c062eee7b390b74e6ce5c7b95eaa2fc01aba6df. Its pull-request Actions run #222 completed successfully. Premier League website reuse/database restrictions, Bundesliga automated-access/TDM restrictions, and WorldFootball.net's personal/non-commercial limitation are recorded in the source register. No scraping or bypass was performed.
@@ -161,3 +160,10 @@ For every layer status change, record the evidence: commit/PR, test or workflow 
 - **Independent spot-check:** four ordinary played-result samples (2026 and 2022 World Cup finals; 2019 and 2023 AFCON finals) agreed with official FIFA/CAF references. A fifth sample, the 2025 AFCON final, exposed the administrative-result semantic issue. This targeted sample is not a dataset-wide accuracy estimate.
 - **Decision unchanged:** source remains `discovered` / `held` for historical-only evaluation because record-level upstream provenance/rights are incomplete and the duplicate/outcome semantics need handling. No adapter, project data download, canonical write, identity mapping, training, or prediction use was performed. Issue #53 remains open for any further rights/provenance resolution.
 - **Layer statuses unchanged:** this historical archive does not supply upcoming fixtures, kickoff times, or match statistics and does not resolve the current-season freshness or independent-source qualification blockers. It receives no future-fixture or prediction-readiness credit.
+
+### Continuation update — PR #54 merged; international-results audit CI evidence (2026-11-17)
+
+- **PR #54 — merged:** the read-only `martj42/international_results` historical-source audit is on `main` as commit `38b661ec64708da0cc7144affdd3e2995cae9dc5`.
+- **Validation:** PR-head Actions run #253 (`44125537173`) passed the Python test suite, Ruff, Git transport verification, and the live OpenFootball collection/audit smoke test. The smoke-test artifact `openfooty-live-source-smoke-44125537173` (artifact ID `14347152413`) was uploaded.
+- **Decision unchanged:** the international-results repository remains `discovered` / `held` for historical-only evaluation. Its CC0 statement is promising, but record-level upstream rights/provenance, the conflicting Tahiti–New Caledonia duplicate, and awarded-result semantics still prevent promotion. No adapter, canonical ingestion, training, or prediction use is authorized.
+- **Scheduled collection remains pending:** PR #54's live smoke test is not the daily combined collection's `schedule` event. The next natural scheduled acceptance checkpoint remains 2026-11-18 at 06:15 UTC (09:15 EAT), including cache restoration, cross-source JSON/CSV audit generation, and artifact upload.
