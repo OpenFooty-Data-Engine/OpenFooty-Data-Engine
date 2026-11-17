@@ -317,6 +317,6 @@ For every layer status change, record the evidence: commit/PR, test or workflow 
 ### Post-merge evidence — PR #84 (2026-11-17)
 
 - PR #84 merged to `main` as `894159299b10c8cc10592f2949f69c8305605ffc`.
-- PR Actions run #? (`44157326940`) passed unit tests, formatting/lint, Git transport verification, live OpenFootball collection/audit, and artifact upload (artifact `14361971326`).
+- PR Actions run (`44157326940`) passed unit tests, formatting/lint, Git transport verification, live OpenFootball collection/audit, and artifact upload (artifact `14361971326`).
 - Post-merge `main` run `44157449171` also passed both test and live OpenFootball smoke-test jobs and uploaded artifact `14361307534`.
 - This is documentation/source-qualification evidence only. The international-results candidate remains held and is not ingested or used for prediction.
