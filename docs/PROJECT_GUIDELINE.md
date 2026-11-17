@@ -40,7 +40,7 @@ A competition is not supported merely because its name appears on a page. Track 
 
 Every adapter declares its stable source ID and public base URL, dataset types, competition/season coverage and evidence URLs, access-policy review date/result, minimum request interval, concurrency limit, parser version, known gaps, and unsupported fields.
 
-Adapters return normalized records plus source evidence. Do not activate an adapter until its access rules, parser output, and identity assumptions have been checked against observable page content.
+Adapters return normalized records plus source evidence. API adapters must use documented endpoints only, honour provider-specific change-marker polling, cache and backoff instructions, and record the applicable data licence. Do not activate an adapter until its access rules, parser output, and identity assumptions have been checked against observable source evidence. Provider-native observations must remain separate from canonical fixtures/results until identity and result semantics are independently reconciled.
 
 ## 5. CSV storage contract
 
@@ -48,7 +48,7 @@ Use UTF-8 CSV with a header row, ISO-8601 UTC timestamps, stable column order, a
 
 Common provenance fields: `source_id`, `source_url`, `retrieved_at_utc`, `parser_version`, `source_record_id` (when available), and `record_hash`.
 
-Core files: `competitions.csv`, `seasons.csv`, `teams.csv`, `team_aliases.csv`, `fixtures.csv`, `results.csv`, `standings.csv`, `match_statistics.csv`, `source_observations.csv`, and `collection_runs.csv`.
+Core files: `competitions.csv`, `seasons.csv`, `teams.csv`, `team_aliases.csv`, `fixtures.csv`, `results.csv`, `standings.csv`, `match_statistics.csv`, `source_observations.csv`, and `collection_runs.csv`. Source-specific quarantine files (for example `provider_match_observations.csv`) retain provider-native IDs and raw result payloads without creating canonical entity links or prediction-ready scores.
 
 Optional datasets require a documented schema and verified source support. Do not overload one CSV with unrelated data types.
 
