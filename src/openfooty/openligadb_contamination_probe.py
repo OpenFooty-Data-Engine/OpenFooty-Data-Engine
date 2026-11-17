@@ -400,7 +400,7 @@ def main() -> int:
                 "upcoming": report["upcoming_contaminated_rows"],
                 "status_counts": report["status_counts"],
                 "all_single_and_season_endpoints_agree": (
-                    report["all_single_and_season_endpoints_agree"]
+                    report["all_single_and_season_endpoints_agree_on_compared_fields"]
                 ),
             },
             indent=2,
