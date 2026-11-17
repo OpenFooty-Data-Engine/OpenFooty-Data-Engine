@@ -115,7 +115,7 @@ class OpenFootballAdapter:
                 "kickoff_date": match_date,
                 "kickoff_time_local": local_time,
                 "kickoff_timezone": "",
-                "status": "finished" if full_time else "scheduled",
+                "status": "finished" if full_time else "result_not_reported",
                 "venue": "",
                 "round": round_name,
                 **provenance(),
