@@ -53,6 +53,18 @@ def main() -> None:
     collect_parser.add_argument("--cache-dir", default="data/cache/sources")
     collect_parser.add_argument("--data-dir", default="data/processed")
 
+    text_collect_parser = subparsers.add_parser(
+        "collect-openfootball-text",
+        help="Collect candidate Football.TXT data into a separate quarantine CSV store",
+    )
+    text_collect_parser.add_argument(
+        "--config", default="config/openfootball_text_candidates.toml"
+    )
+    text_collect_parser.add_argument("--cache-dir", default="data/cache/sources")
+    text_collect_parser.add_argument(
+        "--data-dir", default="data/candidates/openfootball_text"
+    )
+
     derive_parser = subparsers.add_parser(
         "derive-performance",
         help="Rebuild provisional standings and team-performance CSVs from stored results",
@@ -114,6 +126,87 @@ def main() -> None:
         }
         print("CSV row counts: " + ", ".join(f"{dataset}={count}" for dataset, count in sorted(row_counts.items())))
         _write_audit(store, catalogue, args.data_dir)
+    elif args.command == "collect-openfootball-text":
+        from datetime import datetime, timezone
+
+        from .adapters.openfootball_text import OpenFootballTextAdapter
+        from .adapters.openfootball_text_git import OpenFootballTextGitSource
+        from .csv_store import CsvStore
+        from .football_txt_catalogue import load_text_competitions
+
+        catalogue = load_text_competitions(args.config)
+        source = OpenFootballTextGitSource(args.cache_dir)
+        store = CsvStore(args.data_dir)
+        adapter = OpenFootballTextAdapter()
+        report = {
+            "source_family_id": catalogue["source_family_id"],
+            "source_id": catalogue["source_id"],
+            "collection_started_at_utc": datetime.now(timezone.utc).isoformat(),
+            "qualification_status": "candidate_quarantine",
+            "competitions": [],
+        }
+        for item in catalogue["competitions"]:
+            retrieved_at = source.retrieved_at_utc()
+            text_payload = source.fetch_text_file(
+                item["repository"], item["path"], ref=catalogue["ref"]
+            )
+            rows = adapter.parse_season(
+                text_payload,
+                competition_id=item["competition_id"],
+                competition_name=item["name"],
+                country=item["country"],
+                season_id=item["season_id"],
+                season_start_year=item["season_start_year"],
+                source_url=source.source_url(
+                    item["repository"], item["path"], ref=catalogue["ref"]
+                ),
+                retrieved_at_utc=retrieved_at,
+            )
+            keys = {
+                "competitions": ("competition_id",),
+                "seasons": ("season_id",),
+                "teams": ("team_id",),
+                "fixtures": ("fixture_id",),
+                "results": ("fixture_id",),
+            }
+            written = {}
+            for dataset, records in rows.items():
+                written[dataset] = store.upsert(dataset, records, keys[dataset])
+            report["competitions"].append({
+                "competition_id": item["competition_id"],
+                "season_id": item["season_id"],
+                "repository": item["repository"],
+                "path": item["path"],
+                "licence": item["licence"],
+                "source_commit": source.commit_sha(item["repository"]),
+                "source_url": source.source_url(
+                    item["repository"], item["path"], ref=catalogue["ref"]
+                ),
+                "retrieved_at_utc": retrieved_at,
+                "rows_written": written,
+                "fixtures_parsed": len(rows["fixtures"]),
+                "results_parsed": len(rows["results"]),
+                "scheduled_fixtures": sum(
+                    row["status"] == "scheduled" for row in rows["fixtures"]
+                ),
+                "qualification_status": "candidate_quarantine",
+            })
+            print(
+                f"Candidate collected: {item['name']} "
+                f"fixtures={len(rows['fixtures'])} results={len(rows['results'])}"
+            )
+        report["collection_finished_at_utc"] = datetime.now(timezone.utc).isoformat()
+        report_path = Path(args.data_dir) / "openfootball_text_collection_report.json"
+        report_path.write_text(
+            json.dumps(report, indent=2, sort_keys=True) + "\\n", encoding="utf-8"
+        )
+        print(json.dumps({
+            "competitions": len(report["competitions"]),
+            "fixtures": sum(row["fixtures_parsed"] for row in report["competitions"]),
+            "results": sum(row["results_parsed"] for row in report["competitions"]),
+            "report": str(report_path),
+            "qualification_status": report["qualification_status"],
+        }, sort_keys=True))
     elif args.command == "derive-performance":
         from .csv_store import CsvStore
         catalogue = _load_catalogue()
