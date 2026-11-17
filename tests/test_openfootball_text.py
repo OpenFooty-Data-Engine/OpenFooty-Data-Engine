@@ -130,6 +130,6 @@ def test_candidate_catalogue_contains_only_cc0_quarantined_entries():
     config = Path(__file__).resolve().parents[1] / "config" / "openfootball_text_candidates.toml"
     catalogue = load_text_competitions(config)
     assert catalogue["source_family_id"] == "openfootball"
-    assert len(catalogue["competitions"]) == 4
+    assert len(catalogue["competitions"]) == 5
     assert {item["licence"] for item in catalogue["competitions"]} == {"CC0-1.0"}
     assert {item["status"] for item in catalogue["competitions"]} == {"candidate"}
