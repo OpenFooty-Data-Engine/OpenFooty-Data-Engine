@@ -51,8 +51,12 @@ def test_audit_passes_for_consistent_fixture_and_result(tmp_path):
         store, _catalogue(), retrieved_at_utc="2026-11-17T07:00:00Z"
     )
     assert report["summary"]["passed"] is True
+    assert report["audit_version"] == "4"
     assert report["summary"]["fixtures"] == 1
     assert report["competitions_detail"][0]["completed_results"] == 1
+    assert report["competitions_detail"][0]["fixture_catalogue_coverage_percent"] == 100.0
+    assert report["competitions_detail"][0]["result_coverage_percent"] == 100.0
+    assert report["competitions_detail"][0]["past_result_coverage_percent"] is None
     assert report["competitions_detail"][0]["latest_completed_result_date"] == "2026-11-17"
     assert report["summary"]["warnings"] == 0
 
@@ -75,7 +79,14 @@ def test_audit_warns_when_results_are_stale_and_past_fixtures_are_unreported(tmp
     assert report["summary"]["passed"] is True
     assert detail["latest_completed_result_date"] == "2026-09-20"
     assert detail["latest_result_age_days"] == 58
+    assert detail["past_fixture_count"] == 2
+    assert detail["past_fixtures_with_results"] == 1
     assert detail["past_fixtures_without_results"] == 1
+    assert detail["past_result_coverage_percent"] == 50.0
+    assert detail["fixture_catalogue_coverage_percent"] == 100.0
+    assert detail["coverage_percent"] == 100.0  # legacy alias: fixture catalogue only
+    assert detail["result_coverage_percent"] == 50.0
+    assert detail["future_fixture_count"] == 0
     assert detail["future_fixtures_without_results"] == 0
     assert any("freshness threshold" in warning for warning in report["warnings"])
     assert any("past-dated fixtures without results" in warning for warning in report["warnings"])

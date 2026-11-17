@@ -15,6 +15,14 @@ GitHub Actions workflow: `.github/workflows/collect-football-data.yml`
 - Uses a concurrency group so scheduled and manually triggered runs do not overlap.
 - CI also performs a live OpenFootball source smoke test after unit tests and lint pass; the smoke-test CSV files and audit report are uploaded as a 90-day artifact.
 
+## First combined collection run — 2026-11-17
+
+The first manual combined run succeeded: [Actions run 44060793385](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/actions/runs/44060793385). Both the OpenFootball and OpenLigaDB collection steps completed, and artifact `openfooty-csv-44060793385` (ID `14316714630`) was uploaded with eight CSV datasets and two JSON reports. The artifact was inspected; detailed row counts and data-quality findings are in [the combined collection audit](COMBINED_COLLECTION_AUDIT_2026-11-17.md).
+
+M1's first-run execution and artifact delivery are verified. Repeatability is not yet accepted: inspect a second run to confirm that the OpenLigaDB change-marker cache and observation CSV are restored, unchanged markers skip full-season retrieval, and all existing observations remain present. The first run alone cannot prove persistence.
+
+The OpenLigaDB artifact exposed a material La Liga roster contamination: four Dutch clubs appear in the `la1` data and four official 2026/27 clubs are absent. Do not promote or use those observations. OpenFootball's latest completed result was 58 days old, with 447 past-dated fixtures missing results; do not use the stale result snapshot for current predictions.
+
 ## On-demand collection
 
 From a local checkout:
@@ -69,7 +77,14 @@ The original integrity audit reported 0 errors and 0 warnings. Independent inspe
 
 The 2026-11-17 artifact was retrieved successfully, but all eight competitions' latest completed result was dated 2026-09-20. There were 447 past-dated fixtures without result rows across the eight competitions. GitHub commit history for all eight configured JSON files shows their latest update at 2026-09-22 09:33:49 UTC. This is a stale source snapshot, despite successful retrieval and structural integrity.
 
-The original audit version did not measure result freshness or report past-dated fixtures without results. The freshness-audit change adds:
+The original audit version did not measure result freshness or report past-dated fixtures without results. The audit report now distinguishes fixture catalogue coverage from result completeness (audit version 4). `coverage_percent` remains only as a backwards-compatible alias for `fixture_catalogue_coverage_percent`; it must never be interpreted as result coverage. The explicit result fields are:
+- `fixture_catalogue_coverage_percent`: normalized fixture rows divided by expected source rows
+- `result_coverage_percent`: fixtures with result rows divided by all normalized fixtures
+- `past_fixture_count`, `past_fixtures_with_results`, and `past_fixtures_without_results`
+- `past_result_coverage_percent`: past fixtures with results divided by all past-dated fixtures
+- `future_fixture_count` and `future_fixtures_without_results`
+
+The freshness-audit change adds:
 - `latest_completed_result_date` and `latest_result_age_days` per competition
 - `past_fixtures_without_results` and `future_fixtures_without_results` per competition
 - a 21-day result-age warning threshold (warning-only; no automatic imputation or source promotion)
