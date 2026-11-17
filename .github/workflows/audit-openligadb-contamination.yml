@@ -1,0 +1,50 @@
+name: Audit OpenLigaDB La Liga Contamination Provenance
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/openfooty/openligadb_contamination_probe.py"
+      - "tests/test_openligadb_contamination_probe.py"
+      - ".github/workflows/audit-openligadb-contamination.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: openligadb-laliga-contamination-provenance
+  cancel-in-progress: false
+jobs:
+  provenance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install engine and test dependencies
+        run: python -m pip install -e ".[dev]"
+      - name: Run focused provenance tests
+        run: pytest -q tests/test_openligadb_contamination_probe.py
+      - name: Download retained original collection artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: openfooty-csv-44079406971
+          repository: ${{ github.repository }}
+          run-id: 44079406971
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: data/baseline
+      - name: Run read-only single-match provenance comparison
+        run: |
+          python -m openfooty.openligadb_contamination_probe \
+            --baseline data/baseline/provider_match_observations.csv \
+            --output data/qualification/openligadb_laliga_contamination_provenance.json \
+            --delay-seconds 1.1
+      - name: Upload provenance report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: openligadb-laliga-contamination-provenance-${{ github.run_id }}
+          path: data/qualification/openligadb_laliga_contamination_provenance.json
+          if-no-files-found: error
+          retention-days: 90
