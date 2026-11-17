@@ -1,0 +1,5 @@
+OpenFooty M1 repeatability acceptance trigger
+
+This immutable marker is used only to trigger one controlled default-branch run of the existing Collect Football Data workflow after the associated pull request is merged. The run must prove that the OpenLigaDB state cache and provider observation CSV restore from the prior run, unchanged group markers skip full-season retrieval, existing observations are retained, and the artifact is uploaded. The normal daily schedule and manual workflow_dispatch trigger remain enabled.
+
+Do not modify or delete this file; doing so would trigger another collection run.
