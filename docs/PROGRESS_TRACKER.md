@@ -270,3 +270,14 @@ For every layer status change, record the evidence: commit/PR, test or workflow 
 - The public OpenLigaDB 2026 catalogue independently lists LaLiga as `la1` / ID 4936 and Eredivisie separately as `ERE` / ID 6027. Therefore the observed contamination is not explained by a simple wrong league ID in the retained snapshot.
 - The four out-of-roster clubs (Ajax, AZ, Excelsior Rotterdam, SC Cambuur) are listed by the official Eredivisie organisation as Eredivisie clubs. This supports a cross-league contamination diagnosis within the La Liga fixture records, but does not identify whether the fault is in the upstream API, source editing, caching or our collection/import path.
 - Next diagnostic: compare provider-native single-match retrieval for affected IDs with the original collection response and persisted CSV rows; retain raw evidence and do not rewrite or drop observations.
+
+
+### Contaminated La Liga provider-response provenance — 2026-11-17
+
+- A read-only audit compared all 140 out-of-roster rows from retained artifact 14327160033 / run 44079406971 with a fresh season response and all 140 documented individual-match responses.
+- All 140 matched the retained CSV on core fields and all 140 fresh season/single endpoint pairs agreed on those fields.
+- The original CSV raw record hash matched neither fresh endpoint for any row; the CSV does not retain full baseline raw JSON, so the changed raw fields cannot be identified retrospectively.
+- Fresh season and single-match raw payload hashes agreed for 139/140. Match 85382 differed only in goal-event metadata paths under `goals[1]` and `goals[2]` (goal IDs, scorer IDs/names, comments, overtime flags and scoreTeam2); core fixture/result fields still agreed.
+- Interpretation: contamination is present in provider-native responses, not introduced by our CSV parsing/upsert path. The precise origin inside the provider's data-entry/storage process remains unknown. Match 85382 goal-event data remains unresolved.
+- Full match-level evidence: [provenance artifact](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/actions/runs/44140706673/artifacts/14355420268).
+- No provider data was changed or promoted. All 380 observations remain quarantined and unverified. Next: correct the audit's CLI summary-key regression, rerun the full provenance audit, and investigate the 85382 goal-event mismatch separately.
