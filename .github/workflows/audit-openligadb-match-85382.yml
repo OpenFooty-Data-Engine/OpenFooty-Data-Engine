@@ -30,7 +30,7 @@ jobs:
           python -m openfooty.openligadb_match_detail_audit \
             --output data/qualification/openligadb_match_85382_goal_audit.json \
             --repetitions "${{ inputs.repetitions }}" \
-            --delay-seconds 1.1
+            --delay-seconds 60
       - name: Upload raw endpoint evidence and comparison
         if: always()
         uses: actions/upload-artifact@v4
