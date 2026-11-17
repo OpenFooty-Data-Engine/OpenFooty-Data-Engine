@@ -35,7 +35,9 @@ class CsvStore:
             reader = csv.DictReader(handle)
             expected = list(SCHEMAS[dataset])
             if reader.fieldnames != expected:
-                raise ValueError(f"Invalid header in {path}: expected {expected}, got {reader.fieldnames}")
+                raise ValueError(
+                    f"Invalid header in {path}: expected {expected}, got {reader.fieldnames}"
+                )
             return list(reader)
 
     def write(self, dataset: str, records: Iterable[Mapping[str, object]]) -> int:
@@ -44,13 +46,18 @@ class CsvStore:
         columns = SCHEMAS[dataset]
         unique: dict[str, dict[str, str]] = {}
         for record in records:
-            row = {column: str(record.get(column, "") if record.get(column) is not None else "") for column in columns}
+            row = {
+                column: str(record.get(column, "") if record.get(column) is not None else "")
+                for column in columns
+            }
             if "record_hash" in columns and not row["record_hash"]:
                 row["record_hash"] = self.record_hash(row, columns[:-1])
             key = row.get("record_hash") or self.record_hash(row, columns)
             unique[key] = row
 
-        fd, temporary_name = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=self.root)
+        fd, temporary_name = tempfile.mkstemp(
+            prefix=f".{path.name}.", suffix=".tmp", dir=self.root
+        )
         try:
             with os.fdopen(fd, "w", encoding="utf-8", newline="") as handle:
                 writer = csv.DictWriter(handle, fieldnames=columns, extrasaction="ignore")
@@ -67,12 +74,27 @@ class CsvStore:
             raise
         return len(unique)
 
-    def upsert(self, dataset: str, records: Iterable[Mapping[str, object]], key_fields: tuple[str, ...]) -> int:
+    def append(self, dataset: str, records: Iterable[Mapping[str, object]]) -> int:
+        """Append observations without discarding prior rows; identical rows are deduplicated."""
+        return self.write(dataset, [*self.read(dataset), *records])
+
+    def upsert(
+        self,
+        dataset: str,
+        records: Iterable[Mapping[str, object]],
+        key_fields: tuple[str, ...],
+    ) -> int:
         """Merge current-state rows by a declared natural key, then atomically write."""
-        merged = {tuple(row.get(field, "") for field in key_fields): row for row in self.read(dataset)}
+        merged = {
+            tuple(row.get(field, "") for field in key_fields): row
+            for row in self.read(dataset)
+        }
         for record in records:
             key = tuple(str(record.get(field, "") or "") for field in key_fields)
             if any(not part for part in key):
                 raise ValueError(f"Missing natural key field(s) {key_fields} for {dataset}")
-            merged[key] = {**merged.get(key, {}), **record}
+            updated = {**merged.get(key, {}), **record}
+            if "record_hash" in SCHEMAS[dataset]:
+                updated.pop("record_hash", None)
+            merged[key] = updated
         return self.write(dataset, merged.values())
