@@ -16,9 +16,9 @@ From the repository root:
 python -m openfooty.openligadb_probe
 ```
 
-The command makes one season-catalogue request and, for each configured candidate shortcut actually present in that catalogue, one season-match request. It prints a JSON report to stdout and exits nonzero if a requested candidate endpoint fails. The report includes deterministic SHA-256 hashes of the catalogue and each league payload, a sample of provider-native match/team IDs, and a count of the provider's result-type IDs. These are evidence for repeat-run comparison and later semantic review; they do not establish that a score is a full-time result.
+The command makes one season-catalogue request and, for each configured candidate shortcut actually present in that catalogue, one season-match request. It prints a JSON report to stdout and exits nonzero if a requested candidate endpoint fails. The report includes deterministic SHA-256 hashes of the catalogue and each league payload, a complete compact inventory of the provider-returned season catalogue (league ID, name, shortcut, and season), a sample of provider-native match/team IDs, and a count of the provider's result-type IDs. These are evidence for repeat-run comparison and later semantic review; they do not establish that a score is a full-time result.
 
-The probe currently checks season start year 2026 and the candidate shortcuts `pl`, `la1`, `bl1`, `it1`, `fr1`, `nl1`, and `pt1`. Availability is determined from the provider's live season catalogue; absent shortcuts are reported as unavailable, not guessed or substituted.
+The probe currently checks season start year 2026 and the candidate shortcuts `pl`, `la1`, `bl1`, `it1`, `fr1`, `nl1`, and `pt1`. Availability is determined from the provider's live season catalogue; absent shortcuts are reported as unavailable, not guessed or substituted. The full catalogue inventory makes it possible to distinguish genuinely unsupported competitions from a mismatch in the candidate shortcut list.
 
 ## Provider conditions and risks
 
