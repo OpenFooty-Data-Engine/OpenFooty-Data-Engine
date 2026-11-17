@@ -86,7 +86,7 @@ def main() -> None:
         report = audit_collection(store, catalogue)
         report_path = Path(args.data_dir) / "collection_audit.json"
         report_path.write_text(
-            json.dumps(report, indent=2, sort_keys=True) + "\\n",
+            json.dumps(report, indent=2, sort_keys=True) + "\n",
             encoding="utf-8",
         )
         print(json.dumps(report["summary"], sort_keys=True))
