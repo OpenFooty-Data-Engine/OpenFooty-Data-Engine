@@ -53,11 +53,11 @@ Form strings are ordered oldest-to-newest within the selected last five or last 
 ## Verified live collection
 
 On 2026-11-17, the live-source CI smoke test retrieved all five configured 2026/27 files and produced:
-- 5 competitions
-- 5 seasons
-- 96 teams
-- 1,752 fixtures
-- 233 completed results
+- 8 competitions
+- 8 seasons
+- 156 teams
+- 2,916 fixtures
+- 441 completed results
 - 0 integrity-audit errors
 - 0 integrity-audit warnings
 
@@ -65,4 +65,4 @@ The source smoke test verifies retrieval and normalized dataset integrity. It do
 
 ## Current limitation
 
-Only the five configured 2026/27 top domestic league files are registered. The OpenFootball adapter does not provide official standings, match statistics, injuries, or other competitions. Derived standings/team-performance are limited to completed scores available in the fixture/result CSVs. Further match statistics and other competitions require separately reviewed, permitted sources.
+The eight configured 2026/27 domestic league files are the Premier League, Championship, Bundesliga, La Liga, Serie A, Ligue 1, Eredivisie, and Primeira Liga. The OpenFootball adapter does not provide official standings, match statistics, injuries, or other competitions. Derived standings/team-performance are limited to completed scores available in the fixture/result CSVs. Further match statistics and other competitions require separately reviewed, permitted sources.
