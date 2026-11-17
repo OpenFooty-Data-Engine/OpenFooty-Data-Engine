@@ -85,12 +85,60 @@ Official references:
 - CAF original 2025 AFCON final report: https://www.cafonline.com/afcon2025/news/gueye-extra-time-stunner-hands-senegal-totalenergies-caf-afcon-2025-title/
 - CAF Appeal Board decision: https://www.cafonline.com/news/caf-appeal-board-media-statement
 
+## 5.1 Expanded 2026 tournament-stage cross-check (2026-11-17)
+
+A second targeted sample checked recent tournament records across knockout stages. It remains a purposive sample, not a random sample or a dataset-wide accuracy estimate.
+
+### 2026 FIFA World Cup — 10 knockout matches
+
+The following 10 results in `results.csv` matched FIFA's official 2026 knockout-stage schedule/results page:
+
+| Date | Match | CSV score | FIFA score | Finding |
+|---|---|---:|---:|---|
+| 2026-07-04 | Canada vs Morocco | 0-3 | 0-3 | Agrees |
+| 2026-07-05 | Brazil vs Norway | 1-2 | 1-2 | Agrees |
+| 2026-07-06 | Portugal vs Spain | 0-1 | 0-1 | Agrees |
+| 2026-07-07 | Argentina vs Egypt | 3-2 | 3-2 | Agrees |
+| 2026-07-09 | France vs Morocco | 2-0 | 2-0 | Agrees |
+| 2026-07-10 | Spain vs Belgium | 2-1 | 2-1 | Agrees |
+| 2026-07-11 | Norway vs England | 1-2 | 1-2 | Agrees |
+| 2026-07-11 | Argentina vs Switzerland | 3-1 | 3-1 | Agrees |
+| 2026-07-14 | France vs Spain | 0-2 | 0-2 | Agrees |
+| 2026-07-19 | Spain vs Argentina | 1-0 | 1-0 | Agrees |
+
+Result: **10/10 matched**. FIFA's official page confirms the tournament comprised 104 matches; the pinned CSV contains 104 rows labelled `FIFA World Cup` for 2026. This checks a recent knockout sample only; it does not verify every group-stage row or historical World Cup season.
+
+### 2025 AFCON — 8 matches across group, quarter-final, semi-final, bronze and final
+
+| Date | Match | CSV score | Official CAF evidence | Finding |
+|---|---|---:|---|---|
+| 2025-12-26 | Morocco vs Mali | 1-1 | CAF match-day record lists Morocco 1-1 Mali | Agrees |
+| 2025-12-29 | Morocco vs Zambia | 3-0 | CAF match report records Morocco 3-0 Zambia | Agrees |
+| 2026-01-09 | Senegal vs Mali | 1-0 | CAF live report records Senegal 1-0 Mali | Agrees |
+| 2026-01-09 | Cameroon vs Morocco | 0-2 | CAF live report records Cameroon 0-2 Morocco | Agrees |
+| 2026-01-14 | Senegal vs Egypt | 1-0 | CAF live report records Senegal 1-0 Egypt | Agrees |
+| 2026-01-14 | Morocco vs Nigeria | 0-0 | CAF records 0-0 after extra time; shootout winner is separate | Agrees for played score |
+| 2026-01-17 | Nigeria vs Egypt | 0-0 | CAF records 0-0; Nigeria won the shootout | Agrees for played score |
+| 2026-01-18 | Morocco vs Senegal | 3-0 | CAF Appeal Board later recorded a 3-0 forfeit win for Morocco; original match report records Senegal 1-0 after extra time | Agrees with current CAF administrative result, not the played score |
+
+The 2025 AFCON final requires a time- and outcome-aware interpretation. CAF's Appeal Board decision of 17 March 2026 recorded a 3-0 forfeit win for Morocco, overturning the 1-0 on-field win for Senegal. Senegal appealed to the Court of Arbitration for Sport (CAS); after the 8 October 2026 hearing, CAS said a complete award was expected at the end of November 2026. As of this audit date (17 November 2026), that appeal is pending. The CSV's 3-0 value matches the current CAF administrative ruling, but its schema has no field identifying it as an awarded/forfeit result or preserving the earlier played score. Keep this row held for match-performance training until the CAS process and event semantics are resolved.
+
+Official references:
+- FIFA 2026 knockout results and 104-match tournament: https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/knockout-stage-match-schedule-bracket
+- CAF Morocco 1-1 Mali and other match-day scores: https://www.cafonline.com/afcon2025/news/totalenergies-caf-men-of-the-match/
+- CAF Morocco 3-0 Zambia: https://www.cafonline.com/afcon2025/news/el-kaabi-brace-powers-morocco-to-win-bafana-brave-fightback-egypt-top-group-and-mali-reach-knockout-stage/
+- CAF Senegal 1-0 Mali and Cameroon 0-2 Morocco: https://www.cafonline.com/afcon2025/news/re-live-afcon-2025-rolling-updates-of-todays-action-cameroon-0-2-morocco-and-senegal-1-0-mali/
+- CAF Senegal 1-0 Egypt and Morocco 0-0 Nigeria: https://www.cafonline.com/afcon2025/news/re-live-afcon-2025-rolling-updates-of-todays-action-morocco-4-2-on-pen-nigeria-and-senegal-1-0-egypt/
+- CAF Nigeria 0-0 Egypt: https://www.cafonline.com/afcon2025/news/afcon-2025-nwabali-comes-big-as-nigeria-clinch-bronze-in-casablanca/
+- CAF Appeal Board 3-0 forfeit decision: https://www.cafonline.com/news/caf-appeal-board-media-statement
+- CAS current media updates and procedure status: https://www.tas-cas.org/en/media/media-releases
+
 ## 6. Decision and required follow-up
 
 **Status remains `discovered` / `held` for historical-only evaluation.** The repository provides useful breadth for World Cup and AFCON historical results and its stated CC0 licence is promising. However, it is not promoted because:
 1. record-level upstream provenance and rights cannot be established from the available README/CSV;
 2. the duplicate Tahiti–New Caledonia key has conflicting scores;
-3. administrative/forfeit outcomes are not distinguishable from played scores in the schema;
+3. administrative/forfeit outcomes are not distinguishable from played scores in the schema; the 2025 AFCON final currently reflects CAF's 3-0 forfeit ruling while the played score was 1-0 Senegal, and a CAS appeal remains pending with an award expected at the end of November 2026;
 4. the README's counts and goalscorer schema are stale;
 5. it has no future fixtures, kickoff times, or fixture IDs.
 
