@@ -62,21 +62,22 @@ openfooty collect-openfootball-text \
 
 Outputs include candidate `competitions.csv`, `seasons.csv`, `teams.csv`, `fixtures.csv`, `results.csv`, and `openfootball_text_collection_report.json`. The report records per-competition source commit, URL, retrieval time, row counts, scheduled-fixture count and `candidate_quarantine` status.
 
-## First live parser and freshness probe (2026-11-18)
+## Corrected five-file live parser and freshness probe (2026-11-17)
 
-The first successful live candidate run parsed all declared fixtures from the four files:
+The live candidate run parsed all declared fixtures from the five files:
 
 | Competition | Expected fixtures | Parsed fixtures | Parsed results | Source file last changed (UTC) | Latest result date | Freshness |
 |---|---:|---:|---:|---|---|---|
-| Ligue 1 | 306 | 306 | 45 | 2026-10-15 14:36 | 2026-09-20 | stale |
-| Eredivisie | 306 | 306 | 63 | 2026-10-15 14:36 | 2026-09-20 | stale |
-| Primeira Liga | 306 | 306 | 62 | 2026-10-15 14:36 | 2026-09-20 | stale |
-| Scottish Premiership | 198 | 198 | 42 | 2026-10-15 14:36 | 2026-09-20 | stale |
-| **Total** | **1,116** | **1,116** | **212** | — | **2026-09-20** | **stale** |
+| Ligue 1 | 306 | 306 | 45 | 2026-09-21 10:36 | 2026-09-20 | stale |
+| Eredivisie | 306 | 306 | 63 | 2026-09-21 10:36 | 2026-09-20 | stale |
+| Primeira Liga | 306 | 306 | 62 | 2026-09-21 10:36 | 2026-09-20 | stale |
+| Scottish Premiership | 198 | 198 | 42 | 2026-10-01 15:06 | 2026-09-20 | stale |
+| Türkiye Süper Lig | 306 | 306 | 36 | 2026-10-06 10:55 | 2026-09-07 | stale |
+| **Total** | **1,422** | **1,422** | **248** | — | — | **stale** |
 
-The first probe initially under-counted Scottish fixtures because the file uses the completed-match layout `Home Team 1-0 Away Team`, rather than `Home Team v Away Team 1-0`. That format variant was added to the parser and a regression test; the corrected live run now returns 198 fixtures and 42 results for Scotland.
+The first probe initially under-counted Scottish fixtures because the file uses the completed-match layout `Home Team 1-0 Away Team`, rather than `Home Team v Away Team 1-0`. That format variant was added to the parser and a regression test; the corrected live run returns 198 Scottish fixtures and 42 results. The Türkiye file adds 306 fixtures and 36 results.
 
-The file-history metadata in the shallow checkout reports a common latest file change of 2026-10-15 14:36 UTC (33 days before the 2026-11-17 live run). More importantly, the latest completed result in all four files is dated 2026-09-20 (58 days before that run). The configured freshness threshold is 14 days and now checks both source-file modification age and latest-result age. All four files therefore fail freshness. Fixture counts match the files' declared season totals, but only 212 of 1,116 fixtures have completed results in the snapshot, and the result history is stale. These datasets are structurally useful candidate schedule/result history, but **not a current live-results feed and not prediction-ready**. Keep the source held pending a fresher update and repeated freshness monitoring.
+**Freshness timestamp correction:** the first shallow clone reported the repository HEAD timestamp as if it were each file's last modification time. That was not valid path-specific evidence. The collector now fetches full Git history before calling `git log -- <file>`, and a regression test verifies this behavior. The corrected file-history dates are 2026-09-21 for Ligue 1/Eredivisie/Primeira Liga, 2026-10-01 for Scotland and 2026-10-06 for Türkiye. The latest completed result is 2026-09-20 in the first four files (58 days old at the 2026-11-17 run) and 2026-09-07 in Türkiye (71 days old). All five fail the configured 14-day file-age and result-age thresholds. Fixture counts match declared season totals, but only 248 of 1,422 fixtures have completed result rows in this snapshot. These datasets are structurally useful candidate schedules/results, but **not a current live-results feed and not prediction-ready**. Keep all five held pending fresher updates and repeated freshness monitoring.
 
 ## Limitations and promotion gates
 
