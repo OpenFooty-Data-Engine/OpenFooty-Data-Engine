@@ -230,3 +230,27 @@ None of these candidates passes the existing M2 acceptance gates. No adapter, pr
 #### Screening outcome
 
 No candidate in this screen passed the M2 independence, rights, access, current-season freshness and reconciliation gates. Do not ingest any of these datasets or promote their competitions. Keep searching for an independently maintained source with express permission for automated collection, durable private storage and the intended analytics/AI use.
+
+
+### Additional M2 candidate review — SportScore and TheSportsDB (reviewed 2026-11-17)
+
+#### SportScore documented public API — discovered / held; no probe or ingestion
+
+- Official developer portal: https://sportscore.com/developers/ ; API reference: https://sportscore.com/developers/api/ ; API-specific terms: https://sportscore.com/developers/terms/ .
+- The API reference documents keyless JSON endpoints under `/api/widget/`, including live/recent matches, individual match details, team recent/upcoming schedules (up to 30), standings, top scorers, player statistics and brackets. The developer portal advertises approximately 10,000 requests per 24 hours per IP and 60-second edge caching.
+- The free-tier terms (last updated 2026-04-23) expressly cover `/api/widget/`, require a visible, crawlable, dofollow "Powered by SportScore" link on every screen/page using the data, and permit caching API responses in the project's own infrastructure, combining data into derived analytics, and building/monetising applications with the attribution badge.
+- The same terms prohibit scraping/mirroring/rehosting raw responses as a competing sports-data feed, redistribution of bulk datasets, and evasion of rate limits. The API reference separately documents REST v1 routes; the free-tier terms do not expressly extend to those routes. Do not call undocumented or out-of-scope routes.
+- Material project fit gap: the documented widget endpoints do not yet demonstrate a complete current-season competition-wide fixture/result export. Team schedules are capped at 30 and require team slugs; the live/recent matches endpoint is not evidence of full-season history. No current-season coverage matrix, source-native freshness probe, or independent fixture/kickoff/score reconciliation has been completed.
+- The terms expressly allow caching in own infrastructure and derived analytics, but do not expressly settle the project's specific use of a long-lived private CSV archive as a model-training corpus. Obtain written clarification on private durable CSV retention and model-training use, and confirm the intended endpoint scope, before any probe that stores observations or any adapter.
+- Decision: `discovered` / `held`. It is the strongest current strictly keyless API lead, but it is not a validated source and receives no coverage credit. No adapter, request workflow, CSV write, mapping, training, or prediction use is approved.
+
+#### TheSportsDB public v1 API — excluded under strict no-key requirement
+
+- Official API documentation: https://www.thesportsdb.com/API.php ; official terms: https://api.thesportsdb.com/docs_terms_of_use.php .
+- The service publishes a shared public v1 key (`123`) that requires no account or signup. Its free tier advertises 30 requests per minute and endpoint-specific result limits. Its terms (last updated 2026-09-17) permit copying and modifying content returned by official API endpoints, subject to artwork and third-party rights.
+- Although no personal key or account is required, requests still require the shared API-key value. The project requirement is strict no sports API keys, so this is not a qualifying keyless source.
+- Decision: exclude from this project; do not add the shared key, build an adapter, or count its coverage.
+
+#### Screening outcome
+
+No newly reviewed candidate passes all M2 gates. SportScore remains held pending written clarification and a later read-only coverage/freshness probe; TheSportsDB fails the strict no-key condition. Do not relax the source requirements or promote either candidate.
