@@ -22,7 +22,7 @@ This matrix applies the 20 target competitions in `PROJECT_GUIDELINES.md`. It di
 | 14 | Netherlands — Eredivisie | `openfootball/football.json/2026-27/nl.1.json`; `openfootball/europe/netherlands/2026-27_nl1.txt` | Existing JSON; text candidate duplicate |
 | 15 | Portugal — Primeira Liga | `openfootball/football.json/2026-27/pt.1.json`; `openfootball/europe/portugal/2026-27_pt1.txt` | Existing JSON; text candidate duplicate |
 | 16 | Scotland — Premiership | `openfootball/europe/scotland/2026-27_sco1.txt` | New text-format candidate |
-| 17 | Türkiye — Süper Lig | `openfootball/europe/turkey/2026-27_tr1.txt` | New text-format candidate |
+| 17 | Türkiye — Süper Lig | `openfootball/europe/turkey/2026-27_tr1.txt` | New text-format candidate; 306 fixtures / 36 results; stale |
 | 18 | Saudi Arabia — Saudi Pro League | Only `2024-25_sa1.txt` found in the inspected Saudi Arabia folder | Historical season only |
 | 19 | International — FIFA World Cup | `openfootball/worldcup/2026--canada-usa-mexico/cup.txt`, `cup_finals.txt`, `quali_playoffs.txt` | 2026 tournament archive available; not yet parser-qualified. Knockout file uses extra-time/penalty notation |
 | 20 | Africa — Africa Cup of Nations | No AFCON 2027 season/tournament file found in inspected OpenFootball Africa repositories | Absent for current target |
@@ -39,7 +39,7 @@ The current source-family candidate count is therefore **10/20 unique target com
 
 ## Freshness and lineage
 
-The 2026-11-17 live smoke found the four initially configured text files parsed 1,116/1,116 declared fixtures, but all failed freshness: file last changed 2026-10-15 14:36 UTC and latest completed result 2026-09-20. The new Türkiye file must be measured in the next live candidate run; do not assume it is fresher merely because a current-season path exists.
+The 2026-11-17 live smoke found the four initially configured text files parsed 1,116/1,116 declared fixtures, but all failed freshness: file last changed 2026-10-15 14:36 UTC and latest completed result 2026-09-20. The five-file live candidate run parsed 1,422/1,422 declared fixtures and 248 results. Türkiye contributed 306 fixtures and 36 results; its file was last changed 2026-10-15 14:36 UTC and its latest completed result is 2026-09-07 (71 days old at the 2026-11-17 run). All five files fail the 14-day source/result freshness screen.
 
 All these repositories belong to the OpenFootball project family. They can expand the candidate catalogue, but they cannot independently corroborate the existing OpenFootball JSON feed. Keep candidate data isolated and do not promote stale/incomplete observations.
 
