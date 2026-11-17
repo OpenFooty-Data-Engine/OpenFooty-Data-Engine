@@ -93,3 +93,32 @@ def test_audit_rejects_missing_match_id():
             fetcher=fetcher,
             sleeper=lambda _: None,
         )
+
+
+
+def test_audit_spaces_every_request_by_configured_delay():
+    original = match_payload()
+    calls = []
+    delays = []
+
+    def fetcher(path: str):
+        calls.append(path)
+        payload = [original] if path.endswith("/2026") else original
+        return response(payload, f"2026-11-17T00:00:{len(calls):02d}Z")
+
+    run_audit(
+        repetitions=3,
+        delay_seconds=60,
+        fetcher=fetcher,
+        sleeper=delays.append,
+    )
+
+    assert calls == [
+        "/getmatchdata/la1/2026",
+        "/getmatchdata/85382",
+        "/getmatchdata/la1/2026",
+        "/getmatchdata/85382",
+        "/getmatchdata/la1/2026",
+        "/getmatchdata/85382",
+    ]
+    assert delays == [60, 60, 60, 60, 60]
