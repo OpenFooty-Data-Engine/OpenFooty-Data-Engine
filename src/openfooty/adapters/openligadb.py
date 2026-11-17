@@ -243,12 +243,24 @@ class OpenLigaDBAdapter:
             })
             changed_state[state_key] = markers
 
+        records_written_or_updated = 0
         if all_rows:
+            observation_keys = {
+                (
+                    row["source_id"],
+                    row["league_shortcut"],
+                    row["league_season"],
+                    row["match_id"],
+                )
+                for row in all_rows
+            }
             store.upsert(
                 "provider_match_observations",
                 all_rows,
                 ("source_id", "league_shortcut", "league_season", "match_id"),
             )
+            records_written_or_updated = len(observation_keys)
+        records_retained = len(store.read("provider_match_observations"))
         state_file.write_text(
             json.dumps({"last_changed": changed_state}, indent=2, sort_keys=True) + "\n",
             encoding="utf-8",
@@ -259,7 +271,8 @@ class OpenLigaDBAdapter:
             "updated_competitions": updated,
             "skipped_competitions": skipped,
             "records_seen": len(all_rows),
-            "records_written_or_updated": len(store.read("provider_match_observations")),
+            "records_written_or_updated": records_written_or_updated,
+            "records_retained": records_retained,
             "prediction_ready": False,
             "result_verification_status": "unverified",
             "attribution": (
