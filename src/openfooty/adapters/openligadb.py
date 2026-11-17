@@ -192,22 +192,24 @@ class OpenLigaDBAdapter:
             if league is None:
                 skipped.append({"shortcut": shortcut, "reason": "not_in_season_catalogue"})
                 continue
-            groups = self.fetcher(f"/getavailablegroups/{shortcut}/{SEASON}")
-            if not isinstance(groups, list):
-                raise TypeError(f"Group catalogue for {shortcut} must be a JSON array")
-            markers = {}
-            for group in groups:
-                if not isinstance(group, dict):
-                    continue
-                group_id = _group_order_id(group)
-                if group_id is None:
-                    continue
-                marker = self.fetcher(
-                    f"/getlastchangedate/{shortcut}/{SEASON}/{group_id}"
-                )
-                markers[group_id] = _last_changed_text(marker)
-                # Keep the request rate comfortably below the provider's stated limit.
-                self.sleeper(0.25)
+            current_group = self.fetcher(f"/getcurrentgroup/{shortcut}")
+            if not isinstance(current_group, dict):
+                skipped.append({"shortcut": shortcut, "reason": "current_group_unavailable"})
+                continue
+            group_id = _group_order_id(current_group)
+            if group_id is None:
+                skipped.append({"shortcut": shortcut, "reason": "current_group_id_missing"})
+                continue
+            marker = self.fetcher(
+                f"/getlastchangedate/{shortcut}/{SEASON}/{group_id}"
+            )
+            markers = {
+                "current_group_id": group_id,
+                "last_changed": _last_changed_text(marker),
+            }
+            # One change-marker poll per league per run. This follows the
+            # provider's "few requests per day" guidance outside live matches.
+            self.sleeper(1.0)
             state_key = f"{shortcut}:{SEASON}"
             prior = changed_state.get(state_key, {})
             has_change = force or not prior or markers != prior
