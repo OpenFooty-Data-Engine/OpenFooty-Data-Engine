@@ -32,6 +32,7 @@ No provider timestamp was changed. The machine-readable row-level evidence is in
 ## Limitations / next work
 
 - The batch covers only the seven uncontaminated OpenLigaDB observations that correspond to official matchday 1 fixtures.
+- Exact retrieval clock-times for the official web pages were not exposed by the retrieval interface; the CSV therefore records the retrieval date only. This is an explicit traceability limitation, and the batch is preliminary rather than fully acceptance-complete.
 - The other three matchday 1 observations involve out-of-roster clubs and are not included in the clean comparison.
 - Continue matchday-by-matchday. Record the official locale, exact source URL, displayed local date/time, timezone evidence, UTC conversion, and outcome for every clean row.
 - Investigate any mismatch against official rescheduling history; never auto-correct provider records.
