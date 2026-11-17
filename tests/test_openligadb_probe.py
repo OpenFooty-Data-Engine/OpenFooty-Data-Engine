@@ -67,6 +67,12 @@ def test_run_probe_uses_only_available_candidate_shortcuts_and_does_not_ingest()
                     "LeagueShortcut": "la1",
                     "LeagueSeason": 2026,
                 },
+                {
+                    "LeagueId": 88,
+                    "LeagueName": "Test Cup",
+                    "LeagueShortcut": "testcup",
+                    "LeagueSeason": 2026,
+                },
             ]
         if path == "/getmatchdata/pl/2026":
             return [{"MatchID": 1, "MatchIsFinished": False, "MatchResults": []}]
@@ -83,6 +89,11 @@ def test_run_probe_uses_only_available_candidate_shortcuts_and_does_not_ingest()
     ]
     assert report["available_candidate_shortcuts"] == ["pl", "la1"]
     assert "bl1" in report["unavailable_candidate_shortcuts"]
+    assert report["catalogue_shortcuts"] == ["la1", "pl", "testcup"]
+    assert any(
+        league["league_name"] == "Test Cup"
+        for league in report["catalogue_leagues"]
+    )
     assert len(report["catalogue_payload_sha256"]) == 64
     assert report["decision"] == "discovered_only_requires_independent_reconciliation"
     assert len(report["league_reports"]) == 2
