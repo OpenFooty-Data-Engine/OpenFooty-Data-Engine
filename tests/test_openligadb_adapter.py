@@ -36,6 +36,7 @@ def test_parse_keeps_provider_scores_unverified_and_source_native():
     assert json.loads(row["match_results_json"])[0]["pointsTeam1"] == 2
     assert row["result_verification_status"] == "unverified"
     assert row["source_record_id"] == "123"
+    assert json.loads(row["result_type_catalogue_json"]) == []
 
 
 def test_collection_polls_change_markers_and_skips_unchanged(tmp_path):
