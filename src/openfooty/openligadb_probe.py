@@ -136,6 +136,35 @@ def summarize_league(
         for match in matches
     )
 
+    duplicate_result_type_kind_evidence = []
+    for match in matches:
+        result_rows = [
+            result for result in match.get("matchResults", [])
+            if isinstance(result, dict) and result.get("resultTypeKind")
+        ]
+        kind_counts = Counter(result["resultTypeKind"] for result in result_rows)
+        team1 = match.get("team1") if isinstance(match.get("team1"), dict) else {}
+        team2 = match.get("team2") if isinstance(match.get("team2"), dict) else {}
+        for kind, count in kind_counts.items():
+            if count > 1:
+                duplicate_result_type_kind_evidence.append({
+                    "match_id": match.get("matchID"),
+                    "kickoff_utc": match.get("matchDateTimeUTC"),
+                    "team1_name": team1.get("teamName"),
+                    "team2_name": team2.get("teamName"),
+                    "result_type_kind": kind,
+                    "result_rows": [
+                        {
+                            "result_type_id": result.get("resultTypeID"),
+                            "result_name": result.get("resultName"),
+                            "points_team1": result.get("pointsTeam1"),
+                            "points_team2": result.get("pointsTeam2"),
+                        }
+                        for result in result_rows
+                        if result.get("resultTypeKind") == kind
+                    ],
+                })
+
     dated_finished = [
         (parsed, match)
         for match in finished
@@ -204,6 +233,7 @@ def summarize_league(
             kind: sorted(match_ids)
             for kind, match_ids in sorted(duplicate_result_type_kind_matches.items())
         },
+        "duplicate_result_type_kind_evidence": duplicate_result_type_kind_evidence,
         "upcoming_rows_with_explicit_utc_kickoff": len(upcoming),
         "latest_finished_match_utc": (
             latest_finished[0].isoformat().replace("+00:00", "Z")
