@@ -14,6 +14,7 @@ _WEEKDAY_MONTH_DATE = re.compile(
     r"(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(\d{1,2})(?:\s+(\d{4}))?$"
 )
 _SCORE = re.compile(r"\s+(\d{1,2})-(\d{1,2})(?:\s+\((\d{1,2})-(\d{1,2})\))?\s*$")
+_SCORE_BETWEEN = re.compile(r"\s+(\d{1,2})-(\d{1,2})(?:\s+\((\d{1,2})-(\d{1,2})\))?\s+")
 _TIME = re.compile(r"^(\d{1,2}:\d{2})\s+(.+)$")
 
 
