@@ -40,7 +40,7 @@ class OpenFootballTextGitSource:
 
     @staticmethod
     def validate_ref(ref: str) -> str:
-        if not ref or any(char in ref for char in " /\\\0"):
+        if not ref or ref.startswith("-") or any(char in ref for char in " /\\\0"):
             raise ValueError(f"Invalid Git ref: {ref}")
         return ref
 
