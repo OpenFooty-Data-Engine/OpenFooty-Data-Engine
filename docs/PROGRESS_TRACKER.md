@@ -1,6 +1,6 @@
 # OpenFooty Data Engine — Progress Tracker
 
-Last reconciled: 2026-11-17 (UTC; M1 repeatability and Layer 10 schedule probe reconciled)  
+Last reconciled: 2026-11-17 (UTC; M1 repeatability, Layer 10 schedule probe, and M2 candidate review reconciled)  
 Repository: [Cyber-Ghorst/OpenFooty-Data-Engine](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine)
 
 This tracker records implementation separately from verification. Statuses are evidence-based and must not be upgraded merely because code has been committed.
@@ -59,7 +59,7 @@ These are provider-returned observations, not independently verified facts. Open
 ## Immediate priorities
 
 1. **M1 — combined collection and repeatability (PASSED):** manual run `44060793385` and default-branch repeat run `44079406971` both succeeded. The second run restored the first-run cache, skipped unchanged PL/La Liga/Bundesliga markers, retained all 1,066 provider observations byte-for-byte, wrote/updated zero observations, passed duplicate-key checks, and uploaded a second artifact. See [the repeatability audit](COLLECTION_REPEATABILITY_AUDIT_2026-11-17.md). This verifies workflow repeatability, not source accuracy or prediction readiness.
-2. **M2 — independent source qualification (NO NEW SOURCE PASSED):** the 2026-11-17 continuation review reconfirmed that OpenFootball mirrors/footballcsv are not independent, open-matchday is excluded due non-commercial terms and restricted upstream lineage, and StatsBomb remains research-only/held. Sporting Events advertises commercial use with attribution, but its football dataset page reported 171 events and a last update of 2026-08-04; match-level coverage, upstream lineage, automated-access permission, and current freshness are unverified. It is held as an event-calendar lead, not an eligible match-data source. Continue screening without relaxing the source gates.
+2. **M2 — independent source qualification (NO NEW SOURCE PASSED):** the 2026-11-17 review reconfirmed that OpenFootball mirrors/footballcsv are not independent, open-matchday is excluded due non-commercial terms and restricted upstream lineage, and StatsBomb remains research-only/held. PR #34 (merged commit `932553d7`) records that Fixture Download's terms prohibit the automated storage/reuse required here absent written permission, so it is excluded. Sporting Events remains held: its catalogue count (653) conflicts with the linked football detail page (171), whose preview lists opening-weekend/matchday events rather than a demonstrated complete club fixture schedule; lineage and automated-access permission are unverified. No candidate passed M2.
 3. **OpenLigaDB verification:** investigate the confirmed La Liga roster contamination (four foreign clubs and 140/380 affected fixtures), verify league/season identity across the other two available competitions, reconcile fixture/kickoff identities and `After90Minutes` scores against independent permitted references, and repeat collections to measure corrections. Keep all observations quarantined until every gate passes.
 4. **Competition expansion:** build a per-competition coverage matrix for all 20 targets. Do not label a competition supported based on catalogue presence alone.
 5. **Match-statistics source discovery:** keep the dataset empty until upstream rights and access conditions are verified.
