@@ -91,29 +91,46 @@ class OpenFootballTextAdapter:
                 current_date, current_year = _parse_date_line(line, current_year, last_month)
                 last_month = current_date.month
                 continue
-            if current_date is None or " v " not in line:
+            if current_date is None:
                 continue
 
-            left, right = line.split(" v ", 1)
-            time_match = _TIME.fullmatch(left.strip())
-            kickoff_time = time_match.group(1) if time_match else ""
-            home_name = time_match.group(2).strip() if time_match else left.strip()
-
             venue = ""
-            if " @ " in right:
-                right, venue = right.split(" @ ", 1)
-                venue = venue.strip()
-            score_match = _SCORE.search(right)
             full_time: tuple[int, int] | None = None
             half_time: tuple[int, int] | None = None
-            if score_match:
+            if " v " in line:
+                left, right = line.split(" v ", 1)
+                if " @ " in right:
+                    right, venue = right.split(" @ ", 1)
+                    venue = venue.strip()
+                score_match = _SCORE.search(right)
+                if score_match:
+                    home_goals, away_goals, half_home, half_away = score_match.groups()
+                    full_time = (int(home_goals), int(away_goals))
+                    if half_home is not None and half_away is not None:
+                        half_time = (int(half_home), int(half_away))
+                    away_name = right[:score_match.start()].strip()
+                else:
+                    away_name = right.strip()
+            else:
+                # Some Football.TXT datasets place the score between home and away teams:
+                # "Home FC  2-1 (1-0)  Away FC". Fixtures without a score use "v".
+                score_match = _SCORE_BETWEEN.search(line)
+                if not score_match:
+                    continue
+                left = line[:score_match.start()].strip()
+                right = line[score_match.end():].strip()
                 home_goals, away_goals, half_home, half_away = score_match.groups()
                 full_time = (int(home_goals), int(away_goals))
                 if half_home is not None and half_away is not None:
                     half_time = (int(half_home), int(half_away))
-                away_name = right[:score_match.start()].strip()
-            else:
+                if " @ " in right:
+                    right, venue = right.split(" @ ", 1)
+                    venue = venue.strip()
                 away_name = right.strip()
+
+            time_match = _TIME.fullmatch(left.strip())
+            kickoff_time = time_match.group(1) if time_match else ""
+            home_name = time_match.group(2).strip() if time_match else left.strip()
 
             # A match line without two named teams is not a usable fixture.
             if not home_name or not away_name:
