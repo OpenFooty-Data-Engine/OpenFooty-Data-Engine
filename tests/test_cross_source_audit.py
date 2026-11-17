@@ -92,3 +92,19 @@ def test_unknown_team_names_are_held_not_fuzzy_matched(tmp_path):
     summary, details = build_audit(_dataset(tmp_path, unknown_team=True))
     assert details == []
     assert summary["competition_summaries"]["pl"]["openligadb_team_rows_unmapped"] == 1
+
+
+
+def test_empty_audit_csv_still_has_stable_headers(tmp_path):
+    data_path = tmp_path / "data"
+    data_path.mkdir()
+    data_dir = _dataset(data_path, unknown_team=True)
+    output_dir = tmp_path / "output"
+    summary = write_audit(data_dir, output_dir)
+    with (output_dir / "openligadb_cross_source_audit.csv").open(
+        encoding="utf-8", newline=""
+    ) as handle:
+        header = next(csv.reader(handle))
+    assert header[0] == "competition"
+    assert header[-1] == "score_comparison"
+    assert summary["generated_at_utc"].endswith("Z")
