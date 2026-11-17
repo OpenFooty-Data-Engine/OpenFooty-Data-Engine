@@ -464,3 +464,10 @@ All 69 completed observations whose ordered pairings match the official 2026/27 
 ### OpenLigaDB La Liga contamination — catalogue identity checked (2026-11-17)
 
 The 380-row snapshot carries the expected `la1` / league ID 4936 / season 2026 identity. OpenLigaDB's public 2026 catalogue lists LaLiga as `la1` / 4936 and Eredivisie separately as `ERE` / 6027. The four out-of-roster teams (AFC Ajax, AZ Alkmaar, Excelsior Rotterdam, SC Cambuur) are listed by the official Eredivisie organisation. This supports cross-league contamination within the fixture records, but does not prove whether the fault is upstream, in source editing, caching or our collector/import path. Next: compare provider-native single-match retrieval for affected IDs with raw collection evidence. No records are to be filtered or rewritten.
+
+
+### OpenLigaDB La Liga provenance investigation — 2026-11-17
+
+The retained 2026 La Liga snapshot's 140 out-of-roster records were compared against fresh season-level and single-match API responses. All 140 records matched on core fixture identity, kickoff, status, result JSON and last-update fields across the retained CSV and both endpoints. This supports contamination in the provider-native responses rather than a local CSV transformation. It does not establish how the records entered the provider database.
+
+The raw-payload audit found that none of the 140 retained hashes matched the fresh payload hashes; the retained CSV lacks the original full JSON needed to attribute these differences. Current season and single-match raw payloads agreed for 139/140 records. Match 85382 differed only in goal-event metadata under `goals[1]` and `goals[2]`; core fixture/result fields matched. Keep its goal-event evidence unresolved. No data is promoted; all OpenLigaDB rows remain quarantined.

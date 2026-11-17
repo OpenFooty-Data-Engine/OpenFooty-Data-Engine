@@ -147,3 +147,21 @@ def test_probe_reports_raw_hash_difference_when_core_fields_match(tmp_path):
     }
     assert report["raw_hash_agreement"]["baseline_matches_fresh_season"] == 0
     assert report["raw_hash_agreement"]["fresh_season_matches_single_match"] == 1
+
+
+
+def test_payload_difference_paths_identifies_goal_event_changes():
+    from openfooty.openligadb_contamination_probe import differing_payload_paths
+
+    season_payload = {
+        "matchID": 85382,
+        "goals": [{"goalID": 1, "goalGetterName": "Player A"}],
+    }
+    single_payload = {
+        "matchID": 85382,
+        "goals": [{"goalID": 2, "goalGetterName": "Player B"}],
+    }
+    assert differing_payload_paths(season_payload, single_payload) == [
+        "goals[0].goalGetterName",
+        "goals[0].goalID",
+    ]

@@ -145,3 +145,29 @@ A read-only review of the repeat-collection artifact selected five completed Pre
 - The previously documented AFC Bournemouth vs Brentford conflict (OpenLigaDB 2-1 vs official 2-2) remains unresolved and must remain held. The ten additional agreements do not erase that conflict.
 
 Decision unchanged: OpenLigaDB remains `probe_only`; all observations stay quarantined. No canonical mappings, score promotion, derived standings, training, or prediction use is authorized.
+
+
+## Full contaminated-row provenance comparison — 2026-11-17
+
+A read-only GitHub Actions audit compared every one of the 140 out-of-roster La Liga observations in the retained 2026-11-17 collection artifact against both a fresh `/getmatchdata/la1/2026` response and the documented `/getmatchdata/{matchId}` endpoint.
+
+Baseline:
+- Workflow run: 44079406971
+- Artifact: `openfooty-csv-44079406971`, ID 14327160033
+- Artifact SHA-256: `594111b12c840ed49a31a3a12b00321de94243a8d5f0334047431da8ce901b78`
+
+Findings:
+- The fresh season response returned 380 rows and 380 unique match IDs under the same `la1` / league ID 4936 / 2026 identity.
+- All 140 contaminated rows were retrievable through the individual-match endpoint.
+- **140/140** matched the retained CSV on the compared core fields: league identity, match ID, UTC kickoff, finished flag, team IDs/names, result JSON and last-update time.
+- The fresh season and single-match endpoints agreed on those core fields for **140/140** records.
+- The original retained CSV's raw record hash matched neither fresh endpoint for any of the 140 rows. The CSV does not retain the full original raw JSON, so the fields responsible for these baseline hash differences cannot be identified from the retained artifact.
+- Fresh season and single-match full raw payload hashes agreed for **139/140** records.
+- Match **85382** was the sole full-payload discrepancy. Recursive JSON comparison located differences only under `goals[1]` and `goals[2]`, involving goal IDs, scorer IDs/names, comments, overtime flags and `scoreTeam2`. The core fixture/result fields still matched. Treat goal-event data for this match as unresolved.
+
+Interpretation:
+The same out-of-roster fixture identities are present in both provider-native endpoints and match the persisted CSV's compared fields. This supports a provider-response contamination diagnosis rather than a CSV parser/upsert transformation. It does not identify how the records entered OpenLigaDB's database. The 85382 goal-event discrepancy is a separate endpoint-consistency issue.
+
+The full match-level evidence, raw hashes, projections, differing JSON paths and safety flags are in Actions artifact [`openligadb-laliga-contamination-provenance-44140706673`](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/actions/runs/44140706673/artifacts/14355420268).
+
+Safety remains unchanged: no source rows were modified, filtered, mapped or promoted. All 380 La Liga observations remain quarantined and `result_verification_status=unverified`; no canonical fixture/result, standings, training or prediction use is authorized.
