@@ -1,0 +1,100 @@
+"""Keyless retrieval of CC0 OpenFootball files through public Git transport."""
+
+from __future__ import annotations
+
+import json
+import subprocess
+from datetime import datetime, timezone
+from pathlib import Path, PurePosixPath
+from typing import Any
+
+
+class SourceFetchError(RuntimeError):
+    """Raised when the public source repository cannot be retrieved safely."""
+
+
+class OpenFootballGitSource:
+    REPOSITORY_URL = "https://github.com/openfootball/football.json.git"
+    SOURCE_ID = "openfootball_football_json"
+
+    def __init__(self, cache_root: str | Path = "data/cache/sources"):
+        self.cache_root = Path(cache_root)
+        self.repository_dir = self.cache_root / "openfootball-football-json"
+
+    @staticmethod
+    def validate_relative_path(path: str) -> PurePosixPath:
+        relative = PurePosixPath(path)
+        if relative.is_absolute() or not relative.parts or ".." in relative.parts:
+            raise ValueError(f"Unsafe source file path: {path}")
+        if not relative.parts[0].startswith(("20", "19")):
+            raise ValueError("OpenFootball file path must start with a season folder")
+        if relative.suffix.lower() != ".json":
+            raise ValueError("Only JSON season files are supported by this adapter")
+        return relative
+
+    def _run_git(self, arguments: list[str]) -> None:
+        try:
+            subprocess.run(
+                ["git", *arguments],
+                check=True,
+                capture_output=True,
+                text=True,
+                timeout=180,
+            )
+        except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as error:
+            raise SourceFetchError(f"Public Git source retrieval failed: {error}") from error
+
+    def prepare_season(self, season_folder: str, ref: str = "master") -> None:
+        folder = PurePosixPath(season_folder)
+        if folder.is_absolute() or len(folder.parts) != 1 or ".." in folder.parts:
+            raise ValueError(f"Invalid season folder: {season_folder}")
+        if not ref or any(char in ref for char in " /\\"):
+            raise ValueError(f"Invalid Git ref: {ref}")
+
+        self.cache_root.mkdir(parents=True, exist_ok=True)
+        if not (self.repository_dir / ".git").is_dir():
+            if self.repository_dir.exists():
+                raise SourceFetchError(
+                    f"Cache path exists but is not a Git checkout: {self.repository_dir}"
+                )
+            self._run_git([
+                "clone", "--depth", "1", "--filter=blob:none", "--sparse",
+                "--branch", ref, self.REPOSITORY_URL, str(self.repository_dir),
+            ])
+        else:
+            self._run_git([
+                "-C", str(self.repository_dir), "fetch", "--depth", "1", "origin", ref,
+            ])
+            self._run_git([
+                "-C", str(self.repository_dir), "reset", "--hard", "FETCH_HEAD",
+            ])
+
+        self._run_git([
+            "-C", str(self.repository_dir), "sparse-checkout", "set", season_folder,
+        ])
+
+    def fetch_json_file(self, path: str, ref: str = "master") -> dict[str, Any]:
+        relative = self.validate_relative_path(path)
+        self.prepare_season(relative.parts[0], ref=ref)
+        target = self.repository_dir.joinpath(*relative.parts)
+        if not target.is_file():
+            raise SourceFetchError(f"Source file not found after checkout: {path}")
+        try:
+            payload = json.loads(target.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as error:
+            raise SourceFetchError(f"Unable to parse source JSON {path}: {error}") from error
+        if not isinstance(payload, dict) or not isinstance(payload.get("matches"), list):
+            raise SourceFetchError(f"Unexpected OpenFootball JSON structure: {path}")
+        return payload
+
+    @staticmethod
+    def source_url(path: str, ref: str = "master") -> str:
+        relative = OpenFootballGitSource.validate_relative_path(path)
+        return (
+            "https://github.com/openfootball/football.json/blob/"
+            f"{ref}/{'/'.join(relative.parts)}"
+        )
+
+    @staticmethod
+    def retrieved_at_utc() -> str:
+        return datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
