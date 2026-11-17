@@ -302,3 +302,13 @@ For every layer status change, record the evidence: commit/PR, test or workflow 
 - Issue #77 was updated with the audit finding and merge evidence. **All 380 OpenLigaDB La Liga observations remain quarantined and unverified**; no provider observations were changed, no canonical mappings or score promotions were made, and no standings/training/predictions use these records.
 - **Remaining OpenLigaDB gates:** investigate why 140 fixtures involving four Eredivisie clubs appear in the `la1` season; independently verify fixture membership, kickoffs/time zones, completeness and correction latency; retain quarantine until each gate passes. External maintainer notification remains pending permission/access.
 - **Fresh OpenFootball smoke evidence:** the post-merge live source audit passed with 8 competitions, 2,916 fixture rows, 441 completed-result rows, 156 teams, and zero errors. It still emitted 16 warnings: all eight competitions' latest result was 2026-09-20 (58 days before the 2026-11-17 snapshot), and 447 past-dated fixtures lacked results. This is structural/source retrieval success, not current prediction readiness; OpenFootball remains `parser_tested`.
+
+
+### Continuation update — expanded international-results source spot-check (2026-11-17)
+
+- Extended the read-only review of `martj42/international_results` without downloading data into project data directories or changing canonical CSVs.
+- Added a 10-match 2026 FIFA World Cup knockout sample: **10/10 scores matched** FIFA's official results page.
+- Added an eight-match 2025 AFCON sample spanning group stage, quarter-finals, semi-finals, bronze match and final. Seven played-score rows matched CAF official reports; the final's `Morocco 3-0 Senegal` value matches CAF's 17 March 2026 administrative forfeit ruling, while the original played result was `Senegal 1-0 Morocco`.
+- CAS heard Senegal's appeal on 8 October 2026 and expects a reasoned award at the end of November 2026. As of 17 November, the case remains pending. Do not reinterpret the AFCON final row as an ordinary played score.
+- Full expanded evidence and official links are in [INTERNATIONAL_RESULTS_AUDIT_2026-11-17.md](INTERNATIONAL_RESULTS_AUDIT_2026-11-17.md).
+- **Decision unchanged:** keep this candidate `discovered` / `held` for historical-only evaluation. The CC0 licence is promising, but record-level upstream lineage remains unverified, the 1974 Tahiti–New Caledonia duplicate has conflicting scores, and the schema does not distinguish awarded results. No adapter, ingestion, canonical mapping, training or prediction use.
