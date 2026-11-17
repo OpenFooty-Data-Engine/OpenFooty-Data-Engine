@@ -46,7 +46,7 @@ pytest
 
 ## First source: OpenFootball
 
-The catalogue registers eight 2026/27 domestic competitions from the CC0/public-domain OpenFootball project: Premier League, Championship, Bundesliga, La Liga, Serie A, Ligue 1, Eredivisie, and Primeira Liga. Files are retrieved with a shallow public Git clone (Git must be installed); no sports API key or GitHub API token is required. All eight files have passed live retrieval, parser, and integrity checks. The source remains `parser_tested`, not `active`, until repeated freshness monitoring and independent identity/coverage corroboration are completed.
+The catalogue registers eight 2026/27 domestic competitions from the CC0/public-domain OpenFootball project: Premier League, Championship, Bundesliga, La Liga, Serie A, Ligue 1, Eredivisie, and Primeira Liga. Files are retrieved from public Git repositories without a sports API key or GitHub API token. All eight JSON files have passed live retrieval, parser, and integrity checks. The source remains `parser_tested`, not `active`, until repeated freshness monitoring and independent identity/coverage corroboration are completed.
 
 List the configured competitions:
 
@@ -68,9 +68,9 @@ The initial milestone now provides schemas, CSV persistence, validation, live re
 
 ## Additional OpenFootball regional repositories (candidate quarantine)
 
-The same OpenFootball project family publishes Football.TXT datasets in the CC0-dedicated `openfootball/europe` and `openfootball/world` repositories. A separate multi-repository Git retriever and conservative Football.TXT Level 1 parser are available for candidate qualification. The first 2026/27 catalogue contains Ligue 1, Eredivisie, Primeira Liga and Scottish Premiership.
+The same OpenFootball project family publishes Football.TXT datasets in the CC0-dedicated `openfootball/europe` and `openfootball/world` repositories. A separate multi-repository Git retriever and conservative Football.TXT Level 1 parser are available for candidate qualification. The 2026/27 candidate catalogue contains Ligue 1, Eredivisie, Primeira Liga, Scottish Premiership and Türkiye Süper Lig. The first three duplicate competitions already present in the JSON catalogue; only Scotland and Türkiye add unique target coverage.
 
-These repositories are **not independent sources** from `openfootball/football.json`. Candidate data is written to `data/candidates/openfootball_text`, separate from canonical `data/processed` datasets. It is not activated, independently verified, or prediction-ready. The first live probe parsed all 1,116 declared fixtures, but all four files failed the 14-day freshness screen (last file updates: 2026-09-21 or 2026-10-01); their 212 parsed results are incomplete for current use.
+These repositories are **not independent sources** from `openfootball/football.json`. Candidate data is written to `data/candidates/openfootball_text`, separate from canonical `data/processed` datasets. It is not activated, independently verified, or prediction-ready. The five-file live probe parsed 1,422/1,422 declared fixtures and 248 results. Full Git history shows file updates on 2026-09-21 (France/Netherlands/Portugal), 2026-10-01 (Scotland) and 2026-10-06 (Türkiye); latest results are 2026-09-20 for the first four and 2026-09-07 for Türkiye. All five fail the 14-day freshness screen.
 
 Run the candidate collector:
 
@@ -82,9 +82,11 @@ The run report preserves repository commit, file URL, retrieval time, parser ver
 
 ## Second source: OpenLigaDB (quarantined API observations)
 
-The project owner has explicitly expanded the scope to include permitted no-key public APIs. OpenLigaDB is the first API adapter. It currently returns 2026-season Premier League, La Liga and Bundesliga catalogue entries among the seven configured candidate shortcuts. The adapter polls documented group change markers and stores provider-native match payloads in `provider_match_observations.csv`, separately from canonical `fixtures.csv` and `results.csv`.
+The project owner has explicitly expanded the scope to include permitted no-key public APIs. OpenLigaDB is the first API adapter. The original observation adapter remains limited to its seven configured candidate shortcuts. A separate read-only qualification probe now discovers eight available target shortcuts: Premier League, La Liga, Bundesliga, 2. Bundesliga, Champions League, Europa League, Conference League and World Cup 2026. The five new unique target candidates require independent reconciliation before any adapter expansion. The adapter polls documented group change markers and stores provider-native match payloads in `provider_match_observations.csv`, separately from canonical `fixtures.csv` and `results.csv`.
 
 OpenLigaDB is community-entered and does not guarantee accuracy, completeness or timeliness. Every result remains marked `unverified`; no OpenLigaDB observation is promoted into canonical fixtures/results, derived standings, or predictions. Attribution is recorded, and any redistribution of a modified database must comply with ODbL 1.0 share-alike requirements. Team logos and crests are not covered by that licence.
+
+The latest probe uses the provider's `resultTypeKind` mapping (HalfTime, After90Minutes, Unknown, AfterExtraTime, AfterPenalties) and records duplicate/conflicting score rows. It found a conflicting Europa League full-time record and unresolved World Cup `Unknown` results; all observations remain probe-only. The combined source matrix currently identifies 15/20 target competitions, not 15 prediction-ready competitions. See [combined target-source coverage](docs/TARGET_SOURCE_COVERAGE_MATRIX_2026-11-18.md) and [OpenLigaDB qualification](docs/OPENLIGADB_QUALIFICATION.md).
 
 Run manually:
 
