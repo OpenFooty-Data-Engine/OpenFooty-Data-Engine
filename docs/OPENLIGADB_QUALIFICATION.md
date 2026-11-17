@@ -14,6 +14,27 @@ The corrected probe in GitHub Actions run `44053171617` parsed all four document
 
 These are provider-returned counts, not independently verified fixture or score counts.
 
+## First combined collection run — 2026-11-17
+
+The combined workflow completed successfully on `main` in [Actions run 44060793385](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/actions/runs/44060793385), triggered by `workflow_dispatch`. Both `openfooty collect-openfootball` and `openfooty collect-openligadb` completed, followed by the artifact upload.
+
+Artifact `openfooty-csv-44060793385` (ID `14316714630`) was downloaded and inspected. It contains eight CSV datasets and two JSON reports. OpenLigaDB contributed 1,066 provider-native observations: 380 Premier League, 380 La Liga and 306 Bundesliga rows. Of these, 100, 109 and 81 respectively contain result objects. All 290 result-bearing rows preserve per-match `HalfTime` and `After90Minutes` kinds. No compound-key duplicates, missing match IDs/kickoffs/team IDs/team names, or malformed result JSON were found. These are structural findings only; all rows remain unverified and `prediction_ready=false`.
+
+The cache restore step and its post-job action completed, but one run cannot establish repeat persistence or unchanged-marker behavior. M1's first execution and artifact delivery are verified; a second run is still required to accept cache persistence.
+
+Full artifact evidence and OpenFootball freshness metrics are recorded in [docs/COMBINED_COLLECTION_AUDIT_2026-11-17.md](COMBINED_COLLECTION_AUDIT_2026-11-17.md).
+
+## Full La Liga roster audit — 2026-11-17
+
+A full-roster inspection of the 380 OpenLigaDB `la1` rows supersedes the earlier ten-row sample as the main qualification finding. OpenLigaDB reports 20 distinct clubs, but only 16 correspond to the official LALIGA EA SPORTS 2026/27 roster after common alias normalization.
+
+Four non-La-Liga clubs appear in the provider roster: AFC Ajax, AZ Alkmaar, Excelsior Rotterdam and SC Cambuur. Four official clubs are absent: Athletic Club, Atlético de Madrid, CA Osasuna and FC Barcelona. Each foreign club appears in 38 provider fixtures; 140 of the 380 `la1` rows involve at least one of these foreign clubs (including 12 foreign-vs-foreign fixtures).
+
+Official roster: https://www.laliga.com/en-US/laliga-easports/clubs  
+Official calendar: https://www.laliga.com/calendar-2026-2027/laliga-easports
+
+This confirms a competition/team-identity failure, not a club-name formatting issue. The earlier first-ten sample alignment (8/10 for La Liga) is not representative and must not be used as broad qualification evidence. Keep all OpenLigaDB observations quarantined; do not create canonical team/fixture mappings or use any provider scores for standings, training or predictions.
+
 ## Preliminary fixture reconciliation — 2026-11-17
 
 The qualification artifact from Actions run `44053171617` contains ten sample match records for each available target competition. These were compared with the OpenFootball live-source smoke artifact from run `44070147138`, using the UTC date and ordered home/away identities after normalizing common club-name variants:
