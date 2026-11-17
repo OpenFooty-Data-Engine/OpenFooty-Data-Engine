@@ -1,5 +1,7 @@
 """Read-only provenance audit of contaminated OpenLigaDB La Liga match records."""
 
+# This audit compares persisted, season-level and provider-native single-match evidence.
+
 from __future__ import annotations
 
 import argparse
