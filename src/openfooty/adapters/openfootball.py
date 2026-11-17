@@ -4,12 +4,9 @@ The adapter intentionally preserves local kickoff date/time separately because
 these source files do not consistently declare a timezone.
 """
 
-from __future__ import annotations
+from datetime import date
 
 import hashlib
-from collections.abc import Mapping
-from datetime import date
-from typing import Any
 
 
 SOURCE_ID = "openfootball_football_json"
@@ -22,7 +19,7 @@ def _stable_id(prefix: str, *parts: str) -> str:
     return f"{prefix}:{digest}"
 
 
-def _valid_score(value: Any) -> list[int] | None:
+def _valid_score(value: object) -> list[int] | None:
     if not isinstance(value, list) or len(value) != 2:
         return None
     if any(not isinstance(item, int) or isinstance(item, bool) or item < 0 for item in value):
@@ -36,7 +33,7 @@ class OpenFootballAdapter:
 
     def parse_season(
         self,
-        payload: Mapping[str, Any],
+        payload: dict[str, object],
         *,
         competition_id: str,
         season_id: str,
@@ -66,7 +63,7 @@ class OpenFootballAdapter:
             }
 
         for index, match in enumerate(matches):
-            if not isinstance(match, Mapping):
+            if not isinstance(match, dict):
                 continue
             home_name = str(match.get("team1") or "").strip()
             away_name = str(match.get("team2") or "").strip()
@@ -103,7 +100,7 @@ class OpenFootballAdapter:
                 home_name,
                 away_name,
             )
-            score = match.get("score") if isinstance(match.get("score"), Mapping) else {}
+            score = match.get("score") if isinstance(match.get("score"), dict) else {}
             full_time = _valid_score(score.get("ft"))
             half_time = _valid_score(score.get("ht"))
 
