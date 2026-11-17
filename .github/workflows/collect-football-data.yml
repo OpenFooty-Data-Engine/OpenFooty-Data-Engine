@@ -41,6 +41,8 @@ jobs:
         run: openfooty collect-openfootball
       - name: Poll and collect OpenLigaDB provider observations
         run: openfooty collect-openligadb
+      - name: Reconcile quarantined OpenLigaDB observations
+        run: openfooty audit-openligadb
       - name: Upload normalized and quarantined CSV datasets
         if: always()
         uses: actions/upload-artifact@v4
