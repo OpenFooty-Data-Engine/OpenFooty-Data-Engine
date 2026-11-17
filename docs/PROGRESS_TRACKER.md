@@ -1,6 +1,6 @@
 # OpenFooty Data Engine — Progress Tracker
 
-Last reconciled: 2026-11-17 (UTC; M1/M2 continuation review)  
+Last reconciled: 2026-11-17 (UTC; M1 repeatability acceptance reconciled)  
 Repository: [Cyber-Ghorst/OpenFooty-Data-Engine](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine)
 
 This tracker records implementation separately from verification. Statuses are evidence-based and must not be upgraded merely because code has been committed.
@@ -18,9 +18,9 @@ This tracker records implementation separately from verification. Statuses are e
 | 7 | Match statistics | BLOCKED | No eligible, provider-cleared broad current-season match-statistics source has passed rights and access review. Keep match-statistics datasets empty rather than importing restricted, estimated, or unclear-lineage data. |
 | 8 | Player information | NOT STARTED | No player, squad, injury, suspension, or availability adapter has passed source qualification. |
 | 9 | Identity and data verification | IN PROGRESS | Source-native IDs, provenance, hashes, structural integrity checks, and held/unverified observations are present. The first combined artifact was inspected. A full OpenLigaDB La Liga roster audit found four Dutch clubs, four missing official clubs, and 140/380 fixtures involving at least one foreign club. Broader team/fixture/kickoff/score reconciliation and an unresolved-identity workflow remain outstanding. |
-| 10 | Automated collection | IMPLEMENTED | Daily scheduled and manual GitHub Actions workflows are present. First combined manual run #44060793385 completed both collectors and uploaded artifact #14316714630. The first run saved cache key `openligadb-state-44060793385`; verify that the next run restores it, skips full-season retrieval when markers are unchanged, and preserves all observations before accepting operational repeatability. |
+| 10 | Automated collection | IMPLEMENTED | Daily scheduled and manual GitHub Actions workflows are present. M1 manual run #44060793385 and repeat run #44079406971 both succeeded. Repeat run restored the prior cache, skipped unchanged PL/La Liga/Bundesliga markers, retained all 1,066 observations byte-for-byte, wrote/updated zero observations, and uploaded artifact #14327160033. Normal daily schedule is configured; a one-time scheduled-trigger acceptance probe is still awaiting run inspection and cleanup. |
 | 11 | Diagnostics and reporting | IN PROGRESS | Workflow artifacts preserve CSVs and audit output. Audit v4 now reports fixture-catalogue coverage separately from overall and past-result coverage, plus past/future fixture counts. Run-level source/competition outcome reporting and repeat-run reliability remain open. |
-| 12 | Production readiness | IN PROGRESS | Unit tests, lint, live OpenFootball smoke checks, and the first combined OpenFootball + quarantined OpenLigaDB collection have passed. OpenFootball freshness is unacceptable for current predictions; OpenLigaDB has a confirmed La Liga roster contamination; repeatability, independent reconciliation, coverage acceptance, and end-to-end verification remain open. |
+| 12 | Production readiness | IN PROGRESS | Unit tests, lint, live OpenFootball smoke checks, combined collection, and M1 repeatability have passed. OpenFootball freshness is unacceptable for current predictions; OpenLigaDB has confirmed La Liga roster contamination; independent reconciliation, coverage acceptance, scheduled-trigger verification, and end-to-end verification remain open. |
 
 ## Current source status
 
@@ -32,7 +32,7 @@ This tracker records implementation separately from verification. Statuses are e
 
 ### First combined collection evidence
 
-Actions run `44060793385` completed on `main` via manual dispatch. It uploaded artifact `openfooty-csv-44060793385` (ID `14316714630`), containing eight CSV datasets and two JSON reports. The artifact contains 2,916 OpenFootball fixtures, 441 results, 156 teams, and 1,066 OpenLigaDB observations. Both collector steps and artifact upload succeeded. M1 first-run execution/artifact delivery and cache save key `openligadb-state-44060793385` are verified; repeat-run cache restoration and unchanged-marker behavior remain open. See [the full audit](COMBINED_COLLECTION_AUDIT_2026-11-17.md).
+Actions run `44060793385` completed on `main` via manual dispatch and uploaded artifact `openfooty-csv-44060793385` (ID `14316714630`). It contained 2,916 OpenFootball fixtures, 441 results, 156 teams, and 1,066 quarantined OpenLigaDB observations. Repeat run `44079406971` completed successfully on `main`, restored cache `openligadb-state-44060793385`, skipped unchanged PL/La Liga/Bundesliga markers, retained all 1,066 observations byte-for-byte (SHA-256 `5dc0a07e40d4eda6af019ab2145a83ba874aaf3ab10b877369d5acf0675363d6`), wrote/updated zero observations, and uploaded artifact `14327160033`. M1 first-run and repeatability acceptance is PASSED. See [the full audit](COLLECTION_REPEATABILITY_AUDIT_2026-11-17.md).
 
 
 ### OpenFootball freshness finding
@@ -59,11 +59,12 @@ These are provider-returned observations, not independently verified facts. Open
 
 ## Immediate priorities
 
-1. **M1 — first combined collection artifact (FIRST RUN VERIFIED; REPEATABILITY OPEN):** Actions run `44060793385` completed both collectors and uploaded artifact `openfooty-csv-44060793385` (ID `14316714630`). The artifact was downloaded and inspected; it contains all expected canonical CSVs, `provider_match_observations.csv`, `collection_audit.json`, and `openligadb_collection_report.json`. First-run execution and artifact delivery are verified. The first run successfully saved cache key `openligadb-state-44060793385` after an expected initial cache miss. A second run must confirm cache restoration, unchanged-marker skip behavior, and retention of all existing observations before M1 operational repeatability is accepted.
+1. **M1 — combined collection and repeatability (PASSED):** manual run `44060793385` and default-branch repeat run `44079406971` both succeeded. The second run restored the first-run cache, skipped unchanged PL/La Liga/Bundesliga markers, retained all 1,066 provider observations byte-for-byte, wrote/updated zero observations, passed duplicate-key checks, and uploaded a second artifact. See [the repeatability audit](COLLECTION_REPEATABILITY_AUDIT_2026-11-17.md). This verifies workflow repeatability, not source accuracy or prediction readiness.
 2. **M2 — independent source qualification (NO NEW SOURCE PASSED):** the 2026-11-17 continuation review reconfirmed that OpenFootball mirrors/footballcsv are not independent, open-matchday is excluded due non-commercial terms and restricted upstream lineage, and StatsBomb remains research-only/held. Sporting Events advertises commercial use with attribution, but its football dataset page reported 171 events and a last update of 2026-08-04; match-level coverage, upstream lineage, automated-access permission, and current freshness are unverified. It is held as an event-calendar lead, not an eligible match-data source. Continue screening without relaxing the source gates.
 3. **OpenLigaDB verification:** investigate the confirmed La Liga roster contamination (four foreign clubs and 140/380 affected fixtures), verify league/season identity across the other two available competitions, reconcile fixture/kickoff identities and `After90Minutes` scores against independent permitted references, and repeat collections to measure corrections. Keep all observations quarantined until every gate passes.
 4. **Competition expansion:** build a per-competition coverage matrix for all 20 targets. Do not label a competition supported based on catalogue presence alone.
 5. **Match-statistics source discovery:** keep the dataset empty until upstream rights and access conditions are verified.
+6. **Scheduled-trigger acceptance:** inspect the one-time scheduled probe for the `Collect Football Data` workflow; confirm the scheduled event launched on `main`, then remove the temporary probe cron while retaining the normal daily 06:15 UTC schedule.
 
 ## Milestone issues
 
