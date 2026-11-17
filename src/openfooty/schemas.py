@@ -46,7 +46,7 @@ SCHEMAS = {
         "source_id", "league_id", "league_name", "league_shortcut", "league_season",
         "match_id", "kickoff_utc", "match_finished_flag",
         "team1_id", "team1_name", "team2_id", "team2_name",
-        "match_results_json", "result_type_ids_json", "last_update_utc",
+        "match_results_json", "result_type_ids_json", "result_type_catalogue_json", "last_update_utc",
         "result_verification_status", "source_url", "retrieved_at_utc",
         "parser_version", "source_record_id", "record_hash",
     ),
