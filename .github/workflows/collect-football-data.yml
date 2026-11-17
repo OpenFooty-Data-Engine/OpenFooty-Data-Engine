@@ -2,8 +2,6 @@ name: Collect Football Data
 
 on:
   schedule:
-    # One-time schedule acceptance probe; remove after the run is verified.
-    - cron: "20 12 17 11 *"
     # Normal daily collection at 06:15 UTC.
     - cron: "15 6 * * *"
   workflow_dispatch:
