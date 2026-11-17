@@ -52,7 +52,7 @@ jobs:
 
   football-txt-candidate-smoke:
     name: Live Football.TXT candidate smoke test
-    if: github.event_name == 'pull_request' && github.head_ref == 'feature/issue-111-football-txt-adapter'
+    if: (github.event_name == 'pull_request' && github.head_ref == 'feature/issue-111-football-txt-adapter') || (github.event_name == 'push' && github.ref_name == 'feat/issue-111-live-smoke')
     needs: test
     runs-on: ubuntu-latest
     timeout-minutes: 20
