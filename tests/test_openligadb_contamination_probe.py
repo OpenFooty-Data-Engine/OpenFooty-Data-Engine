@@ -124,9 +124,10 @@ def test_probe_detects_season_single_disagreement(tmp_path):
         delay_seconds=0,
     )
     assert report["status_counts"] == {
-        "SEASON_SINGLE_ENDPOINT_DISAGREEMENT": 1
+        "SEASON_SINGLE_PROJECTION_DISAGREEMENT": 1
     }
     assert report["all_single_and_season_endpoints_agree_on_compared_fields"] is False
+
 
 def test_probe_reports_raw_hash_difference_when_core_fields_match(tmp_path):
     original = provider_match()
