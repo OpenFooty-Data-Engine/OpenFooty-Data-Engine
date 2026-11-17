@@ -66,17 +66,17 @@ Outputs include candidate `competitions.csv`, `seasons.csv`, `teams.csv`, `fixtu
 
 The first successful live candidate run parsed all declared fixtures from the four files:
 
-| Competition | Expected fixtures | Parsed fixtures | Parsed results | File last changed (UTC) | Freshness |
-|---|---:|---:|---:|---|---|
-| Ligue 1 | 306 | 306 | 45 | 2026-09-21 10:36 | stale |
-| Eredivisie | 306 | 306 | 63 | 2026-09-21 10:36 | stale |
-| Primeira Liga | 306 | 306 | 62 | 2026-09-21 10:36 | stale |
-| Scottish Premiership | 198 | 198 | 42 | 2026-10-01 15:06 | stale |
-| **Total** | **1,116** | **1,116** | **212** | — | **stale** |
+| Competition | Expected fixtures | Parsed fixtures | Parsed results | Source file last changed (UTC) | Latest result date | Freshness |
+|---|---:|---:|---:|---|---|---|
+| Ligue 1 | 306 | 306 | 45 | 2026-10-15 14:36 | 2026-09-20 | stale |
+| Eredivisie | 306 | 306 | 63 | 2026-10-15 14:36 | 2026-09-20 | stale |
+| Primeira Liga | 306 | 306 | 62 | 2026-10-15 14:36 | 2026-09-20 | stale |
+| Scottish Premiership | 198 | 198 | 42 | 2026-10-15 14:36 | 2026-09-20 | stale |
+| **Total** | **1,116** | **1,116** | **212** | — | **2026-09-20** | **stale** |
 
-The first probe initially under-counted Scottish fixtures because the file uses the completed-match layout `Home Team 1-0 Away Team`, rather than `Home Team v Away Team 1-0`. That format variant was added to the parser and a regression test; the corrected live run now returns 198 fixtures and 42 results for Scotland. The final counts above come from the corrected run.
+The first probe initially under-counted Scottish fixtures because the file uses the completed-match layout `Home Team 1-0 Away Team`, rather than `Home Team v Away Team 1-0`. That format variant was added to the parser and a regression test; the corrected live run now returns 198 fixtures and 42 results for Scotland.
 
-The configured freshness threshold is 14 days. At the 2026-11-18 review, all four files exceed it: three were last changed on 2026-09-21 (58 days old) and the Scottish file on 2026-10-01 (48 days old). Fixture counts match the files' declared season totals, but the result counts are incomplete and stale relative to the review date. Therefore, these datasets are useful as structurally parsed candidate schedule/result history, but **not as a current live-results feed and not prediction-ready**. The source is held pending a fresher source update and repeated freshness monitoring.
+The file-history metadata in the shallow checkout reports a common latest file change of 2026-10-15 14:36 UTC (33 days before the 2026-11-17 live run). More importantly, the latest completed result in all four files is dated 2026-09-20 (58 days before that run). The configured freshness threshold is 14 days and now checks both source-file modification age and latest-result age. All four files therefore fail freshness. Fixture counts match the files' declared season totals, but only 212 of 1,116 fixtures have completed results in the snapshot, and the result history is stale. These datasets are structurally useful candidate schedule/result history, but **not a current live-results feed and not prediction-ready**. Keep the source held pending a fresher update and repeated freshness monitoring.
 
 ## Limitations and promotion gates
 
