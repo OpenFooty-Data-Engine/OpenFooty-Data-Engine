@@ -1,6 +1,6 @@
 # OpenFooty Data Engine — Progress Tracker
 
-Last reconciled: 2026-11-17 (UTC; PR #54 merged; historical international-results audit recorded; PR #56 reconciliation refreshed)  
+Last reconciled: 2026-11-17 (UTC; PR #58 merged; downstream-aggregator and Sporting Events follow-up screens recorded)  
 Repository: [Cyber-Ghorst/OpenFooty-Data-Engine](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine)
 
 This tracker records implementation separately from verification. Statuses are evidence-based and must not be upgraded merely because code has been committed.
@@ -176,3 +176,13 @@ For every layer status change, record the evidence: commit/PR, test or workflow 
 - **M1 repeatability remains PASSED:** combined run #44060793385 and repeat run #44079406971 succeeded. The repeat restored cache/state, skipped unchanged OpenLigaDB markers, retained all 1,066 observations byte-for-byte, wrote/updated zero observations, and uploaded its artifact. Do not repeat M1 unless a regression or cache/schema change warrants it.
 - **Next operational checkpoint:** observe the natural daily `schedule` event for **2026-11-18 06:15 UTC (09:15 East Africa Time)**. Verify the combined collection succeeds, cache/state is restored, the OpenLigaDB cross-source audit JSON and CSV are generated, and expected CSV/report outputs are included in the uploaded artifact. A PR push, smoke-test workflow, or manual dispatch does not satisfy scheduled-trigger acceptance. Layer 10 schedule acceptance remains pending until the actual scheduled run is inspected.
 - **Next development priority:** continue M2 independent-source qualification and OpenLigaDB identity/result verification without relaxing the strict no-key, rights, source-lineage, freshness, and coverage gates. Keep all OpenLigaDB observations and held historical-source rows out of canonical prediction inputs.
+
+
+### Continuation update — PR #58 merged; refreshed Sporting Events review (2026-11-17)
+
+- **PR #58 — MERGED:** the downstream-aggregator screen is on `main` as merge commit `159f31ef2646fd7c08dadeb7eef0eca3c73b9801`. Final-head Actions run #260 (`44127195631`) passed both the Python test/Ruff job and the live OpenFootball source smoke-test job, including CSV/audit artifact upload.
+- **M2 screen:** 4Futbol discloses OpenLigaDB/OpenFootball lineage; Mon Sport Info attributes its dataset to OpenFootball/football.db; FootballRank lists already reviewed Football-Data.co.uk, OpenFootball/footballcsv and martj42 inputs; SportDex is a provider catalogue rather than a match feed. No new independent source passed.
+- **Sporting Events re-check:** the general catalogue currently displays 653 football events, while its linked football detail page still reports 171 events and a last update of 2026-08-04. The Premier League detail page exposes only three generic event entries (season opener, opening weekend and Boxing Day), with no individual home/away team fixture rows or kickoff times. The site advertises commercial use with attribution, but the observed records do not meet match-level fixture coverage or freshness requirements. Keep it held as an event-calendar reference only; no adapter or ingestion.
+- **M1 repeatability remains PASSED:** do not repeat it without a regression or a material collection/cache/schema change.
+- **Next operational checkpoint:** inspect the natural daily scheduled collection at **2026-11-18 06:15 UTC (09:15 EAT)**. Verify the schedule event, restored cache, successful combined collection, cross-source JSON/CSV reports and uploaded artifact. A push, PR smoke test, or manual dispatch is not scheduled-trigger acceptance.
+- **Next development priority:** continue M2 independent-source qualification and OpenLigaDB fixture/season/score verification. Keep all OpenLigaDB observations quarantined; no source or record is promoted.
