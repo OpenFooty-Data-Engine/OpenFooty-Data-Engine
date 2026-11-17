@@ -122,6 +122,11 @@ def main() -> None:
         report = OpenLigaDBAdapter().collect(store, state_path=args.state_file, force=args.force)
         report_path = Path(args.data_dir) / "openligadb_collection_report.json"
         report_path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        roster_report_path = Path(args.data_dir) / "openligadb_roster_audit.json"
+        roster_report_path.write_text(
+            json.dumps(report.get("roster_audits", []), indent=2, sort_keys=True) + "\n",
+            encoding="utf-8",
+        )
         print(json.dumps(report, sort_keys=True))
     elif args.command == "status":
         from . import __version__
