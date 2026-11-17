@@ -6,6 +6,7 @@ import json
 from openfooty.openligadb_contamination_probe import (
     differing_fields,
     project_baseline_row,
+    payload_hash,
     project_provider_match,
     run_probe,
 )
@@ -92,7 +93,7 @@ def test_differing_fields_reports_team_identity_difference():
 def test_probe_detects_matching_provider_endpoints(tmp_path):
     original = provider_match()
     row = project_provider_match(original)
-    row["record_hash"] = "baseline-hash"
+    row["record_hash"] = payload_hash(original)
     baseline_path = tmp_path / "baseline.csv"
     write_baseline(baseline_path, row)
 
@@ -103,16 +104,16 @@ def test_probe_detects_matching_provider_endpoints(tmp_path):
         delay_seconds=0,
     )
     assert report["status_counts"] == {
-        "UNCHANGED_BASELINE_AND_ENDPOINTS_AGREE": 1
+        "RAW_AND_PROJECTION_MATCH": 1
     }
-    assert report["all_single_and_season_endpoints_agree"] is True
+    assert report["all_single_and_season_endpoints_agree_on_compared_fields"] is True
 
 
 def test_probe_detects_season_single_disagreement(tmp_path):
     original = provider_match()
     changed = provider_match("FC Barcelona")
     row = project_provider_match(original)
-    row["record_hash"] = "baseline-hash"
+    row["record_hash"] = payload_hash(original)
     baseline_path = tmp_path / "baseline.csv"
     write_baseline(baseline_path, row)
 
@@ -125,4 +126,23 @@ def test_probe_detects_season_single_disagreement(tmp_path):
     assert report["status_counts"] == {
         "SEASON_SINGLE_ENDPOINT_DISAGREEMENT": 1
     }
-    assert report["all_single_and_season_endpoints_agree"] is False
+    assert report["all_single_and_season_endpoints_agree_on_compared_fields"] is False
+
+def test_probe_reports_raw_hash_difference_when_core_fields_match(tmp_path):
+    original = provider_match()
+    row = project_provider_match(original)
+    row["record_hash"] = "different-raw-payload-hash"
+    baseline_path = tmp_path / "baseline.csv"
+    write_baseline(baseline_path, row)
+
+    report = run_probe(
+        baseline_path,
+        fetcher=fake_fetch_for(original, original),
+        sleeper=lambda _: None,
+        delay_seconds=0,
+    )
+    assert report["status_counts"] == {
+        "PROJECTION_MATCH_RAW_HASH_DIFFERENCE": 1
+    }
+    assert report["raw_hash_agreement"]["baseline_matches_fresh_season"] == 0
+    assert report["raw_hash_agreement"]["fresh_season_matches_single_match"] == 1
