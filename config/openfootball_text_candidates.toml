@@ -5,6 +5,7 @@
 source_family_id = "openfootball"
 source_id = "openfootball_football_txt"
 ref = "master"
+freshness_max_age_days = 14
 
 [[competitions]]
 competition_id = "fr-ligue-1"
@@ -14,6 +15,7 @@ season_id = "fr-ligue-1:2026-27"
 season_start_year = 2026
 repository = "openfootball/europe"
 path = "france/2026-27_fr1.txt"
+expected_match_count = 306
 licence = "CC0-1.0"
 status = "candidate"
 
@@ -25,6 +27,7 @@ season_id = "nl-eredivisie:2026-27"
 season_start_year = 2026
 repository = "openfootball/europe"
 path = "netherlands/2026-27_nl1.txt"
+expected_match_count = 306
 licence = "CC0-1.0"
 status = "candidate"
 
@@ -36,6 +39,7 @@ season_id = "pt-primeira-liga:2026-27"
 season_start_year = 2026
 repository = "openfootball/europe"
 path = "portugal/2026-27_pt1.txt"
+expected_match_count = 306
 licence = "CC0-1.0"
 status = "candidate"
 
@@ -47,5 +51,6 @@ season_id = "sco-premiership:2026-27"
 season_start_year = 2026
 repository = "openfootball/europe"
 path = "scotland/2026-27_sco1.txt"
+expected_match_count = 198
 licence = "CC0-1.0"
 status = "candidate"
