@@ -194,3 +194,10 @@ For every layer status change, record the evidence: commit/PR, test or workflow 
 - **Known conflict remains:** OpenLigaDB match 86558 (AFC Bournemouth vs Brentford, 2026-09-12) reports 2-1 while official reports record 2-2. Do not silently correct or promote this record.
 - **Decision unchanged:** this targeted sample strengthens the Premier League/Bundesliga score evidence but does not establish full fixture/kickoff accuracy, completeness, freshness, correction reliability or dataset-wide accuracy. La Liga remains contaminated. OpenLigaDB stays `probe_only`; every observation remains quarantined.
 - **Next qualification priority:** reconcile complete Premier League and Bundesliga fixture pairings/kickoff instants, quantify score discrepancies beyond the targeted sample, investigate the La Liga season/league contamination, and measure changes over separate scheduled collections. Do not create canonical mappings or prediction inputs.
+
+### Continuation update — OpenFootball kickoff-time coverage audit (2026-11-17)
+
+- **Read-only source audit:** inspected the raw 2026/27 JSON files for all eight configured competitions and compared their `time` fields with the combined collection artifact from run `44079406971` (artifact `14327160033`).
+- **Coverage:** 1,413/2,916 fixtures (48.46%) have a source-provided time; 1,503 (51.54%) do not. Coverage ranges from Premier League 380/380 to La Liga 90/380. The normalized `kickoff_time_local` populated counts exactly match the raw source files.
+- **Timezone limitation:** no `kickoff_timezone` is populated for any of the 2,916 rows. A supplied local clock value is not an exact UTC kickoff instant. Missing times remain blank; no default time or timezone may be inferred.
+- **Decision:** no source or competition status changes. OpenFootball remains `parser_tested`; the time-coverage audit is not an accuracy or prediction-readiness certification. Full method and competition counts are in [OPENFOOTBALL_KICKOFF_TIME_COVERAGE_2026-11-17.md](OPENFOOTBALL_KICKOFF_TIME_COVERAGE_2026-11-17.md).
