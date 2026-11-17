@@ -229,3 +229,15 @@ For every layer status change, record the evidence: commit/PR, test or workflow 
 - Further read-only analysis: the payload has 380 unique match IDs; every club has 19 home and 19 away fixtures; all 190 unordered club pairs occur exactly twice. Against the same-season OpenFootball file, only 110/380 ordered home-away pairings align (101 same calendar date, 9 date differences); 270 do not align, including 130 fixtures whose two participants are roster-listed. OpenFootball is only parser-tested, so this is discrepancy evidence, not ground truth.
 - **Safety decision:** do not isolate/promote the 240 fixtures that contain only roster-listed clubs. The additional 130 ordered-pair discrepancies demonstrate that roster membership alone is insufficient. Keep all 380 La Liga observations quarantined. No canonical mappings, standings, model training, or predictions are authorized.
 - Implementation and regression coverage are in the current PR branch `fix/laliga-provider-name-aliases`; verify CI before merge.
+
+
+### Continuation update — official La Liga fixture-pair reconciliation (2026-11-17)
+
+- Compared the retained OpenLigaDB 2026 `la1` snapshot (run 44079406971, artifact 14327160033) with the official LALIGA EA SPORTS 2026/27 full-season calendar and official club register.
+- The official schedule was checked as 38 matchdays / 380 ordered pairings, with 20 clubs and 19 home plus 19 away fixtures per club. The provider snapshot has 380 unique match IDs and 380 unique ordered pairings.
+- **240/380 provider pairings match the official calendar exactly.** All 240 are rows whose two participants are on the official roster.
+- **140/380 do not match.** All 140 contain at least one of AFC Ajax, AZ Alkmaar, Excelsior Rotterdam or SC Cambuur; each foreign club appears 19 times home and 19 times away. There are zero unmatched provider pairings with both participants on the official roster. Athletic Club, Atlético de Madrid, CA Osasuna and FC Barcelona are absent from the provider roster.
+- The official schedule resolves the earlier 130 roster-only pairings that differed from OpenFootball: those 130 are present in the official LALIGA calendar. OpenFootball is not ground truth for this comparison.
+- **Decision:** retain all 380 raw observations in quarantine. The 240 are corroborated for pairing identity only, not kickoff instants, scores, status or completeness. The 140 contaminated rows remain held. No canonical mappings, result promotion, standings, training or prediction inputs are authorized.
+- Full method, snapshot hashes and 140 held provider-native IDs: [OPENLIGADB_LALIGA_OFFICIAL_FIXTURE_RECONCILIATION_2026-11-17.md](OPENLIGADB_LALIGA_OFFICIAL_FIXTURE_RECONCILIATION_2026-11-17.md).
+- Next: verify official kickoff instants and completed scores for the 240 matching pairings; separately investigate the 140 contaminated rows. Continue to observe the natural scheduled collection on 2026-11-18 at 06:15 UTC (09:15 EAT); manual runs do not satisfy schedule acceptance.

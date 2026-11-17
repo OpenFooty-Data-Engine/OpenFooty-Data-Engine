@@ -444,3 +444,8 @@ References reviewed:
 The read-only spot-check report [OPENLIGADB_OFFICIAL_SCORE_SPOTCHECK_2026-11-17.md](OPENLIGADB_OFFICIAL_SCORE_SPOTCHECK_2026-11-17.md) documents ten completed matches from the repeat artifact (five Premier League, five Bundesliga), selected at approximately even chronological intervals and compared against official club/league match reports. All ten `After90Minutes` scores agreed with the independent references.
 
 This is targeted sample evidence only, not full-season validation or a provider-wide accuracy estimate. The earlier AFC Bournemouth vs Brentford conflict remains: OpenLigaDB match 86558 reports 2-1 while official match reporting records 2-2. Preserve and hold that conflict. OpenLigaDB remains probe-only and quarantined; no source/record promotion is made.
+
+
+### OpenLigaDB La Liga official fixture-pair reconciliation — 2026-11-17
+
+The retained 2026 `la1` snapshot was checked against the official LALIGA EA SPORTS 2026/27 calendar and club register. The 380 official ordered pairings passed structural checks (38 matchdays, 10 fixtures each, 20 clubs, 19 home and 19 away fixtures per club). Of 380 unique OpenLigaDB pairings, 240 exactly match the official calendar; all 140 unmatched rows contain at least one out-of-roster club (AFC Ajax, AZ Alkmaar, Excelsior Rotterdam or SC Cambuur). No unmatched row has two official-roster participants. The 240 are corroborated for pairing identity only; kickoff instants, scores, completeness and provider correction reliability remain unverified. All observations remain quarantined. See [OPENLIGADB_LALIGA_OFFICIAL_FIXTURE_RECONCILIATION_2026-11-17.md](OPENLIGADB_LALIGA_OFFICIAL_FIXTURE_RECONCILIATION_2026-11-17.md).
