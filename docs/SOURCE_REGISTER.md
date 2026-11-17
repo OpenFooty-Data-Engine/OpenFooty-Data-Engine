@@ -14,8 +14,9 @@ This register distinguishes data feeds that have a clear reuse grant from ordina
 - Verified 2026-27 files: `en.1.json` (380 match rows), `de.1.json` (306), `es.1.json` (380), `it.1.json` (380), `fr.1.json` (306), `en.2.json` (552), `nl.1.json` (306), and `pt.1.json` (306). These source-row counts were confirmed against the live files and then matched by the normalized collection audit.
 - Proposed use: first source adapter for historical fixtures/results and future fixtures actually present in each season file.
 - Retrieval design: use a shallow public Git clone (no GitHub API key) and sparse-checkout only the requested season folder. Do not crawl GitHub HTML or use the GitHub `/raw/` web route; GitHub's robots.txt disallows those web paths. The raw.githubusercontent.com host did not publish a robots.txt at review time.
-- **Status: `parser_tested`.** Public Git retrieval and parsing of all eight configured 2026/27 files were verified in GitHub Actions on 2026-11-17. The live collection produced 8 competitions, 8 seasons, 156 teams, 2,916 fixtures, and 441 completed results. The integrity audit passed with zero errors and zero warnings. The CI artifact contains the normalized CSV files, provisional standings, team-performance CSV, and `collection_audit.json`.
-- **Not yet `validated` or `active`:** this is one successful live run, not a freshness trend. Repeated scheduled runs, source-update monitoring, and independent identity/coverage corroboration remain outstanding. Do not describe standings, match statistics, injuries, or unconfigured competitions as supported by this adapter.
+- **Status: `parser_tested`.** Public Git retrieval and parsing of all eight configured 2026/27 files were verified in GitHub Actions on 2026-11-17. The artifact contained 8 competitions, 8 seasons, 156 teams, 2,916 fixtures, and 441 completed results. The initial structural integrity audit reported zero errors and warnings; independent inspection found no duplicate primary keys or orphan relationships.
+- **Freshness failure:** the retrieved artifact's latest completed result in every competition was 2026-09-20, although it was retrieved on 2026-11-17. There were 447 fixtures dated before 2026-11-17 without result rows. GitHub commit history for all eight configured JSON files shows the latest update at 2026-09-22 09:33:49 UTC. A successful fetch therefore does not mean the source is current.
+- **Not yet `validated` or `active`:** repeated fresh collections, source-update monitoring, and independent identity/coverage corroboration remain outstanding. Keep the 21-day result-age audit warning visible. Do not use stale or uncorroborated results as current prediction inputs. Do not describe standings, match statistics, injuries, or unconfigured competitions as supported by this adapter.
 
 ## Excluded — Football-Data.co.uk
 
@@ -81,4 +82,4 @@ No eligible, provider-cleared website source for broad current top-league match 
 
 ## Promotion criteria
 
-A source can move from `discovered` to `access_checked`, `parser_tested`, `validated`, and finally `active` only when each stage has evidence. A dataset or competition is not counted as supported just because a repository lists its name.
+A source can move from `discovered` to `access_checked`, `parser_tested`, `validated`, and finally `active` only when each stage has evidence. A dataset or competition is not supported merely because its name appears in a repository.

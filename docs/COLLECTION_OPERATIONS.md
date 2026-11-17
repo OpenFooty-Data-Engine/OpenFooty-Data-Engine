@@ -11,6 +11,7 @@ GitHub Actions workflow: `.github/workflows/collect-football-data.yml`
 - Derives provisional standings and team-performance snapshots from completed results.
 - Uploads the normalized CSV files and `collection_audit.json` as a workflow artifact retained for 90 days.
 - Runs an integrity audit for expected fixture counts, duplicate identifiers, fixture/team/result relationships, derived-stat consistency, required provenance, and timezone preservation. The collector exits unsuccessfully when audit errors are detected.
+- The freshness audit reports the latest completed-result date and past-dated fixtures without results per competition. It emits a warning when the latest result is more than 21 days old; this warning does not fail collection, but it prevents source promotion to `validated` or `active` without review.
 - Uses a concurrency group so scheduled and manually triggered runs do not overlap.
 - CI also performs a live OpenFootball source smoke test after unit tests and lint pass; the smoke-test CSV files and audit report are uploaded as a 90-day artifact.
 
@@ -52,16 +53,28 @@ Form strings are ordered oldest-to-newest within the selected last five or last 
 
 ## Verified live collection
 
-On 2026-11-17, the live-source CI smoke test retrieved all five configured 2026/27 files and produced:
+On 2026-11-17, GitHub Actions test run #111 completed the live-source smoke-test job successfully on main commit `7425d06b03acf5c7d701601f009fa4d5579ca223`. The artifact contained all seven normalized CSV datasets and `collection_audit.json`:
+
 - 8 competitions
 - 8 seasons
 - 156 teams
 - 2,916 fixtures
 - 441 completed results
-- 0 integrity-audit errors
-- 0 integrity-audit warnings
+- 156 provisional standings rows
+- 156 team-performance rows
 
-The source smoke test verifies retrieval and normalized dataset integrity. It does not establish a freshness trend or cross-provider identity corroboration; the source remains `parser_tested`, not `active`.
+The original integrity audit reported 0 errors and 0 warnings. Independent inspection confirmed no duplicate fixture/result/team keys, no orphan result rows, and no fixture references to missing teams. Unknown kickoff times and timezones remained blank rather than being inferred. All rows carried source URL, retrieval time, parser version, and record hash; the source does not supply source-native record IDs.
+
+## Freshness finding and audit policy
+
+The 2026-11-17 artifact was retrieved successfully, but all eight competitions' latest completed result was dated 2026-09-20. There were 447 past-dated fixtures without result rows across the eight competitions. GitHub commit history for all eight configured JSON files shows their latest update at 2026-09-22 09:33:49 UTC. This is a stale source snapshot, despite successful retrieval and structural integrity.
+
+The original audit version did not measure result freshness or report past-dated fixtures without results. The freshness-audit change adds:
+- `latest_completed_result_date` and `latest_result_age_days` per competition
+- `past_fixtures_without_results` and `future_fixtures_without_results` per competition
+- a 21-day result-age warning threshold (warning-only; no automatic imputation or source promotion)
+
+A successful integrity audit is not evidence that the data is current. The source remains `parser_tested`, not `validated` or `active`, until repeated fresh collections and independent identity/coverage corroboration are established. A source that continues to publish stale results must not feed current prediction inputs.
 
 ## Current limitation
 
