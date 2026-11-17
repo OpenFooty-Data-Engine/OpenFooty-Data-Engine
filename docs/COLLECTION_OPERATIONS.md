@@ -102,6 +102,8 @@ The scheduled **Collect Football Data** workflow now runs the OpenLigaDB no-key 
 
 The OpenLigaDB output is deliberately separate from canonical `fixtures.csv` and `results.csv`. Its raw result payloads, provider-native team IDs and match IDs, result-type catalogue, source URL, retrieval time and hash are retained in `provider_match_observations.csv`. All rows are marked `result_verification_status=unverified`; they do not feed derived standings/team performance or predictions.
 
+After the OpenLigaDB collection step, the scheduled and manual workflow runs `openfooty audit-openligadb`. This creates `openligadb_cross_source_audit.json` and `openligadb_cross_source_audit.csv` beside the provider observations, and both files are included in the same 90-day workflow artifact. The audit matches only the three configured OpenLigaDB competitions to OpenFootball by exact competition, calendar date and ordered home/away identity using explicit season-specific aliases. It compares only an unambiguous `After90Minutes` score when both sources have a final score. Unknown team identities and duplicate fixture keys are held rather than fuzzy-matched. Because the OpenFootball timezone is blank in the inspected artifact, exact kickoff instants are not compared. The report is diagnostic only: `source_status=probe_only`, `prediction_ready=false`; it does not update canonical fixtures/results or alter provider observations.
+
 Manual collection:
 
 ```bash
