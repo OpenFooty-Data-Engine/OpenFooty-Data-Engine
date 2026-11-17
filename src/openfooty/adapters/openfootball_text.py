@@ -54,7 +54,6 @@ class OpenFootballTextAdapter:
         season_start_year: int,
         source_url: str,
         retrieved_at_utc: str,
-        source_commit: str = "",
     ) -> dict[str, list[dict[str, str]]]:
         if not isinstance(text, str) or not text.strip():
             raise ValueError("Football.TXT content must be a non-empty string")
