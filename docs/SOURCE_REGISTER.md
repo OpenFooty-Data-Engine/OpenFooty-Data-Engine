@@ -421,3 +421,19 @@ References reviewed:
 #### Screening outcome
 
 This screen found no new independent source that meets the project's strict no-key, rights, lineage, current-season coverage, freshness and corroboration gates. M2 remains open; no source status is promoted. The source register's existing quarantine and exclusion decisions remain unchanged.
+
+
+### Sporting Events re-check — event-calendar scope confirmed (2026-11-17)
+
+A further read-only review of the live catalogue and linked detail pages reconfirmed the earlier hold:
+
+- The general index lists 653 football events, but the linked football detail page reports 171 fixtures and says it was last updated 2026-08-04.
+- The Premier League detail page reports only three rows: “Premier League 2026-27 Season Opener”, “Premier League 2026-27 Opening Weekend”, and “Premier League Boxing Day 2026”. These are generic event entries, not individual home/away club fixtures; their kickoff-time fields are empty.
+- The football detail page's schema says home/away teams are supplied only “where applicable”, consistent with a general event calendar rather than a complete match feed.
+- The catalogue advertises free personal and commercial use with attribution. That permission statement does not resolve the separate gaps in source lineage, current freshness, complete club-fixture coverage, or automated retrieval rules.
+- Decision: retain `discovered` / `held` for event-calendar reference only. Do not build an adapter, count this as competition coverage, or use it to verify fixture/result records. No CSV/JSON download, automated request, or ingestion was performed.
+
+References reviewed:
+- https://sporting-events.org/data/
+- https://sporting-events.org/data/football/
+- https://sporting-events.org/data/premier-league/
