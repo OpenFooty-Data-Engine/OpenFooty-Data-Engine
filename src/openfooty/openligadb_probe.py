@@ -149,6 +149,11 @@ def summarize_league(
                 for result in match.get("matchResults", [])
                 if isinstance(result, dict)
             ] if isinstance(match.get("matchResults"), list) else [],
+            "result_type_kinds": [
+                result.get("resultTypeKind")
+                for result in match.get("matchResults", [])
+                if isinstance(result, dict)
+            ] if isinstance(match.get("matchResults"), list) else [],
         })
 
     return {
