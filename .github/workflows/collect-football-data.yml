@@ -1,6 +1,11 @@
 name: Collect Football Data
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - "ops/collection-repeatability-probe-2026-11-17.txt"
   schedule:
     - cron: "15 6 * * *"
   workflow_dispatch:
