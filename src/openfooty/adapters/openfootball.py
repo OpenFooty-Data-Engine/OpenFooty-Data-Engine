@@ -4,8 +4,8 @@ The adapter intentionally preserves local kickoff date/time separately because
 these source files do not consistently declare a timezone.
 """
 
-from datetime import date
 import hashlib
+from datetime import date
 
 
 SOURCE_ID = "openfootball_football_json"
@@ -61,7 +61,7 @@ class OpenFootballAdapter:
                 "record_hash": "",
             }
 
-        for index, match in enumerate(matches):
+        for match in matches:
             if not isinstance(match, dict):
                 continue
             home_name = str(match.get("team1") or "").strip()
