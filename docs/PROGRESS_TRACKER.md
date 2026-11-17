@@ -279,5 +279,8 @@ For every layer status change, record the evidence: commit/PR, test or workflow 
 - The original CSV raw record hash matched neither fresh endpoint for any row; the CSV does not retain full baseline raw JSON, so the changed raw fields cannot be identified retrospectively.
 - Fresh season and single-match raw payload hashes agreed for 139/140. Match 85382 differed only in goal-event metadata paths under `goals[1]` and `goals[2]` (goal IDs, scorer IDs/names, comments, overtime flags and scoreTeam2); core fixture/result fields still agreed.
 - Interpretation: contamination is present in provider-native responses, not introduced by our CSV parsing/upsert path. The precise origin inside the provider's data-entry/storage process remains unknown. Match 85382 goal-event data remains unresolved.
-- Full match-level evidence: [provenance artifact](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/actions/runs/44140706673/artifacts/14355420268).
+- Full match-level evidence: [provenance artifact](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/actions/runs/44141785002/artifacts/14355166916).
 - No provider data was changed or promoted. All 380 observations remain quarantined and unverified. Next: correct the audit's CLI summary-key regression, rerun the full provenance audit, and investigate the 85382 goal-event mismatch separately.
+
+
+- The corrected audit workflow completed successfully on its second full execution: Actions run #3 / 44141785002, artifact 14355166916. The successful artifact is linked in the qualification report. Results reproduced the first refined report: 140/140 core-field matches; 139/140 fresh full-payload hashes agree; match 85382 differs only in goal-event metadata. The CLI summary-key defect is fixed.
