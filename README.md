@@ -16,7 +16,7 @@ An independent, no-API-key football data collection system. It gathers publicly 
 
 Public football websites → source adapters → fetch policy/rate limiter/raw evidence → parsers → validation/entity resolution → CSV repository.
 
-Core datasets: competitions, seasons, teams, team aliases, fixtures, results, standings, match statistics, source observations, and collection runs. Optional player availability data is collected only where publicly supported and verified.
+Core datasets: competitions, seasons, teams, team aliases, fixtures, results, standings, team performance, match statistics, source observations, and collection runs. Standings and team performance are currently derived from completed, validated results; they are provisional calculations, not official league tables. Optional player availability data is collected only where publicly supported and verified.
 
 The collector is separate from the existing prediction application. It produces clean, traceable datasets; prediction-app integration is a later read-only consumer layer.
 
@@ -59,4 +59,4 @@ By default, the Git cache is stored under `data/cache/sources` and normalized CS
 
 A daily GitHub Actions workflow and manual trigger are provided in `Collect Football Data`; resulting CSV files are uploaded as 90-day artifacts. See [Collection Operations](docs/COLLECTION_OPERATIONS.md).
 
-The first milestone establishes schemas, CSV persistence, validation, and the adapter contract. Additional website-specific adapters are added only after their access rules and data coverage are verified.
+The first milestone establishes schemas, CSV persistence, validation, and the adapter contract. The collector also derives provisional standings and team-performance CSVs from completed results, preserving source provenance and documenting its ranking method. Additional website-specific adapters are added only after their access rules and data coverage are verified.
