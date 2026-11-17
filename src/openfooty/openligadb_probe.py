@@ -19,6 +19,7 @@ API_ROOT = "https://api.openligadb.de"
 SEASON = 2026
 CANDIDATE_SHORTCUTS = ("pl", "la1", "bl1", "it1", "fr1", "nl1", "pt1")
 USER_AGENT = "OpenFootyDataEngine/0.1 (read-only source qualification; contact: project maintainers)"
+CATALOGUE_FIELDS = ("leagueId", "leagueName", "leagueShortcut", "leagueSeason")
 
 
 def fetch_json(path: str, *, timeout: int = 20):
@@ -61,59 +62,59 @@ def summarize_league(
     observed_at_utc: str,
 ) -> dict:
     """Summarize explicit provider fields without validating or inferring scores."""
-    finished = [match for match in matches if match.get("MatchIsFinished") is True]
+    finished = [match for match in matches if match.get("matchIsFinished") is True]
     finished_with_result_rows = [
         match for match in finished
-        if isinstance(match.get("MatchResults"), list) and match["MatchResults"]
+        if isinstance(match.get("matchResults"), list) and match["matchResults"]
     ]
     result_type_counts: Counter[str] = Counter()
     for match in matches:
-        result_rows = match.get("MatchResults")
+        result_rows = match.get("matchResults")
         if not isinstance(result_rows, list):
             continue
         for result in result_rows:
             if isinstance(result, dict):
-                result_type = result.get("ResultTypeID")
+                result_type = result.get("resultTypeID")
                 label = str(result_type) if result_type is not None else "missing"
                 result_type_counts[label] += 1
 
     dated_finished = [
         (parsed, match)
         for match in finished
-        if (parsed := _parse_datetime(match.get("MatchDateTimeUTC"))) is not None
+        if (parsed := _parse_datetime(match.get("matchDateTimeUTC"))) is not None
     ]
     latest_finished = max(dated_finished, key=lambda item: item[0]) if dated_finished else None
     future_utc = datetime.now(timezone.utc)
     upcoming = [
         match for match in matches
-        if (kickoff := _parse_datetime(match.get("MatchDateTimeUTC"))) is not None
+        if (kickoff := _parse_datetime(match.get("matchDateTimeUTC"))) is not None
         and kickoff > future_utc
-        and match.get("MatchIsFinished") is not True
+        and match.get("matchIsFinished") is not True
     ]
     sample_match_evidence = []
     for match in matches[:10]:
-        team1 = match.get("Team1") if isinstance(match.get("Team1"), dict) else {}
-        team2 = match.get("Team2") if isinstance(match.get("Team2"), dict) else {}
+        team1 = match.get("team1") if isinstance(match.get("team1"), dict) else {}
+        team2 = match.get("team2") if isinstance(match.get("team2"), dict) else {}
         sample_match_evidence.append({
-            "match_id": match.get("MatchID"),
-            "kickoff_utc": match.get("MatchDateTimeUTC"),
-            "finished_flag": match.get("MatchIsFinished"),
-            "team1_id": team1.get("TeamId"),
-            "team1_name": team1.get("TeamName"),
-            "team2_id": team2.get("TeamId"),
-            "team2_name": team2.get("TeamName"),
+            "match_id": match.get("matchID"),
+            "kickoff_utc": match.get("matchDateTimeUTC"),
+            "finished_flag": match.get("matchIsFinished"),
+            "team1_id": team1.get("teamId"),
+            "team1_name": team1.get("teamName"),
+            "team2_id": team2.get("teamId"),
+            "team2_name": team2.get("teamName"),
             "result_type_ids": [
-                result.get("ResultTypeID")
-                for result in match.get("MatchResults", [])
+                result.get("resultTypeID")
+                for result in match.get("matchResults", [])
                 if isinstance(result, dict)
-            ] if isinstance(match.get("MatchResults"), list) else [],
+            ] if isinstance(match.get("matchResults"), list) else [],
         })
 
     return {
-        "league_id": league.get("LeagueId"),
-        "league_name": league.get("LeagueName"),
-        "league_shortcut": league.get("LeagueShortcut"),
-        "league_season": league.get("LeagueSeason"),
+        "league_id": league.get("leagueId"),
+        "league_name": league.get("leagueName"),
+        "league_shortcut": league.get("leagueShortcut"),
+        "league_season": league.get("leagueSeason"),
         "match_rows": len(matches),
         "match_payload_sha256": _payload_sha256(matches),
         "finished_flag_rows": len(finished),
@@ -125,16 +126,16 @@ def summarize_league(
             if latest_finished else None
         ),
         "latest_finished_match_last_update": (
-            latest_finished[1].get("LastUpdateDateTime") if latest_finished else None
+            latest_finished[1].get("lastUpdateDateTime") if latest_finished else None
         ),
         "sample_match_ids": [
-            match.get("MatchID") for match in matches[:5]
-            if match.get("MatchID") is not None
+            match.get("matchID") for match in matches[:5]
+            if match.get("matchID") is not None
         ],
         "sample_match_evidence": sample_match_evidence,
         "timezone_missing_or_unparseable_rows": sum(
             1 for match in matches
-            if _parse_datetime(match.get("MatchDateTimeUTC")) is None
+            if _parse_datetime(match.get("matchDateTimeUTC")) is None
         ),
         "observed_at_utc": observed_at_utc,
         "status": "probe_only_not_validated",
@@ -148,38 +149,59 @@ def run_probe(fetcher=fetch_json) -> dict:
     if not isinstance(catalogue, list):
         raise TypeError("OpenLigaDB league catalogue must be a JSON array")
 
+    catalogue_items = [item for item in catalogue if isinstance(item, dict)]
+    catalogue_field_coverage = {
+        field: sum(item.get(field) is not None for item in catalogue_items)
+        for field in CATALOGUE_FIELDS
+    }
+    catalogue_schema_warnings = []
+    errors = []
+    has_shortcut_evidence = catalogue_field_coverage["leagueShortcut"] > 0
+    if catalogue and not has_shortcut_evidence:
+        errors.append({
+            "scope": "catalogue",
+            "error": (
+                "No catalogue row contains a non-empty leagueShortcut field; "
+                "refusing to classify candidate competitions as unavailable. "
+                "Check the provider JSON field names against the documented schema."
+            ),
+        })
+    elif catalogue_field_coverage["leagueShortcut"] < len(catalogue_items):
+        catalogue_schema_warnings.append(
+            "Some catalogue rows have no leagueShortcut; only explicit shortcuts are considered."
+        )
+
     catalogue_leagues = [
         {
-            "league_id": item.get("LeagueId"),
-            "league_name": item.get("LeagueName"),
-            "league_shortcut": item.get("LeagueShortcut"),
-            "league_season": item.get("LeagueSeason"),
+            "league_id": item.get("leagueId"),
+            "league_name": item.get("leagueName"),
+            "league_shortcut": item.get("leagueShortcut"),
+            "league_season": item.get("leagueSeason"),
         }
-        for item in catalogue
-        if isinstance(item, dict)
+        for item in catalogue_items
     ]
     by_shortcut = {
-        str(item.get("LeagueShortcut", "")).casefold(): item
-        for item in catalogue
-        if isinstance(item, dict)
+        str(item.get("leagueShortcut", "")).casefold(): item
+        for item in catalogue_items
+        if isinstance(item.get("leagueShortcut"), str) and item["leagueShortcut"].strip()
     }
     reports = []
     unavailable = []
-    errors = []
-    for shortcut in CANDIDATE_SHORTCUTS:
-        league = by_shortcut.get(shortcut)
-        if league is None:
-            unavailable.append(shortcut)
-            continue
-        try:
-            matches = fetcher(f"/getmatchdata/{shortcut}/{SEASON}")
-            if not isinstance(matches, list):
-                raise TypeError("match endpoint must return a JSON array")
-            reports.append(
-                summarize_league(league, matches, observed_at_utc=observed_at)
-            )
-        except (HTTPError, URLError, TimeoutError, RuntimeError, TypeError, ValueError) as error:
-            errors.append({"league_shortcut": shortcut, "error": str(error)})
+    if has_shortcut_evidence:
+        for shortcut in CANDIDATE_SHORTCUTS:
+            league = by_shortcut.get(shortcut)
+            if league is None:
+                unavailable.append(shortcut)
+                continue
+            try:
+                matches = fetcher(f"/getmatchdata/{shortcut}/{SEASON}")
+                if not isinstance(matches, list):
+                    raise TypeError("match endpoint must return a JSON array")
+                reports.append(
+                    summarize_league(league, matches, observed_at_utc=observed_at)
+                )
+            except (HTTPError, URLError, TimeoutError, RuntimeError, TypeError, ValueError) as error:
+                errors.append({"league_shortcut": shortcut, "error": str(error)})
 
     return {
         "probe": "openligadb_read_only_qualification",
@@ -188,12 +210,10 @@ def run_probe(fetcher=fetch_json) -> dict:
         "observed_at_utc": observed_at,
         "catalogue_rows": len(catalogue),
         "catalogue_payload_sha256": _payload_sha256(catalogue),
+        "catalogue_field_coverage": catalogue_field_coverage,
+        "catalogue_schema_warnings": catalogue_schema_warnings,
         "catalogue_leagues": catalogue_leagues,
-        "catalogue_shortcuts": sorted({
-            str(item.get("LeagueShortcut", "")).casefold()
-            for item in catalogue
-            if isinstance(item, dict) and item.get("LeagueShortcut")
-        }),
+        "catalogue_shortcuts": sorted(by_shortcut),
         "candidate_shortcuts": list(CANDIDATE_SHORTCUTS),
         "available_candidate_shortcuts": [
             row["league_shortcut"] for row in reports
@@ -201,7 +221,11 @@ def run_probe(fetcher=fetch_json) -> dict:
         "unavailable_candidate_shortcuts": unavailable,
         "league_reports": reports,
         "errors": errors,
-        "decision": "discovered_only_requires_independent_reconciliation",
+        "decision": (
+            "probe_only_schema_mismatch"
+            if not has_shortcut_evidence and catalogue
+            else "discovered_only_requires_independent_reconciliation"
+        ),
         "limitations": [
             "Community-entered data is not editorially reviewed.",
             "Provider terms disclaim accuracy, completeness, and timeliness guarantees.",
