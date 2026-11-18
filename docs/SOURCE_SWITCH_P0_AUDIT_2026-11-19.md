@@ -13,7 +13,7 @@ This audit inventories provider-facing paths in the repository at the P0 impleme
 | OpenFootAPI | `openfootapi_probe.py` public-demo HTTP request | Added fail-closed gate before request construction/transport | Public-demo qualification only |
 | StatsBomb Open Data | `candidate_source_probes.py`: small `competitions.json` metadata request | Global/per-source gate before HTTP; OFF/no-call and ON/mock-call tests | Bounded metadata qualification only; no event/lineup bulk import |
 | Football-Data.co.uk | `audit_football_data_csv`: local user-supplied CSV only; no network downloader | Global/per-source gate before local audit; OFF/blocked and ON/local-file tests | Local CSV structural qualification; automated download and model use remain permission-gated |
-| openplay | `candidate_source_probes.py`: README and data dictionary metadata requests | Global/per-source gate before HTTP; OFF/no-call and ON/mock-call tests | Bounded dataset documentation qualification; no 941 MB data snapshot import |
+| openplay | `candidate_source_probes.py`: README and data dictionary metadata requests | Global/per-source gate before HTTP; OFF/no-call and ON/mock-call tests | Live probe attempted both URLs; both returned HTTP 404, so source endpoint is currently unavailable and remains blocked; no data import |
 | open-matchday | `candidate_source_probes.py`: league index and one Premier League fixture CSV sample | Global/per-source gate before HTTP; OFF/no-call and ON/mock-call tests | Bounded CSV sample qualification; no bulk league ingestion |
 | worldcup26.ir | `candidate_source_probes.py`: documented fixtures and standings JSON endpoints | Global/per-source gate before HTTP; OFF/no-call and ON/mock-call tests | Bounded endpoint qualification; no canonical ingestion |
 
@@ -44,3 +44,19 @@ The other five candidates currently have no network entry point in this reposito
 The five sources without adapters (StatsBomb, Football-Data.co.uk, openplay, open-matchday and worldcup26) still have no request path to exercise. Their global/per-source switch state is tested centrally, but they are not represented as runtime-tested providers. Adding their adapters remains separate implementation work.
 
 P0 is complete only after the global OFF/no-call tests, per-source OFF/no-call tests, ON/mock-call tests, workflow-gate tests, existing source-control tests and required CI checks pass on the PR head. The 11footy shell workflow is structurally tested rather than live-dispatched; do not describe that as a live provider OFF/ON experiment.
+
+
+## Live qualification smoke evidence — 2026-11-18
+
+The bounded candidate-source smoke workflow ran against the four remote endpoints (run `44411975393`):
+
+| Source | Live result | Evidence |
+|---|---|---|
+| StatsBomb | PASS — HTTP 200; valid JSON catalogue with 80 competition-season records | Artifact `14478405046` |
+| open-matchday | PASS — HTTP 200 for league index and fixture CSV; sample contained 280 fixture rows with columns `gw,date,time,home,away` | Artifact `14477506744` |
+| worldcup26 | PASS — HTTP 200 for documented fixtures and standings endpoints | Artifact `14477761230` |
+| openplay | BLOCKED — both README and data-dictionary raw URLs returned HTTP 404 | Artifact `14477436944` |
+
+The openplay probe correctly remains an incomplete qualification and is non-blocking in the matrix workflow so one unavailable candidate does not hide successful results from the other providers. It is not marked live-qualified. The two raw URLs must be revalidated against the maintainer's current public release location before any retry. All successful probes are limited metadata/sample checks; no canonical ingestion or model-use authorization resulted.
+
+11footy's asset and metadata request functions now have immediate runtime source gates and mocked OFF/ON transport tests. The workflow invokes those helpers rather than calling curl/urllib directly. A live workflow-dispatch OFF experiment was not run; the no-request behaviour is demonstrated by runtime tests.
