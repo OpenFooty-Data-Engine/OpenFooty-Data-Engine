@@ -28,7 +28,7 @@ EXCLUDED_DUPLICATE_SHORTCUTS = {
     "wc2026": "empty World Cup duplicate; zero match rows in the 2026-11-17 probe",
 }
 USER_AGENT = "OpenFootyDataEngine/0.1 (read-only source qualification; contact: project maintainers)"
-IDENTITY_MATCH_IDS = (87394, 87409, 87432, 87445, 87469, 87480, 87508, 87517)
+TARGETED_MATCH_DETAIL_IDS = (87394, 87409, 87432, 87445, 87469, 87480, 87508, 87517, 88321, 88328)
 CATALOGUE_FIELDS = ("leagueId", "leagueName", "leagueShortcut", "leagueSeason")
 
 
@@ -381,7 +381,7 @@ def run_probe(fetcher=fetch_json) -> dict:
                 errors.append({"league_shortcut": shortcut, "error": str(error)})
 
 
-    # Targeted provider-native single-match reads for the UCL team-ID anomaly.
+    # Targeted provider-native single-match reads for known identity/result anomalies.
     # These are read-only and deliberately preserve the full response so that
     # the season endpoint can be compared with the individual match endpoint.
     identity_match_details = []
@@ -400,7 +400,7 @@ def run_probe(fetcher=fetch_json) -> dict:
         for row in report.get("fixture_evidence", [])
     }
     identity_match_errors = []
-    for match_id in (IDENTITY_MATCH_IDS if has_shortcut_evidence else ()):
+    for match_id in (TARGETED_MATCH_DETAIL_IDS if has_shortcut_evidence else ()):
         try:
             detail = fetcher(f"/getmatchdata/{match_id}")
             if not isinstance(detail, dict):
