@@ -141,6 +141,35 @@ def audit_asa():
             item["duplicate_game_ids"] = sum(n - 1 for n in ids.values() if n > 1)
             item["duplicate_team_date_pairs"] = sum(n - 1 for n in pairs.values() if n > 1)
             item["latest_completed_utc"] = max(completed_dates) if completed_dates else None
+            # The unfiltered games endpoint may default to completed games.
+            # Probe the documented PreMatch filter explicitly before concluding
+            # whether this source exposes upcoming fixtures.
+            try:
+                future_payload, future_raw = fetch_json(item["endpoint"], {"status": "PreMatch"})
+                future_rows = as_records(future_payload)
+                future_dates = [
+                    str(first_value(row, "date_time_utc", "date_time", "game_date", "date"))
+                    for row in future_rows if isinstance(row, dict)
+                    and first_value(row, "date_time_utc", "date_time", "game_date", "date")
+                ]
+                item["future_fixture_probe"] = {
+                    "status": "success",
+                    "prematch_records": len(future_rows),
+                    "missing_dates": sum(
+                        1 for row in future_rows if isinstance(row, dict)
+                        and not first_value(row, "date_time_utc", "date_time", "game_date", "date")
+                    ),
+                    "missing_team_identity": sum(
+                        1 for row in future_rows if isinstance(row, dict)
+                        and not (first_value(row, "home_team_id", "home_team", "home_team_name")
+                                 and first_value(row, "away_team_id", "away_team", "away_team_name"))
+                    ),
+                    "earliest_kickoff": min(future_dates) if future_dates else None,
+                    "latest_kickoff": max(future_dates) if future_dates else None,
+                    "response_sha256": hashlib.sha256(future_raw).hexdigest(),
+                }
+            except Exception as exc:
+                item["future_fixture_probe"] = {"status": "failed", "error": str(exc)[:500]}
             if sample_ids:
                 item["xg_probe"]["attempted"] = True
                 xg_errors = []
