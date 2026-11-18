@@ -75,3 +75,14 @@ The corrected workflow operation requirements are:
 The corresponding OpenLigaDB Python request boundaries now enforce the same operation allowlists immediately before transport: qualification probe, reconciliation audits, and quarantine collection adapter. OpenFootAPI now enforces `qualification` at its request boundary. Mocked-transport regression tests cover disallowed operations and assert zero provider calls.
 
 **Verification boundary:** GitHub Actions still has not executed the test steps on the corrective PR head. The latest test job completed in approximately two seconds with `runner_id: 0`, zero recorded steps and no runner log. This is not a passing CI result and is not evidence of a Python assertion failure. No PR is merged on this basis. The 11footy workflow OFF-path remains structurally tested but not live-dispatched. P0 remains open until real CI execution and the remaining workflow verification gates are complete.
+
+
+## 11footy OFF-path workflow hardening — 2026-11-19
+
+The qualification workflow was changed to make accidental provider requests harder:
+- The workflow no longer runs automatically on a push to main; this prevents merging a workflow edit from silently initiating a release download.
+- Manual dispatch now has an explicit run_mode choice that defaults to off. Release retrieval requires the operator to select on, and still requires global/source switches plus the qualification allowlist.
+- A pull-request-triggered run is forced OFF regardless of the checked-in source switch values. It records provider_requests_sent=0 and skips all download, metadata, signature, and artifact-upload steps.
+- A static regression test asserts the PR forced-OFF condition, the manual OFF default, and absence of the push trigger.
+
+The PR-triggered OFF-path workflow was created on the corrective PR head, but its GitHub Actions job failed before any recorded step (runner_id: 0, no job log). Therefore the new safety gate is code-reviewed/static-tested but has not yet been observed executing on a hosted runner. Do not call the live OFF-path verification complete until a run records the OFF message and zero provider requests.
