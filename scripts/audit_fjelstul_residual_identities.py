@@ -45,7 +45,7 @@ def classify_side(name: str, season: int | None, aliases: dict[str, list[dict]])
         return "missing_alias"
     if all(row["start"] is None for row in rows):
         return "absent_or_invalid_start_boundary"
-    active = [row for row in rows if row["start"] is not None and row["start"] <= season and (row["end"] is None or season <= row["end"])]
+    active = [row for row in rows if row["start"] is not None and row["start"] <= season and not row["end_invalid"] and (row["end"] is None or season <= row["end"])]
     active_teams = {row["team"] for row in active}
     if len(active_teams) > 1:
         return "multiple_club_identities"
@@ -71,7 +71,7 @@ def build_report(match_rows: list[dict], sean_rows: list[dict], alias_rows: list
             alias_counters["rows_invalid_end_year"] += 1
         if not row.get("EndDate"):
             alias_counters["rows_open_ended"] += 1
-        aliases[name].append({"team": team, "start": start, "end": end})
+        aliases[name].append({"team": team, "start": start, "end": end, "end_invalid": bool(row.get("EndDate")) and end is None})
 
     # Count source keys; only a unique Sean key is considered a bridge candidate.
     sean_keys = Counter()
