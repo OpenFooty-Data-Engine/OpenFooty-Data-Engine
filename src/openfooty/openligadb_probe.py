@@ -400,7 +400,7 @@ def run_probe(fetcher=fetch_json) -> dict:
         for row in report.get("fixture_evidence", [])
     }
     identity_match_errors = []
-    for match_id in IDENTITY_MATCH_IDS:
+    for match_id in (IDENTITY_MATCH_IDS if has_shortcut_evidence else ()):
         try:
             detail = fetcher(f"/getmatchdata/{match_id}")
             if not isinstance(detail, dict):
