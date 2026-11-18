@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import hashlib
+import io
 import json
+import urllib.error
 from pathlib import Path
 
 from openfooty.openfootapi_probe import request_json, summarize_payload
@@ -30,22 +32,17 @@ def test_summarize_payload_preserves_available_provenance_fields() -> None:
 def test_request_json_archives_http_error_body_without_losing_status(
     tmp_path: Path, monkeypatch
 ) -> None:
-    class FakeHeaders:
-        def items(self):
-            return [
-                ("Content-Type", "application/json"),
-                ("Date", "Wed, 18 Nov 2026 00:00:00 GMT"),
-            ]
-
-    class FakeHTTPError(Exception):
-        code = 429
-        headers = FakeHeaders()
-
-        def read(self):
-            return b'{"error":{"code":"quota_exceeded","message":"slow down"}}'
+    body = b'{"error":{"code":"quota_exceeded","message":"slow down"}}'
+    headers = {"Content-Type": "application/json", "Date": "Wed, 18 Nov 2026 00:00:00 GMT"}
 
     def fake_urlopen(*args, **kwargs):
-        raise FakeHTTPError()
+        raise urllib.error.HTTPError(
+            "https://openfootapi.com/v1/matches",
+            429,
+            "Too Many Requests",
+            headers,
+            io.BytesIO(body),
+        )
 
     monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
     result = request_json("/v1/matches?date=2026-11-18&status=scheduled", tmp_path)
