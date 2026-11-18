@@ -96,6 +96,7 @@ def run_probe(
     fetcher=fetch_json,
     sleeper=time.sleep,
     delay_seconds: float = 1.2,
+    include_match_details: bool = False,
 ) -> dict:
     """Enumerate all catalogue rosters for one season, then inspect target-ID matches."""
     if delay_seconds < 1.0:
@@ -192,9 +193,8 @@ def run_probe(
             if not isinstance(matches, list):
                 raise TypeError("Season match endpoint did not return a JSON array")
             occurrence["match_payload_sha256"] = match_response.get("body_sha256")
-            occurrence["matches_involving_target_id"] = [
-                _match_projection(match)
-                for match in matches
+            target_matches = [
+                match for match in matches
                 if isinstance(match, dict)
                 and any(
                     isinstance(match.get(team_key), dict)
@@ -202,6 +202,56 @@ def run_probe(
                     for team_key in ("team1", "team2")
                 )
             ]
+            occurrence["matches_involving_target_id"] = [
+                _match_projection(match) for match in target_matches
+            ]
+            occurrence["match_details"] = []
+            if include_match_details and shortcut in {"la1", "ucl", "ucl2026"}:
+                for match in target_matches:
+                    match_id = match.get("matchID")
+                    if match_id is None:
+                        continue
+                    if delay_seconds:
+                        sleeper(delay_seconds)
+                    detail_endpoint = f"/getmatchdata/{quote(str(match_id), safe='')}"
+                    try:
+                        detail_response = fetcher(detail_endpoint)
+                        detail_payload = detail_response.get("payload")
+                        if isinstance(detail_payload, list):
+                            detail_matches = [
+                                item for item in detail_payload
+                                if isinstance(item, dict)
+                                and str(item.get("matchID")) == str(match_id)
+                            ]
+                            if len(detail_matches) != 1:
+                                raise ValueError(
+                                    f"Expected one detail row for {match_id}; "
+                                    f"found {len(detail_matches)}"
+                                )
+                            detail_payload = detail_matches[0]
+                        if (
+                            not isinstance(detail_payload, dict)
+                            or str(detail_payload.get("matchID")) != str(match_id)
+                        ):
+                            raise ValueError(
+                                f"Single-match endpoint returned unexpected payload "
+                                f"for {match_id}"
+                            )
+                        occurrence["match_details"].append({
+                            "match_id": match_id,
+                            "detail_body_sha256": detail_response.get("body_sha256"),
+                            "retrieved_at_utc": detail_response.get("retrieved_at_utc"),
+                            "payload": detail_payload,
+                        })
+                    except Exception as error:
+                        detail_error = {
+                            "endpoint": detail_endpoint,
+                            "error": f"{type(error).__name__}: {error}",
+                        }
+                        retrieval_errors.append(detail_error)
+                        occurrence.setdefault("detail_retrieval_errors", []).append(
+                            detail_error
+                        )
         except Exception as error:
             occurrence["match_retrieval_error"] = (
                 f"{type(error).__name__}: {error}"
@@ -222,6 +272,10 @@ def run_probe(
         "roster_retrieval_errors": len(retrieval_errors),
         "target_team_id_occurrence_count": len(target_occurrences),
         "target_team_id_occurrences": target_occurrences,
+        "match_details_requested": include_match_details,
+        "match_details_retrieved": sum(
+            len(item.get("match_details", [])) for item in target_occurrences
+        ),
         "named_team_occurrences": named_team_occurrences,
         "roster_observations": roster_observations,
         "retrieval_errors": retrieval_errors,
@@ -248,12 +302,14 @@ def main() -> int:
     parser.add_argument("--season", type=int, default=SEASON)
     parser.add_argument("--target-team-id", type=int, default=TARGET_TEAM_ID)
     parser.add_argument("--delay-seconds", type=float, default=1.2)
+    parser.add_argument("--include-match-details", action="store_true")
     args = parser.parse_args()
 
     report = run_probe(
         season=args.season,
         target_team_id=args.target_team_id,
         delay_seconds=args.delay_seconds,
+        include_match_details=args.include_match_details,
     )
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -266,6 +322,7 @@ def main() -> int:
         "catalogue_rows": report["catalogue_rows"],
         "competition_seasons_checked": report["unique_competition_seasons_checked"],
         "target_team_id_occurrences": report["target_team_id_occurrence_count"],
+        "match_details_retrieved": report["match_details_retrieved"],
         "retrieval_errors": report["roster_retrieval_errors"],
         "read_only": report["safety"]["read_only"],
     }, indent=2))
