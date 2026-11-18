@@ -5,6 +5,8 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import subprocess
+import urllib.error
 import urllib.request
 from collections import Counter, defaultdict
 from datetime import date, datetime, timezone
@@ -205,16 +207,27 @@ def main():
     teams_payload = json.loads(teams_raw)
     team_rows = teams_payload if isinstance(teams_payload, list) else teams_payload.get("data", [])
     team_names = {str(x["team_id"]): normalize(x["team_name"]) for x in team_rows if isinstance(x, dict) and x.get("team_id") and x.get("team_name")}
-    commit = json.loads(fetch(f"https://api.github.com/repos/{REPO}/commits/master"))["sha"]
-    listing = json.loads(fetch(f"https://api.github.com/repos/{REPO}/contents/north-america/major-league-soccer?ref={commit}"))
-    reference_rows, hashes = [], {}
-    for entry in listing:
-        match = re.fullmatch(r"(20\d{2})_mls\.txt", str(entry.get("name", "")))
-        if not match or not 2005 <= int(match.group(1)) <= 2025:
-            continue
-        raw = fetch(entry["download_url"])
-        hashes[entry["name"]] = hashlib.sha256(raw).hexdigest()
-        reference_rows.extend(parse_openfootball(raw.decode("utf-8-sig"), int(match.group(1))))
+    remote = subprocess.run(
+        ["git", "ls-remote", f"https://github.com/{REPO}.git", "refs/heads/master"],
+        check=True,
+        capture_output=True,
+        text=True,
+        timeout=60,
+    )
+    commit = remote.stdout.split()[0]
+    reference_rows, hashes, missing_files = [], {}, []
+    for year in range(2005, 2026):
+        filename = f"{year}_mls.txt"
+        url = f"https://raw.githubusercontent.com/{REPO}/{commit}/north-america/major-league-soccer/{filename}"
+        try:
+            raw = fetch(url)
+        except urllib.error.HTTPError as exc:
+            if exc.code == 404:
+                missing_files.append(filename)
+                continue
+            raise
+        hashes[filename] = hashlib.sha256(raw).hexdigest()
+        reference_rows.extend(parse_openfootball(raw.decode("utf-8-sig"), year))
     provenance = {
         "team_names": team_names,
         "public_provenance": {
@@ -225,6 +238,7 @@ def main():
             "openfootball_repository": f"https://github.com/{REPO}",
             "openfootball_commit": commit,
             "openfootball_reference_files_sha256": dict(sorted(hashes.items())),
+            "openfootball_missing_reference_files": missing_files,
             "parser_version": PARSER_VERSION,
         },
     }
