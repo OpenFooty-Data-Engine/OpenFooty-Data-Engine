@@ -117,6 +117,12 @@ All nine ordered home/away pairings and exact kickoff instants in the provider a
 
 Fixture/kickoff check: 9/9 exact agreements for this matchday. The DFL PDF's provisional weekend windows are not used as exact kickoff evidence.
 
+### Exact kickoff reconciliation — Matchday 12
+
+All nine Matchday 12 kickoff instants were compared with the DFB Datencenter's exact local schedule and converted from Europe/Berlin to UTC. All nine match the provider timestamps.
+
+The row-level evidence is retained in `diagnostics/OPENLIGADB_2BL_MATCHDAY_12_KICKOFF_AUDIT_2026-11-18.json`, with regression coverage in `tests/test_bl2_matchday_12_kickoff_audit.py`.
+
 ### Exact kickoff reconciliation — Matchdays 1–11
 
 The DFB Datencenter's official 2026/27 season schedule was compared against the provider's UTC kickoff timestamps for all 99 completed fixtures across Matchdays 1–11. Every local German kickoff was converted using the `Europe/Berlin` timezone database, including the daylight-saving transition on 25 October 2026.
