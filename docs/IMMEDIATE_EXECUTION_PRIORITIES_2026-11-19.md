@@ -19,9 +19,9 @@ Current material constraints:
 
 ## 2026-11-19 execution update — source-switch enforcement
 
-A source-switch enforcement patch is in review on branch `fix/enforce-source-switches-all-network-paths`. It adds a fail-closed config check before the OpenFootAPI probe, OpenLigaDB qualification probe, daily OpenLigaDB collection/reconciliation, and four OpenLigaDB live-audit workflows. The daily OpenFootball collection step remains independent. It also adds static workflow regression tests, including ordering checks that the switch is evaluated before the provider network step.
+PR #199 merged as `245f0cc1f73c48a43b15e4aa10dce4588af4d38c`. It adds a fail-closed config check before the OpenFootAPI probe, OpenLigaDB qualification probe, daily OpenLigaDB collection/reconciliation, and four OpenLigaDB live-audit workflows. The daily OpenFootball collection step remains independent. Static workflow regression tests verify the gates precede provider network steps.
 
-This is **not yet complete or merged**. Required CI must pass, and the post-merge workflow behaviour must be observed before P0 can be marked complete. OFF prevents provider retrieval at the gated step; repository checkout, package installation and GitHub artifact operations are separate platform traffic. Five candidate sources still have no production adapters, so their switches currently govern only the operations explicitly listed in `config/source_controls.json`.
+**Verification:** PR checks passed: Python tests, formatting/lint and the live OpenFootball source smoke test. The Football.TXT smoke test was skipped as configured. This advances P0 but does **not** complete it: a real OFF/no-network run for each gated workflow and an ON/allowed-operation run still need execution-level evidence. Repository checkout, package installation and GitHub artifact operations are separate platform traffic. Five candidate sources still have no production adapters, so their switches govern only the operations explicitly listed in `config/source_controls.json`.
 
 ## Operating rules
 
