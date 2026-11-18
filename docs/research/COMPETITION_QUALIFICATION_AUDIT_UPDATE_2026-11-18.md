@@ -269,11 +269,19 @@ The inspected sample includes 18 UEL and 18 UECL Matchday 4 fixtures/results. Th
 - No canonical ingestion, standings, training, prediction use or production activation is authorized.
 - No model weights, production data or prediction calculations are changed.
 
+## Execution update — 18 November 2026, 15:04 UTC
+
+- PR #163 was promoted from draft after current-head tests, qualification workflow and artifact inspection passed, then squash-merged into `main`.
+- Merge commit: `0b265bae558137957f69ec38f5be0963b395cdb9`.
+- The merge contains only the research/read-only OpenLigaDB probe and evidence-capture changes; no production mappings, data stores, prediction code or model weights were modified.
+- A follow-up current-season roster provenance sweep for team ID 356 has been added as a separate read-only workflow. It enumerates the 2026 OpenLigaDB catalogue, checks each competition-season team roster with a 1.2-second request gap, and retrieves full season match data only for competitions whose roster contains ID 356. Workflow run 44331219506 is in progress; no result is claimed until its artifact is inspected.
+- PR #165 remains a draft and unmerged while its updated tests and new probe finish.
+
 ## Next actions
 
-1. Obtain and preserve the original nested provider API payloads and team-ID provenance for UCL matches 87394, 87409, 87432, 87445, 87469, 87480, 87508 and 87517; request provider explanation for ID 356.
-2. Complete the remaining 144 of 306 2. Bundesliga pairing checks, 45 of 99 result checks, and 297 exact kickoff checks using the latest DFL scheduling notices.
-3. Build the actual 104-row FIFA comparison ledger with official evidence URLs, explicit score-type semantics, and timezone-aware kickoff conversions. Correct the earlier narrative/artifact mismatch before reporting any World Cup agreement rate.
+1. Inspect the current-season team-ID 356 roster sweep artifact; then perform a targeted historical roster/fixture lookup for the affected competitions and prepare a provider-side explanation request. The eight original nested UCL payloads are already retained.
+2. Complete the remaining 144 of 306 2. Bundesliga pairing checks, 45 of 99 individual result checks, and 297 exact kickoff checks using the latest DFL scheduling notices; preserve the 18/18 standings aggregate match as corroborating rather than match-level proof.
+3. Expand the retained nine-match FIFA knockout comparison slice into a full 104-row evidence ledger with official evidence URLs, explicit score-type semantics, and timezone-aware kickoff conversions. Keep the original raw 104-row provider ledger unchanged until each official row comparison is supported.
 4. Complete full-roster and full-fixture reconciliation for UCL, UEL and UECL, retaining duplicate-row anomalies.
 5. Continue Premier League, Bundesliga and LaLiga discrepancies.
 6. Perform separate-day correction-latency testing and finish source-rights review before any promotion proposal.
