@@ -197,3 +197,48 @@ Continue permitted, read-only qualification work, not broad adapter implementati
 6. Reassess Layer 12 and production readiness only after source-specific gates pass.
 
 **Safety rule:** successful retrieval, valid signature mathematics, green CI, a provider's licence declaration, or matching endpoint projections are not substitutes for trusted publisher identity, upstream rights, independent accuracy evidence and freshness. No source is promoted by this checkpoint.
+
+
+## Cycle 2 execution update — 2026-11-18
+
+### Post-merge verification for PR #184
+- Merge commit: `a68b5c89c1f938d4684ab1be6ece5c5cebf2abd8`.
+- Post-merge Tests workflow #679 (run #44368605436): **success**.
+- PR #184 was documentation-only; no provider observations, canonical records, model weights, training inputs or prediction behaviour changed.
+
+### New candidate screen: openplay v0.1.0 — HOLD
+Tracking: [Issue #185](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/185).
+
+- Upstream README reports 26,536 matches with event data and 41.6 million events, across 22 competitions, through 2025/26. It is explicitly a static snapshot, not a current 2026/27 feed.
+- The release declares CC BY 4.0, publishes SHA-256 manifests, coverage, known-gap and data-issue files, and exposes source match-page URLs/scrape timestamps in its data dictionary.
+- The source lineage is not established. The maintainer issue asking whether the underlying provider is WhoScored/Opta/another source remains open without a maintainer response in the checked record.
+- The downstream CC BY 4.0 declaration does not establish upstream distribution rights. Do not download/use for model training until table-level lineage and redistribution/derivative-use authority are clarified.
+- Potential value if rights pass: historical events, shots/xG, formations, lineups, team/player match statistics for tactical feature research. Do not award current-season coverage.
+
+### StatsBomb Open Data — research candidate, licence-scope check required
+Official repository: https://github.com/statsbomb/open-data.
+
+- Publisher describes selected competition data made freely available for research and football analytics; JSON includes competitions/seasons, matches, events, lineups and selected 360 data.
+- Publisher asks users publishing/sharing/distributing derived research to identify StatsBomb and use its logo.
+- The visible README is not a comprehensive licence granting unrestricted reuse. Confirm current terms and exact permitted model-development/redistribution scope before any bulk download or model use.
+- This is historical/selective competition coverage, not a daily fixture feed or a general 20-competition source. No coverage credit yet.
+
+### Existing research leads remain bounded
+- Wyscout (#104): metadata/version/file-level licence audit before data retrieval.
+- Schochastics (#105): historical results benchmark only; ODC-BY attribution and exact file integrity still to verify.
+- DFL/IDSSE (#134): seven-match tactical research benchmark only; verify item-level metadata and files before feature experiments.
+- Openplay (#185) and StatsBomb should not be counted as independent corroboration for one another until upstream source overlap is documented.
+
+### Updated next execution order
+1. Request/obtain 11footy signing-key identity confirmation, layer-level lineage, upstream rights and explicit non-commercial research/model-use scope; then stratified reconciliation and a subsequent release check.
+2. Seek OpenLigaDB maintainer explanation for the La Liga 140-row competition contamination and match 85382 event mismatch; preserve the 380-row quarantine. Do not systematically scrape LALIGA official content absent permission or an independently licensed reference.
+3. Progress the genuinely independent no-key future-fixture/API screen. Verify the live endpoint, terms, robots/access policy, source lineage, coverage and freshness before any adapter.
+4. Complete Wyscout and DFL/IDSSE exact metadata/version/checksum checks; conduct Schochastics byte-level historical audit only within its access/licence terms.
+5. Resolve openplay upstream lineage/rights; review StatsBomb's exact current terms and attribution/logo requirements. These are historical research candidates, not current fixture providers.
+6. Maintain OpenFootball stale-file quarantine and its recurring freshness checks.
+7. Update the 20-competition/data-category coverage matrix only from measured, source-specific evidence; then reassess Layer 12 acceptance tests.
+
+### Layer status discipline
+The governing project guideline defines 12 layers and requires each to be marked COMPLETE only after implementation, acceptance evidence, automated tests, real-world extraction where applicable, documentation and no critical unresolved defects. This source-qualification cycle does not justify marking any additional layer COMPLETE. Configured competitions are not verified coverage; a historical dataset is not a future-fixture provider; and green CI is not proof of source quality or legal rights.
+
+**Production rule unchanged:** no source is promoted, no model weights or training inputs change, and no prediction-ready coverage is awarded until its own provenance, rights, integrity, freshness and independent verification gates pass.
