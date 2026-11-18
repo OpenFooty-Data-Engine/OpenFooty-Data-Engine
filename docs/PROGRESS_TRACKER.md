@@ -405,3 +405,41 @@ The qualification and source-register summaries have been aligned with the compl
 - **Gamblistics Lab dataset:** potentially useful EPL match/team/player statistics in JSONL, but visible metadata does not yet establish licence, upstream lineage or product/model-use rights. Decision: HOLD; no download.
 - **SportsDataVault and Soccer Data API:** documented broader stats coverage, but paid subscription/account terms conflict with the project's free/no-key requirement. Not pursued.
 - **Layer 7 remains blocked:** this pass found promising leads, not an approved source. No data was downloaded, no adapter created, and no provider/canonical/training/prediction status changed. Next action is rights/provenance clarification for Cornerflick while M3 OpenLigaDB verification continues.
+
+
+## Revised execution checkpoint — 2026-11-18 (PRs #165–#169)
+
+This checkpoint supersedes earlier counts where later merged evidence provides a newer denominator or interpretation. Research/qualification evidence remains separate from production readiness.
+
+### Merged evidence updates
+
+- **PR #165 — merged** (`19f3c887873e2989963f98dca15f265e6f2829d1`): OpenLigaDB team ID 356 contamination is established in provider-native LaLiga and UCL records. The same ID is labelled Excelsior Rotterdam in provider rosters and appears in 38 LaLiga rows, eight UCL rows and 34 Eredivisie rows. The LaLiga crosswalk aligns all 38 dates and Barcelona home/away positions; 32/38 opponents match and six do not. The six mismatched provider match IDs are 85344, 85445, 85521, 85561, 85585 and 85670. No global remapping is authorized; affected LaLiga/UCL observations remain quarantined.
+- **PR #166 — merged** (`1154e8cf072dc60d4aa34606ed9ceb16f25972b2`): 2. Bundesliga ordered pairings are 306/306 against the DFL baseline; completed results are 99/99; standings aggregates are 18/18; exact UTC kickoff verification is now **162/306** through Matchday 18. The remaining 144 fixtures (Matchdays 19–34) await official exact scheduling. Do not infer kickoff instants from provisional date windows.
+- **PR #167 — merged** (`9860838c6d03a07f3fe62d7eb9abb6afe2ad02ad`): initial FIFA 104-match reconciliation retained.
+- **PR #169 — merged** (`2ec82dbfbe163ad9ec3e8575c8579d5f608b62dc`): corrected FIFA penalty normalization. All 104 cumulative final outcomes match; explicit AfterExtraTime outcomes match 9/9; penalty tallies match 4/4 after subtracting the score after extra time from the cumulative AfterPenalties score. There are zero confirmed penalty-score errors.
+
+### FIFA regulation-time follow-up — still research-only
+
+The 104-row ledger contains 95 provider rows whose resultTypeKind is Unknown; these must not be interpreted as regulation-time scores. FIFA's official Training Centre publishes separate group-stage and knockout match-report hubs covering 72 and 32 fixtures respectively:
+
+- Group stage: https://www.fifatrainingcentre.com/en/fifa-world-cup-2026/match-report-hub.php
+- Knockout stage: https://www.fifatrainingcentre.com/en/fifa-world-cup-2026/match-report-hub-knockout-stage.php
+
+The official tournament format permits extra time in knockout matches only; group-stage draws stand. This provides a rule-based route to resolve the 72 group-stage Unknown rows when joined to their FIFA match-specific final-score reports. The remaining 23 Unknown rows are knockout fixtures and require match-specific FIFA report evidence sufficient to establish whether extra time occurred and, if so, the score after 90 minutes. A final-score match alone is insufficient.
+
+A comment on draft PR #164 records this discovery and the next evidence requirements. No Unknown provider result has been relabelled, no official regulation-time value has been promoted, and all World Cup observations remain held pending a complete row-level evidence artifact.
+
+### Current execution queue
+
+1. FIFA: build a 95-row evidence table with match-specific FIFA report URL, official regulation score, extra-time/penalty status, source retrieval timestamp and explicit unresolved state. Resolve group-stage rows from official result reports plus tournament rules; inspect knockout reports individually. Keep any ambiguous row Unknown.
+2. Team ID 356: investigate historical provider team-ID provenance and request a provider-side explanation for the six repeated opponent substitutions. Do not remap globally or use the six contaminated fixtures.
+3. 2. Bundesliga: recheck official DFL/DFB scheduling notices for Matchdays 19–34; verify each exact local kickoff and Europe/Berlin-to-UTC conversion only after publication.
+4. UEFA: complete full-roster, ordered-pairing, kickoff and result reconciliation for UCL (starting with the ID 356 Barcelona fixtures), then UEL (144 fixtures) and UECL (108 fixtures).
+5. EPL and Bundesliga: continue competition-specific discrepancy investigations with official match-level references.
+6. Correction latency: collect repeat observations on separate days and measure source update/correction delays.
+7. Rights and historical qualification: record exact licence, upstream lineage, automated access permissions, retention/model-use conditions and attribution before any source promotion.
+8. Final readiness: issue separate per-competition decisions; do not equate discovered fixtures or partial score checks with prediction readiness.
+
+### Production safeguards
+
+Prediction engine, model weights, training observations, canonical mappings and production provider activation remain unchanged. OpenLigaDB research observations remain probe-only/quarantined. No missing values or kickoffs are imputed. Passing tests alone is not source qualification or permission to activate a provider.
