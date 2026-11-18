@@ -244,3 +244,29 @@ Key interpretation:
 6. **Resolve BrazilianFootball/Data underlying CBF docket rights** and quantify incomplete seasons before any further work.
 7. **Continue 11footy Issue #139** only after its release signature and file hashes can be independently verified.
 8. **Publish a competition-by-competition coverage ledger** separating discovered, access-checked, rights-checked, parser-tested, independently reconciled, fresh, and prediction-ready states.
+
+
+### 6.8 Current-season JSON probe — Europe and Brazil
+
+A bounded parser pass of the current `openfootball/football.json` files found the same latest scored date in all nine sampled 2026/27 or 2026 competitions: **2026-09-20**. As of 2026-11-18 this is 59 days old, so none passes the 14-day freshness gate.
+
+| Competition | Match rows | Rows with scores | Unscored rows | Latest scored date |
+|---|---:|---:|---:|---|
+| Bundesliga 2026/27 | 306 | 33 | 273 | 2026-09-20 |
+| Premier League 2026/27 | 380 | 45 | 335 | 2026-09-20 |
+| Championship 2026/27 | 552 | 88 | 464 | 2026-09-20 |
+| LaLiga 2026/27 | 380 | 64 | 316 | 2026-09-20 |
+| Ligue 1 2026/27 | 306 | 41 | 265 | 2026-09-20 |
+| Serie A 2026/27 | 380 | 50 | 330 | 2026-09-20 |
+| Eredivisie 2026/27 | 306 | 62 | 244 | 2026-09-20 |
+| Primeira Liga 2026/27 | 306 | 58 | 248 | 2026-09-20 |
+| Brazil Série A 2026 | 380 | 261 | 119 | 2026-09-20 |
+
+No duplicate `date/team1/team2` keys were detected in this bounded pass. The JSON schema exposes round/date/time/home/away/score; timezone semantics and actual kickoff completeness still require audit. Unscored rows are not automatically confirmed future fixtures.
+
+Pinned repository heads:
+- `openfootball/football.json`: `e6744429ee395bc86f247348c6184bb08d4eb361` (2026-09-22).
+- `openfootball/world`: `42df8203e73e922cdfa36104e3acee3aea1f2bc0` (2026-09-23).
+- `openfootball/south-america`: `f51b2dcf5e0fab9f0abd5206ab8c24a413e67277` (2026-10-20).
+
+This confirms that the daily JSON build must not be mistaken for a daily upstream data refresh. The OpenFootball family is useful for discovery and historical records, but the sampled current-season files are stale for live fixture/result coverage. No records were ingested.
