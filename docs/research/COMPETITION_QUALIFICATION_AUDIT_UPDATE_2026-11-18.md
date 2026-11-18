@@ -52,6 +52,8 @@ Next required work: a complete 306-row ordered-pairing diff against the DFL PDF,
 
 OpenLigaDB 2026/27 UCL artifact (run 44318059264; artifact 14433022672) lists 36 team identities but includes `Excelsior Rotterdam` and does not list `Barcelona`.
 
+The same provider team ID 356 / `Excelsior Rotterdam` also appears in the LaLiga provider roster, where it is already one of the out-of-roster entities in the existing 140-row LaLiga contamination quarantine. This cross-competition recurrence strengthens the need to investigate the provider's entity catalogue/linkage rather than treating this as a one-off UCL display-name typo.
+
 The eight OpenLigaDB fixtures attached to provider team ID 356 / `Excelsior Rotterdam` are:
 
 | Provider match ID | Kickoff UTC | Opponent | Provider score/status |
