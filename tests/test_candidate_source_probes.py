@@ -85,6 +85,7 @@ def test_candidate_source_probe_on_reaches_mocked_transport(tmp_path, source_id)
     )
     assert calls
     assert report["requests_attempted"] == len(candidate_source_probes.SOURCE_URLS[source_id])
+    assert report["provider_requests_attempted"] == len(calls)
     assert report["canonical_ingestion"] is False
     assert report["model_use_authorized"] is False
 
@@ -97,7 +98,7 @@ def test_football_data_local_csv_audit_never_calls_provider(tmp_path):
         source_file, tmp_path / "audit", control_path=config
     )
     assert report["row_count"] == 1
-    assert report["provider_requests_sent"] == 0
+    assert report["provider_requests_attempted"] == 0
     assert report["canonical_ingestion"] is False
     assert report["model_use_authorized"] is False
 
@@ -167,3 +168,13 @@ def test_11footy_download_helper_gates_each_asset_and_writes_evidence(tmp_path):
     assert len(calls) == 3
     assert all((tmp_path / "evidence" / name).is_file()
                for name in ("england.premier-league.csv.zip", "SHA256SUMS", "SHA256SUMS.sig"))
+
+
+
+def test_candidate_probe_reports_zero_attempts_when_switch_is_off(tmp_path):
+    config = config_for(tmp_path, global_enabled=False)
+    with pytest.raises(source_control.SourceControlError):
+        candidate_source_probes.probe_source(
+            "statsbomb", tmp_path / "out", control_path=config
+        )
+    assert not (tmp_path / "out" / "qualification_report.json").exists()
