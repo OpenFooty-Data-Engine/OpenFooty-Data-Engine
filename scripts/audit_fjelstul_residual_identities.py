@@ -119,8 +119,14 @@ def build_report(match_rows: list[dict], sean_rows: list[dict], alias_rows: list
         except (TypeError, ValueError):
             missing_key_rows += 1
             continue
-        if not home or not away or season is None:
+        if not home or not away:
             missing_key_rows += 1
+            continue
+        if season is None:
+            no_identity_candidate_rows += 1
+            for side in (home, away):
+                occurrences["season_evidence_missing"] += 1
+                unique_side_keys.add((None, side, "season_evidence_missing"))
             continue
 
         score_key_count = sean_score_keys[(season, home, away, hg, ag)]
