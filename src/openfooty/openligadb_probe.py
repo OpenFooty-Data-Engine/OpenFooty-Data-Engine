@@ -213,12 +213,51 @@ def summarize_league(
             ] if isinstance(match.get("matchResults"), list) else [],
         })
 
+    fixture_evidence = []
+    team_roster: set[tuple[object, object]] = set()
+    for match in matches:
+        team1 = match.get("team1") if isinstance(match.get("team1"), dict) else {}
+        team2 = match.get("team2") if isinstance(match.get("team2"), dict) else {}
+        for team in (team1, team2):
+            if team.get("teamId") is not None or team.get("teamName"):
+                team_roster.add((team.get("teamId"), team.get("teamName")))
+        fixture_evidence.append({
+            "match_id": match.get("matchID"),
+            "kickoff_utc": match.get("matchDateTimeUTC"),
+            "finished_flag": match.get("matchIsFinished"),
+            "last_update_utc": match.get("lastUpdateDateTime"),
+            "team1_id": team1.get("teamId"),
+            "team1_name": team1.get("teamName"),
+            "team2_id": team2.get("teamId"),
+            "team2_name": team2.get("teamName"),
+            "results": [
+                {
+                    "result_type_id": result.get("resultTypeID"),
+                    "result_type_kind": result.get("resultTypeKind"),
+                    "result_name": result.get("resultName"),
+                    "points_team1": result.get("pointsTeam1"),
+                    "points_team2": result.get("pointsTeam2"),
+                }
+                for result in match.get("matchResults", [])
+                if isinstance(result, dict)
+            ] if isinstance(match.get("matchResults"), list) else [],
+        })
+
     return {
         "league_id": league.get("leagueId"),
         "league_name": league.get("leagueName"),
         "league_shortcut": league.get("leagueShortcut"),
         "league_season": league.get("leagueSeason"),
         "match_rows": len(matches),
+        "team_roster_rows": len(team_roster),
+        "team_roster": [
+            {"team_id": team_id, "team_name": team_name}
+            for team_id, team_name in sorted(
+                team_roster,
+                key=lambda item: (str(item[1] or "").casefold(), str(item[0] or "")),
+            )
+        ],
+        "fixture_evidence": fixture_evidence,
         "match_payload_sha256": _payload_sha256(matches),
         "finished_flag_rows": len(finished),
         "finished_with_result_rows": len(finished_with_result_rows),
