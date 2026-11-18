@@ -1,5 +1,7 @@
 # Revised execution priorities
 
+> **Current queue:** The dated [Immediate execution priorities — 2026-11-18](IMMEDIATE_EXECUTION_PRIORITIES_2026-11-18.md) is the active operational order. It supersedes earlier checkpoint queues below where priorities or evidence states differ. Historical checkpoints are retained for audit history; do not treat an older checkpoint as the current state.
+
 **Status:** Approved execution order for the next OpenFooty Data Engine milestone sequence.  
 **Baseline:** `PROJECT_GUIDELINES.md` and the 12-layer roadmap remain the governing engineering baseline. The revised non-commercial research policy governs source selection and intended use.  
 **Last reviewed:** 2026-11-18.
