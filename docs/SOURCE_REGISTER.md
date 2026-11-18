@@ -850,3 +850,39 @@ No newly reviewed candidate currently passes all of source lineage, automated ac
 - Floodlight documentation lists match IDs J03WMX, J03WN1, J03WPY, J03WOH, J03WQQ, J03WOY and J03WR9. Data are XML. This can support offline testing of spatial/temporal tactical features (team width/depth, compactness, line height, possession shape and event-position synchronization), but seven matches cannot establish generalisation or provide broad training volume.
 - **Decision: NON-COMMERCIAL RESEARCH BENCHMARK — HOLD pending direct Figshare item/version metadata, file checksums and temporary schema/quality audit.** No production ingestion or prediction-ready competition credit. Seven matches are suitable only for limited tactical-feature validation, not broad training/generalisation. Avoid exposing identifiable player-level tracking data without separate privacy/rights review.
 - Tracked in Issue #134.
+
+
+## Non-commercial research dataset candidates — reviewed 2026-11-18
+
+OpenFooty's owner has clarified that this project is **non-commercial**. Research-only and CC BY-NC sources are therefore eligible when their exact terms permit the intended research/model-development use. This does not remove restrictions on automated collection frequency, AI/model training, redistribution, alterations, attribution, share-alike, or personal data. Commercial deployment is outside the project's stated scope and would require a new rights review.
+
+### 11footy dataset — HIGH-PRIORITY NON-COMMERCIAL CANDIDATE; upstream provenance pending
+
+- Official repository: https://github.com/fm-devlab/11footy-dataset; licence: CC BY-NC 4.0. The README and LICENSE require credit to 11footy, indication of modifications, and non-commercial use.
+- Latest visible release checked: `11footy-2026-11-10`, published 2026-11-11. It includes per-competition SQLite/XZ and CSV/ZIP assets, a schema, SHA256SUMS and SHA256SUMS.sig. The EPL CSV ZIP is 33,832,010 bytes; GitHub release metadata reports SHA-256 `1611ac251fbb98f1abe4ea1a4e7b5f8dcd77906f7a6c1b57f62108d7b1c08d7f` (provider-supplied, not independently recomputed).
+- README describes approximately 115,000 matches across five top European leagues, second divisions, UEFA cups and national teams, with events, shots/xG, lineups, team statistics, standings, player totals and absences. It describes distinct report/feed/summary/play-by-play/correction layers and a 105 x 68 metre pitch convention.
+- Critical gap: the README does not yet identify source publishers and extraction/permission lineage clearly enough for every table/layer (including match reports, live feeds, player/absence data and derived/corrected events). A CC BY-NC licence from the dataset publisher does not automatically prove rights to every upstream record.
+- **Decision: high-priority non-commercial research candidate; HOLD for model use** until signature/hash, schema/data-quality and table-by-table upstream rights/provenance gates pass. No data downloaded, ingested or used. Tracked in Issue #139.
+
+### IMPECT Open Data — NON-COMMERCIAL RESEARCH CANDIDATE; exact terms PDF pending
+
+- Official repository: https://github.com/ImpectAPI/open-data. Published scope is the full 2023/24 Bundesliga season (reported 306 matches), with event data, event KPIs, lineups/substitutions, player KPIs, squads and KPI definitions.
+- The official README points to `LICENSE.pdf` and requires credit to IMPECT and use of its logo in research/projects. Independent technical documentation describes the terms as non-commercial analytical/research use only, with no redistribution or alteration.
+- **Decision: eligible in principle for non-commercial research; HOLD** until the official PDF is inspected and confirms local feature extraction/model training permissions. No redistribution, no data alteration and no model use before this gate. Tracked in Issue #141.
+
+### Afriskaut Dynasty Scouting League 2024 — AFRICAN EVENT-DATA RESEARCH CANDIDATE; player privacy hold
+
+- Official repository: https://github.com/Afriskaut/dynasty-scouting-league-2024-open-data. Repository contains per-match `events.jsonl` and `match.json`, lineups, substitutions, event definitions, pitch-coordinate documentation and `summary.csv`. The repository includes an Apache License 2.0 file.
+- Afriskaut's public announcement identifies the competition as a Nigerian youth league for ages 16–19 and says the release includes full event data and match metadata. Afriskaut's privacy policy confirms that its platform may hold personal data for minor players and applies heightened safeguards/consent requirements.
+- The Apache licence is positive evidence for repository content, but it does not by itself settle the lawful basis/consent for identifiable player data or confirm the rights chain for all underlying match records.
+- **Decision: promising African tactical research benchmark; HOLD player-level processing** pending rights/privacy confirmation and file-level integrity/schema checks. Any future probe should restrict itself to anonymised IDs and aggregated team-level tactical features; do not expose player names, birth dates or profiles. No data downloaded or used. Tracked in Issue #140.
+
+### Research-source boundaries
+
+- StatsBomb Open Data is eligible for non-commercial research within its stated research/analytics purpose and attribution/logo conditions; selected historical coverage only.
+- Wyscout's seven item-level CC BY 4.0 catalogue records support a non-commercial rights pre-check; the Figshare metadata workflow and file-level data-quality audit are still pending.
+- DFL IDSSE is DFL-authorised CC BY 4.0; it is a seven-match research benchmark pending official file metadata and XML integrity/synchronization audit.
+- open-matchday's own terms permit non-commercial personal/research/dashboard/open-source use with attribution, but it aggregates upstream data from Football-Data.co.uk, ESPN, OpenLigaDB, fixturedownload and Wikipedia/Wikidata. Review each provider's rights separately; do not treat the compilation licence as overriding upstream terms or as independent corroboration.
+- Football-Data.co.uk permits personal betting/academic research with manual or at most twice-weekly light automation; its current policy excludes heavy repeated automated downloads for data-training projects. It is not approved for daily collection or model training absent explicit permission.
+
+No candidate in this section is activated by being listed here. Research rights, data integrity, source provenance, privacy, parser correctness and prediction readiness remain separate gates.
