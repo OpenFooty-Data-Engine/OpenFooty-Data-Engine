@@ -903,3 +903,11 @@ No candidate in this section is activated by being listed here. Research rights,
 - Artifact `openligadb-qualification-44352487378` (ID `14450015031`, SHA-256 `6d6aadcc95c233be03be75c4d6930b93727e700775d6034ce14a99ffd521591f`) was inspected. Individual match-detail responses for IDs 87412, 87778 and 88290 were retrieved successfully and matched their season endpoint identities on match ID, competition, season, kickoff and ordered teams.
 - Duplicate rows persisted in both season and individual-detail projections: UCL 87412 has duplicate halftime values; UEL 87778 has duplicate halftime rows and conflicting `After90Minutes` values; UECL 88290 has duplicate halftime values. This is evidence of repeatable provider payload anomalies, not an explanation of root cause or a substitute for independent score verification.
 - Keep all three matches held. No score selection, canonical correction, team remapping, source activation, training or prediction is permitted. Full competition reconciliation remains blocked by Issue #174's rights gate.
+
+### Road to Football — UEFA 2026/27 reference candidate (discovered / held; 2026-11-18)
+
+- Website: https://www.roadtofootball.com/; methodology: https://www.roadtofootball.com/methodology/.
+- The public site advertises 396 dated fixtures across UCL (144), UEL (144) and UECL (108), with ordered home/away pairings, kickoff times, venues, and completed scores. Individual match pages link to UEFA for full results.
+- The methodology says completed league-phase positions are transcribed from official tables. This visible methodology does not establish the source or licence for the underlying fixture/result records, nor permission to reproduce, scrape, store, or redistribute the public JSON snapshots.
+- No explicit data reuse licence, automated-access permission, durable storage rights, or independent upstream lineage was identified in the reviewed pages. A link back to UEFA is not proof that the site may sublicense UEFA content.
+- Decision: `discovered / held`. Do not scrape, download JSON snapshots, or ingest this data. Ask the site operator for written permission and upstream rights/provenance evidence. If those cannot be provided, exclude it as a reference source. Track under [Issue #174](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/174).
