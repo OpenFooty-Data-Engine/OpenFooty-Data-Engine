@@ -672,3 +672,14 @@ No replacement source is approved in this screen. LiveScoreFootball remains a te
 #### Screening outcome
 
 No new source passed the combined rights, provenance, access, no-key and intended-use gates in this screen. No source was activated, no candidate received competition-coverage credit, and no canonical CSV, training set or prediction input was changed. Continue seeking written permission for held candidates and genuinely open alternatives; keep Layer 7 match statistics blocked until a qualified feed is demonstrated.
+
+
+### Historical event-data candidate — Wyscout Soccer Match Event Dataset (reviewed 2026-11-18)
+
+- Primary publication: Pappalardo et al., “A public data set of spatio-temporal match events in soccer competitions,” *Scientific Data* (2019), https://doi.org/10.1038/s41597-019-0247-7. The paper identifies the public Figshare collection and states that the dataset is released under **CC BY 4.0**.
+- Documented coverage: 2017/18 seasons of the English Premier League, Spanish La Liga, Italian Serie A, German Bundesliga and French Ligue 1, plus the 2018 FIFA World Cup and UEFA Euro 2016. The publication reports approximately 1,941 matches, 3,251,294 events and 4,299 players.
+- The paper describes a human event-tagging process with three operators per match (one per team and a supervising operator). This provides a traceable collection methodology, unlike an unattributed repackaging or a software-only licence.
+- Potential value: event records may support independently derived historical counts/features such as shots, passes, fouls and event sequences, provided each feature is calculated only from documented event types and is labelled as derived. Do not claim that xG, possession or other aggregates are supplied unless the actual dataset fields support them; do not infer missing events or metrics.
+- Limitations: this is a historical dataset, not a current-season or future-fixture source. Its five domestic leagues overlap existing competition discovery coverage, so it does not increase the 15/20 discovery count. Event-derived features are not automatically equivalent to provider-reported match statistics.
+- Decision: **HOLD — historical-statistics candidate pending controlled schema and quality audit**. The publication and CC BY 4.0 statement justify further evaluation, but no records have been downloaded, ingested, normalized or promoted. Before any canonical CSV use, independently verify the Figshare item-level licence and file lineage, inspect the schema and event dictionaries, validate match/team identities and event completeness on a small controlled sample, and preserve original event values alongside any derived metrics. Attribute Pappalardo et al. and the dataset as required by CC BY 4.0.
+- No competition readiness, provider status, training data or prediction inputs are changed by this screen.
