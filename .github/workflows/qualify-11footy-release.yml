@@ -47,11 +47,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p evidence
-          base="https://github.com/fm-devlab/11footy-dataset/releases/download/${RELEASE_TAG}"
-          for file in england.premier-league.csv.zip SHA256SUMS SHA256SUMS.sig; do
-            curl --fail --location --retry 3 --retry-delay 2 \
-              --output "evidence/$file" "$base/$file"
-          done
+          python -m openfooty.elevenfooty_release download "$RELEASE_TAG" evidence
           test -s evidence/england.premier-league.csv.zip
           test -s evidence/SHA256SUMS
           test -s evidence/SHA256SUMS.sig
@@ -62,20 +58,16 @@ jobs:
           RELEASE_TAG: ${{ inputs.release_tag || '11footy-2026-11-10' }}
         run: |
           set -euo pipefail
+          python -m openfooty.elevenfooty_release metadata "$RELEASE_TAG" evidence/release-metadata.json
           python - <<'PY'
-          import json, os, pathlib, urllib.request
-          tag = os.environ["RELEASE_TAG"]
-          url = f"https://api.github.com/repos/fm-devlab/11footy-dataset/releases/tags/{tag}"
-          req = urllib.request.Request(url, headers={"Accept": "application/vnd.github+json"})
-          with urllib.request.urlopen(req, timeout=30) as response:
-              release = json.load(response)
+          import json, pathlib, os, hashlib
+          release = json.loads(pathlib.Path("evidence/release-metadata.json").read_text())
           asset = next((a for a in release["assets"] if a["name"] == "england.premier-league.csv.zip"), None)
           assert asset, "Premier League archive absent from release metadata"
           path = pathlib.Path("evidence/england.premier-league.csv.zip")
           assert path.stat().st_size == asset["size"], f"Size mismatch: {path.stat().st_size} != {asset['size']}"
           expected = asset.get("digest")
           assert expected and expected.startswith("sha256:"), "GitHub release metadata has no SHA-256 digest"
-          import hashlib
           actual = hashlib.sha256(path.read_bytes()).hexdigest()
           assert actual == expected.removeprefix("sha256:"), f"GitHub asset digest mismatch: {actual}"
           print(f"GitHub asset digest verified: {actual}")
