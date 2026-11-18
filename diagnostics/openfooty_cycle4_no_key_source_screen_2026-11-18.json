@@ -62,6 +62,21 @@
         "no full 20-target competition match-level schedule demonstrated",
         "CSV/JSON raw retrieval was unavailable in audit path"
       ]
+    },
+    {
+      "name": "Football-Data.co.uk upcoming fixtures CSV",
+      "direct_future_fixtures": true,
+      "update_cadence": "weekly fixture CSV; published upload timestamps",
+      "free_use_scope": "personal betting or academic interest/research",
+      "automated_access_limit": "manual or light automated downloads at most twice weekly",
+      "ai_and_training": "explicitly excluded from free-data policy for commercial or data-training projects using automated bots/scrapers/AI",
+      "upstream_of": "open-matchday",
+      "qualification": "NOT APPROVED FOR AUTOMATED COLLECTION OR MODEL TRAINING WITHOUT WRITTEN PERMISSION",
+      "references": [
+        "https://football-data.co.uk/matches/fixtures.csv",
+        "https://football-data.co.uk/contact.php",
+        "https://football-data.co.uk/data.php"
+      ]
     }
   ],
   "prior_holds_unchanged": [
