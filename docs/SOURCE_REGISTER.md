@@ -829,3 +829,13 @@ No newly reviewed candidate currently passes all of source lineage, automated ac
 - The repository's public page confirms the results Parquet file is 15.6 MB; README/codebook claims 1,237,935 matches across 207 domestic leagues and 20 international competitions from 1888–2023, with documented F/E/P result semantics and historical identity errors.
 - An attempt to retrieve the binary file for byte-level inspection failed in this environment. No checksum, exact schema, measured row count, null/duplicate profile, country/competition distribution or independent score sample has been established.
 - **Decision remains HOLD — historical benchmark only.** Do not represent the publisher's counts as independently verified. Continue the byte-level audit only through an accessible, permitted download path.
+
+#### Wyscout Soccer Match Event Dataset — RIGHTS SUPPORTED; metadata pinning still blocked
+
+- Original collection: https://doi.org/10.6084/m9.figshare.c.4415000.v5; source data were collected by Wyscout and published by Pappalardo and Massucco.
+- The NLM Dataset Catalog provides item-level CC BY 4.0 records for all seven components: Competitions (7765316 v4), Teams (7765310 v3), Players (7765196 v3), Matches (7770422 v1), Events (7770599 v1), Coaches (8082650 v1) and Referees (8082665 v1).
+- The published dataset covers 2017/18 top divisions in Spain, Italy, England, Germany and France, plus World Cup 2018 and Euro 2016. The event schema includes event types/subtypes, tags, timestamps, match periods, player/team/match IDs and pitch coordinates; match records include statuses, scores, extra-time/penalty fields, lineups, benches and substitutions.
+- CC BY 4.0 is a commercial-use-compatible licence when attribution and other licence conditions are met. This is materially stronger than the StatsBomb research-oriented public-use terms. Required attribution/citation to the authors and dataset DOI must be retained.
+- Direct Figshare collection/API access returned 403/unavailable in this review environment. Therefore current collection version, current item versions, file sizes/MD5s and direct item-level metadata have not yet been independently captured. The NLM catalogue records are corroborating rights evidence, not a replacement for the issue's exact Figshare metadata capture.
+- **Decision: RIGHTS PRE-CHECK PASSED; DATA QUALITY / REPRODUCIBILITY HOLD.** The dataset is a promising historical tactical benchmark only. No files downloaded, no canonical ingestion, no training or prediction use. Complete permitted Figshare metadata capture, file hashes, temporary schema/event audit and stratified score reconciliation before any research adapter decision.
+- Tracked in Issue #104.
