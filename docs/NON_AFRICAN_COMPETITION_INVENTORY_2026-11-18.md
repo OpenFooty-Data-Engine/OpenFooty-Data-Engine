@@ -151,3 +151,12 @@ This is the first expanded catalogue to replace the narrow 19-target non-African
 8. No competition in this catalogue is newly prediction-ready. The Brazil Série A 2026 cross-format mismatch is a concrete example of why same-family source files must be version-reconciled. Preserve all existing production records and model configuration.
 
 Related tracking: [Issue #147 ASA](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/147), [#148 historical datasets](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/148), [#149 StrikerAPI](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/149), [#150 GOAL API](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/150), [#151 additional historical datasets](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/151), [#152 SportStatsAPI](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/152), [#154 expanded inventory](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/154).
+
+
+## Validation-only reference: Football-Data.co.uk
+
+The publisher's 2026/27 pages list current files for 11 European nations and 16 additional worldwide leagues, including Argentina, Brazil, China, Japan, Mexico and USA. The main data page reports an update date of 2026-11-16; its fixtures page reports the latest fixture upload as 2026-11-13.
+
+This source is **not** a production/model source. Its free-use policy permits personal or academic research by manual download or at most light automated download twice weekly, and expressly excludes data-training projects and heavy repeated automated retrieval. It may be used only for small manual independent fixture/result checks where source acknowledgements and field lineage are preserved. It must not be used for model training, inference, prediction inputs or bulk database ingestion. No files were downloaded in this audit.
+
+Tracking: [Issue #155](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/155).
