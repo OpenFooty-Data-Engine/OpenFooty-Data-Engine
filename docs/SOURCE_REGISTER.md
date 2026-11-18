@@ -734,3 +734,49 @@ No newly reviewed candidate currently passes all of source lineage, automated ac
 - Freshness did not pass: the latest completed result in every competition remained 2026-09-20, 59 days before retrieval. The audit produced 16 warnings: one stale-result warning and one missing-past-result warning per competition. Across the eight leagues, 447 past-dated fixtures have no result row. Completed-result counts were PL 45/100 past fixtures, Bundesliga 33/81, La Liga 64/120, Serie A 50/110, Ligue 1 41/90, Championship 88/180, Eredivisie 62/108 and Primeira Liga 58/99.
 - The CLI reports `passed=true` because freshness and missing past results are warning-only policy checks; this must not be interpreted as source freshness qualification. The same 21-day threshold remains failed in all eight competitions.
 - Decision: **parser/structure pass, freshness fail; remain parser_tested / not validated / not active**. Do not use the 441 results as current model inputs or historical training until the stale result feed and 447 missing past results are resolved and independent reconciliation is repeated. The 2,916 fixtures are a catalogue observation only; kickoff timezone fields are blank in this source artifact and exact kickoff instants are not validated.
+
+### Historical-source expansion review — 2026-11-18 (PR #129 candidate)
+
+#### BrazilianFootball/Data — HOLD; underlying CBF data rights unresolved
+
+- Repository: https://github.com/BrazilianFootball/Data
+- The live repository README identifies CBF electronic match dockets as the source and describes the repository as scraped results plus scraper scripts. It provides season-level expected-versus-scraped counts for Copa do Brasil and Série A–D from 2013–2025.
+- The repository's MIT `LICENSE` covers the code and associated software/documentation. It does not establish a licence or permission for the underlying CBF docket content, automated retrieval, durable storage, redistribution, model training or commercial use.
+- The README itself reports incomplete seasons, including 2025 Copa do Brasil 121/122, Série B 375/380, Série C 214/216 and Série D 507/510. These are author-published counts, not independently measured row-level results. Earlier seasons also contain gaps.
+- The README documents an event-time defect: added-time events are assigned to the final minute of the relevant half; the maintainer states this will not be corrected.
+- The README links a sample CBF docket PDF, but the exact source terms and any permission covering systematic collection/reuse remain unestablished. Scraper code and data files have not been independently inspected in this pass.
+- **Decision: HOLD — historical Brazil-only candidate, not an approved source.** Do not run the scraper or download data until CBF source rights/access and intended-use permission are established. No ingestion, canonical mapping, training, prediction or competition-coverage credit.
+
+#### StatsBomb Open Data — HOLD pending express product-use clarification
+
+- Repository: https://github.com/hudl/open-data
+- The maintainer describes the release as selected competition/season data made available for research projects and genuine interest in football analytics. JSON includes competition/season metadata, matches, events, lineups and selected 360 data.
+- The repository asks users publishing, sharing or distributing research, analysis or insights to attribute StatsBomb and use its logo. These requirements must be preserved if any permitted use is later confirmed.
+- The published README does not expressly grant commercial model-training or commercial prediction-product rights. A public GitHub repository or repository-level software licence must not be treated as a blanket licence for the underlying event records.
+- **Decision: HOLD.** Obtain written clarification from StatsBomb covering private durable storage, derived event features, model training, commercial prediction outputs, redistribution limits and attribution/logo obligations before downloading or using data for this project. Potentially valuable for a separately governed research evaluation; not an active production feed and not current-season-wide coverage.
+
+#### schochastics/football-data — HOLD; Parquet byte-level audit incomplete
+
+- Repository: https://github.com/schochastics/football-data
+- The repository README states that `data/results/games.parquet` contains 1,237,935 games across 207 top-tier domestic leagues and 20 international tournaments, dated 1888–2023. GitHub's file view displays a size of 15.6 MB. These are publisher/platform metadata, not independently measured row counts.
+- The documented codebook includes home/away names, date, goals, competition, team identifiers, country and continent fields, competition level, and `full_time` values `F`, `E` and `P`. The README says goal values include extra time and penalties.
+- The repository identifies ODC-By as its licence. The author warns that older records contain errors and that team mergers, splits and dissolutions were not consistently resolved.
+- The Parquet bytes were not successfully downloaded in this review. No schema, checksum, row count, missingness, duplicate/conflict profile, year/competition distribution or independent score sample has been measured by OpenFooty.
+- **Decision: HOLD — historical benchmark only.** Complete the pinned-commit, file-hash, Parquet schema, row-level quality and stratified independent-reference audit before considering a separately governed research-only use. It is not a current-season or future-fixture source. No ingestion or coverage credit.
+
+#### Argentina — futbol-argentino-data — HOLD; non-commercial project and mixed-source constraints
+
+- Repository: https://github.com/rhinoah/futbol-argentino-data
+- Its README reports 50,357 matches from February 1985 through 2026 across eight Argentine competitions, with daily updates to the current-year file. It reports 220 clubs and 171 tournaments. These are maintainer-published totals, not independently measured by OpenFooty.
+- The dataset's `LICENSE-DATOS.md` states that the code is MIT but the data are separately licensed CC BY-SA 4.0 because most rows derive from Spanish Wikipedia. The README says 40,651/50,357 rows (80.7%) do not name another source; 9,706 rows (19.3%) use other sources.
+- Mixed-source caveats are material: RSSSF rows carry author-acknowledgement conditions; 1,519 rows use worldfootball, whose terms are described by the dataset maintainer as personal/non-commercial; some rows use a blog with no published licence/terms. The README explicitly states that the project itself pursues no commercial purpose.
+- Its source column preserves row-level URLs, which is useful provenance practice, but does not erase upstream source-specific conditions. The published README also discloses duplicate tournament appearances for some promotion/decider matches and separate unplayed/no-date records.
+- **Decision: HOLD / not suitable for the commercial product pipeline on current evidence.** Potentially useful as a research-only candidate only after row-level source segregation and licence review. Do not ingest the full mixed dataset under the headline CC BY-SA label or count it as an independent commercial source.
+
+#### Regional discovery — Africa, Asia and South America
+
+- `openfootball/world` advertises Egypt, Morocco, Algeria and Nigeria in Africa, and China and Japan in Asia; `openfootball/south-america` advertises Brazil, Argentina and Colombia. Both are part of the existing OpenFootball/football.db family and are **not independent corroborating providers**. Any regional use must be treated as same-family coverage extension, with per-file freshness and quality measured.
+- `martj42/international_results` remains a separate historical national-team candidate under CC0, with multiple-source lineage (including Wikipedia, RSSSF and football associations) and an existing read-only audit tracked in Issue #53. It is not a club-league feed or future-fixture source; record-level citations and actual CSV completeness still require inspection.
+- Afriskaut's Dynasty Scouting League 2024 is a limited pre-professional youth event-data sample, not senior professional competition coverage. Its existing Issue #107 requires an aggregate-only schema/privacy review; no identifiable youth-player data may enter OpenFooty.
+- A new Argentine dataset lead is recorded above, but its mixed source-specific restrictions and explicit non-commercial project statement prevent commercial pipeline approval.
+- **Discovery outcome:** this review identifies research and regional coverage leads, not a new production-qualified independent source. No competition coverage, prediction readiness or Layer 7 status changes. Layer 7 remains BLOCKED.
