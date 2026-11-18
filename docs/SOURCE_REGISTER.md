@@ -614,3 +614,35 @@ Cornerflick is the next best Layer 7 lead to qualify, but it is **not approved**
 #### Screening outcome and source decision
 
 No replacement source is approved in this screen. LiveScoreFootball remains a technical candidate, not a qualified data provider; SportScore remains held under its API-specific terms. OpenLigaDB La Liga remains quarantined following the reproduced live stale-status and competition-contamination failures. Continue using official LALIGA pages as targeted verification references only, not as an automated bulk ingestion feed. No provider status, competition readiness, canonical data, training data or prediction inputs are changed.
+
+
+### LiveScoreFootball — technical provenance and data-rights follow-up (2026-11-18)
+
+- Canonical API site: https://worldcup26.ir/football-api; backend repository: https://github.com/rezarahiminia/livescoreFootball.
+- The repository README says the public API is a read-only MongoDB delivery layer. A separate external listener fetches upstream data and writes normalized documents; the customer API does not call upstream providers. The README does not identify that listener project or name the upstream provider(s).
+- The public service's `/service-info.json` implementation explicitly reports `dataLicense: 'No separate football-data license is asserted.'` Its `AI-DATA-GUIDE.md` separately states that the ISC source-code licence does not grant or assert ownership of third-party football facts, names, marks, logos or media.
+- The website advertises no API key for public read endpoints and the repository README describes current verified coverage as England and Spain, including Premier League, EFL competitions, FA Cup, LaLiga, LaLiga 2, Copa del Rey and women's competitions. These are coverage claims, not independently measured OpenFooty qualification evidence.
+- The API stores snapshots in MongoDB and exposes coverage/freshness metadata; its own guide warns that stored values are not guaranteed real-time and that absent fields must not be inferred.
+- Decision remains **HOLD — no ingestion**. Do not treat the ISC code licence, public endpoint accessibility, or no-key access as a data-use grant. Before any read-only data probe or adapter, obtain (1) the exact upstream listener repository and provider list, (2) upstream terms/licences covering durable CSV storage, AI/model training, derived outputs and commercial use, and (3) confirmation that automated API access/caching is permitted. If those rights cannot be documented, reject the source for this project.
+- No credentials, customer data, raw football records or third-party payloads were accessed or retained during this technical source-code review.
+- Evidence reviewed: `rezarahiminia/livescoreFootball` README, `index.js` service-info response definition, `AI-DATA-GUIDE.md`, `UPSTREAM-LIVE-DATA.md`, and `package.json` (retrieved 2026-11-18). The upstream contract is intentionally provider-neutral and does not supply the missing lineage.
+
+
+
+### Official Saudi Pro League and CAF sources — terms reviewed (2026-11-18)
+
+#### Saudi Pro League official fixtures and results — excluded absent written permission
+
+- Official 2026/27 schedule announcement: https://www.spl.com.sa/en/news/spl-announces-2026-27-rsl-fixture-schedule. The SPL states that the Roshn Saudi League season contains 306 matches across 34 rounds.
+- Official fixtures/results page: https://www.spl.com.sa/en/fixtures-results.
+- Website terms (last updated 2025-07-31): https://www.spl.com.sa/en/terms-and-conditions.
+- The terms expressly prohibit, without prior written permission, automated systems such as robots, spiders and offline readers that send large numbers of requests; they also prohibit reverse engineering/exploring the service beyond typical user activity. They prohibit copying, reproducing, modifying, distributing or creating derivative works from site content for public or commercial purposes without prior written consent.
+- Decision: **REJECT for automated collection unless SPL grants written permission** covering automated retrieval, retention, derived data and intended model use. Do not inspect undocumented endpoints, scrape the fixture pages, or use a third-party mirror to bypass these restrictions. The 306-match schedule announcement is coverage evidence only, not an ingestion permission.
+
+#### CAF official AFCON content and feeds — display-only scope; not an internal model-data grant
+
+- CAF 2027 qualifier schedule/results reporting: https://www.cafonline.com/afcon2025/news/totalenergies-caf-afcon-pamoja-2027-md-1-2-qualifiers-fixtures-kick-off-times-and-venues/.
+- CAF Terms of Service: https://www.cafonline.com/en/terms-of-service/.
+- Section 4.1 limits CAF Content to access/use on CAF Digital Platforms and grants a limited, revocable licence for private, non-commercial use. Section 4.9 grants a separate, non-transferable, royalty-free licence to display CAF feeds/CAF APIs on a website subject to attribution and other conditions; it does not expressly grant bulk local storage, redistribution, AI training or commercial model use. Third-party content may require separate rights-holder permission.
+- Decision: **HOLD / not eligible for OpenFooty CSV or model ingestion on the public terms reviewed**. A narrow website-display permission is not a general data-engine licence. Obtain written permission expressly covering automated retrieval, durable storage, derived features, model training and commercial use before any adapter or record collection.
+
