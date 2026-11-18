@@ -16,7 +16,8 @@ from typing import Callable
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-from .source_control import SourceControlError, require_source_operation
+from . import source_control
+from .source_control import SourceControlError
 
 USER_AGENT = "OpenFooty-Data-Engine/0.1 (+https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine)"
 TIMEOUT_SECONDS = 25
@@ -72,14 +73,14 @@ def _request(url: str, *, opener: Callable = urlopen) -> tuple[int | None, bytes
         return None, b"", f"{type(exc).__name__}: {exc}"
 
 
-def probe_source(source_id: str, output_dir: Path, *, opener: Callable = urlopen) -> dict:
+def probe_source(source_id: str, output_dir: Path, *, opener: Callable = urlopen,\n                 control_path: str | Path | None = None) -> dict:
     """Fetch small public qualification samples, with the source gate before each request."""
     if source_id not in SOURCE_URLS:
         raise ValueError(f"No remote qualification probe configured for {source_id!r}")
     output_dir.mkdir(parents=True, exist_ok=True)
     results = []
     for name, url, kind in SOURCE_URLS[source_id]:
-        require_source_operation(source_id, "qualification")
+        source_control.require_source_operation(\n            source_id, "qualification", path=control_path or source_control.CONFIG_PATH\n        )
         status, body, error = _request(url, opener=opener)
         raw_path = output_dir / f"{source_id.replace('-', '_')}_{name}.raw"
         if body:
@@ -117,9 +118,9 @@ def probe_source(source_id: str, output_dir: Path, *, opener: Callable = urlopen
     return report
 
 
-def audit_football_data_csv(csv_path: Path, output_dir: Path) -> dict:
+def audit_football_data_csv(csv_path: Path, output_dir: Path, *,\n                            control_path: str | Path | None = None) -> dict:
     """Qualify a user-supplied local CSV without making any provider request."""
-    require_source_operation("football-data-co-uk", "qualification")
+    source_control.require_source_operation(\n        "football-data-co-uk", "qualification", path=control_path or source_control.CONFIG_PATH\n    )
     if not csv_path.is_file():
         raise FileNotFoundError(csv_path)
     with csv_path.open("r", encoding="utf-8-sig", newline="") as stream:
