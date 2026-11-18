@@ -41,16 +41,29 @@ jobs:
         run: python -m pip install -e .
       - name: Read 11footy manual source switch
         id: source_gate
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          RUN_MODE: ${{ inputs.run_mode || 'off' }}
         run: |
           python - <<'PY'
           import json, os
           from pathlib import Path
           config = json.loads(Path("config/source_controls.json").read_text())
           state = config["sources"]["11footy"]
-          enabled = bool(config.get("global", {}).get("enabled", True) and state["enabled"] and "qualification" in state["allowed_operations"])
+          # Pull-request verification is always a forced-OFF, zero-request run.
+          # Manual dispatch defaults to OFF; ON requires explicit operator choice.
+          enabled = bool(
+              os.environ["EVENT_NAME"] != "pull_request"
+              and os.environ["RUN_MODE"] == "on"
+              and config.get("global", {}).get("enabled", True)
+              and state["enabled"]
+              and "qualification" in state["allowed_operations"]
+          )
           with open(os.environ["GITHUB_OUTPUT"], "a") as output:
               output.write("enabled=" + str(enabled).lower() + "\n")
-          print("11footy qualification switch: " + ("ON" if enabled else "OFF"))
+          print("11footy qualification mode: " + ("ON" if enabled else "OFF"))
+          if not enabled:
+              print("provider_requests_sent=0")
           PY
 
       - name: Download original release assets
