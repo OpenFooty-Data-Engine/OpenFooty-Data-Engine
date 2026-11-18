@@ -242,3 +242,86 @@ Official repository: https://github.com/statsbomb/open-data.
 The governing project guideline defines 12 layers and requires each to be marked COMPLETE only after implementation, acceptance evidence, automated tests, real-world extraction where applicable, documentation and no critical unresolved defects. This source-qualification cycle does not justify marking any additional layer COMPLETE. Configured competitions are not verified coverage; a historical dataset is not a future-fixture provider; and green CI is not proof of source quality or legal rights.
 
 **Production rule unchanged:** no source is promoted, no model weights or training inputs change, and no prediction-ready coverage is awarded until its own provenance, rights, integrity, freshness and independent verification gates pass.
+
+
+## Cycle 3 execution update — 2026-11-18
+
+### Repository and CI checkpoint
+- Main baseline before this documentation update: `af3536c190d03a9c588194ebb93bd13a23ca8b36`.
+- PR #186 post-merge Tests workflow #44369316721 completed with conclusion `success`.
+- This confirms the repository test workflow, not source qualification or production readiness.
+- No canonical observations, model weights, training inputs or prediction behaviour changed in this cycle.
+
+### Priority 0 — 11footy retrieval recheck complete; qualification remains held
+The direct release-asset links were unavailable in the interactive retrieval path. The existing GitHub Actions artifact was retrieved instead:
+- Workflow run: #44360660655; artifact ID #14453619765.
+- Recomputed evidence ZIP SHA-256: `acbd40680d65cff4898ae99eb7de80080f411b301b7f01e82695253846c4574d`.
+- Artifact contains the EPL CSV ZIP, `SHA256SUMS`, `SHA256SUMS.sig`, checksum-entry text and verification-status text.
+- Recomputed inner EPL archive SHA-256: `1611ac251fbb98f1abe4ea1a4e7b5f8dcd77906f7a6c1b57f62108d7b1c08d7f`, matching the manifest.
+- Nested archive integrity test passed.
+- Signature state remains `CRYPTOGRAPHICALLY_VALID_UNTRUSTED_SIGNER`.
+
+**Decision:** no status promotion. Independent signer identity, table/layer upstream lineage, redistribution authority, explicit non-commercial model-training/evaluation/derived-output scope, independent stratified reconciliation and later-release freshness remain unresolved. No ingestion, canonical promotion, training or prediction use.
+
+Tracking: [#139](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/139).
+
+### Priority 1 — OpenLigaDB defects remain critical
+- **#77:** keep all 380 La Liga observations quarantined. The 140 out-of-roster pairings and match 85382 goal-event discrepancy remain unresolved. Do not treat provider-side endpoint agreement as official fixture correctness.
+- **#88:** complete the remaining 163 exact kickoff comparisons only with explicit official timezone/locale evidence; no timezone inference.
+- **#115:** continue the 2. Bundesliga full fixture/result audit and World Cup result-kind/kickoff reconciliation. Keep the eight UCL fixtures associated with provider team ID 356 / “Excelsior Rotterdam” held pending source-native identity investigation; schedule similarity is not permission to remap the team to Barcelona.
+- Keep UEFA-wide full reconciliation blocked where source rights are not established.
+
+### Priority 2 — New discovery lead: open-matchday (HOLD; not an independent provider)
+Tracking: [#11](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/11).
+
+A read-only screen of `oladeeayo/open-matchday` found:
+- Public 2026/27 CSV snapshot advertising 75 competitions, upcoming fixtures and daily refresh; raw Premier League fixture CSV was retrievable without a key.
+- Current `build_summary.json` was generated at 2026-11-18 06:43:48 UTC, but its Premier League and La Liga result rows were latest only through 2026-11-08 (100 EPL results/280 fixtures; 119 La Liga results/261 fixtures). Build timestamp is not the same as result freshness.
+- The repository documents upstreams including fixturedownload, OpenLigaDB, ESPN, football-data.co.uk, FotMob and Soccerway. It expressly states its non-commercial compilation terms do not override upstream provider terms.
+- The fixture CSV schema exposes `gw,date,time,home,away`, without a fixture-level source ID or provenance field. Result rows expose a source label, but that does not solve fixture lineage.
+- The README documents a fixed CET-1 kickoff convention and warns that summer fixtures may be one hour off local time.
+- The published disclaimer is no-warranty and upstream rights remain with the providers. This is an aggregation of overlapping sources, not an independent corroborator.
+
+**Decision:** discovery/access checked only. Do not count it as an independent provider, ingest its combined fixture/results files, train on them, or award target-competition coverage. Non-commercial use of the compilation does not establish rights for every upstream layer or the intended automated/model use.
+
+**Next gates:** obtain row-level fixture lineage/build mapping; inspect each upstream's actual terms, access rules and intended-use restrictions; measure 20-target competition coverage; independently reconcile fixture pairings and timezone-aware kickoff instants; clarify storage, feature extraction, model training/evaluation and derived prediction permissions. Keep this as a source-discovery lead until those gates pass.
+
+### Priority 3 — genuinely independent no-key future-fixture sources
+Continue source-by-source discovery, not broad adapter development:
+1. Prioritise direct official competition/club schedule data and independent public providers with explicit, compatible automated access.
+2. Require a real future-fixture endpoint or dated fixture file, stable match/competition identity, exact kickoff semantics, update/correction evidence and measured target coverage.
+3. Separate source lineage from downstream aggregators; no provider-independence credit where upstreams overlap.
+4. Verify non-commercial retention, automated collection frequency, model-training/evaluation and derived-output rights separately.
+5. Run a low-volume read-only sample against official schedules before building an adapter.
+
+Football API / footballapi.org remains a limited free-key fallback, not a no-key source; its current terms do not clearly authorize bulk retention/rebuilding or competing-product use. No key has been created.
+
+### Priority 4 — historical and advanced research datasets
+- Wyscout (#104): exact metadata/version/file checksum audit before data retrieval.
+- Schochastics (#105): byte-level Parquet audit as historical results only; no future-fixture coverage.
+- DFL/IDSSE (#134): seven-match research benchmark only; verify item-level authorisation and file integrity.
+- openplay (#185): hold until upstream source lineage and rights authority are documented.
+- StatsBomb: confirm current exact licence and model-development/derived-publication scope before bulk use.
+- Do not count historical/event datasets as current fixture sources or independent corroborators until source overlap is established.
+
+### Priority 5 — OpenFootball freshness and source-family controls
+Keep the recurring freshness checks. All five Football.TXT candidate files remain stale despite successful parsing of 1,422/1,422 expected fixtures and 248 result rows. Treat OpenFootball repositories and mirrors as one source family; stale files remain quarantined.
+
+### Priority 6 — coverage matrix and Layer 12
+Only after the above source-specific gates:
+1. Update the 20-competition matrix by data category: fixtures, results, standings, team statistics, player data and event data.
+2. Report configured, discovered, extracted, accepted, verified, stale, held and unsupported separately.
+3. Verify raw-observation retention and complete provenance envelopes in CSV storage.
+4. Test manual and daily collection, idempotency, retries, recovery, freshness and diagnostics.
+5. Run Layer 12 integration and production-readiness acceptance tests.
+
+### Current execution order
+1. 11footy trusted signer identity, layer-level lineage/rights, model-use scope, stratified reconciliation and second-release freshness.
+2. OpenLigaDB La Liga contamination/event mismatch; kickoff evidence; remaining competition identity/result/kickoff audits.
+3. Independent no-key future-fixture source qualification, including direct official schedules and source-specific rights/access checks.
+4. Open-matchday lineage disaggregation and upstream rights review; no combined-feed ingestion.
+5. Wyscout/Schochastics/DFL metadata and file-integrity audits; openplay/StatsBomb rights review.
+6. OpenFootball stale-file quarantine and recurring freshness checks.
+7. Evidence-based coverage matrix, then Layer 12.
+
+**No-promotion rule:** a retrievable CSV, recent repository commit, advertised competition count, non-commercial compilation notice, valid checksum, successful signature mathematics or green CI is not sufficient by itself. No new provider has been qualified in this cycle.
