@@ -176,7 +176,7 @@ The inspected sample includes 18 UEL and 18 UECL Matchday 4 fixtures/results. Th
 ## Next actions
 
 1. Obtain and preserve the original nested provider API payloads and team-ID provenance for UCL matches 87394, 87409, 87432, 87445, 87469, 87480, 87508 and 87517; request provider explanation for ID 356.
-2. Complete the 2. Bundesliga 306-pairing comparison, remaining 90 score checks, and exact kickoff verification using the latest DFL scheduling notices.
+2. Complete the remaining 216 of 306 2. Bundesliga pairing checks, 81 of 99 result checks, and 297 exact kickoff checks using the latest DFL scheduling notices.
 3. Build the actual 104-row FIFA comparison ledger with official evidence URLs, explicit score-type semantics, and timezone-aware kickoff conversions. Correct the earlier narrative/artifact mismatch before reporting any World Cup agreement rate.
 4. Complete full-roster and full-fixture reconciliation for UCL, UEL and UECL, retaining duplicate-row anomalies.
 5. Continue Premier League, Bundesliga and LaLiga discrepancies.
