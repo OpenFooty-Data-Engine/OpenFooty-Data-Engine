@@ -26,6 +26,35 @@ FIFA's official schedule states that kick-off times are listed in Eastern Time (
 
 Provider semantics remain unresolved for the 104 `Unknown` result rows. OpenLigaDB's explanation means the result slot's meaning has not been recorded; it cannot be treated as a regulation-time score. Keep all 104 observations held, and all 95 rows without an explicit `After90Minutes` value excluded from regulation-time score evaluation.
 
+### Full FIFA 104-fixture/result comparison — completed
+
+The original 104-row OpenLigaDB World Cup ledger has now been cross-referenced against FIFA's official tournament results page. All 104 provider fixtures match an official FIFA fixture; no unmatched or missing fixture rows remain.
+
+The provider's result type is `Unknown` for the score field under comparison. The audit therefore records a **numeric final-outcome comparison**, not a claim that every value is a regulation-time score:
+
+| Comparison | Result |
+|---|---:|
+| Official FIFA fixture pairings matched | 104/104 |
+| Provider Unknown numeric value matches FIFA final score | 100 |
+| Provider Unknown numeric value matches FIFA penalty tally | 1 |
+| Numeric discrepancies | 3 |
+| Total numeric agreements | 101/104 |
+| Explicit AfterExtraTime values matching FIFA final outcome | 9/9 |
+| Penalty tallies agreeing | 1/4 |
+
+The three penalty discrepancies remain:
+- Germany–Paraguay: provider 4–5; FIFA 3–4
+- Netherlands–Morocco: provider 3–4; FIFA 2–3
+- Australia–Egypt: provider 3–5; FIFA 2–4
+
+Switzerland–Colombia agrees at 4–3.
+
+The complete 104-row comparison is retained in `diagnostics/FIFA_WORLD_CUP_2026_104_RESULT_RECONCILIATION.csv`, with the summary and interpretation limits in `diagnostics/FIFA_WORLD_CUP_2026_104_RESULT_RECONCILIATION_SUMMARY.json`. Regression coverage is in `tests/test_fifa_104_result_reconciliation.py`.
+
+Official source: https://www.fifa.com/en/articles/match-schedule-fixtures-results-teams-stadiums
+
+**Interpretation limit:** the 95 rows without explicit `After90Minutes` values remain unverified for regulation-time score semantics. FIFA's published results page gives final outcomes and PSO tallies, not every 90-minute score state. The `Unknown` provider field must not be relabelled as regulation time. No values are overwritten, promoted, or used for training/prediction. The World Cup remains held pending investigation of the three penalty discrepancies and provider result-type semantics.
+
 ### First retained FIFA comparison slice — nine knockout matches
 
 The nine provider rows with an explicit `After90Minutes` result were compared with the official FIFA World Cup 2026 schedule/results page. FIFA's page reports the post-extra-time score for matches marked AET and the score before the penalty shootout for matches marked PSO. It does not expose the regulation-time score for these matches in the page summary, so no 90-minute score agreement is claimed.
@@ -320,7 +349,7 @@ The inspected sample includes 18 UEL and 18 UECL Matchday 4 fixtures/results. Th
 ## Qualification decisions and safeguards
 
 - OpenLigaDB remains `probe_only`.
-- World Cup 2026 remains held: 104 provider rows are not fully verified; 95 lack explicit `After90Minutes`. A nine-match FIFA slice verifies 9/9 post-extra-time scores but finds 3/4 penalty-tally discrepancies. Regulation-time and kickoff comparisons remain incomplete.
+- World Cup 2026 remains held: all 104 fixture pairings and final-outcome numeric values have been compared; 101/104 numeric agreements and three penalty discrepancies remain. The 95 rows without explicit `After90Minutes` remain unverified for regulation-time semantics. No results are promoted.
 - 2. Bundesliga remains unqualified: 306/306 ordered pairings are now checked against the DFL fixture-list baseline; 99/99 completed results and 162/306 exact kickoff instants are checked. Full-season gates remain open.
 - UCL remains unqualified; eight Barcelona schedule fixtures are attached to provider ID 356 labelled Excelsior.
 - UEL and UECL remain unqualified; matchday spot checks do not replace full-season validation.
@@ -400,7 +429,7 @@ An optional extended single-match detail capture was attempted, but it is not re
 
 1. Use the completed 88/88 roster sweep and the retained 38-row LaLiga/Barcelona crosswalk to establish historical team-ID provenance, investigate the six opponent mismatches, and prepare a provider-side explanation request. Optional additional LaLiga detail capture is supplementary, not a gate.
 2. Matchdays 1–18 exact kickoff reconciliation is complete (162/162). The remaining 144 fixtures in Matchdays 19–34 await exact official scheduling; do not treat provisional date windows as kickoffs. Recheck those later matchdays as DFL announcements are published.
-3. Expand the retained nine-match FIFA knockout comparison slice into a full 104-row evidence ledger with official evidence URLs, explicit score-type semantics, and timezone-aware kickoff conversions. Keep the original raw 104-row provider ledger unchanged until each official row comparison is supported.
+3. Investigate the three FIFA penalty-tally discrepancies and obtain source-native clarification of OpenLigaDB's `Unknown` result type. The 104-row fixture/result comparison is complete; keep the raw provider ledger unchanged and all World Cup results held.
 4. Complete full-roster and full-fixture reconciliation for UCL, UEL and UECL, retaining duplicate-row anomalies.
 5. Continue Premier League, Bundesliga and LaLiga discrepancies.
 6. Perform separate-day correction-latency testing and finish source-rights review before any promotion proposal.
