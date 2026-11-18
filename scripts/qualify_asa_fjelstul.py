@@ -147,7 +147,6 @@ def audit_asa():
             try:
                 future_payload, future_raw = fetch_json(item["endpoint"], {"status": "PreMatch"})
                 future_rows = as_records(future_payload)
-                import re
                 future_statuses = Counter()
                 future_kickoffs = []
                 stale_prematch = 0
