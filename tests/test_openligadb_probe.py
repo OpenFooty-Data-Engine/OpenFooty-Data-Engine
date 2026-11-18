@@ -147,6 +147,8 @@ def test_run_probe_uses_only_available_candidate_shortcuts_and_does_not_ingest()
         "/getmatchdata/87480",
         "/getmatchdata/87508",
         "/getmatchdata/87517",
+        "/getmatchdata/88321",
+        "/getmatchdata/88328",
     ]
     assert report["available_candidate_shortcuts"] == ["pl", "la1"]
     assert "bl1" in report["unavailable_candidate_shortcuts"]
