@@ -389,6 +389,9 @@ def audit_sean_elvidge_reference_bridge():
         "alias_ambiguous_team_sides": 0,
         "alias_unresolved_team_sides": 0,
         "alias_new_unique_matches": 0,
+        "alias_duplicate_key_rows": 0,
+        "alias_rows_missing_start_year": 0,
+        "alias_rows_missing_end_year": 0,
         "alias_ambiguous_fixture_matches": 0,
         "alias_unmatched_after_resolution": 0,
         "match_dates_written_to_report": False,
@@ -438,8 +441,12 @@ def audit_sean_elvidge_reference_bridge():
             canonical = normalize_team_name(row.get("Team"))
             if not alias or not canonical:
                 continue
-            start_match = __import__("re").search(r"(18|19|20)\\d{2}", str(row.get("StartDate") or ""))
-            end_match = __import__("re").search(r"(18|19|20)\\d{2}", str(row.get("EndDate") or ""))
+            start_match = __import__("re").search(r"(18|19|20)\d{2}", str(row.get("StartDate") or ""))
+            end_match = __import__("re").search(r"(18|19|20)\d{2}", str(row.get("EndDate") or ""))
+            if not start_match:
+                result["alias_rows_missing_start_year"] += 1
+            if row.get("EndDate") and not end_match:
+                result["alias_rows_missing_end_year"] += 1
             aliases.setdefault(alias, []).append({
                 "team": canonical,
                 "start": int(start_match.group(0)) if start_match else None,
@@ -467,6 +474,9 @@ def audit_sean_elvidge_reference_bridge():
         unmatched_home = Counter()
         unmatched_away = Counter()
         alias_seen = set()
+        alias_new_by_season = Counter()
+        alias_new_home = Counter()
+        alias_new_away = Counter()
         req = urllib.request.Request(fjel_url, headers={"User-Agent": "OpenFooty-Qualification/1.0"})
         with urllib.request.urlopen(req, timeout=180) as response:
             fjel_data = response.read()
@@ -508,8 +518,14 @@ def audit_sean_elvidge_reference_bridge():
             alias_key = (season, resolved_home, resolved_away, hg, ag)
             alias_matches = candidates.get(alias_key, [])
             if len(alias_matches) == 1:
-                result["alias_new_unique_matches"] += 1
-                alias_seen.add(alias_key)
+                if alias_key in alias_seen:
+                    result["alias_duplicate_key_rows"] += 1
+                else:
+                    alias_seen.add(alias_key)
+                    result["alias_new_unique_matches"] += 1
+                    alias_new_by_season[season] += 1
+                    alias_new_home[resolved_home] += 1
+                    alias_new_away[resolved_away] += 1
             elif len(alias_matches) > 1:
                 result["alias_ambiguous_fixture_matches"] += 1
             else:
@@ -526,6 +542,9 @@ def audit_sean_elvidge_reference_bridge():
             "unmatched_by_season": dict(sorted(unmatched_seasons.items())),
             "unmatched_home_names_top20": dict(unmatched_home.most_common(20)),
             "unmatched_away_names_top20": dict(unmatched_away.most_common(20)),
+            "alias_new_unique_by_season": dict(sorted(alias_new_by_season.items())),
+            "alias_new_unique_home_names_top20": dict(alias_new_home.most_common(20)),
+            "alias_new_unique_away_names_top20": dict(alias_new_away.most_common(20)),
         }
         result["status"] = "completed"
     except Exception as exc:
