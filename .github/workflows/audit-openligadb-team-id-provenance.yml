@@ -30,6 +30,8 @@ jobs:
       - name: Run focused probe tests
         run: pytest -q tests/test_openligadb_team_id_provenance.py
       - name: Run read-only cross-competition roster audit
+        id: audit
+        continue-on-error: true
         run: |
           python -m openfooty.openligadb_team_id_provenance \
             --season 2026 \
@@ -40,7 +42,23 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: openligadb-team-id-356-provenance-\${{ github.run_id }}
+          name: openligadb-team-id-356-provenance
           path: diagnostics/openligadb_team_id_356_provenance_2026.json
           if-no-files-found: error
           retention-days: 90
+      - name: Require complete roster sweep
+        if: always()
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("diagnostics/openligadb_team_id_356_provenance_2026.json").read_text())
+          errors = report.get("retrieval_errors", [])
+          print(f"competition seasons checked: {report.get('unique_competition_seasons_checked')}")
+          print(f"target ID occurrences: {report.get('target_team_id_occurrence_count')}")
+          print(f"retrieval errors: {len(errors)}")
+          for item in errors:
+              print(item)
+          if errors:
+              raise SystemExit(1)
+          PY
