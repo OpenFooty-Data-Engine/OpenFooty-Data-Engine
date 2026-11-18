@@ -68,6 +68,10 @@ def main() -> None:
     )
     qualify_parser.add_argument("--output-dir")
     qualify_parser.add_argument("--local-csv")
+    qualify_parser.add_argument(
+        "--allow-incomplete", action="store_true",
+        help="Return success while preserving an explicit incomplete qualification report (diagnostic workflows only).",
+    )
 
     collect_parser = subparsers.add_parser(
         "collect-openfootball",
@@ -168,7 +172,10 @@ def main() -> None:
             "report": str(output / "qualification_report.json"),
         }, indent=2))
         if report["decision"] not in {"QUALIFICATION_SAMPLES_CAPTURED", "LOCAL_FILE_STRUCTURALLY_READ"}:
-            raise SystemExit(1)
+            if args.allow_incomplete:
+                print("WARNING: qualification remains incomplete; no data was promoted.")
+            else:
+                raise SystemExit(1)
     elif args.command == "datasets":
         from .schemas import SCHEMAS
         for name, columns in SCHEMAS.items():
