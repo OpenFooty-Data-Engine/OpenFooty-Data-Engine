@@ -91,3 +91,58 @@ Issue #104 advanced after checking the U.S. National Library of Medicine Dataset
 The official `spoho-datascience/idsse-data` repository identifies a dataset at Figshare DOI 10.6084/m9.figshare.28196177. Its README states that the data are provided with Deutsche Fußball Liga (DFL) authorization under CC BY 4.0, requiring DFL attribution and citation of Bassek et al. (2025). The paper describes seven full 2022/23 Bundesliga first- and second-division matches, including official metadata, event data and TRACAB position data; published counts are 207 players, 11,137 events and 1,002,644 frames. Floodlight documentation lists seven match IDs and XML loading support.
 
 **Decision: promising tactical research benchmark, not a provider.** Issue #134 tracks direct Figshare version/hash capture and a temporary schema/quality audit. If the file-level gate passes, it may help test aggregate tactical features and event-position synchronization offline. Seven matches are far too few for generalisable model training or competition coverage. No files were downloaded and no production use is authorised.
+
+
+## 10. Verification pass — 2026-11-18 (after PR #133)
+
+### PR #133
+
+PR #133 passed Tests workflow #464 on head `c726d4fa3db14cf49b7543b7aab20df8a44fb1c0` and was squash-merged into `main` as `90ca35a48730a04b314a648f20dba16dc6311f56`. It changed documentation only; no provider was activated and no production data changed.
+
+### Wyscout — item-level rights cross-check strengthened; direct metadata workflow not yet executed
+
+The NLM Dataset Catalog exposes item-level CC BY 4.0 records for all seven published components: Competitions (7765316 v4), Teams (7765310 v3), Players (7765196 v3), Matches (7770422 v1), Events (7770599 v1), Coaches (8082650 v1), and Referees (8082665 v1). This supports a commercial-compatible rights pre-check subject to attribution and licence compliance. The event catalogue entry documents event types/subtypes, tags, period/time, match/player/team IDs and pitch coordinates; the match entry documents status, score, extra-time/penalty fields and lineup/substitution structures.
+
+Sources: https://datasetcatalog.nlm.nih.gov/dataset?q=0002508554 ; https://datasetcatalog.nlm.nih.gov/dataset?q=0002508563 ; https://datasetcatalog.nlm.nih.gov/dataset?q=0002508566 ; https://datasetcatalog.nlm.nih.gov/dataset?q=0002635760 ; https://datasetcatalog.nlm.nih.gov/dataset?q=0002635763 ; https://datasetcatalog.nlm.nih.gov/dataset?q=0002508780 ; https://datasetcatalog.nlm.nih.gov/dataset?q=0002508787
+
+PR #109 adds a metadata-only Figshare API audit workflow and passed Tests workflow #349 on commit `f35b77376ed5e86a80ddc26de45b3492b67680f3`. It remains draft, has not been executed, and is 32 commits behind current main (2 ahead); GitHub reports it non-mergeable. It must be rebased/updated and CI rerun. No dataset files were downloaded, no checksums independently recomputed and no schema/event quality audit completed. **Decision remains: rights pre-check passed; data-quality/reproducibility HOLD.**
+
+### DFL IDSSE — rights confirmed; mirror viewer currently unusable for quality measurement
+
+The official repository states DFL authorisation and CC BY 4.0, with required credit to DFL and citation of Bassek et al. (2025): https://github.com/spoho-datascience/idsse-data. The Hugging Face mirror reports seven complete 2022/23 Bundesliga matches, 25 fps player/ball tracking, synchronized event data, seven match IDs and a 2.63 GB total size: https://huggingface.co/datasets/pysport/idsse-data. Its dataset viewer currently fails with a FeaturesError/FileNotFoundError while attempting to read the XML split. This is a viewer/packaging failure, not evidence that the original Figshare data are corrupt. No files were downloaded; no file hashes, XML counts or synchronization measurements were produced. **Decision: research benchmark only; HOLD pending official Figshare item/version metadata and a controlled temporary file audit.** Seven matches are not generalisable training volume and earn no competition coverage.
+
+### StatsBomb — reject for commercial pipeline absent written permission
+
+The official open-data repository describes its released competitions as intended for research projects and genuine interest in football analytics, with attribution/logo requirements: https://github.com/hudl/open-data. A current review of the public-data agreement identifies restrictions on commercial use and resale: https://footballapis.com/p/statsbomb-open-data-hudl/. **Decision: reject for OpenFooty's commercial production/model pipeline unless StatsBomb grants explicit written commercial permission.** Research-only use must remain outside commercial product inputs and follow the complete agreement.
+
+### BrazilianFootball / CBF — rights blocker
+
+CBF's official terms prohibit copying, reproducing, modifying, selling, publishing, distributing or otherwise using CBF-site content, commercially or non-commercially, unless specifically authorised: https://www.cbf.com.br/termos-de-uso. The repository's MIT code licence does not grant rights to the underlying CBF match dockets or automated retrieval. **Decision: HOLD / no retrieval or ingestion** until written permission covers automated access, retention, model development, derived commercial predictions and display/redistribution.
+
+### Club-Football-Match-Data — upstream Football-Data restriction confirmed
+
+Football-Data.co.uk states that its free CSVs are intended for private individuals for personal betting and/or academic research, via manual or very light automated download; it explicitly excludes commercial and AI/data-training projects using heavy automated collection and directs commercial users to a separate service: https://football-data.co.uk/contact.php. The Club-Football-Match-Data MIT licence does not override those upstream restrictions, and ClubElo rights remain unresolved. **Decision: HOLD, presumptive NO-GO for commercial use** unless both upstream rights positions are cleared in writing. No data were downloaded or used.
+
+### Fjelstul World Cup — exact downloadable licence remains contradictory
+
+Current WorldCups.ai pages conflict: the data page describes CC BY-SA 4.0 but says personal projects only and directs commercial users to contact the rights holder (https://www.worldcups.ai/data); the landing page describes CC BY-NC-SA 4.0/non-commercial use (https://www.worldcups.ai/); the documentation page describes CC BY-SA 4.0 and commercial use subject to attribution/share-alike (https://www.worldcups.ai/docs). **Decision: HOLD.** Obtain written clarification identifying the licence attached to the exact downloadable files/version and confirming commercial storage, model training, derived predictions and share-alike obligations. No download or use.
+
+### Schochastics Parquet — binary audit still blocked
+
+The repository identifies `data/results/games.parquet` as a 15.6 MB file and describes ODC-BY coverage of 1,237,935 matches across 207 domestic leagues and 20 international competitions (1888–2023): https://github.com/schochastics/football-data/blob/master/data/results/games.parquet ; https://github.com/schochastics/football-data. An attempted public raw-file retrieval did not complete in this environment. No SHA-256, measured schema/row count, null/duplicate profile, competition distribution or independent score reconciliation is available. **Decision: HOLD — historical benchmark only; publisher counts remain unverified.**
+
+### Africa/Asia discovery boundary
+
+A public catalogue reports 61,170 men's and women's international results from 1872–2026 under CC0 and attributes the data to martj42: https://www.mon-sport-info.com/en/catalogue/football-results-intl. This is a derivative/export of the same national-team source already tracked in Issue #53, not an independent provider, and it does not supply domestic club-league coverage. OpenFootball's Africa/Asia regional records remain the same source family. No newly verified independent African/Asian domestic commercial source was identified in this pass. Keep the coverage gap explicit; do not count mirrors, derivative exports or national-team results as domestic competition coverage.
+
+### Measured outcome and controls
+
+- New production-qualified sources: **0**
+- New prediction-ready competitions: **0**
+- New production ingestion / model inputs: **0**
+- Layer 7: **BLOCKED**
+- Wyscout: rights pre-check supported; metadata/data quality pending
+- DFL IDSSE: rights supported; seven-match research benchmark; file audit pending
+- Commercial no-go/hold candidates: StatsBomb, CBF, Football-Data-derived aggregation, Fjelstul pending exact licence, African national-team dataset pending provenance
+
+No dataset bytes were ingested, no canonical mappings were created, and no source activation, training or prediction inputs changed in this verification pass.
