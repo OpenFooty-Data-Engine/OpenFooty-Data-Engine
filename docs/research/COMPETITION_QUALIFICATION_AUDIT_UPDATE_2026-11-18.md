@@ -117,6 +117,18 @@ All nine ordered home/away pairings and exact kickoff instants in the provider a
 
 Fixture/kickoff check: 9/9 exact agreements for this matchday. The DFL PDF's provisional weekend windows are not used as exact kickoff evidence.
 
+### Full 99-match standings aggregate cross-check — Matchday 11
+
+All 99 provider fixtures marked finished were recalculated into club-level played, wins, draws, losses, goals for, goals against and points using only explicit `After90Minutes` result rows. Those derived aggregates were compared with the official DFL/Bundesliga standings after Matchday 11.
+
+**All 18 clubs match exactly across all seven aggregate fields (18/18).** No club-level played-count, W/D/L, goals-for, goals-against or points discrepancy was found.
+
+The row-level comparison is retained in `diagnostics/OPENLIGADB_2BL_MATCHDAY_11_STANDINGS_RECONCILIATION_2026-11-18.json`, with regression coverage in `tests/test_bl2_standings_reconciliation.py`.
+
+Official standings: https://www.bundesliga.com/en/2bundesliga/table/2026-2027
+
+This aggregate cross-check is corroborating evidence, not a substitute for individual match-result comparison: offsetting errors across fixtures could still preserve a club's totals. Individual score verification remains **54/99**.
+
 ### Newly reconciled official results — Matchdays 3–6
 
 A row-level comparison of OpenLigaDB's explicit `After90Minutes` results against the official Bundesliga 2 matchday result records adds 36 completed matches. All 36 provider scores agree with the official DFL/Bundesliga results (9/9 for each of Matchdays 3, 4, 5 and 6). No score discrepancies, missing provider scores or unmatched ordered fixtures were found.
