@@ -98,3 +98,37 @@ After source qualifications and critical data defects are resolved:
 - Every audit must retain raw evidence references, timestamps, hashes, denominators, exceptions, and limitations.
 - Upload machine-readable results and a concise report to the repository; link them from the tracking issue.
 - Update this document only when evidence or dependencies materially change. Do not mark a priority complete based on a plan, a documentation merge, or a publisher claim.
+
+
+## Execution checkpoint — 2026-11-18 (after PR #175)
+
+**Main baseline:** `9f4659a4841ba76cf49ffbf1f496c7d16a7b11a8`. PR #175 is merged. Its post-merge Tests workflow #659 completed successfully (run ID `44356092276`): unit tests and lint passed; the live OpenFootball source smoke test passed; the Football.TXT candidate smoke test was skipped by its workflow condition. This is a documentation/CI checkpoint, not source qualification.
+
+### Priority 0 — 11footy EPL qualification: still blocked
+
+The manual workflow is present at `.github/workflows/qualify-11footy-release.yml`. It downloads the EPL CSV ZIP, `SHA256SUMS`, and `SHA256SUMS.sig`; compares the archive with GitHub release metadata and the publisher manifest; and verifies the OpenSSH signature only if a trusted signer key and identity are configured. A run without trusted signer variables must be classified as signature **BLOCKED**, not as a passed qualification.
+
+Latest recheck:
+- Release: `11footy-2026-11-10`, published 2026-11-11.
+- EPL asset: `england.premier-league.csv.zip`, asset ID `733471262`, 33,832,010 bytes; publisher/GitHub digest `1611ac251fbb98f1abe4ea1a4e7b5f8dcd77906f7a6c1b57f62108d7b1c08d7f`.
+- The reviewed upstream dataset repository history still exposes only the initial public release/commit. A second release and freshness cadence are not demonstrated.
+- Candidate signer fingerprint `SHA256:EVCaZvE/5gajykcbJc24NjdMRNi7N260ZDODL5549mA` remains published only within a repository controlled by the same publisher. Independent authentication is outstanding.
+- 11footy's Studio page states that some of its data sources do not allow resale or redistribution and that source-specific permissions are documented in written licences for Studio deliveries. This does not establish that the public dataset contains restricted records, but makes table/layer-level lineage and rights evidence essential.
+- No release asset bytes were obtained in this execution checkpoint. No local hash, cryptographic signature verification, row-count/relational audit, or independent score/stat reconciliation is claimed.
+- The manual workflow is present but no run was found in the latest reviewed Actions history. A repository maintainer must dispatch it from Actions; the connected session did not expose a workflow-dispatch action.
+
+**Immediate sequence:** (1) maintainer dispatches the manual workflow for the exact release tag; (2) retain and inspect the evidence artifact; (3) independently authenticate the signer fingerprint before configuring trusted signer variables; (4) verify the detached signature and recompute the EPL archive hash; (5) only then run the bounded EPL structural audit; (6) obtain the table/layer source-lineage and rights schedule, including explicit non-commercial training/evaluation/derived-output scope; (7) reconcile a stratified sample; (8) verify a second release and correction history.
+
+**Tracking:** [Issue #139](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/139) contains the full timestamped execution checkpoint. No 11footy ingestion, canonical promotion, model training, prediction use, or competition-coverage credit is authorized.
+
+### Updated execution queue
+
+1. **Priority 0 — 11footy EPL qualification (#139):** manual asset retrieval and trusted-key/signature gate; source lineage/rights; isolated data-quality audit; independent reconciliation; second-release freshness.
+2. **Priority 1 — OpenLigaDB integrity defects (#77, #88, #115):** resolve La Liga contamination and match 85382 event discrepancy; complete official kickoff-instant evidence for the 240 clean La Liga fixtures; continue competition-by-competition roster/fixture/kickoff/score reconciliation. Preserve all unresolved rows in quarantine.
+3. **Priority 2 — independent no-key source qualification (#11):** continue permission, provenance, real endpoint, freshness, and independent-sample screening; do not integrate before qualification.
+4. **Priority 3 — OpenFootball CC0 catalogue expansion (#111):** continue parsing/coverage work, but hold stale files and treat all OpenFootball repositories as one source family.
+5. **Priority 4 — advanced historical/event datasets:** scoped read-only rights/schema audits for StatsBomb, Wyscout, IMPECT and DFL-authorised data.
+6. **Priority 5 — privacy/permission holds:** keep Afriskaut youth data and SportScore API inactive pending explicit review/permission.
+7. **Priority 6 — coverage consolidation and Layer 12:** update per-competition data-type coverage, provenance/raw CSV retention, repeatable daily/manual automation, recovery, diagnostics, and production-readiness evidence only after upstream gates pass.
+
+**Sequencing rule:** Priority 0 remains the first qualification target. While the external manual-dispatch/key/rights dependencies are pending, continue only non-conflicting read-only work in Priority 1 and the permitted discovery work in Priorities 2–3. Do not convert a blocker into a pass by substituting publisher claims, CI success, or public availability.
