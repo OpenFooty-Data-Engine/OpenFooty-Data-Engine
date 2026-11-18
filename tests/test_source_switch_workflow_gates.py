@@ -107,3 +107,15 @@ def test_11footy_workflow_pull_request_path_is_forced_off_and_dispatch_defaults_
     assert 'os.environ["RUN_MODE"] == "on"' in text
     assert "provider_requests_sent=0" in text
     assert "  push:" not in text
+
+
+def test_p0_workflows_support_configurable_self_hosted_runner_without_fork_exposure() -> None:
+    tests = _workflow("tests.yml")
+    release = _workflow("qualify-11footy-release.yml")
+    for workflow in (tests, release):
+        assert "OPENFOOTY_RUNNER_LABELS" in workflow
+        assert "fromJSON(" in workflow
+        assert "github.event.pull_request.head.repo.full_name != github.repository" in workflow
+    assert "if: github.event_name == 'push' && github.ref == 'refs/heads/main'" in tests
+    assert "11footy qualification mode:" in release
+    assert "provider_requests_sent=0" in release
