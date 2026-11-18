@@ -1,0 +1,47 @@
+name: Qualify OpenFootAPI Public Demo
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 6 * * 0"
+  push:
+    branches: [main]
+    paths:
+      - "src/openfooty/openfootapi_probe.py"
+      - "tests/test_openfootapi_probe.py"
+      - ".github/workflows/qualify-openfootapi.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: openfootapi-public-demo-qualification
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out engine
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run bounded read-only public-demo probe
+        id: probe
+        continue-on-error: true
+        run: |
+          python -m openfooty.openfootapi_probe
+      - name: Upload raw responses and qualification report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: openfootapi-public-demo-\${{ github.run_id }}
+          path: data/qualification/openfootapi/
+          if-no-files-found: error
+          retention-days: 90
+      - name: Fail if required API endpoints were not captured
+        if: steps.probe.outcome == 'failure'
+        run: exit 1
