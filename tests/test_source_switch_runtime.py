@@ -321,9 +321,13 @@ def test_source_workflow_gate_expression_is_valid_and_has_expected_operations(
     expression = gate_lines[0].split("enabled = ", 1)[1]
     ast.parse(expression, mode="eval")
     for operation in required_operations:
-        assert f'"{operation}" in state.get("allowed_operations", [])' in expression or (
-            operation == "quarantine_collection"
-            and '("quarantine_collection", "reconciliation")' in expression
+        assert (
+            f'"{operation}" in state.get("allowed_operations", [])' in expression
+            or f'"{operation}" in state["allowed_operations"]' in expression
+            or (
+                operation == "quarantine_collection"
+                and '("quarantine_collection", "reconciliation")' in expression
+            )
         ), (workflow_name, operation)
 @pytest.mark.parametrize(
     ("module_name", "required_operation"),
