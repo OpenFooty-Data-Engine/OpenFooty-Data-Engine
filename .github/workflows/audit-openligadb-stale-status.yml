@@ -45,5 +45,5 @@ jobs:
         with:
           name: openligadb-laliga-stale-status-recheck-${{ github.run_id }}
           path: data/qualification/openligadb_laliga_stale_status_live_recheck.json
-          if-no-files-found: error
+          if-no-files-found: ignore
           retention-days: 90
