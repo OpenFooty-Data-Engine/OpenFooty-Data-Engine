@@ -325,3 +325,43 @@ def test_source_workflow_gate_expression_is_valid_and_has_expected_operations(
             operation == "quarantine_collection"
             and '("quarantine_collection", "reconciliation")' in expression
         ), (workflow_name, operation)
+@pytest.mark.parametrize(
+    ("module_name", "required_operation"),
+    [
+        ("openfooty.openligadb_probe", "qualification"),
+        ("openfooty.adapters.openligadb", "quarantine_collection"),
+        ("openfooty.openligadb_contamination_probe", "reconciliation"),
+        ("openfooty.openligadb_fifa_penalty_detail_audit", "reconciliation"),
+        ("openfooty.openligadb_match_detail_audit", "reconciliation"),
+        ("openfooty.openligadb_stale_status_probe", "reconciliation"),
+        ("openfooty.openligadb_team_id_provenance", "reconciliation"),
+    ],
+)
+def test_openligadb_operation_gate_blocks_before_provider_transport(
+    tmp_path, monkeypatch, module_name, required_operation
+):
+    import importlib
+
+    module = importlib.import_module(module_name)
+    config = _config(tmp_path, disabled="__none__")
+    payload = json.loads(config.read_text(encoding="utf-8"))
+    payload["sources"]["openligadb"]["allowed_operations"].remove(required_operation)
+    config.write_text(json.dumps(payload), encoding="utf-8")
+    monkeypatch.setattr(source_control, "CONFIG_PATH", config)
+    provider_calls = []
+
+    def transport(*args, **kwargs):
+        provider_calls.append((args, kwargs))
+        return _Response()
+
+    if module_name == "openfooty.openligadb_probe":
+        monkeypatch.setattr(module, "urlopen", transport)
+        call = lambda: module.fetch_json("/getavailableleagues/2026")
+    else:
+        call = lambda: module.fetch_json("/getavailableleagues/2026", opener=transport)
+
+    with pytest.raises(source_control.SourceControlError) as error:
+        call()
+
+    assert "not allowed" in str(error.value)
+    assert provider_calls == []
