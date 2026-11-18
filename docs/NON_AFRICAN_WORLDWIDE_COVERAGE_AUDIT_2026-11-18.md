@@ -119,3 +119,83 @@ Sources: [American Soccer Analysis API](https://app.americansocceranalysis.com/a
 - Production/database/model changes: **NONE**.
 
 This is a read-only research and prioritisation report. A source or competition advances only after its actual files/payloads, reuse rights, lineage, identity, quality, freshness, and independent reconciliation pass the relevant gates.
+
+
+## 6. Follow-up qualification results — 2026-11-18
+
+### 6.1 American Soccer Analysis (Issue #147)
+
+The live OpenAPI page and its linked OpenAPI document are accessible. The published contract has separate game endpoints for MLS, NWSL, USL Championship, USL League One, USL Super League, and MLS Next Pro; the client library also includes historical NASL. The games endpoint documents status filters `PreMatch`, `FullTime`, and `Abandoned`, plus season and date filtering. The Python client records `date_time_utc` and `last_updated_utc` and defines a maximum API limit of 1,000.
+
+The official API documentation says returned data are CC BY-SA 4.0. The MIT licence of the `itscalledsoccer` wrapper applies to the client software, not the returned data.
+
+**Live payload result:** API specification retrieval succeeded, but live JSON endpoint requests could not be completed from this research execution environment. Therefore there are no measured live match counts, upcoming fixture counts, latest result timestamps, null/duplicate rates, or independent score reconciliation results. No payload coverage is claimed.
+
+**Decision:** discovery/documentation stage only. Keep #147 open for a bounded live probe from a permitted runtime and independent reconciliation.
+
+### 6.2 Fjelstul English Football Database (Issue #148)
+
+Pinned repository head: `ff3c37698065476e1852243685da6b756a580b9f` (2024-05-26). Publisher reports 208,028 matches from Premier League and EFL tiers 1–4, 1888/89–2023/24, across seasons, teams, matches, appearances and standings.
+
+The match CSV is 32,599,845 bytes; appearances CSV 62,201,243 bytes; standings CSV 869,336 bytes. Git blob IDs from the pinned tree: matches `1cfdb1688c19c83716aaf9efe035af3f57efc16d`, appearances `94697c2251c02ae2b38514194a730e0c93f21a46`, standings `fcf86f075eb34723c1e756fc1b6e319d947f16a9`.
+
+The dataset is CC BY-SA 4.0 with explicit author, copyright, licence, repository and modification attribution; derivative database works carry the same licence. The author says match coding is based on Wikipedia, with some cross-referencing to other sources, and disclaims accuracy and non-infringement warranties. The author describes cross-validation of match-derived season points and goals against separately collected standings, accounting for deductions, forfeits and expunged matches.
+
+**Critical model-use limitation:** the published match codebook has season/tier/division, match ID, team IDs/names, score and result, but no match date. Match IDs are assigned by alphabetical home/away team order, not chronology. This dataset alone cannot safely support last-10 chronological form or rolling windows. The large match CSV was not downloaded, so row-level null/duplicate/conflict checks remain outstanding.
+
+**Decision:** promising season-level historical results and standings reference; hold for rights/lineage review, file-level integrity checks and independent sample reconciliation. Do not use it as a chronological form source without a separately verified date mapping.
+
+### 6.3 Proyecto Libero (Issue #148)
+
+Pinned repository head: `6e4cee228e9717ec817e0a1b16e9ce1673e9ed0b` (2026-10-16); release 2026.10 dated 2026-10-12. Its release manifest declares five football competitions, 76 editions and 12,173 matches, and includes per-edition SHA-256 values plus a release checksum. Competition indexes list 12 Balkan Cup, 17 UEFA European Championship, 10 Confederations Cup/Intercontinental Cup, 14 Nordic Championships and 25 World Cup edition slots (two World Cup entries were not held).
+
+Edition JSONs have structured match arrays, country/team codes, dates, scores, stages/groups, coverage declarations and cited source/retrieval dates. This is an international tournament archive, not domestic-league coverage or a live fixture feed.
+
+Five sample editions were inspected:
+- World Cup 2026: 104 match rows, all with dates and scores; qualifiers are absent and scorer coverage is incomplete (`coverage.complete=false`).
+- Euro 2024: 290 match rows, all with dates and scores; declared complete.
+- Confederations Cup 2017: 16 match rows, complete.
+- Balkan Cup 1929–31: 12 match rows, complete.
+- Nordic Championships 2000–01: 15 match rows, but one lacks a date and one lacks a score despite `coverage.complete=true`. This is a concrete inconsistency and the edition must be held until corrected or explicitly excluded.
+
+Rights require careful separation. The release manifest says `layers: CC-BY-4.0`, but individual records cite RSSSF/Wikipedia and use source-specific labels such as `rsssf-attribution`. The project's licence page states verbatim match sheets are not relicensed and remain under their original authors' rights. Do not assume the compilation licence clears every upstream record. Preserve record-level provenance and exclude verbatim sheets until source rights are resolved.
+
+**Decision:** promising structured historical tournament supplement; no ingestion until per-record rights are resolved and sample reconciliation passes. World Cup 2026 final-tournament coverage is not full qualifying-cycle coverage.
+
+### 6.4 SkillCorner Open Data (Issue #148)
+
+Pinned repository is MIT-licensed, but the repository's LICENSE is a software licence and does not clearly state that the match/tracking datasets themselves are licensed under MIT. README describes ten A-League 2024/25 matches with tracking and dynamic events, plus player-season physical, off-ball-run and passing aggregates. The matches index contains ten records from November 2024 to May 2025; nine are marked `closed` and one `not_started`.
+
+A sampled match JSON includes score, teams, match period, lineups, player IDs and player attributes. Aggregate CSVs contain physical metrics and personal fields such as player birth dates; avoid collecting unnecessary personal fields. The ten-match sample is not a season fixture/results source.
+
+**Decision:** retain only as a tactical/physical analytics benchmark, not broad match-results coverage or prediction-ready competition coverage. Obtain explicit dataset rights clarification before reuse.
+
+### 6.5 Additional historical candidates (Issue #151)
+
+Four additional candidates were identified for read-only qualification:
+- `martj42/international_results`: repository CC0-1.0; README reports 49,459 men's senior international results from 1872–2024, with date, teams, scores, tournament, city, country and neutral flag, plus goalscorers, shootouts and former names. Sources include Wikipedia, RSSSF and football associations. Team names are normalised to current successor names, so historical identity mapping must be handled carefully. Not domestic-league coverage.
+- `schochastics/football-data`: README reports 1,237,935 matches across 207 top-tier domestic leagues and 20 international tournaments, 1888–2023, in Parquet, under ODC-BY. It includes dates, scores, team identifiers and country/continent fields. Maintainer explicitly warns about older-data errors and inconsistent handling of merged/split/dissolved teams. Its large historical breadth makes it a high-priority integrity audit, not an approved source.
+- `jfjelstul/worldcup`: GitHub DESCRIPTION identifies CC BY-SA 4.0 and 27 datasets covering men's World Cups through 2022 and women's through 2019, including matches, goals, bookings, substitutions and squads. The newer WorldCups.ai hosted database advertises CC BY-NC-SA 4.0; treat hosted and pinned GitHub versions separately and do not assume licence equivalence.
+- `BrazilianFootball/Data`: README lists scraped CBF docket matches for Brazil Cup and Série A–D from 2013–2025. Its MIT LICENSE covers repository software, not clearly the underlying match data. Multiple seasons are incomplete (e.g. 2025 Brazil Cup 121/122, Série B 375/380, Série C 214/216, Série D 507/510). README also notes added-time events are assigned to the last minute of the corresponding half. Rights and completeness must be resolved before use.
+
+### 6.6 Additional current-feed candidate: SportStatsAPI (Issue #152)
+
+Official documentation advertises approximately 1,501–1,508 soccer leagues and a free current-season feed for fixtures, results, live scores and tables. The free plan is advertised at 100 requests/day and 5/minute, up to 15 minutes delayed, non-commercial only, with a visible attribution link. Past seasons, lineups, player stats, box scores and play-by-play are paid. The match endpoint documents date-range and future-fixture filters, so it is a candidate for a global fixture catalogue.
+
+Its terms say factual records may be stored and used for predictions/statistical models in own non-commercial products, but raw-feed redistribution and competing data APIs are prohibited. The provider aggregates data from public sources, open datasets and commercial providers; supplier agreements are confidential, while source/attribution metadata are said to be included where required. This leaves upstream lineage and source-specific rights as major checks.
+
+**Date anomaly:** the currently indexed terms page displays a last-updated date of 2026-12-11, which is later than this report's 2026-11-18 audit date. The governing terms/version must be verified before relying on those provisions.
+
+**Decision:** promising current-season candidate, but discovery/rights hold only. No account, key or payload was requested. The free quota must be shown to support the target number of competitions before the provider can be considered useful.
+
+## 7. Updated execution order
+
+1. **Run a bounded live ASA payload probe** from a permitted runtime, starting with MLS and then NWSL/USL; record actual future/completed counts, latest updates, nulls, duplicates and independent reconciliation. Keep no adapter active.
+2. **Resolve SportStatsAPI terms and source-lineage questions**, including the future-dated terms page. Only after explicit owner approval, create a free key and measure how many leagues/day can be covered within 100 requests.
+3. **Audit the schochastics Parquet and Mart Jürisoo international dataset** at pinned commits; measure rows, missingness, duplicates, team-name collisions, dates and independent sample accuracy.
+4. **Continue Proyecto Libero and Fjelstul World Cup file-level rights/quality checks**, with Nordic 2000–01 anomaly quarantined and all verbatim/source-restricted sheets excluded.
+5. **Resolve BrazilianFootball/Data underlying CBF docket rights** and quantify incomplete seasons before any further work.
+6. **Continue 11footy Issue #139** only after its release signature and file hashes can be independently verified.
+7. **Reconcile every candidate's coverage against the existing non-African competition matrix**; do not count overlapping or same-family data as independent corroboration.
+8. **Publish a competition-by-competition coverage ledger** separating discovered, access-checked, rights-checked, parser-tested, independently reconciled, fresh, and prediction-ready states.
+
