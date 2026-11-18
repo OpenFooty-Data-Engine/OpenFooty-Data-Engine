@@ -22,6 +22,7 @@ on:
       - .github/workflows/qualify-11footy-release.yml
       - config/source_controls.json
       - src/openfooty/elevenfooty_release.py
+      - tests/test_source_switch_workflow_gates.py
 
 permissions:
   contents: read
