@@ -46,6 +46,18 @@ def main() -> None:
     subparsers.add_parser("datasets", help="List the supported CSV dataset schemas")
     subparsers.add_parser("catalogue", help="List candidate OpenFootball competitions")
 
+    subparsers.add_parser("source-status", help="Show every source's manual switch and rights gate")
+    switch_parser = subparsers.add_parser(
+        "source-switch", help="Manually switch one source on or off in config/source_controls.json"
+    )
+    switch_parser.add_argument("source_id")
+    switch_parser.add_argument("state", choices=("on", "off"))
+    check_parser = subparsers.add_parser(
+        "source-check", help="Check whether a source is enabled for a specific operation"
+    )
+    check_parser.add_argument("source_id")
+    check_parser.add_argument("operation")
+
     collect_parser = subparsers.add_parser(
         "collect-openfootball",
         help="Collect configured OpenFootball files and derive standings/performance",
@@ -88,7 +100,31 @@ def main() -> None:
 
     args = parser.parse_args()
 
-    if args.command == "datasets":
+    if args.command == "source-status":
+        from .source_control import load_source_controls
+
+        for source_id, state in sorted(load_source_controls()["sources"].items()):
+            switch = "ON" if state["enabled"] else "OFF"
+            operations = ", ".join(state.get("allowed_operations", [])) or "none"
+            print(
+                f"{source_id}: {switch} | operations={operations} | "
+                f"rights={state.get('rights_status', 'UNSPECIFIED')}"
+            )
+    elif args.command == "source-switch":
+        from .source_control import set_source_enabled
+
+        state = set_source_enabled(args.source_id, args.state == "on")
+        print(json.dumps({"source_id": args.source_id, **state}, indent=2))
+    elif args.command == "source-check":
+        from .source_control import require_source_operation, SourceControlError
+
+        try:
+            require_source_operation(args.source_id, args.operation)
+        except (SourceControlError, KeyError) as error:
+            print(f"SOURCE BLOCKED: {error}")
+            raise SystemExit(2) from error
+        print(f"SOURCE ALLOWED: {args.source_id} / {args.operation}")
+    elif args.command == "datasets":
         from .schemas import SCHEMAS
         for name, columns in SCHEMAS.items():
             print(f"{name}: {', '.join(columns)}")
@@ -255,6 +291,11 @@ def main() -> None:
         print("Derived CSV row counts: " + ", ".join(f"{name}={len(rows)}" for name, rows in sorted(derived.items())))
         _write_audit(store, catalogue, args.data_dir)
     elif args.command == "collect-openligadb":
+        from .source_control import operation_is_allowed
+
+        if not operation_is_allowed("openligadb", "quarantine_collection"):
+            print("OpenLigaDB collection skipped: source switch is OFF or operation is not allowed.")
+            return
         from .adapters.openligadb import OpenLigaDBAdapter
         from .csv_store import CsvStore
 
@@ -269,6 +310,11 @@ def main() -> None:
         )
         print(json.dumps(report, sort_keys=True))
     elif args.command == "audit-openligadb":
+        from .source_control import operation_is_allowed
+
+        if not operation_is_allowed("openligadb", "reconciliation"):
+            print("OpenLigaDB reconciliation skipped: source switch is OFF or operation is not allowed.")
+            return
         from .cross_source_audit import write_audit
 
         summary = write_audit(Path(args.data_dir), Path(args.output_dir))
