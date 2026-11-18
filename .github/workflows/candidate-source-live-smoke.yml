@@ -7,6 +7,10 @@ on:
     paths:
       - src/openfooty/candidate_source_probes.py
       - .github/workflows/candidate-source-live-smoke.yml
+  pull_request:
+    paths:
+      - src/openfooty/candidate_source_probes.py
+      - .github/workflows/candidate-source-live-smoke.yml
   workflow_dispatch:
 
 permissions:
