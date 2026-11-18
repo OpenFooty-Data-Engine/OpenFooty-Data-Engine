@@ -8,14 +8,14 @@ This audit inventories provider-facing paths in the repository at the P0 impleme
 
 | Source | Existing network entry points found | Runtime gate added in this P0 change | Current operational status |
 |---|---|---|---|
-| 11footy | `.github/workflows/qualify-11footy-release.yml`: release-asset download and GitHub release metadata request | Existing workflow gate retained; disabled run now emits explicit skip status | Qualification workflow only; no Python collection adapter |
+| 11footy | `elevenfooty_release.py` gates each release-asset and metadata HTTP request; Actions workflow calls this module | Runtime gate before every transport; OFF/no-call and ON/mock-call tests | Release qualification helper; no canonical collection adapter |
 | OpenLigaDB | `adapters/openligadb.py`; `openligadb_probe.py`; `openligadb_contamination_probe.py`; `openligadb_fifa_penalty_detail_audit.py`; `openligadb_match_detail_audit.py`; `openligadb_stale_status_probe.py`; `openligadb_team_id_provenance.py`; associated Actions workflows | Added fail-closed gate before each Python HTTP request; adapter collection also checks its operation gate; workflow gates retained | Collection remains quarantined; audits/probes do not promote records |
 | OpenFootAPI | `openfootapi_probe.py` public-demo HTTP request | Added fail-closed gate before request construction/transport | Public-demo qualification only |
-| StatsBomb Open Data | No provider-facing adapter/workflow found in current repository tree | No request path exists to gate yet; switch is registered and independent | Not implemented |
-| Football-Data.co.uk | No provider-facing adapter/workflow found in current repository tree | No request path exists to gate yet; switch is registered and independent | Not implemented |
-| openplay | No provider-facing adapter/workflow found in current repository tree | No request path exists to gate yet; switch is registered and independent | Not implemented |
-| open-matchday | No provider-facing adapter/workflow found in current repository tree | No request path exists to gate yet; switch is registered and independent | Not implemented |
-| worldcup26.ir | No provider-facing adapter/workflow found in current repository tree | No request path exists to gate yet; switch is registered and independent | Not implemented |
+| StatsBomb Open Data | `candidate_source_probes.py`: small `competitions.json` metadata request | Global/per-source gate before HTTP; OFF/no-call and ON/mock-call tests | Bounded metadata qualification only; no event/lineup bulk import |
+| Football-Data.co.uk | `audit_football_data_csv`: local user-supplied CSV only; no network downloader | Global/per-source gate before local audit; OFF/blocked and ON/local-file tests | Local CSV structural qualification; automated download and model use remain permission-gated |
+| openplay | `candidate_source_probes.py`: README and data dictionary metadata requests | Global/per-source gate before HTTP; OFF/no-call and ON/mock-call tests | Bounded dataset documentation qualification; no 941 MB data snapshot import |
+| open-matchday | `candidate_source_probes.py`: league index and one Premier League fixture CSV sample | Global/per-source gate before HTTP; OFF/no-call and ON/mock-call tests | Bounded CSV sample qualification; no bulk league ingestion |
+| worldcup26.ir | `candidate_source_probes.py`: documented fixtures and standings JSON endpoints | Global/per-source gate before HTTP; OFF/no-call and ON/mock-call tests | Bounded endpoint qualification; no canonical ingestion |
 
 Other source workflows found in the tree include OpenFootball / Football.TXT and Wyscout metadata auditing. OpenFootball is intentionally independent of all eight candidate switches; Wyscout is not one of the eight switches in scope.
 
@@ -35,9 +35,9 @@ Other source workflows found in the tree include OpenFootball / Football.TXT and
 
 ## P0 evidence and remaining boundaries
 
-The new runtime tests exercise eight Python HTTP entry points: OpenFootAPI's probe and seven OpenLigaDB request functions/adapter path. For each path they assert OFF raises the exact skip status and the mocked transport call count remains zero; ON asserts the mocked transport is reached.
+The runtime tests exercise the existing OpenFootAPI/OpenLigaDB paths, all four new remote candidate probes, and 11footy's release asset/metadata helpers. For each HTTP path they assert OFF raises the exact skip status and the mocked transport call count remains zero; ON asserts the mocked transport is reached. Football-Data.co.uk is tested as a local CSV path and provably sends zero provider requests.
 
-The workflow checks are still needed because 11footy retrieval is implemented in shell workflow steps rather than a Python adapter. Workflow text tests verify that both the global and individual source gates precede provider steps. The automated runtime transport tests cover the existing Python entry points; the 11footy workflow's shell gate is verified structurally in CI, not by a live workflow-dispatch OFF experiment.
+11footy asset downloads and release metadata now pass through the Python runtime-gated helper; the workflow retains an early skip gate and installs the package before use. A workflow-level test confirms there are no direct curl or urllib HTTP calls left in the workflow. Candidate remote probes have a manual Actions workflow with both global and per-source preflight gates.
 
 The other five candidates currently have no network entry point in this repository. Their switches are isolated in configuration, but there is no adapter request path to exercise until implementation. P0 does not claim otherwise.
 
