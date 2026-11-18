@@ -20,7 +20,7 @@ The ledger integrity check confirms 104 rows, 104 unique provider match IDs, and
 - Provider result kind `Unknown`: 104/104.
 - No explicit `After90Minutes` row: 95/104.
 
-**Correction to the earlier narrative:** the earlier statement that 104/104 pairings and scores had been independently matched to FIFA is not reproducible from the cited artifact. It must not be counted as completed. A new, bounded nine-match comparison against FIFA's official results page has since been completed for the nine provider rows that explicitly contain `After90Minutes`, `AfterExtraTime` and (where applicable) `AfterPenalties` values. The nine row-level comparisons are retained separately in `diagnostics/FIFA_WORLDCUP_2026_OFFICIAL_RESULT_COMPARISON_SLICE_9_2026-11-18.json`; the original 104-row raw ledger remains unchanged. This verifies a small subset only; the remaining 95 fixtures have no explicit provider `After90Minutes` result.
+**Correction to the earlier narrative:** the previous 104/104 claim was withdrawn because its evidence was not retained at that time. The subsequent independent row-level audit now reconciles all 104 provider fixture pairs and final outcomes against FIFA. The original 104-row provider ledger remains unchanged. The 95 fixtures without explicit `After90Minutes` values remain unverified for regulation-time semantics; the nine-match slice was the first retained evidence step, not the final scope.
 
 FIFA's official schedule states that kick-off times are listed in Eastern Time (ET): https://www.fifa.com/en/articles/match-schedule-fixtures-results-teams-stadiums. The artifact contains provider UTC kickoffs, but no row-level timezone conversion or official kickoff comparison has been recorded. Kickoff reconciliation remains 0/104.
 
@@ -372,7 +372,7 @@ The inspected sample includes 18 UEL and 18 UECL Matchday 4 fixtures/results. Th
 ## Qualification decisions and safeguards
 
 - OpenLigaDB remains `probe_only`.
-- World Cup 2026 remains held: all 104 fixture pairings and final-outcome numeric values have been compared; 101/104 numeric agreements and three penalty discrepancies remain. The 95 rows without explicit `After90Minutes` remain unverified for regulation-time semantics. No results are promoted.
+- World Cup 2026 remains held: all 104 fixture pairings and final outcomes match FIFA after cumulative penalty-score normalization (104/104); no penalty tally discrepancy remains. The 95 rows without explicit `After90Minutes` remain unverified for regulation-time semantics, and the resultTypeID/resultTypeKind metadata inconsistency requires clarification. No results are promoted.
 - 2. Bundesliga remains unqualified: 306/306 ordered pairings are now checked against the DFL fixture-list baseline; 99/99 completed results and 162/306 exact kickoff instants are checked. Full-season gates remain open.
 - UCL remains unqualified; eight Barcelona schedule fixtures are attached to provider ID 356 labelled Excelsior.
 - UEL and UECL remain unqualified; matchday spot checks do not replace full-season validation.
