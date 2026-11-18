@@ -109,7 +109,7 @@ def probe_source(source_id: str, output_dir: Path, *, opener: Callable = urlopen
         "report_id": f"{source_id.replace('-', '_')}_qualification",
         "generated_at_utc": utc_now(), "source_id": source_id,
         "operation": "qualification", "canonical_ingestion": False,
-        "model_use_authorized": False, "requests_attempted": len(results),
+        "model_use_authorized": False, "requests_attempted": len(results),\n        "provider_requests_attempted": len(results),
         "successful_responses": sum(item["http_status"] == 200 for item in results),
         "decision": "QUALIFICATION_SAMPLES_CAPTURED" if success else "QUALIFICATION_INCOMPLETE",
         "results": results,
@@ -140,7 +140,7 @@ def audit_football_data_csv(csv_path: Path, output_dir: Path, *,
     report = {
         "report_id": "football_data_local_csv_qualification",
         "generated_at_utc": utc_now(), "source_id": "football-data-co-uk",
-        "operation": "local_file_qualification", "provider_requests_sent": 0,
+        "operation": "local_file_qualification", "provider_requests_attempted": 0,
         "input_file_name": csv_path.name, "row_count": count, "columns": columns,
         "decision": "LOCAL_FILE_STRUCTURALLY_READ" if count and columns else "LOCAL_FILE_EMPTY_OR_INVALID",
         "canonical_ingestion": False, "model_use_authorized": False,
@@ -174,11 +174,11 @@ def main() -> int:
             report = probe_source(args.source_id, output)
     except (SourceControlError, OSError, ValueError) as exc:
         print(json.dumps({"source_id": args.source_id, "decision": "BLOCKED_OR_FAILED",
-                          "error": str(exc), "provider_requests_sent": 0}, indent=2))
+                          "error": str(exc), "provider_requests_attempted": 0}, indent=2))
         return 2
     print(json.dumps({"source_id": args.source_id, "decision": report["decision"],
                       "requests_attempted": report.get("requests_attempted", 0),
-                      "provider_requests_sent": report.get("provider_requests_sent", 0),
+                      "provider_requests_attempted": report.get("provider_requests_attempted", 0),
                       "report": str(output / "qualification_report.json")}, indent=2))
     return 0 if report["decision"] in {"QUALIFICATION_SAMPLES_CAPTURED", "LOCAL_FILE_STRUCTURALLY_READ"} else 1
 
