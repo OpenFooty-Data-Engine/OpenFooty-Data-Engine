@@ -300,6 +300,7 @@ def main():
     audit_asa()
     for name, (path, blob, size) in FJELSTUL_FILES.items():
         audit_csv(name, path, blob, size)
+    audit_sean_elvidge_reference_bridge()
     asa_ok = all(v.get("request_status") == "success" for v in REPORT["american_soccer_analysis"]["competitions"].values())
     fjelstul_files = REPORT["fjelstul"]["files"]
     fjelstul_ok = len(fjelstul_files) == len(FJELSTUL_FILES) and all(
@@ -318,6 +319,105 @@ def main():
     out.write_text(json.dumps(REPORT, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps(REPORT["qualification_summary"], indent=2))
     print(f"Report: {out}")
+
+
+def normalize_team_name(value):
+    import re
+    import unicodedata
+    value = unicodedata.normalize("NFKD", str(value or ""))
+    value = value.encode("ascii", "ignore").decode("ascii").lower()
+    value = value.replace("&", " and ")
+    return " ".join(re.findall(r"[a-z0-9]+", value))
+
+def season_start(value):
+    import re
+    match = re.search(r"(18|19|20)\d{2}", str(value or ""))
+    return match.group(0) if match else None
+
+def audit_sean_elvidge_reference_bridge():
+    """Aggregate-only exact-key chronology bridge; never stores matched dates/rows."""
+    sean_url = "https://raw.githubusercontent.com/seanelvidge/England-football-results/main/EnglandLeagueResults.csv"
+    fjel_url = (
+        "https://raw.githubusercontent.com/jfjelstul/englishfootball/"
+        + FJELSTUL_COMMIT + "/data-csv/matches.csv"
+    )
+    result = {
+        "mode": "reference_only_aggregate_matching",
+        "sean_source_url": sean_url,
+        "fjelstul_source_url": fjel_url,
+        "sean_rows": 0,
+        "fjelstul_rows_examined": 0,
+        "exact_unique_matches": 0,
+        "ambiguous_matches": 0,
+        "unmatched_matches": 0,
+        "missing_key_fields": 0,
+        "matched_rows_with_missing_date": 0,
+        "match_dates_written_to_report": False,
+        "source_rows_written_to_report": False,
+        "normalization": "Unicode ASCII-folding, lowercase alphanumeric tokens, exact home/away/score/season-start key",
+        "limitations": [
+            "Exact-name matching only; aliases and fuzzy matches are deliberately not guessed.",
+            "A unique cross-source key is a candidate chronology bridge, not independent proof of upstream rights.",
+            "No source rows, team-level match records, or reconstructed dates are retained.",
+        ],
+    }
+    try:
+        req = urllib.request.Request(sean_url, headers={"User-Agent": "OpenFooty-Qualification/1.0"})
+        with urllib.request.urlopen(req, timeout=180) as response:
+            sean_data = response.read()
+        sean_reader = csv.DictReader(sean_data.decode("utf-8-sig").splitlines())
+        candidates = {}
+        for row in sean_reader:
+            result["sean_rows"] += 1
+            season = season_start(row.get("Season"))
+            home = normalize_team_name(row.get("HomeTeam"))
+            away = normalize_team_name(row.get("AwayTeam"))
+            try:
+                hg, ag = int(row.get("hGoal")), int(row.get("aGoal"))
+            except (TypeError, ValueError):
+                continue
+            if not (season and home and away):
+                continue
+            key = (season, home, away, hg, ag)
+            candidates.setdefault(key, []).append(row.get("Date"))
+
+        req = urllib.request.Request(fjel_url, headers={"User-Agent": "OpenFooty-Qualification/1.0"})
+        with urllib.request.urlopen(req, timeout=180) as response:
+            fjel_data = response.read()
+        fjel_reader = csv.DictReader(fjel_data.decode("utf-8-sig").splitlines())
+        for row in fjel_reader:
+            result["fjelstul_rows_examined"] += 1
+            season = season_start(row.get("season"))
+            home = normalize_team_name(row.get("home_team_name"))
+            away = normalize_team_name(row.get("away_team_name"))
+            try:
+                hg = int(row.get("home_team_score"))
+                ag = int(row.get("away_team_score"))
+            except (TypeError, ValueError):
+                result["missing_key_fields"] += 1
+                continue
+            if not (season and home and away):
+                result["missing_key_fields"] += 1
+                continue
+            matches = candidates.get((season, home, away, hg, ag), [])
+            if len(matches) == 1:
+                result["exact_unique_matches"] += 1
+                if not matches[0]:
+                    result["matched_rows_with_missing_date"] += 1
+            elif len(matches) > 1:
+                result["ambiguous_matches"] += 1
+            else:
+                result["unmatched_matches"] += 1
+        total = result["fjelstul_rows_examined"]
+        result["unique_match_rate"] = round(result["exact_unique_matches"] / total, 6) if total else None
+        result["ambiguous_rate"] = round(result["ambiguous_matches"] / total, 6) if total else None
+        result["unmatched_rate"] = round(result["unmatched_matches"] / total, 6) if total else None
+        result["status"] = "completed"
+    except Exception as exc:
+        result["status"] = "failed"
+        result["error"] = str(exc)[:1000]
+        REPORT["limitations"].append(f"Sean Elvidge reference bridge failed: {exc}")
+    REPORT["sean_elvidge_reference_bridge"] = result
 
 if __name__ == "__main__":
     main()
