@@ -63,7 +63,7 @@ This is the first expanded catalogue to replace the narrow 19-target non-African
 
 | Country / scope | Competition target | Current discovery evidence | Status / next gate |
 |---|---|---|---|
-| Brazil | Série A | OpenFootball 2026; schochastics; BrazilianFootball/Data; SportStatsAPI catalogue | File measured: 277/380 scored, latest 2026-09-20 (59 days stale); BrazilianFootball rights unresolved. |
+| Brazil | Série A | OpenFootball 2026; schochastics; BrazilianFootball/Data; SportStatsAPI catalogue | File measured: 277/380 scored in the later Football.TXT snapshot (commit 2026-10-20) vs 261/380 in the older JSON snapshot (commit 2026-09-22); 16 0-0 results are absent from JSON. Latest scored date is 2026-09-20 (59 days stale); BrazilianFootball rights unresolved. |
 | Brazil | Série B | OpenFootball 2025; BrazilianFootball/Data; schochastics | File measured: 57/380 scored; stale/incomplete. |
 | Brazil | Série C | BrazilianFootball/Data; schochastics | Historical candidate; data rights and incomplete seasons unresolved. |
 | Brazil | Série D | BrazilianFootball/Data; schochastics | Historical candidate; data rights and incomplete seasons unresolved. |
@@ -148,6 +148,6 @@ This is the first expanded catalogue to replace the narrow 19-target non-African
 5. GOAL API remains rights hold because its terms disclaim rights to underlying sports data.
 6. Historical breadth candidates are schochastics (1.24m matches, ODC-BY), Mart Jürisoo international results (CC0), Proyecto Libero (CC BY 4.0 compilation with source-level caveats), Fjelstul English and World Cup databases (CC BY-SA 4.0), and BrazilianFootball/Data (MIT software licence does not clearly cover match data).
 7. The next ledger must attach actual source commit, file hashes, row counts, score completeness, latest result date, timezone completeness, identity anomalies, licence evidence and reconciliation results to each source/competition pair.
-8. No competition in this catalogue is newly prediction-ready. Preserve all existing production records and model configuration.
+8. No competition in this catalogue is newly prediction-ready. The Brazil Série A 2026 cross-format mismatch is a concrete example of why same-family source files must be version-reconciled. Preserve all existing production records and model configuration.
 
 Related tracking: [Issue #147 ASA](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/147), [#148 historical datasets](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/148), [#149 StrikerAPI](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/149), [#150 GOAL API](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/150), [#151 additional historical datasets](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/151), [#152 SportStatsAPI](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/152), [#154 expanded inventory](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/154).
