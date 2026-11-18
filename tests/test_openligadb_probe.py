@@ -206,3 +206,49 @@ def test_summarize_league_flags_duplicate_result_kinds_and_missing_regulation_sc
         {"result_type_id": 2, "result_name": None, "points_team1": 1, "points_team2": 0},
         {"result_type_id": 2, "result_name": None, "points_team1": 2, "points_team2": 1},
     ]
+
+
+
+def test_summarize_league_keeps_extra_time_and_penalties_separate_from_regulation():
+    report = summarize_league(
+        {"leagueId": 77, "leagueName": "Knockout Cup", "leagueShortcut": "cup"},
+        [
+            {
+                "matchID": 7701,
+                "matchIsFinished": True,
+                "matchResults": [
+                    {"resultTypeKind": "After90Minutes", "resultTypeID": 2, "pointsTeam1": 1, "pointsTeam2": 1},
+                    {"resultTypeKind": "AfterExtraTime", "resultTypeID": 4, "pointsTeam1": 2, "pointsTeam2": 1},
+                ],
+            },
+            {
+                "matchID": 7702,
+                "matchIsFinished": True,
+                "matchResults": [
+                    {"resultTypeKind": "After90Minutes", "resultTypeID": 2, "pointsTeam1": 0, "pointsTeam2": 0},
+                    {"resultTypeKind": "AfterPenalties", "resultTypeID": 5, "pointsTeam1": 4, "pointsTeam2": 3},
+                ],
+            },
+            {
+                "matchID": 7703,
+                "matchIsFinished": True,
+                "matchResults": [
+                    {"resultTypeKind": "Unknown", "resultTypeID": 99, "pointsTeam1": 3, "pointsTeam2": 2},
+                ],
+            },
+        ],
+        observed_at_utc="2026-11-18T00:00:00Z",
+    )
+
+    assert report["finished_flag_rows"] == 3
+    assert report["finished_with_after_90_minutes"] == 2
+    assert report["finished_with_after_extra_time"] == 1
+    assert report["finished_with_after_penalties"] == 1
+    assert report["finished_without_after_90_minutes"] == 1
+    assert report["finished_with_unknown_result_kind"] == 1
+    assert report["matches_by_result_type_kind"] == {
+        "After90Minutes": 2,
+        "AfterExtraTime": 1,
+        "AfterPenalties": 1,
+        "Unknown": 1,
+    }
