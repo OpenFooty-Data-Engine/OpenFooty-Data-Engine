@@ -100,16 +100,17 @@ The candidate-only qualification workflow is configured to run on:
 
 Each run retrieves the current candidate files from the OpenFootball repositories, records commit and per-file modification evidence, parses into the separate candidate store, and uploads the collection report and candidate CSVs as a GitHub Actions artifact. The workflow is a freshness/structure monitor, not a promotion mechanism.
 
-The last retained full live audit (17 November) found all five candidate files structurally parseable (1,422/1,422 expected fixtures) but stale against the configured 14-day thresholds; only 248 completed result rows were present. The first post-merge run is required to establish the next observation. Until repeated runs demonstrate timely updates and permitted independent reconciliation is complete, all Football.TXT candidates remain quarantined and must not be counted as prediction-ready coverage.
+The 17 November and 18 November runs found all five candidate files structurally parseable (1,422/1,422 expected fixtures) but stale against the configured 14-day thresholds; only 248 completed result rows were present. The first post-merge run is now retained below. Until repeated runs demonstrate timely updates and permitted independent reconciliation is complete, all Football.TXT candidates remain quarantined and must not be counted as prediction-ready coverage.
 
 
 ## Automated candidate recheck — 18 November 2026
 
-The first run of the recurring-workflow change completed successfully on the PR branch:
+The PR qualification run and the post-merge main run both completed successfully. The post-merge run is the durable baseline:
 
-- Workflow run: [44364260199](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/actions/runs/44364260199)
-- Artifact: [14455238524](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/actions/runs/44364260199/artifacts/14455238524)
-- Artifact SHA-256: `45a68880184c355219bacaac3700b4cd539d239194b036a7e08c0198c178e0f8`
+- Main workflow run: [44364604077](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/actions/runs/44364604077)
+- Main artifact: [14455493330](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/actions/runs/44364604077/artifacts/14455493330)
+- Main artifact SHA-256: `2e49df1b759df149ed385984df2b7e06edd26564c0c82d2d43034f59b24f48fa`
+- PR qualification run: [44364260199](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/actions/runs/44364260199), artifact 14455238524.
 - Collection window: `2026-11-18T17:57:02Z` to `2026-11-18T17:57:07Z`
 - All five files parsed successfully; 1,422/1,422 expected fixtures and 248 results were retained.
 - All five candidates still fail the 14-day freshness threshold.
@@ -126,3 +127,23 @@ The first run of the recurring-workflow change completed successfully on the PR 
 The same OpenFootball Europe commit (`63df627f3c87ce71708f016522ea236cf74332c3`) supplied all five candidate files. This is one source family and one repository snapshot, not five independent providers. Fixture-count agreement and successful parsing establish structural coverage only. The long gap between the latest results and the observation date makes the candidate files unsuitable as a live or current-results feed.
 
 **Decision unchanged:** all five remain `candidate_quarantine`; no source activation, canonical promotion, training, prediction use, or independent-corroboration credit. Repeated weekly runs will measure whether the source resumes timely updates, but cannot substitute for independent score/fixture reconciliation.
+
+
+## Post-merge execution checkpoint — 18 November 2026
+
+PR #182 was merged to `main` as `3f3fa520b0b9528375d7d15f8e99525606010d51`. Post-merge Tests run [44364604091](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/actions/runs/44364604091) passed, including unit tests/lint and the live OpenFootball source smoke test; the Football.TXT test in the Tests workflow was skipped by its existing condition. The dedicated post-merge candidate workflow [44364604077](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/actions/runs/44364604077) also succeeded and its artifact [14455493330](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/actions/runs/44364604077/artifacts/14455493330) was downloaded and inspected.
+
+The post-merge run reproduced the PR result: all 1,422 expected fixtures parse, 248 results are present, and all five candidate files remain stale (43–58 days since source-file modification; latest results 59–72 days old). All five stay quarantined. The durable machine-readable report is `diagnostics/OPENFOOTBALL_TEXT_FRESHNESS_RECHECK_2026-11-18.json`.
+
+The official DFL/DFB scheduling update published 5 November 2026 confirms exact 2. Bundesliga kickoff times only through Matchday 18 and says the next round of exact scheduling will be announced no later than the week beginning 21 December 2026. Therefore the remaining 144 Matchday 19–34 kickoff checks are not presently closable from the official exact-time schedule; do not infer exact UTC kickoffs from the provisional fixture list. See https://www.bundesliga.com/en/bundesliga/news/confirmed-kick-off-times-dates-2026-27-fixtures-23955.
+
+### Current queue after this checkpoint
+1. 11footy #139: use only independent key-authentication and rights/provenance evidence; no unapproved external contact; source remains quarantined.
+2. OpenLigaDB #77/#115: preserve all unresolved La Liga/UEFA anomalies and continue permitted non-rights-blocked audits. 2. Bundesliga has 306/306 pairings and 99/99 completed scores checked; exact kickoff evidence is 162/306, with 144 pending until DFL scheduling is published.
+3. OpenLigaDB #88/#174: LALIGA and UEFA bulk-reference work remains rights-held; seek permission or licensed alternatives, not scraping.
+4. Independent no-key candidates #11: continue read-only rights/provenance/coverage screens; no adapters until gates pass.
+5. OpenFootball #111: freshness automation is active, but five monitored candidates remain stale; additional world-repository files naming RSSSF as upstream are held pending rights review.
+6. Historical event datasets: StatsBomb, Wyscout and IMPECT remain separate scoped qualification tasks.
+7. Production consolidation and Layer 12 remain downstream of source gates.
+
+No canonical observations, production mappings, training data, predictions, or model weights were changed.
