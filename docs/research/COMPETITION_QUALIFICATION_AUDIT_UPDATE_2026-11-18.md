@@ -151,7 +151,7 @@ Official references:
 - Matchday 9: https://www.bundesliga.com/en/2bundesliga/news/second-division-matchday-9-highlights-nuremberg-kaiserslautern-bochum-wolfsburg-hertha-39657
 - Matchday 10: https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/10
 
-Updated cumulative individual completed-result coverage: **90/99** (Matchdays 1 and 3–11). Matchdays 1–11 have all passed direct score-by-score reconciliation: 99/99.
+At the end of the Matchdays 7–10 tranche, individual result coverage stood at 90/99 with Matchday 2 outstanding. The subsequent Matchday 2 pass closes the season-to-date result audit: **99/99**.
 
 ### Newly reconciled official results — Matchdays 3–6
 
@@ -165,7 +165,7 @@ Official references:
 - Matchday 5: https://www.bundesliga.com/en/2bundesliga/news/second-division-matchday-5-highlights-hertha-berlin-nuremberg-st-pauli-wolfsburg-39087
 - Matchday 6: https://www.bundesliga.com/en/2bundesliga/news/second-division-matchday-6-highlights-hertha-berlin-nuremberg-st-pauli-wolfsburg-39239
 
-Updated cumulative completed-result coverage: **54/99** (Matchdays 1, 3–6 and 11). Remaining: 45/99. This remains a partial audit; do not promote the competition.
+Historical checkpoint after the Matchdays 3–6 tranche: 54/99 individual results verified; the later MD7–10 and MD2 tranches close the season-to-date total at 99/99.
 
 ### Newly reconciled official fixture pairings — Matchdays 3–10
 
@@ -304,7 +304,7 @@ The inspected sample includes 18 UEL and 18 UECL Matchday 4 fixtures/results. Th
 ## Next actions
 
 1. Inspect the current-season team-ID 356 roster sweep artifact; then perform a targeted historical roster/fixture lookup for the affected competitions and prepare a provider-side explanation request. The eight original nested UCL payloads are already retained.
-2. Complete the remaining 144 of 306 2. Bundesliga pairing checks, 45 of 99 individual result checks, and 297 exact kickoff checks using the latest DFL scheduling notices; preserve the 18/18 standings aggregate match as corroborating rather than match-level proof.
+2. Complete the remaining 144 of 306 2. Bundesliga pairing checks and 297 exact kickoff checks using the latest DFL scheduling notices. The 99 completed match results are now all verified; preserve the 18/18 standings aggregate match as corroborating rather than match-level proof.
 3. Expand the retained nine-match FIFA knockout comparison slice into a full 104-row evidence ledger with official evidence URLs, explicit score-type semantics, and timezone-aware kickoff conversions. Keep the original raw 104-row provider ledger unchanged until each official row comparison is supported.
 4. Complete full-roster and full-fixture reconciliation for UCL, UEL and UECL, retaining duplicate-row anomalies.
 5. Continue Premier League, Bundesliga and LaLiga discrepancies.
