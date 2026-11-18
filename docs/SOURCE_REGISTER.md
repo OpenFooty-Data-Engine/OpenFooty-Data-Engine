@@ -627,3 +627,22 @@ No replacement source is approved in this screen. LiveScoreFootball remains a te
 - No credentials, customer data, raw football records or third-party payloads were accessed or retained during this technical source-code review.
 - Evidence reviewed: `rezarahiminia/livescoreFootball` README, `index.js` service-info response definition, `AI-DATA-GUIDE.md`, `UPSTREAM-LIVE-DATA.md`, and `package.json` (retrieved 2026-11-18). The upstream contract is intentionally provider-neutral and does not supply the missing lineage.
 
+
+
+### Official Saudi Pro League and CAF sources — terms reviewed (2026-11-18)
+
+#### Saudi Pro League official fixtures and results — excluded absent written permission
+
+- Official 2026/27 schedule announcement: https://www.spl.com.sa/en/news/spl-announces-2026-27-rsl-fixture-schedule. The SPL states that the Roshn Saudi League season contains 306 matches across 34 rounds.
+- Official fixtures/results page: https://www.spl.com.sa/en/fixtures-results.
+- Website terms (last updated 2025-07-31): https://www.spl.com.sa/en/terms-and-conditions.
+- The terms expressly prohibit, without prior written permission, automated systems such as robots, spiders and offline readers that send large numbers of requests; they also prohibit reverse engineering/exploring the service beyond typical user activity. They prohibit copying, reproducing, modifying, distributing or creating derivative works from site content for public or commercial purposes without prior written consent.
+- Decision: **REJECT for automated collection unless SPL grants written permission** covering automated retrieval, retention, derived data and intended model use. Do not inspect undocumented endpoints, scrape the fixture pages, or use a third-party mirror to bypass these restrictions. The 306-match schedule announcement is coverage evidence only, not an ingestion permission.
+
+#### CAF official AFCON content and feeds — display-only scope; not an internal model-data grant
+
+- CAF 2027 qualifier schedule/results reporting: https://www.cafonline.com/afcon2025/news/totalenergies-caf-afcon-pamoja-2027-md-1-2-qualifiers-fixtures-kick-off-times-and-venues/.
+- CAF Terms of Service: https://www.cafonline.com/en/terms-of-service/.
+- Section 4.1 limits CAF Content to access/use on CAF Digital Platforms and grants a limited, revocable licence for private, non-commercial use. Section 4.9 grants a separate, non-transferable, royalty-free licence to display CAF feeds/CAF APIs on a website subject to attribution and other conditions; it does not expressly grant bulk local storage, redistribution, AI training or commercial model use. Third-party content may require separate rights-holder permission.
+- Decision: **HOLD / not eligible for OpenFooty CSV or model ingestion on the public terms reviewed**. A narrow website-display permission is not a general data-engine licence. Obtain written permission expressly covering automated retrieval, durable storage, derived features, model training and commercial use before any adapter or record collection.
+
