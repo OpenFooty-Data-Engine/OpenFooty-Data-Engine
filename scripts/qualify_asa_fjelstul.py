@@ -1,4 +1,3 @@
-# Qualification script revision: trigger a clean run using the corrected workflow artifact name.
 #!/usr/bin/env python3
 """Read-only, bounded qualification probes for ASA and pinned Fjelstul CSVs.
 
@@ -143,24 +142,33 @@ def audit_asa():
             item["duplicate_team_date_pairs"] = sum(n - 1 for n in pairs.values() if n > 1)
             item["latest_completed_utc"] = max(completed_dates) if completed_dates else None
             if sample_ids:
-                try:
-                    xg_payload, xg_raw = fetch_json(
-                        f"{ASA_BASE}/{code}/games/xgoals",
-                        {"game_ids": ",".join(sample_ids[:5])},
-                    )
-                    xg_rows = as_records(xg_payload)
-                    item["xg_probe"] = {
-                        "attempted": True,
-                        "records": len(xg_rows),
-                        "non_null_xg_rows": sum(
-                            1 for row in xg_rows if isinstance(row, dict)
-                            and any("xg" in k.lower() and v not in (None, "") for k, v in row.items())
-                        ),
-                        "response_sha256": hashlib.sha256(xg_raw).hexdigest(),
-                        "status": "success",
-                    }
-                except Exception as exc:
-                    item["xg_probe"] = {"attempted": True, "status": "failed", "error": str(exc)[:500]}
+                item["xg_probe"]["attempted"] = True
+                xg_errors = []
+                xg_result = None
+                # Probe individual IDs first; the comma-separated multi-ID form
+                # returned HTTP 500 in the initial qualification run.
+                for gid in sample_ids[:2]:
+                    try:
+                        xg_payload, xg_raw = fetch_json(
+                            f"{ASA_BASE}/{code}/games/xgoals", {"game_ids": gid}
+                        )
+                        xg_rows = as_records(xg_payload)
+                        xg_result = {
+                            "records": len(xg_rows),
+                            "non_null_xg_rows": sum(
+                                1 for row in xg_rows if isinstance(row, dict)
+                                and any("xg" in k.lower() and v not in (None, "") for k, v in row.items())
+                            ),
+                            "response_sha256": hashlib.sha256(xg_raw).hexdigest(),
+                            "successful_game_id": gid,
+                            "status": "success",
+                        }
+                        break
+                    except Exception as exc:
+                        xg_errors.append({"game_id": gid, "error": str(exc)[:300]})
+                item["xg_probe"] = xg_result or {
+                    "attempted": True, "status": "failed", "attempts": xg_errors
+                }
             else:
                 item["xg_probe"]["status"] = "no_game_ids_available"
         except Exception as exc:
@@ -194,6 +202,9 @@ def audit_csv(name: str, relative_path: str, expected_blob: str, expected_size: 
         duplicate_counts = {h: Counter() for h in id_candidates}
         season_values = []
         score_anomalies = 0
+        score_string_mismatches = 0
+        result_label_mismatches = 0
+        outcome_flag_mismatches = 0
         for row in reader:
             row_count += 1
             for h in headers:
@@ -207,14 +218,29 @@ def audit_csv(name: str, relative_path: str, expected_blob: str, expected_size: 
             if season:
                 season_values.append(season)
             if name == "matches.csv":
-                hs = first_value(row, "home_score", "home_goals")
-                aws = first_value(row, "away_score", "away_goals")
-                if hs is not None and aws is not None:
-                    try:
-                        if int(hs) < 0 or int(aws) < 0:
-                            score_anomalies += 1
-                    except ValueError:
+                hs = first_value(row, "home_team_score", "home_score", "home_goals")
+                aws = first_value(row, "away_team_score", "away_score", "away_goals")
+                score_text = first_value(row, "score")
+                try:
+                    h, a = int(hs), int(aws)
+                    if h < 0 or a < 0:
                         score_anomalies += 1
+                    if score_text and score_text.strip() != f"{h}-{a}":
+                        score_string_mismatches += 1
+                    expected = "H" if h > a else "A" if a > h else "D"
+                    label = str(first_value(row, "result") or "").strip().upper()
+                    if label and label not in (expected, {"H":"HOME","A":"AWAY","D":"DRAW"}[expected]):
+                        result_label_mismatches += 1
+                    for field, expected_flag in (
+                        ("home_team_win", h > a), ("away_team_win", a > h), ("draw", h == a)
+                    ):
+                        raw_flag = row.get(field)
+                        if raw_flag not in (None, ""):
+                            actual_flag = str(raw_flag).strip().lower() in ("true", "1", "yes")
+                            if actual_flag != expected_flag:
+                                outcome_flag_mismatches += 1
+                except (TypeError, ValueError):
+                    score_anomalies += 1
         item.update({
             "row_count": row_count,
             "columns": headers,
@@ -223,7 +249,11 @@ def audit_csv(name: str, relative_path: str, expected_blob: str, expected_size: 
             "season_min": min(season_values) if season_values else None,
             "season_max": max(season_values) if season_values else None,
             "negative_or_non_integer_score_rows": score_anomalies,
+            "score_string_mismatches": score_string_mismatches,
+            "result_label_mismatches": result_label_mismatches,
+            "outcome_flag_mismatches": outcome_flag_mismatches,
             "date_columns": [h for h in headers if "date" in h.lower() or "time" in h.lower()],
+            "chronology_status": "match_dates_present" if any("date" in h.lower() or "time" in h.lower() for h in headers) else "unsupported_no_match_date_field",
         })
         item["status"] = "downloaded_and_hashed"
     except Exception as exc:
@@ -242,9 +272,12 @@ def main():
         x.get("status") == "downloaded_and_hashed" and x.get("size_match") and x.get("git_blob_match")
         for x in fjelstul_files.values()
     )
+    chronology_supported = bool(fjelstul_files.get("matches.csv", {}).get("date_columns"))
     REPORT["qualification_summary"] = {
         "asa_live_payload_gate": "payloads_retrieved" if asa_ok else "blocked_or_partial",
+        "asa_xg_gate": "xg_payloads_retrieved" if all(v.get("xg_probe", {}).get("status") == "success" for v in REPORT["american_soccer_analysis"]["competitions"].values()) else "blocked_or_partial",
         "fjelstul_file_integrity_gate": "all_pinned_files_verified" if fjelstul_ok else "failed_or_incomplete",
+        "fjelstul_chronology_gate": "match_dates_present" if chronology_supported else "not_supported_by_pinned_match_file",
         "overall_decision": "not_approved_pending_independent_reconciliation_and_rights_review",
     }
     out = OUT / "asa_fjelstul_qualification.json"
