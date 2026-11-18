@@ -366,6 +366,18 @@ The first 2026 catalogue sweep (workflow #44331875403, artifact #14438688906; ZI
 
 This establishes that the same provider team object is present in LaLiga and UCL rosters as well as the expected Eredivisie roster. The subsequent official crosswalk now confirms that all 38 LaLiga rows align by date and home/away position with FC Barcelona's 38-match schedule; 32/38 opponents agree and six are misidentified. The first 11 completed scores agree 11/11. The eight UCL rows remain the previously quarantined Barcelona fixtures, with UEFA goal-event evidence showing the Barcelona scorer sequence.
 
+### Corrected roster sweep — complete
+
+The percent-encoded rerun completed successfully: workflow #44332626052, artifact #14440022645 (ZIP SHA-256 `c0d18b0bf4f6d3681f36af085efdc20173ce2086143813dc75b7fc989a3e996a`).
+
+- Catalogue entries: 88
+- Competition-season rosters checked: 88/88
+- Retrieval errors: 0
+- Team ID 356 roster occurrences: 4
+- Match rows returned for those occurrences: 80 (38 LaLiga, 8 UCL, 0 alternate UCL, 34 Eredivisie)
+
+The first 84/88 run's four errors were entirely due to the probe's URL-encoding defect. The corrected full roster sweep confirms there were no provider retrieval failures in the 2026 catalogue sweep.
+
 **Probe limitation found and fixed:** the four roster retrieval errors were caused by the probe constructing raw URLs for competition shortcuts containing spaces or non-ASCII characters (`Bundesliga 1`, `thüli-26`, `BLÖ`, `öbl`). These were client-side URL-encoding failures, not evidence of provider outages. The probe now percent-encodes shortcut and season path segments, and its regression test covers Unicode/space shortcuts.
 
 A rerun now also retrieves full single-match detail payloads for every ID 356 match in `la1`, `ucl` and `ucl2026`, retaining goal events, nested team objects and response hashes. This is needed to determine whether the LaLiga rows contain another Barcelona-style identity mismatch or a wider competition-data contamination. Do not infer the answer before inspecting that artifact.
