@@ -58,6 +58,21 @@ def main() -> None:
     check_parser.add_argument("source_id")
     check_parser.add_argument("operation")
 
+    qualify_parser = subparsers.add_parser(
+        "qualify-candidate-source",
+        help="Run a bounded read-only probe or qualify a local Football-Data.co.uk CSV",
+    )
+    qualify_parser.add_argument(
+        "source_id",
+        choices=("statsbomb", "football-data-co-uk", "openplay", "open-matchday", "worldcup26"),
+    )
+    qualify_parser.add_argument("--output-dir")
+    qualify_parser.add_argument("--local-csv")
+    qualify_parser.add_argument(
+        "--allow-incomplete", action="store_true",
+        help="Return success while preserving an explicit incomplete qualification report (diagnostic workflows only).",
+    )
+
     collect_parser = subparsers.add_parser(
         "collect-openfootball",
         help="Collect configured OpenFootball files and derive standings/performance",
@@ -131,6 +146,36 @@ def main() -> None:
             print(f"SOURCE BLOCKED: {error}")
             raise SystemExit(2) from error
         print(f"SOURCE ALLOWED: {args.source_id} / {args.operation}")
+    elif args.command == "qualify-candidate-source":
+        from .candidate_source_probes import audit_football_data_csv, probe_source
+        from .source_control import SourceControlError
+
+        output = Path(args.output_dir or f"data/qualification/{args.source_id}")
+        try:
+            if args.source_id == "football-data-co-uk":
+                if not args.local_csv:
+                    print("ERROR: --local-csv is required; automated provider downloads are not implemented.")
+                    raise SystemExit(2)
+                report = audit_football_data_csv(Path(args.local_csv), output)
+            else:
+                report = probe_source(args.source_id, output)
+        except (SourceControlError, OSError, ValueError) as error:
+            print(json.dumps({
+                "source_id": args.source_id, "decision": "BLOCKED_OR_FAILED",
+                "error": str(error), "provider_requests_sent": 0,
+            }, indent=2))
+            raise SystemExit(2) from error
+        print(json.dumps({
+            "source_id": args.source_id, "decision": report["decision"],
+            "requests_attempted": report.get("requests_attempted", 0),
+            "provider_requests_sent": report.get("provider_requests_sent", 0),
+            "report": str(output / "qualification_report.json"),
+        }, indent=2))
+        if report["decision"] not in {"QUALIFICATION_SAMPLES_CAPTURED", "LOCAL_FILE_STRUCTURALLY_READ"}:
+            if args.allow_incomplete:
+                print("WARNING: qualification remains incomplete; no data was promoted.")
+            else:
+                raise SystemExit(1)
     elif args.command == "datasets":
         from .schemas import SCHEMAS
         for name, columns in SCHEMAS.items():

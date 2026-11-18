@@ -59,3 +59,41 @@ def test_fifa_penalty_audit_is_gated_by_openligadb_switch() -> None:
     assert text.index("Enforce OpenLigaDB manual switch") < text.index(
         "Retrieve source-native result types and four penalty match details"
     )
+
+
+
+def test_11footy_release_download_and_metadata_use_runtime_gate_helpers() -> None:
+    text = _workflow("qualify-11footy-release.yml")
+    assert "python -m openfooty.elevenfooty_release download" in text
+    assert "python -m openfooty.elevenfooty_release metadata" in text
+    assert "curl --fail" not in text
+    assert "urllib.request.urlopen" not in text
+
+
+def test_candidate_source_workflow_checks_both_switches_before_probe() -> None:
+    text = _workflow("qualify-candidate-source.yml")
+    assert "global" in text
+    assert "source.get(\"enabled\")" in text
+    assert "qualification" in text
+    assert text.index("Enforce global and individual source switches") < text.index(
+        "Run bounded read-only qualification probe"
+    )
+    assert "if: steps.source_gate.outputs.enabled == 'true'" in text
+
+
+def test_candidate_live_smoke_workflow_is_switch_gated_and_bounded() -> None:
+    text = _workflow("candidate-source-live-smoke.yml")
+    assert "statsbomb" in text and "openplay" in text
+    assert "open-matchday" in text and "worldcup26" in text
+    assert "global" in text and "source.get(\"enabled\")" in text
+    assert text.index("Enforce global and individual source switches") < text.index(
+        "Probe bounded live metadata and data samples"
+    )
+    assert "if: steps.source_gate.outputs.enabled == 'true'" in text
+
+
+def test_incomplete_qualification_can_be_recorded_without_promoting_data() -> None:
+    cli = (ROOT / "src" / "openfooty" / "cli.py").read_text(encoding="utf-8")
+    assert '"--allow-incomplete"' in cli
+    assert "qualification remains incomplete" in cli
+    assert "no data was promoted" in cli

@@ -2,7 +2,7 @@
 
 OpenFooty has one central control file: `config/source_controls.json`.
 
-Every candidate source has an independent `enabled` master switch and an explicit list of permitted operations. A switch controls whether collection/qualification work may run; it does **not** grant a licence, resolve upstream provenance, remove privacy restrictions, or promote quarantined records.
+The registry has a repository-wide `global.enabled` master switch plus an independent `enabled` switch for every candidate source. The global switch blocks all eight candidates when OFF; when ON, each individual switch and operation allowlist still applies. A switch controls whether collection/qualification work may run; it does **not** grant a licence, resolve upstream provenance, remove privacy restrictions, or promote quarantined records.
 
 ## Commands
 
@@ -10,6 +10,13 @@ Show all switches and operation gates:
 
 ```bash
 openfooty source-status
+```
+
+Turn every candidate source off or on:
+
+```bash
+openfooty source-switch all-sources off
+openfooty source-switch all-sources on
 ```
 
 Turn one source off or on:
@@ -59,28 +66,52 @@ ON means the source may perform only the listed operation. It does not mean the 
 - StatsBomb research use must stay within its non-commercial research terms and attribution requirements.
 - OpenFootball's existing collection is separate and is not controlled by these eight candidate-source switches.
 
+## Candidate source qualification
+
+Run bounded, read-only qualification probes for the new remote candidates:
+
+```bash
+openfooty qualify-candidate-source statsbomb
+openfooty qualify-candidate-source openplay
+openfooty qualify-candidate-source open-matchday
+openfooty qualify-candidate-source worldcup26
+```
+
+The manual Actions workflow `Qualify candidate football source` runs the same gated probes and stores reports as artifacts. A bounded live smoke workflow also exercises these four sources after relevant changes. These probes save raw response hashes and small samples only; they do not import complete datasets or mark any competition prediction-ready.
+
+Football-Data.co.uk is deliberately local-file-only until its download and model-use permissions are resolved:
+
+```bash
+openfooty qualify-candidate-source football-data-co-uk --local-csv /path/to/league.csv
+```
+
+This checks CSV readability and row/column structure; it does not fetch data or authorize training. Written permission remains required for automated downloads and model-training use under the current source policy.
+
 ## Extending the controls
 
 Before connecting another adapter or workflow, it must call `require_source_operation(source_id, operation)` or the equivalent `operation_is_allowed` check before making network requests or writing data. A source must not be enabled for a broader operation merely because its switch is ON. Update the allowed operations only after the rights and data-quality gates are evidenced.
 
 
-## Execution-path integration status — 2026-11-18
+## Execution-path integration status — 2026-11-19
 
 The central switch registry is implemented, but an ON/OFF setting is not the same as a completed adapter. Current wiring:
 
 | Source | Wired execution path | Current scope |
 |---|---|---|
-| 11footy | Release qualification workflow; workflow now checks out the repository before reading the registry | Qualification only |
+| 11footy | Runtime-gated Python release downloader/metadata fetcher used by the workflow | Qualification only; every HTTP request checks global/source/operation gates |
 | OpenLigaDB | Collection/reconciliation CLI and read-only qualification probe | Quarantined observations and reconciliation only |
 | OpenFootAPI | Public-demo qualification probe | Public-demo qualification only |
-| openplay | No collector/adapter yet | Qualification only |
-| StatsBomb | No collector/adapter yet | Qualification and scoped non-commercial research only |
-| Football-Data.co.uk | No collector/adapter; permission follow-up only | No automated data collection or model training without written permission |
-| open-matchday | No collector/adapter yet | Qualification only |
-| worldcup26.ir | No collector/adapter yet | Qualification only |
+| openplay | Bounded read-only README/data-dictionary qualification probe | Qualification metadata only; not a complete data adapter |
+| StatsBomb | Bounded read-only competitions catalogue probe | Qualification metadata only; event/lineup data adapter not yet implemented |
+| Football-Data.co.uk | Local user-supplied CSV structural audit; no network downloader | Local qualification only; automated collection and model training remain permission-gated |
+| open-matchday | Bounded league-index and Premier League fixture-sample probe | Small sample only; no bulk league adapter |
+| worldcup26.ir | Bounded fixtures and standings JSON endpoint probe | Qualification sample only; no canonical ingestion |
 
 The scheduled Collect Football Data workflow continues to run the separate OpenFootball collector. OpenFootball is not one of the eight candidate-source switches. Its existing behaviour is not disabled by changing one of these eight settings.
 
 A source OFF must prevent new network retrieval through every applicable adapter/workflow. Offline audits of already archived evidence may remain available. As each adapter is added, its first network call and every write path must be guarded by require_source_operation or operation_is_allowed, with tests proving that OFF causes zero requests and no data writes.
 
 The manual GitHub Actions workflow updates only the selected source's enabled field. It does not modify allowed_operations, rights status, source provenance or verification state.
+
+
+The P0 runtime boundaries have been closed at the request-gating/qualification layer. Live smoke checks returned HTTP 200 for StatsBomb (80 catalogue records), open-matchday (280 fixture rows), and both worldcup26 endpoints; openplay returned HTTP 404 on both attempted raw URLs and remains explicitly blocked. OFF/no-call and ON/mock-call tests now cover all four new remote probes and 11footy's release downloader/metadata requests. The Football-Data.co.uk local audit is tested to send zero network requests. Full source-specific collection, normalization, lineage, freshness and prediction-readiness remain subsequent milestones and are not claimed complete.

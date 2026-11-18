@@ -1,0 +1,169 @@
+import json
+from pathlib import Path
+
+import pytest
+
+from openfooty import candidate_source_probes, source_control
+from openfooty.elevenfooty_release import download_release_assets, fetch_release_metadata, request_bytes
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class Response:
+    status = 200
+    headers = {"Content-Type": "application/json"}
+
+    def __init__(self, body):
+        self.body = body
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args):
+        return False
+
+    def read(self):
+        return self.body
+
+
+def config_for(tmp_path, *, global_enabled=True, source_enabled=True):
+    payload = json.loads((ROOT / "config/source_controls.json").read_text())
+    payload["global"]["enabled"] = global_enabled
+    payload["sources"]["statsbomb"]["enabled"] = source_enabled
+    payload["sources"]["openplay"]["enabled"] = source_enabled
+    payload["sources"]["open-matchday"]["enabled"] = source_enabled
+    payload["sources"]["worldcup26"]["enabled"] = source_enabled
+    payload["sources"]["football-data-co-uk"]["enabled"] = source_enabled
+    payload["sources"]["11footy"]["enabled"] = source_enabled
+    path = tmp_path / "source_controls.json"
+    path.write_text(json.dumps(payload), encoding="utf-8")
+    return path
+
+
+@pytest.mark.parametrize("source_id", sorted(candidate_source_probes.SOURCE_URLS))
+@pytest.mark.parametrize("global_enabled,source_enabled", [(False, True), (True, False)])
+def test_candidate_source_probe_switch_off_sends_no_requests(
+    tmp_path, source_id, global_enabled, source_enabled
+):
+    config = config_for(
+        tmp_path, global_enabled=global_enabled, source_enabled=source_enabled
+    )
+    calls = []
+
+    def opener(*args, **kwargs):
+        calls.append((args, kwargs))
+        return Response(b"{}")
+
+    with pytest.raises(source_control.SourceControlError) as error:
+        candidate_source_probes.probe_source(
+            source_id, tmp_path / "out", opener=opener, control_path=config
+        )
+    assert error.value.status == "SKIPPED_SOURCE_SWITCH_OFF"
+    assert calls == []
+
+
+@pytest.mark.parametrize("source_id", sorted(candidate_source_probes.SOURCE_URLS))
+def test_candidate_source_probe_on_reaches_mocked_transport(tmp_path, source_id):
+    config = config_for(tmp_path)
+    calls = []
+
+    def opener(request, timeout):
+        calls.append(request.full_url)
+        if source_id == "statsbomb":
+            body = b"[]"
+        elif source_id == "open-matchday" and request.full_url.endswith(".csv"):
+            body = b"gw,date,time,home,away\n1,2026-08-01,15:00,Home,Away\n"
+        elif source_id == "worldcup26":
+            body = b'{"events":[]}'
+        else:
+            body = b"# open dataset metadata\n"
+        return Response(body)
+
+    report = candidate_source_probes.probe_source(
+        source_id, tmp_path / "out", opener=opener, control_path=config
+    )
+    assert calls
+    assert report["requests_attempted"] == len(candidate_source_probes.SOURCE_URLS[source_id])
+    assert report["canonical_ingestion"] is False
+    assert report["model_use_authorized"] is False
+
+
+def test_football_data_local_csv_audit_never_calls_provider(tmp_path):
+    config = config_for(tmp_path)
+    source_file = tmp_path / "E0.csv"
+    source_file.write_text("Date,HomeTeam,AwayTeam,FTHG,FTAG\n01/08/26,A,B,2,1\n")
+    report = candidate_source_probes.audit_football_data_csv(
+        source_file, tmp_path / "audit", control_path=config
+    )
+    assert report["row_count"] == 1
+    assert report["provider_requests_sent"] == 0
+    assert report["canonical_ingestion"] is False
+    assert report["model_use_authorized"] is False
+
+
+def test_football_data_local_csv_is_blocked_by_switch(tmp_path):
+    config = config_for(tmp_path, global_enabled=False)
+    source_file = tmp_path / "E0.csv"
+    source_file.write_text("Date,HomeTeam,AwayTeam\n")
+    with pytest.raises(source_control.SourceControlError):
+        candidate_source_probes.audit_football_data_csv(
+            source_file, tmp_path / "audit", control_path=config
+        )
+
+
+@pytest.mark.parametrize("global_enabled,source_enabled", [(False, True), (True, False)])
+def test_11footy_runtime_gate_blocks_before_transport(
+    tmp_path, global_enabled, source_enabled
+):
+    config = config_for(
+        tmp_path, global_enabled=global_enabled, source_enabled=source_enabled
+    )
+    calls = []
+
+    def opener(*args, **kwargs):
+        calls.append((args, kwargs))
+        return Response(b'{"assets":[]}')
+
+    with pytest.raises(source_control.SourceControlError) as error:
+        request_bytes(
+            "https://api.github.com/repos/fm-devlab/11footy-dataset/releases",
+            opener=opener,
+            control_path=config,
+        )
+    assert error.value.status == "SKIPPED_SOURCE_SWITCH_OFF"
+    assert calls == []
+
+
+def test_11footy_runtime_gate_on_reaches_mocked_transport(tmp_path):
+    config = config_for(tmp_path)
+    calls = []
+
+    def opener(request, timeout):
+        calls.append(request.full_url)
+        return Response(b'{"assets":[]}')
+
+    payload = fetch_release_metadata(
+        "test-release", opener=opener, control_path=config
+    )
+    assert payload["assets"] == []
+    assert calls == [
+        "https://api.github.com/repos/fm-devlab/11footy-dataset/releases/tags/test-release"
+    ]
+
+
+def test_11footy_download_helper_gates_each_asset_and_writes_evidence(tmp_path):
+    config = config_for(tmp_path)
+    calls = []
+
+    def opener(request, timeout):
+        calls.append(request.full_url)
+        return Response(b"test-bytes")
+
+    evidence = download_release_assets(
+        "test-release", tmp_path / "evidence", opener=opener, control_path=config
+    )
+    assert len(evidence) == 3
+    assert len(calls) == 3
+    assert all((tmp_path / "evidence" / name).is_file()
+               for name in ("england.premier-league.csv.zip", "SHA256SUMS", "SHA256SUMS.sig"))

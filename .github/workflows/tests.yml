@@ -50,6 +50,63 @@ jobs:
           if-no-files-found: warn
           retention-days: 90
 
+  candidate-source-smoke:
+    name: Live candidate source qualification — ${{ matrix.source_id }}
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        source_id: [statsbomb, openplay, open-matchday, worldcup26]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install OpenFooty
+        run: python -m pip install -e .
+      - name: Enforce global and individual source switches
+        id: source_gate
+        env:
+          SOURCE_ID: ${{ matrix.source_id }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          config = json.loads(Path("config/source_controls.json").read_text())
+          source = config["sources"][os.environ["SOURCE_ID"]]
+          enabled = bool(config.get("global", {}).get("enabled", True)
+                         and source.get("enabled")
+                         and "qualification" in source.get("allowed_operations", []))
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              output.write("enabled=" + str(enabled).lower() + "\n")
+          print("Candidate source qualification: " + ("ON" if enabled else "OFF"))
+          PY
+      - name: Probe bounded live metadata and data samples
+        if: steps.source_gate.outputs.enabled == 'true'
+        env:
+          SOURCE_ID: ${{ matrix.source_id }}
+        run: |
+          if [ "$SOURCE_ID" = "openplay" ]; then
+            openfooty qualify-candidate-source "$SOURCE_ID" --output-dir "data/qualification/$SOURCE_ID" --allow-incomplete
+          else
+            openfooty qualify-candidate-source "$SOURCE_ID" --output-dir "data/qualification/$SOURCE_ID"
+          fi
+      - name: Record disabled state
+        if: steps.source_gate.outputs.enabled != 'true'
+        env:
+          SOURCE_ID: ${{ matrix.source_id }}
+        run: echo "status=SKIPPED_SOURCE_SWITCH_OFF_OR_OPERATION_NOT_ALLOWED; source=$SOURCE_ID; provider_requests_sent=0" >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload qualification evidence
+        if: always() && steps.source_gate.outputs.enabled == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: candidate-source-${{ matrix.source_id }}-${{ github.run_id }}
+          path: data/qualification/${{ matrix.source_id }}/
+          if-no-files-found: error
+          retention-days: 30
+
   football-txt-candidate-smoke:
     name: Live Football.TXT candidate smoke test
     if: github.event_name == 'pull_request' && github.head_ref == 'feature/issue-111-football-txt-adapter'
