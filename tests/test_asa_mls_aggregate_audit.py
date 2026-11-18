@@ -1,4 +1,8 @@
 from datetime import date
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts.audit_asa_mls_aggregates import build_aggregate, classify_ambiguous
 
