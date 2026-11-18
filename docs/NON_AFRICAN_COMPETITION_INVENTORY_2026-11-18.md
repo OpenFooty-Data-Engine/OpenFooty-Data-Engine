@@ -175,3 +175,12 @@ This is the broadest current-season candidate discovered so far, but it is not a
 
 - Fjelstul World Cup `matches.csv`: 1,248 rows across 30 tournaments (22 men's, 8 women's), 1930-07-13 to 2022-12-18. All 37 columns non-empty; no duplicate match keys; scores, margins and result flags internally consistent when penalty shootouts are handled separately. Independent FIFA reconciliation and upstream rights remain open.
 - Mart Jürisoo `results.csv`: 49,520 data rows (49,521 lines including header), 1872-11-30 to 2026-07-19. The final record is Spain–Argentina in the 2026 World Cup. README reports 49,459 through 2024, a 61-row discrepancy. Full programmatic duplicate/score audit remains blocked because the large file could not be downloaded into the research runtime.
+
+
+## Additional global completed-results source: Football Soccer API
+
+The current documentation advertises a free key with yesterday's completed results across all competitions (50 requests/day, 60/minute), with provider-reported archive coverage of 1,383 competitions in 171 countries. It has stable match IDs and UTC kickoff timestamps. It does not provide future fixtures, today's results or live scores on the free tier. Its terms explicitly permit models, apps, research and storage but prohibit bulk data-feed/database redistribution. Upstream source lineage is not published in the reviewed pages; no account/key has been created. See [Issue #159](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/159).
+
+## Additional recent historical source: Football Charts CC BY 4.0
+
+The static dataset (DOI 10.5281/zenodo.22295583) is reported to contain 77,067 matches across 92 leagues in 42 countries from 2023-02-17 to 2026-07-05, including four women's leagues. It provides FT/HT scores and goal timing, but no xG or lineups. The publisher's site reports 76,991 rows for the Zenodo snapshot, so exact version/hash reconciliation is required. The dataset card reports 5,848 rows without goal minutes and 78 goal-minute/full-time mismatches. It is a historical dataset, not a future fixture feed. See [Issue #160](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/160).
