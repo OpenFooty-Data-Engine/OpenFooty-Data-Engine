@@ -254,3 +254,35 @@ def test_cli_all_sources_switch_is_exposed():
     cli = (Path(__file__).resolve().parents[1] / "src" / "openfooty" / "cli.py").read_text()
     assert 'args.source_id == "all-sources"' in cli
     assert "set_global_source_enabled" in cli
+
+
+def test_openfootapi_disallowed_operation_blocks_before_provider_transport(tmp_path, monkeypatch):
+    import importlib
+
+    module = importlib.import_module("openfooty.openfootapi_probe")
+    config = _config(tmp_path, disabled="__none__")
+    payload = json.loads(config.read_text(encoding="utf-8"))
+    payload["sources"]["openfootapi"]["allowed_operations"] = []
+    config.write_text(json.dumps(payload), encoding="utf-8")
+    monkeypatch.setattr(source_control, "CONFIG_PATH", config)
+    provider_calls = []
+
+    def transport(*args, **kwargs):
+        provider_calls.append((args, kwargs))
+        return _Response()
+
+    monkeypatch.setattr(module.urllib.request, "urlopen", transport)
+    with pytest.raises(source_control.SourceControlError) as error:
+        module.request_json("/v1/health", tmp_path / "out")
+
+    assert "not allowed" in str(error.value)
+    assert provider_calls == []
+
+
+def test_openfootapi_workflow_gate_checks_qualification_operation_only():
+    workflow = (
+        Path(__file__).resolve().parents[1]
+        / ".github" / "workflows" / "qualify-openfootapi.yml"
+    ).read_text(encoding="utf-8")
+    assert '"qualification" in state.get("allowed_operations", [])' in workflow
+    assert '"reconciliation" in state.get("allowed_operations", [])' not in workflow
