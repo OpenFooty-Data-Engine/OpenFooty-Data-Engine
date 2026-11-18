@@ -81,7 +81,9 @@ def probe_source(source_id: str, output_dir: Path, *, opener: Callable = urlopen
     output_dir.mkdir(parents=True, exist_ok=True)
     results = []
     for name, url, kind in SOURCE_URLS[source_id]:
-        source_control.require_source_operation(\n            source_id, "qualification", path=control_path or source_control.CONFIG_PATH\n        )
+        source_control.require_source_operation(
+            source_id, "qualification", path=control_path or source_control.CONFIG_PATH
+        )
         status, body, error = _request(url, opener=opener)
         raw_path = output_dir / f"{source_id.replace('-', '_')}_{name}.raw"
         if body:
@@ -122,7 +124,9 @@ def probe_source(source_id: str, output_dir: Path, *, opener: Callable = urlopen
 def audit_football_data_csv(csv_path: Path, output_dir: Path, *,
                             control_path: str | Path | None = None) -> dict:
     """Qualify a user-supplied local CSV without making any provider request."""
-    source_control.require_source_operation(\n        "football-data-co-uk", "qualification", path=control_path or source_control.CONFIG_PATH\n    )
+    source_control.require_source_operation(
+        "football-data-co-uk", "qualification", path=control_path or source_control.CONFIG_PATH
+    )
     if not csv_path.is_file():
         raise FileNotFoundError(csv_path)
     with csv_path.open("r", encoding="utf-8-sig", newline="") as stream:
