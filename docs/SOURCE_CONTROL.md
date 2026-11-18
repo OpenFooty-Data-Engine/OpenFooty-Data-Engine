@@ -62,3 +62,25 @@ ON means the source may perform only the listed operation. It does not mean the 
 ## Extending the controls
 
 Before connecting another adapter or workflow, it must call `require_source_operation(source_id, operation)` or the equivalent `operation_is_allowed` check before making network requests or writing data. A source must not be enabled for a broader operation merely because its switch is ON. Update the allowed operations only after the rights and data-quality gates are evidenced.
+
+
+## Execution-path integration status — 2026-11-18
+
+The central switch registry is implemented, but an ON/OFF setting is not the same as a completed adapter. Current wiring:
+
+| Source | Wired execution path | Current scope |
+|---|---|---|
+| 11footy | Release qualification workflow; workflow now checks out the repository before reading the registry | Qualification only |
+| OpenLigaDB | Collection/reconciliation CLI and read-only qualification probe | Quarantined observations and reconciliation only |
+| OpenFootAPI | Public-demo qualification probe | Public-demo qualification only |
+| openplay | No collector/adapter yet | Qualification only |
+| StatsBomb | No collector/adapter yet | Qualification and scoped non-commercial research only |
+| Football-Data.co.uk | No collector/adapter; permission follow-up only | No automated data collection or model training without written permission |
+| open-matchday | No collector/adapter yet | Qualification only |
+| worldcup26.ir | No collector/adapter yet | Qualification only |
+
+The scheduled Collect Football Data workflow continues to run the separate OpenFootball collector. OpenFootball is not one of the eight candidate-source switches. Its existing behaviour is not disabled by changing one of these eight settings.
+
+A source OFF must prevent new network retrieval through every applicable adapter/workflow. Offline audits of already archived evidence may remain available. As each adapter is added, its first network call and every write path must be guarded by require_source_operation or operation_is_allowed, with tests proving that OFF causes zero requests and no data writes.
+
+The manual GitHub Actions workflow updates only the selected source's enabled field. It does not modify allowed_operations, rights status, source provenance or verification state.
