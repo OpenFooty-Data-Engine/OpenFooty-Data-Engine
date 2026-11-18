@@ -146,3 +146,16 @@ A public catalogue reports 61,170 men's and women's international results from 1
 - Commercial no-go/hold candidates: StatsBomb, CBF, Football-Data-derived aggregation, Fjelstul pending exact licence, African national-team dataset pending provenance
 
 No dataset bytes were ingested, no canonical mappings were created, and no source activation, training or prediction inputs changed in this verification pass.
+
+
+## 11. Post-verification workflow update — 2026-11-18
+
+The original draft PR #109 was closed as superseded because its branch had diverged substantially from current `main`. Its metadata-only workflow and script were ported onto a clean branch in PR #136.
+
+PR #136 passed Tests workflow #467 on head `98a72f35ce847b196869277f07d885d45dd7449d`. The unit test, formatting/lint and live OpenFootball source smoke-test jobs all passed; the Football.TXT candidate smoke test was skipped as not applicable. PR #136 was squash-merged into `main` as `ed13eade0f5338fb9478fdcbfcb43eff962f4f20`.
+
+The merged Wyscout workflow is a metadata-only qualification step. It runs weekly on Monday at 04:23 UTC and supports manual dispatch. It does not download dataset bytes, alter canonical data, activate a provider or change model inputs. It stops on HTTP 403/429 without retries or access-control bypass.
+
+**Execution status:** the workflow has not yet been manually dispatched and no Figshare metadata artifact exists from this workflow. The next step is to run it from GitHub Actions and review the complete item inventory, pagination, version IDs, item-level licence fields, file names/sizes and provider checksums. Provider-supplied checksums must not be described as independently recomputed. Only after the metadata report is complete and human-reviewed may a separate temporary file-integrity/schema audit be considered.
+
+Wyscout therefore remains **rights pre-check supported; data-quality/reproducibility HOLD**. No files downloaded, no research adapter, no production ingestion and no model training/prediction use.
