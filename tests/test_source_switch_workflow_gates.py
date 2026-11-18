@@ -90,3 +90,10 @@ def test_candidate_live_smoke_workflow_is_switch_gated_and_bounded() -> None:
         "Probe bounded live metadata and data samples"
     )
     assert "if: steps.source_gate.outputs.enabled == 'true'" in text
+
+
+def test_incomplete_qualification_can_be_recorded_without_promoting_data() -> None:
+    cli = (ROOT / "src" / "openfooty" / "cli.py").read_text(encoding="utf-8")
+    assert '"--allow-incomplete"' in cli
+    assert "qualification remains incomplete" in cli
+    assert "no data was promoted" in cli
