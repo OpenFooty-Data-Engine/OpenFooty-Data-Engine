@@ -199,3 +199,48 @@ Its terms say factual records may be stored and used for predictions/statistical
 7. **Reconcile every candidate's coverage against the existing non-African competition matrix**; do not count overlapping or same-family data as independent corroboration.
 8. **Publish a competition-by-competition coverage ledger** separating discovered, access-checked, rights-checked, parser-tested, independently reconciled, fresh, and prediction-ready states.
 
+
+
+### 6.7 OpenFootball regional inventory sample — selected file-level measurements
+
+The public repository trees show a broader non-African footprint than the original 19-target matrix, but all OpenFootball repositories are one CC0 source family and cannot independently corroborate each other. The following bounded parser pass counted fixture rows and rows with scores in selected files; it did not independently verify scores or kickoffs.
+
+| Region | Competition / file | Match rows | Rows with scores | Latest scored date | File schedule end |
+|---|---|---:|---:|---|---|
+| Asia | China Super League 2025 | 240 | 79 | 2025-05-05 | 2025-11-22 |
+| Asia | Japan J1 2025 | 380 | 136 | 2025-04-16 | 2025-12-06 |
+| Asia | Kazakhstan Premier League 2025 | 182 | 14 | 2025-03-09 | 2025-10-26 |
+| Middle East | Saudi Pro League 2024/25 | 306 | 267 | 2025-05-02 | 2025-05-26 |
+| North America | MLS 2025 | 510 | 164 | 2025-05-04 | 2025-10-18 |
+| North America | Liga MX 2024/25 | 340 | 340 | 2025-05-25 | 2025-05-25 |
+| Oceania | A-League 2024/25 | 176 | 169 | 2025-05-04 | 2025-05-31 |
+| North America | CONCACAF Champions Cup 2025 | 51 | 50 | 2025-05-01 | 2025-06-01 |
+| South America | Brazil Série A 2026 | 380 | 277 | 2026-09-20 | 2026-12-02 |
+| South America | Brazil Série B 2025 | 380 | 57 | 2025-05-04 | 2025-11-22 |
+| South America | Argentina top division 2025 | 240 | 240 | 2025-05-04 | 2025-05-04 |
+| South America | Colombia top division 2025 | 200 | 167 | 2025-03-27 | 2025-05-25 |
+| South America | Ecuador top division 2025 | 240 | 86 | 2025-05-04 | 2025-09-28 |
+| South America | Paraguay top division 2025 | 138 | 101 | 2025-05-04 | 2025-07-04 |
+| South America | Copa Libertadores 2026 | 147 | 126 | 2026-05-28 | 2026-11-28 |
+
+Key interpretation:
+- **No selected file passes the 14-day freshness gate as of 2026-11-18.** Brazil Série A 2026 has the newest latest-result date (2026-09-20), still 59 days old.
+- Many season files have substantial missing result rows. A fixture row with no score is not automatically a valid future fixture: it may be stale, postponed, cancelled, or simply an unfilled record.
+- China, Japan, Kazakhstan, MLS, Saudi Arabia and A-League are present as historical/current-season discovery candidates, but the sampled 2025 or 2024/25 files are stale.
+- Liga MX 2024/25 is fully scored in the sampled file, but it is an old completed season and not a current feed.
+- South America has broader coverage than the old matrix suggested (Brazil, Argentina, Colombia, Ecuador, Paraguay, Libertadores), but several files are incomplete or stale; Uruguay, Chile, Peru, Bolivia and Venezuela were not present in the sampled South America tree.
+- The 2026 Brazil Série A file contains 277 scored rows and 103 unscored rows; its schedule end is 2026-12-02. The latest scored result remains 2026-09-20, so the file is not a fresh current-result feed.
+- The 2026 Copa Libertadores file contains 126 scored rows and 21 unscored rows; its latest scored date is 2026-05-28, while the file's final schedule date is 2026-11-28.
+
+**Decision:** these files expand discovery coverage, not reliable usable coverage. Keep the source family at discovery/file-audited status until freshness, score/fixture completeness, result semantics, team identity and independent reconciliation pass. Issue #154 now tracks the wider region-by-region competition inventory and coverage ledger.
+
+## 8. Latest priority order
+
+1. **Complete the worldwide competition catalogue** under Issue #154. Replace the old 19-target list with region/country/competition/gender/tier/season-type entries; preserve the old matrix and its evidence.
+2. **Run a bounded live ASA payload probe** from a permitted runtime, starting with MLS and then NWSL/USL; record actual future/completed counts, latest updates, nulls, duplicates and independent reconciliation. No payload coverage is currently measured.
+3. **Resolve SportStatsAPI terms and source-lineage questions**, including the future-dated terms page. Only after explicit owner approval, create a free key and measure how many leagues/day can be covered within 100 requests.
+4. **Audit the schochastics Parquet and Mart Jürisoo international dataset** at pinned commits; measure rows, missingness, duplicates, team-name collisions, dates and independent sample accuracy. Resolve the 61-row README/CSV discrepancy in Mart Jürisoo.
+5. **Continue Proyecto Libero and Fjelstul World Cup file-level rights/quality checks**, with Nordic 2000–01 anomaly quarantined and all verbatim/source-restricted sheets excluded.
+6. **Resolve BrazilianFootball/Data underlying CBF docket rights** and quantify incomplete seasons before any further work.
+7. **Continue 11footy Issue #139** only after its release signature and file hashes can be independently verified.
+8. **Publish a competition-by-competition coverage ledger** separating discovered, access-checked, rights-checked, parser-tested, independently reconciled, fresh, and prediction-ready states.
