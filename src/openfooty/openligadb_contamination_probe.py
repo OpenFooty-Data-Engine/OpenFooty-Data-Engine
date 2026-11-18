@@ -4,7 +4,7 @@
 
 from __future__ import annotations
 
-from .source_control import require_source_enabled
+from .source_control import require_source_operation
 
 import argparse
 import csv
@@ -59,7 +59,7 @@ def payload_hash(value: object) -> str:
 
 def fetch_json(path: str, *, opener=urlopen, sleeper=time.sleep, delay=1.1):
     """Fetch a public endpoint politely, with bounded retry for transient errors."""
-    require_source_enabled("openligadb")
+    require_source_operation("openligadb", "reconciliation")
     request = Request(
         f"{API_ROOT}{path}",
         headers={"Accept": "application/json", "User-Agent": USER_AGENT},
