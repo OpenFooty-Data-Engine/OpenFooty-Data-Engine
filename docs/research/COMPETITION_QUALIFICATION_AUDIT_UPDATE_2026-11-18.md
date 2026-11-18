@@ -107,6 +107,32 @@ UEFA's official Barcelona schedule lists the same eight opponents, dates and fou
 
 The same provider team ID 356 / `Excelsior Rotterdam` appears in the LaLiga 2026/27 provider roster and in 38 LaLiga fixture rows. This cross-competition recurrence supports investigating the provider's shared entity identity/catalogue, not treating the UCL anomaly as an isolated display typo.
 
+### New provider single-match endpoint verification — 18 November 2026
+
+A targeted read-only run retrieved the individual OpenLigaDB match-detail endpoint for all eight affected match IDs. Run 44324445847 succeeded and uploaded artifact 14435353397 (ZIP SHA-256 `81e30c99703e28aaa97bce65c0aef098377549b6d4669a8f07e820d955e4f120`). Observation time: 2026-11-18T14:28:02.442126Z.
+
+- 8/8 single-match requests returned HTTP-success JSON objects with the requested match ID.
+- 0 retrieval/parser errors.
+- All eight detail responses independently repeat provider team ID 356 and team name `Excelsior Rotterdam` in the nested home/away team object.
+- All eight detail responses identify the competition as league ID 4946, shortcut `ucl`, season 2026.
+- After normalizing the season field's representation (integer in detail response, string in season response), all eight single-match identity records agree with the corresponding full-season record on league, kickoff, home/away team IDs and names.
+- The expanded artifact records 46 occurrences of team ID 356 across the probed season payloads: 38 LaLiga rows and eight UCL rows.
+
+Per-match raw detail response SHA-256:
+
+| Match ID | Raw response SHA-256 |
+|---:|---|
+| 87394 | `48c6f17c7658abc95a46233984e63f0cba7eb14e1deecc2e4097d6f84a8b67eb` |
+| 87409 | `3fc515fd6dbe6efb4e0d866e4e1b981d6dd4ca346768e9ddc6518954b5300b25` |
+| 87432 | `77cd79b660aa6a1d19485be1785953a75b249830980fd4dd4c61264dc3a2fa22` |
+| 87445 | `dcbf57f2253a17e2ab69776394127fc5528905fb0cf9ba38b5a558d36a9299ce` |
+| 87469 | `5d36047015e18b821c41c05f2997791356bd69f73d82b26364bf3ce0ce80efbe` |
+| 87480 | `1f252bd634f0d00b67d5ed16c49efa8eef9496be36c99711dd2a210a38060533` |
+| 87508 | `1304366897d44c531378241eaaca36a77fc7b8bc110daeb2c39b3b96642ac0e6` |
+| 87517 | `6182bbc6cfe6547cd38e381c4ba21ae9d9af7251a0da30a4ad559ee6358f401d` |
+
+**Root-cause narrowing:** the mismatch is present in the provider's own single-match API responses as well as its season API responses. This rules out the OpenFooty ingestion/entity-linking layer as the origin of the observed team label/ID assignment in these records. The deeper provider-side cause (incorrect provider catalogue/team association, source entry process, or another provider data defect) remains unknown. No mapping correction is authorized. Keep all eight UCL records quarantined; keep the 38 LaLiga rows quarantined under the existing 140-fixture contamination finding.
+
 **What is established:** provider-native season evidence labels ID 356 as Excelsior in both competitions; the eight UCL fixtures correspond to Barcelona's official schedule; Barcelona is absent from the provider's UCL roster.
 
 **What remains unresolved:** the provider-side origin of the incorrect identity association, the history of team ID 356, and whether a provider catalogue/linking operation or an earlier data-entry process caused it. The downloaded qualification artifact contains normalized match evidence and hashes, not the complete original nested API payloads or a provider maintainer explanation. Do not silently rename ID 356 to Barcelona. Keep all eight fixtures quarantined pending original payload and provider-side provenance evidence.
