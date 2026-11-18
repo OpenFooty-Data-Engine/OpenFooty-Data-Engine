@@ -170,7 +170,6 @@ def test_11footy_download_helper_gates_each_asset_and_writes_evidence(tmp_path):
                for name in ("england.premier-league.csv.zip", "SHA256SUMS", "SHA256SUMS.sig"))
 
 
-
 def test_candidate_probe_reports_zero_attempts_when_switch_is_off(tmp_path):
     config = config_for(tmp_path, global_enabled=False)
     with pytest.raises(source_control.SourceControlError):
