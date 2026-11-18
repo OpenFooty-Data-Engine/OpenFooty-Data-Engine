@@ -1,0 +1,41 @@
+name: OpenLigaDB historical team ID 356 audit
+
+on:
+  push:
+    branches:
+      - research/team356-historical-roster-audit-2026-11-18
+    paths:
+      - "src/openfooty/openligadb_team_id_history_audit.py"
+      - "tests/test_openligadb_team_id_history_audit.py"
+      - ".github/workflows/audit-openligadb-team-id-history.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: openligadb-team-id-history
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Retrieve historical competition rosters
+        run: |
+          python src/openfooty/openligadb_team_id_history_audit.py \
+            --output diagnostics/openligadb_team_id_356_history_2022_2026.json \
+            --delay-seconds 1.2
+      - name: Upload historical roster evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: openligadb-team-id-356-history-${{ github.run_id }}
+          path: diagnostics/openligadb_team_id_356_history_2022_2026.json
+          if-no-files-found: error
+          retention-days: 90
