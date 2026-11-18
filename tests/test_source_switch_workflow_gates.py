@@ -59,3 +59,23 @@ def test_fifa_penalty_audit_is_gated_by_openligadb_switch() -> None:
     assert text.index("Enforce OpenLigaDB manual switch") < text.index(
         "Retrieve source-native result types and four penalty match details"
     )
+
+
+
+def test_11footy_release_download_and_metadata_use_runtime_gate_helpers() -> None:
+    text = _workflow("qualify-11footy-release.yml")
+    assert "python -m openfooty.elevenfooty_release download" in text
+    assert "python -m openfooty.elevenfooty_release metadata" in text
+    assert "curl --fail" not in text
+    assert "urllib.request.urlopen" not in text
+
+
+def test_candidate_source_workflow_checks_both_switches_before_probe() -> None:
+    text = _workflow("qualify-candidate-source.yml")
+    assert "global" in text
+    assert "source.get(\"enabled\")" in text
+    assert "qualification" in text
+    assert text.index("Enforce global and individual source switches") < text.index(
+        "Run bounded read-only qualification probe"
+    )
+    assert "if: steps.source_gate.outputs.enabled == 'true'" in text
