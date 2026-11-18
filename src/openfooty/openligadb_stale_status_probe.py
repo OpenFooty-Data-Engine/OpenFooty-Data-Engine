@@ -18,16 +18,16 @@ BASELINE_ARTIFACT_ID = 14327160033
 BASELINE_WORKFLOW_RUN_ID = 44079406971
 BASELINE_CSV_SHA256 = "5dc0a07e40d4eda6af019ab2145a83ba874aaf3ab10b877369d5acf0675363d6"
 EXPECTED = {
-    85452: {"home": "FC Sevilla", "away": "Deportivo Alaves", "official_score": [0, 0]},
-    85449: {"home": "FC Malaga", "away": "Racing Santander", "official_score": [1, 2]},
-    85448: {"home": "Espanyol Barcelona", "away": "Deportivo A Coruña", "official_score": [0, 0]},
-    85453: {"home": "FC Valencia", "away": "Real Madrid", "official_score": [0, 3]},
-    85447: {"home": "Elche CF", "away": "Real Betis", "official_score": [0, 2]},
-    85451: {"home": "Real Sociedad", "away": "Rayo Vallecano", "official_score": [1, 0]},
-    85446: {"home": "Celta Vigo", "away": "Levante UD", "official_score": [0, 0]},
-    85454: {"home": "FC Villarreal", "away": "FC Getafe", "official_score": [2, 0]},
-    85450: {"home": "SC Cambuur", "away": "AFC Ajax", "official_score": None},
-    85445: {"home": "AZ Alkmaar", "away": "Excelsior Rotterdam", "official_score": None},
+    85452: {"home": "FC Sevilla", "home_id": 1139, "away": "Deportivo Alaves", "away_id": 4257, "official_score": [0, 0]},
+    85449: {"home": "FC Malaga", "home_id": 1284, "away": "Racing Santander", "away_id": 1278, "official_score": [1, 2]},
+    85448: {"home": "Espanyol Barcelona", "home_id": 1142, "away": "Deportivo A Coruña", "away_id": 440, "official_score": [0, 0]},
+    85453: {"home": "FC Valencia", "home_id": 434, "away": "Real Madrid", "away_id": 1133, "official_score": [0, 3]},
+    85447: {"home": "Elche CF", "home_id": 2533, "away": "Real Betis", "away_id": 1804, "official_score": [0, 2]},
+    85451: {"home": "Real Sociedad", "home_id": 1275, "away": "Rayo Vallecano", "away_id": 1802, "official_score": [1, 0]},
+    85446: {"home": "Celta Vigo", "home_id": 2175, "away": "Levante UD", "away_id": 1803, "official_score": [0, 0]},
+    85454: {"home": "FC Villareal", "home_id": 1209, "away": "FC Getafe", "away_id": 1141, "official_score": [2, 0]},
+    85450: {"home": "SC Cambuur", "home_id": 1279, "away": "AFC Ajax", "away_id": 1135, "official_score": None},
+    85445: {"home": "AZ Alkmaar", "home_id": 355, "away": "Excelsior Rotterdam", "away_id": 356, "official_score": None},
 }
 USER_AGENT = "OpenFootyDataEngine/0.3 (read-only stale-status audit; https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine)"
 
@@ -109,7 +109,7 @@ def run_probe(fetcher=fetch_json, sleeper=time.sleep, delay_seconds: float = 1.1
                 "match_id": match_id,
                 "expected_pair": expected_pair,
                 "actual_pair": actual_pair,
-                "ordered_pair_matches_expected": actual_pair == expected_pair,
+                "ordered_pair_matches_expected": actual_pair == expected_pair,\n                "ordered_team_ids_match_baseline": (\n                    [single_projection["team1_id"], single_projection["team2_id"]]\n                    == [expected["home_id"], expected["away_id"]]\n                ),
                 "expected_official_score": official_score,
                 "provider_after90_scores": after90,
                 "provider_score_matches_official": (
@@ -151,7 +151,7 @@ def run_probe(fetcher=fetch_json, sleeper=time.sleep, delay_seconds: float = 1.1
         "retrieval_error_count": len(rows) - len(successful),
         "genuine_laliga_rows_retrieved": len(genuine),
         "genuine_laliga_rows_now_finished": sum(row.get("finished_flag") is True for row in genuine),
-        "genuine_laliga_rows_still_unfinished": sum(row.get("finished_flag") is False for row in genuine),
+        "genuine_laliga_rows_still_unfinished": sum(row.get("finished_flag") is False for row in genuine),\n        "genuine_laliga_rows_with_after90_scores": sum(bool(row.get("provider_after90_scores")) for row in genuine),\n        "genuine_laliga_rows_missing_after90_scores": sum(not row.get("provider_after90_scores") for row in genuine),\n        "genuine_laliga_rows_matching_official_score": sum(row.get("provider_score_matches_official") is True for row in genuine),\n        "genuine_laliga_rows_with_team_id_pair_matching_baseline": sum(row.get("ordered_team_ids_match_baseline") is True for row in genuine),
         "genuine_laliga_rows_with_fresh_last_update_after_snapshot": sum(
             bool(row.get("last_update_utc") and row["last_update_utc"] > "2026-11-17")
             for row in genuine
