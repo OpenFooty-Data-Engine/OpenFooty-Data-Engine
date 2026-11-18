@@ -7,6 +7,8 @@ hashes, result-type evidence, and freshness indicators for human review.
 
 from __future__ import annotations
 
+from ..source_control import require_source_enabled
+
 import hashlib
 import json
 import sys
@@ -34,6 +36,7 @@ CATALOGUE_FIELDS = ("leagueId", "leagueName", "leagueShortcut", "leagueSeason")
 
 def fetch_json(path: str, *, timeout: int = 20):
     """Fetch one public JSON endpoint with a descriptive User-Agent."""
+    require_source_enabled("openligadb")
     request = Request(
         f"{API_ROOT}{path}",
         headers={"Accept": "application/json", "User-Agent": USER_AGENT},
