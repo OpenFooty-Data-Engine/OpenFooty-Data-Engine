@@ -9,6 +9,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.error import HTTPError, URLError
+from urllib.parse import quote
 from urllib.request import Request, urlopen
 
 API_ROOT = "https://api.openligadb.de"
@@ -123,7 +124,10 @@ def run_probe(
         seen.add(key)
         if delay_seconds:
             sleeper(delay_seconds)
-        roster_path = f"/getavailableteams/{shortcut}/{league_season}"
+        roster_path = (
+            f"/getavailableteams/{quote(shortcut, safe='')}/"
+            f"{quote(league_season, safe='')}"
+        )
         try:
             response = fetcher(roster_path)
             teams = response.get("payload")
@@ -172,7 +176,10 @@ def run_probe(
             "league_shortcut": shortcut,
             "league_season": league_season,
             "team_objects": [_team_projection(team) for team in target_teams],
-            "match_endpoint": f"/getmatchdata/{shortcut}/{league_season}",
+            "match_endpoint": (
+                f"/getmatchdata/{quote(shortcut, safe='')}/"
+                f"{quote(league_season, safe='')}"
+            ),
             "match_payload_sha256": None,
             "matches_involving_target_id": [],
             "match_retrieval_error": None,
