@@ -372,8 +372,8 @@ A rerun now also retrieves full single-match detail payloads for every ID 356 ma
 
 ## Next actions
 
-1. Inspect the corrected team-ID 356 sweep and 46 nested detail payloads; determine whether the 38 LaLiga rows represent Barcelona, Excelsior or wider competition contamination. Then perform targeted historical roster/fixture lookup and prepare a provider-side explanation request.
-2. Complete the remaining 198 of 306 exact kickoff checks using the latest DFL scheduling notices; pairing verification is 306/306 and all 99 completed results are checked. The 99 completed match results are now all verified; preserve the 18/18 standings aggregate match as corroborating rather than match-level proof.
+1. Inspect the corrected team-ID 356 sweep and 46 nested detail payloads; verify goal-event consistency for the 38 Barcelona-schedule LaLiga rows and eight UCL rows, investigate the six LaLiga opponent mismatches, then establish historical ID provenance and prepare a provider-side explanation request.
+2. Reconcile exact kickoffs for Matchdays 13–18 (54 fixtures), whose scheduling was confirmed by the DFL on 5 November. The other 144 fixtures in Matchdays 19–34 still await exact official scheduling; do not treat provisional date windows as kickoffs. Current exact-kickoff coverage is 108/306.
 3. Expand the retained nine-match FIFA knockout comparison slice into a full 104-row evidence ledger with official evidence URLs, explicit score-type semantics, and timezone-aware kickoff conversions. Keep the original raw 104-row provider ledger unchanged until each official row comparison is supported.
 4. Complete full-roster and full-fixture reconciliation for UCL, UEL and UECL, retaining duplicate-row anomalies.
 5. Continue Premier League, Bundesliga and LaLiga discrepancies.
