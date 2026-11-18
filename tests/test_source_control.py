@@ -1,0 +1,57 @@
+import json
+
+import pytest
+
+from openfooty.source_control import (
+    SourceControlError,
+    operation_is_allowed,
+    require_source_operation,
+    set_source_enabled,
+    source_status,
+)
+
+
+def make_config(tmp_path):
+    path = tmp_path / "source_controls.json"
+    path.write_text(json.dumps({
+        "schema_version": 1,
+        "sources": {
+            "example": {
+                "enabled": True,
+                "allowed_operations": ["qualification"],
+                "rights_status": "HOLD",
+            }
+        },
+    }))
+    return path
+
+
+def test_enabled_source_allows_only_listed_operation(tmp_path):
+    path = make_config(tmp_path)
+    assert operation_is_allowed("example", "qualification", path=path)
+    assert not operation_is_allowed("example", "collection", path=path)
+    require_source_operation("example", "qualification", path=path)
+    with pytest.raises(SourceControlError, match="not allowed"):
+        require_source_operation("example", "collection", path=path)
+
+
+def test_manual_switch_off_blocks_even_allowed_operation(tmp_path):
+    path = make_config(tmp_path)
+    state = set_source_enabled("example", False, path=path)
+    assert state["enabled"] is False
+    with pytest.raises(SourceControlError, match="is OFF"):
+        require_source_operation("example", "qualification", path=path)
+
+
+def test_manual_switch_on_restores_configured_operations(tmp_path):
+    path = make_config(tmp_path)
+    set_source_enabled("example", False, path=path)
+    state = set_source_enabled("example", True, path=path)
+    assert state["enabled"] is True
+    require_source_operation("example", "qualification", path=path)
+
+
+def test_unknown_source_fails_closed(tmp_path):
+    path = make_config(tmp_path)
+    with pytest.raises(KeyError, match="Unknown source"):
+        source_status("missing", path=path)
