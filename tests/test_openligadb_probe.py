@@ -371,7 +371,7 @@ def test_main_skips_network_when_source_switch_is_off(monkeypatch, capsys):
     def fail_if_called(*args, **kwargs):
         raise AssertionError("network probe must not run when source is OFF")
 
-    monkeypatch.setattr(openfooty_probe, "run_probe", fail_if_called)
+    monkeypatch.setattr(openligadb_probe, "run_probe", fail_if_called)
     assert openfooty_probe.main() == 0
     output = capsys.readouterr().out
     assert '"decision": "SKIPPED_SOURCE_SWITCH_OFF_OR_OPERATION_BLOCKED"' in output
