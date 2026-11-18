@@ -281,3 +281,16 @@ The terms page (last updated 2026-09-17) says API content may be copied/modified
 A sampled public `eventsnextleague` response for EPL returned only one event dated 2026-08-21 with `strStatus=NS`, null local date/time fields and no score. The web retrieval was marked as cached from roughly three months earlier, so this is not a trustworthy live freshness measurement; it does show why the feed must be live-probed before any coverage credit.
 
 **Decision:** discovery only / low priority. Do not treat TheSportsDB as a global current fixture source until a fresh permitted payload probe, per-league completeness measurement and written confirmation of storage/model-use rights are available. Do not use third-party images or logos from the API without image-by-image clearance.
+
+
+### 6.10 Cross-format discrepancy — Brazil Série A 2026
+
+The same OpenFootball season appears in two repositories:
+- `openfootball/football.json` `2026/br.1.json` at repository commit `e6744429ee395bc86f247348c6184bb08d4eb361` (2026-09-22): 380 rows, 261 with scores.
+- `openfootball/south-america` `brazil/2026_br1.txt` at repository commit `f51b2dcf5e0fab9f0abd5206ab8c24a413e67277` (2026-10-20): 380 rows, 277 with scores.
+
+After matching 379 date/home/away keys, there are **16 result-status differences**: the later Football.TXT snapshot contains completed 0-0 scores while the older JSON snapshot has null scores for those same matches. No conflicting score values were found among matches scored in both versions. One postponed match is represented with a different away-team annotation.
+
+This is evidence of **source-version drift / stale JSON synchronization**, not proof of a parser defect. The JSON count understates the later text snapshot by 16 scored results. Both snapshots still fail freshness: their latest scored date is 2026-09-20 (59 days old).
+
+**Decision:** quarantine the older JSON snapshot for this competition until its upstream source revision and 0-0 result completeness are reconciled. Do not treat JSON and Football.TXT repositories as independent sources.
