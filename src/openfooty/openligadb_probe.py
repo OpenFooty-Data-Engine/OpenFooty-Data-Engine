@@ -239,7 +239,7 @@ def summarize_league(
                     "result_name": result.get("resultName"),
                     "result_description": result.get("resultDescription"),
                     "points_team1": result.get("pointsTeam1"),
-                    "points_team2": result.get("pointsTeam2),
+                    "points_team2": result.get("pointsTeam2"),
                 }
                 for result in match.get("matchResults", [])
                 if isinstance(result, dict)
