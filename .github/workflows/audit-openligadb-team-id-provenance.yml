@@ -19,7 +19,7 @@ concurrency:
 jobs:
   provenance:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -37,8 +37,7 @@ jobs:
             --season 2026 \
             --target-team-id 356 \
             --output diagnostics/openligadb_team_id_356_provenance_2026.json \
-            --delay-seconds 1.2 \
-            --include-match-details
+            --delay-seconds 1.2
       - name: Upload team ID provenance report
         if: always()
         uses: actions/upload-artifact@v4
