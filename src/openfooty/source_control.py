@@ -11,6 +11,22 @@ CONFIG_PATH = Path(__file__).resolve().parents[2] / "config" / "source_controls.
 class SourceControlError(RuntimeError):
     """Raised when a source is disabled or an operation is not permitted."""
 
+    def __init__(self, message: str, *, status: str = "SOURCE_OPERATION_BLOCKED"):
+        super().__init__(message)
+        self.status = status
+
+
+def require_source_enabled(
+    source_id: str, *, path: str | Path | None = None
+) -> None:
+    """Fail closed before any provider request when its master switch is OFF."""
+    state = source_status(source_id, path=path or CONFIG_PATH)
+    if not state["enabled"]:
+        raise SourceControlError(
+            f"SKIPPED_SOURCE_SWITCH_OFF: {source_id} provider request was not sent.",
+            status="SKIPPED_SOURCE_SWITCH_OFF",
+        )
+
 
 def load_source_controls(path: str | Path = CONFIG_PATH) -> dict[str, Any]:
     config_path = Path(path)
@@ -43,7 +59,10 @@ def require_source_operation(
 ) -> None:
     state = source_status(source_id, path=path)
     if not state["enabled"]:
-        raise SourceControlError(f"Source '{source_id}' is OFF; enable it before {operation}.")
+        raise SourceControlError(
+            f"SKIPPED_SOURCE_SWITCH_OFF: {source_id} is OFF; {operation} was not run.",
+            status="SKIPPED_SOURCE_SWITCH_OFF",
+        )
     if operation not in state.get("allowed_operations", []):
         raise SourceControlError(
             f"Operation '{operation}' is not allowed for '{source_id}'. "
