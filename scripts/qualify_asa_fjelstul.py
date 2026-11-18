@@ -1,3 +1,4 @@
+# Qualification script revision: trigger a clean run using the corrected workflow artifact name.
 #!/usr/bin/env python3
 """Read-only, bounded qualification probes for ASA and pinned Fjelstul CSVs.
 
