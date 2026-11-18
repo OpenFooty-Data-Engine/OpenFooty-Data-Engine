@@ -39,16 +39,14 @@ The runtime tests exercise the existing OpenFootAPI/OpenLigaDB paths, all four n
 
 11footy asset downloads and release metadata now pass through the Python runtime-gated helper; the workflow retains an early skip gate and installs the package before use. A workflow-level test confirms there are no direct curl or urllib HTTP calls left in the workflow. Candidate remote probes have a manual Actions workflow with both global and per-source preflight gates.
 
-The other five candidates currently have no network entry point in this repository. Their switches are isolated in configuration, but there is no adapter request path to exercise until implementation. P0 does not claim otherwise.
+P0 request-gating coverage now includes all eight candidates: 11footy release assets and metadata; OpenFootAPI demo; OpenLigaDB probes, audits and adapter; StatsBomb catalogue; openplay documentation; open-matchday index/sample; worldcup26 fixtures/standings; and Football-Data.co.uk local CSV auditing (zero network requests by design). The five formerly adapter-less candidates now have bounded qualification paths, not full data collection adapters. Their full match, team, event and player ingestion remains future implementation work.
 
-The five sources without adapters (StatsBomb, Football-Data.co.uk, openplay, open-matchday and worldcup26) still have no request path to exercise. Their global/per-source switch state is tested centrally, but they are not represented as runtime-tested providers. Adding their adapters remains separate implementation work.
-
-P0 is complete only after the global OFF/no-call tests, per-source OFF/no-call tests, ON/mock-call tests, workflow-gate tests, existing source-control tests and required CI checks pass on the PR head. The 11footy shell workflow is structurally tested rather than live-dispatched; do not describe that as a live provider OFF/ON experiment.
+P0 acceptance evidence includes global OFF/no-call and individual OFF/no-call tests, ON/mock-call tests, workflow-gate tests, existing source-control tests, successful main-branch CI, and live smoke checks. 11footy has runtime OFF/ON mock tests at the exact transport helper, while its workflow is not yet proven through a dedicated live OFF dispatch.
 
 
 ## Live qualification smoke evidence — 2026-11-18
 
-The bounded candidate-source smoke workflow ran against the four remote endpoints (run `44411975393`):
+The merged main-branch candidate-source workflow (run `44412647296`) and PR validation run (`44412646965`) completed with all four candidate qualification jobs successful. The earlier bounded candidate-source smoke run (`44411975393`) provided the following detailed result summary:
 
 | Source | Live result | Evidence |
 |---|---|---|
@@ -60,3 +58,8 @@ The bounded candidate-source smoke workflow ran against the four remote endpoint
 The openplay probe correctly remains an incomplete qualification and is non-blocking in the matrix workflow so one unavailable candidate does not hide successful results from the other providers. It is not marked live-qualified. The two raw URLs must be revalidated against the maintainer's current public release location before any retry. All successful probes are limited metadata/sample checks; no canonical ingestion or model-use authorization resulted.
 
 11footy's asset and metadata request functions now have immediate runtime source gates and mocked OFF/ON transport tests. The workflow invokes those helpers rather than calling curl/urllib directly. A live workflow-dispatch OFF experiment was not run; the no-request behaviour is demonstrated by runtime tests.
+
+
+## Diagnostics correction
+
+The first live qualification workflow output exposed a reporting bug: its CLI printed `provider_requests_sent: 0` despite `requests_attempted` showing one or more requests. The report schema now uses the explicit `provider_requests_attempted` counter, equal to the number of HTTP transport invocations; local Football-Data.co.uk CSV checks remain zero. A request attempt is not proof that the remote server received or processed the request. This correction is covered by tests.
