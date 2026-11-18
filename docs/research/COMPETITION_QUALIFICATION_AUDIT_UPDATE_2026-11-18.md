@@ -372,7 +372,7 @@ The inspected sample includes 18 UEL and 18 UECL Matchday 4 fixtures/results. Th
 ## Qualification decisions and safeguards
 
 - OpenLigaDB remains `probe_only`.
-- World Cup 2026 remains held: all 104 fixture pairings and final outcomes match FIFA after cumulative penalty-score normalization (104/104); no penalty tally discrepancy remains. The 95 rows without explicit `After90Minutes` remain unverified for regulation-time semantics, and the resultTypeID/resultTypeKind metadata inconsistency requires clarification. No results are promoted.
+- World Cup 2026 remains held: all 104 fixture pairings and final outcomes match FIFA after cumulative penalty-score normalization (104/104); no penalty tally discrepancy remains. The 95 rows without explicit `After90Minutes` remain unverified for regulation-time semantics, and the documented legacy resultTypeID/resultTypeKind difference must be handled by using resultTypeKind. No result-type defect is inferred. No results are promoted.
 - 2. Bundesliga remains unqualified: 306/306 ordered pairings are now checked against the DFL fixture-list baseline; 99/99 completed results and 162/306 exact kickoff instants are checked. Full-season gates remain open.
 - UCL remains unqualified; eight Barcelona schedule fixtures are attached to provider ID 356 labelled Excelsior.
 - UEL and UECL remain unqualified; matchday spot checks do not replace full-season validation.
