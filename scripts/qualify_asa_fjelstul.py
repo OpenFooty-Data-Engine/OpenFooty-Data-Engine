@@ -365,15 +365,17 @@ def season_start(value):
     return match.group(0) if match else None
 
 def audit_sean_elvidge_reference_bridge():
-    """Aggregate-only exact-key chronology bridge; never stores matched dates/rows."""
+    """Aggregate-only exact-key and dated club-alias bridge; never stores match rows."""
     sean_url = "https://raw.githubusercontent.com/seanelvidge/England-football-results/main/EnglandLeagueResults.csv"
+    names_url = "https://raw.githubusercontent.com/seanelvidge/England-football-results/main/EnglishTeamNamePeriods.csv"
     fjel_url = (
         "https://raw.githubusercontent.com/jfjelstul/englishfootball/"
         + FJELSTUL_COMMIT + "/data-csv/matches.csv"
     )
     result = {
-        "mode": "reference_only_aggregate_matching",
+        "mode": "reference_only_aggregate_matching_with_dated_alias_experiment",
         "sean_source_url": sean_url,
+        "name_periods_source_url": names_url,
         "fjelstul_source_url": fjel_url,
         "sean_rows": 0,
         "fjelstul_rows_examined": 0,
@@ -382,13 +384,28 @@ def audit_sean_elvidge_reference_bridge():
         "unmatched_matches": 0,
         "missing_key_fields": 0,
         "matched_rows_with_missing_date": 0,
+        "alias_period_rows": 0,
+        "alias_resolved_team_sides": 0,
+        "alias_ambiguous_team_sides": 0,
+        "alias_unresolved_team_sides": 0,
+        "alias_new_unique_matches": 0,
+        "alias_ambiguous_fixture_matches": 0,
+        "alias_unmatched_after_resolution": 0,
         "match_dates_written_to_report": False,
         "source_rows_written_to_report": False,
-        "normalization": "Unicode ASCII-folding, lowercase alphanumeric tokens, exact home/away/score/season-start key",
+        "normalization": "Unicode ASCII-folding, lowercase alphanumeric tokens; exact home/away/score/season-start key",
+        "alias_policy": "Exact published Name-to-Team mapping only, constrained by StartDate/EndDate season-year overlap; ambiguous aliases are never guessed",
+        "aggregate_diagnostics": {
+            "unmatched_by_season": {},
+            "unmatched_home_names_top20": {},
+            "unmatched_away_names_top20": {},
+        },
         "limitations": [
-            "Exact-name matching only; aliases and fuzzy matches are deliberately not guessed.",
+            "Exact-name matching is the baseline; aliases are tested separately and do not silently rewrite source records.",
+            "Name-period records are a secondary mapping aid from the same Sean Elvidge repository, not independent score evidence.",
+            "Season-year overlap is coarser than match-day chronology because the Fjelstul match file has no individual match date.",
             "A unique cross-source key is a candidate chronology bridge, not independent proof of upstream rights.",
-            "No source rows, team-level match records, or reconstructed dates are retained.",
+            "No source rows, scores, reconstructed dates, or team-level match records are retained.",
         ],
     }
     try:
@@ -411,6 +428,45 @@ def audit_sean_elvidge_reference_bridge():
             key = (season, home, away, hg, ag)
             candidates.setdefault(key, []).append(row.get("Date"))
 
+        req = urllib.request.Request(names_url, headers={"User-Agent": "OpenFooty-Qualification/1.0"})
+        with urllib.request.urlopen(req, timeout=120) as response:
+            names_data = response.read()
+        aliases = {}
+        for row in csv.DictReader(names_data.decode("utf-8-sig").splitlines()):
+            result["alias_period_rows"] += 1
+            alias = normalize_team_name(row.get("Name"))
+            canonical = normalize_team_name(row.get("Team"))
+            if not alias or not canonical:
+                continue
+            start_match = __import__("re").search(r"(18|19|20)\\d{2}", str(row.get("StartDate") or ""))
+            end_match = __import__("re").search(r"(18|19|20)\\d{2}", str(row.get("EndDate") or ""))
+            aliases.setdefault(alias, []).append({
+                "team": canonical,
+                "start": int(start_match.group(0)) if start_match else None,
+                "end": int(end_match.group(0)) if end_match else None,
+            })
+
+        def resolve_alias(value, year):
+            key = normalize_team_name(value)
+            active = [
+                item for item in aliases.get(key, [])
+                if (item["start"] is None or year >= item["start"])
+                and (item["end"] is None or year <= item["end"])
+            ]
+            teams = sorted({item["team"] for item in active})
+            if len(teams) == 1:
+                result["alias_resolved_team_sides"] += 1
+                return teams[0], "resolved"
+            if len(teams) > 1:
+                result["alias_ambiguous_team_sides"] += 1
+                return None, "ambiguous"
+            result["alias_unresolved_team_sides"] += 1
+            return key, "unresolved"
+
+        unmatched_seasons = Counter()
+        unmatched_home = Counter()
+        unmatched_away = Counter()
+        alias_seen = set()
         req = urllib.request.Request(fjel_url, headers={"User-Agent": "OpenFooty-Qualification/1.0"})
         with urllib.request.urlopen(req, timeout=180) as response:
             fjel_data = response.read()
@@ -429,19 +485,48 @@ def audit_sean_elvidge_reference_bridge():
             if not (season and home and away):
                 result["missing_key_fields"] += 1
                 continue
-            matches = candidates.get((season, home, away, hg, ag), [])
+            base_key = (season, home, away, hg, ag)
+            matches = candidates.get(base_key, [])
             if len(matches) == 1:
                 result["exact_unique_matches"] += 1
                 if not matches[0]:
                     result["matched_rows_with_missing_date"] += 1
-            elif len(matches) > 1:
+                continue
+            if len(matches) > 1:
                 result["ambiguous_matches"] += 1
+                continue
+
+            unmatched_seasons[season] += 1
+            unmatched_home[home] += 1
+            unmatched_away[away] += 1
+
+            resolved_home, home_status = resolve_alias(row.get("home_team_name"), int(season))
+            resolved_away, away_status = resolve_alias(row.get("away_team_name"), int(season))
+            if home_status == "ambiguous" or away_status == "ambiguous":
+                result["alias_ambiguous_fixture_matches"] += 1
+                continue
+            alias_key = (season, resolved_home, resolved_away, hg, ag)
+            alias_matches = candidates.get(alias_key, [])
+            if len(alias_matches) == 1:
+                result["alias_new_unique_matches"] += 1
+                alias_seen.add(alias_key)
+            elif len(alias_matches) > 1:
+                result["alias_ambiguous_fixture_matches"] += 1
             else:
-                result["unmatched_matches"] += 1
+                result["alias_unmatched_after_resolution"] += 1
+
+        result["unmatched_matches"] = sum(unmatched_seasons.values())
         total = result["fjelstul_rows_examined"]
         result["unique_match_rate"] = round(result["exact_unique_matches"] / total, 6) if total else None
         result["ambiguous_rate"] = round(result["ambiguous_matches"] / total, 6) if total else None
         result["unmatched_rate"] = round(result["unmatched_matches"] / total, 6) if total else None
+        result["alias_additional_unique_match_rate"] = round(result["alias_new_unique_matches"] / total, 6) if total else None
+        result["combined_unique_match_rate"] = round((result["exact_unique_matches"] + result["alias_new_unique_matches"]) / total, 6) if total else None
+        result["aggregate_diagnostics"] = {
+            "unmatched_by_season": dict(sorted(unmatched_seasons.items())),
+            "unmatched_home_names_top20": dict(unmatched_home.most_common(20)),
+            "unmatched_away_names_top20": dict(unmatched_away.most_common(20)),
+        }
         result["status"] = "completed"
     except Exception as exc:
         result["status"] = "failed"
