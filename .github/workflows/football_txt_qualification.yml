@@ -2,6 +2,17 @@ name: Qualify OpenFootball Football.TXT Candidates
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "17 5 * * 1"
+  push:
+    branches:
+      - main
+    paths:
+      - "src/openfooty/adapters/openfootball_text.py"
+      - "src/openfooty/adapters/openfootball_text_git.py"
+      - "src/openfooty/football_txt_catalogue.py"
+      - "config/openfootball_text_candidates.toml"
+      - ".github/workflows/football_txt_qualification.yml"
   pull_request:
     paths:
       - "src/openfooty/adapters/openfootball_text.py"
