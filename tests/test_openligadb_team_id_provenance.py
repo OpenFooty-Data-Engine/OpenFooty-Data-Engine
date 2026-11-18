@@ -117,3 +117,45 @@ def test_probe_percent_encodes_unicode_and_space_in_competition_shortcuts():
     assert "/getmatchdata/Liga%20%C3%96/2026" in calls
     assert report["target_team_id_occurrence_count"] == 1
     assert report["retrieval_errors"] == []
+
+
+
+def test_probe_retains_nested_match_detail_payloads_when_requested():
+    catalogue = [
+        {"leagueId": 1, "leagueName": "LaLiga", "leagueShortcut": "la1", "leagueSeason": "2026"}
+    ]
+    match = {
+        "matchID": 11,
+        "team1": {"teamId": 356, "teamName": "Excelsior Rotterdam"},
+        "team2": {"teamId": 44, "teamName": "Opponent"},
+        "matchDateTimeUTC": "2026-09-01T19:00:00Z",
+        "matchResults": [],
+    }
+    detail = {
+        **match,
+        "goals": [{"goalID": 1, "goalGetterName": "Player A", "matchMinute": 12}],
+    }
+
+    def fetcher(path):
+        if path == "/getavailableleagues/2026":
+            return response(catalogue)
+        if path == "/getavailableteams/la1/2026":
+            return response([{"teamId": 356, "teamName": "Excelsior Rotterdam"}])
+        if path == "/getmatchdata/la1/2026":
+            return response([match])
+        if path == "/getmatchdata/11":
+            return response(detail, "detail-hash")
+        raise AssertionError(f"Unexpected endpoint: {path}")
+
+    report = run_probe(
+        fetcher=fetcher,
+        sleeper=lambda _: None,
+        delay_seconds=1.0,
+        include_match_details=True,
+    )
+    occurrence = report["target_team_id_occurrences"][0]
+
+    assert report["match_details_requested"] is True
+    assert report["match_details_retrieved"] == 1
+    assert occurrence["match_details"][0]["detail_body_sha256"] == "detail-hash"
+    assert occurrence["match_details"][0]["payload"]["goals"][0]["goalGetterName"] == "Player A"
