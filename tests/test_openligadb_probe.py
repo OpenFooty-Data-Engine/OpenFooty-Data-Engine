@@ -106,10 +106,30 @@ def test_run_probe_uses_only_available_candidate_shortcuts_and_does_not_ingest()
                     "matchResults": [],
                     "team1": {"teamId": 10, "teamName": "Alpha"},
                     "team2": {"teamId": 20, "teamName": "Beta"},
-                }
+                },
+                {
+                    "matchID": 87394,
+                    "matchDateTimeUTC": "2026-09-09T16:45:00Z",
+                    "matchIsFinished": True,
+                    "matchResults": [],
+                    "team1": {"teamId": 356, "teamName": "Excelsior Rotterdam"},
+                    "team2": {"teamId": 1770, "teamName": "Feyenoord Rotterdam"},
+                },
             ]
         if path == "/getmatchdata/la1/2026":
             return []
+        if path.startswith("/getmatchdata/") and path.rsplit("/", 1)[-1].isdigit():
+            match_id = int(path.rsplit("/", 1)[-1])
+            return {
+                "matchID": match_id,
+                "leagueId": 8,
+                "leagueShortcut": "pl",
+                "leagueSeason": 2026,
+                "matchDateTimeUTC": "2026-09-09T16:45:00Z",
+                "team1": {"teamId": 356, "teamName": "Excelsior Rotterdam"},
+                "team2": {"teamId": 1770, "teamName": "Feyenoord Rotterdam"},
+                "matchResults": [],
+            }
         raise AssertionError(f"Unexpected request: {path}")
 
     report = run_probe(fetcher=fake_fetch)
@@ -119,6 +139,14 @@ def test_run_probe_uses_only_available_candidate_shortcuts_and_does_not_ingest()
         "/getresulttypes",
         "/getmatchdata/pl/2026",
         "/getmatchdata/la1/2026",
+        "/getmatchdata/87394",
+        "/getmatchdata/87409",
+        "/getmatchdata/87432",
+        "/getmatchdata/87445",
+        "/getmatchdata/87469",
+        "/getmatchdata/87480",
+        "/getmatchdata/87508",
+        "/getmatchdata/87517",
     ]
     assert report["available_candidate_shortcuts"] == ["pl", "la1"]
     assert "bl1" in report["unavailable_candidate_shortcuts"]
@@ -132,6 +160,11 @@ def test_run_probe_uses_only_available_candidate_shortcuts_and_does_not_ingest()
     assert report["decision"] == "discovered_only_requires_independent_reconciliation"
     assert report["global_result_types"] == [{"resultTypeID": 2, "resultTypeKind": "After90Minutes"}]
     assert len(report["league_reports"]) == 2
+    assert len(report["identity_match_details"]) == 8
+    assert report["identity_match_errors"] == []
+    assert report["identity_match_details"][0]["detail_identity"]["team1_id"] == 356
+    assert report["identity_match_details"][0]["raw_payload_sha256"]
+    assert report["identity_match_details"][0]["detail_matches_season_identity"] is True
 
 
 def test_run_probe_does_not_treat_wrong_field_casing_as_unavailable_competitions():
@@ -206,3 +239,116 @@ def test_summarize_league_flags_duplicate_result_kinds_and_missing_regulation_sc
         {"result_type_id": 2, "result_name": None, "points_team1": 1, "points_team2": 0},
         {"result_type_id": 2, "result_name": None, "points_team1": 2, "points_team2": 1},
     ]
+
+
+
+def test_summarize_league_keeps_extra_time_and_penalties_separate_from_regulation():
+    report = summarize_league(
+        {"leagueId": 77, "leagueName": "Knockout Cup", "leagueShortcut": "cup"},
+        [
+            {
+                "matchID": 7701,
+                "matchIsFinished": True,
+                "matchResults": [
+                    {"resultTypeKind": "After90Minutes", "resultTypeID": 2, "pointsTeam1": 1, "pointsTeam2": 1},
+                    {"resultTypeKind": "AfterExtraTime", "resultTypeID": 4, "pointsTeam1": 2, "pointsTeam2": 1},
+                ],
+            },
+            {
+                "matchID": 7702,
+                "matchIsFinished": True,
+                "matchResults": [
+                    {"resultTypeKind": "After90Minutes", "resultTypeID": 2, "pointsTeam1": 0, "pointsTeam2": 0},
+                    {"resultTypeKind": "AfterPenalties", "resultTypeID": 5, "pointsTeam1": 4, "pointsTeam2": 3},
+                ],
+            },
+            {
+                "matchID": 7703,
+                "matchIsFinished": True,
+                "matchResults": [
+                    {"resultTypeKind": "Unknown", "resultTypeID": 99, "pointsTeam1": 3, "pointsTeam2": 2},
+                ],
+            },
+        ],
+        observed_at_utc="2026-11-18T00:00:00Z",
+    )
+
+    assert report["finished_flag_rows"] == 3
+    assert report["finished_with_after_90_minutes"] == 2
+    assert report["finished_with_after_extra_time"] == 1
+    assert report["finished_with_after_penalties"] == 1
+    assert report["finished_without_after_90_minutes"] == 1
+    assert report["finished_with_unknown_result_kind"] == 1
+    assert report["matches_by_result_type_kind"] == {
+        "After90Minutes": 2,
+        "AfterExtraTime": 1,
+        "AfterPenalties": 1,
+        "Unknown": 1,
+    }
+
+
+def test_summarize_league_exports_complete_fixture_identity_and_roster_evidence():
+    report = summarize_league(
+        {"leagueId": 8, "leagueName": "Premier League", "leagueShortcut": "pl"},
+        [
+            {
+                "matchID": 1,
+                "matchDateTimeUTC": "2026-08-01T12:00:00Z",
+                "matchIsFinished": True,
+                "lastUpdateDateTime": "2026-08-01T15:00:00Z",
+                "team1": {"teamId": 10, "teamName": "Alpha"},
+                "team2": {"teamId": 20, "teamName": "Beta"},
+                "matchResults": [
+                    {"resultTypeKind": "After90Minutes", "pointsTeam1": 2, "pointsTeam2": 0}
+                ],
+            },
+            {
+                "matchID": 2,
+                "matchDateTimeUTC": "2026-08-08T12:00:00Z",
+                "matchIsFinished": False,
+                "lastUpdateDateTime": None,
+                "team1": {"teamId": 30, "teamName": "Gamma"},
+                "team2": {"teamId": 10, "teamName": "Alpha"},
+                "matchResults": [],
+            },
+        ],
+        observed_at_utc="2026-11-18T00:00:00Z",
+    )
+
+    assert report["team_roster_rows"] == 3
+    assert {row["team_name"] for row in report["team_roster"]} == {"Alpha", "Beta", "Gamma"}
+    assert len(report["fixture_evidence"]) == 2
+    assert report["fixture_evidence"][0]["match_id"] == 1
+    assert report["fixture_evidence"][0]["results"][0]["result_type_kind"] == "After90Minutes"
+    assert report["fixture_evidence"][1]["team1_name"] == "Gamma"
+    assert report["fixture_evidence"][1]["last_update_utc"] is None
+
+
+def test_fixture_evidence_preserves_native_result_row_identifiers():
+    report = summarize_league(
+        {"leagueId": 8, "leagueName": "Premier League", "leagueShortcut": "pl"},
+        [{
+            "matchID": 101,
+            "matchDateTimeUTC": "2026-08-01T12:00:00Z",
+            "matchIsFinished": True,
+            "team1": {"teamId": 1, "teamName": "Alpha"},
+            "team2": {"teamId": 2, "teamName": "Beta"},
+            "matchResults": [{
+                "resultID": 5001,
+                "resultOrderID": 2,
+                "resultTypeID": 2,
+                "resultTypeKind": "After90Minutes",
+                "resultName": "Endergebnis",
+                "resultDescription": "after official time",
+                "pointsTeam1": 2,
+                "pointsTeam2": 1,
+            }],
+        }],
+        observed_at_utc="2026-11-18T00:00:00Z",
+    )
+
+    result = report["fixture_evidence"][0]["results"][0]
+    assert result["result_id"] == 5001
+    assert result["result_order_id"] == 2
+    assert result["result_type_id"] == 2
+    assert result["result_description"] == "after official time"
