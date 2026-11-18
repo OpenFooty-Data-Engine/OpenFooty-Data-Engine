@@ -592,3 +592,25 @@ This screen targets the Layer 7 gap (possession, shots, corners, lineups and mat
 #### Decision and next action
 
 Cornerflick is the next best Layer 7 lead to qualify, but it is **not approved** until upstream rights are confirmed. World Football Database and Gamblistics Lab remain held. No provider was activated, no source status was promoted, and no canonical/training/prediction data changed. The next step is to seek written permission/provenance clarification for Cornerflick while continuing OpenLigaDB M3 verification and the existing SportScore permission/schema work.
+
+### Additional M2 candidate screen — LiveScoreFootball / worldcup26.ir (reviewed 2026-11-18)
+
+#### LiveScoreFootball — promising no-key England/Spain API; HOLD pending data rights and upstream lineage
+
+- Public API guide: https://worldcup26.ir/football-api ; API docs: https://worldcup26.ir/api-docs/ ; source repository: https://github.com/rezarahiminia/livescoreFootball
+- The repository describes public read endpoints without an API key currently required and documents stored fixtures/results, scoreboard/live status, standings, match summaries, clubs, and play-by-play. It states that current verified coverage focuses on England and Spain, including Premier League, EFL competitions, FA Cup, LaLiga, LaLiga 2, Copa del Rey and women's competitions.
+- The service architecture explicitly separates its customer API from a separate external listener that fetches upstream data and writes normalized MongoDB documents. The public README and upstream-data contract do not identify the actual upstream provider(s), the listener repository, or record-level source lineage. Therefore, its LaLiga coverage cannot yet be treated as independent corroboration of OpenLigaDB or another source.
+- GitHub repository metadata reports no recognized repository licence; the README's ISC statement concerns the software code, not a demonstrated licence for the underlying match records. No explicit data redistribution, durable storage, model-training or commercial-use grant was found in the reviewed public material.
+- The repository was created in February 2026 and last pushed in September 2026; the public README says additional leagues are enabled only after their data coverage is verified. That is a useful engineering approach, but it does not substitute for our own live coverage/freshness and quality checks.
+- Decision: **HOLD / upstream_lineage_and_data_rights_pending**. This is a promising candidate for a later read-only LaLiga and Premier League coverage probe only after the operator identifies each upstream provider and confirms in writing the required automated access, long-term CSV retention, model-training/derived analytics and commercial product rights. Do not ingest, mirror, use for prediction, or count it as independent corroboration before those gates pass. No API request or data download was made in this screen.
+
+#### SportScore public API — no-key access confirmed; existing hold unchanged
+
+- API-specific terms (last updated 2026-04-23): https://sportscore.com/developers/terms/ ; API reference: https://sportscore.com/developers/api/
+- The API-specific terms allow the free public API without a key for personal/open-source/non-commercial projects and early-stage commercial projects that display a visible, crawlable, dofollow “Powered by SportScore” link on every surface using the data. They allow caching and derived analytics, but prohibit rehosting raw responses as a competing feed and redistribution of bulk datasets. The terms state approximately 10,000 requests per 24 hours per IP and no SLA.
+- SportScore says its records are aggregated from multiple upstream providers and do not guarantee accuracy. The outstanding question for this project remains whether private, long-lived CSV archival and model-training use of bulk match records fit the permitted caching/derived-analytics terms.
+- Decision: **HOLD / written_scope_clarification_pending**, unchanged from the earlier register entry. Do not treat it as an unrestricted bulk CSV source or activate an adapter until the provider confirms the project's exact storage and model-use case in writing.
+
+#### Screening outcome and source decision
+
+No replacement source is approved in this screen. LiveScoreFootball remains a technical candidate, not a qualified data provider; SportScore remains held under its API-specific terms. OpenLigaDB La Liga remains quarantined following the reproduced live stale-status and competition-contamination failures. Continue using official LALIGA pages as targeted verification references only, not as an automated bulk ingestion feed. No provider status, competition readiness, canonical data, training data or prediction inputs are changed.
