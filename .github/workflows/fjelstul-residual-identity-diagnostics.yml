@@ -1,0 +1,56 @@
+name: Fjelstul residual identity diagnostics
+
+on:
+  push:
+    branches:
+      - research/asa-fjelstul-qualification
+    paths:
+      - "scripts/audit_fjelstul_residual_identities.py"
+      - "tests/test_fjelstul_residual_identity_audit.py"
+      - ".github/workflows/fjelstul-residual-identity-diagnostics.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  aggregate-diagnostics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test and lint tools
+        run: python -m pip install pytest ruff
+      - name: Run residual classification tests
+        run: pytest -q tests/test_fjelstul_residual_identity_audit.py
+      - name: Lint and compile audit
+        run: |
+          ruff check scripts/audit_fjelstul_residual_identities.py tests/test_fjelstul_residual_identity_audit.py
+          python -m py_compile scripts/audit_fjelstul_residual_identities.py
+      - name: Retrieve pinned data and build aggregate-only diagnostics
+        run: python scripts/audit_fjelstul_residual_identities.py
+      - name: Enforce privacy and denominator invariants
+        run: |
+          python - <<'PY'
+          import json
+          p=json.load(open("qualification-evidence/fjelstul_residual_identity_diagnostics.json", encoding="utf-8"))
+          assert p["raw_match_rows_written"] is False
+          assert p["team_names_written"] is False
+          assert p["scores_written"] is False
+          assert p["match_dates_written"] is False
+          assert sum(p["unresolved_occurrence_counts_by_primary_cause"].values()) == p["denominators"]["unresolved_team_side_occurrences"]
+          assert sum(p["unresolved_unique_side_counts_by_primary_cause"].values()) == p["denominators"]["unresolved_unique_season_name_sides"]
+          assert p["chronology"]["status"] == "not_testable_from_pinned_matches_csv"
+          assert p["decision"].startswith("research_only_hold")
+          print(json.dumps({"denominators":p["denominators"],"causes":p["unresolved_unique_side_counts_by_primary_cause"],"decision":p["decision"]},indent=2))
+          PY
+      - name: Upload aggregate-only diagnostics
+        uses: actions/upload-artifact@v4
+        with:
+          name: fjelstul-residual-identity-diagnostics
+          path: qualification-evidence/fjelstul_residual_identity_diagnostics.json
+          if-no-files-found: error
+          retention-days: 90
