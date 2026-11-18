@@ -37,7 +37,8 @@ jobs:
             --season 2026 \
             --target-team-id 356 \
             --output diagnostics/openligadb_team_id_356_provenance_2026.json \
-            --delay-seconds 1.2
+            --delay-seconds 1.2 \
+            --include-match-details
       - name: Upload team ID provenance report
         if: always()
         uses: actions/upload-artifact@v4
