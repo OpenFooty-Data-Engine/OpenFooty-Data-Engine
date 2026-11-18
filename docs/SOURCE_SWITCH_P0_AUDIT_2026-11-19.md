@@ -60,3 +60,18 @@ The bounded candidate-source smoke workflow ran against the four remote endpoint
 The openplay probe correctly remains an incomplete qualification and is non-blocking in the matrix workflow so one unavailable candidate does not hide successful results from the other providers. It is not marked live-qualified. The two raw URLs must be revalidated against the maintainer's current public release location before any retry. All successful probes are limited metadata/sample checks; no canonical ingestion or model-use authorization resulted.
 
 11footy's asset and metadata request functions now have immediate runtime source gates and mocked OFF/ON transport tests. The workflow invokes those helpers rather than calling curl/urllib directly. A live workflow-dispatch OFF experiment was not run; the no-request behaviour is demonstrated by runtime tests.
+
+
+## P0 follow-up correction — 2026-11-19
+
+A full review of all 15 workflow YAML files found malformed Python preflight expressions in the OpenFootAPI and OpenLigaDB qualification workflows, five OpenLigaDB reconciliation audit workflows, and the OpenLigaDB collection workflow. The malformed expressions were fail-closed (they failed before the guarded provider step) but prevented those workflows from operating. The corrective PR repairs these expressions and adds a static AST-parse regression test for the affected gate shapes. A scan of all 15 workflow files on the corrective branch found no remaining malformed `)nd` gate lines.
+
+The corrected workflow operation requirements are:
+- OpenFootAPI and OpenLigaDB qualification workflows: `qualification`.
+- 11footy qualification workflow: `qualification` (existing workflow gate retained).
+- OpenLigaDB audit workflows: `reconciliation`.
+- OpenLigaDB collection workflow: both `quarantine_collection` and `reconciliation`.
+
+The corresponding OpenLigaDB Python request boundaries now enforce the same operation allowlists immediately before transport: qualification probe, reconciliation audits, and quarantine collection adapter. OpenFootAPI now enforces `qualification` at its request boundary. Mocked-transport regression tests cover disallowed operations and assert zero provider calls.
+
+**Verification boundary:** GitHub Actions still has not executed the test steps on the corrective PR head. The latest test job completed in approximately two seconds with `runner_id: 0`, zero recorded steps and no runner log. This is not a passing CI result and is not evidence of a Python assertion failure. No PR is merged on this basis. The 11footy workflow OFF-path remains structurally tested but not live-dispatched. P0 remains open until real CI execution and the remaining workflow verification gates are complete.
