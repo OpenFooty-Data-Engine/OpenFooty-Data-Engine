@@ -26,11 +26,12 @@ This register distinguishes data feeds that have a clear reuse grant from ordina
 - Full Git history (not the shallow repository HEAD timestamp) shows file modifications on 2026-09-21 for Ligue 1/Eredivisie/Primeira Liga, 2026-10-01 for Scotland, and 2026-10-06 for Türkiye. The first four files' latest completed result was 2026-09-20 (58 days old); Türkiye's was 2026-09-07 (71 days old). Both file-age and result-age exceed the configured 14-day threshold for every file. These observations remain in the separate candidate quarantine store, not canonical CSVs.
 - Decision: parser/structure qualification only; freshness failed. No activation, canonical promotion, model training or prediction use. See [20-target coverage matrix](OPENFOOTBALL_TARGET_COVERAGE_MATRIX_2026-11-18.md) and [Football.TXT qualification](OPENFOOTBALL_TEXT_QUALIFICATION.md).
 
-## Excluded — Football-Data.co.uk
+## Football-Data.co.uk — restricted personal/research use; not eligible for daily/model-training pipeline
 
-- URL: https://www.football-data.co.uk/data.php
-- It publishes useful CSV results and match statistics, but its own data page says use is intended for private individuals and not for commercial or data-training products using automated bots/scrapers/AI.
-- Decision: do not ingest this source into OpenFooty. Its restriction conflicts with the intended AI/prediction data-engine use. Do not use a third-party mirror to evade the source's restriction.
+- URL: https://www.football-data.co.uk/data.php; policy: https://football-data.co.uk/contact.php
+- Its current policy permits free data for private individuals' personal betting and/or academic interest/research via manual download or at most light automation (maximum twice per week). It explicitly excludes commercial projects and data-training projects using heavy repeated automated downloads.
+- OpenFooty is non-commercial, so commercial restrictions alone do not exclude the source. However, the stated daily automated collection and ML training objectives exceed or conflict with the published limits.
+- Decision: quarantine from daily automation and model training unless the rights holder gives explicit permission. A separate manually downloaded, low-frequency personal/research evaluation may be considered within the stated policy. Do not use mirrors to evade upstream restrictions.
 
 ## Pending website-source review
 
@@ -55,12 +56,13 @@ For each candidate, record:
 - Access limitation: the public data page is discoverable, but the intended automated-access/robots policy and provider-level permission for this AI data-engine use have not been verified.
 - Decision: hold. Do not ingest or mirror its match statistics unless the provider rights and automated-access permission are independently confirmed in writing or replaced by an eligible source. A downstream compilation licence does not override upstream restrictions.
 
-### open-matchday — excluded
+### open-matchday — non-commercial research candidate; upstream rights held per source
 
-- Repository: https://github.com/oladeeayo/open-matchday
-- Advertises no-key CSVs for 75 competitions, including results, fixtures, and match statistics.
-- Its README describes the compilation as informational/non-commercial and names Football-Data.co.uk among its data sources for match statistics. Football-Data.co.uk is explicitly excluded above because its terms prohibit automated AI/data-training use.
-- Decision: do not ingest the compilation or use it as a mirror for excluded provider data. Its other upstream sources must be assessed individually before any independent adapter is considered.
+- Repository: https://github.com/oladeeayo/open-matchday; terms: `DISCLAIMER.md`; league inventory: `LEAGUE_INDEX.md`; build evidence: `build_summary.json`.
+- Its own terms permit personal projects, research, journalism, dashboards and open-source tools with attribution, and prohibit sale/licensing/sub-licensing or charging for access. This is compatible with OpenFooty's non-commercial purpose.
+- The publisher advertises 75 competitions and a daily 2026/27 build. The inspected 2026-11-18 build summary shows result/fixture/corner counts and latest-result dates for individual leagues; these are publisher-generated claims pending independent raw CSV inspection.
+- The repository explicitly states that upstream provider terms remain applicable. Its disclaimer identifies Football-Data.co.uk, OpenLigaDB, ESPN, fixturedownload and Wikipedia/Wikidata; the league index shows mixed upstreams by competition. The compilation's non-commercial terms do not override any upstream restriction.
+- Decision: eligible as a non-commercial research/coverage benchmark, not approved as a blanket independent provider or automatic ingestion source. First inspect row-level provenance, exact upstream per competition/data category, robots/access rules, and source-specific permission. Exclude Football-Data-derived statistics from daily automation/model training absent permission. Do not count it as an independent corroborating provider.
 
 ### OpenLigaDB — API adapter implemented; observations quarantined
 
@@ -121,12 +123,12 @@ These eight checks verify only final scores for the listed matches; they do not 
 - Bundesliga: https://www.bundesliga.com/en/bundesliga/info/legal-notices expressly reserves text-and-data-mining rights and prohibits automated programmes/bots from accessing, analysing, or downloading website content, specifically including AI training. Do not automate extraction from these pages.
 - Other official league sites (including La Liga, Serie A, and Ligue 1) have not yet been individually reviewed; do not assume they permit automated collection.
 
-### StatsBomb Open Data — research-only / held
+### StatsBomb Open Data — eligible non-commercial research source; scope-limited
 
 - Repository: https://github.com/hudl/open-data
-- Provides selected competition/season match, event, lineup, and selected 360 JSON data. Its repository describes the release as intended for research projects and genuine interest in football analytics, with attribution/logo requirements.
+- Provides selected competition/season match, event, lineup, and selected 360 JSON data. Its official repository expressly describes the release as freely available for research projects and genuine interest in football analytics. If publishing, sharing or distributing research, analysis or insights based on it, StatsBomb requires source attribution and use of its logo.
 - Coverage is selected and historical rather than a broad current-season feed for all configured top competitions.
-- Decision: do not promote it into the general collector/product pipeline without a separate licence review confirming that the intended prediction-app use is permitted. It may be suitable for a separately governed research evaluation, not as a general no-key website adapter.
+- Decision: eligible for OpenFooty's non-commercial research and model experimentation within the complete current StatsBomb Open Data terms. Preserve attribution/logo obligations and exact competition/season scope. Do not redistribute raw files beyond the permitted terms. Not a current-fixture feed and not a general current-season adapter.
 
 ## Match-statistics milestone status
 
@@ -814,7 +816,7 @@ No newly reviewed candidate currently passes all of source lineage, automated ac
 - Repository: https://github.com/jfjelstul/worldcup
 - GitHub package metadata identifies CC BY-SA 4.0 and documents 27 datasets covering men's and women's World Cups, matches, goals, penalty kicks, bookings, substitutions, squads and other tournament details.
 - The WorldCups.ai download page separately says its downloadable data are for personal projects and not commercial projects, and invites commercial licensing enquiries. This creates a material terms ambiguity that must be resolved with the rights holder before relying on the GitHub licence notice for this product.
-- **Decision: HOLD.** Obtain written clarification on commercial storage, model training, derived prediction outputs and share-alike obligations. Historical World Cup scope only; no domestic-league or future-fixture coverage credit.
+- **Decision: NON-COMMERCIAL USE POTENTIALLY ELIGIBLE; HOLD pending exact-file licence clarification.** Resolve which licence applies to the downloadable version and its attribution/share-alike conditions. If the actual files are CC BY-NC-SA 4.0, non-commercial research may be possible under those terms. Historical World Cup scope only; no domestic-league or future-fixture coverage credit.
 - Tracked in Issue #131.
 
 #### African and Asian discovery boundary
@@ -835,9 +837,9 @@ No newly reviewed candidate currently passes all of source lineage, automated ac
 - Original collection: https://doi.org/10.6084/m9.figshare.c.4415000.v5; source data were collected by Wyscout and published by Pappalardo and Massucco.
 - The NLM Dataset Catalog provides item-level CC BY 4.0 records for all seven components: Competitions (7765316 v4), Teams (7765310 v3), Players (7765196 v3), Matches (7770422 v1), Events (7770599 v1), Coaches (8082650 v1) and Referees (8082665 v1).
 - The published dataset covers 2017/18 top divisions in Spain, Italy, England, Germany and France, plus World Cup 2018 and Euro 2016. The event schema includes event types/subtypes, tags, timestamps, match periods, player/team/match IDs and pitch coordinates; match records include statuses, scores, extra-time/penalty fields, lineups, benches and substitutions.
-- CC BY 4.0 is a commercial-use-compatible licence when attribution and other licence conditions are met. This is materially stronger than the StatsBomb research-oriented public-use terms. Required attribution/citation to the authors and dataset DOI must be retained.
+- CC BY 4.0 permits the project's non-commercial research use subject to attribution and licence conditions. Required attribution/citation to the authors and dataset DOI must be retained.
 - Direct Figshare collection/API access returned 403/unavailable in this review environment. Therefore current collection version, current item versions, file sizes/MD5s and direct item-level metadata have not yet been independently captured. The NLM catalogue records are corroborating rights evidence, not a replacement for the issue's exact Figshare metadata capture.
-- **Decision: RIGHTS PRE-CHECK PASSED; DATA QUALITY / REPRODUCIBILITY HOLD.** The dataset is a promising historical tactical benchmark only. No files downloaded, no canonical ingestion, no training or prediction use. Complete permitted Figshare metadata capture, file hashes, temporary schema/event audit and stratified score reconciliation before any research adapter decision.
+- **Decision: NON-COMMERCIAL RIGHTS PRE-CHECK PASSED; DATA QUALITY / REPRODUCIBILITY HOLD.** The dataset is a promising historical tactical benchmark. No files downloaded, no canonical ingestion or model use yet. Complete permitted Figshare metadata capture, file hashes, temporary schema/event audit and stratified score reconciliation before any research adapter decision.
 - Tracked in Issue #104.
 
 #### DFL-authorised IDSSE / EIGD spatiotemporal dataset — PROMISING RESEARCH BENCHMARK; audit pending
@@ -846,5 +848,5 @@ No newly reviewed candidate currently passes all of source lineage, automated ac
 - Repository README states the data are provided with Deutsche Fußball Liga (DFL) authorization under CC BY 4.0. Required credit: name DFL and cite the paper.
 - Published scope: seven full matches from German Bundesliga 1st/2nd divisions in 2022/23 (two first division, five second division), with official match metadata, event data and TRACAB player/ball position data. The paper reports 207 players, 11,137 events and 1,002,644 frames; these are published counts, not yet independently measured.
 - Floodlight documentation lists match IDs J03WMX, J03WN1, J03WPY, J03WOH, J03WQQ, J03WOY and J03WR9. Data are XML. This can support offline testing of spatial/temporal tactical features (team width/depth, compactness, line height, possession shape and event-position synchronization), but seven matches cannot establish generalisation or provide broad training volume.
-- **Decision: PROMISING RESEARCH BENCHMARK — HOLD pending direct Figshare item/version metadata, file checksums and temporary schema/quality audit.** No production ingestion, source activation, prediction-ready competition credit or broad training use. Avoid exposing identifiable player-level tracking data in production without separate privacy/rights review.
+- **Decision: NON-COMMERCIAL RESEARCH BENCHMARK — HOLD pending direct Figshare item/version metadata, file checksums and temporary schema/quality audit.** No production ingestion or prediction-ready competition credit. Seven matches are suitable only for limited tactical-feature validation, not broad training/generalisation. Avoid exposing identifiable player-level tracking data without separate privacy/rights review.
 - Tracked in Issue #134.
