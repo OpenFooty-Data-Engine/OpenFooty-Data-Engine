@@ -839,3 +839,12 @@ No newly reviewed candidate currently passes all of source lineage, automated ac
 - Direct Figshare collection/API access returned 403/unavailable in this review environment. Therefore current collection version, current item versions, file sizes/MD5s and direct item-level metadata have not yet been independently captured. The NLM catalogue records are corroborating rights evidence, not a replacement for the issue's exact Figshare metadata capture.
 - **Decision: RIGHTS PRE-CHECK PASSED; DATA QUALITY / REPRODUCIBILITY HOLD.** The dataset is a promising historical tactical benchmark only. No files downloaded, no canonical ingestion, no training or prediction use. Complete permitted Figshare metadata capture, file hashes, temporary schema/event audit and stratified score reconciliation before any research adapter decision.
 - Tracked in Issue #104.
+
+#### DFL-authorised IDSSE / EIGD spatiotemporal dataset — PROMISING RESEARCH BENCHMARK; audit pending
+
+- Official repository: https://github.com/spoho-datascience/idsse-data; dataset DOI: https://doi.org/10.6084/m9.figshare.28196177; paper: Bassek et al. (2025), Scientific Data 12(195), DOI 10.1038/s41597-025-04505-y.
+- Repository README states the data are provided with Deutsche Fußball Liga (DFL) authorization under CC BY 4.0. Required credit: name DFL and cite the paper.
+- Published scope: seven full matches from German Bundesliga 1st/2nd divisions in 2022/23 (two first division, five second division), with official match metadata, event data and TRACAB player/ball position data. The paper reports 207 players, 11,137 events and 1,002,644 frames; these are published counts, not yet independently measured.
+- Floodlight documentation lists match IDs J03WMX, J03WN1, J03WPY, J03WOH, J03WQQ, J03WOY and J03WR9. Data are XML. This can support offline testing of spatial/temporal tactical features (team width/depth, compactness, line height, possession shape and event-position synchronization), but seven matches cannot establish generalisation or provide broad training volume.
+- **Decision: PROMISING RESEARCH BENCHMARK — HOLD pending direct Figshare item/version metadata, file checksums and temporary schema/quality audit.** No production ingestion, source activation, prediction-ready competition credit or broad training use. Avoid exposing identifiable player-level tracking data in production without separate privacy/rights review.
+- Tracked in Issue #134.
