@@ -70,9 +70,9 @@ A further read-only comparison against the official DFL fixture-list PDF adds Ma
 
 Cumulative independently checked counts:
 - Ordered fixture pairings: 162/306 (nine each for Matchdays 1–18).
-- Completed regulation-time results: 90/99 (Matchdays 1 and 3–11).
+- Completed regulation-time results: 99/99 (Matchdays 1–11).
 - Exact UTC kickoff instants: 9/306 (Matchday 12 only).
-- The remaining 144 fixture pairings, 9 completed results and 297 exact kickoff checks remain open. Matchday 11's original PDF lists a weekend date window, so its exact kickoff times are not counted as verified.
+- The remaining 144 fixture pairings and 297 exact kickoff checks remain open. Completed-result verification is 99/99 for the 99 matches played so far. Matchday 11's original PDF lists a weekend date window, so its exact kickoff times are not counted as verified.
 
 Official references:
 - DFL club register: https://www.bundesliga.com/en/2bundesliga/clubs
@@ -127,7 +127,17 @@ The row-level comparison is retained in `diagnostics/OPENLIGADB_2BL_MATCHDAY_11_
 
 Official standings: https://www.bundesliga.com/en/2bundesliga/table/2026-2027
 
-This aggregate cross-check is corroborating evidence, not a substitute for individual match-result comparison: offsetting errors across fixtures could still preserve a club's totals. Individual score verification remains **90/99**.
+This aggregate cross-check is corroborating evidence, not a substitute for individual match-result comparison: offsetting errors across fixtures could still preserve a club's totals. Individual score verification remains **99/99**.
+
+### Final completed-result round — Matchday 2
+
+The nine Matchday 2 provider `After90Minutes` scores were compared with the DFB Datencenter's official 2. Bundesliga season-plan results. All nine agree (9/9); no unmatched fixtures, missing scores or discrepancies were found.
+
+The row-level evidence is retained in `diagnostics/OPENLIGADB_2BL_MATCHDAY_2_RESULT_AUDIT_2026-11-18.json`, with regression coverage in `tests/test_bl2_matchday_2_result_audit.py`.
+
+Official source: https://datencenter.dfb.de/competitions/3/seasons/current
+
+**Completed-result verification is now 99/99 for all 11 completed matchdays.** This closes the season-to-date individual score-comparison gate, not the full-season result gate: 207 fixtures remain unplayed in the 306-match season.
 
 ### Newly reconciled official results — Matchdays 7–10
 
@@ -141,7 +151,7 @@ Official references:
 - Matchday 9: https://www.bundesliga.com/en/2bundesliga/news/second-division-matchday-9-highlights-nuremberg-kaiserslautern-bochum-wolfsburg-hertha-39657
 - Matchday 10: https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/10
 
-Updated cumulative individual completed-result coverage: **90/99** (Matchdays 1 and 3–11). Only Matchday 2 remains for direct score-by-score reconciliation: 9/99.
+Updated cumulative individual completed-result coverage: **90/99** (Matchdays 1 and 3–11). Matchdays 1–11 have all passed direct score-by-score reconciliation: 99/99.
 
 ### Newly reconciled official results — Matchdays 3–6
 
@@ -193,7 +203,7 @@ The following 54 provider rows were compared with the ordered home/away pairings
 
 The provider rows fall within the DFL PDF's published matchday windows. The pairing comparison does not certify the provider's exact UTC timestamps. The DFL's 5 November update confirms that exact scheduling is now available through MD18; the detailed row-level UTC comparison remains open.
 
-The remaining 144 ordered pairings, 9 completed results and 297 exact kickoff checks are still pending. The 99-result and full-season kickoff gates remain open. No promotion is justified.
+The remaining 144 ordered pairings and 297 exact kickoff checks are still pending. All 99 completed results have been checked. The 99-result and full-season kickoff gates remain open. No promotion is justified.
 
 ## UEFA Champions League — Barcelona/Excelsior identity anomaly
 
@@ -277,7 +287,7 @@ The inspected sample includes 18 UEL and 18 UECL Matchday 4 fixtures/results. Th
 
 - OpenLigaDB remains `probe_only`.
 - World Cup 2026 remains held: 104 provider rows are not fully verified; 95 lack explicit `After90Minutes`. A nine-match FIFA slice verifies 9/9 post-extra-time scores but finds 3/4 penalty-tally discrepancies. Regulation-time and kickoff comparisons remain incomplete.
-- 2. Bundesliga remains unqualified: 162/306 ordered pairings are now checked (9/9 for Matchdays 1–18); 90/99 completed results and 9/306 exact kickoff instants are checked. Full-season gates remain open.
+- 2. Bundesliga remains unqualified: 162/306 ordered pairings are now checked (9/9 for Matchdays 1–18); 99/99 completed results and 9/306 exact kickoff instants are checked. Full-season gates remain open.
 - UCL remains unqualified; eight Barcelona schedule fixtures are attached to provider ID 356 labelled Excelsior.
 - UEL and UECL remain unqualified; matchday spot checks do not replace full-season validation.
 - No canonical ingestion, standings, training, prediction use or production activation is authorized.
