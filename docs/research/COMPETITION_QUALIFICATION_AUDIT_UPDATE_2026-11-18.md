@@ -29,8 +29,11 @@ Qualification remains incomplete. The match-by-match report's kickoff comparison
 
 Provider-native OpenLigaDB evidence (artifact 14433022672, observed 2026-11-18T13:51:59Z):
 - 306 fixture rows, 18 team identities, 99 finished rows, 207 upcoming rows.
+- The provider's 18 team names match the current official DFL/Bundesliga 2026/27 club register (18/18), allowing documented name normalization for Dynamo Dresden and Energie Cottbus.
 - 306 unique ordered pairings were reported in the prior project audit.
 - All 306 kickoff fields are parseable UTC timestamps in the artifact.
+
+Official DFL 2026/27 club register: https://www.bundesliga.com/en/2bundesliga/clubs
 
 Official DFL fixture-list PDF:
 https://media.dfl.de/sites/3/2026/07/EN_uvW2SdCp_Bundesliga-2_Fixture-List_2026_27.pdf
