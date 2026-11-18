@@ -153,10 +153,10 @@ def build_report(match_rows: list[dict], sean_rows: list[dict], alias_rows: list
         "alias_table_diagnostics": dict(alias_counters),
         "chronology": {
             "status": "not_testable_from_pinned_matches_csv",
-            "reason": "The pinned Fjelstul matches.csv has no individual match-date field; season-year overlap is not exact-date chronology.",
+            "reason": "The pinned Fjelstul matches.csv has no individual match-date field. Sean supplies dates, but they cannot be compared to a Fjelstul match date from this file; season overlap is not exact-date chronology.",
         },
         "limitations": [
-            "Sean exact-key matches are candidate bridges, not independent score validation or ground truth.",
+            "Sean exact-key matches are candidate bridges, not independent score validation or ground truth.\n            "A unique season-and-ordered-team candidate is a provisional identity candidate; score agreement is counted separately and does not independently prove the fixture.",
             "Sean name-period mappings are a secondary mapping aid from the same repository, not independent validation.",
             "Open-ended alias periods are treated as open-ended; they are not automatically classified as missing end dates.",
             "Overlapping periods and multiple club identities remain unresolved; no alias is guessed.",
