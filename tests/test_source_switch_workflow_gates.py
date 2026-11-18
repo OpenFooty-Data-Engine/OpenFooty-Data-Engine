@@ -97,3 +97,13 @@ def test_incomplete_qualification_can_be_recorded_without_promoting_data() -> No
     assert '"--allow-incomplete"' in cli
     assert "qualification remains incomplete" in cli
     assert "no data was promoted" in cli
+
+def test_11footy_workflow_pull_request_path_is_forced_off_and_dispatch_defaults_off() -> None:
+    text = _workflow("qualify-11footy-release.yml")
+    assert "pull_request:" in text
+    assert 'RUN_MODE: ${{ inputs.run_mode || \'off\' }}' in text
+    assert 'default: "off"' in text
+    assert 'os.environ["EVENT_NAME"] != "pull_request"' in text
+    assert 'os.environ["RUN_MODE"] == "on"' in text
+    assert "provider_requests_sent=0" in text
+    assert "  push:" not in text
