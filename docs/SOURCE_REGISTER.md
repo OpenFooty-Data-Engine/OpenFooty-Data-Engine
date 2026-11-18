@@ -886,3 +886,28 @@ OpenFooty's owner has clarified that this project is **non-commercial**. Researc
 - Football-Data.co.uk permits personal betting/academic research with manual or at most twice-weekly light automation; its current policy excludes heavy repeated automated downloads for data-training projects. It is not approved for daily collection or model training absent explicit permission.
 
 No candidate in this section is activated by being listed here. Research rights, data integrity, source provenance, privacy, parser correctness and prediction readiness remain separate gates.
+
+
+## UEFA 2026/27 reference-data rights gate — 2026-11-18
+
+- UEFA General Terms and Conditions: https://www.uefa.com/termsconditions/ (section 6.2; page states last updated 2025-03-18; reviewed 2026-11-18).
+- The terms limit UEFA-provided content to personal access/viewing, prohibit systematic collection/compilation to create a database, prohibit automated scraping/collection, and prohibit use of UEFA content to develop or train software, models, algorithms or AI tools.
+- Decision: do not automate collection from UEFA pages or bulk-copy UEFA content into the 396-fixture audit dataset absent written permission explicitly covering automated retrieval, retention, independent validation and the intended research/software/model-development use. A publicly visible fixture page is not a reuse grant.
+- Track the blocking gate in [Issue #174](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/174). Required acceptance: a documented permission or an eligible alternative source; 36-team roster comparison for each competition; all 396 ordered home/away pairings; exact kickoff instants/timezones; all completed regulation-time scores; row-level URLs, retrieval timestamps and hashes; explicit unresolved states; separate UCL, UEL and UECL decisions.
+- **open-matchday re-review:** current-season CSV availability and daily publication are advertised, but the repository's own README lists OpenLigaDB among its merge sources and the disclaimer states that upstream provider terms remain applicable. Its own compilation is non-commercial only and does not establish independent rights to the underlying data. Decision remains research/coverage benchmark only, not independent corroboration or an approved automated source. Do not import its UEFA records as an independent reference.
+- No UEFA pages were scraped and no alternative candidate data was downloaded or ingested during this review.
+
+## OpenLigaDB duplicate-detail investigation — PR #173 (2026-11-18)
+
+- PR #173 merged to main as `70ee8c6a91e4d402ddcbf306e11a5d15988d19a2`; PR-head Tests #655 and qualification #43 passed.
+- Artifact `openligadb-qualification-44352487378` (ID `14450015031`, SHA-256 `6d6aadcc95c233be03be75c4d6930b93727e700775d6034ce14a99ffd521591f`) was inspected. Individual match-detail responses for IDs 87412, 87778 and 88290 were retrieved successfully and matched their season endpoint identities on match ID, competition, season, kickoff and ordered teams.
+- Duplicate rows persisted in both season and individual-detail projections: UCL 87412 has duplicate halftime values; UEL 87778 has duplicate halftime rows and conflicting `After90Minutes` values; UECL 88290 has duplicate halftime values. This is evidence of repeatable provider payload anomalies, not an explanation of root cause or a substitute for independent score verification.
+- Keep all three matches held. No score selection, canonical correction, team remapping, source activation, training or prediction is permitted. Full competition reconciliation remains blocked by Issue #174's rights gate.
+
+### Road to Football — UEFA 2026/27 reference candidate (discovered / held; 2026-11-18)
+
+- Website: https://www.roadtofootball.com/; methodology: https://www.roadtofootball.com/methodology/.
+- The public site advertises 396 dated fixtures across UCL (144), UEL (144) and UECL (108), with ordered home/away pairings, kickoff times, venues, and completed scores. Individual match pages link to UEFA for full results.
+- The methodology says completed league-phase positions are transcribed from official tables. This visible methodology does not establish the source or licence for the underlying fixture/result records, nor permission to reproduce, scrape, store, or redistribute the public JSON snapshots.
+- No explicit data reuse licence, automated-access permission, durable storage rights, or independent upstream lineage was identified in the reviewed pages. A link back to UEFA is not proof that the site may sublicense UEFA content.
+- Decision: `discovered / held`. Do not scrape, download JSON snapshots, or ingest this data. Ask the site operator for written permission and upstream rights/provenance evidence. If those cannot be provided, exclude it as a reference source. Track under [Issue #174](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/174).
