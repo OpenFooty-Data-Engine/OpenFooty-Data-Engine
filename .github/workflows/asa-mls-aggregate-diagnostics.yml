@@ -1,0 +1,53 @@
+name: ASA MLS aggregate reconciliation diagnostics
+
+on:
+  push:
+    branches:
+      - research/asa-fjelstul-qualification
+    paths:
+      - "scripts/audit_asa_mls_aggregates.py"
+      - "tests/test_asa_mls_aggregate_audit.py"
+      - ".github/workflows/asa-mls-aggregate-diagnostics.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  aggregate-diagnostics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test and lint tools
+        run: python -m pip install pytest ruff
+      - name: Run aggregate classification regression tests
+        run: pytest -q tests/test_asa_mls_aggregate_audit.py
+      - name: Lint and compile audit
+        run: |
+          ruff check scripts/audit_asa_mls_aggregates.py tests/test_asa_mls_aggregate_audit.py
+          python -m py_compile scripts/audit_asa_mls_aggregates.py
+      - name: Retrieve references and build aggregate-only diagnostics
+        run: python scripts/audit_asa_mls_aggregates.py
+      - name: Enforce report privacy and denominator invariants
+        run: |
+          python - <<'PY'
+          import json
+          p=json.load(open("qualification-evidence/asa_mls_aggregate_diagnostics.json", encoding="utf-8"))
+          assert p["raw_match_rows_written"] is False
+          assert p["individual_match_identifiers_written"] is False
+          assert p["ambiguity_classification_total"] == p["denominators"]["ambiguous_identities"]
+          assert sum(x["conflict_count"] for x in p["score_conflict_aggregate_groups"]) == p["denominators"]["score_conflicts"]
+          assert p["decision"].startswith("research_only_hold")
+          print(json.dumps({"denominators":p["denominators"],"ambiguity_primary_cause_counts":p["ambiguity_primary_cause_counts"],"groups":len(p["score_conflict_aggregate_groups"]),"decision":p["decision"]},indent=2))
+          PY
+      - name: Upload aggregate-only diagnostics
+        uses: actions/upload-artifact@v4
+        with:
+          name: asa-mls-aggregate-diagnostics-\${{ github.run_id }}
+          path: qualification-evidence/asa_mls_aggregate_diagnostics.json
+          if-no-files-found: error
+          retention-days: 90
