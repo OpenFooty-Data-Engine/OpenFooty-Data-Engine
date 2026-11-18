@@ -73,7 +73,8 @@ def _request(url: str, *, opener: Callable = urlopen) -> tuple[int | None, bytes
         return None, b"", f"{type(exc).__name__}: {exc}"
 
 
-def probe_source(source_id: str, output_dir: Path, *, opener: Callable = urlopen,\n                 control_path: str | Path | None = None) -> dict:
+def probe_source(source_id: str, output_dir: Path, *, opener: Callable = urlopen,
+                 control_path: str | Path | None = None) -> dict:
     """Fetch small public qualification samples, with the source gate before each request."""
     if source_id not in SOURCE_URLS:
         raise ValueError(f"No remote qualification probe configured for {source_id!r}")
@@ -118,7 +119,8 @@ def probe_source(source_id: str, output_dir: Path, *, opener: Callable = urlopen
     return report
 
 
-def audit_football_data_csv(csv_path: Path, output_dir: Path, *,\n                            control_path: str | Path | None = None) -> dict:
+def audit_football_data_csv(csv_path: Path, output_dir: Path, *,
+                            control_path: str | Path | None = None) -> dict:
     """Qualify a user-supplied local CSV without making any provider request."""
     source_control.require_source_operation(\n        "football-data-co-uk", "qualification", path=control_path or source_control.CONFIG_PATH\n    )
     if not csv_path.is_file():
