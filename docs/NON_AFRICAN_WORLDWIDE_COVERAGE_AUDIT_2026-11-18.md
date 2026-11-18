@@ -270,3 +270,14 @@ Pinned repository heads:
 - `openfootball/south-america`: `f51b2dcf5e0fab9f0abd5206ab8c24a413e67277` (2026-10-20).
 
 This confirms that the daily JSON build must not be mistaken for a daily upstream data refresh. The OpenFootball family is useful for discovery and historical records, but the sampled current-season files are stale for live fixture/result coverage. No records were ingested.
+
+
+### 6.9 TheSportsDB free v1 screen
+
+Official documentation describes a shared public key `123` with no signup, 30 requests/minute, and a v1 schedule API for next/previous league events. Free endpoint result limits are narrow; the team-next endpoint returns only the home event, and day scheduling is capped at three results in the documented free tier. V2 and enhanced live-score features require a paid key.
+
+The terms page (last updated 2026-09-17) says API content may be copied/modified subject to third-party rights and image restrictions, but it does not clearly grant durable historical database storage or model-training rights. It also says published app-store apps require a paid subscription, even though the API key itself is public. Logos and photos have separate rights.
+
+A sampled public `eventsnextleague` response for EPL returned only one event dated 2026-08-21 with `strStatus=NS`, null local date/time fields and no score. The web retrieval was marked as cached from roughly three months earlier, so this is not a trustworthy live freshness measurement; it does show why the feed must be live-probed before any coverage credit.
+
+**Decision:** discovery only / low priority. Do not treat TheSportsDB as a global current fixture source until a fresh permitted payload probe, per-league completeness measurement and written confirmation of storage/model-use rights are available. Do not use third-party images or logos from the API without image-by-image clearance.
