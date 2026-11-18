@@ -1,4 +1,4 @@
-from openfooty.openligadb_stale_status_probe import EXPECTED, project, run_probe
+from openfooty.openligadb_stale_status_probe import EXPECTED, configured_delay_seconds, project, run_probe
 
 
 def _match(match_id=85452, finished=False, update="2026-10-17T12:00:00Z"):
@@ -62,3 +62,17 @@ def test_probe_rechecks_all_ids_and_keeps_failures_per_id():
     assert report["genuine_laliga_rows_missing_after90_scores"] == 7
     assert report["observations"][0]["provider_score_matches_official"] is None
     assert report["safety"]["provider_data_modified"] is False
+
+
+def test_configured_delay_is_bounded_and_defaults_to_1_1(monkeypatch):
+    monkeypatch.delenv("OPENLIGADB_PROBE_DELAY_SECONDS", raising=False)
+    assert configured_delay_seconds() == 1.1
+    monkeypatch.setenv("OPENLIGADB_PROBE_DELAY_SECONDS", "2.5")
+    assert configured_delay_seconds() == 2.5
+    monkeypatch.setenv("OPENLIGADB_PROBE_DELAY_SECONDS", "11")
+    try:
+        configured_delay_seconds()
+    except ValueError as error:
+        assert "between 0 and 10" in str(error)
+    else:
+        raise AssertionError("out-of-range delay must be rejected")
