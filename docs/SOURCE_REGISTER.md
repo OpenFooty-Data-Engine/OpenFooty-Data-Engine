@@ -683,3 +683,45 @@ No new source passed the combined rights, provenance, access, no-key and intende
 - Limitations: this is a historical dataset, not a current-season or future-fixture source. Its five domestic leagues overlap existing competition discovery coverage, so it does not increase the 15/20 discovery count. Event-derived features are not automatically equivalent to provider-reported match statistics.
 - Decision: **HOLD — historical-statistics candidate pending controlled schema and quality audit**. The publication and CC BY 4.0 statement justify further evaluation, but no records have been downloaded, ingested, normalized or promoted. Before any canonical CSV use, independently verify the Figshare item-level licence and file lineage, inspect the schema and event dictionaries, validate match/team identities and event completeness on a small controlled sample, and preserve original event values alongside any derived metrics. Attribute Pappalardo et al. and the dataset as required by CC BY 4.0.
 - No competition readiness, provider status, training data or prediction inputs are changed by this screen.
+
+
+### Qualification follow-up — source rights, lower-division gaps and Wyscout file lineage (reviewed 2026-11-18)
+
+#### LiveScoreFootball / worldcup26.ir — upstream provenance remains undisclosed
+
+- Rechecked the public API documentation and backend repository. The service remains a read-only MongoDB delivery layer; a separate listener populates it. Public documentation still does not name the listener repository or upstream provider(s), and the service-info contract says no separate football-data licence is asserted.
+- The ISC licence applies to software, not underlying football records. No permission was found for durable CSV retention, model training, derived analytics or commercial use.
+- Decision: **HOLD / reject for ingestion unless the operator supplies the listener source, provider-by-provider lineage and written rights covering automated retrieval, storage, AI/model use and commercial outputs**. No API probe or data download is authorised by this review.
+
+#### SportScore — API-specific terms narrow the remaining question
+
+- The API-specific terms (updated 2026-04-23) confirm no-key public access, approximately 10,000 requests per 24 hours per IP, and eligibility for early-stage commercial projects when every surface using the data displays a visible, crawlable, dofollow “Powered by SportScore” link.
+- The terms expressly permit caching responses and monetising derived analytics, but prohibit mirroring/rehosting raw responses as a competing feed and redistributing bulk datasets. SportScore aggregates multiple upstream providers and does not guarantee accuracy.
+- The terms do not expressly resolve whether OpenFooty's intended durable internal CSV archive of match-level records and subsequent model training fall within permitted caching/derived analytics. Contact: api@sportscore.com.
+- Decision: **HOLD / written scope clarification required**. Ask specifically whether private, non-public, long-lived match-level CSV storage, retention after the API cache window, feature extraction and model training are permitted under the free tier; also ask whether any separate upstream restrictions attach to particular competitions. Do not bulk-export or train on SportScore data until the answer is recorded. If the product cannot show the required badge on every data-rendering surface, the free tier is not suitable without a separate commercial agreement.
+
+#### Cornerflick — direct clarification channel identified; rights still incomplete
+
+- Its data page continues to advertise per-match JSON, event timelines, lineups and statistics under a CC BY 4.0 compilation licence. Its own terms limit that licence to its compilation/selection/structure/annotation and say underlying facts remain governed by upstream providers. Editorial standards say match-feed data comes from established providers but do not identify them.
+- Contact page identifies press@cornerflick.com for media, syndication and partnership enquiries and hello@cornerflick.com for general questions.
+- Decision: **HOLD / upstream_permission_pending**. Request the provider names for the proposed competitions and written confirmation covering automated access, private durable CSV storage, derived metrics, model training, commercial prediction outputs and attribution. No sample file was downloaded and no source was activated.
+
+#### Wyscout historical event collection — publication schema and file lineage strengthened; byte-level audit still pending
+
+- Dataset collection: Pappalardo & Massucco, *Soccer match event dataset*, Figshare collection DOI https://doi.org/10.6084/m9.figshare.c.4415000 (collection version 5 is referenced by the public loader); research paper: https://doi.org/10.1038/s41597-019-0247-7. The paper states CC BY 4.0 and describes seven JSON datasets covering competitions, matches, teams, players, events, referees and coaches.
+- Published file lineage identified by a public loader: matches archive https://ndownloader.figshare.com/files/14464622; events archive https://ndownloader.figshare.com/files/14464685; teams JSON https://ndownloader.figshare.com/files/15073697; players JSON https://ndownloader.figshare.com/files/15073721. These are file identifiers, not evidence that the current bytes have been downloaded or validated by OpenFooty.
+- Published event schema includes eventId, eventName, subEventId, subEventName, tags, eventSec, id, matchId, matchPeriod, playerId, positions and teamId. Seven top-level event types are documented: pass, foul, shot, duel, free kick, offside and touch. Match records include competition/season IDs, kickoff, status, venue, score variants, team IDs and line-up/bench structures. Coordinates are percentages in a 0–100 attacking-team-relative frame.
+- The paper reports approximately 1,941 matches, 3,251,294 events and 4,299 players, with human event tagging. This is publication-level declared coverage, not a verified count from an OpenFooty download. Event fields support event-derived counts and spatial/time features; they do not by themselves supply a provider-certified xG or possession field.
+- A direct byte-level retrieval was attempted in this review but did not complete. Therefore archive integrity, actual per-file licence metadata, schema conformance, match/event referential integrity, per-match event counts, missing periods and identity mapping have **not** been independently checked.
+- Decision: **HOLD / schema-documented candidate, not ingestion-qualified**. Next audit must download the exact Figshare files from the collection, record item-level metadata/licence, file sizes and SHA-256, inspect JSON top-level structures and event dictionaries, reconcile all match/team IDs, and run a controlled per-match completeness sample before any ingestion. Preserve raw Wyscout IDs and original fields; attribute Pappalardo et al. and Wyscout as required by CC BY 4.0.
+
+#### Five target competition gaps — new leads screened, none qualifies yet
+
+- **Segunda División, Serie B and Ligue 2:** AIDb publishes season result tables, but its pages explicitly identify the source family as OpenFootball football.json; these are repackaged views, not independent sources. FixtureDownload lists a 2026/27 Ligue 2 schedule, but its terms restrict downloads to personal/non-commercial use and prohibit commercial exploitation or storing content in another electronic retrieval system. It is therefore not eligible for OpenFooty's automated durable CSV/model use without written permission. No coverage credit is added.
+- **Saudi Pro League:** the official SPL website's terms prohibit automated bulk requests and copying/distributing or creating derivative works from site content for public/commercial use without prior written permission. A third-party GitHub project publishes CSVs from the official Fantasy SPL API, but its repository is not itself a data licence and the underlying API's terms/rights were not established. Both remain excluded/held pending rights evidence.
+- **AFCON 2027:** CAF publishes qualifier schedules and results, but its public terms provide limited platform/display permissions and do not expressly grant bulk local storage, AI training or commercial model use. The 2027 finals full match schedule has not yet been released. No CAF feed is approved; no coverage credit is added.
+- Decision: **15/20 discovery coverage remains unchanged**. Do not count historical archives, duplicate mirrors, fixtures-only downloads with incompatible terms, or official pages with display-only rights as qualified current-season source candidates.
+
+#### Layer 7 status
+
+No newly reviewed candidate currently passes all of source lineage, automated access, durable retention, model-use rights and commercial-use requirements for detailed match statistics. Keep Layer 7 **BLOCKED**. Do not change source activation, canonical CSVs, training data, prediction inputs or competition readiness based on this research-only update.
