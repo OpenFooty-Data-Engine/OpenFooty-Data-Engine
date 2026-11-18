@@ -513,3 +513,45 @@ The raw-payload audit found that none of the 140 retained hashes matched the fre
 
 
 The corrected, successful full provenance rerun is Actions run 44141785002 (artifact 14355166916). It reproduced 140/140 core-field matches and one raw-payload hash difference on match 85382. The subsequent repeated endpoint audit (run 44155045595, artifact 14360133868) established that the only semantic difference was goal-array ordering; all three goal records matched by `goalID`. See the qualification report for the complete evidence.
+
+
+### Expanded public-source discovery — open-matchday, RadarFooty and BTTS (reviewed 2026-11-18)
+
+This screen was prompted by the need to find additional coverage for fixtures, results and match statistics. It is a discovery/rights screen only; no candidate was downloaded, scraped, probed or ingested.
+
+#### open-matchday — excluded from the project data pipeline
+
+- Repository: https://github.com/oladeeayo/open-matchday
+- Its README advertises daily CSVs for 75 competitions, upcoming fixtures, results, halftime scores, goals and selected shots/fouls/cards/corners. It is technically attractive as a coverage catalogue and as a schema/field-availability reference.
+- Its own terms limit use to informational, non-commercial purposes and prohibit selling, sublicensing, charging for access or presenting it as a commercial data feed. The project must therefore not ingest it into a public/commercial prediction pipeline or treat its CSVs as an independently licensed data grant.
+- The README identifies its inputs as fixturedownload, OpenLigaDB, an ESPN site API, football-data.co.uk, FotMob and Soccerway. Several upstream sources have already been excluded or held in this project because of terms, access restrictions or unclear rights. The compilation's terms explicitly do not override provider rights.
+- It documents material limitations relevant to source validation: daily rather than live updates; fixed CET-1 kickoff offset that may be wrong by one hour in summer; derived gameweek values for some sources; uneven statistics coverage; and no xG, lineups, injuries or play-by-play.
+- Decision: **EXCLUDED** for ingestion, training, prediction and independent corroboration. It may be consulted only as a discovery/schema reference without copying its data. Revisit only if the publisher supplies a new explicit licence and each upstream provider independently grants the required rights.
+
+#### RadarFooty — downstream methodology reference, not a new provider
+
+- Source/methodology page: https://radarfooty.com/en/sources-and-methods
+- The site discloses multiple underlying sources including football-data.org and API-Football, and uses OpenFootball as a second copy for a limited Liga 1 check. It also uses Wikidata for stadium/coaching metadata and Open-Meteo for weather.
+- The public methodology is useful as a design reference for recording source lineage and freshness, but the site is a downstream consumer/aggregator rather than a separately evidenced primary match-data grant. Its underlying sources do not become independently licensed through the dashboard.
+- Decision: **NOT AN INGESTION SOURCE** and no independent-source credit. Individual underlying providers may be screened separately against their own terms and project requirements.
+
+#### BTTS.football — downstream methodology reference; current-season feed is paid
+
+- Source/methodology page: https://btts.football/data-sources/
+- It documents OpenFootball CC0 snapshots for completed-season data and says it uses Football-Data.co.uk internally for reconciliation, while its current-season layer, ten-season history and upcoming fixtures come from a paid API-Football feed.
+- Its public methods are useful references for immutable input hashes, explicit expected-fixture denominators, reporting missing/awarded/cancelled records and blocking publication on unresolved score differences.
+- Decision: **NOT AN INGESTION SOURCE**. The site does not grant rights to its underlying inputs, and its live/current-season feed is paid. OpenFootball remains the same source family already in this project, not independent corroboration.
+
+#### Permitted verification-source direction
+
+For difficult competition identity, fixture and score checks, continue using authoritative competition/federation records as targeted read-only references where public access and terms permit: UEFA competition pages for UCL/UEL/UECL; Bundesliga/DFB Datencenter for German competitions; LALIGA's official calendar/results; and the relevant national federation or competition authority for other leagues. These references are **verification evidence**, not automatically approved bulk-collection adapters. Any automated adapter requires its own terms, robots/access and rights review first.
+
+#### Screening outcome
+
+No new independent, no-key, reusable current-season data provider was validated in this screen. No source status or competition readiness is promoted. This does, however, add explicit exclusions and reinforces the next gap-specific search: legally reusable match statistics and reliable kickoff/status metadata, rather than another downstream CSV mirror.
+
+References reviewed:
+- https://github.com/oladeeayo/open-matchday
+- https://radarfooty.com/en/sources-and-methods
+- https://btts.football/data-sources/
+- https://btts.football/methodology/

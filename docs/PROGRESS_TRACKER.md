@@ -379,3 +379,12 @@ The qualification and source-register summaries have been aligned with the compl
 - **Combined evidence coverage: 83/240**, consisting of 77 actual-kickoff verified and 6 scheduled-time only. No extrapolation is made to unobserved fixtures.
 - The scheduled collector workflow definition remains configured for 06:15 UTC daily (cron `15 6 * * *`) with `workflow_dispatch`; configuration inspection alone does not prove that the 2026-11-18 scheduled event fired. A run with event `schedule` and its uploaded artifact must be independently inspected before repeatability is credited.
 - All 380 OpenLigaDB observations remain quarantined and `result_verification_status=unverified`. Issue #88 remains open.
+
+
+### Continuation update — expanded source discovery and rights screen (2026-11-18)
+
+- **open-matchday reviewed and excluded:** although it advertises 75 competitions, daily fixtures/results and selected match statistics, its own terms restrict use to informational/non-commercial purposes. Its README also discloses upstream dependencies including OpenLigaDB, an ESPN site API, football-data.co.uk, FotMob and Soccerway; the compilation does not override those providers' rights. It is not eligible for ingestion, training, prediction or independent corroboration.
+- **RadarFooty and BTTS.football reviewed as methodology references, not providers:** RadarFooty discloses underlying feeds including football-data.org/API-Football and OpenFootball; BTTS.football uses OpenFootball for completed-season data and a paid API-Football feed for current-season figures and upcoming fixtures. Neither grants a new independent no-key source for this project.
+- **Useful engineering practices captured:** immutable source snapshots/hashes, expected-fixture denominators, explicit missing/awarded/cancelled exclusions, and publication blocks for unresolved score conflicts. These are design references only; no third-party data was copied.
+- **Verification direction:** continue targeted read-only comparison against official UEFA, DFB/Bundesliga and LALIGA records for fixture identity, kickoff and score checks. Official sites are not approved bulk scrapers by default; each automated access route still requires a source-specific rights/access screen.
+- **M2 outcome unchanged:** no new independent source validated or activated. No provider data, canonical rows, model inputs or competition readiness were promoted. Next source gap is legally reusable current-season match statistics and dependable kickoff/status metadata.
