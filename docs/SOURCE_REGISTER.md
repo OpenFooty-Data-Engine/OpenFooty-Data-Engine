@@ -614,3 +614,16 @@ Cornerflick is the next best Layer 7 lead to qualify, but it is **not approved**
 #### Screening outcome and source decision
 
 No replacement source is approved in this screen. LiveScoreFootball remains a technical candidate, not a qualified data provider; SportScore remains held under its API-specific terms. OpenLigaDB La Liga remains quarantined following the reproduced live stale-status and competition-contamination failures. Continue using official LALIGA pages as targeted verification references only, not as an automated bulk ingestion feed. No provider status, competition readiness, canonical data, training data or prediction inputs are changed.
+
+
+### LiveScoreFootball — technical provenance and data-rights follow-up (2026-11-18)
+
+- Canonical API site: https://worldcup26.ir/football-api; backend repository: https://github.com/rezarahiminia/livescoreFootball.
+- The repository README says the public API is a read-only MongoDB delivery layer. A separate external listener fetches upstream data and writes normalized documents; the customer API does not call upstream providers. The README does not identify that listener project or name the upstream provider(s).
+- The public service's `/service-info.json` implementation explicitly reports `dataLicense: 'No separate football-data license is asserted.'` Its `AI-DATA-GUIDE.md` separately states that the ISC source-code licence does not grant or assert ownership of third-party football facts, names, marks, logos or media.
+- The website advertises no API key for public read endpoints and the repository README describes current verified coverage as England and Spain, including Premier League, EFL competitions, FA Cup, LaLiga, LaLiga 2, Copa del Rey and women's competitions. These are coverage claims, not independently measured OpenFooty qualification evidence.
+- The API stores snapshots in MongoDB and exposes coverage/freshness metadata; its own guide warns that stored values are not guaranteed real-time and that absent fields must not be inferred.
+- Decision remains **HOLD — no ingestion**. Do not treat the ISC code licence, public endpoint accessibility, or no-key access as a data-use grant. Before any read-only data probe or adapter, obtain (1) the exact upstream listener repository and provider list, (2) upstream terms/licences covering durable CSV storage, AI/model training, derived outputs and commercial use, and (3) confirmation that automated API access/caching is permitted. If those rights cannot be documented, reject the source for this project.
+- No credentials, customer data, raw football records or third-party payloads were accessed or retained during this technical source-code review.
+- Evidence reviewed: `rezarahiminia/livescoreFootball` README, `index.js` service-info response definition, `AI-DATA-GUIDE.md`, `UPSTREAM-LIVE-DATA.md`, and `package.json` (retrieved 2026-11-18). The upstream contract is intentionally provider-neutral and does not supply the missing lineage.
+
