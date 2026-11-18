@@ -76,7 +76,7 @@ All four normalize exactly. The goal-event payloads show the cumulative score pr
 
 The `Unknown` final-result row duplicates the `AfterPenalties` cumulative value in these four details. It remains untyped and must not be treated as a regulation-time score.
 
-A separate metadata inconsistency remains: the `wm26` league result-info response maps resultTypeID 2 to After90Minutes and ID 3 to Unknown, while the match-level rows carry ID 3 with kind After90Minutes and ID 2 with kind Unknown. OpenLigaDB's announcement #136 says to trust `resultTypeKind`, not infer semantics from the numeric ID. Preserve this inconsistency for provider clarification.
+The numeric resultTypeID/Kind difference is expected legacy behavior, not a separate provider defect: OpenLigaDB's announcement #136 explicitly says IDs do not have to match Kind and that `resultTypeKind` is authoritative. Downstream code must select `After90Minutes` by Kind and exclude `Unknown` from regulation-time evaluation.
 
 ### First retained FIFA comparison slice — nine knockout matches
 
@@ -452,7 +452,7 @@ An optional extended single-match detail capture was attempted, but it is not re
 
 1. Use the completed 88/88 roster sweep and the retained 38-row LaLiga/Barcelona crosswalk to establish historical team-ID provenance, investigate the six opponent mismatches, and prepare a provider-side explanation request. Optional additional LaLiga detail capture is supplementary, not a gate.
 2. Matchdays 1–18 exact kickoff reconciliation is complete (162/162). The remaining 144 fixtures in Matchdays 19–34 await exact official scheduling; do not treat provisional date windows as kickoffs. Recheck those later matchdays as DFL announcements are published.
-3. Review the four-match penalty normalization evidence and seek provider clarification for the `resultTypeID` versus match-level `resultTypeKind` inconsistency. The 104-row final-outcome comparison is 104/104 after normalization; keep the raw provider ledger unchanged and all World Cup results held.
+3. Ensure downstream World Cup ingestion selects results by `resultTypeKind`, never by numeric resultTypeID, and excludes `Unknown` from regulation-time evaluation. The 104-row final-outcome comparison is 104/104 after normalization; keep the raw provider ledger unchanged and all World Cup rows held until regulation-time semantics are available.
 4. Complete full-roster and full-fixture reconciliation for UCL, UEL and UECL, retaining duplicate-row anomalies.
 5. Continue Premier League, Bundesliga and LaLiga discrepancies.
 6. Perform separate-day correction-latency testing and finish source-rights review before any promotion proposal.
