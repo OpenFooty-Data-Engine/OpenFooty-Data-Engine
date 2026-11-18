@@ -20,7 +20,7 @@ The ledger integrity check confirms 104 rows, 104 unique provider match IDs, and
 - Provider result kind `Unknown`: 104/104.
 - No explicit `After90Minutes` row: 95/104.
 
-**Correction to the earlier narrative:** the earlier statement that 104/104 pairings and scores had been independently matched to FIFA is not reproducible from the cited artifact. It must not be counted as completed. A new, bounded nine-match comparison against FIFA's official results page has since been completed for the nine provider rows that explicitly contain `After90Minutes`, `AfterExtraTime` and (where applicable) `AfterPenalties` values. This verifies a small subset only; the remaining 95 fixtures have no explicit provider `After90Minutes` result.
+**Correction to the earlier narrative:** the earlier statement that 104/104 pairings and scores had been independently matched to FIFA is not reproducible from the cited artifact. It must not be counted as completed. A new, bounded nine-match comparison against FIFA's official results page has since been completed for the nine provider rows that explicitly contain `After90Minutes`, `AfterExtraTime` and (where applicable) `AfterPenalties` values. The nine row-level comparisons are retained separately in `diagnostics/FIFA_WORLDCUP_2026_OFFICIAL_RESULT_COMPARISON_SLICE_9_2026-11-18.json`; the original 104-row raw ledger remains unchanged. This verifies a small subset only; the remaining 95 fixtures have no explicit provider `After90Minutes` result.
 
 FIFA's official schedule states that kick-off times are listed in Eastern Time (ET): https://www.fifa.com/en/articles/match-schedule-fixtures-results-teams-stadiums. The artifact contains provider UTC kickoffs, but no row-level timezone conversion or official kickoff comparison has been recorded. Kickoff reconciliation remains 0/104.
 
@@ -54,7 +54,7 @@ Official FIFA references:
 - Full 104-match schedule and results (FIFA states all kick-off times are ET): https://www.fifa.com/en/articles/match-schedule-fixtures-results-teams-stadiums
 - FIFA knockout-stage results: https://www.fifa.com/en/tournaments/mens/worldcup/2026/articles/knockout-stage-match-schedule-bracket
 
-This comparison is a first retained evidence slice only. The nine match rows, their provider IDs and score-type separation are explicit; no inference has been made from `Unknown` values.
+This comparison is a first retained evidence slice only. The nine match rows, their provider IDs and score-type separation are explicit in the separate JSON evidence file; no inference has been made from `Unknown` values.
 
 ## 2. Bundesliga — additional independent checks
 
