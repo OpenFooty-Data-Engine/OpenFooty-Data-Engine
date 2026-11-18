@@ -13,6 +13,12 @@ on:
       - "src/openfooty/openligadb_stale_status_probe.py"
       - ".github/workflows/audit-openligadb-stale-status.yml"
   workflow_dispatch:
+    inputs:
+      delay_seconds:
+        description: "Delay between provider match-detail requests, in seconds (0–10)"
+        required: false
+        default: "1.1"
+        type: string
 
 permissions:
   contents: read
@@ -35,6 +41,8 @@ jobs:
       - name: Run focused probe tests
         run: pytest -q tests/test_openligadb_stale_status_probe.py
       - name: Re-fetch the ten provider-native match IDs
+        env:
+          OPENLIGADB_PROBE_DELAY_SECONDS: ${{ inputs.delay_seconds || '1.1' }}
         run: |
           mkdir -p data/qualification
           python -m openfooty.openligadb_stale_status_probe > data/qualification/openligadb_laliga_stale_status_live_recheck.json
