@@ -109,11 +109,18 @@ def run_probe(fetcher=fetch_json, sleeper=time.sleep, delay_seconds: float = 1.1
                 "match_id": match_id,
                 "expected_pair": expected_pair,
                 "actual_pair": actual_pair,
-                "ordered_pair_matches_expected": actual_pair == expected_pair,\n                "ordered_team_ids_match_baseline": (\n                    [single_projection["team1_id"], single_projection["team2_id"]]\n                    == [expected["home_id"], expected["away_id"]]\n                ),
+                "ordered_pair_matches_expected": actual_pair == expected_pair,
+                "ordered_team_ids_match_baseline": (
+                    [single_projection["team1_id"], single_projection["team2_id"]]
+                    == [expected["home_id"], expected["away_id"]]
+                ),
                 "expected_official_score": official_score,
                 "provider_after90_scores": after90,
+                "provider_after90_score_present": bool(after90),
                 "provider_score_matches_official": (
-                    after90 == [official_score] if official_score is not None else None
+                    after90 == [official_score]
+                    if official_score is not None and after90
+                    else None
                 ),
                 "finished_flag": single_projection["finished_flag"],
                 "last_update_utc": single_projection["last_update_utc"],
@@ -151,7 +158,11 @@ def run_probe(fetcher=fetch_json, sleeper=time.sleep, delay_seconds: float = 1.1
         "retrieval_error_count": len(rows) - len(successful),
         "genuine_laliga_rows_retrieved": len(genuine),
         "genuine_laliga_rows_now_finished": sum(row.get("finished_flag") is True for row in genuine),
-        "genuine_laliga_rows_still_unfinished": sum(row.get("finished_flag") is False for row in genuine),\n        "genuine_laliga_rows_with_after90_scores": sum(bool(row.get("provider_after90_scores")) for row in genuine),\n        "genuine_laliga_rows_missing_after90_scores": sum(not row.get("provider_after90_scores") for row in genuine),\n        "genuine_laliga_rows_matching_official_score": sum(row.get("provider_score_matches_official") is True for row in genuine),\n        "genuine_laliga_rows_with_team_id_pair_matching_baseline": sum(row.get("ordered_team_ids_match_baseline") is True for row in genuine),
+        "genuine_laliga_rows_still_unfinished": sum(row.get("finished_flag") is False for row in genuine),
+        "genuine_laliga_rows_with_after90_scores": sum(bool(row.get("provider_after90_scores")) for row in genuine),
+        "genuine_laliga_rows_missing_after90_scores": sum(not row.get("provider_after90_scores") for row in genuine),
+        "genuine_laliga_rows_matching_official_score": sum(row.get("provider_score_matches_official") is True for row in genuine),
+        "genuine_laliga_rows_with_team_id_pair_matching_baseline": sum(row.get("ordered_team_ids_match_baseline") is True for row in genuine),
         "genuine_laliga_rows_with_fresh_last_update_after_snapshot": sum(
             bool(row.get("last_update_utc") and row["last_update_utc"] > "2026-11-17")
             for row in genuine
