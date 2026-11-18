@@ -1,0 +1,70 @@
+name: Manual source switch
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_id:
+        description: "Choose the source to switch"
+        required: true
+        type: choice
+        options:
+          - 11footy
+          - openligadb
+          - openplay
+          - statsbomb
+          - football-data-co-uk
+          - open-matchday
+          - worldcup26
+          - openfootapi
+      state:
+        description: "Turn the selected source on or off"
+        required: true
+        type: choice
+        options:
+          - on
+          - off
+
+permissions:
+  contents: write
+
+concurrency:
+  group: openfooty-source-switches
+  cancel-in-progress: false
+
+jobs:
+  switch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install OpenFooty CLI
+        run: python -m pip install -e .
+      - name: Apply requested switch
+        env:
+          SOURCE_ID: ${{ inputs.source_id }}
+          SOURCE_STATE: ${{ inputs.state }}
+        run: openfooty source-switch "$SOURCE_ID" "$SOURCE_STATE"
+      - name: Commit switch change
+        env:
+          SOURCE_ID: ${{ inputs.source_id }}
+          SOURCE_STATE: ${{ inputs.state }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add config/source_controls.json
+          if git diff --cached --quiet; then
+            echo "Requested switch state is already active; no commit needed."
+            exit 0
+          fi
+          git commit -m "chore: switch ${SOURCE_ID} ${SOURCE_STATE}"
+          git push origin HEAD:main
+      - name: Confirm applied state
+        run: openfooty source-status
