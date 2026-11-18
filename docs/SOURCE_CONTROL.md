@@ -77,7 +77,7 @@ openfooty qualify-candidate-source open-matchday
 openfooty qualify-candidate-source worldcup26
 ```
 
-The manual Actions workflow `Qualify candidate football source` runs the same gated probes and stores reports as artifacts. A bounded live smoke workflow also exercises these four sources after relevant changes. These probes save raw response hashes and small samples only; they do not import complete datasets or mark any competition prediction-ready.
+The manual Actions workflow `Qualify candidate football source` runs the same gated probes and stores reports as artifacts. A bounded live smoke workflow also exercises these four sources after relevant changes. These probes save raw response hashes and small samples only; reports count every attempted provider request in `provider_requests_attempted` (not requests confirmed received). They do not import complete datasets or mark any competition prediction-ready.
 
 Football-Data.co.uk is deliberately local-file-only until its download and model-use permissions are resolved:
 
