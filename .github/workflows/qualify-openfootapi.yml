@@ -38,7 +38,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: openfootapi-public-demo-\${{ github.run_id }}
+          name: openfootapi-public-demo-${{ github.run_id }}
           path: data/qualification/openfootapi/
           if-no-files-found: error
           retention-days: 90
