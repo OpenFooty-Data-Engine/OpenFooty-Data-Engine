@@ -286,3 +286,42 @@ def test_openfootapi_workflow_gate_checks_qualification_operation_only():
     ).read_text(encoding="utf-8")
     assert '"qualification" in state.get("allowed_operations", [])' in workflow
     assert '"reconciliation" in state.get("allowed_operations", [])' not in workflow
+
+
+@pytest.mark.parametrize(
+    ("workflow_name", "required_operations"),
+    [
+        ("qualify-openfootapi.yml", ("qualification",)),
+        ("qualify-openligadb.yml", ("qualification",)),
+        ("qualify-11footy-release.yml", ("qualification",)),
+        ("collect-football-data.yml", ("quarantine_collection", "reconciliation")),
+        ("audit-fifa-penalty-details.yml", ("reconciliation",)),
+        ("audit-openligadb-contamination.yml", ("reconciliation",)),
+        ("audit-openligadb-match-85382.yml", ("reconciliation",)),
+        ("audit-openligadb-stale-status.yml", ("reconciliation",)),
+        ("audit-openligadb-team-id-provenance.yml", ("reconciliation",)),
+    ],
+)
+def test_source_workflow_gate_expression_is_valid_and_has_expected_operations(
+    workflow_name, required_operations
+):
+    import ast
+
+    workflow = (
+        Path(__file__).resolve().parents[1]
+        / ".github" / "workflows" / workflow_name
+    ).read_text(encoding="utf-8")
+    assert ")nd " not in workflow
+    gate_lines = [
+        line.strip()
+        for line in workflow.splitlines()
+        if "enabled = bool(" in line
+    ]
+    assert len(gate_lines) == 1, workflow_name
+    expression = gate_lines[0].split("enabled = ", 1)[1]
+    ast.parse(expression, mode="eval")
+    for operation in required_operations:
+        assert f'"{operation}" in state.get("allowed_operations", [])' in expression or (
+            operation == "quarantine_collection"
+            and '("quarantine_collection", "reconciliation")' in expression
+        ), (workflow_name, operation)
