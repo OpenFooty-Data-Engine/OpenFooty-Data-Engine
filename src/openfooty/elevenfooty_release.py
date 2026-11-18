@@ -33,7 +33,7 @@ def download_release_assets(tag: str, output_dir: Path, *, opener: Callable = ur
     evidence = []
     for filename in ASSETS:
         url = f"{ASSET_ROOT}/{tag}/{filename}"
-        status, headers, body = request_bytes(
+        status, _headers, body = request_bytes(
             url, opener=opener, control_path=control_path
         )
         if status != 200 or not body:
