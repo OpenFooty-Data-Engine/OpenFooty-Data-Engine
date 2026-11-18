@@ -30,6 +30,18 @@ jobs:
     steps:
       - name: Check out engine
         uses: actions/checkout@v4
+      - name: Enforce OpenLigaDB manual switch
+        id: source_gate
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          state = json.loads(Path("config/source_controls.json").read_text())["sources"]["openligadb"]
+          enabled = bool(state.get("enabled") and "qualification" in state.get("allowed_operations", []))
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              output.write("enabled=" + str(enabled).lower() + "\\n")
+          print("OpenLigaDB switch: " + ("ON" if enabled else "OFF"))
+          PY
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -37,6 +49,7 @@ jobs:
       - name: Install engine
         run: python -m pip install -e .
       - name: Run read-only provider qualification probe
+        if: steps.source_gate.outputs.enabled == 'true'
         id: probe
         continue-on-error: true
         run: |
@@ -44,13 +57,16 @@ jobs:
           python -m openfooty.openligadb_probe > data/qualification/openligadb_2026.json
           cat data/qualification/openligadb_2026.json
       - name: Upload qualification report
-        if: always()
+        if: always() && steps.source_gate.outputs.enabled == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: openligadb-qualification-${{ github.run_id }}
           path: data/qualification/openligadb_2026.json
           if-no-files-found: error
           retention-days: 90
+      - name: Record disabled source state
+        if: steps.source_gate.outputs.enabled != 'true'
+        run: echo "OpenLigaDB probe skipped: switch OFF or qualification not allowed." >> "$GITHUB_STEP_SUMMARY"
       - name: Fail if the source probe failed
         if: steps.probe.outcome == 'failure'
         run: exit 1
