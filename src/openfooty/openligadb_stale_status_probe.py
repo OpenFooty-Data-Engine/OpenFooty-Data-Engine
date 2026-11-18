@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import time
 from datetime import datetime, timezone
 from urllib.request import Request, urlopen
@@ -188,8 +189,20 @@ def run_probe(fetcher=fetch_json, sleeper=time.sleep, delay_seconds: float = 1.1
     }
 
 
+def configured_delay_seconds() -> float:
+    """Read a bounded per-request delay for repeatable live sampling."""
+    raw = os.environ.get("OPENLIGADB_PROBE_DELAY_SECONDS", "1.1")
+    try:
+        delay = float(raw)
+    except ValueError as error:
+        raise ValueError("OPENLIGADB_PROBE_DELAY_SECONDS must be numeric") from error
+    if not 0 <= delay <= 10:
+        raise ValueError("OPENLIGADB_PROBE_DELAY_SECONDS must be between 0 and 10")
+    return delay
+
+
 def main() -> int:
-    report = run_probe()
+    report = run_probe(delay_seconds=configured_delay_seconds())
     print(json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True))
     return 0 if report["retrieval_error_count"] == 0 else 1
 
