@@ -69,6 +69,17 @@ def parse_openfootball(content, year):
     return rows
 
 
+def ambiguity_date_relation(candidates, asa_date):
+    if not asa_date:
+        return "asa_date_missing"
+    day_deltas = [abs((item["date"] - asa_date).days) for item in candidates]
+    if 0 in day_deltas:
+        return "same_calendar_day_candidate"
+    if 1 in day_deltas:
+        return "adjacent_calendar_day_timezone_candidate"
+    return "all_candidates_more_than_one_day_away"
+
+
 def classify_ambiguous(candidates, asa_date):
     signatures = [(x["date"], x["home"], x["away"], x["score"]) for x in candidates]
     if len(signatures) != len(set(signatures)):
@@ -81,8 +92,10 @@ def classify_ambiguous(candidates, asa_date):
         return "team_name_normalization_collision"
     if asa_date and sum(x["date"] == asa_date for x in candidates) > 1:
         return "repeated_same_day_pairings"
-    if asa_date and all(x["date"] != asa_date for x in candidates):
+    if asa_date and all(abs((x["date"] - asa_date).days) > 1 for x in candidates):
         return "season_date_mismatch"
+    # A one-day calendar difference may be caused by UTC/local kickoff dates.
+    # Keep it unresolved instead of labelling it a proven identity mismatch.
     return "other_or_unknown"
 
 
@@ -91,7 +104,7 @@ def build_aggregate(asa_records, reference_rows, provenance):
     for item in reference_rows:
         index[(item["date"].year, item["home"], item["away"])].append(item)
     conflicts = defaultdict(lambda: {"asa": Counter(), "reference": Counter(), "count": 0})
-    causes, totals = Counter(), Counter()
+    causes, date_relations, totals = Counter(), Counter(), Counter()
     for row in asa_records:
         if not isinstance(row, dict):
             continue
@@ -126,6 +139,7 @@ def build_aggregate(asa_records, reference_rows, provenance):
         elif len(candidates) > 1:
             totals["ambiguous_identities"] += 1
             causes[classify_ambiguous(candidates, match_date)] += 1
+            date_relations[ambiguity_date_relation(candidates, match_date)] += 1
         else:
             totals["unmatched_identities"] += 1
     groups = []
@@ -155,6 +169,16 @@ def build_aggregate(asa_records, reference_rows, provenance):
         "score_conflict_aggregate_groups": groups,
         "ambiguity_primary_cause_counts": {k: causes[k] for k in ("repeated_same_day_pairings", "duplicate_source_rows", "team_name_normalization_collision", "season_date_mismatch", "other_or_unknown")},
         "ambiguity_classification_total": sum(causes.values()),
+        "ambiguity_date_relation_counts": {
+            k: date_relations[k]
+            for k in (
+                "same_calendar_day_candidate",
+                "adjacent_calendar_day_timezone_candidate",
+                "all_candidates_more_than_one_day_away",
+                "asa_date_missing",
+            )
+        },
+        "conflict_date_bucket_basis": "ASA date_time_utc calendar date; may differ from Football.TXT local calendar date",
         "limitations": [
             "Cause classification is deterministic triage, not adjudication.",
             "No fuzzy or automatic identity resolution occurs.",
