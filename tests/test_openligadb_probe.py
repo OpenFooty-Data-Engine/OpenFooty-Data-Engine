@@ -106,7 +106,15 @@ def test_run_probe_uses_only_available_candidate_shortcuts_and_does_not_ingest()
                     "matchResults": [],
                     "team1": {"teamId": 10, "teamName": "Alpha"},
                     "team2": {"teamId": 20, "teamName": "Beta"},
-                }
+                },
+                {
+                    "matchID": 87394,
+                    "matchDateTimeUTC": "2026-09-09T16:45:00Z",
+                    "matchIsFinished": True,
+                    "matchResults": [],
+                    "team1": {"teamId": 356, "teamName": "Excelsior Rotterdam"},
+                    "team2": {"teamId": 1770, "teamName": "Feyenoord Rotterdam"},
+                },
             ]
         if path == "/getmatchdata/la1/2026":
             return []
@@ -114,8 +122,8 @@ def test_run_probe_uses_only_available_candidate_shortcuts_and_does_not_ingest()
             match_id = int(path.rsplit("/", 1)[-1])
             return {
                 "matchID": match_id,
-                "leagueId": 999,
-                "leagueShortcut": "ucl",
+                "leagueId": 8,
+                "leagueShortcut": "pl",
                 "leagueSeason": 2026,
                 "matchDateTimeUTC": "2026-09-09T16:45:00Z",
                 "team1": {"teamId": 356, "teamName": "Excelsior Rotterdam"},
@@ -156,6 +164,7 @@ def test_run_probe_uses_only_available_candidate_shortcuts_and_does_not_ingest()
     assert report["identity_match_errors"] == []
     assert report["identity_match_details"][0]["detail_identity"]["team1_id"] == 356
     assert report["identity_match_details"][0]["raw_payload_sha256"]
+    assert report["identity_match_details"][0]["detail_matches_season_identity"] is True
 
 
 def test_run_probe_does_not_treat_wrong_field_casing_as_unavailable_competitions():
