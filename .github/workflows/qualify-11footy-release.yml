@@ -1,0 +1,110 @@
+name: Qualify 11footy release integrity
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "11footy release tag"
+        required: true
+        default: "11footy-2026-11-10"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  retrieve-and-verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Download original release assets
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          base="https://github.com/fm-devlab/11footy-dataset/releases/download/${RELEASE_TAG}"
+          for file in england.premier-league.csv.zip SHA256SUMS SHA256SUMS.sig; do
+            curl --fail --location --retry 3 --retry-delay 2 \
+              --output "evidence/$file" "$base/$file"
+          done
+          test -s evidence/england.premier-league.csv.zip
+          test -s evidence/SHA256SUMS
+          test -s evidence/SHA256SUMS.sig
+
+      - name: Verify release asset metadata and publisher checksum
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, os, pathlib, urllib.request
+          tag = os.environ["RELEASE_TAG"]
+          url = f"https://api.github.com/repos/fm-devlab/11footy-dataset/releases/tags/{tag}"
+          req = urllib.request.Request(url, headers={"Accept": "application/vnd.github+json"})
+          with urllib.request.urlopen(req, timeout=30) as response:
+              release = json.load(response)
+          asset = next((a for a in release["assets"] if a["name"] == "england.premier-league.csv.zip"), None)
+          assert asset, "Premier League archive absent from release metadata"
+          path = pathlib.Path("evidence/england.premier-league.csv.zip")
+          assert path.stat().st_size == asset["size"], f"Size mismatch: {path.stat().st_size} != {asset['size']}"
+          expected = asset.get("digest")
+          assert expected and expected.startswith("sha256:"), "GitHub release metadata has no SHA-256 digest"
+          import hashlib
+          actual = hashlib.sha256(path.read_bytes()).hexdigest()
+          assert actual == expected.removeprefix("sha256:"), f"GitHub asset digest mismatch: {actual}"
+          print(f"GitHub asset digest verified: {actual}")
+          PY
+          grep -E '^[0-9a-f]{64}  england\.premier-league\.csv\.zip$' evidence/SHA256SUMS > evidence/epl-checksum-entry.txt
+          test -s evidence/epl-checksum-entry.txt
+          (cd evidence && sha256sum -c --ignore-missing SHA256SUMS)
+
+      - name: Verify OpenSSH signature when trusted signer key is configured
+        id: signature
+        env:
+          SIGNER_PUBLIC_KEY: ${{ vars.FOOTY_11FOOTY_SIGNER_PUBLIC_KEY }}
+          SIGNER_IDENTITY: ${{ vars.FOOTY_11FOOTY_SIGNER_IDENTITY }}
+        run: |
+          set -euo pipefail
+          if [ -z "$SIGNER_PUBLIC_KEY" ] || [ -z "$SIGNER_IDENTITY" ]; then
+            echo "status=BLOCKED_NO_TRUSTED_SIGNER_KEY" >> "$GITHUB_OUTPUT"
+            echo "No independently trusted 11footy signing public key/identity is configured."
+            echo "The signature has NOT been verified. Do not treat this run as passing Gate 1."
+            exit 0
+          fi
+          printf '%s\n' "$SIGNER_PUBLIC_KEY" > evidence/trusted_signer.pub
+          ssh-keygen -lf evidence/trusted_signer.pub
+          printf '%s %s\n' "$SIGNER_IDENTITY" "$SIGNER_PUBLIC_KEY" > evidence/allowed_signers
+          ssh-keygen -Y verify -f evidence/allowed_signers \
+            -I "$SIGNER_IDENTITY" -n 11footy-dataset \
+            -s evidence/SHA256SUMS.sig < evidence/SHA256SUMS
+          echo "status=VERIFIED" >> "$GITHUB_OUTPUT"
+
+      - name: Write verification summary
+        if: always()
+        env:
+          SIGNATURE_STATUS: ${{ steps.signature.outputs.status }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          {
+            echo "# 11footy release integrity retrieval"
+            echo
+            echo "- Release: `$RELEASE_TAG`"
+            echo "- Original EPL CSV ZIP, SHA256SUMS and SHA256SUMS.sig downloaded by GitHub Actions."
+            echo "- GitHub asset digest and SHA256SUMS EPL entry: checked by preceding step."
+            echo "- OpenSSH signature status: ${SIGNATURE_STATUS:-NOT_REACHED}."
+            echo "- This workflow does not authorize ingestion, training, or prediction use."
+          } >> "$GITHUB_STEP_SUMMARY"
+          {
+            echo "release_tag=$RELEASE_TAG"
+            echo "signature_status=${SIGNATURE_STATUS:-NOT_REACHED}"
+          } > evidence/verification-status.txt
+
+      - name: Upload original evidence and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: 11footy-release-integrity-${{ inputs.release_tag }}-${{ github.run_id }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 30
