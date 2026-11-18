@@ -7,7 +7,7 @@ hashes, result-type evidence, and freshness indicators for human review.
 
 from __future__ import annotations
 
-from ..source_control import require_source_enabled
+from .source_control import require_source_enabled
 
 import hashlib
 import json
