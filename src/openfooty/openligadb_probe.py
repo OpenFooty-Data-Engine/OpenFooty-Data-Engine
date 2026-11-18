@@ -425,8 +425,11 @@ def run_probe(fetcher=fetch_json) -> dict:
                 "detail_identity": detail_identity,
                 "season_identity": season_row,
                 "detail_matches_season_identity": (
-                    detail_identity == {key: value for key, value in (season_row or {}).items()
-                                        if key in detail_identity}
+                    all(
+                        str(detail_identity.get(key)) == str(value)
+                        for key, value in season_row.items()
+                        if key in detail_identity
+                    )
                     if season_row is not None else None
                 ),
                 "raw_payload": detail,
