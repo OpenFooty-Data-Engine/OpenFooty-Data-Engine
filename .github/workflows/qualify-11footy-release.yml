@@ -26,6 +26,12 @@ jobs:
     steps:
       - name: Check out engine configuration
         uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install OpenFooty
+        run: python -m pip install -e .
       - name: Read 11footy manual source switch
         id: source_gate
         run: |
