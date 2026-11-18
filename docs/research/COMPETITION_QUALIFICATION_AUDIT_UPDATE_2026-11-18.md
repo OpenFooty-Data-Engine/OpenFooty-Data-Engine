@@ -183,7 +183,26 @@ Per-match raw detail response SHA-256:
 
 **What is established:** provider-native season evidence labels ID 356 as Excelsior in both competitions; the eight UCL fixtures correspond to Barcelona's official schedule; Barcelona is absent from the provider's UCL roster.
 
-**What remains unresolved:** the provider-side origin of the incorrect identity association, the history of team ID 356, and whether a provider catalogue/linking operation or an earlier data-entry process caused it. The downloaded qualification artifact contains normalized match evidence and hashes, not the complete original nested API payloads or a provider maintainer explanation. Do not silently rename ID 356 to Barcelona. Keep all eight fixtures quarantined pending original payload and provider-side provenance evidence.
+### Nested team-object and goal-event contradiction — 18 November 2026
+
+The downloaded targeted-detail artifact (run 44324445847, artifact 14435353397; ZIP SHA-256 `81e30c99703e28aaa97bce65c0aef098377549b6d4669a8f07e820d955e4f120`) contains all eight original nested match-detail payloads, not only normalized projections.
+
+Across all eight detail responses, team ID 356 resolves to the same provider team object:
+- `teamName=Excelsior Rotterdam`
+- `shortName=Excelsior`
+- `tla=EXC`
+- `wikidataId=Q165188`
+
+However, the completed UCL match records and their goal events correspond to FC Barcelona's official fixtures:
+- Match 87394, Barcelona 5–1 Feyenoord: the provider's goal events for team ID 356 list Raphinha, Karim Adeyemi, Raphinha and Lamine Yamal; the Feyenoord goal is Sem Steijn; Gabriel Jesus scores the sixth. UEFA's official Matchday 1 report identifies the fixture as Barcelona 5–1 Feyenoord and describes the same scorers: https://www.uefa.com/uefachampionsleague/news/02a9-218d8d30549a-1b24ad6c6a98-1000--champions-league-matchday-1-wednesday-highlights-and-roun/.
+- Match 87445, Barcelona 3–0 Aston Villa: the provider's goal events for team ID 356 are Lamine Yamal (7'), Raphinha (52') and Raphinha (64'). UEFA's official full-time report independently identifies FC Barcelona 3–0 Aston Villa and records those same three Barcelona goals: https://www.uefa.com/newsfiles/UCL/2027/2049607_FR.pdf.
+- UEFA's official team-by-team schedule independently identifies the other two completed fixtures as Galatasaray 1–4 Barcelona and Paris Saint-Germain 4–2 Barcelona: https://www.uefa.com/uefachampionsleague/news/02a8-2176fa83582b-d99f0b27f405-1000--champions-league-league-phase-fixtures-by-team/.
+
+This is stronger than a team-name-only anomaly. In the UCL match payloads, the fixture/result/event content identifies Barcelona, while the nested team object attached to the Barcelona side resolves to Excelsior Rotterdam. The same provider ID 356 is also present in 38 LaLiga rows under the Excelsior label.
+
+**Narrowed diagnosis:** OpenLigaDB's own match-detail records contain a cross-competition team-entity metadata inconsistency for ID 356. The evidence is consistent with an incorrect or reused provider team-entity reference, but it does not yet establish whether the provider reused an ID, attached the wrong team object to these matches, or has a deeper catalogue/history defect. Do not globally remap ID 356 to Barcelona or Excelsior. Keep the eight UCL fixtures and the existing LaLiga contamination quarantine intact pending provider-side explanation and historical ID provenance.
+
+**What remains unresolved:** the provider-side origin of the incorrect identity association, the history of team ID 356, and whether a provider catalogue/linking operation or an earlier data-entry process caused it. The downloaded artifact now includes the complete original nested match payloads; a provider maintainer explanation and historical team-ID provenance are still unavailable. Do not silently rename ID 356 to Barcelona. Keep all eight fixtures quarantined pending original payload and provider-side provenance evidence.
 
 ## UEFA Europa League and Conference League — Matchday 4 spot checks
 
