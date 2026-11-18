@@ -24,7 +24,22 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
+      - name: Read 11footy manual source switch
+        id: source_gate
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          config = json.loads(Path("config/source_controls.json").read_text())
+          state = config["sources"]["11footy"]
+          enabled = bool(state["enabled"] and "qualification" in state["allowed_operations"])
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              output.write("enabled=" + str(enabled).lower() + "\n")
+          print("11footy qualification switch: " + ("ON" if enabled else "OFF"))
+          PY
+
       - name: Download original release assets
+        if: steps.source_gate.outputs.enabled == 'true'
         env:
           RELEASE_TAG: ${{ inputs.release_tag || '11footy-2026-11-10' }}
         run: |
@@ -40,6 +55,7 @@ jobs:
           test -s evidence/SHA256SUMS.sig
 
       - name: Verify release asset metadata and publisher checksum
+        if: steps.source_gate.outputs.enabled == 'true'
         env:
           RELEASE_TAG: ${{ inputs.release_tag || '11footy-2026-11-10' }}
         run: |
@@ -67,6 +83,7 @@ jobs:
           (cd evidence && sha256sum -c --ignore-missing SHA256SUMS)
 
       - name: Verify OpenSSH signature when trusted signer key is configured
+        if: steps.source_gate.outputs.enabled == 'true'
         id: signature
         env:
           SIGNER_PUBLIC_KEY: ${{ vars.FOOTY_11FOOTY_SIGNER_PUBLIC_KEY }}
@@ -95,7 +112,7 @@ jobs:
           echo "status=VERIFIED" >> "$GITHUB_OUTPUT"
 
       - name: Write verification summary
-        if: always()
+        if: always() && steps.source_gate.outputs.enabled == 'true'
         env:
           SIGNATURE_STATUS: ${{ steps.signature.outputs.status }}
           RELEASE_TAG: ${{ inputs.release_tag || '11footy-2026-11-10' }}
@@ -115,8 +132,12 @@ jobs:
             echo "signature_status=${SIGNATURE_STATUS:-NOT_REACHED}"
           } > evidence/verification-status.txt
 
+      - name: Record disabled source state
+        if: steps.source_gate.outputs.enabled != 'true'
+        run: echo "11footy qualification skipped because its manual switch is OFF or qualification is not permitted." >> "$GITHUB_STEP_SUMMARY"
+
       - name: Upload original evidence and logs
-        if: always()
+        if: always() && steps.source_gate.outputs.enabled == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: 11footy-release-integrity-${{ inputs.release_tag || '11footy-2026-11-10' }}-${{ github.run_id }}
