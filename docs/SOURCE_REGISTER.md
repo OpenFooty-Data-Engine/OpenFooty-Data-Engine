@@ -725,3 +725,12 @@ No new source passed the combined rights, provenance, access, no-key and intende
 #### Layer 7 status
 
 No newly reviewed candidate currently passes all of source lineage, automated access, durable retention, model-use rights and commercial-use requirements for detailed match statistics. Keep Layer 7 **BLOCKED**. Do not change source activation, canonical CSVs, training data, prediction inputs or competition readiness based on this research-only update.
+
+
+### OpenFootball live-source recheck — 2026-11-18 (PR #123 CI artifact)
+
+- Live smoke workflow run [44274810307](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/actions/runs/44274810307) retrieved the eight configured 2026/27 JSON competitions and uploaded artifact [14413592832](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/actions/runs/44274810307/artifacts/14413592832). Artifact SHA-256: `3619a9b8d77fd86bc791401c768587bec0c8a48f327439bbd67076e696fa3620`.
+- Structural collection audit passed with zero errors: 8 competitions, 8 seasons, 156 teams, 2,916 fixtures, 441 completed results, 156 standings rows and 156 team-performance rows. All eight competition fixture catalogues were fully present.
+- Freshness did not pass: the latest completed result in every competition remained 2026-09-20, 59 days before retrieval. The audit produced 16 warnings: one stale-result warning and one missing-past-result warning per competition. Across the eight leagues, 447 past-dated fixtures have no result row. Completed-result counts were PL 45/100 past fixtures, Bundesliga 33/81, La Liga 64/120, Serie A 50/110, Ligue 1 41/90, Championship 88/180, Eredivisie 62/108 and Primeira Liga 58/99.
+- The CLI reports `passed=true` because freshness and missing past results are warning-only policy checks; this must not be interpreted as source freshness qualification. The same 21-day threshold remains failed in all eight competitions.
+- Decision: **parser/structure pass, freshness fail; remain parser_tested / not validated / not active**. Do not use the 441 results as current model inputs or historical training until the stale result feed and 447 missing past results are resolved and independent reconciliation is repeated. The 2,916 fixtures are a catalogue observation only; kickoff timezone fields are blank in this source artifact and exact kickoff instants are not validated.
