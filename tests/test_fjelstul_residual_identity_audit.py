@@ -34,3 +34,12 @@ def test_unique_sean_key_is_bridge_but_duplicate_key_is_not():
     assert unique["denominators"]["unresolved_team_side_occurrences"] == 0
     assert duplicate["denominators"]["exact_ambiguous_sean_bridge_rows"] == 1
     assert duplicate["denominators"]["unresolved_team_side_occurrences"] == 2
+
+
+def test_score_disagreement_is_not_misclassified_as_unresolved_identity():
+    match = {"season": "2020", "home_team_name": "A", "away_team_name": "B", "home_team_score": "2", "away_team_score": "0"}
+    sean = [{"Season": "2020", "HomeTeam": "A", "AwayTeam": "B", "hGoal": "1", "aGoal": "0", "Date": "2020-01-01"}]
+    report = build_report([match], sean, [], {})
+    assert report["denominators"]["unique_season_ordered_team_identity_candidates"] == 1
+    assert report["denominators"]["score_disagreements_on_unique_identity_candidates"] == 1
+    assert report["denominators"]["unresolved_team_side_occurrences"] == 0
