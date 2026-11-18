@@ -101,3 +101,28 @@ The candidate-only qualification workflow is configured to run on:
 Each run retrieves the current candidate files from the OpenFootball repositories, records commit and per-file modification evidence, parses into the separate candidate store, and uploads the collection report and candidate CSVs as a GitHub Actions artifact. The workflow is a freshness/structure monitor, not a promotion mechanism.
 
 The last retained full live audit (17 November) found all five candidate files structurally parseable (1,422/1,422 expected fixtures) but stale against the configured 14-day thresholds; only 248 completed result rows were present. The first post-merge run is required to establish the next observation. Until repeated runs demonstrate timely updates and permitted independent reconciliation is complete, all Football.TXT candidates remain quarantined and must not be counted as prediction-ready coverage.
+
+
+## Automated candidate recheck — 18 November 2026
+
+The first run of the recurring-workflow change completed successfully on the PR branch:
+
+- Workflow run: [44364260199](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/actions/runs/44364260199)
+- Artifact: [14455238524](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/actions/runs/44364260199/artifacts/14455238524)
+- Artifact SHA-256: `45a68880184c355219bacaac3700b4cd539d239194b036a7e08c0198c178e0f8`
+- Collection window: `2026-11-18T17:57:02Z` to `2026-11-18T17:57:07Z`
+- All five files parsed successfully; 1,422/1,422 expected fixtures and 248 results were retained.
+- All five candidates still fail the 14-day freshness threshold.
+
+| Competition | Fixtures | Results | Source file age | Latest result age |
+|---|---:|---:|---:|---:|
+| Ligue 1 | 306 | 45 | 58 days | 59 days |
+| Eredivisie | 306 | 63 | 58 days | 59 days |
+| Primeira Liga | 306 | 62 | 58 days | 59 days |
+| Scottish Premiership | 198 | 42 | 48 days | 59 days |
+| Türkiye Süper Lig | 306 | 36 | 43 days | 72 days |
+| **Total** | **1,422** | **248** | — | — |
+
+The same OpenFootball Europe commit (`63df627f3c87ce71708f016522ea236cf74332c3`) supplied all five candidate files. This is one source family and one repository snapshot, not five independent providers. Fixture-count agreement and successful parsing establish structural coverage only. The long gap between the latest results and the observation date makes the candidate files unsuitable as a live or current-results feed.
+
+**Decision unchanged:** all five remain `candidate_quarantine`; no source activation, canonical promotion, training, prediction use, or independent-corroboration credit. Repeated weekly runs will measure whether the source resumes timely updates, but cannot substitute for independent score/fixture reconciliation.
