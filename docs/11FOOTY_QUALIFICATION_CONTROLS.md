@@ -91,13 +91,15 @@ Do not treat silence or a general statement that the dataset is CC BY-NC as reso
 
 ## 7. Current evidence snapshot
 
-As of 2026-11-18:
+As of 2026-11-18, after retrieval run #3:
 
 - Repository documentation, licence text, schema, and Vesta data-format documentation have been inspected.
-- The publisher's current default-branch `SHA256SUMS` contains the EPL CSV ZIP digest previously recorded in OpenFooty Issue #139. This is a manifest consistency check only.
-- The exact release binary and detached signature have not been downloaded or verified in this execution environment.
-- Actual data-quality inspection and independent record reconciliation have not started.
-- Upstream provenance, redistribution authority, and model-training permission remain unresolved.
-- Only one public release was identified in the reviewed release listing; ongoing freshness is not established.
+- Release `11footy-2026-11-10` was downloaded twice by GitHub Actions. Latest run: [44360660655](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/actions/runs/44360660655), artifact 14453619765.
+- The original EPL archive is 33,832,010 bytes. Its SHA-256, `1611ac251fbb98f1abe4ea1a4e7b5f8dcd77906f7a6c1b57f62108d7b1c08d7f`, matches both GitHub release metadata and the publisher SHA256SUMS entry.
+- The detached OpenSSH signature passes `ssh-keygen -Y check-novalidate` for namespace `11footy-dataset`. Embedded Ed25519 fingerprint: `SHA256:EVCaZvE/5gajykcbJc24NjdMRNi7N260ZDODL5549mA`. This proves signature mathematics only; the signer remains unauthenticated.
+- ZIP CRC, CSV structure, 9,880 match rows, 26 seasons, 25 tested foreign-key relationships, duplicate natural-key checks, and basic played-score/winner consistency checks passed. The detailed counts and limitations are in `diagnostics/11footy_release_audit_2026-11-18.json`.
+- The 2026/27 EPL slice contains 380 fixtures: 100 played and 280 scheduled. No prediction or training use is permitted.
+- Upstream provenance, redistribution authority, and explicit model-training permission remain unresolved. The public Studio page says some upstream sources do not permit resale/redistribution; this requires table/layer-specific clarification.
+- A subsequent independently inspected release has not been established. Freshness and repeatability remain unverified.
 
-This snapshot must be updated when new evidence is obtained. Do not upgrade a gate based on assumptions.
+This snapshot supersedes the earlier statement that no release bytes or structural audit were available. It does not close the signer, rights, stratified reconciliation, or subsequent-release gates. Do not upgrade qualification based on retrieval, checksums, or structural integrity alone.
