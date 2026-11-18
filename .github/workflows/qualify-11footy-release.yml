@@ -28,7 +28,8 @@ permissions:
 
 jobs:
   retrieve-and-verify:
-    runs-on: ubuntu-latest
+    # Optional no-cost self-hosted runner. Fork PRs are forced onto GitHub-hosted runners.
+    runs-on: ${{ fromJSON((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && '["ubuntu-latest"]' || vars.OPENFOOTY_RUNNER_LABELS || '["ubuntu-latest"]') }}
     timeout-minutes: 30
     steps:
       - name: Check out engine configuration
