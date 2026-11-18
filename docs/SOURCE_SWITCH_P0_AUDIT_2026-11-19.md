@@ -21,6 +21,10 @@ Other source workflows found in the tree include OpenFootball / Football.TXT and
 
 ## Runtime contract implemented
 
+- A repository-wide `global.enabled` master switch is evaluated before each source's own switch. Global OFF blocks all eight sources; global ON does not override an individual OFF switch or any operation allowlist.
+- The CLI exposes `openfooty source-switch all-sources on|off`; `openfooty source-status` displays the effective state. The manual GitHub Actions switch workflow also offers `all-sources`.
+- The nine existing provider-facing workflows (11footy, OpenFootAPI, OpenLigaDB qualification/collection and its audits) evaluate the global switch before their provider-facing steps.
+
 - `require_source_enabled(source_id)` raises `SourceControlError` with status `SKIPPED_SOURCE_SWITCH_OFF` before the provider transport is invoked.
 - `require_source_operation(source_id, operation)` also returns the same explicit OFF status before checking the operation allowlist.
 - OpenLigaDB CLI skip output now emits machine-readable JSON with `status` and `provider_requests_sent: 0`.
@@ -33,8 +37,10 @@ Other source workflows found in the tree include OpenFootball / Football.TXT and
 
 The new runtime tests exercise eight Python HTTP entry points: OpenFootAPI's probe and seven OpenLigaDB request functions/adapter path. For each path they assert OFF raises the exact skip status and the mocked transport call count remains zero; ON asserts the mocked transport is reached.
 
-The workflow checks are still needed because 11footy retrieval is implemented in shell workflow steps rather than a Python adapter. Workflow text tests verify that the source gate precedes provider steps. GitHub Actions execution provides the CI result; no live provider retrieval is needed to prove the OFF path.
+The workflow checks are still needed because 11footy retrieval is implemented in shell workflow steps rather than a Python adapter. Workflow text tests verify that both the global and individual source gates precede provider steps. The automated runtime transport tests cover the existing Python entry points; the 11footy workflow's shell gate is verified structurally in CI, not by a live workflow-dispatch OFF experiment.
 
 The other five candidates currently have no network entry point in this repository. Their switches are isolated in configuration, but there is no adapter request path to exercise until implementation. P0 does not claim otherwise.
 
-P0 is complete only after the new runtime suite, existing source-control/workflow tests, and required CI checks pass on the PR head. If a live workflow-dispatch test is not available, the result is accurately described as mocked runtime proof plus workflow-gate tests—not as a live provider OFF/ON experiment.
+The five sources without adapters (StatsBomb, Football-Data.co.uk, openplay, open-matchday and worldcup26) still have no request path to exercise. Their global/per-source switch state is tested centrally, but they are not represented as runtime-tested providers. Adding their adapters remains separate implementation work.
+
+P0 is complete only after the global OFF/no-call tests, per-source OFF/no-call tests, ON/mock-call tests, workflow-gate tests, existing source-control tests and required CI checks pass on the PR head. The 11footy shell workflow is structurally tested rather than live-dispatched; do not describe that as a live provider OFF/ON experiment.
