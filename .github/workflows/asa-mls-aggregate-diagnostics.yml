@@ -1,0 +1,52 @@
+name: ASA MLS aggregate reconciliation diagnostics
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - research/asa-mls-aggregate-diagnostics
+    paths:
+      - "scripts/asa_mls_reconciliation_diagnostics.py"
+      - "tests/test_asa_mls_reconciliation_diagnostics.py"
+      - ".github/workflows/asa-mls-aggregate-diagnostics.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  diagnostics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test dependencies
+        run: python -m pip install pytest
+      - name: Run aggregate diagnostic regression tests
+        run: python -m pytest -q tests/test_asa_mls_reconciliation_diagnostics.py
+      - name: Fetch live sources and create aggregate-only diagnostics
+        run: python scripts/asa_mls_reconciliation_diagnostics.py
+      - name: Verify artifact schema and no-match-row output
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = json.loads(Path("qualification-evidence/asa_mls_reconciliation_diagnostics.json").read_text())
+          assert p["provenance"]["production_writes"] is False
+          assert p["provenance"]["canonical_database_writes"] is False
+          assert p["provenance"]["training"] is False
+          assert "score_conflict_groups" in p
+          assert "ambiguity_classification_counts" in p["scope"]
+          assert all("home" not in row and "away" not in row for row in p["score_conflict_groups"])
+          PY
+      - name: Upload aggregate-only diagnostics
+        uses: actions/upload-artifact@v4
+        with:
+          name: asa-mls-aggregate-diagnostics-${{ github.run_id }}
+          path: qualification-evidence/
+          if-no-files-found: error
+          retention-days: 90
