@@ -72,7 +72,7 @@ Cumulative independently checked counts:
 - Ordered fixture pairings: 306/306 (all 34 matchdays; the MD19–34 tranche closes the remaining 144).
 - Completed regulation-time results: 99/99 (Matchdays 1–11).
 - Exact UTC kickoff instants: 108/306 (Matchdays 1–12; MD1–11 added in this pass).
-- All 306 ordered fixture pairings are now checked against the DFL fixture-list baseline. The remaining open 2. Bundesliga gate is exact kickoff verification: 9/306 checked, 297 pending. Completed-result verification is 99/99 for the 99 matches played so far. Matchday 11's original PDF lists a weekend date window, so its exact kickoff times are not counted as verified.
+- All 306 ordered fixture pairings are now checked against the DFL fixture-list baseline. Exact kickoff verification is 108/306, with 198 pending. Completed-result verification is 99/99 for the 99 matches played so far. The 99 exact kickoffs for Matchdays 1–11 were verified against the DFB Datencenter, not inferred from the provisional DFL date windows.
 
 Official references:
 - DFL club register: https://www.bundesliga.com/en/2bundesliga/clubs
@@ -223,7 +223,7 @@ The following 54 provider rows were compared with the ordered home/away pairings
 
 The provider rows fall within the DFL PDF's published matchday windows. The pairing comparison does not certify the provider's exact UTC timestamps. The DFL's 5 November update confirms that exact scheduling is now available through MD18; the detailed row-level UTC comparison remains open.
 
-All 306 ordered pairings and 99/99 completed results are verified against the stated sources. Exact kickoff verification is 108/306, with 198 pending. No promotion is justified until the remaining qualification gates pass. The 99-result and full-season kickoff gates remain open. No promotion is justified.
+All 306 ordered pairings and all 99 completed results are verified against the stated sources. Exact kickoff verification is 108/306, with 198 pending. The completed-result gate is closed for matches already played; the full-season result gate necessarily remains open until the remaining 207 fixtures are completed. No promotion is justified until the other qualification gates pass.
 
 ## UEFA Champions League — Barcelona/Excelsior identity anomaly
 
