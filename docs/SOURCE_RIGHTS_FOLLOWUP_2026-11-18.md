@@ -79,3 +79,9 @@ A binary retrieval attempt failed in this environment. Therefore no checksum, me
 7. Continue looking for original African and Asian publishers with clear commercial reuse permissions and stable match-level evidence.
 
 No source in this report is activated. No canonical data, training data, prediction inputs, fixtures, competition readiness or Layer 7 status changed.
+
+## 8. Wyscout historical event dataset — item-level rights evidence
+
+Issue #104 advanced after checking the U.S. National Library of Medicine Dataset Catalog. It records CC BY 4.0 for all seven Figshare components: Competitions (7765316 v4), Teams (7765310 v3), Players (7765196 v3), Matches (7770422 v1), Events (7770599 v1), Coaches (8082650 v1) and Referees (8082665 v1). The published collection describes 2017/18 top divisions in Spain, Italy, England, Germany and France, plus World Cup 2018 and Euro 2016. Events include event/subevent types, tags, times, periods, entity IDs and pitch coordinates; match records include status, score, extra-time/penalty fields, lineups, benches and substitutions.
+
+**Interim decision: rights pre-check passed; data-quality/reproducibility hold.** CC BY 4.0 permits commercial reuse subject to attribution and licence conditions, but direct Figshare collection/API access returned 403/unavailable in this environment. Current collection/item versions, file sizes and checksums have not been captured directly; no dataset files were downloaded. Complete Issue #104's permitted metadata, hash, schema, event-quality and independent score-reconciliation steps before any research adapter decision. This is historical tactical data, not a current-season or future-fixture provider.
