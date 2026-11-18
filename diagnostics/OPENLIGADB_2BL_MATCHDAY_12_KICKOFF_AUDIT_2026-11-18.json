@@ -1,0 +1,111 @@
+{
+  "audit": "2. Bundesliga 2026/27 MD12 exact kickoff reconciliation",
+  "official_source": {
+    "name": "DFB Datencenter 2. Bundesliga season schedule",
+    "url": "https://datencenter.dfb.de/competitions/3/seasons/current",
+    "timezone": "Europe/Berlin"
+  },
+  "provider_source": {
+    "workflow_run_id": 44318059264,
+    "artifact_id": 14433022672,
+    "artifact_zip_sha256": "3d83d7f9f73f5a30fc6739caa2fd7f82a4f68cc5dd611552cbc524a1aa015cf2"
+  },
+  "summary": {
+    "matches_compared": 9,
+    "exact_kickoff_matches": 9,
+    "discrepancies": 0,
+    "missing": 0
+  },
+  "rows": [
+    {
+      "matchday": 12,
+      "provider_match_id": 83697,
+      "home": "SV Darmstadt 98",
+      "away": "1. FC Heidenheim 1846",
+      "official_local": "2026-11-20T18:30:00 Europe/Berlin",
+      "official_utc": "2026-11-20T17:30:00Z",
+      "provider_utc": "2026-11-20T17:30:00Z",
+      "status": "exact_kickoff_match"
+    },
+    {
+      "matchday": 12,
+      "provider_match_id": 83705,
+      "home": "DSC Arminia Bielefeld",
+      "away": "1. FC Magdeburg",
+      "official_local": "2026-11-20T18:30:00 Europe/Berlin",
+      "official_utc": "2026-11-20T17:30:00Z",
+      "provider_utc": "2026-11-20T17:30:00Z",
+      "status": "exact_kickoff_match"
+    },
+    {
+      "matchday": 12,
+      "provider_match_id": 83689,
+      "home": "VfL Wolfsburg",
+      "away": "Holstein Kiel",
+      "official_local": "2026-11-21T13:00:00 Europe/Berlin",
+      "official_utc": "2026-11-21T12:00:00Z",
+      "provider_utc": "2026-11-21T12:00:00Z",
+      "status": "exact_kickoff_match"
+    },
+    {
+      "matchday": 12,
+      "provider_match_id": 83694,
+      "home": "Hannover 96",
+      "away": "SpVgg Greuther Fürth",
+      "official_local": "2026-11-21T13:00:00 Europe/Berlin",
+      "official_utc": "2026-11-21T12:00:00Z",
+      "provider_utc": "2026-11-21T12:00:00Z",
+      "status": "exact_kickoff_match"
+    },
+    {
+      "matchday": 12,
+      "provider_match_id": 83699,
+      "home": "1. FC Nürnberg",
+      "away": "Eintracht Braunschweig",
+      "official_local": "2026-11-21T13:00:00 Europe/Berlin",
+      "official_utc": "2026-11-21T12:00:00Z",
+      "provider_utc": "2026-11-21T12:00:00Z",
+      "status": "exact_kickoff_match"
+    },
+    {
+      "matchday": 12,
+      "provider_match_id": 83691,
+      "home": "FC St. Pauli",
+      "away": "VfL Bochum",
+      "official_local": "2026-11-21T20:30:00 Europe/Berlin",
+      "official_utc": "2026-11-21T19:30:00Z",
+      "provider_utc": "2026-11-21T19:30:00Z",
+      "status": "exact_kickoff_match"
+    },
+    {
+      "matchday": 12,
+      "provider_match_id": 83698,
+      "home": "1. FC Kaiserslautern",
+      "away": "Dynamo Dresden",
+      "official_local": "2026-11-22T13:30:00 Europe/Berlin",
+      "official_utc": "2026-11-22T12:30:00Z",
+      "provider_utc": "2026-11-22T12:30:00Z",
+      "status": "exact_kickoff_match"
+    },
+    {
+      "matchday": 12,
+      "provider_match_id": 83702,
+      "home": "Karlsruher SC",
+      "away": "VfL Osnabrück",
+      "official_local": "2026-11-22T13:30:00 Europe/Berlin",
+      "official_utc": "2026-11-22T12:30:00Z",
+      "provider_utc": "2026-11-22T12:30:00Z",
+      "status": "exact_kickoff_match"
+    },
+    {
+      "matchday": 12,
+      "provider_match_id": 83706,
+      "home": "Energie Cottbus",
+      "away": "Hertha BSC",
+      "official_local": "2026-11-22T13:30:00 Europe/Berlin",
+      "official_utc": "2026-11-22T12:30:00Z",
+      "provider_utc": "2026-11-22T12:30:00Z",
+      "status": "exact_kickoff_match"
+    }
+  ]
+}
