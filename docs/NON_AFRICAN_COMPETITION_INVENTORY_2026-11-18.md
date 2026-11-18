@@ -160,3 +160,12 @@ The publisher's 2026/27 pages list current files for 11 European nations and 16 
 This source is **not** a production/model source. Its free-use policy permits personal or academic research by manual download or at most light automated download twice weekly, and expressly excludes data-training projects and heavy repeated automated retrieval. It may be used only for small manual independent fixture/result checks where source acknowledgements and field lineage are preserved. It must not be used for model training, inference, prediction inputs or bulk database ingestion. No files were downloaded in this audit.
 
 Tracking: [Issue #155](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/155).
+
+
+## Broad current-feed candidate: open-matchday (rights hold)
+
+The pinned 2026-11-18 repository build (`13a434955de865f66f95a71937205a3a286488c6`) lists 75 competitions across the catalogue and reports 9,489 results plus 8,300 upcoming fixtures. The build summary's latest-result dates put 64/75 competitions within 14 days; 11 are stale. Seven sample CSV pairs (EPL, Brazil, Argentina, Japan, China, A-League, UEFA Champions League) were parsed and matched the build summary. The samples had no duplicate date/home/away keys, missing result scores or missing time fields. Match statistics were present in the EPL sample but absent from the eight sampled stat fields in the other six samples.
+
+This is the broadest current-season candidate discovered so far, but it is not an approved data source. The repository is a non-commercial aggregation of fixturedownload, OpenLigaDB, ESPN, football-data.co.uk, FotMob and Soccerway. Upstream terms remain applicable. Results identify a winning source, but fixture rows lack per-row source metadata and statistics do not have separate field-level lineage. The private build pipeline is unavailable. The README's 9,100+ fixture claim also differs from the build summary's 8,300.
+
+**Decision:** discovery index only / rights hold. Do not ingest, train, infer or use for predictions until each row/field's upstream source and permitted use are established. football-data.co.uk explicitly prohibits data-training projects. See [Issue #157](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/157).
