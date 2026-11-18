@@ -491,6 +491,18 @@ def run_probe(fetcher=fetch_json) -> dict:
 
 
 def main() -> int:
+    from .source_control import operation_is_allowed
+
+    if not operation_is_allowed("openligadb", "qualification"):
+        print(json.dumps({
+            "probe": "openligadb_read_only_qualification",
+            "decision": "SKIPPED_SOURCE_SWITCH_OFF_OR_OPERATION_BLOCKED",
+            "source_id": "openligadb",
+            "requests_attempted": 0,
+            "canonical_ingestion": False,
+        }, indent=2, sort_keys=True))
+        return 0
+
     try:
         report = run_probe()
     except (HTTPError, URLError, TimeoutError, RuntimeError, TypeError, ValueError) as error:
