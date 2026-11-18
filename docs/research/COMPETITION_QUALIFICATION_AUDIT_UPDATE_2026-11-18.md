@@ -32,6 +32,16 @@ Provider-native OpenLigaDB artifact: run 44318059264, artifact 14433022672, obse
 
 The artifact records 306 fixture rows, 18 team identities, 99 finished rows and 207 upcoming rows. The provider roster contains the 18 expected clubs after documented name normalization for Dynamo Dresden and Energie Cottbus. All 306 provider kickoff fields are parseable UTC timestamps. These structural checks do not by themselves establish exact fixture correctness.
 
+### Cumulative official fixture/result baseline
+
+The earlier DFL reconciliation established 18/306 ordered home/away pairings across Matchdays 1–2 and 9/99 completed scores for Matchday 1. The current pass adds all nine Matchday 11 ordered pairings from the DFL fixture list and all nine Matchday 11 results from the official DFL Matchday 11 report. Matchday 12 adds a further nine ordered pairings and exact kickoff instants.
+
+Cumulative independently checked counts:
+- Ordered fixture pairings: 27/306 (Matchdays 1, 2, 11 and 12).
+- Completed regulation-time results: 18/99 (Matchdays 1 and 11).
+- Exact UTC kickoff instants: 9/306 (Matchday 12 only).
+- The remaining 279 fixture pairings, 81 completed results and 297 exact kickoff checks remain open. Matchday 11's original PDF lists a weekend date window, so its exact kickoff times are not counted as verified.
+
 Official references:
 - DFL club register: https://www.bundesliga.com/en/2bundesliga/clubs
 - Official 2026/27 fixture-list PDF (status 2 July 2026; explicitly subject to change): https://media.dfl.de/sites/3/2026/07/EN_uvW2SdCp_Bundesliga-2_Fixture-List_2026_27.pdf
