@@ -358,3 +358,21 @@ def test_fixture_evidence_preserves_native_result_row_identifiers():
     assert result["result_order_id"] == 2
     assert result["result_type_id"] == 2
     assert result["result_description"] == "after official time"
+
+
+
+def test_main_skips_network_when_source_switch_is_off(monkeypatch, capsys):
+    from openfooty import openligadb_probe
+
+    monkeypatch.setattr(
+        "openfooty.source_control.operation_is_allowed", lambda *args, **kwargs: False
+    )
+
+    def fail_if_called(*args, **kwargs):
+        raise AssertionError("network probe must not run when source is OFF")
+
+    monkeypatch.setattr(openfooty_probe, "run_probe", fail_if_called)
+    assert openfooty_probe.main() == 0
+    output = capsys.readouterr().out
+    assert '"decision": "SKIPPED_SOURCE_SWITCH_OFF_OR_OPERATION_BLOCKED"' in output
+    assert '"requests_attempted": 0' in output
