@@ -363,3 +363,11 @@ A screen of [Sporting Events football data](https://sporting-events.org/data/foo
 8. Refresh the evidence-based 20-competition/data-type matrix; only then reassess Layer 12.
 
 **No-promotion rule remains:** public accessibility, no-key endpoints, an advertised competition count, an ISC application licence, historical database counts or a successful CI run do not independently prove data rights, freshness, provenance or prediction readiness. No new source was qualified in Cycle 4.
+
+
+### Additional rights finding — Football-Data.co.uk (upstream restriction)
+Football-Data.co.uk publishes a weekly upcoming-fixture CSV, but its current fair-use policy limits free data to personal betting or academic research via manual download or at most light automated downloads twice weekly. It explicitly excludes commercial or data-training projects using heavy repeated automated download/AI. The general data page repeats that the free data is not for commercial or AI/data-training products using automated bots/scrapers.
+
+**Decision:** do not use Football-Data.co.uk as an automated collection or model-training source without written permission explicitly covering automated access, retention, model training/evaluation and derived outputs. Because open-matchday lists Football-Data.co.uk as an upstream, its own non-commercial compilation terms cannot override that restriction. Tracking remains in Issue #11.
+
+This screen is based on the publisher's current pages: https://football-data.co.uk/matches/fixtures.csv, https://football-data.co.uk/contact.php, and https://football-data.co.uk/data.php.
