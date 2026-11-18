@@ -110,6 +110,18 @@ def test_run_probe_uses_only_available_candidate_shortcuts_and_does_not_ingest()
             ]
         if path == "/getmatchdata/la1/2026":
             return []
+        if path.startswith("/getmatchdata/") and path.rsplit("/", 1)[-1].isdigit():
+            match_id = int(path.rsplit("/", 1)[-1])
+            return {
+                "matchID": match_id,
+                "leagueId": 999,
+                "leagueShortcut": "ucl",
+                "leagueSeason": 2026,
+                "matchDateTimeUTC": "2026-09-09T16:45:00Z",
+                "team1": {"teamId": 356, "teamName": "Excelsior Rotterdam"},
+                "team2": {"teamId": 1770, "teamName": "Feyenoord Rotterdam"},
+                "matchResults": [],
+            }
         raise AssertionError(f"Unexpected request: {path}")
 
     report = run_probe(fetcher=fake_fetch)
@@ -119,6 +131,14 @@ def test_run_probe_uses_only_available_candidate_shortcuts_and_does_not_ingest()
         "/getresulttypes",
         "/getmatchdata/pl/2026",
         "/getmatchdata/la1/2026",
+        "/getmatchdata/87394",
+        "/getmatchdata/87409",
+        "/getmatchdata/87432",
+        "/getmatchdata/87445",
+        "/getmatchdata/87469",
+        "/getmatchdata/87480",
+        "/getmatchdata/87508",
+        "/getmatchdata/87517",
     ]
     assert report["available_candidate_shortcuts"] == ["pl", "la1"]
     assert "bl1" in report["unavailable_candidate_shortcuts"]
@@ -132,6 +152,10 @@ def test_run_probe_uses_only_available_candidate_shortcuts_and_does_not_ingest()
     assert report["decision"] == "discovered_only_requires_independent_reconciliation"
     assert report["global_result_types"] == [{"resultTypeID": 2, "resultTypeKind": "After90Minutes"}]
     assert len(report["league_reports"]) == 2
+    assert len(report["identity_match_details"]) == 8
+    assert report["identity_match_errors"] == []
+    assert report["identity_match_details"][0]["detail_identity"]["team1_id"] == 356
+    assert report["identity_match_details"][0]["raw_payload_sha256"]
 
 
 def test_run_probe_does_not_treat_wrong_field_casing_as_unavailable_competitions():
