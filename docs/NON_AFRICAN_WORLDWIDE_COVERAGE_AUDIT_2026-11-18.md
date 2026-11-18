@@ -103,8 +103,8 @@ Sources: [American Soccer Analysis API](https://app.americansocceranalysis.com/a
 2. **Qualify free current-data candidates.** First run a read-only American Soccer Analysis inventory for MLS/NWSL/USL. Continue OpenLigaDB reconciliation under Issue #115. Assess football-data.org only if its rights and retention terms support the intended research use.
 3. **Complete high-value historical audits.** Continue 11footy Issue #139; then inspect the actual schochastics Parquet, Fjelstul English files, and Proyecto Libero machine-readable archive. Do not infer data quality from README totals.
 4. **Qualify StrikerAPI carefully.** Review upstream provenance and rights first. Only after explicit owner approval, create a free account/key and run a tightly bounded 500-credit/month probe under Issue #149; never purchase credits or redistribute raw data.
-4. **Use small benchmark datasets appropriately.** SkillCorner and DFL/IDSSE can inform tactical/event parser validation, not broad competition readiness.
-5. **Publish measured coverage.** Distinguish discovered, rights-checked, technically probed, parser-tested, independently reconciled, fresh, and prediction-ready. Preserve all raw evidence and exceptions.
+5. **Use small benchmark datasets appropriately.** SkillCorner and DFL/IDSSE can inform tactical/event parser validation, not broad competition readiness.
+6. **Publish measured coverage.** Distinguish discovered, rights-checked, technically probed, parser-tested, independently reconciled, fresh, and prediction-ready. Preserve all raw evidence and exceptions.
 
 ## 5. Current decision
 
