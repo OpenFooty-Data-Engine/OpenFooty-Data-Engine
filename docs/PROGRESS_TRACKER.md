@@ -137,7 +137,6 @@ For every layer status change, record the evidence: commit/PR, test or workflow 
 - **La Liga remains excluded from qualification:** the previously confirmed four foreign clubs and 140/380 fixtures involving at least one foreign club remain unresolved.
 - **Next acceptance work:** broaden the OpenLigaDB fixture/kickoff/score reconciliation, preserve source-native provenance, and continue M2 candidate qualification without relaxing the no-key, rights, independence, or coverage gates. See the detailed spot-check in SOURCE_REGISTER.md.
 
-
 ### Continuation update — PR #43 merged; expanded OpenLigaDB audit (2026-11-17)
 
 - **PR #43 — merged:** documentation-only evidence for the six-match manual score spot-check is now on main. CI Tests run #225 passed before merge; merge commit: 81035dac7fa966926c51d661a502fbe48dedaf44. The GitHub connector has not yet returned a post-merge workflow run for this commit, so post-merge CI is not claimed.
@@ -277,8 +276,7 @@ For every layer status change, record the evidence: commit/PR, test or workflow 
 
 ### Continuation update — La Liga official score spot-check (2026-11-17)
 
-- PR #66 merged to `main` as `64071d865cac60bb626d59336b2d361bd79743e9`. PR-head Actions run #275 passed tests, Ruff, Git transport verification, live OpenFootball collection/audit smoke test and artifact upload. Post-merge main run #276 also completed successfully.
-- Using the same retained OpenLigaDB artifact (run 44079406971, artifact 14327160033), identified 69 completed observations among the 240 official-roster fixture-pair matches.
+- PR #66 merged to `main` as `64071d865cac60bb626d59336b2d361bd79743e9`. PR-head Actions run #275 passed tests, Ruff, Git transport verification, live OpenFootball collection/audit smoke test and artifact upload. Post-merge main run #276 also completed successfully.- Using the same retained OpenLigaDB artifact (run 44079406971, artifact 14327160033), identified 69 completed observations among the 240 official-roster fixture-pair matches.
 - Selected ten clean completed matches at approximately even chronological intervals. Extracted only `resultTypeKind == After90Minutes` and compared each score with the official LALIGA 2026/27 matchday results or match page. Result: **10/10 agreed**.
 - This is targeted sample evidence only. The remaining 59 clean completed scores, 40 contaminated completed observations, kickoff instants, time zones, correction latency and completeness remain unverified.
 - **Decision:** all OpenLigaDB observations remain quarantined and `unverified`; no score promotion, canonical mapping, standings, training or prediction use is authorized.
@@ -405,3 +403,12 @@ The qualification and source-register summaries have been aligned with the compl
 - **Gamblistics Lab dataset:** potentially useful EPL match/team/player statistics in JSONL, but visible metadata does not yet establish licence, upstream lineage or product/model-use rights. Decision: HOLD; no download.
 - **SportsDataVault and Soccer Data API:** documented broader stats coverage, but paid subscription/account terms conflict with the project's free/no-key requirement. Not pursued.
 - **Layer 7 remains blocked:** this pass found promising leads, not an approved source. No data was downloaded, no adapter created, and no provider/canonical/training/prediction status changed. Next action is rights/provenance clarification for Cornerflick while M3 OpenLigaDB verification continues.
+
+### Continuation update — ASA MLS aggregate-only reconciliation diagnostics (2026-11-18)
+
+- Added `scripts/audit_asa_mls_aggregates.py`, regression tests, and a dedicated Actions workflow on the PR #161 research branch. The audit re-fetches ASA MLS games/teams and OpenFootball MLS reference files at a recorded commit; it stores response/file SHA-256 hashes, retrieval time, and parser version.
+- **CI passed:** aggregate classification tests, Ruff, Python compilation, live source retrieval, report privacy checks, denominator reconciliation, and artifact upload. Actions run [44311334616](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/actions/runs/44311334616); artifact `asa-mls-aggregate-diagnostics` (ID `14430875948`), retained through 2027-02-16.
+- Reproduced denominators: 5,478 ASA rows in reference years; 1,613 unique identity matches; 1,596 exact scores; 17 score conflicts; 422 ambiguous identities; 3,443 unmatched identities; zero missing identity/score rows. Exact-score agreement among unique matches remains 98.9461%.
+- The 17 conflicts are represented by 17 aggregate groups (season, normalized ordered team pair, date bucket, and score-pair frequencies). The 422 ambiguous identities receive primary triage counts: 195 season/date mismatch and 227 other/unknown; zero classified as repeated same-day pairings, duplicate source rows, or team-name normalization collisions. This is triage, not identity resolution.
+- Privacy invariants passed: no raw match rows or individual match IDs are written to the artifact. No canonical ingestion, training, prediction-ready credit, or production activation occurred.
+- **Decision:** ASA MLS remains research-only. Next gates: independently corroborate a stratified set of conflict/ambiguity groups against official MLS match reports; expand ASA reconciliation only where independent, rights-compatible references exist; continue Fjelstul residual identity classification and rights review. PR #161 remains open, draft, and unmerged.
