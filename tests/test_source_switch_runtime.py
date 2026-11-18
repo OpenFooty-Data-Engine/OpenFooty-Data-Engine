@@ -148,20 +148,20 @@ def test_openfootball_collection_is_not_conditioned_on_openligadb_switch():
 
 
 @pytest.mark.parametrize(
-    ("module_name", "source_id"),
+    "module_name",
     [
-        ("openfooty.openfootapi_probe", "openfootapi"),
-        ("openfooty.openligadb_probe", "openligadb"),
-        ("openfooty.openligadb_contamination_probe", "openligadb"),
-        ("openfooty.openligadb_fifa_penalty_detail_audit", "openligadb"),
-        ("openfooty.openligadb_match_detail_audit", "openligadb"),
-        ("openfooty.openligadb_stale_status_probe", "openligadb"),
-        ("openfooty.openligadb_team_id_provenance", "openligadb"),
-        ("openfooty.adapters.openligadb", "openligadb"),
+        "openfooty.openfootapi_probe",
+        "openfooty.openligadb_probe",
+        "openfooty.openligadb_contamination_probe",
+        "openfooty.openligadb_fifa_penalty_detail_audit",
+        "openfooty.openligadb_match_detail_audit",
+        "openfooty.openligadb_stale_status_probe",
+        "openfooty.openligadb_team_id_provenance",
+        "openfooty.adapters.openligadb",
     ],
 )
 def test_global_off_blocks_every_existing_provider_transport(
-    tmp_path, monkeypatch, module_name, source_id
+    tmp_path, monkeypatch, module_name
 ):
     import importlib
 
@@ -183,12 +183,15 @@ def test_global_off_blocks_every_existing_provider_transport(
 
     if module_name == "openfooty.openfootapi_probe":
         monkeypatch.setattr(module.urllib.request, "urlopen", transport)
-        call = lambda: module.request_json("/v1/health", tmp_path / "out")
+        def call():
+            return module.request_json("/v1/health", tmp_path / "out")
     elif module_name == "openfooty.openligadb_probe":
         monkeypatch.setattr(module, "urlopen", transport)
-        call = lambda: module.fetch_json("/getavailableleagues/2026")
+        def call():
+            return module.fetch_json("/getavailableleagues/2026")
     else:
-        call = lambda: module.fetch_json("/getavailableleagues/2026", opener=transport)
+        def call():
+            return module.fetch_json("/getavailableleagues/2026", opener=transport)
 
     with pytest.raises(source_control.SourceControlError) as error:
         call()
