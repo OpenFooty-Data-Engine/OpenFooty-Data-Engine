@@ -132,3 +132,68 @@ Latest recheck:
 7. **Priority 6 — coverage consolidation and Layer 12:** update per-competition data-type coverage, provenance/raw CSV retention, repeatable daily/manual automation, recovery, diagnostics, and production-readiness evidence only after upstream gates pass.
 
 **Sequencing rule:** Priority 0 remains the first qualification target. While the external manual-dispatch/key/rights dependencies are pending, continue only non-conflicting read-only work in Priority 1 and the permitted discovery work in Priorities 2–3. Do not convert a blocker into a pass by substituting publisher claims, CI success, or public availability.
+
+
+## Superseding execution checkpoint — 2026-11-18 (after PRs #177–#183)
+
+This section supersedes the earlier Priority 0 checkpoint above wherever it describes 11footy retrieval as not yet run, files as unavailable, or structural audit as not started. The earlier text is retained as historical context.
+
+### Verified current baseline
+
+- PRs #177, #178, #179, #180, #181, #182 and #183 are merged.
+- PR #182 merged the corrected 11footy qualification controls and recurring OpenFootball freshness automation.
+- PR #183 retained the post-merge OpenFootball freshness report; its main workflow run #44364604077 succeeded. The five Football.TXT candidate files remain stale; 1,422/1,422 expected fixtures parsed and 248 results were present. All five files remain quarantined.
+- PRs #180–#181 implemented and retained the configurable OpenLigaDB live recheck. Main run #44361630762 succeeded.
+
+### Priority 0 — 11footy EPL qualification: retrieval and structural audit passed; rights/provenance qualification remains blocked
+
+Exact release: `11footy-2026-11-10`, published 2026-11-11.
+
+- Retrieval workflow run #44360660655 succeeded; evidence artifact #14453619765 was downloaded and inspected.
+- Inner EPL ZIP SHA-256 recomputed as `1611ac251fbb98f1abe4ea1a4e7b5f8dcd77906f7a6c1b57f62108d7b1c08d7f`, matching the publisher's `SHA256SUMS` entry and GitHub release metadata.
+- Detached Ed25519 signature mathematics passed with embedded fingerprint `SHA256:EVCaZvE/5gajykcbJc24NjdMRNi7N260ZDODL5549mA`. The signer identity is **not independently authenticated**; this is not trusted-signature qualification.
+- Structural audit: 26 seasons, 9,880 matches, 45 teams, 596,014 events, 176,556 shots, 344,270 match-player records, 36,076 team-stat records and 337,475 player-match-stat records. The tested key/relationship checks found no duplicate natural keys, malformed CSV rows, missing foreign-key targets or played-score/winner inconsistencies. Optional missing values remain NULL.
+- The publisher's CC BY-NC 4.0 declaration is not sufficient by itself to establish upstream rights for every included layer. The VDF schema has no provider names; upstream lineage, redistribution authority and explicit non-commercial model-training/evaluation/derived-output scope remain unresolved.
+- Independent stratified reconciliation and evidence of a subsequent release/update cadence remain outstanding.
+- Player personal/absence fields remain excluded pending separate privacy review. Preserve distinct report/feed statistic layers, summary/play-by-play event layers and tracked/commentary shot layers; keep 11footy's xG labelled as its own model output.
+
+**Decision:** retain quarantine. No canonical ingestion, production prediction, training, commercial use or competition-coverage credit.
+
+**Next actions:** obtain independently authenticated confirmation of the signing-key fingerprint; request a table/layer-level lineage and rights schedule from the maintainer; clarify non-commercial research/model-training/derived-output permissions; independently reconcile a stratified sample using permitted references; verify a later release and correction history.
+
+Tracking: [Issue #139](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/139), [audit report](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/blob/main/diagnostics/11footy_release_audit_2026-11-18.json).
+
+### Priority 1 — OpenLigaDB integrity and rights blockers
+
+1. **La Liga contamination and stale status (#77):** live recheck at 2026-11-18 17:42:38 UTC retrieved all 10/10 target IDs; season/detail projections agreed 10/10. Eight genuine LALIGA fixtures remain unfinished with no After90Minutes result and 17-Oct update timestamps; two out-of-competition pairings remain separately identified. Provider-side cause and match 85382 goal-event discrepancy remain unresolved. Keep all 380 La Liga observations quarantined.
+2. **La Liga kickoff audit (#88):** 77/240 exact kickoff instants verified; 6/240 schedule-time-only comparisons; 163 actual kickoff comparisons outstanding. LALIGA content rights block systematic collection absent permission or a separately licensed reference. Do not infer time zones or promote observations.
+3. **Expanded competitions (#115):** 2. Bundesliga pairings 306/306, completed scores 99/99 and standings aggregates 18/18 checked; exact kickoffs 162/306, with 144 future fixtures awaiting official schedule evidence. World Cup 2026 has 104/104 final-outcome numeric agreement, but 95 regulation-time results remain unresolved because Unknown is not After90Minutes. UEFA full 396-fixture reconciliation is rights-blocked under Issue #174; the three duplicate-result anomalies remain held.
+
+### Priority 2 — independent provider qualification in parallel
+
+Continue permitted, read-only qualification work, not broad adapter implementation:
+
+- **No-key / independent API candidates:** verify actual future-fixture endpoints, target competition coverage, source lineage, terms, retention rights, freshness and match-level sample quality. Treat advertised competition counts as unverified until measured.
+- **schochastics football-data (#105):** attempt a permitted byte-level Parquet retrieval; record commit, size, SHA-256, measured schema, nulls, duplicates, competition distribution and stratified historical score checks. Historical benchmark only; no future-fixture coverage.
+- **Wyscout (#104):** complete the metadata-only Figshare inventory/version/checksum workflow first. Rights pre-check is promising (CC BY 4.0 item records), but no data-quality or reproducibility pass is established until exact item files and hashes are verified.
+- **DFL/IDSSE (#134):** research benchmark only; verify official Figshare item/version metadata and file integrity before any isolated parser/feature benchmark. Seven matches do not qualify a competition or general training source.
+- **SportAPI.ai / SportStatsAPI:** remain HOLD pending written lineage, storage, training and commercial-use clarification; SportStatsAPI commercial use is paid and upstream suppliers are confidential.
+- Do not treat mirrors, repackaged aggregations or sources with shared upstream lineage as independent corroboration. Open-Matchday remains rejected for commercial use; OpenFootball repositories remain one source family.
+
+### Priority 3 — OpenFootball family and Layer 12 controls
+
+- Keep the recurring freshness workflow and manual qualification path. Latest post-merge report: all five Football.TXT files stale despite complete parsing; quarantine them.
+- Expand only where file-specific licence, provenance, freshness and completeness permit. Do not award independent-provider credit to another OpenFootball repository.
+- After source gates pass, complete competition-level data-type coverage, raw-observation retention/provenance envelopes, idempotent daily/manual collection, retries/recovery, diagnostics and the Layer 12 production-readiness suite.
+- No model weights, training inputs, canonical observations or prediction behaviour are to change during these source qualification tasks.
+
+### Updated execution order
+
+1. 11footy signer identity, upstream lineage/rights and non-commercial model-use scope; independent sample reconciliation; second-release freshness.
+2. OpenLigaDB La Liga maintainer explanation and goal-event resolution; complete only legally permitted kickoff references; finish non-UEFA competition reconciliation where permitted.
+3. Advance independent no-key/API candidates through actual endpoint, rights, provenance, freshness and quality gates.
+4. Complete schochastics byte-level audit and Wyscout/DFL metadata-to-file verification as bounded historical/research work.
+5. Maintain OpenFootball freshness quarantine and permitted regional coverage checks.
+6. Reassess Layer 12 and production readiness only after source-specific gates pass.
+
+**Safety rule:** successful retrieval, valid signature mathematics, green CI, a provider's licence declaration, or matching endpoint projections are not substitutes for trusted publisher identity, upstream rights, independent accuracy evidence and freshness. No source is promoted by this checkpoint.
