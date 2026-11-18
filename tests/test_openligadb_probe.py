@@ -362,7 +362,7 @@ def test_fixture_evidence_preserves_native_result_row_identifiers():
 
 
 def test_main_skips_network_when_source_switch_is_off(monkeypatch, capsys):
-    from openfooty import openligadb_probe
+    import openfooty.openligadb_probe as openligadb_probe
 
     monkeypatch.setattr(
         "openfooty.source_control.operation_is_allowed", lambda *args, **kwargs: False
