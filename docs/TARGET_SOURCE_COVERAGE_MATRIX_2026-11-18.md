@@ -97,3 +97,23 @@ AIDb's displayed results must not be counted as a new provider where it republis
 The research publication documents seven JSON datasets and CC BY 4.0, with approximately 1,941 matches, 3,251,294 events and 4,299 players. The published schema documents event IDs/names, sub-event IDs/names, tags, elapsed seconds, match/period/player/team IDs and pitch positions; seven top-level event classes are pass, foul, shot, duel, free kick, offside and touch. The public loader identifies the matches and events archives plus team/player reference files by Figshare file IDs. These are publication/loader claims, not an OpenFooty file-level validation.
 
 OpenFooty has not yet completed byte-level retrieval, item metadata and file-hash verification, schema parsing, referential-integrity checks, identity mapping or per-match event-completeness sampling. Wyscout therefore remains **HOLD — historical candidate only**, with no canonical ingestion or Layer 7 credit. Layer 7 remains **BLOCKED**.
+
+
+## OpenFootball live recheck — 2026-11-18
+
+PR #123's live smoke run 44274810307 successfully parsed the eight configured 2026/27 JSON catalogues and uploaded artifact 14413592832. Structural audit: 8 competitions, 8 seasons, 156 teams, 2,916 fixtures and 441 completed results; zero structural errors. This is a parser/structure pass only.
+
+| Competition | Completed results | Past-dated fixtures | Past fixtures with results | Latest result | Age at retrieval |
+|---|---:|---:|---:|---|---:|
+| Premier League | 45 | 100 | 45 | 2026-09-20 | 59 days |
+| Bundesliga | 33 | 81 | 33 | 2026-09-20 | 59 days |
+| La Liga | 64 | 120 | 64 | 2026-09-20 | 59 days |
+| Serie A | 50 | 110 | 50 | 2026-09-20 | 59 days |
+| Ligue 1 | 41 | 90 | 41 | 2026-09-20 | 59 days |
+| Championship | 88 | 180 | 88 | 2026-09-20 | 59 days |
+| Eredivisie | 62 | 108 | 62 | 2026-09-20 | 59 days |
+| Primeira Liga | 58 | 99 | 58 | 2026-09-20 | 59 days |
+
+There are 447 past-dated fixtures without result rows across these competitions and 16 freshness/completeness warnings. The workflow's `passed=true` reflects warning-only freshness policy; it does not mean the data is fresh or prediction-ready. Fixture kickoff timezone fields are blank in this artifact, so exact kickoff instants remain unverified.
+
+**Decision unchanged:** OpenFootball remains parser-tested, not validated or active. The latest results are 59 days old against the 21-day threshold. Do not promote results into model inputs or training. Discovery coverage remains 15/20 and prediction readiness is unchanged.
