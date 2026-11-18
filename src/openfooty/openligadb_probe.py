@@ -28,6 +28,7 @@ EXCLUDED_DUPLICATE_SHORTCUTS = {
     "wc2026": "empty World Cup duplicate; zero match rows in the 2026-11-17 probe",
 }
 USER_AGENT = "OpenFootyDataEngine/0.1 (read-only source qualification; contact: project maintainers)"
+IDENTITY_MATCH_IDS = (87394, 87409, 87432, 87445, 87469, 87480, 87508, 87517)
 CATALOGUE_FIELDS = ("leagueId", "leagueName", "leagueShortcut", "leagueSeason")
 
 
@@ -379,6 +380,74 @@ def run_probe(fetcher=fetch_json) -> dict:
             except (HTTPError, URLError, TimeoutError, RuntimeError, TypeError, ValueError) as error:
                 errors.append({"league_shortcut": shortcut, "error": str(error)})
 
+
+    # Targeted provider-native single-match reads for the UCL team-ID anomaly.
+    # These are read-only and deliberately preserve the full response so that
+    # the season endpoint can be compared with the individual match endpoint.
+    identity_match_details = []
+    season_identity_by_match_id = {
+        row.get("match_id"): {
+            "league_id": report.get("league_id"),
+            "league_shortcut": report.get("league_shortcut"),
+            "league_season": report.get("league_season"),
+            "kickoff_utc": row.get("kickoff_utc"),
+            "team1_id": row.get("team1_id"),
+            "team1_name": row.get("team1_name"),
+            "team2_id": row.get("team2_id"),
+            "team2_name": row.get("team2_name"),
+        }
+        for report in reports
+        for row in report.get("fixture_evidence", [])
+    }
+    identity_match_errors = []
+    for match_id in IDENTITY_MATCH_IDS:
+        try:
+            detail = fetcher(f"/getmatchdata/{match_id}")
+            if not isinstance(detail, dict):
+                raise TypeError("single-match endpoint must return a JSON object")
+            team1 = detail.get("team1") if isinstance(detail.get("team1"), dict) else {}
+            team2 = detail.get("team2") if isinstance(detail.get("team2"), dict) else {}
+            season_row = season_identity_by_match_id.get(match_id)
+            detail_identity = {
+                "league_id": detail.get("leagueId"),
+                "league_shortcut": detail.get("leagueShortcut"),
+                "league_season": detail.get("leagueSeason"),
+                "kickoff_utc": detail.get("matchDateTimeUTC"),
+                "team1_id": team1.get("teamId"),
+                "team1_name": team1.get("teamName"),
+                "team2_id": team2.get("teamId"),
+                "team2_name": team2.get("teamName"),
+            }
+            identity_match_details.append({
+                "requested_match_id": match_id,
+                "returned_match_id": detail.get("matchID"),
+                "raw_payload_sha256": _payload_sha256(detail),
+                "detail_identity": detail_identity,
+                "season_identity": season_row,
+                "detail_matches_season_identity": (
+                    detail_identity == {key: value for key, value in (season_row or {}).items()
+                                        if key in detail_identity}
+                    if season_row is not None else None
+                ),
+                "raw_payload": detail,
+            })
+        except (HTTPError, URLError, TimeoutError, RuntimeError, TypeError, ValueError) as error:
+            identity_match_errors.append({"match_id": match_id, "error": str(error)})
+
+    cross_competition_team_id_356 = []
+    for report in reports:
+        for row in report.get("fixture_evidence", []):
+            if row.get("team1_id") == 356 or row.get("team2_id") == 356:
+                cross_competition_team_id_356.append({
+                    "league_shortcut": report.get("league_shortcut"),
+                    "match_id": row.get("match_id"),
+                    "team1_id": row.get("team1_id"),
+                    "team1_name": row.get("team1_name"),
+                    "team2_id": row.get("team2_id"),
+                    "team2_name": row.get("team2_name"),
+                    "kickoff_utc": row.get("kickoff_utc"),
+                })
+
     return {
         "probe": "openligadb_read_only_qualification",
         "season_start_year": SEASON,
@@ -398,6 +467,9 @@ def run_probe(fetcher=fetch_json) -> dict:
         ],
         "unavailable_candidate_shortcuts": unavailable,
         "league_reports": reports,
+        "identity_match_details": identity_match_details,
+        "identity_match_errors": identity_match_errors,
+        "cross_competition_team_id_356": cross_competition_team_id_356,
         "errors": errors,
         "decision": (
             "probe_only_schema_mismatch"
