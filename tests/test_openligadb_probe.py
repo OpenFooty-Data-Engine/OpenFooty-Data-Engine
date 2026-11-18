@@ -147,6 +147,8 @@ def test_run_probe_uses_only_available_candidate_shortcuts_and_does_not_ingest()
         "/getmatchdata/87480",
         "/getmatchdata/87508",
         "/getmatchdata/87517",
+        "/getmatchdata/88321",
+        "/getmatchdata/88328",
     ]
     assert report["available_candidate_shortcuts"] == ["pl", "la1"]
     assert "bl1" in report["unavailable_candidate_shortcuts"]
@@ -160,11 +162,12 @@ def test_run_probe_uses_only_available_candidate_shortcuts_and_does_not_ingest()
     assert report["decision"] == "discovered_only_requires_independent_reconciliation"
     assert report["global_result_types"] == [{"resultTypeID": 2, "resultTypeKind": "After90Minutes"}]
     assert len(report["league_reports"]) == 2
-    assert len(report["identity_match_details"]) == 8
+    assert len(report["identity_match_details"]) == 10
     assert report["identity_match_errors"] == []
     assert report["identity_match_details"][0]["detail_identity"]["team1_id"] == 356
     assert report["identity_match_details"][0]["raw_payload_sha256"]
     assert report["identity_match_details"][0]["detail_matches_season_identity"] is True
+    assert [row["requested_match_id"] for row in report["identity_match_details"][-2:]] == [88321, 88328]
 
 
 def test_run_probe_does_not_treat_wrong_field_casing_as_unavailable_competitions():
