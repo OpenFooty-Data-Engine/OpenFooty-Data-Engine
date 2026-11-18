@@ -92,3 +92,28 @@ def test_probe_records_roster_retrieval_errors_without_false_clean_result():
     assert report["unique_competition_seasons_checked"] == 0
     assert report["roster_retrieval_errors"] == 1
     assert report["target_team_id_occurrence_count"] == 0
+
+
+
+def test_probe_percent_encodes_unicode_and_space_in_competition_shortcuts():
+    catalogue = [
+        {"leagueId": 9, "leagueName": "Example", "leagueShortcut": "Liga Ö", "leagueSeason": "2026"}
+    ]
+    calls = []
+
+    def fetcher(path):
+        calls.append(path)
+        if path == "/getavailableleagues/2026":
+            return response(catalogue)
+        if path == "/getavailableteams/Liga%20%C3%96/2026":
+            return response([{"teamId": 356, "teamName": "Excelsior Rotterdam"}])
+        if path == "/getmatchdata/Liga%20%C3%96/2026":
+            return response([])
+        raise AssertionError(f"Unexpected endpoint: {path}")
+
+    report = run_probe(fetcher=fetcher, sleeper=lambda _: None, delay_seconds=1.0)
+
+    assert "/getavailableteams/Liga%20%C3%96/2026" in calls
+    assert "/getmatchdata/Liga%20%C3%96/2026" in calls
+    assert report["target_team_id_occurrence_count"] == 1
+    assert report["retrieval_errors"] == []
