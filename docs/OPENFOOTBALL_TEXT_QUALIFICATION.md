@@ -88,3 +88,16 @@ The first probe initially under-counted Scottish fixtures because the file uses 
 - A successful parse proves structural compatibility only. It does not prove completeness, correctness, freshness, or prediction readiness.
 - Before any promotion: run the parser and integrity tests, inspect per-file counts/date ranges, reconcile selected teams/fixtures/scores against an independent permitted source, measure update cadence over repeated runs, and document missing/duplicate/conflicting records.
 - Do not merge candidate-store files into canonical data, train the prediction model on them, or mark competitions active until those gates pass.
+
+
+## Automated freshness monitoring — 18 November 2026
+
+The candidate-only qualification workflow is configured to run on:
+- manual `workflow_dispatch`;
+- a weekly Monday schedule at 05:17 UTC;
+- pushes to `main` that change the candidate catalogue, parser, Git retrieval adapter, or this workflow;
+- pull requests touching those same paths.
+
+Each run retrieves the current candidate files from the OpenFootball repositories, records commit and per-file modification evidence, parses into the separate candidate store, and uploads the collection report and candidate CSVs as a GitHub Actions artifact. The workflow is a freshness/structure monitor, not a promotion mechanism.
+
+The last retained full live audit (17 November) found all five candidate files structurally parseable (1,422/1,422 expected fixtures) but stale against the configured 14-day thresholds; only 248 completed result rows were present. The first post-merge run is required to establish the next observation. Until repeated runs demonstrate timely updates and permitted independent reconciliation is complete, all Football.TXT candidates remain quarantined and must not be counted as prediction-ready coverage.
