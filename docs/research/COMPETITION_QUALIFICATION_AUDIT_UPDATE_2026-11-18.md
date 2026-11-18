@@ -321,6 +321,38 @@ The inspected sample includes 18 UEL and 18 UECL Matchday 4 fixtures/results. Th
 - A follow-up current-season roster provenance sweep for team ID 356 has been added as a separate read-only workflow. It enumerates the 2026 OpenLigaDB catalogue, checks each competition-season team roster with a 1.2-second request gap, and retrieves full season match data only for competitions whose roster contains ID 356. Workflow run 44331219506 is in progress; no result is claimed until its artifact is inspected.
 - PR #165 remains a draft and unmerged while its updated tests and new probe finish.
 
+### LaLiga–Barcelona fixture crosswalk — identity collision now established
+
+The 38 LaLiga rows containing provider team ID 356 were compared with FC Barcelona's official 2026/27 first-team schedule and results.
+
+| Check | Result |
+|---|---:|
+| Provider rows with ID 356 | 38 |
+| Official Barcelona LaLiga fixtures by date | 38/38 |
+| Barcelona home/away position agreement | 38/38 |
+| Opponent identity agreement | 32/38 |
+| Opponent identity discrepancies | 6 |
+| Completed score agreements | 11/11 |
+| Provider result missing for 8 November | 1 |
+
+The six opponent discrepancies are exactly:
+- Two provider `AFC Ajax` rows where Barcelona's official opponent is Athletic Club.
+- Two provider `AZ Alkmaar` rows where the official opponent is Atlético Madrid.
+- Two provider `SC Cambuur` rows where the official opponent is Osasuna.
+
+The other 32 opponent identities agree after transparent name normalization. All 38 provider fixture dates align with Barcelona's official schedule, and the first 11 completed scores agree with Barcelona's official results. The 8 November provider row has no result, while the official Barcelona result is Atlético Madrid 1–2 Barcelona.
+
+The row-level crosswalk is retained at `diagnostics/OPENLIGADB_LALIGA_TEAM356_BARCELONA_CROSSWALK_2026-11-18.json`, with regression coverage in `tests/test_laliga_team356_barcelona_crosswalk.py`.
+
+Official references:
+- FC Barcelona's complete first-team schedule: https://www.fcbarcelona.com/en/football/first-team/schedule
+- FC Barcelona's official results: https://www.fcbarcelona.com/en/football/first-team/results
+- LALIGA's official Barcelona results: https://www.laliga.com/en-GB/clubs/fc-barcelona/results
+
+**Updated diagnosis:** provider team ID 356 is the Excelsior Rotterdam team object in its team rosters and in 34 Eredivisie match rows, but the same ID is attached to the Barcelona side in 38 LaLiga fixture rows and eight UCL fixture rows. The LaLiga schedule crosswalk independently confirms the Barcelona assignment. This is a cross-competition entity/fixture contamination defect in the provider's data.
+
+The exact internal cause remains unresolved: the evidence cannot yet distinguish global ID reuse, an incorrect team-object attachment during fixture creation, or a historical provider catalogue/linking error. Do not globally remap ID 356. Keep the affected LaLiga and UCL fixtures quarantined, and retain the six opponent mismatches as separate fixture-identity defects.
+
 ## Team ID 356 cross-competition roster sweep — first retained result
 
 The first 2026 catalogue sweep (workflow #44331875403, artifact #14438688906; ZIP SHA-256 `5f8c92cda88ec9d4a030be6e0c236b012c0cf48aee25aceaa5d063ea7f827e15`) returned 88 catalogue rows, successfully checked 84 competition-season rosters, and found team ID 356 in four roster entries:
@@ -332,7 +364,7 @@ The first 2026 catalogue sweep (workflow #44331875403, artifact #14438688906; ZI
 | Champions League 2026/27 | `ucl2026` | Excelsior Rotterdam | 0 |
 | Eredivisie 2026 | `ERE` | Excelsior Rotterdam | 34 |
 
-This establishes that the same provider team object is present in LaLiga and UCL rosters as well as the expected Eredivisie roster. The 38 LaLiga rows include a mixed opponent set; they are not being re-labelled as Barcelona or treated as legitimate LaLiga fixtures without official fixture-by-fixture comparison. The eight UCL rows remain the previously quarantined Barcelona fixture candidates, with UEFA goal-event evidence showing the Barcelona scorer sequence.
+This establishes that the same provider team object is present in LaLiga and UCL rosters as well as the expected Eredivisie roster. The subsequent official crosswalk now confirms that all 38 LaLiga rows align by date and home/away position with FC Barcelona's 38-match schedule; 32/38 opponents agree and six are misidentified. The first 11 completed scores agree 11/11. The eight UCL rows remain the previously quarantined Barcelona fixtures, with UEFA goal-event evidence showing the Barcelona scorer sequence.
 
 **Probe limitation found and fixed:** the four roster retrieval errors were caused by the probe constructing raw URLs for competition shortcuts containing spaces or non-ASCII characters (`Bundesliga 1`, `thüli-26`, `BLÖ`, `öbl`). These were client-side URL-encoding failures, not evidence of provider outages. The probe now percent-encodes shortcut and season path segments, and its regression test covers Unicode/space shortcuts.
 
