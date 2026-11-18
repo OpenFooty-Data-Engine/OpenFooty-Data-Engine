@@ -71,8 +71,8 @@ A further read-only comparison against the official DFL fixture-list PDF adds Ma
 Cumulative independently checked counts:
 - Ordered fixture pairings: 306/306 (all 34 matchdays; the MD19–34 tranche closes the remaining 144).
 - Completed regulation-time results: 99/99 (Matchdays 1–11).
-- Exact UTC kickoff instants: 108/306 (Matchdays 1–12; MD1–11 added in this pass).
-- All 306 ordered fixture pairings are now checked against the DFL fixture-list baseline. Exact kickoff verification is 108/306, with 198 pending. Completed-result verification is 99/99 for the 99 matches played so far. The 99 exact kickoffs for Matchdays 1–11 were verified against the DFB Datencenter, not inferred from the provisional DFL date windows.
+- Exact UTC kickoff instants: 162/306 (Matchdays 1–18: 99 MD1–11, 9 MD12, 54 MD13–18).
+- All 306 ordered fixture pairings are now checked against the DFL fixture-list baseline. Exact kickoff verification is 162/306, with 144 pending. Completed-result verification is 99/99 for the 99 matches played so far. The 99 exact kickoffs for Matchdays 1–11 were verified against the DFB Datencenter, not inferred from the provisional DFL date windows.
 
 Official references:
 - DFL club register: https://www.bundesliga.com/en/2bundesliga/clubs
@@ -117,6 +117,20 @@ All nine ordered home/away pairings and exact kickoff instants in the provider a
 
 Fixture/kickoff check: 9/9 exact agreements for this matchday. The DFL PDF's provisional weekend windows are not used as exact kickoff evidence.
 
+### Exact kickoff reconciliation — Matchday 12
+
+All nine Matchday 12 kickoff instants were compared with the DFB Datencenter's exact local schedule and converted from Europe/Berlin to UTC. All nine match the provider timestamps.
+
+The row-level evidence is retained in `diagnostics/OPENLIGADB_2BL_MATCHDAY_12_KICKOFF_AUDIT_2026-11-18.json`, with regression coverage in `tests/test_bl2_matchday_12_kickoff_audit.py`.
+
+### Exact kickoff reconciliation — Matchdays 13–18
+
+A further 54 exact kickoff instants were checked against the DFB Datencenter schedule and the DFL's 5 November scheduling announcement. The local Europe/Berlin dates and times were converted to UTC and compared with provider `matchDateTimeUTC`.
+
+**54/54 match exactly**, with no discrepancies or missing rows (9/9 for each Matchday 13–18).
+
+The row-level evidence is retained in `diagnostics/OPENLIGADB_2BL_MATCHDAY_13_18_KICKOFF_AUDIT_2026-11-18.json`, with regression coverage in `tests/test_bl2_matchday_13_18_kickoff_audit.py`.
+
 ### Exact kickoff reconciliation — Matchdays 1–11
 
 The DFB Datencenter's official 2026/27 season schedule was compared against the provider's UTC kickoff timestamps for all 99 completed fixtures across Matchdays 1–11. Every local German kickoff was converted using the `Europe/Berlin` timezone database, including the daylight-saving transition on 25 October 2026.
@@ -127,7 +141,7 @@ The row-level evidence is retained in `diagnostics/OPENLIGADB_2BL_MATCHDAY_1_11_
 
 Official source: https://datencenter.dfb.de/competitions/3/seasons/current
 
-Combined with the earlier 9/9 Matchday 12 verification, exact kickoff coverage is now **108/306**. Remaining: 198/306. Matchday 13 is scheduled in the DFB Datencenter and Matchdays 14–18 were scheduled by the DFL on 5 November; their individual timestamps have not yet been reconciled in this audit.
+Combined with the 9/9 Matchday 12 verification and 54/54 Matchdays 13–18 checks, exact kickoff coverage is now **162/306**. Remaining: 144/306 (Matchdays 19–34), whose exact dates and times await later official scheduling announcements.
 
 ### Full 99-match standings aggregate cross-check — Matchday 11
 
@@ -307,7 +321,7 @@ The inspected sample includes 18 UEL and 18 UECL Matchday 4 fixtures/results. Th
 
 - OpenLigaDB remains `probe_only`.
 - World Cup 2026 remains held: 104 provider rows are not fully verified; 95 lack explicit `After90Minutes`. A nine-match FIFA slice verifies 9/9 post-extra-time scores but finds 3/4 penalty-tally discrepancies. Regulation-time and kickoff comparisons remain incomplete.
-- 2. Bundesliga remains unqualified: 306/306 ordered pairings are now checked against the DFL fixture-list baseline; 99/99 completed results and 108/306 exact kickoff instants are checked. Full-season gates remain open.
+- 2. Bundesliga remains unqualified: 306/306 ordered pairings are now checked against the DFL fixture-list baseline; 99/99 completed results and 162/306 exact kickoff instants are checked. Full-season gates remain open.
 - UCL remains unqualified; eight Barcelona schedule fixtures are attached to provider ID 356 labelled Excelsior.
 - UEL and UECL remain unqualified; matchday spot checks do not replace full-season validation.
 - No canonical ingestion, standings, training, prediction use or production activation is authorized.
@@ -384,8 +398,8 @@ An optional extended single-match detail capture was attempted, but it is not re
 
 ## Next actions
 
-1. Inspect the corrected team-ID 356 sweep and 46 nested detail payloads; verify goal-event consistency for the 38 Barcelona-schedule LaLiga rows and eight UCL rows, investigate the six LaLiga opponent mismatches, then establish historical ID provenance and prepare a provider-side explanation request.
-2. Reconcile exact kickoffs for Matchday 13 (DFB Datencenter) and Matchdays 14–18 (DFL 5 November scheduling announcement), 54 fixtures total. The other 144 fixtures in Matchdays 19–34 still await exact official scheduling; do not treat provisional date windows as kickoffs. Current exact-kickoff coverage is 108/306.
+1. Use the completed 88/88 roster sweep and the retained 38-row LaLiga/Barcelona crosswalk to establish historical team-ID provenance, investigate the six opponent mismatches, and prepare a provider-side explanation request. Optional additional LaLiga detail capture is supplementary, not a gate.
+2. Matchdays 1–18 exact kickoff reconciliation is complete (162/162). The remaining 144 fixtures in Matchdays 19–34 await exact official scheduling; do not treat provisional date windows as kickoffs. Recheck those later matchdays as DFL announcements are published.
 3. Expand the retained nine-match FIFA knockout comparison slice into a full 104-row evidence ledger with official evidence URLs, explicit score-type semantics, and timezone-aware kickoff conversions. Keep the original raw 104-row provider ledger unchanged until each official row comparison is supported.
 4. Complete full-roster and full-fixture reconciliation for UCL, UEL and UECL, retaining duplicate-row anomalies.
 5. Continue Premier League, Bundesliga and LaLiga discrepancies.
