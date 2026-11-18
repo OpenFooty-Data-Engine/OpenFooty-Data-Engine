@@ -1,0 +1,49 @@
+name: OpenLigaDB La Liga Stale-Status Live Recheck
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "src/openfooty/openligadb_stale_status_probe.py"
+      - "tests/test_openligadb_stale_status_probe.py"
+      - ".github/workflows/audit-openligadb-stale-status.yml"
+  push:
+    branches: [main]
+    paths:
+      - "src/openfooty/openligadb_stale_status_probe.py"
+      - ".github/workflows/audit-openligadb-stale-status.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: openligadb-laliga-stale-status-live-recheck
+  cancel-in-progress: false
+
+jobs:
+  recheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install project
+        run: python -m pip install -e ".[dev]"
+      - name: Run focused probe tests
+        run: pytest -q tests/test_openligadb_stale_status_probe.py
+      - name: Re-fetch the ten provider-native match IDs
+        run: |
+          mkdir -p data/qualification
+          python -m openfooty.openligadb_stale_status_probe > data/qualification/openligadb_laliga_stale_status_live_recheck.json
+          cat data/qualification/openligadb_laliga_stale_status_live_recheck.json
+      - name: Upload immutable live recheck report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: openligadb-laliga-stale-status-recheck-${{ github.run_id }}
+          path: data/qualification/openligadb_laliga_stale_status_live_recheck.json
+          if-no-files-found: ignore
+          retention-days: 90
