@@ -49,6 +49,16 @@ Official source: https://www.fifa.com/en/articles/match-schedule-fixtures-result
 
 **Interpretation limit:** the 95 rows without explicit `After90Minutes` values remain unverified for regulation-time score semantics. FIFA's published results page gives final outcomes and PSO tallies, not every 90-minute score state. The `Unknown` provider field must not be relabelled as regulation time. No values are overwritten, promoted, or used for training/prediction. The World Cup remains held pending clarification of result-type metadata and regulation-time semantics.
 
+### OpenLigaDB result-type semantics — official clarification
+
+OpenLigaDB's own announcement #136 (10 August 2026) explains that clients must use `resultTypeKind`, not infer meaning from `resultTypeID`. The announcement defines `Unknown` as a result slot whose meaning is not yet recorded and warns that `resultTypeID == 2` must not be assumed to mean the score after 90 minutes. The API exposes `/getresulttypes` and league-specific `/getresultinfos/{leagueId}`.
+
+Official provider references:
+- Announcement #136: https://github.com/OpenLigaDB/OpenLigaDB-Samples/discussions/136
+- API Swagger: https://api.openligadb.de/index.html
+
+This confirms the interpretation limit used in the FIFA audit: an `Unknown` value may be compared numerically with a final outcome, but must not be labelled a regulation-time score. The live source-native audit also shows a World Cup-specific mismatch between the numeric resultTypeID mapping and match-level resultTypeKind; the latter is the provider's documented semantic field.
+
 ### Penalty-score normalization — three apparent discrepancies resolved
 
 The live read-only probe retrieved the global result-type catalogue, the `wm26` league's result metadata and all four original penalty-match detail payloads (workflow #44335756536, artifact #14440802885; SHA-256 `daed117c7106cb1da0bc55a3ec35838b57e55839baabf40a351446fc206fb0c3`). All four details were retrieved with zero errors.
@@ -74,12 +84,12 @@ The nine provider rows with an explicit `After90Minutes` result were compared wi
 
 | Provider match ID | Fixture | Provider After90 | Provider AfterExtraTime | Provider AfterPenalties | FIFA official result | Finding |
 |---:|---|---:|---:|---:|---|---|
-| 82101 | Germany–Paraguay | 1–1 | 1–1 | 4–5 | 1–1 (PSO 3–4) | Extra-time score agrees; penalty tally differs |
-| 82102 | Netherlands–Morocco | 1–1 | 1–1 | 3–4 | 1–1 (PSO 2–3) | Extra-time score agrees; penalty tally differs |
+| 82101 | Germany–Paraguay | 1–1 | 1–1 | 4–5 | 1–1 (PSO 3–4) | 4–5 = 1–1 + 3–4; agrees |
+| 82102 | Netherlands–Morocco | 1–1 | 1–1 | 3–4 | 1–1 (PSO 2–3) | 3–4 = 1–1 + 2–3; agrees |
 | 82107 | Belgium–Senegal | 2–2 | 3–2 | — | 3–2 (AET) | Extra-time score agrees |
-| 82112 | Australia–Egypt | 1–1 | 1–1 | 3–5 | 1–1 (PSO 2–4) | Extra-time score agrees; penalty tally differs |
+| 82112 | Australia–Egypt | 1–1 | 1–1 | 3–5 | 1–1 (PSO 2–4) | 3–5 = 1–1 + 2–4; agrees |
 | 82113 | Argentina–Cabo Verde | 1–1 | 3–2 | — | 3–2 (AET) | Extra-time score agrees |
-| 82134 | Switzerland–Colombia | 0–0 | 0–0 | 4–3 | 0–0 (PSO 4–3) | Extra-time score and penalty tally agree |
+| 82134 | Switzerland–Colombia | 0–0 | 0–0 | 4–3 | 0–0 (PSO 4–3) | 4–3 = 0–0 + 4–3; agrees |
 | 83126 | Norway–England | 1–1 | 1–2 | — | 1–2 (AET) | Extra-time score agrees |
 | 84295 | Argentina–Switzerland | 1–1 | 3–1 | — | 3–1 (AET) | Extra-time score agrees |
 | 85183 | Spain–Argentina | 0–0 | 1–0 | — | 1–0 (AET) | Extra-time score agrees |
