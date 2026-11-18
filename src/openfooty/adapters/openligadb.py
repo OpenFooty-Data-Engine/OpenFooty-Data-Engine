@@ -7,7 +7,7 @@ as evidence but never promoted to verified scores by this adapter.
 
 from __future__ import annotations
 
-from ...source_control import require_source_enabled
+from ..source_control import require_source_enabled
 
 import hashlib
 import json
