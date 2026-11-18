@@ -36,13 +36,13 @@ The artifact records 306 fixture rows, 18 team identities, 99 finished rows and 
 
 The earlier DFL reconciliation established 18/306 ordered home/away pairings across Matchdays 1–2 and 9/99 completed scores for Matchday 1. The subsequent checks add nine ordered pairings and nine official results for Matchday 11, plus nine ordered pairings and exact kickoff instants for Matchday 12. That arithmetic gives 36—not 27—verified pairings across Matchdays 1, 2, 11 and 12. The prior 27/306 cumulative figure was an arithmetic/documentation error and is corrected here.
 
-A further read-only comparison against the official DFL fixture-list PDF adds Matchdays 13 and 14. The provider artifact contains exactly nine rows in each corresponding date window; all 18 ordered home/away pairings match the DFL list after only the documented name normalizations for Dynamo Dresden, Energie Cottbus and VfL Bochum. These are pairing checks only: the 2 July DFL PDF is explicitly provisional and its broad weekend windows do not establish exact kickoffs. The 5 November DFL scheduling notice separately confirms that exact dates and kick-off times have since been set through Matchday 18, but the full Matchday 14–18 schedule still needs row-level UTC comparison.
+A further read-only comparison against the official DFL fixture-list PDF adds Matchdays 13–18. The provider artifact contains exactly nine rows in each corresponding date window; all 54 ordered home/away pairings match the DFL list after only the documented name normalizations for Dynamo Dresden, Energie Cottbus and VfL Bochum. These are pairing checks only: the 2 July DFL PDF is explicitly provisional and its broad weekend windows do not establish exact kickoffs. The 5 November DFL scheduling notice separately confirms that exact dates and kick-off times have since been set through Matchday 18, but the detailed row-level UTC comparison remains open.
 
 Cumulative independently checked counts:
-- Ordered fixture pairings: 54/306 (nine each from Matchdays 1, 2, 11, 12, 13 and 14).
+- Ordered fixture pairings: 90/306 (nine each from Matchdays 1, 2 and 11–18).
 - Completed regulation-time results: 18/99 (Matchdays 1 and 11).
 - Exact UTC kickoff instants: 9/306 (Matchday 12 only).
-- The remaining 252 fixture pairings, 81 completed results and 297 exact kickoff checks remain open. Matchday 11's original PDF lists a weekend date window, so its exact kickoff times are not counted as verified.
+- The remaining 216 fixture pairings, 81 completed results and 297 exact kickoff checks remain open. Matchday 11's original PDF lists a weekend date window, so its exact kickoff times are not counted as verified.
 
 Official references:
 - DFL club register: https://www.bundesliga.com/en/2bundesliga/clubs
@@ -87,18 +87,22 @@ All nine ordered home/away pairings and exact kickoff instants in the provider a
 
 Fixture/kickoff check: 9/9 exact agreements for this matchday. The DFL PDF's provisional weekend windows are not used as exact kickoff evidence.
 
-### Additional official pairing checks — Matchdays 13 and 14
+### Additional official pairing checks — Matchdays 13–18
 
-The following 18 provider rows were compared with the ordered home/away pairings on pages 7–8 of the official DFL fixture-list PDF. All 18 pairings agree (9/9 per matchday). Provider IDs are retained to make the check reproducible:
+The following 54 provider rows were compared with the ordered home/away pairings on pages 7–9 of the official DFL fixture-list PDF. All 54 pairings agree (9/9 for each matchday). Provider IDs are retained to make the check reproducible:
 
 | Matchday | Provider match IDs | Pairing result |
 |---|---|---:|
 | 13 | 83707, 83709, 83708, 83710, 83712, 83722, 83715, 83717, 83719 | 9/9 |
 | 14 | 83741, 83742, 83733, 83735, 83738, 83731, 83726, 83729, 83732 | 9/9 |
+| 15 | 83747, 83748, 83743, 83746, 83749, 83745, 83744, 83750, 83751 | 9/9 |
+| 16 | 83760, 83766, 83752, 83753, 83765, 83762, 83755, 83756, 83757 | 9/9 |
+| 17 | 83774, 83777, 83773, 83775, 83776, 83771, 83770, 83772, 83778 | 9/9 |
+| 18 | 83861, 83865, 83858, 83860, 83868, 83859, 83862, 83863, 83867 | 9/9 |
 
-The provider rows fall within the DFL PDF's published MD13 (27–29 November) and MD14 (4–6 December) windows. The MD13 and MD14 pairing comparison does not certify the provider's exact UTC timestamps. The DFL's 5 November update confirms that exact scheduling is now available through MD18; the detailed MD14–18 time-by-time comparison remains open.
+The provider rows fall within the DFL PDF's published matchday windows. The pairing comparison does not certify the provider's exact UTC timestamps. The DFL's 5 November update confirms that exact scheduling is now available through MD18; the detailed row-level UTC comparison remains open.
 
-The remaining 252 ordered pairings, 81 completed results and 297 exact kickoff checks are still pending. The 99-result and full-season kickoff gates remain open. No promotion is justified.
+The remaining 216 ordered pairings, 81 completed results and 297 exact kickoff checks are still pending. The 99-result and full-season kickoff gates remain open. No promotion is justified.
 
 ## UEFA Champions League — Barcelona/Excelsior identity anomaly
 
@@ -163,7 +167,7 @@ The inspected sample includes 18 UEL and 18 UECL Matchday 4 fixtures/results. Th
 
 - OpenLigaDB remains `probe_only`.
 - World Cup 2026 remains held: 104/104 ledger rows are unverified, 95 lack explicit `After90Minutes`, and 0/104 official kickoff comparisons are recorded.
-- 2. Bundesliga remains unqualified: 54/306 ordered pairings are now checked (including 9/9 each for Matchdays 13 and 14); 18/99 completed results and 9/306 exact kickoff instants are checked. Full-season gates remain open.
+- 2. Bundesliga remains unqualified: 90/306 ordered pairings are now checked (9/9 each for Matchdays 1, 2 and 11–18); 18/99 completed results and 9/306 exact kickoff instants are checked. Full-season gates remain open.
 - UCL remains unqualified; eight Barcelona schedule fixtures are attached to provider ID 356 labelled Excelsior.
 - UEL and UECL remain unqualified; matchday spot checks do not replace full-season validation.
 - No canonical ingestion, standings, training, prediction use or production activation is authorized.
