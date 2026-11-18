@@ -1,54 +1,78 @@
 {
   "schema_version": 1,
-  "description": "Per-source manual master switches. Enabled permits only the operations listed for that source; it never overrides licence, provenance, privacy, validation, or quarantine gates.",
+  "description": "Global master switch plus independent per-source switches. Enabled states still require allowed operations and applicable access, provenance, integrity and downstream-use gates.",
   "sources": {
     "11footy": {
       "enabled": true,
-      "allowed_operations": ["qualification"],
+      "allowed_operations": [
+        "qualification"
+      ],
       "rights_status": "HOLD_UPSTREAM_PROVENANCE_AND_MODEL_USE",
       "notes": "Integrity and provenance qualification only; no ingestion, training, or prediction."
     },
     "openligadb": {
       "enabled": true,
-      "allowed_operations": ["qualification", "quarantine_collection", "reconciliation"],
+      "allowed_operations": [
+        "qualification",
+        "quarantine_collection",
+        "reconciliation"
+      ],
       "rights_status": "ODBL_WITH_COMPETITION_SPECIFIC_HOLDS",
       "notes": "Provider-native observations remain quarantined; La Liga and disputed records remain held."
     },
     "openplay": {
       "enabled": true,
-      "allowed_operations": ["qualification"],
+      "allowed_operations": [
+        "qualification"
+      ],
       "rights_status": "HOLD_UPSTREAM_LINEAGE",
       "notes": "Qualification only until upstream lineage and reuse rights are documented."
     },
     "statsbomb": {
       "enabled": true,
-      "allowed_operations": ["qualification", "noncommercial_research"],
+      "allowed_operations": [
+        "qualification",
+        "noncommercial_research"
+      ],
       "rights_status": "NONCOMMERCIAL_RESEARCH_SCOPE",
       "notes": "Use only within the dataset's research terms and attribution requirements; verify individual dataset conditions."
     },
     "football-data-co-uk": {
       "enabled": true,
-      "allowed_operations": ["qualification", "permission_followup"],
+      "allowed_operations": [
+        "qualification",
+        "permission_followup"
+      ],
       "rights_status": "WRITTEN_PERMISSION_REQUIRED_FOR_AUTOMATION_AND_MODEL_TRAINING",
       "notes": "No daily automated collection or model-training use without written permission."
     },
     "open-matchday": {
       "enabled": true,
-      "allowed_operations": ["qualification"],
+      "allowed_operations": [
+        "qualification"
+      ],
       "rights_status": "HOLD_UPSTREAM_PROVIDER_RIGHTS",
       "notes": "Aggregator qualification only; upstream provider terms remain controlling."
     },
     "worldcup26": {
       "enabled": true,
-      "allowed_operations": ["qualification"],
+      "allowed_operations": [
+        "qualification"
+      ],
       "rights_status": "HOLD_UPSTREAM_IDENTITY_AND_DATA_RIGHTS",
       "notes": "Read-only endpoint and lineage qualification only; no ingestion."
     },
     "openfootapi": {
       "enabled": true,
-      "allowed_operations": ["qualification"],
+      "allowed_operations": [
+        "qualification"
+      ],
       "rights_status": "HOLD_PER_UPSTREAM_SOURCE_LICENCE",
       "notes": "Public-demo qualification only; no production feed or canonical ingestion."
     }
+  },
+  "global": {
+    "enabled": true,
+    "description": "OFF blocks every configured source before provider requests; ON delegates to individual switches."
   }
 }

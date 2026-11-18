@@ -31,8 +31,9 @@ jobs:
           python - <<'PY'
           import json, os
           from pathlib import Path
-          state = json.loads(Path("config/source_controls.json").read_text())["sources"]["openfootapi"]
-          enabled = bool(state.get("enabled") and "qualification" in state.get("allowed_operations", []))
+          config = json.loads(Path("config/source_controls.json").read_text())
+          state = config["sources"]["openfootapi"]
+          enabled = bool(config.get("global", {}).get("enabled", True) and state.get("enabled") and "reconciliation" in state.get("allowed_operations", []))nd "qualification" in state.get("allowed_operations", []))
           with open(os.environ["GITHUB_OUTPUT"], "a") as output:
               output.write("enabled=" + str(enabled).lower() + chr(10))
           print("OpenFootAPI switch: " + ("ON" if enabled else "OFF"))

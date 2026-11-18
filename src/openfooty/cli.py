@@ -48,7 +48,7 @@ def main() -> None:
 
     subparsers.add_parser("source-status", help="Show every source's manual switch and rights gate")
     switch_parser = subparsers.add_parser(
-        "source-switch", help="Manually switch one source on or off in config/source_controls.json"
+        "source-switch", help="Switch one source, or all sources with source_id=all-sources, on or off"
     )
     switch_parser.add_argument("source_id")
     switch_parser.add_argument("state", choices=("on", "off"))
@@ -103,18 +103,25 @@ def main() -> None:
     if args.command == "source-status":
         from .source_control import load_source_controls
 
-        for source_id, state in sorted(load_source_controls()["sources"].items()):
-            switch = "ON" if state["enabled"] else "OFF"
+        controls = load_source_controls()
+        global_switch = "ON" if controls.get("global", {}).get("enabled", True) else "OFF"
+        print(f"GLOBAL SOURCE SWITCH: {global_switch}")
+        for source_id, state in sorted(controls["sources"].items()):
+            switch = "ON" if state["enabled"] and controls.get("global", {}).get("enabled", True) else "OFF"
             operations = ", ".join(state.get("allowed_operations", [])) or "none"
             print(
                 f"{source_id}: {switch} | operations={operations} | "
                 f"rights={state.get('rights_status', 'UNSPECIFIED')}"
             )
     elif args.command == "source-switch":
-        from .source_control import set_source_enabled
+        from .source_control import set_global_source_enabled, set_source_enabled
 
-        state = set_source_enabled(args.source_id, args.state == "on")
-        print(json.dumps({"source_id": args.source_id, **state}, indent=2))
+        if args.source_id == "all-sources":
+            state = set_global_source_enabled(args.state == "on")
+            print(json.dumps({"scope": "all-sources", **state}, indent=2))
+        else:
+            state = set_source_enabled(args.source_id, args.state == "on")
+            print(json.dumps({"source_id": args.source_id, **state}, indent=2))
     elif args.command == "source-check":
         from .source_control import require_source_operation, SourceControlError
 

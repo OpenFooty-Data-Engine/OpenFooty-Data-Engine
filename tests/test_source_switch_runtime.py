@@ -145,3 +145,112 @@ def test_openfootball_collection_is_not_conditioned_on_openligadb_switch():
     assert openfootball_step > openligadb_gate
     assert "Collect configured OpenFootball competitions\n        run:" in workflow
     assert "Collect configured OpenFootball competitions\n        if:" not in workflow
+
+
+@pytest.mark.parametrize(
+    "module_name",
+    [
+        "openfooty.openfootapi_probe",
+        "openfooty.openligadb_probe",
+        "openfooty.openligadb_contamination_probe",
+        "openfooty.openligadb_fifa_penalty_detail_audit",
+        "openfooty.openligadb_match_detail_audit",
+        "openfooty.openligadb_stale_status_probe",
+        "openfooty.openligadb_team_id_provenance",
+        "openfooty.adapters.openligadb",
+    ],
+)
+def test_global_off_blocks_every_existing_provider_transport(
+    tmp_path, monkeypatch, module_name
+):
+    import importlib
+
+    module = importlib.import_module(module_name)
+    payload = json.loads(
+        (Path(__file__).resolve().parents[1] / "config" / "source_controls.json").read_text()
+    )
+    payload["global"]["enabled"] = False
+    for state in payload["sources"].values():
+        state["enabled"] = True
+    config = tmp_path / "source_controls.json"
+    config.write_text(json.dumps(payload), encoding="utf-8")
+    monkeypatch.setattr(source_control, "CONFIG_PATH", config)
+    provider_calls = []
+
+    def transport(*args, **kwargs):
+        provider_calls.append((args, kwargs))
+        return _Response()
+
+    if module_name == "openfooty.openfootapi_probe":
+        monkeypatch.setattr(module.urllib.request, "urlopen", transport)
+        def call():
+            return module.request_json("/v1/health", tmp_path / "out")
+    elif module_name == "openfooty.openligadb_probe":
+        monkeypatch.setattr(module, "urlopen", transport)
+        def call():
+            return module.fetch_json("/getavailableleagues/2026")
+    else:
+        def call():
+            return module.fetch_json("/getavailableleagues/2026", opener=transport)
+
+    with pytest.raises(source_control.SourceControlError) as error:
+        call()
+    assert error.value.status == "SKIPPED_SOURCE_SWITCH_OFF"
+    assert provider_calls == []
+
+
+def test_global_switch_off_overrides_all_individual_switches(tmp_path):
+    payload = json.loads(
+        (Path(__file__).resolve().parents[1] / "config" / "source_controls.json").read_text()
+    )
+    payload["global"]["enabled"] = False
+    path = tmp_path / "source_controls.json"
+    path.write_text(json.dumps(payload), encoding="utf-8")
+
+    for source_id in payload["sources"]:
+        assert source_control.source_is_enabled(source_id, path=path) is False
+        assert source_control.operation_is_allowed(source_id, "qualification", path=path) is False
+        with pytest.raises(source_control.SourceControlError) as error:
+            source_control.require_source_enabled(source_id, path=path)
+        assert error.value.status == "SKIPPED_SOURCE_SWITCH_OFF"
+
+
+def test_global_switch_can_be_reenabled_without_changing_individual_switches(tmp_path):
+    payload = json.loads(
+        (Path(__file__).resolve().parents[1] / "config" / "source_controls.json").read_text()
+    )
+    payload["sources"]["openplay"]["enabled"] = False
+    path = tmp_path / "source_controls.json"
+    path.write_text(json.dumps(payload), encoding="utf-8")
+
+    source_control.set_global_source_enabled(False, path=path)
+    source_control.set_global_source_enabled(True, path=path)
+    after = source_control.load_source_controls(path)
+    assert after["global"]["enabled"] is True
+    assert after["sources"]["openplay"]["enabled"] is False
+    assert source_control.source_is_enabled("openfootapi", path=path) is True
+    assert source_control.source_is_enabled("openplay", path=path) is False
+
+
+def test_existing_provider_workflows_all_honor_global_switch():
+    root = Path(__file__).resolve().parents[1] / ".github" / "workflows"
+    names = [
+        "qualify-11footy-release.yml",
+        "qualify-openfootapi.yml",
+        "qualify-openligadb.yml",
+        "collect-football-data.yml",
+        "audit-fifa-penalty-details.yml",
+        "audit-openligadb-contamination.yml",
+        "audit-openligadb-match-85382.yml",
+        "audit-openligadb-stale-status.yml",
+        "audit-openligadb-team-id-provenance.yml",
+    ]
+    for name in names:
+        workflow = (root / name).read_text(encoding="utf-8")
+        assert 'config.get("global", {}).get("enabled", True)' in workflow, name
+
+
+def test_cli_all_sources_switch_is_exposed():
+    cli = (Path(__file__).resolve().parents[1] / "src" / "openfooty" / "cli.py").read_text()
+    assert 'args.source_id == "all-sources"' in cli
+    assert "set_global_source_enabled" in cli
