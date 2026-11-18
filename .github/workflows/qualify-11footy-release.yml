@@ -55,7 +55,7 @@ jobs:
           assert actual == expected.removeprefix("sha256:"), f"GitHub asset digest mismatch: {actual}"
           print(f"GitHub asset digest verified: {actual}")
           PY
-          grep -E '^[0-9a-f]{64}  england\\.premier-league\\.csv\\.zip$' evidence/SHA256SUMS > evidence/epl-checksum-entry.txt
+          grep -E '^[0-9a-f]{64}  england\.premier-league\.csv\.zip$' evidence/SHA256SUMS > evidence/epl-checksum-entry.txt
           test -s evidence/epl-checksum-entry.txt
           (cd evidence && sha256sum -c --ignore-missing SHA256SUMS)
 
