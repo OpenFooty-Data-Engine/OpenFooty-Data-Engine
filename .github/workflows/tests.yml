@@ -55,7 +55,6 @@ jobs:
     needs: test
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    continue-on-error: ${{ matrix.source_id == 'openplay' }}
     strategy:
       fail-fast: false
       matrix:
@@ -88,7 +87,12 @@ jobs:
         if: steps.source_gate.outputs.enabled == 'true'
         env:
           SOURCE_ID: ${{ matrix.source_id }}
-        run: openfooty qualify-candidate-source "$SOURCE_ID" --output-dir "data/qualification/$SOURCE_ID"
+        run: |
+          if [ "$SOURCE_ID" = "openplay" ]; then
+            openfooty qualify-candidate-source "$SOURCE_ID" --output-dir "data/qualification/$SOURCE_ID" --allow-incomplete
+          else
+            openfooty qualify-candidate-source "$SOURCE_ID" --output-dir "data/qualification/$SOURCE_ID"
+          fi
       - name: Record disabled state
         if: steps.source_gate.outputs.enabled != 'true'
         env:
