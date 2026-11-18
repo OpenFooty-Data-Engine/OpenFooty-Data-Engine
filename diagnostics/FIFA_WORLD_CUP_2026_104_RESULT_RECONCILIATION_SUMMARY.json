@@ -1,0 +1,70 @@
+{
+  "audit": "FIFA World Cup 2026 full 104-fixture provider result comparison",
+  "official_source": {
+    "name": "FIFA World Cup 2026 official match schedule and results",
+    "url": "https://www.fifa.com/en/articles/match-schedule-fixtures-results-teams-stadiums",
+    "published": "2026-07-17",
+    "scope": "All 104 tournament fixtures and final results"
+  },
+  "provider_source": {
+    "workflow_run_id": 44320054682,
+    "artifact_id": 14434122731,
+    "artifact_zip_sha256": "d82369ce81d9d781d5875a64bb9be753505424bf58666492ae54d1d7bd28c895",
+    "raw_ledger_file": "openligadb_worldcup_2026_ledger.json"
+  },
+  "comparison_file": "diagnostics/FIFA_WORLD_CUP_2026_104_RESULT_RECONCILIATION.csv",
+  "summary": {
+    "provider_fixture_rows": 104,
+    "fifa_official_fixture_rows": 104,
+    "fixture_pairings_matched": 104,
+    "missing_or_unmatched_fixtures": 0,
+    "provider_unknown_numeric_matches_fifa_final_score": 100,
+    "provider_unknown_numeric_matches_fifa_penalty_tally": 1,
+    "provider_unknown_numeric_discrepancies": 3,
+    "total_numeric_agreements": 101,
+    "numeric_agreement_rate": "101/104",
+    "explicit_after90_result_rows": 9,
+    "explicit_after_extra_time_result_rows": 9,
+    "after_extra_time_score_agreements": "9/9",
+    "explicit_penalty_tally_rows": 4,
+    "penalty_tally_agreements": "1/4",
+    "penalty_tally_discrepancies": "3/4"
+  },
+  "penalty_discrepancies": [
+    {
+      "provider_match_id": 82101,
+      "fifa_match_number": 74,
+      "fixture": "Germany vs Paraguay",
+      "provider_penalty_tally": "4-5",
+      "fifa_official_penalty_tally": "3-4"
+    },
+    {
+      "provider_match_id": 82102,
+      "fifa_match_number": 75,
+      "fixture": "Netherlands vs Morocco",
+      "provider_penalty_tally": "3-4",
+      "fifa_official_penalty_tally": "2-3"
+    },
+    {
+      "provider_match_id": 82112,
+      "fifa_match_number": 88,
+      "fixture": "Australia vs Egypt",
+      "provider_penalty_tally": "3-5",
+      "fifa_official_penalty_tally": "2-4"
+    }
+  ],
+  "penalty_tally_agreement": {
+    "provider_match_id": 82134,
+    "fifa_match_number": 96,
+    "fixture": "Switzerland vs Colombia",
+    "provider_penalty_tally": "4-3",
+    "fifa_official_penalty_tally": "4-3"
+  },
+  "interpretation": {
+    "provider_unknown_field": "The provider labels the score result type Unknown. This audit compares its numeric value with FIFA's published final outcome; it does not reinterpret Unknown as a regulation-time result.",
+    "regulation_time": "The 95 rows without an explicit After90Minutes result remain unverified for regulation-time score semantics. FIFA's result summary does not expose the 90-minute score for all extra-time and penalty matches.",
+    "after_extra_time": "All nine explicit provider AfterExtraTime values agree with FIFA's published final match outcome for the corresponding knockout fixture.",
+    "promotion": "No result values are promoted, overwritten, or used for training/prediction. The three penalty discrepancies remain quarantined."
+  },
+  "status": "Full fixture/result numerical comparison completed; score-type semantics and three penalty discrepancies remain unresolved."
+}
