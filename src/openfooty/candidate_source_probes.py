@@ -89,7 +89,11 @@ def probe_source(source_id: str, output_dir: Path, *, opener: Callable = urlopen
         if body:
             raw_path.write_bytes(body)
         try:
-            validation = _validate_body(body, kind) if body else {"valid": False}
+            validation = (
+                _validate_body(body, kind)
+                if body and status == 200
+                else {"valid": False, "reason": "non_success_http_status"}
+            )
         except (UnicodeDecodeError, json.JSONDecodeError, csv.Error) as exc:
             validation = {"valid": False, "validation_error": f"{type(exc).__name__}: {exc}"}
         results.append({
