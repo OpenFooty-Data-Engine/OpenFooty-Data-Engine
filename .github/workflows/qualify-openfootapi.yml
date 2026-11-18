@@ -29,6 +29,8 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install OpenFooty package
+        run: python -m pip install -e .
       - name: Run bounded read-only public-demo probe
         id: probe
         continue-on-error: true
