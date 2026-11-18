@@ -18,7 +18,7 @@ MATCHES_URL = f"https://raw.githubusercontent.com/jfjelstul/englishfootball/{COM
 SEAN_URL = "https://raw.githubusercontent.com/seanelvidge/England-football-results/main/EnglandLeagueResults.csv"
 ALIASES_URL = "https://raw.githubusercontent.com/seanelvidge/England-football-results/main/EnglishTeamNamePeriods.csv"
 OUT = pathlib.Path(os.environ.get("REPORT_DIR", "qualification-evidence")) / "fjelstul_residual_identity_diagnostics.json"
-PARSER_VERSION = "fjelstul-residual-identity-v1.0.1"
+PARSER_VERSION = "fjelstul-residual-identity-v1.0.2"
 
 
 def fetch(url: str) -> bytes:
@@ -45,13 +45,21 @@ def classify_side(name: str, season: int | None, aliases: dict[str, list[dict]])
         return "missing_alias"
     if all(row["start"] is None for row in rows):
         return "absent_or_invalid_start_boundary"
-    active = [row for row in rows if row["start"] is not None and row["start"] <= season and not row["end_invalid"] and (row["end"] is None or season <= row["end"])]
+    active = [
+        row for row in rows
+        if row["start"] is not None
+        and row["start"] <= season
+        and not row["end_invalid"]
+        and (row["end"] is None or season <= row["end"])
+    ]
     active_teams = {row["team"] for row in active}
     if len(active_teams) > 1:
         return "multiple_club_identities"
     if len(active) > 1:
         return "overlapping_name_periods"
     if not active:
+        if any(row["end_invalid"] and row["start"] is not None and row["start"] <= season for row in rows):
+            return "absent_or_invalid_end_boundary"
         return "season_outside_published_alias_period"
     return "resolved_by_published_alias"
 
@@ -71,10 +79,16 @@ def build_report(match_rows: list[dict], sean_rows: list[dict], alias_rows: list
             alias_counters["rows_invalid_end_year"] += 1
         if not row.get("EndDate"):
             alias_counters["rows_open_ended"] += 1
-        aliases[name].append({"team": team, "start": start, "end": end, "end_invalid": bool(row.get("EndDate")) and end is None})
+        aliases[name].append({
+            "team": team,
+            "start": start,
+            "end": end,
+            "end_invalid": bool(row.get("EndDate")) and end is None,
+        })
 
-    # Count source keys; only a unique Sean key is considered a bridge candidate.
-    sean_keys = Counter()
+    # Match identity and score agreement are separate dimensions.
+    sean_score_keys = Counter()
+    sean_identity_rows: dict[tuple[int, str, str], list[tuple[int, int, str]]] = defaultdict(list)
     for row in sean_rows:
         season = year_of(row.get("Season"))
         home, away = normalize(row.get("HomeTeam")), normalize(row.get("AwayTeam"))
@@ -83,13 +97,20 @@ def build_report(match_rows: list[dict], sean_rows: list[dict], alias_rows: list
         except (TypeError, ValueError):
             continue
         if season and home and away:
-            sean_keys[(season, home, away, hg, ag)] += 1
+            sean_score_keys[(season, home, away, hg, ag)] += 1
+            sean_identity_rows[(season, home, away)].append((hg, ag, str(row.get("Date") or "")))
 
     occurrences, unique_side_keys = Counter(), set()
     resolved_occurrences = 0
     missing_key_rows = 0
-    exact_unique_bridge_rows = 0
-    exact_ambiguous_bridge_rows = 0
+    exact_unique_score_bridge_rows = 0
+    exact_ambiguous_score_key_rows = 0
+    unique_identity_candidate_rows = 0
+    score_agreement_rows = 0
+    score_disagreement_rows = 0
+    ambiguous_identity_candidate_rows = 0
+    no_identity_candidate_rows = 0
+
     for row in match_rows:
         season = year_of(row.get("season"))
         home, away = normalize(row.get("home_team_name")), normalize(row.get("away_team_name"))
@@ -98,15 +119,32 @@ def build_report(match_rows: list[dict], sean_rows: list[dict], alias_rows: list
         except (TypeError, ValueError):
             missing_key_rows += 1
             continue
-        if not home or not away:
+        if not home or not away or season is None:
             missing_key_rows += 1
             continue
-        key_count = sean_keys[(season, home, away, hg, ag)] if season else 0
-        if key_count == 1:
-            exact_unique_bridge_rows += 1
+
+        score_key_count = sean_score_keys[(season, home, away, hg, ag)]
+        if score_key_count == 1:
+            exact_unique_score_bridge_rows += 1
+        elif score_key_count > 1:
+            exact_ambiguous_score_key_rows += 1
+
+        identity_candidates = sean_identity_rows.get((season, home, away), [])
+        if len(identity_candidates) == 1:
+            unique_identity_candidate_rows += 1
+            if identity_candidates[0][0:2] == (hg, ag):
+                score_agreement_rows += 1
+            else:
+                score_disagreement_rows += 1
             continue
-        if key_count > 1:
-            exact_ambiguous_bridge_rows += 1
+        if len(identity_candidates) > 1:
+            ambiguous_identity_candidate_rows += 1
+            for side in (home, away):
+                occurrences["ambiguous_reference_identity"] += 1
+                unique_side_keys.add((season, side, "ambiguous_reference_identity"))
+            continue
+
+        no_identity_candidate_rows += 1
         for side in (home, away):
             cause = classify_side(side, season, aliases)
             if cause == "resolved_by_published_alias":
@@ -124,9 +162,10 @@ def build_report(match_rows: list[dict], sean_rows: list[dict], alias_rows: list
         "multiple_club_identities",
         "season_evidence_missing",
         "season_outside_published_alias_period",
+        "ambiguous_reference_identity",
     )
     return {
-        "schema_version": "1.0",
+        "schema_version": "1.1",
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "parser_version": PARSER_VERSION,
         "mode": "read_only_aggregate_only",
@@ -141,8 +180,13 @@ def build_report(match_rows: list[dict], sean_rows: list[dict], alias_rows: list
         "provenance": provenance,
         "denominators": {
             "fjelstul_match_rows_examined": len(match_rows),
-            "exact_unique_sean_bridge_rows": exact_unique_bridge_rows,
-            "exact_ambiguous_sean_bridge_rows": exact_ambiguous_bridge_rows,
+            "exact_unique_sean_score_bridge_rows": exact_unique_score_bridge_rows,
+            "exact_ambiguous_sean_score_key_rows": exact_ambiguous_score_key_rows,
+            "unique_season_ordered_team_identity_candidates": unique_identity_candidate_rows,
+            "score_agreements_on_unique_identity_candidates": score_agreement_rows,
+            "score_disagreements_on_unique_identity_candidates": score_disagreement_rows,
+            "ambiguous_identity_candidate_rows": ambiguous_identity_candidate_rows,
+            "no_identity_candidate_rows": no_identity_candidate_rows,
             "unresolved_team_side_occurrences": sum(occurrences.values()),
             "unresolved_unique_season_name_sides": len(unique_side_keys),
             "resolved_by_published_alias_side_occurrences": resolved_occurrences,
@@ -156,7 +200,8 @@ def build_report(match_rows: list[dict], sean_rows: list[dict], alias_rows: list
             "reason": "The pinned Fjelstul matches.csv has no individual match-date field. Sean supplies dates, but they cannot be compared to a Fjelstul match date from this file; season overlap is not exact-date chronology.",
         },
         "limitations": [
-            "Sean exact-key matches are candidate bridges, not independent score validation or ground truth.\n            "A unique season-and-ordered-team candidate is a provisional identity candidate; score agreement is counted separately and does not independently prove the fixture.",
+            "A unique season-and-ordered-team candidate is provisional identity evidence; score agreement is counted separately and does not independently prove the fixture.",
+            "Sean exact-key matches are candidate bridges, not independent score validation or ground truth.",
             "Sean name-period mappings are a secondary mapping aid from the same repository, not independent validation.",
             "Open-ended alias periods are treated as open-ended; they are not automatically classified as missing end dates.",
             "Overlapping periods and multiple club identities remain unresolved; no alias is guessed.",
@@ -183,7 +228,11 @@ def main() -> None:
     })
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(json.dumps({"denominators": report["denominators"], "causes": report["unresolved_unique_side_counts_by_primary_cause"], "decision": report["decision"]}, indent=2))
+    print(json.dumps({
+        "denominators": report["denominators"],
+        "causes": report["unresolved_unique_side_counts_by_primary_cause"],
+        "decision": report["decision"],
+    }, indent=2))
 
 
 if __name__ == "__main__":
