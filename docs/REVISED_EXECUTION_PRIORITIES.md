@@ -325,3 +325,41 @@ Only after the above source-specific gates:
 7. Evidence-based coverage matrix, then Layer 12.
 
 **No-promotion rule:** a retrievable CSV, recent repository commit, advertised competition count, non-commercial compilation notice, valid checksum, successful signature mathematics or green CI is not sufficient by itself. No new provider has been qualified in this cycle.
+
+
+## Cycle 4 source-discovery update — 2026-11-18
+
+### PR #187 merged and verified
+- PR #187 was merged by squash after Tests workflow #44370512123 completed successfully.
+- Merge commit: `eafa3df50dc200ba695c4f032d39c3fb35d654b5`.
+- Cycle-three documentation and diagnostic report are now on `main`.
+
+### New no-key API candidate: worldcup26.ir / livescoreFootball (Issue #188)
+Tracking: [#188](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/188).
+
+The public API guide advertises a no-key JSON REST read interface, including stored fixture routes and a claimed 33-competition catalogue. The associated public application repository, `rezarahiminia/livescoreFootball`, provides important qualifications:
+- It says customer API requests read normalized MongoDB snapshots; a separate listener fetches and writes upstream data.
+- Its README identifies England and Spain as the current verified coverage focus, with additional countries planned country-by-country. This is narrower than the API guide's 33-competition claim and must be reconciled.
+- The public repository's `UPSTREAM-LIVE-DATA.md` intentionally does not identify a specific upstream provider.
+- Its AI data guide and README state that the ISC licence applies to repository source code and does not assert a separate licence or ownership for third-party football data, names, marks, logos or media.
+- A repository database audit dated 22 July 2026 reports 753 stored matches and a last successful sync at 2026-07-21T21:09:08.764Z. This is stale historical documentation, not proof of current API freshness.
+- Direct API endpoint calls could not be independently retrieved in this audit path; no current API response or freshness value is archived.
+
+**Decision: DISCOVERY ONLY / HOLD.** The public no-key read interface is a useful lead, but no adapter or ingestion is authorised. The source lineage, listener project, upstream-specific rights, retention and model-use permissions remain unknown. Application-code licensing does not grant data rights. Do not award independent-source credit or prediction-ready competition coverage.
+
+Acceptance gates are tracked in Issue #188: identify the listener and all upstream providers; supply source-native IDs and row-level lineage; reconcile the 33-competition claim with the England/Spain rollout and live coverage endpoint; archive direct endpoint responses; verify source terms and automated retrieval/retention/model-training/derived-output permissions; reconcile fixtures and timezone-aware kickoffs; and demonstrate current per-competition sync freshness.
+
+### Sporting Events fixture dataset — insufficient granularity/freshness
+A screen of [Sporting Events football data](https://sporting-events.org/data/football/) found a stated attribution-friendly free CSV/JSON dataset, but its football-specific page displayed 171 generic event rows and a last-updated date of 4 August 2026. The preview contained season-opening and matchday-level event titles rather than a complete per-match club fixture catalogue. It is not a usable 20-competition fixture source on current evidence; retain only as a low-priority calendar lead, not as a provider.
+
+### Cycle 4 execution order
+1. Obtain direct, auditable API responses and upstream listener/provider lineage for worldcup26.ir; no ingestion until rights and identity are resolved.
+2. Continue direct official competition/club schedule source screening, prioritising explicit automated access and timezone semantics.
+3. Resolve 11footy signer identity, layer-level upstream rights, non-commercial model-use scope, independent reconciliation and subsequent-release freshness.
+4. Resolve OpenLigaDB La Liga contamination/event discrepancy, kickoff evidence and remaining competition identity/result audits.
+5. Keep open-matchday on hold pending fixture-row lineage and per-upstream rights.
+6. Complete bounded historical dataset audits (Wyscout, Schochastics, DFL, openplay, StatsBomb) without counting them as future-fixture providers.
+7. Maintain OpenFootball stale-file quarantine and source-family deduplication.
+8. Refresh the evidence-based 20-competition/data-type matrix; only then reassess Layer 12.
+
+**No-promotion rule remains:** public accessibility, no-key endpoints, an advertised competition count, an ISC application licence, historical database counts or a successful CI run do not independently prove data rights, freshness, provenance or prediction readiness. No new source was qualified in Cycle 4.
