@@ -9,7 +9,6 @@ import hashlib
 import json
 import time
 from datetime import datetime, timezone
-from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 API_ROOT = "https://api.openligadb.de"
