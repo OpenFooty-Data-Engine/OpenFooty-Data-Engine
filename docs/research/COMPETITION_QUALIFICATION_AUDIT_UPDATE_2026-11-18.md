@@ -66,7 +66,7 @@ The artifact records 306 fixture rows, 18 team identities, 99 finished rows and 
 
 The earlier DFL reconciliation established 18/306 ordered home/away pairings across Matchdays 1–2 and 9/99 completed scores for Matchday 1. The subsequent checks add nine ordered pairings and nine official results for Matchday 11, plus nine ordered pairings and exact kickoff instants for Matchday 12. That arithmetic gives 36—not 27—verified pairings across Matchdays 1, 2, 11 and 12. The prior 27/306 cumulative figure was an arithmetic/documentation error and is corrected here.
 
-A further read-only comparison against the official DFL fixture-list PDF adds Matchdays 13–18. The provider artifact contains exactly nine rows in each corresponding date window; all 54 ordered home/away pairings match the DFL list after only the documented name normalizations for Dynamo Dresden, Energie Cottbus and VfL Bochum. These are pairing checks only: the 2 July DFL PDF is explicitly provisional and its broad weekend windows do not establish exact kickoffs. The 5 November DFL scheduling notice separately confirms that exact dates and kick-off times have since been set through Matchday 18, but the detailed row-level UTC comparison remains open.
+A further read-only comparison against the official DFL fixture-list PDF adds Matchdays 13–18. The provider artifact contains exactly nine rows in each corresponding date window; all 54 ordered home/away pairings match the DFL list after only the documented name normalizations for Dynamo Dresden, Energie Cottbus and VfL Bochum. These are pairing checks only: the 2 July DFL PDF is explicitly provisional and its broad weekend windows do not establish exact kickoffs. The DFB Datencenter provides exact scheduling for MD13, and the 5 November DFL announcement confirms exact dates and kick-off times for 2. Bundesliga MD14–18; the detailed row-level UTC comparison remains open.
 
 Cumulative independently checked counts:
 - Ordered fixture pairings: 306/306 (all 34 matchdays; the MD19–34 tranche closes the remaining 144).
@@ -127,7 +127,7 @@ The row-level evidence is retained in `diagnostics/OPENLIGADB_2BL_MATCHDAY_1_11_
 
 Official source: https://datencenter.dfb.de/competitions/3/seasons/current
 
-Combined with the earlier 9/9 Matchday 12 verification, exact kickoff coverage is now **108/306**. Remaining: 198/306. Matchdays 13–18 have been scheduled by the DFL, but their individual timestamps have not yet been reconciled in this audit.
+Combined with the earlier 9/9 Matchday 12 verification, exact kickoff coverage is now **108/306**. Remaining: 198/306. Matchday 13 is scheduled in the DFB Datencenter and Matchdays 14–18 were scheduled by the DFL on 5 November; their individual timestamps have not yet been reconciled in this audit.
 
 ### Full 99-match standings aggregate cross-check — Matchday 11
 
