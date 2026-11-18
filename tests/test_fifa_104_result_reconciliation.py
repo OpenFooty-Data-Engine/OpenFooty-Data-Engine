@@ -58,3 +58,10 @@ def test_fifa_source_native_penalty_details_confirm_all_four_tallies():
     assert evidence["summary"]["detail_retrieval_errors"] == 0
     assert evidence["summary"]["normalized_penalty_tallies_agree"] == "4/4"
     assert all(match["penalty_tally_agrees"] for match in evidence["matches"])
+    for match in evidence["matches"]:
+        result_rows = match["result_rows"]
+        after_extra = next(row for row in result_rows if row["resultTypeKind"] == "AfterExtraTime")
+        after_penalties = next(row for row in result_rows if row["resultTypeKind"] == "AfterPenalties")
+        unknown = next(row for row in result_rows if row["resultTypeKind"] == "Unknown")
+        assert after_penalties["score"] == unknown["score"]
+        assert after_extra["score"] == match["after_extra_time"]
