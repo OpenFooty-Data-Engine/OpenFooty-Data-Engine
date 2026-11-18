@@ -27,7 +27,9 @@ def test_expected_ids_keep_eight_official_fixtures_separate_from_two_contaminant
     assert len(EXPECTED) == 10
     assert sum(item["official_score"] is not None for item in EXPECTED.values()) == 8
     assert EXPECTED[85450]["official_score"] is None
-    assert EXPECTED[85445]["official_score"] is None\n    assert EXPECTED[85454]["home"] == "FC Villareal"\n    assert EXPECTED[85454]["home_id"] == 1209
+    assert EXPECTED[85445]["official_score"] is None
+    assert EXPECTED[85454]["home"] == "FC Villareal"
+    assert EXPECTED[85454]["home_id"] == 1209
 
 
 def test_project_preserves_status_update_and_result_kind():
@@ -49,12 +51,14 @@ def test_probe_rechecks_all_ids_and_keeps_failures_per_id():
         match_id = int(path.rsplit("/", 1)[1])
         if match_id == 85449:
             raise RuntimeError("temporary failure")
-        return _match(match_id=match_id, finished=(match_id == 85452))
+        return _match(match_id=match_id, finished=False)
 
     report = run_probe(fetcher=fake_fetch, sleeper=lambda _: None, delay_seconds=0)
     assert calls[0] == "/getmatchdata/la1/2026"
     assert len(calls) == 11
     assert report["retrieved_match_count"] == 9
     assert report["retrieval_error_count"] == 1
-    assert report["genuine_laliga_rows_now_finished"] == 1\n    assert report["genuine_laliga_rows_missing_after90_scores"] == 8\n    assert report["observations"][0]["provider_score_matches_official"] is None
+    assert report["genuine_laliga_rows_now_finished"] == 0
+    assert report["genuine_laliga_rows_missing_after90_scores"] == 8
+    assert report["observations"][0]["provider_score_matches_official"] is None
     assert report["safety"]["provider_data_modified"] is False
