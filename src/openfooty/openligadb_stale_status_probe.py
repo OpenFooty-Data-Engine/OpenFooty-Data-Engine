@@ -5,7 +5,7 @@ current season and single-match API representations without modifying data.
 """
 from __future__ import annotations
 
-from ..source_control import require_source_enabled
+from .source_control import require_source_enabled
 
 import hashlib
 import json
