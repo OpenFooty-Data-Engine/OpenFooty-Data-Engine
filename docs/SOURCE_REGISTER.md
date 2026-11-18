@@ -555,3 +555,39 @@ References reviewed:
 - https://radarfooty.com/en/sources-and-methods
 - https://btts.football/data-sources/
 - https://btts.football/methodology/
+
+
+### Expanded match-statistics source discovery — Cornerflick, World Football Database and dataset leads (reviewed 2026-11-18)
+
+This screen targets the Layer 7 gap (possession, shots, corners, lineups and match events) and difficult fixture/result reconciliation. Discovery only: no candidate data was downloaded, scraped, probed or ingested.
+
+#### Cornerflick — promising structured match-data candidate; HOLD pending upstream rights clarification
+
+- Data catalogue: https://cornerflick.com/data ; editorial standards: https://cornerflick.com/editorial-standards ; about: https://cornerflick.com/about
+- The catalogue advertises per-match JSON/CSV files for finished matches, per-season results CSV/JSON, timeline events, lineups/bench and team statistics including possession, shots and corners. It documents field omission rather than treating missing as zero, last_updated_at freshness metadata, and dated correction notes.
+- The published compilation is CC BY 4.0, with requested attribution “Data by Cornerflick — cornerflick.com”. Critically, the page says the licence covers Cornerflick's compilation/selection/structure/annotation, while underlying match facts come from data providers that set their own terms. It asks bulk redistributors to check with both Cornerflick and those providers.
+- Its editorial standards say live scores, lineups and statistics come from established data providers, but the reviewed public pages do not identify those upstream providers or establish their rights for durable CSV retention, model training or downstream commercial use.
+- Decision: **HOLD / upstream_permission_pending**. It is the strongest new technical lead for Layer 7 discovered in this pass, but do not ingest or use it for training/predictions until Cornerflick identifies the upstream providers and confirms the required automated access, retention, model-use and commercial rights in writing. If permission is obtained, begin with a small read-only schema/freshness probe and source-specific provenance checks.
+
+#### World Football Database — machine-readable discovery lead; HOLD for reuse rights
+
+- Data access page: https://worldfootballdatabase.com/data-access/
+- It publishes static, cacheable JSON resources for competition coverage, competitions, seasons, teams, search and selected recent matches. Coverage varies by competition/season.
+- Its own data-access page explicitly says public accessibility does not grant blanket redistribution rights; records can combine its compilation work and upstream material under separate licences. It invites direct discussion about research, bulk data or an API.
+- Decision: **HOLD / permission_pending**. Potentially useful for identity/competition discovery and selected recent-match cross-checks, but no bulk collection, persistence, training or prediction use until the site clarifies record-level provenance and grants the necessary rights. Do not assume the public JSON is an open dataset.
+
+#### Gamblistics Lab football match data — research dataset lead; HOLD pending licence/provenance
+
+- Dataset page: https://huggingface.co/datasets/gamblistics-lab/sport-statistics
+- The listing describes EPL-focused recent-season JSONL data with match, team and player-level records and statistics intended for research into match outcomes and prediction markets.
+- The visible dataset description does not establish an explicit reusable licence, exact upstream source lineage, automated update cadence, or permission for commercial product/model use.
+- Decision: **HOLD / licence_and_provenance_pending**. No download or use until the dataset card/file metadata provides an explicit licence and upstream source disclosures sufficient for the project's intended use.
+
+#### Paid / incompatible options noted, not pursued
+
+- SportsDataVault advertises broad current-season match statistics and xG/event tables, but its published pricing includes paid archives/subscriptions; it is outside the no-startup-cost/no-paid-feed constraint. No purchase or access attempt.
+- Soccer Data API advertises fixtures, live scores, lineups, events and detailed statistics, but its terms require an active account/plan and prohibit raw data redistribution; it is not a no-key, free durable-CSV source. No account or API key created.
+
+#### Decision and next action
+
+Cornerflick is the next best Layer 7 lead to qualify, but it is **not approved** until upstream rights are confirmed. World Football Database and Gamblistics Lab remain held. No provider was activated, no source status was promoted, and no canonical/training/prediction data changed. The next step is to seek written permission/provenance clarification for Cornerflick while continuing OpenLigaDB M3 verification and the existing SportScore permission/schema work.
