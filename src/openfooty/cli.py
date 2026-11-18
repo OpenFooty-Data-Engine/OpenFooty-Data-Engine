@@ -48,7 +48,7 @@ def main() -> None:
 
     subparsers.add_parser("source-status", help="Show every source's manual switch and rights gate")
     switch_parser = subparsers.add_parser(
-        "source-switch", help="Manually switch one source on or off in config/source_controls.json"
+        "source-switch", help="Switch one source, or all sources with source_id=all-sources, on or off"
     )
     switch_parser.add_argument("source_id")
     switch_parser.add_argument("state", choices=("on", "off"))
