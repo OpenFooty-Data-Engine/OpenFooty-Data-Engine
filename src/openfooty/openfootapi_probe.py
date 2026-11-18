@@ -185,6 +185,15 @@ def run_probe(output_dir: Path) -> dict[str, Any]:
 
 
 def main() -> int:
+    from .source_control import operation_is_allowed
+
+    if not operation_is_allowed("openfootapi", "qualification"):
+        print(json.dumps({
+            "decision": "SKIPPED_SOURCE_SWITCH_OFF_OR_OPERATION_BLOCKED",
+            "provider": "OpenFootAPI",
+            "canonical_ingestion": False,
+        }, indent=2))
+        return 0
     output = Path(os.environ.get("OPENFOOTAPI_AUDIT_DIR", "data/qualification/openfootapi"))
     report = run_probe(output)
     print(json.dumps({
