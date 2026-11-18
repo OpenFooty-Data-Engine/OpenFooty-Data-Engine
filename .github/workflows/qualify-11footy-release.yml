@@ -73,8 +73,9 @@ jobs:
             exit 0
           fi
           printf '%s\n' "$SIGNER_PUBLIC_KEY" > evidence/trusted_signer.pub
-          printf '%s\n' "$SIGNER_PUBLIC_KEY" | ssh-keygen -lf -
-          ssh-keygen -Y verify -f evidence/trusted_signer.pub \
+          ssh-keygen -lf evidence/trusted_signer.pub
+          printf '%s %s\n' "$SIGNER_IDENTITY" "$SIGNER_PUBLIC_KEY" > evidence/allowed_signers
+          ssh-keygen -Y verify -f evidence/allowed_signers \
             -I "$SIGNER_IDENTITY" -n 11footy-dataset \
             -s evidence/SHA256SUMS.sig < evidence/SHA256SUMS
           echo "status=VERIFIED" >> "$GITHUB_OUTPUT"
