@@ -289,3 +289,33 @@ def test_summarize_league_exports_complete_fixture_identity_and_roster_evidence(
     assert report["fixture_evidence"][0]["results"][0]["result_type_kind"] == "After90Minutes"
     assert report["fixture_evidence"][1]["team1_name"] == "Gamma"
     assert report["fixture_evidence"][1]["last_update_utc"] is None
+
+
+def test_fixture_evidence_preserves_native_result_row_identifiers():
+    report = summarize_league(
+        {"leagueId": 8, "leagueName": "Premier League", "leagueShortcut": "pl"},
+        [{
+            "matchID": 101,
+            "matchDateTimeUTC": "2026-08-01T12:00:00Z",
+            "matchIsFinished": True,
+            "team1": {"teamId": 1, "teamName": "Alpha"},
+            "team2": {"teamId": 2, "teamName": "Beta"},
+            "matchResults": [{
+                "resultID": 5001,
+                "resultOrderID": 2,
+                "resultTypeID": 2,
+                "resultTypeKind": "After90Minutes",
+                "resultName": "Endergebnis",
+                "resultDescription": "after official time",
+                "pointsTeam1": 2,
+                "pointsTeam2": 1,
+            }],
+        }],
+        observed_at_utc="2026-11-18T00:00:00Z",
+    )
+
+    result = report["fixture_evidence"][0]["results"][0]
+    assert result["result_id"] == 5001
+    assert result["result_order_id"] == 2
+    assert result["result_type_id"] == 2
+    assert result["result_description"] == "after official time"
