@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from .source_control import require_source_enabled
+from .source_control import require_source_operation
 
 import argparse
 import hashlib
@@ -27,7 +27,7 @@ def utc_now() -> str:
 
 
 def fetch_json(path: str, *, opener=urlopen) -> dict:
-    require_source_enabled("openligadb")
+    require_source_operation("openligadb", "reconciliation")
     request = Request(
         f"{API_ROOT}{path}",
         headers={"Accept": "application/json", "User-Agent": USER_AGENT},
