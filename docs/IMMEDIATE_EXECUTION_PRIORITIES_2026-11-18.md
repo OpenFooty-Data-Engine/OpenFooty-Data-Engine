@@ -182,3 +182,27 @@ This table is an implementation snapshot, not a source-approval list. The next e
 - No source is called independent when it mirrors or aggregates another candidate.
 - No competition is counted as prediction-ready from catalogue presence alone.
 - No layer is marked COMPLETE without its project-guideline acceptance criteria, real-world tests where applicable, documentation and absence of critical defects.
+
+
+## Post-merge execution checkpoint — PR #196
+
+**Current main:** `c8d8a495a547151779c0e4b39f87836607992496`  
+**PR #196:** merged. It added the OpenLigaDB qualification switch gate, proved OFF/no-network behaviour in a unit test, fixed the 11footy workflow checkout, archived OpenFootAPI's live probe report and published this immediate queue.
+
+Verified after merge:
+- Tests workflow [#44388082655](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/actions/runs/44388082655): unit tests and lint passed; live OpenFootball smoke test passed; Football.TXT candidate smoke test skipped by its configured condition.
+- OpenLigaDB qualification [#44388082572](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/actions/runs/44388082572): succeeded and uploaded artifact #14465643671.
+- 11footy release retrieval [#44388082481](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/actions/runs/44388082481): succeeded and uploaded artifact #14467276956. The three release assets were downloaded and their publisher/GitHub digest checks passed. Signature mathematics passed, but signer identity remains unauthenticated: `CRYPTOGRAPHICALLY_VALID_UNTRUSTED_SIGNER`.
+- OpenFootAPI public-demo probe [#44379854941](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/actions/runs/44379854941): 9/9 valid responses; 120 competition rows; 19/20 target catalogue entries; 33 capped scheduled-fixture sample records.
+
+### Updated immediate status
+
+- **P0 source switches:** core controls are merged and OpenLigaDB OFF/no-network is tested. End-to-end enforcement is still IN PROGRESS because five candidates do not yet have collectors/adapters, and all existing source-specific workflow entry points still need an OFF-path audit. Do not call all eight adapters integrated.
+- **P1 OpenFootAPI:** first live technical demo probe is complete. Rights, row-level source lineage, free-tier automated-use terms, full fixture coverage and AFCON remain unresolved.
+- **P2 11footy:** release retrieval and digest/signature mathematics are re-run successfully. Independent signer authentication, layer-level rights/provenance, model-use scope, independent reconciliation and later-release freshness remain BLOCKED.
+- **P3 OpenLigaDB:** its read-only qualification workflow is running successfully under the ON switch. Existing La Liga contamination, kickoff evidence, duplicate-result and result-kind holds remain unresolved.
+- **P4 worldcup26.ir:** still discovery-only until direct live payloads, listener/upstream identity, rights and freshness are independently evidenced.
+- **P5 remaining candidates:** openplay, StatsBomb, Football-Data.co.uk and open-matchday remain in their scoped qualification/permission work; no production adapters are yet present for them.
+- **P6–P8:** adapters only after qualification; then 20-competition/data-category coverage, repeatable daily/manual collection and Layer 12 readiness.
+
+No new source was promoted to production or canonical data. No model training/prediction inputs changed. Layer 12 remains incomplete.
