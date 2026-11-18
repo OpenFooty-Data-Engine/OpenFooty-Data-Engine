@@ -252,3 +252,40 @@ def test_summarize_league_keeps_extra_time_and_penalties_separate_from_regulatio
         "AfterPenalties": 1,
         "Unknown": 1,
     }
+
+
+def test_summarize_league_exports_complete_fixture_identity_and_roster_evidence():
+    report = summarize_league(
+        {"leagueId": 8, "leagueName": "Premier League", "leagueShortcut": "pl"},
+        [
+            {
+                "matchID": 1,
+                "matchDateTimeUTC": "2026-08-01T12:00:00Z",
+                "matchIsFinished": True,
+                "lastUpdateDateTime": "2026-08-01T15:00:00Z",
+                "team1": {"teamId": 10, "teamName": "Alpha"},
+                "team2": {"teamId": 20, "teamName": "Beta"},
+                "matchResults": [
+                    {"resultTypeKind": "After90Minutes", "pointsTeam1": 2, "pointsTeam2": 0}
+                ],
+            },
+            {
+                "matchID": 2,
+                "matchDateTimeUTC": "2026-08-08T12:00:00Z",
+                "matchIsFinished": False,
+                "lastUpdateDateTime": None,
+                "team1": {"teamId": 30, "teamName": "Gamma"},
+                "team2": {"teamId": 10, "teamName": "Alpha"},
+                "matchResults": [],
+            },
+        ],
+        observed_at_utc="2026-11-18T00:00:00Z",
+    )
+
+    assert report["team_roster_rows"] == 3
+    assert {row["team_name"] for row in report["team_roster"]} == {"Alpha", "Beta", "Gamma"}
+    assert len(report["fixture_evidence"]) == 2
+    assert report["fixture_evidence"][0]["match_id"] == 1
+    assert report["fixture_evidence"][0]["results"][0]["result_type_kind"] == "After90Minutes"
+    assert report["fixture_evidence"][1]["team1_name"] == "Gamma"
+    assert report["fixture_evidence"][1]["last_update_utc"] is None
