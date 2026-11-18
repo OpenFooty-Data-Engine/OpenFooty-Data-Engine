@@ -1,11 +1,11 @@
 {
   "report_type": "openfootball_text_candidate_live_freshness_audit",
-  "observed_at_utc": "2026-11-18T17:57:07Z",
-  "workflow_run_id": 44364260199,
-  "workflow_run_url": "https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/actions/runs/44364260199",
-  "artifact_id": 14455238524,
-  "artifact_name": "openfootball-text-candidates-44364260199",
-  "artifact_sha256": "45a68880184c355219bacaac3700b4cd539d239194b036a7e08c0198c178e0f8",
+  "observed_at_utc": "2026-11-18T17:59:12Z",
+  "workflow_run_id": 44364604077,
+  "workflow_run_url": "https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/actions/runs/44364604077",
+  "artifact_id": 14455493330,
+  "artifact_name": "openfootball-text-candidates-main-44364604077",
+  "artifact_sha256": "2e49df1b759df149ed385984df2b7e06edd26564c0c82d2d43034f59b24f48fa",
   "source_family_id": "openfootball",
   "source_commit": "63df627f3c87ce71708f016522ea236cf74332c3",
   "freshness_max_age_days": 14,
@@ -71,5 +71,6 @@
     "Fixture count and parser success do not establish correctness or freshness.",
     "No independent reconciliation is recorded by this run.",
     "No canonical data, model training or prediction use is authorized."
-  ]
+  ],
+  "run_context": "post_merge_main"
 }
