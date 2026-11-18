@@ -20,11 +20,41 @@ The ledger integrity check confirms 104 rows, 104 unique provider match IDs, and
 - Provider result kind `Unknown`: 104/104.
 - No explicit `After90Minutes` row: 95/104.
 
-**Correction to the earlier narrative:** the earlier statement that 104/104 pairings and scores had been independently matched to FIFA is not reproducible from the cited artifact. It must not be counted as completed until a row-level reconciliation report with official FIFA URLs and score fields is produced and retained. The earlier three penalty-tally discrepancies remain investigation leads, not verified ledger outcomes, because the cited ledger does not contain the FIFA comparison evidence.
+**Correction to the earlier narrative:** the earlier statement that 104/104 pairings and scores had been independently matched to FIFA is not reproducible from the cited artifact. It must not be counted as completed. A new, bounded nine-match comparison against FIFA's official results page has since been completed for the nine provider rows that explicitly contain `After90Minutes`, `AfterExtraTime` and (where applicable) `AfterPenalties` values. This verifies a small subset only; the remaining 95 fixtures have no explicit provider `After90Minutes` result.
 
 FIFA's official schedule states that kick-off times are listed in Eastern Time (ET): https://www.fifa.com/en/articles/match-schedule-fixtures-results-teams-stadiums. The artifact contains provider UTC kickoffs, but no row-level timezone conversion or official kickoff comparison has been recorded. Kickoff reconciliation remains 0/104.
 
-Provider semantics remain unresolved. OpenLigaDB's own explanation of `Unknown` means the result slot's meaning has not been recorded; it cannot be treated as a regulation-time score. Keep all 104 observations held, and all 95 rows without an explicit `After90Minutes` value excluded from regulation-time score evaluation.
+Provider semantics remain unresolved for the 104 `Unknown` result rows. OpenLigaDB's explanation means the result slot's meaning has not been recorded; it cannot be treated as a regulation-time score. Keep all 104 observations held, and all 95 rows without an explicit `After90Minutes` value excluded from regulation-time score evaluation.
+
+### First retained FIFA comparison slice — nine knockout matches
+
+The nine provider rows with an explicit `After90Minutes` result were compared with the official FIFA World Cup 2026 schedule/results page. FIFA's page reports the post-extra-time score for matches marked AET and the score before the penalty shootout for matches marked PSO. It does not expose the regulation-time score for these matches in the page summary, so no 90-minute score agreement is claimed.
+
+| Provider match ID | Fixture | Provider After90 | Provider AfterExtraTime | Provider AfterPenalties | FIFA official result | Finding |
+|---:|---|---:|---:|---:|---|---|
+| 82101 | Germany–Paraguay | 1–1 | 1–1 | 4–5 | 1–1 (PSO 3–4) | Extra-time score agrees; penalty tally differs |
+| 82102 | Netherlands–Morocco | 1–1 | 1–1 | 3–4 | 1–1 (PSO 2–3) | Extra-time score agrees; penalty tally differs |
+| 82107 | Belgium–Senegal | 2–2 | 3–2 | — | 3–2 (AET) | Extra-time score agrees |
+| 82112 | Australia–Egypt | 1–1 | 1–1 | 3–5 | 1–1 (PSO 2–4) | Extra-time score agrees; penalty tally differs |
+| 82113 | Argentina–Cabo Verde | 1–1 | 3–2 | — | 3–2 (AET) | Extra-time score agrees |
+| 82134 | Switzerland–Colombia | 0–0 | 0–0 | 4–3 | 0–0 (PSO 4–3) | Extra-time score and penalty tally agree |
+| 83126 | Norway–England | 1–1 | 1–2 | — | 1–2 (AET) | Extra-time score agrees |
+| 84295 | Argentina–Switzerland | 1–1 | 3–1 | — | 3–1 (AET) | Extra-time score agrees |
+| 85183 | Spain–Argentina | 0–0 | 1–0 | — | 1–0 (AET) | Extra-time score agrees |
+
+Results from this slice:
+- Post-extra-time score: 9/9 agreements.
+- Penalty tally: 1/4 agreements and 3/4 discrepancies.
+- Regulation-time score: 0/9 independently verified by this FIFA page; provider values are retained but not independently confirmed.
+- Full tournament fixture-pairing reconciliation: still incomplete; this is a nine-match slice, not 104/104.
+
+The three penalty discrepancies are now supported by row-level evidence: Germany–Paraguay (provider 4–5, FIFA 3–4), Netherlands–Morocco (3–4 vs 2–3), and Australia–Egypt (3–5 vs 2–4). They must remain unresolved provider-result conflicts; do not overwrite provider values or select a preferred value without further source-native investigation.
+
+Official FIFA references:
+- Full 104-match schedule and results (FIFA states all kick-off times are ET): https://www.fifa.com/en/articles/match-schedule-fixtures-results-teams-stadiums
+- FIFA knockout-stage results: https://www.fifa.com/en/tournaments/mens/worldcup/2026/articles/knockout-stage-match-schedule-bracket
+
+This comparison is a first retained evidence slice only. The nine match rows, their provider IDs and score-type separation are explicit; no inference has been made from `Unknown` values.
 
 ## 2. Bundesliga — additional independent checks
 
@@ -166,7 +196,7 @@ The inspected sample includes 18 UEL and 18 UECL Matchday 4 fixtures/results. Th
 ## Qualification decisions and safeguards
 
 - OpenLigaDB remains `probe_only`.
-- World Cup 2026 remains held: 104/104 ledger rows are unverified, 95 lack explicit `After90Minutes`, and 0/104 official kickoff comparisons are recorded.
+- World Cup 2026 remains held: 104 provider rows are not fully verified; 95 lack explicit `After90Minutes`. A nine-match FIFA slice verifies 9/9 post-extra-time scores but finds 3/4 penalty-tally discrepancies. Regulation-time and kickoff comparisons remain incomplete.
 - 2. Bundesliga remains unqualified: 90/306 ordered pairings are now checked (9/9 each for Matchdays 1, 2 and 11–18); 18/99 completed results and 9/306 exact kickoff instants are checked. Full-season gates remain open.
 - UCL remains unqualified; eight Barcelona schedule fixtures are attached to provider ID 356 labelled Excelsior.
 - UEL and UECL remain unqualified; matchday spot checks do not replace full-season validation.
