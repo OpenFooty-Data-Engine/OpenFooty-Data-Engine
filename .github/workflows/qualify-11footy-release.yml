@@ -74,9 +74,16 @@ jobs:
         run: |
           set -euo pipefail
           if [ -z "$SIGNER_PUBLIC_KEY" ] || [ -z "$SIGNER_IDENTITY" ]; then
-            echo "status=BLOCKED_NO_TRUSTED_SIGNER_KEY" >> "$GITHUB_OUTPUT"
             echo "No independently trusted 11footy signing public key/identity is configured."
-            echo "The signature has NOT been verified. Do not treat this run as passing Gate 1."
+            echo "Checking signature mathematics only; this does not authenticate the publisher."
+            if ssh-keygen -Y check-novalidate -n 11footy-dataset \
+              -s evidence/SHA256SUMS.sig < evidence/SHA256SUMS; then
+              echo "status=CRYPTOGRAPHICALLY_VALID_UNTRUSTED_SIGNER" >> "$GITHUB_OUTPUT"
+              echo "Signature is mathematically valid, but signer identity remains untrusted."
+            else
+              echo "status=INVALID_SIGNATURE" >> "$GITHUB_OUTPUT"
+              exit 1
+            fi
             exit 0
           fi
           printf '%s\n' "$SIGNER_PUBLIC_KEY" > evidence/trusted_signer.pub
@@ -93,10 +100,11 @@ jobs:
           SIGNATURE_STATUS: ${{ steps.signature.outputs.status }}
           RELEASE_TAG: ${{ inputs.release_tag || '11footy-2026-11-10' }}
         run: |
+          set -euo pipefail
           {
             echo "# 11footy release integrity retrieval"
             echo
-            echo "- Release: `$RELEASE_TAG`"
+            echo "- Release: $RELEASE_TAG"
             echo "- Original EPL CSV ZIP, SHA256SUMS and SHA256SUMS.sig downloaded by GitHub Actions."
             echo "- GitHub asset digest and SHA256SUMS EPL entry: checked by preceding step."
             echo "- OpenSSH signature status: ${SIGNATURE_STATUS:-NOT_REACHED}."
