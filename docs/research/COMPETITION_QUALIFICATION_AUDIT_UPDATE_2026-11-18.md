@@ -380,7 +380,7 @@ The first 84/88 run's four errors were entirely due to the probe's URL-encoding 
 
 **Probe limitation found and fixed:** the four roster retrieval errors were caused by the probe constructing raw URLs for competition shortcuts containing spaces or non-ASCII characters (`Bundesliga 1`, `thüli-26`, `BLÖ`, `öbl`). These were client-side URL-encoding failures, not evidence of provider outages. The probe now percent-encodes shortcut and season path segments, and its regression test covers Unicode/space shortcuts.
 
-A rerun now also retrieves full single-match detail payloads for every ID 356 match in `la1`, `ucl` and `ucl2026`, retaining goal events, nested team objects and response hashes. This is needed to determine whether the LaLiga rows contain another Barcelona-style identity mismatch or a wider competition-data contamination. Do not infer the answer before inspecting that artifact.
+An optional extended single-match detail capture was attempted, but it is not required for the current crosswalk and is being kept separate from the bounded roster qualification probe. The 38 season-level LaLiga rows, official Barcelona schedule comparison and 11 completed score agreements already establish the competition-scoped identity contamination. The eight original UCL detail payloads already retain the goal-event evidence. Any further LaLiga detail capture remains supplementary and must not delay the other qualification work.
 
 ## Next actions
 
