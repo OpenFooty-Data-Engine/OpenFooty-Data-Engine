@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """Read-only aggregate diagnostics for ASA MLS score conflicts and ambiguous identities."""
 from __future__ import annotations
-import hashlib, json, re, urllib.request
+
+import hashlib
+import json
+import re
+import urllib.request
 from collections import Counter, defaultdict
 from datetime import date, datetime, timezone
 from pathlib import Path
@@ -11,21 +15,26 @@ REPO = "openfootball/world"
 PARSER_VERSION = "asa-mls-aggregate-v1.0.0"
 OUT = Path("qualification-evidence/asa_mls_aggregate_diagnostics.json")
 
+
 def fetch(url):
     request = urllib.request.Request(url, headers={"User-Agent": "OpenFooty-ReadOnly-Aggregate-Audit/1.0", "Accept": "application/json"})
     with urllib.request.urlopen(request, timeout=90) as response:
         return response.read()
 
+
 def normalize(value):
     import unicodedata
+
     value = unicodedata.normalize("NFKD", str(value or "")).encode("ascii", "ignore").decode("ascii").lower().replace("&", " and ")
     return " ".join(re.findall(r"[a-z0-9]+", value))
+
 
 def first(row, *keys):
     for key in keys:
         if row.get(key) not in (None, ""):
             return row[key]
     return None
+
 
 def parse_date(value):
     if not value:
@@ -40,6 +49,7 @@ def parse_date(value):
             return date.fromisoformat(raw[:10])
         except ValueError:
             return None
+
 
 def parse_openfootball(content, year):
     rows, current_date = [], None
@@ -58,6 +68,7 @@ def parse_openfootball(content, year):
             rows.append({"date": current_date, "home_raw": home.strip(), "away_raw": away.strip(), "home": normalize(home), "away": normalize(away), "score": (int(hg), int(ag))})
     return rows
 
+
 def classify_ambiguous(candidates, asa_date):
     signatures = [(x["date"], x["home"], x["away"], x["score"]) for x in candidates]
     if len(signatures) != len(set(signatures)):
@@ -73,6 +84,7 @@ def classify_ambiguous(candidates, asa_date):
     if asa_date and all(x["date"] != asa_date for x in candidates):
         return "season_date_mismatch"
     return "other_or_unknown"
+
 
 def build_aggregate(asa_records, reference_rows, provenance):
     index = defaultdict(list)
@@ -121,24 +133,43 @@ def build_aggregate(asa_records, reference_rows, provenance):
         groups.append({"season_year": year, "normalized_ordered_team_pair": [home, away], "date_bucket": day, "conflict_count": group["count"], "asa_score_pair_frequencies": dict(sorted(group["asa"].items())), "reference_score_pair_frequencies": dict(sorted(group["reference"].items()))})
     unique = totals["unique_identity_matches"]
     report = {
-        "schema_version": "1.0", "generated_at_utc": datetime.now(timezone.utc).isoformat(),
-        "parser_version": PARSER_VERSION, "mode": "read_only_aggregate_only",
-        "production_writes": False, "canonical_ingestion": False, "training": False,
-        "prediction_ready_credit": False, "raw_match_rows_written": False,
-        "individual_match_identifiers_written": False, "provenance": provenance["public_provenance"],
+        "schema_version": "1.0",
+        "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+        "parser_version": PARSER_VERSION,
+        "mode": "read_only_aggregate_only",
+        "production_writes": False,
+        "canonical_ingestion": False,
+        "training": False,
+        "prediction_ready_credit": False,
+        "raw_match_rows_written": False,
+        "individual_match_identifiers_written": False,
+        "provenance": provenance["public_provenance"],
         "denominators": {k: totals[k] for k in ("asa_rows_in_reference_years", "unique_identity_matches", "ambiguous_identities", "score_conflicts", "unmatched_identities", "missing_identity_or_score")},
-        "results": {"exact_score_matches": totals["exact_score_matches"], "exact_score_agreement_rate_among_unique_matches": round(totals["exact_score_matches"] / unique, 6) if unique else None, "score_conflicts": totals["score_conflicts"], "ambiguous_identities": totals["ambiguous_identities"], "unmatched_identities": totals["unmatched_identities"]},
+        "results": {
+            "exact_score_matches": totals["exact_score_matches"],
+            "exact_score_agreement_rate_among_unique_matches": round(totals["exact_score_matches"] / unique, 6) if unique else None,
+            "score_conflicts": totals["score_conflicts"],
+            "ambiguous_identities": totals["ambiguous_identities"],
+            "unmatched_identities": totals["unmatched_identities"],
+        },
         "score_conflict_aggregate_groups": groups,
         "ambiguity_primary_cause_counts": {k: causes[k] for k in ("repeated_same_day_pairings", "duplicate_source_rows", "team_name_normalization_collision", "season_date_mismatch", "other_or_unknown")},
         "ambiguity_classification_total": sum(causes.values()),
-        "limitations": ["Cause classification is deterministic triage, not adjudication.", "No fuzzy or automatic identity resolution occurs.", "OpenFootball is a comparison reference, not ground truth or rights clearance.", "Official MLS match reports have not yet been sampled.", "No raw match rows, match IDs, or reconstructed match records are retained."],
-        "decision": "research_only_hold_pending_independent_stratified_corroboration_and_rights_review"
+        "limitations": [
+            "Cause classification is deterministic triage, not adjudication.",
+            "No fuzzy or automatic identity resolution occurs.",
+            "OpenFootball is a comparison reference, not ground truth or rights clearance.",
+            "Official MLS match reports have not yet been sampled.",
+            "No raw match rows, match IDs, or reconstructed match records are retained.",
+        ],
+        "decision": "research_only_hold_pending_independent_stratified_corroboration_and_rights_review",
     }
     if report["ambiguity_classification_total"] != totals["ambiguous_identities"]:
         raise AssertionError("Ambiguity cause counts do not reconcile to denominator")
     if sum(x["conflict_count"] for x in groups) != totals["score_conflicts"]:
         raise AssertionError("Conflict groups do not reconcile to denominator")
     return report
+
 
 def main():
     retrieved = datetime.now(timezone.utc).isoformat()
@@ -160,12 +191,30 @@ def main():
         raw = fetch(entry["download_url"])
         hashes[entry["name"]] = hashlib.sha256(raw).hexdigest()
         reference_rows.extend(parse_openfootball(raw.decode("utf-8-sig"), int(match.group(1))))
-    provenance = {"team_names": team_names, "public_provenance": {"asa_endpoint": asa_url, "asa_retrieved_at_utc": retrieved, "asa_response_sha256": hashlib.sha256(asa_raw).hexdigest(), "asa_team_catalogue_sha256": hashlib.sha256(teams_raw).hexdigest(), "openfootball_repository": f"https://github.com/{REPO}", "openfootball_commit": commit, "openfootball_reference_files_sha256": dict(sorted(hashes.items())), "parser_version": PARSER_VERSION}}
+    provenance = {
+        "team_names": team_names,
+        "public_provenance": {
+            "asa_endpoint": asa_url,
+            "asa_retrieved_at_utc": retrieved,
+            "asa_response_sha256": hashlib.sha256(asa_raw).hexdigest(),
+            "asa_team_catalogue_sha256": hashlib.sha256(teams_raw).hexdigest(),
+            "openfootball_repository": f"https://github.com/{REPO}",
+            "openfootball_commit": commit,
+            "openfootball_reference_files_sha256": dict(sorted(hashes.items())),
+            "parser_version": PARSER_VERSION,
+        },
+    }
     report = build_aggregate(asa_records, reference_rows, provenance)
     report["generated_at_utc"] = retrieved
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(json.dumps({"denominators": report["denominators"], "ambiguity_primary_cause_counts": report["ambiguity_primary_cause_counts"], "conflict_group_count": len(report["score_conflict_aggregate_groups"]), "decision": report["decision"]}, indent=2))
+    print(json.dumps({
+        "denominators": report["denominators"],
+        "ambiguity_primary_cause_counts": report["ambiguity_primary_cause_counts"],
+        "conflict_group_count": len(report["score_conflict_aggregate_groups"]),
+        "decision": report["decision"],
+    }, indent=2))
+
 
 if __name__ == "__main__":
     main()
