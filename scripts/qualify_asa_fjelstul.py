@@ -147,25 +147,54 @@ def audit_asa():
             try:
                 future_payload, future_raw = fetch_json(item["endpoint"], {"status": "PreMatch"})
                 future_rows = as_records(future_payload)
-                future_dates = [
-                    str(first_value(row, "date_time_utc", "date_time", "game_date", "date"))
-                    for row in future_rows if isinstance(row, dict)
-                    and first_value(row, "date_time_utc", "date_time", "game_date", "date")
-                ]
+                import re
+                future_statuses = Counter()
+                future_kickoffs = []
+                stale_prematch = 0
+                missing_future_dates = 0
+                missing_future_teams = 0
+                checked_at = datetime.now(timezone.utc)
+                for row in future_rows:
+                    if not isinstance(row, dict):
+                        continue
+                    status_value = str(first_value(row, "status", "game_status", "game_state") or "<missing>").strip().lower()
+                    future_statuses[status_value] += 1
+                    date_value = first_value(row, "date_time_utc", "date_time", "game_date", "date")
+                    kickoff = None
+                    if date_value:
+                        raw_date = str(date_value).strip().replace(" UTC", "+00:00")
+                        if " " in raw_date and "T" not in raw_date:
+                            raw_date = raw_date.replace(" ", "T", 1)
+                        try:
+                            kickoff = datetime.fromisoformat(raw_date)
+                            if kickoff.tzinfo is None:
+                                kickoff = kickoff.replace(tzinfo=timezone.utc)
+                            kickoff = kickoff.astimezone(timezone.utc)
+                        except ValueError:
+                            try:
+                                kickoff = datetime.strptime(str(date_value)[:10], "%Y-%m-%d").replace(tzinfo=timezone.utc)
+                            except ValueError:
+                                kickoff = None
+                    if not date_value or kickoff is None:
+                        missing_future_dates += 1
+                    if not (first_value(row, "home_team_name", "home_team_id", "home_team")
+                            and first_value(row, "away_team_name", "away_team_id", "away_team")):
+                        missing_future_teams += 1
+                    if "prematch" in status_value:
+                        if kickoff and kickoff > checked_at:
+                            future_kickoffs.append(kickoff.isoformat())
+                        else:
+                            stale_prematch += 1
                 item["future_fixture_probe"] = {
                     "status": "success",
-                    "prematch_records": len(future_rows),
-                    "missing_dates": sum(
-                        1 for row in future_rows if isinstance(row, dict)
-                        and not first_value(row, "date_time_utc", "date_time", "game_date", "date")
-                    ),
-                    "missing_team_identity": sum(
-                        1 for row in future_rows if isinstance(row, dict)
-                        and not (first_value(row, "home_team_id", "home_team", "home_team_name")
-                                 and first_value(row, "away_team_id", "away_team", "away_team_name"))
-                    ),
-                    "earliest_kickoff": min(future_dates) if future_dates else None,
-                    "latest_kickoff": max(future_dates) if future_dates else None,
+                    "filtered_records": len(future_rows),
+                    "status_distribution": dict(future_statuses),
+                    "upcoming_future_fixture_count": len(future_kickoffs),
+                    "stale_or_past_prematch_count": stale_prematch,
+                    "missing_or_unparseable_dates": missing_future_dates,
+                    "missing_team_identity": missing_future_teams,
+                    "earliest_future_kickoff": min(future_kickoffs) if future_kickoffs else None,
+                    "latest_future_kickoff": max(future_kickoffs) if future_kickoffs else None,
                     "response_sha256": hashlib.sha256(future_raw).hexdigest(),
                 }
             except Exception as exc:
@@ -204,6 +233,8 @@ def audit_asa():
             item["request_status"] = "failed"
             item["error"] = str(exc)[:1000]
             REPORT["limitations"].append(f"ASA {code}: live endpoint retrieval failed: {exc}")
+        if code == "mls" and item.get("request_status") == "success":
+            item["independent_score_reconciliation"] = audit_mls_openfootball(records)
         REPORT["american_soccer_analysis"]["competitions"][code] = item
         time.sleep(0.5)
 
@@ -418,6 +449,116 @@ def audit_sean_elvidge_reference_bridge():
         result["error"] = str(exc)[:1000]
         REPORT["limitations"].append(f"Sean Elvidge reference bridge failed: {exc}")
     REPORT["sean_elvidge_reference_bridge"] = result
+
+
+def audit_mls_openfootball(asa_records):
+    """Reference-only MLS score cross-check against OpenFootball's public-domain files."""
+    import re
+    source_repo = "https://github.com/openfootball/world/tree/master/north-america/major-league-soccer"
+    result = {
+        "source": source_repo,
+        "source_rights_claim": "public domain per openfootball/world LICENSE.md",
+        "years_covered": "2005-2025",
+        "mode": "independent_reference_only_score_reconciliation",
+        "openfootball_rows_parsed": 0,
+        "openfootball_parse_failures": 0,
+        "asa_rows_in_covered_years": 0,
+        "unique_fixture_identity_matches": 0,
+        "exact_score_matches": 0,
+        "score_conflicts": 0,
+        "ambiguous_fixture_identities": 0,
+        "unmatched_fixture_identities": 0,
+        "missing_asa_identity_or_score": 0,
+        "source_rows_written_to_report": False,
+        "match_rows_written_to_report": False,
+        "limitations": [
+            "Strict normalized team-name comparison only; no fuzzy or inferred aliases.",
+            "Only calendar seasons 2005-2025 are in this source's current repository coverage.",
+            "This is a score-reference experiment, not a rights approval for ASA or OpenFootball ingestion.",
+        ],
+    }
+    try:
+        listing, _ = fetch_json(
+            "https://api.github.com/repos/openfootball/world/contents/"
+            "north-america/major-league-soccer",
+            {"ref": "master"},
+        )
+        files = {}
+        for entry in listing if isinstance(listing, list) else []:
+            match = re.fullmatch(r"(20\d{2})_mls\.txt", str(entry.get("name", "")))
+            if match and 2005 <= int(match.group(1)) <= 2025:
+                files[int(match.group(1))] = entry["download_url"]
+        index = {}
+        for year in sorted(files):
+            req = urllib.request.Request(files[year], headers={"User-Agent": "OpenFooty-Qualification/1.0"})
+            with urllib.request.urlopen(req, timeout=60) as response:
+                source_text = response.read().decode("utf-8-sig")
+            current_date = None
+            for line in source_text.splitlines():
+                date_match = re.match(
+                    r"^\s*(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+([A-Z][a-z]{2})\s+(\d{1,2})(?:\s+(\d{4}))?\s*$",
+                    line,
+                )
+                if date_match:
+                    month, day, explicit_year = date_match.groups()
+                    current_year = int(explicit_year) if explicit_year else year
+                    try:
+                        current_date = datetime.strptime(
+                            f"{month} {day} {current_year}", "%b %d %Y"
+                        ).date()
+                    except ValueError:
+                        current_date = None
+                    continue
+                match_line = re.match(
+                    r"^\s*(?:\d{1,2}:\d{2}\s+)?(.+?)\s+v\s+(.+?)\s+(\d+)-(\d+)(?:\s+\([^)]*\))?\s*$",
+                    line,
+                )
+                if match_line and current_date:
+                    home, away, hg, ag = match_line.groups()
+                    key = (year, normalize_team_name(home), normalize_team_name(away))
+                    index.setdefault(key, []).append((int(hg), int(ag)))
+                    result["openfootball_rows_parsed"] += 1
+
+        for row in asa_records:
+            if not isinstance(row, dict):
+                continue
+            date_value = first_value(row, "date_time_utc", "date_time", "game_date", "date")
+            year_match = re.search(r"(20\d{2})", str(date_value or ""))
+            year = int(year_match.group(1)) if year_match else None
+            if year is None or year < 2005 or year > 2025:
+                continue
+            result["asa_rows_in_covered_years"] += 1
+            home = normalize_team_name(first_value(row, "home_team_name", "home_team"))
+            away = normalize_team_name(first_value(row, "away_team_name", "away_team"))
+            try:
+                hg = int(first_value(row, "home_score", "home_goals", "score_home"))
+                ag = int(first_value(row, "away_score", "away_goals", "score_away"))
+            except (TypeError, ValueError):
+                result["missing_asa_identity_or_score"] += 1
+                continue
+            if not home or not away:
+                result["missing_asa_identity_or_score"] += 1
+                continue
+            candidates = index.get((year, home, away), [])
+            if len(candidates) == 1:
+                result["unique_fixture_identity_matches"] += 1
+                if candidates[0] == (hg, ag):
+                    result["exact_score_matches"] += 1
+                else:
+                    result["score_conflicts"] += 1
+            elif len(candidates) > 1:
+                result["ambiguous_fixture_identities"] += 1
+            else:
+                result["unmatched_fixture_identities"] += 1
+        denominator = result["unique_fixture_identity_matches"]
+        result["exact_score_agreement_rate"] = (
+            round(result["exact_score_matches"] / denominator, 6) if denominator else None
+        )
+        result["status"] = "completed"
+    except Exception as exc:
+        result["status"] = "failed"
+        result["error"] = str(exc)[:1000]
+    return result
 
 if __name__ == "__main__":
     main()
