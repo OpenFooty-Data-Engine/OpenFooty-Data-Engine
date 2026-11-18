@@ -8,6 +8,13 @@ on:
         required: true
         default: "11footy-2026-11-10"
         type: string
+  # A merge to main that changes this workflow provides a repository-native
+  # bootstrap trigger when the connected GitHub client cannot call workflow_dispatch.
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/qualify-11footy-release.yml
 
 permissions:
   contents: read
@@ -19,7 +26,7 @@ jobs:
     steps:
       - name: Download original release assets
         env:
-          RELEASE_TAG: ${{ inputs.release_tag }}
+          RELEASE_TAG: ${{ inputs.release_tag || '11footy-2026-11-10' }}
         run: |
           set -euo pipefail
           mkdir -p evidence
@@ -34,7 +41,7 @@ jobs:
 
       - name: Verify release asset metadata and publisher checksum
         env:
-          RELEASE_TAG: ${{ inputs.release_tag }}
+          RELEASE_TAG: ${{ inputs.release_tag || '11footy-2026-11-10' }}
         run: |
           set -euo pipefail
           python - <<'PY'
@@ -84,7 +91,7 @@ jobs:
         if: always()
         env:
           SIGNATURE_STATUS: ${{ steps.signature.outputs.status }}
-          RELEASE_TAG: ${{ inputs.release_tag }}
+          RELEASE_TAG: ${{ inputs.release_tag || '11footy-2026-11-10' }}
         run: |
           {
             echo "# 11footy release integrity retrieval"
@@ -104,7 +111,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: 11footy-release-integrity-${{ inputs.release_tag }}-${{ github.run_id }}
+          name: 11footy-release-integrity-${{ inputs.release_tag || '11footy-2026-11-10' }}-${{ github.run_id }}
           path: evidence/
           if-no-files-found: error
           retention-days: 30
