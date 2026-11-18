@@ -7,7 +7,7 @@ as evidence but never promoted to verified scores by this adapter.
 
 from __future__ import annotations
 
-from ..source_control import require_source_enabled
+from ..source_control import require_source_operation
 
 import hashlib
 import json
@@ -35,7 +35,7 @@ USER_AGENT = (
 
 def fetch_json(path: str, *, timeout: int = 25, opener=urlopen):
     """Fetch a documented public endpoint with bounded retry/backoff."""
-    require_source_enabled("openligadb")
+    require_source_operation("openligadb", "quarantine_collection")
     request = Request(
         f"{API_ROOT}{path}",
         headers={"Accept": "application/json", "User-Agent": USER_AGENT},
