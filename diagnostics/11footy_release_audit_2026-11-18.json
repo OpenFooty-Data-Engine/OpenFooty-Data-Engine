@@ -1,6 +1,6 @@
 {
   "report_type": "11footy_release_initial_integrity_and_structure_audit",
-  "generated_at": "2026-11-18T17:33:00Z",
+  "generated_at": "2026-11-18T17:38:00Z",
   "repository": "Cyber-Ghorst/OpenFooty-Data-Engine",
   "source": {
     "repository": "fm-devlab/11footy-dataset",
@@ -18,8 +18,8 @@
     "embedded_key_algorithm": "ssh-ed25519",
     "embedded_key_fingerprint": "SHA256:EVCaZvE/5gajykcbJc24NjdMRNi7N260ZDODL5549mA",
     "trusted_signer_configured_at_initial_run": false,
-    "signature_authentication_status": "BLOCKED_NO_TRUSTED_SIGNER_KEY",
-    "signature_authentication_note": "The signature was not authenticated against an independently trusted signer identity. A later workflow revision adds cryptographic verification without asserting publisher identity.",
+    "signature_authentication_status": "CRYPTOGRAPHICALLY_VALID_UNTRUSTED_SIGNER",
+    "signature_authentication_note": "OpenSSH ssh-keygen -Y check-novalidate passed for namespace 11footy-dataset using the public key embedded in the signature. This establishes cryptographic consistency of the signed manifest, but does not authenticate the key as belonging to 11footy.",
     "declared_license": "CC BY-NC 4.0",
     "license_evidence": [
       "Archive format_version.csv declares CC BY-NC 4.0",
@@ -27,19 +27,22 @@
       "Upstream LICENSE states CC BY-NC 4.0"
     ],
     "upstream_rights_and_provenance_status": "UNRESOLVED",
-    "upstream_rights_and_provenance_note": "Upstream repository metadata reports NOASSERTION and its README does not identify underlying data providers or establish their redistribution rights."
+    "upstream_rights_and_provenance_note": "Upstream repository metadata reports NOASSERTION and its README does not identify underlying data providers or establish their redistribution rights.",
+    "trusted_signer_configured": false
   },
   "retrieval": {
-    "workflow_run_id": 44359343450,
-    "workflow_run_url": "https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/actions/runs/44359343450",
+    "workflow_run_id": 44360660655,
+    "workflow_run_url": "https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/actions/runs/44360660655",
     "job": "retrieve-and-verify",
     "job_conclusion": "success",
-    "artifact_id": 14451718854,
-    "artifact_name": "11footy-release-integrity-11footy-2026-11-10-44359343450",
-    "artifact_size_bytes": 33843182,
-    "artifact_sha256": "f6f607e6ea1a806ba8087ff451a62da154c88eb50e57f8bc41d8ea182754e956",
+    "artifact_id": 14453619765,
+    "artifact_name": "11footy-release-integrity-11footy-2026-11-10-44360660655",
+    "artifact_size_bytes": 33843193,
+    "artifact_sha256": "acbd40680d65cff4898ae99eb7de80080f411b301b7f01e82695253846c4574d",
     "artifact_downloaded_to_audit_environment": true,
-    "retention_days": 30
+    "retention_days": 30,
+    "previous_initial_run_id": 44359343450,
+    "previous_initial_artifact_id": 14451718854
   },
   "archive_audit": {
     "zip_crc_test": "passed",
@@ -123,8 +126,7 @@
       "Commercial use"
     ],
     "remaining_gates": [
-      "Independently establish and configure the 11footy signing public key and identity",
-      "Verify the detached signature and record the trusted key fingerprint",
+      "Independently establish that the embedded Ed25519 key fingerprint belongs to the 11footy publisher",
       "Establish upstream source provenance and redistribution/training rights",
       "Reconcile a stratified sample against independent trusted records",
       "Verify a subsequent release for repeatability"
