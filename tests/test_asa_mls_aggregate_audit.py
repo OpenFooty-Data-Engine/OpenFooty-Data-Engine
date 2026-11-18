@@ -4,7 +4,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from scripts.audit_asa_mls_aggregates import build_aggregate, classify_ambiguous
+from scripts.audit_asa_mls_aggregates import ambiguity_date_relation, build_aggregate, classify_ambiguous
 
 
 def row(day, score=(1, 0), home_raw="Club A", away_raw="Club B"):
@@ -15,7 +15,9 @@ def test_ambiguity_classification():
     assert classify_ambiguous([row("2020-01-01"), row("2020-01-01")], date(2020, 1, 1)) == "duplicate_source_rows"
     assert classify_ambiguous([row("2020-01-01"), row("2020-01-02", home_raw="Club-A")], date(2020, 1, 1)) == "team_name_normalization_collision"
     assert classify_ambiguous([row("2020-01-01"), row("2020-01-01", score=(2, 0))], date(2020, 1, 1)) == "repeated_same_day_pairings"
-    assert classify_ambiguous([row("2020-01-02"), row("2020-01-03", score=(2, 0))], date(2020, 1, 1)) == "season_date_mismatch"
+    assert classify_ambiguous([row("2020-01-02"), row("2020-01-03", score=(2, 0))], date(2020, 1, 1)) == "other_or_unknown"
+    assert ambiguity_date_relation([row("2020-01-02"), row("2020-01-05")], date(2020, 1, 1)) == "adjacent_calendar_day_timezone_candidate"
+    assert classify_ambiguous([row("2020-01-05"), row("2020-01-08", score=(2, 0))], date(2020, 1, 1)) == "season_date_mismatch"
     assert classify_ambiguous([row("2020-01-02"), row("2020-01-03", score=(2, 0))], None) == "other_or_unknown"
 
 
