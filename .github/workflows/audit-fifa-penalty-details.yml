@@ -3,7 +3,7 @@ name: FIFA penalty result detail audit
 on:
   push:
     branches:
-      - research/fifa-penalty-source-detail-audit-2026-11-18
+      - research/fifa-penalty-normalization-2026-11-18
     paths:
       - "src/openfooty/openligadb_fifa_penalty_detail_audit.py"
       - "tests/test_openligadb_fifa_penalty_detail_audit.py"
