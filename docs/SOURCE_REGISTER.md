@@ -646,3 +646,29 @@ No replacement source is approved in this screen. LiveScoreFootball remains a te
 - Section 4.1 limits CAF Content to access/use on CAF Digital Platforms and grants a limited, revocable licence for private, non-commercial use. Section 4.9 grants a separate, non-transferable, royalty-free licence to display CAF feeds/CAF APIs on a website subject to attribution and other conditions; it does not expressly grant bulk local storage, redistribution, AI training or commercial model use. Third-party content may require separate rights-holder permission.
 - Decision: **HOLD / not eligible for OpenFooty CSV or model ingestion on the public terms reviewed**. A narrow website-display permission is not a general data-engine licence. Obtain written permission expressly covering automated retrieval, durable storage, derived features, model training and commercial use before any adapter or record collection.
 
+
+### Additional no-key source screen — Flashscore scraper and lower-division gaps (reviewed 2026-11-18)
+
+#### Clearfetch Flashscore scraper — reject absent express permission
+
+- Candidate code: https://github.com/clearfetch/flashscore-football-scraper. Its README advertises no-login/no-key access to fixtures, results, stage-aware scores, match events, lineups and detailed statistics including xG, possession, shots and corners.
+- The repository has an MIT licence for the scraper software only. It does not grant rights to Flashscore/Livesport's underlying database or football data.
+- Flashscore/Livesport Terms of Use expressly prohibit extraction or public use of a substantial part of the database without explicit consent, automated requests that burden its servers, and scraping/aggregating/recreating content without express consent. Flashscore's own FAQ identifies Opta as its primary football data provider. See https://www.livesport.eu/terms-of-use/en and https://www.flashscore.com/faq/data/.
+- The scraper README describes automatic feed-signature discovery and feed access. OpenFooty will not run it, inspect undocumented endpoints, bypass restrictions, or rely on the MIT code licence as data permission.
+- Decision: **REJECT absent express written permission** from the relevant rights holders covering automated retrieval, durable CSV storage, model training/derived analytics and commercial use. This is not an eligible replacement at present.
+
+#### OpenFootball 2026/27 lower-division files — no current file found in configured JSON release
+
+- Read-only GitHub directory inspection of https://github.com/openfootball/football.json/tree/master/2026-27 on 2026-11-18 found the eight configured files already listed in this register; it did not contain `es.2.json` (Segunda División), `it.2.json` (Serie B), or `fr.2.json` (Ligue 2). GitHub path-specific commit queries for those three files returned no commits.
+- The project README's historical/general league list includes these competitions, but that does not demonstrate a current 2026/27 file. Do not count them as current-season coverage until a season file actually exists and passes freshness and quality checks.
+- Decision: **no coverage change**. Recheck the upstream country repositories for later 2026/27 additions, but do not assume the general league catalogue means the current season is published.
+
+#### Other screened leads — not eligible under current constraints
+
+- `open-matchday` advertises 75 competitions and match statistics, but its own README limits use to informational/non-commercial projects and identifies Football-Data.co.uk among the upstream providers for match statistics. Its compilation licence does not override upstream terms. Existing exclusion remains in force; do not ingest or mirror it.
+- `footballapi.org` documents a complimentary-key endpoint for match statistics. It requires an API key, so it is outside the no-key requirement and is not pursued.
+- `footballcsv` and third-party OpenFootball exports remain the same underlying OpenFootball data family, not independent corroboration.
+
+#### Screening outcome
+
+No new source passed the combined rights, provenance, access, no-key and intended-use gates in this screen. No source was activated, no candidate received competition-coverage credit, and no canonical CSV, training set or prediction input was changed. Continue seeking written permission for held candidates and genuinely open alternatives; keep Layer 7 match statistics blocked until a qualified feed is demonstrated.
