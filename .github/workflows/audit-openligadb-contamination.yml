@@ -19,6 +19,18 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - name: Enforce OpenLigaDB manual switch
+        id: source_gate
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          state = json.loads(Path("config/source_controls.json").read_text())["sources"]["openligadb"]
+          enabled = bool(state.get("enabled") and "reconciliation" in state.get("allowed_operations", []))
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              output.write("enabled=" + str(enabled).lower() + chr(10))
+          print("OpenLigaDB audit switch: " + ("ON" if enabled else "OFF"))
+          PY
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -35,13 +47,17 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: data/baseline
       - name: Run read-only single-match provenance comparison
+        if: steps.source_gate.outputs.enabled == 'true'
         run: |
           python -m openfooty.openligadb_contamination_probe \
             --baseline data/baseline/provider_match_observations.csv \
             --output data/qualification/openligadb_laliga_contamination_provenance.json \
             --delay-seconds 1.1
+      - name: Record disabled source state
+        if: steps.source_gate.outputs.enabled != 'true'
+        run: echo "OpenLigaDB network audit skipped: switch OFF or reconciliation not allowed." >> "$GITHUB_STEP_SUMMARY"
       - name: Upload provenance report
-        if: always()
+        if: always() && steps.source_gate.outputs.enabled == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: openligadb-laliga-contamination-provenance-${{ github.run_id }}

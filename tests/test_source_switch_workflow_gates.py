@@ -1,0 +1,52 @@
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+WORKFLOWS = ROOT / ".github" / "workflows"
+
+
+def _workflow(name: str) -> str:
+    return (WORKFLOWS / name).read_text(encoding="utf-8")
+
+
+def test_openfootapi_probe_is_gated_before_network_probe() -> None:
+    text = _workflow("qualify-openfootapi.yml")
+    assert "config/source_controls.json" in text
+    assert '"openfootapi"' in text
+    assert "if: steps.source_gate.outputs.enabled == 'true'" in text
+    assert text.index("Enforce OpenFootAPI manual switch") < text.index("Run bounded read-only public-demo probe")
+
+
+def test_openligadb_probe_is_gated_before_network_probe() -> None:
+    text = _workflow("qualify-openligadb.yml")
+    assert '"openligadb"' in text
+    assert "if: steps.source_gate.outputs.enabled == 'true'" in text
+    assert text.index("Enforce OpenLigaDB manual switch") < text.index("Run read-only provider qualification probe")
+
+
+def test_daily_collection_keeps_openfootball_independent_and_gates_openligadb() -> None:
+    text = _workflow("collect-football-data.yml")
+    assert "Collect configured OpenFootball competitions\n        run:" in text
+    assert "Poll and collect OpenLigaDB provider observations\n        if: steps.openligadb_gate.outputs.enabled == 'true'" in text
+    assert "Reconcile quarantined OpenLigaDB observations\n        if: steps.openligadb_gate.outputs.enabled == 'true'" in text
+
+
+def test_all_openligadb_live_audit_workflows_are_gated() -> None:
+    cases = {
+        "audit-openligadb-contamination.yml": "Run read-only single-match provenance comparison",
+        "audit-openligadb-match-85382.yml": "Run read-only repeated endpoint audit",
+        "audit-openligadb-stale-status.yml": "Re-fetch the ten provider-native match IDs",
+        "audit-openligadb-team-id-provenance.yml": "Run read-only cross-competition roster audit",
+    }
+    for filename, network_step in cases.items():
+        text = _workflow(filename)
+        assert '"openligadb"' in text, filename
+        assert "if: steps.source_gate.outputs.enabled == 'true'" in text, filename
+        assert text.index("Enforce OpenLigaDB manual switch") < text.index(network_step), filename
+
+
+def test_11footy_release_workflow_checks_switch_before_download() -> None:
+    text = _workflow("qualify-11footy-release.yml")
+    assert '"11footy"' in text
+    assert text.index("Read 11footy manual source switch") < text.index("Download original release assets")
+    assert "if: steps.source_gate.outputs.enabled == 'true'" in text
