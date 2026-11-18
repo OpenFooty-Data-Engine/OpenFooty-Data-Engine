@@ -79,3 +79,14 @@ def test_candidate_source_workflow_checks_both_switches_before_probe() -> None:
         "Run bounded read-only qualification probe"
     )
     assert "if: steps.source_gate.outputs.enabled == 'true'" in text
+
+
+def test_candidate_live_smoke_workflow_is_switch_gated_and_bounded() -> None:
+    text = _workflow("candidate-source-live-smoke.yml")
+    assert "statsbomb" in text and "openplay" in text
+    assert "open-matchday" in text and "worldcup26" in text
+    assert "global" in text and "source.get(\"enabled\")" in text
+    assert text.index("Enforce global and individual source switches") < text.index(
+        "Probe bounded live metadata and data samples"
+    )
+    assert "if: steps.source_gate.outputs.enabled == 'true'" in text
