@@ -150,7 +150,7 @@ def audit_asa():
                 for gid in sample_ids[:2]:
                     try:
                         xg_payload, xg_raw = fetch_json(
-                            f"{ASA_BASE}/{code}/games/xgoals", {"game_ids": gid}
+                            f"{ASA_BASE}/{code}/games/xgoals", {"game_id": gid}
                         )
                         xg_rows = as_records(xg_payload)
                         xg_result = {
