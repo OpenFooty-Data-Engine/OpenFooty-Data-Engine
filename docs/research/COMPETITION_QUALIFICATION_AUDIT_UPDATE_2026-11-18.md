@@ -35,25 +35,38 @@ The provider's result type is `Unknown` for the score field under comparison. Th
 | Comparison | Result |
 |---|---:|
 | Official FIFA fixture pairings matched | 104/104 |
-| Provider Unknown numeric value matches FIFA final score | 100 |
-| Provider Unknown numeric value matches FIFA penalty tally | 1 |
-| Numeric discrepancies | 3 |
-| Total numeric agreements | 101/104 |
+| Provider Unknown numeric value matches FIFA cumulative final outcome | 104 |
+| Numeric discrepancies after normalization | 0 |
+| Total numeric agreements | 104/104 |
 | Explicit AfterExtraTime values matching FIFA final outcome | 9/9 |
-| Penalty tallies agreeing | 1/4 |
+| Penalty tallies agreeing after normalization | 4/4 |
 
-The three penalty discrepancies remain:
-- Germany–Paraguay: provider 4–5; FIFA 3–4
-- Netherlands–Morocco: provider 3–4; FIFA 2–3
-- Australia–Egypt: provider 3–5; FIFA 2–4
+The initial three apparent penalty discrepancies are now resolved as a score-representation difference, not incorrect provider tallies. OpenLigaDB's `AfterPenalties` value is cumulative (score after extra time plus successful penalties), whereas FIFA reports the penalty tally separately. The normalized penalty tallies agree in all four shootouts.
 
-Switzerland–Colombia agrees at 4–3.
-
-The complete 104-row comparison is retained in `diagnostics/FIFA_WORLD_CUP_2026_104_RESULT_RECONCILIATION.csv`, with the summary and interpretation limits in `diagnostics/FIFA_WORLD_CUP_2026_104_RESULT_RECONCILIATION_SUMMARY.json`. Regression coverage is in `tests/test_fifa_104_result_reconciliation.py`.
+The normalized 104-row comparison is retained in `diagnostics/FIFA_WORLD_CUP_2026_104_RESULT_RECONCILIATION.csv`, with the summary and interpretation limits in `diagnostics/FIFA_WORLD_CUP_2026_104_RESULT_RECONCILIATION_SUMMARY.json`. The four source-native penalty payloads and score arithmetic are retained in `diagnostics/OPENLIGADB_FIFA_PENALTY_NORMALIZATION_2026-11-18.json`. Regression coverage is in `tests/test_fifa_104_result_reconciliation.py`.
 
 Official source: https://www.fifa.com/en/articles/match-schedule-fixtures-results-teams-stadiums
 
-**Interpretation limit:** the 95 rows without explicit `After90Minutes` values remain unverified for regulation-time score semantics. FIFA's published results page gives final outcomes and PSO tallies, not every 90-minute score state. The `Unknown` provider field must not be relabelled as regulation time. No values are overwritten, promoted, or used for training/prediction. The World Cup remains held pending investigation of the three penalty discrepancies and provider result-type semantics.
+**Interpretation limit:** the 95 rows without explicit `After90Minutes` values remain unverified for regulation-time score semantics. FIFA's published results page gives final outcomes and PSO tallies, not every 90-minute score state. The `Unknown` provider field must not be relabelled as regulation time. No values are overwritten, promoted, or used for training/prediction. The World Cup remains held pending clarification of result-type metadata and regulation-time semantics.
+
+### Penalty-score normalization — three apparent discrepancies resolved
+
+The live read-only probe retrieved the global result-type catalogue, the `wm26` league's result metadata and all four original penalty-match detail payloads (workflow #44335756536, artifact #14440802885; SHA-256 `daed117c7106cb1da0bc55a3ec35838b57e55839baabf40a351446fc206fb0c3`). All four details were retrieved with zero errors.
+
+OpenLigaDB's `AfterPenalties` result is a **cumulative score**, not the penalty-shootout tally alone. It equals the score after extra time plus the successful penalties:
+
+| Fixture | After extra time | FIFA penalty tally | OpenLigaDB AfterPenalties | Normalized result |
+|---|---:|---:|---:|---|
+| Germany–Paraguay | 1–1 | 3–4 | 4–5 | Agrees |
+| Netherlands–Morocco | 1–1 | 2–3 | 3–4 | Agrees |
+| Australia–Egypt | 1–1 | 2–4 | 3–5 | Agrees |
+| Switzerland–Colombia | 0–0 | 4–3 | 4–3 | Agrees |
+
+All four normalize exactly. The goal-event payloads show the cumulative score progression through successful penalty kicks. The earlier three mismatches came from comparing a cumulative provider score directly with FIFA's penalty-only tally. They are **not confirmed provider score errors**.
+
+The `Unknown` final-result row duplicates the `AfterPenalties` cumulative value in these four details. It remains untyped and must not be treated as a regulation-time score.
+
+A separate metadata inconsistency remains: the `wm26` league result-info response maps resultTypeID 2 to After90Minutes and ID 3 to Unknown, while the match-level rows carry ID 3 with kind After90Minutes and ID 2 with kind Unknown. OpenLigaDB's announcement #136 says to trust `resultTypeKind`, not infer semantics from the numeric ID. Preserve this inconsistency for provider clarification.
 
 ### First retained FIFA comparison slice — nine knockout matches
 
@@ -71,13 +84,13 @@ The nine provider rows with an explicit `After90Minutes` result were compared wi
 | 84295 | Argentina–Switzerland | 1–1 | 3–1 | — | 3–1 (AET) | Extra-time score agrees |
 | 85183 | Spain–Argentina | 0–0 | 1–0 | — | 1–0 (AET) | Extra-time score agrees |
 
-Results from this slice:
+Results from this initial slice:
 - Post-extra-time score: 9/9 agreements.
-- Penalty tally: 1/4 agreements and 3/4 discrepancies.
-- Regulation-time score: 0/9 independently verified by this FIFA page; provider values are retained but not independently confirmed.
-- Full tournament fixture-pairing reconciliation: still incomplete; this is a nine-match slice, not 104/104.
+- The first penalty-only comparison appeared to show 1/4 agreements; source-native detail retrieval later established that the provider's `AfterPenalties` value is cumulative, and the normalized penalty tallies agree 4/4.
+- Regulation-time score: 0/9 independently verified by the FIFA summary page; provider values are retained but not independently confirmed.
+- The full tournament fixture-pairing reconciliation is now complete at 104/104.
 
-The three penalty discrepancies are now supported by row-level evidence: Germany–Paraguay (provider 4–5, FIFA 3–4), Netherlands–Morocco (3–4 vs 2–3), and Australia–Egypt (3–5 vs 2–4). They must remain unresolved provider-result conflicts; do not overwrite provider values or select a preferred value without further source-native investigation.
+The apparent Germany–Paraguay, Netherlands–Morocco and Australia–Egypt penalty discrepancies were representation differences: the provider stores the post-shootout cumulative score (e.g. 1–1 plus 3–4 = 4–5), not the penalty tally alone.
 
 Official FIFA references:
 - Full 104-match schedule and results (FIFA states all kick-off times are ET): https://www.fifa.com/en/articles/match-schedule-fixtures-results-teams-stadiums
@@ -429,7 +442,7 @@ An optional extended single-match detail capture was attempted, but it is not re
 
 1. Use the completed 88/88 roster sweep and the retained 38-row LaLiga/Barcelona crosswalk to establish historical team-ID provenance, investigate the six opponent mismatches, and prepare a provider-side explanation request. Optional additional LaLiga detail capture is supplementary, not a gate.
 2. Matchdays 1–18 exact kickoff reconciliation is complete (162/162). The remaining 144 fixtures in Matchdays 19–34 await exact official scheduling; do not treat provisional date windows as kickoffs. Recheck those later matchdays as DFL announcements are published.
-3. Investigate the three FIFA penalty-tally discrepancies and obtain source-native clarification of OpenLigaDB's `Unknown` result type. The 104-row fixture/result comparison is complete; keep the raw provider ledger unchanged and all World Cup results held.
+3. Review the four-match penalty normalization evidence and seek provider clarification for the `resultTypeID` versus match-level `resultTypeKind` inconsistency. The 104-row final-outcome comparison is 104/104 after normalization; keep the raw provider ledger unchanged and all World Cup results held.
 4. Complete full-roster and full-fixture reconciliation for UCL, UEL and UECL, retaining duplicate-row anomalies.
 5. Continue Premier League, Bundesliga and LaLiga discrepancies.
 6. Perform separate-day correction-latency testing and finish source-rights review before any promotion proposal.
