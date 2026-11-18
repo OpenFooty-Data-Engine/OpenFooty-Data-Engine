@@ -1,0 +1,159 @@
+{
+  "probe": "openligadb_laliga_stale_status_live_recheck",
+  "observed_at_utc": "2026-11-18T17:42:38.296036Z",
+  "workflow_run_id": 44361630762,
+  "workflow_run_url": "https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/actions/runs/44361630762",
+  "artifact_id": 14456245640,
+  "artifact_sha256": "bc0a40cc1f3eabfd2f98a7a7c37cf31677cea425840dbdfc10445134ec975ec2",
+  "baseline": {
+    "workflow_run_id": 44079406971,
+    "artifact_id": 14327160033,
+    "csv_sha256": "5dc0a07e40d4eda6af019ab2145a83ba874aaf3ab10b877369d5acf0675363d6",
+    "snapshot_date": "2026-11-17"
+  },
+  "summary": {
+    "season_endpoint_rows": 380,
+    "season_endpoint_unique_match_ids": 380,
+    "requested_match_ids": 10,
+    "retrieved_match_count": 10,
+    "retrieval_errors": 0,
+    "season_endpoint_presence": 10,
+    "season_single_projection_equal": 10,
+    "ordered_team_id_pairs_matching_baseline": 10,
+    "genuine_laliga_rows": 8,
+    "genuine_rows_still_unfinished": 8,
+    "genuine_rows_with_after90_scores": 0,
+    "genuine_rows_with_fresh_last_update_after_baseline": 0,
+    "contamination_rows": 2
+  },
+  "findings": [
+    "All eight genuine LALIGA matchday 12 fixtures still return matchIsFinished=false.",
+    "All eight genuine LALIGA fixtures still have no After90Minutes result row.",
+    "All ten provider lastUpdateDateTime values remain on 2026-10-17.",
+    "Season and single-match endpoint projections agree for all ten IDs.",
+    "The two contamination rows remain SC Cambuur vs AFC Ajax (85450) and AZ Alkmaar vs Excelsior Rotterdam (85445)."
+  ],
+  "observations": [
+    {
+      "match_id": 85452,
+      "home": "FC Sevilla",
+      "home_team_id": 1139,
+      "away": "Deportivo Alaves",
+      "away_team_id": 4257,
+      "last_update_utc": "2026-10-17T09:11:36.91",
+      "finished": false,
+      "after90": [],
+      "payload_sha256": "ea9dbb18a1040f17ed679457368c4bbfa4c15414b859bb16aa1a215ee44fe9f4"
+    },
+    {
+      "match_id": 85449,
+      "home": "FC Malaga",
+      "home_team_id": 1284,
+      "away": "Racing Santander",
+      "away_team_id": 1278,
+      "last_update_utc": "2026-10-17T09:11:50.777",
+      "finished": false,
+      "after90": [],
+      "payload_sha256": "2cc182e2486d1994c6a8c109328295bb099e148a753af383370b87ccb593a010"
+    },
+    {
+      "match_id": 85448,
+      "home": "Espanyol Barcelona",
+      "home_team_id": 1142,
+      "away": "Deportivo A Coruña",
+      "away_team_id": 440,
+      "last_update_utc": "2026-10-17T09:12:04.407",
+      "finished": false,
+      "after90": [],
+      "payload_sha256": "7127a211c7d66873a448f3f93bce26b121e34ffd10663c9217ea82af875b2647"
+    },
+    {
+      "match_id": 85453,
+      "home": "FC Valencia",
+      "home_team_id": 434,
+      "away": "Real Madrid",
+      "away_team_id": 1133,
+      "last_update_utc": "2026-10-17T09:12:31.003",
+      "finished": false,
+      "after90": [],
+      "payload_sha256": "e60503fd06df078f4a3ae2aebe17274977f17328f6f3ae4e809663dc6b407119"
+    },
+    {
+      "match_id": 85447,
+      "home": "Elche CF",
+      "home_team_id": 2533,
+      "away": "Real Betis",
+      "away_team_id": 1804,
+      "last_update_utc": "2026-10-17T09:12:44.323",
+      "finished": false,
+      "after90": [],
+      "payload_sha256": "a1725d9f66151a235b3617d4cf3fe9395ec1a82d08ce409f5c359a9200046cbf"
+    },
+    {
+      "match_id": 85451,
+      "home": "Real Sociedad",
+      "home_team_id": 1275,
+      "away": "Rayo Vallecano",
+      "away_team_id": 1802,
+      "last_update_utc": "2026-10-17T09:12:56.583",
+      "finished": false,
+      "after90": [],
+      "payload_sha256": "45fe4d9dcf8d59f6fb9c4aca9e7b199cc6ff50c86ef9363ff6abdc30736275b5"
+    },
+    {
+      "match_id": 85446,
+      "home": "Celta Vigo",
+      "home_team_id": 2175,
+      "away": "Levante UD",
+      "away_team_id": 1803,
+      "last_update_utc": "2026-10-17T09:13:11.963",
+      "finished": false,
+      "after90": [],
+      "payload_sha256": "6c8833fca740ea0488ae935cbd464202892cd0471bc8d78f7bbe379a450c1953"
+    },
+    {
+      "match_id": 85454,
+      "home": "FC Villareal",
+      "home_team_id": 1209,
+      "away": "FC Getafe",
+      "away_team_id": 1141,
+      "last_update_utc": "2026-10-17T09:13:24.71",
+      "finished": false,
+      "after90": [],
+      "payload_sha256": "06f7ca83e5fdd6f50c16e280dcc9cf77912820bc08788f7608861a2c0aea771c"
+    },
+    {
+      "match_id": 85450,
+      "home": "SC Cambuur",
+      "home_team_id": 1279,
+      "away": "AFC Ajax",
+      "away_team_id": 1135,
+      "last_update_utc": "2026-10-17T09:12:14.443",
+      "finished": false,
+      "after90": [],
+      "payload_sha256": "6a8a50303e9d35db0e16232a00e1db1e91a951b374c0b74a3e13b25721001e3d"
+    },
+    {
+      "match_id": 85445,
+      "home": "AZ Alkmaar",
+      "home_team_id": 355,
+      "away": "Excelsior Rotterdam",
+      "away_team_id": 356,
+      "last_update_utc": "2026-10-17T09:13:31.967",
+      "finished": false,
+      "after90": [],
+      "payload_sha256": "530b0ac342002d3ec079f5a74d50fc7c948c50f0906f14cc5d85cae499d54899"
+    }
+  ],
+  "safety": {
+    "read_only": true,
+    "provider_data_modified": false,
+    "raw_observations_overwritten": false,
+    "scores_promoted": false,
+    "canonical_mappings_created": false,
+    "source_qualification_changed": false,
+    "prediction_ready": false
+  },
+  "decision": "HOLD_ALL_380_LALIGA_OBSERVATIONS",
+  "limitation": "The provider does not return After90Minutes values for the eight genuine fixtures, so this probe cannot compare their scores. It confirms persistence and endpoint consistency, not provider-side root cause or independent score accuracy."
+}
