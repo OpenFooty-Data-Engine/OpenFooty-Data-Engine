@@ -4,7 +4,7 @@
 
 from __future__ import annotations
 
-from ..source_control import require_source_enabled
+from .source_control import require_source_enabled
 
 import argparse
 import csv
