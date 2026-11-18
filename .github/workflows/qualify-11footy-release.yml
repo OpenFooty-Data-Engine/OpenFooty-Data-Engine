@@ -34,7 +34,7 @@ jobs:
           state = config["sources"]["11footy"]
           enabled = bool(state["enabled"] and "qualification" in state["allowed_operations"])
           with open(os.environ["GITHUB_OUTPUT"], "a") as output:
-              output.write("enabled=" + str(enabled).lower() + "\\n")
+              output.write("enabled=" + str(enabled).lower() + "\n")
           print("11footy qualification switch: " + ("ON" if enabled else "OFF"))
           PY
 
