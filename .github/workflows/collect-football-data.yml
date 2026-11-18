@@ -59,7 +59,7 @@ jobs:
         run: openfooty audit-openligadb
       - name: Record OpenLigaDB collection skip
         if: steps.openligadb_gate.outputs.enabled != 'true'
-        run: echo "OpenLigaDB collection skipped; OpenFootball collection ran independently." >> "$GITHUB_STEP_SUMMARY"
+        run: echo "status=SKIPPED_SOURCE_SWITCH_OFF_OR_OPERATION_NOT_ALLOWED; OpenLigaDB collection skipped; OpenFootball collection ran independently." >> "$GITHUB_STEP_SUMMARY"
       - name: Upload normalized and quarantined CSV datasets
         if: always()
         uses: actions/upload-artifact@v4

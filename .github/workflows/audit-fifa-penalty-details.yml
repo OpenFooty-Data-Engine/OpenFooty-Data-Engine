@@ -39,16 +39,19 @@ jobs:
 
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: "3.12"
+      - name: Install OpenFooty package
+        if: steps.source_gate.outputs.enabled == 'true'
+        run: python -m pip install -e .
       - name: Retrieve source-native result types and four penalty match details
         if: steps.source_gate.outputs.enabled == 'true'
         run: |
-          python src/openfooty/openligadb_fifa_penalty_detail_audit.py \
+          python -m openfooty.openligadb_fifa_penalty_detail_audit \
             --output diagnostics/openligadb_fifa_penalty_detail_audit_2026-11-18.json \
             --delay-seconds 1.2
       - name: Record disabled source state
         if: steps.source_gate.outputs.enabled != 'true'
-        run: echo "OpenLigaDB FIFA audit skipped: switch OFF or reconciliation not allowed." >> "$GITHUB_STEP_SUMMARY"
+        run: echo "status=SKIPPED_SOURCE_SWITCH_OFF_OR_OPERATION_NOT_ALLOWED; OpenLigaDB FIFA audit skipped: switch OFF or reconciliation not allowed." >> "$GITHUB_STEP_SUMMARY"
       - name: Upload raw provider payload audit
         if: always() && steps.source_gate.outputs.enabled == 'true'
         uses: actions/upload-artifact@v4

@@ -136,7 +136,7 @@ jobs:
 
       - name: Record disabled source state
         if: steps.source_gate.outputs.enabled != 'true'
-        run: echo "11footy qualification skipped because its manual switch is OFF or qualification is not permitted." >> "$GITHUB_STEP_SUMMARY"
+        run: echo "status=SKIPPED_SOURCE_SWITCH_OFF_OR_OPERATION_NOT_ALLOWED; 11footy qualification skipped because its manual switch is OFF or qualification is not permitted." >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload original evidence and logs
         if: always() && steps.source_gate.outputs.enabled == 'true'

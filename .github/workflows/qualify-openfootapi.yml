@@ -59,7 +59,7 @@ jobs:
           retention-days: 90
       - name: Record disabled source state
         if: steps.source_gate.outputs.enabled != 'true'
-        run: echo "OpenFootAPI probe skipped: switch OFF or qualification not allowed." >> "$GITHUB_STEP_SUMMARY"
+        run: echo "status=SKIPPED_SOURCE_SWITCH_OFF_OR_OPERATION_NOT_ALLOWED; OpenFootAPI probe skipped: switch OFF or qualification not allowed." >> "$GITHUB_STEP_SUMMARY"
       - name: Fail if required API endpoints were not captured
         if: steps.probe.outcome == 'failure'
         run: exit 1
