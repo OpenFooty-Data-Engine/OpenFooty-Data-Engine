@@ -42,7 +42,7 @@ jobs:
           state = json.loads(Path("config/source_controls.json").read_text())["sources"]["openligadb"]
           enabled = bool(state.get("enabled") and "reconciliation" in state.get("allowed_operations", []))
           with open(os.environ["GITHUB_OUTPUT"], "a") as output:
-              output.write("enabled=" + str(enabled).lower() + "\\n")
+              output.write("enabled=" + str(enabled).lower() + chr(10))
           print("OpenLigaDB audit switch: " + ("ON" if enabled else "OFF"))
           PY
       - uses: actions/setup-python@v5
