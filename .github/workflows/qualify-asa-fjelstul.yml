@@ -1,0 +1,57 @@
+name: Qualify ASA and Fjelstul historical sources
+
+on:
+  push:
+    branches:
+      - research/asa-fjelstul-qualification
+    paths:
+      - "scripts/qualify_asa_fjelstul.py"
+      - ".github/workflows/qualify-asa-fjelstul.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  read-only-qualification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out qualification branch
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Retrieve bounded live ASA samples and pinned Fjelstul CSVs
+        run: |
+          set -euo pipefail
+          python scripts/qualify_asa_fjelstul.py
+
+      - name: Write qualification summary
+        if: always()
+        run: |
+          {
+            echo "# ASA and Fjelstul read-only qualification"
+            echo
+            echo "- Run time: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "- ASA: seven competition game endpoints probed; xG sampled for up to five game IDs per competition where available."
+            echo "- Fjelstul: five CSV files retrieved from pinned commit ff3c37698065476e1852243685da6b756a580b9f."
+            echo "- SHA-256 and Git blob SHA-1, byte sizes, row counts, missingness, duplicate identifiers and score sanity checks are recorded in JSON."
+            echo "- This job is read-only. It does not ingest data, map entities, train models, or award prediction-ready credit."
+            if [ -f qualification-evidence/asa_fjelstul_qualification.json ]; then
+              echo
+              echo "## Machine-readable decision"
+              python -c 'import json; p=json.load(open("qualification-evidence/asa_fjelstul_qualification.json", encoding="utf-8")); print(json.dumps(p.get("qualification_summary", {}), indent=2))'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload complete qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: asa-fjelstul-qualification-\${{ github.run_id }}
+          path: qualification-evidence/
+          if-no-files-found: warn
+          retention-days: 90
