@@ -1,0 +1,41 @@
+name: FIFA penalty result detail audit
+
+on:
+  push:
+    branches:
+      - research/fifa-penalty-normalization-2026-11-18
+    paths:
+      - "src/openfooty/openligadb_fifa_penalty_detail_audit.py"
+      - "tests/test_openligadb_fifa_penalty_detail_audit.py"
+      - ".github/workflows/audit-fifa-penalty-details.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: fifa-penalty-detail-audit
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Retrieve source-native result types and four penalty match details
+        run: |
+          python src/openfooty/openligadb_fifa_penalty_detail_audit.py \
+            --output diagnostics/openligadb_fifa_penalty_detail_audit_2026-11-18.json \
+            --delay-seconds 1.2
+      - name: Upload raw provider payload audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: openligadb-fifa-penalty-details-${{ github.run_id }}
+          path: diagnostics/openligadb_fifa_penalty_detail_audit_2026-11-18.json
+          if-no-files-found: error
+          retention-days: 90
