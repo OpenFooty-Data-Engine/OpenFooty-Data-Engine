@@ -50,3 +50,12 @@ def test_11footy_release_workflow_checks_switch_before_download() -> None:
     assert '"11footy"' in text
     assert text.index("Read 11footy manual source switch") < text.index("Download original release assets")
     assert "if: steps.source_gate.outputs.enabled == 'true'" in text
+
+
+def test_fifa_penalty_audit_is_gated_by_openligadb_switch() -> None:
+    text = _workflow("audit-fifa-penalty-details.yml")
+    assert '"openligadb"' in text
+    assert "if: steps.source_gate.outputs.enabled == 'true'" in text
+    assert text.index("Enforce OpenLigaDB manual switch") < text.index(
+        "Retrieve source-native result types and four penalty match details"
+    )

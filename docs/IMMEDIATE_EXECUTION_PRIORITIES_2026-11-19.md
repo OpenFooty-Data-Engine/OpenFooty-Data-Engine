@@ -19,9 +19,11 @@ Current material constraints:
 
 ## 2026-11-19 execution update — source-switch enforcement
 
-A source-switch enforcement patch is in review on branch `fix/enforce-source-switches-all-network-paths`. It adds a fail-closed config check before the OpenFootAPI probe, OpenLigaDB qualification probe, daily OpenLigaDB collection/reconciliation, and four OpenLigaDB live-audit workflows. The daily OpenFootball collection step remains independent. It also adds static workflow regression tests, including ordering checks that the switch is evaluated before the provider network step.
+PR #199 is merged as `245f0cc1f73c48a43b15e4aa10dce4588af4d38c`. It gates OpenFootAPI and OpenLigaDB qualification, OpenLigaDB daily quarantined collection/reconciliation, and four OpenLigaDB live-audit workflows. The daily OpenFootball collection step remains independent. Static regression tests and the standard CI suite passed; the live OpenFootball smoke test passed and the Football.TXT smoke test was skipped as configured.
 
-This is **not yet complete or merged**. Required CI must pass, and the post-merge workflow behaviour must be observed before P0 can be marked complete. OFF prevents provider retrieval at the gated step; repository checkout, package installation and GitHub artifact operations are separate platform traffic. Five candidate sources still have no production adapters, so their switches currently govern only the operations explicitly listed in `config/source_controls.json`.
+A subsequent inventory found one additional OpenLigaDB network workflow, `audit-fifa-penalty-details.yml`, that was not covered by PR #199. It is being gated in the current follow-up PR. The existing 11footy release workflow has its own qualification gate. Other research workflows (for example Wyscout Figshare metadata) are not one of the eight manual-switch sources and must remain clearly classified rather than silently mapped to another source switch.
+
+P0 is **still in progress**. Static workflow-order tests do not prove runtime OFF/no-network behaviour. Required next evidence: exercise OFF and confirm the provider request step is skipped; exercise ON for allowed operations; verify all source-specific entry points and record `SKIPPED_SOURCE_SWITCH_OFF` rather than a successful empty collection. GitHub checkout, package installation and artifact upload are platform operations, not provider requests. Five candidates still lack production collection adapters, so their switches govern only the explicitly configured operations in `config/source_controls.json`.
 
 ## Operating rules
 
