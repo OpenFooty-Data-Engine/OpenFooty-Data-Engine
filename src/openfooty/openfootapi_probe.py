@@ -6,7 +6,7 @@ credential; it is not a private user key and must not be used for production.
 """
 from __future__ import annotations
 
-from ..source_control import require_source_enabled
+from .source_control import require_source_enabled
 
 import hashlib
 import json
