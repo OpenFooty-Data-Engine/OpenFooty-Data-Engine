@@ -30,9 +30,9 @@ def test_unique_sean_key_is_bridge_but_duplicate_key_is_not():
         {"Season": "2020", "HomeTeam": "A", "AwayTeam": "B", "hGoal": "1", "aGoal": "0"},
         {"Season": "2020", "HomeTeam": "A", "AwayTeam": "B", "hGoal": "1", "aGoal": "0"},
     ], [], {})
-    assert unique["denominators"]["exact_unique_sean_bridge_rows"] == 1
+    assert unique["denominators"]["unique_season_ordered_team_identity_candidates"] == 1
     assert unique["denominators"]["unresolved_team_side_occurrences"] == 0
-    assert duplicate["denominators"]["exact_ambiguous_sean_bridge_rows"] == 1
+    assert duplicate["denominators"]["ambiguous_identity_candidate_rows"] == 1
     assert duplicate["denominators"]["unresolved_team_side_occurrences"] == 2
 
 
