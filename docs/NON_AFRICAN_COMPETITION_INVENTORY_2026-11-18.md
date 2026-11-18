@@ -36,7 +36,7 @@ This is the first expanded catalogue to replace the narrow 19-target non-African
 | Spain | Segunda División | Historical OpenFootball files; Fjelstul not in scope | No qualified current-season source found. |
 | Germany | Bundesliga | OpenFootball JSON 2026/27; OpenLigaDB; StrikerAPI | File measured; 33/306 scored, latest 2026-09-20; stale. |
 | Germany | 2. Bundesliga | OpenLigaDB; historical OpenFootball | OpenLigaDB candidate; independent full-competition reconciliation incomplete. |
-| Germany | 3. Liga | OpenFootball historical files; schochastics | Historical candidate; no current feed verified. |
+| Germany | 3. Liga | OpenFootball historical files; schochastics | Historical candidate; exact competition membership and current feed not verified. |
 | Italy | Serie A | OpenFootball JSON 2026/27; StrikerAPI | File measured; 50/380 scored, latest 2026-09-20; stale. |
 | Italy | Serie B | Historical OpenFootball files; schochastics | No qualified current-season source found. |
 | France | Ligue 1 | OpenFootball JSON 2026/27; StrikerAPI | File measured; 41/306 scored, latest 2026-09-20; stale. |
@@ -46,13 +46,13 @@ This is the first expanded catalogue to replace the narrow 19-target non-African
 | Portugal | Primeira Liga | OpenFootball JSON 2026/27; StrikerAPI | File measured; 58/306 scored, latest 2026-09-20; stale. |
 | Portugal | Liga Portugal 2 | Historical OpenFootball files; schochastics | No qualified current-season source found. |
 | Scotland | Premiership | OpenFootball text; StrikerAPI | Current file candidate is stale; latest result 2026-09-20 in prior audit? Re-measure before use. |
-| Belgium | Pro League | schochastics; football-data.co.uk | Historical candidate; current feed not verified. |
+| Belgium | Pro League | schochastics; football-data.co.uk | Historical candidate; exact current coverage not verified. |
 | Austria | Bundesliga | OpenFootball historical/current files; schochastics | Candidate only; season freshness and completeness not audited. |
 | Denmark | Superliga | OpenFootball historical files; schochastics | Candidate only; season freshness and completeness not audited. |
 | Norway | Eliteserien | OpenFootball historical files; schochastics | Candidate only; season freshness and completeness not audited. |
 | Sweden | Allsvenskan | OpenFootball historical files; schochastics | Candidate only; season freshness and completeness not audited. |
 | Poland | Ekstraklasa | OpenFootball historical files; schochastics | Candidate only; season freshness and completeness not audited. |
-| Greece | Super League | schochastics; SportStatsAPI catalogue | Historical/provider-catalogue candidate only. |
+| Greece | Super League | schochastics; broad SportStatsAPI catalogue; exact league presence not verified | Historical/provider-catalogue candidate only. |
 | Türkiye | Süper Lig | OpenFootball text | Stale file candidate; no qualified live feed. |
 | Europe | UEFA Champions League | OpenLigaDB; OpenFootball; StrikerAPI | OpenLigaDB candidate with duplicate halftime anomaly; reconcile all results. |
 | Europe | UEFA Europa League | OpenLigaDB; OpenFootball; StrikerAPI | OpenLigaDB has a quarantined conflicting full-time result. |
@@ -79,7 +79,7 @@ This is the first expanded catalogue to replace the narrow 19-target non-African
 | Venezuela | Primera División | Historical schochastics / provider catalogue | No verified current-season source found. |
 | South America | Copa Libertadores | OpenFootball 2026; StrikerAPI | File measured: 126/147 scored, latest 2026-05-28; stale. |
 | South America | Copa Sudamericana | OpenFootball historical/2026 files | File discovery only; audit season file and results completeness. |
-| South America | Copa América | Mart Jürisoo; Fjelstul/World Cup adjacent international datasets | Historical candidate; rights/identity/sample checks required. |
+| South America | Copa América | Mart Jürisoo; Fjelstul World Cup database (World Cup only) and Mart Jürisoo men's international results; exact tournament record mapping still needs validation | Historical candidate; rights/identity/sample checks required. |
 
 ## Asia
 
@@ -92,10 +92,10 @@ This is the first expanded catalogue to replace the narrow 19-target non-African
 | Saudi Arabia | Saudi Pro League | OpenFootball 2024/25; GOAL API / SportStatsAPI catalogues | File measured: 267/306 scored, latest 2025-05-02; stale. |
 | China | Chinese Super League | OpenFootball 2025; GOAL API / SportStatsAPI catalogues | File measured: 79/240 scored, latest 2025-05-05; stale/incomplete. |
 | Kazakhstan | Premier League | OpenFootball 2025 | File measured: 14/182 scored, latest 2025-03-09; stale/incomplete. |
-| India | Indian Super League | SportStatsAPI / GOAL API catalogues | Provider catalogue only; no payload verified. |
-| Qatar | Qatar Stars League | SportStatsAPI / GOAL API catalogues | Provider catalogue only; no payload verified. |
-| UAE | UAE Pro League | SportStatsAPI / GOAL API catalogues | Provider catalogue only; no payload verified. |
-| Iran | Persian Gulf Pro League | SportStatsAPI / GOAL API catalogues | Provider catalogue only; no payload verified. |
+| India | Indian Super League | provider catalogues; exact league presence not verified | Provider catalogue only; no payload verified. |
+| Qatar | Qatar Stars League | provider catalogues; exact league presence not verified | Provider catalogue only; no payload verified. |
+| UAE | UAE Pro League | provider catalogues; exact league presence not verified | Provider catalogue only; no payload verified. |
+| Iran | Persian Gulf Pro League | provider catalogues; exact league presence not verified | Provider catalogue only; no payload verified. |
 | Asia | AFC Champions League Elite / AFC Cup | Provider catalogues; international historical datasets | No usable current fixture/result feed verified. |
 | Asia | AFC Asian Cup | Proyecto Libero / international datasets | Historical tournament candidate; source-level rights and completeness review required. |
 
@@ -111,7 +111,7 @@ This is the first expanded catalogue to replace the narrow 19-target non-African
 | USA | MLS Next Pro | ASA API | API documented; no live payload counts. |
 | Mexico | Liga MX | OpenFootball 2024/25; StrikerAPI | File measured: 340/340 scored, latest 2025-05-25; old season. |
 | Mexico | Liga de Expansión MX | OpenFootball historical files | Historical file discovery only; no current feed verified. |
-| Canada | Canadian Premier League | SportStatsAPI / GOAL API catalogues | Provider catalogue only; no payload verified. |
+| Canada | Canadian Premier League | provider catalogues; exact league presence not verified | Provider catalogue only; no payload verified. |
 | North America | CONCACAF Champions Cup | OpenFootball 2025 | File measured: 50/51 scored, latest 2025-05-01; stale. |
 | North America | Leagues Cup / Gold Cup / CONCACAF Nations League | Provider catalogues; international datasets | Discovery only; rights and current payload coverage not verified. |
 
@@ -121,7 +121,7 @@ This is the first expanded catalogue to replace the narrow 19-target non-African
 |---|---|---|---|
 | Australia | A-League Men | OpenFootball 2024/25; SkillCorner 10-match benchmark; SportStatsAPI catalogue | File measured: 169/176 scored, latest 2025-05-04; stale. SkillCorner is not a full results source. |
 | Australia | A-League Women | SportStatsAPI catalogue | Provider catalogue only; no payload verified. |
-| New Zealand | National League | SportStatsAPI / GOAL API catalogues | Provider catalogue only; no payload verified. |
+| New Zealand | National League | provider catalogue claims; exact league membership not verified | Provider catalogue only; no payload verified. |
 | Oceania | OFC Champions League | Provider catalogues / international historical data | No usable current feed verified. |
 
 ## International competitions
@@ -132,11 +132,11 @@ This is the first expanded catalogue to replace the narrow 19-target non-African
 | FIFA Women's World Cup | Fjelstul World Cup; international datasets | Historical candidate; rights and sample validation required. |
 | UEFA European Championship | Proyecto Libero; OpenFootball; Mart Jürisoo | Historical tournament candidate; upstream sheet rights must be checked. |
 | Copa América | Mart Jürisoo; international datasets | Historical candidate; rights/identity checks required. |
-| AFC Asian Cup | Proyecto Libero; international datasets | Historical candidate; source-level rights review required. |
+| AFC Asian Cup | Mart Jürisoo international results may contain tournament records; exact record coverage not yet mapped | Historical candidate; source-level rights review required. |
 | CONCACAF Gold Cup | Mart Jürisoo; international datasets | Historical candidate; independent tournament file not yet qualified. |
 | UEFA Nations League | OpenFootball / provider catalogues | No complete current source verified. |
 | International senior friendlies | Mart Jürisoo (men's); current provider catalogues | Historical men's results candidate; no broad future fixtures feed verified. |
-| FIFA Club World Cup | OpenFootball / provider catalogues | Current and historical coverage requires separate audit. |
+| FIFA Club World Cup | Provider catalogue only; exact competition membership and season payload not verified | Current and historical coverage requires separate audit. |
 | Women's international fixtures/results | Separate women's results datasets and provider catalogues | No comprehensive independent source qualified yet. |
 
 ## Coverage interpretation and next actions
