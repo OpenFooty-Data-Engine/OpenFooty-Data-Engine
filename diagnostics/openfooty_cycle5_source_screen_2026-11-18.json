@@ -1,0 +1,114 @@
+{
+  "report_id": "openfooty-cycle5-openfootapi-and-official-source-screen-2026-11-18",
+  "generated_at_utc": "2026-11-18",
+  "repository": "Cyber-Ghorst/OpenFooty-Data-Engine",
+  "baseline_main_sha": "50605682d6eb2baa47d2911002171cee3f72253d",
+  "pr_189": {
+    "merged": true,
+    "merge_commit": "50605682d6eb2baa47d2911002171cee3f72253d",
+    "pre_merge_tests_run": 44371366746,
+    "pre_merge_tests_conclusion": "success",
+    "post_merge_run": 44372335726,
+    "post_merge_tests": "success",
+    "post_merge_live_openfootball_smoke": "in_progress_at_checkpoint",
+    "post_merge_football_txt_candidate_smoke": "skipped"
+  },
+  "candidates": [
+    {
+      "name": "OpenFootAPI",
+      "tracking_issue": 190,
+      "classification": "qualification candidate; aggregator/API provider; not approved for ingestion",
+      "access": "public demo limited to five records; free Starter API key required for complete responses; no paid key required for evaluation",
+      "documented_features": [
+        "fixtures",
+        "results",
+        "standings",
+        "competitions",
+        "stable identifiers",
+        "ISO-8601 UTC kickoffAt",
+        "scheduled/live/finished/postponed/cancelled statuses",
+        "source metadata"
+      ],
+      "terms": {
+        "last_updated": "2026-09-07",
+        "cache_and_retention": "permits caching, normalized field storage, exact response retention and derived aggregates without maximum retention period",
+        "internal_model_use": "permits internal statistical research, model training, evaluation and validation on data lawfully received",
+        "upstream_rights": "provider terms do not waive upstream source restrictions; per-competition licences and source metadata apply"
+      },
+      "documented_source_families": [
+        "OpenLigaDB",
+        "ESPN",
+        "Football-Data.co.uk",
+        "OpenFootball"
+      ],
+      "blockers": [
+        "per-competition and per-data-type source/licence matrix not yet queried and archived",
+        "row-level provenance semantics not yet validated",
+        "Football-Data.co.uk data restricted from automated AI/data-training use absent written permission",
+        "existing OpenLigaDB La Liga observations remain quarantined",
+        "OpenFootball current-season files remain stale in audited source family",
+        "free-tier quotas and actual response coverage/freshness not independently tested"
+      ],
+      "decision": "QUALIFICATION CANDIDATE ONLY",
+      "references": [
+        "https://openfootapi.com/docs",
+        "https://openfootapi.com/terms",
+        "https://openfootapi.com/coverage"
+      ]
+    },
+    {
+      "name": "worldcup26.ir",
+      "tracking_issue": 188,
+      "classification": "discovery only / hold",
+      "direct_live_endpoint_retrieval": {
+        "meta": "inaccessible through audit retrieval path",
+        "leagues": "inaccessible through audit retrieval path",
+        "fixtures": "inaccessible through audit retrieval path"
+      },
+      "qualification": "No current API payload, freshness or coverage verified; upstream lineage and rights remain unknown",
+      "decision": "NO INGESTION OR COVERAGE CREDIT"
+    },
+    {
+      "name": "Premier League official website",
+      "references": [
+        "https://www.premierleague.com/en/news/4675097/all-380-fixtures-for-2026-27",
+        "https://www.premierleague.com/en/terms-and-conditions"
+      ],
+      "evidence": "Official fixture schedule is publicly viewable; terms reserve database/copyright rights and prohibit reuse/redistribution or creation of a database without prior written approval.",
+      "decision": "reference for manual verification only; no automated collection or model dataset use absent written permission"
+    },
+    {
+      "name": "UEFA official platforms",
+      "references": [
+        "https://www.uefa.com/termsconditions/",
+        "https://documents.uefa.com/r/Regulations-of-the-UEFA-Champions-League-2026/27/Article-12-Intellectual-property-rights-Online"
+      ],
+      "evidence": "Terms prohibit systematic collection, automated scraping, creating a database, and use of content to develop/train software or AI; competition regulations reserve fixture-list and schedule rights.",
+      "decision": "do not scrape or ingest; use only if explicit written permission or separately licensed reference is obtained"
+    }
+  ],
+  "prior_holds_unchanged": [
+    "11footy",
+    "OpenLigaDB La Liga",
+    "open-matchday",
+    "OpenFootball stale Football.TXT family",
+    "openplay"
+  ],
+  "production_changes": {
+    "adapters_added": false,
+    "canonical_records_changed": false,
+    "model_weights_changed": false,
+    "training_inputs_changed": false,
+    "prediction_behaviour_changed": false
+  },
+  "next_priorities": [
+    "11footy Issue #139: pursue trusted signer identity, table/layer lineage and rights, independent stratified reconciliation and later-release freshness; exact release files already retrieved through Actions artifact but signer trust remains unresolved",
+    "OpenLigaDB Issues #77/#88/#115: resolve La Liga contamination/event mismatch, kickoff evidence, roster and identity/result defects while preserving quarantine",
+    "OpenFootAPI Issue #190: bounded read-only free-tier test, archive health/competition/match payloads, establish per-competition source/licence and freshness, quarantine restricted upstream layers",
+    "worldcup26.ir Issue #188: obtain maintainer-provided direct endpoint snapshots and listener/provider lineage; audit-path retrieval remains inaccessible",
+    "official competition/club schedules: seek written permission or independently licensed sources; Premier League reuse restrictions and UEFA automated collection/model-training prohibitions block direct scraping",
+    "open-matchday Issue #11: preserve hold until fixture-level lineage and each upstream's terms are resolved",
+    "bounded historical research dataset rights/integrity audits; maintain OpenFootball stale-source quarantine",
+    "refresh 20-competition by data-type evidence matrix and only then reassess Layer 12"
+  ]
+}
