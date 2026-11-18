@@ -291,10 +291,17 @@ def main() -> None:
         print("Derived CSV row counts: " + ", ".join(f"{name}={len(rows)}" for name, rows in sorted(derived.items())))
         _write_audit(store, catalogue, args.data_dir)
     elif args.command == "collect-openligadb":
-        from .source_control import operation_is_allowed
+        from .source_control import operation_is_allowed, source_status
 
         if not operation_is_allowed("openligadb", "quarantine_collection"):
-            print("OpenLigaDB collection skipped: source switch is OFF or operation is not allowed.")
+            state = source_status("openligadb")
+            status = "SKIPPED_SOURCE_SWITCH_OFF" if not state["enabled"] else "SKIPPED_OPERATION_NOT_ALLOWED"
+            print(json.dumps({
+                "source_id": "openligadb",
+                "operation": "quarantine_collection",
+                "status": status,
+                "provider_requests_sent": 0,
+            }, sort_keys=True))
             return
         from .adapters.openligadb import OpenLigaDBAdapter
         from .csv_store import CsvStore
@@ -310,10 +317,17 @@ def main() -> None:
         )
         print(json.dumps(report, sort_keys=True))
     elif args.command == "audit-openligadb":
-        from .source_control import operation_is_allowed
+        from .source_control import operation_is_allowed, source_status
 
         if not operation_is_allowed("openligadb", "reconciliation"):
-            print("OpenLigaDB reconciliation skipped: source switch is OFF or operation is not allowed.")
+            state = source_status("openligadb")
+            status = "SKIPPED_SOURCE_SWITCH_OFF" if not state["enabled"] else "SKIPPED_OPERATION_NOT_ALLOWED"
+            print(json.dumps({
+                "source_id": "openligadb",
+                "operation": "reconciliation",
+                "status": status,
+                "provider_requests_sent": 0,
+            }, sort_keys=True))
             return
         from .cross_source_audit import write_audit
 
