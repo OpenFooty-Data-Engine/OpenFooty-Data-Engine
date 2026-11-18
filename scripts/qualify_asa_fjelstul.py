@@ -229,7 +229,12 @@ def audit_csv(name: str, relative_path: str, expected_blob: str, expected_size: 
                         score_string_mismatches += 1
                     expected = "H" if h > a else "A" if a > h else "D"
                     label = str(first_value(row, "result") or "").strip().upper()
-                    if label and label not in (expected, {"H":"HOME","A":"AWAY","D":"DRAW"}[expected]):
+                    expected_labels = {
+                        "H": {"H", "HOME", "HOME TEAM WIN"},
+                        "A": {"A", "AWAY", "AWAY TEAM WIN"},
+                        "D": {"D", "DRAW"},
+                    }
+                    if label and label not in expected_labels[expected]:
                         result_label_mismatches += 1
                     for field, expected_flag in (
                         ("home_team_win", h > a), ("away_team_win", a > h), ("draw", h == a)
