@@ -70,9 +70,9 @@ A further read-only comparison against the official DFL fixture-list PDF adds Ma
 
 Cumulative independently checked counts:
 - Ordered fixture pairings: 162/306 (nine each for Matchdays 1–18).
-- Completed regulation-time results: 18/99 (Matchdays 1 and 11).
+- Completed regulation-time results: 54/99 (Matchdays 1, 3–6 and 11).
 - Exact UTC kickoff instants: 9/306 (Matchday 12 only).
-- The remaining 144 fixture pairings, 81 completed results and 297 exact kickoff checks remain open. Matchday 11's original PDF lists a weekend date window, so its exact kickoff times are not counted as verified.
+- The remaining 144 fixture pairings, 45 completed results and 297 exact kickoff checks remain open. Matchday 11's original PDF lists a weekend date window, so its exact kickoff times are not counted as verified.
 
 Official references:
 - DFL club register: https://www.bundesliga.com/en/2bundesliga/clubs
@@ -117,6 +117,20 @@ All nine ordered home/away pairings and exact kickoff instants in the provider a
 
 Fixture/kickoff check: 9/9 exact agreements for this matchday. The DFL PDF's provisional weekend windows are not used as exact kickoff evidence.
 
+### Newly reconciled official results — Matchdays 3–6
+
+A row-level comparison of OpenLigaDB's explicit `After90Minutes` results against the official Bundesliga 2 matchday result records adds 36 completed matches. All 36 provider scores agree with the official DFL/Bundesliga results (9/9 for each of Matchdays 3, 4, 5 and 6). No score discrepancies, missing provider scores or unmatched ordered fixtures were found.
+
+The retained machine-readable evidence is `diagnostics/OPENLIGADB_2BL_MATCHDAY_3_6_RESULT_AUDIT_2026-11-18.json`, with a regression test in `tests/test_bl2_matchday_3_6_result_audit.py`.
+
+Official references:
+- Matchday 3: https://www.bundesliga.com/en/2bundesliga/news/second-division-matchday-3-highlights-nuremberg-hertha-berlin-pauli-kaiserslautern-38767
+- Matchday 4: https://www.bundesliga.com/en/2bundesliga/matchday/2026-2027/4
+- Matchday 5: https://www.bundesliga.com/en/2bundesliga/news/second-division-matchday-5-highlights-hertha-berlin-nuremberg-st-pauli-wolfsburg-39087
+- Matchday 6: https://www.bundesliga.com/en/2bundesliga/news/second-division-matchday-6-highlights-hertha-berlin-nuremberg-st-pauli-wolfsburg-39239
+
+Updated cumulative completed-result coverage: **54/99** (Matchdays 1, 3–6 and 11). Remaining: 45/99. This remains a partial audit; do not promote the competition.
+
 ### Newly reconciled official fixture pairings — Matchdays 3–10
 
 The provider's 306-row 2. Bundesliga fixture artifact (run 44318059264, artifact 14433022672; ZIP SHA-256 `3d83d7f9f73f5a30fc6739caa2fd7f82a4f68cc5dd611552cbc524a1aa015cf2`) was compared against the ordered home/away pairings on pages 3–5 of the official DFL 2026/27 fixture-list PDF (status 2 July 2026, subject to change).
@@ -153,7 +167,7 @@ The following 54 provider rows were compared with the ordered home/away pairings
 
 The provider rows fall within the DFL PDF's published matchday windows. The pairing comparison does not certify the provider's exact UTC timestamps. The DFL's 5 November update confirms that exact scheduling is now available through MD18; the detailed row-level UTC comparison remains open.
 
-The remaining 144 ordered pairings, 81 completed results and 297 exact kickoff checks are still pending. The 99-result and full-season kickoff gates remain open. No promotion is justified.
+The remaining 144 ordered pairings, 45 completed results and 297 exact kickoff checks are still pending. The 99-result and full-season kickoff gates remain open. No promotion is justified.
 
 ## UEFA Champions League — Barcelona/Excelsior identity anomaly
 
@@ -237,7 +251,7 @@ The inspected sample includes 18 UEL and 18 UECL Matchday 4 fixtures/results. Th
 
 - OpenLigaDB remains `probe_only`.
 - World Cup 2026 remains held: 104 provider rows are not fully verified; 95 lack explicit `After90Minutes`. A nine-match FIFA slice verifies 9/9 post-extra-time scores but finds 3/4 penalty-tally discrepancies. Regulation-time and kickoff comparisons remain incomplete.
-- 2. Bundesliga remains unqualified: 162/306 ordered pairings are now checked (9/9 for Matchdays 1–18); 18/99 completed results and 9/306 exact kickoff instants are checked. Full-season gates remain open.
+- 2. Bundesliga remains unqualified: 162/306 ordered pairings are now checked (9/9 for Matchdays 1–18); 54/99 completed results and 9/306 exact kickoff instants are checked. Full-season gates remain open.
 - UCL remains unqualified; eight Barcelona schedule fixtures are attached to provider ID 356 labelled Excelsior.
 - UEL and UECL remain unqualified; matchday spot checks do not replace full-season validation.
 - No canonical ingestion, standings, training, prediction use or production activation is authorized.
@@ -246,7 +260,7 @@ The inspected sample includes 18 UEL and 18 UECL Matchday 4 fixtures/results. Th
 ## Next actions
 
 1. Obtain and preserve the original nested provider API payloads and team-ID provenance for UCL matches 87394, 87409, 87432, 87445, 87469, 87480, 87508 and 87517; request provider explanation for ID 356.
-2. Complete the remaining 144 of 306 2. Bundesliga pairing checks, 81 of 99 result checks, and 297 exact kickoff checks using the latest DFL scheduling notices.
+2. Complete the remaining 144 of 306 2. Bundesliga pairing checks, 45 of 99 result checks, and 297 exact kickoff checks using the latest DFL scheduling notices.
 3. Build the actual 104-row FIFA comparison ledger with official evidence URLs, explicit score-type semantics, and timezone-aware kickoff conversions. Correct the earlier narrative/artifact mismatch before reporting any World Cup agreement rate.
 4. Complete full-roster and full-fixture reconciliation for UCL, UEL and UECL, retaining duplicate-row anomalies.
 5. Continue Premier League, Bundesliga and LaLiga discrepancies.
