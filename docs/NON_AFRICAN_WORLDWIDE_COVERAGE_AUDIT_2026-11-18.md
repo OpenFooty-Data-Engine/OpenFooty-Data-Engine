@@ -89,9 +89,9 @@ Sources: [open-football catalogue](https://github.com/withqwerty/open-football),
 | American Soccer Analysis API | Public API documentation says no authentication is needed; games and advanced analytics for MLS, NWSL, USL Championship, USL League One, USL Super League, MLS Next Pro, and historical NASL | API data documented under CC BY-SA 4.0. The published OpenAPI snapshot lists separate game endpoints for MLS, NWSL, USL Championship, USL League One, USL Super League, and MLS Next Pro. It documents season start years of 2013, 2016, 2017, 2019, 2024, and 2022 respectively, and game status filters including PreMatch and FullTime. The available OpenAPI snapshot is several months old; recheck the live specification and actual season/fixture inventory, freshness, and upstream provenance in a read-only payload audit. | **New priority candidate for North America**; run a low-volume read-only inventory and independent score/fixture reconciliation before any adapter or coverage credit |
 | StrikerAPI Free | API key; 500 credits/month without a card; 17 advertised competitions across Europe, North America and South America; fixtures/results, lineups, box scores, events, shots/xG, team statistics and ratings | Official terms permit storage and model training and allow commercial derived outputs while the account remains open; prohibit raw-data/feed redistribution. Provider does not publish per-dataset upstream source lists and does not grant league rights. Daily refresh is documented; Premier League fixtures/results/box-score data were through 2026-11-08 and written 2026-11-17 in the reviewed changelog. | **Highest-priority broad current-feed candidate**, but hold for source-lineage/upstream-rights review and explicit owner approval before creating a free account/key. Issue #149. |
 | GOAL API Free | Account/API key; provider advertises 1,019 leagues across 184 countries, including Saudi Arabia, Japan, China, South Korea, Chile, Uruguay, Brazil, Argentina, USA and Australia; fixtures/results, stats and events vary by league | Its terms expressly grant no licence to underlying sports data and put third-party rights clearance on the user; raw-feed redistribution is prohibited. Catalogue totals are provider claims, not independently verified. | **Discovery only / rights hold**; seek written source-lineage and rights clarification before any account, key or payload access. Issue #150. |
-| football-data.org Free | Attribution required; API key is restricted to one application; terms say data may no longer be referenced after cancellation. No clear public data licence or explicit model-training/storage permission was established in this review. | Hold pending rights/retention/model-use review; no key requested |
+| Football-Data.co.uk free CSV | 2026/27 files for 11 European nations plus 16 additional worldwide leagues (including Argentina, Brazil, China, Japan, Mexico and USA); current results and fixture CSVs; data page last updated 2026-11-16 and fixtures page last uploaded 2026-11-13 | Free-use policy limits use to personal/academic research with manual or light (max twice-weekly) retrieval; expressly excludes data-training projects and heavy automated downloads. | **Validation reference only** for small manual cross-checks; prohibited for model training, inference, prediction inputs or bulk database ingestion. Issue #155. |\n| football-data.org Free | Attribution required; API key is restricted to one application; terms say data may no longer be referenced after cancellation. No clear public data licence or explicit model-training/storage permission was established in this review. | Hold pending rights/retention/model-use review; no key requested |
 | API Ninjas Free | API key; current-season fixtures/results for eight advertised competitions; 3,000 calls/month on Free | Terms updated 2026-11-04 restrict Free use to personal non-commercial development/testing/evaluation, prohibit third-party sharing, and pricing states caching/storing is not allowed | **Reject for persistent OpenFooty database/model ingestion**; no key used |
-| open-matchday | Advertises 75 competitions and daily CSV refresh with fixtures/results/stats | Custom non-commercial compilation terms do not override upstream terms; league files mix multiple upstreams including restricted or unclear providers | Do not ingest as a blanket source or count as independent; discovery index only |
+| open-matchday | Pinned 2026-11-18 build reports 75 competitions, 9,489 result rows, 8,300 fixture rows; 64/75 latest results within 14 days. Seven CSV samples parsed; see §6.12 and Issue #157. | Non-commercial compilation terms; per-row result source is identified but fixture rows lack per-row source, stat fields lack independent source attribution, and upstream terms still apply. Private build pipeline not published. | **Highest-priority technical candidate / rights hold**; use as discovery only until each provider/field and intended model use is cleared. Issue #157 |
 | footballapi.org complimentary tier | Free key; current-season Premier League on complimentary key; daily results and fixtures endpoints | Small scope; public evidence reviewed here does not establish durable storage/model-use rights or broad competition coverage | Low priority; rights and exact endpoint scope unresolved |
 
 The free API options are not interchangeable. A free plan that prohibits storage or limits use to evaluation cannot serve as a durable central research database. Do not create keys or accept new provider terms without project-owner approval.
@@ -294,3 +294,51 @@ After matching 379 date/home/away keys, there are **16 result-status differences
 This is evidence of **source-version drift / stale JSON synchronization**, not proof of a parser defect. The JSON count understates the later text snapshot by 16 scored results. Both snapshots still fail freshness: their latest scored date is 2026-09-20 (59 days old).
 
 **Decision:** quarantine the older JSON snapshot for this competition until its upstream source revision and 0-0 result completeness are reconciled. Do not treat JSON and Football.TXT repositories as independent sources.
+
+
+### 6.11 Football-Data.co.uk — validation-only current-data lead (Issue #155)
+
+Official pages show 2026/27 season files across 11 European football nations and 16 additional worldwide leagues, including Argentina, Brazil, China, Japan, Mexico and USA. The data page reports its current files last updated 2026-11-16; the fixtures CSV page reports the latest fixture upload on 2026-11-13. The site publishes both current results and upcoming fixtures, and match-stat columns for major European leagues.
+
+The publisher's fair-use policy is decisive: free data are intended for personal betting or academic research via manual download or at most light automated download twice weekly. It expressly says the free files are not intended for data-training projects or heavy repeated automated download. It also states that requests for AI/model-training permission should not be assumed granted.
+
+**Decision:** potentially useful as a small manual independent fixture/result validation reference, subject to source acknowledgements and exact field provenance. It is **not** an approved source for model training, inference, prediction inputs or bulk central-database ingestion. No files were downloaded. Issue #155 records the allowed scope and restrictions.
+
+
+### 6.12 open-matchday — broad 75-competition current-feed audit (Issue #157)
+
+Pinned repository head: `13a434955de865f66f95a71937205a3a286488c6` (2026-11-18 06:43:54 UTC; commit message "Daily data refresh 2026-11-18"). Its build summary was generated at 06:43:48 UTC.
+
+The build summary reports **75 competitions, 9,489 result rows and 8,300 fixture rows**. The README says 8,500+ result rows and 9,100+ fixtures, so the advertised upcoming-fixture count does not match the pinned build summary. Based on each competition's latest scored date, **64/75** were within the 14-day freshness window as of 2026-11-18; 11 were stale:
+- EFL Cup (2026-10-29)
+- Coppa Italia (2026-09-15)
+- DFB-Pokal (2026-10-28)
+- KNVB Beker (2026-10-29)
+- Taça de Portugal (2026-10-18)
+- Scottish Cup (2026-10-31)
+- Scottish League Cup (2026-11-01)
+- OFB Cup (2026-10-29)
+- Swiss Cup (2026-10-18)
+- League of Ireland First Division (2026-11-01)
+- Kazakhstan Premier League (2026-10-31)
+
+The build summary reports zero errors, three stale-postponed drops and one reversed-duplicate drop. These are pipeline self-reports, not independent validation. Competition-level source references (overlap allowed) are ESPN 41, Soccerway 43, football-data.co.uk 19, fixturedownload 17 and OpenLigaDB 3.
+
+Seven actual results/fixtures CSV pairs were parsed from the pinned snapshot:
+| Competition | Results | Fixtures | Latest result | Winning result source | Sampled shot/foul/corner fields |
+|---|---:|---:|---|---|---|
+| Premier League | 100 | 280 | 2026-11-08 | fixturedl | all eight fields populated |
+| Brazil Série A | 341 | 39 | 2026-11-14 | ESPN | all eight blank |
+| Argentina Liga Profesional | 489 | 8 | 2026-11-08 | ESPN | all eight blank |
+| Japan J1 | 338 | 59 | 2026-11-08 | ESPN | all eight blank |
+| China Super League | 240 | 0 | 2026-11-08 | ESPN | all eight blank |
+| A-League | 23 | 133 | 2026-11-08 | ESPN | all eight blank |
+| UEFA Champions League | 72 | 72 | 2026-11-04 | fixturedl | all eight blank |
+
+Across these seven samples there were no duplicate date/home/away keys, no missing full-time scores in result files and no missing time fields. This does not establish the same for the other 68 competitions. Sample fixture date ranges included EPL 2026-11-21 to 2027-05-30, Brazil Série A 2026-11-18 to 2026-12-03, Japan J1 2026-11-20 to 2026-12-19, A-League 2026-11-20 to 2027-05-09, and UCL 2026-11-24 to 2027-01-27.
+
+**Data/statistics limits:** Brazil, Argentina, Japan, China, A-League and UCL sample rows had no shots/fouls/corners in the eight sampled stat fields; EPL sample rows had them. The repository says detailed statistics are uneven and only around 19% of result rows have shots/fouls/cards/corners. It has no xG, lineups, injuries or play-by-play. Kickoff time uses a fixed CET-1 convention, so summer times can be an hour off local time.
+
+**Rights/provenance limits:** the aggregator's disclaimer says use is informational/non-commercial, but upstream provider terms still apply. It merges fixturedownload, OpenLigaDB, ESPN, football-data.co.uk, FotMob and Soccerway. Results CSVs expose one winning-source field; that does not attribute every statistic field (e.g. FotMob corners) independently. Fixture CSVs have no per-row source field. The build pipeline is private and unavailable for direct audit. football-data.co.uk explicitly disallows data-training projects/heavy automated downloads; ESPN, Soccerway, FotMob, OpenLigaDB and fixturedownload each require their own rights review.
+
+**Decision:** strongest broad technical discovery candidate so far, but **rights hold**. Do not bulk-ingest, train, infer, or use in predictions until row/field-level lineage and each upstream licence support the intended non-commercial research/model use. It may be used as a competition discovery index only at this stage. Issue #157 tracks the full qualification.
