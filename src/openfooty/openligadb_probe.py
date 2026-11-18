@@ -28,7 +28,7 @@ EXCLUDED_DUPLICATE_SHORTCUTS = {
     "wc2026": "empty World Cup duplicate; zero match rows in the 2026-11-17 probe",
 }
 USER_AGENT = "OpenFootyDataEngine/0.1 (read-only source qualification; contact: project maintainers)"
-TARGETED_MATCH_DETAIL_IDS = (87394, 87409, 87432, 87445, 87469, 87480, 87508, 87517, 88321, 88328)
+TARGETED_MATCH_DETAIL_IDS = (87394, 87409, 87432, 87445, 87469, 87480, 87508, 87517, 88321, 88328, 87412, 87778, 88290)
 CATALOGUE_FIELDS = ("leagueId", "leagueName", "leagueShortcut", "leagueSeason")
 
 
