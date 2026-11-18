@@ -55,6 +55,17 @@ Official source: https://www.fifa.com/en/articles/match-schedule-fixtures-result
 
 **Interpretation limit:** the 95 rows without explicit `After90Minutes` values remain unverified for regulation-time score semantics. FIFA's published results page gives final outcomes and PSO tallies, not every 90-minute score state. The `Unknown` provider field must not be relabelled as regulation time. No values are overwritten, promoted, or used for training/prediction. The World Cup remains held pending investigation of the three penalty discrepancies and provider result-type semantics.
 
+### OpenLigaDB result-type semantics — official clarification
+
+OpenLigaDB's own announcement #136 (10 August 2026) explains that clients must use `resultTypeKind`, not infer meaning from `resultTypeID`. The announcement defines `Unknown` as a result slot whose meaning is not yet recorded and warns that `resultTypeID == 2` must not be assumed to mean the score after 90 minutes. The API also exposes `/getresulttypes` and league-specific `/getresultinfos/{leagueId}` metadata.
+
+Official provider references:
+- Announcement #136: https://github.com/OpenLigaDB/OpenLigaDB-Samples/discussions/136
+- API Swagger: https://api.openligadb.de/index.html
+- Result-type endpoint: https://skmtc.dev/openligadb/apis/openligadb-api/docs/getresulttypes/get
+
+This confirms the interpretation limit used in the 104-row FIFA comparison: provider `Unknown` values can be compared numerically with FIFA final outcomes, but must not be labelled regulation-time scores. A new bounded read-only probe now captures the global result-type catalogue, the World Cup league's configured result metadata, and original detail payloads for the four penalty-shootout fixtures. Its purpose is to investigate the three +1/+1 penalty-tally discrepancies without changing or promoting provider values.
+
 ### First retained FIFA comparison slice — nine knockout matches
 
 The nine provider rows with an explicit `After90Minutes` result were compared with the official FIFA World Cup 2026 schedule/results page. FIFA's page reports the post-extra-time score for matches marked AET and the score before the penalty shootout for matches marked PSO. It does not expose the regulation-time score for these matches in the page summary, so no 90-minute score agreement is claimed.
@@ -429,7 +440,7 @@ An optional extended single-match detail capture was attempted, but it is not re
 
 1. Use the completed 88/88 roster sweep and the retained 38-row LaLiga/Barcelona crosswalk to establish historical team-ID provenance, investigate the six opponent mismatches, and prepare a provider-side explanation request. Optional additional LaLiga detail capture is supplementary, not a gate.
 2. Matchdays 1–18 exact kickoff reconciliation is complete (162/162). The remaining 144 fixtures in Matchdays 19–34 await exact official scheduling; do not treat provisional date windows as kickoffs. Recheck those later matchdays as DFL announcements are published.
-3. Investigate the three FIFA penalty-tally discrepancies and obtain source-native clarification of OpenLigaDB's `Unknown` result type. The 104-row fixture/result comparison is complete; keep the raw provider ledger unchanged and all World Cup results held.
+3. Inspect the targeted OpenLigaDB result-type and four penalty-match detail artifact; compare the source-native penalty/result rows with FIFA's official tallies, then request provider clarification for the three +1/+1 discrepancies. The 104-row numerical comparison is complete; keep the raw provider ledger unchanged and all World Cup results held.
 4. Complete full-roster and full-fixture reconciliation for UCL, UEL and UECL, retaining duplicate-row anomalies.
 5. Continue Premier League, Bundesliga and LaLiga discrepancies.
 6. Perform separate-day correction-latency testing and finish source-rights review before any promotion proposal.
