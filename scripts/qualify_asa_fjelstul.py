@@ -451,7 +451,7 @@ def audit_sean_elvidge_reference_bridge():
 
 
 def audit_mls_openfootball(asa_records):
-    """Reference-only MLS score cross-check against OpenFootball's public-domain files."""
+    """Reference-only MLS score cross-check; resolve ASA team IDs via its teams endpoint."""
     import re
     source_repo = "https://github.com/openfootball/world/tree/master/north-america/major-league-soccer"
     result = {
@@ -459,6 +459,8 @@ def audit_mls_openfootball(asa_records):
         "source_rights_claim": "public domain per openfootball/world LICENSE.md",
         "years_covered": "2005-2025",
         "mode": "independent_reference_only_score_reconciliation",
+        "asa_team_catalogue_rows": 0,
+        "asa_team_ids_mapped": 0,
         "openfootball_rows_parsed": 0,
         "openfootball_parse_failures": 0,
         "asa_rows_in_covered_years": 0,
@@ -468,15 +470,27 @@ def audit_mls_openfootball(asa_records):
         "ambiguous_fixture_identities": 0,
         "unmatched_fixture_identities": 0,
         "missing_asa_identity_or_score": 0,
+        "unmapped_asa_team_ids": 0,
         "source_rows_written_to_report": False,
         "match_rows_written_to_report": False,
         "limitations": [
+            "ASA game records contain team IDs; names are resolved only through the ASA MLS teams endpoint.",
             "Strict normalized team-name comparison only; no fuzzy or inferred aliases.",
             "Only calendar seasons 2005-2025 are in this source's current repository coverage.",
             "This is a score-reference experiment, not a rights approval for ASA or OpenFootball ingestion.",
         ],
     }
     try:
+        teams_payload, _ = fetch_json(f"{ASA_BASE}/mls/teams")
+        team_rows = as_records(teams_payload)
+        result["asa_team_catalogue_rows"] = len(team_rows)
+        team_names = {
+            str(row.get("team_id")): normalize_team_name(row.get("team_name"))
+            for row in team_rows
+            if isinstance(row, dict) and row.get("team_id") and row.get("team_name")
+        }
+        result["asa_team_ids_mapped"] = len(team_names)
+
         listing, _ = fetch_json(
             "https://api.github.com/repos/openfootball/world/contents/"
             "north-america/major-league-soccer",
@@ -527,16 +541,18 @@ def audit_mls_openfootball(asa_records):
             if year is None or year < 2005 or year > 2025:
                 continue
             result["asa_rows_in_covered_years"] += 1
-            home = normalize_team_name(first_value(row, "home_team_name", "home_team"))
-            away = normalize_team_name(first_value(row, "away_team_name", "away_team"))
+            home_id = first_value(row, "home_team_id")
+            away_id = first_value(row, "away_team_id")
+            home = team_names.get(str(home_id)) if home_id is not None else None
+            away = team_names.get(str(away_id)) if away_id is not None else None
             try:
-                hg = int(first_value(row, "home_score", "home_goals", "score_home"))
-                ag = int(first_value(row, "away_score", "away_goals", "score_away"))
+                hg = int(first_value(row, "home_score"))
+                ag = int(first_value(row, "away_score"))
             except (TypeError, ValueError):
                 result["missing_asa_identity_or_score"] += 1
                 continue
             if not home or not away:
-                result["missing_asa_identity_or_score"] += 1
+                result["unmapped_asa_team_ids"] += 1
                 continue
             candidates = index.get((year, home, away), [])
             if len(candidates) == 1:
