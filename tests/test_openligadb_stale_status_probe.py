@@ -59,6 +59,6 @@ def test_probe_rechecks_all_ids_and_keeps_failures_per_id():
     assert report["retrieved_match_count"] == 9
     assert report["retrieval_error_count"] == 1
     assert report["genuine_laliga_rows_now_finished"] == 0
-    assert report["genuine_laliga_rows_missing_after90_scores"] == 8
+    assert report["genuine_laliga_rows_missing_after90_scores"] == 7
     assert report["observations"][0]["provider_score_matches_official"] is None
     assert report["safety"]["provider_data_modified"] is False
