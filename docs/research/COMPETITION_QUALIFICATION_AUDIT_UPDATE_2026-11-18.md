@@ -79,7 +79,7 @@ Official references:
 - Official 2026/27 fixture-list PDF (status 2 July 2026; explicitly subject to change): https://media.dfl.de/sites/3/2026/07/EN_uvW2SdCp_Bundesliga-2_Fixture-List_2026_27.pdf
 - Official Matchday 11 results: https://www.bundesliga.com/en/2bundesliga/news/second-division-matchday-11-highlights-hertha-wolfsburg-heidenheim-hannover-bochum-39854
 - Official Matchday 12 schedule: https://www.bundesliga.com/en/2bundesliga/news/second-division-matchday-12-highlights-cottbus-hertha-wolfsburg-kiel-40013
-- DFL scheduling update published 5 November 2026, confirming exact dates/times through 2. Bundesliga Matchday 18 (MD14–18): https://www.bundesliga.com/en/bundesliga/news/confirmed-kick-off-times-dates-2026-27-fixtures-23955
+- DFL scheduling update published 5 November 2026, confirming exact dates/times for 2. Bundesliga MD14–18: https://www.bundesliga.com/en/bundesliga/news/confirmed-kick-off-times-dates-2026-27-fixtures-23955/
 
 ### Newly rechecked Matchday 11 results
 
@@ -221,7 +221,7 @@ The following 54 provider rows were compared with the ordered home/away pairings
 | 17 | 83774, 83777, 83773, 83775, 83776, 83771, 83770, 83772, 83778 | 9/9 |
 | 18 | 83861, 83865, 83858, 83860, 83868, 83859, 83862, 83863, 83867 | 9/9 |
 
-The provider rows fall within the DFL PDF's published matchday windows. The pairing comparison does not certify the provider's exact UTC timestamps. The DFL's 5 November update confirms that exact scheduling is now available through MD18; the detailed row-level UTC comparison remains open.
+The provider rows fall within the DFL PDF's published matchday windows. The pairing comparison does not certify the provider's exact UTC timestamps. The DFB Datencenter supplies MD13 exact scheduling, and the DFL's 5 November update confirms exact scheduling for 2. Bundesliga MD14–18; detailed row-level UTC comparison remains open.
 
 All 306 ordered pairings and all 99 completed results are verified against the stated sources. Exact kickoff verification is 108/306, with 198 pending. The completed-result gate is closed for matches already played; the full-season result gate necessarily remains open until the remaining 207 fixtures are completed. No promotion is justified until the other qualification gates pass.
 
@@ -385,7 +385,7 @@ A rerun now also retrieves full single-match detail payloads for every ID 356 ma
 ## Next actions
 
 1. Inspect the corrected team-ID 356 sweep and 46 nested detail payloads; verify goal-event consistency for the 38 Barcelona-schedule LaLiga rows and eight UCL rows, investigate the six LaLiga opponent mismatches, then establish historical ID provenance and prepare a provider-side explanation request.
-2. Reconcile exact kickoffs for Matchdays 13–18 (54 fixtures), whose scheduling was confirmed by the DFL on 5 November. The other 144 fixtures in Matchdays 19–34 still await exact official scheduling; do not treat provisional date windows as kickoffs. Current exact-kickoff coverage is 108/306.
+2. Reconcile exact kickoffs for Matchday 13 (DFB Datencenter) and Matchdays 14–18 (DFL 5 November scheduling announcement), 54 fixtures total. The other 144 fixtures in Matchdays 19–34 still await exact official scheduling; do not treat provisional date windows as kickoffs. Current exact-kickoff coverage is 108/306.
 3. Expand the retained nine-match FIFA knockout comparison slice into a full 104-row evidence ledger with official evidence URLs, explicit score-type semantics, and timezone-aware kickoff conversions. Keep the original raw 104-row provider ledger unchanged until each official row comparison is supported.
 4. Complete full-roster and full-fixture reconciliation for UCL, UEL and UECL, retaining duplicate-row anomalies.
 5. Continue Premier League, Bundesliga and LaLiga discrepancies.
