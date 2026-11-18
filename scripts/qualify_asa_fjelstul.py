@@ -1,0 +1,255 @@
+#!/usr/bin/env python3
+"""Read-only, bounded qualification probes for ASA and pinned Fjelstul CSVs.
+
+This script writes evidence only. It never writes to the OpenFooty canonical store.
+"""
+from __future__ import annotations
+
+import csv
+import hashlib
+import json
+import os
+import pathlib
+import time
+import urllib.parse
+import urllib.request
+from collections import Counter
+from datetime import datetime, timezone
+
+OUT = pathlib.Path(os.environ.get("REPORT_DIR", "qualification-evidence"))
+OUT.mkdir(parents=True, exist_ok=True)
+NOW = datetime.now(timezone.utc).isoformat()
+ASA_BASE = "https://app.americansocceranalysis.com/api/v1"
+ASA_LEAGUES = {
+    "mls": "Major League Soccer",
+    "nwsl": "National Women's Soccer League",
+    "uslc": "USL Championship",
+    "usl1": "USL League One",
+    "usls": "USL Super League",
+    "mlsnp": "MLS Next Pro",
+    "nasl": "North American Soccer League (historical)",
+}
+FJELSTUL_COMMIT = "ff3c37698065476e1852243685da6b756a580b9f"
+FJELSTUL_FILES = {
+    "matches.csv": ("data-csv/matches.csv", "1cfdb1688c19c83716aaf9efe035af3f57efc16d", 32599845),
+    "appearances.csv": ("data-csv/appearances.csv", "94697c2251c02ae2b38514194a730e0c93f21a46", 62201243),
+    "seasons.csv": ("data-csv/seasons.csv", "17665bfb8ac86bb80e64ac19302d2bd59ad3c72c", 25024),
+    "standings.csv": ("data-csv/standings.csv", "fcf86f075eb34723c1e756fc1b6e319d947f16a9", 869336),
+    "teams.csv": ("data-csv/teams.csv", "1c5d91bbc10de84d0d1baff35b879a30f323c602", 5973),
+}
+REPORT = {
+    "generated_at_utc": NOW,
+    "mode": "read_only_qualification",
+    "production_writes": False,
+    "training": False,
+    "prediction_ready_credit": False,
+    "american_soccer_analysis": {"source": "ASA public API", "licence_claim": "CC BY-SA 4.0", "competitions": {}},
+    "fjelstul": {
+        "repository": "https://github.com/jfjelstul/englishfootball",
+        "pinned_commit": FJELSTUL_COMMIT,
+        "dataset_licence_claim": "CC BY-SA 4.0 (publisher README; share-alike obligations apply)",
+        "files": {},
+    },
+    "limitations": [],
+}
+
+def fetch_json(url: str, params: dict | None = None):
+    if params:
+        url += "?" + urllib.parse.urlencode(params)
+    req = urllib.request.Request(url, headers={"User-Agent": "OpenFooty-Qualification/1.0", "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=35) as response:
+        raw = response.read()
+        return json.loads(raw.decode("utf-8")), raw
+
+def as_records(payload):
+    if isinstance(payload, list):
+        return payload
+    if isinstance(payload, dict):
+        for key in ("data", "games", "results", "items"):
+            if isinstance(payload.get(key), list):
+                return payload[key]
+    return []
+
+def first_value(row, *keys):
+    for key in keys:
+        if key in row and row[key] not in (None, ""):
+            return row[key]
+    return None
+
+def audit_asa():
+    for code, name in ASA_LEAGUES.items():
+        item = {
+            "competition": name,
+            "endpoint": f"{ASA_BASE}/{code}/games",
+            "request_status": "not_attempted",
+            "records": 0,
+            "prematch": 0,
+            "fulltime": 0,
+            "abandoned": 0,
+            "other_status": 0,
+            "null_scores": 0,
+            "missing_dates": 0,
+            "missing_team_identity": 0,
+            "duplicate_game_ids": 0,
+            "duplicate_team_date_pairs": 0,
+            "latest_completed_utc": None,
+            "xg_probe": {"attempted": False, "records": 0, "non_null_xg_rows": 0, "status": "not_attempted"},
+        }
+        try:
+            payload, raw = fetch_json(item["endpoint"])
+            records = as_records(payload)
+            item["request_status"] = "success"
+            item["records"] = len(records)
+            item["response_sha256"] = hashlib.sha256(raw).hexdigest()
+            statuses, ids, pairs = Counter(), Counter(), Counter()
+            completed_dates = []
+            sample_ids = []
+            for row in records:
+                if not isinstance(row, dict):
+                    continue
+                status = str(first_value(row, "status", "game_status", "game_state") or "").strip().lower()
+                if "prematch" in status or status in ("scheduled", "upcoming"):
+                    item["prematch"] += 1
+                elif "fulltime" in status or status in ("complete", "completed", "final"):
+                    item["fulltime"] += 1
+                elif "abandoned" in status:
+                    item["abandoned"] += 1
+                else:
+                    item["other_status"] += 1
+                statuses[status or "<missing>"] += 1
+                gid = first_value(row, "game_id", "id", "match_id")
+                if gid is not None:
+                    ids[str(gid)] += 1
+                    if len(sample_ids) < 8:
+                        sample_ids.append(str(gid))
+                date = first_value(row, "date_time_utc", "date_time", "game_date", "date")
+                home = first_value(row, "home_team_id", "home_team", "home_team_name")
+                away = first_value(row, "away_team_id", "away_team", "away_team_name")
+                if not date:
+                    item["missing_dates"] += 1
+                if not home or not away:
+                    item["missing_team_identity"] += 1
+                if date and home and away:
+                    pairs[(str(date), str(home), str(away))] += 1
+                hs = first_value(row, "home_score", "home_goals", "score_home")
+                aws = first_value(row, "away_score", "away_goals", "score_away")
+                if hs is None or aws is None:
+                    item["null_scores"] += 1
+                if status and ("fulltime" in status or status in ("complete", "completed", "final")) and date:
+                    completed_dates.append(str(date))
+            item["status_distribution"] = dict(statuses)
+            item["duplicate_game_ids"] = sum(n - 1 for n in ids.values() if n > 1)
+            item["duplicate_team_date_pairs"] = sum(n - 1 for n in pairs.values() if n > 1)
+            item["latest_completed_utc"] = max(completed_dates) if completed_dates else None
+            if sample_ids:
+                try:
+                    xg_payload, xg_raw = fetch_json(
+                        f"{ASA_BASE}/{code}/games/xgoals",
+                        {"game_ids": ",".join(sample_ids[:5])},
+                    )
+                    xg_rows = as_records(xg_payload)
+                    item["xg_probe"] = {
+                        "attempted": True,
+                        "records": len(xg_rows),
+                        "non_null_xg_rows": sum(
+                            1 for row in xg_rows if isinstance(row, dict)
+                            and any("xg" in k.lower() and v not in (None, "") for k, v in row.items())
+                        ),
+                        "response_sha256": hashlib.sha256(xg_raw).hexdigest(),
+                        "status": "success",
+                    }
+                except Exception as exc:
+                    item["xg_probe"] = {"attempted": True, "status": "failed", "error": str(exc)[:500]}
+            else:
+                item["xg_probe"]["status"] = "no_game_ids_available"
+        except Exception as exc:
+            item["request_status"] = "failed"
+            item["error"] = str(exc)[:1000]
+            REPORT["limitations"].append(f"ASA {code}: live endpoint retrieval failed: {exc}")
+        REPORT["american_soccer_analysis"]["competitions"][code] = item
+        time.sleep(0.5)
+
+def git_blob_sha1(data: bytes) -> str:
+    return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+
+def audit_csv(name: str, relative_path: str, expected_blob: str, expected_size: int):
+    url = f"https://raw.githubusercontent.com/jfjelstul/englishfootball/{FJELSTUL_COMMIT}/{relative_path}"
+    item = {"url": url, "expected_git_blob_sha1": expected_blob, "expected_size_bytes": expected_size}
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "OpenFooty-Qualification/1.0"})
+        with urllib.request.urlopen(req, timeout=120) as response:
+            data = response.read()
+        item["actual_size_bytes"] = len(data)
+        item["sha256"] = hashlib.sha256(data).hexdigest()
+        item["actual_git_blob_sha1"] = git_blob_sha1(data)
+        item["size_match"] = len(data) == expected_size
+        item["git_blob_match"] = item["actual_git_blob_sha1"] == expected_blob
+        text = data.decode("utf-8-sig")
+        reader = csv.DictReader(text.splitlines())
+        headers = reader.fieldnames or []
+        row_count = 0
+        nulls = Counter()
+        id_candidates = [h for h in headers if h.lower() in ("key_id", "match_id", "appearance_id", "team_id", "season_id")]
+        duplicate_counts = {h: Counter() for h in id_candidates}
+        season_values = []
+        score_anomalies = 0
+        for row in reader:
+            row_count += 1
+            for h in headers:
+                if row.get(h) is None or not str(row.get(h, "")).strip() or str(row.get(h, "")).strip().lower() in ("none", "nan", "null"):
+                    nulls[h] += 1
+            for h in id_candidates:
+                value = row.get(h)
+                if value:
+                    duplicate_counts[h][value] += 1
+            season = row.get("season")
+            if season:
+                season_values.append(season)
+            if name == "matches.csv":
+                hs = first_value(row, "home_score", "home_goals")
+                aws = first_value(row, "away_score", "away_goals")
+                if hs is not None and aws is not None:
+                    try:
+                        if int(hs) < 0 or int(aws) < 0:
+                            score_anomalies += 1
+                    except ValueError:
+                        score_anomalies += 1
+        item.update({
+            "row_count": row_count,
+            "columns": headers,
+            "missing_values_by_column": dict(nulls),
+            "duplicate_identifier_counts": {h: sum(n - 1 for n in counts.values() if n > 1) for h, counts in duplicate_counts.items()},
+            "season_min": min(season_values) if season_values else None,
+            "season_max": max(season_values) if season_values else None,
+            "negative_or_non_integer_score_rows": score_anomalies,
+            "date_columns": [h for h in headers if "date" in h.lower() or "time" in h.lower()],
+        })
+        item["status"] = "downloaded_and_hashed"
+    except Exception as exc:
+        item["status"] = "failed"
+        item["error"] = str(exc)[:1000]
+        REPORT["limitations"].append(f"Fjelstul {name}: {exc}")
+    REPORT["fjelstul"]["files"][name] = item
+
+def main():
+    audit_asa()
+    for name, (path, blob, size) in FJELSTUL_FILES.items():
+        audit_csv(name, path, blob, size)
+    asa_ok = all(v.get("request_status") == "success" for v in REPORT["american_soccer_analysis"]["competitions"].values())
+    fjelstul_files = REPORT["fjelstul"]["files"]
+    fjelstul_ok = len(fjelstul_files) == len(FJELSTUL_FILES) and all(
+        x.get("status") == "downloaded_and_hashed" and x.get("size_match") and x.get("git_blob_match")
+        for x in fjelstul_files.values()
+    )
+    REPORT["qualification_summary"] = {
+        "asa_live_payload_gate": "payloads_retrieved" if asa_ok else "blocked_or_partial",
+        "fjelstul_file_integrity_gate": "all_pinned_files_verified" if fjelstul_ok else "failed_or_incomplete",
+        "overall_decision": "not_approved_pending_independent_reconciliation_and_rights_review",
+    }
+    out = OUT / "asa_fjelstul_qualification.json"
+    out.write_text(json.dumps(REPORT, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(json.dumps(REPORT["qualification_summary"], indent=2))
+    print(f"Report: {out}")
+
+if __name__ == "__main__":
+    main()
