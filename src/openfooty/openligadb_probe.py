@@ -202,12 +202,9 @@ def summarize_league(
             ] if isinstance(match.get("matchResults"), list) else [],
             "result_scores": [
                 {
-                    "result_id": result.get("resultID"),
-                    "result_order_id": result.get("resultOrderID"),
                     "result_type_id": result.get("resultTypeID"),
                     "result_type_kind": result.get("resultTypeKind"),
                     "result_name": result.get("resultName"),
-                    "result_description": result.get("resultDescription"),
                     "points_team1": result.get("pointsTeam1"),
                     "points_team2": result.get("pointsTeam2"),
                 }
@@ -235,11 +232,14 @@ def summarize_league(
             "team2_name": team2.get("teamName"),
             "results": [
                 {
+                    "result_id": result.get("resultID"),
+                    "result_order_id": result.get("resultOrderID"),
                     "result_type_id": result.get("resultTypeID"),
                     "result_type_kind": result.get("resultTypeKind"),
                     "result_name": result.get("resultName"),
+                    "result_description": result.get("resultDescription"),
                     "points_team1": result.get("pointsTeam1"),
-                    "points_team2": result.get("pointsTeam2"),
+                    "points_team2": result.get("pointsTeam2),
                 }
                 for result in match.get("matchResults", [])
                 if isinstance(result, dict)
