@@ -321,10 +321,27 @@ The inspected sample includes 18 UEL and 18 UECL Matchday 4 fixtures/results. Th
 - A follow-up current-season roster provenance sweep for team ID 356 has been added as a separate read-only workflow. It enumerates the 2026 OpenLigaDB catalogue, checks each competition-season team roster with a 1.2-second request gap, and retrieves full season match data only for competitions whose roster contains ID 356. Workflow run 44331219506 is in progress; no result is claimed until its artifact is inspected.
 - PR #165 remains a draft and unmerged while its updated tests and new probe finish.
 
+## Team ID 356 cross-competition roster sweep — first retained result
+
+The first 2026 catalogue sweep (workflow #44331875403, artifact #14438688906; ZIP SHA-256 `5f8c92cda88ec9d4a030be6e0c236b012c0cf48aee25aceaa5d063ea7f827e15`) returned 88 catalogue rows, successfully checked 84 competition-season rosters, and found team ID 356 in four roster entries:
+
+| Competition record | Shortcut | ID 356 label | Match rows involving ID 356 |
+|---|---|---|---:|
+| LaLiga EA Sports 2026/2027 | `la1` | Excelsior Rotterdam | 38 |
+| Champions League 2026/2027 | `ucl` | Excelsior Rotterdam | 8 |
+| Champions League 2026/27 | `ucl2026` | Excelsior Rotterdam | 0 |
+| Eredivisie 2026 | `ERE` | Excelsior Rotterdam | 34 |
+
+This establishes that the same provider team object is present in LaLiga and UCL rosters as well as the expected Eredivisie roster. The 38 LaLiga rows include a mixed opponent set; they are not being re-labelled as Barcelona or treated as legitimate LaLiga fixtures without official fixture-by-fixture comparison. The eight UCL rows remain the previously quarantined Barcelona fixture candidates, with UEFA goal-event evidence showing the Barcelona scorer sequence.
+
+**Probe limitation found and fixed:** the four roster retrieval errors were caused by the probe constructing raw URLs for competition shortcuts containing spaces or non-ASCII characters (`Bundesliga 1`, `thüli-26`, `BLÖ`, `öbl`). These were client-side URL-encoding failures, not evidence of provider outages. The probe now percent-encodes shortcut and season path segments, and its regression test covers Unicode/space shortcuts.
+
+A rerun now also retrieves full single-match detail payloads for every ID 356 match in `la1`, `ucl` and `ucl2026`, retaining goal events, nested team objects and response hashes. This is needed to determine whether the LaLiga rows contain another Barcelona-style identity mismatch or a wider competition-data contamination. Do not infer the answer before inspecting that artifact.
+
 ## Next actions
 
-1. Inspect the current-season team-ID 356 roster sweep artifact; then perform a targeted historical roster/fixture lookup for the affected competitions and prepare a provider-side explanation request. The eight original nested UCL payloads are already retained.
-2. Complete the remaining 198 of 306 exact kickoff checks using the latest DFL scheduling notices; pairing verification is 306/306 and season-to-date result verification is 99/99. The 99 completed match results are now all verified; preserve the 18/18 standings aggregate match as corroborating rather than match-level proof.
+1. Inspect the corrected team-ID 356 sweep and 46 nested detail payloads; determine whether the 38 LaLiga rows represent Barcelona, Excelsior or wider competition contamination. Then perform targeted historical roster/fixture lookup and prepare a provider-side explanation request.
+2. Complete the remaining 198 of 306 exact kickoff checks using the latest DFL scheduling notices; pairing verification is 306/306 and all 99 completed results are checked. The 99 completed match results are now all verified; preserve the 18/18 standings aggregate match as corroborating rather than match-level proof.
 3. Expand the retained nine-match FIFA knockout comparison slice into a full 104-row evidence ledger with official evidence URLs, explicit score-type semantics, and timezone-aware kickoff conversions. Keep the original raw 104-row provider ledger unchanged until each official row comparison is supported.
 4. Complete full-roster and full-fixture reconciliation for UCL, UEL and UECL, retaining duplicate-row anomalies.
 5. Continue Premier League, Bundesliga and LaLiga discrepancies.
