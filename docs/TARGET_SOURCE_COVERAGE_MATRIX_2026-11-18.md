@@ -74,3 +74,26 @@ The three previously flagged anomalies also have independently confirmed final s
 - OpenLigaDB data is community-entered, not editorially reviewed, and the provider disclaims accuracy, completeness and timeliness guarantees. The probe is read-only and does not activate any competition.
 - OpenLigaDB provides fixtures, scores and goal/result details, not the broad possession, shots, corners, passing and tactical data required for Layer 7.
 - Layer 7 remains BLOCKED. No source in this matrix is approved as a full match-statistics feed.
+
+
+## Follow-up source screen — 2026-11-18
+
+The five discovery gaps remain unchanged after a second rights/provenance screen:
+
+| Target gap | Additional lead checked | Finding | Qualification outcome |
+|---|---|---|---|
+| Segunda División | AIDb downloadable results | AIDb identifies OpenFootball football.json as its source; it is a repackaged source-family view, not independent corroboration | No new source credit |
+| Serie B | AIDb downloadable results | Same OpenFootball lineage; historical/results view does not establish a qualified current-season fixture source | No new source credit |
+| Ligue 2 | AIDb and FixtureDownload 2026/27 | AIDb duplicates OpenFootball; FixtureDownload's terms restrict use to personal/non-commercial purposes and prohibit storing its content in another electronic retrieval system | Excluded absent written permission |
+| Saudi Pro League | Official SPL site and third-party Fantasy SPL CSV repository | SPL terms restrict automated bulk collection and commercial copying/derivatives without written permission; third-party CSV code does not grant rights to underlying API data | Held/rejected absent upstream permission |
+| AFCON 2027 | CAF official qualifier publications and terms | Qualifier schedules are published, but public terms do not expressly grant bulk storage, model training or commercial model use; finals schedule not yet published | No ingestion source approved |
+
+AIDb's displayed results must not be counted as a new provider where it republishes OpenFootball data. FixtureDownload's visible CSV/JSON export is not a licence for OpenFooty's use. The third-party Saudi Fantasy SPL repository is not an upstream data-use grant. CAF's public fixture announcements are suitable for manual reference, not a bulk model-data adapter under the terms reviewed.
+
+**Discovery coverage remains 15/20 (75%).** The count is not prediction readiness. No competition was added or removed, and no source was promoted.
+
+## Wyscout historical dataset audit scope
+
+The research publication documents seven JSON datasets and CC BY 4.0, with approximately 1,941 matches, 3,251,294 events and 4,299 players. The published schema documents event IDs/names, sub-event IDs/names, tags, elapsed seconds, match/period/player/team IDs and pitch positions; seven top-level event classes are pass, foul, shot, duel, free kick, offside and touch. The public loader identifies the matches and events archives plus team/player reference files by Figshare file IDs. These are publication/loader claims, not an OpenFooty file-level validation.
+
+OpenFooty has not yet completed byte-level retrieval, item metadata and file-hash verification, schema parsing, referential-integrity checks, identity mapping or per-match event-completeness sampling. Wyscout therefore remains **HOLD — historical candidate only**, with no canonical ingestion or Layer 7 credit. Layer 7 remains **BLOCKED**.
