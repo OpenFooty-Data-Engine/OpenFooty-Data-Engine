@@ -443,3 +443,14 @@ The qualification and source-register summaries have been aligned with the compl
 - **Wolverhampton Wanderers 4-0 Everton (Fjelstul) vs 5-0 (Sean), 26 January 1889:** a transcription of a contemporary *Cricket and Football Field* report records 5-0; 11v11 and Wolves Complete History also show 5-0, while FBref shows 4-0 and historical discussion notes the Football League record discrepancy. Decision: **HELD**; 5-0 is better supported by the inspected material, but the original newspaper scan/official match sheet was not inspected.
 - **Blackpool 2-0 Oxford United (Fjelstul) vs 2-1 (Sean), 11 February 1995:** 11v11, SoccerPunter and Tribuna show 2-1; The City Ground and EloFootball show 2-0. No official club/EFL match report was located in this screen. Decision: **HELD**; unresolved secondary-source disagreement.
 - See [Fjelstul–Sean score disagreement spot-check](FJELSTUL_SEAN_SCORE_DISAGREEMENT_SPOTCHECK_2026-11-18.md). This is a targeted review of both known disagreements, not a representative audit of all records. Neither score was rewritten or promoted. The two disagreements remain unresolved for qualification purposes.
+
+
+### Follow-up — independent dated-reference candidate screen (2026-11-18)
+
+- Added [Fjelstul independent dated-reference candidate screen](FJELSTUL_INDEPENDENT_DATED_REFERENCE_SCREEN_2026-11-18.md).
+- No new source qualifies as a full-scope independent, rights-cleared reference for the 19,732 Fjelstul rows without a Sean identity candidate.
+- `schochastics/football-data` is a bounded candidate for English top-flight only: it declares ODC-By and documents dated results across 207 top-tier leagues (1888–2023), but warns of older errors and inconsistent historic team identities; README does not provide row-level source citations. Hold pending maintainer lineage clarification and pinned aggregate comparison.
+- `jalapic/engsoccerdata` is not accepted as independent: its README says non-commercial use, the package DESCRIPTION's GPL declaration does not clearly establish a commercial data licence, and its England data reports 208,028 rows—the same count as pinned Fjelstul—creating a material shared-lineage/duplication concern.
+- `footballcsv/england` is not independent: its README says it is a 1:1 mirror of OpenFootball England and its NOTES say it was originally adapted from engsoccerdata. Its CC0 notice does not make it an independent comparator or waive third-party rights.
+- `football-data.co.uk` remains held pending written permission/terms clarification for automated collection, retention, redistribution and model training. RSSSF is manual research only due to its copyright notice. Proyecto Libero is outside English domestic competition scope.
+- No source was downloaded or ingested in this screen. The 19,732 no-candidate rows and all 5,639 unresolved team-side occurrences remain held. No production, canonical, training or prediction use.
