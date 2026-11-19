@@ -1,0 +1,42 @@
+E731 Do not assign a `lambda` expression, use a `def`
+   --> tests/test_source_switch_runtime.py:363:9
+    |
+361 |     if module_name == "openfooty.openligadb_probe":
+362 |         monkeypatch.setattr(module, "urlopen", transport)
+363 |         call = lambda: module.fetch_json("/getavailableleagues/2026")
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+364 |     else:
+365 |         call = lambda: module.fetch_json("/getavailableleagues/2026", opener=transport)
+    |
+help: Rewrite `call` as a `def`
+    |
+362 |         monkeypatch.setattr(module, "urlopen", transport)
+    -         call = lambda: module.fetch_json("/getavailableleagues/2026")
+363 +         def call():
+364 +             return module.fetch_json("/getavailableleagues/2026")
+365 |     else:
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+E731 Do not assign a `lambda` expression, use a `def`
+   --> tests/test_source_switch_runtime.py:365:9
+    |
+363 |         call = lambda: module.fetch_json("/getavailableleagues/2026")
+364 |     else:
+365 |         call = lambda: module.fetch_json("/getavailableleagues/2026", opener=transport)
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+366 |
+367 |     with pytest.raises(source_control.SourceControlError) as error:
+    |
+help: Rewrite `call` as a `def`
+    |
+364 |     else:
+    -         call = lambda: module.fetch_json("/getavailableleagues/2026", opener=transport)
+365 +         def call():
+366 +             return module.fetch_json("/getavailableleagues/2026", opener=transport)
+367 |
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+Found 2 errors.
+2 unsafe fixes available with `--fix --unsafe-fixes`.
