@@ -38,7 +38,7 @@
   "last_verified_utc": "2026-11-20",
   "notes": [
     "StatsBomb's pinned catalogue has 80 competition-season rows and zero 2026/27 entries; its historical event/lineup/360 payloads are excluded.",
-    "OpenLigaDB remains quarantine-only and its 2026 season endpoint must not be treated as verified canonical data.",
+    "OpenLigaDB is enabled for general current-season collection and writes provider-native fields to the shared source-observation ledger; its observations remain unverified and are not silently promoted to canonical fixtures/results.",
     "OpenFootball configured paths and OpenMatchday fixtures_2627.csv are explicitly current-season candidates; freshness and rights/quality gates still apply."
   ]
 }

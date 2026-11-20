@@ -100,7 +100,7 @@ def main() -> None:
 
     api_parser = subparsers.add_parser(
         "collect-openligadb",
-        help="Collect OpenLigaDB provider-native observations into a separate quarantined CSV",
+        help="Collect OpenLigaDB provider-native observations into the shared ledger and compatibility export",
     )
     api_parser.add_argument("--data-dir", default="data/processed")
     api_parser.add_argument("--state-file", default="data/cache/openligadb_state.json")
@@ -108,7 +108,7 @@ def main() -> None:
 
     reconcile_parser = subparsers.add_parser(
         "audit-openligadb",
-        help="Compare quarantined OpenLigaDB observations with OpenFootball fixtures/results",
+        help="Audit OpenLigaDB provider observations against OpenFootball fixtures/results",
     )
     reconcile_parser.add_argument("--data-dir", default="data/processed")
     reconcile_parser.add_argument("--output-dir", default="data/processed")

@@ -70,7 +70,7 @@ Other current-season qualification outcomes in the same run:
 - WorldCup26: two requests; QUALIFICATION_INCOMPLETE (the latest endpoint recheck returned HTTP 500); no data promoted.
 - Football.TXT: its live smoke job was skipped in this run; the previous freshness holds remain.
 
-Important statistics limitation: the 156 team-performance rows are derived from current-season scores/results. This smoke run did not produce verified possession, shots, shots on target, corners, fouls, cards, xG, player statistics, lineups, injuries or suspensions. Those fields must remain missing until a permitted current-season source and adapter are qualified. OpenLigaDB collection remains provider-native and is not mapped into canonical fixtures/results by this adapter.
+Important statistics limitation: the 156 team-performance rows are derived from current-season scores/results. This smoke run did not produce verified possession, shots, shots on target, corners, fouls, cards, xG, player statistics, lineups, injuries or suspensions. Those fields must remain missing until a permitted current-season source and adapter are qualified. OpenLigaDB is enabled for general collection and its provider-native observations are also flattened into the shared ledger; this adapter still does not map those observations into canonical fixtures/results.
 
 
 ## Shared observation integration — PR #227 (2026-11-20)
@@ -78,3 +78,12 @@ Important statistics limitation: the 156 team-performance rows are derived from 
 OpenFootball JSON now writes source-provided competition, season, team, fixture and result fields into the shared `source_observations.csv` ledger. This is alongside the existing OpenLigaDB fixture/result observation flattening. Observations retain source ID, URL, retrieval time and parser version; deterministic IDs are upserted to avoid duplicate observations on repeated collection. Derived standings and team-performance values are not represented as provider observations.
 
 PR #227 merged as `1332e015c5f2ff8d06accf4cb4f5527134117bb7`; PR check run [44766567719](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44766567719) passed tests and Ruff. The PR workflow skipped live collection jobs. No new live collection totals are established by this integration.
+
+
+## Current-season coverage report — PR #229 (2026-11-20)
+
+The new `openfooty coverage-report` command builds `current_season_coverage.json` from the local 2026/27 collection snapshot. It reports competition × dataset counts and provider × competition × dataset inventories, including current retrieval timestamps and explicit verification state where available. It reads normalized fixtures/results/derived datasets, shared source observations and the OpenLigaDB provider-native compatibility export. Where a source record appears in both normalized/shared representations, the report counts one source/entity rather than double-counting the storage views.
+
+Statuses are deliberately conservative: `MISSING` means no matching row is present in this local snapshot; `STALE` reflects the report's retrieval-age threshold; `HELD` requires an explicit held/conflict/failed status; `VERIFIED` requires an explicit verified field; `PRESENT_UNVERIFIED` means data exists without explicit verification; `FRESHNESS_UNKNOWN` means timestamps are unavailable. Absence does not prove that a provider offers or should offer a category.
+
+The scheduled/manual collection workflow now runs the report command and includes the JSON file in the existing `data/processed/*` artifact. PR #229 merged as `9b8c5d2191136019b7a14123481061fe2c893bf5`; test/Ruff run [44769758449](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44769758449) passed. The PR workflow skipped live-source jobs; the first actual report output awaits a main-branch collection run.
