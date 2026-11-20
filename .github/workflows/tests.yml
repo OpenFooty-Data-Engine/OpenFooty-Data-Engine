@@ -44,7 +44,9 @@ jobs:
         run: git --version
       - name: Collect and audit configured source files
         run: openfooty collect-openfootball
-      - name: Upload live-source CSV and audit report
+      - name: Generate current-season coverage report
+        run: openfooty coverage-report --data-dir data/processed --output data/processed/current_season_coverage.json --season 2026-27
+      - name: Upload live-source CSV, audit and coverage reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
