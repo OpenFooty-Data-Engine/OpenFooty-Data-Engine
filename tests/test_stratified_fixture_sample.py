@@ -1,7 +1,7 @@
 import json
 from datetime import datetime, timezone
 import pytest
-from scripts.build_stratified_fixture_sample import build_stratified_sample, load_eligible_frame
+from openfooty.stratified_fixture_sample import build_stratified_sample, load_eligible_frame
 
 
 def timestamp(value):
