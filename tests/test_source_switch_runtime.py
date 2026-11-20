@@ -360,9 +360,13 @@ def test_openligadb_operation_gate_blocks_before_provider_transport(
 
     if module_name == "openfooty.openligadb_probe":
         monkeypatch.setattr(module, "urlopen", transport)
-        call = lambda: module.fetch_json("/getavailableleagues/2026")
+
+        def call():
+            return module.fetch_json("/getavailableleagues/2026")
     else:
-        call = lambda: module.fetch_json("/getavailableleagues/2026", opener=transport)
+
+        def call():
+            return module.fetch_json("/getavailableleagues/2026", opener=transport)
 
     with pytest.raises(source_control.SourceControlError) as error:
         call()
