@@ -2681,6 +2681,194 @@
           ]
         }
       }
+    },
+    {
+      "fixture": {
+        "home_team_name": "Jeonbuk Hyundai Motors",
+        "away_team_name": "FC Seoul",
+        "tournament_name": "K League 1",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "kleague",
+              "source_family_id": "unresolved:kleague",
+              "independence_status": "unknown",
+              "url": "https://kleague.com/news_view.do?category=league&orderBy=seq&page=1&seq=96834&viewOption=album",
+              "retrieved_at_utc": "2026-11-20T23:05:00Z",
+              "observed_value": "전북",
+              "observation_note": "The official K League matchweek schedule uses the Korean short form 전북 for Jeonbuk Hyundai Motors."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "kleague",
+              "source_family_id": "unresolved:kleague",
+              "independence_status": "unknown",
+              "url": "https://kleague.com/news_view.do?category=league&orderBy=seq&page=1&seq=96834&viewOption=album",
+              "retrieved_at_utc": "2026-11-20T23:05:00Z",
+              "observed_value": "서울",
+              "observation_note": "The official K League matchweek schedule uses 서울 for FC Seoul."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "kleague",
+              "source_family_id": "unresolved:kleague",
+              "independence_status": "unknown",
+              "url": "https://kleague.com/news_view.do?category=league&orderBy=seq&page=1&seq=96834&viewOption=album",
+              "retrieved_at_utc": "2026-11-20T23:05:00Z",
+              "observed_value": "하나은행 K리그1 2026 36라운드 경기 일정",
+              "observation_note": "Official K League 1 2026, round 36 schedule."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "kleague",
+              "source_family_id": "unresolved:kleague",
+              "independence_status": "unknown",
+              "url": "https://kleague.com/news_view.do?category=league&orderBy=seq&page=1&seq=96834&viewOption=album",
+              "retrieved_at_utc": "2026-11-20T23:05:00Z",
+              "observed_value": "전주월드컵경기장, South Korea",
+              "observation_note": "The official league schedule identifies Jeonju World Cup Stadium in South Korea."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "kleague",
+              "source_family_id": "unresolved:kleague",
+              "independence_status": "unknown",
+              "url": "https://kleague.com/news_view.do?category=league&orderBy=seq&page=1&seq=96834&viewOption=album",
+              "retrieved_at_utc": "2026-11-20T23:05:00Z",
+              "observed_value": "전북 : 서울 [ 11월 21일 토 오후 2시 전주월드컵경기장 ]",
+              "observation_note": "14:00 Korea Standard Time (UTC+09:00) on 21 Nov converts to 05:00 UTC, matching the provider."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "kleague",
+              "source_family_id": "unresolved:kleague",
+              "independence_status": "unknown",
+              "url": "https://kleague.com/news_view.do?category=league&orderBy=seq&page=1&seq=96834&viewOption=album",
+              "retrieved_at_utc": "2026-11-20T23:05:00Z",
+              "observed_value": "36라운드: 전북 : 서울, 11월 21일 토 오후 2시",
+              "observation_note": "Official K League schedule lists the fixture as upcoming."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "Bendel Insurance FC",
+        "away_team_name": "Doma United FC",
+        "tournament_name": "Premier League",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "npfl",
+              "source_family_id": "unresolved:npfl",
+              "independence_status": "unknown",
+              "url": "https://npfl.com.ng/event/bendel-insurance-fc-vs-doma-united-fc-2/",
+              "retrieved_at_utc": "2026-11-20T23:05:00Z",
+              "observed_value": "Bendel Insurance FC",
+              "observation_note": "Official NPFL event page identifies Bendel Insurance FC as the home team."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "npfl",
+              "source_family_id": "unresolved:npfl",
+              "independence_status": "unknown",
+              "url": "https://npfl.com.ng/event/bendel-insurance-fc-vs-doma-united-fc-2/",
+              "retrieved_at_utc": "2026-11-20T23:05:00Z",
+              "observed_value": "Doma United FC",
+              "observation_note": "Official NPFL event page identifies Doma United FC as the away team."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "npfl",
+              "source_family_id": "unresolved:npfl",
+              "independence_status": "unknown",
+              "url": "https://npfl.com.ng/event/bendel-insurance-fc-vs-doma-united-fc-2/",
+              "retrieved_at_utc": "2026-11-20T23:05:00Z",
+              "observed_value": "Nigeria Premier Football League, 2026/27",
+              "observation_note": "The official competition is the Nigeria Premier Football League; provider's short tournament label is Premier League."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "npfl",
+              "source_family_id": "unresolved:npfl",
+              "independence_status": "unknown",
+              "url": "https://npfl.com.ng/event/bendel-insurance-fc-vs-doma-united-fc-2/",
+              "retrieved_at_utc": "2026-11-20T23:05:00Z",
+              "observed_value": "Samuel Ogbemudia Stadium, Nigeria",
+              "observation_note": "The official NPFL event page identifies the venue in Nigeria."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "mismatch",
+          "evidence": [
+            {
+              "source_id": "npfl",
+              "source_family_id": "unresolved:npfl",
+              "independence_status": "unknown",
+              "url": "https://npfl.com.ng/event/bendel-insurance-fc-vs-doma-united-fc-2/",
+              "retrieved_at_utc": "2026-11-20T23:05:00Z",
+              "observed_value": "November 22, 2026 | 4:00 pm | Nigeria Premier Football League | 2026/27",
+              "observation_note": "16:00 Nigeria local time (UTC+01:00) converts to 15:00 UTC, but the official league page gives 22 Nov while the provider snapshot gives 21 Nov 15:00 UTC. The time-of-day matches; the calendar date does not."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "npfl",
+              "source_family_id": "unresolved:npfl",
+              "independence_status": "unknown",
+              "url": "https://npfl.com.ng/event/bendel-insurance-fc-vs-doma-united-fc-2/",
+              "retrieved_at_utc": "2026-11-20T23:05:00Z",
+              "observed_value": "Bendel Insurance FC vs Doma United FC — November 22, 2026, 4:00 pm",
+              "observation_note": "The official NPFL event page lists the fixture as scheduled, consistent with the provider's notstarted status, although the date differs."
+            }
+          ]
+        }
+      }
     }
   ]
 }
