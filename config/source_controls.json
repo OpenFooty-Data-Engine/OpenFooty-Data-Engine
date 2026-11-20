@@ -14,11 +14,11 @@
       "enabled": true,
       "allowed_operations": [
         "qualification",
-        "quarantine_collection",
+        "collection",
         "reconciliation"
       ],
       "rights_status": "ODBL_WITH_COMPETITION_SPECIFIC_HOLDS",
-      "notes": "Provider-native observations remain quarantined; La Liga and disputed records remain held."
+      "notes": "Collect current-season provider observations across configured competitions; retain source-native records even where competition data quality varies."
     },
     "openplay": {
       "enabled": true,
