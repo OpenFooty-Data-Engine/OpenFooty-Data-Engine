@@ -51,6 +51,20 @@ def test_manual_switch_on_restores_configured_operations(tmp_path):
     require_source_operation("example", "qualification", path=path)
 
 
+
+def test_global_master_switch_preserves_individual_source_switches(tmp_path):
+    path = make_config(tmp_path)
+    set_global_source_enabled(False, path=path)
+    disabled = json.loads(path.read_text(encoding="utf-8"))
+    assert disabled["sources"]["example"]["enabled"] is True
+    assert source_status("example", path=path)["enabled"] is False
+
+    set_global_source_enabled(True, path=path)
+    restored = json.loads(path.read_text(encoding="utf-8"))
+    assert restored["sources"]["example"]["enabled"] is True
+    assert source_status("example", path=path)["enabled"] is True
+
+
 def test_unknown_source_fails_closed(tmp_path):
     path = make_config(tmp_path)
     with pytest.raises(KeyError, match="Unknown source"):
