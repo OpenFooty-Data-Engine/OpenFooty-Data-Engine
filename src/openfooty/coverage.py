@@ -25,7 +25,7 @@ FRESHNESS_DAYS = 21
 
 def _is_current(value: object, aliases: set[str]) -> bool:
     text = str(value or "").strip()
-    return text in aliases
+    return text in aliases or any(text.endswith(separator + alias) for alias in aliases for separator in (":", "/", "_"))
 
 
 def _age_days(value: str, now: datetime) -> int | None:
@@ -114,12 +114,26 @@ def build_current_season_coverage(
         observation_rows[key].append(row)
 
     current_observation_groups = []
+    fixture_observation_fields = {
+        (source_id, entity_key): fields
+        for (source_id, dataset, entity_key), fields in observation_groups.items()
+        if dataset == "fixtures"
+    }
     for key, fields in observation_groups.items():
-        season_value = fields.get("season_id") or fields.get("season")
+        source_id, dataset, entity_key = key
+        fixture_fields = fixture_observation_fields.get((source_id, entity_key), {})
+        season_value = (
+            fields.get("season_id") or fields.get("season")
+            or fixture_fields.get("season_id") or fixture_fields.get("season")
+        )
         if not _is_current(season_value, aliases):
             continue
-        source_id, dataset, entity_key = key
-        competition_id = fields.get("competition_id") or fields.get("competition_shortcut") or fields.get("competition_name") or "unknown"
+        competition_id = (
+            fields.get("competition_id") or fields.get("competition_shortcut")
+            or fields.get("competition_name") or fixture_fields.get("competition_id")
+            or fixture_fields.get("competition_shortcut") or fixture_fields.get("competition_name")
+            or "unknown"
+        )
         competition_name = fields.get("competition_name") or fields.get("competition_shortcut") or competition_id
         competitions.setdefault(
             competition_id,
@@ -154,9 +168,13 @@ def build_current_season_coverage(
     }
     normalized_counts: Counter[tuple[str, str]] = Counter()
     normalized_sources: dict[tuple[str, str, str], list[dict[str, str]]] = defaultdict(list)
+    fixture_competitions = {
+        row.get("fixture_id", ""): row.get("competition_id", "")
+        for row in current_fixtures
+    }
     for dataset, rows in normalized_by_competition.items():
         for row in rows:
-            cid = row.get("competition_id", "")
+            cid = row.get("competition_id") or fixture_competitions.get(row.get("fixture_id", ""), "")
             if not cid:
                 continue
             normalized_counts[(cid, dataset)] += 1
@@ -264,7 +282,9 @@ def build_current_season_coverage(
         "stale_cells": sum(item["status"] == "STALE" for item in matrix),
         "missing_cells": sum(item["status"] == "MISSING" for item in matrix),
         "normalized_rows": {name: len(rows) for name, rows in normalized_by_competition.items()},
-        "shared_observation_rows": len(datasets["source_observations"]),
+        "shared_observation_rows_current_season": sum(
+            len(item["rows"]) for item in current_observation_groups
+        ),
         "provider_native_match_rows_current_season": len(current_provider_matches),
         "freshness_threshold_days": freshness_days,
         "important_limit": (
