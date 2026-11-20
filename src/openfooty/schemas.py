@@ -41,7 +41,7 @@ SCHEMAS = {
     "match_statistics": ("fixture_id", "team_id", "statistic", "value", "unit", *COMMON_PROVENANCE),
     "source_observations": ("observation_id", "dataset", "entity_key", "field_name", "observed_value", "observed_at_utc", *COMMON_PROVENANCE),
     "collection_runs": ("run_id", "mode", "source_id", "competition_id", "dataset", "started_at_utc", "finished_at_utc", "status", "records_seen", "records_written", "error_summary"),
-    # Provider-native records remain separate until independently reconciled to canonical IDs.
+    # Provider-native compatibility export; collected fields are also flattened into shared source_observations.
     "provider_match_observations": (
         "source_id", "league_id", "league_name", "league_shortcut", "league_season",
         "match_id", "kickoff_utc", "match_finished_flag",
