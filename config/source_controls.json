@@ -78,6 +78,14 @@
       ],
       "rights_status": "CC0_OPENFOOTBALL_SOURCE_FAMILY",
       "notes": "OpenFootball JSON collection is limited to configured 2026-27 files; Football.TXT remains a separate quarantine dataset. Global and this source switch gate both."
+    },
+    "sportsapipro": {
+      "enabled": true,
+      "allowed_operations": [
+        "qualification"
+      ],
+      "rights_status": "FREE_TIER_ACCOUNT_KEY_REQUIRED",
+      "notes": "New candidate from official vendor documentation. Qualification only until a user-owned free API key is configured; 100 requests/day across all sports. Do not store credentials in the repository or use a paid plan."
     }
   },
   "global": {

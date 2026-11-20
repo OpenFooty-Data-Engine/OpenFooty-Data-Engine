@@ -203,3 +203,19 @@ A source can be fully utilised in one data category while another category remai
 ## Project-owner outcome
 
 The intended result is not eight switches that merely leave sources idle. It is eight independently controllable, measurable source integrations, each used across its real capabilities, with transparent reporting of what was collected, what was unavailable, what failed and what still needs resolution. No paid sports API subscription is to be introduced.
+
+
+## Additional free-tier detailed-statistics candidate — SportsAPI Pro (2026-11-20)
+
+Official vendor documentation describes a $0 Free plan with 100 requests/day shared across sports APIs and no payment card. The vendor says the Free plan has the same football endpoints and competition coverage as paid tiers. Its documented match endpoints include team statistics (40+ metrics per period on top competitions), incidents, lineups with per-player statistics, shotmaps, player-season statistics and xG. The coverage page lists Premier League 2026/27 season ID 96668 and approximately 72 player-match fields, including player xG/xA, shot-level xG/xGOT and physical metrics.
+
+This is the strongest newly discovered candidate for the match-statistics and player-information gaps, but it is **not live-qualified**: OpenFooty has not queried it, the account requires a user-owned API key, and row-level upstream lineage is not established by the reviewed docs. The vendor terms permit internal modelling and retention but prohibit public redistribution/bulk sharing of raw feed data. It is added as qualification-only in the source controls and matrix. No account/key or paid subscription was created.
+
+References:
+- https://docs.sportsapipro.com/api-reference/football-v2/coverage
+- https://docs.sportsapipro.com/api-reference/football-v2/what-you-get
+- https://docs.sportsapipro.com/rate-limits
+- https://docs.sportsapipro.com/authentication
+- https://sportsapipro.com/terms
+
+**Next action:** obtain a user-owned free key, store it as a GitHub Actions secret, then run a bounded 2026/27 qualification under a hard 100-request/day budget before enabling collection.
