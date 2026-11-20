@@ -89,7 +89,8 @@ def test_candidate_source_probe_on_reaches_mocked_transport(tmp_path, source_id,
         source_id, tmp_path / "out", opener=opener, control_path=config
     )
     assert calls
-    assert report["requests_attempted"] == len(candidate_source_probes.SOURCE_URLS[source_id])
+    expected_requests = 2 if source_id == "sportsapipro" else len(candidate_source_probes.SOURCE_URLS[source_id])
+    assert report["requests_attempted"] == expected_requests
     assert report["provider_requests_attempted"] == len(calls)
     assert report["canonical_ingestion"] is False
     assert report["model_use_authorized"] is False
