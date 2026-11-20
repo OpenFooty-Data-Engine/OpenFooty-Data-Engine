@@ -186,7 +186,7 @@ def test_disabled_provider_workflows_write_machine_readable_skip_records() -> No
     }
     for filename, command in cases.items():
         text = _workflow(filename)
-        assert "scripts/write_source_skip_record.py" in text, filename
+        assert "openfooty.source_skip_records" in text, filename
         assert command in text, filename
         assert "provider_requests_attempted" not in text or "source-switch-skips" in text
 
@@ -227,13 +227,13 @@ def test_all_openligadb_audit_switch_off_paths_write_skip_records() -> None:
 
 def test_candidate_live_smoke_uploads_machine_readable_skip_record() -> None:
     text = _workflow("candidate-source-live-smoke.yml")
-    assert "scripts/write_source_skip_record.py" in text
+    assert "openfooty.source_skip_records" in text
     assert "Upload machine-readable switch skip record" in text
     assert "data/source-switch-skips/*.json" in text
 
 
 def test_skip_record_helper_is_shared_by_source_workflows() -> None:
-    helper = (ROOT / "scripts" / "write_source_skip_record.py").read_text(encoding="utf-8")
+    helper = (ROOT / "src" / "openfooty" / "source_skip_records.py").read_text(encoding="utf-8")
     assert '"provider_requests_attempted": 0' in helper
     assert "GLOBAL_SWITCH_OFF" in helper
     assert "SOURCE_SWITCH_OFF" in helper
