@@ -48,7 +48,8 @@ The switch command edits `config/source_controls.json` in the current checkout. 
 | Football-Data.co.uk | ON | Qualification and permission follow-up only |
 | open-matchday | ON | Qualification only |
 | worldcup26.ir | ON | Qualification only |
-| OpenFootAPI | ON | Public-demo qualification only |\n| SportsAPI Pro | ON | Bounded qualification only |
+| OpenFootAPI | ON | Public-demo qualification only |
+| SportsAPI Pro | ON | Bounded qualification only |
 
 ON means the source may perform only the listed operation. It does not mean the source is approved for production, canonical ingestion, prediction, or training.
 
