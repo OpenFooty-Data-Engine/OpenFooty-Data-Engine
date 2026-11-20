@@ -1,0 +1,245 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/CyGhJa002/OpenFooty-Data-Engine/blob/main/docs/source_capability_matrix.v1.schema.json",
+  "title": "OpenFooty source capability matrix v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "milestone",
+    "title",
+    "generated_at_utc",
+    "baseline_ref",
+    "baseline_commit",
+    "purpose",
+    "interpretation",
+    "global_safety_rules",
+    "sources",
+    "p1_acceptance"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "milestone": {
+      "const": "P1"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "generated_at_utc": {
+      "type": "string",
+      "format": "date"
+    },
+    "baseline_ref": {
+      "const": "main"
+    },
+    "baseline_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1
+    },
+    "interpretation": {
+      "type": "object",
+      "required": [
+        "advertised",
+        "observed",
+        "implementation_status",
+        "model_use",
+        "unknown_values"
+      ],
+      "properties": {
+        "advertised": {
+          "type": "string"
+        },
+        "observed": {
+          "type": "string"
+        },
+        "implementation_status": {
+          "type": "string"
+        },
+        "model_use": {
+          "type": "string"
+        },
+        "unknown_values": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "global_safety_rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 8,
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "p1_acceptance": {
+      "type": "object",
+      "required": [
+        "matrix_covers_all_configured_sources",
+        "advertised_and_observed_capabilities_separated",
+        "implementation_access_freshness_provenance_and_model_use_recorded",
+        "automated_schema_and_config_reconciliation_tests",
+        "review_of_each_evidence_reference",
+        "live_provider_requests",
+        "production_ingestion_or_model_use"
+      ],
+      "properties": {
+        "matrix_covers_all_configured_sources": {
+          "type": "boolean"
+        },
+        "advertised_and_observed_capabilities_separated": {
+          "type": "boolean"
+        },
+        "implementation_access_freshness_provenance_and_model_use_recorded": {
+          "type": "boolean"
+        },
+        "automated_schema_and_config_reconciliation_tests": {
+          "type": "string",
+          "minLength": 1
+        },
+        "review_of_each_evidence_reference": {
+          "type": "string",
+          "minLength": 1
+        },
+        "live_provider_requests": {
+          "type": "boolean"
+        },
+        "production_ingestion_or_model_use": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "required": [
+        "source_id",
+        "source_type",
+        "control",
+        "advertised_capabilities",
+        "observed_evidence",
+        "implementation",
+        "access_restrictions",
+        "freshness",
+        "provenance",
+        "model_use",
+        "next_evidence",
+        "evidence_refs"
+      ],
+      "properties": {
+        "source_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "control": {
+          "$ref": "#/$defs/control"
+        },
+        "advertised_capabilities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "observed_evidence": {
+          "type": "object"
+        },
+        "implementation": {
+          "type": "object"
+        },
+        "access_restrictions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "freshness": {
+          "type": "object"
+        },
+        "provenance": {
+          "type": "object"
+        },
+        "model_use": {
+          "$ref": "#/$defs/model_use"
+        },
+        "next_evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "control": {
+      "type": "object",
+      "required": [
+        "enabled",
+        "allowed_operations",
+        "rights_status"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "allowed_operations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "rights_status": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": true
+    },
+    "model_use": {
+      "type": "object",
+      "required": [
+        "training",
+        "evaluation",
+        "prediction"
+      ],
+      "properties": {
+        "training": {
+          "type": "string"
+        },
+        "evaluation": {
+          "type": "string"
+        },
+        "prediction": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}
