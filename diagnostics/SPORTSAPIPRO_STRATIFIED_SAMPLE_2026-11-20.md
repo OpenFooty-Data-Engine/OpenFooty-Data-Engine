@@ -19,9 +19,9 @@ The sample was generated from the private full-pagination artifact for workflow 
 | Unique competitions represented in sample | 534 |
 | Sample share of eligible frame | 8.9% |
 
-Frame SHA-256: `9cbb5feff69bd5fa9a0b3f72a2434754a0bb64bacd93fd8c5cc1682810f507e1`
+Frame SHA-256: `d4c4dc263e694bfea6598f36ff942188bad9ef1e1fcc85a5d3556cb675eb2fec`
 
-Private manifest SHA-256: `6488f806166d4c100b0ea827009c3c988792e4840bbcd5886e02c8b155d26435`
+Private manifest SHA-256: `466868e1c84c2a2ec4a7c3fb9ae12775980450be3b5c90a4b0391fdbbc0f0400`
 
 Sampling seed: `20261120`
 
@@ -47,7 +47,11 @@ Sampling seed: `20261120`
 | South America | 1 | 1 |
 | **Total** | **32** | **6** |
 
-The sample includes all 139 country codes and all four unmapped category strata.
+The sample includes all 139 country codes and all four unmapped category strata. No target-day event in the source artifact lacked a unique-tournament ID or provider userCount; the sampler nevertheless retains an explicit UNRANKED path for future incomplete records.
+
+## Competition metadata exceptions
+
+All 6,149 target-day events have a unique-tournament ID and a provider popularity count in this capture. No events were classified as UNRANKED. The sampler now retains future records with missing competition metadata in an explicit UNRANKED stratum rather than excluding them.
 
 ## Temporal status anomaly
 
@@ -74,7 +78,7 @@ The design weight is the reciprocal of this probability. The manifest records th
 - The sample is designed for weighted analysis; an accuracy percentage or confidence interval must wait until evidence is collected and adjudicated.
 - Provider source independence must be checked before two sources are counted as separate confirmations.
 - The event-level manifest contains provider identifiers and fixture details. It is retained separately as private evidence and is not committed to the repository.
-- The manual Actions workflow's first attempt downloaded the source artifact but failed before sample generation because the package was not installed. PR #256 added the install step. This report was generated offline from the downloaded private artifact; no successful Actions sample artifact is claimed.
+- The first Actions attempt downloaded the source artifact but failed because the package was not installed; PR #256 fixed installation. The next attempt used pre-PR #257 code and failed on an event whose competition country was unmapped. PR #261 now preserves incomplete competition metadata and corrects frame/manifest hash coverage. This aggregate was regenerated offline from the downloaded private artifact; a successful Actions sample artifact from the updated code is still pending.
 
 ## Safety
 
