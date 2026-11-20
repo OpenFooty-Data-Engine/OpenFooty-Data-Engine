@@ -2,8 +2,10 @@ import json
 
 from openfooty.adapters.openligadb import (
     OpenLigaDBAdapter,
+    parse_goal_observations,
     parse_match_observations,
     parse_shared_observations,
+    parse_supplemental_observations,
 )
 from openfooty.csv_store import CsvStore
 
@@ -136,6 +138,10 @@ def test_collection_polls_change_markers_and_skips_unchanged(tmp_path):
                     "pointsTeam2": 0,
                 }],
             }]
+        if any(path.startswith(prefix) for prefix in (
+            "/getavailableteams/", "/getbltable/", "/getgoalgetters/", "/getavailablegroups/"
+        )):
+            return []
         raise AssertionError(path)
 
     store = CsvStore(tmp_path / "csv")
@@ -145,9 +151,9 @@ def test_collection_polls_change_markers_and_skips_unchanged(tmp_path):
     assert first["records_seen"] == 1
     assert first["records_written_or_updated"] == 1
     assert first["records_retained"] == 1
-    assert first["shared_observations_seen"] == 12
-    assert first["shared_observations_retained"] == 12
-    assert len(store.read("source_observations")) == 12
+    assert first["shared_observations_seen"] == 18
+    assert first["shared_observations_retained"] == 18
+    assert len(store.read("source_observations")) == 18
     assert any(row["dataset"] == "results" for row in store.read("source_observations"))
     assert first["prediction_ready"] is False
     observations_path = store.path_for("provider_match_observations")
@@ -161,8 +167,8 @@ def test_collection_polls_change_markers_and_skips_unchanged(tmp_path):
     assert second["records_written_or_updated"] == 0
     assert second["records_retained"] == 1
     assert second["shared_observations_seen"] == 0
-    assert second["shared_observations_retained"] == 12
-    assert len(restored_store.read("source_observations")) == 12
+    assert second["shared_observations_retained"] == 18
+    assert len(restored_store.read("source_observations")) == 18
     assert observations_path.read_bytes() == observations_before
     unchanged = [item for item in second["skipped_competitions"] if item["shortcut"] == "pl"]
     assert unchanged[0]["reason"] == "unchanged_since_last_poll"
@@ -190,6 +196,10 @@ def test_collection_refreshes_when_group_marker_changes(tmp_path):
                 "team2": {"teamId": 20, "teamName": "Beta"},
                 "matchResults": [],
             }]
+        if any(path.startswith(prefix) for prefix in (
+            "/getavailableteams/", "/getbltable/", "/getgoalgetters/", "/getavailablegroups/"
+        )):
+            return []
         raise AssertionError(path)
 
     store = CsvStore(tmp_path / "csv")
@@ -237,6 +247,10 @@ def test_collection_covers_all_eight_observed_target_competitions(tmp_path):
                     "team2": {"teamId": 200 + index, "teamName": "Away"},
                     "matchResults": [],
                 }]
+        if any(path.startswith(prefix) for prefix in (
+            "/getavailableteams/", "/getbltable/", "/getgoalgetters/", "/getavailablegroups/"
+        )):
+            return []
         raise AssertionError(path)
 
     store = CsvStore(tmp_path / "csv")
@@ -253,3 +267,57 @@ def test_collection_covers_all_eight_observed_target_competitions(tmp_path):
     assert set(report["target_shortcuts_missing_from_catalogue"]) == (
         set(CANDIDATE_SHORTCUTS) - set(available)
     )
+
+
+def test_parse_supplemental_season_data_and_goal_events():
+    supplemental = parse_supplemental_observations(
+        _league(),
+        {
+            "teams": [{
+                "teamId": 10, "teamName": "Alpha", "shortName": "A",
+                "teamIconUrl": "https://example.invalid/a.svg",
+            }],
+            "standings": [{
+                "teamInfoId": 10, "teamName": "Alpha", "points": 12,
+                "matches": 5, "won": 4, "draw": 0, "lost": 1,
+                "goals": 9, "opponentGoals": 3, "goalDiff": 6,
+            }],
+            "goalgetters": [{
+                "goalGetterId": 77, "goalGetterName": "Player A", "goalCount": 5,
+            }],
+            "matchdays": [{
+                "groupID": 900, "groupName": "Matchday 1", "groupOrderID": 1,
+            }],
+            "result_types": [{
+                "id": 2, "name": "Final score", "kind": "After90Minutes",
+            }],
+        },
+        retrieved_at_utc="2026-11-20T10:00:00Z",
+    )
+    by_dataset = {}
+    for row in supplemental:
+        by_dataset.setdefault(row["dataset"], []).append(row)
+    assert set(by_dataset) == {
+        "teams", "standings", "goalgetters", "matchdays", "result_types"
+    }
+    assert any(row["field_name"] == "teamIconUrl" for row in by_dataset["teams"])
+    assert any(row["field_name"] == "goalCount" and row["observed_value"] == "5" for row in by_dataset["goalgetters"])
+    assert all(row["source_id"] == "openligadb" for row in supplemental)
+    assert all(row["observed_at_utc"] == "2026-11-20T10:00:00Z" for row in supplemental)
+
+    goals = parse_goal_observations(
+        _league(),
+        [{
+            "matchID": 123,
+            "goals": [{
+                "goalID": 4, "matchMinute": 27, "goalGetterName": "Player A",
+                "scoreTeam1": 1, "scoreTeam2": 0, "isPenalty": False,
+                "isOwnGoal": False,
+            }],
+        }],
+        retrieved_at_utc="2026-11-20T10:00:00Z",
+    )
+    assert {row["field_name"] for row in goals} >= {
+        "goalID", "matchMinute", "goalGetterName", "isPenalty", "isOwnGoal"
+    }
+    assert all(row["dataset"] == "goals" for row in goals)
