@@ -15,9 +15,9 @@
 
 [PR #277](https://github.com/CyGhJa002/OpenFooty-Data-Engine/pull/277) added a private field-level summary to the Actions artifact.
 
-Latest offline workflow run: [#44827089610](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44827089610), artifact `sportsapipro-stratified-fixture-sample-44827089610` (ID `14675095642`).
+Latest offline workflow run: [#44828013969](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44828013969), artifact `sportsapipro-stratified-fixture-sample-44828013969` (ID `14674027830`).
 
-The private artifact contains 548 manifest rows, 548 six-field templates, 548 verification records and a machine-readable verification summary. Five sampled anomaly records contain source evidence:
+The private artifact contains 548 manifest rows, 548 six-field templates, 548 verification records and a machine-readable verification summary. Six sampled anomaly records contain source evidence:
 
 1. **AEZ Zakakiou–Kedros Ayia Marina Skylloura:** Cyprus FA schedule supports the pairing/date and 14:30 Cyprus local kickoff (= 12:30 UTC); the source lists it as scheduled, contradicting the provider's prior-day `finished` status.
 2. **Chadlington–Stonesfield:** official Hartwell & Witney District League page confirms the pairing, Premier Division, 21 Nov 2026 at 14:00 GMT and an away walkover.
@@ -52,6 +52,7 @@ At 01:10 EAT, the first natural freshness capture (06:00 UTC / 09:00 EAT) is not
 - [PR #271](https://github.com/CyGhJa002/OpenFooty-Data-Engine/pull/271) preserves the exact SportsAPI Pro value for each of the six fields, requires each evidence item to include the source-observed value, and rejects provider-value edits that differ from the private manifest.
 - [PR #271] also adds a deterministic private verification-template generator and includes the template in the stratified-sample Actions artifact.
 - [PR #274](https://github.com/CyGhJa002/OpenFooty-Data-Engine/pull/274) records new public publisher disclosures for Stadiro/SportStatsAPI, TopikoScore, Sofascore and CheckLive. These findings do not establish event-level technical independence; no source family was upgraded to `verified_independent`.
+- [PR #282](https://github.com/CyGhJa002/OpenFooty-Data-Engine/pull/282) corrected the Mineros evidence join to use the provider's exact `tournament_name` (`Grupo 4`) separately from `unique_tournament_name` (`Liga TDP Femenil`); the offline workflow then completed successfully.
 
 ### Private verification template generated and checked
 
