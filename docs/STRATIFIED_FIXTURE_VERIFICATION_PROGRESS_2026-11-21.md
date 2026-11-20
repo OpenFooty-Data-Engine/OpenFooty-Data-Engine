@@ -6,30 +6,33 @@
 
 ## Scope and interpretation
 
-## Current status — 27 structured fixture records (21 Nov 2026, 01:58 EAT)
+## Current status — 29 structured fixture records (21 Nov 2026, 02:09 EAT)
 
-The seven sampled temporal anomalies and 20 broad schedule/publisher checks are now represented in the private six-field verification ledger.
+The seven sampled temporal anomalies and 22 broad schedule/publisher checks are now represented in the private six-field verification ledger.
 
-- Latest offline workflow run: [#44833448901](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44833448901), private artifact `sportsapipro-stratified-fixture-sample-44833448901` (ID `14676487271`).
-- Artifact inspection confirms 548 manifest rows, 548 verification records and 27 records with structured evidence.
-- **159 of 3,288 field outcomes are populated; 3,129 remain `not_checked`.** The 521 fixtures without any structured evidence remain pending.
-- **35 source families** appear in the evidence; all 35 remain `unknown`. Verified-independent family count is zero.
+- Latest offline workflow run: [#44834078073](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44834078073), private artifact `sportsapipro-stratified-fixture-sample-44834078073` (ID `14678165579`).
+- Artifact inspection confirms 548 manifest rows, 548 verification records and 29 records with structured evidence.
+- **171 of 3,288 field outcomes are populated; 3,117 remain `not_checked`.** The 519 fixtures without any structured evidence remain pending.
+- **37 source families** appear in the evidence; all 37 remain `unknown`. Verified-independent family count is zero.
 - Status adjudications: **12 scheduled, 6 postponed, 3 awarded and 1 walkover** (22 classified fixtures). Dymbëdhëta–Antigonean remains `not_found` within the three official FSHF reports reviewed; it is included in the evidence records but is not treated as a confirmed fixture.
 - AMS Nikopoli B–Makedonikos Litis B is **awarded** based on the current official EPS Macedonia programme (`3–0 α.α.`); its actual kickoff remains uncertain.
 - Mineros de Zacatecas Femenil–Agaveros is supported as a scheduled 21 Nov fixture by the NTR Zacatecas preview; its kickoff remains uncertain because the preview gives no time and aggregator upstream independence is unknown.
-- Four further official schedule checks were added and joined to the private manifest:
+- Four additional official schedule checks were added and joined to the private manifest:
   - **FC Dallas–Portland Timbers:** MLS official playoff preview gives 21 Nov, 4 pm ET (=21:00 UTC), Toyota Stadium, Frisco, Texas; scheduled.
   - **Empoli–Pisa:** Lega B official Serie BKT calendar gives 21 Nov, 19:30 Italy local (=18:30 UTC); scheduled.
   - **AIK–Degerfors IF:** Swedish FA official Allsvenskan schedule gives 21 Nov, 15:00 Sweden local (=14:00 UTC); scheduled.
   - **Omonia Aradippou–Pafos FC:** Cyprus FA official matchweek 10 schedule gives 21 Nov, 16:00 Cyprus local (=14:00 UTC); scheduled.
-- Field-level detail: kickoff has 16 matches, 7 uncertain, 3 mismatches and 1 not-found; status has 24 matches, 2 mismatches and 1 not-found. Other unpopulated country fields remain `not_checked`.
+- Two further league-publisher checks were added:
+  - **Jeonbuk Hyundai Motors–FC Seoul:** K League official round 36 schedule gives 21 Nov, 14:00 Korea local (=05:00 UTC), matching the provider kickoff.
+  - **Bendel Insurance FC–Doma United FC:** NPFL official event page lists 22 Nov, 16:00 Nigeria local (=15:00 UTC), while the provider snapshot lists 21 Nov 15:00 UTC. The time-of-day aligns but the date differs; the kickoff field is recorded as `mismatch`, not normalized.
+- Field-level detail: kickoff has 17 matches, 7 uncertain, 4 mismatches and 1 not-found; status has 26 matches, 2 mismatches and 1 not-found. Three country fields remain `not_checked`.
 - The generated summary explicitly reports `NOT_ESTIMABLE_FROM_CURRENT_DESIGN` for the confidence interval.
 
-These 27 fixtures are a targeted evidence-development subset, not a random sample and not an accuracy estimate. Do not calculate a weighted accuracy rate from them. No provider/API requests were made.
+These 29 fixtures are a targeted evidence-development subset, not a random sample and not an accuracy estimate. Do not calculate a weighted accuracy rate from them. No provider/API requests were made.
 
 ### Next freshness checkpoint
 
-The natural freshness captures are scheduled for 06:00 and 18:00 UTC (09:00 and 21:00 EAT). At 01:58 EAT, the first capture is still ahead. Inspect the natural 09:00 EAT run and its artifact; then inspect the 21:00 EAT capture. Do not manually dispatch the provider freshness workflow.
+The natural freshness captures are scheduled for 06:00 and 18:00 UTC (09:00 and 21:00 EAT). At 02:09 EAT, the first capture is still ahead. Inspect the natural 09:00 EAT run and its artifact; then inspect the 21:00 EAT capture. Do not manually dispatch the provider freshness workflow.
 
 
 ## Historical checkpoint — anomaly-only evidence (21 Nov 2026, 01:10 EAT; superseded by current status above)
