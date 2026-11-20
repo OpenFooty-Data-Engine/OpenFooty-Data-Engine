@@ -336,3 +336,65 @@ def test_sportsapipro_probe_fetches_reported_last_page(tmp_path, monkeypatch):
     last = next(item for item in report["results"]
                 if item["name"] == "next_day_schedule_last_page")
     assert last["schedule_summary"]["page"] == 3
+
+
+
+def test_sportsapipro_schedule_audit_reports_page_and_date_overlaps(tmp_path):
+    samples = {
+        "next_day_schedule": [1, 2, 3],
+        "next_day_schedule_page_2": [4, 5],
+        "next_day_schedule_last_page": [6],
+        "previous_day_schedule": [1, 2, 7],
+        "following_day_schedule": [2, 3, 8],
+    }
+    results = []
+    for name, ids in samples.items():
+        filename = f"{name}.raw"
+        (tmp_path / filename).write_text(
+            json.dumps({"events": [{"id": value} for value in ids]}),
+            encoding="utf-8",
+        )
+        page = (
+            1 if name in {"next_day_schedule", "previous_day_schedule"}
+            else 2 if name == "next_day_schedule_page_2"
+            else 3 if name == "next_day_schedule_last_page"
+            else 1
+        )
+        results.append({
+            "name": name,
+            "raw_file": filename,
+            "schedule_summary": {
+                "page": page,
+                "total_pages": 27,
+                "requested_date_utc": (
+                    "2026-11-20" if name == "previous_day_schedule"
+                    else "2026-11-22" if name == "following_day_schedule"
+                    else "2026-11-21"
+                ),
+            },
+        })
+
+    audit = candidate_source_probes._audit_schedule_results(results, tmp_path)
+    page_audit = audit["page_sampling"]
+    assert page_audit["sampled_pages"] == [1, 2, 3]
+    assert page_audit["total_pages_reported"] == 27
+    assert page_audit["all_pages_fetched"] is False
+    assert page_audit["sampled_event_rows"] == 6
+    assert page_audit["sampled_unique_event_ids"] == 6
+    assert page_audit["duplicate_event_ids_across_sampled_pages"] == 0
+    assert page_audit["pairwise_event_id_overlaps"] == {
+        "next_day_schedule::next_day_schedule_page_2": 0,
+        "next_day_schedule::next_day_schedule_last_page": 0,
+        "next_day_schedule_page_2::next_day_schedule_last_page": 0,
+    }
+    date_audit = audit["date_endpoint_sampling"]
+    assert date_audit["requested_dates"] == {
+        "previous_day_schedule": "2026-11-20",
+        "next_day_schedule": "2026-11-21",
+        "following_day_schedule": "2026-11-22",
+    }
+    assert date_audit["pairwise_event_id_overlaps"] == {
+        "previous_day_schedule::next_day_schedule": 2,
+        "previous_day_schedule::following_day_schedule": 1,
+        "next_day_schedule::following_day_schedule": 2,
+    }

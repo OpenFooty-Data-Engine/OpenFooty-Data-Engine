@@ -148,6 +148,90 @@ def _schedule_summary(payload: dict, target_date: str) -> dict:
     }
 
 
+def _audit_schedule_results(results: list[dict], output_dir: Path) -> dict:
+    """Compare the bounded schedule samples without treating them as a full import."""
+    schedule_results = {
+        item["name"]: item for item in results
+        if item.get("schedule_summary") and item.get("raw_file")
+    }
+
+    def event_ids(name: str) -> set:
+        item = schedule_results.get(name)
+        if not item:
+            return set()
+        path = output_dir / item["raw_file"]
+        if not path.is_file():
+            return set()
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+            return set()
+        return {
+            event.get("id") for event in payload.get("events", [])
+            if isinstance(event, dict) and event.get("id") is not None
+        }
+
+    def pairwise_overlaps(names: list[str]) -> dict[str, int]:
+        overlaps = {}
+        for index, left_name in enumerate(names):
+            left_ids = event_ids(left_name)
+            for right_name in names[index + 1:]:
+                right_ids = event_ids(right_name)
+                overlaps[f"{left_name}::{right_name}"] = len(left_ids & right_ids)
+        return overlaps
+
+    page_names = [
+        name for name in (
+            "next_day_schedule", "next_day_schedule_page_2",
+            "next_day_schedule_last_page",
+        ) if name in schedule_results
+    ]
+    date_names = [
+        name for name in (
+            "previous_day_schedule", "next_day_schedule",
+            "following_day_schedule",
+        ) if name in schedule_results
+    ]
+    page_ids = [event_ids(name) for name in page_names]
+    sampled_page_union = set().union(*page_ids) if page_ids else set()
+    sampled_page_rows = sum(len(ids) for ids in page_ids)
+    first_summary = schedule_results.get("next_day_schedule", {}).get(
+        "schedule_summary", {}
+    )
+    total_pages = first_summary.get("total_pages")
+    sampled_pages = sorted(
+        summary.get("page") for name, item in schedule_results.items()
+        if name in page_names
+        for summary in [item["schedule_summary"]]
+        if isinstance(summary.get("page"), int)
+    )
+    return {
+        "page_sampling": {
+            "sampled_pages": sampled_pages,
+            "total_pages_reported": total_pages,
+            "all_pages_fetched": bool(
+                isinstance(total_pages, int)
+                and set(range(1, total_pages + 1)).issubset(set(sampled_pages))
+            ),
+            "sampled_event_rows": sampled_page_rows,
+            "sampled_unique_event_ids": len(sampled_page_union),
+            "duplicate_event_ids_across_sampled_pages": (
+                sampled_page_rows - len(sampled_page_union)
+            ),
+            "pairwise_event_id_overlaps": pairwise_overlaps(page_names),
+        },
+        "date_endpoint_sampling": {
+            "requested_dates": {
+                name: schedule_results[name]["schedule_summary"].get(
+                    "requested_date_utc"
+                )
+                for name in date_names
+            },
+            "pairwise_event_id_overlaps": pairwise_overlaps(date_names),
+        },
+    }
+
+
 def probe_source(source_id: str, output_dir: Path, *, opener: Callable = urlopen,
                  control_path: str | Path | None = None) -> dict:
     """Fetch small public qualification samples, with the source gate before each request."""
@@ -204,8 +288,9 @@ def probe_source(source_id: str, output_dir: Path, *, opener: Callable = urlopen
             "following_day_schedule", "next_day_schedule_page_2",
         } and body and status == 200:
             try:
+                endpoint_date = url.split("/api/schedule/", 1)[1].split("?", 1)[0]
                 result["schedule_summary"] = _schedule_summary(
-                    json.loads(body.decode("utf-8")), schedule_date
+                    json.loads(body.decode("utf-8")), endpoint_date
                 )
             except (UnicodeDecodeError, json.JSONDecodeError):
                 pass
@@ -284,6 +369,8 @@ def probe_source(source_id: str, output_dir: Path, *, opener: Callable = urlopen
             "A successful HTTP response does not establish upstream rights, freshness, completeness, or model-use permission.",
         ],
     }
+    if source_id == "sportsapipro":
+        report["schedule_audit"] = _audit_schedule_results(results, output_dir)
     (output_dir / "qualification_report.json").write_text(
         json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
