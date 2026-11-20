@@ -1,10 +1,30 @@
 import json
 from pathlib import Path
 
+import pytest
+from jsonschema import Draft202012Validator, FormatChecker
+
 
 ROOT = Path(__file__).resolve().parents[1]
 MATRIX_PATH = ROOT / "docs" / "source_capability_matrix.v1.json"
 CONTROLS_PATH = ROOT / "config" / "source_controls.json"
+SCHEMA_PATH = ROOT / "docs" / "source_capability_matrix.v1.schema.json"
+
+def _reject_duplicate_keys(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"Duplicate JSON key: {key}")
+        result[key] = value
+    return result
+
+
+def _load_json_strict(path: Path):
+    return json.loads(
+        path.read_text(encoding="utf-8"),
+        object_pairs_hook=_reject_duplicate_keys,
+    )
+
 
 REQUIRED_SOURCE_FIELDS = {
     "source_id",
@@ -91,3 +111,32 @@ def test_matrix_schema_metadata_and_nested_field_types():
         assert isinstance(source["freshness"], dict)
         assert isinstance(source["provenance"], dict)
         assert all(isinstance(value, str) for value in source["model_use"].values())
+
+
+
+def test_capability_matrix_and_schema_reject_duplicate_json_keys(tmp_path):
+    _load_json_strict(MATRIX_PATH)
+    _load_json_strict(SCHEMA_PATH)
+
+    duplicate_file = tmp_path / "duplicate.json"
+    duplicate_file.write_text(
+        '{"source_id": "openfootapi", "source_id": "statsbomb"}',
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="Duplicate JSON key"):
+        _load_json_strict(duplicate_file)
+
+
+def test_capability_matrix_passes_formal_json_schema():
+    matrix = _load_json_strict(MATRIX_PATH)
+    schema = _load_json_strict(SCHEMA_PATH)
+
+    Draft202012Validator.check_schema(schema)
+    validator = Draft202012Validator(schema, format_checker=FormatChecker())
+    errors = sorted(
+        validator.iter_errors(matrix),
+        key=lambda error: (list(error.absolute_path), error.message),
+    )
+    assert not errors, "\n".join(
+        f"{list(error.absolute_path)}: {error.message}" for error in errors
+    )
