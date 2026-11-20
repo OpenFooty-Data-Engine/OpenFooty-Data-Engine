@@ -3634,6 +3634,110 @@
           ]
         }
       }
+    },
+    {
+      "fixture": {
+        "home_team_name": "FC Ordino",
+        "away_team_name": "Penya Encarnada d'Andorra",
+        "tournament_name": "Primera Divisio",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "faf",
+              "source_family_id": "unresolved:faf",
+              "independence_status": "unknown",
+              "url": "https://www.faf.ad/pnfg/NPcd/NFG_VisCompeticiones_Grupo?&cod_primaria=1000123&codequipo=101987&codgrupo=729972",
+              "retrieved_at_utc": "2026-11-20T23:31:43Z",
+              "observed_value": "FC Ordino",
+              "observation_note": "Official FAF competition-group page lists FC Ordino as the home team."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "faf",
+              "source_family_id": "unresolved:faf",
+              "independence_status": "unknown",
+              "url": "https://www.faf.ad/pnfg/NPcd/NFG_VisCompeticiones_Grupo?&cod_primaria=1000123&codequipo=101987&codgrupo=729972",
+              "retrieved_at_utc": "2026-11-20T23:31:43Z",
+              "observed_value": "Penya Encarnada d'Andorra",
+              "observation_note": "Official FAF competition-group page lists Penya Encarnada d'Andorra as the away team."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "faf",
+              "source_family_id": "unresolved:faf",
+              "independence_status": "unknown",
+              "url": "https://www.faf.ad/pnfg/NPcd/NFG_VisCompeticiones_Grupo?&cod_primaria=1000123&codequipo=101987&codgrupo=729972",
+              "retrieved_at_utc": "2026-11-20T23:31:43Z",
+              "observed_value": "Lliga Multisegur Assegurances, temporada 2026-2027",
+              "observation_note": "Official Andorran top-flight competition branding corresponds to provider's Primera Divisio."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "faf",
+              "source_family_id": "unresolved:faf",
+              "independence_status": "unknown",
+              "url": "https://www.faf.ad/pnfg/NPcd/NFG_VisCompeticiones_Grupo?&cod_primaria=1000123&codequipo=101987&codgrupo=729972",
+              "retrieved_at_utc": "2026-11-20T23:31:43Z",
+              "observed_value": "Federació Andorrana de Futbol; Andorra",
+              "observation_note": "Official national federation competition group."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "faf",
+              "source_family_id": "unresolved:faf",
+              "independence_status": "unknown",
+              "url": "https://www.faf.ad/pnfg/NPcd/NFG_VisCompeticiones_Grupo?&cod_primaria=1000123&codequipo=101987&codgrupo=729972",
+              "retrieved_at_utc": "2026-11-20T23:31:43Z",
+              "observed_value": "Jornada 9: FC Ordino–Penya Encarnada d'Andorra, 21-11-2026 20:00",
+              "observation_note": "Official FC Ordino competition-group schedule lists the exact fixture on 21 November at 20:00 Andorra local time (CET, UTC+01:00), which converts to 19:00 UTC."
+            },
+            {
+              "source_id": "faf",
+              "source_family_id": "unresolved:faf",
+              "independence_status": "unknown",
+              "url": "https://www.faf.ad/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=1772&codgrupo=729972",
+              "retrieved_at_utc": "2026-11-20T23:31:43Z",
+              "observed_value": "Jornada 9: FC Ordino–Penya Encarnada d'Andorra, 21-11-2026 20:00",
+              "observation_note": "Penya Encarnada's own official competition-group schedule independently displays the same 21 November 20:00 local kickoff; both club views are served by the same federation publisher and are not counted as independent source families."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "adjudication": "scheduled",
+          "evidence": [
+            {
+              "source_id": "faf",
+              "source_family_id": "unresolved:faf",
+              "independence_status": "unknown",
+              "url": "https://www.faf.ad/pnfg/NPcd/NFG_VisCompeticiones_Grupo?&cod_primaria=1000123&codequipo=101987&codgrupo=729972",
+              "retrieved_at_utc": "2026-11-20T23:31:43Z",
+              "observed_value": "Jornada 9, score blank: FC Ordino–Penya Encarnada d'Andorra",
+              "observation_note": "The official competition-group page lists the match as upcoming with no score."
+            }
+          ]
+        }
+      }
     }
   ]
 }
