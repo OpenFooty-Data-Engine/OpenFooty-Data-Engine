@@ -122,6 +122,17 @@ def main() -> None:
     coverage_parser.add_argument("--season", default="2026-27")
     coverage_parser.add_argument("--freshness-days", type=int, default=21)
 
+    schedule_diff_parser = subparsers.add_parser(
+        "schedule-diff",
+        help="Compare two local raw schedule snapshots without making provider requests",
+    )
+    schedule_diff_parser.add_argument("previous_snapshot")
+    schedule_diff_parser.add_argument("current_snapshot")
+    schedule_diff_parser.add_argument("--requested-date-utc")
+    schedule_diff_parser.add_argument("--previous-captured-at-utc")
+    schedule_diff_parser.add_argument("--current-captured-at-utc")
+    schedule_diff_parser.add_argument("--output")
+
     args = parser.parse_args()
 
     if args.command == "source-status":
@@ -435,6 +446,33 @@ def main() -> None:
             "report": str(output_path),
             "summary": report["summary"],
         }, sort_keys=True))
+    elif args.command == "schedule-diff":
+        from .schedule_freshness import compare_schedule_files
+
+        try:
+            report = compare_schedule_files(
+                args.previous_snapshot,
+                args.current_snapshot,
+                requested_date_utc=args.requested_date_utc,
+                previous_captured_at_utc=args.previous_captured_at_utc,
+                current_captured_at_utc=args.current_captured_at_utc,
+            )
+        except (OSError, ValueError, json.JSONDecodeError) as error:
+            print(json.dumps({
+                "decision": "SCHEDULE_DIFF_FAILED",
+                "error": str(error),
+                "provider_requests_attempted": 0,
+            }, indent=2))
+            raise SystemExit(2) from error
+
+        if args.output:
+            output_path = Path(args.output)
+            output_path.parent.mkdir(parents=True, exist_ok=True)
+            output_path.write_text(
+                json.dumps(report, indent=2, sort_keys=True) + "\n",
+                encoding="utf-8",
+            )
+        print(json.dumps(report, indent=2, sort_keys=True))
     elif args.command == "status":
         from . import __version__
         print(
