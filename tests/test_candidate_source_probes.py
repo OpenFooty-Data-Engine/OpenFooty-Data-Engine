@@ -292,6 +292,53 @@ def test_sportsapipro_schedule_summary_tracks_utc_date_boundaries_and_duplicates
     assert summary["provider_timezone"]["name"] == "America/New_York"
 
 
+
+def test_sportsapipro_utc_day_selection_uses_half_open_utc_interval_and_deduplicates():
+    from datetime import datetime, timezone
+
+    def timestamp(value):
+        return int(datetime.fromisoformat(value.replace("Z", "+00:00")).timestamp())
+
+    events = [
+        {"id": "before", "startTimestamp": timestamp("2026-11-20T23:59:59Z")},
+        {"id": "at_start", "startTimestamp": timestamp("2026-11-21T00:00:00Z"),
+         "status": {"type": "notstarted"}},
+        {"id": "at_end_minus", "startTimestamp": timestamp("2026-11-21T23:59:59Z"),
+         "status": {"type": "notstarted"}},
+        {"id": "at_end", "startTimestamp": timestamp("2026-11-22T00:00:00Z")},
+        {"id": "duplicate", "startTimestamp": timestamp("2026-11-21T12:00:00Z"),
+         "status": {"type": "notstarted"}},
+        {"id": "duplicate", "startTimestamp": timestamp("2026-11-21T12:00:00Z"),
+         "status": {"type": "finished"}},
+        {"startTimestamp": timestamp("2026-11-21T18:00:00Z"),
+         "status": {"type": "unknown"}},
+        {"id": "bad_timestamp", "startTimestamp": None},
+    ]
+
+    summary = candidate_source_probes._utc_day_selection_summary(
+        events, "2026-11-21"
+    )
+
+    assert summary["interval_start_utc_inclusive"] == "2026-11-21T00:00:00+00:00"
+    assert summary["interval_end_utc_exclusive"] == "2026-11-22T00:00:00+00:00"
+    assert summary["selected_event_rows"] == 5
+    assert summary["selected_unique_event_ids"] == 3
+    assert summary["selected_unique_event_count_including_missing_ids"] == 4
+    assert summary["duplicate_selected_event_ids"] == 1
+    assert summary["missing_event_ids"] == 1
+    assert summary["invalid_or_missing_start_timestamps"] == 1
+    assert summary["excluded_before_utc_day"] == 1
+    assert summary["excluded_after_utc_day"] == 1
+    assert summary["selected_status_counts"] == {
+        "notstarted": 2, "unknown": 1
+    }
+
+
+def test_sportsapipro_utc_day_selection_rejects_invalid_date():
+    with pytest.raises(ValueError, match="Invalid UTC target date"):
+        candidate_source_probes._utc_day_selection_summary([], "21-11-2026")
+
+
 def test_safe_response_headers_excludes_credentials_and_cookies():
     headers = {
         "Content-Type": "application/json",
