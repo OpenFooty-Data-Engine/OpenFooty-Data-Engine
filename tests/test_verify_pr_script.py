@@ -31,11 +31,11 @@ if [[ "$1" == "--version" ]]; then
 fi
 if [[ "$1 $2" == "-m pytest" ]]; then
   echo "fake pytest output"
-  exit "\${FAKE_PYTEST_RC:-0}"
+  exit "${FAKE_PYTEST_RC:-0}"
 fi
 if [[ "$1 $2" == "-m ruff" ]]; then
   echo "fake ruff output"
-  exit "\${FAKE_RUFF_RC:-0}"
+  exit "${FAKE_RUFF_RC:-0}"
 fi
 exit 99
 """,
