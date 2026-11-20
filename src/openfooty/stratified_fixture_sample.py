@@ -241,6 +241,8 @@ def write_outputs(evidence_dir, output_dir, source_run_id, seed):
         f"- Requested UTC date: {summary['requested_date_utc']}",
         f"- Eligible frame: {summary['frame_event_count']:,} events",
         f"- Sample: {summary['sample_event_count']:,} events across {summary['strata_count']:,} non-empty strata",
+        f"- Snapshot captured at: {summary['snapshot_captured_at_utc']}",
+        f"- Future-kickoff status anomalies: {summary['temporal_status_anomaly_count_in_frame']} in frame; {summary['temporal_status_anomaly_count_in_sample']} in sample",
         f"- Countries: {summary['country_count_in_sample']} of {summary['country_count_in_frame']}",
         f"- Unmapped country-code events: {summary['unmapped_country_event_count']} in frame; {summary['unmapped_country_sample_count']} in sample",
         f"- Unique competitions: {summary['unique_competitions_in_sample']} of {summary['unique_competitions_in_frame']}",
