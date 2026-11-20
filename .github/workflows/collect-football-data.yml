@@ -68,7 +68,9 @@ jobs:
         run: openfooty collect-openfootball
       - name: Record OpenFootball collection skip
         if: steps.openfootball_gate.outputs.enabled != 'true'
-        run: echo "status=SKIPPED_SOURCE_SWITCH_OFF_OR_OPERATION_NOT_ALLOWED; OpenFootball collection did not run." >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          python scripts/write_source_skip_record.py --source-id openfootball --operation collection
+          echo "status=SKIPPED_SOURCE_SWITCH_OFF_OR_OPERATION_NOT_ALLOWED; OpenFootball collection did not run." >> "$GITHUB_STEP_SUMMARY"
       - name: Poll and collect OpenLigaDB provider observations
         if: steps.openligadb_gate.outputs.enabled == 'true'
         run: openfooty collect-openligadb
