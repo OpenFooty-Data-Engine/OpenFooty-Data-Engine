@@ -67,6 +67,8 @@ The example is illustrative; replace the placeholder with a real event ID only i
 
 Use a stable `source_family_id` for sources that share an upstream data feed. Multiple websites in one family count as one family. Only evidence explicitly classified `verified_independent` contributes to the independent-family count. That label requires an `independence_basis`, an `independence_evidence_url` and a timezone-aware `independence_reviewed_at_utc`. Unknown lineage remains unknown; do not promote it based only on different website names.
 
+For anomaly-review publishers, consult [the provisional source-family register](SOURCE_FAMILY_LINEAGE_REGISTER_2026-11-21.md). Its `unresolved:<source_id>` family keys are tracking placeholders only and contribute zero independent families. Publisher authority and technical upstream lineage must be recorded separately. The validator also enforces one stable family assignment per `source_id`.
+
 ## Generate the aggregate report
 
 ```bash
