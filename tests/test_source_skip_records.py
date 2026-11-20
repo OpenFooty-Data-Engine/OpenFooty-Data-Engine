@@ -6,13 +6,16 @@ from openfooty.source_skip_records import build_skip_record, write_skip_record
 
 
 def _config(*, global_enabled=True, source_enabled=True, operations=("qualification",)):
+    source = {
+        "enabled": source_enabled,
+        "allowed_operations": list(operations),
+    }
     return {
         "global": {"enabled": global_enabled},
         "sources": {
-            "sample": {
-                "enabled": source_enabled,
-                "allowed_operations": list(operations),
-            }
+            "sample": source.copy(),
+            # The forced workflow override is used by the 11footy PR workflow.
+            "11footy": source.copy(),
         },
     }
 
