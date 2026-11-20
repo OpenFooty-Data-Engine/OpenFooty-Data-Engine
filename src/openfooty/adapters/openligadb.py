@@ -1,8 +1,8 @@
 """OpenLigaDB public no-key API adapter.
 
-Provider-native match observations are deliberately quarantined from canonical
-fixtures/results. The provider is community-entered; result objects are retained
-as evidence but never promoted to verified scores by this adapter.
+Collect provider-native current-season match observations across configured
+competitions. Keep the provider response structure available to the project without
+requiring canonical team or fixture mapping during collection.
 """
 
 from __future__ import annotations
@@ -38,7 +38,7 @@ USER_AGENT = (
 
 def fetch_json(path: str, *, timeout: int = 25, opener=urlopen):
     """Fetch a documented public endpoint with bounded retry/backoff."""
-    require_source_operation("openligadb", "quarantine_collection")
+    require_source_operation("openligadb", "collection")
     request = Request(
         f"{API_ROOT}{path}",
         headers={"Accept": "application/json", "User-Agent": USER_AGENT},
@@ -165,7 +165,7 @@ class OpenLigaDBAdapter:
         state_path: str | Path,
         force: bool = False,
     ) -> dict:
-        """Poll group change markers and refresh changed seasons into a quarantined CSV."""
+        """Poll group change markers and refresh changed seasons into the project collection CSV."""
         from ..source_control import require_source_operation
 
         require_source_operation(SOURCE_ID, "quarantine_collection")
