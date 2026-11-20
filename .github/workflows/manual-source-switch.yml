@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       source_id:
-        description: "Choose the source to switch"
+        description: "Choose an individual source or the global master switch"
         required: true
         type: choice
         options:
