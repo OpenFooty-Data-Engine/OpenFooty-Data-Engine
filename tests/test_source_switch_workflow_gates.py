@@ -167,3 +167,10 @@ def test_manual_switch_workflow_exposes_openfootball_source() -> None:
     text = _workflow("manual-source-switch.yml")
     assert "          - openfootball" in text
     assert "          - all-sources" in text
+
+
+def test_manual_switch_workflow_keeps_capability_matrix_in_sync() -> None:
+    text = _workflow("manual-source-switch.yml")
+    assert "Sync source capability matrix control snapshot" in text
+    assert 'state = controls["sources"][row["source_id"]]' in text
+    assert "git add config/source_controls.json docs/source_capability_matrix.v1.json" in text
