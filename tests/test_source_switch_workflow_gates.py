@@ -176,6 +176,12 @@ def test_manual_switch_workflow_exposes_every_configured_source() -> None:
         assert f"- {source_id}" in options, source_id
 
 
+
+def test_global_master_switch_description_is_explicit() -> None:
+    workflow = _workflow("manual-source-switch.yml")
+    assert "individual source or the global master switch" in workflow
+
+
 def test_manual_switch_workflow_exposes_openfootball_source() -> None:
     text = _workflow("manual-source-switch.yml")
     assert "          - openfootball" in text
