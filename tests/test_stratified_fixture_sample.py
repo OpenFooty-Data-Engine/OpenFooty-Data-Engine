@@ -1,5 +1,5 @@
 import json
-from datetime import datetime, timezone
+from datetime import datetime
 import pytest
 from openfooty.stratified_fixture_sample import build_stratified_sample, load_eligible_frame
 
