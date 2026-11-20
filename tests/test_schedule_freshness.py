@@ -6,6 +6,7 @@ from openfooty import cli
 from openfooty.schedule_freshness import (
     compare_schedule_events,
     compare_schedule_files,
+    compare_qualification_directories,
 )
 
 
@@ -139,3 +140,94 @@ def test_cli_schedule_diff_writes_valid_json_report(tmp_path, monkeypatch, capsy
     assert saved["summary"]["added_events"] == 1
     assert printed["summary"]["added_events"] == 1
     assert saved["provider_requests_attempted"] == 0
+
+
+
+def make_qualification_dir(root, requested_date, captured_at, page_events):
+    root.mkdir(parents=True, exist_ok=True)
+    results = []
+    for name, events in page_events.items():
+        raw_file = f"{name}.raw"
+        (root / raw_file).write_text(json.dumps({"events": events}), encoding="utf-8")
+        results.append({
+            "name": name,
+            "raw_file": raw_file,
+            "retrieved_at_utc": captured_at,
+            "schedule_summary": {"requested_date_utc": requested_date},
+        })
+    (root / "qualification_report.json").write_text(
+        json.dumps({
+            "source_id": "sportsapipro",
+            "generated_at_utc": captured_at,
+            "results": results,
+        }),
+        encoding="utf-8",
+    )
+
+
+def test_qualification_directory_diff_compares_matching_date_page_samples(tmp_path):
+    previous = tmp_path / "previous"
+    current = tmp_path / "current"
+    make_qualification_dir(
+        previous, "2026-11-21", "2026-11-20T06:00:00Z", {
+            "next_day_schedule": [event(1, 1000), event(2, 2000)],
+            "next_day_schedule_page_2": [event(3, 3000)],
+            "next_day_schedule_last_page": [event(4, 4000)],
+        },
+    )
+    make_qualification_dir(
+        current, "2026-11-21", "2026-11-20T18:00:00Z", {
+            "next_day_schedule": [
+                event(1, 1000, status="postponed"),
+                event(2, 2500),
+            ],
+            "next_day_schedule_page_2": [event(3, 3000)],
+            "next_day_schedule_last_page": [event(5, 5000)],
+        },
+    )
+
+    report = compare_qualification_directories(current, previous_dir=previous)
+
+    assert report["decision"] == "SNAPSHOT_COMPARISON_COMPLETE"
+    assert report["requested_date_utc"] == "2026-11-21"
+    assert report["previous_captured_at_utc"] == "2026-11-20T06:00:00Z"
+    assert report["current_captured_at_utc"] == "2026-11-20T18:00:00Z"
+    assert report["summary"]["added_events"] == 1
+    assert report["summary"]["removed_events"] == 1
+    assert report["summary"]["kickoff_changes"] == 1
+    assert report["summary"]["status_changes"] == 1
+    assert report["provider_requests_attempted"] == 0
+
+
+def test_qualification_directory_diff_skips_different_target_dates(tmp_path):
+    previous = tmp_path / "previous"
+    current = tmp_path / "current"
+    make_qualification_dir(
+        previous, "2026-11-21", "2026-11-20T18:00:00Z",
+        {"next_day_schedule": [event(1, 1000)]},
+    )
+    make_qualification_dir(
+        current, "2026-11-22", "2026-11-21T06:00:00Z",
+        {"next_day_schedule": [event(1, 1000)]},
+    )
+
+    report = compare_qualification_directories(current, previous_dir=previous)
+
+    assert report["decision"] == "SKIPPED_DIFFERENT_REQUESTED_DATE"
+    assert report["previous_requested_date_utc"] == "2026-11-21"
+    assert report["current_requested_date_utc"] == "2026-11-22"
+    assert report["provider_requests_attempted"] == 0
+
+
+def test_qualification_directory_diff_marks_first_snapshot(tmp_path):
+    current = tmp_path / "current"
+    make_qualification_dir(
+        current, "2026-11-21", "2026-11-20T06:00:00Z",
+        {"next_day_schedule": [event(1, 1000)]},
+    )
+
+    report = compare_qualification_directories(current)
+
+    assert report["decision"] == "FIRST_SNAPSHOT_NO_COMPARISON"
+    assert report["current_event_rows"] == 1
+    assert report["provider_requests_attempted"] == 0
