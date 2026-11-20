@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from scripts.write_source_skip_record import build_skip_record, write_skip_record
+from openfooty.source_skip_records import build_skip_record, write_skip_record
 
 
 def _config(*, global_enabled=True, source_enabled=True, operations=("qualification",)):
@@ -64,3 +64,24 @@ def test_write_skip_record_creates_machine_readable_json(tmp_path):
     assert record["reason"] == "GLOBAL_SWITCH_OFF"
     assert record["event_name"] == "workflow_dispatch"
     assert record["provider_requests_attempted"] == 0
+
+
+def test_forced_off_skip_reason_records_pull_request_override():
+    record = build_skip_record(
+        "11footy",
+        "qualification",
+        config=_config(),
+        forced_reason="PULL_REQUEST_FORCED_OFF",
+    )
+    assert record["reason"] == "PULL_REQUEST_FORCED_OFF"
+    assert record["provider_requests_attempted"] == 0
+
+
+def test_unknown_forced_skip_reason_is_rejected():
+    with pytest.raises(ValueError, match="Unsupported forced skip reason"):
+        build_skip_record(
+            "11footy",
+            "qualification",
+            config=_config(),
+            forced_reason="ARBITRARY",
+        )
