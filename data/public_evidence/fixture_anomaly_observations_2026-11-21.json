@@ -1,0 +1,344 @@
+{
+  "schema_version": 1,
+  "description": "Public-source observations for four sampled temporal-status anomalies. This file intentionally contains no provider event IDs. The private workflow joins these cases to the private manifest using exact home/away/competition/date keys.",
+  "cases": [
+    {
+      "fixture": {
+        "home_team_name": "AEZ Zakakiou",
+        "away_team_name": "Kedros Ayia Marina Skylloura",
+        "tournament_name": "3rd Division",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "cfa-official",
+              "source_family_id": "unresolved:cfa-official",
+              "independence_status": "unknown",
+              "url": "https://www.cfa.com.cy/En/fixtures/68156121",
+              "retrieved_at_utc": "2026-11-20T22:04:31Z",
+              "observed_value": "ΑΕΖ ΖΑΚΑΚΙΟΥ",
+              "observation_note": "Official Cyprus FA fixture listing; Greek team name corresponds to provider's AEZ Zakakiou label."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "cfa-official",
+              "source_family_id": "unresolved:cfa-official",
+              "independence_status": "unknown",
+              "url": "https://www.cfa.com.cy/En/fixtures/68156121",
+              "retrieved_at_utc": "2026-11-20T22:04:31Z",
+              "observed_value": "ΚΕΔΡΟΣ ΑΓΙΑΣ ΜΑΡΙΝΑΣ ΣΚΥΛΛΟΥΡΑΣ",
+              "observation_note": "Official Cyprus FA fixture listing; Greek team name corresponds to provider's Kedros Ayia Marina Skylloura label."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "cfa-official",
+              "source_family_id": "unresolved:cfa-official",
+              "independence_status": "unknown",
+              "url": "https://www.cfa.com.cy/En/fixtures/68156121",
+              "retrieved_at_utc": "2026-11-20T22:04:31Z",
+              "observed_value": "Παγκύπριο Πρωτάθλημα Γ΄ Κατηγορίας 2026/27 - Α΄ Φάση",
+              "observation_note": "Official Cyprus Third Division 2026/27 first phase; provider label is the shorter '3rd Division'."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "cfa-official",
+              "source_family_id": "unresolved:cfa-official",
+              "independence_status": "unknown",
+              "url": "https://www.cfa.com.cy/En/fixtures/68156121",
+              "retrieved_at_utc": "2026-11-20T22:04:31Z",
+              "observed_value": "Λευκωσία Κύπρος (Nicosia, Cyprus)",
+              "observation_note": "The official association page footer identifies its address in Nicosia, Cyprus."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "cfa-official",
+              "source_family_id": "unresolved:cfa-official",
+              "independence_status": "unknown",
+              "url": "https://www.cfa.com.cy/En/fixtures/68156121",
+              "retrieved_at_utc": "2026-11-20T22:04:31Z",
+              "observed_value": "21-Nov-2026, 14:30 local Cyprus time",
+              "observation_note": "14:30 in Cyprus on 21 November 2026 converts to 12:30 UTC (UTC+02:00)."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "mismatch",
+          "adjudication": "scheduled",
+          "evidence": [
+            {
+              "source_id": "cfa-official",
+              "source_family_id": "unresolved:cfa-official",
+              "independence_status": "unknown",
+              "url": "https://www.cfa.com.cy/En/fixtures/68156121",
+              "retrieved_at_utc": "2026-11-20T22:04:31Z",
+              "observed_value": "9th Competition Day, 21-Nov-2026: AEZ Zakakiou 14:30 Kedros Ayia Marina Skyllouras; no result shown.",
+              "observation_note": "The official fixture list shows this as a future scheduled match, contradicting provider status 'finished' in the 20-Nov snapshot."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "Chadlington",
+        "away_team_name": "Stonesfield",
+        "tournament_name": "Premier Division",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "witney-league",
+              "source_family_id": "unresolved:witney-league",
+              "independence_status": "unknown",
+              "url": "https://www.witneyfootball.co.uk/matchlge/1019/20261121-chadlington-stonesfield",
+              "retrieved_at_utc": "2026-11-20T22:04:31Z",
+              "observed_value": "Chadlington",
+              "observation_note": "Official Hartwell & Witney District League match page lists Chadlington as the home team."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "witney-league",
+              "source_family_id": "unresolved:witney-league",
+              "independence_status": "unknown",
+              "url": "https://www.witneyfootball.co.uk/matchlge/1019/20261121-chadlington-stonesfield",
+              "retrieved_at_utc": "2026-11-20T22:04:31Z",
+              "observed_value": "Stonesfield",
+              "observation_note": "Official Hartwell & Witney District League match page lists Stonesfield as the away team."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "witney-league",
+              "source_family_id": "unresolved:witney-league",
+              "independence_status": "unknown",
+              "url": "https://www.witneyfootball.co.uk/matchlge/1019/20261121-chadlington-stonesfield",
+              "retrieved_at_utc": "2026-11-20T22:04:31Z",
+              "observed_value": "Premier Division",
+              "observation_note": "Official match page identifies the competition as Premier Division."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "witney-league",
+              "source_family_id": "unresolved:witney-league",
+              "independence_status": "unknown",
+              "url": "https://www.witneyfootball.co.uk/matchlge/1019/20261121-chadlington-stonesfield",
+              "retrieved_at_utc": "2026-11-20T22:04:31Z",
+              "observed_value": "Saturday 21st November 2026; Kick off 2:00pm",
+              "observation_note": "The venue is in Oxfordshire, UK; 2:00pm GMT on this date equals 14:00 UTC."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "adjudication": "walkover",
+          "evidence": [
+            {
+              "source_id": "witney-league",
+              "source_family_id": "unresolved:witney-league",
+              "independence_status": "unknown",
+              "url": "https://www.witneyfootball.co.uk/matchlge/1019/20261121-chadlington-stonesfield",
+              "retrieved_at_utc": "2026-11-20T22:04:31Z",
+              "observed_value": "Final result: Away walkover win",
+              "observation_note": "The official league page classifies the result as an away walkover, not an ordinarily played match. The provider's generic terminal status 'finished' is consistent only at the completed/not-completed level; preserve the walkover adjudication separately."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "AO Pyrgos Pyrgiou",
+        "away_team_name": "AO Leon Afrodision",
+        "tournament_name": "B EPS Chios",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "eps-chios",
+              "source_family_id": "unresolved:eps-chios",
+              "independence_status": "unknown",
+              "url": "https://www.epsxiou.gr/results/display_game.php?game_id=10427",
+              "retrieved_at_utc": "2026-11-20T22:04:31Z",
+              "observed_value": "Α.Ο ΠΥΡΓΟΣ ΠΥΡΓΙΟΥ",
+              "observation_note": "Official EPS Chios match record; Greek name corresponds to provider transliteration AO Pyrgos Pyrgiou."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "eps-chios",
+              "source_family_id": "unresolved:eps-chios",
+              "independence_status": "unknown",
+              "url": "https://www.epsxiou.gr/results/display_game.php?game_id=10427",
+              "retrieved_at_utc": "2026-11-20T22:04:31Z",
+              "observed_value": "ΛΕΩΝ ΑΦΡΟΔΙΣΙΩΝ",
+              "observation_note": "Official EPS Chios match record; Greek name corresponds to provider transliteration AO Leon Afrodision."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "eps-chios",
+              "source_family_id": "unresolved:eps-chios",
+              "independence_status": "unknown",
+              "url": "https://www.epsxiou.gr/results/display_game.php?game_id=10427",
+              "retrieved_at_utc": "2026-11-20T22:04:31Z",
+              "observed_value": "Β Κατηγορία, 7η Αγωνιστική (2026-2027)",
+              "observation_note": "Official record identifies B Category, 7th matchday; provider's competition label is B EPS Chios."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "uncertain",
+          "evidence": [
+            {
+              "source_id": "eps-chios",
+              "source_family_id": "unresolved:eps-chios",
+              "independence_status": "unknown",
+              "url": "https://www.epsxiou.gr/results/display_game.php?game_id=10427",
+              "retrieved_at_utc": "2026-11-20T22:04:31Z",
+              "observed_value": "Ημερομηνία: 21-11-2026; Ώρα: 12:00",
+              "observation_note": "12:00 local Chios time aligns to 10:00 UTC, but the official record does not specify seconds; provider value includes :47 seconds."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "adjudication": "awarded",
+          "evidence": [
+            {
+              "source_id": "eps-chios",
+              "source_family_id": "unresolved:eps-chios",
+              "independence_status": "unknown",
+              "url": "https://www.epsxiou.gr/results/display_game.php?game_id=10427",
+              "retrieved_at_utc": "2026-11-20T22:04:31Z",
+              "observed_value": "0 - 3 α.α.",
+              "observation_note": "Official EPS Chios record uses the administrative award notation α.α.; classify as awarded, not played."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "AMS Nikopoli B",
+        "away_team_name": "AS Makedonikos Litis B",
+        "tournament_name": "C EPS Makedonias - Group 2",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "eps-macedonia",
+              "source_family_id": "unresolved:eps-macedonia",
+              "independence_status": "unknown",
+              "url": "https://www.epsm.gr/table_team.asp?diorganosi=%CE%93+%CE%95%CE%A1%CE%91%CE%A3%CE%99%CE%A4%CE%95%CE%A7%CE%9D%CE%99%CE%9A%CE%97+-+2%CE%BF%CF%82+%CE%9F%CE%9C%CE%99%CE%9B%CE%9F%CE%A3&team=%CE%9C%CE%91%CE%9A%CE%95%CE%94%CE%9F%CE%9D%CE%99%CE%9A%CE%9F%CE%A3+%CE%9B%CE%97%CE%A4%CE%97%CE%A3+%CE%92",
+              "retrieved_at_utc": "2026-11-20T22:04:31Z",
+              "observed_value": "ΑΜΣ ΝΙΚΟΠΟΛΗ Β",
+              "observation_note": "Official EPS Macedonia schedule lists the Greek team name corresponding to provider label AMS Nikopoli B."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "eps-macedonia",
+              "source_family_id": "unresolved:eps-macedonia",
+              "independence_status": "unknown",
+              "url": "https://www.epsm.gr/table_team.asp?diorganosi=%CE%93+%CE%95%CE%A1%CE%91%CE%A3%CE%99%CE%A4%CE%95%CE%A7%CE%9D%CE%99%CE%9A%CE%97+-+2%CE%BF%CF%82+%CE%9F%CE%9C%CE%99%CE%9B%CE%9F%CE%A3&team=%CE%9C%CE%91%CE%9A%CE%95%CE%94%CE%9F%CE%9D%CE%99%CE%9A%CE%9F%CE%A3+%CE%9B%CE%97%CE%A4%CE%97%CE%A3+%CE%92",
+              "retrieved_at_utc": "2026-11-20T22:04:31Z",
+              "observed_value": "ΜΑΚΕΔΟΝΙΚΟΣ ΛΗΤΗΣ Β",
+              "observation_note": "Official EPS Macedonia schedule lists the Greek team name corresponding to provider label AS Makedonikos Litis B."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "eps-macedonia",
+              "source_family_id": "unresolved:eps-macedonia",
+              "independence_status": "unknown",
+              "url": "https://www.epsm.gr/table_team.asp?diorganosi=%CE%93+%CE%95%CE%A1%CE%91%CE%A3%CE%99%CE%A4%CE%95%CE%A7%CE%9D%CE%99%CE%9A%CE%97+-+2%CE%BF%CF%82+%CE%9F%CE%9C%CE%99%CE%9B%CE%9F%CE%A3&team=%CE%9C%CE%91%CE%9A%CE%95%CE%94%CE%9F%CE%9D%CE%99%CE%9A%CE%9F%CE%A3+%CE%9B%CE%97%CE%A4%CE%97%CE%A3+%CE%92",
+              "retrieved_at_utc": "2026-11-20T22:04:31Z",
+              "observed_value": "Γ Ερασιτεχνική - 2ος Όμιλος",
+              "observation_note": "Official EPS Macedonia identifies the competition as Third Amateur, Group 2; provider label is a localized competition name."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "uncertain",
+          "evidence": [
+            {
+              "source_id": "eps-macedonia",
+              "source_family_id": "unresolved:eps-macedonia",
+              "independence_status": "unknown",
+              "url": "https://www.epsm.gr/table_team.asp?diorganosi=%CE%93+%CE%95%CE%A1%CE%91%CE%A3%CE%99%CE%A4%CE%95%CE%A7%CE%9D%CE%99%CE%9A%CE%97+-+2%CE%BF%CF%82+%CE%9F%CE%9C%CE%99%CE%9B%CE%9F%CE%A3&team=%CE%9C%CE%91%CE%9A%CE%95%CE%94%CE%9F%CE%9D%CE%99%CE%9A%CE%9F%CE%A3+%CE%9B%CE%97%CE%A4%CE%97%CE%A3+%CE%92",
+              "retrieved_at_utc": "2026-11-20T22:04:31Z",
+              "observed_value": "21.11.2026, round 6; kickoff time not displayed",
+              "observation_note": "The official team schedule gives the date and pairing but no kickoff time; provider timestamp seconds cannot be corroborated."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "mismatch",
+          "adjudication": "scheduled",
+          "evidence": [
+            {
+              "source_id": "eps-macedonia",
+              "source_family_id": "unresolved:eps-macedonia",
+              "independence_status": "unknown",
+              "url": "https://www.epsm.gr/table_team.asp?diorganosi=%CE%93+%CE%95%CE%A1%CE%91%CE%A3%CE%99%CE%A4%CE%95%CE%A7%CE%9D%CE%99%CE%9A%CE%97+-+2%CE%BF%CF%82+%CE%9F%CE%9C%CE%99%CE%9B%CE%9F%CE%A3&team=%CE%9C%CE%91%CE%9A%CE%95%CE%94%CE%9F%CE%9D%CE%99%CE%9A%CE%9F%CE%A3+%CE%9B%CE%97%CE%A4%CE%97%CE%A3+%CE%92",
+              "retrieved_at_utc": "2026-11-20T22:04:31Z",
+              "observed_value": "21.11.2026 | ΑΜΣ ΝΙΚΟΠΟΛΗ Β | – : – | ΜΑΚΕΔΟΝΙΚΟΣ ΛΗΤΗΣ Β",
+              "observation_note": "The official schedule lists the fixture with no score; the provider snapshot marked it finished before kickoff."
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
