@@ -89,7 +89,7 @@ def test_candidate_source_probe_on_reaches_mocked_transport(tmp_path, source_id,
         source_id, tmp_path / "out", opener=opener, control_path=config
     )
     assert calls
-    expected_requests = 2 if source_id == "sportsapipro" else len(candidate_source_probes.SOURCE_URLS[source_id])
+    expected_requests = 5 if source_id == "sportsapipro" else len(candidate_source_probes.SOURCE_URLS[source_id])
     assert report["requests_attempted"] == expected_requests
     assert report["provider_requests_attempted"] == len(calls)
     assert report["canonical_ingestion"] is False
@@ -249,6 +249,62 @@ def test_sportsapipro_uses_secret_header_and_only_two_bounded_requests(tmp_path,
     assert report["decision"] == "QUALIFICATION_SAMPLES_CAPTURED"
     assert report["provider_requests_attempted"] == 2
     assert report["credential_configured"] is True
+    assert len(report["results"]) == 5
+    assert all("response_headers" in item for item in report["results"])
+    assert all("test-secret-never-write" not in json.dumps(item) for item in report["results"])
     serialized = json.dumps(report)
     assert "test-secret-never-write" not in serialized
     assert "x-api-key" not in serialized.lower()
+
+
+
+def test_sportsapipro_schedule_summary_tracks_utc_date_boundaries_and_duplicates():
+    from datetime import datetime, timezone
+
+    target = "2026-11-21"
+    payload = {
+        "page": 1,
+        "totalPages": 27,
+        "tournaments": 50,
+        "totalTournamentsOnDate": 1340,
+        "timezone": {"name": "America/New_York", "utcOffset": "-05:00"},
+        "events": [
+            {"id": 1, "startTimestamp": int(datetime(2026, 11, 20, 23, 0, tzinfo=timezone.utc).timestamp()),
+             "status": {"type": "notstarted"}},
+            {"id": 2, "startTimestamp": int(datetime(2026, 11, 21, 15, 0, tzinfo=timezone.utc).timestamp()),
+             "status": {"type": "notstarted"}},
+            {"id": 2, "startTimestamp": int(datetime(2026, 11, 22, 1, 0, tzinfo=timezone.utc).timestamp()),
+             "status": {"type": "finished"}},
+        ],
+    }
+    summary = candidate_source_probes._schedule_summary(payload, target)
+    assert summary["page"] == 1
+    assert summary["total_pages"] == 27
+    assert summary["event_count"] == 3
+    assert summary["unique_event_ids"] == 2
+    assert summary["duplicate_event_ids"] == 1
+    assert summary["events_on_requested_utc_date"] == 1
+    assert summary["utc_kickoff_date_counts"] == {
+        "2026-11-20": 1, "2026-11-21": 1, "2026-11-22": 1
+    }
+    assert summary["provider_timezone"]["name"] == "America/New_York"
+
+
+def test_safe_response_headers_excludes_credentials_and_cookies():
+    headers = {
+        "Content-Type": "application/json",
+        "RateLimit-Limit": "100",
+        "RateLimit-Remaining": "94",
+        "Retry-After": "12",
+        "X-API-Key": "must-not-appear",
+        "Set-Cookie": "session=secret",
+    }
+    safe = candidate_source_probes._safe_response_headers(headers)
+    assert safe == {
+        "content-type": "application/json",
+        "ratelimit-limit": "100",
+        "ratelimit-remaining": "94",
+        "retry-after": "12",
+    }
+    assert "must-not-appear" not in json.dumps(safe)
+    assert "session" not in json.dumps(safe)
