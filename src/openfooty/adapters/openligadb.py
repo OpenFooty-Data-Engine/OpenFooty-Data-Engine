@@ -302,6 +302,7 @@ class OpenLigaDBAdapter:
             supplemental_endpoints = {
                 "teams": f"/getavailableteams/{shortcut}/{SEASON}",
                 "standings": f"/getbltable/{shortcut}/{SEASON}",
+                "group_standings": f"/getgrouptable/{shortcut}/{SEASON}",
                 "goalgetters": f"/getgoalgetters/{shortcut}/{SEASON}",
                 "matchdays": f"/getavailablegroups/{shortcut}/{SEASON}",
             }
@@ -511,6 +512,7 @@ def parse_supplemental_observations(
     id_fields = {
         "teams": ("teamId", "id"),
         "standings": ("teamInfoId", "teamId", "id"),
+        "group_standings": ("teamInfoId", "teamId", "id"),
         "goalgetters": ("goalGetterId", "id", "playerId"),
         "matchdays": ("groupID", "groupId", "groupOrderID", "groupOrderId"),
         "result_types": ("id", "resultTypeID", "resultTypeId"),
@@ -518,6 +520,7 @@ def parse_supplemental_observations(
     endpoint_names = {
         "teams": "getavailableteams",
         "standings": "getbltable",
+        "group_standings": "getgrouptable",
         "goalgetters": "getgoalgetters",
         "matchdays": "getavailablegroups",
         "result_types": "getresulttypes",
