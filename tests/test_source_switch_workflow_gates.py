@@ -163,6 +163,19 @@ def test_openfootball_source_is_registered_in_both_controls_and_capability_matri
     assert row["control"]["allowed_operations"] == controls["sources"]["openfootball"]["allowed_operations"]
 
 
+
+def test_manual_switch_workflow_exposes_every_configured_source() -> None:
+    import json
+
+    controls = json.loads(
+        (ROOT / "config" / "source_controls.json").read_text(encoding="utf-8")
+    )
+    text = _workflow("manual-source-switch.yml")
+    options = text.split("        options:", 1)[1].split("      state:", 1)[0]
+    for source_id in controls["sources"]:
+        assert f"- {source_id}" in options, source_id
+
+
 def test_manual_switch_workflow_exposes_openfootball_source() -> None:
     text = _workflow("manual-source-switch.yml")
     assert "          - openfootball" in text
