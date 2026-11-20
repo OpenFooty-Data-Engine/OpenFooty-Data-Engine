@@ -252,3 +252,18 @@ def test_skip_record_helper_is_shared_by_source_workflows() -> None:
     assert "SOURCE_SWITCH_OFF" in helper
     assert "OPERATION_NOT_ALLOWED" in helper
     assert "refusing to write a false skip record" in helper
+
+
+def test_sportsapipro_freshness_workflow_is_switch_gated_and_budgeted() -> None:
+    text = _workflow("sportsapipro-freshness.yml")
+    assert 'cron: "0 6,18 * * *"' in text
+    assert 'config["sources"]["sportsapipro"]' in text
+    assert '"qualification" in source.get("allowed_operations", [])' in text
+    assert text.index("Enforce global and SportsAPI Pro source switches") < text.index(
+        "Capture bounded current schedule snapshot"
+    )
+    assert "if: steps.source_gate.outputs.enabled == 'true'" in text
+    assert "--sampled-schedule-pages" in text
+    assert "source_skip_records --source-id sportsapipro --operation qualification" in text
+    assert "sportsapipro-freshness-${{ github.run_id }}" in text
+
