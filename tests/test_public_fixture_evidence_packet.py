@@ -1,7 +1,14 @@
 import json
+import re
 from pathlib import Path
 
 from openfooty.fixture_verification import FIELD_NAMES
+
+REGISTER = (
+    Path(__file__).resolve().parents[1]
+    / "docs"
+    / "SOURCE_FAMILY_LINEAGE_REGISTER_2026-11-21.md"
+)
 
 PACKET = (
     Path(__file__).resolve().parents[1]
@@ -74,3 +81,19 @@ def test_packet_has_expected_publisher_family_count_after_alias_grouping():
         for evidence in result.get("evidence", [])
     }
     assert len(families) == 46
+
+
+def test_every_packet_source_family_has_a_lineage_register_entry():
+    packet = json.loads(PACKET.read_text(encoding="utf-8"))
+    families = {
+        evidence["source_family_id"]
+        for case in packet["cases"]
+        for result in case["field_results"].values()
+        for evidence in result.get("evidence", [])
+    }
+    register = REGISTER.read_text(encoding="utf-8")
+    registered = set(
+        re.findall(r"^\|\s*`(unresolved:[^\`]+)`\s*\|", register, flags=re.MULTILINE)
+    )
+
+    assert families <= registered
