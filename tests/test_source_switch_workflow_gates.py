@@ -208,3 +208,34 @@ def test_individual_qualification_workflows_upload_skip_records_when_disabled() 
         text = _workflow(filename)
         assert artifact in text, filename
         assert "if: always() && steps.source_gate.outputs.enabled != 'true'" in text, filename
+
+
+def test_all_openligadb_audit_switch_off_paths_write_skip_records() -> None:
+    workflows = (
+        "audit-openligadb-contamination.yml",
+        "audit-openligadb-match-85382.yml",
+        "audit-openligadb-stale-status.yml",
+        "audit-openligadb-team-id-provenance.yml",
+        "audit-fifa-penalty-details.yml",
+    )
+    for filename in workflows:
+        text = _workflow(filename)
+        assert "--source-id openligadb --operation reconciliation" in text, filename
+        assert "Upload machine-readable switch skip record" in text, filename
+        assert "data/source-switch-skips/*.json" in text, filename
+
+
+def test_candidate_live_smoke_uploads_machine_readable_skip_record() -> None:
+    text = _workflow("candidate-source-live-smoke.yml")
+    assert "scripts/write_source_skip_record.py" in text
+    assert "Upload machine-readable switch skip record" in text
+    assert "data/source-switch-skips/*.json" in text
+
+
+def test_skip_record_helper_is_shared_by_source_workflows() -> None:
+    helper = (ROOT / "scripts" / "write_source_skip_record.py").read_text(encoding="utf-8")
+    assert '"provider_requests_attempted": 0' in helper
+    assert "GLOBAL_SWITCH_OFF" in helper
+    assert "SOURCE_SWITCH_OFF" in helper
+    assert "OPERATION_NOT_ALLOWED" in helper
+    assert "refusing to write a false skip record" in helper
