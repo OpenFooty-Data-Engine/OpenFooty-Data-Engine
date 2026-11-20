@@ -1,6 +1,6 @@
 # OpenFooty Data Engine — Progress Tracker
 
-Last reconciled: 2026-11-20 (UTC; PRs #210–#214 and #218–#232 merged; current-season coverage report generated and valid; OpenLigaDB supplemental collection implemented)
+Last reconciled: 2026-11-21 (UTC; PRs #263–#264 merged; weighted verification ledger and administrative status adjudications implemented; 13 sampled fixtures checked; temporal anomaly review ongoing)
 Repository: [CyGhJa002/OpenFooty-Data-Engine](https://github.com/CyGhJa002/OpenFooty-Data-Engine)
 
 This tracker records implementation separately from verification. Statuses are evidence-based and must not be upgraded merely because code has been committed.
@@ -97,7 +97,6 @@ StatsBomb catalogue qualification succeeded but found zero 2026/27 entries, so h
 Provider-level terms never override upstream rights. Catalogue presence, HTTP success or a green diagnostic workflow is not source qualification or model-use approval.
 
 ### First combined collection evidence
-
 Actions run `44060793385` completed on `main` via manual dispatch and uploaded artifact `openfooty-csv-44060793385` (ID `14316714630`). It contained 2,916 OpenFootball fixtures, 441 results, 156 teams, and 1,066 quarantined OpenLigaDB observations. Repeat run `44079406971` completed successfully on `main`, restored cache `openligadb-state-44060793385`, skipped unchanged PL/La Liga/Bundesliga markers, retained all 1,066 provider observations byte-for-byte (SHA-256 `5dc0a07e40d4eda6af019ab2145a83ba874aaf3ab10b877369d5acf0675363d6`), wrote/updated zero observations, and uploaded artifact `14327160033`. M1 first-run and repeatability acceptance is PASSED. See [the full audit](COLLECTION_REPEATABILITY_AUDIT_2026-11-17.md).
 
 ### OpenFootball freshness finding
@@ -197,8 +196,7 @@ For every layer status change, record the evidence: commit/PR, test or workflow 
 ### Continuation update — PR #48 merged; automated cross-source audit added (2026-11-17)
 
 - **PR #48 — merged:** the documentation-only candidate screen and tracker update merged to main as 401e03ac6879e0c3528ecca4a078da1dd16d3e1b. Actions run #239 (44118724932) passed both jobs: Python tests/Ruff and the live OpenFootball source smoke test, including CSV/audit artifact upload. The merged change records LiveScoreFootball/worldcup26.ir as held; it is not an approved ingestion source.
-- **Expanded read-only reconciliation:** inspected the original combined artifact (ID 14316714630) and reproduced 844 exact date + ordered-team fixture overlaps across OpenLigaDB PL/Bundesliga/LaLiga. Among 120 completed-score comparisons using explicit After90Minutes semantics, 119 agree and one conflicts (AFC Bournemouth–Brentford, OpenLigaDB 2–1 vs OpenFootball 2–2). Five additional Premier League result overlaps were matched by the expanded explicit alias set versus the earlier 115-row comparison. The independent references already recorded in SOURCE_REGISTER.md support 2–2. OpenFootball is not ground truth; its result data is stale/incomplete, and its timezone fields are blank. The 844 fixture overlaps are not a completeness measure.
-- **La Liga identity hold remains:** 140 OpenLigaDB observations involve unmapped foreign-team participants; the separate roster audit continues to hold the competition. No fixture or score promotion is authorized.
+- **Expanded read-only reconciliation:** inspected the original combined artifact (ID 14316714630) and reproduced 844 exact date + ordered-team fixture overlaps across OpenLigaDB PL/Bundesliga/LaLiga. Among 120 completed-score comparisons using explicit After90Minutes semantics, 119 agree and one conflicts (AFC Bournemouth–Brentford, OpenLigaDB 2–1 vs OpenFootball 2–2). Five additional Premier League result overlaps were matched by the expanded explicit alias set versus the earlier 115-row comparison. The independent references already recorded in SOURCE_REGISTER.md support 2–2. OpenFootball is not ground truth; its result data is stale/incomplete, and its timezone fields are blank. The 844 fixture overlaps are not a completeness measure.- **La Liga identity hold remains:** 140 OpenLigaDB observations involve unmapped foreign-team participants; the separate roster audit continues to hold the competition. No fixture or score promotion is authorized.
 - **Next implementation:** PR branch audit/openligadb-cross-source-reconciliation adds a deterministic read-only audit module, CLI command, regression tests, and a daily workflow report artifact. It preserves all source observations and canonical datasets; the output explicitly remains probe_only / prediction_ready=false.
 - **Scheduled-trigger acceptance remains pending:** a push-triggered CI run or manual collection does not prove the daily schedule trigger. Verify the next natural scheduled run at 06:15 UTC on 2026-11-18 (09:15 EAT).
 
@@ -297,7 +295,6 @@ For every layer status change, record the evidence: commit/PR, test or workflow 
 
 
 ### Continuation update — La Liga provider-name alias defect found (2026-11-17)
-
 - Reinspected the exact 380-row OpenLigaDB repeat-run artifact and found missing explicit provider-name aliases in `src/openfooty/roster_validation.py`. Examples include `FC Getafe`, `FC Sevilla`, `FC Malaga`, `FC Valencia`, `FC Villareal`, `Espanyol Barcelona`, `Deportivo Alaves`, and `Deportivo A Coruña` (the latter corresponds to official `RC Deportivo`). The documented 16/20 roster alignment must be supported by the code, not just the report.
 - A new regression test models the actual provider spellings and the observed 20-club double-round-robin shape. It asserts the correct four foreign clubs, four missing official clubs, 140 out-of-roster fixtures, and all 380 fixtures held.
 - Further read-only analysis: the payload has 380 unique match IDs; every club has 19 home and 19 away fixtures; all 190 unordered club pairs occur exactly twice. Against the same-season OpenFootball file, only 110/380 ordered home-away pairings align (101 same calendar date, 9 date differences); 270 do not align, including 130 fixtures whose two participants are roster-listed. OpenFootball is only parser-tested, so this is discrepancy evidence, not ground truth.
@@ -397,7 +394,6 @@ For every layer status change, record the evidence: commit/PR, test or workflow 
 
 
 ### Documentation reconciliation — match 85382 evidence (2026-11-17)
-
 The qualification and source-register summaries have been aligned with the completed repeated audit (run `44155045595`, artifact `14360133868`). The earlier 139/140 exact raw-payload hash result remains historically correct, but its positional goal-event diff was misleading: both endpoints returned the same goal records and per-goal fields by `goalID`, in different array order. No goal-event content mismatch was found. The La Liga competition contamination remains unresolved, and all 380 observations remain quarantined.
 
 
@@ -497,7 +493,6 @@ Prediction engine, model weights, training observations, canonical mappings and 
 
 - **Additional UEFA reference candidate — Road to Football (DISCOVERED / HELD):** public pages advertise all 396 2026/27 UCL/UEL/UECL league-phase fixtures and show ordered pairings, kickoffs, venues and scores. The reviewed methodology links completed scores to UEFA and says official tables are transcribed, but no explicit data-reuse licence, automated-access permission, durable storage grant, or independent upstream lineage was established. Do not scrape, download its JSON snapshot, or ingest its data. Seek written permission and upstream rights evidence; otherwise it is not an eligible reference. Issue #174 records this hold.
 
-
 ### Continuation update — 2026-11-20: source controls, live probes and OpenFootAPI terms
 
 - **PR #210 — merged** as 9c61e04f1d103b60e71075e253d26ae6162d7953. Qualification reports and the actual CLI now emit provider_requests_attempted, matching transport invocation counts. A regression test covers the CLI output. OpenPlay and WorldCup26 diagnostic probes can return an explicit incomplete report without masking the other source jobs.
@@ -593,3 +588,12 @@ Remaining priority: generate a current-season provider × competition × dataset
 - WorldCup26 [artifact 14652096858](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44780602638/artifacts/14652096858): fixtures and standings both HTTP 500; qualification incomplete.
 - OpenLigaDB's last scheduled full collection remains run [44762481174](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44762481174), which predates PR #232 and #235. Its 1,112 match rows and roster holds are recorded above; the new supplemental backfill has not yet been live-verified.
 - Next priorities: inspect the next scheduled full collection for OpenLigaDB supplemental rows; address OpenFootball result staleness and the 447 missing past results; obtain a user-owned free SportsAPI Pro key for a bounded 2026/27 detailed-statistics qualification.
+
+### Continuation update — stratified fixture audit progress (2026-11-21)
+
+- [Interim verification report](STRATIFIED_FIXTURE_VERIFICATION_PROGRESS_2026-11-21.md) records 13 of 548 sampled fixtures reviewed against public publisher schedules/decisions. This is a targeted evidence-development subset, not a random subsample or accuracy estimate.
+- Seven sampled fixtures have pairing/date/kickoff corroboration; one has an official kickoff-time conflict; four have postponement corroboration with incomplete original/replacement time evidence; one has postponement, original kickoff and replacement schedule corroborated. All 13 source-family independence classifications remain `unknown`; technical upstream lineage has not been established.
+- The 13 future-kickoff/finished-status anomalies remain mixed: official upcoming fixtures, awarded/walkover administrative results, schedule/date/identity conflicts, and unresolved cases. Raw provider values are unchanged and all flagged rows remain excluded from prediction eligibility.
+- PR #264 merged as `d12a14b81daf0f16769467628bb71507c6ae3a0e`; Actions run #44817699431 passed 293 tests and Ruff. The verification ledger now separates played, awarded, walkover, postponed, cancelled, scheduled, live and abandoned adjudications from ordinary field match/mismatch outcomes.
+- The next freshness snapshots are naturally scheduled for 2026-11-21 06:00 and 18:00 UTC (09:00 and 21:00 EAT). At report time they had not yet occurred; no extra provider requests were triggered.
+- **Layer 9 remains IN PROGRESS.** Continue independent-source lineage review and field-level sample checks; do not calculate weighted quality metrics or confidence intervals until evidence records and design limitations permit them. Production ingestion and model use remain blocked.
