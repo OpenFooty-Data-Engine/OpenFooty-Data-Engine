@@ -532,7 +532,7 @@
     "matrix_covers_all_configured_sources": true,
     "advertised_and_observed_capabilities_separated": true,
     "implementation_access_freshness_provenance_and_model_use_recorded": true,
-    "automated_schema_and_config_reconciliation_tests": "PARTIAL: configured-source equality, required-field/type checks and control-state reconciliation pass; formal JSON Schema validation and duplicate-key rejection are not implemented.",
+    "automated_schema_and_config_reconciliation_tests": "PASSED: strict JSON parsing rejects duplicate keys; Draft 2020-12 JSON Schema validation, configured-source equality, required-field/type checks and control-state reconciliation pass.",
     "review_of_each_evidence_reference": "COMPLETED: all repository paths resolve and linked tracking issues were inspected on 2026-11-20; source-specific qualification gaps remain open as recorded in the evidence review.",
     "live_provider_requests": false,
     "production_ingestion_or_model_use": false
