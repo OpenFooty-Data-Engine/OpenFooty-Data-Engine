@@ -1,10 +1,15 @@
 import json
 from pathlib import Path
 
+import pytest
+from jsonschema import Draft202012Validator
+
 
 ROOT = Path(__file__).resolve().parents[1]
 MATRIX_PATH = ROOT / "docs" / "source_capability_matrix.v1.json"
 CONTROLS_PATH = ROOT / "config" / "source_controls.json"
+MATRIX_SCHEMA_PATH = ROOT / "schemas" / "source_capability_matrix.v1.schema.json"
+CONTROLS_SCHEMA_PATH = ROOT / "schemas" / "source_controls.v1.schema.json"
 
 REQUIRED_SOURCE_FIELDS = {
     "source_id",
@@ -22,9 +27,49 @@ REQUIRED_SOURCE_FIELDS = {
 }
 
 
+def _reject_duplicate_keys(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"Duplicate JSON key: {key!r}")
+        result[key] = value
+    return result
+
+
+def load_strict_json(path):
+    return json.loads(
+        path.read_text(encoding="utf-8"),
+        object_pairs_hook=_reject_duplicate_keys,
+    )
+
+
+def test_json_loader_rejects_duplicate_keys_at_any_object_depth():
+    duplicate_key_document = '{"outer": {"enabled": true, "enabled": false}}'
+
+    with pytest.raises(ValueError, match="Duplicate JSON key: 'enabled'"):
+        json.loads(duplicate_key_document, object_pairs_hook=_reject_duplicate_keys)
+
+
+def test_source_control_and_capability_documents_contain_no_duplicate_keys():
+    load_strict_json(MATRIX_PATH)
+    load_strict_json(CONTROLS_PATH)
+
+
+def test_capability_matrix_and_source_controls_match_formal_json_schemas():
+    matrix_schema = load_strict_json(MATRIX_SCHEMA_PATH)
+    controls_schema = load_strict_json(CONTROLS_SCHEMA_PATH)
+    matrix = load_strict_json(MATRIX_PATH)
+    controls = load_strict_json(CONTROLS_PATH)
+
+    Draft202012Validator.check_schema(matrix_schema)
+    Draft202012Validator.check_schema(controls_schema)
+    Draft202012Validator(matrix_schema).validate(matrix)
+    Draft202012Validator(controls_schema).validate(controls)
+
+
 def test_capability_matrix_covers_exactly_configured_sources():
-    matrix = json.loads(MATRIX_PATH.read_text(encoding="utf-8"))
-    controls = json.loads(CONTROLS_PATH.read_text(encoding="utf-8"))
+    matrix = load_strict_json(MATRIX_PATH)
+    controls = load_strict_json(CONTROLS_PATH)
 
     matrix_sources = matrix["sources"]
     matrix_ids = [source["source_id"] for source in matrix_sources]
@@ -35,7 +80,7 @@ def test_capability_matrix_covers_exactly_configured_sources():
 
 
 def test_each_source_has_separate_evidence_and_governance_fields():
-    matrix = json.loads(MATRIX_PATH.read_text(encoding="utf-8"))
+    matrix = load_strict_json(MATRIX_PATH)
 
     for source in matrix["sources"]:
         assert REQUIRED_SOURCE_FIELDS <= source.keys()
@@ -48,8 +93,8 @@ def test_each_source_has_separate_evidence_and_governance_fields():
 
 
 def test_matrix_control_states_match_runtime_source_controls():
-    matrix = json.loads(MATRIX_PATH.read_text(encoding="utf-8"))
-    controls = json.loads(CONTROLS_PATH.read_text(encoding="utf-8"))
+    matrix = load_strict_json(MATRIX_PATH)
+    controls = load_strict_json(CONTROLS_PATH)
 
     for source in matrix["sources"]:
         configured = controls["sources"][source["source_id"]]
@@ -59,7 +104,7 @@ def test_matrix_control_states_match_runtime_source_controls():
 
 
 def test_matrix_is_descriptive_only_and_does_not_authorize_activation():
-    matrix = json.loads(MATRIX_PATH.read_text(encoding="utf-8"))
+    matrix = load_strict_json(MATRIX_PATH)
 
     assert matrix["p1_acceptance"]["live_provider_requests"] is False
     assert matrix["p1_acceptance"]["production_ingestion_or_model_use"] is False
@@ -68,8 +113,9 @@ def test_matrix_is_descriptive_only_and_does_not_authorize_activation():
         for rule in matrix["global_safety_rules"]
     )
 
+
 def test_matrix_schema_metadata_and_nested_field_types():
-    matrix = json.loads(MATRIX_PATH.read_text(encoding="utf-8"))
+    matrix = load_strict_json(MATRIX_PATH)
 
     assert matrix["schema_version"] == 1
     assert matrix["milestone"] == "P1"
