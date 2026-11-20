@@ -87,6 +87,9 @@ def probe_source(source_id: str, output_dir: Path, *, opener: Callable = urlopen
     """Fetch small public qualification samples, with the source gate before each request."""
     if source_id not in SOURCE_URLS:
         raise ValueError(f"No remote qualification probe configured for {source_id!r}")
+    source_control.require_source_operation(
+        source_id, "qualification", path=control_path or source_control.CONFIG_PATH
+    )
     endpoints = SOURCE_URLS[source_id]
     request_headers = {}
     if source_id == "sportsapipro":
