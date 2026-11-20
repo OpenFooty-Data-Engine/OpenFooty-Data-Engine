@@ -177,7 +177,12 @@ def test_payload_difference_paths_identifies_goal_event_changes():
 
 def test_baseline_checksum_verification_accepts_correct_csv_and_rejects_mismatch(tmp_path):
     baseline_path = tmp_path / "baseline.csv"
-    baseline_path.write_text("match_id,team1_name\\n1,AFC Ajax\\n", encoding="utf-8")
+    baseline_path.write_text(
+        """match_id,team1_name
+1,AFC Ajax
+""",
+        encoding="utf-8",
+    )
     expected = hashlib.sha256(baseline_path.read_bytes()).hexdigest()
 
     assert verify_baseline_checksum(baseline_path, expected) == expected
