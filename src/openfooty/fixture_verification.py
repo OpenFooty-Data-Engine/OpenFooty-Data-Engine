@@ -141,7 +141,7 @@ def validate_records(
             if adjudication is not None:
                 if field_name != "status":
                     raise ValueError("adjudication is only valid for the status field")
-                if adjudication not in STATUS_ADJUDICATIONS:
+                if not isinstance(adjudication, str) or adjudication not in STATUS_ADJUDICATIONS:
                     raise ValueError(f"Invalid status adjudication {adjudication!r}")
                 if outcome == "not_checked" or not evidence:
                     raise ValueError("status adjudication requires an evidence-backed outcome")
