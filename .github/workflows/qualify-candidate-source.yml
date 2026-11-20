@@ -12,6 +12,7 @@ on:
           - openplay
           - open-matchday
           - worldcup26
+          - sportsapipro
 
 permissions:
   contents: read
@@ -52,6 +53,7 @@ jobs:
         if: steps.source_gate.outputs.enabled == 'true'
         env:
           SOURCE_ID: ${{ inputs.source_id }}
+          SPORTSAPI_PRO_API_KEY: ${{ secrets.SPORTSAPI_PRO_API_KEY }}
         run: |
           if [ "$SOURCE_ID" = "openplay" ]; then
             openfooty qualify-candidate-source "$SOURCE_ID" --output-dir "data/qualification/$SOURCE_ID" --allow-incomplete
