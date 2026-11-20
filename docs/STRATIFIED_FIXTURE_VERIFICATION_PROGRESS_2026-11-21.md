@@ -6,6 +6,36 @@
 
 ## Scope and interpretation
 
+
+## Update — verification tooling and lineage progress (21 Nov 2026, 01:02 EAT)
+
+### Tooling hardening merged
+
+- [PR #270](https://github.com/CyGhJa002/OpenFooty-Data-Engine/pull/270) rejects unexpected or misspelled field names rather than silently ignoring them.
+- [PR #271](https://github.com/CyGhJa002/OpenFooty-Data-Engine/pull/271) preserves the exact SportsAPI Pro value for each of the six fields, requires each evidence item to include the source-observed value, and rejects provider-value edits that differ from the private manifest.
+- [PR #271] also adds a deterministic private verification-template generator and includes the template in the stratified-sample Actions artifact.
+- [PR #274](https://github.com/CyGhJa002/OpenFooty-Data-Engine/pull/274) records new public publisher disclosures for Stadiro/SportStatsAPI, TopikoScore, Sofascore and CheckLive. These findings do not establish event-level technical independence; no source family was upgraded to `verified_independent`.
+
+### Private verification template generated and checked
+
+The existing full-pagination qualification artifact was reused; this was an offline workflow run and made **zero provider/API requests**.
+
+- Workflow run: [#44825426093](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44825426093) — completed successfully.
+- Private artifact: `sportsapipro-stratified-fixture-sample-44825426093` (artifact ID `14674220691`).
+- Manifest: 548 unique event IDs, identical selected rows and order to the previously verified sample.
+- Template: 548 records × 6 fields = **3,288 pending field outcomes**.
+- Every field result is pre-populated with the exact provider-side snapshot value and remains `not_checked` with an empty evidence array.
+- Independent comparison of all 3,288 template field values against the manifest found **zero mismatches**.
+- Canonical manifest SHA-256: `466868e1c84c2a2ec4a7c3fb9ae12775980450be3b5c90a4b0391fdbbc0f0400`.
+- Verification template raw-file SHA-256: `bd5ace315a143c6661cc159d7372ff050cf2c3547154047e5c0f1c2aa17bf9e1`.
+
+**Interpretation:** template generation and integrity checking are complete. The 3,288 field outcomes are still pending independent source verification; a populated template is not evidence of accuracy.
+
+### Freshness capture checkpoint
+
+At 01:02 EAT on 21 Nov, the natural 06:00 UTC / 09:00 EAT capture is still ahead. The 18:00 UTC / 21:00 EAT capture is also ahead. Do not manually dispatch the provider freshness workflow. Inspect the natural run and its artifact after 09:00 EAT, then compare the second capture after 21:00 EAT.
+
+
 The private deterministic sample contains **548 fixtures across 548 non-empty strata**. The audit has completed **13 broad schedule/publisher checks** and, separately, **7 anomaly-specific investigations** for sampled rows. These are distinct records, so **20 of the 548 sampled fixtures have received some targeted public-source review**.
 
 The 13 broad checks are an evidence-development subset selected because relevant public schedule/decision records could be located; the 7 anomaly-specific reviews focus on the temporal-status conflict only. They are not uniform six-field verification records and are **not a new random sample**. Do not use them to estimate accuracy for the 548-event sample or the full provider frame.
