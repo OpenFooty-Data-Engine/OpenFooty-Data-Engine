@@ -26,7 +26,7 @@ def test_openligadb_probe_is_gated_before_network_probe() -> None:
 
 def test_daily_collection_keeps_openfootball_independent_and_gates_openligadb() -> None:
     text = _workflow("collect-football-data.yml")
-    assert "Collect configured OpenFootball competitions\n        run:" in text
+    assert "Collect configured OpenFootball competitions\n        if: steps.openfootball_gate.outputs.enabled == 'true'\n        run:" in text
     assert "Poll and collect OpenLigaDB provider observations\n        if: steps.openligadb_gate.outputs.enabled == 'true'" in text
     assert "Reconcile quarantined OpenLigaDB observations\n        if: steps.openligadb_gate.outputs.enabled == 'true'" in text
 
