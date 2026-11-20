@@ -151,7 +151,6 @@ def _schedule_summary(payload: dict, target_date: str) -> dict:
     }
 
 
-
 def _utc_day_selection_summary(events: list[dict], target_date: str) -> dict:
     """Summarize a half-open UTC calendar-day selection without mutating raw events."""
     try:
