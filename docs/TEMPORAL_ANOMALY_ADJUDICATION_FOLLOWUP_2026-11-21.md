@@ -35,6 +35,34 @@
 - FSHF third-week report and results: https://sot.com.al/english/sunday-league-9x9-mbyllet-me-rezultate-surprize-java-e-trete-i5194624
 - FSHF's accessible competition page confirms the official Group B competition but did not expose the dated schedule needed to verify this exact pairing.
 
+## Additional source review — 21 November 2026
+
+The four cases above were rechecked against additional official pages and current local coverage. None has crossed the authoritative adjudication threshold.
+
+### GPS Proitos Neas Tirynthas–A.E.S. Methana
+- Rechecked the EPS Argolida official site and exact Greek/English team-name searches. The previously found official team schedule still identifies the matchday pairing but leaves date, time and venue blank; no dated official match sheet or club notice was located.
+- The available competition aggregators still do not establish whether the provider's exact 21-Nov event existed, was postponed, or was misidentified.
+- **Adjudication unchanged: unresolved.** Do not infer cancellation or nonexistence from absence in the available schedule.
+
+### Mineros de Zacatecas Femenil–Agaveros F.C. Femenil
+- NTR Zacatecas's 8-Nov report says Mineras would host Agaveros on 21 Nov at Campo Empastado Minera Fresnillo: https://ntrzacatecas.com/2026/11/mineras-de-zacatecas-vence-a-acf-acatlan-femenil/
+- Rechecked FMF/Liga TDP official search surfaces and the public Liga TDP calendar archive. No official 2026/27 Liga TDP Femenil fixture sheet, club match announcement, or post-match report for this pairing was located. The available Liga TDP PDFs surfaced by search relate to other competitions/seasons and must not be treated as this women's fixture.
+- The earlier CheckLive 1–0 FT display remains a premature aggregator observation relative to the frozen snapshot; it is not an official result.
+- **Adjudication unchanged: upcoming-fixture evidence exists from local media, but the eventual result and final status remain unverified.** Do not promote the aggregator score.
+
+### AO Niki Sitias–AOS Koutsoura
+- The official EPS Lasithi match-history page remains an older 2024/25 record and the federation homepage still exposes 2025/26 competition labels; no current 2026/27 federation match sheet for the provider's 21-Nov pairing was found: https://www.epslasithiou.gr/gr/agonistikes-a-katigorias
+- The AOS Koutsoura club Facebook page has an indexed notice warning that without a new administration the club may be unable to register for the upcoming championship: https://www.facebook.com/AOSKoutsoura/
+- Local publisher Lasithi Sports' 2026/27 AO Niki team page shows its next listed fixtures beginning Sunday 22 Nov, while its Koutsoura–Niki league match page later marks a fixture cancelled: https://lasithisports.gr/teams/ao-niki · https://lasithisports.gr/matches/aos-koutsoura-vs-ao-niki-2027-02-26
+- These club/local-media signals support a participation or fixture-identity concern but are not a current EPS Lasithi match sheet. The source page's own date metadata is also inconsistent in one later match slug.
+- **Adjudication unchanged: unresolved / suspected fixture-identity conflict.** Do not upgrade this to a confirmed federation mismatch.
+
+### Dymbëdhëta–Antigonean
+- The official FSHF third-week report, published 19 Nov, records Dymbëdhëta–Sons 9×9 4–1 and Antigonean–Barrikada 1–1 among the Group B matches played on 16 Nov: https://fshf.org/sq/fshf-sunday-league-9x9-mbyllet-java-e-trete-emocione-dhe-rivalitet-ne-te-dy-grupet/
+- The official FSHF Group B competition page confirms the competition but its accessible page view still does not expose the dated fixture list: https://fshf.org/competition/sunday-league-fshf-gr-b/
+- Further exact-pairing/date searches across FSHF pages found no official 21-Nov Dymbëdhëta–Antigonean fixture notice or result.
+- **Adjudication unchanged: unresolved.** The Week 3 opponents do not prove or disprove a later Week 4 fixture; do not infer a result from third-party score listings.
+
 ## Controls and limitations
 
 - No provider API requests were made.
