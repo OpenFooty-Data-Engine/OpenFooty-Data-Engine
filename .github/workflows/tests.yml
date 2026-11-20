@@ -11,7 +11,9 @@ permissions:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    # Set OPENFOOTY_RUNNER_LABELS to a JSON array such as ["self-hosted","linux","x64"]
+    # to use a free self-hosted runner. Fork PRs always stay on GitHub-hosted runners.
+    runs-on: ${{ fromJSON((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && '["ubuntu-latest"]' || vars.OPENFOOTY_RUNNER_LABELS || '["ubuntu-latest"]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
