@@ -29,6 +29,16 @@ INDEPENDENCE_STATES = {
     "unknown",
     "shared_upstream",
 }
+STATUS_ADJUDICATIONS = {
+    "played",
+    "awarded",
+    "walkover",
+    "postponed",
+    "cancelled",
+    "scheduled",
+    "live",
+    "abandoned",
+}
 
 
 def _timestamp_is_aware(value: object) -> bool:
@@ -127,6 +137,14 @@ def validate_records(
             if outcome not in FIELD_OUTCOMES:
                 raise ValueError(f"Event {event_id} {field_name} has invalid outcome {outcome!r}")
             evidence = _validate_evidence(field_name, outcome, result.get("evidence", []))
+            adjudication = result.get("adjudication")
+            if adjudication is not None:
+                if field_name != "status":
+                    raise ValueError("adjudication is only valid for the status field")
+                if adjudication not in STATUS_ADJUDICATIONS:
+                    raise ValueError(f"Invalid status adjudication {adjudication!r}")
+                if outcome == "not_checked" or not evidence:
+                    raise ValueError("status adjudication requires an evidence-backed outcome")
             for item in evidence:
                 family = item["source_family_id"]
                 previous = family_independence.setdefault(family, item["independence_status"])
@@ -134,7 +152,10 @@ def validate_records(
                     raise ValueError(
                         f"Source family {family!r} has conflicting independence classifications"
                     )
-            normalized[field_name] = {"outcome": outcome, "evidence": evidence}
+            normalized_result = {"outcome": outcome, "evidence": evidence}
+            if adjudication is not None:
+                normalized_result["adjudication"] = adjudication
+            normalized[field_name] = normalized_result
         records_by_id[event_id] = {
             "event_id": event_id,
             "field_results": normalized,
@@ -159,6 +180,8 @@ def build_verification_summary(
         for name in FIELD_NAMES
     }
     stratum_counts = Counter()
+    status_adjudication_counts = Counter()
+    status_adjudication_weighted = Counter()
     global_source_families, global_independent_families = set(), set()
 
     for sample_row in sample:
@@ -178,6 +201,10 @@ def build_verification_summary(
             totals = field_totals[field_name]
             totals["raw_counts"][outcome] += 1
             totals["weighted_totals"][outcome] += weight
+            if field_name == "status":
+                adjudication = result.get("adjudication", "unclassified")
+                status_adjudication_counts[adjudication] += 1
+                status_adjudication_weighted[adjudication] += weight
             for evidence in result["evidence"]:
                 family = evidence["source_family_id"]
                 totals["source_families"].add(family)
@@ -229,6 +256,23 @@ def build_verification_summary(
         "strata_count": len(stratum_counts),
         "singleton_strata_count": singleton_strata,
         "field_summaries": field_summaries,
+        "status_adjudication_summary": {
+            "raw_counts": dict(sorted(status_adjudication_counts.items())),
+            "weighted_totals": {
+                key: round(value, 6)
+                for key, value in sorted(status_adjudication_weighted.items())
+            },
+            "classified_fixture_count": sum(
+                count for key, count in status_adjudication_counts.items()
+                if key != "unclassified"
+            ),
+            "unclassified_fixture_count": status_adjudication_counts["unclassified"],
+            "classified_weight": round(
+                sum(value for key, value in status_adjudication_weighted.items()
+                    if key != "unclassified"), 6
+            ),
+            "unclassified_weight": round(status_adjudication_weighted["unclassified"], 6),
+        },
         "source_families_seen": len(global_source_families),
         "verified_independent_source_families_seen": len(global_independent_families),
         "confidence_interval": {
@@ -249,6 +293,8 @@ def build_verification_summary(
             "Uncertain, not-found and not-checked cases are never counted as matches.",
             "Only source families explicitly marked verified_independent count as independent evidence.",
             "Multiple URLs from one source family count as one evidence family.",
+            "Status adjudications (played, awarded, walkover, postponed, cancelled, scheduled, live, abandoned) are summarized separately from field-level match/mismatch outcomes.",
+            "Awarded and walkover outcomes are administrative results and do not imply that play occurred at the recorded kickoff.",
             "Weighted mismatch rates use only the decided weight (match + alias_only + mismatch); uncertain and missing evidence weights are reported separately.",
         ],
         "prediction_ready": False,
