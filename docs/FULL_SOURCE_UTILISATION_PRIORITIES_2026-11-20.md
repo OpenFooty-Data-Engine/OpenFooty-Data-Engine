@@ -1,12 +1,12 @@
 # Full source-utilisation execution priorities — 2026-11-20
 
 **Status:** Proposed execution order; supersedes the earlier immediate execution queue where priorities conflict.  
-**Repository baseline:** `main` at `04fde2d89191dceae37ff426781c97a7500de992`.  
+**Repository baseline:** `main` at `4b88187c9e6d77d2820c324248e421cbcb03f82a`.  
 **Objective:** Make the eight selected sources genuinely useful across every data category and operation they can support, with independent manual ON/OFF controls and evidence-backed reporting.
 
 ## Latest verified baseline — 2026-11-20
 
-- PR #210, PR #211 and PR #212 are merged. Main is based on 04fde2d89191dceae37ff426781c97a7500de992. PR #212 completed the P1 evidence-reference review for all eight candidates; formal JSON Schema validation and duplicate-key rejection remain partial.
+- PR #210, PR #211, PR #212 and PR #214 are merged. Main is based on 4b88187c9e6d77d2820c324248e421cbcb03f82a. PR #212 completed the P1 evidence-reference review for all eight candidates. PR #214 added Draft 2020-12 schemas for the capability matrix and source controls plus strict duplicate-key rejection; main run 44736176336 passed 203 tests and Ruff.
 - Main Actions run [44734680471](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44734680471) passed 200 tests, Ruff, OpenFootball smoke and all four candidate diagnostic jobs.
 - The four candidate probes are not four qualified providers: StatsBomb and open-matchday returned bounded successful samples; openplay returned HTTP 404; WorldCup26 returned HTTP 500 on both endpoints. The latter two remain explicitly incomplete and non-promoting.
 - 11footy forced-OFF behaviour was observed in Actions run [44734135636](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44734135636): provider_requests_sent=0; retrieval and signature steps skipped. Its upstream provenance and rights remain unresolved.
