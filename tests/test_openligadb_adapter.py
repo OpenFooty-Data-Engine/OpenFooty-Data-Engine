@@ -388,7 +388,7 @@ def test_supplemental_schema_backfill_runs_when_matchday_marker_is_unchanged(tmp
     state_path.write_text(json.dumps({
         "last_changed": {
             "pl:2026": {
-                "current_group_id": 1,
+                "current_group_id": "1",
                 "last_changed": "2026-11-20T10:00:00Z",
             }
         }
