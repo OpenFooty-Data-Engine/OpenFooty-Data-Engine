@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "report_type": "stratified_fixture_verification_sample_summary",
+  "source_id": "sportsapipro",
+  "source_run_id": "44799888244",
+  "requested_date_utc": "2026-11-21",
+  "frame_event_count": 6149,
+  "frame_sha256": "41e42035e740641f09a10ff8c58c2f637f2f91dafd83bfad322a2b375f297c12",
+  "sample_event_count": 548,
+  "strata_count": 548,
+  "sample_share": 0.08912,
+  "country_count_in_frame": 139,
+  "country_count_in_sample": 139,
+  "country_strata_in_frame": 143,
+  "country_strata_in_sample": 143,
+  "unmapped_country_event_count": 32,
+  "unmapped_country_sample_count": 6,
+  "unmapped_country_category_counts": {
+    "International Youth": 14,
+    "World": 11,
+    "Europe Amateur": 6,
+    "South America": 1
+  },
+  "unmapped_country_sample_category_counts": {
+    "International Youth": 2,
+    "World": 1,
+    "Europe Amateur": 2,
+    "South America": 1
+  },
+  "unique_competitions_in_frame": 1340,
+  "unique_competitions_in_sample": 534,
+  "frame_status_counts": {
+    "notstarted": 6098,
+    "postponed": 21,
+    "canceled": 17,
+    "finished": 13
+  },
+  "sample_status_counts": {
+    "notstarted": 512,
+    "postponed": 18,
+    "canceled": 11,
+    "finished": 7
+  },
+  "sample_provider_prominence_decile_counts": {
+    "0": 38,
+    "1": 41,
+    "2": 40,
+    "3": 44,
+    "4": 45,
+    "5": 47,
+    "6": 49,
+    "7": 60,
+    "8": 89,
+    "9": 95
+  },
+  "seed": 20261120,
+  "sampling_method": "One unique tournament selected uniformly within each non-empty country-stratum × provider-prominence-decile × status stratum; then one event selected uniformly from that tournament's eligible events in the stratum.",
+  "inclusion_probability": "1 / (competitions in stratum × eligible events in selected competition); design weight is reciprocal.",
+  "tier_caveat": "Provider uniqueTournament.userCount is only a popularity/prominence proxy, not an official sporting tier.",
+  "verification_state": "PENDING_INDEPENDENT_VERIFICATION",
+  "manifest_sha256": "9c712e74095a1244534d3f1c95bc04500aaaca9a3ba78ba1f84cfe47e6fd9384",
+  "provider_requests_attempted": 0,
+  "canonical_ingestion": false,
+  "model_use_authorized": false,
+  "workflow_execution_note": "The Actions sampler workflow's first run failed before generation because the package was not installed. PR #256 added the install step; the manifest was generated offline from the downloaded artifact. No successful Actions sample artifact is claimed."
+}
