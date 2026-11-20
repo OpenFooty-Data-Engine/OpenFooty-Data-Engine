@@ -292,7 +292,6 @@ def test_sportsapipro_schedule_summary_tracks_utc_date_boundaries_and_duplicates
     assert summary["provider_timezone"]["name"] == "America/New_York"
 
 
-
 def test_sportsapipro_utc_day_selection_uses_half_open_utc_interval_and_deduplicates():
     from datetime import datetime, timezone
 
