@@ -126,10 +126,15 @@ def test_collection_polls_change_markers_and_skips_unchanged(tmp_path):
             return [{
                 "matchID": 123,
                 "matchDateTimeUTC": "2026-11-20T18:00:00Z",
-                "matchIsFinished": False,
+                "matchIsFinished": True,
                 "team1": {"teamId": 10, "teamName": "Alpha"},
                 "team2": {"teamId": 20, "teamName": "Beta"},
-                "matchResults": [],
+                "matchResults": [{
+                    "resultTypeKind": "After90Minutes",
+                    "resultOrderID": 1,
+                    "pointsTeam1": 2,
+                    "pointsTeam2": 0,
+                }],
             }]
         raise AssertionError(path)
 
@@ -140,9 +145,10 @@ def test_collection_polls_change_markers_and_skips_unchanged(tmp_path):
     assert first["records_seen"] == 1
     assert first["records_written_or_updated"] == 1
     assert first["records_retained"] == 1
-    assert first["shared_observations_seen"] == 11
-    assert first["shared_observations_retained"] == 11
-    assert len(store.read("source_observations")) == 11
+    assert first["shared_observations_seen"] == 12
+    assert first["shared_observations_retained"] == 12
+    assert len(store.read("source_observations")) == 12
+    assert any(row["dataset"] == "results" for row in store.read("source_observations"))
     assert first["prediction_ready"] is False
     observations_path = store.path_for("provider_match_observations")
     observations_before = observations_path.read_bytes()
@@ -155,8 +161,8 @@ def test_collection_polls_change_markers_and_skips_unchanged(tmp_path):
     assert second["records_written_or_updated"] == 0
     assert second["records_retained"] == 1
     assert second["shared_observations_seen"] == 0
-    assert second["shared_observations_retained"] == 11
-    assert len(restored_store.read("source_observations")) == 11
+    assert second["shared_observations_retained"] == 12
+    assert len(restored_store.read("source_observations")) == 12
     assert observations_path.read_bytes() == observations_before
     unchanged = [item for item in second["skipped_competitions"] if item["shortcut"] == "pl"]
     assert unchanged[0]["reason"] == "unchanged_since_last_poll"
