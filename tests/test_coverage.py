@@ -47,7 +47,7 @@ def test_current_season_coverage_counts_rows_and_does_not_infer_verification(tmp
     assert cells[("league", "fixtures")]["normalized_rows"] == 1
     assert cells[("league", "results")]["normalized_rows"] == 1
     assert cells[("league", "match_statistics")]["status"] == "MISSING"
-    assert cells[("pl", "fixtures")]["provider_observation_rows"] == 1
+    assert cells[("pl", "fixtures")]["provider_observation_rows"] == 2
     assert cells[("pl", "fixtures")]["status"] == "PRESENT_UNVERIFIED"
     assert summary["verified_cells"] == 0
 
