@@ -320,12 +320,20 @@
               "retrieved_at_utc": "2026-11-20T22:04:31Z",
               "observed_value": "21.11.2026, round 6; kickoff time not displayed",
               "observation_note": "The official team schedule gives the date and pairing but no kickoff time; provider timestamp seconds cannot be corroborated."
+            },
+            {
+              "source_id": "insport-macedonia",
+              "source_family_id": "unresolved:insport-macedonia",
+              "independence_status": "unknown",
+              "url": "https://www.insport.gr/article.asp?code=20853",
+              "retrieved_at_utc": "2026-11-20T22:22:08Z",
+              "observed_value": "The weekend programme lists the pairing as 3-0 α.α. and gives no kickoff time.",
+              "observation_note": "No actual kickoff is reported for a fixture listed as an administrative award; the official EPSM team page also leaves the time blank."
             }
           ]
         },
         "status": {
-          "outcome": "mismatch",
-          "adjudication": "scheduled",
+          "outcome": "uncertain",
           "evidence": [
             {
               "source_id": "eps-macedonia",
@@ -335,6 +343,15 @@
               "retrieved_at_utc": "2026-11-20T22:04:31Z",
               "observed_value": "21.11.2026 | ΑΜΣ ΝΙΚΟΠΟΛΗ Β | – : – | ΜΑΚΕΔΟΝΙΚΟΣ ΛΗΤΗΣ Β",
               "observation_note": "The official schedule lists the fixture with no score; the provider snapshot marked it finished before kickoff."
+            },
+            {
+              "source_id": "insport-macedonia",
+              "source_family_id": "unresolved:insport-macedonia",
+              "independence_status": "unknown",
+              "url": "https://www.insport.gr/article.asp?code=20853",
+              "retrieved_at_utc": "2026-11-20T22:22:08Z",
+              "observed_value": "Saturday 21.11.2026 programme: ΑΜΣ ΝΙΚΟΠΟΛΗ Β - ΜΑΚΕΔΟΝΙΚΟΣ ΛΗΤΗΣ Β 3-0 α.α.",
+              "observation_note": "The secondary INSPORT reproduction of the EPS Macedonia weekend programme shows an administrative 3-0 award, while the official EPSM team schedule still lists the same date and pairing with no score. Do not treat either display alone as a final adjudication."
             }
           ]
         }
