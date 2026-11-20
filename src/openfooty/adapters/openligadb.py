@@ -515,6 +515,13 @@ def parse_supplemental_observations(
         "matchdays": ("groupID", "groupId", "groupOrderID", "groupOrderId"),
         "result_types": ("id", "resultTypeID", "resultTypeId"),
     }
+    endpoint_names = {
+        "teams": "getavailableteams",
+        "standings": "getbltable",
+        "goalgetters": "getgoalgetters",
+        "matchdays": "getavailablegroups",
+        "result_types": "getresulttypes",
+    }
     observations: list[dict[str, str]] = []
     for dataset, records in datasets.items():
         if not isinstance(records, list):
@@ -534,13 +541,10 @@ def parse_supplemental_observations(
                 dataset,
                 entity_key,
                 fields,
-                source_url=f"{API_ROOT}/{{
-                    'teams': 'getavailableteams',
-                    'standings': 'getbltable',
-                    'goalgetters': 'getgoalgetters',
-                    'matchdays': 'getavailablegroups',
-                    'result_types': 'getresulttypes',
-                }[dataset]}{f'/{shortcut}/{season}' if dataset != 'result_types' else ''}",
+                source_url=(
+                    f"{API_ROOT}/{endpoint_names[dataset]}"
+                    f"{f'/{shortcut}/{season}' if dataset != 'result_types' else ''}"
+                ),
                 retrieved_at_utc=retrieved_at_utc,
                 source_record_id=str(entity_id),
             ))
