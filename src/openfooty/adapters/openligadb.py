@@ -168,7 +168,7 @@ class OpenLigaDBAdapter:
         """Poll group change markers and refresh changed seasons into the project collection CSV."""
         from ..source_control import require_source_operation
 
-        require_source_operation(SOURCE_ID, "quarantine_collection")
+        require_source_operation(SOURCE_ID, "collection")
         state_file = Path(state_path)
         state_file.parent.mkdir(parents=True, exist_ok=True)
         # A change-marker cache without its matching observation CSV cannot
