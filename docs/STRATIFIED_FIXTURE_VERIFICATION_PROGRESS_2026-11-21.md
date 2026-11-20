@@ -6,33 +6,32 @@
 
 ## Scope and interpretation
 
-## Current status — 31 structured fixture records (21 Nov 2026, 02:16 EAT)
+## Current status — 33 structured fixture records (21 Nov 2026, 02:20 EAT)
 
-The seven sampled temporal anomalies and 24 broad schedule/publisher checks are represented in the private six-field verification ledger.
+The seven sampled temporal anomalies and 26 broad schedule/publisher checks are represented in the private six-field verification ledger.
 
-- Latest offline workflow run: [#44835195335](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44835195335), private artifact `sportsapipro-stratified-fixture-sample-44835195335` (ID `14678276111`).
-- Artifact inspection confirms 548 manifest rows, 548 verification records and 31 records with structured evidence.
-- **183 of 3,288 field outcomes are populated; 3,105 remain `not_checked`.** The 517 fixtures without any structured evidence remain pending.
-- **39 publisher/source families** appear in the public evidence packet; none is technically verified independent. The summary reports zero verified-independent source families.
+- Latest offline workflow run: [#44836186414](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44836186414), private artifact `sportsapipro-stratified-fixture-sample-44836186414` (ID `14678950988`).
+- Artifact inspection confirms 548 manifest rows, 548 verification records and 33 records with structured evidence.
+- **195 of 3,288 field outcomes are populated; 3,093 remain `not_checked`.** The 515 fixtures without any structured evidence remain pending.
+- **41 publisher/source families** appear in the public evidence packet; zero are technically verified independent. The generated summary reports zero verified-independent source families.
 - Field outcomes:
-  - Home team: 16 exact matches, 15 alias-only.
-  - Away team: 20 exact matches, 11 alias-only.
-  - Competition: 13 exact matches, 18 alias-only.
-  - Country: 28 matches; 3 remain `not_checked`.
-  - UTC kickoff: 18 matches, 5 mismatches, 7 uncertain, 1 not-found.
-  - Status: 28 matches, 2 mismatches, 1 not-found.
-- Status adjudications remain **22 classified**: 12 scheduled, 6 postponed, 3 awarded and 1 walkover. The remaining 526 fixtures are unclassified; the field-level status results above are separate from adjudication labels.
-- Two further official schedule checks are now included:
-  - **Stellenbosch FC–Orlando Pirates:** the official PSL Carling Knockout match-centre listing gives 21 Nov 2026, 15:30 at Moses Mabhida Stadium, Durban. This matches the provider's 13:30 UTC kickoff.
-  - **Kenya Police–APS Bomet FC:** the official SportPesa League match centre gives 21 Nov 2026, 15:00 EAT, while the provider snapshot gives 12:30 UTC (15:30 EAT). The 30-minute kickoff difference is recorded as a mismatch, not silently normalized.
-- Existing unresolved cases remain explicit: for example, the Al-Ain U17–Al-Wasl U17 sources disagree on local kickoff (16:35 vs 16:00), so kickoff remains uncertain; Bendel Insurance–Doma United has an official NPFL date one day later than the provider snapshot.
+  - Home team: 16 exact matches, 16 alias-only, 1 mismatch.
+  - Away team: 20 exact matches, 12 alias-only, 1 mismatch.
+  - Competition: 14 exact matches, 19 alias-only.
+  - Country: 30 matches; 3 remain `not_checked`.
+  - UTC kickoff: 19 matches, 6 mismatches, 7 uncertain, 1 not-found.
+  - Status: 29 matches, 2 mismatches, 1 uncertain, 1 not-found.
+- Status adjudications: **23 classified** — 13 scheduled, 6 postponed, 3 awarded and 1 walkover. The remaining 525 fixtures are unclassified. Field-level status outcomes are separate from adjudication labels.
+- Two additional official competition sources have been incorporated:
+  - **FK Radnik Bijeljina–FK Velež Mostar:** the Bosnia and Herzegovina Football Federation lists FK RADNIK–FK VELEŽ on 21 Nov at 16:00 CET (=15:00 UTC), matching the provider kickoff and scheduled status.
+  - **Al-Shahaniya–Al-Wakrah:** the official Qatar Stars League records the Week 9 meeting as Al Wakrah–Al Shahania on 6 Nov at 19:30 Qatar time, followed by a 0–3 final report. The provider snapshot instead has the reversed home/away order on 21 Nov and status `canceled`. Team and kickoff fields are mismatches; status remains `uncertain` because the QSL record does not establish the status of the provider's distinct 21-Nov record.
 - The generated summary reports `NOT_ESTIMABLE_FROM_CURRENT_DESIGN` for the confidence interval. One event per stratum does not support a conventional design-based variance estimate.
 
-These 31 fixtures are a targeted evidence-development subset, not a random sample and not an accuracy estimate. Do not calculate a weighted accuracy rate from them. No provider/API requests were made; the offline sample builder used the existing frozen source snapshot and public observation packet only. No canonical ingestion or prediction use is authorized.
+These 33 fixtures are a targeted evidence-development subset, not a random sample and not an accuracy estimate. Do not calculate a weighted accuracy rate from them. No provider/API requests were made; the offline sample builder used the existing frozen source snapshot and public observation packet only. No canonical ingestion or prediction use is authorized.
 
 ### Next freshness checkpoint
 
-The natural freshness captures are scheduled for 06:00 and 18:00 UTC (09:00 and 21:00 EAT). The 02:16 EAT check is before the first scheduled capture. Inspect the natural 09:00 EAT run and its artifact; then inspect the 21:00 EAT capture. Do not manually dispatch the provider freshness workflow.
+The natural freshness captures are scheduled for 06:00 and 18:00 UTC (09:00 and 21:00 EAT). The 02:20 EAT check is before the first scheduled capture. Inspect the natural 09:00 EAT run and its artifact; then inspect the 21:00 EAT capture. Do not manually dispatch the provider freshness workflow.
 
 
 ## Historical checkpoint — anomaly-only evidence (21 Nov 2026, 01:10 EAT; superseded by current status above)
