@@ -100,6 +100,41 @@ def test_finished_future_kickoff_is_flagged_against_capture_time(tmp_path):
     assert selected["2"]["status_temporal_anomaly"] is False
 
 
+def test_frame_preserves_events_with_missing_competition_metadata(tmp_path):
+    incomplete = event(11, "KE", 101, 10, "notstarted")
+    incomplete["tournament"].pop("uniqueTournament")
+    incomplete["status"] = {}
+    write_evidence(tmp_path, [[incomplete]])
+    report, frame = load_eligible_frame(tmp_path)
+    manifest, summary, _ = build_stratified_sample(report, frame, seed=17)
+    assert len(frame) == 1
+    assert frame[0]["unique_tournament_id"] is None
+    assert frame[0]["provider_user_count"] is None
+    assert frame[0]["status"] == "unknown"
+    assert manifest["sample"][0]["provider_prominence_decile"] == "UNRANKED"
+    assert summary["unranked_competition_event_count"] == 1
+
+
+def test_frame_hash_includes_temporal_anomaly_and_unmapped_category():
+    report = {
+        "results": [{"name": "next_day_schedule", "schedule_summary": {"requested_date_utc": "2026-11-21"}}],
+        "generated_at_utc": "2026-11-20T19:15:07Z",
+    }
+    base = {
+        "event_id": "99", "kickoff_timestamp": 1795262400, "status": "finished",
+        "country_alpha2": None, "country_stratum": "UNMAPPED:World",
+        "unique_tournament_id": None, "competition_sampling_id": "event:99",
+        "provider_user_count": None, "unique_tournament_name": "unknown",
+        "home_team_id": "h-99", "away_team_id": "a-99",
+    }
+    first = dict(base)
+    second = dict(base, country_stratum="UNMAPPED:Europe Amateur")
+    _, summary_a, _ = build_stratified_sample(report, [first], seed=1)
+    _, summary_b, _ = build_stratified_sample(report, [second], seed=1)
+    assert summary_a["frame_sha256"] != summary_b["frame_sha256"]
+    assert summary_a["temporal_status_anomaly_count_in_frame"] == 1
+
+
 def test_frame_rejects_duplicate_event_ids(tmp_path):
     duplicate = event(1, "KE", 101, 10, "notstarted")
     write_evidence(tmp_path, [[duplicate], [duplicate]])
