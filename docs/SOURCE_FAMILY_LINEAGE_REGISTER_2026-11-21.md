@@ -30,6 +30,8 @@ A source can be authoritative for a competition decision while its technical dat
 | `svenskfotboll` | Swedish Football Association | Official Allsvenskan matchday schedule and kickoff times | Unknown | Unknown |
 | `kleague` | Korea Professional Football League (K League) | Official K League 1 round 36 matchweek schedule | Unknown | Unknown |
 | `npfl` | Nigeria Premier Football League | Official NPFL fixture/event page | Unknown | Unknown |
+| `psl` | South African Premier Soccer League | Official Carling Knockout tournament and match-centre listings | Unknown | Unknown |
+| `sportpesa-league` | SportPesa League | Official SportPesa League match centre for Kenya Police–APS Bomet | Unknown | Unknown |
 | `witney-league` | Hartwell & Witney District League | Identifies itself as the official league website | Unknown | Unknown |
 | `eps-chios` | EPS Chios | Official local football association schedule and match detail | Unknown | Unknown |
 | `eps-macedonia` | EPS Macedonia | Official local football association team schedule | Unknown | Unknown |
@@ -119,6 +121,8 @@ The following publisher families are now present in the private 29-fixture evide
 | `unresolved:svenskfotboll` | `svenskfotboll` | Swedish FA Allsvenskan final-round schedule: https://www.svenskfotboll.se/nyheter/serier/2026/09/allsvenskans-slutomgangar-spikade | Official national association publisher; technical upstream unknown |
 | `unresolved:kleague` | `kleague` | Official K League 1 2026 round 36 schedule for Jeonbuk Hyundai Motors–FC Seoul: https://kleague.com/news_view.do?category=league&orderBy=seq&page=1&seq=96834&viewOption=album | Official league publisher; technical upstream unknown |
 | `unresolved:npfl` | `npfl` | Official NPFL event page for Bendel Insurance–Doma United, listing 22 Nov 2026 at 16:00: https://npfl.com.ng/event/bendel-insurance-fc-vs-doma-united-fc-2/ | Official league publisher; technical upstream unknown |
+| `unresolved:psl` | `psl` | Official PSL Carling Knockout fixture listing for Stellenbosch FC–Orlando Pirates: https://www.psl.co.za/matchcentre?tournament=carling-knockout | Official competition organizer; technical upstream unknown |
+| `unresolved:sportpesa-league` | `sportpesa-league` | Official SportPesa League match centre for Kenya Police–APS Bomet: https://footballkenya.org/sportpesa-league/match/kenya-police-vs-aps-bomet-21-nov-2026 | Official league publisher; technical upstream unknown |
 | `unresolved:unterhaching` | `unterhaching` | Official SpVgg Unterhaching postponement notice: https://www.spvggunterhaching.de/profis/auswaertsspiel-in-fuerth-muss-verlegt-werden/ | Club-authored notice; no underlying fixture-feed attribution disclosed; unknown |
 
 | `unresolved:hkfa` | `hkfa` | Hong Kong Football Association official 2026/27 competition fixtures, including Tai Po–Kitchee: https://www.hkfa.com/en/competitions/fixtures?competition=2041&page=1&year=2026-2027 | Official national association publisher; no technical upstream feed attribution disclosed; unknown |
