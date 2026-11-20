@@ -27,7 +27,7 @@ This is a documentation/evidence review only. No provider requests were made, no
 ## Matrix quality findings
 
 1. The original `p1_acceptance` object contained two keys for the same schema/config test concept: `automated_schema_and_config_reconciliation_tests` and `automated schema and config reconciliation tests`. JSON parsers commonly keep only the latter duplicate, hiding the earlier pending value. The duplicate was removed and one canonical snake_case key retained.
-2. The existing tests verify configured-source set equality, required fields/types and control-state equality. They do not implement a formal JSON Schema validator or reject duplicate JSON object keys. The matrix now labels this as **PARTIAL**, rather than implying full schema validation.
+2. PR #214 adds a Draft 2020-12 JSON Schema for the matrix, validates the matrix with jsonschema, and uses strict JSON parsing to reject duplicate object keys. The existing configured-source equality, required-field/type and control-state reconciliation tests remain in place.
 3. The evidence-reference review is marked complete only for reference resolution and inspection. It does not close any source's substantive qualification blockers.
 4. The matrix remains an evidence register, not an activation list. A source switch being ON permits only the explicitly allowed operation; it does not confer data rights or downstream-use approval.
 
@@ -37,13 +37,13 @@ This is a documentation/evidence review only. No provider requests were made, no
 - Separation of advertised and observed claims: **PASS at the documented-field level**; provider claims remain labelled as such.
 - Control-state reconciliation: **PASS**.
 - Evidence reference resolution/review: **PASS for this review scope**.
-- Formal JSON Schema validation and duplicate-key rejection: **NOT IMPLEMENTED**.
+- Formal JSON Schema validation and duplicate-key rejection: **IMPLEMENTED IN PR #214; pending that PR's CI verification**.
 - Source qualification / production ingestion / model use: **NOT APPROVED by this review**.
 - Live provider requests: **none during this review**.
 
 ## Next work
 
-1. Add duplicate-key rejection and a formal JSON Schema validation test for the matrix.
+1. Keep the formal JSON Schema and duplicate-key rejection tests green as the matrix evolves.
 2. Keep Issue #139's signer, upstream rights, stratified reconciliation and later-release gates as the top rights/integrity blocker.
 3. Continue OpenLigaDB issues #77/#88/#115 without promoting quarantined records.
 4. For OpenFootAPI Issue #190, obtain row-level lineage/licence evidence and test the free Starter response separately from the capped public demo.
