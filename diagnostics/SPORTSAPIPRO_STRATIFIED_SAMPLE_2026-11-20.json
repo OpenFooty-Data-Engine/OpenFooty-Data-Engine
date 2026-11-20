@@ -5,7 +5,7 @@
   "source_run_id": "44799888244",
   "requested_date_utc": "2026-11-21",
   "frame_event_count": 6149,
-  "frame_sha256": "41e42035e740641f09a10ff8c58c2f637f2f91dafd83bfad322a2b375f297c12",
+  "frame_sha256": "9cbb5feff69bd5fa9a0b3f72a2434754a0bb64bacd93bfad322a2b375f297c12",
   "sample_event_count": 548,
   "strata_count": 548,
   "sample_share": 0.08912,
@@ -58,9 +58,15 @@
   "inclusion_probability": "1 / (competitions in stratum × eligible events in selected competition); design weight is reciprocal.",
   "tier_caveat": "Provider uniqueTournament.userCount is only a popularity/prominence proxy, not an official sporting tier.",
   "verification_state": "PENDING_INDEPENDENT_VERIFICATION",
-  "manifest_sha256": "9c712e74095a1244534d3f1c95bc04500aaaca9a3ba78ba1f84cfe47e6fd9384",
+  "manifest_sha256": "6488f806166d4c100b0ea827009c3c988792e4840bbcd5886e02c8b155d26435",
   "provider_requests_attempted": 0,
   "canonical_ingestion": false,
   "model_use_authorized": false,
-  "workflow_execution_note": "The Actions sampler workflow's first run failed before generation because the package was not installed. PR #256 added the install step; the manifest was generated offline from the downloaded artifact. No successful Actions sample artifact is claimed."
+  "workflow_execution_note": "The Actions sampler workflow's first run failed before generation because the package was not installed. PR #256 added the install step; the manifest was generated offline from the downloaded artifact. No successful Actions sample artifact is claimed.",
+  "snapshot_captured_at_utc": "2026-11-20T19:15:07.068670Z",
+  "temporal_status_anomaly_count_in_frame": 13,
+  "temporal_status_anomaly_count_in_sample": 7,
+  "temporal_status_anomaly_by_status": {
+    "finished": 13
+  }
 }
