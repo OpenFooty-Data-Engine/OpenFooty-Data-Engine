@@ -2,6 +2,7 @@ import json
 
 import pytest
 
+from openfooty import cli
 from openfooty.schedule_freshness import (
     compare_schedule_events,
     compare_schedule_files,
@@ -108,3 +109,33 @@ def test_compare_schedule_files_loads_events_and_date(tmp_path):
 
     assert report["requested_date_utc"] == "2026-11-21"
     assert report["summary"]["added_events"] == 1
+
+
+
+def test_cli_schedule_diff_writes_valid_json_report(tmp_path, monkeypatch, capsys):
+    previous = tmp_path / "previous.raw"
+    current = tmp_path / "current.raw"
+    output = tmp_path / "diff.json"
+    previous.write_text(json.dumps({
+        "date": "2026-11-21", "events": [event(1, 1000)]
+    }))
+    current.write_text(json.dumps({
+        "date": "2026-11-21", "events": [event(1, 1000), event(2, 2000)]
+    }))
+    monkeypatch.setattr(
+        "sys.argv",
+        [
+            "openfooty", "schedule-diff", str(previous), str(current),
+            "--previous-captured-at-utc", "2026-11-20T10:00:00Z",
+            "--current-captured-at-utc", "2026-11-20T16:00:00Z",
+            "--output", str(output),
+        ],
+    )
+
+    cli.main()
+
+    saved = json.loads(output.read_text(encoding="utf-8"))
+    printed = json.loads(capsys.readouterr().out)
+    assert saved["summary"]["added_events"] == 1
+    assert printed["summary"]["added_events"] == 1
+    assert saved["provider_requests_attempted"] if "provider_requests_attempted" in saved else True
