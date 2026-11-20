@@ -190,7 +190,7 @@ def _audit_schedule_results(results: list[dict], output_dir: Path) -> dict:
         or name.startswith("next_day_schedule_page_")
     ]
     page_names.sort(
-        key=lambda name: schedule_results[name]["schedule_summary"].get("page", 0)
+        key=lambda name: schedule_results[name]["schedule_summary"].get("page") or 0
     )
     date_names = [
         name for name in (
