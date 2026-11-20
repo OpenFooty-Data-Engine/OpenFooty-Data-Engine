@@ -4,7 +4,7 @@
   "title": "Machine-readable source capability and operation matrix",
   "generated_at_utc": "2026-11-20",
   "baseline_ref": "main",
-  "baseline_commit": "8ee32a94751a8a7f2e61e6d5e01403b58d71b710",
+  "baseline_commit": "04fde2d89191dceae37ff426781c97a7500de992",
   "purpose": "Separate provider-advertised capabilities from observed evidence, implementation state, access restrictions, freshness, provenance, and permitted downstream use. This is an evidence register, not an activation list.",
   "interpretation": {
     "advertised": "Capability described by the source or its documentation; not independently proven.",
@@ -532,10 +532,9 @@
     "matrix_covers_all_configured_sources": true,
     "advertised_and_observed_capabilities_separated": true,
     "implementation_access_freshness_provenance_and_model_use_recorded": true,
-    "automated_schema_and_config_reconciliation_tests": "PENDING",
-    "review_of_each_evidence_reference": "PENDING",
+    "automated_schema_and_config_reconciliation_tests": "PARTIAL: configured-source equality, required-field/type checks and control-state reconciliation pass; formal JSON Schema validation and duplicate-key rejection are not implemented.",
+    "review_of_each_evidence_reference": "COMPLETED: all repository paths resolve and linked tracking issues were inspected on 2026-11-20; source-specific qualification gaps remain open as recorded in the evidence review.",
     "live_provider_requests": false,
-    "production_ingestion_or_model_use": false,
-    "automated schema and config reconciliation tests": "PASSED"
+    "production_ingestion_or_model_use": false
   }
 }
