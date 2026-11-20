@@ -327,7 +327,8 @@ def _audit_schedule_results(results: list[dict], output_dir: Path) -> dict:
 
 
 def probe_source(source_id: str, output_dir: Path, *, opener: Callable = urlopen,
-                 control_path: str | Path | None = None) -> dict:
+                 control_path: str | Path | None = None,
+                 sampled_schedule_pages: bool = False) -> dict:
     """Fetch small public qualification samples, with the source gate before each request."""
     if source_id not in SOURCE_URLS:
         raise ValueError(f"No remote qualification probe configured for {source_id!r}")
@@ -451,7 +452,7 @@ def probe_source(source_id: str, output_dir: Path, *, opener: Callable = urlopen
 
                 # Fetch every remaining page up to the conservative page cap.
                 # Page 2 and the final page have already been sampled above.
-                if isinstance(total_pages, int):
+                if isinstance(total_pages, int) and not sampled_schedule_pages:
                     page_limit = min(total_pages, SPORTSAPI_MAX_SCHEDULE_PAGES)
                     for page_number in range(3, page_limit + 1):
                         if page_number == total_pages:
@@ -531,7 +532,15 @@ def probe_source(source_id: str, output_dir: Path, *, opener: Callable = urlopen
         report["request_policy"] = {
             "minimum_interval_seconds": SPORTSAPI_MIN_REQUEST_INTERVAL_SECONDS,
             "maximum_schedule_pages": SPORTSAPI_MAX_SCHEDULE_PAGES,
+            "pagination_mode": (
+                "sampled_key_pages" if sampled_schedule_pages else "full_pagination"
+            ),
         }
+        if sampled_schedule_pages:
+            report["limitations"].append(
+                "Freshness monitoring samples page 1, page 2 and the reported final page; "
+                "it does not re-audit every intermediate page."
+            )
         report["schedule_audit"] = _audit_schedule_results(results, output_dir)
     (output_dir / "qualification_report.json").write_text(
         json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
