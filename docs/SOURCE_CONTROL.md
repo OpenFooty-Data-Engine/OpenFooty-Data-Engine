@@ -77,7 +77,7 @@ openfooty qualify-candidate-source open-matchday
 openfooty qualify-candidate-source worldcup26
 ```
 
-The manual Actions workflow `Qualify candidate football source` runs the same gated probes and stores reports as artifacts. A bounded live smoke workflow also exercises these four sources after relevant changes. These probes save raw response hashes and small samples only; they do not import complete datasets or mark any competition prediction-ready.
+The manual Actions workflow `Qualify candidate football source` runs the same gated probes and stores reports as artifacts. A bounded live smoke workflow also exercises these four sources after relevant changes. These probes save raw response hashes and small samples only; reports count every attempted provider request in `provider_requests_attempted` (not requests confirmed received). They do not import complete datasets or mark any competition prediction-ready.
 
 Football-Data.co.uk is deliberately local-file-only until its download and model-use permissions are resolved:
 
@@ -114,4 +114,4 @@ A source OFF must prevent new network retrieval through every applicable adapter
 The manual GitHub Actions workflow updates only the selected source's enabled field. It does not modify allowed_operations, rights status, source provenance or verification state.
 
 
-The P0 runtime boundaries have been closed at the request-gating/qualification layer. Live smoke checks returned HTTP 200 for StatsBomb (80 catalogue records), open-matchday (280 fixture rows), and both worldcup26 endpoints; openplay returned HTTP 404 on both attempted raw URLs and remains explicitly blocked. OFF/no-call and ON/mock-call tests now cover all four new remote probes and 11footy's release downloader/metadata requests. The Football-Data.co.uk local audit is tested to send zero network requests. Full source-specific collection, normalization, lineage, freshness and prediction-readiness remain subsequent milestones and are not claimed complete.
+The P0 runtime boundaries have been tested at the request-gating/qualification layer. The latest bounded run (2026-11-20, Actions run 44732005430) returned HTTP 200 for StatsBomb (80 catalogue records) and open-matchday (280 fixture rows); openplay returned HTTP 404 on both attempted raw URLs; worldcup26 returned HTTP 500 on both fixtures and standings endpoints. These are endpoint observations, not rights or model-use approvals. OFF/no-call and ON/mock-call tests cover all four new remote probes and 11footy's release downloader/metadata requests. The Football-Data.co.uk local audit sends zero network requests. Full source-specific collection, normalization, lineage, freshness and prediction-readiness remain subsequent milestones and are not claimed complete.
