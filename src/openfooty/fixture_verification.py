@@ -44,7 +44,7 @@ def _timestamp_is_aware(value: object) -> bool:
 def _validate_evidence(field_name: str, outcome: str, evidence: object) -> list[dict[str, str]]:
     if not isinstance(evidence, list):
         raise ValueError(f"{field_name}.evidence must be a list")
-    if outcome in {"match", "alias_only", "mismatch"} and not evidence:
+    if outcome in {"match", "alias_only", "mismatch", "not_found"} and not evidence:
         raise ValueError(f"{field_name} outcome {outcome!r} requires evidence")
     validated = []
     for index, item in enumerate(evidence):
@@ -90,6 +90,7 @@ def validate_records(
         sample_by_id[event_id] = row
 
     records_by_id = {}
+    family_independence: dict[str, str] = {}
     for record in records:
         if not isinstance(record, dict):
             raise ValueError("Each verification record must be an object")
@@ -110,6 +111,13 @@ def validate_records(
             if outcome not in FIELD_OUTCOMES:
                 raise ValueError(f"Event {event_id} {field_name} has invalid outcome {outcome!r}")
             evidence = _validate_evidence(field_name, outcome, result.get("evidence", []))
+            for item in evidence:
+                family = item["source_family_id"]
+                previous = family_independence.setdefault(family, item["independence_status"])
+                if previous != item["independence_status"]:
+                    raise ValueError(
+                        f"Source family {family!r} has conflicting independence classifications"
+                    )
             normalized[field_name] = {"outcome": outcome, "evidence": evidence}
         records_by_id[event_id] = {
             "event_id": event_id,
@@ -177,6 +185,10 @@ def build_verification_summary(
             ),
             "weighted_alias_only_rate": (
                 round(weighted["alias_only"] / decided, 8) if decided else None
+            ),
+            "weighted_corroboration_rate": (
+                round((weighted["match"] + weighted["alias_only"]) / decided, 8)
+                if decided else None
             ),
             "weighted_mismatch_rate": (
                 round(weighted["mismatch"] / decided, 8) if decided else None
