@@ -3246,6 +3246,101 @@
           ]
         }
       }
+    },
+    {
+      "fixture": {
+        "home_team_name": "Grazer AK 1902",
+        "away_team_name": "SK Rapid Wien",
+        "tournament_name": "Austrian Bundesliga",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "bundesliga-at",
+              "source_family_id": "unresolved:bundesliga-at",
+              "independence_status": "unknown",
+              "url": "https://cdn.bundesliga.at/downloads/2026-09-01/ADMIRAL-Bundesliga_Spielplan_Grunddurchgang_2026-27_bis-Runde-16.pdf",
+              "retrieved_at_utc": "2026-11-20T23:24:43Z",
+              "observed_value": "Grazer AK 1902",
+              "observation_note": "Official Austrian Bundesliga Round 13 fixture schedule names Grazer AK 1902 as the home club."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "bundesliga-at",
+              "source_family_id": "unresolved:bundesliga-at",
+              "independence_status": "unknown",
+              "url": "https://cdn.bundesliga.at/downloads/2026-09-01/ADMIRAL-Bundesliga_Spielplan_Grunddurchgang_2026-27_bis-Runde-16.pdf",
+              "retrieved_at_utc": "2026-11-20T23:24:43Z",
+              "observed_value": "SK Rapid",
+              "observation_note": "Official schedule's SK Rapid label corresponds to provider's SK Rapid Wien."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "bundesliga-at",
+              "source_family_id": "unresolved:bundesliga-at",
+              "independence_status": "unknown",
+              "url": "https://cdn.bundesliga.at/downloads/2026-09-01/ADMIRAL-Bundesliga_Spielplan_Grunddurchgang_2026-27_bis-Runde-16.pdf",
+              "retrieved_at_utc": "2026-11-20T23:24:43Z",
+              "observed_value": "ADMIRAL Bundesliga, Grunddurchgang 2026/27",
+              "observation_note": "Official competition branding for the provider's Austrian Bundesliga."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "bundesliga-at",
+              "source_family_id": "unresolved:bundesliga-at",
+              "independence_status": "unknown",
+              "url": "https://cdn.bundesliga.at/downloads/2026-09-01/ADMIRAL-Bundesliga_Spielplan_Grunddurchgang_2026-27_bis-Runde-16.pdf",
+              "retrieved_at_utc": "2026-11-20T23:24:43Z",
+              "observed_value": "Österreichische Fußball Bundesliga; Austria",
+              "observation_note": "Official Austrian national top-flight competition schedule."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "bundesliga-at",
+              "source_family_id": "unresolved:bundesliga-at",
+              "independence_status": "unknown",
+              "url": "https://cdn.bundesliga.at/downloads/2026-09-01/ADMIRAL-Bundesliga_Spielplan_Grunddurchgang_2026-27_bis-Runde-16.pdf",
+              "retrieved_at_utc": "2026-11-20T23:24:43Z",
+              "observed_value": "Sa. 21.11.2026, 19:30 — Grazer AK 1902 vs SK Rapid",
+              "observation_note": "19:30 Austria local time (CET, UTC+01:00) converts to 18:30 UTC, matching the provider snapshot."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "adjudication": "scheduled",
+          "evidence": [
+            {
+              "source_id": "bundesliga-at",
+              "source_family_id": "unresolved:bundesliga-at",
+              "independence_status": "unknown",
+              "url": "https://cdn.bundesliga.at/downloads/2026-09-01/ADMIRAL-Bundesliga_Spielplan_Grunddurchgang_2026-27_bis-Runde-16.pdf",
+              "retrieved_at_utc": "2026-11-20T23:24:43Z",
+              "observed_value": "Round 13, 21 November 2026: Grazer AK 1902 vs SK Rapid; no result shown",
+              "observation_note": "The official fixture calendar lists the pairing as upcoming for Round 13."
+            }
+          ]
+        }
+      }
     }
   ]
 }
