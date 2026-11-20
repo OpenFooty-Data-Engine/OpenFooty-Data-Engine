@@ -6,7 +6,7 @@
 
 | Case | New evidence | Adjudication |
 |---|---|---|
-| GPS Proitos Neas Tirynthas–A.E.S. Methana | No authoritative fixture notice for the provider's date/time was located. Public competition aggregators do not show a matching upcoming fixture in their available schedules. | **Unresolved.** Exact provider date/time remains unsupported; absence from aggregator schedules is not proof of cancellation or nonexistence. |
+| GPS Proitos Neas Tirynthas–A.E.S. Methana | Official EPS Argolida's 2026/27 Methana schedule lists Proitos–Methana in A1 Category, round 10, but leaves venue, day, date, time and result blank. | **Partially adjudicated:** pairing and competition confirmed; provider date/time and final status remain unresolved. Do not infer cancellation or a completed result. |
 | Mineros de Zacatecas Femenil–Agaveros F.C. Femenil | A local Zacatecas newspaper report says Mineras would host Agaveros on 21 Nov. Sofascore lists 21 Nov at 22:00 UTC; Stadiro lists the fixture at 16:00 local time. CheckLive displays 1–0 FT for that same 22:00 UTC kickoff, which was still in the future at the qualification snapshot (19:15:07 UTC). | **Future-fixture evidence with a premature/conflicting final listing.** This supports the interpretation that the provider's pre-kickoff `finished` status is suspect. However, no official federation or club match report/result has been located; do not assert the eventual result or classify the aggregator final as authoritative. |
 | AO Niki Sitias–AOS Koutsoura | Sofascore's Niki Sitias team schedule lists Niki–AO Agiou Nikolaou B on 21 Nov and Niki–AOS Koutsoura on 6 Dec. FootballDataHub instead lists Niki–Koutsoura on 21 Nov as a 3–0 result. | **Unresolved; suspected fixture-identity conflict.** The schedules disagree on the opponent/date. Neither located record is an official EPS Lasithi match sheet. Retain the mismatch hypothesis without promoting it to confirmed federation-level mismatch. |
 | Dymbëdhëta–Antigonean | FSHF's official site confirms a Sunday League Group B competition page. FSHF's third-week report records Dymbëdhëta's 4–1 win over Sons 9x9 and Antigonean's 1–1 draw with Barrikada. The accessible Group B page did not expose a dated fixture list for the provider's exact pairing. | **Unresolved.** Competition membership is supported, but the exact Dymbëdhëta–Antigonean pairing/date is not. The week-three results are not evidence that the provider's later pairing was or was not scheduled. |
@@ -14,9 +14,11 @@
 ## Evidence references
 
 ### GPS Proitos Neas Tirynthas–A.E.S. Methana
-- Argolida competition aggregator: https://footballdatahub.net/competition/a1-eps-argolidas/
-- Available schedule/result listing: https://top-kladionice.rs/match-center/tournament/a1-eps-argolidas
-- No official EPS Argolida schedule, club announcement, or dated match record confirming the provider's precise kickoff was located in this review.
+- Official EPS Argolida Methana team schedule: https://www.epsarg.gr/teams/display_team_schedule.php?team_id=89
+- The official 2026/27 schedule lists `ΠΡΟΙΤΟΣ - ΜΕΘΑΝΑ` in `Α1 Κατηγορία (10η αγ.)` (A1 Category, round 10). The venue, weekday, date, kickoff and result columns are blank. The same page lists Methana's round 11 fixture on 29 Nov 2026 at 15:00 and later rounds, but supplies no date for round 10.
+- This confirms the pairing and competition, but does not corroborate the provider's precise date/time or any completed result. A blank official schedule row is not proof of cancellation.
+- Secondary competition schedules: https://footballdatahub.net/competition/a1-eps-argolidas/ · https://top-kladionice.rs/match-center/tournament/a1-eps-argolidas
+- **Partial adjudication:** the fixture pairing is real in the A1 schedule; its date/time and final status remain unresolved.
 
 ### Mineros de Zacatecas Femenil–Agaveros F.C. Femenil
 - Local Zacatecas newspaper report (9 Nov) says Mineras would host Agaveros on 21 Nov at Campo Empastado Minera Fresnillo: https://embed-rech-01.dialog.cm/ntrmedios/docs/09112026
