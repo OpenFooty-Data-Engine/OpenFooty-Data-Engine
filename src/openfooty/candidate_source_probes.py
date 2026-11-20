@@ -11,6 +11,7 @@ import hashlib
 import json
 import os
 import sys
+import time
 from datetime import datetime, timedelta, timezone
 from collections import Counter
 from pathlib import Path
@@ -23,6 +24,8 @@ from .source_control import SourceControlError
 
 USER_AGENT = "OpenFooty-Data-Engine/0.1 (+https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine)"
 TIMEOUT_SECONDS = 25
+SPORTSAPI_MIN_REQUEST_INTERVAL_SECONDS = 6.1
+SPORTSAPI_MAX_SCHEDULE_PAGES = 30
 
 # Small, documented metadata/schedule samples only; no bulk archives.
 SOURCE_URLS = {
@@ -181,11 +184,14 @@ def _audit_schedule_results(results: list[dict], output_dir: Path) -> dict:
         return overlaps
 
     page_names = [
-        name for name in (
-            "next_day_schedule", "next_day_schedule_page_2",
-            "next_day_schedule_last_page",
-        ) if name in schedule_results
+        name for name in schedule_results
+        if name == "next_day_schedule"
+        or name == "next_day_schedule_last_page"
+        or name.startswith("next_day_schedule_page_")
     ]
+    page_names.sort(
+        key=lambda name: schedule_results[name]["schedule_summary"].get("page", 0)
+    )
     date_names = [
         name for name in (
             "previous_day_schedule", "next_day_schedule",
@@ -259,11 +265,23 @@ def probe_source(source_id: str, output_dir: Path, *, opener: Callable = urlopen
         ]
     output_dir.mkdir(parents=True, exist_ok=True)
     results = []
+    last_provider_request_started_at = None
+
+    def perform_request(url: str):
+        nonlocal last_provider_request_started_at
+        if source_id == "sportsapipro":
+            if last_provider_request_started_at is not None:
+                elapsed = time.monotonic() - last_provider_request_started_at
+                wait_seconds = SPORTSAPI_MIN_REQUEST_INTERVAL_SECONDS - elapsed
+                if wait_seconds > 0:
+                    time.sleep(wait_seconds)
+            last_provider_request_started_at = time.monotonic()
+        return _request(url, opener=opener, headers=request_headers)
     for name, url, kind in endpoints:
         source_control.require_source_operation(
             source_id, "qualification", path=control_path or source_control.CONFIG_PATH
         )
-        status, body, error, response_headers = _request(url, opener=opener, headers=request_headers)
+        status, body, error, response_headers = perform_request(url)
         raw_path = output_dir / f"{source_id.replace('-', '_')}_{name}.raw"
         if body:
             raw_path.write_bytes(body)
@@ -313,9 +331,7 @@ def probe_source(source_id: str, output_dir: Path, *, opener: Callable = urlopen
                         f"https://v2.football.sportsapipro.com/api/schedule/"
                         f"{schedule_date}?page={total_pages}"
                     )
-                    status, body, error, response_headers = _request(
-                        url, opener=opener, headers=request_headers
-                    )
+                    status, body, error, response_headers = perform_request(url)
                     raw_path = output_dir / "sportsapipro_next_day_schedule_last_page.raw"
                     if body:
                         raw_path.write_bytes(body)
@@ -344,6 +360,60 @@ def probe_source(source_id: str, output_dir: Path, *, opener: Callable = urlopen
                         except (UnicodeDecodeError, json.JSONDecodeError):
                             pass
                     results.append(last_result)
+
+                # Fetch every remaining page up to the conservative page cap.
+                # Page 2 and the final page have already been sampled above.
+                if isinstance(total_pages, int):
+                    page_limit = min(total_pages, SPORTSAPI_MAX_SCHEDULE_PAGES)
+                    for page_number in range(3, page_limit + 1):
+                        if page_number == total_pages:
+                            continue
+                        source_control.require_source_operation(
+                            source_id, "qualification",
+                            path=control_path or source_control.CONFIG_PATH
+                        )
+                        page_url = (
+                            f"https://v2.football.sportsapipro.com/api/schedule/"
+                            f"{schedule_date}?page={page_number}"
+                        )
+                        page_status, page_body, page_error, page_headers = perform_request(
+                            page_url
+                        )
+                        page_raw_path = (
+                            output_dir
+                            / f"sportsapipro_next_day_schedule_page_{page_number}.raw"
+                        )
+                        if page_body:
+                            page_raw_path.write_bytes(page_body)
+                        try:
+                            page_validation = (
+                                _validate_body(page_body, "json")
+                                if page_body and page_status == 200
+                                else {"valid": False, "reason": "non_success_http_status"}
+                            )
+                        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+                            page_validation = {
+                                "valid": False,
+                                "validation_error": type(exc).__name__,
+                            }
+                        page_result = {
+                            "name": f"next_day_schedule_page_{page_number}",
+                            "url": page_url, "http_status": page_status,
+                            "retrieved_at_utc": utc_now(), "body_bytes": len(page_body),
+                            "sha256": hashlib.sha256(page_body).hexdigest() if page_body else None,
+                            "raw_file": page_raw_path.name if page_body else None,
+                            "validation": page_validation,
+                            "response_headers": page_headers,
+                            "transport_error": page_error,
+                        }
+                        if page_body and page_status == 200:
+                            try:
+                                page_result["schedule_summary"] = _schedule_summary(
+                                    json.loads(page_body.decode("utf-8")), schedule_date
+                                )
+                            except (UnicodeDecodeError, json.JSONDecodeError):
+                                pass
+                        results.append(page_result)
             except (OSError, UnicodeDecodeError, json.JSONDecodeError):
                 pass
 
@@ -370,6 +440,10 @@ def probe_source(source_id: str, output_dir: Path, *, opener: Callable = urlopen
         ],
     }
     if source_id == "sportsapipro":
+        report["request_policy"] = {
+            "minimum_interval_seconds": SPORTSAPI_MIN_REQUEST_INTERVAL_SECONDS,
+            "maximum_schedule_pages": SPORTSAPI_MAX_SCHEDULE_PAGES,
+        }
         report["schedule_audit"] = _audit_schedule_results(results, output_dir)
     (output_dir / "qualification_report.json").write_text(
         json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
