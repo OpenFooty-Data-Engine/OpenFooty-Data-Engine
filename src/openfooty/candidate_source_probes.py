@@ -98,7 +98,7 @@ def probe_source(source_id: str, output_dir: Path, *, opener: Callable = urlopen
             raise ValueError("SPORTSAPI_PRO_API_KEY is not configured; no provider request was sent")
         request_headers["x-api-key"] = api_key
         schedule_date = (datetime.now(timezone.utc).date() + timedelta(days=1)).isoformat()
-        base = "https://api.sportsapipro.com/v2/football"
+        base = "https://v2.football.sportsapipro.com"
         endpoints = [
             ("premier_league_search", f"{base}/api/search?q=Premier%20League", "json"),
             ("next_day_schedule", f"{base}/api/schedule/{schedule_date}", "json"),
