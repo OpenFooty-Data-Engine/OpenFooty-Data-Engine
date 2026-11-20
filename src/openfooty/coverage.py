@@ -188,12 +188,18 @@ def build_current_season_coverage(
         observation_source_rows[key].extend(item["rows"])
 
     for row in current_provider_matches:
+        source_id = row.get("source_id", "openligadb")
         cid = row.get("league_shortcut") or row.get("league_id") or "unknown"
-        observation_counts[(row.get("source_id", "openligadb"), cid, "fixtures")] += 1
-        observation_source_rows[(row.get("source_id", "openligadb"), cid, "fixtures")].append(row)
-        if row.get("match_results_json") not in ("", "[]", None):
-            observation_counts[(row.get("source_id", "openligadb"), cid, "results")] += 1
-            observation_source_rows[(row.get("source_id", "openligadb"), cid, "results")].append(row)
+        fixture_key = (source_id, cid, "fixtures")
+        result_key = (source_id, cid, "results")
+        # provider_match_observations is a compatibility export. Prefer the shared
+        # ledger when present so the same OpenLigaDB match is not counted twice.
+        if observation_counts[fixture_key] == 0:
+            observation_counts[fixture_key] += 1
+            observation_source_rows[fixture_key].append(row)
+        if row.get("match_results_json") not in ("", "[]", None) and observation_counts[result_key] == 0:
+            observation_counts[result_key] += 1
+            observation_source_rows[result_key].append(row)
 
     matrix = []
     for cid, comp in sorted(competitions.items()):
