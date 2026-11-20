@@ -85,3 +85,16 @@ def test_unknown_forced_skip_reason_is_rejected():
             config=_config(),
             forced_reason="ARBITRARY",
         )
+
+
+def test_skip_record_requires_every_compound_operation():
+    config = _config(operations=("quarantine_collection",))
+    record = build_skip_record(
+        "sample",
+        "quarantine_collection",
+        config=config,
+        required_operations=["quarantine_collection", "reconciliation"],
+    )
+    assert record["reason"] == "OPERATION_NOT_ALLOWED"
+    assert record["operation_allowed"] is False
+    assert record["required_operations"] == ["quarantine_collection", "reconciliation"]
