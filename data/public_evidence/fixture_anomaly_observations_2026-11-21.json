@@ -3700,7 +3700,7 @@
           ]
         },
         "kickoff_utc": {
-          "outcome": "uncertain",
+          "outcome": "match",
           "evidence": [
             {
               "source_id": "faf",
@@ -3709,16 +3709,16 @@
               "url": "https://www.faf.ad/pnfg/NPcd/NFG_VisCompeticiones_Grupo?&cod_primaria=1000123&codequipo=101987&codgrupo=729972",
               "retrieved_at_utc": "2026-11-20T23:31:43Z",
               "observed_value": "Jornada 9: FC Ordino–Penya Encarnada d'Andorra, 21-11-2026 20:00",
-              "observation_note": "The official competition-group page gives 21 November at 20:00 Andorra local time (CET, UTC+01:00), matching the provider's 19:00 UTC."
+              "observation_note": "Official FC Ordino competition-group schedule lists the exact fixture on 21 November at 20:00 Andorra local time (CET, UTC+01:00), which converts to 19:00 UTC."
             },
             {
               "source_id": "faf",
               "source_family_id": "unresolved:faf",
               "independence_status": "unknown",
-              "url": "https://www.faf.ad/pnfg/NPcd/NFG_VisCompeticiones_Grupo?&cod_primaria=1000123&codequipo=101987&codgrupo=729972",
+              "url": "https://www.faf.ad/pnfg/NPcd/NFG_VisCompeticiones_Grupo?cod_primaria=1000123&codequipo=1772&codgrupo=729972",
               "retrieved_at_utc": "2026-11-20T23:31:43Z",
-              "observed_value": "Separate official FC Ordino team-schedule search listing: 22-11-2026 20:00",
-              "observation_note": "A second official FAF team-schedule listing surfaced the same pairing on 22 November at 20:00. The two official FAF pages conflict on the date, so kickoff remains uncertain pending a fresher authoritative confirmation."
+              "observed_value": "Jornada 9: FC Ordino–Penya Encarnada d'Andorra, 21-11-2026 20:00",
+              "observation_note": "Penya Encarnada's own official competition-group schedule independently displays the same 21 November 20:00 local kickoff; both club views are served by the same federation publisher and are not counted as independent source families."
             }
           ]
         },
