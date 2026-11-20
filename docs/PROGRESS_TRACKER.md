@@ -518,3 +518,11 @@ Prediction engine, model weights, training observations, canonical mappings and 
 - Main Actions run 44736176336 completed successfully: 203 tests passed, Ruff reported All checks passed, OpenFootball smoke passed, and all candidate diagnostic jobs completed. This verifies schema/duplicate-key controls; it does not approve any source for ingestion or model use.
 - P1 matrix validation is now implemented and verified. Source qualification remains incomplete; formal structure validation does not establish data rights, lineage, freshness or model-use eligibility.
 
+
+
+### Continuation update — OpenLigaDB moved into general collection (PR in preparation; 2026-11-20)
+
+- OpenLigaDB's runtime operation is now `collection`, not `quarantine_collection`. The independent source switch and global master switch remain in place, so OFF still prevents provider requests.
+- The daily collection workflow now gates the OpenLigaDB collector on `collection` plus the existing reconciliation operation needed by its current audit step. The adapter writes provider-native observations to the project's CSV store and no longer labels the collection itself as quarantine-only.
+- The current-season scope remains 2026/27. This expands collection access; it does not claim that the provider supplies detailed event/player statistics or that every competition's records are accurate or complete.
+- Tests are being updated to require the general collection operation. PR validation is pending; no merge or live collection run is claimed.
