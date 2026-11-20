@@ -116,6 +116,54 @@ def test_rejects_unknown_event_and_duplicate_record():
         validate_records(manifest(), [record("1"), record("1")])
 
 
+def test_status_adjudications_are_separate_from_field_match_outcomes():
+    awarded = record("1")
+    awarded["field_results"]["status"]["adjudication"] = "awarded"
+    walkover = record("2")
+    walkover["field_results"]["status"]["adjudication"] = "walkover"
+
+    summary = build_verification_summary(manifest(), [awarded, walkover])
+    adjudication = summary["status_adjudication_summary"]
+    assert adjudication["raw_counts"]["awarded"] == 1
+    assert adjudication["raw_counts"]["walkover"] == 1
+    assert adjudication["weighted_totals"]["awarded"] == 2
+    assert adjudication["weighted_totals"]["walkover"] == 3
+    assert adjudication["classified_fixture_count"] == 2
+    assert summary["field_summaries"]["status"]["weighted_mismatch_rate"] is None
+
+
+def test_status_adjudication_rejects_unknown_category():
+    invalid = record("1")
+    invalid["field_results"]["status"]["adjudication"] = "maybe-finished"
+    with pytest.raises(ValueError, match="Invalid status adjudication"):
+        validate_records(manifest(), [invalid])
+
+
+def test_status_adjudication_is_only_valid_for_status_field():
+    invalid = record("1")
+    invalid["field_results"]["home_team"]["adjudication"] = "awarded"
+    with pytest.raises(ValueError, match="only valid for the status field"):
+        validate_records(manifest(), [invalid])
+
+
+def test_status_adjudication_requires_evidence_backed_outcome():
+    invalid = record("1")
+    invalid["field_results"]["status"] = {
+        "outcome": "not_checked",
+        "evidence": [],
+        "adjudication": "awarded",
+    }
+    with pytest.raises(ValueError, match="evidence-backed outcome"):
+        validate_records(manifest(), [invalid])
+
+
+def test_unclassified_status_adjudication_weight_is_explicit():
+    summary = build_verification_summary(manifest(), [record("1")])
+    adjudication = summary["status_adjudication_summary"]
+    assert adjudication["unclassified_fixture_count"] == 2
+    assert adjudication["unclassified_weight"] == 5
+
+
 def test_current_one_per_stratum_design_does_not_claim_confidence_interval():
     summary = build_verification_summary(manifest(), [])
     assert summary["confidence_interval"]["status"] == "NOT_ESTIMABLE_FROM_CURRENT_DESIGN"
