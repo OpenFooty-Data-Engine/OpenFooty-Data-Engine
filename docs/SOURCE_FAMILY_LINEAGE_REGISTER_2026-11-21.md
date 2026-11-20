@@ -34,6 +34,7 @@ A source can be authoritative for a competition decision while its technical dat
 | `bundesliga-at` | Austrian Football Bundesliga | Official ADMIRAL Bundesliga 2026/27 fixture calendar PDF | Unknown | Unknown |
 | `swiss-fa` | Swiss Football Association (SFV/ASF) | Official Swiss match centre and Hoval Promotion League schedule | Unknown | Unknown |
 | `afa-argentina` | Asociación del Fútbol Argentino (AFA) | Official women's football matchday schedule | Unknown | Unknown |
+| `fss` | Football Association of Serbia (FSS) | Official Mozzart Bet Prva Liga 2026/27 fixtures and results | Unknown | Unknown |
 | `qsl-official` | Qatar Stars League | Official Doha Bank Stars League Week 9 pre-match schedule and match report | Unknown | Unknown |
 | `psl` | South African Premier Soccer League | Official Carling Knockout tournament and match-centre listings | Unknown | Unknown |
 | `sportpesa-league` | SportPesa League | Official SportPesa League match centre for Kenya Police–APS Bomet | Unknown | Unknown |
@@ -101,9 +102,9 @@ These disclosures improve publisher-role documentation but do **not** establish 
 | Al Wasl Sports Club website | The official club website footer credits AJ Media ("Powered By AJ Media"). | This is a website/platform credit; the reviewed material does not identify AJ Media as the source of Al Wasl's fixture data. | Keep Al Wasl fixture lineage unknown. Do not merge the club schedule family with AJ Media based only on the footer. Source: https://alwaslsc.ae/matches |
 
 
-### Additional source families in the 36-fixture structured packet
+### Additional source families in the 37-fixture structured packet
 
-The following publisher families are now present in the private 36-fixture evidence packet. Their publisher roles are identifiable, but technical upstream lineage and independence remain **unknown** unless explicitly noted. These are publisher-family labels, not a count of independent confirmations.
+The following publisher families are now present in the private 37-fixture evidence packet. Their publisher roles are identifiable, but technical upstream lineage and independence remain **unknown** unless explicitly noted. These are publisher-family labels, not a count of independent confirmations.
 
 | Source-family ID | Source IDs | Publisher role and evidence location | Technical lineage / independence |
 |---|---|---|---|
@@ -134,6 +135,7 @@ The following publisher families are now present in the private 36-fixture evide
 | `unresolved:bundesliga-at` | `bundesliga-at` | Official ADMIRAL Bundesliga Round 13 calendar: Grazer AK 1902–SK Rapid, 21 Nov 2026 at 19:30 CET: https://cdn.bundesliga.at/downloads/2026-09-01/ADMIRAL-Bundesliga_Spielplan_Grunddurchgang_2026-27_bis-Runde-16.pdf | Official competition organizer; technical upstream unknown |
 | `unresolved:swiss-fa` | `swiss-fa` | Official Swiss match centre for FC Basel 1893 U-21–FC Paradiso (match 104647), current date 22 Nov 2026 at 15:30 CET; official reschedule history notes old date 21 Nov: https://matchcenter.football.ch/default.aspx?oid=2&lng=1&v=777819 · https://www.football.ch/fr/asf/breitenfussball/beach-soccer/statistiques-et-resultats.aspx/oid-3/s-2027/ln-0/ls-25789/sg-70226/a-mna/ | Official national association publisher; technical upstream unknown |
 | `unresolved:afa-argentina` | `afa-argentina` | Official AFA women's football fifth-date schedule listing Gimnasia–Independiente for 21 Nov 2026 at 11:00 Argentina local: https://www.afa.com.ar/441/posts/futbol-femenino-cronograma-para-la-quinta-fecha | Official national association publisher; technical upstream unknown; page published 27 Apr 2026 so kickoff remains uncertain |
+| `unresolved:fss` | `fss` | Official FSS First League 2026/27 current fixture list, including GFK Dubočica–OFK Vršac on 22 Nov 2026: https://fss.rs/takmicenje/mozzart-bet-prva-liga-srbije-26-27?script=lat | Official national federation publisher; technical upstream unknown |
 | `unresolved:qsl-official` | `qsl-official` | Official QSL Week 9 Al Wakrah–Al Shahania pre-match schedule (6 Nov 2026, 19:30 local) and 0–3 match report: https://qsl.qa/en/news/doha-bank-stars-league-week-9-al-wakrah-vs-al-shahania · https://qsl.qa/en/news/doha-bank-stars-league-week-9-al-wakrah-0-3-al-shahania | Official competition organizer; technical upstream unknown |
 | `unresolved:psl` | `psl` | Official PSL Carling Knockout fixture listing for Stellenbosch FC–Orlando Pirates: https://www.psl.co.za/matchcentre?tournament=carling-knockout | Official competition organizer; technical upstream unknown |
 | `unresolved:sportpesa-league` | `sportpesa-league` | Official SportPesa League match centre for Kenya Police–APS Bomet: https://footballkenya.org/sportpesa-league/match/kenya-police-vs-aps-bomet-21-nov-2026 | Official league publisher; technical upstream unknown |

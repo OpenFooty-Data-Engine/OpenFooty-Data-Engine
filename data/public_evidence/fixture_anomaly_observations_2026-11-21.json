@@ -3540,6 +3540,100 @@
           ]
         }
       }
+    },
+    {
+      "fixture": {
+        "home_team_name": "SU Dinamo Jug Vranje",
+        "away_team_name": "OFK Vršac",
+        "tournament_name": "Mozzart Bet Prva Liga",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "mismatch",
+          "evidence": [
+            {
+              "source_id": "fss",
+              "source_family_id": "unresolved:fss",
+              "independence_status": "unknown",
+              "url": "https://fss.rs/takmicenje/mozzart-bet-prva-liga-srbije-26-27?script=lat",
+              "retrieved_at_utc": "2026-11-20T23:30:17Z",
+              "observed_value": "GFK DUBOČICA 1923",
+              "observation_note": "The current official FSS 2026/27 First League schedule pairs OFK Vršac with GFK Dubočica 1923 on 22 November; it does not list SU Dinamo Jug as the opponent in the current fixture list."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "fss",
+              "source_family_id": "unresolved:fss",
+              "independence_status": "unknown",
+              "url": "https://fss.rs/takmicenje/mozzart-bet-prva-liga-srbije-26-27?script=lat",
+              "retrieved_at_utc": "2026-11-20T23:30:17Z",
+              "observed_value": "OFK VRŠAC",
+              "observation_note": "Official FSS schedule lists OFK Vršac as the away team in the current round."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "fss",
+              "source_family_id": "unresolved:fss",
+              "independence_status": "unknown",
+              "url": "https://fss.rs/takmicenje/mozzart-bet-prva-liga-srbije-26-27?script=lat",
+              "retrieved_at_utc": "2026-11-20T23:30:17Z",
+              "observed_value": "Mozzart Bet Prva liga Srbije 26/27",
+              "observation_note": "Official FSS page identifies the competition as Mozzart Bet Prva Liga Serbia 2026/27."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "fss",
+              "source_family_id": "unresolved:fss",
+              "independence_status": "unknown",
+              "url": "https://fss.rs/takmicenje/mozzart-bet-prva-liga-srbije-26-27?script=lat",
+              "retrieved_at_utc": "2026-11-20T23:30:17Z",
+              "observed_value": "Fudbalski savez Srbije, Serbia",
+              "observation_note": "Official national federation competition page."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "uncertain",
+          "evidence": [
+            {
+              "source_id": "fss",
+              "source_family_id": "unresolved:fss",
+              "independence_status": "unknown",
+              "url": "https://fss.rs/takmicenje/mozzart-bet-prva-liga-srbije-26-27?script=lat",
+              "retrieved_at_utc": "2026-11-20T23:30:17Z",
+              "observed_value": "22.11.2026. 15:00, Leskovac — GFK Dubočica 1923 vs OFK Vršac",
+              "observation_note": "The current official listing schedules OFK Vršac against a different opponent on 22 November at 15:00 Serbia local time (14:00 UTC); this does not establish the kickoff for the provider's separate 21-Nov Dinamo Jug pairing."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "uncertain",
+          "evidence": [
+            {
+              "source_id": "fss",
+              "source_family_id": "unresolved:fss",
+              "independence_status": "unknown",
+              "url": "https://fss.rs/takmicenje/mozzart-bet-prva-liga-srbije-26-27?script=lat",
+              "retrieved_at_utc": "2026-11-20T23:30:17Z",
+              "observed_value": "OFK Vršac is listed for a different upcoming fixture on 22.11.2026",
+              "observation_note": "The official schedule does not establish whether the provider's distinct Dinamo Jug–OFK Vršac record was canceled, replaced, or misidentified."
+            }
+          ]
+        }
+      }
     }
   ]
 }
