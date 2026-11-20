@@ -375,3 +375,73 @@ def test_openligadb_operation_gate_blocks_before_provider_transport(
 
     assert "not allowed" in str(error.value)
     assert provider_calls == []
+
+
+@pytest.mark.parametrize(("global_enabled", "source_enabled"), [(False, True), (True, False)])
+def test_openfootball_cli_off_blocks_before_git_transport(
+    tmp_path, monkeypatch, capsys, global_enabled, source_enabled
+):
+    import sys
+    from openfooty import cli
+
+    payload = json.loads(
+        (Path(__file__).resolve().parents[1] / "config" / "source_controls.json").read_text()
+    )
+    payload["global"]["enabled"] = global_enabled
+    payload["sources"]["openfootball"]["enabled"] = source_enabled
+    config = tmp_path / "source_controls.json"
+    config.write_text(json.dumps(payload), encoding="utf-8")
+    monkeypatch.setattr(source_control, "CONFIG_PATH", config)
+    monkeypatch.setattr(cli, "_load_catalogue", lambda: pytest.fail("catalogue must not be fetched"))
+    monkeypatch.setattr(
+        sys, "argv",
+        ["openfooty", "collect-openfootball", "--cache-dir", str(tmp_path / "cache"),
+         "--data-dir", str(tmp_path / "data")]
+    )
+
+    with pytest.raises(SystemExit) as error:
+        cli.main()
+
+    assert error.value.code == 2
+    report = json.loads(capsys.readouterr().out)
+    assert report["status"] == "SKIPPED_SOURCE_SWITCH_OFF"
+    assert report["provider_requests_attempted"] == 0
+
+
+def test_openfootball_cli_on_reaches_mocked_git_source(tmp_path, monkeypatch):
+    import sys
+    from openfooty import cli
+    from openfooty.adapters.openfootball_git import OpenFootballGitSource
+
+    payload = json.loads(
+        (Path(__file__).resolve().parents[1] / "config" / "source_controls.json").read_text()
+    )
+    payload["global"]["enabled"] = True
+    payload["sources"]["openfootball"]["enabled"] = True
+    config = tmp_path / "source_controls.json"
+    config.write_text(json.dumps(payload), encoding="utf-8")
+    monkeypatch.setattr(source_control, "CONFIG_PATH", config)
+    monkeypatch.setattr(cli, "_load_catalogue", lambda: {
+        "ref": "test",
+        "competitions": [{
+            "path": "2026-27/example.json", "competition_id": "example",
+            "season_id": "example:2026-27", "country": "Example", "name": "Example"
+        }]
+    })
+    calls = []
+    monkeypatch.setattr(
+        OpenFootballGitSource, "fetch_json_file",
+        lambda self, path, ref="master": (calls.append((path, ref)) or {"name": "Example", "matches": []})
+    )
+    monkeypatch.setattr(OpenFootballGitSource, "source_url", staticmethod(lambda path, ref="master": "https://example.invalid/current.json"))
+    monkeypatch.setattr(OpenFootballGitSource, "retrieved_at_utc", staticmethod(lambda: "2026-11-20T00:00:00Z"))
+    monkeypatch.setattr(cli, "_derive_performance", lambda *args, **kwargs: None)
+    monkeypatch.setattr(cli, "_write_audit", lambda *args, **kwargs: None)
+    monkeypatch.setattr(
+        sys, "argv",
+        ["openfooty", "collect-openfootball", "--cache-dir", str(tmp_path / "cache"),
+         "--data-dir", str(tmp_path / "data")]
+    )
+
+    cli.main()
+    assert calls == [("2026-27/example.json", "test")]
