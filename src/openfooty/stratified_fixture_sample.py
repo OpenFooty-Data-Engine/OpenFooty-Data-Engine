@@ -96,16 +96,20 @@ def load_eligible_frame(evidence_dir: Path):
         category = tournament.get("category") or {}
         country = category.get("country") or {}
         unique = tournament.get("uniqueTournament") or {}
-        alpha2, uid, user_count = country.get("alpha2") or category.get("alpha2"), unique.get("id"), unique.get("userCount")
+        alpha2 = country.get("alpha2") or category.get("alpha2")
+        country_name = country.get("name") or category.get("name") or "unknown"
+        country_stratum = str(alpha2).upper() if alpha2 else f"UNMAPPED:{country_name}"
+        uid, user_count = unique.get("id"), unique.get("userCount")
         status_obj = event.get("status")
         status = status_obj.get("type") if isinstance(status_obj, dict) else None
-        if not alpha2 or uid is None or not isinstance(user_count, (int, float)) or isinstance(user_count, bool) or not status:
-            raise ValueError(f"Event {event['id']} lacks country, competition prominence, or status data")
+        if uid is None or not isinstance(user_count, (int, float)) or isinstance(user_count, bool) or not status:
+            raise ValueError(f"Event {event['id']} lacks competition prominence or status data")
         frame.append({
             "event_id": str(event["id"]), "kickoff_utc": kickoff,
             "kickoff_timestamp": event["startTimestamp"], "status": str(status),
-            "country_alpha2": str(alpha2).upper(),
-            "country_name": country.get("name") or category.get("name") or "unknown",
+            "country_alpha2": str(alpha2).upper() if alpha2 else None,
+            "country_stratum": country_stratum,
+            "country_name": country_name,
             "tournament_id": tournament.get("id"), "tournament_name": tournament.get("name") or "unknown",
             "unique_tournament_id": str(uid),
             "unique_tournament_name": unique.get("name") or tournament.get("name") or "unknown",
@@ -132,7 +136,7 @@ def build_stratified_sample(report, frame, seed=20261120):
     strata = defaultdict(lambda: defaultdict(list))
     for event in frame:
         event["provider_prominence_decile"] = deciles[event["unique_tournament_id"]]
-        key = (event["country_alpha2"], event["provider_prominence_decile"], event["status"])
+        key = (event["country_stratum"], event["provider_prominence_decile"], event["status"])
         strata[key][event["unique_tournament_id"]].append(event)
 
     rng, sample = random.Random(seed), []
@@ -145,7 +149,12 @@ def build_stratified_sample(report, frame, seed=20261120):
         comp_count, event_count = len(comp_ids), len(comp_events)
         weight = comp_count * event_count
         chosen.update({
-            "stratum": {"country_alpha2": key[0], "provider_prominence_decile": key[1], "status": key[2]},
+            "stratum": {
+                "country_stratum": key[0],
+                "country_alpha2": chosen["country_alpha2"],
+                "provider_prominence_decile": key[1],
+                "status": key[2],
+            },
             "stratum_event_count": sum(len(rows) for rows in competitions.values()),
             "stratum_competition_count": comp_count,
             "selected_competition_event_count": event_count,
@@ -168,8 +177,12 @@ def build_stratified_sample(report, frame, seed=20261120):
         "source_id": "sportsapipro", "requested_date_utc": target,
         "frame_event_count": len(frame), "frame_sha256": frame_hash,
         "sample_event_count": len(sample), "strata_count": len(strata),
-        "country_count_in_frame": len({row["country_alpha2"] for row in frame}),
-        "country_count_in_sample": len({row["country_alpha2"] for row in sample}),
+        "country_count_in_frame": len({row["country_alpha2"] for row in frame if row["country_alpha2"]}),
+        "country_count_in_sample": len({row["country_alpha2"] for row in sample if row["country_alpha2"]}),
+        "country_strata_in_frame": len({row["country_stratum"] for row in frame}),
+        "country_strata_in_sample": len({row["country_stratum"] for row in sample}),
+        "unmapped_country_event_count": sum(row["country_alpha2"] is None for row in frame),
+        "unmapped_country_sample_count": sum(row["country_alpha2"] is None for row in sample),
         "unique_competitions_in_frame": len(comp_meta),
         "unique_competitions_in_sample": len({row["unique_tournament_id"] for row in sample}),
         "frame_status_counts": dict(sorted(Counter(row["status"] for row in frame).items())),
@@ -179,6 +192,7 @@ def build_stratified_sample(report, frame, seed=20261120):
         "sampling_method": "One unique tournament is selected uniformly within each non-empty country × provider-prominence-decile × status stratum; one event is then selected uniformly from that tournament's events in the stratum.",
         "design_weight": "Event inclusion probability = 1 / (number of competitions in the stratum × eligible events from the selected competition in the stratum); design weight is its reciprocal.",
         "tier_caveat": "The decile uses provider uniqueTournament.userCount as a popularity/prominence proxy, not an official sporting tier or competitive-quality rank.",
+        "country_mapping_caveat": "Events without an ISO alpha-2 country code are retained in an UNMAPPED category stratum; no country is inferred.",
         "verification_state": "PENDING_INDEPENDENT_VERIFICATION",
         "provider_requests_attempted": 0, "canonical_ingestion": False, "model_use_authorized": False,
     }
@@ -207,9 +221,11 @@ def write_outputs(evidence_dir, output_dir, source_run_id, seed):
         f"- Eligible frame: {summary['frame_event_count']:,} events",
         f"- Sample: {summary['sample_event_count']:,} events across {summary['strata_count']:,} non-empty strata",
         f"- Countries: {summary['country_count_in_sample']} of {summary['country_count_in_frame']}",
+        f"- Unmapped country-code events: {summary['unmapped_country_event_count']} in frame; {summary['unmapped_country_sample_count']} in sample",
         f"- Unique competitions: {summary['unique_competitions_in_sample']} of {summary['unique_competitions_in_frame']}",
         f"- Frame SHA-256: {summary['frame_sha256']}", f"- Seed: {seed}", "",
         "The provider popularity decile is only a prominence proxy, not an official sporting tier.",
+        summary["country_mapping_caveat"],
         "The event-level manifest contains provider IDs and fixture details. Keep it private.",
         "Independent verification is pending; no selected fixture is yet confirmed.",
     ]

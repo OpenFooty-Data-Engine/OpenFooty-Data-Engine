@@ -76,6 +76,16 @@ def test_sample_is_deterministic_and_covers_each_nonempty_stratum(tmp_path):
     assert all(row["design_weight"] >= 1 for row in first["sample"])
 
 
+def test_frame_preserves_missing_country_code_as_unmapped(tmp_path):
+    international = event(10, "International Youth", 101, 10, "notstarted")
+    international["tournament"]["category"]["country"] = {}
+    international["tournament"]["category"].pop("alpha2", None)
+    write_evidence(tmp_path, [[international]])
+    _, frame = load_eligible_frame(tmp_path)
+    assert frame[0]["country_alpha2"] is None
+    assert frame[0]["country_stratum"] == "UNMAPPED:International Youth"
+
+
 def test_frame_rejects_duplicate_event_ids(tmp_path):
     duplicate = event(1, "KE", 101, 10, "notstarted")
     write_evidence(tmp_path, [[duplicate], [duplicate]])
