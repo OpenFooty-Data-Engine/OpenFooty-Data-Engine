@@ -20,7 +20,7 @@ on:
           - sportsapipro
           - all-sources
       state:
-        description: "Turn the selected source on or off"
+        description: "Turn the selected source or global master switch on or off"
         required: true
         type: choice
         options:
