@@ -189,3 +189,12 @@ Both endpoints returned the same three goal records, with identical fields when 
 Therefore the original positional JSON diff was misleading: no goal-event content mismatch was found. Exact raw JSON equality remains false because the arrays are ordered differently. The follow-up is read-only and does not validate the match's La Liga competition assignment or independently verify its 0-3 score. Compare goal events by `goalID`, not array index.
 
 The 140 fixture observations remain a separate competition-identity contamination finding; all 380 La Liga observations remain quarantined and unverified.
+
+
+## Expanded collection target set — 2026-11-20
+
+The adapter's recurring collection target list now matches the 12 target shortcuts used by the qualification probe. The latest catalogue evidence identifies eight present target competitions: Premier League (`pl`), La Liga (`la1`), Bundesliga (`bl1`), 2. Bundesliga (`bl2`), Champions League (`ucl`), Europa League (`uel2026`), Conference League (`uecl2026`) and World Cup 2026 (`wm26`). The four domestic shortcuts `it1`, `fr1`, `nl1` and `pt1` remain configured targets but are reported as absent when the provider catalogue does not contain them.
+
+The collector now reports configured, catalogue-present and catalogue-missing shortcuts separately. It retrieves full-season provider-native match payloads for every present target when the current-group change marker changes (or `--force` is used), preserving all result slots and source IDs in the quarantined observation dataset. This is an expansion of observation coverage, not a data-quality or rights promotion.
+
+Known holds remain active: La Liga roster contamination, UEFA duplicate/conflicting result rows, and World Cup `Unknown` result semantics. All rows remain unverified and outside canonical fixtures/results, standings, training and prediction. OpenLigaDB's documented API does not provide the detailed possession, shooting, passing, defensive or player datasets; those categories must be supplied by other eligible sources.

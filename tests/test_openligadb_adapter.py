@@ -105,7 +105,8 @@ def test_collection_polls_change_markers_and_skips_unchanged(tmp_path):
     assert second["records_written_or_updated"] == 0
     assert second["records_retained"] == 1
     assert observations_path.read_bytes() == observations_before
-    assert second["skipped_competitions"][0]["reason"] == "unchanged_since_last_poll"
+    unchanged = [item for item in second["skipped_competitions"] if item["shortcut"] == "pl"]
+    assert unchanged[0]["reason"] == "unchanged_since_last_poll"
     assert "/getmatchdata/pl/2026" not in calls
 
 
@@ -140,3 +141,56 @@ def test_collection_refreshes_when_group_marker_changes(tmp_path):
     adapter.collect(store, state_path=state_path)
     assert len(store.read("provider_match_observations")) == 1
     assert json.loads(store.read("provider_match_observations")[0]["match_results_json"]) == []
+
+
+
+def test_collection_covers_all_eight_observed_target_competitions(tmp_path):
+    from openfooty.adapters.openligadb import CANDIDATE_SHORTCUTS
+
+    available = ("pl", "la1", "bl1", "bl2", "ucl", "uel2026", "uecl2026", "wm26")
+    calls = []
+
+    def fake_fetch(path):
+        calls.append(path)
+        if path == "/getavailableleagues/2026":
+            return [
+                {
+                    "leagueId": index + 1,
+                    "leagueName": f"Competition {shortcut}",
+                    "leagueShortcut": shortcut,
+                    "leagueSeason": 2026,
+                }
+                for index, shortcut in enumerate(available)
+            ]
+        if path == "/getresulttypes":
+            return []
+        for index, shortcut in enumerate(available):
+            if path == f"/getcurrentgroup/{shortcut}":
+                return {"groupOrderID": 1}
+            if path == f"/getlastchangedate/{shortcut}/2026/1":
+                return "2026-11-20T10:00:00Z"
+            if path == f"/getmatchdata/{shortcut}/2026":
+                return [{
+                    "matchID": 90000 + index,
+                    "matchDateTimeUTC": "2026-11-20T18:00:00Z",
+                    "matchIsFinished": False,
+                    "team1": {"teamId": 100 + index, "teamName": "Home"},
+                    "team2": {"teamId": 200 + index, "teamName": "Away"},
+                    "matchResults": [],
+                }]
+        raise AssertionError(path)
+
+    store = CsvStore(tmp_path / "csv")
+    report = OpenLigaDBAdapter(fetcher=fake_fetch, sleeper=lambda _: None).collect(
+        store, state_path=tmp_path / "cache" / "state.json"
+    )
+
+    assert set(available).issubset(set(CANDIDATE_SHORTCUTS))
+    assert {item["shortcut"] for item in report["updated_competitions"]} == set(available)
+    assert report["records_seen"] == len(available)
+    assert report["prediction_ready"] is False
+    assert len(store.read("provider_match_observations")) == len(available)
+    assert set(report["target_shortcuts_in_catalogue"]) == set(available)
+    assert set(report["target_shortcuts_missing_from_catalogue"]) == (
+        set(CANDIDATE_SHORTCUTS) - set(available)
+    )
