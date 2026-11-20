@@ -438,6 +438,43 @@ def test_sportsapipro_full_pagination_fails_closed_on_wrong_page_metadata(
 
 
 
+def test_sportsapipro_full_pagination_respects_page_cap_without_fetching_overflow_page(
+    tmp_path, monkeypatch
+):
+    config = config_for(tmp_path)
+    monkeypatch.setenv("SPORTSAPI_PRO_API_KEY", "mock-key")
+    monkeypatch.setattr(candidate_source_probes.time, "sleep", lambda _: None)
+    calls = []
+
+    def opener(request, timeout):
+        url = request.full_url
+        calls.append(url)
+        if "search?q=" in url:
+            body = b'{"success":true,"data":{"results":[]}}'
+        elif "page=" in url:
+            page = int(url.rsplit("page=", 1)[1])
+            body = json.dumps({
+                "success": True, "page": page, "totalPages": 31, "events": []
+            }).encode()
+        else:
+            body = b'{"success":true,"page":1,"totalPages":31,"events":[]}'
+        return Response(body)
+
+    report = candidate_source_probes.probe_source(
+        "sportsapipro", tmp_path / "sportsapipro", opener=opener,
+        control_path=config
+    )
+
+    schedule_page_urls = [url for url in calls if "page=" in url]
+    assert len(schedule_page_urls) == 29  # page 2 plus pages 3–30
+    assert any(url.endswith("?page=30") for url in schedule_page_urls)
+    assert not any(url.endswith("?page=31") for url in schedule_page_urls)
+    assert report["decision"] == "QUALIFICATION_INCOMPLETE"
+    assert report["pagination_integrity"]["passed"] is False
+    assert any("exceeds the configured full-audit cap" in issue
+               for issue in report["pagination_integrity"]["issues"])
+
+
 def test_sportsapipro_sampled_pagination_fetches_page_one_two_and_final_only(
     tmp_path, monkeypatch
 ):
