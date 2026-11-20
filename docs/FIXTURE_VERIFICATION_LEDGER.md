@@ -59,7 +59,7 @@ The example is illustrative; replace the placeholder with a real event ID only i
 
 ## Source independence
 
-Use a stable `source_family_id` for sources that share an upstream data feed. Multiple websites in one family count as one family. Only evidence explicitly classified `verified_independent` contributes to the independent-family count. Unknown lineage remains unknown; do not promote it based only on different website names.
+Use a stable `source_family_id` for sources that share an upstream data feed. Multiple websites in one family count as one family. Only evidence explicitly classified `verified_independent` contributes to the independent-family count. That label requires an `independence_basis`, an `independence_evidence_url` and a timezone-aware `independence_reviewed_at_utc`. Unknown lineage remains unknown; do not promote it based only on different website names.
 
 ## Generate the aggregate report
 
