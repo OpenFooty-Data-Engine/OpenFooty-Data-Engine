@@ -502,3 +502,30 @@ def test_sportsapipro_schedule_audit_reports_page_and_date_overlaps(tmp_path):
         "previous_day_schedule::following_day_schedule": 1,
         "next_day_schedule::following_day_schedule": 2,
     }
+
+
+def test_cli_sampled_schedule_pages_flag_reaches_probe(tmp_path, monkeypatch, capsys):
+    calls = []
+
+    def fake_probe(source_id, output_dir, **kwargs):
+        calls.append((source_id, kwargs))
+        return {
+            "decision": "QUALIFICATION_SAMPLES_CAPTURED",
+            "requests_attempted": 6,
+            "provider_requests_attempted": 6,
+        }
+
+    monkeypatch.setattr(candidate_source_probes, "probe_source", fake_probe)
+    monkeypatch.setattr(
+        "sys.argv",
+        [
+            "openfooty", "qualify-candidate-source", "sportsapipro",
+            "--sampled-schedule-pages", "--output-dir", str(tmp_path / "sampled"),
+        ],
+    )
+
+    cli.main()
+
+    assert calls == [("sportsapipro", {"sampled_schedule_pages": True})]
+    assert json.loads(capsys.readouterr().out)["provider_requests_attempted"] == 6
+
