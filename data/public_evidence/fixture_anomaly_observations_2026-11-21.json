@@ -434,6 +434,128 @@
           ]
         }
       }
+    },
+    {
+      "fixture": {
+        "home_team_name": "Mineros de Zacatecas Femenil",
+        "away_team_name": "Agaveros F.C. Femenil",
+        "tournament_name": "Grupo 4 Liga TDP Femenil",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "ntr-zacatecas",
+              "source_family_id": "unresolved:ntr-zacatecas",
+              "independence_status": "unknown",
+              "url": "https://embed-rech-01.dialog.cm/ntrmedios/docs/09112026",
+              "retrieved_at_utc": "2026-11-20T22:15:35Z",
+              "observed_value": "Las Mineras de Zacatecas",
+              "observation_note": "NTR Zacatecas describes the home side as Mineras de Zacatecas; provider adds the Femenil suffix."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "ntr-zacatecas",
+              "source_family_id": "unresolved:ntr-zacatecas",
+              "independence_status": "unknown",
+              "url": "https://embed-rech-01.dialog.cm/ntrmedios/docs/09112026",
+              "retrieved_at_utc": "2026-11-20T22:15:35Z",
+              "observed_value": "Agaveros F.C.",
+              "observation_note": "NTR Zacatecas lists Agaveros F.C.; provider adds the Femenil suffix."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "ntr-zacatecas",
+              "source_family_id": "unresolved:ntr-zacatecas",
+              "independence_status": "unknown",
+              "url": "https://embed-rech-01.dialog.cm/ntrmedios/docs/09112026",
+              "retrieved_at_utc": "2026-11-20T22:15:35Z",
+              "observed_value": "Jornada 9 de la Liga TDP Femenil; Grupo 4",
+              "observation_note": "The local preview identifies Liga TDP Femenil and the Group 4 context."
+            },
+            {
+              "source_id": "fmf-official",
+              "source_family_id": "unresolved:fmf-official",
+              "independence_status": "unknown",
+              "url": "https://fmf.mx/noticia/se-presento-oficialmente-la-liga-tdp-femenil_2116",
+              "retrieved_at_utc": "2026-11-20T22:15:35Z",
+              "observed_value": "FMF officially presented Liga TDP Femenil as an official women's competition.",
+              "observation_note": "Official FMF competition announcement; it confirms the competition's official status, not the specific fixture date."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "ntr-zacatecas",
+              "source_family_id": "unresolved:ntr-zacatecas",
+              "independence_status": "unknown",
+              "url": "https://embed-rech-01.dialog.cm/ntrmedios/docs/09112026",
+              "retrieved_at_utc": "2026-11-20T22:15:35Z",
+              "observed_value": "Campo Empastado Minera Fresnillo, Zacatecas",
+              "observation_note": "The local preview identifies the venue in Zacatecas, Mexico."
+            },
+            {
+              "source_id": "fmf-official",
+              "source_family_id": "unresolved:fmf-official",
+              "independence_status": "unknown",
+              "url": "https://fmf.mx/noticia/se-presento-oficialmente-la-liga-tdp-femenil_2116",
+              "retrieved_at_utc": "2026-11-20T22:15:35Z",
+              "observed_value": "Federación Mexicana de Fútbol; official event at FMF facilities in Toluca, Mexico.",
+              "observation_note": "Official national federation page confirms the competition is under Mexican football governance."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "uncertain",
+          "evidence": [
+            {
+              "source_id": "sofascore",
+              "source_family_id": "unresolved:sofascore",
+              "independence_status": "unknown",
+              "url": "https://www.sofascore.com/es/football/match/agaverosc-femenil-mineros-de-zacatecas-femenil/HXwksMXwk",
+              "retrieved_at_utc": "2026-11-20T22:15:35Z",
+              "observed_value": "21/11/2026 22:00 UTC",
+              "observation_note": "Sofascore lists 22:00 UTC, but the local preview does not publish a kickoff time and upstream independence is unknown."
+            },
+            {
+              "source_id": "checklive",
+              "source_family_id": "unresolved:checklive",
+              "independence_status": "unknown",
+              "url": "https://checklive.com/event-mineros-de-zacatecas-femenil-agaveros-fc-femenil",
+              "retrieved_at_utc": "2026-11-20T22:15:35Z",
+              "observed_value": "21.11.2026 22:00",
+              "observation_note": "CheckLive displays the same 22:00 time; do not count it as independent corroboration of Sofascore."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "mismatch",
+          "adjudication": "scheduled",
+          "evidence": [
+            {
+              "source_id": "ntr-zacatecas",
+              "source_family_id": "unresolved:ntr-zacatecas",
+              "independence_status": "unknown",
+              "url": "https://embed-rech-01.dialog.cm/ntrmedios/docs/09112026",
+              "retrieved_at_utc": "2026-11-20T22:15:35Z",
+              "observed_value": "El 21 de noviembre recibirá a Agaveros F.C. en la cancha del Campo Empastado Minera Fresnillo.",
+              "observation_note": "The dated preview says Mineras will host Agaveros on 21 Nov; this contradicts the provider's prior-day finished status. The preview does not state the kickoff time or final result."
+            }
+          ]
+        }
+      }
     }
   ]
 }
