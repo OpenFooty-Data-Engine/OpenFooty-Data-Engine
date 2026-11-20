@@ -42,3 +42,32 @@ The existing eight-candidate switch suite already covers global OFF/no transport
 ## Acceptance boundary
 
 This change enforces source gating for OpenFootball and records the season policy. It does **not** qualify held sources, refresh stale files, resolve identity conflicts, or make any provider prediction-ready. No live provider collection is part of this PR. The current-season data coverage report must count only 2026/27 observations and must separately report unavailable, stale, held, and verified coverage.
+
+
+## Main-branch live current-season smoke — 2026-11-20
+
+After PR #220 merged as 4096ff51281dda95a6dd864b29ccff3f64421f81, main workflow run [44742796446](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44742796446) completed the automated tests, Ruff and bounded source qualification jobs.
+
+The OpenFootball JSON smoke collector fetched only the eight configured 2026-27 files:
+
+| Dataset | Rows |
+|---|---:|
+| Competitions | 8 |
+| Seasons | 8 |
+| Teams | 156 |
+| Fixtures | 2,916 |
+| Completed results | 441 |
+| Derived standings | 156 |
+| Derived team-performance rows | 156 |
+
+The audit reported passed: true, errors: 0, and 16 warnings. The run is evidence that the configured current-season files can be collected and parsed; it is not independent verification of every result or proof that every statistic category exists. The CSV and audit report are in artifact [openfooty-live-source-smoke-44742796446](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44742796446/artifacts/14632170894).
+
+Other current-season qualification outcomes in the same run:
+
+- StatsBomb: one catalogue request succeeded. The pinned catalogue still has zero 2026/27 entries; no historical match/event/lineup/360 payloads were downloaded.
+- OpenMatchday: two bounded requests succeeded, including the current-season fixtures_2627.csv sample. It remains qualification-only because upstream lineage/rights are unresolved; no rows were promoted.
+- openplay: two requests; QUALIFICATION_INCOMPLETE (the last observed URLs returned HTTP 404); no data promoted.
+- WorldCup26: two requests; QUALIFICATION_INCOMPLETE (the latest endpoint recheck returned HTTP 500); no data promoted.
+- Football.TXT: its live smoke job was skipped in this run; the previous freshness holds remain.
+
+Important statistics limitation: the 156 team-performance rows are derived from current-season scores/results. This smoke run did not produce verified possession, shots, shots on target, corners, fouls, cards, xG, player statistics, lineups, injuries or suspensions. Those fields must remain missing until a permitted current-season source and adapter are qualified. OpenLigaDB remains quarantine-only and was not promoted by this smoke run.
