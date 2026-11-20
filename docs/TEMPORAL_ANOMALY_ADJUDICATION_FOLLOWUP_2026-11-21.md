@@ -60,6 +60,7 @@ The four cases above were rechecked against additional official pages and curren
 ### Dymbëdhëta–Antigonean
 - The official FSHF third-week report, published 19 Nov, records Dymbëdhëta–Sons 9×9 4–1 and Antigonean–Barrikada 1–1 among the Group B matches played on 16 Nov: https://fshf.org/sq/fshf-sunday-league-9x9-mbyllet-java-e-trete-emocione-dhe-rivalitet-ne-te-dy-grupet/
 - The official FSHF Group B competition page confirms the competition but its accessible page view still does not expose the dated fixture list: https://fshf.org/competition/sunday-league-fshf-gr-b/
+- I then used the official FSHF public match-search form (Ndeshjet → Sipas Klubit), searched both clubs in seasons 2026 and 2027 with all statuses, and received `Asnjë rezultat` for each club in both seasons. This is stronger negative-search evidence, but not proof of nonexistence: the official FSHF week reports do list both clubs in Group B, so the match-search index may not cover this competition's records. Search page: https://fshf.org/garat/?query=matches
 - Further exact-pairing/date searches across FSHF pages found no official 21-Nov Dymbëdhëta–Antigonean fixture notice or result.
 - **Adjudication unchanged: unresolved.** The Week 3 opponents do not prove or disprove a later Week 4 fixture; do not infer a result from third-party score listings.
 
