@@ -254,3 +254,122 @@ def test_cli_all_sources_switch_is_exposed():
     cli = (Path(__file__).resolve().parents[1] / "src" / "openfooty" / "cli.py").read_text()
     assert 'args.source_id == "all-sources"' in cli
     assert "set_global_source_enabled" in cli
+
+
+def test_openfootapi_disallowed_operation_blocks_before_provider_transport(tmp_path, monkeypatch):
+    import importlib
+
+    module = importlib.import_module("openfooty.openfootapi_probe")
+    config = _config(tmp_path, disabled="__none__")
+    payload = json.loads(config.read_text(encoding="utf-8"))
+    payload["sources"]["openfootapi"]["allowed_operations"] = []
+    config.write_text(json.dumps(payload), encoding="utf-8")
+    monkeypatch.setattr(source_control, "CONFIG_PATH", config)
+    provider_calls = []
+
+    def transport(*args, **kwargs):
+        provider_calls.append((args, kwargs))
+        return _Response()
+
+    monkeypatch.setattr(module.urllib.request, "urlopen", transport)
+    with pytest.raises(source_control.SourceControlError) as error:
+        module.request_json("/v1/health", tmp_path / "out")
+
+    assert "not allowed" in str(error.value)
+    assert provider_calls == []
+
+
+def test_openfootapi_workflow_gate_checks_qualification_operation_only():
+    workflow = (
+        Path(__file__).resolve().parents[1]
+        / ".github" / "workflows" / "qualify-openfootapi.yml"
+    ).read_text(encoding="utf-8")
+    assert '"qualification" in state.get("allowed_operations", [])' in workflow
+    assert '"reconciliation" in state.get("allowed_operations", [])' not in workflow
+
+
+@pytest.mark.parametrize(
+    ("workflow_name", "required_operations"),
+    [
+        ("qualify-openfootapi.yml", ("qualification",)),
+        ("qualify-openligadb.yml", ("qualification",)),
+        ("qualify-11footy-release.yml", ("qualification",)),
+        ("collect-football-data.yml", ("quarantine_collection", "reconciliation")),
+        ("audit-fifa-penalty-details.yml", ("reconciliation",)),
+        ("audit-openligadb-contamination.yml", ("reconciliation",)),
+        ("audit-openligadb-match-85382.yml", ("reconciliation",)),
+        ("audit-openligadb-stale-status.yml", ("reconciliation",)),
+        ("audit-openligadb-team-id-provenance.yml", ("reconciliation",)),
+    ],
+)
+def test_source_workflow_gate_expression_is_valid_and_has_expected_operations(
+    workflow_name, required_operations
+):
+    import ast
+
+    workflow = (
+        Path(__file__).resolve().parents[1]
+        / ".github" / "workflows" / workflow_name
+    ).read_text(encoding="utf-8")
+    assert ")nd " not in workflow
+    gate_lines = [
+        line.strip()
+        for line in workflow.splitlines()
+        if "enabled = bool(" in line
+    ]
+    assert len(gate_lines) == 1, workflow_name
+    expression = gate_lines[0].split("enabled = ", 1)[1]
+    ast.parse(expression, mode="eval")
+    for operation in required_operations:
+        assert (
+            f'"{operation}" in state.get("allowed_operations", [])' in expression
+            or f'"{operation}" in state["allowed_operations"]' in expression
+            or (
+                operation == "quarantine_collection"
+                and '("quarantine_collection", "reconciliation")' in expression
+            )
+        ), (workflow_name, operation)
+@pytest.mark.parametrize(
+    ("module_name", "required_operation"),
+    [
+        ("openfooty.openligadb_probe", "qualification"),
+        ("openfooty.adapters.openligadb", "quarantine_collection"),
+        ("openfooty.openligadb_contamination_probe", "reconciliation"),
+        ("openfooty.openligadb_fifa_penalty_detail_audit", "reconciliation"),
+        ("openfooty.openligadb_match_detail_audit", "reconciliation"),
+        ("openfooty.openligadb_stale_status_probe", "reconciliation"),
+        ("openfooty.openligadb_team_id_provenance", "reconciliation"),
+    ],
+)
+def test_openligadb_operation_gate_blocks_before_provider_transport(
+    tmp_path, monkeypatch, module_name, required_operation
+):
+    import importlib
+
+    module = importlib.import_module(module_name)
+    config = _config(tmp_path, disabled="__none__")
+    payload = json.loads(config.read_text(encoding="utf-8"))
+    payload["sources"]["openligadb"]["allowed_operations"].remove(required_operation)
+    config.write_text(json.dumps(payload), encoding="utf-8")
+    monkeypatch.setattr(source_control, "CONFIG_PATH", config)
+    provider_calls = []
+
+    def transport(*args, **kwargs):
+        provider_calls.append((args, kwargs))
+        return _Response()
+
+    if module_name == "openfooty.openligadb_probe":
+        monkeypatch.setattr(module, "urlopen", transport)
+
+        def call():
+            return module.fetch_json("/getavailableleagues/2026")
+    else:
+
+        def call():
+            return module.fetch_json("/getavailableleagues/2026", opener=transport)
+
+    with pytest.raises(source_control.SourceControlError) as error:
+        call()
+
+    assert "not allowed" in str(error.value)
+    assert provider_calls == []

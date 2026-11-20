@@ -11,7 +11,9 @@ permissions:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    # Set OPENFOOTY_RUNNER_LABELS to a JSON array such as ["self-hosted","linux","x64"]
+    # to use a free self-hosted runner. Fork PRs always stay on GitHub-hosted runners.
+    runs-on: ${{ fromJSON((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && '["ubuntu-latest"]' || vars.OPENFOOTY_RUNNER_LABELS || '["ubuntu-latest"]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -26,6 +28,7 @@ jobs:
         run: ruff check .
 
   source-smoke:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     name: Live OpenFootball source smoke test
     needs: test
     runs-on: ubuntu-latest
@@ -51,6 +54,7 @@ jobs:
           retention-days: 90
 
   candidate-source-smoke:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     name: Live candidate source qualification — ${{ matrix.source_id }}
     needs: test
     runs-on: ubuntu-latest

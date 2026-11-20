@@ -6,7 +6,7 @@ credential; it is not a private user key and must not be used for production.
 """
 from __future__ import annotations
 
-from .source_control import require_source_enabled
+from .source_control import require_source_operation
 
 import hashlib
 import json
@@ -73,7 +73,7 @@ def summarize_payload(payload: Any) -> dict[str, Any]:
 
 
 def request_json(path: str, output_dir: Path) -> dict[str, Any]:
-    require_source_enabled("openfootapi")
+    require_source_operation("openfootapi", "qualification")
     url = f"{BASE_URL}{path}"
     request = urllib.request.Request(
         url,

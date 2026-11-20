@@ -5,7 +5,7 @@ current season and single-match API representations without modifying data.
 """
 from __future__ import annotations
 
-from .source_control import require_source_enabled
+from .source_control import require_source_operation
 
 import hashlib
 import json
@@ -36,7 +36,7 @@ USER_AGENT = "OpenFootyDataEngine/0.3 (read-only stale-status audit; https://git
 
 
 def fetch_json(path: str, *, opener=urlopen):
-    require_source_enabled("openligadb")
+    require_source_operation("openligadb", "reconciliation")
     request = Request(f"{API_ROOT}{path}", headers={
         "Accept": "application/json", "User-Agent": USER_AGENT,
     })
