@@ -13,7 +13,7 @@ Keep both files private:
 
 The public packet `data/public_evidence/fixture_anomaly_observations_2026-11-21.json` contains no provider event IDs. The workflow joins it to the private manifest using exact home-team, away-team, competition and UTC-date keys, requiring exactly one match. It writes the private event IDs and provider-side values only into the Actions artifact. Unmatched or ambiguous cases fail closed.
 
-The current packet covers four of the seven sampled temporal anomalies. It records official Cyprus FA, Hartwell & Witney District League, EPS Chios and EPS Macedonia observations. Three other anomaly cases remain unpopulated because the reviewed sources do not yet establish enough exact fixture evidence. For every populated field, source lineage remains `unknown`; no publisher is counted as independently verified.
+The current packet covers five of the seven sampled temporal anomalies. It records official Cyprus FA, Hartwell & Witney District League, EPS Chios and EPS Macedonia observations. Two other anomaly cases remain unpopulated because the reviewed sources do not yet establish enough exact fixture evidence. For every populated field, source lineage remains `unknown`; no publisher is counted as independently verified.
 
 The template is created by `scripts/build_fixture_verification_template.py` and is included in the private Actions artifact. Its `provider_value` entries must remain identical to the manifest. The validator rejects edits to these copied values; the source-published value belongs in each evidence item's `observed_value`.
 
