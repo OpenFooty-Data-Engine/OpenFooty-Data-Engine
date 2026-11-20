@@ -62,3 +62,15 @@ def test_source_family_aliases_do_not_double_count_publishers():
     assert family_by_source["rethnea-sports"] == "unresolved:rethnea"
     assert family_by_source["epsm-program"] == family_by_source["eps-macedonia"]
     assert family_by_source["fshf"] == family_by_source["fshf-official"]
+
+
+
+def test_packet_has_expected_publisher_family_count_after_alias_grouping():
+    packet = json.loads(PACKET.read_text(encoding="utf-8"))
+    families = {
+        evidence["source_family_id"]
+        for case in packet["cases"]
+        for result in case["field_results"].values()
+        for evidence in result.get("evidence", [])
+    }
+    assert len(families) == 29
