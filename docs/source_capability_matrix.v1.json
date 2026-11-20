@@ -4,7 +4,7 @@
   "title": "Machine-readable source capability and operation matrix",
   "generated_at_utc": "2026-11-20",
   "baseline_ref": "main",
-  "baseline_commit": "4b88187c9e6d77d2820c324248e421cbcb03f82a",
+  "baseline_commit": "df99eefb9dbe0d39c4b5baa1afe074bdb4933eb1",
   "purpose": "Separate provider-advertised capabilities from observed evidence, implementation state, access restrictions, freshness, provenance, and permitted downstream use. This is an evidence register, not an activation list.",
   "interpretation": {
     "advertised": "Capability described by the source or its documentation; not independently proven.",
@@ -252,27 +252,65 @@
         "rights_status": "NONCOMMERCIAL_RESEARCH_SCOPE"
       },
       "advertised_capabilities": [
-        "historical_match_events",
-        "event_metadata",
-        "selected_match_context"
+        "competition_and_season_catalogue",
+        "historical_match_metadata",
+        "historical_event_streams",
+        "match_lineups_and_player_rosters",
+        "selected_match_360_data"
       ],
       "observed_evidence": {
-        "status": "Research candidate only; no project-wide current-season coverage or production feed established in this matrix"
+        "status": "Repository tree inventory and competitions.json inspected; bulk match/event/lineup/360 file contents have not yet been downloaded or audited.",
+        "inventory_repository": "hudl/open-data",
+        "inventory_commit": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+        "inventory_retrieved_at_utc": "2026-11-20",
+        "competition_season_rows": 80,
+        "unique_competitions": 24,
+        "data_files": {
+          "competitions_catalogue": 1,
+          "match_metadata": 80,
+          "event_streams": 4235,
+          "lineups": 4235,
+          "selected_match_360": 426,
+          "total": 8977
+        },
+        "total_data_bytes": 16126670930,
+        "target_competitions_present": [
+          "Premier League",
+          "La Liga",
+          "1. Bundesliga",
+          "Serie A",
+          "Ligue 1",
+          "Champions League",
+          "UEFA Europa League",
+          "African Cup of Nations",
+          "FIFA World Cup"
+        ],
+        "scope": "Historical open-data releases; not a current-season or future-fixture feed.",
+        "limitations": "Git tree sizes and file paths establish repository inventory only. They do not establish successful download, JSON integrity, event schema coverage, per-match completeness, or permission for uses outside the published non-commercial research terms."
       },
       "implementation": {
-        "adapter": "No production collection adapter approved",
-        "qualification": "Research-scope review only",
-        "canonical_ingestion": false
+        "adapter": "No bulk collection adapter implemented yet; dataset-aware downloader/parser remains next engineering step.",
+        "qualification": "Public repository inventory and competition catalogue inspected; no bulk payload retrieval performed.",
+        "canonical_ingestion": false,
+        "status": "inventory_verified; payload_integrity_and_adapter_not_implemented"
       },
       "access_restrictions": [
-        "Dataset-specific terms and attribution must be checked",
-        "Non-commercial research scope only"
+        "StatsBomb describes the repository as freely available for public research and genuine football-analytics interest.",
+        "Published/shared research, analysis or insights must credit StatsBomb and use its logo from the Media Pack.",
+        "Keep use within non-commercial research scope; verify any dataset-specific conditions before collection or reuse."
       ],
       "freshness": {
-        "status": "HISTORICAL_ONLY_OR_DATASET_SPECIFIC"
+        "status": "HISTORICAL_DATASET; NOT_A_LIVE_OR_CURRENT_SEASON_FEED",
+        "evidence": "80 competition-season catalogue rows; last-updated metadata varies by competition and season."
       },
       "provenance": {
-        "status": "DATASET_SPECIFIC_REVIEW_REQUIRED"
+        "status": "REPOSITORY_LEVEL_COMMIT_PINNED; FILE_LEVEL_AUDIT_PENDING",
+        "evidence": "Repository tree paths, file sizes, competitions.json and commit SHA retained; individual raw match/event/lineup/360 files not yet downloaded.",
+        "blockers": [
+          "Bulk file integrity and schema audit",
+          "Per-match coverage reconciliation",
+          "Resumable raw-evidence storage and retrieval report"
+        ]
       },
       "model_use": {
         "training": "RESTRICTED_TO_APPROVED_NONCOMMERCIAL_RESEARCH_DATASET_TERMS",
@@ -280,11 +318,15 @@
         "prediction": "NOT_APPROVED_FOR_PRODUCTION"
       },
       "next_evidence": [
-        "Identify exact dataset and version",
-        "Verify dataset-specific licence and attribution",
-        "Audit schema, match coverage, provenance and data quality"
+        "Implement a resumable, competition-aware research downloader for every eligible StatsBomb open-data file category.",
+        "Pin the upstream commit and retain raw bytes, per-file SHA-256, source path, retrieval timestamp, competition/season/match IDs and request outcome.",
+        "Measure selected target-competition match counts and storage requirements before bulk retrieval.",
+        "Validate event, lineup and 360 JSON structures and preserve missing files as explicit unavailable outcomes.",
+        "Keep all material in research-only storage and retain StatsBomb attribution."
       ],
       "evidence_refs": [
+        "https://github.com/hudl/open-data/tree/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data",
+        "https://github.com/hudl/open-data/blob/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/README.md",
         "config/source_controls.json",
         "docs/SOURCE_REGISTER.md"
       ]
