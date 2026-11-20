@@ -4,7 +4,7 @@
   "title": "Machine-readable source capability and operation matrix",
   "generated_at_utc": "2026-11-20",
   "baseline_ref": "main",
-  "baseline_commit": "04fde2d89191dceae37ff426781c97a7500de992",
+  "baseline_commit": "4b88187c9e6d77d2820c324248e421cbcb03f82a",
   "purpose": "Separate provider-advertised capabilities from observed evidence, implementation state, access restrictions, freshness, provenance, and permitted downstream use. This is an evidence register, not an activation list.",
   "interpretation": {
     "advertised": "Capability described by the source or its documentation; not independently proven.",
@@ -532,7 +532,7 @@
     "matrix_covers_all_configured_sources": true,
     "advertised_and_observed_capabilities_separated": true,
     "implementation_access_freshness_provenance_and_model_use_recorded": true,
-    "automated_schema_and_config_reconciliation_tests": "PARTIAL: configured-source equality, required-field/type checks and control-state reconciliation pass; formal JSON Schema validation and duplicate-key rejection are not implemented.",
+    "automated_schema_and_config_reconciliation_tests": "PASSED: Draft 2020-12 schemas validate the source capability matrix and runtime source controls; strict JSON parsing rejects duplicate keys; configured-source equality, required-field/type checks and control-state reconciliation pass. Verified in main Actions run 44736176336 (203 tests; Ruff passed).",
     "review_of_each_evidence_reference": "COMPLETED: all repository paths resolve and linked tracking issues were inspected on 2026-11-20; source-specific qualification gaps remain open as recorded in the evidence review.",
     "live_provider_requests": false,
     "production_ingestion_or_model_use": false
