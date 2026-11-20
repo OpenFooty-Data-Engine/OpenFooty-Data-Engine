@@ -162,13 +162,13 @@ def main() -> None:
         except (SourceControlError, OSError, ValueError) as error:
             print(json.dumps({
                 "source_id": args.source_id, "decision": "BLOCKED_OR_FAILED",
-                "error": str(error), "provider_requests_sent": 0,
+                "error": str(error), "provider_requests_attempted": 0,
             }, indent=2))
             raise SystemExit(2) from error
         print(json.dumps({
             "source_id": args.source_id, "decision": report["decision"],
             "requests_attempted": report.get("requests_attempted", 0),
-            "provider_requests_sent": report.get("provider_requests_sent", 0),
+            "provider_requests_attempted": report.get("provider_requests_attempted", 0),
             "report": str(output / "qualification_report.json"),
         }, indent=2))
         if report["decision"] not in {"QUALIFICATION_SAMPLES_CAPTURED", "LOCAL_FILE_STRUCTURALLY_READ"}:
