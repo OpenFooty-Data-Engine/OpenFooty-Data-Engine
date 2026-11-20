@@ -65,12 +65,11 @@ def test_candidate_source_probe_switch_off_sends_no_requests(
 
 
 @pytest.mark.parametrize("source_id", sorted(candidate_source_probes.SOURCE_URLS))
-def test_candidate_source_probe_on_reaches_mocked_transport(tmp_path, source_id):
+def test_candidate_source_probe_on_reaches_mocked_transport(tmp_path, source_id, monkeypatch):
     config = config_for(tmp_path)
     calls = []
     if source_id == "sportsapipro":
-        import os
-        os.environ["SPORTSAPI_PRO_API_KEY"] = "mock-key"
+        monkeypatch.setenv("SPORTSAPI_PRO_API_KEY", "mock-key")
 
     def opener(request, timeout):
         calls.append(request.full_url)
