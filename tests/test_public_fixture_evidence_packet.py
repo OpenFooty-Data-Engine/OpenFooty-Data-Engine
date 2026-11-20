@@ -14,7 +14,7 @@ PACKET = (
 def test_public_evidence_packet_has_unique_fixture_keys_and_valid_fields():
     packet = json.loads(PACKET.read_text(encoding="utf-8"))
     cases = packet["cases"]
-    assert len(cases) == 29
+    assert len(cases) == 31
 
     keys = []
     source_families = {}
@@ -73,4 +73,4 @@ def test_packet_has_expected_publisher_family_count_after_alias_grouping():
         for result in case["field_results"].values()
         for evidence in result.get("evidence", [])
     }
-    assert len(families) == 37
+    assert len(families) == 39
