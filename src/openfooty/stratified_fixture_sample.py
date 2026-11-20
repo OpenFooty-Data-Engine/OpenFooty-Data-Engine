@@ -100,20 +100,32 @@ def load_eligible_frame(evidence_dir: Path):
         country_name = country.get("name") or category.get("name") or "unknown"
         country_stratum = str(alpha2).upper() if alpha2 else f"UNMAPPED:{country_name}"
         uid, user_count = unique.get("id"), unique.get("userCount")
+        tournament_id = tournament.get("id")
+        event_id = str(event["id"])
+        competition_sampling_id = (
+            f"unique:{uid}" if uid is not None
+            else f"tournament:{tournament_id}" if tournament_id is not None
+            else f"event:{event_id}"
+        )
+        valid_user_count = (
+            isinstance(user_count, (int, float))
+            and not isinstance(user_count, bool)
+            and user_count >= 0
+        )
         status_obj = event.get("status")
         status = status_obj.get("type") if isinstance(status_obj, dict) else None
-        if uid is None or not isinstance(user_count, (int, float)) or isinstance(user_count, bool) or not status:
-            raise ValueError(f"Event {event['id']} lacks competition prominence or status data")
         frame.append({
-            "event_id": str(event["id"]), "kickoff_utc": kickoff,
-            "kickoff_timestamp": event["startTimestamp"], "status": str(status),
+            "event_id": event_id, "kickoff_utc": kickoff,
+            "kickoff_timestamp": event["startTimestamp"], "status": str(status or "unknown"),
             "country_alpha2": str(alpha2).upper() if alpha2 else None,
             "country_stratum": country_stratum,
             "country_name": country_name,
-            "tournament_id": tournament.get("id"), "tournament_name": tournament.get("name") or "unknown",
-            "unique_tournament_id": str(uid),
+            "tournament_id": tournament_id, "tournament_name": tournament.get("name") or "unknown",
+            "unique_tournament_id": str(uid) if uid is not None else None,
             "unique_tournament_name": unique.get("name") or tournament.get("name") or "unknown",
-            "provider_user_count": int(user_count),
+            "competition_sampling_id": competition_sampling_id,
+            "competition_metadata_missing": uid is None or not valid_user_count,
+            "provider_user_count": int(user_count) if valid_user_count else None,
             "home_team_id": str(event["homeTeam"]["id"]), "home_team_name": event["homeTeam"].get("name") or "unknown",
             "away_team_id": str(event["awayTeam"]["id"]), "away_team_name": event["awayTeam"].get("name") or "unknown",
         })
@@ -125,14 +137,19 @@ def load_eligible_frame(evidence_dir: Path):
 def build_stratified_sample(report, frame, seed=20261120):
     comp_meta, consistency = {}, defaultdict(set)
     for event in frame:
-        uid = event["unique_tournament_id"]
-        comp_meta[uid] = {"user_count": event["provider_user_count"], "name": event["unique_tournament_name"]}
-        consistency[uid].add(event["provider_user_count"])
+        comp_id = event["competition_sampling_id"]
+        user_count = event["provider_user_count"]
+        comp_meta[comp_id] = {"user_count": user_count, "name": event["unique_tournament_name"]}
+        if user_count is not None:
+            consistency[comp_id].add(user_count)
     if any(len(values) > 1 for values in consistency.values()):
-        raise ValueError("A unique tournament has inconsistent provider userCount values")
+        raise ValueError("A competition has inconsistent provider userCount values")
 
-    ranked = sorted(comp_meta, key=lambda uid: (comp_meta[uid]["user_count"], uid))
-    deciles = {uid: min(9, rank * 10 // len(ranked)) for rank, uid in enumerate(ranked)}
+    ranked = sorted(
+        (comp_id for comp_id, meta in comp_meta.items() if meta["user_count"] is not None),
+        key=lambda comp_id: (comp_meta[comp_id]["user_count"], comp_id),
+    )
+    deciles = {comp_id: min(9, rank * 10 // len(ranked)) for rank, comp_id in enumerate(ranked)}
     strata = defaultdict(lambda: defaultdict(list))
     captured_at = report.get("generated_at_utc")
     captured_epoch = None
@@ -145,7 +162,8 @@ def build_stratified_sample(report, frame, seed=20261120):
             captured_epoch = None
 
     for event in frame:
-        event["provider_prominence_decile"] = deciles[event["unique_tournament_id"]]
+        comp_id = event["competition_sampling_id"]
+        event["provider_prominence_decile"] = deciles.get(comp_id, "UNRANKED")
         event["snapshot_captured_at_utc"] = captured_at
         event["status_temporal_anomaly"] = (
             captured_epoch is not None
@@ -153,10 +171,10 @@ def build_stratified_sample(report, frame, seed=20261120):
             and event["kickoff_timestamp"] > captured_epoch
         )
         key = (event["country_stratum"], event["provider_prominence_decile"], event["status"])
-        strata[key][event["unique_tournament_id"]].append(event)
+        strata[key][comp_id].append(event)
 
     rng, sample = random.Random(seed), []
-    for key in sorted(strata):
+    for key in sorted(strata, key=lambda value: (value[0], str(value[1]), value[2])):
         competitions = strata[key]
         comp_ids = sorted(competitions)
         chosen_comp = rng.choice(comp_ids)
@@ -182,10 +200,19 @@ def build_stratified_sample(report, frame, seed=20261120):
         sample.append(chosen)
 
     frame_hash_rows = [
-        {key: row[key] for key in ("event_id", "kickoff_timestamp", "status", "country_alpha2", "unique_tournament_id", "home_team_id", "away_team_id")}
+        {
+            key: row.get(key)
+            for key in (
+                "event_id", "kickoff_timestamp", "status", "country_stratum",
+                "competition_sampling_id", "provider_prominence_decile",
+                "status_temporal_anomaly", "home_team_id", "away_team_id",
+            )
+        }
         for row in sorted(frame, key=lambda item: item["event_id"])
     ]
-    frame_hash = hashlib.sha256(json.dumps(frame_hash_rows, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+    frame_hash = hashlib.sha256(
+        json.dumps(frame_hash_rows, sort_keys=True, separators=(",", ":")).encode()
+    ).hexdigest()
     first = next(item for item in report["results"] if item.get("name") == "next_day_schedule")
     target = first["schedule_summary"]["requested_date_utc"]
     summary = {
@@ -200,7 +227,10 @@ def build_stratified_sample(report, frame, seed=20261120):
         "unmapped_country_event_count": sum(row["country_alpha2"] is None for row in frame),
         "unmapped_country_sample_count": sum(row["country_alpha2"] is None for row in sample),
         "unique_competitions_in_frame": len(comp_meta),
-        "unique_competitions_in_sample": len({row["unique_tournament_id"] for row in sample}),
+        "unique_competitions_in_sample": len({row["competition_sampling_id"] for row in sample}),
+        "known_unique_tournaments_in_frame": len({row["unique_tournament_id"] for row in frame if row["unique_tournament_id"]}),
+        "unranked_competition_event_count": sum(row["provider_user_count"] is None for row in frame),
+        "unranked_competition_sample_count": sum(row["provider_user_count"] is None for row in sample),
         "frame_status_counts": dict(sorted(Counter(row["status"] for row in frame).items())),
         "sample_status_counts": dict(sorted(Counter(row["status"] for row in sample).items())),
         "snapshot_captured_at_utc": captured_at,
@@ -208,6 +238,7 @@ def build_stratified_sample(report, frame, seed=20261120):
         "temporal_status_anomaly_count_in_sample": sum(row["status_temporal_anomaly"] for row in sample),
         "temporal_status_anomaly_by_status": dict(sorted(Counter(row["status"] for row in frame if row["status_temporal_anomaly"]).items())),
         "sample_provider_prominence_decile_counts": dict(sorted(Counter(str(row["provider_prominence_decile"]) for row in sample).items())),
+        "frame_provider_prominence_decile_counts": dict(sorted(Counter(str(row["provider_prominence_decile"]) for row in frame).items())),
         "seed": seed,
         "sampling_method": "One unique tournament is selected uniformly within each non-empty country × provider-prominence-decile × status stratum; one event is then selected uniformly from that tournament's events in the stratum.",
         "design_weight": "Event inclusion probability = 1 / (number of competitions in the stratum × eligible events from the selected competition in the stratum); design weight is its reciprocal.",
@@ -224,6 +255,10 @@ def build_stratified_sample(report, frame, seed=20261120):
         "design_weight_definition": summary["design_weight"], "tier_caveat": summary["tier_caveat"],
         "verification_state": "PENDING_INDEPENDENT_VERIFICATION", "sample": sample,
     }
+    manifest_sha256 = hashlib.sha256(
+        json.dumps(manifest, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
+    ).hexdigest()
+    summary["manifest_sha256"] = manifest_sha256
     return manifest, summary, frame_hash
 
 
@@ -246,9 +281,13 @@ def write_outputs(evidence_dir, output_dir, source_run_id, seed):
         f"- Countries: {summary['country_count_in_sample']} of {summary['country_count_in_frame']}",
         f"- Unmapped country-code events: {summary['unmapped_country_event_count']} in frame; {summary['unmapped_country_sample_count']} in sample",
         f"- Unique competitions: {summary['unique_competitions_in_sample']} of {summary['unique_competitions_in_frame']}",
-        f"- Frame SHA-256: {summary['frame_sha256']}", f"- Seed: {seed}", "",
+        f"- Events with incomplete competition metadata: {summary['unranked_competition_event_count']} in frame; {summary['unranked_competition_sample_count']} in sample",
+        f"- Frame SHA-256: {summary['frame_sha256']}",
+        f"- Private manifest SHA-256: {summary['manifest_sha256']}",
+        f"- Seed: {seed}", "",
         "The provider popularity decile is only a prominence proxy, not an official sporting tier.",
         summary["country_mapping_caveat"],
+        "Events with missing competition or popularity metadata are retained in an UNRANKED stratum; no competition or tier is inferred.",
         "The event-level manifest contains provider IDs and fixture details. Keep it private.",
         "Independent verification is pending; no selected fixture is yet confirmed.",
     ]
