@@ -7,7 +7,28 @@
 ## Scope and interpretation
 
 
-## Update — structured anomaly evidence (21 Nov 2026, 01:10 EAT)
+## Current status — 20 structured fixture records (21 Nov 2026, 01:38 EAT)
+
+The seven sampled temporal anomalies and the 13 broad schedule/publisher checks are now represented in the private six-field verification ledger.
+
+- Latest offline workflow run: [#44830394030](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44830394030), private artifact `sportsapipro-stratified-fixture-sample-44830394030` (ID `14675683580`).
+- Artifact inspection confirms 548 manifest rows, 548 verification records and 20 records with structured evidence.
+- **117 of 3,288 field outcomes are populated; 3,171 remain `not_checked`.** The 528 fixtures without any structured evidence remain pending.
+- **29 source families** appear in the evidence; all 29 remain `unknown`. Verified-independent family count is zero.
+- Status adjudications: **9 scheduled, 6 postponed, 3 awarded and 1 walkover** (19 classified fixtures). Dymbëdhëta–Antigonean remains `not_found` within the three official FSHF reports reviewed; it is included in the 20 records but is not treated as a confirmed fixture.
+- AMS Nikopoli B–Makedonikos Litis B is now **awarded** based on the current official EPS Macedonia programme (`3–0 α.α.`); its actual kickoff remains uncertain.
+- Mineros de Zacatecas Femenil–Agaveros is supported as a scheduled 21 Nov fixture by the NTR Zacatecas preview; its kickoff remains uncertain because the preview gives no time and aggregator upstream independence is unknown.
+- The generated summary explicitly reports `NOT_ESTIMABLE_FROM_CURRENT_DESIGN` for the confidence interval.
+
+These 20 fixtures are a targeted evidence-development subset, not a random sample and not an accuracy estimate. Do not calculate a weighted accuracy rate from them. No provider/API requests were made.
+
+### Next freshness checkpoint
+
+The natural freshness captures are scheduled for 06:00 and 18:00 UTC (09:00 and 21:00 EAT). At 01:38 EAT, the first capture is still ahead. Inspect the natural 09:00 EAT run and its artifact; then inspect the 21:00 EAT capture. Do not manually dispatch the provider freshness workflow.
+
+
+
+## Historical checkpoint — anomaly-only evidence (21 Nov 2026, 01:10 EAT; superseded by current status above)
 
 ### All seven sampled anomalies now have structured evidence records
 
@@ -37,7 +58,7 @@ The official EPS Rethymnou homepage also explicitly credits Sofascore for its em
 - Status adjudications: 2 scheduled, 1 walkover and 3 awarded. AMS Nikopoli is now `awarded` based on the current official EPSM 21–22 November programme (`3–0 α.α.`); the older team-specific page is superseded. Its actual kickoff remains `uncertain`. Dymbëdhëta remains `not_found` within the reviewed FSHF reports.
 - The generated summary explicitly reports the confidence interval as `NOT_ESTIMABLE_FROM_CURRENT_DESIGN`.
 
-These are targeted anomaly checks, not a uniform random verification of the sample and not an accuracy estimate. Do not calculate a weighted accuracy rate from this subset. The 541 records without any structured evidence remain pending. Six anomaly records have partial field evidence with unsupported fields left `not_checked`; Dymbëdhëta–Antigonean has explicit `not_found` evidence for the exact pairing/kickoff/status within the three FSHF weekly reports reviewed.
+This was the anomaly-only checkpoint before the 13 broad cases were added. The current 20-record status and counts are given at the top of this report.
 
 ### Freshness checkpoint
 
@@ -80,7 +101,7 @@ At 01:02 EAT on 21 Nov, the natural 06:00 UTC / 09:00 EAT capture is still ahead
 
 The private deterministic sample contains **548 fixtures across 548 non-empty strata**. The audit has completed **13 broad schedule/publisher checks** and, separately, **7 anomaly-specific investigations** for sampled rows. These are distinct records, so **20 of the 548 sampled fixtures have received some targeted public-source review**.
 
-The 13 broad checks are an evidence-development subset selected because relevant public schedule/decision records could be located; the 7 anomaly-specific reviews focus on the temporal-status conflict only. They are not uniform six-field verification records and are **not a new random sample**. Do not use them to estimate accuracy for the 548-event sample or the full provider frame.
+The 13 broad checks are an evidence-development subset selected because relevant public schedule/decision records could be located; the 7 anomaly-specific reviews focus on temporal-status conflicts. They are now represented as structured six-field records, with `uncertain`, `mismatch` and `not_found` retained where appropriate. They are **not a new random sample**. Do not use them to estimate accuracy for the 548-event sample or the full provider frame.
 
 No source family has yet been upgraded to `verified_independent`. Official publisher status, competition authority, and technical upstream independence are separate questions. Where a publisher or aggregator's upstream data lineage is unknown, retain `unknown`.
 
@@ -129,7 +150,7 @@ The original qualification snapshot contained 13 records marked `finished` even 
   - **AMS Nikopoli B–Makedonikos Litis B** (sample): the official EPS Macedonia team schedule lists the pairing on 21 Nov but currently shows no score. INSPORT separately lists `3–0 α.α.` for the pairing. Because the official schedule and secondary result display do not resolve the administrative decision, retain status outcome `uncertain`; exact kickoff remains unestablished. [EPS Macedonia team schedule](https://www.epsm.gr/table_team.asp?diorganosi=%CE%93+%CE%95%CE%A1%CE%91%CE%A3%CE%99%CE%A4%CE%95%CE%A7%CE%9D%CE%99%CE%9A%CE%97+-+2%CE%BF%CF%82+%CE%9F%CE%9C%CE%99%CE%9B%CE%9F%CE%A3&team=%CE%9C%CE%91%CE%9A%CE%95%CE%94%CE%9F%CE%9D%CE%99%CE%9A%CE%9F%CE%A3+%CE%9B%CE%97%CE%A4%CE%97%CE%A3+%CE%92) · [INSPORT listing](https://www.insport.gr/article.asp?code=20853)
 - **Other unresolved or conflicting evidence:**
   - **GPS Proitos Neas Tirynthas–A.E.S. Methana:** the official Argolida schedule lists the pairing as date to be determined; the provider's precise date/time and any result remain unsupported.
-  - **Mineros de Zacatecas Femenil–Agaveros F.C. Femenil** (sample): Sofascore lists a future kickoff while CheckLive displays a final score for that same future timestamp. This remains a temporal display conflict, not proof of a result.
+  - **Mineros de Zacatecas Femenil–Agaveros F.C. Femenil** (sample): an NTR Zacatecas preview confirms the 21 Nov home fixture; the provider's prior-day `finished` status is contradicted. The preview gives no kickoff time; Sofascore and CheckLive both show 22:00 UTC, but their technical independence is unknown. No final result is inferred. [NTR preview](https://embed-rech-01.dialog.cm/ntrmedios/docs/09112026)
   - **AO Niki Sitias–AOS Koutsoura:** the 3–0 administrative result located belongs to the EPS Lasithi Cup, not proof of the alleged league fixture. Competition identity remains unresolved.
   - **Klub Futbolli Dymbëdhjeta–Antigonean FT** (sample): FSHF confirms competition membership, but no exact official pairing/date confirmation was found.
   - **Iteas Itias–Dafni Levaias:** the exact pairing is absent from the official EPS Florina 2026/27 round schedule, which lists other pairings. This is strong fixture-identity mismatch evidence; the cause of the provider's premature 3–0 final remains unknown.
@@ -144,7 +165,7 @@ PR #264's final Actions run [#44817699431](https://github.com/CyGhJa002/OpenFoot
 
 ## Freshness checkpoint
 
-The source freshness workflow is scheduled for 06:00 and 18:00 UTC (09:00 and 21:00 Kenya time). At the time this report was updated (01:10 EAT on 21 Nov), the 06:00 UTC run was not yet due. Do not dispatch an extra provider run to simulate scheduled evidence. Inspect the natural scheduled runs after they occur, including artifact upload and snapshot comparison.
+The source freshness workflow is scheduled for 06:00 and 18:00 UTC (09:00 and 21:00 Kenya time). At the time of the historical checkpoint (01:10 EAT on 21 Nov), the 06:00 UTC run was not yet due; see the current freshness checkpoint at the top of this report. Do not dispatch an extra provider run to simulate scheduled evidence. Inspect the natural scheduled runs after they occur, including artifact upload and snapshot comparison.
 
 ## Safety and next work
 
@@ -152,5 +173,5 @@ The source freshness workflow is scheduled for 06:00 and 18:00 UTC (09:00 and 21
 - Private sample manifest, raw provider event IDs and raw evidence remain private; this report contains only public fixture names and public publisher URLs.
 - Original provider records have not been rewritten.
 - No canonical ingestion, production collection, model training or prediction use has been authorized.
-- Continue verification beyond these 13 cases, resolve source-family lineage before assigning independent status, adjudicate all 13 temporal anomalies, then inspect the 21 Nov scheduled freshness snapshots.
+- Continue verification beyond these 20 targeted cases, resolve source-family lineage before assigning independent status, expand the six-field evidence across the remaining 528 fixtures, then inspect the 21 Nov scheduled freshness snapshots.
 - Do not compute a weighted quality rate until evidence records are fully structured and the denominators/uncertainty are explicit. Do not report conventional confidence intervals under the current one-observation-per-stratum design.
