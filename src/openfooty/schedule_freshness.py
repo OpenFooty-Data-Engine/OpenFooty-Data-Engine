@@ -139,6 +139,7 @@ def compare_schedule_events(
     return {
         "schema_version": 1,
         "report_type": "schedule_snapshot_diff",
+        "provider_requests_attempted": 0,
         "generated_at_utc": generated_at,
         "requested_date_utc": requested_date_utc,
         "previous_captured_at_utc": previous_captured_at_utc,
