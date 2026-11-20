@@ -151,7 +151,7 @@ jobs:
       - name: Record disabled source state
         if: steps.source_gate.outputs.enabled != 'true'
         run: |
-          python scripts/write_source_skip_record.py --source-id 11footy --operation qualification
+          python -m openfooty.source_skip_records --source-id 11footy --operation qualification
           echo "status=SKIPPED_SOURCE_SWITCH_OFF_OR_OPERATION_NOT_ALLOWED; 11footy qualification skipped because its manual switch is OFF or qualification is not permitted." >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload machine-readable switch skip record
