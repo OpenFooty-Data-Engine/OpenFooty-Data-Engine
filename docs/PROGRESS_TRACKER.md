@@ -98,7 +98,6 @@ Provider-level terms never override upstream rights. Catalogue presence, HTTP su
 
 ### First combined collection evidence
 Actions run `44060793385` completed on `main` via manual dispatch and uploaded artifact `openfooty-csv-44060793385` (ID `14316714630`). It contained 2,916 OpenFootball fixtures, 441 results, 156 teams, and 1,066 quarantined OpenLigaDB observations. Repeat run `44079406971` completed successfully on `main`, restored cache `openligadb-state-44060793385`, skipped unchanged PL/La Liga/Bundesliga markers, retained all 1,066 provider observations byte-for-byte (SHA-256 `5dc0a07e40d4eda6af019ab2145a83ba874aaf3ab10b877369d5acf0675363d6`), wrote/updated zero observations, and uploaded artifact `14327160033`. M1 first-run and repeatability acceptance is PASSED. See [the full audit](COLLECTION_REPEATABILITY_AUDIT_2026-11-17.md).### OpenFootball freshness finding
-
 The 2026-11-17 combined artifact contained 2,916 fixtures and 441 completed results across eight competitions. The latest completed result in every competition was 2026-09-20 (58 days old), and 447 past-dated fixtures had no result row. Result rows cover 15.12% of all fixture rows and 49.66% of past-dated fixtures. The old audit `coverage_percent=100` represented fixture-catalogue coverage, not result completeness; audit v4 adds explicit result-coverage fields. Keep the source at `parser_tested`, not `validated` or `active`.
 
 ### OpenLigaDB La Liga roster failure
@@ -198,7 +197,6 @@ For every layer status change, record the evidence: commit/PR, test or workflow 
 - **Next implementation:** PR branch audit/openligadb-cross-source-reconciliation adds a deterministic read-only audit module, CLI command, regression tests, and a daily workflow report artifact. It preserves all source observations and canonical datasets; the output explicitly remains probe_only / prediction_ready=false.- **Scheduled-trigger acceptance remains pending:** a push-triggered CI run or manual collection does not prove the daily schedule trigger. Verify the next natural scheduled run at 06:15 UTC on 2026-11-18 (09:15 EAT).
 
 ### Continuation update — PR #49 merged; cross-source audit is now part of collection (2026-11-17)
-
 - **PR #49 — merged:** merged to main as `f105159a1995bd3c8336d644269d8b29bd349823`. Final-head Actions run #245 (`44122106383`) passed the Python test suite, Ruff, and the live OpenFootball smoke test with CSV/audit artifact upload. The PR adds seven focused cross-source audit tests, a CLI command, and a scheduled/manual collection step. Post-merge `main` validation has not yet been confirmed separately.
 - **Automated audit output:** every successful daily/manual combined collection now runs `openfooty audit-openligadb` and includes `openligadb_cross_source_audit.json` plus `openligadb_cross_source_audit.csv` in the 90-day CSV artifact. The report is timestamped, has a stable CSV header even with zero matches, uses explicit aliases and only After90Minutes scores, excludes ambiguous identities, and cannot change canonical CSVs or provider observations.
 - **Current evidence:** artifact 14316714630 reproduced 844 exact date/team fixture overlaps and 120 completed-score comparisons: 119 agreements and one conflict. This is diagnostic evidence only. OpenLigaDB remains probe_only; all provider observations remain quarantined; La Liga roster contamination remains unresolved.
@@ -297,7 +295,6 @@ For every layer status change, record the evidence: commit/PR, test or workflow 
 - Implementation and regression coverage are in the current PR branch `fix/laliga-provider-name-aliases`; verify CI before merge.
 
 ### Continuation update — official La Liga fixture-pair reconciliation (2026-11-17)
-
 - Compared the retained OpenLigaDB 2026 `la1` snapshot (run 44079406971, artifact 14327160033) with the official LALIGA EA SPORTS 2026/27 full-season calendar and official club register.
 - The official schedule was checked as 38 matchdays / 380 ordered pairings, with 20 clubs and 19 home plus 19 away fixtures per club. The provider snapshot has 380 unique match IDs and 380 unique ordered pairings.
 - **240/380 provider pairings match the official calendar exactly.** All 240 are rows whose two participants are on the official roster.
@@ -396,7 +393,6 @@ The qualification and source-register summaries have been aligned with the compl
 - **PR #86 — MERGED:** corrected the match 85382 endpoint interpretation. The repeated three-pair audit (Actions run `44155045595`, artifact `14360133868`) found the same three goal records and identical per-goal fields by stable `goalID`; only array order differed. PR #86 merged as `3820fc841fd42b703a35dc964ed342c48ba94466`; CI run `44164920145` passed tests, formatting/lint, live OpenFootball smoke test and artifact upload.
 - **Official La Liga fixture-pair reconciliation:** all 380 official ordered pairings were structurally checked. Of 380 OpenLigaDB `la1` rows, 240 ordered pairings match the official LALIGA 2026/27 calendar; 140 unmatched rows all contain at least one out-of-roster club. No unmatched row has two official-roster participants. This verifies pairing identity only, not kickoff instants or provider completeness. See `OPENLIGADB_LALIGA_OFFICIAL_FIXTURE_RECONCILIATION_2026-11-17.md`.- **Completed-score reconciliation:** all 69 completed observations among the 240 clean pairings match official LALIGA `After90Minutes` scores (69/69). The 40 completed contaminated observations remain held; all 380 provider observations remain quarantined and `result_verification_status=unverified`. See `OPENLIGADB_LALIGA_COMPLETED_SCORE_RECONCILIATION_2026-11-17.md`.
 - **Next acceptance gate:** independently verify kickoff instants/time-zone conversions for the 240 clean pairings, assess provider update/correction latency and season completeness, and keep the 140 contaminated rows held pending provider explanation/correction. Do not promote any observation based on these reconciliations alone.
-
 
 ### Continuation update — La Liga kickoff audit batches 11–13 (2026-11-17)
 
@@ -497,7 +493,6 @@ Prediction engine, model weights, training observations, canonical mappings and 
 
 
 ### Continuation update — PR #214 formal matrix validation (2026-11-20)
-
 - **PR #214 — merged** as 4b88187c9e6d77d2820c324248e421cbcb03f82a. Added Draft 2020-12 JSON Schemas for both the source capability matrix and runtime source controls, plus jsonschema as a development dependency.
 - The capability-matrix tests now use strict JSON loading with duplicate-key rejection, validate both schema documents, validate the matrix and source-control configuration, and retain the existing source-set/control-state reconciliation assertions.
 - Main Actions run 44736176336 completed successfully: 203 tests passed, Ruff reported All checks passed, OpenFootball smoke passed, and all candidate diagnostic jobs completed. This verifies schema/duplicate-key controls; it does not approve any source for ingestion or model use.
@@ -598,4 +593,9 @@ Remaining priority: generate a current-season provider × competition × dataset
 
 - A private-manifest recheck confirms 7 of the 13 future-kickoff/finished-status anomalies are within the 548-event stratified sample; the remaining 6 are outside the sample.
 - The 13 broad schedule/publisher checks are distinct from those 7 anomaly-specific investigations. Therefore 20 distinct sampled rows have received some targeted public-source review, but only 13 are in the broad schedule-check pilot and the 7 anomaly investigations focus on the temporal-status field. These are not uniform six-field verification records or an accuracy estimate.
-- The interim report now makes this distinction explicit. Private event IDs and the manifest remain private; no weighted quality rate or confidence interval is claimed.
+
+### Continuation update — EPS Dodecanese administrative award confirmed (2026-11-21)
+
+- The official EPS Dodecanese 2026/27 Group 2 results matrix lists A.S. Apollon Volados–PAS Asklipiou Rodou as 3–0 `α.α.` (administrative award/forfeit). This explains the provider's premature finished result as an administrative outcome, not a match played at the future kickoff timestamp. The exact provider kickoff remains unverified.
+- The interim report now classifies this alongside the Chios walkover and Arkadi awarded result, and no longer describes Apollonas–Asklipiou as supported only by conflicting aggregator pages. Keep the original provider row unchanged; the status-adjudication ledger supports `awarded`.
+- Layer 9 remains IN PROGRESS. No source permissions, provider values, canonical records or model-use gates changed.
