@@ -339,6 +339,101 @@
           ]
         }
       }
+    },
+    {
+      "fixture": {
+        "home_team_name": "AO Arkadi Aggelianon",
+        "away_team_name": "AO Talos Melidoniou",
+        "tournament_name": "A EPS Rethymnou",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "rethnea-sports",
+              "source_family_id": "unresolved:rethnea-sports",
+              "independence_status": "unknown",
+              "url": "https://rethnea.gr/i-routina-apokta-endiaferon-sto-topiko/",
+              "retrieved_at_utc": "2026-11-20T22:11:36Z",
+              "observed_value": "Αρκάδι Αγγ.",
+              "observation_note": "RethNea lists the home side as Arkadi Aggelianon in the 6th-round schedule/result line."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "rethnea-sports",
+              "source_family_id": "unresolved:rethnea-sports",
+              "independence_status": "unknown",
+              "url": "https://rethnea.gr/i-routina-apokta-endiaferon-sto-topiko/",
+              "retrieved_at_utc": "2026-11-20T22:11:36Z",
+              "observed_value": "Τάλως Μελιδονίου",
+              "observation_note": "RethNea lists Talos Melidoniou as the away side."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "rethnea-sports",
+              "source_family_id": "unresolved:rethnea-sports",
+              "independence_status": "unknown",
+              "url": "https://rethnea.gr/i-routina-apokta-endiaferon-sto-topiko/",
+              "retrieved_at_utc": "2026-11-20T22:11:36Z",
+              "observed_value": "Α’ ΕΠΣΡ 2026/27, 6η αγωνιστική",
+              "observation_note": "The article discusses the 2026/27 A EPS Rethymnou local league and labels the next fixtures as the 6th matchday."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "eps-rethymnou",
+              "source_family_id": "unresolved:eps-rethymnou",
+              "independence_status": "unknown",
+              "url": "https://www.epsr.gr/",
+              "retrieved_at_utc": "2026-11-20T22:11:36Z",
+              "observed_value": "The EPS Rethymnou association is a member of the Hellenic Football Federation and governs football in Rethymno.",
+              "observation_note": "The official EPSR site identifies the association as a member of the Hellenic Football Federation and the governing body for football in Rethymno, Greece."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "mismatch",
+          "evidence": [
+            {
+              "source_id": "rethnea-sports",
+              "source_family_id": "unresolved:rethnea-sports",
+              "independence_status": "unknown",
+              "url": "https://rethnea.gr/i-routina-apokta-endiaferon-sto-topiko/",
+              "retrieved_at_utc": "2026-11-20T22:11:36Z",
+              "observed_value": "6th matchday: Sunday 22 November 2026; Arkadi Aggelianon–Talos Melidoniou is recorded 0-3 α.α.; no actual kickoff is stated.",
+              "observation_note": "The provider snapshot gives 21-Nov-2026T13:00:13Z. The source places the administrative award in the Sunday 22-November round and does not report a played kickoff."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "adjudication": "awarded",
+          "evidence": [
+            {
+              "source_id": "rethnea-sports",
+              "source_family_id": "unresolved:rethnea-sports",
+              "independence_status": "unknown",
+              "url": "https://rethnea.gr/i-routina-apokta-endiaferon-sto-topiko/",
+              "retrieved_at_utc": "2026-11-20T22:11:36Z",
+              "observed_value": "Αρκάδι Αγγ. – Τάλως Μελιδονίου 0-3 α.α.",
+              "observation_note": "The source explicitly records a 0-3 administrative award; it is not evidence of a played match."
+            }
+          ]
+        }
+      }
     }
   ]
 }
