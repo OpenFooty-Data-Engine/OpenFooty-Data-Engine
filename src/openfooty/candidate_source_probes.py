@@ -412,43 +412,44 @@ def probe_source(source_id: str, output_dir: Path, *, opener: Callable = urlopen
                 first_page = json.loads(first_page_path.read_text(encoding="utf-8"))
                 total_pages = first_page.get("totalPages")
                 if isinstance(total_pages, int) and total_pages > 2:
-                    source_control.require_source_operation(
-                        source_id, "qualification",
-                        path=control_path or source_control.CONFIG_PATH
-                    )
-                    url = (
-                        f"https://v2.football.sportsapipro.com/api/schedule/"
-                        f"{schedule_date}?page={total_pages}"
-                    )
-                    status, body, error, response_headers = perform_request(url)
-                    raw_path = output_dir / "sportsapipro_next_day_schedule_last_page.raw"
-                    if body:
-                        raw_path.write_bytes(body)
-                    try:
-                        validation = (
-                            _validate_body(body, "json")
-                            if body and status == 200
-                            else {"valid": False, "reason": "non_success_http_status"}
+                    if sampled_schedule_pages or total_pages <= SPORTSAPI_MAX_SCHEDULE_PAGES:
+                        source_control.require_source_operation(
+                            source_id, "qualification",
+                            path=control_path or source_control.CONFIG_PATH
                         )
-                    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
-                        validation = {"valid": False, "validation_error": type(exc).__name__}
-                    last_result = {
-                        "name": "next_day_schedule_last_page",
-                        "url": url, "http_status": status,
-                        "retrieved_at_utc": utc_now(), "body_bytes": len(body),
-                        "sha256": hashlib.sha256(body).hexdigest() if body else None,
-                        "raw_file": raw_path.name if body else None,
-                        "validation": validation, "response_headers": response_headers,
-                        "transport_error": error,
-                    }
-                    if body and status == 200:
+                        url = (
+                            f"https://v2.football.sportsapipro.com/api/schedule/"
+                            f"{schedule_date}?page={total_pages}"
+                        )
+                        status, body, error, response_headers = perform_request(url)
+                        raw_path = output_dir / "sportsapipro_next_day_schedule_last_page.raw"
+                        if body:
+                            raw_path.write_bytes(body)
                         try:
-                            last_result["schedule_summary"] = _schedule_summary(
-                                json.loads(body.decode("utf-8")), schedule_date
+                            validation = (
+                                _validate_body(body, "json")
+                                if body and status == 200
+                                else {"valid": False, "reason": "non_success_http_status"}
                             )
-                        except (UnicodeDecodeError, json.JSONDecodeError):
-                            pass
-                    results.append(last_result)
+                        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+                            validation = {"valid": False, "validation_error": type(exc).__name__}
+                        last_result = {
+                            "name": "next_day_schedule_last_page",
+                            "url": url, "http_status": status,
+                            "retrieved_at_utc": utc_now(), "body_bytes": len(body),
+                            "sha256": hashlib.sha256(body).hexdigest() if body else None,
+                            "raw_file": raw_path.name if body else None,
+                            "validation": validation, "response_headers": response_headers,
+                            "transport_error": error,
+                        }
+                        if body and status == 200:
+                            try:
+                                last_result["schedule_summary"] = _schedule_summary(
+                                    json.loads(body.decode("utf-8")), schedule_date
+                                )
+                            except (UnicodeDecodeError, json.JSONDecodeError):
+                                pass
+                        results.append(last_result)
 
                 # Fetch every remaining page up to the conservative page cap.
                 # Page 2 and the final page have already been sampled above.
