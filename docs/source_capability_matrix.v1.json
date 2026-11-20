@@ -4,7 +4,7 @@
   "title": "Machine-readable source capability and operation matrix",
   "generated_at_utc": "2026-11-20",
   "baseline_ref": "main",
-  "baseline_commit": "cca86e623487a86beca95c256633c3cd82934685",
+  "baseline_commit": "f827355d8daab426f98cd8896df654301beaed50",
   "purpose": "Separate provider-advertised capabilities from observed evidence, implementation state, access restrictions, freshness, provenance, and permitted downstream use. This is an evidence register, not an activation list.",
   "interpretation": {
     "advertised": "Capability described by the source or its documentation; not independently proven.",
@@ -152,13 +152,35 @@
           "La Liga roster aligns only 16/20; 140/380 fixtures involve foreign-club contamination",
           "Stale finished flags and missing result rows reproduced in live recheck",
           "Conflicting duplicate result rows exist in UEFA samples"
-        ]
+        ],
+        "latest_scheduled_run": {
+          "run_id": "44762481174",
+          "run_commit": "1454c63619d7f8deabe16c4bc6afad08f6d477d4",
+          "season": 2026,
+          "updated_competitions": [
+            "bl1",
+            "bl2",
+            "ucl",
+            "uel2026",
+            "uecl2026",
+            "wm26"
+          ],
+          "match_rows_seen": 1112,
+          "match_rows_retained": 1872,
+          "roster_audit_rows": 1066,
+          "held_roster_fixture_rows": 1066,
+          "out_of_roster_team_appearances": 464,
+          "cross_source_score_comparisons": 120,
+          "cross_source_score_agreements": 119,
+          "cross_source_score_conflicts": 1,
+          "note": "Run predates PRs #223, #232 and #235; it does not verify shared supplemental dataset collection or the one-time migration backfill."
+        }
       },
       "implementation": {
         "adapter": "Implemented as current-season provider-native collector",
         "storage": "provider_match_observations.csv",
         "canonical_ingestion": false,
-        "status": "collection_enabled; provider-native observations collected"
+        "status": "collection_enabled; supplemental adapter implemented; first supplemental backfill pending next scheduled run"
       },
       "access_restrictions": [
         "Documented public API; no key observed as required",
@@ -206,7 +228,17 @@
         "football_data_compilation; exact competition and data-type scope requires source-specific verification"
       ],
       "observed_evidence": {
-        "status": "No production dataset coverage accepted in current evidence snapshot"
+        "status": "No production dataset coverage accepted in current evidence snapshot",
+        "latest_probe_2026_11_20": {
+          "run_id": "44780602638",
+          "requests_attempted": 2,
+          "successful_responses": 0,
+          "http_statuses": [
+            404,
+            404
+          ],
+          "decision": "QUALIFICATION_INCOMPLETE"
+        }
       },
       "implementation": {
         "adapter": "No production adapter approved",
@@ -217,7 +249,7 @@
         "Upstream lineage and provider rights unresolved"
       ],
       "freshness": {
-        "status": "NOT_VERIFIED"
+        "status": "NOT_ESTABLISHED; latest bounded paths 404"
       },
       "provenance": {
         "status": "INCOMPLETE",
@@ -285,12 +317,20 @@
           "African Cup of Nations",
           "FIFA World Cup"
         ],
-        "scope": "Historical open-data releases; not a current-season or future-fixture feed.",
+        "scope": "Catalogue rechecked; still no 2026/27 entries, so no current-season StatsBomb ingestion.",
         "limitations": "Git tree sizes and file paths establish repository inventory only. They do not establish successful download, JSON integrity, event schema coverage, per-match completeness, or permission for uses outside the published non-commercial research terms.",
         "current_season_assessment": {
           "season": "2026/27",
           "catalogue_rows": 0,
           "decision": "NO_CURRENT_SEASON_PAYLOADS_ELIGIBLE; historical payloads excluded"
+        },
+        "latest_probe_2026_11_20": {
+          "run_id": "44780602638",
+          "requests_attempted": 1,
+          "successful_responses": 1,
+          "competition_season_rows": 80,
+          "decision": "QUALIFICATION_SAMPLE_CAPTURED",
+          "current_season_2026_27_catalogue_rows": 0
         }
       },
       "implementation": {
@@ -400,7 +440,22 @@
         "daily_build_claim"
       ],
       "observed_evidence": {
-        "status": "Publisher build summary and league inventory inspected; no complete row-level provenance audit accepted"
+        "status": "Publisher build summary and league inventory inspected; no complete row-level provenance audit accepted",
+        "latest_probe_2026_11_20": {
+          "run_id": "44780602638",
+          "requests_attempted": 2,
+          "successful_responses": 2,
+          "premier_league_fixture_rows": 280,
+          "columns": [
+            "gw",
+            "date",
+            "time",
+            "home",
+            "away"
+          ],
+          "decision": "QUALIFICATION_SAMPLES_CAPTURED",
+          "limitations": "Aggregator; upstream provider lineage and source-specific reuse permissions remain unresolved."
+        }
       },
       "implementation": {
         "adapter": "No production adapter approved",
@@ -452,7 +507,17 @@
         "competition_catalogue"
       ],
       "observed_evidence": {
-        "status": "Direct live endpoint retrieval for meta, leagues and fixtures was inaccessible through the audit retrieval path; no current payload, freshness or coverage verified"
+        "status": "Direct live endpoint retrieval for meta, leagues and fixtures was inaccessible through the audit retrieval path; no current payload, freshness or coverage verified",
+        "latest_probe_2026_11_20": {
+          "run_id": "44780602638",
+          "requests_attempted": 2,
+          "successful_responses": 0,
+          "http_statuses": [
+            500,
+            500
+          ],
+          "decision": "QUALIFICATION_INCOMPLETE"
+        }
       },
       "implementation": {
         "adapter": "No production adapter approved",
@@ -604,6 +669,23 @@
           "passed": true,
           "errors": 0,
           "warnings": 16
+        },
+        "latest_live_smoke_run": "44780602638",
+        "latest_live_current_season_counts": {
+          "competitions": 8,
+          "seasons": 8,
+          "teams": 156,
+          "fixtures": 2916,
+          "completed_results": 441,
+          "derived_standings": 156,
+          "derived_team_performance": 156,
+          "shared_observations": 27427
+        },
+        "latest_result_freshness": {
+          "latest_completed_result_date": "2026-09-20",
+          "age_days_at_retrieval": 61,
+          "past_dated_fixtures_without_results": 447,
+          "warning": "The 2026-11-20 smoke run confirms stale/missing result coverage despite successful fixture retrieval."
         }
       },
       "implementation": {
@@ -616,8 +698,8 @@
         "Respect repository/source terms and request limits; preserve source URLs and retrieval timestamps."
       ],
       "freshness": {
-        "status": "CURRENT_JSON_SMOKE_COMPLETED_TEXT_NOT_RECHECKED",
-        "evidence": "Eight configured 2026-27 JSON files were fetched on 2026-11-20; audit reported zero errors and 16 warnings. Football.TXT live smoke was skipped and previous stale-source holds remain."
+        "status": "LIVE_FIXTURE_CATALOGUE_PRESENT_RESULTS_STALE",
+        "evidence": "Main run 44780602638 retrieved eight 2026/27 files and 2,916 fixtures; all eight competitions' latest completed result remains 2026-09-20 (61 days old), with 447 past-dated fixtures missing results."
       },
       "provenance": {
         "status": "PARTIAL",
@@ -669,7 +751,10 @@
           "requests_per_day": 100,
           "price_usd": 0,
           "card_required": false,
-          "quota_scope": "shared across all SportsAPI Pro sports APIs"
+          "quota_scope": "shared across all SportsAPI Pro sports APIs",
+          "rate_limit_per_minute": 10,
+          "rate_limit_per_day": 100,
+          "evidence_url": "https://www.sportsapipro.com/pricing"
         },
         "premier_league_2026_27": {
           "unique_tournament_id": 17,
