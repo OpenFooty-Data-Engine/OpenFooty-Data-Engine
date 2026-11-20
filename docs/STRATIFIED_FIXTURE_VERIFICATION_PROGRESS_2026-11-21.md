@@ -1,0 +1,76 @@
+# Stratified Fixture Verification — Interim Progress
+
+**As of:** 2026-11-21  
+**Repository:** [OpenFooty-Data-Engine](https://github.com/CyGhJa002/OpenFooty-Data-Engine)  
+**Tracking issue:** [#253 — Build a reproducible stratified fixture-accuracy audit](https://github.com/CyGhJa002/OpenFooty-Data-Engine/issues/253)
+
+## Scope and interpretation
+
+The private deterministic sample contains **548 fixtures across 548 non-empty strata**. Targeted public-publisher checks have now been performed for **13 of the 548 fixtures**.
+
+This 13-case subset is an evidence-development subset selected because relevant public schedule/decision records could be located. It is **not a new random sample** and must not be used to estimate accuracy for the 548-event sample or the full provider frame.
+
+No source family has yet been upgraded to `verified_independent`. Official publisher status, competition authority, and technical upstream independence are separate questions. Where a publisher or aggregator's upstream data lineage is unknown, retain `unknown`.
+
+The current one-event-per-stratum design still does not support conventional design-based variance estimation. Do not publish a confidence interval or a weighted accuracy rate from this interim subset.
+
+## Thirteen sampled fixtures reviewed
+
+### Pairing, date and kickoff instant corroborated — 7 cases
+
+1. **United vs Al Wahda (UAE Pro League):** league and club schedule publications show 21 Nov at 19:25 UAE time, matching the sample's 15:25 UTC instant. Sources: [UAE Pro League fixtures](https://www.uaeproleague.ae/en/fixtures), [United FC fixtures](https://utdfc.ae/en/matches/upcoming).
+2. **Teuta vs KF Laçi (Albania Abissnet Superiore):** FSHF's 18 and 19 Nov notices specify 21 Nov at 16:00 Albania time, matching 15:00 UTC. FSHF regulations state that the federation determines match dates/times and may amend them. Sources: [FSHF calendar](https://fshf.org/sq/abissnet-superiore-percaktohet-kalendari-nga-java-e-12-te-deri-ne-javen-e-18-te/), [FSHF matchweek preview](https://fshf.org/sq/rikthehet-abissnet-superiore-java-e-12-te-nis-te-premten-dhe-mbyllet-te-diele/), [FSHF competition regulations](https://fshf.org/wp-content/uploads/2024/08/Rregullore-e-Aktivitetit-Abissnet-Superiore-2025-2026.pdf).
+3. **Interclube vs Atlético Petróleos de Luanda (Angola Girabola):** the official ANCAF/Girabola calendar displays the pairing on 21 Nov at 16:00 Angola time, matching 15:00 UTC. ANCAF's Competition Directorate says scheduling/programming is the league organizer's responsibility. Sources: [official Girabola calendar](https://www.ligaunitelgirabola.com/competicao/2026-27?tab=calendario), [ANCAF scheduling notice](https://www.ligaunitelgirabola.com/news/comunicado-oficial-004-dce-ancaf-2026).
+4. **Şamaxı vs Turan Tovuz (Azerbaijan Misli Premier League):** AFFA's referee appointment notice and PFL's calendar both list 21 Nov at 14:30 Baku time, matching 10:30 UTC. Treat AFFA/PFL as one competition-authority family unless separate technical lineage is established. Sources: [AFFA appointments](https://www.affa.az/index.php/news/misli-premyer-liqas-xii-turun-tyinatlar/81878), [PFL calendar](https://pfl.az/t%C9%99qvim).
+5. **Central Coast Mariners vs Perth Glory (A-League Men):** the two clubs' official previews list 17:00 AEDT and 14:00 AWST respectively; both convert to 06:00 UTC. Sources: [Central Coast Mariners](https://ccmariners.com.au/news/mariners-own-diesel-herrington-makes-socceroos-debut/), [Perth Glory](https://perthglory.com.au/news/alm-match-preview-refreshed-glory-ready-to-replicate-home-success-on-the-road/).
+6. **1. FC Nürnberg vs Eintracht Braunschweig (Germany 2. Bundesliga):** DFB Datencenter lists 21 Nov at 13:00 CET, matching 12:00 UTC. Sources: [DFB matchweek](https://datencenter.dfb.de/competitions/3/seasons/current/current_matchweek?datacenter_name=datencenter), [Nürnberg team schedule](https://datencenter.dfb.de/teams/1-fc-nuernberg), [DFB referee appointments](https://datencenter.dfb.de/global_referee_schedule).
+7. **FC Nantes vs Grenoble Foot 38 (France Ligue 2):** LFP confirms the original 21 Nov 14:00 CET kickoff (13:00 UTC) and its postponement to 23 Nov at 20:45. The provider's original kickoff and `postponed` status agree. Sources: [LFP notice](https://www.lfp.fr/article/fc-nantes-grenoble-foot-38-decale-au-lundi-23-novembre-a-20-h-45), [FC Nantes notice](https://www.fcnantes.com/articles/article2809.php?num=49929), [Grenoble Foot 38 notice](https://gf38.fr/fc-nantes-gf38-la-rencontre-reprogrammee-au-lundi-23-novembre-a-20h45/).
+
+### Pairing/date match but kickoff is uncertain — 1 case
+
+8. **Al-Ain U17 vs Al-Wasl U17 (UAE U17 League A):** the pairing/date are supported by UAE FA and Al Wasl club schedule pages, but the pages show 16:35 and 16:00 UAE local time respectively, a 35-minute discrepancy. The provider's 12:35 UTC instant matches the 16:35 display, not the club's 16:00 display. Keep kickoff outcome `uncertain`; do not count as exact. Sources: [UAE FA Al Wasl page](https://www.uaefa.ae/en/club/2), [Al Wasl official matches](https://www.alwaslsc.ae/matches).
+
+### Postponement corroborated; some original/replacement time fields incomplete — 4 cases
+
+9. **Newcastle Jets vs Adelaide United (Ninja A-League Women):** the provider status is `postponed`. Adelaide United's 11 Nov notice confirms the 21 Nov away fixture was postponed due to stadium availability, but does not state the original kickoff time or replacement date/time. Source: [Adelaide United fixture update](https://adelaideunited.com.au/news/ninja-a-league-women-fixture-updates/). A previous issue comment incorrectly described the provider status as `notstarted`; that statement was withdrawn and corrected in Issue #253.
+10. **Steaua București vs Chindia Târgoviște (Romania Liga 2):** provider status is `postponed`. FRF's 19 Nov round preview and CSA Steaua's ticket notice confirm the match on 23 Nov at 17:00 local time. The original kickoff time needs a separate authoritative record. Sources: [FRF round preview](https://www.frf.ro/recomandate/avancronica-etapa-14-liga-2-casa-pariurilor-liderul-chindia-merge-in-ghencea-poli-timisoara-deplasare-la-suceava/), [CSA Steaua ticket notice](https://www.csasteaua.ro/bilete-pentru-partida-steaua-chindia-targoviste/), [Steaua official schedule](https://steaua-bucuresti.ro/).
+11. **Sporting Lagos vs Rivers United (Nigeria NPFL):** provider status is `postponed`, but its stored kickoff is 21 Nov 18:00 UTC. Reporting on the NPFL's postponement notice and Sporting Lagos's subsequent official club announcement says the fixture was moved to 2 Dec. The provider's 21 Nov timestamp is therefore stale or wrong unless a further official schedule revision is found. Sources: [Punch report of NPFL postponement](https://punchng.com/sporting-rivers-united-clash-postponed-indefinitely/), [SportNewsAfrica report of club reschedule](https://sportnewsafrica.com/en/alerts/npfl-sporting-lagos-v-rivers-united-moved-to-2-december/). The club's original announcement was reported from its official social account; retain the direct-capture limitation.
+12. **FC Koper vs NK Aluminij Kidričevo (Slovenia Prva Liga):** provider status is `postponed`. NZS and FC Koper list the replacement fixture on 23 Nov at 17:30 local time. The original kickoff needs separate authoritative confirmation. Sources: [NZS match preview](https://www.nzs.si/podrocja/novinarji/novice/pred-tekmo-koper-aluminij-431042), [NZS fixtures](https://www.nzs.si/klubi/moski/prva-liga-telemach/tekme?page=0%2C2&tab=all), [FC Koper schedule](https://fckoper.si/sezona/?section=spored).
+
+### Postponement, original kickoff and replacement schedule corroborated — 1 case
+
+13. **SpVgg Greuther Fürth II vs SpVgg Unterhaching (Regionalliga Bayern):** provider status is `postponed` and the sample kickoff is 21 Nov at 13:00 UTC. Unterhaching's official 18 Nov notice confirms the original 14:00 CET kickoff, the pitch-closure postponement and the replacement date of 16 March 2027 at 18:30. BFV lists the rescheduled match outside the original matchday. Sources: [Unterhaching official notice](https://www.spvggunterhaching.de/profis/auswaertsspiel-in-fuerth-muss-verlegt-werden/), [BFV matchday page](https://www.bfv.de/mspw/regionalliga-bayern/2026-27/regionalliga-bayern-der-19.-spieltag).
+
+## Thirteen future-kickoff / finished-status anomalies
+
+The original qualification snapshot contained 13 records marked `finished` even though their kickoff timestamps were later than the snapshot capture time. Raw provider values remain unchanged. Evidence gathered so far is mixed:
+
+- **Official future schedule evidence:** AEZ Zakakiou–Kedros Ayia Marina Skylloura (Cyprus FA); Chadlington–Stonesfield, Stanton Harcourt–East Hendred Reserves, and Faringdon Town B–Chadlington Reserves (Hartwell & Witney District League); AMS Nikopoli B–Makedonikos Litis B (EPS Macedonia).
+- **Administrative outcome evidence:** AO Pyrgos Pyrgiou–AO Leon Afrodision (EPS Chios, 0–3 walkover); AO Arkadi Aggelianon–AO Talos Melidoniou (EPS Rethymnou-linked report of an awarded 0–3 result). These must not be treated as ordinary played matches.
+- **Schedule date not established:** GPS Proitos Neas Tirynthas–A.E.S. Methana is listed as date to be determined in the available Argolida schedule; the provider's precise date/time is unsupported by that source.
+- **Non-official or conflicting evidence only:** Mineros de Zacatecas Femenil–Agaveros F.C. Femenil has a local press preview and aggregator final listing; AO Niki Sitias–Aos Koutsoura has conflicting fixture/date listings; Apollonas Volados–P.A.S. Asklipiou Rodou has conflicting aggregator schedule/result pages.
+- **Official competition confirmed, exact pairing not verified:** Klub Futbolli Dymbëdhjeta–Antigonean FT is within the FSHF Sunday League competition, but no exact official pairing/date confirmation was found.
+- **Unresolved:** Iteas Itias–Dafni Levaias still lacks authoritative exact-date schedule/result evidence.
+
+Sources for the principal official records: [Cyprus FA fixture](https://www.cfa.com.cy/En/fixtures/68156121), [Hartwell & Witney fixtures](https://www.witneyfootball.co.uk/fixtureslge/1025), [Hartwell & Witney results](https://www.witneyfootball.co.uk/resultslge/1027?frt=all&fsea=35&order=desc&sort=sdate), [EPS Chios schedule](https://www.epsxiou.gr/results/display_schedule.php?league_id=385), [EPS Macedonia team schedule](https://www.epsm.gr/table_team.asp?diorganosi=%CE%93+%CE%95%CE%A1%CE%91%CE%A3%CE%99%CE%A4%CE%95%CE%A7%CE%9D%CE%99%CE%9A%CE%97+-+2%CE%BF%CF%82+%CE%9F%CE%9C%CE%99%CE%9B%CE%9F%CE%A3&team=%CE%9C%CE%91%CE%9A%CE%95%CE%94%CE%9F%CE%9D%CE%99%CE%9A%CE%9F%CE%A3+%CE%9B%CE%97%CE%A4%CE%97%CE%A3+%CE%92), [EPS Macedonia match record](https://www.epsm.gr/match_prediction.asp?game_number=7229), [EPS Rethymnou](https://www.epsr.gr/), [Argolida schedule](https://rostera.gr/omades/eps-argolidas), [FSHF Sunday League](https://fshf.org/sq/fshf-sunday-league-9x9-me-2-nentor-nis-sezoni-i-ri-i-futbollit-amator-28-skuadra-pjese-e-ketij-edicioni/).
+
+**Conclusion:** do not label all 13 as provider errors or as legitimate finals. They include confirmed upcoming fixtures, administrative awards/walkovers, date/identity conflicts, and unresolved cases. Keep all flagged rows outside prediction eligibility until adjudicated.
+
+## Verification tooling and CI
+
+[PR #263](https://github.com/CyGhJa002/OpenFooty-Data-Engine/pull/263) added field-level evidence validation and design-weighted summaries. [PR #264](https://github.com/CyGhJa002/OpenFooty-Data-Engine/pull/264) added explicit status adjudication categories: `played`, `awarded`, `walkover`, `postponed`, `cancelled`, `scheduled`, `live`, and `abandoned`. Administrative awards/walkovers are separate from played-match outcomes.
+
+PR #264's final Actions run [#44817699431](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44817699431) completed successfully: **293 tests passed** and Ruff reported all checks passed.
+
+## Freshness checkpoint
+
+The source freshness workflow is scheduled for 06:00 and 18:00 UTC (09:00 and 21:00 Kenya time). At the time this report was prepared (00:14 EAT on 21 Nov), the 06:00 UTC run was not yet due. Do not dispatch an extra provider run to simulate scheduled evidence. Inspect the natural scheduled runs after they occur, including artifact upload and snapshot comparison.
+
+## Safety and next work
+
+- No SportsAPI Pro or other provider API requests were made for this verification pass.
+- Private sample manifest, raw provider event IDs and raw evidence remain private; this report contains only public fixture names and public publisher URLs.
+- Original provider records have not been rewritten.
+- No canonical ingestion, production collection, model training or prediction use has been authorized.
+- Continue verification beyond these 13 cases, resolve source-family lineage before assigning independent status, adjudicate all 13 temporal anomalies, then inspect the 21 Nov scheduled freshness snapshots.
+- Do not compute a weighted quality rate until evidence records are fully structured and the denominators/uncertainty are explicit. Do not report conventional confidence intervals under the current one-observation-per-stratum design.
