@@ -406,6 +406,43 @@ def test_sportsapipro_probe_fetches_all_reported_pages_and_respects_rate_limit(
 
 
 
+
+def test_sportsapipro_sampled_pagination_fetches_page_one_two_and_final_only(
+    tmp_path, monkeypatch
+):
+    config = config_for(tmp_path)
+    monkeypatch.setenv("SPORTSAPI_PRO_API_KEY", "mock-key")
+    monkeypatch.setattr(candidate_source_probes.time, "sleep", lambda _: None)
+    calls = []
+
+    def opener(request, timeout):
+        url = request.full_url
+        calls.append(url)
+        if "search?q=" in url:
+            body = b'{"success":true,"data":{"results":[]}}'
+        elif "page=2" in url:
+            body = b'{"success":true,"page":2,"totalPages":4,"events":[]}'
+        elif "page=4" in url:
+            body = b'{"success":true,"page":4,"totalPages":4,"events":[]}'
+        else:
+            body = b'{"success":true,"page":1,"totalPages":4,"events":[]}'
+        return Response(body)
+
+    report = candidate_source_probes.probe_source(
+        "sportsapipro", tmp_path / "sampled", opener=opener,
+        control_path=config, sampled_schedule_pages=True
+    )
+
+    assert len(calls) == 6
+    assert any(url.endswith("?page=2") for url in calls)
+    assert any(url.endswith("?page=4") for url in calls)
+    assert not any(url.endswith("?page=3") for url in calls)
+    assert report["request_policy"]["pagination_mode"] == "sampled_key_pages"
+    assert report["schedule_audit"]["page_sampling"]["sampled_pages"] == [1, 2, 4]
+    assert report["schedule_audit"]["page_sampling"]["all_pages_fetched"] is False
+    assert report["provider_requests_attempted"] == 6
+
+
 def test_sportsapipro_schedule_audit_reports_page_and_date_overlaps(tmp_path):
     samples = {
         "next_day_schedule": [1, 2, 3],
@@ -465,3 +502,30 @@ def test_sportsapipro_schedule_audit_reports_page_and_date_overlaps(tmp_path):
         "previous_day_schedule::following_day_schedule": 1,
         "next_day_schedule::following_day_schedule": 2,
     }
+
+
+def test_cli_sampled_schedule_pages_flag_reaches_probe(tmp_path, monkeypatch, capsys):
+    calls = []
+
+    def fake_probe(source_id, output_dir, **kwargs):
+        calls.append((source_id, kwargs))
+        return {
+            "decision": "QUALIFICATION_SAMPLES_CAPTURED",
+            "requests_attempted": 6,
+            "provider_requests_attempted": 6,
+        }
+
+    monkeypatch.setattr(candidate_source_probes, "probe_source", fake_probe)
+    monkeypatch.setattr(
+        "sys.argv",
+        [
+            "openfooty", "qualify-candidate-source", "sportsapipro",
+            "--sampled-schedule-pages", "--output-dir", str(tmp_path / "sampled"),
+        ],
+    )
+
+    cli.main()
+
+    assert calls == [("sportsapipro", {"sampled_schedule_pages": True})]
+    assert json.loads(capsys.readouterr().out)["provider_requests_attempted"] == 6
+
