@@ -12,7 +12,7 @@ import json
 import os
 import sys
 import time
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from collections import Counter
 from pathlib import Path
 from typing import Callable
@@ -151,6 +151,80 @@ def _schedule_summary(payload: dict, target_date: str) -> dict:
     }
 
 
+
+def _utc_day_selection_summary(events: list[dict], target_date: str) -> dict:
+    """Summarize a half-open UTC calendar-day selection without mutating raw events."""
+    try:
+        target_day = date.fromisoformat(target_date)
+    except (TypeError, ValueError) as exc:
+        raise ValueError(f"Invalid UTC target date: {target_date!r}") from exc
+
+    interval_start = datetime(
+        target_day.year, target_day.month, target_day.day, tzinfo=timezone.utc
+    )
+    interval_end = interval_start + timedelta(days=1)
+    selected_ids = set()
+    selected_statuses = Counter()
+    selected_rows = 0
+    duplicate_selected_ids = 0
+    missing_event_ids = 0
+    invalid_timestamps = 0
+    excluded_before = 0
+    excluded_after = 0
+    selected_unique_events = 0
+
+    for event in events:
+        if not isinstance(event, dict):
+            invalid_timestamps += 1
+            continue
+        timestamp = event.get("startTimestamp")
+        if isinstance(timestamp, bool) or not isinstance(timestamp, (int, float)):
+            invalid_timestamps += 1
+            continue
+        try:
+            kickoff = datetime.fromtimestamp(timestamp, timezone.utc)
+        except (OverflowError, OSError, ValueError):
+            invalid_timestamps += 1
+            continue
+
+        if kickoff < interval_start:
+            excluded_before += 1
+            continue
+        if kickoff >= interval_end:
+            excluded_after += 1
+            continue
+
+        selected_rows += 1
+        event_id = event.get("id")
+        if event_id is None:
+            missing_event_ids += 1
+        elif event_id in selected_ids:
+            duplicate_selected_ids += 1
+            continue
+        else:
+            selected_ids.add(event_id)
+
+        selected_unique_events += 1
+        status = event.get("status")
+        status_type = status.get("type", "unknown") if isinstance(status, dict) else "unknown"
+        selected_statuses[status_type] += 1
+
+    return {
+        "target_utc_date": target_day.isoformat(),
+        "interval_start_utc_inclusive": interval_start.isoformat(),
+        "interval_end_utc_exclusive": interval_end.isoformat(),
+        "selected_event_rows": selected_rows,
+        "selected_unique_event_ids": len(selected_ids),
+        "selected_unique_event_count_including_missing_ids": selected_unique_events,
+        "duplicate_selected_event_ids": duplicate_selected_ids,
+        "missing_event_ids": missing_event_ids,
+        "invalid_or_missing_start_timestamps": invalid_timestamps,
+        "excluded_before_utc_day": excluded_before,
+        "excluded_after_utc_day": excluded_after,
+        "selected_status_counts": dict(selected_statuses),
+    }
+
+
 def _audit_schedule_results(results: list[dict], output_dir: Path) -> dict:
     """Compare the bounded schedule samples without treating them as a full import."""
     schedule_results = {
@@ -158,20 +232,24 @@ def _audit_schedule_results(results: list[dict], output_dir: Path) -> dict:
         if item.get("schedule_summary") and item.get("raw_file")
     }
 
-    def event_ids(name: str) -> set:
+    def event_records(name: str) -> list[dict]:
         item = schedule_results.get(name)
         if not item:
-            return set()
+            return []
         path = output_dir / item["raw_file"]
         if not path.is_file():
-            return set()
+            return []
         try:
             payload = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, UnicodeDecodeError, json.JSONDecodeError):
-            return set()
+            return []
+        events = payload.get("events", [])
+        return [event for event in events if isinstance(event, dict)] if isinstance(events, list) else []
+
+    def event_ids(name: str) -> set:
         return {
-            event.get("id") for event in payload.get("events", [])
-            if isinstance(event, dict) and event.get("id") is not None
+            event.get("id") for event in event_records(name)
+            if event.get("id") is not None
         }
 
     def pairwise_overlaps(names: list[str]) -> dict[str, int]:
@@ -204,6 +282,16 @@ def _audit_schedule_results(results: list[dict], output_dir: Path) -> dict:
     first_summary = schedule_results.get("next_day_schedule", {}).get(
         "schedule_summary", {}
     )
+    page_events = [
+        event for name in page_names for event in event_records(name)
+    ]
+    target_utc_date = first_summary.get("requested_date_utc")
+    utc_day_selection = (
+        _utc_day_selection_summary(page_events, target_utc_date)
+        if isinstance(target_utc_date, str) else None
+    )
+    if utc_day_selection is not None:
+        utc_day_selection["provider_timezone"] = first_summary.get("provider_timezone")
     total_pages = first_summary.get("total_pages")
     sampled_pages = sorted(
         summary.get("page") for name, item in schedule_results.items()
@@ -235,6 +323,7 @@ def _audit_schedule_results(results: list[dict], output_dir: Path) -> dict:
             },
             "pairwise_event_id_overlaps": pairwise_overlaps(date_names),
         },
+        "utc_day_selection": utc_day_selection,
     }
 
 
