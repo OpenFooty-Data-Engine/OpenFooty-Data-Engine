@@ -1,6 +1,9 @@
 """Offline deterministic stratified fixture verification sample builder."""
 from __future__ import annotations
-import argparse, hashlib, json, random
+import argparse
+import hashlib
+import json
+import random
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
