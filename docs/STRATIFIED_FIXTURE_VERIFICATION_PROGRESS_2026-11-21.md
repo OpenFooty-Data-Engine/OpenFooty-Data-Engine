@@ -9,18 +9,18 @@
 
 ## Current status — 20 structured fixture records (21 Nov 2026, 01:38 EAT)
 
-The seven sampled temporal anomalies and the 13 broad schedule/publisher checks are now represented in the private six-field verification ledger.
+The seven sampled temporal anomalies and 16 broad schedule/publisher checks are now represented in the private six-field verification ledger.
 
 - Latest offline workflow run: [#44831030337](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44831030337), private artifact `sportsapipro-stratified-fixture-sample-44831030337` (ID `14677195066`).
 - Artifact inspection confirms 548 manifest rows, 548 verification records and 20 records with structured evidence.
 - **117 of 3,288 field outcomes are populated; 3,171 remain `not_checked`.** The 528 fixtures without any structured evidence remain pending.
 - **29 source families** appear in the evidence; all 29 remain `unknown`. Verified-independent family count is zero.
-- Status adjudications: **9 scheduled, 6 postponed, 3 awarded and 1 walkover** (19 classified fixtures). Dymbëdhëta–Antigonean remains `not_found` within the three official FSHF reports reviewed; it is included in the 20 records but is not treated as a confirmed fixture.
+- Status adjudications: **12 scheduled, 6 postponed, 3 awarded and 1 walkover** (22 classified fixtures). Dymbëdhëta–Antigonean remains `not_found` within the three official FSHF reports reviewed; it is included in the 20 records but is not treated as a confirmed fixture.
 - AMS Nikopoli B–Makedonikos Litis B is now **awarded** based on the current official EPS Macedonia programme (`3–0 α.α.`); its actual kickoff remains uncertain.
 - Mineros de Zacatecas Femenil–Agaveros is supported as a scheduled 21 Nov fixture by the NTR Zacatecas preview; its kickoff remains uncertain because the preview gives no time and aggregator upstream independence is unknown.
 - The generated summary explicitly reports `NOT_ESTIMABLE_FROM_CURRENT_DESIGN` for the confidence interval.
 
-These 20 fixtures are a targeted evidence-development subset, not a random sample and not an accuracy estimate. Do not calculate a weighted accuracy rate from them. No provider/API requests were made.
+These 23 fixtures are a targeted evidence-development subset, not a random sample and not an accuracy estimate. Do not calculate a weighted accuracy rate from them. No provider/API requests were made.
 
 ### Next freshness checkpoint
 
@@ -102,7 +102,7 @@ At 01:02 EAT on 21 Nov, the natural 06:00 UTC / 09:00 EAT capture is still ahead
 
 The private deterministic sample contains **548 fixtures across 548 non-empty strata**. The audit has completed **13 broad schedule/publisher checks** and, separately, **7 anomaly-specific investigations** for sampled rows. These are distinct records, so **20 of the 548 sampled fixtures have received some targeted public-source review**.
 
-The 13 broad checks are an evidence-development subset selected because relevant public schedule/decision records could be located; the 7 anomaly-specific reviews focus on temporal-status conflicts. They are now represented as structured six-field records, with `uncertain`, `mismatch` and `not_found` retained where appropriate. They are **not a new random sample**. Do not use them to estimate accuracy for the 548-event sample or the full provider frame.
+The 16 broad checks are an evidence-development subset selected because relevant public schedule/decision records could be located; the 7 anomaly-specific reviews focus on temporal-status conflicts. They are now represented as structured six-field records, with `uncertain`, `mismatch` and `not_found` retained where appropriate. They are **not a new random sample**. Do not use them to estimate accuracy for the 548-event sample or the full provider frame.
 
 No source family has yet been upgraded to `verified_independent`. Official publisher status, competition authority, and technical upstream independence are separate questions. Where a publisher or aggregator's upstream data lineage is unknown, retain `unknown`.
 
