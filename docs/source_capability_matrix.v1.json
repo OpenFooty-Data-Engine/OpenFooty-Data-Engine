@@ -4,7 +4,7 @@
   "title": "Machine-readable source capability and operation matrix",
   "generated_at_utc": "2026-11-20",
   "baseline_ref": "main",
-  "baseline_commit": "74fcfce93a767081bc5c773282a41a9566df3d14",
+  "baseline_commit": "04fde2d89191dceae37ff426781c97a7500de992",
   "purpose": "Separate provider-advertised capabilities from observed evidence, implementation state, access restrictions, freshness, provenance, and permitted downstream use. This is an evidence register, not an activation list.",
   "interpretation": {
     "advertised": "Capability described by the source or its documentation; not independently proven.",
@@ -466,7 +466,16 @@
           "ESPN",
           "Football-Data.co.uk",
           "OpenFootball"
-        ]
+        ],
+        "official_terms_review_2026_11_20": {
+          "free_starter": "$0/month; 5,000 authenticated requests/month; 60 requests/minute; no credit card; fixtures, results, standings, competition catalogue, search and health",
+          "internal_model_use": "Provider terms permit internal statistical research, model training, evaluation and validation only for data lawfully received",
+          "retention": "No maximum retention period for responses lawfully received under the provider terms",
+          "minimum_account_age": "18+",
+          "demo_key": "Public demo key is capped at five results and 30 requests/minute per address; provider says it is not intended to be built on",
+          "upstream_rights": "Each competition response carries source/licence metadata; upstream obligations remain independently applicable"
+        },
+        "project_recheck": "No account or API key was created and no new live API request was made during this review."
       },
       "implementation": {
         "adapter": "No production adapter approved",
@@ -476,7 +485,10 @@
       "access_restrictions": [
         "No paid key required for evaluation according to reviewed docs; free Starter key required for complete responses",
         "Provider terms do not override upstream source restrictions",
-        "Football-Data.co.uk-derived records blocked absent written permission"
+        "Football-Data.co.uk-derived records blocked absent written permission",
+        "Provider Terms require the account holder to be at least 18",
+        "Public demo key is for limited testing only and is not intended for an application integration",
+        "Developer-tier xG, shot maps, live events, lineups and odds are paid features and excluded by the no-paid-services constraint"
       ],
       "freshness": {
         "status": "NOT_VERIFIED_AT_FULL_FEED_LEVEL"
@@ -485,7 +497,8 @@
         "status": "ROW_LEVEL_SEMANTICS_NOT_VALIDATED",
         "blockers": [
           "Per-competition and per-data-type source/licence matrix",
-          "Actual free-tier quotas and complete response coverage"
+          "Actual free-tier quotas and complete response coverage",
+          "Actual Starter-key responses and row-level meta.sources/licence fields have not yet been inspected"
         ]
       },
       "model_use": {
@@ -497,7 +510,9 @@
         "Archive health, competition and representative match responses",
         "Build 20-target-competition source/licence matrix",
         "Validate row-level attribution and per-record licence metadata",
-        "Test free-tier quota, freshness, corrections and future fixture reconciliation"
+        "Test free-tier quota, freshness, corrections and future fixture reconciliation",
+        "Only if the account holder meets the provider's 18+ requirement, obtain a free Starter key and verify bounded fixtures/standings responses; do not use the demo key for integration",
+        "Capture and reconcile meta.sources and the applicable upstream licence for each competition/data category before any model-use decision"
       ],
       "evidence_refs": [
         "Issue #190",
