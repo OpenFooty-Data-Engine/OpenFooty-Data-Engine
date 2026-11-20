@@ -30,6 +30,8 @@ A source can be authoritative for a competition decision while its technical dat
 | `svenskfotboll` | Swedish Football Association | Official Allsvenskan matchday schedule and kickoff times | Unknown | Unknown |
 | `kleague` | Korea Professional Football League (K League) | Official K League 1 round 36 matchweek schedule | Unknown | Unknown |
 | `npfl` | Nigeria Premier Football League | Official NPFL fixture/event page | Unknown | Unknown |
+| `nfsbih` | Football Federation of Bosnia and Herzegovina | Official Wwin League BH fixture listing | Unknown | Unknown |
+| `qsl-official` | Qatar Stars League | Official Doha Bank Stars League Week 9 pre-match schedule and match report | Unknown | Unknown |
 | `psl` | South African Premier Soccer League | Official Carling Knockout tournament and match-centre listings | Unknown | Unknown |
 | `sportpesa-league` | SportPesa League | Official SportPesa League match centre for Kenya Police–APS Bomet | Unknown | Unknown |
 | `witney-league` | Hartwell & Witney District League | Identifies itself as the official league website | Unknown | Unknown |
@@ -92,9 +94,9 @@ These disclosures improve publisher-role documentation but do **not** establish 
 | EPS Rethymnou live-score widget | The official EPSR homepage labels its live-score panel "Matches of A' EPS Rethymnou from Sofascore" and explicitly says "Fixtures provided by Sofascore". | For the embedded live-score/fixture widget, EPS Rethymnou is a presentation surface for Sofascore data, not an independent fixture feed. This does not establish that EPSR-authored match reports or administrative decisions are sourced from Sofascore. | When the evidence comes from the EPSR embedded widget, assign the Sofascore source family and do not count it as independent of Sofascore. Keep EPSR's own association reports as a distinct publisher role, but do not assume feed independence without event-level evidence. |
 
 
-### Additional source families in the 31-fixture structured packet
+### Additional source families in the 33-fixture structured packet
 
-The following publisher families are now present in the private 31-fixture evidence packet. Their publisher roles are identifiable, but technical upstream lineage and independence remain **unknown** unless explicitly noted. These are publisher-family labels, not a count of independent confirmations.
+The following publisher families are now present in the private 33-fixture evidence packet. Their publisher roles are identifiable, but technical upstream lineage and independence remain **unknown** unless explicitly noted. These are publisher-family labels, not a count of independent confirmations.
 
 | Source-family ID | Source IDs | Publisher role and evidence location | Technical lineage / independence |
 |---|---|---|---|
@@ -121,6 +123,8 @@ The following publisher families are now present in the private 31-fixture evide
 | `unresolved:svenskfotboll` | `svenskfotboll` | Swedish FA Allsvenskan final-round schedule: https://www.svenskfotboll.se/nyheter/serier/2026/09/allsvenskans-slutomgangar-spikade | Official national association publisher; technical upstream unknown |
 | `unresolved:kleague` | `kleague` | Official K League 1 2026 round 36 schedule for Jeonbuk Hyundai Motors–FC Seoul: https://kleague.com/news_view.do?category=league&orderBy=seq&page=1&seq=96834&viewOption=album | Official league publisher; technical upstream unknown |
 | `unresolved:npfl` | `npfl` | Official NPFL event page for Bendel Insurance–Doma United, listing 22 Nov 2026 at 16:00: https://npfl.com.ng/event/bendel-insurance-fc-vs-doma-united-fc-2/ | Official league publisher; technical upstream unknown |
+| `unresolved:nfsbih` | `nfsbih` | Official Wwin League BH fixture listing for FK Radnik–FK Velež, 21 Nov 2026 at 16:00 local: https://nfsbih.ba/en | Official national federation publisher; technical upstream unknown |
+| `unresolved:qsl-official` | `qsl-official` | Official QSL Week 9 Al Wakrah–Al Shahania pre-match schedule (6 Nov 2026, 19:30 local) and 0–3 match report: https://qsl.qa/en/news/doha-bank-stars-league-week-9-al-wakrah-vs-al-shahania · https://qsl.qa/en/news/doha-bank-stars-league-week-9-al-wakrah-0-3-al-shahania | Official competition organizer; technical upstream unknown |
 | `unresolved:psl` | `psl` | Official PSL Carling Knockout fixture listing for Stellenbosch FC–Orlando Pirates: https://www.psl.co.za/matchcentre?tournament=carling-knockout | Official competition organizer; technical upstream unknown |
 | `unresolved:sportpesa-league` | `sportpesa-league` | Official SportPesa League match centre for Kenya Police–APS Bomet: https://footballkenya.org/sportpesa-league/match/kenya-police-vs-aps-bomet-21-nov-2026 | Official league publisher; technical upstream unknown |
 | `unresolved:unterhaching` | `unterhaching` | Official SpVgg Unterhaching postponement notice: https://www.spvggunterhaching.de/profis/auswaertsspiel-in-fuerth-muss-verlegt-werden/ | Club-authored notice; no underlying fixture-feed attribution disclosed; unknown |
