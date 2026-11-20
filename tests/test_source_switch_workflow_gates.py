@@ -161,3 +161,9 @@ def test_openfootball_source_is_registered_in_both_controls_and_capability_matri
     }
     row = next(item for item in matrix["sources"] if item["source_id"] == "openfootball")
     assert row["control"]["allowed_operations"] == controls["sources"]["openfootball"]["allowed_operations"]
+
+
+def test_manual_switch_workflow_exposes_openfootball_source() -> None:
+    text = _workflow("manual-source-switch.yml")
+    assert "          - openfootball" in text
+    assert "          - all-sources" in text
