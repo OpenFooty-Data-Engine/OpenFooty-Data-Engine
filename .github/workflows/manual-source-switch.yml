@@ -53,6 +53,27 @@ jobs:
           SOURCE_ID: ${{ inputs.source_id }}
           SOURCE_STATE: ${{ inputs.state }}
         run: openfooty source-switch "$SOURCE_ID" "$SOURCE_STATE"
+      - name: Sync source capability matrix control snapshot
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          controls_path = Path("config/source_controls.json")
+          matrix_path = Path("docs/source_capability_matrix.v1.json")
+          controls = json.loads(controls_path.read_text(encoding="utf-8"))
+          matrix = json.loads(matrix_path.read_text(encoding="utf-8"))
+          for row in matrix["sources"]:
+              state = controls["sources"][row["source_id"]]
+              row["control"] = {
+                  "enabled": state["enabled"],
+                  "allowed_operations": state["allowed_operations"],
+                  "rights_status": state["rights_status"],
+              }
+          matrix_path.write_text(
+              json.dumps(matrix, indent=2, ensure_ascii=False) + "\\n",
+              encoding="utf-8",
+          )
+          PY
       - name: Commit switch change
         env:
           SOURCE_ID: ${{ inputs.source_id }}
@@ -61,7 +82,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add config/source_controls.json
+          git add config/source_controls.json docs/source_capability_matrix.v1.json
           if git diff --cached --quiet; then
             echo "Requested switch state is already active; no commit needed."
             exit 0
