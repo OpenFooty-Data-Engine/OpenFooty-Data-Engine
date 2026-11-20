@@ -70,7 +70,7 @@ jobs:
                   "rights_status": state["rights_status"],
               }
           matrix_path.write_text(
-              json.dumps(matrix, indent=2, ensure_ascii=False) + "\\n",
+              json.dumps(matrix, indent=2, ensure_ascii=False) + "\n",
               encoding="utf-8",
           )
           PY
