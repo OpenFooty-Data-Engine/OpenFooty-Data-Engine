@@ -1,7 +1,10 @@
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
+
+import pytest
 
 from openfooty.openligadb_contamination_probe import (
     differing_fields,
@@ -9,6 +12,7 @@ from openfooty.openligadb_contamination_probe import (
     payload_hash,
     project_provider_match,
     run_probe,
+    verify_baseline_checksum,
 )
 
 
@@ -99,6 +103,7 @@ def test_probe_detects_matching_provider_endpoints(tmp_path):
 
     report = run_probe(
         baseline_path,
+        expected_baseline_sha256=hashlib.sha256(baseline_path.read_bytes()).hexdigest(),
         fetcher=fake_fetch_for(original, original),
         sleeper=lambda _: None,
         delay_seconds=0,
@@ -119,6 +124,7 @@ def test_probe_detects_season_single_disagreement(tmp_path):
 
     report = run_probe(
         baseline_path,
+        expected_baseline_sha256=hashlib.sha256(baseline_path.read_bytes()).hexdigest(),
         fetcher=fake_fetch_for(original, changed),
         sleeper=lambda _: None,
         delay_seconds=0,
@@ -165,3 +171,34 @@ def test_payload_difference_paths_identifies_goal_event_changes():
         "goals[0].goalGetterName",
         "goals[0].goalID",
     ]
+
+
+
+def test_baseline_checksum_verification_accepts_correct_csv_and_rejects_mismatch(tmp_path):
+    baseline_path = tmp_path / "baseline.csv"
+    baseline_path.write_text("match_id,team1_name\\n1,AFC Ajax\\n", encoding="utf-8")
+    expected = hashlib.sha256(baseline_path.read_bytes()).hexdigest()
+
+    assert verify_baseline_checksum(baseline_path, expected) == expected
+    with pytest.raises(ValueError, match="Baseline CSV SHA-256 mismatch"):
+        verify_baseline_checksum(baseline_path, "0" * 64)
+
+
+def test_probe_rejects_bad_baseline_before_any_provider_request(tmp_path):
+    original = provider_match()
+    row = project_provider_match(original)
+    row["record_hash"] = payload_hash(original)
+    baseline_path = tmp_path / "baseline.csv"
+    write_baseline(baseline_path, row)
+
+    def forbidden_fetch(path: str):
+        raise AssertionError(f"Provider request must not run before checksum validation: {path}")
+
+    with pytest.raises(ValueError, match="Baseline CSV SHA-256 mismatch"):
+        run_probe(
+            baseline_path,
+            fetcher=forbidden_fetch,
+            sleeper=lambda _: None,
+            delay_seconds=0,
+            expected_baseline_sha256="0" * 64,
+        )
