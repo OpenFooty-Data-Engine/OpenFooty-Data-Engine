@@ -87,3 +87,22 @@ The new `openfooty coverage-report` command builds `current_season_coverage.json
 Statuses are deliberately conservative: `MISSING` means no matching row is present in this local snapshot; `STALE` reflects the report's retrieval-age threshold; `HELD` requires an explicit held/conflict/failed status; `VERIFIED` requires an explicit verified field; `PRESENT_UNVERIFIED` means data exists without explicit verification; `FRESHNESS_UNKNOWN` means timestamps are unavailable. Absence does not prove that a provider offers or should offer a category.
 
 The scheduled/manual collection workflow now runs the report command and includes the JSON file in the existing `data/processed/*` artifact. PR #229 merged as `9b8c5d2191136019b7a14123481061fe2c893bf5`; test/Ruff run [44769758449](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44769758449) passed. The PR workflow skipped live-source jobs; the first actual report output awaits a main-branch collection run.
+
+
+## Coverage JSON validation and current live snapshot — PR #231 (2026-11-20)
+
+The first report artifact exposed a CLI serialization defect: the output ended in a literal backslash-n, so it was not valid JSON even though report generation succeeded. PR #231 corrected the newline and added a CLI regression test that parses the output with `json.loads`. Main-branch run [44770645420](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44770645420) uploaded a valid JSON report as artifact [14648325024](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44770645420/artifacts/14648325024).
+
+## OpenLigaDB supplemental current-season datasets — PR #232 (2026-11-20)
+
+OpenLigaDB's documented API includes endpoints for season teams, league tables, group tables, goal-getters and available groups, in addition to match data and global result types. PR #232 implements collection of these endpoints when the existing matchday change marker indicates an update. It also preserves per-match goal events and the full raw match payload. Every supplemental record is flattened into the shared observation ledger with source URL, timestamp, parser version, source-native identity and deterministic observation ID. Endpoint failures and unexpected response shapes are recorded separately; they do not discard other successful supplemental datasets from the same competition.
+
+The current-season coverage matrix now includes teams, match details, goals, goal-getters, matchdays, result types and group standings. The normalized team count is derived from teams actually participating in current-season fixtures; no cross-provider team identity matching is inferred.
+
+PR #232 merged as `07b90e8cd7b24ec3530308de29d32a7db97c8c77`; PR tests and Ruff passed. Main-branch run [44771359020](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44771359020) passed and generated valid report artifact [14648185931](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44771359020/artifacts/14648185931).
+
+The latest inspected snapshot is from the OpenFootball live-smoke job only. It covers 8 competitions and 128 matrix cells: 40 present, 88 missing, 0 verified, 0 held and 0 stale. Row counts: 2,916 fixtures, 441 results, 156 teams, 156 derived standings and 156 derived team-performance rows, plus 27,427 current-season shared observations. The 40 present cells are unverified. No match statistics were collected; team-performance is derived from scores/results. OpenLigaDB's newly implemented supplemental endpoints have not yet been exercised by a live full collection after PR #232, so their coverage remains unconfirmed until the scheduled daily collection artifact is inspected.
+
+## Next data-source qualification focus
+
+Prioritize current-season sources that can actually add shots, possession, passing, cards, xG, lineups and player statistics. SportScore publicly documents no-key endpoints for fixtures, standings, top scorers, player data and match detail, but requires visible attribution; its documented endpoint list does not establish full possession/shots coverage. TheSportsDB documents event statistics and lineups but free endpoint results are capped, so completeness must be tested before use. ESPN's public site API is undocumented and may block automated clients; it is a candidate for bounded access qualification only, not a production dependency. These sources are candidates, not approved or collected feeds.
