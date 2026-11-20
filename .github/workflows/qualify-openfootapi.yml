@@ -60,7 +60,17 @@ jobs:
           retention-days: 90
       - name: Record disabled source state
         if: steps.source_gate.outputs.enabled != 'true'
-        run: echo "status=SKIPPED_SOURCE_SWITCH_OFF_OR_OPERATION_NOT_ALLOWED; OpenFootAPI probe skipped: switch OFF or qualification not allowed." >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          python -m openfooty.source_skip_records --source-id openfootapi --operation qualification
+          echo "status=SKIPPED_SOURCE_SWITCH_OFF_OR_OPERATION_NOT_ALLOWED; OpenFootAPI probe skipped: switch OFF or qualification not allowed." >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload machine-readable switch skip record
+        if: always() && steps.source_gate.outputs.enabled != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: openfootapi-switch-skip-${{ github.run_id }}
+          path: data/source-switch-skips/*.json
+          if-no-files-found: error
+          retention-days: 90
       - name: Fail if required API endpoints were not captured
         if: steps.probe.outcome == 'failure'
         run: exit 1

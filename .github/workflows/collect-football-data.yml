@@ -68,7 +68,9 @@ jobs:
         run: openfooty collect-openfootball
       - name: Record OpenFootball collection skip
         if: steps.openfootball_gate.outputs.enabled != 'true'
-        run: echo "status=SKIPPED_SOURCE_SWITCH_OFF_OR_OPERATION_NOT_ALLOWED; OpenFootball collection did not run." >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          python -m openfooty.source_skip_records --source-id openfootball --operation collection
+          echo "status=SKIPPED_SOURCE_SWITCH_OFF_OR_OPERATION_NOT_ALLOWED; OpenFootball collection did not run." >> "$GITHUB_STEP_SUMMARY"
       - name: Poll and collect OpenLigaDB provider observations
         if: steps.openligadb_gate.outputs.enabled == 'true'
         run: openfooty collect-openligadb
@@ -77,7 +79,17 @@ jobs:
         run: openfooty audit-openligadb
       - name: Record OpenLigaDB collection skip
         if: steps.openligadb_gate.outputs.enabled != 'true'
-        run: echo "status=SKIPPED_SOURCE_SWITCH_OFF_OR_OPERATION_NOT_ALLOWED; OpenLigaDB collection skipped; OpenFootball collection ran independently." >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          python -m openfooty.source_skip_records --source-id openligadb --operation quarantine_collection --require-operation reconciliation
+          echo "status=SKIPPED_SOURCE_SWITCH_OFF_OR_OPERATION_NOT_ALLOWED; OpenLigaDB collection skipped; OpenFootball collection ran independently." >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload machine-readable source-switch skip records
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: source-switch-skips-${{ github.run_id }}
+          path: data/source-switch-skips/*.json
+          if-no-files-found: ignore
+          retention-days: 90
       - name: Upload normalized and quarantined CSV datasets
         if: always()
         uses: actions/upload-artifact@v4
