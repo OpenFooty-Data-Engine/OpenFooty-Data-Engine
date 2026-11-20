@@ -61,7 +61,7 @@ PR #221 merged to main as `3d09b3b2bfcd4630d30cfb57cc6c7f09da3ef3a3`. The manual
 
 The OpenFootball JSON collector fetched the eight configured 2026-27 competition files. Audit: 8 competitions, 8 seasons, 156 teams, 2,916 fixtures, 441 completed results, 156 derived standings rows and 156 derived team-performance rows; 0 errors and 16 warnings. Artifact: [openfooty-live-source-smoke-44742796446](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44742796446/artifacts/14632170894). These team-performance rows are derived from scores/results, not detailed match-event statistics.
 
-StatsBomb catalogue qualification succeeded but found zero 2026/27 entries, so historical payloads remain excluded. OpenMatchday's current-season 2627 sample passed bounded qualification but remains held on upstream rights. openplay and WorldCup26 returned incomplete qualification results (404 and 500 respectively); no data was promoted. Football.TXT live smoke was skipped and its previous stale holds remain. OpenLigaDB remains quarantine-only.
+StatsBomb catalogue qualification succeeded but found zero 2026/27 entries, so historical payloads remain excluded. OpenMatchday's current-season 2627 sample passed bounded qualification but remains held on upstream rights. openplay and WorldCup26 returned incomplete qualification results (404 and 500 respectively); no data was promoted. Football.TXT live smoke was skipped and its previous stale holds remain. OpenLigaDB general collection is now enabled through its own source switch; the collector still stores provider-native observations and does not normalize them into canonical fixtures/results.
 
 ## Layer status
 
