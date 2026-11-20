@@ -1,6 +1,6 @@
 # OpenFooty Data Engine — Progress Tracker
 
-Last reconciled: 2026-11-20 (UTC; PRs #210–#214 and #218–#227 merged; 2026/27-only scope enforced; OpenFootball and OpenLigaDB feed shared source observations)
+Last reconciled: 2026-11-20 (UTC; PRs #210–#214 and #218–#229 merged; 2026/27-only scope enforced; OpenFootball and OpenLigaDB feed shared observations; current-season coverage reporting implemented)
 Repository: [CyGhJa002/OpenFooty-Data-Engine](https://github.com/CyGhJa002/OpenFooty-Data-Engine)
 
 This tracker records implementation separately from verification. Statuses are evidence-based and must not be upgraded merely because code has been committed.
@@ -549,3 +549,13 @@ PR #227 merged to `main` as `1332e015c5f2ff8d06accf4cb4f5527134117bb7`. OpenFoot
 The collector now reports the shared observation row count. Derived standings and team-performance calculations are deliberately not misrepresented as provider observations. PR check run [44766567719](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44766567719) passed the tests and Ruff. The live-source jobs were skipped on the PR workflow; no live collection or new data totals are claimed from this code change.
 
 Remaining priority: generate a current-season provider × competition × dataset coverage report from actual collected rows, distinguishing present, missing, stale, held and verified evidence. The existing OpenFootball smoke snapshot (2,916 fixtures / 441 results across eight competitions) remains the last documented live data count until a later main-branch collection artifact is inspected.
+
+
+## Shared ledger and current-season coverage follow-up — PRs #228–#229 merged
+
+- PR #228 merged as `72510882d19772bcf8d6961a9efd9c6122b65af2`; it reconciled this tracker and the current-season audit after OpenFootball shared-observation integration.
+- PR #229 merged as `9b8c5d2191136019b7a14123481061fe2c893bf5`. It adds `openfooty coverage-report`, a JSON matrix for current-season competition × dataset coverage and provider × competition × dataset inventory. It reads normalized datasets, shared observations and OpenLigaDB's compatibility export while avoiding double-counting the same source/entity represented in both shared and provider-native files.
+- Coverage states distinguish `MISSING`, `STALE`, `HELD`, `VERIFIED`, `PRESENT_UNVERIFIED` and `FRESHNESS_UNKNOWN`. `MISSING` means no matching row exists in the local snapshot; it does not assert that a provider offers the dataset. `VERIFIED` is never inferred from row presence or HTTP success.
+- The daily/manual collection workflow now generates `data/processed/current_season_coverage.json`; the existing CSV artifact upload includes the report. PR run [44769758449](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44769758449) passed tests and Ruff. Live-source jobs were skipped on the PR workflow.
+- The first actual report output is pending the next scheduled or manually triggered collection run. The last documented live OpenFootball counts remain the 2,916 fixtures and 441 results from run 44742796446 until a new artifact is inspected.
+- Next priority: run and inspect a real main-branch collection, then use the report to target the largest current-season data gaps, especially detailed match statistics and player datasets. Do not mark a category present/verified without actual rows and evidence.
