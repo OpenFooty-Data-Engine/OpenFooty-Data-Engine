@@ -1,0 +1,49 @@
+import json
+from pathlib import Path
+
+from openfooty.fixture_verification import FIELD_NAMES
+
+PACKET = (
+    Path(__file__).resolve().parents[1]
+    / "data"
+    / "public_evidence"
+    / "fixture_anomaly_observations_2026-11-21.json"
+)
+
+
+def test_public_evidence_packet_has_unique_fixture_keys_and_valid_fields():
+    packet = json.loads(PACKET.read_text(encoding="utf-8"))
+    cases = packet["cases"]
+    assert len(cases) == 20
+
+    keys = []
+    source_families = {}
+    for case in cases:
+        fixture = case["fixture"]
+        key = (
+            fixture["home_team_name"],
+            fixture["away_team_name"],
+            fixture["tournament_name"],
+            fixture["date_utc"],
+        )
+        keys.append(key)
+        assert set(case["field_results"]).issubset(set(FIELD_NAMES))
+        for field_name, result in case["field_results"].items():
+            assert result["outcome"] in {
+                "match", "alias_only", "mismatch", "uncertain", "not_found", "not_checked"
+            }
+            if "adjudication" in result:
+                assert field_name == "status"
+            for evidence in result.get("evidence", []):
+                assert evidence["source_id"]
+                assert evidence["source_family_id"]
+                assert evidence["independence_status"] == "unknown"
+                assert evidence["url"].startswith(("https://", "http://"))
+                assert evidence["retrieved_at_utc"].endswith("Z")
+                assert evidence["observed_value"].strip()
+                previous = source_families.setdefault(
+                    evidence["source_id"], evidence["source_family_id"]
+                )
+                assert previous == evidence["source_family_id"]
+
+    assert len(keys) == len(set(keys))
