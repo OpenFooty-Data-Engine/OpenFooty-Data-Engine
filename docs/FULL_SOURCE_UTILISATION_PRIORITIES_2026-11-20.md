@@ -219,3 +219,17 @@ References:
 - https://sportsapipro.com/terms
 
 **Next action:** obtain a user-owned free key, store it as a GitHub Actions secret, then run a bounded 2026/27 qualification under a hard 100-request/day budget before enabling collection.
+
+
+## Live recheck after source-matrix expansion — 2026-11-20
+
+Main run [44780602638](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44780602638) passed tests, Ruff and the live OpenFootball smoke. Its coverage artifact confirms 2,916 current-season fixtures but only 441 results; all eight competitions' latest completed result is 61 days old and 447 past-dated fixtures lack results. Therefore fixture collection exists but result freshness/completeness is a priority defect.
+
+- StatsBomb: 80 catalogue rows fetched successfully, but still zero 2026/27 catalogue entries.
+- Open-matchday: 280 current-season EPL fixture sample captured, but it remains a mixed-upstream aggregator with unresolved lineage/rights.
+- openplay: two HTTP 404 responses.
+- WorldCup26: fixtures and standings each returned HTTP 500.
+- Football.TXT: live smoke skipped.
+- OpenLigaDB: no new post-#235 full collection yet; supplemental backfill awaits the next scheduled run.
+
+SportsAPI Pro remains the strongest new candidate for detailed current-season statistics and player data, but it requires a user-owned free key and is not yet live-qualified. Do not promote any candidate based on a successful workflow status alone; inspect its machine-readable qualification decision.
