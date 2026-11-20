@@ -19,9 +19,9 @@ The sample was generated from the private full-pagination artifact for workflow 
 | Unique competitions represented in sample | 534 |
 | Sample share of eligible frame | 8.9% |
 
-Frame SHA-256: `41e42035e740641f09a10ff8c58c2f637f2f91dafd83bfad322a2b375f297c12`
+Frame SHA-256: `9cbb5feff69bd5fa9a0b3f72a2434754a0bb64bacd93fd8c5cc1682810f507e1`
 
-Private manifest SHA-256: `9c712e74095a1244534d3f1c95bc04500aaaca9a3ba78ba1f84cfe47e6fd9384`
+Private manifest SHA-256: `6488f806166d4c100b0ea827009c3c988792e4840bbcd5886e02c8b155d26435`
 
 Sampling seed: `20261120`
 
@@ -48,6 +48,10 @@ Sampling seed: `20261120`
 | **Total** | **32** | **6** |
 
 The sample includes all 139 country codes and all four unmapped category strata.
+
+## Temporal status anomaly
+
+The qualification snapshot was captured at 2026-11-20 19:15:07 UTC. Thirteen events on the requested 21 Nov UTC date were marked finished/Ended even though their kickoff timestamps were later than the capture time. Seven of these events appear in the selected sample. They remain flagged as temporal status anomalies; the provider's raw status and kickoff timestamp are not overwritten.
 
 ## Sampling method
 
