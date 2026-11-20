@@ -31,3 +31,12 @@ A missing event is not automatically a cancellation. It may result from paginati
 Use the command on two artifacts from separate runs to quantify temporal changes. The current tool provides the comparison engine; repeated scheduled snapshots still need to be captured and retained before a freshness rate or update-latency claim can be made.
 
 The command does not promote fixtures, change source permissions, or authorize prediction use.
+
+
+## Automated low-quota snapshots
+
+The `SportsAPI Pro schedule freshness monitor` workflow runs at 06:00 and 18:00 UTC each day. It is controlled by both the global master switch and the `sportsapipro` source switch; OFF produces a machine-readable skip record and zero provider requests.
+
+The scheduled workflow uses `--sampled-schedule-pages`, which fetches page 1, page 2 and the reported final page rather than every intermediate page. For a schedule with more than two pages this is six requests per run: the existing search and adjacent-date probes, page 1, page 2 and the final page. The requests remain spaced by at least 6.1 seconds. At two scheduled runs per day, the expected maximum is about 12 requests/day, well below the documented 100-request Free-tier daily limit.
+
+The workflow retains private Actions artifacts for 14 days and compares only when the previous and current snapshots target the same requested UTC date. The first capture of a new date is marked as a baseline; the second same-day capture produces a change report. This sampled freshness monitor does not replace the full 27-page pagination audit.
