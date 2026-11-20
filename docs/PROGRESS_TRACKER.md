@@ -1,6 +1,6 @@
 # OpenFooty Data Engine — Progress Tracker
 
-Last reconciled: 2026-11-20 (UTC; PRs #210–#214 and #218–#221 merged; 2026/27-only scope enforced; provider smoke and switch regression checks completed)
+Last reconciled: 2026-11-20 (UTC; PRs #210–#214 and #218–#225 merged; 2026/27-only scope enforced; OpenLigaDB general collection and shared observation storage integrated)
 Repository: [CyGhJa002/OpenFooty-Data-Engine](https://github.com/CyGhJa002/OpenFooty-Data-Engine)
 
 This tracker records implementation separately from verification. Statuses are evidence-based and must not be upgraded merely because code has been committed.
@@ -520,17 +520,23 @@ Prediction engine, model weights, training observations, canonical mappings and 
 
 
 
-### Continuation update — OpenLigaDB moved into general collection (PR in preparation; 2026-11-20)
+### Continuation update — OpenLigaDB moved into general collection (PR #223 merged; 2026-11-20)
 
 - OpenLigaDB's runtime operation is now `collection`, not `quarantine_collection`. The independent source switch and global master switch remain in place, so OFF still prevents provider requests.
 - The daily collection workflow now gates the OpenLigaDB collector on `collection` plus the existing reconciliation operation needed by its current audit step. The adapter writes provider-native observations to the project's CSV store and no longer labels the collection itself as quarantine-only.
 - The current-season scope remains 2026/27. This expands collection access; it does not claim that the provider supplies detailed event/player statistics or that every competition's records are accurate or complete.
-- Tests are being updated to require the general collection operation. PR validation is pending; no merge or live collection run is claimed.
+- PR #223 merged as `16e619c24dafc8a06e77c84e2bdb50ccd4d380f1`. Its PR checks passed 233 tests and Ruff; post-merge main run `44764054127` also passed. No live provider collection was triggered by the PR.
 
 
-### Continuation update — OpenLigaDB shared collection dataset (PR in preparation; 2026-11-20)
+### Continuation update — OpenLigaDB shared collection dataset (PR #224 merged; 2026-11-20)
 
 - OpenLigaDB match fields are now flattened into the shared `source_observations.csv` dataset under `fixtures` and `results`, alongside observations from other sources. Fixture fields include competition/season, kickoff, status and both teams; each provider result type is retained as its own result observation.
 - The existing `provider_match_observations.csv` output remains as a compatibility export for existing audits. Collection no longer depends on consumers reading only that provider-specific file.
 - A deterministic observation key updates the current value for a given source, match and field; different result types remain separate rows. Tests cover shared persistence and repeat-run deduplication.
 - This is a storage integration change only. The source adapter still does not provide possession, shots, xG, lineups or player statistics. PR validation is pending.
+
+
+### Follow-up — OpenLigaDB CLI operation gate (PR #225 merged; 2026-11-20)
+
+- PR #225 merged as `b51e0efa2988bea2b1e09e78116fde76edc6a175`. It aligns the `collect-openligadb` CLI with the general `collection` operation and keeps the separate Football.TXT command on `quarantine_collection`.
+- The PR test suite and Ruff passed after correcting a test that protects the Football.TXT-specific operation. This closes the remaining CLI mismatch from PR #223.
