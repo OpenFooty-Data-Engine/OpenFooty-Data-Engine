@@ -139,7 +139,7 @@ def test_collection_polls_change_markers_and_skips_unchanged(tmp_path):
                 }],
             }]
         if any(path.startswith(prefix) for prefix in (
-            "/getavailableteams/", "/getbltable/", "/getgoalgetters/", "/getavailablegroups/"
+            "/getavailableteams/", "/getbltable/", "/getgrouptable/", "/getgoalgetters/", "/getavailablegroups/"
         )):
             return []
         raise AssertionError(path)
