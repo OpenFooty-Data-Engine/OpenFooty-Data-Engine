@@ -134,8 +134,24 @@ def build_stratified_sample(report, frame, seed=20261120):
     ranked = sorted(comp_meta, key=lambda uid: (comp_meta[uid]["user_count"], uid))
     deciles = {uid: min(9, rank * 10 // len(ranked)) for rank, uid in enumerate(ranked)}
     strata = defaultdict(lambda: defaultdict(list))
+    captured_at = report.get("generated_at_utc")
+    captured_epoch = None
+    if isinstance(captured_at, str):
+        try:
+            captured_epoch = datetime.fromisoformat(
+                captured_at.replace("Z", "+00:00")
+            ).timestamp()
+        except ValueError:
+            captured_epoch = None
+
     for event in frame:
         event["provider_prominence_decile"] = deciles[event["unique_tournament_id"]]
+        event["snapshot_captured_at_utc"] = captured_at
+        event["status_temporal_anomaly"] = (
+            captured_epoch is not None
+            and event["status"] in {"finished", "inprogress"}
+            and event["kickoff_timestamp"] > captured_epoch
+        )
         key = (event["country_stratum"], event["provider_prominence_decile"], event["status"])
         strata[key][event["unique_tournament_id"]].append(event)
 
@@ -187,6 +203,10 @@ def build_stratified_sample(report, frame, seed=20261120):
         "unique_competitions_in_sample": len({row["unique_tournament_id"] for row in sample}),
         "frame_status_counts": dict(sorted(Counter(row["status"] for row in frame).items())),
         "sample_status_counts": dict(sorted(Counter(row["status"] for row in sample).items())),
+        "snapshot_captured_at_utc": captured_at,
+        "temporal_status_anomaly_count_in_frame": sum(row["status_temporal_anomaly"] for row in frame),
+        "temporal_status_anomaly_count_in_sample": sum(row["status_temporal_anomaly"] for row in sample),
+        "temporal_status_anomaly_by_status": dict(sorted(Counter(row["status"] for row in frame if row["status_temporal_anomaly"]).items())),
         "sample_provider_prominence_decile_counts": dict(sorted(Counter(str(row["provider_prominence_decile"]) for row in sample).items())),
         "seed": seed,
         "sampling_method": "One unique tournament is selected uniformly within each non-empty country × provider-prominence-decile × status stratum; one event is then selected uniformly from that tournament's events in the stratum.",
@@ -199,6 +219,7 @@ def build_stratified_sample(report, frame, seed=20261120):
     manifest = {
         "schema_version": 1, "report_type": "private_stratified_fixture_verification_manifest",
         "source_id": "sportsapipro", "requested_date_utc": target, "frame_sha256": frame_hash,
+        "snapshot_captured_at_utc": captured_at,
         "seed": seed, "selection_design": summary["sampling_method"],
         "design_weight_definition": summary["design_weight"], "tier_caveat": summary["tier_caveat"],
         "verification_state": "PENDING_INDEPENDENT_VERIFICATION", "sample": sample,
@@ -220,6 +241,8 @@ def write_outputs(evidence_dir, output_dir, source_run_id, seed):
         f"- Requested UTC date: {summary['requested_date_utc']}",
         f"- Eligible frame: {summary['frame_event_count']:,} events",
         f"- Sample: {summary['sample_event_count']:,} events across {summary['strata_count']:,} non-empty strata",
+        f"- Snapshot captured at: {summary['snapshot_captured_at_utc']}",
+        f"- Future-kickoff status anomalies: {summary['temporal_status_anomaly_count_in_frame']} in frame; {summary['temporal_status_anomaly_count_in_sample']} in sample",
         f"- Countries: {summary['country_count_in_sample']} of {summary['country_count_in_frame']}",
         f"- Unmapped country-code events: {summary['unmapped_country_event_count']} in frame; {summary['unmapped_country_sample_count']} in sample",
         f"- Unique competitions: {summary['unique_competitions_in_sample']} of {summary['unique_competitions_in_frame']}",
