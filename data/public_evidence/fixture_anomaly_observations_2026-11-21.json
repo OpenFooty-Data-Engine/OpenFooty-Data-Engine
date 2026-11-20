@@ -2869,6 +2869,194 @@
           ]
         }
       }
+    },
+    {
+      "fixture": {
+        "home_team_name": "Stellenbosch",
+        "away_team_name": "Orlando Pirates",
+        "tournament_name": "Knockout Cup",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "psl",
+              "source_family_id": "unresolved:psl",
+              "independence_status": "unknown",
+              "url": "https://www.psl.co.za/matchcentre?tournament=carling-knockout",
+              "retrieved_at_utc": "2026-11-20T23:17:00Z",
+              "observed_value": "Stellenbosch FC",
+              "observation_note": "The official PSL match centre uses Stellenbosch FC; provider omits the FC suffix."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "psl",
+              "source_family_id": "unresolved:psl",
+              "independence_status": "unknown",
+              "url": "https://www.psl.co.za/matchcentre?tournament=carling-knockout",
+              "retrieved_at_utc": "2026-11-20T23:17:00Z",
+              "observed_value": "Orlando Pirates",
+              "observation_note": "Official PSL match centre identifies Orlando Pirates as the away team."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "psl",
+              "source_family_id": "unresolved:psl",
+              "independence_status": "unknown",
+              "url": "https://www.psl.co.za/tournament/carling-knockout",
+              "retrieved_at_utc": "2026-11-20T23:17:00Z",
+              "observed_value": "Carling Knockout Cup",
+              "observation_note": "Official PSL tournament name; provider uses the shorter label Knockout Cup."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "psl",
+              "source_family_id": "unresolved:psl",
+              "independence_status": "unknown",
+              "url": "https://www.psl.co.za/matchcentre?tournament=carling-knockout",
+              "retrieved_at_utc": "2026-11-20T23:17:00Z",
+              "observed_value": "Moses Mabhida Stadium, Durban, South Africa",
+              "observation_note": "Official PSL fixture listing identifies the Durban venue in South Africa."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "psl",
+              "source_family_id": "unresolved:psl",
+              "independence_status": "unknown",
+              "url": "https://www.psl.co.za/matchcentre?tournament=carling-knockout",
+              "retrieved_at_utc": "2026-11-20T23:17:00Z",
+              "observed_value": "21 Nov 15:30 - Moses Mabhida Stadium, Durban",
+              "observation_note": "15:30 South Africa Standard Time (UTC+02:00) converts to 13:30 UTC, matching the provider."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "psl",
+              "source_family_id": "unresolved:psl",
+              "independence_status": "unknown",
+              "url": "https://www.psl.co.za/matchcentre?tournament=carling-knockout",
+              "retrieved_at_utc": "2026-11-20T23:17:00Z",
+              "observed_value": "21 Nov 2026: Stellenbosch FC vs Orlando Pirates, 15:30",
+              "observation_note": "Official PSL tournament fixture listing shows the match as scheduled."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "Kenya Police",
+        "away_team_name": "APS Bomet FC",
+        "tournament_name": "Premier League",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "sportpesa-league",
+              "source_family_id": "unresolved:sportpesa-league",
+              "independence_status": "unknown",
+              "url": "https://footballkenya.org/sportpesa-league/match/kenya-police-vs-aps-bomet-21-nov-2026",
+              "retrieved_at_utc": "2026-11-20T23:17:00Z",
+              "observed_value": "Kenya Police",
+              "observation_note": "Official SportPesa League match centre identifies Kenya Police as the home team."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "sportpesa-league",
+              "source_family_id": "unresolved:sportpesa-league",
+              "independence_status": "unknown",
+              "url": "https://footballkenya.org/sportpesa-league/match/kenya-police-vs-aps-bomet-21-nov-2026",
+              "retrieved_at_utc": "2026-11-20T23:17:00Z",
+              "observed_value": "APS Bomet",
+              "observation_note": "Official SportPesa League match centre identifies APS Bomet as the away team."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "sportpesa-league",
+              "source_family_id": "unresolved:sportpesa-league",
+              "independence_status": "unknown",
+              "url": "https://footballkenya.org/sportpesa-league/match/kenya-police-vs-aps-bomet-21-nov-2026",
+              "retrieved_at_utc": "2026-11-20T23:17:00Z",
+              "observed_value": "SportPesa League 2026/27, Matchweek 8",
+              "observation_note": "Official league site identifies SportPesa League 2026/27; provider uses the generic label Premier League."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "sportpesa-league",
+              "source_family_id": "unresolved:sportpesa-league",
+              "independence_status": "unknown",
+              "url": "https://footballkenya.org/sportpesa-league/match/kenya-police-vs-aps-bomet-21-nov-2026",
+              "retrieved_at_utc": "2026-11-20T23:17:00Z",
+              "observed_value": "Police Sacco Grounds, Nairobi, Kenya",
+              "observation_note": "Official match centre identifies the venue in Nairobi, Kenya."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "mismatch",
+          "evidence": [
+            {
+              "source_id": "sportpesa-league",
+              "source_family_id": "unresolved:sportpesa-league",
+              "independence_status": "unknown",
+              "url": "https://footballkenya.org/sportpesa-league/match/kenya-police-vs-aps-bomet-21-nov-2026",
+              "retrieved_at_utc": "2026-11-20T23:17:00Z",
+              "observed_value": "15:00 Kick-off (EAT), Saturday 21 November 2026",
+              "observation_note": "15:00 EAT (UTC+03:00) converts to 12:00 UTC, 30 minutes earlier than the provider snapshot's 12:30 UTC. Date agrees; kickoff time differs by 30 minutes."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "sportpesa-league",
+              "source_family_id": "unresolved:sportpesa-league",
+              "independence_status": "unknown",
+              "url": "https://footballkenya.org/sportpesa-league/match/kenya-police-vs-aps-bomet-21-nov-2026",
+              "retrieved_at_utc": "2026-11-20T23:17:00Z",
+              "observed_value": "Saturday, 21 November 2026, Matchweek 8; lineups not yet published",
+              "observation_note": "The official league match centre lists the upcoming fixture; provider notstarted status is consistent."
+            }
+          ]
+        }
+      }
     }
   ]
 }
