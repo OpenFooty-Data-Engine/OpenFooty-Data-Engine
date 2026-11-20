@@ -1,6 +1,6 @@
 # OpenFooty Data Engine — Progress Tracker
 
-Last reconciled: 2026-11-20 (UTC; PRs #210–#214 and #218 merged; OpenLigaDB target collection expanded; main CI and Ruff verified)
+Last reconciled: 2026-11-20 (UTC; PRs #210–#214 and #218–#219 merged; OpenLigaDB targets expanded; StatsBomb inventory verified; CI and Ruff passed)
 Repository: [CyGhJa002/OpenFooty-Data-Engine](https://github.com/CyGhJa002/OpenFooty-Data-Engine)
 
 This tracker records implementation separately from verification. Statuses are evidence-based and must not be upgraded merely because code has been committed.
@@ -36,6 +36,14 @@ PR #218 merged to `main` as `49fed9f724e268b49af937831e215c99194c4830`. The recu
 The collector now reports configured, catalogue-present and catalogue-missing shortcuts separately, and attempts full-season provider-native observations for every present target when its current-group change marker changes or a forced refresh is requested. A mocked integration test covers all eight observed target competitions. PR validation run [44738611502](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44738611502) passed the test suite and Ruff; the live source-smoke jobs were skipped because this was a pull-request run.
 
 This expands quarantined observation coverage only. La Liga roster contamination, UEFA duplicate/conflicting result rows and World Cup `Unknown` result semantics remain held. No observation is promoted to canonical fixtures/results, standings, training or prediction. OpenLigaDB does not provide the detailed match-statistics and player datasets needed by Layers 7–8.
+
+## StatsBomb Open Data full inventory — PR #219 merged
+
+PR #219 merged to `main` as `a8e84a8c8e6d67f2cfd67ffbadeefff911eb0bdc`. The capability matrix and evidence review now record the pinned public repository inventory: 80 competition-season entries across 24 competitions; 4,235 event files, 4,235 lineup files, 426 selected-match 360 files, 80 match-metadata files and one competition catalogue (8,977 files; 16,126,670,930 declared bytes).
+
+The catalogue includes historical target-competition datasets for Premier League, La Liga, Bundesliga, Serie A, Ligue 1, Champions League, Europa League, AFCON and FIFA World Cup. It is not a current-season/future-fixture feed. This inventory is based on the upstream Git tree and catalogue metadata; bulk payloads have not been downloaded or integrity-audited. StatsBomb remains restricted to non-commercial research with attribution. The next implementation is a resumable, competition-aware downloader that preserves raw files, hashes and per-file provenance in research-only storage; no canonical ingestion or production prediction use is approved.
+
+PR validation run [44738830141](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44738830141) passed tests and Ruff. Live-source smoke jobs were skipped for the documentation-only pull request.
 
 ## Layer status
 
