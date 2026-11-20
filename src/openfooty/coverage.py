@@ -17,6 +17,7 @@ EXPECTED_DATASETS = (
     "matchdays",
     "result_types",
     "standings",
+    "group_standings",
     "team_performance",
     "match_statistics",
     "player_statistics",
