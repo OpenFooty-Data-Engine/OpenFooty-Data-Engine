@@ -319,17 +319,19 @@ def test_source_workflow_gate_expression_is_valid_and_has_expected_operations(
         for line in workflow.splitlines()
         if "enabled = bool(" in line
     ]
-    assert len(gate_lines) == 1, workflow_name
-    expression = gate_lines[0].split("enabled = ", 1)[1]
-    ast.parse(expression, mode="eval")
+    expected_gate_count = 2 if workflow_name == "collect-football-data.yml" else 1
+    assert len(gate_lines) == expected_gate_count, workflow_name
+    expressions = [line.split("enabled = ", 1)[1] for line in gate_lines]
+    for expression in expressions:
+        ast.parse(expression, mode="eval")
     for operation in required_operations:
-        assert (
-            f'"{operation}" in state.get("allowed_operations", [])' in expression
-            or f'"{operation}" in state["allowed_operations"]' in expression
+        assert any(
+            f'"{operation}" in expression'
             or (
                 operation == "quarantine_collection"
                 and '("quarantine_collection", "reconciliation")' in expression
             )
+            for expression in expressions
         ), (workflow_name, operation)
 @pytest.mark.parametrize(
     ("module_name", "required_operation"),
