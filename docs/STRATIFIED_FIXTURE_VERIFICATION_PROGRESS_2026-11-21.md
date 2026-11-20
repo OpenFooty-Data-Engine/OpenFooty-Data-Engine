@@ -15,7 +15,7 @@
 
 [PR #277](https://github.com/CyGhJa002/OpenFooty-Data-Engine/pull/277) added a private field-level summary to the Actions artifact.
 
-Latest offline workflow run: [#44828013969](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44828013969), artifact `sportsapipro-stratified-fixture-sample-44828013969` (ID `14674027830`).
+Latest offline workflow run: [#44828569812](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44828569812), artifact `sportsapipro-stratified-fixture-sample-44828569812` (ID `14674778150`).
 
 The private artifact contains 548 manifest rows, 548 six-field templates, 548 verification records and a machine-readable verification summary. Seven sampled anomaly records contain source evidence:
 
@@ -54,6 +54,7 @@ At 01:10 EAT, the first natural freshness capture (06:00 UTC / 09:00 EAT) is not
 - [PR #271] also adds a deterministic private verification-template generator and includes the template in the stratified-sample Actions artifact.
 - [PR #274](https://github.com/CyGhJa002/OpenFooty-Data-Engine/pull/274) records new public publisher disclosures for Stadiro/SportStatsAPI, TopikoScore, Sofascore and CheckLive. These findings do not establish event-level technical independence; no source family was upgraded to `verified_independent`.
 - [PR #282](https://github.com/CyGhJa002/OpenFooty-Data-Engine/pull/282) corrected the Mineros evidence join to use the provider's exact `tournament_name` (`Grupo 4`) separately from `unique_tournament_name` (`Liga TDP Femenil`); the offline workflow then completed successfully.
+- [PR #284](https://github.com/CyGhJa002/OpenFooty-Data-Engine/pull/284) added the final FSHF not-found evidence record for Dymbëdhëta–Antigonean; the exact pairing/kickoff/status remain `not_found` within the three official weekly reports reviewed.
 
 ### Private verification template generated and checked
 
