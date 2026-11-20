@@ -138,4 +138,4 @@ def test_cli_schedule_diff_writes_valid_json_report(tmp_path, monkeypatch, capsy
     printed = json.loads(capsys.readouterr().out)
     assert saved["summary"]["added_events"] == 1
     assert printed["summary"]["added_events"] == 1
-    assert saved["provider_requests_attempted"] if "provider_requests_attempted" in saved else True
+    assert saved["provider_requests_attempted"] == 0
