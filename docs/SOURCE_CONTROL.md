@@ -42,7 +42,8 @@ openfooty source-check statsbomb noncommercial_research
 | Source | Initial switch | Permitted operation |
 |---|---:|---|
 | 11footy | ON | Qualification only |
-| OpenLigaDB | ON | Qualification, quarantined collection, reconciliation |\n| OpenFootball | ON | Current-season collection and separate quarantine collection |
+| OpenLigaDB | ON | Qualification, quarantined collection, reconciliation |
+| OpenFootball | ON | Current-season collection and separate quarantine collection |
 | openplay | ON | Qualification only |
 | StatsBomb | ON | Qualification and non-commercial research within its terms |
 | Football-Data.co.uk | ON | Qualification and permission follow-up only |
