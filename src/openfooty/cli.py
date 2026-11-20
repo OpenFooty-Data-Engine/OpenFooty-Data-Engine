@@ -185,6 +185,14 @@ def main() -> None:
         for item in catalogue["competitions"]:
             print(f"{item['competition_id']}: {item['name']} ({item['season_id']}; {item['path']})")
     elif args.command == "collect-openfootball":
+        from .source_control import require_source_operation, SourceControlError
+
+        try:
+            require_source_operation("openfootball", "collection")
+        except (SourceControlError, KeyError) as error:
+            print(json.dumps({"source_id": "openfootball", "status": getattr(error, "status", "SOURCE_OPERATION_BLOCKED"), "provider_requests_attempted": 0, "decision": "SKIPPED_OR_BLOCKED"}))
+            raise SystemExit(2) from error
+
         from .adapters.openfootball import OpenFootballAdapter
         from .adapters.openfootball_git import OpenFootballGitSource
         from .csv_store import CsvStore
@@ -215,6 +223,14 @@ def main() -> None:
         print("CSV row counts: " + ", ".join(f"{dataset}={count}" for dataset, count in sorted(row_counts.items())))
         _write_audit(store, catalogue, args.data_dir)
     elif args.command == "collect-openfootball-text":
+        from .source_control import require_source_operation, SourceControlError
+
+        try:
+            require_source_operation("openfootball", "quarantine_collection")
+        except (SourceControlError, KeyError) as error:
+            print(json.dumps({"source_id": "openfootball", "status": getattr(error, "status", "SOURCE_OPERATION_BLOCKED"), "provider_requests_attempted": 0, "decision": "SKIPPED_OR_BLOCKED"}))
+            raise SystemExit(2) from error
+
         from datetime import date, datetime, timezone
 
         from .adapters.openfootball_text import OpenFootballTextAdapter
