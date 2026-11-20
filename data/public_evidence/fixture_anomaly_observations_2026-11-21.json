@@ -703,6 +703,1304 @@
           ]
         }
       }
+    },
+    {
+      "fixture": {
+        "home_team_name": "United",
+        "away_team_name": "Al-Wahda FC",
+        "tournament_name": "Pro League",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "united-fc",
+              "source_family_id": "unresolved:united-fc",
+              "independence_status": "unknown",
+              "url": "https://utdfc.ae/en/matches/upcoming",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "United FC",
+              "observation_note": "Official club schedule uses the full club name United FC; provider omits FC."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "united-fc",
+              "source_family_id": "unresolved:united-fc",
+              "independence_status": "unknown",
+              "url": "https://utdfc.ae/en/matches/upcoming",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Al Wahda",
+              "observation_note": "Official club schedule renders the opponent as Al Wahda; provider includes the FC suffix."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "united-fc",
+              "source_family_id": "unresolved:united-fc",
+              "independence_status": "unknown",
+              "url": "https://utdfc.ae/en/matches/upcoming",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "ADNOC Pro League · 2026/27 Season",
+              "observation_note": "Official club schedule identifies the competition and season."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "united-fc",
+              "source_family_id": "unresolved:united-fc",
+              "independence_status": "unknown",
+              "url": "https://utdfc.ae/en/matches/upcoming",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Rashid Stadium, Dubai, United Arab Emirates",
+              "observation_note": "Official club schedule identifies the Dubai venue."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "united-fc",
+              "source_family_id": "unresolved:united-fc",
+              "independence_status": "unknown",
+              "url": "https://utdfc.ae/en/matches/upcoming",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Saturday 21 November 2026, 19:25 UAE local time",
+              "observation_note": "UAE local time is UTC+04:00; 19:25 converts to 15:25 UTC, matching the provider snapshot."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "adjudication": "scheduled",
+          "evidence": [
+            {
+              "source_id": "united-fc",
+              "source_family_id": "unresolved:united-fc",
+              "independence_status": "unknown",
+              "url": "https://utdfc.ae/en/matches/upcoming",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Sat 21 Nov · United FC vs Al Wahda · 19:25 · Rashid Stadium",
+              "observation_note": "The official club fixture page lists the match as upcoming, not completed."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "KF Teuta Durrës",
+        "away_team_name": "KF Laçi",
+        "tournament_name": "Kategoria Superiore",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "fshf",
+              "source_family_id": "unresolved:fshf",
+              "independence_status": "unknown",
+              "url": "https://fshf.org/sq/rikthehet-abissnet-superiore-java-e-12-te-nis-te-premten-dhe-mbyllet-te-diele/",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Teuta",
+              "observation_note": "FSHF's official fixture preview uses Teuta; provider uses KF Teuta Durrës."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "fshf",
+              "source_family_id": "unresolved:fshf",
+              "independence_status": "unknown",
+              "url": "https://fshf.org/sq/rikthehet-abissnet-superiore-java-e-12-te-nis-te-premten-dhe-mbyllet-te-diele/",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "KF Laçi",
+              "observation_note": "Exact away-team label in the official FSHF fixture listing."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "fshf",
+              "source_family_id": "unresolved:fshf",
+              "independence_status": "unknown",
+              "url": "https://fshf.org/sq/abissnet-superiore-percaktohet-kalendari-nga-java-e-12-te-deri-ne-javen-e-18-te/",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Abissnet Superiore, Java 12",
+              "observation_note": "Official FSHF names the top division Abissnet Superiore; provider's competition fields use Kategoria Superiore / Abissnet Superiore."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "fshf",
+              "source_family_id": "unresolved:fshf",
+              "independence_status": "unknown",
+              "url": "https://fshf.org/sq/rikthehet-abissnet-superiore-java-e-12-te-nis-te-premten-dhe-mbyllet-te-diele/",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Federata Shqiptare e Futbollit; Albanian Abissnet Superiore",
+              "observation_note": "Official Albanian federation schedule."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "fshf",
+              "source_family_id": "unresolved:fshf",
+              "independence_status": "unknown",
+              "url": "https://fshf.org/sq/rikthehet-abissnet-superiore-java-e-12-te-nis-te-premten-dhe-mbyllet-te-diele/",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Teuta – KF Laçi, 21 November 2026, 16:00 Albania local time",
+              "observation_note": "Albania is UTC+01:00 on this date; 16:00 converts to 15:00 UTC, matching the provider snapshot."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "adjudication": "scheduled",
+          "evidence": [
+            {
+              "source_id": "fshf",
+              "source_family_id": "unresolved:fshf",
+              "independence_status": "unknown",
+              "url": "https://fshf.org/sq/rikthehet-abissnet-superiore-java-e-12-te-nis-te-premten-dhe-mbyllet-te-diele/",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Java 12: Teuta – KF Laçi, 21.11.2026, 16:00",
+              "observation_note": "Official FSHF preview lists the fixture as scheduled for the upcoming matchweek."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "Interclube Luanda",
+        "away_team_name": "Atlético Petróleos de Luanda",
+        "tournament_name": "Girabola",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "girabola",
+              "source_family_id": "unresolved:ancaf-girabola",
+              "independence_status": "unknown",
+              "url": "https://www.ligaunitelgirabola.com/competicao/2026-27?tab=calendario",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Interclube",
+              "observation_note": "Official Girabola calendar uses Interclube; provider adds Luanda."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "girabola",
+              "source_family_id": "unresolved:ancaf-girabola",
+              "independence_status": "unknown",
+              "url": "https://www.ligaunitelgirabola.com/competicao/2026-27?tab=calendario",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Petro de Luanda",
+              "observation_note": "Official calendar uses the short club name Petro de Luanda."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "girabola",
+              "source_family_id": "unresolved:ancaf-girabola",
+              "independence_status": "unknown",
+              "url": "https://www.ligaunitelgirabola.com/competicao/2026-27?tab=calendario",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Liga Unitel Girabola · Época 2026/27",
+              "observation_note": "Official organizer calendar identifies the competition and season."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "girabola",
+              "source_family_id": "unresolved:ancaf-girabola",
+              "independence_status": "unknown",
+              "url": "https://www.ligaunitelgirabola.com/competicao/2026-27?tab=calendario",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Liga Unitel Girabola, Angola; Estádio 22 de Junho, Luanda",
+              "observation_note": "Official Angolan league calendar and venue."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "girabola",
+              "source_family_id": "unresolved:ancaf-girabola",
+              "independence_status": "unknown",
+              "url": "https://www.ligaunitelgirabola.com/competicao/2026-27?tab=calendario",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Interclube – Petro de Luanda, Saturday 21 November, 16:00 Angola local time",
+              "observation_note": "Angola is UTC+01:00; 16:00 converts to 15:00 UTC, matching the provider snapshot."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "adjudication": "scheduled",
+          "evidence": [
+            {
+              "source_id": "girabola",
+              "source_family_id": "unresolved:ancaf-girabola",
+              "independence_status": "unknown",
+              "url": "https://www.ligaunitelgirabola.com/competicao/2026-27?tab=calendario",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Interclube – Petro de Luanda, 21/11, 16:00, no score shown",
+              "observation_note": "Official 2026/27 Girabola calendar lists the fixture as upcoming."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "Şamaxı FK",
+        "away_team_name": "Turan Tovuz",
+        "tournament_name": "Premier League",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "affa",
+              "source_family_id": "unresolved:affa-pfl",
+              "independence_status": "unknown",
+              "url": "https://www.affa.az/index.php/news/misli-premyer-liqas-xii-turun-tyinatlar/81878",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Şamaxı",
+              "observation_note": "AFFA's referee appointments use Şamaxı; provider adds FK."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "affa",
+              "source_family_id": "unresolved:affa-pfl",
+              "independence_status": "unknown",
+              "url": "https://www.affa.az/index.php/news/misli-premyer-liqas-xii-turun-tyinatlar/81878",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Turan Tovuz",
+              "observation_note": "Exact away-team label in the official AFFA notice."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "affa",
+              "source_family_id": "unresolved:affa-pfl",
+              "independence_status": "unknown",
+              "url": "https://www.affa.az/index.php/news/misli-premyer-liqas-xii-turun-tyinatlar/81878",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Misli Premyer Liqası, XII tur",
+              "observation_note": "Official AFFA competition name; provider's tournament name is Premier League with unique name Misli Premier League."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "affa",
+              "source_family_id": "unresolved:affa-pfl",
+              "independence_status": "unknown",
+              "url": "https://www.affa.az/index.php/news/misli-premyer-liqas-xii-turun-tyinatlar/81878",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "AFFA official notice; Şamaxı şəhər stadionu, Azerbaijan",
+              "observation_note": "Official Azerbaijan Football Federation appointment notice and venue."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "affa",
+              "source_family_id": "unresolved:affa-pfl",
+              "independence_status": "unknown",
+              "url": "https://www.affa.az/index.php/news/misli-premyer-liqas-xii-turun-tyinatlar/81878",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "21 November 2026, 14:30 Baku local time",
+              "observation_note": "Baku is UTC+04:00; 14:30 converts to 10:30 UTC."
+            },
+            {
+              "source_id": "pfl",
+              "source_family_id": "unresolved:affa-pfl",
+              "independence_status": "unknown",
+              "url": "https://pfl.az/t%C9%99qvim",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Şamaxı – Turan Tovuz, 21 November 2026, 14:30",
+              "observation_note": "PFL calendar independently presents the same published local kickoff, but both publishers are retained in one unresolved competition-authority family."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "adjudication": "scheduled",
+          "evidence": [
+            {
+              "source_id": "affa",
+              "source_family_id": "unresolved:affa-pfl",
+              "independence_status": "unknown",
+              "url": "https://www.affa.az/index.php/news/misli-premyer-liqas-xii-turun-tyinatlar/81878",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "21 noyabr: Şamaxı – Turan Tovuz, 14:30",
+              "observation_note": "Official AFFA referee appointments confirm the scheduled match."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "Central Coast Mariners",
+        "away_team_name": "Perth Glory",
+        "tournament_name": "A-League Men",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "ccmariners",
+              "source_family_id": "unresolved:ccmariners",
+              "independence_status": "unknown",
+              "url": "https://ccmariners.com.au/news/mariners-own-diesel-herrington-makes-socceroos-debut/",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Central Coast Mariners",
+              "observation_note": "Official home-club preview identifies Central Coast Mariners."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "perthglory",
+              "source_family_id": "unresolved:perthglory",
+              "independence_status": "unknown",
+              "url": "https://perthglory.com.au/news/alm-match-preview-refreshed-glory-ready-to-replicate-home-success-on-the-road/",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Perth Glory",
+              "observation_note": "Official away-club preview identifies Perth Glory."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "perthglory",
+              "source_family_id": "unresolved:perthglory",
+              "independence_status": "unknown",
+              "url": "https://perthglory.com.au/news/alm-match-preview-refreshed-glory-ready-to-replicate-home-success-on-the-road/",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "A-League 2026/27 Matchweek 5",
+              "observation_note": "Official club preview identifies the A-League Men matchweek."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "ccmariners",
+              "source_family_id": "unresolved:ccmariners",
+              "independence_status": "unknown",
+              "url": "https://ccmariners.com.au/news/mariners-own-diesel-herrington-makes-socceroos-debut/",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Polytec Stadium, Gosford, Australia",
+              "observation_note": "Official home club identifies its Gosford home venue."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "ccmariners",
+              "source_family_id": "unresolved:ccmariners",
+              "independence_status": "unknown",
+              "url": "https://ccmariners.com.au/news/mariners-own-diesel-herrington-makes-socceroos-debut/",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Saturday 21 November 2026, 5:00pm AEDT",
+              "observation_note": "AEDT is UTC+11:00; 17:00 converts to 06:00 UTC."
+            },
+            {
+              "source_id": "perthglory",
+              "source_family_id": "unresolved:perthglory",
+              "independence_status": "unknown",
+              "url": "https://perthglory.com.au/news/alm-match-preview-refreshed-glory-ready-to-replicate-home-success-on-the-road/",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Saturday 21 November 2026, 2:00pm AWST",
+              "observation_note": "AWST is UTC+08:00; 14:00 converts to the same 06:00 UTC instant."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "adjudication": "scheduled",
+          "evidence": [
+            {
+              "source_id": "perthglory",
+              "source_family_id": "unresolved:perthglory",
+              "independence_status": "unknown",
+              "url": "https://perthglory.com.au/news/alm-match-preview-refreshed-glory-ready-to-replicate-home-success-on-the-road/",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Central Coast Mariners v Perth Glory, Saturday 21 November 2026",
+              "observation_note": "Official match preview lists the upcoming fixture."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "1. FC Nürnberg",
+        "away_team_name": "Eintracht Braunschweig",
+        "tournament_name": "2. Bundesliga",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "dfb",
+              "source_family_id": "unresolved:dfb",
+              "independence_status": "unknown",
+              "url": "https://datencenter.dfb.de/competitions/3/seasons/current/current_matchweek?datacenter_name=datencenter",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "1. FC Nürnberg",
+              "observation_note": "Official DFB Datencenter fixture listing."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "dfb",
+              "source_family_id": "unresolved:dfb",
+              "independence_status": "unknown",
+              "url": "https://datencenter.dfb.de/competitions/3/seasons/current/current_matchweek?datacenter_name=datencenter",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Eintracht Braunschweig",
+              "observation_note": "Official DFB Datencenter fixture listing."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "dfb",
+              "source_family_id": "unresolved:dfb",
+              "independence_status": "unknown",
+              "url": "https://datencenter.dfb.de/competitions/3/seasons/current/current_matchweek?datacenter_name=datencenter",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "2. Bundesliga 2026/27, Spieltag 12",
+              "observation_note": "Official DFB competition and matchday label."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "dfb",
+              "source_family_id": "unresolved:dfb",
+              "independence_status": "unknown",
+              "url": "https://datencenter.dfb.de/competitions/3/seasons/current/current_matchweek?datacenter_name=datencenter",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "DFB Datencenter, 2. Bundesliga Germany",
+              "observation_note": "Official German Football Association competition data."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "dfb",
+              "source_family_id": "unresolved:dfb",
+              "independence_status": "unknown",
+              "url": "https://datencenter.dfb.de/competitions/3/seasons/current/current_matchweek?datacenter_name=datencenter",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Samstag, 21.11.2026 13:00 Uhr",
+              "observation_note": "Germany is UTC+01:00 on this date; 13:00 CET converts to 12:00 UTC."
+            },
+            {
+              "source_id": "dfb-nuernberg",
+              "source_family_id": "unresolved:dfb",
+              "independence_status": "unknown",
+              "url": "https://datencenter.dfb.de/teams/1-fc-nuernberg",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Samstag, 21.11.2026 13:00 Uhr: 1. FC Nürnberg – Eintracht Braunschweig",
+              "observation_note": "The official Nürnberg team schedule gives the same local kickoff."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "adjudication": "scheduled",
+          "evidence": [
+            {
+              "source_id": "dfb",
+              "source_family_id": "unresolved:dfb",
+              "independence_status": "unknown",
+              "url": "https://datencenter.dfb.de/competitions/3/seasons/current/current_matchweek?datacenter_name=datencenter",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "1. FC Nürnberg – Eintracht Braunschweig, 21.11.2026, -:-",
+              "observation_note": "Official DFB matchweek list shows the upcoming fixture with no score."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "Nantes",
+        "away_team_name": "Grenoble Foot 38",
+        "tournament_name": "Ligue 2",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "fcnantes",
+              "source_family_id": "unresolved:fcnantes",
+              "independence_status": "unknown",
+              "url": "https://www.fcnantes.com/articles/article2809.php?num=49929",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "FC Nantes",
+              "observation_note": "Official home-club postponement notice."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "gf38",
+              "source_family_id": "unresolved:gf38",
+              "independence_status": "unknown",
+              "url": "https://gf38.fr/fc-nantes-gf38-la-rencontre-reprogrammee-au-lundi-23-novembre-a-20h45/",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Grenoble Foot 38",
+              "observation_note": "Official away-club postponement notice."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "gf38",
+              "source_family_id": "unresolved:gf38",
+              "independence_status": "unknown",
+              "url": "https://gf38.fr/fc-nantes-gf38-la-rencontre-reprogrammee-au-lundi-23-novembre-a-20h45/",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "13e journée de Ligue 2 BKT",
+              "observation_note": "Official club notice identifies Ligue 2 BKT, matchday 13."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "fcnantes",
+              "source_family_id": "unresolved:fcnantes",
+              "independence_status": "unknown",
+              "url": "https://www.fcnantes.com/articles/article2809.php?num=49929",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Stade de la Beaujoire, Nantes, France",
+              "observation_note": "Official home club and venue in France."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "fcnantes",
+              "source_family_id": "unresolved:fcnantes",
+              "independence_status": "unknown",
+              "url": "https://www.fcnantes.com/articles/article2809.php?num=49929",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Originally Saturday 21 November 2026; rescheduled to Monday 23 November 20:45 local time",
+              "observation_note": "The Grenoble notice states the original kickoff was 21 Nov at 14:00 CET (=13:00 UTC), matching the provider. Replacement 23 Nov 20:45 CET (=19:45 UTC)."
+            },
+            {
+              "source_id": "gf38",
+              "source_family_id": "unresolved:gf38",
+              "independence_status": "unknown",
+              "url": "https://gf38.fr/fc-nantes-gf38-la-rencontre-reprogrammee-au-lundi-23-novembre-a-20h45/",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Initialement prévue le samedi 21 novembre à 14h; désormais lundi 23 novembre 2026 à 20h45",
+              "observation_note": "The official Grenoble notice explicitly states the original 14:00 local kickoff and replacement time."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "adjudication": "postponed",
+          "evidence": [
+            {
+              "source_id": "fcnantes",
+              "source_family_id": "unresolved:fcnantes",
+              "independence_status": "unknown",
+              "url": "https://www.fcnantes.com/articles/article2809.php?num=49929",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "The LFP moved FC Nantes–Grenoble from Saturday 21 Nov to Monday 23 Nov at 20:45 due to planned social movements.",
+              "observation_note": "Official home club reports the LFP postponement decision."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "Al-Ain U17",
+        "away_team_name": "Al-Wasl U17",
+        "tournament_name": "UAE U17 League A",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "uaefa",
+              "source_family_id": "unresolved:uaefa",
+              "independence_status": "unknown",
+              "url": "https://www.uaefa.ae/en/club/2",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Al-Ain U17",
+              "observation_note": "UAE FA club competition page identifies Al-Ain U17 as the opponent."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "alwasl",
+              "source_family_id": "unresolved:alwasl",
+              "independence_status": "unknown",
+              "url": "https://www.alwaslsc.ae/matches",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Al Wasl – Under 17 Years League (A) – 21-11-2026",
+              "observation_note": "Official Al Wasl match list identifies the club and U17 league fixture."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "alwasl",
+              "source_family_id": "unresolved:alwasl",
+              "independence_status": "unknown",
+              "url": "https://www.alwaslsc.ae/matches",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Under 17 Years League (A)",
+              "observation_note": "Official club uses the expanded competition name; provider label is UAE U17 League A."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "uaefa",
+              "source_family_id": "unresolved:uaefa",
+              "independence_status": "unknown",
+              "url": "https://www.uaefa.ae/en/club/2",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "UAE Football Association, United Arab Emirates",
+              "observation_note": "Official UAE FA club competition page."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "uncertain",
+          "evidence": [
+            {
+              "source_id": "uaefa",
+              "source_family_id": "unresolved:uaefa",
+              "independence_status": "unknown",
+              "url": "https://www.uaefa.ae/en/club/2",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Al Ain U17 – Al Wasl U17, 21 Nov 2026, 16:35 UAE local time",
+              "observation_note": "UAE local time UTC+04:00 converts to 12:35 UTC, matching the provider."
+            },
+            {
+              "source_id": "alwasl",
+              "source_family_id": "unresolved:alwasl",
+              "independence_status": "unknown",
+              "url": "https://www.alwaslsc.ae/matches",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Al Wasl – Al Ain, 21-11-2026 04:00 PM",
+              "observation_note": "Official Al Wasl match page displays 16:00 UAE local time (12:00 UTC), 35 minutes earlier. Do not choose between the two official displays."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "adjudication": "scheduled",
+          "evidence": [
+            {
+              "source_id": "alwasl",
+              "source_family_id": "unresolved:alwasl",
+              "independence_status": "unknown",
+              "url": "https://www.alwaslsc.ae/matches",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "21-11-2026: Al Wasl vs Al Ain, Under 17 Years League",
+              "observation_note": "Official club schedule lists the upcoming fixture."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "Newcastle Jets",
+        "away_team_name": "Adelaide United",
+        "tournament_name": "A-League, Women",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "adelaideunited",
+              "source_family_id": "unresolved:adelaideunited",
+              "independence_status": "unknown",
+              "url": "https://adelaideunited.com.au/news/ninja-a-league-women-fixture-updates/",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Newcastle Jets",
+              "observation_note": "Adelaide United's official notice identifies the away fixture against Newcastle Jets."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "adelaideunited",
+              "source_family_id": "unresolved:adelaideunited",
+              "independence_status": "unknown",
+              "url": "https://adelaideunited.com.au/news/ninja-a-league-women-fixture-updates/",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Adelaide United",
+              "observation_note": "Official club notice identifies Adelaide United as the visiting side."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "adelaideunited",
+              "source_family_id": "unresolved:adelaideunited",
+              "independence_status": "unknown",
+              "url": "https://adelaideunited.com.au/news/ninja-a-league-women-fixture-updates/",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Ninja A-League Women, Matchweek 6",
+              "observation_note": "Official competition name includes the Ninja sponsor and matchweek."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "adelaideunited",
+              "source_family_id": "unresolved:adelaideunited",
+              "independence_status": "unknown",
+              "url": "https://adelaideunited.com.au/news/ninja-a-league-women-fixture-updates/",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Newcastle Jets away fixture in the Australian Ninja A-League Women",
+              "observation_note": "Official Australian league club notice."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "uncertain",
+          "evidence": [
+            {
+              "source_id": "adelaideunited",
+              "source_family_id": "unresolved:adelaideunited",
+              "independence_status": "unknown",
+              "url": "https://adelaideunited.com.au/news/ninja-a-league-women-fixture-updates/",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Matchweek 6 fixture against Newcastle Jets scheduled for 21 November; original kickoff time not stated",
+              "observation_note": "The notice confirms the date and postponement but supplies no original kickoff time or replacement date/time."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "adjudication": "postponed",
+          "evidence": [
+            {
+              "source_id": "adelaideunited",
+              "source_family_id": "unresolved:adelaideunited",
+              "independence_status": "unknown",
+              "url": "https://adelaideunited.com.au/news/ninja-a-league-women-fixture-updates/",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "The 21 November away fixture against Newcastle Jets has been postponed due to stadium availability; new details to follow.",
+              "observation_note": "Official Adelaide United notice explicitly confirms postponement."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "Steaua București",
+        "away_team_name": "Chindia Târgoviște",
+        "tournament_name": "Liga II",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "csasteaua",
+              "source_family_id": "unresolved:csasteaua",
+              "independence_status": "unknown",
+              "url": "https://www.csasteaua.ro/bilete-pentru-partida-steaua-chindia-targoviste/",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Steaua București",
+              "observation_note": "Official CSA Steaua ticket notice."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "frf",
+              "source_family_id": "unresolved:frf",
+              "independence_status": "unknown",
+              "url": "https://www.frf.ro/recomandate/avancronica-etapa-14-liga-2-casa-pariurilor-liderul-chindia-merge-in-ghencea-poli-timisoara-deplasare-la-suceava/",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Chindia Târgoviște",
+              "observation_note": "Official FRF matchweek preview."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "frf",
+              "source_family_id": "unresolved:frf",
+              "independence_status": "unknown",
+              "url": "https://www.frf.ro/recomandate/avancronica-etapa-14-liga-2-casa-pariurilor-liderul-chindia-merge-in-ghencea-poli-timisoara-deplasare-la-suceava/",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Liga 2 Casa Pariurilor, etapa 14",
+              "observation_note": "Official FRF competition and round label; provider tournament label is Liga II."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "frf",
+              "source_family_id": "unresolved:frf",
+              "independence_status": "unknown",
+              "url": "https://www.frf.ro/recomandate/avancronica-etapa-14-liga-2-casa-pariurilor-liderul-chindia-merge-in-ghencea-poli-timisoara-deplasare-la-suceava/",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Federația Română de Fotbal, Romania",
+              "observation_note": "Official Romanian Football Federation schedule."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "uncertain",
+          "evidence": [
+            {
+              "source_id": "frf",
+              "source_family_id": "unresolved:frf",
+              "independence_status": "unknown",
+              "url": "https://www.frf.ro/recomandate/avancronica-etapa-14-liga-2-casa-pariurilor-liderul-chindia-merge-in-ghencea-poli-timisoara-deplasare-la-suceava/",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Monday 23 November 2026, 17:00 local time",
+              "observation_note": "Romania is UTC+02:00; replacement kickoff converts to 15:00 UTC. The source does not state the original 21-November kickoff time."
+            },
+            {
+              "source_id": "csasteaua",
+              "source_family_id": "unresolved:csasteaua",
+              "independence_status": "unknown",
+              "url": "https://www.csasteaua.ro/bilete-pentru-partida-steaua-chindia-targoviste/",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Match on 23 November 2026",
+              "observation_note": "Official club ticket notice confirms the replacement date, not the original time."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "adjudication": "postponed",
+          "evidence": [
+            {
+              "source_id": "frf",
+              "source_family_id": "unresolved:frf",
+              "independence_status": "unknown",
+              "url": "https://www.frf.ro/recomandate/avancronica-etapa-14-liga-2-casa-pariurilor-liderul-chindia-merge-in-ghencea-poli-timisoara-deplasare-la-suceava/",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Etapa 14: Steaua București – Chindia Târgoviște, Monday 23 November 17:00",
+              "observation_note": "Official FRF round preview confirms the rescheduled fixture."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "Sporting Lagos FC",
+        "away_team_name": "Rivers United",
+        "tournament_name": "Premier League",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "punch",
+              "source_family_id": "unresolved:punch",
+              "independence_status": "unknown",
+              "url": "https://punchng.com/sporting-rivers-united-clash-postponed-indefinitely/",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Sporting Lagos",
+              "observation_note": "PUNCH reports the Matchday 12 fixture using the short club name."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "punch",
+              "source_family_id": "unresolved:punch",
+              "independence_status": "unknown",
+              "url": "https://punchng.com/sporting-rivers-united-clash-postponed-indefinitely/",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Rivers United",
+              "observation_note": "PUNCH reports Rivers United as the away side."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "sportnewsafrica",
+              "source_family_id": "unresolved:sportnewsafrica",
+              "independence_status": "unknown",
+              "url": "https://sportnewsafrica.com/en/alerts/npfl-sporting-lagos-v-rivers-united-moved-to-2-december/",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Nigeria Premier Football League (NPFL), Matchday 12",
+              "observation_note": "SportNewsAfrica identifies the competition as NPFL; provider tournament label is Premier League with EuroMatch Nigeria Premier Football League unique name."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "punch",
+              "source_family_id": "unresolved:punch",
+              "independence_status": "unknown",
+              "url": "https://punchng.com/sporting-rivers-united-clash-postponed-indefinitely/",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Mobolaji Johnson Arena, Onikan Stadium, Lagos, Nigeria",
+              "observation_note": "The source identifies the Lagos venue and Nigerian league."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "mismatch",
+          "evidence": [
+            {
+              "source_id": "sportnewsafrica",
+              "source_family_id": "unresolved:sportnewsafrica",
+              "independence_status": "unknown",
+              "url": "https://sportnewsafrica.com/en/alerts/npfl-sporting-lagos-v-rivers-united-moved-to-2-december/",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Originally scheduled Wednesday 18 November 2026; moved to Wednesday 2 December 2026",
+              "observation_note": "Provider snapshot has 21-Nov-2026T18:00:00Z, which matches neither the reported original date nor the replacement date; no kickoff time is supplied."
+            },
+            {
+              "source_id": "punch",
+              "source_family_id": "unresolved:punch",
+              "independence_status": "unknown",
+              "url": "https://punchng.com/sporting-rivers-united-clash-postponed-indefinitely/",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Matchday 12 fixture postponed indefinitely; new date to be announced",
+              "observation_note": "PUNCH's earlier report confirms postponement but gives no replacement time."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "adjudication": "postponed",
+          "evidence": [
+            {
+              "source_id": "punch",
+              "source_family_id": "unresolved:punch",
+              "independence_status": "unknown",
+              "url": "https://punchng.com/sporting-rivers-united-clash-postponed-indefinitely/",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "The NPFL Matchday 12 fixture between Sporting Lagos and Rivers United has been postponed indefinitely.",
+              "observation_note": "PUNCH reports the NPFL's official X announcement; direct capture of the original club social post is not available."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "FC Koper",
+        "away_team_name": "NK Aluminij Kidričevo",
+        "tournament_name": "PrvaLiga",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "nzs",
+              "source_family_id": "unresolved:nzs",
+              "independence_status": "unknown",
+              "url": "https://www.nzs.si/podrocja/novinarji/novice/pred-tekmo-koper-aluminij-431042",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Koper",
+              "observation_note": "Official NZS match preview."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "nzs",
+              "source_family_id": "unresolved:nzs",
+              "independence_status": "unknown",
+              "url": "https://www.nzs.si/podrocja/novinarji/novice/pred-tekmo-koper-aluminij-431042",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Aluminij Kidričevo",
+              "observation_note": "Official NZS match preview."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "nzs",
+              "source_family_id": "unresolved:nzs",
+              "independence_status": "unknown",
+              "url": "https://www.nzs.si/podrocja/novinarji/novice/pred-tekmo-koper-aluminij-431042",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Prva Liga Telemach, 16. krog",
+              "observation_note": "Official competition name and round; provider uses PrvaLiga."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "nzs",
+              "source_family_id": "unresolved:nzs",
+              "independence_status": "unknown",
+              "url": "https://www.nzs.si/podrocja/novinarji/novice/pred-tekmo-koper-aluminij-431042",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Nogometna zveza Slovenije; ŠRC Bonifika Koper, Slovenia",
+              "observation_note": "Official Slovenian Football Association match preview."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "uncertain",
+          "evidence": [
+            {
+              "source_id": "nzs",
+              "source_family_id": "unresolved:nzs",
+              "independence_status": "unknown",
+              "url": "https://www.nzs.si/podrocja/novinarji/novice/pred-tekmo-koper-aluminij-431042",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Monday 23 November 2026, 17:30 local time",
+              "observation_note": "Slovenia is UTC+01:00; replacement kickoff converts to 16:30 UTC. The original 21-November kickoff time is not supplied."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "adjudication": "postponed",
+          "evidence": [
+            {
+              "source_id": "nzs",
+              "source_family_id": "unresolved:nzs",
+              "independence_status": "unknown",
+              "url": "https://www.nzs.si/podrocja/novinarji/novice/pred-tekmo-koper-aluminij-431042",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Koper – Aluminij Kidričevo, 23 November 2026, 17:30, Prva Liga Telemach",
+              "observation_note": "Official NZS preview confirms the rescheduled fixture."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "SpVgg Greuther Fürth II",
+        "away_team_name": "SpVgg Unterhaching",
+        "tournament_name": "Regionalliga Bavaria",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "unterhaching",
+              "source_family_id": "unresolved:unterhaching",
+              "independence_status": "unknown",
+              "url": "https://www.spvggunterhaching.de/profis/auswaertsspiel-in-fuerth-muss-verlegt-werden/",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "SpVgg Greuther Fürth II",
+              "observation_note": "Official Unterhaching notice identifies the home side."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "unterhaching",
+              "source_family_id": "unresolved:unterhaching",
+              "independence_status": "unknown",
+              "url": "https://www.spvggunterhaching.de/profis/auswaertsspiel-in-fuerth-muss-verlegt-werden/",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "SpVgg Unterhaching",
+              "observation_note": "Official away-club postponement notice."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "unterhaching",
+              "source_family_id": "unresolved:unterhaching",
+              "independence_status": "unknown",
+              "url": "https://www.spvggunterhaching.de/profis/auswaertsspiel-in-fuerth-muss-verlegt-werden/",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Regionalliga-Spiel",
+              "observation_note": "Official notice identifies the Regionalliga match; provider's localized tournament label is Regionalliga Bavaria, unique name Regionalliga Bayern."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "unterhaching",
+              "source_family_id": "unresolved:unterhaching",
+              "independence_status": "unknown",
+              "url": "https://www.spvggunterhaching.de/profis/auswaertsspiel-in-fuerth-muss-verlegt-werden/",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Fürth-Burgfarrnbach, Germany",
+              "observation_note": "Official club notice identifies the German venue."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "unterhaching",
+              "source_family_id": "unresolved:unterhaching",
+              "independence_status": "unknown",
+              "url": "https://www.spvggunterhaching.de/profis/auswaertsspiel-in-fuerth-muss-verlegt-werden/",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "Originally Saturday 21 November 2026 at 14:00 CET; replacement 16 March 2027 at 18:30 CET",
+              "observation_note": "14:00 CET on 21 Nov converts to 13:00 UTC, matching the provider's original kickoff. Replacement time converts to 17:30 UTC."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "adjudication": "postponed",
+          "evidence": [
+            {
+              "source_id": "unterhaching",
+              "source_family_id": "unresolved:unterhaching",
+              "independence_status": "unknown",
+              "url": "https://www.spvggunterhaching.de/profis/auswaertsspiel-in-fuerth-muss-verlegt-werden/",
+              "retrieved_at_utc": "2026-11-20T22:30:27Z",
+              "observed_value": "The 21 November Regionalliga match cannot take place due to a pitch closure; rescheduled to 16 March 2027 at 18:30.",
+              "observation_note": "Official Unterhaching notice confirms postponement and replacement date/time."
+            }
+          ]
+        }
+      }
     }
   ]
 }
