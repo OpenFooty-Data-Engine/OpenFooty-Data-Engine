@@ -88,7 +88,7 @@ These disclosures improve publisher-role documentation but do **not** establish 
 | EPS Rethymnou live-score widget | The official EPSR homepage labels its live-score panel "Matches of A' EPS Rethymnou from Sofascore" and explicitly says "Fixtures provided by Sofascore". | For the embedded live-score/fixture widget, EPS Rethymnou is a presentation surface for Sofascore data, not an independent fixture feed. This does not establish that EPSR-authored match reports or administrative decisions are sourced from Sofascore. | When the evidence comes from the EPSR embedded widget, assign the Sofascore source family and do not count it as independent of Sofascore. Keep EPSR's own association reports as a distinct publisher role, but do not assume feed independence without event-level evidence. |
 
 
-### Additional source families in the 20-fixture structured packet
+### Additional source families in the 27-fixture structured packet
 
 The following publisher families are now present in the private 20-fixture evidence packet. Their publisher roles are identifiable, but technical upstream lineage and independence remain **unknown** unless explicitly noted. These are publisher-family labels, not a count of independent confirmations.
 
@@ -112,6 +112,9 @@ The following publisher families are now present in the private 20-fixture evide
 | `unresolved:sportnewsafrica` | `sportnewsafrica` | SportNewsAfrica report of the Sporting Lagos–Rivers United reschedule: https://sportnewsafrica.com/en/alerts/npfl-sporting-lagos-v-rivers-united-moved-to-2-december/ | Secondary sports-news publisher; upstream announcement lineage not independently established |
 | `unresolved:uaefa` | `uaefa` | UAE Football Association official club/competition page: https://www.uaefa.ae/en/club/2 | Official federation publisher; no technical feed attribution disclosed; unknown |
 | `unresolved:united-fc` | `united-fc` | Official United FC fixture schedule: https://utdfc.ae/en/matches/upcoming | Club-authored schedule; no underlying fixture-feed attribution disclosed; unknown |
+| `unresolved:mlssoccer` | `mlssoccer` | Official MLS Cup Playoffs FC Dallas–Portland preview: https://mlssoccer.com/playoffs/2026/news/fc-dallas-vs-portland-timbers-how-to-watch-stream-western-conference-round-one-game-1 | Official competition publisher; technical upstream unknown |
+| `unresolved:lega-b` | `lega-b` | Official Serie BKT 2026/27 Empoli calendar: https://www.legab.it/seriebkt/calendario/2026-2027/stagione-regolare/empoli | Official competition organizer; technical upstream unknown |
+| `unresolved:svenskfotboll` | `svenskfotboll` | Swedish FA Allsvenskan final-round schedule: https://www.svenskfotboll.se/nyheter/serier/2026/09/allsvenskans-slutomgangar-spikade | Official national association publisher; technical upstream unknown |
 | `unresolved:unterhaching` | `unterhaching` | Official SpVgg Unterhaching postponement notice: https://www.spvggunterhaching.de/profis/auswaertsspiel-in-fuerth-muss-verlegt-werden/ | Club-authored notice; no underlying fixture-feed attribution disclosed; unknown |
 
 | `unresolved:hkfa` | `hkfa` | Hong Kong Football Association official 2026/27 competition fixtures, including Tai Po–Kitchee: https://www.hkfa.com/en/competitions/fixtures?competition=2041&page=1&year=2026-2027 | Official national association publisher; no technical upstream feed attribution disclosed; unknown |
