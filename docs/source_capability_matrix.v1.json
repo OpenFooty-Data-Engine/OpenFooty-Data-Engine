@@ -4,7 +4,7 @@
   "title": "Machine-readable source capability and operation matrix",
   "generated_at_utc": "2026-11-20",
   "baseline_ref": "main",
-  "baseline_commit": "df99eefb9dbe0d39c4b5baa1afe074bdb4933eb1",
+  "baseline_commit": "5143feb6123ef54ccfa2b96c983886ba01675f2f",
   "purpose": "Separate provider-advertised capabilities from observed evidence, implementation state, access restrictions, freshness, provenance, and permitted downstream use. This is an evidence register, not an activation list.",
   "interpretation": {
     "advertised": "Capability described by the source or its documentation; not independently proven.",
@@ -560,6 +560,65 @@
         "Issue #190",
         "diagnostics/openfootapi_public_demo_probe_2026-11-18.json",
         "diagnostics/openfooty_cycle5_source_screen_2026-11-18.json"
+      ]
+    },
+    {
+      "source_id": "openfootball",
+      "source_type": "public_domain_repository",
+      "control": {
+        "enabled": true,
+        "allowed_operations": [
+          "collection",
+          "quarantine_collection"
+        ],
+        "rights_status": "CC0_OPENFOOTBALL_SOURCE_FAMILY"
+      },
+      "advertised_capabilities": [
+        "current_season_fixtures",
+        "current_season_results",
+        "match_schedules",
+        "limited_score_data"
+      ],
+      "observed_evidence": {
+        "current_season": "2026-27",
+        "configured_json_competitions": 8,
+        "configured_football_txt_candidates": 5,
+        "evidence_boundary": "Configured paths and parser coverage are documented; candidate files are not automatically verified as fresh or complete.",
+        "latest_tracker_status": "Some Football.TXT sources failed 14-day freshness gates in the 2026-11-17/18 audit; do not promote stale observations."
+      },
+      "implementation": {
+        "adapter": "OpenFootball JSON and Football.TXT parsers and Git source collectors exist",
+        "storage": "JSON collector writes data/processed; Football.TXT collector writes data/candidates/openfootball_text",
+        "canonical_ingestion": true,
+        "season_scope": "Only configured 2026-27 files are eligible"
+      },
+      "access_restrictions": [
+        "Respect repository/source terms and request limits; preserve source URLs and retrieval timestamps."
+      ],
+      "freshness": {
+        "status": "MIXED_OR_STALE",
+        "evidence": "Prior Football.TXT freshness audit found candidate files stale; repeat live freshness checks before accepting."
+      },
+      "provenance": {
+        "status": "PARTIAL",
+        "evidence": "Source URL, retrieval timestamp, parser version and stable record IDs are retained; cross-source identity and completeness remain under review."
+      },
+      "model_use": {
+        "training": "BLOCKED_PENDING_FRESHNESS_AND_VALIDATION",
+        "evaluation": "BLOCKED_PENDING_FRESHNESS_AND_VALIDATION",
+        "prediction": "BLOCKED_PENDING_FRESHNESS_AND_VALIDATION"
+      },
+      "next_evidence": [
+        "Recheck all configured 2026-27 file timestamps and result freshness",
+        "Run current-season-only integration tests",
+        "Verify all collection commands respect the global and OpenFootball switches",
+        "Reconcile fixture identities and results before any downstream use"
+      ],
+      "evidence_refs": [
+        "config/openfootball_competitions.toml",
+        "config/openfootball_text_candidates.toml",
+        "docs/OPENFOOTBALL_TEXT_QUALIFICATION.md",
+        "docs/OPENFOOTBALL_TARGET_COVERAGE_MATRIX_2026-11-18.md"
       ]
     }
   ],

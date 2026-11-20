@@ -26,7 +26,7 @@ def test_openligadb_probe_is_gated_before_network_probe() -> None:
 
 def test_daily_collection_keeps_openfootball_independent_and_gates_openligadb() -> None:
     text = _workflow("collect-football-data.yml")
-    assert "Collect configured OpenFootball competitions\n        run:" in text
+    assert "Collect configured OpenFootball competitions\n        if: steps.openfootball_gate.outputs.enabled == 'true'\n        run:" in text
     assert "Poll and collect OpenLigaDB provider observations\n        if: steps.openligadb_gate.outputs.enabled == 'true'" in text
     assert "Reconcile quarantined OpenLigaDB observations\n        if: steps.openligadb_gate.outputs.enabled == 'true'" in text
 
@@ -131,3 +131,39 @@ def test_main_candidate_smoke_records_worldcup_incomplete_without_failing_matrix
     text = _workflow("tests.yml")
     assert 'if [ "$SOURCE_ID" = "openplay" ] || [ "$SOURCE_ID" = "worldcup26" ]; then' in text
     assert 'openfooty qualify-candidate-source "$SOURCE_ID" --output-dir "data/qualification/$SOURCE_ID" --allow-incomplete' in text
+
+
+def test_openfootball_collection_checks_global_and_individual_switch_before_network() -> None:
+    text = _workflow("collect-football-data.yml")
+    assert 'state = config["sources"]["openfootball"]' in text
+    assert '"collection" in state.get("allowed_operations", [])' in text
+    assert "config.get(\"global\", {}).get(\"enabled\", True)" in text
+    assert text.index("Enforce OpenFootball source switch") < text.index(
+        "Collect configured OpenFootball competitions"
+    )
+    assert "if: steps.openfootball_gate.outputs.enabled == 'true'" in text
+
+
+def test_openfootball_cli_collection_commands_enforce_runtime_source_switch() -> None:
+    cli = (ROOT / "src" / "openfooty" / "cli.py").read_text(encoding="utf-8")
+    assert 'require_source_operation("openfootball", "collection")' in cli
+    assert 'require_source_operation("openfootball", "quarantine_collection")' in cli
+
+
+def test_openfootball_source_is_registered_in_both_controls_and_capability_matrix() -> None:
+    import json
+
+    controls = json.loads((ROOT / "config" / "source_controls.json").read_text())
+    matrix = json.loads((ROOT / "docs" / "source_capability_matrix.v1.json").read_text())
+    assert controls["sources"]["openfootball"]["enabled"] is True
+    assert set(controls["sources"]["openfootball"]["allowed_operations"]) == {
+        "collection", "quarantine_collection"
+    }
+    row = next(item for item in matrix["sources"] if item["source_id"] == "openfootball")
+    assert row["control"]["allowed_operations"] == controls["sources"]["openfootball"]["allowed_operations"]
+
+
+def test_manual_switch_workflow_exposes_openfootball_source() -> None:
+    text = _workflow("manual-source-switch.yml")
+    assert "          - openfootball" in text
+    assert "          - all-sources" in text

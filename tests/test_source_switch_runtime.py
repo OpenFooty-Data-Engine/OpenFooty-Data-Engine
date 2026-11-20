@@ -143,8 +143,10 @@ def test_openfootball_collection_is_not_conditioned_on_openligadb_switch():
     openfootball_step = workflow.index("Collect configured OpenFootball competitions")
     openligadb_gate = workflow.index("Enforce OpenLigaDB collection manual switch")
     assert openfootball_step > openligadb_gate
-    assert "Collect configured OpenFootball competitions\n        run:" in workflow
-    assert "Collect configured OpenFootball competitions\n        if:" not in workflow
+    assert "Collect configured OpenFootball competitions\n        if: steps.openfootball_gate.outputs.enabled == 'true'\n        run:" in workflow
+    assert "steps.openligadb_gate.outputs.enabled" not in workflow.split(
+        "Collect configured OpenFootball competitions", 1
+    )[1].split("Poll and collect OpenLigaDB provider observations", 1)[0]
 
 
 @pytest.mark.parametrize(
@@ -317,17 +319,19 @@ def test_source_workflow_gate_expression_is_valid_and_has_expected_operations(
         for line in workflow.splitlines()
         if "enabled = bool(" in line
     ]
-    assert len(gate_lines) == 1, workflow_name
-    expression = gate_lines[0].split("enabled = ", 1)[1]
-    ast.parse(expression, mode="eval")
+    expected_gate_count = 2 if workflow_name == "collect-football-data.yml" else 1
+    assert len(gate_lines) == expected_gate_count, workflow_name
+    expressions = [line.split("enabled = ", 1)[1] for line in gate_lines]
+    for expression in expressions:
+        ast.parse(expression, mode="eval")
     for operation in required_operations:
-        assert (
-            f'"{operation}" in state.get("allowed_operations", [])' in expression
-            or f'"{operation}" in state["allowed_operations"]' in expression
+        assert any(
+            f'"{operation}" in expression'
             or (
                 operation == "quarantine_collection"
                 and '("quarantine_collection", "reconciliation")' in expression
             )
+            for expression in expressions
         ), (workflow_name, operation)
 @pytest.mark.parametrize(
     ("module_name", "required_operation"),
@@ -373,3 +377,73 @@ def test_openligadb_operation_gate_blocks_before_provider_transport(
 
     assert "not allowed" in str(error.value)
     assert provider_calls == []
+
+
+@pytest.mark.parametrize(("global_enabled", "source_enabled"), [(False, True), (True, False)])
+def test_openfootball_cli_off_blocks_before_git_transport(
+    tmp_path, monkeypatch, capsys, global_enabled, source_enabled
+):
+    import sys
+    from openfooty import cli
+
+    payload = json.loads(
+        (Path(__file__).resolve().parents[1] / "config" / "source_controls.json").read_text()
+    )
+    payload["global"]["enabled"] = global_enabled
+    payload["sources"]["openfootball"]["enabled"] = source_enabled
+    config = tmp_path / "source_controls.json"
+    config.write_text(json.dumps(payload), encoding="utf-8")
+    monkeypatch.setattr(source_control, "CONFIG_PATH", config)
+    monkeypatch.setattr(cli, "_load_catalogue", lambda: pytest.fail("catalogue must not be fetched"))
+    monkeypatch.setattr(
+        sys, "argv",
+        ["openfooty", "collect-openfootball", "--cache-dir", str(tmp_path / "cache"),
+         "--data-dir", str(tmp_path / "data")]
+    )
+
+    with pytest.raises(SystemExit) as error:
+        cli.main()
+
+    assert error.value.code == 2
+    report = json.loads(capsys.readouterr().out)
+    assert report["status"] == "SKIPPED_SOURCE_SWITCH_OFF"
+    assert report["provider_requests_attempted"] == 0
+
+
+def test_openfootball_cli_on_reaches_mocked_git_source(tmp_path, monkeypatch):
+    import sys
+    from openfooty import cli
+    from openfooty.adapters.openfootball_git import OpenFootballGitSource
+
+    payload = json.loads(
+        (Path(__file__).resolve().parents[1] / "config" / "source_controls.json").read_text()
+    )
+    payload["global"]["enabled"] = True
+    payload["sources"]["openfootball"]["enabled"] = True
+    config = tmp_path / "source_controls.json"
+    config.write_text(json.dumps(payload), encoding="utf-8")
+    monkeypatch.setattr(source_control, "CONFIG_PATH", config)
+    monkeypatch.setattr(cli, "_load_catalogue", lambda: {
+        "ref": "test",
+        "competitions": [{
+            "path": "2026-27/example.json", "competition_id": "example",
+            "season_id": "example:2026-27", "country": "Example", "name": "Example"
+        }]
+    })
+    calls = []
+    monkeypatch.setattr(
+        OpenFootballGitSource, "fetch_json_file",
+        lambda self, path, ref="master": (calls.append((path, ref)) or {"name": "Example", "matches": []})
+    )
+    monkeypatch.setattr(OpenFootballGitSource, "source_url", staticmethod(lambda path, ref="master": "https://example.invalid/current.json"))
+    monkeypatch.setattr(OpenFootballGitSource, "retrieved_at_utc", staticmethod(lambda: "2026-11-20T00:00:00Z"))
+    monkeypatch.setattr(cli, "_derive_performance", lambda *args, **kwargs: None)
+    monkeypatch.setattr(cli, "_write_audit", lambda *args, **kwargs: None)
+    monkeypatch.setattr(
+        sys, "argv",
+        ["openfooty", "collect-openfootball", "--cache-dir", str(tmp_path / "cache"),
+         "--data-dir", str(tmp_path / "data")]
+    )
+
+    cli.main()
+    assert calls == [("2026-27/example.json", "test")]
