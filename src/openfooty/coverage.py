@@ -184,7 +184,7 @@ def build_current_season_coverage(
     observation_source_rows: dict[tuple[str, str, str], list[dict[str, str]]] = defaultdict(list)
     for item in current_observation_groups:
         key = (item["source_id"], item["competition_id"], item["dataset"])
-        observation_counts[key] += len(item["rows"])
+        observation_counts[key] += 1
         observation_source_rows[key].extend(item["rows"])
 
     for row in current_provider_matches:
@@ -210,7 +210,20 @@ def build_current_season_coverage(
                 value for (source, competition, category), value in observation_counts.items()
                 if competition == cid and category == dataset
             )
-            total = count + provider_counts
+            source_keys = {
+                source for source, competition, category in normalized_sources
+                if competition == cid and category == dataset
+            } | {
+                source for source, competition, category in observation_source_rows
+                if competition == cid and category == dataset
+            }
+            total = sum(
+                max(
+                    len(normalized_sources.get((source, cid, dataset), [])),
+                    observation_counts.get((source, cid, dataset), 0),
+                )
+                for source in source_keys
+            )
             relevant_rows = [
                 row for (source, competition, category), rows in normalized_sources.items()
                 if competition == cid and category == dataset for row in rows
@@ -267,7 +280,10 @@ def build_current_season_coverage(
             "source_id": source_id,
             "competition_id": cid,
             "dataset": dataset,
-            "rows": len(rows),
+            "rows": max(
+                len(normalized_sources.get((source_id, cid, dataset), [])),
+                observation_counts.get((source_id, cid, dataset), 0),
+            ),
             "latest_retrieved_at_utc": latest or None,
             "age_days": age,
             "verification_statuses": verification or ["unverified"],
