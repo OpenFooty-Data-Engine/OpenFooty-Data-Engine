@@ -35,6 +35,7 @@ def write_evidence(root, pages):
         })
     (root / "qualification_report.json").write_text(json.dumps({
         "source_id": "sportsapipro", "decision": "QUALIFICATION_SAMPLES_CAPTURED",
+        "generated_at_utc": "2026-11-20T19:15:07Z",
         "results": results, "schedule_audit": {"page_sampling": {
             "all_pages_fetched": True, "total_pages_reported": total,
             "sampled_pages": list(range(1, total + 1)),
