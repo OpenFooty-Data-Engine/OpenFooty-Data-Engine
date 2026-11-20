@@ -6,9 +6,9 @@
 
 ## Scope and interpretation
 
-The private deterministic sample contains **548 fixtures across 548 non-empty strata**. Targeted public-publisher checks have now been performed for **13 of the 548 fixtures**.
+The private deterministic sample contains **548 fixtures across 548 non-empty strata**. The audit has completed **13 broad schedule/publisher checks** and, separately, **7 anomaly-specific investigations** for sampled rows. These are distinct records, so **20 of the 548 sampled fixtures have received some targeted public-source review**.
 
-This 13-case subset is an evidence-development subset selected because relevant public schedule/decision records could be located. It is **not a new random sample** and must not be used to estimate accuracy for the 548-event sample or the full provider frame.
+The 13 broad checks are an evidence-development subset selected because relevant public schedule/decision records could be located; the 7 anomaly-specific reviews focus on the temporal-status conflict only. They are not uniform six-field verification records and are **not a new random sample**. Do not use them to estimate accuracy for the 548-event sample or the full provider frame.
 
 No source family has yet been upgraded to `verified_independent`. Official publisher status, competition authority, and technical upstream independence are separate questions. Where a publisher or aggregator's upstream data lineage is unknown, retain `unknown`.
 
@@ -43,7 +43,7 @@ The current one-event-per-stratum design still does not support conventional des
 
 ## Thirteen future-kickoff / finished-status anomalies
 
-The original qualification snapshot contained 13 records marked `finished` even though their kickoff timestamps were later than the snapshot capture time. Raw provider values remain unchanged. Evidence gathered so far is mixed:
+The original qualification snapshot contained 13 records marked `finished` even though their kickoff timestamps were later than the snapshot capture time. Seven of these 13 anomalies are present in the 548-event sample; the other six are outside it. The seven sampled anomaly rows received separate targeted investigations, in addition to the 13 broad sample checks above. Raw provider values remain unchanged. Evidence gathered so far is mixed:
 
 - **Official future schedule evidence:** AEZ Zakakiou–Kedros Ayia Marina Skylloura (Cyprus FA); Chadlington–Stonesfield, Stanton Harcourt–East Hendred Reserves, and Faringdon Town B–Chadlington Reserves (Hartwell & Witney District League); AMS Nikopoli B–Makedonikos Litis B (EPS Macedonia).
 - **Administrative outcome evidence:** AO Pyrgos Pyrgiou–AO Leon Afrodision (EPS Chios, 0–3 walkover); AO Arkadi Aggelianon–AO Talos Melidoniou (EPS Rethymnou-linked report of an awarded 0–3 result). These must not be treated as ordinary played matches.
