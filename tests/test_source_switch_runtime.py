@@ -447,3 +447,15 @@ def test_openfootball_cli_on_reaches_mocked_git_source(tmp_path, monkeypatch):
 
     cli.main()
     assert calls == [("2026-27/example.json", "test")]
+
+
+def test_openligadb_cli_uses_general_collection_operation():
+    cli = (
+        Path(__file__).resolve().parents[1] / "src" / "openfooty" / "cli.py"
+    ).read_text(encoding="utf-8")
+    section = cli.split('elif args.command == "collect-openligadb":', 1)[1].split(
+        'elif args.command == "audit-openligadb":', 1
+    )[0]
+    assert 'operation_is_allowed("openligadb", "collection")' in section
+    assert '"operation": "collection"' in section
+    assert "quarantine_collection" not in section
