@@ -245,6 +245,7 @@ def test_sportsapipro_uses_secret_header_and_only_two_bounded_requests(tmp_path,
     assert len(calls) == 2
     assert all(call[1] == "test-secret-never-write" for call in calls)
     assert all(call[2] == candidate_source_probes.TIMEOUT_SECONDS for call in calls)
+    assert all(call[0].startswith("https://v2.football.sportsapipro.com/api/") for call in calls)
     assert report["decision"] == "QUALIFICATION_SAMPLES_CAPTURED"
     assert report["provider_requests_attempted"] == 2
     assert report["credential_configured"] is True
