@@ -174,3 +174,37 @@ def test_manual_switch_workflow_keeps_capability_matrix_in_sync() -> None:
     assert "Sync source capability matrix control snapshot" in text
     assert 'state = controls["sources"][row["source_id"]]' in text
     assert "git add config/source_controls.json docs/source_capability_matrix.v1.json" in text
+
+
+def test_disabled_provider_workflows_write_machine_readable_skip_records() -> None:
+    cases = {
+        "qualify-candidate-source.yml": "--source-id \"$SOURCE_ID\" --operation qualification",
+        "qualify-openligadb.yml": "--source-id openligadb --operation qualification",
+        "qualify-openfootapi.yml": "--source-id openfootapi --operation qualification",
+        "qualify-11footy-release.yml": "--source-id 11footy --operation qualification",
+        "collect-football-data.yml": "--source-id openfootball --operation collection",
+    }
+    for filename, command in cases.items():
+        text = _workflow(filename)
+        assert "scripts/write_source_skip_record.py" in text, filename
+        assert command in text, filename
+        assert "provider_requests_attempted" not in text or "source-switch-skips" in text
+
+
+def test_daily_collection_uploads_machine_readable_skip_records_for_both_sources() -> None:
+    text = _workflow("collect-football-data.yml")
+    assert "--source-id openfootball --operation collection" in text
+    assert "--source-id openligadb --operation quarantine_collection" in text
+    assert "Upload machine-readable source-switch skip records" in text
+    assert "data/source-switch-skips/*.json" in text
+
+
+def test_individual_qualification_workflows_upload_skip_records_when_disabled() -> None:
+    for filename, artifact in (
+        ("qualify-openligadb.yml", "openligadb-switch-skip-"),
+        ("qualify-openfootapi.yml", "openfootapi-switch-skip-"),
+        ("qualify-11footy-release.yml", "11footy-switch-skip-"),
+    ):
+        text = _workflow(filename)
+        assert artifact in text, filename
+        assert "if: always() && steps.source_gate.outputs.enabled != 'true'" in text, filename
