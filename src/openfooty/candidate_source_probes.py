@@ -12,6 +12,7 @@ import json
 import os
 import sys
 from datetime import datetime, timedelta, timezone
+from collections import Counter
 from pathlib import Path
 from typing import Callable
 from urllib.error import HTTPError, URLError
@@ -69,17 +70,82 @@ def _validate_body(body: bytes, kind: str) -> dict:
             "preview": text[:180].replace("\n", " ")}
 
 
-def _request(url: str, *, opener: Callable = urlopen, headers: dict | None = None) -> tuple[int | None, bytes, str | None]:
+def _safe_response_headers(headers) -> dict[str, str]:
+    """Keep operational headers only; never persist authentication or cookie headers."""
+    allowed = {
+        "content-type", "date", "ratelimit-limit", "ratelimit-remaining",
+        "ratelimit-reset", "retry-after", "x-ratelimit-limit",
+        "x-ratelimit-remaining", "x-ratelimit-reset",
+    }
+    if not headers:
+        return {}
+    return {
+        str(key).lower(): str(value)
+        for key, value in headers.items()
+        if str(key).lower() in allowed
+    }
+
+
+def _request(
+    url: str, *, opener: Callable = urlopen, headers: dict | None = None
+) -> tuple[int | None, bytes, str | None, dict[str, str]]:
     request_headers = {"Accept": "application/json, text/plain, */*", "User-Agent": USER_AGENT}
     request_headers.update(headers or {})
     request = Request(url, headers=request_headers, method="GET")
     try:
         with opener(request, timeout=TIMEOUT_SECONDS) as response:
-            return response.status, response.read(), None
+            return (
+                response.status, response.read(), None,
+                _safe_response_headers(getattr(response, "headers", None)),
+            )
     except HTTPError as exc:
-        return exc.code, exc.read(), None
+        return (
+            exc.code, exc.read(), None,
+            _safe_response_headers(getattr(exc, "headers", None)),
+        )
     except (URLError, TimeoutError, OSError) as exc:
-        return None, b"", f"{type(exc).__name__}: {exc}"
+        return None, b"", f"{type(exc).__name__}: {exc}", {}
+
+
+def _schedule_summary(payload: dict, target_date: str) -> dict:
+    events = payload.get("events", [])
+    timestamps = [
+        event.get("startTimestamp") for event in events
+        if isinstance(event, dict) and isinstance(event.get("startTimestamp"), (int, float))
+    ]
+    utc_dates = [
+        datetime.fromtimestamp(timestamp, timezone.utc).date().isoformat()
+        for timestamp in timestamps
+    ]
+    event_ids = [
+        event.get("id") for event in events
+        if isinstance(event, dict) and event.get("id") is not None
+    ]
+    return {
+        "requested_date_utc": target_date,
+        "page": payload.get("page"),
+        "total_pages": payload.get("totalPages"),
+        "event_count": len(events),
+        "unique_event_ids": len(set(event_ids)),
+        "duplicate_event_ids": len(event_ids) - len(set(event_ids)),
+        "event_status_counts": dict(Counter(
+            (event.get("status") or {}).get("type", "unknown")
+            for event in events if isinstance(event, dict)
+        )),
+        "utc_kickoff_date_counts": dict(Counter(utc_dates)),
+        "events_on_requested_utc_date": sum(date == target_date for date in utc_dates),
+        "min_kickoff_utc": (
+            datetime.fromtimestamp(min(timestamps), timezone.utc).isoformat()
+            if timestamps else None
+        ),
+        "max_kickoff_utc": (
+            datetime.fromtimestamp(max(timestamps), timezone.utc).isoformat()
+            if timestamps else None
+        ),
+        "provider_timezone": payload.get("timezone"),
+        "tournament_count_field": payload.get("tournaments"),
+        "total_tournaments_on_date": payload.get("totalTournamentsOnDate"),
+    }
 
 
 def probe_source(source_id: str, output_dir: Path, *, opener: Callable = urlopen,
@@ -97,11 +163,15 @@ def probe_source(source_id: str, output_dir: Path, *, opener: Callable = urlopen
         if not api_key:
             raise ValueError("SPORTSAPI_PRO_API_KEY is not configured; no provider request was sent")
         request_headers["x-api-key"] = api_key
-        schedule_date = (datetime.now(timezone.utc).date() + timedelta(days=1)).isoformat()
+        schedule_date_obj = datetime.now(timezone.utc).date() + timedelta(days=1)
+        schedule_date = schedule_date_obj.isoformat()
         base = "https://v2.football.sportsapipro.com"
         endpoints = [
             ("premier_league_search", f"{base}/api/search?q=Premier%20League", "json"),
+            ("previous_day_schedule", f"{base}/api/schedule/{(schedule_date_obj - timedelta(days=1)).isoformat()}", "json"),
             ("next_day_schedule", f"{base}/api/schedule/{schedule_date}", "json"),
+            ("following_day_schedule", f"{base}/api/schedule/{(schedule_date_obj + timedelta(days=1)).isoformat()}", "json"),
+            ("next_day_schedule_page_2", f"{base}/api/schedule/{schedule_date}?page=2", "json"),
         ]
     output_dir.mkdir(parents=True, exist_ok=True)
     results = []
@@ -109,7 +179,7 @@ def probe_source(source_id: str, output_dir: Path, *, opener: Callable = urlopen
         source_control.require_source_operation(
             source_id, "qualification", path=control_path or source_control.CONFIG_PATH
         )
-        status, body, error = _request(url, opener=opener, headers=request_headers)
+        status, body, error, response_headers = _request(url, opener=opener, headers=request_headers)
         raw_path = output_dir / f"{source_id.replace('-', '_')}_{name}.raw"
         if body:
             raw_path.write_bytes(body)
@@ -121,13 +191,77 @@ def probe_source(source_id: str, output_dir: Path, *, opener: Callable = urlopen
             )
         except (UnicodeDecodeError, json.JSONDecodeError, csv.Error) as exc:
             validation = {"valid": False, "validation_error": f"{type(exc).__name__}: {exc}"}
-        results.append({
+        result = {
             "name": name, "url": url, "http_status": status,
             "retrieved_at_utc": utc_now(), "body_bytes": len(body),
             "sha256": hashlib.sha256(body).hexdigest() if body else None,
             "raw_file": raw_path.name if body else None,
-            "validation": validation, "transport_error": error,
-        })
+            "validation": validation, "response_headers": response_headers,
+            "transport_error": error,
+        }
+        if source_id == "sportsapipro" and name in {
+            "previous_day_schedule", "next_day_schedule",
+            "following_day_schedule", "next_day_schedule_page_2",
+        } and body and status == 200:
+            try:
+                result["schedule_summary"] = _schedule_summary(
+                    json.loads(body.decode("utf-8")), schedule_date
+                )
+            except (UnicodeDecodeError, json.JSONDecodeError):
+                pass
+        results.append(result)
+
+    # Probe the final page dynamically from page 1 metadata. The API key is
+    # still bounded to this small, read-only qualification sample.
+    if source_id == "sportsapipro":
+        first_page_path = output_dir / "sportsapipro_next_day_schedule.raw"
+        if first_page_path.is_file():
+            try:
+                first_page = json.loads(first_page_path.read_text(encoding="utf-8"))
+                total_pages = first_page.get("totalPages")
+                if isinstance(total_pages, int) and total_pages > 2:
+                    source_control.require_source_operation(
+                        source_id, "qualification",
+                        path=control_path or source_control.CONFIG_PATH
+                    )
+                    url = (
+                        f"https://v2.football.sportsapipro.com/api/schedule/"
+                        f"{schedule_date}?page={total_pages}"
+                    )
+                    status, body, error, response_headers = _request(
+                        url, opener=opener, headers=request_headers
+                    )
+                    raw_path = output_dir / "sportsapipro_next_day_schedule_last_page.raw"
+                    if body:
+                        raw_path.write_bytes(body)
+                    try:
+                        validation = (
+                            _validate_body(body, "json")
+                            if body and status == 200
+                            else {"valid": False, "reason": "non_success_http_status"}
+                        )
+                    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+                        validation = {"valid": False, "validation_error": type(exc).__name__}
+                    last_result = {
+                        "name": "next_day_schedule_last_page",
+                        "url": url, "http_status": status,
+                        "retrieved_at_utc": utc_now(), "body_bytes": len(body),
+                        "sha256": hashlib.sha256(body).hexdigest() if body else None,
+                        "raw_file": raw_path.name if body else None,
+                        "validation": validation, "response_headers": response_headers,
+                        "transport_error": error,
+                    }
+                    if body and status == 200:
+                        try:
+                            last_result["schedule_summary"] = _schedule_summary(
+                                json.loads(body.decode("utf-8")), schedule_date
+                            )
+                        except (UnicodeDecodeError, json.JSONDecodeError):
+                            pass
+                    results.append(last_result)
+            except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+                pass
+
     success = all(item["http_status"] == 200 and item["validation"].get("valid")
                   for item in results)
     if source_id == "sportsapipro":
