@@ -143,8 +143,10 @@ def test_openfootball_collection_is_not_conditioned_on_openligadb_switch():
     openfootball_step = workflow.index("Collect configured OpenFootball competitions")
     openligadb_gate = workflow.index("Enforce OpenLigaDB collection manual switch")
     assert openfootball_step > openligadb_gate
-    assert "Collect configured OpenFootball competitions\n        run:" in workflow
-    assert "Collect configured OpenFootball competitions\n        if:" not in workflow
+    assert "Collect configured OpenFootball competitions\n        if: steps.openfootball_gate.outputs.enabled == 'true'\n        run:" in workflow
+    assert "steps.openligadb_gate.outputs.enabled" not in workflow.split(
+        "Collect configured OpenFootball competitions", 1
+    )[1].split("Poll and collect OpenLigaDB provider observations", 1)[0]
 
 
 @pytest.mark.parametrize(
