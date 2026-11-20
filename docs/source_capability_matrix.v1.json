@@ -4,7 +4,7 @@
   "title": "Machine-readable source capability and operation matrix",
   "generated_at_utc": "2026-11-20",
   "baseline_ref": "main",
-  "baseline_commit": "4096ff51281dda95a6dd864b29ccff3f64421f81",
+  "baseline_commit": "cca86e623487a86beca95c256633c3cd82934685",
   "purpose": "Separate provider-advertised capabilities from observed evidence, implementation state, access restrictions, freshness, provenance, and permitted downstream use. This is an evidence register, not an activation list.",
   "interpretation": {
     "advertised": "Capability described by the source or its documentation; not independently proven.",
@@ -639,6 +639,106 @@
         "config/openfootball_text_candidates.toml",
         "docs/OPENFOOTBALL_TEXT_QUALIFICATION.md",
         "docs/OPENFOOTBALL_TARGET_COVERAGE_MATRIX_2026-11-18.md"
+      ]
+    },
+    {
+      "source_id": "sportsapipro",
+      "source_type": "aggregated_football_data_api",
+      "control": {
+        "enabled": true,
+        "allowed_operations": [
+          "qualification"
+        ],
+        "rights_status": "FREE_TIER_ACCOUNT_KEY_REQUIRED"
+      },
+      "advertised_capabilities": [
+        "current_season_fixtures_and_results",
+        "standings",
+        "team_match_statistics",
+        "match_incidents",
+        "lineups_and_formations",
+        "player_match_statistics",
+        "player_season_statistics",
+        "shotmaps_and_shot_level_xg",
+        "player_xg_and_xa",
+        "team_squads"
+      ],
+      "observed_evidence": {
+        "evidence_type": "official_vendor_documentation_reviewed_2026-11-20; not an independent live project probe",
+        "free_plan": {
+          "requests_per_day": 100,
+          "price_usd": 0,
+          "card_required": false,
+          "quota_scope": "shared across all SportsAPI Pro sports APIs"
+        },
+        "premier_league_2026_27": {
+          "unique_tournament_id": 17,
+          "season_id": 96668,
+          "documented_player_match_fields_approx": 72,
+          "player_xg_xa": true,
+          "shot_level_xg_xgot": true,
+          "physical_metrics": true,
+          "measurement_date": "2026-09-10"
+        },
+        "match_example": {
+          "competition": "Bundesliga",
+          "season_id": 97464,
+          "match_id": 16434052,
+          "documented_real_response_date": "2026-09-24",
+          "documented_endpoints": [
+            "statistics",
+            "incidents",
+            "lineups",
+            "shotmap",
+            "player_statistics"
+          ]
+        },
+        "documented_team_statistics": "40+ metrics per period on top competitions, including possession, xG, shots, passing, duels and corners",
+        "documentation_scope": "Vendor examples and coverage statements; no OpenFooty API key or live current-season payload has been tested."
+      },
+      "implementation": {
+        "adapter": "Not implemented",
+        "qualification": "Documentation and terms reviewed; free-key live qualification pending",
+        "canonical_ingestion": false,
+        "status": "candidate_documented_not_live_verified"
+      },
+      "access_restrictions": [
+        "All API requests require a user-owned API key; signup is required.",
+        "Free plan is documented as 100 requests per UTC day shared across all sports; no payment card is required.",
+        "Terms permit internal analysis, modelling, machine learning, backtesting and permanent retention of lawfully retrieved data.",
+        "Raw responses may be retained internally but must not be published, bulk-shared or exposed to third parties.",
+        "Resale, redistribution, sublicensing, public republishing and public API/feed/mirror operation are prohibited.",
+        "Never store the API key in source control; use a GitHub Actions secret."
+      ],
+      "freshness": {
+        "status": "DOCUMENTED_2026_27_BUT_NOT_LIVE_VERIFIED",
+        "evidence": "Vendor coverage page lists Premier League 2026/27 season ID 96668 and reports current-season player-match depth; OpenFooty has not independently queried the API."
+      },
+      "provenance": {
+        "status": "AGGREGATOR_UPSTREAM_LINEAGE_NOT_ROW_LEVEL_VERIFIED",
+        "evidence": "Vendor terms describe aggregation from public sources, original processing and licensed third-party providers; the reviewed docs do not establish per-record upstream lineage."
+      },
+      "model_use": {
+        "training": "BLOCKED_PENDING_LIVE_QUALIFICATION_AND_PROJECT_REVIEW",
+        "evaluation": "BLOCKED_PENDING_LIVE_QUALIFICATION_AND_PROJECT_REVIEW",
+        "prediction": "BLOCKED_PENDING_LIVE_QUALIFICATION_AND_PROJECT_REVIEW",
+        "reason": "Vendor terms describe internal modelling as permitted, but the project's own current-season completeness, provenance, quality and access qualification have not been completed."
+      },
+      "next_evidence": [
+        "Obtain a user-owned free API key and add it as a GitHub Actions secret; do not commit it.",
+        "Verify free-plan status and quota headers with the authenticated status endpoint.",
+        "Probe 2026/27 Premier League, La Liga, Bundesliga, Serie A, Ligue 1, UCL, Eredivisie and Primeira Liga season catalogues.",
+        "Inspect actual current-season fixtures and finished-match statistics, incidents, lineups and player data.",
+        "Measure request cost per match and implement a hard 100-request/day budget before any scheduled collection.",
+        "Capture source-native IDs, raw payload hashes, timestamps, response headers and per-endpoint missingness.",
+        "Review vendor terms and raw-data non-redistribution restrictions against the private repository and intended app deployment."
+      ],
+      "evidence_refs": [
+        "https://docs.sportsapipro.com/api-reference/football-v2/coverage",
+        "https://docs.sportsapipro.com/api-reference/football-v2/what-you-get",
+        "https://docs.sportsapipro.com/rate-limits",
+        "https://docs.sportsapipro.com/authentication",
+        "https://sportsapipro.com/terms"
       ]
     }
   ],
