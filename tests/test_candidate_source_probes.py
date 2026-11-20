@@ -247,7 +247,7 @@ def test_sportsapipro_uses_secret_header_and_only_two_bounded_requests(tmp_path,
     assert all(call[2] == candidate_source_probes.TIMEOUT_SECONDS for call in calls)
     assert all(call[0].startswith("https://v2.football.sportsapipro.com/api/") for call in calls)
     assert report["decision"] == "QUALIFICATION_SAMPLES_CAPTURED"
-    assert report["provider_requests_attempted"] == 2
+    assert report["provider_requests_attempted"] == 5
     assert report["credential_configured"] is True
     assert len(report["results"]) == 5
     assert all("response_headers" in item for item in report["results"])
@@ -308,3 +308,31 @@ def test_safe_response_headers_excludes_credentials_and_cookies():
     }
     assert "must-not-appear" not in json.dumps(safe)
     assert "session" not in json.dumps(safe)
+
+
+def test_sportsapipro_probe_fetches_reported_last_page(tmp_path, monkeypatch):
+    config = config_for(tmp_path)
+    monkeypatch.setenv("SPORTSAPI_PRO_API_KEY", "mock-key")
+    calls = []
+
+    def opener(request, timeout):
+        calls.append(request.full_url)
+        if "/api/schedule/" in request.full_url and "page=" not in request.full_url:
+            body = b'{"success":true,"page":1,"totalPages":3,"events":[]}'
+        elif "page=2" in request.full_url:
+            body = b'{"success":true,"page":2,"totalPages":3,"events":[]}'
+        elif "page=3" in request.full_url:
+            body = b'{"success":true,"page":3,"totalPages":3,"events":[]}'
+        else:
+            body = b'{"success":true,"data":{"results":[]}}'
+        return Response(body)
+
+    report = candidate_source_probes.probe_source(
+        "sportsapipro", tmp_path / "sportsapipro", opener=opener,
+        control_path=config
+    )
+    assert len(calls) == 6
+    assert any(url.endswith("?page=3") for url in calls)
+    last = next(item for item in report["results"]
+                if item["name"] == "next_day_schedule_last_page")
+    assert last["schedule_summary"]["page"] == 3
