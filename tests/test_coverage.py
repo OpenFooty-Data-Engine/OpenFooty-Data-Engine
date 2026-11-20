@@ -20,9 +20,13 @@ def test_current_season_coverage_counts_rows_and_does_not_infer_verification(tmp
     store.write("competitions", [{
         **_prov(), "competition_id": "league", "name": "Test League",
     }])
+    store.write("teams", [
+        {**_prov(), "team_id": "home", "name": "Home"},
+        {**_prov(), "team_id": "away", "name": "Away"},
+    ])
     store.write("fixtures", [{
         **_prov(), "fixture_id": "f1", "competition_id": "league",
-        "season_id": "league:2026-27",
+        "season_id": "league:2026-27", "home_team_id": "home", "away_team_id": "away",
     }])
     store.write("results", [{
         **_prov(), "fixture_id": "f1", "home_score": "1", "away_score": "0",
@@ -33,6 +37,12 @@ def test_current_season_coverage_counts_rows_and_does_not_infer_verification(tmp
     }, {
         **_prov("openligadb"), "observation_id": "o2", "dataset": "fixtures",
         "entity_key": "pl:2026:1", "field_name": "competition_shortcut", "observed_value": "pl",
+    }, {
+        **_prov("openligadb"), "observation_id": "o3", "dataset": "goalgetters",
+        "entity_key": "pl:2026:player:77", "field_name": "season", "observed_value": "2026",
+    }, {
+        **_prov("openligadb"), "observation_id": "o4", "dataset": "goalgetters",
+        "entity_key": "pl:2026:player:77", "field_name": "competition_shortcut", "observed_value": "pl",
     }])
 
     report = build_current_season_coverage(
@@ -44,11 +54,13 @@ def test_current_season_coverage_counts_rows_and_does_not_infer_verification(tmp
         for row in report["competition_dataset_matrix"]
     }
     assert summary["competitions_observed"] == 2
+    assert cells[("league", "teams")]["normalized_rows"] == 2
     assert cells[("league", "fixtures")]["normalized_rows"] == 1
     assert cells[("league", "results")]["normalized_rows"] == 1
     assert cells[("league", "match_statistics")]["status"] == "MISSING"
     assert cells[("pl", "fixtures")]["provider_observation_rows"] == 1
     assert cells[("pl", "fixtures")]["status"] == "PRESENT_UNVERIFIED"
+    assert cells[("pl", "goalgetters")]["provider_observation_rows"] == 1
     assert summary["verified_cells"] == 0
 
 
