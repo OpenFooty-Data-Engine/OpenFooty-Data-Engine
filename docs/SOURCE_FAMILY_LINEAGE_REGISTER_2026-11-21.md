@@ -28,6 +28,8 @@ A source can be authoritative for a competition decision while its technical dat
 | `mlssoccer` | Major League Soccer official competition publisher | Official MLS Cup Playoffs match preview and schedule | Unknown | Unknown |
 | `lega-b` | Lega Nazionale Professionisti B | Official Serie BKT 2026/27 calendar | Unknown | Unknown |
 | `svenskfotboll` | Swedish Football Association | Official Allsvenskan matchday schedule and kickoff times | Unknown | Unknown |
+| `kleague` | Korea Professional Football League (K League) | Official K League 1 round 36 matchweek schedule | Unknown | Unknown |
+| `npfl` | Nigeria Premier Football League | Official NPFL fixture/event page | Unknown | Unknown |
 | `witney-league` | Hartwell & Witney District League | Identifies itself as the official league website | Unknown | Unknown |
 | `eps-chios` | EPS Chios | Official local football association schedule and match detail | Unknown | Unknown |
 | `eps-macedonia` | EPS Macedonia | Official local football association team schedule | Unknown | Unknown |
@@ -115,6 +117,8 @@ The following publisher families are now present in the private 20-fixture evide
 | `unresolved:mlssoccer` | `mlssoccer` | Official MLS Cup Playoffs FC Dallas–Portland preview: https://mlssoccer.com/playoffs/2026/news/fc-dallas-vs-portland-timbers-how-to-watch-stream-western-conference-round-one-game-1 | Official competition publisher; technical upstream unknown |
 | `unresolved:lega-b` | `lega-b` | Official Serie BKT 2026/27 Empoli calendar: https://www.legab.it/seriebkt/calendario/2026-2027/stagione-regolare/empoli | Official competition organizer; technical upstream unknown |
 | `unresolved:svenskfotboll` | `svenskfotboll` | Swedish FA Allsvenskan final-round schedule: https://www.svenskfotboll.se/nyheter/serier/2026/09/allsvenskans-slutomgangar-spikade | Official national association publisher; technical upstream unknown |
+| `unresolved:kleague` | `kleague` | Official K League 1 2026 round 36 schedule for Jeonbuk Hyundai Motors–FC Seoul: https://kleague.com/news_view.do?category=league&orderBy=seq&page=1&seq=96834&viewOption=album | Official league publisher; technical upstream unknown |
+| `unresolved:npfl` | `npfl` | Official NPFL event page for Bendel Insurance–Doma United, listing 22 Nov 2026 at 16:00: https://npfl.com.ng/event/bendel-insurance-fc-vs-doma-united-fc-2/ | Official league publisher; technical upstream unknown |
 | `unresolved:unterhaching` | `unterhaching` | Official SpVgg Unterhaching postponement notice: https://www.spvggunterhaching.de/profis/auswaertsspiel-in-fuerth-muss-verlegt-werden/ | Club-authored notice; no underlying fixture-feed attribution disclosed; unknown |
 
 | `unresolved:hkfa` | `hkfa` | Hong Kong Football Association official 2026/27 competition fixtures, including Tai Po–Kitchee: https://www.hkfa.com/en/competitions/fixtures?competition=2041&page=1&year=2026-2027 | Official national association publisher; no technical upstream feed attribution disclosed; unknown |
