@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "Public-source observations for four sampled temporal-status anomalies. This file intentionally contains no provider event IDs. The private workflow joins these cases to the private manifest using exact home/away/competition/date keys.",
+  "description": "Public-source observations for seven sampled temporal-status anomalies and targeted broad schedule/publisher checks. This file intentionally contains no provider event IDs.",
   "cases": [
     {
       "fixture": {
@@ -3053,6 +3053,195 @@
               "retrieved_at_utc": "2026-11-20T23:17:00Z",
               "observed_value": "Saturday, 21 November 2026, Matchweek 8; lineups not yet published",
               "observation_note": "The official league match centre lists the upcoming fixture; provider notstarted status is consistent."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "FK Radnik Bijeljina",
+        "away_team_name": "FK Velež Mostar",
+        "tournament_name": "WWIN Liga BiH",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "nfsbih",
+              "source_family_id": "unresolved:nfsbih",
+              "independence_status": "unknown",
+              "url": "https://nfsbih.ba/en",
+              "retrieved_at_utc": "2026-11-20T23:19:19Z",
+              "observed_value": "FK RADNIK",
+              "observation_note": "The official Football Federation listing uses the short club name FK RADNIK for provider label FK Radnik Bijeljina."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "nfsbih",
+              "source_family_id": "unresolved:nfsbih",
+              "independence_status": "unknown",
+              "url": "https://nfsbih.ba/en",
+              "retrieved_at_utc": "2026-11-20T23:19:19Z",
+              "observed_value": "FK VELEŽ",
+              "observation_note": "The official federation listing uses FK VELEŽ for provider label FK Velež Mostar."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "nfsbih",
+              "source_family_id": "unresolved:nfsbih",
+              "independence_status": "unknown",
+              "url": "https://nfsbih.ba/en",
+              "retrieved_at_utc": "2026-11-20T23:19:19Z",
+              "observed_value": "Wwin League BH",
+              "observation_note": "Official English competition label corresponds to provider label WWIN Liga BiH."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "nfsbih",
+              "source_family_id": "unresolved:nfsbih",
+              "independence_status": "unknown",
+              "url": "https://nfsbih.ba/en",
+              "retrieved_at_utc": "2026-11-20T23:19:19Z",
+              "observed_value": "Football Federation of Bosnia and Herzegovina; Wwin League BH",
+              "observation_note": "Official national federation competition page."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "nfsbih",
+              "source_family_id": "unresolved:nfsbih",
+              "independence_status": "unknown",
+              "url": "https://nfsbih.ba/en",
+              "retrieved_at_utc": "2026-11-20T23:19:19Z",
+              "observed_value": "21.11.2026. 16:00; FK RADNIK – FK VELEŽ",
+              "observation_note": "16:00 Bosnia local time (CET, UTC+01:00) converts to 15:00 UTC, matching the provider snapshot."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "adjudication": "scheduled",
+          "evidence": [
+            {
+              "source_id": "nfsbih",
+              "source_family_id": "unresolved:nfsbih",
+              "independence_status": "unknown",
+              "url": "https://nfsbih.ba/en",
+              "retrieved_at_utc": "2026-11-20T23:19:19Z",
+              "observed_value": "FK RADNIK – FK VELEŽ; 21.11.2026. 16:00; score blank",
+              "observation_note": "The official federation fixture list shows the exact pairing as upcoming with no score."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "Al-Shahaniya",
+        "away_team_name": "Al-Wakrah",
+        "tournament_name": "Stars League",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "mismatch",
+          "evidence": [
+            {
+              "source_id": "qsl-official",
+              "source_family_id": "unresolved:qsl-official",
+              "independence_status": "unknown",
+              "url": "https://qsl.qa/en/news/doha-bank-stars-league-week-9-al-wakrah-vs-al-shahania",
+              "retrieved_at_utc": "2026-11-20T23:19:19Z",
+              "observed_value": "Al Wakrah",
+              "observation_note": "The official QSL Week 9 fixture lists Al Wakrah as the home team, not Al-Shahaniya."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "mismatch",
+          "evidence": [
+            {
+              "source_id": "qsl-official",
+              "source_family_id": "unresolved:qsl-official",
+              "independence_status": "unknown",
+              "url": "https://qsl.qa/en/news/doha-bank-stars-league-week-9-al-wakrah-vs-al-shahania",
+              "retrieved_at_utc": "2026-11-20T23:19:19Z",
+              "observed_value": "Al Shahania",
+              "observation_note": "The official QSL Week 9 fixture lists Al Shahania as the away team, not Al-Wakrah."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "qsl-official",
+              "source_family_id": "unresolved:qsl-official",
+              "independence_status": "unknown",
+              "url": "https://qsl.qa/en/news/doha-bank-stars-league-week-9-al-wakrah-vs-al-shahania",
+              "retrieved_at_utc": "2026-11-20T23:19:19Z",
+              "observed_value": "Doha Bank Stars League, 2026/27 season, Week 9",
+              "observation_note": "Official QSL competition and season correspond to provider's Doha Bank Stars League / Stars League."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "qsl-official",
+              "source_family_id": "unresolved:qsl-official",
+              "independence_status": "unknown",
+              "url": "https://qsl.qa/en/news/doha-bank-stars-league-week-9-al-wakrah-vs-al-shahania",
+              "retrieved_at_utc": "2026-11-20T23:19:19Z",
+              "observed_value": "Saoud Bin Abdulrahman Stadium, Qatar",
+              "observation_note": "Official QSL match venue is in Qatar."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "mismatch",
+          "evidence": [
+            {
+              "source_id": "qsl-official",
+              "source_family_id": "unresolved:qsl-official",
+              "independence_status": "unknown",
+              "url": "https://qsl.qa/en/news/doha-bank-stars-league-week-9-al-wakrah-vs-al-shahania",
+              "retrieved_at_utc": "2026-11-20T23:19:19Z",
+              "observed_value": "Friday 6 November 2026, 19:30 Qatar local time (16:30 UTC)",
+              "observation_note": "The official QSL Week 9 fixture was scheduled on 6 November, not 21 November; QSL's match report confirms it was played. The QSL page does not establish a kickoff for the provider's 21-Nov event."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "uncertain",
+          "evidence": [
+            {
+              "source_id": "qsl-official",
+              "source_family_id": "unresolved:qsl-official",
+              "independence_status": "unknown",
+              "url": "https://qsl.qa/en/news/doha-bank-stars-league-week-9-al-wakrah-0-3-al-shahania",
+              "retrieved_at_utc": "2026-11-20T23:19:19Z",
+              "observed_value": "Al Wakrah 0 - 3 Al Shahania; published 06/11/2026",
+              "observation_note": "QSL confirms a 3-0 completed Week 9 match for the same clubs but in the reverse home/away order and on 6 Nov. This suggests a possible duplicate or identity mismatch, but does not establish the status of the provider's distinct 21-Nov record."
             }
           ]
         }
