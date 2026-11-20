@@ -1,6 +1,6 @@
 # OpenFooty Data Engine — Progress Tracker
 
-Last reconciled: 2026-11-20 (UTC; PRs #210–#214 and #218–#219 merged; current-season-only policy and OpenFootball source-switch expansion under PR review)
+Last reconciled: 2026-11-20 (UTC; PRs #210–#214 and #218–#220 merged; 2026/27-only scope enforced; main-branch smoke collection completed)
 Repository: [CyGhJa002/OpenFooty-Data-Engine](https://github.com/CyGhJa002/OpenFooty-Data-Engine)
 
 This tracker records implementation separately from verification. Statuses are evidence-based and must not be upgraded merely because code has been committed.
@@ -51,7 +51,13 @@ The active data season is now explicitly defined as **2026/27** in `config/seaso
 
 OpenFootball JSON and Football.TXT collection now have an independent `openfootball` source switch. Both CLI collection commands check their allowed operation before starting Git retrieval. The daily workflow checks global + OpenFootball switches before the OpenFootball collection step and records a skipped status when disabled. The OpenFootball switch is independent of OpenLigaDB's switch; global OFF overrides both. New tests cover OpenFootball OFF/no-fetch and ON/mock-fetch paths, alongside the existing eight-candidate OFF/ON/global/isolation tests.
 
-Evidence and limits are documented in `docs/CURRENT_SEASON_SCOPE_AND_SWITCH_AUDIT_2026-11-20.md`. This change does not activate held providers, resolve stale/conflicting data, or authorize prediction use. The first PR validation attempt exposed one test assertion that assumed only one source gate in the daily workflow; that assertion was corrected. The rerun at code head `3a6e04c2acb572e3a54200779f0a5603d561cfd0` passed 218 tests and Ruff (`44742506653`). The PR head has since advanced for documentation reconciliation, so final-head CI must be checked again before merge.
+Evidence and limits are documented in `docs/CURRENT_SEASON_SCOPE_AND_SWITCH_AUDIT_2026-11-20.md`. This change does not activate held providers, resolve stale/conflicting data, or authorize prediction use. PR #220 merged to main as `4096ff51281dda95a6dd864b29ccff3f64421f81`. Final PR-head validation run `44742657445` passed 218 tests and Ruff; the post-merge main run `44742796446` also passed tests and Ruff. The same main run completed bounded current-season source checks and uploaded artifacts.
+
+### Current-season smoke evidence (main run 44742796446)
+
+The OpenFootball JSON collector fetched the eight configured 2026-27 competition files. Audit: 8 competitions, 8 seasons, 156 teams, 2,916 fixtures, 441 completed results, 156 derived standings rows and 156 derived team-performance rows; 0 errors and 16 warnings. Artifact: [openfooty-live-source-smoke-44742796446](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44742796446/artifacts/14632170894). These team-performance rows are derived from scores/results, not detailed match-event statistics.
+
+StatsBomb catalogue qualification succeeded but found zero 2026/27 entries, so historical payloads remain excluded. OpenMatchday's current-season 2627 sample passed bounded qualification but remains held on upstream rights. openplay and WorldCup26 returned incomplete qualification results (404 and 500 respectively); no data was promoted. Football.TXT live smoke was skipped and its previous stale holds remain. OpenLigaDB remains quarantine-only.
 
 ## Layer status
 
