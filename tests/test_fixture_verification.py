@@ -16,11 +16,12 @@ def manifest():
 
 def evidence(family="official-league", independence="verified_independent", url="https://example.org/fixture"):
     return {
-        "source_id": "official-site",
+        "source_id": f"publisher-{family}",
         "source_family_id": family,
         "url": url,
         "independence_status": independence,
         "retrieved_at_utc": "2026-11-20T20:00:00Z",
+        "observed_value": "Published fixture field value",
         **(
             {
                 "independence_basis": "Source publisher operates its own competition schedule.",
@@ -172,4 +173,47 @@ def test_rejects_unknown_field_names_instead_of_silently_ignoring_them():
     fields = record("1")["field_results"]
     fields["home_teams"] = fields["home_team"]
     with pytest.raises(ValueError, match="unknown fields: home_teams"):
+        validate_records(manifest(), [{"event_id": "1", "field_results": fields}])
+
+
+def test_evidence_preserves_source_observation_and_provider_snapshot_value():
+    sample = manifest()
+    sample["sample"][0].update({
+        "home_team_name": "Home FC",
+        "away_team_name": "Away FC",
+        "tournament_name": "Premier League",
+        "unique_tournament_name": "Premier League",
+        "country_name": "Kenya",
+        "country_alpha2": "KE",
+        "kickoff_utc": "2026-11-21T12:00:00Z",
+        "status": "notstarted",
+    })
+    normalized = validate_records(sample, [record("1")])["1"]["field_results"]
+    assert normalized["home_team"]["provider_value"] == {"home_team_name": "Home FC"}
+    assert normalized["competition"]["provider_value"] == {
+        "tournament_name": "Premier League",
+        "unique_tournament_name": "Premier League",
+    }
+    assert normalized["home_team"]["evidence"][0]["observed_value"] == (
+        "Published fixture field value"
+    )
+
+
+def test_evidence_rejects_missing_observed_source_value():
+    invalid = evidence()
+    invalid.pop("observed_value")
+    with pytest.raises(ValueError, match="observed_value"):
+        validate_records(manifest(), [record("1", evidence_rows=[invalid])])
+
+
+def test_same_source_id_cannot_be_split_across_source_families():
+    fields = record("1")["field_results"]
+    fields["home_team"]["evidence"][0]["source_id"] = "same-source"
+    fields["away_team"]["evidence"] = [
+        {
+            **evidence("different-family", "verified_independent", "https://other.example/fixture"),
+            "source_id": "same-source",
+        }
+    ]
+    with pytest.raises(ValueError, match="assigned to conflicting source families"):
         validate_records(manifest(), [{"event_id": "1", "field_results": fields}])

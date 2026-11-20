@@ -7,7 +7,10 @@ This is an **offline-only** adjudication step for the private sample manifest ge
 Keep both files private:
 
 - `fixture_sample_manifest.json`: the 548 selected fixture rows, design weights and strata.
-- `verification_records.json`: one record per fixture as evidence is independently collected.
+- `verification_records_template.json`: generated with the sample artifact; it contains all 548 event IDs and the exact provider-side values for all six fields, pre-marked `not_checked`.
+- `verification_records.json`: a private copy of that template, populated as evidence is independently collected.
+
+The template is created by `scripts/build_fixture_verification_template.py` and is included in the private Actions artifact. Its `provider_value` entries must remain identical to the manifest. The validator rejects edits to these copied values; the source-published value belongs in each evidence item's `observed_value`.
 
 Each verification record uses these field names:
 
@@ -29,7 +32,9 @@ Each field result has an `outcome` and an `evidence` array. Allowed outcomes:
 | `not_found` | A documented search found no usable evidence | No |
 | `not_checked` | Verification has not been attempted | No |
 
-A match, alias-only, mismatch or not-found result must include at least one evidence reference. Each reference must include `source_id`, `source_family_id`, `url`, `independence_status` and timezone-aware `retrieved_at_utc`. Optional `published_at_utc` is retained when available.
+A match, alias-only, mismatch or not-found result must include at least one evidence reference. Each reference must include `source_id`, `source_family_id`, `url`, `independence_status`, timezone-aware `retrieved_at_utc`, and a non-empty `observed_value` copied from the cited source. Optional `published_at_utc` and `observation_note` are retained when available.
+
+The validator automatically attaches the exact SportsAPI Pro snapshot values to each field result as `provider_value`, using the private manifest. It retains both `tournament_name` and `unique_tournament_name` for competition, and both `country_name` and `country_alpha2` for country. This prevents an auditor from recording only a verdict without preserving what was compared. Do not silently normalize or rewrite source-published values; describe aliases in `observation_note` and use `alias_only` where appropriate.
 
 Example record:
 
@@ -46,7 +51,8 @@ Example record:
             "source_family_id": "league-publisher",
             "url": "https://example.org/fixtures",
             "independence_status": "unknown",
-            "retrieved_at_utc": "2026-11-20T20:00:00Z"
+            "retrieved_at_utc": "2026-11-20T20:00:00Z",
+            "observed_value": "Methana — Proitos, 21 November"
           }
         ]
       }
