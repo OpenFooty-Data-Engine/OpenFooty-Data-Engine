@@ -13,7 +13,7 @@ The seven sampled temporal anomalies and 31 broad schedule/publisher checks are 
 - Latest offline workflow run: [#44838170501](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44838170501), private artifact `sportsapipro-stratified-fixture-sample-44838170501` (ID `14679188589`).
 - Artifact inspection confirms 548 manifest rows, 548 verification records and 38 records with structured evidence.
 - **225 of 3,288 field outcomes are populated; 3,063 remain `not_checked`.** The 510 fixtures without any structured evidence remain pending.
-- **46 publisher/source families** appear in the public evidence packet; zero are technically verified independent. The generated summary reports zero verified-independent source families.
+- **46 publisher/source families** appear in the public evidence packet; zero are technically verified independent. The generated summary reports zero verified-independent source families. The lineage register explicitly maps all 46/46 packet family IDs, enforced by a CI regression test; this does not upgrade independence.
 - Field outcomes:
   - Home team: 18 exact matches, 18 alias-only, 2 mismatches.
   - Away team: 24 exact matches, 13 alias-only, 1 mismatch.
