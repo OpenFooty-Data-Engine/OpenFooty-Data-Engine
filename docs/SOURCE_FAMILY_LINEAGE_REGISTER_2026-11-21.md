@@ -76,6 +76,9 @@ These disclosures improve publisher-role documentation but do **not** establish 
 | Sofascore | Its terms say platform results/statistics originate from various independent third-party sources, internal efforts or official applications. Its API FAQ says provider endpoints cannot be disclosed under partner agreements. | Explicitly multi-source, but upstream provider identity and event-to-feed mapping are undisclosed. | Keep technical lineage and independence unknown for each event; no independent-family count contribution. |
 | CheckLive | Its public About page describes its own prediction, momentum and market-counting methods, but does not identify the upstream fixture/result feed. | No usable upstream attribution found in the disclosure reviewed. | Keep technical lineage and independence unknown. Do not infer that its score is independently sourced. |
 
+
+| EPS Rethymnou live-score widget | The official EPSR homepage labels its live-score panel "Matches of A' EPS Rethymnou from Sofascore" and explicitly says "Fixtures provided by Sofascore". | For the embedded live-score/fixture widget, EPS Rethymnou is a presentation surface for Sofascore data, not an independent fixture feed. This does not establish that EPSR-authored match reports or administrative decisions are sourced from Sofascore. | When the evidence comes from the EPSR embedded widget, assign the Sofascore source family and do not count it as independent of Sofascore. Keep EPSR's own association reports as a distinct publisher role, but do not assume feed independence without event-level evidence. |
+
 ### Evidence URLs
 
 - Stadiro data origin statement: https://stadiro.com/competitions/
@@ -87,6 +90,7 @@ These disclosures improve publisher-role documentation but do **not** establish 
 - Sofascore third-party/internal/official-app source statement: https://www.sofascore.com/el/terms-and-conditions
 - Sofascore refusal to disclose provider endpoints: https://sofascore.helpscoutdocs.com/article/129-sports-data-api-availability
 - CheckLive public methodology page (no upstream fixture provider named): https://checklive.com/about
+- EPS Rethymnou official homepage; its live-score widget explicitly credits Sofascore as fixture provider: https://www.epsr.gr/
 
 **No source in this recheck is upgraded to `verified_independent`.** These are publisher-disclosure findings, not proof of feed lineage for individual fixture rows. The remaining source register entries stay at `unknown` until an explicit provider contract, feed credit, API attribution, or source-side statement ties the exact data to an upstream publisher.
 
