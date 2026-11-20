@@ -93,7 +93,7 @@ def test_every_packet_source_family_has_a_lineage_register_entry():
     }
     register = REGISTER.read_text(encoding="utf-8")
     registered = set(
-        re.findall(r"^\|\s*`(unresolved:[^\`]+)`\s*\|", register, flags=re.MULTILINE)
+        re.findall(r"^\|\s*`(unresolved:[^`]+)`\s*\|", register, flags=re.MULTILINE)
     )
 
-    assert families <= registered
+    assert families == registered
