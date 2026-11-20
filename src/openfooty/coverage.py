@@ -12,6 +12,7 @@ EXPECTED_DATASETS = (
     "teams",
     "fixtures",
     "results",
+    "match_details",
     "goals",
     "goalgetters",
     "matchdays",
