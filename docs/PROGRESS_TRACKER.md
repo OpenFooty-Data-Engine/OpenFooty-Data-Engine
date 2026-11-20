@@ -1,6 +1,6 @@
 # OpenFooty Data Engine — Progress Tracker
 
-Last reconciled: 2026-11-20 (UTC; PRs #210–#214 and #218–#219 merged; OpenLigaDB targets expanded; StatsBomb inventory verified; CI and Ruff passed)
+Last reconciled: 2026-11-20 (UTC; PRs #210–#214 and #218–#219 merged; current-season-only policy and OpenFootball source-switch expansion under PR review)
 Repository: [CyGhJa002/OpenFooty-Data-Engine](https://github.com/CyGhJa002/OpenFooty-Data-Engine)
 
 This tracker records implementation separately from verification. Statuses are evidence-based and must not be upgraded merely because code has been committed.
@@ -44,6 +44,14 @@ PR #219 merged to `main` as `a8e84a8c8e6d67f2cfd67ffbadeefff911eb0bdc`. The capa
 The catalogue includes historical target-competition datasets for Premier League, La Liga, Bundesliga, Serie A, Ligue 1, Champions League, Europa League, AFCON and FIFA World Cup. It is not a current-season/future-fixture feed. This inventory is based on the upstream Git tree and catalogue metadata; bulk payloads have not been downloaded or integrity-audited. StatsBomb remains restricted to non-commercial research with attribution. The next implementation is a resumable, competition-aware downloader that preserves raw files, hashes and per-file provenance in research-only storage; no canonical ingestion or production prediction use is approved.
 
 PR validation run [44738830141](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44738830141) passed tests and Ruff. Live-source smoke jobs were skipped for the documentation-only pull request.
+
+## Current-season-only scope and complete source-switch coverage — PR in review
+
+The active data season is now explicitly defined as **2026/27** in `config/season_scope.json`. Historical match/statistics payloads are excluded from active collection. If a provider has no 2026/27 data, record the gap rather than substituting an older season. StatsBomb's pinned 80-row competition catalogue has zero 2026/27 entries, so its historical event, lineup and 360 payloads are not eligible for download.
+
+OpenFootball JSON and Football.TXT collection now have an independent `openfootball` source switch. Both CLI collection commands check their allowed operation before starting Git retrieval. The daily workflow checks global + OpenFootball switches before the OpenFootball collection step and records a skipped status when disabled. The OpenFootball switch is independent of OpenLigaDB's switch; global OFF overrides both. New tests cover OpenFootball OFF/no-fetch and ON/mock-fetch paths, alongside the existing eight-candidate OFF/ON/global/isolation tests.
+
+Evidence and limits are documented in `docs/CURRENT_SEASON_SCOPE_AND_SWITCH_AUDIT_2026-11-20.md`. This change does not activate held providers, resolve stale/conflicting data, or authorize prediction use. The PR's CI and Ruff results are still pending; do not mark the switch expansion complete until they pass.
 
 ## Layer status
 
