@@ -403,6 +403,37 @@ def test_sportsapipro_probe_fetches_all_reported_pages_and_respects_rate_limit(
     assert audit["total_pages_reported"] == 4
     assert audit["all_pages_fetched"] is True
     assert report["request_policy"]["maximum_schedule_pages"] == 30
+    assert report["pagination_integrity"]["mode"] == "full"
+    assert report["pagination_integrity"]["passed"] is True
+
+
+def test_sportsapipro_full_pagination_fails_closed_on_wrong_page_metadata(
+    tmp_path, monkeypatch
+):
+    config = config_for(tmp_path)
+    monkeypatch.setenv("SPORTSAPI_PRO_API_KEY", "mock-key")
+    monkeypatch.setattr(candidate_source_probes.time, "sleep", lambda _: None)
+
+    def opener(request, timeout):
+        url = request.full_url
+        if "search?q=" in url:
+            body = b'{"success":true,"data":{"results":[]}}'
+        elif "page=2" in url:
+            body = b'{"success":true,"page":99,"totalPages":3,"events":[]}'
+        elif "page=3" in url:
+            body = b'{"success":true,"page":3,"totalPages":3,"events":[]}'
+        else:
+            body = b'{"success":true,"page":1,"totalPages":3,"events":[]}'
+        return Response(body)
+
+    report = candidate_source_probes.probe_source(
+        "sportsapipro", tmp_path / "sportsapipro", opener=opener,
+        control_path=config
+    )
+
+    assert report["decision"] == "QUALIFICATION_INCOMPLETE"
+    assert report["pagination_integrity"]["passed"] is False
+    assert any("expected page=2" in issue for issue in report["pagination_integrity"]["issues"])
 
 
 
