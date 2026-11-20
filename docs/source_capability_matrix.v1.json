@@ -93,7 +93,7 @@
         "enabled": true,
         "allowed_operations": [
           "qualification",
-          "quarantine_collection",
+          "collection",
           "reconciliation"
         ],
         "rights_status": "ODBL_WITH_COMPETITION_SPECIFIC_HOLDS"
@@ -155,10 +155,10 @@
         ]
       },
       "implementation": {
-        "adapter": "Implemented as provider-native observation collector",
+        "adapter": "Implemented as current-season provider-native collector",
         "storage": "provider_match_observations.csv",
         "canonical_ingestion": false,
-        "status": "probe_only; all observations quarantined"
+        "status": "collection_enabled; provider-native observations collected"
       },
       "access_restrictions": [
         "Documented public API; no key observed as required",
