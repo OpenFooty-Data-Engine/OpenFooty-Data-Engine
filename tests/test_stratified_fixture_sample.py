@@ -86,6 +86,19 @@ def test_frame_preserves_missing_country_code_as_unmapped(tmp_path):
     assert frame[0]["country_stratum"] == "UNMAPPED:International Youth"
 
 
+def test_finished_future_kickoff_is_flagged_against_capture_time(tmp_path):
+    write_evidence(tmp_path, [[
+        event(1, "KE", 101, 10, "finished"),
+        event(2, "NG", 202, 200, "notstarted"),
+    ]])
+    report, frame = load_eligible_frame(tmp_path)
+    manifest, summary, _ = build_stratified_sample(report, frame, seed=9)
+    selected = {row["event_id"]: row for row in manifest["sample"]}
+    assert summary["temporal_status_anomaly_count_in_frame"] == 1
+    assert selected["1"]["status_temporal_anomaly"] is True
+    assert selected["2"]["status_temporal_anomaly"] is False
+
+
 def test_frame_rejects_duplicate_event_ids(tmp_path):
     duplicate = event(1, "KE", 101, 10, "notstarted")
     write_evidence(tmp_path, [[duplicate], [duplicate]])
