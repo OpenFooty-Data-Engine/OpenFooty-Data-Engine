@@ -138,6 +138,7 @@ def validate_records(
 
     records_by_id = {}
     family_independence: dict[str, str] = {}
+    source_families: dict[str, str] = {}
     for record in records:
         if not isinstance(record, dict):
             raise ValueError("Each verification record must be an object")
@@ -172,6 +173,12 @@ def validate_records(
                     raise ValueError("status adjudication requires an evidence-backed outcome")
             for item in evidence:
                 family = item["source_family_id"]
+                source_id = item["source_id"]
+                known_family = source_families.setdefault(source_id, family)
+                if known_family != family:
+                    raise ValueError(
+                        f"Source {source_id!r} is assigned to conflicting source families"
+                    )
                 previous = family_independence.setdefault(family, item["independence_status"])
                 if previous != item["independence_status"]:
                     raise ValueError(
