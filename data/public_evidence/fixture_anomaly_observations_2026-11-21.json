@@ -2020,6 +2020,291 @@
           ]
         }
       }
+    },
+    {
+      "fixture": {
+        "home_team_name": "Tai Po",
+        "away_team_name": "Kitchee SC",
+        "tournament_name": "Premier League",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "hkfa",
+              "source_family_id": "unresolved:hkfa",
+              "independence_status": "unknown",
+              "url": "https://www.hkfa.com/en/competitions/fixtures?competition=2041&page=1&year=2026-2027",
+              "retrieved_at_utc": "2026-11-20T22:43:54Z",
+              "observed_value": "Tai Po",
+              "observation_note": "Official HKFA fixture page lists Tai Po as the home side."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "hkfa",
+              "source_family_id": "unresolved:hkfa",
+              "independence_status": "unknown",
+              "url": "https://www.hkfa.com/en/competitions/fixtures?competition=2041&page=1&year=2026-2027",
+              "retrieved_at_utc": "2026-11-20T22:43:54Z",
+              "observed_value": "Kitchee",
+              "observation_note": "Official HKFA uses Kitchee; provider adds the SC suffix."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "hkfa",
+              "source_family_id": "unresolved:hkfa",
+              "independence_status": "unknown",
+              "url": "https://www.hkfa.com/en/competitions/fixtures?competition=2041&page=1&year=2026-2027",
+              "retrieved_at_utc": "2026-11-20T22:43:54Z",
+              "observed_value": "BOC Life Hong Kong Premier League, Week 9",
+              "observation_note": "Official competition name and matchweek; provider uses Premier League / Hong Kong Premier League."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "hkfa",
+              "source_family_id": "unresolved:hkfa",
+              "independence_status": "unknown",
+              "url": "https://www.hkfa.com/en/competitions/fixtures?competition=2041&page=1&year=2026-2027",
+              "retrieved_at_utc": "2026-11-20T22:43:54Z",
+              "observed_value": "Tai Po Sports Ground, Hong Kong",
+              "observation_note": "Official HKFA fixture page identifies the venue in Hong Kong."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "hkfa",
+              "source_family_id": "unresolved:hkfa",
+              "independence_status": "unknown",
+              "url": "https://www.hkfa.com/en/competitions/fixtures?competition=2041&page=1&year=2026-2027",
+              "retrieved_at_utc": "2026-11-20T22:43:54Z",
+              "observed_value": "21 November 2026, 15:00 UTC+8",
+              "observation_note": "Hong Kong is UTC+08:00; 15:00 converts to 07:00 UTC, matching the provider snapshot."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "adjudication": "scheduled",
+          "evidence": [
+            {
+              "source_id": "hkfa",
+              "source_family_id": "unresolved:hkfa",
+              "independence_status": "unknown",
+              "url": "https://www.hkfa.com/en/competitions/fixtures?competition=2041&page=1&year=2026-2027",
+              "retrieved_at_utc": "2026-11-20T22:43:54Z",
+              "observed_value": "2026-11-21 15:00: Tai Po vs Kitchee, BOC Life Hong Kong Premier League",
+              "observation_note": "Official HKFA fixtures list the upcoming match without a result."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "Arbroath",
+        "away_team_name": "Stenhousemuir",
+        "tournament_name": "Championship",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "spfl",
+              "source_family_id": "unresolved:spfl",
+              "independence_status": "unknown",
+              "url": "https://spfl.co.uk/",
+              "retrieved_at_utc": "2026-11-20T22:43:54Z",
+              "observed_value": "Arbroath",
+              "observation_note": "Official SPFL upcoming fixtures list Arbroath as home side."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "spfl",
+              "source_family_id": "unresolved:spfl",
+              "independence_status": "unknown",
+              "url": "https://spfl.co.uk/",
+              "retrieved_at_utc": "2026-11-20T22:43:54Z",
+              "observed_value": "Stenhousemuir",
+              "observation_note": "Official SPFL upcoming fixtures list Stenhousemuir as away side."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "spfl",
+              "source_family_id": "unresolved:spfl",
+              "independence_status": "unknown",
+              "url": "https://spfl.co.uk/",
+              "retrieved_at_utc": "2026-11-20T22:43:54Z",
+              "observed_value": "Scottish Championship, Saturday 21 November 2026",
+              "observation_note": "Official SPFL competition label is Scottish Championship; provider tournament name is Championship and unique name Scottish Championship."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "spfl",
+              "source_family_id": "unresolved:spfl",
+              "independence_status": "unknown",
+              "url": "https://spfl.co.uk/",
+              "retrieved_at_utc": "2026-11-20T22:43:54Z",
+              "observed_value": "Scottish Professional Football League, Scotland",
+              "observation_note": "Official SPFL fixture listing for the Scottish Championship."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "spfl",
+              "source_family_id": "unresolved:spfl",
+              "independence_status": "unknown",
+              "url": "https://spfl.co.uk/",
+              "retrieved_at_utc": "2026-11-20T22:43:54Z",
+              "observed_value": "Saturday 21 November 2026, 15:00 local time",
+              "observation_note": "Scotland is on GMT (UTC+00:00) on this date; 15:00 local equals 15:00 UTC, matching the provider snapshot."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "adjudication": "scheduled",
+          "evidence": [
+            {
+              "source_id": "spfl",
+              "source_family_id": "unresolved:spfl",
+              "independence_status": "unknown",
+              "url": "https://spfl.co.uk/",
+              "retrieved_at_utc": "2026-11-20T22:43:54Z",
+              "observed_value": "Saturday 21 November 2026: Arbroath v Stenhousemuir, 15:00",
+              "observation_note": "Official SPFL upcoming fixtures list the match as scheduled."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "FC Sion",
+        "away_team_name": "Servette FC",
+        "tournament_name": "Swiss Super League",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "sfl",
+              "source_family_id": "unresolved:sfl",
+              "independence_status": "unknown",
+              "url": "https://sfl.ch/calendar/calendrier-superleague",
+              "retrieved_at_utc": "2026-11-20T22:43:54Z",
+              "observed_value": "FC Sion",
+              "observation_note": "Official Swiss Football League calendar lists FC Sion as home side."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "sfl",
+              "source_family_id": "unresolved:sfl",
+              "independence_status": "unknown",
+              "url": "https://sfl.ch/calendar/calendrier-superleague",
+              "retrieved_at_utc": "2026-11-20T22:43:54Z",
+              "observed_value": "Servette FC",
+              "observation_note": "Official Swiss Football League calendar lists Servette FC as away side."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "sfl",
+              "source_family_id": "unresolved:sfl",
+              "independence_status": "unknown",
+              "url": "https://sfl.ch/calendar/calendrier-superleague",
+              "retrieved_at_utc": "2026-11-20T22:43:54Z",
+              "observed_value": "BRACK SUPER LEAGUE, Saison 2026/2027",
+              "observation_note": "Official SFL competition and season label."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "sfl",
+              "source_family_id": "unresolved:sfl",
+              "independence_status": "unknown",
+              "url": "https://sfl.ch/calendar/calendrier-superleague",
+              "retrieved_at_utc": "2026-11-20T22:43:54Z",
+              "observed_value": "Swiss Football League; Stade de Tourbillon, Switzerland",
+              "observation_note": "Official national league calendar and venue."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "mismatch",
+          "evidence": [
+            {
+              "source_id": "sfl",
+              "source_family_id": "unresolved:sfl",
+              "independence_status": "unknown",
+              "url": "https://sfl.ch/calendar/calendrier-superleague",
+              "retrieved_at_utc": "2026-11-20T22:43:54Z",
+              "observed_value": "21 November 2026, 19:30 Swiss local time",
+              "observation_note": "Switzerland is UTC+01:00 (CET) on this date; 19:30 converts to 18:30 UTC, one hour earlier than the provider snapshot 19:30 UTC."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "adjudication": "scheduled",
+          "evidence": [
+            {
+              "source_id": "sfl",
+              "source_family_id": "unresolved:sfl",
+              "independence_status": "unknown",
+              "url": "https://sfl.ch/calendar/calendrier-superleague",
+              "retrieved_at_utc": "2026-11-20T22:43:54Z",
+              "observed_value": "Regular Season: 21 Nov 2026, FC Sion vs Servette FC, Stade de Tourbillon, 19:30",
+              "observation_note": "Official SFL calendar lists the upcoming fixture."
+            }
+          ]
+        }
+      }
     }
   ]
 }
