@@ -31,7 +31,7 @@ def record(event_id, home_outcome="match", evidence_rows=None):
         "competition": {"outcome": "alias_only", "evidence": [evidence()]},
         "country": {"outcome": "match", "evidence": [evidence()]},
         "kickoff_utc": {"outcome": "match", "evidence": [evidence()]},
-        "status": {"outcome": "uncertain", "evidence": []},
+        "status": {"outcome": "uncertain", "evidence": [evidence()]},
     }
     return {"event_id": event_id, "field_results": fields}
 
