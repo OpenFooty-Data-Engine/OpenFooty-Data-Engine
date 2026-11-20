@@ -78,6 +78,22 @@ def test_rejects_evidence_without_url_or_retrieval_timestamp():
         validate_records(manifest(), [record("1", evidence_rows=[invalid])])
 
 
+def test_rejects_conflicting_source_family_independence_labels():
+    rows = [
+        evidence("same-family", "verified_independent", "https://a.example/fixture"),
+        evidence("same-family", "unknown", "https://b.example/fixture"),
+    ]
+    with pytest.raises(ValueError, match="conflicting independence"):
+        validate_records(manifest(), [record("1", evidence_rows=rows)])
+
+
+def test_not_found_requires_a_search_evidence_reference():
+    fields = record("1")["field_results"]
+    fields["status"] = {"outcome": "not_found", "evidence": []}
+    with pytest.raises(ValueError, match="requires evidence"):
+        validate_records(manifest(), [{"event_id": "1", "field_results": fields}])
+
+
 def test_rejects_unknown_event_and_duplicate_record():
     with pytest.raises(ValueError, match="unknown event_id"):
         validate_records(manifest(), [record("999")])
