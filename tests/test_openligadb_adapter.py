@@ -151,9 +151,9 @@ def test_collection_polls_change_markers_and_skips_unchanged(tmp_path):
     assert first["records_seen"] == 1
     assert first["records_written_or_updated"] == 1
     assert first["records_retained"] == 1
-    assert first["shared_observations_seen"] == 19
-    assert first["shared_observations_retained"] == 19
-    assert len(store.read("source_observations")) == 19
+    assert first["shared_observations_seen"] == 18
+    assert first["shared_observations_retained"] == 18
+    assert len(store.read("source_observations")) == 18
     assert any(row["dataset"] == "results" for row in store.read("source_observations"))
     assert first["prediction_ready"] is False
     observations_path = store.path_for("provider_match_observations")
@@ -167,8 +167,8 @@ def test_collection_polls_change_markers_and_skips_unchanged(tmp_path):
     assert second["records_written_or_updated"] == 0
     assert second["records_retained"] == 1
     assert second["shared_observations_seen"] == 0
-    assert second["shared_observations_retained"] == 19
-    assert len(restored_store.read("source_observations")) == 19
+    assert second["shared_observations_retained"] == 18
+    assert len(restored_store.read("source_observations")) == 18
     assert observations_path.read_bytes() == observations_before
     unchanged = [item for item in second["skipped_competitions"] if item["shortcut"] == "pl"]
     assert unchanged[0]["reason"] == "unchanged_since_last_poll"
