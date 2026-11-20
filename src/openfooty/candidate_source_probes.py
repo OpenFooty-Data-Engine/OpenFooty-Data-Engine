@@ -137,6 +137,7 @@ def probe_source(source_id: str, output_dir: Path, *, opener: Callable = urlopen
         "operation": "qualification", "canonical_ingestion": False,
         "model_use_authorized": False, "requests_attempted": len(results),
         "provider_requests_attempted": len(results),
+        "credential_configured": bool(request_headers) if source_id == "sportsapipro" else None,
         "successful_responses": sum(item["http_status"] == 200 for item in results),
         "decision": "QUALIFICATION_SAMPLES_CAPTURED" if success else "QUALIFICATION_INCOMPLETE",
         "results": results,
