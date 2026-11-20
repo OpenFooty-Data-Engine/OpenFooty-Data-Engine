@@ -7,7 +7,10 @@ This is an **offline-only** adjudication step for the private sample manifest ge
 Keep both files private:
 
 - `fixture_sample_manifest.json`: the 548 selected fixture rows, design weights and strata.
-- `verification_records.json`: one record per fixture as evidence is independently collected.
+- `verification_records_template.json`: generated with the sample artifact; it contains all 548 event IDs and the exact provider-side values for all six fields, pre-marked `not_checked`.
+- `verification_records.json`: a private copy of that template, populated as evidence is independently collected.
+
+The template is created by `scripts/build_fixture_verification_template.py` and is included in the private Actions artifact. Its `provider_value` entries must remain identical to the manifest. The validator rejects edits to these copied values; the source-published value belongs in each evidence item's `observed_value`.
 
 Each verification record uses these field names:
 
