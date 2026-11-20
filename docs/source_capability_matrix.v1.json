@@ -4,7 +4,7 @@
   "title": "Machine-readable source capability and operation matrix",
   "generated_at_utc": "2026-11-20",
   "baseline_ref": "main",
-  "baseline_commit": "5143feb6123ef54ccfa2b96c983886ba01675f2f",
+  "baseline_commit": "4096ff51281dda95a6dd864b29ccff3f64421f81",
   "purpose": "Separate provider-advertised capabilities from observed evidence, implementation state, access restrictions, freshness, provenance, and permitted downstream use. This is an evidence register, not an activation list.",
   "interpretation": {
     "advertised": "Capability described by the source or its documentation; not independently proven.",
@@ -286,7 +286,12 @@
           "FIFA World Cup"
         ],
         "scope": "Historical open-data releases; not a current-season or future-fixture feed.",
-        "limitations": "Git tree sizes and file paths establish repository inventory only. They do not establish successful download, JSON integrity, event schema coverage, per-match completeness, or permission for uses outside the published non-commercial research terms."
+        "limitations": "Git tree sizes and file paths establish repository inventory only. They do not establish successful download, JSON integrity, event schema coverage, per-match completeness, or permission for uses outside the published non-commercial research terms.",
+        "current_season_assessment": {
+          "season": "2026/27",
+          "catalogue_rows": 0,
+          "decision": "NO_CURRENT_SEASON_PAYLOADS_ELIGIBLE; historical payloads excluded"
+        }
       },
       "implementation": {
         "adapter": "No bulk collection adapter implemented yet; dataset-aware downloader/parser remains next engineering step.",
@@ -584,7 +589,22 @@
         "configured_json_competitions": 8,
         "configured_football_txt_candidates": 5,
         "evidence_boundary": "Configured paths and parser coverage are documented; candidate files are not automatically verified as fresh or complete.",
-        "latest_tracker_status": "Some Football.TXT sources failed 14-day freshness gates in the 2026-11-17/18 audit; do not promote stale observations."
+        "latest_tracker_status": "Some Football.TXT sources failed 14-day freshness gates in the 2026-11-17/18 audit; do not promote stale observations.",
+        "live_smoke_run": "44742796446",
+        "live_current_season_counts": {
+          "competitions": 8,
+          "seasons": 8,
+          "teams": 156,
+          "fixtures": 2916,
+          "completed_results": 441,
+          "derived_standings": 156,
+          "derived_team_performance": 156
+        },
+        "live_audit": {
+          "passed": true,
+          "errors": 0,
+          "warnings": 16
+        }
       },
       "implementation": {
         "adapter": "OpenFootball JSON and Football.TXT parsers and Git source collectors exist",
@@ -596,17 +616,17 @@
         "Respect repository/source terms and request limits; preserve source URLs and retrieval timestamps."
       ],
       "freshness": {
-        "status": "MIXED_OR_STALE",
-        "evidence": "Prior Football.TXT freshness audit found candidate files stale; repeat live freshness checks before accepting."
+        "status": "CURRENT_JSON_SMOKE_COMPLETED_TEXT_NOT_RECHECKED",
+        "evidence": "Eight configured 2026-27 JSON files were fetched on 2026-11-20; audit reported zero errors and 16 warnings. Football.TXT live smoke was skipped and previous stale-source holds remain."
       },
       "provenance": {
         "status": "PARTIAL",
         "evidence": "Source URL, retrieval timestamp, parser version and stable record IDs are retained; cross-source identity and completeness remain under review."
       },
       "model_use": {
-        "training": "BLOCKED_PENDING_FRESHNESS_AND_VALIDATION",
-        "evaluation": "BLOCKED_PENDING_FRESHNESS_AND_VALIDATION",
-        "prediction": "BLOCKED_PENDING_FRESHNESS_AND_VALIDATION"
+        "training": "BLOCKED_PENDING_WARNING_REVIEW_AND_INDEPENDENT_VALIDATION",
+        "evaluation": "BLOCKED_PENDING_WARNING_REVIEW_AND_INDEPENDENT_VALIDATION",
+        "prediction": "BLOCKED_PENDING_WARNING_REVIEW_AND_INDEPENDENT_VALIDATION"
       },
       "next_evidence": [
         "Recheck all configured 2026-27 file timestamps and result freshness",
