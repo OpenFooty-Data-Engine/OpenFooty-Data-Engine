@@ -188,6 +188,11 @@ def validate_records(
                 key: sample_by_id[event_id].get(key)
                 for key in PROVIDER_VALUE_KEYS[field_name]
             }
+            supplied_provider_value = result.get("provider_value", provider_value)
+            if supplied_provider_value != provider_value:
+                raise ValueError(
+                    f"Event {event_id} {field_name} provider_value does not match the private manifest"
+                )
             normalized_result = {
                 "provider_value": provider_value,
                 "outcome": outcome,
