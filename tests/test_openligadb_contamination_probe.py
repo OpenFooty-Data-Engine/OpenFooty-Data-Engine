@@ -144,6 +144,7 @@ def test_probe_reports_raw_hash_difference_when_core_fields_match(tmp_path):
 
     report = run_probe(
         baseline_path,
+        expected_baseline_sha256=hashlib.sha256(baseline_path.read_bytes()).hexdigest(),
         fetcher=fake_fetch_for(original, original),
         sleeper=lambda _: None,
         delay_seconds=0,
