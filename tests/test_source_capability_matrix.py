@@ -67,3 +67,27 @@ def test_matrix_is_descriptive_only_and_does_not_authorize_activation():
         "does not authorize an operation" in rule
         for rule in matrix["global_safety_rules"]
     )
+
+def test_matrix_schema_metadata_and_nested_field_types():
+    matrix = json.loads(MATRIX_PATH.read_text(encoding="utf-8"))
+
+    assert matrix["schema_version"] == 1
+    assert matrix["milestone"] == "P1"
+    assert matrix["baseline_ref"] == "main"
+    assert isinstance(matrix["baseline_commit"], str)
+    assert len(matrix["baseline_commit"]) == 40
+    assert isinstance(matrix["generated_at_utc"], str)
+    assert isinstance(matrix["global_safety_rules"], list)
+    assert matrix["global_safety_rules"]
+    assert isinstance(matrix["p1_acceptance"], dict)
+
+    for source in matrix["sources"]:
+        control = source["control"]
+        assert isinstance(control["enabled"], bool)
+        assert isinstance(control["allowed_operations"], list)
+        assert all(isinstance(operation, str) for operation in control["allowed_operations"])
+        assert isinstance(control["rights_status"], str)
+        assert isinstance(source["implementation"], dict)
+        assert isinstance(source["freshness"], dict)
+        assert isinstance(source["provenance"], dict)
+        assert all(isinstance(value, str) for value in source["model_use"].values())
