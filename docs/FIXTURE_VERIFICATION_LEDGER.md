@@ -9,6 +9,7 @@ Keep both files private:
 - `fixture_sample_manifest.json`: the 548 selected fixture rows, design weights and strata.
 - `verification_records_template.json`: generated with the sample artifact; it contains all 548 event IDs and the exact provider-side values for all six fields, pre-marked `not_checked`.
 - `verification_records.json`: generated from the private template plus the public observation packet; only fields with a documented source observation are populated, and all unsupported fields remain `not_checked`.
+- `verification_summary.json`: a private machine-readable field-level summary built from the validated records. It reports raw and design-weighted counts, pending/uncertain evidence, source-family counts, and status adjudications. It does not calculate a confidence interval under the one-event-per-stratum design.
 
 The public packet `data/public_evidence/fixture_anomaly_observations_2026-11-21.json` contains no provider event IDs. The workflow joins it to the private manifest using exact home-team, away-team, competition and UTC-date keys, requiring exactly one match. It writes the private event IDs and provider-side values only into the Actions artifact. Unmatched or ambiguous cases fail closed.
 

@@ -53,7 +53,13 @@ jobs:
           --manifest data/stratified-audit/fixture_sample_manifest.json
           --evidence-packet data/public_evidence/fixture_anomaly_observations_2026-11-21.json
           --output data/stratified-audit/verification_records.json
-      - name: Upload private sample manifest, summaries, template and records
+      - name: Build private field-level verification summary
+        run: >-
+          python scripts/build_fixture_verification_summary.py
+          --manifest data/stratified-audit/fixture_sample_manifest.json
+          --records data/stratified-audit/verification_records.json
+          --output data/stratified-audit/verification_summary.json
+      - name: Upload private sample manifest, summaries, template, records and field summary
         uses: actions/upload-artifact@v4
         with:
           name: sportsapipro-stratified-fixture-sample-${{ github.run_id }}
