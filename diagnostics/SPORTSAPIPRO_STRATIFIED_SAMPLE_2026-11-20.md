@@ -78,7 +78,7 @@ The design weight is the reciprocal of this probability. The manifest records th
 - The sample is designed for weighted analysis; an accuracy percentage or confidence interval must wait until evidence is collected and adjudicated.
 - Provider source independence must be checked before two sources are counted as separate confirmations.
 - The event-level manifest contains provider identifiers and fixture details. It is retained separately as private evidence and is not committed to the repository.
-- The first Actions attempt downloaded the source artifact but failed because the package was not installed; PR #256 fixed installation. The next attempt used pre-PR #257 code and failed on an event whose competition country was unmapped. PR #261 now preserves incomplete competition metadata and corrects frame/manifest hash coverage. This aggregate was regenerated offline from the downloaded private artifact; a successful Actions sample artifact from the updated code is still pending.
+- The corrected Actions sampler succeeded in [run #44814710322](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44814710322). It downloaded the original private full-pagination artifact, generated the sample offline, and uploaded the manifest and summary as a private Actions artifact. I downloaded that output and independently recomputed both SHA-256 values; they match this report exactly. The run made zero provider requests.
 
 ## Safety
 
