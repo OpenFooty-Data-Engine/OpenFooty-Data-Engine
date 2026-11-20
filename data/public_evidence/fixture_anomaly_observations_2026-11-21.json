@@ -3341,6 +3341,205 @@
           ]
         }
       }
+    },
+    {
+      "fixture": {
+        "home_team_name": "Basel II U21",
+        "away_team_name": "FC Paradiso",
+        "tournament_name": "Promotion League",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "swiss-fa",
+              "source_family_id": "unresolved:swiss-fa",
+              "independence_status": "unknown",
+              "url": "https://matchcenter.football.ch/default.aspx?oid=2&lng=1&v=777819",
+              "retrieved_at_utc": "2026-11-20T23:26:36Z",
+              "observed_value": "FC Basel 1893 U-21",
+              "observation_note": "The official Swiss match centre uses FC Basel 1893 U-21 for the provider's shortened Basel II U21 label."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "swiss-fa",
+              "source_family_id": "unresolved:swiss-fa",
+              "independence_status": "unknown",
+              "url": "https://matchcenter.football.ch/default.aspx?oid=2&lng=1&v=777819",
+              "retrieved_at_utc": "2026-11-20T23:26:36Z",
+              "observed_value": "FC Paradiso",
+              "observation_note": "Official match centre lists FC Paradiso as the away team."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "swiss-fa",
+              "source_family_id": "unresolved:swiss-fa",
+              "independence_status": "unknown",
+              "url": "https://matchcenter.football.ch/default.aspx?oid=2&lng=1&v=777819",
+              "retrieved_at_utc": "2026-11-20T23:26:36Z",
+              "observed_value": "Meisterschaft Promotion League",
+              "observation_note": "Official competition label is Promotion League."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "swiss-fa",
+              "source_family_id": "unresolved:swiss-fa",
+              "independence_status": "unknown",
+              "url": "https://matchcenter.football.ch/default.aspx?oid=2&lng=1&v=777819",
+              "retrieved_at_utc": "2026-11-20T23:26:36Z",
+              "observed_value": "Sportanlagen St. Jakob, Basel, Switzerland",
+              "observation_note": "Official match centre identifies the venue in Basel, Switzerland."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "mismatch",
+          "evidence": [
+            {
+              "source_id": "swiss-fa",
+              "source_family_id": "unresolved:swiss-fa",
+              "independence_status": "unknown",
+              "url": "https://matchcenter.football.ch/default.aspx?oid=2&lng=1&v=777819",
+              "retrieved_at_utc": "2026-11-20T23:26:36Z",
+              "observed_value": "So 22.11.2026, 15:30 — FC Basel 1893 U-21 vs FC Paradiso",
+              "observation_note": "The current official match centre places the fixture on Sunday 22 November at 15:30 CET (14:30 UTC), one calendar day later than the provider snapshot."
+            },
+            {
+              "source_id": "swiss-fa",
+              "source_family_id": "unresolved:swiss-fa",
+              "independence_status": "unknown",
+              "url": "https://www.football.ch/fr/asf/breitenfussball/beach-soccer/statistiques-et-resultats.aspx/oid-3/s-2027/ln-0/ls-25789/sg-70226/a-mna/",
+              "retrieved_at_utc": "2026-11-20T23:26:36Z",
+              "observed_value": "Ancienne date du match 21.11.2026 / modifiée le 10.07.2026; raison du renvoi: Correction du calendrier - club",
+              "observation_note": "The Swiss FA record explicitly identifies 21 November as the old date and says the calendar was corrected on 10 July 2026; this supports the later current date."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "adjudication": "scheduled",
+          "evidence": [
+            {
+              "source_id": "swiss-fa",
+              "source_family_id": "unresolved:swiss-fa",
+              "independence_status": "unknown",
+              "url": "https://matchcenter.football.ch/default.aspx?oid=2&lng=1&v=777819",
+              "retrieved_at_utc": "2026-11-20T23:26:36Z",
+              "observed_value": "FC Basel 1893 U-21 – FC Paradiso, Promotion League, match 104647",
+              "observation_note": "The current official match centre lists the fixture as upcoming without a final score."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "Gimnasia y Esgrima",
+        "away_team_name": "Independiente",
+        "tournament_name": "Primera Division A, Women, Clausura",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "afa-argentina",
+              "source_family_id": "unresolved:afa-argentina",
+              "independence_status": "unknown",
+              "url": "https://www.afa.com.ar/441/posts/futbol-femenino-cronograma-para-la-quinta-fecha",
+              "retrieved_at_utc": "2026-11-20T23:27:18Z",
+              "observed_value": "Gimnasia",
+              "observation_note": "The official AFA women's football schedule uses the shorter club label Gimnasia for the provider's Gimnasia y Esgrima."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "afa-argentina",
+              "source_family_id": "unresolved:afa-argentina",
+              "independence_status": "unknown",
+              "url": "https://www.afa.com.ar/441/posts/futbol-femenino-cronograma-para-la-quinta-fecha",
+              "retrieved_at_utc": "2026-11-20T23:27:18Z",
+              "observed_value": "Independiente",
+              "observation_note": "The official AFA women's football schedule lists Independiente as the away team."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "uncertain",
+          "evidence": [
+            {
+              "source_id": "afa-argentina",
+              "source_family_id": "unresolved:afa-argentina",
+              "independence_status": "unknown",
+              "url": "https://www.afa.com.ar/441/posts/futbol-femenino-cronograma-para-la-quinta-fecha",
+              "retrieved_at_utc": "2026-11-20T23:27:18Z",
+              "observed_value": "Fútbol Femenino, quinta fecha",
+              "observation_note": "The AFA page is a women's football matchday schedule but does not explicitly name the Primera División A Clausura division; exact competition identity remains uncertain."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "afa-argentina",
+              "source_family_id": "unresolved:afa-argentina",
+              "independence_status": "unknown",
+              "url": "https://www.afa.com.ar/441/posts/futbol-femenino-cronograma-para-la-quinta-fecha",
+              "retrieved_at_utc": "2026-11-20T23:27:18Z",
+              "observed_value": "Asociación del Fútbol Argentino (AFA), Argentina",
+              "observation_note": "Official national association schedule for Argentine women's football."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "uncertain",
+          "evidence": [
+            {
+              "source_id": "afa-argentina",
+              "source_family_id": "unresolved:afa-argentina",
+              "independence_status": "unknown",
+              "url": "https://www.afa.com.ar/441/posts/futbol-femenino-cronograma-para-la-quinta-fecha",
+              "retrieved_at_utc": "2026-11-20T23:27:18Z",
+              "observed_value": "21-11-2026, 11:00 hs, sábado",
+              "observation_note": "The AFA schedule page was published 27 April 2026 and lists 11:00 Argentina local time (14:00 UTC), six hours earlier than the provider's 20:00 UTC. No later AFA time-change notice was located, so the kickoff is recorded as uncertain rather than a definitive mismatch."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "adjudication": "scheduled",
+          "evidence": [
+            {
+              "source_id": "afa-argentina",
+              "source_family_id": "unresolved:afa-argentina",
+              "independence_status": "unknown",
+              "url": "https://www.afa.com.ar/441/posts/futbol-femenino-cronograma-para-la-quinta-fecha",
+              "retrieved_at_utc": "2026-11-20T23:27:18Z",
+              "observed_value": "21-11-2026: Gimnasia vs Independiente",
+              "observation_note": "The official AFA schedule lists the pairing as an upcoming fixture; no result is shown on the schedule entry."
+            }
+          ]
+        }
+      }
     }
   ]
 }
