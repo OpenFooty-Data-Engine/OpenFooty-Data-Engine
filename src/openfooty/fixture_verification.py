@@ -29,6 +29,14 @@ INDEPENDENCE_STATES = {
     "unknown",
     "shared_upstream",
 }
+PROVIDER_VALUE_KEYS = {
+    "home_team": ("home_team_name",),
+    "away_team": ("away_team_name",),
+    "competition": ("tournament_name", "unique_tournament_name"),
+    "country": ("country_name", "country_alpha2"),
+    "kickoff_utc": ("kickoff_utc",),
+    "status": ("status",),
+}
 STATUS_ADJUDICATIONS = {
     "played",
     "awarded",
@@ -65,6 +73,11 @@ def _validate_evidence(field_name: str, outcome: str, evidence: object) -> list[
             raise ValueError(f"{field_name}.evidence[{index}] is missing required source metadata")
         if not item["url"].startswith(("https://", "http://")):
             raise ValueError(f"{field_name}.evidence[{index}] URL must use HTTP or HTTPS")
+        observed_value = item.get("observed_value")
+        if not isinstance(observed_value, str) or not observed_value.strip():
+            raise ValueError(
+                f"{field_name}.evidence[{index}] needs a non-empty observed_value"
+            )
         if item["independence_status"] not in INDEPENDENCE_STATES:
             raise ValueError(f"{field_name}.evidence[{index}] has an invalid independence_status")
         if not _timestamp_is_aware(item["retrieved_at_utc"]):
@@ -88,9 +101,17 @@ def _validate_evidence(field_name: str, outcome: str, evidence: object) -> list[
             "url": item["url"],
             "independence_status": item["independence_status"],
             "retrieved_at_utc": item["retrieved_at_utc"],
+            "observed_value": observed_value,
         }
         if published is not None:
             normalized_item["published_at_utc"] = published
+        observation_note = item.get("observation_note")
+        if observation_note is not None:
+            if not isinstance(observation_note, str):
+                raise ValueError(
+                    f"{field_name}.evidence[{index}] observation_note must be a string"
+                )
+            normalized_item["observation_note"] = observation_note
         for key in ("independence_basis", "independence_evidence_url", "independence_reviewed_at_utc"):
             if key in item:
                 normalized_item[key] = item[key]
@@ -156,7 +177,15 @@ def validate_records(
                     raise ValueError(
                         f"Source family {family!r} has conflicting independence classifications"
                     )
-            normalized_result = {"outcome": outcome, "evidence": evidence}
+            provider_value = {
+                key: sample_by_id[event_id].get(key)
+                for key in PROVIDER_VALUE_KEYS[field_name]
+            }
+            normalized_result = {
+                "provider_value": provider_value,
+                "outcome": outcome,
+                "evidence": evidence,
+            }
             if adjudication is not None:
                 normalized_result["adjudication"] = adjudication
             normalized[field_name] = normalized_result
