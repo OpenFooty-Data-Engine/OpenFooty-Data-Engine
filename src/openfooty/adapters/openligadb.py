@@ -24,6 +24,7 @@ from ..roster_validation import COMPETITION_ROSTERS, audit_competition_roster
 
 SOURCE_ID = "openligadb"
 PARSER_VERSION = "1"
+SUPPLEMENTAL_COLLECTION_VERSION = 1
 API_ROOT = "https://api.openligadb.de"
 SEASON = 2026
 CANDIDATE_SHORTCUTS = (
@@ -229,7 +230,7 @@ class OpenLigaDBAdapter:
         try:
             state = json.loads(state_file.read_text(encoding="utf-8"))
         except (FileNotFoundError, json.JSONDecodeError):
-            state = {"last_changed": {}}
+            state = {"last_changed": {}, "supplemental_versions": {}}
 
         catalogue = self.fetcher(f"/getavailableleagues/{SEASON}")
         if not isinstance(catalogue, list):
@@ -254,6 +255,7 @@ class OpenLigaDBAdapter:
         supplemental_dataset_counts = {}
         supplemental_errors_by_competition = []
         changed_state = dict(state.get("last_changed", {}))
+        supplemental_versions = dict(state.get("supplemental_versions", {}))
         for shortcut in CANDIDATE_SHORTCUTS:
             league = by_shortcut.get(shortcut)
             if league is None:
@@ -280,7 +282,11 @@ class OpenLigaDBAdapter:
             state_key = f"{shortcut}:{SEASON}"
             prior = changed_state.get(state_key, {})
             has_change = force or not prior or markers != prior
-            if not has_change:
+            needs_supplemental_refresh = (
+                force
+                or supplemental_versions.get(state_key) != SUPPLEMENTAL_COLLECTION_VERSION
+            )
+            if not has_change and not needs_supplemental_refresh:
                 skipped.append({
                     "shortcut": shortcut,
                     "reason": "unchanged_since_last_poll",
@@ -345,8 +351,18 @@ class OpenLigaDBAdapter:
             supplemental_errors_by_competition.extend(
                 {"shortcut": shortcut, **item} for item in supplemental_errors
             )
+            # Version the supplemental collection independently of matchday
+            # markers. This performs a one-time backfill after deploying new
+            # dataset categories, even when the provider's match data is unchanged.
+            # Failed or malformed endpoints remain unversioned and are retried
+            # on the next scheduled run.
+            if not supplemental_errors:
+                supplemental_versions[state_key] = SUPPLEMENTAL_COLLECTION_VERSION
             updated.append({
                 "shortcut": shortcut,
+                "refresh_reason": (
+                    "matchday_changed" if has_change else "supplemental_schema_backfill"
+                ),
                 "match_rows": len(rows),
                 "goal_events": sum(
                     len(match.get("goals", []))
@@ -427,7 +443,14 @@ class OpenLigaDBAdapter:
             )
 
         state_file.write_text(
-            json.dumps({"last_changed": changed_state}, indent=2, sort_keys=True) + "\n",
+            json.dumps(
+                {
+                    "last_changed": changed_state,
+                    "supplemental_versions": supplemental_versions,
+                },
+                indent=2,
+                sort_keys=True,
+            ) + "\n",
             encoding="utf-8",
         )
         return {
@@ -448,6 +471,11 @@ class OpenLigaDBAdapter:
             "shared_observations_seen": len(shared_rows),
             "shared_observations_retained": shared_observations_retained,
             "supplemental_dataset_counts": supplemental_dataset_counts,
+            "supplemental_collection_version": SUPPLEMENTAL_COLLECTION_VERSION,
+            "supplemental_competitions_current": sum(
+                version == SUPPLEMENTAL_COLLECTION_VERSION
+                for version in supplemental_versions.values()
+            ),
             "supplemental_errors": supplemental_errors_by_competition,
             "goal_observations_seen": len(all_goal_rows),
             "match_detail_observations_seen": len(all_match_detail_rows),
