@@ -107,6 +107,10 @@ The following publisher families are now present in the private 20-fixture evide
 | `unresolved:united-fc` | `united-fc` | Official United FC fixture schedule: https://utdfc.ae/en/matches/upcoming | Club-authored schedule; no underlying fixture-feed attribution disclosed; unknown |
 | `unresolved:unterhaching` | `unterhaching` | Official SpVgg Unterhaching postponement notice: https://www.spvggunterhaching.de/profis/auswaertsspiel-in-fuerth-muss-verlegt-werden/ | Club-authored notice; no underlying fixture-feed attribution disclosed; unknown |
 
+| `unresolved:hkfa` | `hkfa` | Hong Kong Football Association official 2026/27 competition fixtures, including Tai Po–Kitchee: https://www.hkfa.com/en/competitions/fixtures?competition=2041&page=1&year=2026-2027 | Official national association publisher; no technical upstream feed attribution disclosed; unknown |
+| `unresolved:spfl` | `spfl` | Scottish Professional Football League official upcoming fixtures, including Arbroath–Stenhousemuir: https://spfl.co.uk/ | Official competition organizer; technical upstream unknown |
+| `unresolved:sfl` | `sfl` | Swiss Football League official 2026/27 Brack Super League calendar, including FC Sion–Servette: https://sfl.ch/calendar/calendrier-superleague | Official competition organizer; technical upstream unknown |
+
 Publisher aliases in the packet are deliberately grouped to avoid double-counting the same publisher: `fshf` → `unresolved:fshf-official`; `epsm-program` → `unresolved:eps-macedonia`; `insport-macedonia` → `unresolved:insport`; and `rethnea-sports` → `unresolved:rethnea`. The DFB and AFFA/PFL groupings are also explicit in the table above.
 
 ### Evidence URLs
