@@ -25,6 +25,9 @@ A source can be authoritative for a competition decision while its technical dat
 | Stable source ID | Publisher / role | Authority evidence | Technical upstream | Independence |
 |---|---|---|---|---|
 | `cfa-official` | Cyprus Football Association | Official national association fixture listing | Unknown | Unknown |
+| `mlssoccer` | Major League Soccer official competition publisher | Official MLS Cup Playoffs match preview and schedule | Unknown | Unknown |
+| `lega-b` | Lega Nazionale Professionisti B | Official Serie BKT 2026/27 calendar | Unknown | Unknown |
+| `svenskfotboll` | Swedish Football Association | Official Allsvenskan matchday schedule and kickoff times | Unknown | Unknown |
 | `witney-league` | Hartwell & Witney District League | Identifies itself as the official league website | Unknown | Unknown |
 | `eps-chios` | EPS Chios | Official local football association schedule and match detail | Unknown | Unknown |
 | `eps-macedonia` | EPS Macedonia | Official local football association team schedule | Unknown | Unknown |
@@ -46,6 +49,10 @@ A source can be authoritative for a competition decision while its technical dat
 ## Evidence URLs
 
 - Cyprus FA: https://www.cfa.com.cy/En/fixtures/68156121
+- MLS: https://mlssoccer.com/playoffs/2026/news/fc-dallas-vs-portland-timbers-how-to-watch-stream-western-conference-round-one-game-1
+- Lega B: https://www.legab.it/seriebkt/calendario/2026-2027/stagione-regolare/empoli
+- Swedish FA: https://www.svenskfotboll.se/nyheter/serier/2026/09/allsvenskans-slutomgangar-spikade
+- Cyprus FA Omonia Aradippou–Pafos: https://www.cfa.com.cy/Gr/fixtures/68153713
 - Hartwell & Witney League: https://www.witneyfootball.co.uk/
 - EPS Chios: https://www.epsxiou.gr/results/display_schedule.php?league_id=385
 - EPS Macedonia: https://www.epsm.gr/table_team.asp?diorganosi=%CE%93+%CE%95%CE%A1%CE%91%CE%A3%CE%99%CE%A4%CE%95%CE%A7%CE%9D%CE%99%CE%9A%CE%97+-+2%CE%BF%CF%82+%CE%9F%CE%9C%CE%99%CE%9B%CE%9F%CE%A3&team=%CE%9C%CE%91%CE%9A%CE%95%CE%94%CE%9F%CE%9D%CE%99%CE%9A%CE%9F%CE%A3+%CE%9B%CE%97%CE%A4%CE%97%CE%A3+%CE%92
