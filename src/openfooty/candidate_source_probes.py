@@ -542,6 +542,82 @@ def probe_source(source_id: str, output_dir: Path, *, opener: Callable = urlopen
                 "it does not re-audit every intermediate page."
             )
         report["schedule_audit"] = _audit_schedule_results(results, output_dir)
+        if not sampled_schedule_pages:
+            # A green HTTP probe is not a successful full-pagination audit unless
+            # every reported page was requested and returned the expected metadata.
+            page_audit = report["schedule_audit"]["page_sampling"]
+            total_pages = page_audit.get("total_pages_reported")
+            pagination_issues = []
+            if not isinstance(total_pages, int) or total_pages < 1:
+                pagination_issues.append("page 1 did not report a valid positive totalPages value")
+            elif total_pages > SPORTSAPI_MAX_SCHEDULE_PAGES:
+                pagination_issues.append(
+                    f"reported totalPages={total_pages} exceeds the configured "
+                    f"full-audit cap of {SPORTSAPI_MAX_SCHEDULE_PAGES}"
+                )
+
+            requested_page_numbers = []
+            for item in results:
+                name = item.get("name", "")
+                if name == "next_day_schedule":
+                    requested_page = 1
+                elif name == "next_day_schedule_last_page":
+                    requested_page = total_pages
+                elif name.startswith("next_day_schedule_page_"):
+                    try:
+                        requested_page = int(name.rsplit("_", 1)[1])
+                    except ValueError:
+                        continue
+                else:
+                    continue
+                requested_page_numbers.append(requested_page)
+                summary = item.get("schedule_summary") or {}
+                if summary.get("page") != requested_page:
+                    pagination_issues.append(
+                        f"{name} returned page={summary.get('page')!r}, "
+                        f"expected page={requested_page!r}"
+                    )
+                if summary.get("total_pages") != total_pages:
+                    pagination_issues.append(
+                        f"{name} reported totalPages={summary.get('total_pages')!r}; "
+                        f"page 1 reported {total_pages!r}"
+                    )
+
+            if isinstance(total_pages, int) and 1 <= total_pages <= SPORTSAPI_MAX_SCHEDULE_PAGES:
+                missing_pages = sorted(set(range(1, total_pages + 1)) - set(requested_page_numbers))
+                duplicate_pages = sorted(
+                    page for page in set(requested_page_numbers)
+                    if requested_page_numbers.count(page) > 1
+                )
+                if missing_pages:
+                    pagination_issues.append(f"missing requested pages: {missing_pages}")
+                if duplicate_pages:
+                    pagination_issues.append(f"duplicate requested page numbers: {duplicate_pages}")
+            if not page_audit.get("all_pages_fetched"):
+                pagination_issues.append("the page audit does not contain every reported page")
+            if page_audit.get("duplicate_event_ids_across_sampled_pages", 0):
+                pagination_issues.append(
+                    "duplicate event IDs were found within or across the fetched pages"
+                )
+
+            report["pagination_integrity"] = {
+                "mode": "full",
+                "passed": not pagination_issues,
+                "reported_total_pages": total_pages,
+                "requested_page_numbers": sorted(requested_page_numbers),
+                "issues": pagination_issues,
+            }
+            if pagination_issues:
+                report["decision"] = "QUALIFICATION_INCOMPLETE"
+                report["limitations"].append(
+                    "Full-pagination qualification failed closed because one or more "
+                    "page-completeness or page-integrity checks did not pass."
+                )
+        else:
+            report["pagination_integrity"] = {
+                "mode": "sampled", "passed": None,
+                "note": "Sampled key pages do not establish full pagination completeness.",
+            }
     (output_dir / "qualification_report.json").write_text(
         json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
