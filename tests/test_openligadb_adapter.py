@@ -283,6 +283,9 @@ def test_parse_supplemental_season_data_and_goal_events():
                 "matches": 5, "won": 4, "draw": 0, "lost": 1,
                 "goals": 9, "opponentGoals": 3, "goalDiff": 6,
             }],
+            "group_standings": [{
+                "teamInfoId": 10, "teamName": "Alpha", "points": 6, "matches": 2,
+            }],
             "goalgetters": [{
                 "goalGetterId": 77, "goalGetterName": "Player A", "goalCount": 5,
             }],
@@ -299,7 +302,7 @@ def test_parse_supplemental_season_data_and_goal_events():
     for row in supplemental:
         by_dataset.setdefault(row["dataset"], []).append(row)
     assert set(by_dataset) == {
-        "teams", "standings", "goalgetters", "matchdays", "result_types"
+        "teams", "standings", "group_standings", "goalgetters", "matchdays", "result_types"
     }
     assert any(row["field_name"] == "teamIconUrl" for row in by_dataset["teams"])
     assert any(row["field_name"] == "goalCount" and row["observed_value"] == "5" for row in by_dataset["goalgetters"])
