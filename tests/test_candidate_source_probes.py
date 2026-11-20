@@ -68,6 +68,9 @@ def test_candidate_source_probe_switch_off_sends_no_requests(
 def test_candidate_source_probe_on_reaches_mocked_transport(tmp_path, source_id):
     config = config_for(tmp_path)
     calls = []
+    if source_id == "sportsapipro":
+        import os
+        os.environ["SPORTSAPI_PRO_API_KEY"] = "mock-key"
 
     def opener(request, timeout):
         calls.append(request.full_url)
@@ -77,6 +80,8 @@ def test_candidate_source_probe_on_reaches_mocked_transport(tmp_path, source_id)
             body = b"gw,date,time,home,away\n1,2026-08-01,15:00,Home,Away\n"
         elif source_id == "worldcup26":
             body = b'{"events":[]}'
+        elif source_id == "sportsapipro":
+            body = b'{"success":true,"events":[]}'
         else:
             body = b"# open dataset metadata\n"
         return Response(body)
