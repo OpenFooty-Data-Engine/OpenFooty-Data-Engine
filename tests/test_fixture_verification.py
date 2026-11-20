@@ -1,0 +1,90 @@
+import pytest
+from openfooty.fixture_verification import build_verification_summary, validate_records
+
+
+def manifest():
+    return {
+        "source_id": "sportsapipro",
+        "requested_date_utc": "2026-11-21",
+        "frame_sha256": "abc",
+        "sample": [
+            {"event_id": "1", "design_weight": 2, "stratum": {"country": "KE", "status": "notstarted"}},
+            {"event_id": "2", "design_weight": 3, "stratum": {"country": "UG", "status": "postponed"}},
+        ],
+    }
+
+
+def evidence(family="official-league", independence="verified_independent", url="https://example.org/fixture"):
+    return {
+        "source_id": "official-site",
+        "source_family_id": family,
+        "url": url,
+        "independence_status": independence,
+        "retrieved_at_utc": "2026-11-20T20:00:00Z",
+    }
+
+
+def record(event_id, home_outcome="match", evidence_rows=None):
+    fields = {
+        "home_team": {"outcome": home_outcome, "evidence": evidence_rows or [evidence()]},
+        "away_team": {"outcome": "match", "evidence": [evidence()]},
+        "competition": {"outcome": "alias_only", "evidence": [evidence()]},
+        "country": {"outcome": "match", "evidence": [evidence()]},
+        "kickoff_utc": {"outcome": "match", "evidence": [evidence()]},
+        "status": {"outcome": "uncertain", "evidence": []},
+    }
+    return {"event_id": event_id, "field_results": fields}
+
+
+def test_weighted_rates_keep_alias_and_uncertain_separate():
+    summary = build_verification_summary(manifest(), [
+        record("1", "mismatch"),
+        record("2", "alias_only"),
+    ])
+    home = summary["field_summaries"]["home_team"]
+    assert home["weighted_totals"]["mismatch"] == 2
+    assert home["weighted_totals"]["alias_only"] == 3
+    assert home["weighted_mismatch_rate"] == 0.4
+    assert home["weighted_alias_only_rate"] == 0.6
+    status = summary["field_summaries"]["status"]
+    assert status["uncertain_weight"] == 5
+    assert status["weighted_mismatch_rate"] is None
+
+
+def test_missing_record_is_not_checked_not_match():
+    summary = build_verification_summary(manifest(), [record("1")])
+    home = summary["field_summaries"]["home_team"]
+    assert home["raw_counts"]["not_checked"] == 1
+    assert home["not_checked_weight"] == 3
+    assert summary["pending_fixture_count"] == 1
+
+
+def test_source_families_are_deduplicated_and_unknown_is_not_independent():
+    rows = [
+        evidence("same-upstream", "verified_independent", "https://a.example/fixture"),
+        evidence("same-upstream", "verified_independent", "https://b.example/fixture"),
+        evidence("unknown-lineage", "unknown", "https://c.example/fixture"),
+    ]
+    summary = build_verification_summary(manifest(), [record("1", evidence_rows=rows)])
+    home = summary["field_summaries"]["home_team"]
+    assert home["distinct_source_families_seen"] == 2
+    assert home["verified_independent_source_families"] == 1
+
+
+def test_rejects_evidence_without_url_or_retrieval_timestamp():
+    invalid = evidence()
+    invalid["retrieved_at_utc"] = "2026-11-20 20:00"
+    with pytest.raises(ValueError, match="timezone-aware"):
+        validate_records(manifest(), [record("1", evidence_rows=[invalid])])
+
+
+def test_rejects_unknown_event_and_duplicate_record():
+    with pytest.raises(ValueError, match="unknown event_id"):
+        validate_records(manifest(), [record("999")])
+    with pytest.raises(ValueError, match="Duplicate verification record"):
+        validate_records(manifest(), [record("1"), record("1")])
+
+
+def test_current_one_per_stratum_design_does_not_claim_confidence_interval():
+    summary = build_verification_summary(manifest(), [])
+    assert summary["confidence_interval"]["status"] == "NOT_ESTIMABLE_FROM_CURRENT_DESIGN"
