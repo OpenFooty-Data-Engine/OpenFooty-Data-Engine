@@ -1,6 +1,6 @@
 # OpenFooty Data Engine — Progress Tracker
 
-Last reconciled: 2026-11-20 (UTC; PRs #210–#214 merged; main CI, bounded source diagnostics and formal matrix validation reverified)
+Last reconciled: 2026-11-20 (UTC; PRs #210–#214 and #218 merged; OpenLigaDB target collection expanded; main CI and Ruff verified)
 Repository: [CyGhJa002/OpenFooty-Data-Engine](https://github.com/CyGhJa002/OpenFooty-Data-Engine)
 
 This tracker records implementation separately from verification. Statuses are evidence-based and must not be upgraded merely because code has been committed.
@@ -28,6 +28,14 @@ Quality issues found: UCL match 87412 has conflicting duplicate halftime scores;
 PR #116 merged as `73685ee695fd7eb1f67368d9a686e245392c994c`; sampled match evidence now includes exact score rows. Initial official spot-checks confirm five clean results across 2. Bundesliga, UCL, UEL and UECL, plus the final scores for three previously flagged anomaly matches. The UEL duplicate 0-0 After90Minutes row is disproven by UEFA's 2-1 result and remains quarantined; UCL/UECL halftime conflicts remain unresolved. These eight checks are sample evidence only, not whole-competition approval. Issue #115 tracks the remaining reconciliation work.
 
 Combined discovery coverage is 15/20 target competitions, not prediction readiness: 10 current-season OpenFootball candidates plus five unique OpenLigaDB targets (2.Bundesliga, UCL, UEL, UECL, World Cup). Five target gaps remain (Segunda División, Serie B, Ligue 2, Saudi Pro League, AFCON 2027). OpenLigaDB remains probe-only, user-entered and unverified; it supplies no detailed possession/shots/corners/tactical feed. Layer 7 remains BLOCKED.
+
+## OpenLigaDB full observed-target collection — PR #218 merged
+
+PR #218 merged to `main` as `49fed9f724e268b49af937831e215c99194c4830`. The recurring adapter target list now matches the 12 target shortcuts used by the qualification probe. The latest catalogue evidence identifies eight present target competitions: Premier League, La Liga, Bundesliga, 2. Bundesliga, Champions League, Europa League, Conference League and World Cup 2026. Four additional domestic shortcuts remain configured and are explicitly reported missing when absent from the current catalogue.
+
+The collector now reports configured, catalogue-present and catalogue-missing shortcuts separately, and attempts full-season provider-native observations for every present target when its current-group change marker changes or a forced refresh is requested. A mocked integration test covers all eight observed target competitions. PR validation run [44738611502](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44738611502) passed the test suite and Ruff; the live source-smoke jobs were skipped because this was a pull-request run.
+
+This expands quarantined observation coverage only. La Liga roster contamination, UEFA duplicate/conflicting result rows and World Cup `Unknown` result semantics remain held. No observation is promoted to canonical fixtures/results, standings, training or prediction. OpenLigaDB does not provide the detailed match-statistics and player datasets needed by Layers 7–8.
 
 ## Layer status
 
