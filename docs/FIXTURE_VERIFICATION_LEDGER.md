@@ -8,7 +8,11 @@ Keep both files private:
 
 - `fixture_sample_manifest.json`: the 548 selected fixture rows, design weights and strata.
 - `verification_records_template.json`: generated with the sample artifact; it contains all 548 event IDs and the exact provider-side values for all six fields, pre-marked `not_checked`.
-- `verification_records.json`: a private copy of that template, populated as evidence is independently collected.
+- `verification_records.json`: generated from the private template plus the public observation packet; only fields with a documented source observation are populated, and all unsupported fields remain `not_checked`.
+
+The public packet `data/public_evidence/fixture_anomaly_observations_2026-11-21.json` contains no provider event IDs. The workflow joins it to the private manifest using exact home-team, away-team, competition and UTC-date keys, requiring exactly one match. It writes the private event IDs and provider-side values only into the Actions artifact. Unmatched or ambiguous cases fail closed.
+
+The current packet covers four of the seven sampled temporal anomalies. It records official Cyprus FA, Hartwell & Witney District League, EPS Chios and EPS Macedonia observations. Three other anomaly cases remain unpopulated because the reviewed sources do not yet establish enough exact fixture evidence. For every populated field, source lineage remains `unknown`; no publisher is counted as independently verified.
 
 The template is created by `scripts/build_fixture_verification_template.py` and is included in the private Actions artifact. Its `provider_value` entries must remain identical to the manifest. The validator rejects edits to these copied values; the source-published value belongs in each evidence item's `observed_value`.
 
