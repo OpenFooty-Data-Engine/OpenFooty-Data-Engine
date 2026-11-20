@@ -1,6 +1,6 @@
 # OpenFooty Data Engine — Progress Tracker
 
-Last reconciled: 2026-11-20 (UTC; PRs #210, #211 and #212 merged; main CI and bounded source diagnostics reverified)
+Last reconciled: 2026-11-20 (UTC; PRs #210–#214 merged; main CI, bounded source diagnostics and formal matrix validation reverified)
 Repository: [CyGhJa002/OpenFooty-Data-Engine](https://github.com/CyGhJa002/OpenFooty-Data-Engine)
 
 This tracker records implementation separately from verification. Statuses are evidence-based and must not be upgraded merely because code has been committed.
@@ -474,4 +474,13 @@ Prediction engine, model weights, training observations, canonical mappings and 
 - **OpenFootAPI official terms review:** docs, terms, pricing and coverage were reviewed on 2026-11-20 and recorded in Issue #190. The provider advertises a free Starter tier (5,000 requests/month, 60 requests/minute, no credit card) for fixtures/results/standings/search/health. Its terms permit internal research/model training/evaluation only for data lawfully received and require the account holder to be at least 18. The public demo key is limited and explicitly not intended for integration. No account/key was created and no paid tier is proposed. Upstream restrictions remain independently binding; Football-Data.co.uk-derived rows remain excluded absent permission, and Developer-tier xG/lineups/live events/odds are paid and out of scope.
 - **Current source decisions:** StatsBomb and open-matchday have successful bounded samples but no production approval; openplay remains HTTP 404; WorldCup26 remains HTTP 500/HOLD; 11footy remains held for signer/upstream rights; OpenLigaDB remains quarantined; OpenFootAPI remains qualification-only pending actual Starter-key response and per-row provenance checks.
 - **No data promotion:** PRs #210 and #211 changed diagnostics, documentation and workflow handling only. No candidate source was activated for production, no canonical records were added, and no model-training or prediction eligibility changed.
+
+
+
+### Continuation update — PR #214 formal matrix validation (2026-11-20)
+
+- **PR #214 — merged** as 4b88187c9e6d77d2820c324248e421cbcb03f82a. Added Draft 2020-12 JSON Schemas for both the source capability matrix and runtime source controls, plus jsonschema as a development dependency.
+- The capability-matrix tests now use strict JSON loading with duplicate-key rejection, validate both schema documents, validate the matrix and source-control configuration, and retain the existing source-set/control-state reconciliation assertions.
+- Main Actions run 44736176336 completed successfully: 203 tests passed, Ruff reported All checks passed, OpenFootball smoke passed, and all candidate diagnostic jobs completed. This verifies schema/duplicate-key controls; it does not approve any source for ingestion or model use.
+- P1 matrix validation is now implemented and verified. Source qualification remains incomplete; formal structure validation does not establish data rights, lineage, freshness or model-use eligibility.
 
