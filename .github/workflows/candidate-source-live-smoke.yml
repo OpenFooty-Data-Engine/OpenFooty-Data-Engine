@@ -67,7 +67,7 @@ jobs:
         env:
           SOURCE_ID: ${{ matrix.source_id }}
         run: |
-          python scripts/write_source_skip_record.py --source-id "$SOURCE_ID" --operation qualification
+          python -m openfooty.source_skip_records --source-id "$SOURCE_ID" --operation qualification
           echo "status=SKIPPED_SOURCE_SWITCH_OFF_OR_OPERATION_NOT_ALLOWED; source=$SOURCE_ID; provider_requests_sent=0" >> "$GITHUB_STEP_SUMMARY"
       - name: Upload machine-readable switch skip record
         if: always() && steps.source_gate.outputs.enabled != 'true'
