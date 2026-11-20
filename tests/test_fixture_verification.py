@@ -204,3 +204,12 @@ def test_evidence_rejects_missing_observed_source_value():
     invalid.pop("observed_value")
     with pytest.raises(ValueError, match="observed_value"):
         validate_records(manifest(), [record("1", evidence_rows=[invalid])])
+
+
+def test_same_source_id_cannot_be_split_across_source_families():
+    fields = record("1")["field_results"]
+    fields["away_team"]["evidence"] = [
+        evidence("different-family", "verified_independent", "https://other.example/fixture")
+    ]
+    with pytest.raises(ValueError, match="assigned to conflicting source families"):
+        validate_records(manifest(), [{"event_id": "1", "field_results": fields}])
