@@ -82,6 +82,9 @@ jobs:
         run: |
           python -m openfooty.source_skip_records --source-id openligadb --operation collection --require-operation reconciliation
           echo "status=SKIPPED_SOURCE_SWITCH_OFF_OR_OPERATION_NOT_ALLOWED; OpenLigaDB collection skipped; OpenFootball collection ran independently." >> "$GITHUB_STEP_SUMMARY"
+      - name: Build current-season provider coverage report
+        if: always()
+        run: openfooty coverage-report --data-dir data/processed --output data/processed/current_season_coverage.json --season 2026-27
       - name: Upload machine-readable source-switch skip records
         if: always()
         uses: actions/upload-artifact@v4
