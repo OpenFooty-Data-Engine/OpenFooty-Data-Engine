@@ -62,13 +62,16 @@ def _validate_evidence(field_name: str, outcome: str, evidence: object) -> list[
         published = item.get("published_at_utc")
         if published is not None and not _timestamp_is_aware(published):
             raise ValueError(f"{field_name}.evidence[{index}] published_at_utc must be timezone-aware")
-        validated.append({
+        normalized_item = {
             "source_id": item["source_id"],
             "source_family_id": item["source_family_id"],
             "url": item["url"],
             "independence_status": item["independence_status"],
             "retrieved_at_utc": item["retrieved_at_utc"],
-        })
+        }
+        if published is not None:
+            normalized_item["published_at_utc"] = published
+        validated.append(normalized_item)
     return validated
 
 
