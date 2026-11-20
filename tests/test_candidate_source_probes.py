@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from openfooty import candidate_source_probes, source_control
+from openfooty import candidate_source_probes, cli, source_control
 from openfooty.elevenfooty_release import download_release_assets, fetch_release_metadata, request_bytes
 
 
@@ -177,3 +177,27 @@ def test_candidate_probe_reports_zero_attempts_when_switch_is_off(tmp_path):
             "statsbomb", tmp_path / "out", control_path=config
         )
     assert not (tmp_path / "out" / "qualification_report.json").exists()
+
+
+def test_cli_candidate_probe_reports_provider_requests_attempted(tmp_path, monkeypatch, capsys):
+    def probe_source(source_id, output_dir):
+        return {
+            "decision": "QUALIFICATION_SAMPLES_CAPTURED",
+            "requests_attempted": 2,
+            "provider_requests_attempted": 2,
+        }
+
+    monkeypatch.setattr(candidate_source_probes, "probe_source", probe_source)
+    monkeypatch.setattr(
+        "sys.argv",
+        [
+            "openfooty", "qualify-candidate-source", "worldcup26",
+            "--output-dir", str(tmp_path / "qualification"),
+        ],
+    )
+
+    cli.main()
+
+    output = json.loads(capsys.readouterr().out)
+    assert output["provider_requests_attempted"] == 2
+    assert "provider_requests_sent" not in output
