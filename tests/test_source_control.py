@@ -6,6 +6,7 @@ from openfooty.source_control import (
     SourceControlError,
     operation_is_allowed,
     require_source_operation,
+    set_global_source_enabled,
     set_source_enabled,
     source_status,
 )
