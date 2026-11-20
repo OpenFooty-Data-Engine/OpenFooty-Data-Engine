@@ -9,7 +9,7 @@
 
 ## Update — structured anomaly evidence (21 Nov 2026, 01:10 EAT)
 
-### Four sampled anomalies now have structured source observations
+### Five sampled anomalies now have structured source observations
 
 [PR #276](https://github.com/CyGhJa002/OpenFooty-Data-Engine/pull/276) added a private join step that matches public observations to the private manifest by exact home-team, away-team, competition and UTC-date keys. The public packet contains no provider event IDs; ambiguous or unmatched joins fail closed.
 
@@ -23,13 +23,14 @@ The private artifact contains 548 manifest rows, 548 six-field templates, 548 ve
 2. **Chadlington–Stonesfield:** official Hartwell & Witney District League page confirms the pairing, Premier Division, 21 Nov 2026 at 14:00 GMT and an away walkover.
 3. **AO Pyrgos Pyrgiou–AO Leon Afrodision:** official EPS Chios match record confirms the pairing, B Category, 21 Nov at 12:00 local and `0–3 α.α.` (administrative award); seconds in the provider timestamp are not corroborated.
 4. **AMS Nikopoli B–Makedonikos Litis B:** official EPS Macedonia team schedule confirms the pairing on 21 Nov with no score displayed; it does not display a kickoff time.
+5. **AO Arkadi Aggelianon–AO Talos Melidoniou:** RethNea's 6th-round report places the fixture on Sunday 22 Nov and records `0–3 α.α.` (administrative award), while the provider snapshot dated it 21 Nov at 13:00:13 UTC. The source does not report an actual kickoff for the awarded match.
 
 ### Structured evidence counts
 
-- 4 of 7 sampled temporal anomalies have at least one structured evidence record; 3 remain unpopulated.
-- 21 of 3,288 field outcomes are populated; 3,267 remain `not_checked`.
-- Four source families appear in the evidence, but every independence state remains `unknown`; verified-independent family count is zero.
-- Status adjudications: 2 scheduled, 1 walkover and 1 awarded.
+- 5 of 7 sampled temporal anomalies have at least one structured evidence record; 2 remain unpopulated.
+- 27 of 3,288 field outcomes are populated; 3,261 remain `not_checked`.
+- Six source families appear in the evidence, but every independence state remains `unknown`; verified-independent family count is zero.
+- Status adjudications: 2 scheduled, 1 walkover and 2 awarded.
 - The generated summary explicitly reports the confidence interval as `NOT_ESTIMABLE_FROM_CURRENT_DESIGN`.
 
 These are targeted anomaly checks, not a uniform random verification of the sample and not an accuracy estimate. Do not calculate a weighted accuracy rate from this subset. The 544 records without structured evidence remain pending, and even the four partially evidenced records have unsupported fields left `not_checked`.
