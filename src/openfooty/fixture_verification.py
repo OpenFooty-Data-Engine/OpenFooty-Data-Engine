@@ -59,6 +59,16 @@ def _validate_evidence(field_name: str, outcome: str, evidence: object) -> list[
             raise ValueError(f"{field_name}.evidence[{index}] has an invalid independence_status")
         if not _timestamp_is_aware(item["retrieved_at_utc"]):
             raise ValueError(f"{field_name}.evidence[{index}] needs a timezone-aware retrieved_at_utc")
+        if item["independence_status"] == "verified_independent":
+            basis = item.get("independence_basis")
+            basis_url = item.get("independence_evidence_url")
+            reviewed_at = item.get("independence_reviewed_at_utc")
+            if not isinstance(basis, str) or not basis.strip():
+                raise ValueError("verified_independent evidence needs an independence_basis")
+            if not isinstance(basis_url, str) or not basis_url.startswith(("https://", "http://")):
+                raise ValueError("verified_independent evidence needs an independence_evidence_url")
+            if not _timestamp_is_aware(reviewed_at):
+                raise ValueError("verified_independent evidence needs a timezone-aware independence_reviewed_at_utc")
         published = item.get("published_at_utc")
         if published is not None and not _timestamp_is_aware(published):
             raise ValueError(f"{field_name}.evidence[{index}] published_at_utc must be timezone-aware")
@@ -71,6 +81,9 @@ def _validate_evidence(field_name: str, outcome: str, evidence: object) -> list[
         }
         if published is not None:
             normalized_item["published_at_utc"] = published
+        for key in ("independence_basis", "independence_evidence_url", "independence_reviewed_at_utc"):
+            if key in item:
+                normalized_item[key] = item[key]
         validated.append(normalized_item)
     return validated
 
