@@ -242,7 +242,7 @@ def test_sportsapipro_uses_secret_header_and_bounded_schedule_samples(tmp_path, 
 
     report = candidate_source_probes.probe_source(
         "sportsapipro", tmp_path / "sportsapipro", opener=opener,
-        control_path=config
+        control_path=config, sampled_schedule_pages=True
     )
     assert len(calls) == 5
     assert all(call[1] == "test-secret-never-write" for call in calls)
