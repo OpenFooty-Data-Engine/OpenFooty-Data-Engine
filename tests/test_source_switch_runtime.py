@@ -296,7 +296,7 @@ def test_openfootapi_workflow_gate_checks_qualification_operation_only():
         ("qualify-openfootapi.yml", ("qualification",)),
         ("qualify-openligadb.yml", ("qualification",)),
         ("qualify-11footy-release.yml", ("qualification",)),
-        ("collect-football-data.yml", ("quarantine_collection", "reconciliation")),
+        ("collect-football-data.yml", ("collection", "reconciliation")),
         ("audit-fifa-penalty-details.yml", ("reconciliation",)),
         ("audit-openligadb-contamination.yml", ("reconciliation",)),
         ("audit-openligadb-match-85382.yml", ("reconciliation",)),
@@ -328,7 +328,7 @@ def test_source_workflow_gate_expression_is_valid_and_has_expected_operations(
         assert any(
             f'"{operation}" in expression'
             or (
-                operation == "quarantine_collection"
+                operation == "collection"
                 and '("quarantine_collection", "reconciliation")' in expression
             )
             for expression in expressions
@@ -337,7 +337,7 @@ def test_source_workflow_gate_expression_is_valid_and_has_expected_operations(
     ("module_name", "required_operation"),
     [
         ("openfooty.openligadb_probe", "qualification"),
-        ("openfooty.adapters.openligadb", "quarantine_collection"),
+        ("openfooty.adapters.openligadb", "collection"),
         ("openfooty.openligadb_contamination_probe", "reconciliation"),
         ("openfooty.openligadb_fifa_penalty_detail_audit", "reconciliation"),
         ("openfooty.openligadb_match_detail_audit", "reconciliation"),
