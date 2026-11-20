@@ -3445,6 +3445,101 @@
           ]
         }
       }
+    },
+    {
+      "fixture": {
+        "home_team_name": "Gimnasia y Esgrima",
+        "away_team_name": "Independiente",
+        "tournament_name": "Primera Division A, Women, Clausura",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "afa-argentina",
+              "source_family_id": "unresolved:afa-argentina",
+              "independence_status": "unknown",
+              "url": "https://www.afa.com.ar/441/posts/futbol-femenino-cronograma-para-la-quinta-fecha",
+              "retrieved_at_utc": "2026-11-20T23:27:18Z",
+              "observed_value": "Gimnasia",
+              "observation_note": "The official AFA women's football schedule uses the shorter club label Gimnasia for the provider's Gimnasia y Esgrima."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "afa-argentina",
+              "source_family_id": "unresolved:afa-argentina",
+              "independence_status": "unknown",
+              "url": "https://www.afa.com.ar/441/posts/futbol-femenino-cronograma-para-la-quinta-fecha",
+              "retrieved_at_utc": "2026-11-20T23:27:18Z",
+              "observed_value": "Independiente",
+              "observation_note": "The official AFA women's football schedule lists Independiente as the away team."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "uncertain",
+          "evidence": [
+            {
+              "source_id": "afa-argentina",
+              "source_family_id": "unresolved:afa-argentina",
+              "independence_status": "unknown",
+              "url": "https://www.afa.com.ar/441/posts/futbol-femenino-cronograma-para-la-quinta-fecha",
+              "retrieved_at_utc": "2026-11-20T23:27:18Z",
+              "observed_value": "Fútbol Femenino, quinta fecha",
+              "observation_note": "The AFA page is a women's football matchday schedule but does not explicitly name the Primera División A Clausura division; exact competition identity remains uncertain."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "afa-argentina",
+              "source_family_id": "unresolved:afa-argentina",
+              "independence_status": "unknown",
+              "url": "https://www.afa.com.ar/441/posts/futbol-femenino-cronograma-para-la-quinta-fecha",
+              "retrieved_at_utc": "2026-11-20T23:27:18Z",
+              "observed_value": "Asociación del Fútbol Argentino (AFA), Argentina",
+              "observation_note": "Official national association schedule for Argentine women's football."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "uncertain",
+          "evidence": [
+            {
+              "source_id": "afa-argentina",
+              "source_family_id": "unresolved:afa-argentina",
+              "independence_status": "unknown",
+              "url": "https://www.afa.com.ar/441/posts/futbol-femenino-cronograma-para-la-quinta-fecha",
+              "retrieved_at_utc": "2026-11-20T23:27:18Z",
+              "observed_value": "21-11-2026, 11:00 hs, sábado",
+              "observation_note": "The AFA schedule page was published 27 April 2026 and lists 11:00 Argentina local time (14:00 UTC), six hours earlier than the provider's 20:00 UTC. No later AFA time-change notice was located, so the kickoff is recorded as uncertain rather than a definitive mismatch."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "adjudication": "scheduled",
+          "evidence": [
+            {
+              "source_id": "afa-argentina",
+              "source_family_id": "unresolved:afa-argentina",
+              "independence_status": "unknown",
+              "url": "https://www.afa.com.ar/441/posts/futbol-femenino-cronograma-para-la-quinta-fecha",
+              "retrieved_at_utc": "2026-11-20T23:27:18Z",
+              "observed_value": "21-11-2026: Gimnasia vs Independiente",
+              "observation_note": "The official AFA schedule lists the pairing as an upcoming fixture; no result is shown on the schedule entry."
+            }
+          ]
+        }
+      }
     }
   ]
 }
