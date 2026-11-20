@@ -192,6 +192,7 @@ def build_stratified_sample(report, frame, seed=20261120):
         "sampling_method": "One unique tournament is selected uniformly within each non-empty country × provider-prominence-decile × status stratum; one event is then selected uniformly from that tournament's events in the stratum.",
         "design_weight": "Event inclusion probability = 1 / (number of competitions in the stratum × eligible events from the selected competition in the stratum); design weight is its reciprocal.",
         "tier_caveat": "The decile uses provider uniqueTournament.userCount as a popularity/prominence proxy, not an official sporting tier or competitive-quality rank.",
+        "country_mapping_caveat": "Events without an ISO alpha-2 country code are retained in an UNMAPPED category stratum; no country is inferred.",
         "verification_state": "PENDING_INDEPENDENT_VERIFICATION",
         "provider_requests_attempted": 0, "canonical_ingestion": False, "model_use_authorized": False,
     }
@@ -220,9 +221,11 @@ def write_outputs(evidence_dir, output_dir, source_run_id, seed):
         f"- Eligible frame: {summary['frame_event_count']:,} events",
         f"- Sample: {summary['sample_event_count']:,} events across {summary['strata_count']:,} non-empty strata",
         f"- Countries: {summary['country_count_in_sample']} of {summary['country_count_in_frame']}",
+        f"- Unmapped country-code events: {summary['unmapped_country_event_count']} in frame; {summary['unmapped_country_sample_count']} in sample",
         f"- Unique competitions: {summary['unique_competitions_in_sample']} of {summary['unique_competitions_in_frame']}",
         f"- Frame SHA-256: {summary['frame_sha256']}", f"- Seed: {seed}", "",
         "The provider popularity decile is only a prominence proxy, not an official sporting tier.",
+        summary["country_mapping_caveat"],
         "The event-level manifest contains provider IDs and fixture details. Keep it private.",
         "Independent verification is pending; no selected fixture is yet confirmed.",
     ]
