@@ -250,6 +250,7 @@ class OpenLigaDBAdapter:
         all_rows = []
         all_supplemental_rows = []
         all_goal_rows = []
+        all_match_detail_rows = []
         supplemental_dataset_counts = {}
         supplemental_errors_by_competition = []
         changed_state = dict(state.get("last_changed", {}))
@@ -331,8 +332,12 @@ class OpenLigaDBAdapter:
             goal_rows = parse_goal_observations(
                 league, matches, retrieved_at_utc=retrieved_at
             )
+            match_detail_rows = parse_match_detail_observations(
+                league, matches, retrieved_at_utc=retrieved_at
+            )
             all_supplemental_rows.extend(supplemental_rows)
             all_goal_rows.extend(goal_rows)
+            all_match_detail_rows.extend(match_detail_rows)
             supplemental_dataset_counts[shortcut] = {
                 dataset: len(records)
                 for dataset, records in supplemental_payloads.items()
@@ -386,6 +391,7 @@ class OpenLigaDBAdapter:
             parse_shared_observations(all_rows)
             + all_supplemental_rows
             + all_goal_rows
+            + all_match_detail_rows
         )
         if shared_rows:
             store.upsert("source_observations", shared_rows, ("observation_id",))
@@ -444,6 +450,7 @@ class OpenLigaDBAdapter:
             "supplemental_dataset_counts": supplemental_dataset_counts,
             "supplemental_errors": supplemental_errors_by_competition,
             "goal_observations_seen": len(all_goal_rows),
+            "match_detail_observations_seen": len(all_match_detail_rows),
             "roster_audits": roster_summaries,
             "roster_audit_rows_written_or_updated": len(roster_rows),
             "prediction_ready": False,
@@ -540,14 +547,14 @@ def parse_supplemental_observations(
                 entity_id = _hash(item)[:20]
             entity_key = f"openligadb:{shortcut}:{season}:{dataset}:{entity_id}"
             fields = {**metadata, **item}
+            endpoint_path = f"/{endpoint_names[dataset]}"
+            if dataset != "result_types":
+                endpoint_path += f"/{shortcut}/{season}"
             observations.extend(_observation_records(
                 dataset,
                 entity_key,
                 fields,
-                source_url=(
-                    f"{API_ROOT}/{endpoint_names[dataset]}"
-                    f"{f'/{shortcut}/{season}' if dataset != 'result_types' else ''}"
-                ),
+                source_url=f"{API_ROOT}{endpoint_path}",
                 retrieved_at_utc=retrieved_at_utc,
                 source_record_id=str(entity_id),
             ))
@@ -592,4 +599,38 @@ def parse_goal_observations(
                 retrieved_at_utc=retrieved_at_utc,
                 source_record_id=str(goal_id),
             ))
+    return observations
+
+
+def parse_match_detail_observations(
+    league: dict,
+    matches: list,
+    *,
+    retrieved_at_utc: str,
+) -> list[dict[str, str]]:
+    """Preserve each complete provider match payload in the shared observation ledger."""
+    shortcut = str(league.get("leagueShortcut") or "")
+    season = str(league.get("leagueSeason") or "")
+    observations: list[dict[str, str]] = []
+    for match in matches:
+        if not isinstance(match, dict) or match.get("matchID") is None:
+            continue
+        match_id = str(match["matchID"])
+        entity_key = f"openligadb:{shortcut}:{season}:{match_id}:match_details"
+        fields = {
+            "competition_id": str(league.get("leagueId") or ""),
+            "competition_name": str(league.get("leagueName") or ""),
+            "competition_shortcut": shortcut,
+            "season": season,
+            "match_id": match_id,
+            "raw_payload": match,
+        }
+        observations.extend(_observation_records(
+            "match_details",
+            entity_key,
+            fields,
+            source_url=f"{API_ROOT}/getmatchdata/{shortcut}/{season}",
+            retrieved_at_utc=retrieved_at_utc,
+            source_record_id=match_id,
+        ))
     return observations
