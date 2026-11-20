@@ -113,6 +113,15 @@ def main() -> None:
     reconcile_parser.add_argument("--data-dir", default="data/processed")
     reconcile_parser.add_argument("--output-dir", default="data/processed")
 
+    coverage_parser = subparsers.add_parser(
+        "coverage-report",
+        help="Write an evidence-based current-season provider and dataset coverage inventory",
+    )
+    coverage_parser.add_argument("--data-dir", default="data/processed")
+    coverage_parser.add_argument("--output", default="data/processed/current_season_coverage.json")
+    coverage_parser.add_argument("--season", default="2026-27")
+    coverage_parser.add_argument("--freshness-days", type=int, default=21)
+
     args = parser.parse_args()
 
     if args.command == "source-status":
@@ -407,6 +416,25 @@ def main() -> None:
 
         summary = write_audit(Path(args.data_dir), Path(args.output_dir))
         print(json.dumps(summary, indent=2, sort_keys=True))
+    elif args.command == "coverage-report":
+        from .coverage import build_current_season_coverage
+        from .csv_store import CsvStore
+
+        report = build_current_season_coverage(
+            CsvStore(args.data_dir),
+            current_season=args.season,
+            freshness_days=args.freshness_days,
+        )
+        output_path = Path(args.output)
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        output_path.write_text(
+            json.dumps(report, indent=2, sort_keys=True) + "\\n",
+            encoding="utf-8",
+        )
+        print(json.dumps({
+            "report": str(output_path),
+            "summary": report["summary"],
+        }, sort_keys=True))
     elif args.command == "status":
         from . import __version__
         print(
