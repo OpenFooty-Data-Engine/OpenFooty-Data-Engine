@@ -69,6 +69,7 @@ def test_source_family_aliases_do_not_double_count_publishers():
     assert family_by_source["rethnea-sports"] == "unresolved:rethnea"
     assert family_by_source["epsm-program"] == family_by_source["eps-macedonia"]
     assert family_by_source["fshf"] == family_by_source["fshf-official"]
+    assert family_by_source["fshf-match-search"] == family_by_source["fshf-official"]
 
 
 
