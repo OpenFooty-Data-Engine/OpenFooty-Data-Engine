@@ -188,6 +188,114 @@ def _load_payload(path: str | Path) -> tuple[list[Any], dict]:
     return payload["events"], payload
 
 
+
+def _load_qualification_directory(directory: str | Path) -> dict:
+    root = Path(directory)
+    report_path = root / "qualification_report.json"
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    if report.get("source_id") != "sportsapipro":
+        raise ValueError(f"Expected a SportsAPI Pro qualification report: {report_path}")
+
+    results = {
+        item.get("name"): item
+        for item in report.get("results", [])
+        if isinstance(item, dict)
+    }
+    first_page = results.get("next_day_schedule")
+    if not isinstance(first_page, dict):
+        raise ValueError(f"Missing next_day_schedule result in {report_path}")
+    requested_date = (first_page.get("schedule_summary") or {}).get(
+        "requested_date_utc"
+    )
+    if not requested_date:
+        raise ValueError(f"Missing requested UTC date in {report_path}")
+
+    events = []
+    included_pages = []
+    for name in (
+        "next_day_schedule",
+        "next_day_schedule_page_2",
+        "next_day_schedule_last_page",
+    ):
+        item = results.get(name)
+        if not isinstance(item, dict) or not item.get("raw_file"):
+            continue
+        raw_path = root / item["raw_file"]
+        page_events, _ = _load_payload(raw_path)
+        events.extend(page_events)
+        included_pages.append(name)
+
+    if not included_pages:
+        raise ValueError(f"No captured schedule pages found in {report_path}")
+
+    return {
+        "events": events,
+        "requested_date_utc": requested_date,
+        "captured_at_utc": first_page.get("retrieved_at_utc")
+        or report.get("generated_at_utc"),
+        "pages": included_pages,
+    }
+
+
+def compare_qualification_directories(
+    current_dir: str | Path,
+    *,
+    previous_dir: str | Path | None = None,
+) -> dict:
+    """Compare page 1, page 2 and final-page samples from two qualification runs."""
+    current = _load_qualification_directory(current_dir)
+    if previous_dir is None or not (Path(previous_dir) / "qualification_report.json").is_file():
+        return {
+            "schema_version": 1,
+            "report_type": "sportsapipro_schedule_freshness",
+            "decision": "FIRST_SNAPSHOT_NO_COMPARISON",
+            "source_id": "sportsapipro",
+            "requested_date_utc": current["requested_date_utc"],
+            "current_captured_at_utc": current["captured_at_utc"],
+            "current_pages": current["pages"],
+            "current_event_rows": len(current["events"]),
+            "provider_requests_attempted": 0,
+            "limitations": [
+                "No previous successful snapshot artifact was available.",
+                "A later snapshot for the same requested UTC date is required to measure changes.",
+            ],
+        }
+
+    previous = _load_qualification_directory(previous_dir)
+    if previous["requested_date_utc"] != current["requested_date_utc"]:
+        return {
+            "schema_version": 1,
+            "report_type": "sportsapipro_schedule_freshness",
+            "decision": "SKIPPED_DIFFERENT_REQUESTED_DATE",
+            "source_id": "sportsapipro",
+            "previous_requested_date_utc": previous["requested_date_utc"],
+            "current_requested_date_utc": current["requested_date_utc"],
+            "previous_captured_at_utc": previous["captured_at_utc"],
+            "current_captured_at_utc": current["captured_at_utc"],
+            "provider_requests_attempted": 0,
+            "limitations": [
+                "Snapshots for different requested schedule dates are not compared.",
+                "The next same-day capture can establish a comparable pair.",
+            ],
+        }
+
+    report = compare_schedule_events(
+        previous["events"],
+        current["events"],
+        requested_date_utc=current["requested_date_utc"],
+        previous_captured_at_utc=previous["captured_at_utc"],
+        current_captured_at_utc=current["captured_at_utc"],
+    )
+    report.update({
+        "report_type": "sportsapipro_schedule_freshness",
+        "decision": "SNAPSHOT_COMPARISON_COMPLETE",
+        "source_id": "sportsapipro",
+        "previous_pages": previous["pages"],
+        "current_pages": current["pages"],
+    })
+    return report
+
+
 def compare_schedule_files(
     previous_path: str | Path,
     current_path: str | Path,
