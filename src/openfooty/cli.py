@@ -226,7 +226,7 @@ def main() -> None:
         from .source_control import require_source_operation, SourceControlError
 
         try:
-            require_source_operation("openfootball", "quarantine_collection")
+            require_source_operation("openfootball", "collection")
         except (SourceControlError, KeyError) as error:
             print(json.dumps({"source_id": "openfootball", "status": getattr(error, "status", "SOURCE_OPERATION_BLOCKED"), "provider_requests_attempted": 0, "decision": "SKIPPED_OR_BLOCKED"}))
             raise SystemExit(2) from error
@@ -361,12 +361,12 @@ def main() -> None:
     elif args.command == "collect-openligadb":
         from .source_control import operation_is_allowed, source_status
 
-        if not operation_is_allowed("openligadb", "quarantine_collection"):
+        if not operation_is_allowed("openligadb", "collection"):
             state = source_status("openligadb")
             status = "SKIPPED_SOURCE_SWITCH_OFF" if not state["enabled"] else "SKIPPED_OPERATION_NOT_ALLOWED"
             print(json.dumps({
                 "source_id": "openligadb",
-                "operation": "quarantine_collection",
+                "operation": "collection",
                 "status": status,
                 "provider_requests_sent": 0,
             }, sort_keys=True))
@@ -405,7 +405,7 @@ def main() -> None:
         from . import __version__
         print(
             f"OpenFooty Data Engine {__version__}: CSV foundation ready; "
-            "OpenFootball website/repository source and quarantined OpenLigaDB public API adapter available."
+            "OpenFootball website/repository source and OpenLigaDB public API collection adapter available."
         )
     else:
         parser.print_help()
