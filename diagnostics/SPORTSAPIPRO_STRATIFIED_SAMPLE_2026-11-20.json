@@ -62,7 +62,7 @@
   "provider_requests_attempted": 0,
   "canonical_ingestion": false,
   "model_use_authorized": false,
-  "workflow_execution_note": "The first Actions attempt failed because the package was not installed; PR #256 fixed installation. The next attempt used pre-PR #257 code and failed on an event with an unmapped country category. PR #261 now preserves incomplete competition metadata and corrects frame/manifest hash coverage. A successful Actions sample artifact from the updated code is still pending; this aggregate was regenerated offline from the original private full-pagination artifact.",
+  "workflow_execution_note": "The corrected private Actions sampler succeeded in run 44814710322 on main. It downloaded the original private full-pagination artifact, generated the manifest and aggregate summary offline, and uploaded a private 30-day artifact. The downloaded output's frame and manifest SHA-256 values were independently recomputed and matched this report exactly. Zero provider requests were made.",
   "snapshot_captured_at_utc": "2026-11-20T19:15:07.068670Z",
   "temporal_status_anomaly_count_in_frame": 13,
   "temporal_status_anomaly_count_in_sample": 7,
