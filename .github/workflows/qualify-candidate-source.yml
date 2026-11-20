@@ -73,3 +73,11 @@ jobs:
           path: data/qualification/${{ inputs.source_id }}/
           if-no-files-found: error
           retention-days: 30
+      - name: Upload machine-readable switch skip record
+        if: always() && steps.source_gate.outputs.enabled != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: candidate-source-switch-skip-${{ inputs.source_id }}-${{ github.run_id }}
+          path: data/source-switch-skips/*.json
+          if-no-files-found: error
+          retention-days: 90
