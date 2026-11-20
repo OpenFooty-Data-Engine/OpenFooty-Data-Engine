@@ -46,7 +46,7 @@ def main() -> None:
     records = build_verification_template(manifest)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(
-        json.dumps(records, indent=2, ensure_ascii=False) + "\\n",
+        json.dumps(records, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
     print(json.dumps({"fixture_count": len(records), "output": str(args.output)}))
