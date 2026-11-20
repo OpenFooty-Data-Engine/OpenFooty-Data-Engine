@@ -6,33 +6,33 @@
 
 ## Scope and interpretation
 
-## Current status — 29 structured fixture records (21 Nov 2026, 02:09 EAT)
+## Current status — 31 structured fixture records (21 Nov 2026, 02:16 EAT)
 
-The seven sampled temporal anomalies and 22 broad schedule/publisher checks are now represented in the private six-field verification ledger.
+The seven sampled temporal anomalies and 24 broad schedule/publisher checks are represented in the private six-field verification ledger.
 
-- Latest offline workflow run: [#44834078073](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44834078073), private artifact `sportsapipro-stratified-fixture-sample-44834078073` (ID `14678165579`).
-- Artifact inspection confirms 548 manifest rows, 548 verification records and 29 records with structured evidence.
-- **171 of 3,288 field outcomes are populated; 3,117 remain `not_checked`.** The 519 fixtures without any structured evidence remain pending.
-- **37 source families** appear in the evidence; all 37 remain `unknown`. Verified-independent family count is zero.
-- Status adjudications: **12 scheduled, 6 postponed, 3 awarded and 1 walkover** (22 classified fixtures). Dymbëdhëta–Antigonean remains `not_found` within the three official FSHF reports reviewed; it is included in the evidence records but is not treated as a confirmed fixture.
-- AMS Nikopoli B–Makedonikos Litis B is **awarded** based on the current official EPS Macedonia programme (`3–0 α.α.`); its actual kickoff remains uncertain.
-- Mineros de Zacatecas Femenil–Agaveros is supported as a scheduled 21 Nov fixture by the NTR Zacatecas preview; its kickoff remains uncertain because the preview gives no time and aggregator upstream independence is unknown.
-- Four additional official schedule checks were added and joined to the private manifest:
-  - **FC Dallas–Portland Timbers:** MLS official playoff preview gives 21 Nov, 4 pm ET (=21:00 UTC), Toyota Stadium, Frisco, Texas; scheduled.
-  - **Empoli–Pisa:** Lega B official Serie BKT calendar gives 21 Nov, 19:30 Italy local (=18:30 UTC); scheduled.
-  - **AIK–Degerfors IF:** Swedish FA official Allsvenskan schedule gives 21 Nov, 15:00 Sweden local (=14:00 UTC); scheduled.
-  - **Omonia Aradippou–Pafos FC:** Cyprus FA official matchweek 10 schedule gives 21 Nov, 16:00 Cyprus local (=14:00 UTC); scheduled.
-- Two further league-publisher checks were added:
-  - **Jeonbuk Hyundai Motors–FC Seoul:** K League official round 36 schedule gives 21 Nov, 14:00 Korea local (=05:00 UTC), matching the provider kickoff.
-  - **Bendel Insurance FC–Doma United FC:** NPFL official event page lists 22 Nov, 16:00 Nigeria local (=15:00 UTC), while the provider snapshot lists 21 Nov 15:00 UTC. The time-of-day aligns but the date differs; the kickoff field is recorded as `mismatch`, not normalized.
-- Field-level detail: kickoff has 17 matches, 7 uncertain, 4 mismatches and 1 not-found; status has 26 matches, 2 mismatches and 1 not-found. Three country fields remain `not_checked`.
-- The generated summary explicitly reports `NOT_ESTIMABLE_FROM_CURRENT_DESIGN` for the confidence interval.
+- Latest offline workflow run: [#44835195335](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44835195335), private artifact `sportsapipro-stratified-fixture-sample-44835195335` (ID `14678276111`).
+- Artifact inspection confirms 548 manifest rows, 548 verification records and 31 records with structured evidence.
+- **183 of 3,288 field outcomes are populated; 3,105 remain `not_checked`.** The 517 fixtures without any structured evidence remain pending.
+- **39 publisher/source families** appear in the public evidence packet; none is technically verified independent. The summary reports zero verified-independent source families.
+- Field outcomes:
+  - Home team: 16 exact matches, 15 alias-only.
+  - Away team: 20 exact matches, 11 alias-only.
+  - Competition: 13 exact matches, 18 alias-only.
+  - Country: 28 matches; 3 remain `not_checked`.
+  - UTC kickoff: 18 matches, 5 mismatches, 7 uncertain, 1 not-found.
+  - Status: 28 matches, 2 mismatches, 1 not-found.
+- Status adjudications remain **22 classified**: 12 scheduled, 6 postponed, 3 awarded and 1 walkover. The remaining 526 fixtures are unclassified; the field-level status results above are separate from adjudication labels.
+- Two further official schedule checks are now included:
+  - **Stellenbosch FC–Orlando Pirates:** the official PSL Carling Knockout match-centre listing gives 21 Nov 2026, 15:30 at Moses Mabhida Stadium, Durban. This matches the provider's 13:30 UTC kickoff.
+  - **Kenya Police–APS Bomet FC:** the official SportPesa League match centre gives 21 Nov 2026, 15:00 EAT, while the provider snapshot gives 12:30 UTC (15:30 EAT). The 30-minute kickoff difference is recorded as a mismatch, not silently normalized.
+- Existing unresolved cases remain explicit: for example, the Al-Ain U17–Al-Wasl U17 sources disagree on local kickoff (16:35 vs 16:00), so kickoff remains uncertain; Bendel Insurance–Doma United has an official NPFL date one day later than the provider snapshot.
+- The generated summary reports `NOT_ESTIMABLE_FROM_CURRENT_DESIGN` for the confidence interval. One event per stratum does not support a conventional design-based variance estimate.
 
-These 29 fixtures are a targeted evidence-development subset, not a random sample and not an accuracy estimate. Do not calculate a weighted accuracy rate from them. No provider/API requests were made.
+These 31 fixtures are a targeted evidence-development subset, not a random sample and not an accuracy estimate. Do not calculate a weighted accuracy rate from them. No provider/API requests were made; the offline sample builder used the existing frozen source snapshot and public observation packet only. No canonical ingestion or prediction use is authorized.
 
 ### Next freshness checkpoint
 
-The natural freshness captures are scheduled for 06:00 and 18:00 UTC (09:00 and 21:00 EAT). At 02:09 EAT, the first capture is still ahead. Inspect the natural 09:00 EAT run and its artifact; then inspect the 21:00 EAT capture. Do not manually dispatch the provider freshness workflow.
+The natural freshness captures are scheduled for 06:00 and 18:00 UTC (09:00 and 21:00 EAT). The 02:16 EAT check is before the first scheduled capture. Inspect the natural 09:00 EAT run and its artifact; then inspect the 21:00 EAT capture. Do not manually dispatch the provider freshness workflow.
 
 
 ## Historical checkpoint — anomaly-only evidence (21 Nov 2026, 01:10 EAT; superseded by current status above)

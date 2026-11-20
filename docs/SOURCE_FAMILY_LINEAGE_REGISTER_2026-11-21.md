@@ -92,9 +92,9 @@ These disclosures improve publisher-role documentation but do **not** establish 
 | EPS Rethymnou live-score widget | The official EPSR homepage labels its live-score panel "Matches of A' EPS Rethymnou from Sofascore" and explicitly says "Fixtures provided by Sofascore". | For the embedded live-score/fixture widget, EPS Rethymnou is a presentation surface for Sofascore data, not an independent fixture feed. This does not establish that EPSR-authored match reports or administrative decisions are sourced from Sofascore. | When the evidence comes from the EPSR embedded widget, assign the Sofascore source family and do not count it as independent of Sofascore. Keep EPSR's own association reports as a distinct publisher role, but do not assume feed independence without event-level evidence. |
 
 
-### Additional source families in the 29-fixture structured packet
+### Additional source families in the 31-fixture structured packet
 
-The following publisher families are now present in the private 29-fixture evidence packet. Their publisher roles are identifiable, but technical upstream lineage and independence remain **unknown** unless explicitly noted. These are publisher-family labels, not a count of independent confirmations.
+The following publisher families are now present in the private 31-fixture evidence packet. Their publisher roles are identifiable, but technical upstream lineage and independence remain **unknown** unless explicitly noted. These are publisher-family labels, not a count of independent confirmations.
 
 | Source-family ID | Source IDs | Publisher role and evidence location | Technical lineage / independence |
 |---|---|---|---|
