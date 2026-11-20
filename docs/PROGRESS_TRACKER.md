@@ -1,6 +1,6 @@
 # OpenFooty Data Engine — Progress Tracker
 
-Last reconciled: 2026-11-20 (UTC; PRs #210–#214 and #218–#220 merged; 2026/27-only scope enforced; main-branch smoke collection completed)
+Last reconciled: 2026-11-20 (UTC; PRs #210–#214 and #218–#221 merged; 2026/27-only scope enforced; provider smoke and switch regression checks completed)
 Repository: [CyGhJa002/OpenFooty-Data-Engine](https://github.com/CyGhJa002/OpenFooty-Data-Engine)
 
 This tracker records implementation separately from verification. Statuses are evidence-based and must not be upgraded merely because code has been committed.
@@ -52,6 +52,10 @@ The active data season is now explicitly defined as **2026/27** in `config/seaso
 OpenFootball JSON and Football.TXT collection now have an independent `openfootball` source switch. Both CLI collection commands check their allowed operation before starting Git retrieval. The daily workflow checks global + OpenFootball switches before the OpenFootball collection step and records a skipped status when disabled. The OpenFootball switch is independent of OpenLigaDB's switch; global OFF overrides both. New tests cover OpenFootball OFF/no-fetch and ON/mock-fetch paths, alongside the existing eight-candidate OFF/ON/global/isolation tests.
 
 Evidence and limits are documented in `docs/CURRENT_SEASON_SCOPE_AND_SWITCH_AUDIT_2026-11-20.md`. This change does not activate held providers, resolve stale/conflicting data, or authorize prediction use. PR #220 merged to main as `4096ff51281dda95a6dd864b29ccff3f64421f81`. Final PR-head validation run `44742657445` passed 218 tests and Ruff; the post-merge main run `44742796446` also passed tests and Ruff. The same main run completed bounded current-season source checks and uploaded artifacts.
+
+### Manual source-switch consistency — PR #221 merged
+
+PR #221 merged to main as `3d09b3b2bfcd4630d30cfb57cc6c7f09da3ef3a3`. The manual source-switch workflow now synchronizes `docs/source_capability_matrix.v1.json` with `config/source_controls.json` before committing a per-source ON/OFF change. This prevents the matrix/config reconciliation test from failing after a legitimate switch change. PR validation run `44743558597` passed 219 tests and Ruff; the 11footy workflow's PR path completed with provider download steps skipped.
 
 ### Current-season smoke evidence (main run 44742796446)
 
