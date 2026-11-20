@@ -9,8 +9,9 @@ import argparse
 import csv
 import hashlib
 import json
+import os
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Callable
 from urllib.error import HTTPError, URLError
@@ -39,6 +40,7 @@ SOURCE_URLS = {
         ("premier_league_fixtures", "https://worldcup26.ir/get/soccer/eng.1/fixtures?status=all", "json"),
         ("premier_league_standings", "https://worldcup26.ir/get/soccer/eng.1/standings?season=2026", "json"),
     ],
+    "sportsapipro": [],  # Date-scoped endpoints are assembled at runtime below.
 }
 
 
@@ -49,7 +51,13 @@ def utc_now() -> str:
 def _validate_body(body: bytes, kind: str) -> dict:
     if kind == "json":
         value = json.loads(body.decode("utf-8"))
-        return {"valid": True, "payload_type": type(value).__name__,
+        if isinstance(value, dict):
+            return {"valid": True, "payload_type": "dict",
+                    "success": value.get("success"),
+                    "top_level_keys": sorted(value.keys()),
+                    "record_count": next((len(value[key]) for key in ("events", "results", "data")
+                                           if isinstance(value.get(key), list)), None)}
+        return {"valid": isinstance(value, list), "payload_type": type(value).__name__,
                 "record_count": len(value) if isinstance(value, list) else None}
     if kind == "csv":
         text = body.decode("utf-8-sig")
@@ -61,9 +69,10 @@ def _validate_body(body: bytes, kind: str) -> dict:
             "preview": text[:180].replace("\n", " ")}
 
 
-def _request(url: str, *, opener: Callable = urlopen) -> tuple[int | None, bytes, str | None]:
-    request = Request(url, headers={"Accept": "application/json, text/plain, */*",
-                                    "User-Agent": USER_AGENT}, method="GET")
+def _request(url: str, *, opener: Callable = urlopen, headers: dict | None = None) -> tuple[int | None, bytes, str | None]:
+    request_headers = {"Accept": "application/json, text/plain, */*", "User-Agent": USER_AGENT}
+    request_headers.update(headers or {})
+    request = Request(url, headers=request_headers, method="GET")
     try:
         with opener(request, timeout=TIMEOUT_SECONDS) as response:
             return response.status, response.read(), None
@@ -78,13 +87,26 @@ def probe_source(source_id: str, output_dir: Path, *, opener: Callable = urlopen
     """Fetch small public qualification samples, with the source gate before each request."""
     if source_id not in SOURCE_URLS:
         raise ValueError(f"No remote qualification probe configured for {source_id!r}")
+    endpoints = SOURCE_URLS[source_id]
+    request_headers = {}
+    if source_id == "sportsapipro":
+        api_key = os.environ.get("SPORTSAPI_PRO_API_KEY", "").strip()
+        if not api_key:
+            raise ValueError("SPORTSAPI_PRO_API_KEY is not configured; no provider request was sent")
+        request_headers["x-api-key"] = api_key
+        schedule_date = (datetime.now(timezone.utc).date() + timedelta(days=1)).isoformat()
+        base = "https://api.sportsapipro.com/v2/football"
+        endpoints = [
+            ("premier_league_search", f"{base}/api/search?q=Premier%20League", "json"),
+            ("next_day_schedule", f"{base}/api/schedule/{schedule_date}", "json"),
+        ]
     output_dir.mkdir(parents=True, exist_ok=True)
     results = []
-    for name, url, kind in SOURCE_URLS[source_id]:
+    for name, url, kind in endpoints:
         source_control.require_source_operation(
             source_id, "qualification", path=control_path or source_control.CONFIG_PATH
         )
-        status, body, error = _request(url, opener=opener)
+        status, body, error = _request(url, opener=opener, headers=request_headers)
         raw_path = output_dir / f"{source_id.replace('-', '_')}_{name}.raw"
         if body:
             raw_path.write_bytes(body)
@@ -105,6 +127,10 @@ def probe_source(source_id: str, output_dir: Path, *, opener: Callable = urlopen
         })
     success = all(item["http_status"] == 200 and item["validation"].get("valid")
                   for item in results)
+    if source_id == "sportsapipro":
+        success = success and all(
+            item["validation"].get("success") is True for item in results
+        )
     report = {
         "report_id": f"{source_id.replace('-', '_')}_qualification",
         "generated_at_utc": utc_now(), "source_id": source_id,
