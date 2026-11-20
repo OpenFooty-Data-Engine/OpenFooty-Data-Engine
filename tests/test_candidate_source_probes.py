@@ -293,7 +293,7 @@ def test_sportsapipro_schedule_summary_tracks_utc_date_boundaries_and_duplicates
 
 
 def test_sportsapipro_utc_day_selection_uses_half_open_utc_interval_and_deduplicates():
-    from datetime import datetime, timezone
+    from datetime import datetime
 
     def timestamp(value):
         return int(datetime.fromisoformat(value.replace("Z", "+00:00")).timestamp())
