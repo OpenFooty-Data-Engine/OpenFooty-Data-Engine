@@ -11,7 +11,7 @@
 
 The seven sampled temporal anomalies and the 13 broad schedule/publisher checks are now represented in the private six-field verification ledger.
 
-- Latest offline workflow run: [#44830394030](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44830394030), private artifact `sportsapipro-stratified-fixture-sample-44830394030` (ID `14675683580`).
+- Latest offline workflow run: [#44831030337](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44831030337), private artifact `sportsapipro-stratified-fixture-sample-44831030337` (ID `14677195066`).
 - Artifact inspection confirms 548 manifest rows, 548 verification records and 20 records with structured evidence.
 - **117 of 3,288 field outcomes are populated; 3,171 remain `not_checked`.** The 528 fixtures without any structured evidence remain pending.
 - **29 source families** appear in the evidence; all 29 remain `unknown`. Verified-independent family count is zero.
@@ -78,6 +78,7 @@ At 01:10 EAT, the first natural freshness capture (06:00 UTC / 09:00 EAT) is not
 - [PR #284](https://github.com/CyGhJa002/OpenFooty-Data-Engine/pull/284) added the final FSHF not-found evidence record for Dymbëdhëta–Antigonean; the exact pairing/kickoff/status remain `not_found` within the three official weekly reports reviewed.
 - [PR #286](https://github.com/CyGhJa002/OpenFooty-Data-Engine/pull/286) corrected the AMS Nikopoli status record to `uncertain`, preserving the conflict between the official EPSM team page and INSPORT's reproduced `3–0 α.α.` programme entry.
 - [PR #289](https://github.com/CyGhJa002/OpenFooty-Data-Engine/pull/289) replaces that uncertainty with an `awarded` adjudication using the newer official EPSM programme; the kickoff remains uncertain.
+- [PR #291](https://github.com/CyGhJa002/OpenFooty-Data-Engine/pull/291) groups alternate INSPORT and RethNea source IDs under their publisher families and expands the lineage register to the 29 source families in the evidence packet.
 
 ### Private verification template generated and checked
 
