@@ -1,6 +1,6 @@
 # OpenFooty Data Engine — Progress Tracker
 
-Last reconciled: 2026-11-20 (UTC; PRs #210–#214 and #218–#225 merged; 2026/27-only scope enforced; OpenLigaDB general collection and shared observation storage integrated)
+Last reconciled: 2026-11-20 (UTC; PRs #210–#214 and #218–#227 merged; 2026/27-only scope enforced; OpenFootball and OpenLigaDB feed shared source observations)
 Repository: [CyGhJa002/OpenFooty-Data-Engine](https://github.com/CyGhJa002/OpenFooty-Data-Engine)
 
 This tracker records implementation separately from verification. Statuses are evidence-based and must not be upgraded merely because code has been committed.
@@ -540,3 +540,12 @@ Prediction engine, model weights, training observations, canonical mappings and 
 
 - PR #225 merged as `b51e0efa2988bea2b1e09e78116fde76edc6a175`. It aligns the `collect-openligadb` CLI with the general `collection` operation and keeps the separate Football.TXT command on `quarantine_collection`.
 - The PR test suite and Ruff passed after correcting a test that protects the Football.TXT-specific operation. This closes the remaining CLI mismatch from PR #223.
+
+
+## Shared observation ledger expansion — PR #227 merged
+
+PR #227 merged to `main` as `1332e015c5f2ff8d06accf4cb4f5527134117bb7`. OpenFootball's source-provided competition, season, team, fixture and result fields are now flattened into the shared `source_observations.csv` ledger, alongside OpenLigaDB's shared observations. Each observation retains source ID, source URL, retrieval timestamp and parser version. Deterministic observation IDs and upsert-by-ID make repeat collection idempotent for the same source/entity/field.
+
+The collector now reports the shared observation row count. Derived standings and team-performance calculations are deliberately not misrepresented as provider observations. PR check run [44766567719](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44766567719) passed the tests and Ruff. The live-source jobs were skipped on the PR workflow; no live collection or new data totals are claimed from this code change.
+
+Remaining priority: generate a current-season provider × competition × dataset coverage report from actual collected rows, distinguishing present, missing, stale, held and verified evidence. The existing OpenFootball smoke snapshot (2,916 fixtures / 441 results across eight competitions) remains the last documented live data count until a later main-branch collection artifact is inspected.

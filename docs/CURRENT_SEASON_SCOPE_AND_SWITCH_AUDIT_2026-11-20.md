@@ -71,3 +71,10 @@ Other current-season qualification outcomes in the same run:
 - Football.TXT: its live smoke job was skipped in this run; the previous freshness holds remain.
 
 Important statistics limitation: the 156 team-performance rows are derived from current-season scores/results. This smoke run did not produce verified possession, shots, shots on target, corners, fouls, cards, xG, player statistics, lineups, injuries or suspensions. Those fields must remain missing until a permitted current-season source and adapter are qualified. OpenLigaDB collection remains provider-native and is not mapped into canonical fixtures/results by this adapter.
+
+
+## Shared observation integration — PR #227 (2026-11-20)
+
+OpenFootball JSON now writes source-provided competition, season, team, fixture and result fields into the shared `source_observations.csv` ledger. This is alongside the existing OpenLigaDB fixture/result observation flattening. Observations retain source ID, URL, retrieval time and parser version; deterministic IDs are upserted to avoid duplicate observations on repeated collection. Derived standings and team-performance values are not represented as provider observations.
+
+PR #227 merged as `1332e015c5f2ff8d06accf4cb4f5527134117bb7`; PR check run [44766567719](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44766567719) passed tests and Ruff. The PR workflow skipped live collection jobs. No new live collection totals are established by this integration.
