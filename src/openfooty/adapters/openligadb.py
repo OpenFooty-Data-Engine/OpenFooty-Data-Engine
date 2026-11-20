@@ -248,6 +248,10 @@ class OpenLigaDBAdapter:
         updated = []
         skipped = []
         all_rows = []
+        all_supplemental_rows = []
+        all_goal_rows = []
+        supplemental_dataset_counts = {}
+        supplemental_errors_by_competition = []
         changed_state = dict(state.get("last_changed", {}))
         for shortcut in CANDIDATE_SHORTCUTS:
             league = by_shortcut.get(shortcut)
@@ -293,9 +297,60 @@ class OpenLigaDBAdapter:
                 result_type_catalogue=result_types,
             )
             all_rows.extend(rows)
+            supplemental_payloads = {}
+            supplemental_errors = []
+            supplemental_endpoints = {
+                "teams": f"/getavailableteams/{shortcut}/{SEASON}",
+                "standings": f"/getbltable/{shortcut}/{SEASON}",
+                "goalgetters": f"/getgoalgetters/{shortcut}/{SEASON}",
+                "matchdays": f"/getavailablegroups/{shortcut}/{SEASON}",
+            }
+            for dataset, endpoint in supplemental_endpoints.items():
+                self.sleeper(1.0)
+                try:
+                    payload = self.fetcher(endpoint)
+                    if isinstance(payload, list):
+                        supplemental_payloads[dataset] = payload
+                    else:
+                        supplemental_errors.append({
+                            "dataset": dataset,
+                            "endpoint": endpoint,
+                            "reason": "unexpected_response_shape",
+                        })
+                except Exception as error:
+                    supplemental_errors.append({
+                        "dataset": dataset,
+                        "endpoint": endpoint,
+                        "reason": f"{type(error).__name__}: {error}",
+                    })
+            supplemental_payloads["result_types"] = result_types
+            supplemental_rows = parse_supplemental_observations(
+                league, supplemental_payloads, retrieved_at_utc=retrieved_at
+            )
+            goal_rows = parse_goal_observations(
+                league, matches, retrieved_at_utc=retrieved_at
+            )
+            all_supplemental_rows.extend(supplemental_rows)
+            all_goal_rows.extend(goal_rows)
+            supplemental_dataset_counts[shortcut] = {
+                dataset: len(records)
+                for dataset, records in supplemental_payloads.items()
+            }
+            supplemental_errors_by_competition.extend(
+                {"shortcut": shortcut, **item} for item in supplemental_errors
+            )
             updated.append({
                 "shortcut": shortcut,
                 "match_rows": len(rows),
+                "goal_events": sum(
+                    len(match.get("goals", []))
+                    for match in matches
+                    if isinstance(match, dict) and isinstance(match.get("goals"), list)
+                ),
+                "supplemental_rows": {
+                    dataset: len(records)
+                    for dataset, records in supplemental_payloads.items()
+                },
                 "finished_flags": sum(
                     row["match_finished_flag"] == "true" for row in rows
                 ),
@@ -326,7 +381,11 @@ class OpenLigaDBAdapter:
 
         # The shared observations dataset makes every collected field available
         # alongside observations from the other source adapters.
-        shared_rows = parse_shared_observations(all_rows)
+        shared_rows = (
+            parse_shared_observations(all_rows)
+            + all_supplemental_rows
+            + all_goal_rows
+        )
         if shared_rows:
             store.upsert("source_observations", shared_rows, ("observation_id",))
         shared_observations_retained = len(store.read("source_observations"))
@@ -381,6 +440,9 @@ class OpenLigaDBAdapter:
             "records_retained": records_retained,
             "shared_observations_seen": len(shared_rows),
             "shared_observations_retained": shared_observations_retained,
+            "supplemental_dataset_counts": supplemental_dataset_counts,
+            "supplemental_errors": supplemental_errors_by_competition,
+            "goal_observations_seen": len(all_goal_rows),
             "roster_audits": roster_summaries,
             "roster_audit_rows_written_or_updated": len(roster_rows),
             "prediction_ready": False,
@@ -389,3 +451,138 @@ class OpenLigaDBAdapter:
                 "Data from OpenLigaDB (www.openligadb.de), licensed under ODbL 1.0"
             ),
         }
+
+
+def _observation_records(
+    dataset: str,
+    entity_key: str,
+    fields: dict,
+    *,
+    source_url: str,
+    retrieved_at_utc: str,
+    source_record_id: str,
+) -> list[dict[str, str]]:
+    """Create stable shared observations from one provider-native entity."""
+    rows = []
+    for field_name, raw_value in fields.items():
+        if raw_value is None or raw_value == "":
+            continue
+        observed_value = (
+            json.dumps(raw_value, sort_keys=True, ensure_ascii=False)
+            if isinstance(raw_value, (dict, list))
+            else str(raw_value)
+        )
+        stable_key = (SOURCE_ID, dataset, entity_key, field_name)
+        record = {
+            "observation_id": f"{SOURCE_ID}:{_hash(stable_key)}",
+            "dataset": dataset,
+            "entity_key": entity_key,
+            "field_name": field_name,
+            "observed_value": observed_value,
+            "observed_at_utc": retrieved_at_utc,
+            "source_id": SOURCE_ID,
+            "source_url": source_url,
+            "retrieved_at_utc": retrieved_at_utc,
+            "parser_version": PARSER_VERSION,
+            "source_record_id": source_record_id,
+        }
+        record["record_hash"] = _hash(record)
+        rows.append(record)
+    return rows
+
+
+def parse_supplemental_observations(
+    league: dict,
+    datasets: dict[str, list],
+    *,
+    retrieved_at_utc: str,
+) -> list[dict[str, str]]:
+    """Flatten season teams, standings, scorers, groups and result types."""
+    shortcut = str(league.get("leagueShortcut") or "")
+    season = str(league.get("leagueSeason") or "")
+    league_id = str(league.get("leagueId") or "")
+    league_name = str(league.get("leagueName") or "")
+    metadata = {
+        "competition_id": league_id,
+        "competition_name": league_name,
+        "competition_shortcut": shortcut,
+        "season": season,
+    }
+    id_fields = {
+        "teams": ("teamId", "id"),
+        "standings": ("teamInfoId", "teamId", "id"),
+        "goalgetters": ("goalGetterId", "id", "playerId"),
+        "matchdays": ("groupID", "groupId", "groupOrderID", "groupOrderId"),
+        "result_types": ("id", "resultTypeID", "resultTypeId"),
+    }
+    observations: list[dict[str, str]] = []
+    for dataset, records in datasets.items():
+        if not isinstance(records, list):
+            continue
+        for index, item in enumerate(records):
+            if not isinstance(item, dict):
+                continue
+            entity_id = next(
+                (item.get(field) for field in id_fields.get(dataset, ()) if item.get(field) is not None),
+                None,
+            )
+            if entity_id is None:
+                entity_id = _hash(item)[:20]
+            entity_key = f"openligadb:{shortcut}:{season}:{dataset}:{entity_id}"
+            fields = {**metadata, **item}
+            observations.extend(_observation_records(
+                dataset,
+                entity_key,
+                fields,
+                source_url=f"{API_ROOT}/{{
+                    'teams': 'getavailableteams',
+                    'standings': 'getbltable',
+                    'goalgetters': 'getgoalgetters',
+                    'matchdays': 'getavailablegroups',
+                    'result_types': 'getresulttypes',
+                }[dataset]}{f'/{shortcut}/{season}' if dataset != 'result_types' else ''}",
+                retrieved_at_utc=retrieved_at_utc,
+                source_record_id=str(entity_id),
+            ))
+    return observations
+
+
+def parse_goal_observations(
+    league: dict,
+    matches: list,
+    *,
+    retrieved_at_utc: str,
+) -> list[dict[str, str]]:
+    """Preserve every goal event and its provider-supplied attributes."""
+    observations: list[dict[str, str]] = []
+    shortcut = str(league.get("leagueShortcut") or "")
+    season = str(league.get("leagueSeason") or "")
+    for match in matches:
+        if not isinstance(match, dict):
+            continue
+        match_id = match.get("matchID")
+        goals = match.get("goals")
+        if match_id is None or not isinstance(goals, list):
+            continue
+        for index, goal in enumerate(goals):
+            if not isinstance(goal, dict):
+                continue
+            goal_id = goal.get("goalID", goal.get("goalId", index))
+            entity_key = f"openligadb:{shortcut}:{season}:{match_id}:goal:{goal_id}"
+            fields = {
+                "competition_id": str(league.get("leagueId") or ""),
+                "competition_name": str(league.get("leagueName") or ""),
+                "competition_shortcut": shortcut,
+                "season": season,
+                "match_id": str(match_id),
+                **goal,
+            }
+            observations.extend(_observation_records(
+                "goals",
+                entity_key,
+                fields,
+                source_url=f"{API_ROOT}/getmatchdata/{shortcut}/{season}",
+                retrieved_at_utc=retrieved_at_utc,
+                source_record_id=str(goal_id),
+            ))
+    return observations
