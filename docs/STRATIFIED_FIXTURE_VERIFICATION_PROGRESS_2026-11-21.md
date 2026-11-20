@@ -18,7 +18,7 @@ The seven sampled temporal anomalies and 31 broad schedule/publisher checks are 
   - Home team: 18 exact matches, 18 alias-only, 2 mismatches.
   - Away team: 24 exact matches, 13 alias-only, 1 mismatch.
   - Competition: 15 exact matches, 22 alias-only, 1 uncertain.
-  - Country: 35 matches; 3 remain `not_checked`.
+  - Country: 35 matches; 513 remain `not_checked`.
   - UTC kickoff: 21 matches, 7 mismatches, 9 uncertain, 1 not-found.
   - Status: 33 matches, 2 mismatches, 2 uncertain, 1 not-found.
 - Status adjudications: **27 classified** — 17 scheduled, 6 postponed, 3 awarded and 1 walkover. The remaining 521 fixtures are unclassified. Field-level status outcomes are separate from adjudication labels.
