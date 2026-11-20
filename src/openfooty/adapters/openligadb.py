@@ -26,7 +26,10 @@ SOURCE_ID = "openligadb"
 PARSER_VERSION = "1"
 API_ROOT = "https://api.openligadb.de"
 SEASON = 2026
-CANDIDATE_SHORTCUTS = ("pl", "la1", "bl1", "it1", "fr1", "nl1", "pt1")
+CANDIDATE_SHORTCUTS = (
+    "pl", "la1", "bl1", "bl2", "it1", "fr1", "nl1", "pt1",
+    "ucl", "uel2026", "uecl2026", "wm26",
+)
 USER_AGENT = (
     "OpenFootyDataEngine/0.2 "
     "(+https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine; contact: repository maintainer)"
@@ -305,6 +308,13 @@ class OpenLigaDBAdapter:
         return {
             "source_id": SOURCE_ID,
             "season": SEASON,
+            "target_shortcuts_configured": list(CANDIDATE_SHORTCUTS),
+            "target_shortcuts_in_catalogue": [
+                shortcut for shortcut in CANDIDATE_SHORTCUTS if shortcut in by_shortcut
+            ],
+            "target_shortcuts_missing_from_catalogue": [
+                shortcut for shortcut in CANDIDATE_SHORTCUTS if shortcut not in by_shortcut
+            ],
             "updated_competitions": updated,
             "skipped_competitions": skipped,
             "records_seen": len(all_rows),
