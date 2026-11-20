@@ -15,15 +15,17 @@
 
 [PR #277](https://github.com/CyGhJa002/OpenFooty-Data-Engine/pull/277) added a private field-level summary to the Actions artifact.
 
-Latest offline workflow run: [#44826477284](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44826477284), artifact `sportsapipro-stratified-fixture-sample-44826477284` (ID `14674790692`).
+Latest offline workflow run: [#44827089610](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44827089610), artifact `sportsapipro-stratified-fixture-sample-44827089610` (ID `14675095642`).
 
-The private artifact contains 548 manifest rows, 548 six-field templates, 548 verification records and a machine-readable verification summary. Four sampled anomaly records contain source evidence:
+The private artifact contains 548 manifest rows, 548 six-field templates, 548 verification records and a machine-readable verification summary. Five sampled anomaly records contain source evidence:
 
 1. **AEZ Zakakiou–Kedros Ayia Marina Skylloura:** Cyprus FA schedule supports the pairing/date and 14:30 Cyprus local kickoff (= 12:30 UTC); the source lists it as scheduled, contradicting the provider's prior-day `finished` status.
 2. **Chadlington–Stonesfield:** official Hartwell & Witney District League page confirms the pairing, Premier Division, 21 Nov 2026 at 14:00 GMT and an away walkover.
 3. **AO Pyrgos Pyrgiou–AO Leon Afrodision:** official EPS Chios match record confirms the pairing, B Category, 21 Nov at 12:00 local and `0–3 α.α.` (administrative award); seconds in the provider timestamp are not corroborated.
 4. **AMS Nikopoli B–Makedonikos Litis B:** official EPS Macedonia team schedule confirms the pairing on 21 Nov with no score displayed; it does not display a kickoff time.
 5. **AO Arkadi Aggelianon–AO Talos Melidoniou:** RethNea's 6th-round report places the fixture on Sunday 22 Nov and records `0–3 α.α.` (administrative award), while the provider snapshot dated it 21 Nov at 13:00:13 UTC. The source does not report an actual kickoff for the awarded match.
+
+The official EPS Rethymnou homepage also explicitly credits Sofascore for its embedded A' EPSR live-score/fixture widget. That widget is a Sofascore presentation surface, not an independent confirmation; this attribution is recorded in the source-lineage register. It does not establish that EPSR-authored reports share the same upstream feed.
 
 ### Structured evidence counts
 
@@ -33,7 +35,7 @@ The private artifact contains 548 manifest rows, 548 six-field templates, 548 ve
 - Status adjudications: 2 scheduled, 1 walkover and 2 awarded.
 - The generated summary explicitly reports the confidence interval as `NOT_ESTIMABLE_FROM_CURRENT_DESIGN`.
 
-These are targeted anomaly checks, not a uniform random verification of the sample and not an accuracy estimate. Do not calculate a weighted accuracy rate from this subset. The 544 records without structured evidence remain pending, and even the four partially evidenced records have unsupported fields left `not_checked`.
+These are targeted anomaly checks, not a uniform random verification of the sample and not an accuracy estimate. Do not calculate a weighted accuracy rate from this subset. The 543 records without any structured evidence remain pending, and the five partially evidenced records also have unsupported fields left `not_checked`.
 
 ### Freshness checkpoint
 
@@ -136,7 +138,7 @@ PR #264's final Actions run [#44817699431](https://github.com/CyGhJa002/OpenFoot
 
 ## Freshness checkpoint
 
-The source freshness workflow is scheduled for 06:00 and 18:00 UTC (09:00 and 21:00 Kenya time). At the time this report was prepared (00:14 EAT on 21 Nov), the 06:00 UTC run was not yet due. Do not dispatch an extra provider run to simulate scheduled evidence. Inspect the natural scheduled runs after they occur, including artifact upload and snapshot comparison.
+The source freshness workflow is scheduled for 06:00 and 18:00 UTC (09:00 and 21:00 Kenya time). At the time this report was updated (01:10 EAT on 21 Nov), the 06:00 UTC run was not yet due. Do not dispatch an extra provider run to simulate scheduled evidence. Inspect the natural scheduled runs after they occur, including artifact upload and snapshot comparison.
 
 ## Safety and next work
 
