@@ -17,7 +17,7 @@
 
 Latest offline workflow run: [#44828013969](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44828013969), artifact `sportsapipro-stratified-fixture-sample-44828013969` (ID `14674027830`).
 
-The private artifact contains 548 manifest rows, 548 six-field templates, 548 verification records and a machine-readable verification summary. Six sampled anomaly records contain source evidence:
+The private artifact contains 548 manifest rows, 548 six-field templates, 548 verification records and a machine-readable verification summary. Seven sampled anomaly records contain source evidence:
 
 1. **AEZ Zakakiou–Kedros Ayia Marina Skylloura:** Cyprus FA schedule supports the pairing/date and 14:30 Cyprus local kickoff (= 12:30 UTC); the source lists it as scheduled, contradicting the provider's prior-day `finished` status.
 2. **Chadlington–Stonesfield:** official Hartwell & Witney District League page confirms the pairing, Premier Division, 21 Nov 2026 at 14:00 GMT and an away walkover.
