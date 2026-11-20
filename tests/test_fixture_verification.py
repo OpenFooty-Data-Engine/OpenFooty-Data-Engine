@@ -16,7 +16,7 @@ def manifest():
 
 def evidence(family="official-league", independence="verified_independent", url="https://example.org/fixture"):
     return {
-        "source_id": "official-site",
+        "source_id": f"publisher-{family}",
         "source_family_id": family,
         "url": url,
         "independence_status": independence,
@@ -208,8 +208,12 @@ def test_evidence_rejects_missing_observed_source_value():
 
 def test_same_source_id_cannot_be_split_across_source_families():
     fields = record("1")["field_results"]
+    fields["home_team"]["evidence"][0]["source_id"] = "same-source"
     fields["away_team"]["evidence"] = [
-        evidence("different-family", "verified_independent", "https://other.example/fixture")
+        {
+            **evidence("different-family", "verified_independent", "https://other.example/fixture"),
+            "source_id": "same-source",
+        }
     ]
     with pytest.raises(ValueError, match="assigned to conflicting source families"):
         validate_records(manifest(), [{"event_id": "1", "field_results": fields}])
