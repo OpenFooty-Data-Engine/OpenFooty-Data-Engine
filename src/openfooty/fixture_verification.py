@@ -1,0 +1,282 @@
+"""Offline adjudication and weighted reporting for stratified fixture verification."""
+from __future__ import annotations
+
+import argparse
+import json
+from collections import Counter
+from datetime import datetime
+from pathlib import Path
+from typing import Any
+
+FIELD_NAMES = (
+    "home_team",
+    "away_team",
+    "competition",
+    "country",
+    "kickoff_utc",
+    "status",
+)
+FIELD_OUTCOMES = {
+    "match",
+    "alias_only",
+    "mismatch",
+    "uncertain",
+    "not_found",
+    "not_checked",
+}
+INDEPENDENCE_STATES = {
+    "verified_independent",
+    "unknown",
+    "shared_upstream",
+}
+
+
+def _timestamp_is_aware(value: object) -> bool:
+    if not isinstance(value, str) or not value:
+        return False
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return False
+    return parsed.tzinfo is not None and parsed.utcoffset() is not None
+
+
+def _validate_evidence(field_name: str, outcome: str, evidence: object) -> list[dict[str, str]]:
+    if not isinstance(evidence, list):
+        raise ValueError(f"{field_name}.evidence must be a list")
+    if outcome in {"match", "alias_only", "mismatch", "uncertain", "not_found"} and not evidence:
+        raise ValueError(f"{field_name} outcome {outcome!r} requires evidence")
+    validated = []
+    for index, item in enumerate(evidence):
+        if not isinstance(item, dict):
+            raise ValueError(f"{field_name}.evidence[{index}] must be an object")
+        required = ("source_id", "source_family_id", "url", "independence_status", "retrieved_at_utc")
+        if any(not isinstance(item.get(key), str) or not item[key].strip() for key in required):
+            raise ValueError(f"{field_name}.evidence[{index}] is missing required source metadata")
+        if not item["url"].startswith(("https://", "http://")):
+            raise ValueError(f"{field_name}.evidence[{index}] URL must use HTTP or HTTPS")
+        if item["independence_status"] not in INDEPENDENCE_STATES:
+            raise ValueError(f"{field_name}.evidence[{index}] has an invalid independence_status")
+        if not _timestamp_is_aware(item["retrieved_at_utc"]):
+            raise ValueError(f"{field_name}.evidence[{index}] needs a timezone-aware retrieved_at_utc")
+        if item["independence_status"] == "verified_independent":
+            basis = item.get("independence_basis")
+            basis_url = item.get("independence_evidence_url")
+            reviewed_at = item.get("independence_reviewed_at_utc")
+            if not isinstance(basis, str) or not basis.strip():
+                raise ValueError("verified_independent evidence needs an independence_basis")
+            if not isinstance(basis_url, str) or not basis_url.startswith(("https://", "http://")):
+                raise ValueError("verified_independent evidence needs an independence_evidence_url")
+            if not _timestamp_is_aware(reviewed_at):
+                raise ValueError("verified_independent evidence needs a timezone-aware independence_reviewed_at_utc")
+        published = item.get("published_at_utc")
+        if published is not None and not _timestamp_is_aware(published):
+            raise ValueError(f"{field_name}.evidence[{index}] published_at_utc must be timezone-aware")
+        normalized_item = {
+            "source_id": item["source_id"],
+            "source_family_id": item["source_family_id"],
+            "url": item["url"],
+            "independence_status": item["independence_status"],
+            "retrieved_at_utc": item["retrieved_at_utc"],
+        }
+        if published is not None:
+            normalized_item["published_at_utc"] = published
+        for key in ("independence_basis", "independence_evidence_url", "independence_reviewed_at_utc"):
+            if key in item:
+                normalized_item[key] = item[key]
+        validated.append(normalized_item)
+    return validated
+
+
+def validate_records(
+    manifest: dict[str, Any],
+    records: list[dict[str, Any]],
+) -> dict[str, dict[str, Any]]:
+    sample = manifest.get("sample")
+    if not isinstance(sample, list) or not sample:
+        raise ValueError("Manifest must contain a non-empty sample list")
+    sample_by_id = {}
+    for row in sample:
+        event_id = str(row.get("event_id", ""))
+        if not event_id or event_id in sample_by_id:
+            raise ValueError("Manifest contains a missing or duplicate event_id")
+        weight = row.get("design_weight")
+        if isinstance(weight, bool) or not isinstance(weight, (int, float)) or weight <= 0:
+            raise ValueError(f"Manifest event {event_id} has an invalid design_weight")
+        sample_by_id[event_id] = row
+
+    records_by_id = {}
+    family_independence: dict[str, str] = {}
+    for record in records:
+        if not isinstance(record, dict):
+            raise ValueError("Each verification record must be an object")
+        event_id = str(record.get("event_id", ""))
+        if not event_id or event_id not in sample_by_id:
+            raise ValueError(f"Verification record references unknown event_id {event_id!r}")
+        if event_id in records_by_id:
+            raise ValueError(f"Duplicate verification record for event {event_id}")
+        field_results = record.get("field_results", {})
+        if not isinstance(field_results, dict):
+            raise ValueError(f"Event {event_id} field_results must be an object")
+        normalized = {}
+        for field_name in FIELD_NAMES:
+            result = field_results.get(field_name, {})
+            if not isinstance(result, dict):
+                raise ValueError(f"Event {event_id} {field_name} result must be an object")
+            outcome = result.get("outcome", "not_checked")
+            if outcome not in FIELD_OUTCOMES:
+                raise ValueError(f"Event {event_id} {field_name} has invalid outcome {outcome!r}")
+            evidence = _validate_evidence(field_name, outcome, result.get("evidence", []))
+            for item in evidence:
+                family = item["source_family_id"]
+                previous = family_independence.setdefault(family, item["independence_status"])
+                if previous != item["independence_status"]:
+                    raise ValueError(
+                        f"Source family {family!r} has conflicting independence classifications"
+                    )
+            normalized[field_name] = {"outcome": outcome, "evidence": evidence}
+        records_by_id[event_id] = {
+            "event_id": event_id,
+            "field_results": normalized,
+        }
+    return records_by_id
+
+
+def build_verification_summary(
+    manifest: dict[str, Any],
+    records: list[dict[str, Any]],
+) -> dict[str, Any]:
+    records_by_id = validate_records(manifest, records)
+    sample = manifest["sample"]
+    raw_state_counts = Counter()
+    field_totals = {
+        name: {
+            "raw_counts": Counter(),
+            "weighted_totals": Counter(),
+            "source_families": set(),
+            "independent_source_families": set(),
+        }
+        for name in FIELD_NAMES
+    }
+    stratum_counts = Counter()
+    global_source_families, global_independent_families = set(), set()
+
+    for sample_row in sample:
+        event_id = str(sample_row["event_id"])
+        weight = float(sample_row["design_weight"])
+        stratum = json.dumps(sample_row.get("stratum", {}), sort_keys=True, separators=(",", ":"))
+        stratum_counts[stratum] += 1
+        record = records_by_id.get(event_id)
+        raw_state_counts["recorded" if record else "pending_record"] += 1
+        for field_name in FIELD_NAMES:
+            result = (
+                record["field_results"][field_name]
+                if record
+                else {"outcome": "not_checked", "evidence": []}
+            )
+            outcome = result["outcome"]
+            totals = field_totals[field_name]
+            totals["raw_counts"][outcome] += 1
+            totals["weighted_totals"][outcome] += weight
+            for evidence in result["evidence"]:
+                family = evidence["source_family_id"]
+                totals["source_families"].add(family)
+                global_source_families.add(family)
+                if evidence["independence_status"] == "verified_independent":
+                    totals["independent_source_families"].add(family)
+                    global_independent_families.add(family)
+
+    field_summaries = {}
+    for field_name, totals in field_totals.items():
+        weighted = totals["weighted_totals"]
+        decided = sum(weighted[key] for key in ("match", "alias_only", "mismatch"))
+        field_summaries[field_name] = {
+            "raw_counts": dict(sorted(totals["raw_counts"].items())),
+            "weighted_totals": {
+                key: round(value, 6) for key, value in sorted(weighted.items())
+            },
+            "decided_weight": round(decided, 6),
+            "weighted_exact_match_rate": (
+                round(weighted["match"] / decided, 8) if decided else None
+            ),
+            "weighted_alias_only_rate": (
+                round(weighted["alias_only"] / decided, 8) if decided else None
+            ),
+            "weighted_corroboration_rate": (
+                round((weighted["match"] + weighted["alias_only"]) / decided, 8)
+                if decided else None
+            ),
+            "weighted_mismatch_rate": (
+                round(weighted["mismatch"] / decided, 8) if decided else None
+            ),
+            "uncertain_weight": round(weighted["uncertain"], 6),
+            "not_found_weight": round(weighted["not_found"], 6),
+            "not_checked_weight": round(weighted["not_checked"], 6),
+            "distinct_source_families_seen": len(totals["source_families"]),
+            "verified_independent_source_families": len(totals["independent_source_families"]),
+        }
+
+    singleton_strata = sum(count == 1 for count in stratum_counts.values())
+    summary = {
+        "schema_version": 1,
+        "report_type": "stratified_fixture_verification_summary",
+        "source_id": manifest.get("source_id"),
+        "requested_date_utc": manifest.get("requested_date_utc"),
+        "frame_sha256": manifest.get("frame_sha256"),
+        "sample_count": len(sample),
+        "recorded_fixture_count": raw_state_counts["recorded"],
+        "pending_fixture_count": raw_state_counts["pending_record"],
+        "strata_count": len(stratum_counts),
+        "singleton_strata_count": singleton_strata,
+        "field_summaries": field_summaries,
+        "source_families_seen": len(global_source_families),
+        "verified_independent_source_families_seen": len(global_independent_families),
+        "confidence_interval": {
+            "status": (
+                "NOT_ESTIMABLE_FROM_CURRENT_DESIGN"
+                if singleton_strata
+                else "REQUIRES_DESIGN_BASED_VARIANCE_IMPLEMENTATION"
+            ),
+            "reason": (
+                "The current sample selects one event per non-empty stratum, "
+                "so within-stratum variance cannot be estimated from this sample."
+                if singleton_strata
+                else "No confidence interval is calculated until the design-based variance estimator is implemented."
+            ),
+        },
+        "interpretation_rules": [
+            "Alias-only outcomes are reported separately and are not counted as exact name matches.",
+            "Uncertain, not-found and not-checked cases are never counted as matches.",
+            "Only source families explicitly marked verified_independent count as independent evidence.",
+            "Multiple URLs from one source family count as one evidence family.",
+            "Weighted mismatch rates use only the decided weight (match + alias_only + mismatch); uncertain and missing evidence weights are reported separately.",
+        ],
+        "prediction_ready": False,
+        "canonical_ingestion": False,
+        "model_use_authorized": False,
+    }
+    return summary
+
+
+def write_summary(manifest_path: Path, records_path: Path, output_path: Path) -> dict[str, Any]:
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    records = json.loads(records_path.read_text(encoding="utf-8"))
+    if not isinstance(records, list):
+        raise ValueError("Verification records file must contain a JSON array")
+    summary = build_verification_summary(manifest, records)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    return summary
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--manifest", type=Path, required=True)
+    parser.add_argument("--records", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    print(json.dumps(write_summary(args.manifest, args.records, args.output), indent=2))
+
+
+if __name__ == "__main__":
+    main()
