@@ -198,7 +198,7 @@ def test_collection_refreshes_when_group_marker_changes(tmp_path):
                 "matchResults": [],
             }]
         if any(path.startswith(prefix) for prefix in (
-            "/getavailableteams/", "/getbltable/", "/getgoalgetters/", "/getavailablegroups/"
+            "/getavailableteams/", "/getbltable/", "/getgrouptable/", "/getgoalgetters/", "/getavailablegroups/"
         )):
             return []
         raise AssertionError(path)
@@ -249,7 +249,7 @@ def test_collection_covers_all_eight_observed_target_competitions(tmp_path):
                     "matchResults": [],
                 }]
         if any(path.startswith(prefix) for prefix in (
-            "/getavailableteams/", "/getbltable/", "/getgoalgetters/", "/getavailablegroups/"
+            "/getavailableteams/", "/getbltable/", "/getgrouptable/", "/getgoalgetters/", "/getavailablegroups/"
         )):
             return []
         raise AssertionError(path)
@@ -344,3 +344,64 @@ def test_parse_match_detail_observations_preserves_full_payload():
     raw = next(row for row in rows if row["field_name"] == "raw_payload")
     assert json.loads(raw["observed_value"]) == match
     assert raw["dataset"] == "match_details"
+
+
+def test_supplemental_schema_backfill_runs_when_matchday_marker_is_unchanged(tmp_path):
+    calls = []
+
+    def fake_fetch(path):
+        calls.append(path)
+        if path == "/getavailableleagues/2026":
+            return [_league()]
+        if path == "/getresulttypes":
+            return [{"id": 2, "kind": "After90Minutes"}]
+        if path == "/getcurrentgroup/pl":
+            return {"groupOrderID": 1, "groupName": "Matchday 1"}
+        if path == "/getlastchangedate/pl/2026/1":
+            return "2026-11-20T10:00:00Z"
+        if path == "/getmatchdata/pl/2026":
+            return [{
+                "matchID": 123,
+                "matchDateTimeUTC": "2026-11-20T18:00:00Z",
+                "matchIsFinished": False,
+                "team1": {"teamId": 10, "teamName": "Alpha"},
+                "team2": {"teamId": 20, "teamName": "Beta"},
+                "matchResults": [],
+                "goals": [],
+            }]
+        if any(path.startswith(prefix) for prefix in (
+            "/getavailableteams/", "/getbltable/", "/getgrouptable/",
+            "/getgoalgetters/", "/getavailablegroups/",
+        )):
+            return []
+        raise AssertionError(path)
+
+    store = CsvStore(tmp_path / "csv")
+    state_path = tmp_path / "cache" / "state.json"
+    adapter = OpenLigaDBAdapter(fetcher=fake_fetch, sleeper=lambda _: None)
+    first = adapter.collect(store, state_path=state_path)
+    assert first["supplemental_competitions_current"] == 1
+    assert state_path.exists()
+
+    # Simulate a restored cache written by the previous adapter version:
+    # it has a matchday marker but no supplemental-dataset migration marker.
+    state_path.write_text(json.dumps({
+        "last_changed": {
+            "pl:2026": {
+                "current_group_id": 1,
+                "last_changed": "2026-11-20T10:00:00Z",
+            }
+        }
+    }), encoding="utf-8")
+    calls.clear()
+
+    second = adapter.collect(CsvStore(tmp_path / "csv"), state_path=state_path)
+    assert second["records_seen"] == 1
+    assert second["supplemental_competitions_current"] == 1
+    assert second["updated_competitions"][0]["refresh_reason"] == "supplemental_schema_backfill"
+    assert "/getmatchdata/pl/2026" in calls
+    assert "/getavailableteams/pl/2026" in calls
+    assert "/getbltable/pl/2026" in calls
+    assert "/getgrouptable/pl/2026" in calls
+    assert "/getgoalgetters/pl/2026" in calls
+    assert "/getavailablegroups/pl/2026" in calls
