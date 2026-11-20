@@ -1,0 +1,66 @@
+import json
+
+import pytest
+
+from scripts.write_source_skip_record import build_skip_record, write_skip_record
+
+
+def _config(*, global_enabled=True, source_enabled=True, operations=("qualification",)):
+    return {
+        "global": {"enabled": global_enabled},
+        "sources": {
+            "sample": {
+                "enabled": source_enabled,
+                "allowed_operations": list(operations),
+            }
+        },
+    }
+
+
+@pytest.mark.parametrize(
+    ("config", "reason"),
+    [
+        (_config(global_enabled=False), "GLOBAL_SWITCH_OFF"),
+        (_config(source_enabled=False), "SOURCE_SWITCH_OFF"),
+        (_config(operations=()), "OPERATION_NOT_ALLOWED"),
+    ],
+)
+def test_skip_record_captures_reason_and_zero_requests(config, reason):
+    record = build_skip_record(
+        "sample",
+        "qualification",
+        config=config,
+        recorded_at_utc="2026-11-20T00:00:00Z",
+        environment={"GITHUB_RUN_ID": "123", "GITHUB_SHA": "abc"},
+    )
+
+    assert record["status"] == "SKIPPED_SOURCE_SWITCH_OFF_OR_OPERATION_NOT_ALLOWED"
+    assert record["reason"] == reason
+    assert record["provider_requests_attempted"] == 0
+    assert record["recorded_at_utc"] == "2026-11-20T00:00:00Z"
+    assert record["workflow_run_id"] == "123"
+    assert record["git_sha"] == "abc"
+
+
+def test_skip_record_refuses_when_operation_is_enabled():
+    with pytest.raises(ValueError, match="refusing to write a false skip record"):
+        build_skip_record("sample", "qualification", config=_config())
+
+
+def test_write_skip_record_creates_machine_readable_json(tmp_path):
+    config_path = tmp_path / "controls.json"
+    config_path.write_text(json.dumps(_config(global_enabled=False)), encoding="utf-8")
+
+    path = write_skip_record(
+        "sample",
+        "qualification",
+        tmp_path / "records",
+        config_path=config_path,
+        environment={"GITHUB_EVENT_NAME": "workflow_dispatch"},
+    )
+
+    record = json.loads(path.read_text(encoding="utf-8"))
+    assert path.name == "sample-qualification-skip.json"
+    assert record["reason"] == "GLOBAL_SWITCH_OFF"
+    assert record["event_name"] == "workflow_dispatch"
+    assert record["provider_requests_attempted"] == 0
