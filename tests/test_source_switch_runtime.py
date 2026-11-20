@@ -329,7 +329,7 @@ def test_source_workflow_gate_expression_is_valid_and_has_expected_operations(
             f'"{operation}" in expression'
             or (
                 operation == "collection"
-                and '("quarantine_collection", "reconciliation")' in expression
+                and '("collection", "reconciliation")' in expression
             )
             for expression in expressions
         ), (workflow_name, operation)
