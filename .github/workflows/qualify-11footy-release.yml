@@ -150,8 +150,17 @@ jobs:
 
       - name: Record disabled source state
         if: steps.source_gate.outputs.enabled != 'true'
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          RUN_MODE: ${{ inputs.run_mode || 'off' }}
         run: |
-          python -m openfooty.source_skip_records --source-id 11footy --operation qualification
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            python -m openfooty.source_skip_records --source-id 11footy --operation qualification --forced-reason PULL_REQUEST_FORCED_OFF
+          elif [ "$RUN_MODE" != "on" ]; then
+            python -m openfooty.source_skip_records --source-id 11footy --operation qualification --forced-reason MANUAL_DISPATCH_DEFAULT_OFF
+          else
+            python -m openfooty.source_skip_records --source-id 11footy --operation qualification
+          fi
           echo "status=SKIPPED_SOURCE_SWITCH_OFF_OR_OPERATION_NOT_ALLOWED; 11footy qualification skipped because its manual switch is OFF or qualification is not permitted." >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload machine-readable switch skip record
