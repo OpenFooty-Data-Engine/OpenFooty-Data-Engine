@@ -34,6 +34,7 @@ def config_for(tmp_path, *, global_enabled=True, source_enabled=True):
     payload["sources"]["openplay"]["enabled"] = source_enabled
     payload["sources"]["open-matchday"]["enabled"] = source_enabled
     payload["sources"]["worldcup26"]["enabled"] = source_enabled
+    payload["sources"]["sportsapipro"]["enabled"] = source_enabled
     payload["sources"]["football-data-co-uk"]["enabled"] = source_enabled
     payload["sources"]["11footy"]["enabled"] = source_enabled
     path = tmp_path / "source_controls.json"
@@ -64,9 +65,11 @@ def test_candidate_source_probe_switch_off_sends_no_requests(
 
 
 @pytest.mark.parametrize("source_id", sorted(candidate_source_probes.SOURCE_URLS))
-def test_candidate_source_probe_on_reaches_mocked_transport(tmp_path, source_id):
+def test_candidate_source_probe_on_reaches_mocked_transport(tmp_path, source_id, monkeypatch):
     config = config_for(tmp_path)
     calls = []
+    if source_id == "sportsapipro":
+        monkeypatch.setenv("SPORTSAPI_PRO_API_KEY", "mock-key")
 
     def opener(request, timeout):
         calls.append(request.full_url)
@@ -76,6 +79,8 @@ def test_candidate_source_probe_on_reaches_mocked_transport(tmp_path, source_id)
             body = b"gw,date,time,home,away\n1,2026-08-01,15:00,Home,Away\n"
         elif source_id == "worldcup26":
             body = b'{"events":[]}'
+        elif source_id == "sportsapipro":
+            body = b'{"success":true,"events":[]}'
         else:
             body = b"# open dataset metadata\n"
         return Response(body)
@@ -84,7 +89,8 @@ def test_candidate_source_probe_on_reaches_mocked_transport(tmp_path, source_id)
         source_id, tmp_path / "out", opener=opener, control_path=config
     )
     assert calls
-    assert report["requests_attempted"] == len(candidate_source_probes.SOURCE_URLS[source_id])
+    expected_requests = 2 if source_id == "sportsapipro" else len(candidate_source_probes.SOURCE_URLS[source_id])
+    assert report["requests_attempted"] == expected_requests
     assert report["provider_requests_attempted"] == len(calls)
     assert report["canonical_ingestion"] is False
     assert report["model_use_authorized"] is False
@@ -201,3 +207,47 @@ def test_cli_candidate_probe_reports_provider_requests_attempted(tmp_path, monke
     output = json.loads(capsys.readouterr().out)
     assert output["provider_requests_attempted"] == 2
     assert "provider_requests_sent" not in output
+
+
+
+def test_sportsapipro_missing_key_fails_before_any_provider_request(tmp_path, monkeypatch):
+    config = config_for(tmp_path)
+    monkeypatch.delenv("SPORTSAPI_PRO_API_KEY", raising=False)
+    calls = []
+
+    def opener(*args, **kwargs):
+        calls.append((args, kwargs))
+        return Response(b'{"success":true,"events":[]}')
+
+    with pytest.raises(ValueError, match="SPORTSAPI_PRO_API_KEY"):
+        candidate_source_probes.probe_source(
+            "sportsapipro", tmp_path / "sportsapipro", opener=opener,
+            control_path=config
+        )
+    assert calls == []
+
+
+def test_sportsapipro_uses_secret_header_and_only_two_bounded_requests(tmp_path, monkeypatch):
+    config = config_for(tmp_path)
+    monkeypatch.setenv("SPORTSAPI_PRO_API_KEY", "test-secret-never-write")
+    calls = []
+
+    def opener(request, timeout):
+        calls.append((request.full_url, request.get_header("X-api-key"), timeout))
+        if "search?q=" in request.full_url:
+            return Response(b'{"success":true,"data":{"results":[{"type":"tournament"}]}}')
+        return Response(b'{"success":true,"events":[]}')
+
+    report = candidate_source_probes.probe_source(
+        "sportsapipro", tmp_path / "sportsapipro", opener=opener,
+        control_path=config
+    )
+    assert len(calls) == 2
+    assert all(call[1] == "test-secret-never-write" for call in calls)
+    assert all(call[2] == candidate_source_probes.TIMEOUT_SECONDS for call in calls)
+    assert report["decision"] == "QUALIFICATION_SAMPLES_CAPTURED"
+    assert report["provider_requests_attempted"] == 2
+    assert report["credential_configured"] is True
+    serialized = json.dumps(report)
+    assert "test-secret-never-write" not in serialized
+    assert "x-api-key" not in serialized.lower()
