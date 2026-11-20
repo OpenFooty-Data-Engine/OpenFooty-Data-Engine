@@ -12,7 +12,7 @@ Show all switches and operation gates:
 openfooty source-status
 ```
 
-Turn every candidate source off or on:
+Toggle the global master switch (OFF blocks every source; ON restores only individually enabled sources):
 
 ```bash
 openfooty source-switch all-sources off
@@ -35,14 +35,14 @@ openfooty source-check openfootapi qualification
 openfooty source-check statsbomb noncommercial_research
 ```
 
-The switch command edits `config/source_controls.json` in the current checkout. Commit and push that file for the same setting to govern GitHub Actions. The command does not silently commit or push changes.
+`all-sources` toggles only the global master switch; it does not rewrite individual source flags. Turning the global switch back ON therefore does not reactivate a source whose individual switch is OFF. The switch command edits `config/source_controls.json` in the current checkout. Commit and push that file for the same setting to govern GitHub Actions. The command does not silently commit or push changes.
 
 ## Initial controls
 
 | Source | Initial switch | Permitted operation |
 |---|---:|---|
 | 11footy | ON | Qualification only |
-| OpenLigaDB | ON | Qualification, quarantined collection, reconciliation |
+| OpenLigaDB | ON | Qualification, quarantined collection, reconciliation |\n| OpenFootball | ON | Current-season collection and separate quarantine collection |
 | openplay | ON | Qualification only |
 | StatsBomb | ON | Qualification and non-commercial research within its terms |
 | Football-Data.co.uk | ON | Qualification and permission follow-up only |
