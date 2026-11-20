@@ -29,7 +29,7 @@ The private artifact contains 548 manifest rows, 548 six-field templates, 548 ve
 
 - 5 of 7 sampled temporal anomalies have at least one structured evidence record; 2 remain unpopulated.
 - 27 of 3,288 field outcomes are populated; 3,261 remain `not_checked`.
-- Five source families appear in the evidence, but every independence state remains `unknown`; verified-independent family count is zero.
+- Six source families appear in the evidence, but every independence state remains `unknown`; verified-independent family count is zero.
 - Status adjudications: 2 scheduled, 1 walkover and 2 awarded.
 - The generated summary explicitly reports the confidence interval as `NOT_ESTIMABLE_FROM_CURRENT_DESIGN`.
 
