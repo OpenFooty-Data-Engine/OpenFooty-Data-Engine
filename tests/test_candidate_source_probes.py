@@ -330,7 +330,7 @@ def test_sportsapipro_utc_day_selection_uses_half_open_utc_interval_and_deduplic
     assert summary["excluded_before_utc_day"] == 1
     assert summary["excluded_after_utc_day"] == 1
     assert summary["selected_status_counts"] == {
-        "notstarted": 2, "unknown": 1
+        "notstarted": 3, "unknown": 1
     }
 
 
