@@ -227,7 +227,7 @@ def test_sportsapipro_missing_key_fails_before_any_provider_request(tmp_path, mo
     assert calls == []
 
 
-def test_sportsapipro_uses_secret_header_and_only_two_bounded_requests(tmp_path, monkeypatch):
+def test_sportsapipro_uses_secret_header_and_bounded_schedule_samples(tmp_path, monkeypatch):
     config = config_for(tmp_path)
     monkeypatch.setenv("SPORTSAPI_PRO_API_KEY", "test-secret-never-write")
     calls = []
@@ -242,7 +242,7 @@ def test_sportsapipro_uses_secret_header_and_only_two_bounded_requests(tmp_path,
         "sportsapipro", tmp_path / "sportsapipro", opener=opener,
         control_path=config
     )
-    assert len(calls) == 2
+    assert len(calls) == 5
     assert all(call[1] == "test-secret-never-write" for call in calls)
     assert all(call[2] == candidate_source_probes.TIMEOUT_SECONDS for call in calls)
     assert all(call[0].startswith("https://v2.football.sportsapipro.com/api/") for call in calls)
