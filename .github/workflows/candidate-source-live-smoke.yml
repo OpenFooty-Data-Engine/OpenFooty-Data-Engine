@@ -69,6 +69,14 @@ jobs:
         run: |
           python scripts/write_source_skip_record.py --source-id "$SOURCE_ID" --operation qualification
           echo "status=SKIPPED_SOURCE_SWITCH_OFF_OR_OPERATION_NOT_ALLOWED; source=$SOURCE_ID; provider_requests_sent=0" >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload machine-readable switch skip record
+        if: always() && steps.source_gate.outputs.enabled != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: candidate-source-switch-skip-${{ matrix.source_id }}-${{ github.run_id }}
+          path: data/source-switch-skips/*.json
+          if-no-files-found: error
+          retention-days: 90
       - name: Upload qualification evidence
         if: always() && steps.source_gate.outputs.enabled == 'true'
         uses: actions/upload-artifact@v4
