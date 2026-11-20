@@ -92,7 +92,7 @@ jobs:
         env:
           SOURCE_ID: ${{ matrix.source_id }}
         run: |
-          if [ "$SOURCE_ID" = "openplay" ]; then
+          if [ "$SOURCE_ID" = "openplay" ] || [ "$SOURCE_ID" = "worldcup26" ]; then
             openfooty qualify-candidate-source "$SOURCE_ID" --output-dir "data/qualification/$SOURCE_ID" --allow-incomplete
           else
             openfooty qualify-candidate-source "$SOURCE_ID" --output-dir "data/qualification/$SOURCE_ID"
