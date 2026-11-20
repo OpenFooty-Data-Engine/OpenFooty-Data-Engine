@@ -3,6 +3,7 @@ import json
 from openfooty.adapters.openligadb import (
     OpenLigaDBAdapter,
     parse_goal_observations,
+    parse_match_detail_observations,
     parse_match_observations,
     parse_shared_observations,
     parse_supplemental_observations,
@@ -151,9 +152,9 @@ def test_collection_polls_change_markers_and_skips_unchanged(tmp_path):
     assert first["records_seen"] == 1
     assert first["records_written_or_updated"] == 1
     assert first["records_retained"] == 1
-    assert first["shared_observations_seen"] == 18
-    assert first["shared_observations_retained"] == 18
-    assert len(store.read("source_observations")) == 18
+    assert first["shared_observations_seen"] == 24
+    assert first["shared_observations_retained"] == 24
+    assert len(store.read("source_observations")) == 24
     assert any(row["dataset"] == "results" for row in store.read("source_observations"))
     assert first["prediction_ready"] is False
     observations_path = store.path_for("provider_match_observations")
@@ -167,8 +168,8 @@ def test_collection_polls_change_markers_and_skips_unchanged(tmp_path):
     assert second["records_written_or_updated"] == 0
     assert second["records_retained"] == 1
     assert second["shared_observations_seen"] == 0
-    assert second["shared_observations_retained"] == 18
-    assert len(restored_store.read("source_observations")) == 18
+    assert second["shared_observations_retained"] == 24
+    assert len(restored_store.read("source_observations")) == 24
     assert observations_path.read_bytes() == observations_before
     unchanged = [item for item in second["skipped_competitions"] if item["shortcut"] == "pl"]
     assert unchanged[0]["reason"] == "unchanged_since_last_poll"
@@ -321,3 +322,22 @@ def test_parse_supplemental_season_data_and_goal_events():
         "goalID", "matchMinute", "goalGetterName", "isPenalty", "isOwnGoal"
     }
     assert all(row["dataset"] == "goals" for row in goals)
+
+
+def test_parse_match_detail_observations_preserves_full_payload():
+    match = {
+        "matchID": 123,
+        "matchDateTime": "2026-08-15T16:00:00",
+        "timeZoneID": "W. Europe Standard Time",
+        "group": {"groupID": 900, "groupOrderID": 1},
+        "location": {"locationID": 1, "locationCity": "London"},
+        "numberOfViewers": 1000,
+        "goals": [{"goalID": 4, "goalGetterName": "Player A"}],
+        "matchResults": [{"resultTypeKind": "After90Minutes", "pointsTeam1": 1, "pointsTeam2": 0}],
+    }
+    rows = parse_match_detail_observations(
+        _league(), [match], retrieved_at_utc="2026-11-20T10:00:00Z"
+    )
+    raw = next(row for row in rows if row["field_name"] == "raw_payload")
+    assert json.loads(raw["observed_value"]) == match
+    assert raw["dataset"] == "match_details"
