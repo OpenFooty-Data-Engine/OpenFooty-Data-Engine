@@ -6,34 +6,35 @@
 
 ## Scope and interpretation
 
-## Current status — 37 structured fixture records (21 Nov 2026, 02:32 EAT)
+## Current status — 38 structured fixture records (21 Nov 2026, 02:35 EAT)
 
-The seven sampled temporal anomalies and 30 broad schedule/publisher checks are represented in the private six-field verification ledger.
+The seven sampled temporal anomalies and 31 broad schedule/publisher checks are represented in the private six-field verification ledger.
 
-- Latest offline workflow run: [#44837450827](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44837450827), private artifact `sportsapipro-stratified-fixture-sample-44837450827` (ID `14678209820`).
-- Artifact inspection confirms 548 manifest rows, 548 verification records and 37 records with structured evidence.
-- **219 of 3,288 field outcomes are populated; 3,069 remain `not_checked`.** The 511 fixtures without any structured evidence remain pending.
-- **45 publisher/source families** appear in the public evidence packet; zero are technically verified independent. The generated summary reports zero verified-independent source families.
+- Latest offline workflow run: [#44837748194](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44837748194), private artifact `sportsapipro-stratified-fixture-sample-44837748194` (ID `14679751211`).
+- Artifact inspection confirms 548 manifest rows, 548 verification records and 38 records with structured evidence.
+- **225 of 3,288 field outcomes are populated; 3,063 remain `not_checked`.** The 510 fixtures without any structured evidence remain pending.
+- **46 publisher/source families** appear in the public evidence packet; zero are technically verified independent. The generated summary reports zero verified-independent source families.
 - Field outcomes:
-  - Home team: 17 exact matches, 18 alias-only, 2 mismatches.
-  - Away team: 23 exact matches, 13 alias-only, 1 mismatch.
-  - Competition: 15 exact matches, 21 alias-only, 1 uncertain.
-  - Country: 34 matches; 514 remain `not_checked`.
-  - UTC kickoff: 20 matches, 7 mismatches, 9 uncertain, 1 not-found.
-  - Status: 32 matches, 2 mismatches, 2 uncertain, 1 not-found.
-- Status adjudications: **26 classified** — 16 scheduled, 6 postponed, 3 awarded and 1 walkover. The remaining 522 fixtures are unclassified. Field-level status outcomes are separate from adjudication labels.
-- Four additional official competition/federation sources have been incorporated since the 33-record checkpoint:
+  - Home team: 18 exact matches, 18 alias-only, 2 mismatches.
+  - Away team: 24 exact matches, 13 alias-only, 1 mismatch.
+  - Competition: 15 exact matches, 22 alias-only, 1 uncertain.
+  - Country: 35 matches; 513 remain `not_checked`.
+  - UTC kickoff: 21 matches, 7 mismatches, 9 uncertain, 1 not-found.
+  - Status: 33 matches, 2 mismatches, 2 uncertain, 1 not-found.
+- Status adjudications: **27 classified** — 17 scheduled, 6 postponed, 3 awarded and 1 walkover. The remaining 521 fixtures are unclassified. Field-level status outcomes are separate from adjudication labels.
+- Five additional official competition/federation sources have been incorporated since the 33-record checkpoint:
   - **Grazer AK 1902–SK Rapid Wien:** the official Austrian Bundesliga Round 13 calendar lists 21 Nov at 19:30 CET (=18:30 UTC), matching the provider kickoff. The home-team label matches; the away-team and competition labels are documented aliases. Status is scheduled.
   - **FC Basel 1893 U-21–FC Paradiso:** the official Swiss FA match centre lists 22 Nov 2026 at 15:30 CET (=14:30 UTC). Its reschedule history identifies 21 Nov as the old date, corrected on 10 Jul 2026. The provider snapshot retains 21 Nov, so kickoff is a mismatch; the current official record remains scheduled.
   - **Gimnasia y Esgrima–Independiente:** the official AFA women's fifth-round schedule lists the pairing on 21 Nov at 11:00 Argentina local time (=14:00 UTC). The page is dated 27 Apr 2026 and does not explicitly identify the Primera División A Clausura division; no later time-change notice was located. Pairing/date and scheduled status are supported, while competition and kickoff remain uncertain.
   - **SU Dinamo Jug Vranje–OFK Vršac:** the official Serbian FA 2026/27 First League list instead places OFK Vršac away to GFK Dubočica 1923 on 22 Nov. This supports a home-team mismatch for the provider's 21-Nov pairing, but does not establish the status or kickoff of that distinct provider record; both remain uncertain.
+  - **FC Ordino–Penya Encarnada d'Andorra:** the official Federació Andorrana de Futbol competition-group pages for both clubs list the exact pairing on 21 Nov at 20:00 Andorra local time (CET, UTC+01:00 = 19:00 UTC). The competition name is a documented alias; status is scheduled. Both club views belong to the same federation publisher family and are not independent confirmations.
 - The generated summary reports `NOT_ESTIMABLE_FROM_CURRENT_DESIGN` for the confidence interval. One event per stratum does not support a conventional design-based variance estimate.
 
-These 37 fixtures are a targeted evidence-development subset, not a random sample and not an accuracy estimate. Do not calculate a weighted accuracy rate from them. No provider/API requests were made; offline run #44837450827 reused the existing frozen full-pagination snapshot and public observation packet only. No canonical ingestion or prediction use is authorized.
+These 38 fixtures are a targeted evidence-development subset, not a random sample and not an accuracy estimate. Do not calculate a weighted accuracy rate from them. No provider/API requests were made; offline run #44837748194 reused the existing frozen full-pagination snapshot and public observation packet only. No canonical ingestion or prediction use is authorized.
 
 ### Next freshness checkpoint
 
-The natural freshness captures are scheduled for 06:00 and 18:00 UTC (09:00 and 21:00 EAT). The 02:32 EAT check is before the first scheduled capture. Inspect the natural 09:00 EAT run and its artifact; then inspect the 21:00 EAT capture. Do not manually dispatch the provider freshness workflow.
+The natural freshness captures are scheduled for 06:00 and 18:00 UTC (09:00 and 21:00 EAT). The 02:35 EAT check is before the first scheduled capture. Inspect the natural 09:00 EAT run and its artifact; then inspect the 21:00 EAT capture. Do not manually dispatch the provider freshness workflow.
 
 ## Historical checkpoint — anomaly-only evidence (21 Nov 2026, 01:10 EAT; superseded by current status above)
 
@@ -65,7 +66,7 @@ The official EPS Rethymnou homepage also explicitly credits Sofascore for its em
 - Status adjudications: 2 scheduled, 1 walkover and 3 awarded. AMS Nikopoli is now `awarded` based on the current official EPSM 21–22 November programme (`3–0 α.α.`); the older team-specific page is superseded. Its actual kickoff remains `uncertain`. Dymbëdhëta remains `not_found` within the reviewed FSHF reports.
 - The generated summary explicitly reports the confidence interval as `NOT_ESTIMABLE_FROM_CURRENT_DESIGN`.
 
-This was the anomaly-only checkpoint before the 13 broad cases were added. The later 37-record status and counts are given at the top of this report.
+This was the anomaly-only checkpoint before the 13 broad cases were added. The later 38-record status and counts are given at the top of this report.
 
 ### Freshness checkpoint
 
@@ -189,5 +190,5 @@ The source freshness workflow is scheduled for 06:00 and 18:00 UTC (09:00 and 21
 - Private sample manifest, raw provider event IDs and raw evidence remain private; this report contains only public fixture names and public publisher URLs.
 - Original provider records have not been rewritten.
 - No canonical ingestion, production collection, model training or prediction use has been authorized.
-- Continue verification beyond these 37 targeted cases, resolve source-family lineage before assigning independent status, expand the six-field evidence across the remaining 511 fixtures, then inspect the 21 Nov scheduled freshness snapshots.
+- Continue verification beyond these 38 targeted cases, resolve source-family lineage before assigning independent status, expand the six-field evidence across the remaining 510 fixtures, then inspect the 21 Nov scheduled freshness snapshots.
 - Do not compute a weighted quality rate until evidence records are fully structured and the denominators/uncertainty are explicit. Do not report conventional confidence intervals under the current one-observation-per-stratum design.
