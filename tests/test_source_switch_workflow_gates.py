@@ -125,3 +125,9 @@ def test_live_smoke_records_known_unavailable_sources_as_incomplete_without_bloc
     text = _workflow("candidate-source-live-smoke.yml")
     assert 'if [ "$SOURCE_ID" = "openplay" ] || [ "$SOURCE_ID" = "worldcup26" ]; then' in text
     assert 'openfooty qualify-candidate-source "$SOURCE_ID" --output-dir "data/qualification/$SOURCE_ID" --allow-incomplete' in text
+
+
+def test_main_candidate_smoke_records_worldcup_incomplete_without_failing_matrix() -> None:
+    text = _workflow("tests.yml")
+    assert 'if [ "$SOURCE_ID" = "openplay" ] || [ "$SOURCE_ID" = "worldcup26" ]; then' in text
+    assert 'openfooty qualify-candidate-source "$SOURCE_ID" --output-dir "data/qualification/$SOURCE_ID" --allow-incomplete' in text
