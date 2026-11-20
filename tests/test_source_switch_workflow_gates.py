@@ -28,7 +28,7 @@ def test_daily_collection_keeps_openfootball_independent_and_gates_openligadb() 
     text = _workflow("collect-football-data.yml")
     assert "Collect configured OpenFootball competitions\n        if: steps.openfootball_gate.outputs.enabled == 'true'\n        run:" in text
     assert "Poll and collect OpenLigaDB provider observations\n        if: steps.openligadb_gate.outputs.enabled == 'true'" in text
-    assert "Reconcile quarantined OpenLigaDB observations\n        if: steps.openligadb_gate.outputs.enabled == 'true'" in text
+    assert "Process collected OpenLigaDB observations\n        if: steps.openligadb_gate.outputs.enabled == 'true'" in text
 
 
 def test_all_openligadb_live_audit_workflows_are_gated() -> None:
@@ -194,7 +194,7 @@ def test_disabled_provider_workflows_write_machine_readable_skip_records() -> No
 def test_daily_collection_uploads_machine_readable_skip_records_for_both_sources() -> None:
     text = _workflow("collect-football-data.yml")
     assert "--source-id openfootball --operation collection" in text
-    assert "--source-id openligadb --operation quarantine_collection" in text
+    assert "--source-id openligadb --operation collection" in text
     assert "Upload machine-readable source-switch skip records" in text
     assert "data/source-switch-skips/*.json" in text
 

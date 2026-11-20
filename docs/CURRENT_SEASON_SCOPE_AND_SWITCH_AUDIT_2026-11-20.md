@@ -14,7 +14,7 @@ The machine-readable policy is `config/season_scope.json`.
 |---|---|---|
 | OpenFootball JSON | 2026-27 paths in `config/openfootball_competitions.toml` | Parser and collector exist. Freshness/completeness still need rechecking before downstream acceptance. |
 | OpenFootball Football.TXT | 2026-27 paths in `config/openfootball_text_candidates.toml` | Separate quarantine dataset. Prior audit found some files stale against the 14-day gate; no automatic promotion. |
-| OpenLigaDB | Provider season parameter 2026 | 2026 observations only; quarantine collection/reconciliation only. Existing La Liga contamination, stale statuses and UEFA result conflicts remain held. |
+| OpenLigaDB | Provider season parameter 2026 | 2026 observations only; general collection is enabled. Existing La Liga contamination, stale statuses and UEFA result conflicts remain visible in the collected provider dataset. |
 | OpenMatchday | `fixtures_2627.csv` Premier League sample | Current-season sample only. Aggregated upstream lineage and rights remain unresolved; qualification is not ingestion permission. |
 | 11footy | Release label 2026/27 | EPL archive has been structurally audited, but upstream lineage, signer identity and intended-use rights remain unresolved. No ingestion/training/prediction. |
 | StatsBomb Open Data | 2026/27 only | The pinned catalogue contains 80 competition-season rows and **zero 2026/27 rows**. No historical match/event/lineup/360 payloads will be downloaded. |
@@ -30,7 +30,7 @@ The StatsBomb catalogue check was performed against pinned commit `4b73468fc5b0f
 The global master switch now governs the previously separate OpenFootball collector as well as the eight candidate sources. OpenFootball has its own independent source switch in `config/source_controls.json`:
 
 - `collection` controls the current-season OpenFootball JSON collector.
-- `quarantine_collection` controls the separate Football.TXT candidate collector.
+- `quarantine_collection` controls the separate Football.TXT candidate collector. OpenLigaDB uses the general `collection` operation.
 - Turning OpenLigaDB OFF must not disable OpenFootball if OpenFootball is ON.
 - Turning OpenFootball OFF must not disable OpenLigaDB if OpenLigaDB is ON.
 - Global OFF blocks both, regardless of individual switches.
@@ -70,4 +70,4 @@ Other current-season qualification outcomes in the same run:
 - WorldCup26: two requests; QUALIFICATION_INCOMPLETE (the latest endpoint recheck returned HTTP 500); no data promoted.
 - Football.TXT: its live smoke job was skipped in this run; the previous freshness holds remain.
 
-Important statistics limitation: the 156 team-performance rows are derived from current-season scores/results. This smoke run did not produce verified possession, shots, shots on target, corners, fouls, cards, xG, player statistics, lineups, injuries or suspensions. Those fields must remain missing until a permitted current-season source and adapter are qualified. OpenLigaDB remains quarantine-only and was not promoted by this smoke run.
+Important statistics limitation: the 156 team-performance rows are derived from current-season scores/results. This smoke run did not produce verified possession, shots, shots on target, corners, fouls, cards, xG, player statistics, lineups, injuries or suspensions. Those fields must remain missing until a permitted current-season source and adapter are qualified. OpenLigaDB collection remains provider-native and is not mapped into canonical fixtures/results by this adapter.
