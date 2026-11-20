@@ -64,7 +64,7 @@ The official EPS Rethymnou homepage also explicitly credits Sofascore for its em
 - Status adjudications: 2 scheduled, 1 walkover and 3 awarded. AMS Nikopoli is now `awarded` based on the current official EPSM 21–22 November programme (`3–0 α.α.`); the older team-specific page is superseded. Its actual kickoff remains `uncertain`. Dymbëdhëta remains `not_found` within the reviewed FSHF reports.
 - The generated summary explicitly reports the confidence interval as `NOT_ESTIMABLE_FROM_CURRENT_DESIGN`.
 
-This was the anomaly-only checkpoint before the 13 broad cases were added. The current 20-record status and counts are given at the top of this report.
+This was the anomaly-only checkpoint before the 13 broad cases were added. The later 36-record status and counts are given at the top of this report.
 
 ### Freshness checkpoint
 
@@ -188,5 +188,5 @@ The source freshness workflow is scheduled for 06:00 and 18:00 UTC (09:00 and 21
 - Private sample manifest, raw provider event IDs and raw evidence remain private; this report contains only public fixture names and public publisher URLs.
 - Original provider records have not been rewritten.
 - No canonical ingestion, production collection, model training or prediction use has been authorized.
-- Continue verification beyond these 20 targeted cases, resolve source-family lineage before assigning independent status, expand the six-field evidence across the remaining 528 fixtures, then inspect the 21 Nov scheduled freshness snapshots.
+- Continue verification beyond these 36 targeted cases, resolve source-family lineage before assigning independent status, expand the six-field evidence across the remaining 512 fixtures, then inspect the 21 Nov scheduled freshness snapshots.
 - Do not compute a weighted quality rate until evidence records are fully structured and the denominators/uncertainty are explicit. Do not report conventional confidence intervals under the current one-observation-per-stratum design.
