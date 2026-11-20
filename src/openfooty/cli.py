@@ -69,6 +69,10 @@ def main() -> None:
     qualify_parser.add_argument("--output-dir")
     qualify_parser.add_argument("--local-csv")
     qualify_parser.add_argument(
+        "--sampled-schedule-pages", action="store_true",
+        help="For SportsAPI Pro freshness checks, fetch page 1, page 2 and the reported final page only.",
+    )
+    qualify_parser.add_argument(
         "--allow-incomplete", action="store_true",
         help="Return success while preserving an explicit incomplete qualification report (diagnostic workflows only).",
     )
@@ -178,7 +182,11 @@ def main() -> None:
                     raise SystemExit(2)
                 report = audit_football_data_csv(Path(args.local_csv), output)
             else:
-                report = probe_source(args.source_id, output)
+                probe_options = (
+                    {"sampled_schedule_pages": True}
+                    if args.sampled_schedule_pages else {}
+                )
+                report = probe_source(args.source_id, output, **probe_options)
         except (SourceControlError, OSError, ValueError) as error:
             print(json.dumps({
                 "source_id": args.source_id, "decision": "BLOCKED_OR_FAILED",
