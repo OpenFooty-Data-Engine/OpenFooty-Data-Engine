@@ -51,7 +51,7 @@ The active data season is now explicitly defined as **2026/27** in `config/seaso
 
 OpenFootball JSON and Football.TXT collection now have an independent `openfootball` source switch. Both CLI collection commands check their allowed operation before starting Git retrieval. The daily workflow checks global + OpenFootball switches before the OpenFootball collection step and records a skipped status when disabled. The OpenFootball switch is independent of OpenLigaDB's switch; global OFF overrides both. New tests cover OpenFootball OFF/no-fetch and ON/mock-fetch paths, alongside the existing eight-candidate OFF/ON/global/isolation tests.
 
-Evidence and limits are documented in `docs/CURRENT_SEASON_SCOPE_AND_SWITCH_AUDIT_2026-11-20.md`. This change does not activate held providers, resolve stale/conflicting data, or authorize prediction use. The PR's CI and Ruff results are still pending; do not mark the switch expansion complete until they pass.
+Evidence and limits are documented in `docs/CURRENT_SEASON_SCOPE_AND_SWITCH_AUDIT_2026-11-20.md`. This change does not activate held providers, resolve stale/conflicting data, or authorize prediction use. The first PR validation attempt exposed one test assertion that assumed only one source gate in the daily workflow; that assertion was corrected. The rerun at code head `3a6e04c2acb572e3a54200779f0a5603d561cfd0` passed 218 tests and Ruff (`44742506653`). The PR head has since advanced for documentation reconciliation, so final-head CI must be checked again before merge.
 
 ## Layer status
 
