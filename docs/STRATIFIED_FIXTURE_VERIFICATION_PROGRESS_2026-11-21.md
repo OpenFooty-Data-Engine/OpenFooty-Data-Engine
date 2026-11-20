@@ -6,33 +6,33 @@
 
 ## Scope and interpretation
 
-## Current status — 33 structured fixture records (21 Nov 2026, 02:20 EAT)
+## Current status — 36 structured fixture records (21 Nov 2026, 02:29 EAT)
 
-The seven sampled temporal anomalies and 26 broad schedule/publisher checks are represented in the private six-field verification ledger.
+The seven sampled temporal anomalies and 29 broad schedule/publisher checks are represented in the private six-field verification ledger.
 
-- Latest offline workflow run: [#44836186414](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44836186414), private artifact `sportsapipro-stratified-fixture-sample-44836186414` (ID `14678950988`).
-- Artifact inspection confirms 548 manifest rows, 548 verification records and 33 records with structured evidence.
-- **195 of 3,288 field outcomes are populated; 3,093 remain `not_checked`.** The 515 fixtures without any structured evidence remain pending.
-- **41 publisher/source families** appear in the public evidence packet; zero are technically verified independent. The generated summary reports zero verified-independent source families.
+- Latest offline workflow run: [#44837121992](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44837121992), private artifact `sportsapipro-stratified-fixture-sample-44837121992` (ID `14679545799`).
+- Artifact inspection confirms 548 manifest rows, 548 verification records and 36 records with structured evidence.
+- **213 of 3,288 field outcomes are populated; 3,075 remain `not_checked`.** The 512 fixtures without any structured evidence remain pending.
+- **44 publisher/source families** appear in the public evidence packet; zero are technically verified independent. The generated summary reports zero verified-independent source families.
 - Field outcomes:
-  - Home team: 16 exact matches, 16 alias-only, 1 mismatch.
-  - Away team: 20 exact matches, 12 alias-only, 1 mismatch.
-  - Competition: 14 exact matches, 19 alias-only.
-  - Country: 30 matches; 3 remain `not_checked`.
-  - UTC kickoff: 19 matches, 6 mismatches, 7 uncertain, 1 not-found.
-  - Status: 29 matches, 2 mismatches, 1 uncertain, 1 not-found.
-- Status adjudications: **23 classified** — 13 scheduled, 6 postponed, 3 awarded and 1 walkover. The remaining 525 fixtures are unclassified. Field-level status outcomes are separate from adjudication labels.
-- Two additional official competition sources have been incorporated:
-  - **FK Radnik Bijeljina–FK Velež Mostar:** the Bosnia and Herzegovina Football Federation lists FK RADNIK–FK VELEŽ on 21 Nov at 16:00 CET (=15:00 UTC), matching the provider kickoff and scheduled status.
-  - **Al-Shahaniya–Al-Wakrah:** the official Qatar Stars League records the Week 9 meeting as Al Wakrah–Al Shahania on 6 Nov at 19:30 Qatar time, followed by a 0–3 final report. The provider snapshot instead has the reversed home/away order on 21 Nov and status `canceled`. Team and kickoff fields are mismatches; status remains `uncertain` because the QSL record does not establish the status of the provider's distinct 21-Nov record.
+  - Home team: 17 exact matches, 18 alias-only, 1 mismatch.
+  - Away team: 22 exact matches, 13 alias-only, 1 mismatch.
+  - Competition: 14 exact matches, 21 alias-only, 1 uncertain.
+  - Country: 33 matches; 515 remain `not_checked`.
+  - UTC kickoff: 20 matches, 7 mismatches, 8 uncertain, 1 not-found.
+  - Status: 32 matches, 2 mismatches, 1 uncertain, 1 not-found.
+- Status adjudications: **26 classified** — 16 scheduled, 6 postponed, 3 awarded and 1 walkover. The remaining 522 fixtures are unclassified. Field-level status outcomes are separate from adjudication labels.
+- Three additional official competition sources have been incorporated:
+  - **Grazer AK 1902–SK Rapid Wien:** the official Austrian Bundesliga Round 13 calendar lists 21 Nov at 19:30 CET (=18:30 UTC), matching the provider kickoff. The home-team label matches; the away-team and competition labels are documented aliases. Status is scheduled.
+  - **FC Basel 1893 U-21–FC Paradiso:** the official Swiss FA match centre lists 22 Nov 2026 at 15:30 CET (=14:30 UTC). Its reschedule history identifies 21 Nov as the old date, corrected on 10 Jul 2026. The provider snapshot retains 21 Nov, so kickoff is a mismatch; the current official record remains scheduled.
+  - **Gimnasia y Esgrima–Independiente:** the official AFA women's fifth-round schedule lists the pairing on 21 Nov at 11:00 Argentina local time (=14:00 UTC). The page is dated 27 Apr 2026 and does not explicitly identify the Primera División A Clausura division; no later time-change notice was located. Pairing/date and scheduled status are supported, while competition and kickoff remain uncertain.
 - The generated summary reports `NOT_ESTIMABLE_FROM_CURRENT_DESIGN` for the confidence interval. One event per stratum does not support a conventional design-based variance estimate.
 
-These 33 fixtures are a targeted evidence-development subset, not a random sample and not an accuracy estimate. Do not calculate a weighted accuracy rate from them. No provider/API requests were made; the offline sample builder used the existing frozen source snapshot and public observation packet only. No canonical ingestion or prediction use is authorized.
+These 36 fixtures are a targeted evidence-development subset, not a random sample and not an accuracy estimate. Do not calculate a weighted accuracy rate from them. No provider/API requests were made; offline run #44837121992 reused the existing frozen full-pagination snapshot and public observation packet only. No canonical ingestion or prediction use is authorized.
 
 ### Next freshness checkpoint
 
-The natural freshness captures are scheduled for 06:00 and 18:00 UTC (09:00 and 21:00 EAT). The 02:20 EAT check is before the first scheduled capture. Inspect the natural 09:00 EAT run and its artifact; then inspect the 21:00 EAT capture. Do not manually dispatch the provider freshness workflow.
-
+The natural freshness captures are scheduled for 06:00 and 18:00 UTC (09:00 and 21:00 EAT). The 02:29 EAT check is before the first scheduled capture. Inspect the natural 09:00 EAT run and its artifact; then inspect the 21:00 EAT capture. Do not manually dispatch the provider freshness workflow.
 
 ## Historical checkpoint — anomaly-only evidence (21 Nov 2026, 01:10 EAT; superseded by current status above)
 
