@@ -2,7 +2,7 @@
 
 OpenFooty has one central control file: `config/source_controls.json`.
 
-The registry has a repository-wide `global.enabled` master switch plus an independent `enabled` switch for every candidate source. The global switch blocks all eight candidates when OFF; when ON, each individual switch and operation allowlist still applies. A switch controls whether collection/qualification work may run; it does **not** grant a licence, resolve upstream provenance, remove privacy restrictions, or promote quarantined records.
+The registry has a repository-wide `global.enabled` master switch plus an independent `enabled` switch for every candidate source. The global switch blocks every configured source when OFF; when ON, each individual switch and operation allowlist still applies. A switch controls whether collection/qualification work may run; it does **not** grant a licence, resolve upstream provenance, remove privacy restrictions, or promote quarantined records.
 
 ## Commands
 
@@ -48,7 +48,7 @@ The switch command edits `config/source_controls.json` in the current checkout. 
 | Football-Data.co.uk | ON | Qualification and permission follow-up only |
 | open-matchday | ON | Qualification only |
 | worldcup26.ir | ON | Qualification only |
-| OpenFootAPI | ON | Public-demo qualification only |
+| OpenFootAPI | ON | Public-demo qualification only |\n| SportsAPI Pro | ON | Bounded qualification only |
 
 ON means the source may perform only the listed operation. It does not mean the source is approved for production, canonical ingestion, prediction, or training.
 
