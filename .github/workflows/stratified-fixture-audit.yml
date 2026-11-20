@@ -42,7 +42,12 @@ jobs:
           path: data/private-evidence/sportsapipro
       - name: Build deterministic stratified sample offline
         run: python scripts/build_stratified_fixture_sample.py --evidence-dir data/private-evidence/sportsapipro --output-dir data/stratified-audit --source-run-id "${{ inputs.source_run_id }}" --seed "${{ inputs.seed }}"
-      - name: Upload private sample manifest and summary
+      - name: Build private six-field verification template
+        run: >-
+          python scripts/build_fixture_verification_template.py
+          --manifest data/stratified-audit/fixture_sample_manifest.json
+          --output data/stratified-audit/verification_records_template.json
+      - name: Upload private sample manifest, summary and verification template
         uses: actions/upload-artifact@v4
         with:
           name: sportsapipro-stratified-fixture-sample-${{ github.run_id }}
