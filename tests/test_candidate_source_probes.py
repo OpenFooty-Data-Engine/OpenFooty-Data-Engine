@@ -70,6 +70,7 @@ def test_candidate_source_probe_on_reaches_mocked_transport(tmp_path, source_id,
     calls = []
     if source_id == "sportsapipro":
         monkeypatch.setenv("SPORTSAPI_PRO_API_KEY", "mock-key")
+        monkeypatch.setattr(candidate_source_probes.time, "sleep", lambda _: None)
 
     def opener(request, timeout):
         calls.append(request.full_url)
@@ -230,6 +231,7 @@ def test_sportsapipro_missing_key_fails_before_any_provider_request(tmp_path, mo
 def test_sportsapipro_uses_secret_header_and_bounded_schedule_samples(tmp_path, monkeypatch):
     config = config_for(tmp_path)
     monkeypatch.setenv("SPORTSAPI_PRO_API_KEY", "test-secret-never-write")
+    monkeypatch.setattr(candidate_source_probes.time, "sleep", lambda _: None)
     calls = []
 
     def opener(request, timeout):
@@ -310,19 +312,32 @@ def test_safe_response_headers_excludes_credentials_and_cookies():
     assert "session" not in json.dumps(safe)
 
 
-def test_sportsapipro_probe_fetches_reported_last_page(tmp_path, monkeypatch):
+def test_sportsapipro_probe_fetches_all_reported_pages_and_respects_rate_limit(
+    tmp_path, monkeypatch
+):
     config = config_for(tmp_path)
     monkeypatch.setenv("SPORTSAPI_PRO_API_KEY", "mock-key")
     calls = []
+    clock = {"now": 0.0}
+    sleeps = []
+
+    def fake_sleep(seconds):
+        sleeps.append(seconds)
+        clock["now"] += seconds
+
+    monkeypatch.setattr(candidate_source_probes.time, "monotonic", lambda: clock["now"])
+    monkeypatch.setattr(candidate_source_probes.time, "sleep", fake_sleep)
 
     def opener(request, timeout):
         calls.append(request.full_url)
         if "/api/schedule/" in request.full_url and "page=" not in request.full_url:
-            body = b'{"success":true,"page":1,"totalPages":3,"events":[]}'
+            body = b'{"success":true,"page":1,"totalPages":4,"events":[]}'
         elif "page=2" in request.full_url:
-            body = b'{"success":true,"page":2,"totalPages":3,"events":[]}'
+            body = b'{"success":true,"page":2,"totalPages":4,"events":[]}'
         elif "page=3" in request.full_url:
-            body = b'{"success":true,"page":3,"totalPages":3,"events":[]}'
+            body = b'{"success":true,"page":3,"totalPages":4,"events":[]}'
+        elif "page=4" in request.full_url:
+            body = b'{"success":true,"page":4,"totalPages":4,"events":[]}'
         else:
             body = b'{"success":true,"data":{"results":[]}}'
         return Response(body)
@@ -331,11 +346,17 @@ def test_sportsapipro_probe_fetches_reported_last_page(tmp_path, monkeypatch):
         "sportsapipro", tmp_path / "sportsapipro", opener=opener,
         control_path=config
     )
-    assert len(calls) == 6
+    assert len(calls) == 7
+    assert any(url.endswith("?page=4") for url in calls)
     assert any(url.endswith("?page=3") for url in calls)
-    last = next(item for item in report["results"]
-                if item["name"] == "next_day_schedule_last_page")
-    assert last["schedule_summary"]["page"] == 3
+    assert len(sleeps) == 6
+    assert all(wait >= candidate_source_probes.SPORTSAPI_MIN_REQUEST_INTERVAL_SECONDS
+               for wait in sleeps)
+    audit = report["schedule_audit"]["page_sampling"]
+    assert audit["sampled_pages"] == [1, 2, 3, 4]
+    assert audit["total_pages_reported"] == 4
+    assert audit["all_pages_fetched"] is True
+    assert report["request_policy"]["maximum_schedule_pages"] == 30
 
 
 
