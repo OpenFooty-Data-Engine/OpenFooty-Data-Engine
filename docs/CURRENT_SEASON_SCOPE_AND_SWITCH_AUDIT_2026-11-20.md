@@ -106,3 +106,14 @@ The latest inspected snapshot is from the OpenFootball live-smoke job only. It c
 ## Next data-source qualification focus
 
 Prioritize current-season sources that can actually add shots, possession, passing, cards, xG, lineups and player statistics. SportScore publicly documents no-key endpoints for fixtures, standings, top scorers, player data and match detail, but requires visible attribution; its documented endpoint list does not establish full possession/shots coverage. TheSportsDB documents event statistics and lineups but free endpoint results are capped, so completeness must be tested before use. ESPN's public site API is undocumented and may block automated clients; it is a candidate for bounded access qualification only, not a production dependency. These sources are candidates, not approved or collected feeds.
+
+
+## Live collection and candidate qualification refresh — 2026-11-20
+
+Main run [44780602638](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44780602638) passed tests, Ruff, OpenFootball collection/coverage generation and the executed candidate qualification jobs.
+
+OpenFootball current-season snapshot: 8 competitions, 2,916 fixtures, 441 results, 156 teams, 156 standings and 156 derived team-performance rows. The latest completed result date remained 2026-09-20 (61 days old at retrieval) for every competition; 447 past-dated fixtures had no results. The 128-cell coverage matrix contained 40 present cells and 88 missing cells; zero cells were verified. The 27,427 shared observations in the smoke artifact were all OpenFootball-family observations; OpenLigaDB was not run in this smoke job.
+
+Candidate probes: StatsBomb catalogue HTTP 200 with 80 competition-season rows and no 2026/27 entries; Open-matchday index and EPL sample HTTP 200 with 280 current-season fixtures but unresolved aggregator lineage/rights; openplay two HTTP 404 responses; WorldCup26 fixtures and standings two HTTP 500 responses. Football.TXT smoke was skipped.
+
+OpenLigaDB's scheduled run [44762481174](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44762481174) predates the supplemental adapter expansion and migration fix. PR #235 ensures the next run performs the missing supplemental backfill even when cached matchday markers are unchanged. Live verification remains pending.
