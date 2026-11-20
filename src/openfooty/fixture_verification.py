@@ -128,6 +128,10 @@ def validate_records(
         field_results = record.get("field_results", {})
         if not isinstance(field_results, dict):
             raise ValueError(f"Event {event_id} field_results must be an object")
+        unexpected_fields = set(field_results) - set(FIELD_NAMES)
+        if unexpected_fields:
+            names = ", ".join(sorted(str(name) for name in unexpected_fields))
+            raise ValueError(f"Event {event_id} field_results contains unknown fields: {names}")
         normalized = {}
         for field_name in FIELD_NAMES:
             result = field_results.get(field_name, {})

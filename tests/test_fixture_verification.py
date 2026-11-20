@@ -167,3 +167,9 @@ def test_unclassified_status_adjudication_weight_is_explicit():
 def test_current_one_per_stratum_design_does_not_claim_confidence_interval():
     summary = build_verification_summary(manifest(), [])
     assert summary["confidence_interval"]["status"] == "NOT_ESTIMABLE_FROM_CURRENT_DESIGN"
+
+def test_rejects_unknown_field_names_instead_of_silently_ignoring_them():
+    fields = record("1")["field_results"]
+    fields["home_teams"] = fields["home_team"]
+    with pytest.raises(ValueError, match="unknown fields: home_teams"):
+        validate_records(manifest(), [{"event_id": "1", "field_results": fields}])
