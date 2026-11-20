@@ -526,3 +526,11 @@ Prediction engine, model weights, training observations, canonical mappings and 
 - The daily collection workflow now gates the OpenLigaDB collector on `collection` plus the existing reconciliation operation needed by its current audit step. The adapter writes provider-native observations to the project's CSV store and no longer labels the collection itself as quarantine-only.
 - The current-season scope remains 2026/27. This expands collection access; it does not claim that the provider supplies detailed event/player statistics or that every competition's records are accurate or complete.
 - Tests are being updated to require the general collection operation. PR validation is pending; no merge or live collection run is claimed.
+
+
+### Continuation update — OpenLigaDB shared collection dataset (PR in preparation; 2026-11-20)
+
+- OpenLigaDB match fields are now flattened into the shared `source_observations.csv` dataset under `fixtures` and `results`, alongside observations from other sources. Fixture fields include competition/season, kickoff, status and both teams; each provider result type is retained as its own result observation.
+- The existing `provider_match_observations.csv` output remains as a compatibility export for existing audits. Collection no longer depends on consumers reading only that provider-specific file.
+- A deterministic observation key updates the current value for a given source, match and field; different result types remain separate rows. Tests cover shared persistence and repeat-run deduplication.
+- This is a storage integration change only. The source adapter still does not provide possession, shots, xG, lineups or player statistics. PR validation is pending.

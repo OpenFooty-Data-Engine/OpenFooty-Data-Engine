@@ -14,7 +14,7 @@ The machine-readable policy is `config/season_scope.json`.
 |---|---|---|
 | OpenFootball JSON | 2026-27 paths in `config/openfootball_competitions.toml` | Parser and collector exist. Freshness/completeness still need rechecking before downstream acceptance. |
 | OpenFootball Football.TXT | 2026-27 paths in `config/openfootball_text_candidates.toml` | Separate quarantine dataset. Prior audit found some files stale against the 14-day gate; no automatic promotion. |
-| OpenLigaDB | Provider season parameter 2026 | 2026 observations only; general collection is enabled. Existing La Liga contamination, stale statuses and UEFA result conflicts remain visible in the collected provider dataset. |
+| OpenLigaDB | Provider season parameter 2026 | 2026 observations only; general collection is enabled. Fixture and result fields are also written into the shared source_observations dataset. Existing La Liga contamination, stale statuses and UEFA result conflicts remain visible as collected observations. |
 | OpenMatchday | `fixtures_2627.csv` Premier League sample | Current-season sample only. Aggregated upstream lineage and rights remain unresolved; qualification is not ingestion permission. |
 | 11footy | Release label 2026/27 | EPL archive has been structurally audited, but upstream lineage, signer identity and intended-use rights remain unresolved. No ingestion/training/prediction. |
 | StatsBomb Open Data | 2026/27 only | The pinned catalogue contains 80 competition-season rows and **zero 2026/27 rows**. No historical match/event/lineup/360 payloads will be downloaded. |

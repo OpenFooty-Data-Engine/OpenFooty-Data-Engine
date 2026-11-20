@@ -145,6 +145,58 @@ def parse_match_observations(
     return rows
 
 
+def parse_shared_observations(match_rows: list[dict[str, str]]) -> list[dict[str, str]]:
+    """Flatten collected OpenLigaDB match data into the shared project observations dataset."""
+    observations = []
+    for row in match_rows:
+        entity_key = (
+            f"openligadb:{row['league_shortcut']}:"
+            f"{row['league_season']}:{row['match_id']}"
+        )
+        fixture_fields = {
+            "competition_id": row["league_id"],
+            "competition_name": row["league_name"],
+            "competition_shortcut": row["league_shortcut"],
+            "season": row["league_season"],
+            "kickoff_utc": row["kickoff_utc"],
+            "match_finished_flag": row["match_finished_flag"],
+            "home_team_id": row["team1_id"],
+            "home_team_name": row["team1_name"],
+            "away_team_id": row["team2_id"],
+            "away_team_name": row["team2_name"],
+            "last_update_utc": row["last_update_utc"],
+        }
+        result_fields = {}
+        for index, result in enumerate(json.loads(row["match_results_json"])):
+            if not isinstance(result, dict):
+                continue
+            kind = str(result.get("resultTypeKind") or result.get("resultTypeID") or "unknown")
+            order = str(result.get("resultOrderID") or index)
+            result_fields[f"score:{kind}:{order}"] = json.dumps(
+                result, sort_keys=True, ensure_ascii=False
+            )
+        for dataset, fields in (("fixtures", fixture_fields), ("results", result_fields)):
+            for field_name, observed_value in fields.items():
+                stable_key = (SOURCE_ID, dataset, entity_key, field_name)
+                observation_id = f"{SOURCE_ID}:{_hash(stable_key)}"
+                record = {
+                    "observation_id": observation_id,
+                    "dataset": dataset,
+                    "entity_key": entity_key,
+                    "field_name": field_name,
+                    "observed_value": str(observed_value),
+                    "observed_at_utc": row["retrieved_at_utc"],
+                    "source_id": SOURCE_ID,
+                    "source_url": row["source_url"],
+                    "retrieved_at_utc": row["retrieved_at_utc"],
+                    "parser_version": PARSER_VERSION,
+                    "source_record_id": row["source_record_id"],
+                }
+                record["record_hash"] = _hash(record)
+                observations.append(record)
+    return observations
+
+
 class OpenLigaDBAdapter:
     source_id = SOURCE_ID
     parser_version = PARSER_VERSION
@@ -272,6 +324,13 @@ class OpenLigaDBAdapter:
             records_written_or_updated = len(observation_keys)
         records_retained = len(store.read("provider_match_observations"))
 
+        # The shared observations dataset makes every collected field available
+        # alongside observations from the other source adapters.
+        shared_rows = parse_shared_observations(all_rows)
+        if shared_rows:
+            store.upsert("source_observations", shared_rows, ("observation_id",))
+        shared_observations_retained = len(store.read("source_observations"))
+
         # Re-audit every supported persisted competition on every run,
         # including when its provider change marker is unchanged. The roster
         # references are manually maintained season registers; no league-site
@@ -320,6 +379,8 @@ class OpenLigaDBAdapter:
             "records_seen": len(all_rows),
             "records_written_or_updated": records_written_or_updated,
             "records_retained": records_retained,
+            "shared_observations_seen": len(shared_rows),
+            "shared_observations_retained": shared_observations_retained,
             "roster_audits": roster_summaries,
             "roster_audit_rows_written_or_updated": len(roster_rows),
             "prediction_ready": False,
