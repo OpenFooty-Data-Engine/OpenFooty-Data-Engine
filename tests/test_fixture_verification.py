@@ -21,6 +21,14 @@ def evidence(family="official-league", independence="verified_independent", url=
         "url": url,
         "independence_status": independence,
         "retrieved_at_utc": "2026-11-20T20:00:00Z",
+        **(
+            {
+                "independence_basis": "Source publisher operates its own competition schedule.",
+                "independence_evidence_url": "https://example.org/about-data",
+                "independence_reviewed_at_utc": "2026-11-20T20:00:00Z",
+            }
+            if independence == "verified_independent" else {}
+        ),
     }
 
 
@@ -69,6 +77,13 @@ def test_source_families_are_deduplicated_and_unknown_is_not_independent():
     home = summary["field_summaries"]["home_team"]
     assert home["distinct_source_families_seen"] == 2
     assert home["verified_independent_source_families"] == 1
+
+
+def test_verified_independence_requires_a_review_basis():
+    invalid = evidence()
+    invalid.pop("independence_basis")
+    with pytest.raises(ValueError, match="independence_basis"):
+        validate_records(manifest(), [record("1", evidence_rows=[invalid])])
 
 
 def test_rejects_evidence_without_url_or_retrieval_timestamp():
