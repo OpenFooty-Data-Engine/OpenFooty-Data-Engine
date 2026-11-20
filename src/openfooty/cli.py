@@ -193,7 +193,7 @@ def main() -> None:
             print(json.dumps({"source_id": "openfootball", "status": getattr(error, "status", "SOURCE_OPERATION_BLOCKED"), "provider_requests_attempted": 0, "decision": "SKIPPED_OR_BLOCKED"}))
             raise SystemExit(2) from error
 
-        from .adapters.openfootball import OpenFootballAdapter
+        from .adapters.openfootball import OpenFootballAdapter, flatten_shared_observations
         from .adapters.openfootball_git import OpenFootballGitSource
         from .csv_store import CsvStore
 
@@ -203,10 +203,11 @@ def main() -> None:
         adapter = OpenFootballAdapter()
         for item in catalogue["competitions"]:
             payload = source.fetch_json_file(item["path"], ref=catalogue["ref"])
+            retrieved_at = source.retrieved_at_utc()
             rows = adapter.parse_season(
                 payload, competition_id=item["competition_id"], season_id=item["season_id"],
                 country=item["country"], source_url=source.source_url(item["path"], ref=catalogue["ref"]),
-                retrieved_at_utc=source.retrieved_at_utc(),
+                retrieved_at_utc=retrieved_at,
             )
             keys = {
                 "competitions": ("competition_id",), "seasons": ("season_id",),
@@ -214,11 +215,16 @@ def main() -> None:
             }
             for dataset, records in rows.items():
                 store.upsert(dataset, records, keys[dataset])
-            print(f"Collected {item['name']} ({item['season_id']})")
+            shared_observations = flatten_shared_observations(rows)
+            store.upsert("source_observations", shared_observations, ("observation_id",))
+            print(
+                f"Collected {item['name']} ({item['season_id']}); "
+                f"shared observations={len(shared_observations)}"
+            )
         _derive_performance(store, catalogue)
         row_counts = {
             dataset: len(store.read(dataset))
-            for dataset in ("competitions", "seasons", "teams", "fixtures", "results", "standings", "team_performance")
+            for dataset in ("competitions", "seasons", "teams", "fixtures", "results", "standings", "team_performance", "source_observations")
         }
         print("CSV row counts: " + ", ".join(f"{dataset}={count}" for dataset, count in sorted(row_counts.items())))
         _write_audit(store, catalogue, args.data_dir)

@@ -152,3 +152,54 @@ class OpenFootballAdapter:
             "fixtures": fixtures,
             "results": results,
         }
+
+
+
+def flatten_shared_observations(
+    rows: dict[str, list[dict[str, str]]],
+) -> list[dict[str, str]]:
+    """Flatten source-provided normalized fields into the shared observation ledger.
+
+    Derived datasets are intentionally excluded: this records only fields returned
+    by the source adapter, not calculations made later by the engine.
+    """
+    identity_fields = {
+        "competitions": "competition_id",
+        "seasons": "season_id",
+        "teams": "team_id",
+        "fixtures": "fixture_id",
+        "results": "fixture_id",
+    }
+    provenance_fields = {
+        "source_id", "source_url", "retrieved_at_utc", "parser_version",
+        "source_record_id", "record_hash",
+    }
+    observations: list[dict[str, str]] = []
+    for dataset, records in rows.items():
+        identity_field = identity_fields.get(dataset)
+        if not identity_field:
+            continue
+        for record in records:
+            entity_key = record.get(identity_field, "")
+            if not entity_key:
+                continue
+            for field_name, raw_value in record.items():
+                if field_name in provenance_fields or raw_value is None or raw_value == "":
+                    continue
+                observations.append({
+                    "observation_id": _stable_id(
+                        "observation", SOURCE_ID, dataset, entity_key, field_name
+                    ),
+                    "dataset": dataset,
+                    "entity_key": entity_key,
+                    "field_name": field_name,
+                    "observed_value": str(raw_value),
+                    "observed_at_utc": record.get("retrieved_at_utc", ""),
+                    "source_id": record.get("source_id", SOURCE_ID),
+                    "source_url": record.get("source_url", ""),
+                    "retrieved_at_utc": record.get("retrieved_at_utc", ""),
+                    "parser_version": record.get("parser_version", PARSER_VERSION),
+                    "source_record_id": record.get("source_record_id", ""),
+                    "record_hash": "",
+                })
+    return observations

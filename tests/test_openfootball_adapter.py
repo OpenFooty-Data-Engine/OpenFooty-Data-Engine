@@ -66,3 +66,48 @@ def test_invalid_or_missing_scores_do_not_create_results():
     )
     assert rows["results"] == []
     assert rows["fixtures"][0]["status"] == "result_not_reported"
+
+
+def test_openfootball_rows_flatten_into_shared_observations():
+    from openfooty.adapters.openfootball import flatten_shared_observations
+
+    adapter = OpenFootballAdapter()
+    rows = adapter.parse_season(
+        {
+            "name": "Test League",
+            "matches": [{
+                "date": "2026-11-28",
+                "time": "15:00",
+                "team1": "Home FC",
+                "team2": "Away FC",
+                "score": {"ht": [1, 0], "ft": [2, 1]},
+            }],
+        },
+        competition_id="test-league",
+        season_id="test-league:2026-27",
+        country="Testland",
+        source_url="https://example.invalid/test.json",
+        retrieved_at_utc="2026-11-20T10:00:00Z",
+    )
+
+    observations = flatten_shared_observations(rows)
+    fixture_id = rows["fixtures"][0]["fixture_id"]
+    fixture_fields = {
+        item["field_name"]: item["observed_value"]
+        for item in observations
+        if item["dataset"] == "fixtures" and item["entity_key"] == fixture_id
+    }
+    result_fields = {
+        item["field_name"]: item["observed_value"]
+        for item in observations
+        if item["dataset"] == "results"
+    }
+
+    assert fixture_fields["kickoff_date"] == "2026-11-28"
+    assert fixture_fields["home_team_id"] == rows["fixtures"][0]["home_team_id"]
+    assert result_fields["home_score"] == "2"
+    assert result_fields["half_time_away_score"] == "0"
+    assert all(item["source_id"] == "openfootball_football_json" for item in observations)
+    assert all(item["observed_at_utc"] == "2026-11-20T10:00:00Z" for item in observations)
+    assert len({item["observation_id"] for item in observations}) == len(observations)
+    assert flatten_shared_observations(rows) == observations
