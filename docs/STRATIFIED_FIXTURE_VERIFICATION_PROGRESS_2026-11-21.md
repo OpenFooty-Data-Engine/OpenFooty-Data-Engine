@@ -34,7 +34,7 @@ The official EPS Rethymnou homepage also explicitly credits Sofascore for its em
 - 7 of 7 sampled temporal anomalies now have structured evidence records; the Dymbëdhëta–Antigonean exact pairing/kickoff/status remain `not_found` in the reviewed official FSHF reports.
 - 39 of 3,288 field outcomes are populated; 3,249 remain `not_checked`.
 - Twelve source families appear in the evidence, but every independence state remains `unknown`; verified-independent family count is zero.
-- Status adjudications: 2 scheduled, 1 walkover and 2 awarded. AMS Nikopoli remains `uncertain` because INSPORT shows `3–0 α.α.` while the official EPSM team page still shows no score; Dymbëdhëta remains `not_found` within the reviewed FSHF reports.
+- Status adjudications: 2 scheduled, 1 walkover and 3 awarded. AMS Nikopoli is now `awarded` based on the current official EPSM 21–22 November programme (`3–0 α.α.`); the older team-specific page is superseded. Its actual kickoff remains `uncertain`. Dymbëdhëta remains `not_found` within the reviewed FSHF reports.
 - The generated summary explicitly reports the confidence interval as `NOT_ESTIMABLE_FROM_CURRENT_DESIGN`.
 
 These are targeted anomaly checks, not a uniform random verification of the sample and not an accuracy estimate. Do not calculate a weighted accuracy rate from this subset. The 541 records without any structured evidence remain pending. Six anomaly records have partial field evidence with unsupported fields left `not_checked`; Dymbëdhëta–Antigonean has explicit `not_found` evidence for the exact pairing/kickoff/status within the three FSHF weekly reports reviewed.
@@ -56,6 +56,7 @@ At 01:10 EAT, the first natural freshness capture (06:00 UTC / 09:00 EAT) is not
 - [PR #282](https://github.com/CyGhJa002/OpenFooty-Data-Engine/pull/282) corrected the Mineros evidence join to use the provider's exact `tournament_name` (`Grupo 4`) separately from `unique_tournament_name` (`Liga TDP Femenil`); the offline workflow then completed successfully.
 - [PR #284](https://github.com/CyGhJa002/OpenFooty-Data-Engine/pull/284) added the final FSHF not-found evidence record for Dymbëdhëta–Antigonean; the exact pairing/kickoff/status remain `not_found` within the three official weekly reports reviewed.
 - [PR #286](https://github.com/CyGhJa002/OpenFooty-Data-Engine/pull/286) corrected the AMS Nikopoli status record to `uncertain`, preserving the conflict between the official EPSM team page and INSPORT's reproduced `3–0 α.α.` programme entry.
+- [PR #289](https://github.com/CyGhJa002/OpenFooty-Data-Engine/pull/289) replaces that uncertainty with an `awarded` adjudication using the newer official EPSM programme; the kickoff remains uncertain.
 
 ### Private verification template generated and checked
 
