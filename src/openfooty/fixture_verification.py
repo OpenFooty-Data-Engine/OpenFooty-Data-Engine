@@ -44,7 +44,7 @@ def _timestamp_is_aware(value: object) -> bool:
 def _validate_evidence(field_name: str, outcome: str, evidence: object) -> list[dict[str, str]]:
     if not isinstance(evidence, list):
         raise ValueError(f"{field_name}.evidence must be a list")
-    if outcome in {"match", "alias_only", "mismatch", "not_found"} and not evidence:
+    if outcome in {"match", "alias_only", "mismatch", "uncertain", "not_found"} and not evidence:
         raise ValueError(f"{field_name} outcome {outcome!r} requires evidence")
     validated = []
     for index, item in enumerate(evidence):
