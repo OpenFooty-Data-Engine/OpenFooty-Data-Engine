@@ -9,7 +9,7 @@
 
 ## Update — structured anomaly evidence (21 Nov 2026, 01:10 EAT)
 
-### Six sampled anomalies now have structured source observations
+### All seven sampled anomalies now have structured evidence records
 
 [PR #276](https://github.com/CyGhJa002/OpenFooty-Data-Engine/pull/276) added a private join step that matches public observations to the private manifest by exact home-team, away-team, competition and UTC-date keys. The public packet contains no provider event IDs; ambiguous or unmatched joins fail closed.
 
@@ -17,7 +17,7 @@
 
 Latest offline workflow run: [#44828013969](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44828013969), artifact `sportsapipro-stratified-fixture-sample-44828013969` (ID `14674027830`).
 
-The private artifact contains 548 manifest rows, 548 six-field templates, 548 verification records and a machine-readable verification summary. Six sampled anomaly records contain source evidence:
+The private artifact contains 548 manifest rows, 548 six-field templates, 548 verification records and a machine-readable verification summary. Seven sampled anomaly records contain source evidence:
 
 1. **AEZ Zakakiou–Kedros Ayia Marina Skylloura:** Cyprus FA schedule supports the pairing/date and 14:30 Cyprus local kickoff (= 12:30 UTC); the source lists it as scheduled, contradicting the provider's prior-day `finished` status.
 2. **Chadlington–Stonesfield:** official Hartwell & Witney District League page confirms the pairing, Premier Division, 21 Nov 2026 at 14:00 GMT and an away walkover.
@@ -25,18 +25,19 @@ The private artifact contains 548 manifest rows, 548 six-field templates, 548 ve
 4. **AMS Nikopoli B–Makedonikos Litis B:** official EPS Macedonia team schedule confirms the pairing on 21 Nov with no score displayed; it does not display a kickoff time.
 5. **AO Arkadi Aggelianon–AO Talos Melidoniou:** RethNea's 6th-round report places the fixture on Sunday 22 Nov and records `0–3 α.α.` (administrative award), while the provider snapshot dated it 21 Nov at 13:00:13 UTC. The source does not report an actual kickoff for the awarded match.
 6. **Mineros de Zacatecas Femenil–Agaveros F.C. Femenil:** an NTR Zacatecas preview says Mineras will host Agaveros on 21 Nov at Campo Empastado Minera Fresnillo. FMF confirms Liga TDP Femenil is an official competition. The preview does not give a kickoff time; Sofascore and CheckLive both show 22:00 UTC, but their upstream independence is unknown. The provider's prior-day `finished` status is contradicted by the dated preview.
+7. **Klub Futbolli Dymbëdhjeta–Antigonean FT:** FSHF's official first-, second- and third-week reports confirm both clubs' participation in Group B, but none of those reviewed reports lists this exact pairing or a 21 Nov kickoff/result. The exact kickoff and status fields are recorded as `not_found` within the reviewed source set, not as proof that the fixture does not exist.
 
 The official EPS Rethymnou homepage also explicitly credits Sofascore for its embedded A' EPSR live-score/fixture widget. That widget is a Sofascore presentation surface, not an independent confirmation; this attribution is recorded in the source-lineage register. It does not establish that EPSR-authored reports share the same upstream feed.
 
 ### Structured evidence counts
 
-- 6 of 7 sampled temporal anomalies have at least one structured evidence record; 1 remains unpopulated.
-- 33 of 3,288 field outcomes are populated; 3,255 remain `not_checked`.
-- Ten source families appear in the evidence, but every independence state remains `unknown`; verified-independent family count is zero.
+- 7 of 7 sampled temporal anomalies now have structured evidence records; the Dymbëdhëta–Antigonean exact pairing/kickoff/status remain `not_found` in the reviewed official FSHF reports.
+- 39 of 3,288 field outcomes are populated; 3,249 remain `not_checked`.
+- Eleven source families appear in the evidence, but every independence state remains `unknown`; verified-independent family count is zero.
 - Status adjudications: 3 scheduled, 1 walkover and 2 awarded.
 - The generated summary explicitly reports the confidence interval as `NOT_ESTIMABLE_FROM_CURRENT_DESIGN`.
 
-These are targeted anomaly checks, not a uniform random verification of the sample and not an accuracy estimate. Do not calculate a weighted accuracy rate from this subset. The 542 records without any structured evidence remain pending, and the six partially evidenced records also have unsupported fields left `not_checked`.
+These are targeted anomaly checks, not a uniform random verification of the sample and not an accuracy estimate. Do not calculate a weighted accuracy rate from this subset. The 541 records without any structured evidence remain pending. Six anomaly records have partial field evidence with unsupported fields left `not_checked`; Dymbëdhëta–Antigonean has explicit `not_found` evidence for the exact pairing/kickoff/status within the three FSHF weekly reports reviewed.
 
 ### Freshness checkpoint
 

@@ -556,6 +556,136 @@
           ]
         }
       }
+    },
+    {
+      "fixture": {
+        "home_team_name": "Klub Futbolli Dymbëdhjeta",
+        "away_team_name": "Antigonean FT",
+        "tournament_name": "FSHF Sunday League Group B",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "fshf-official",
+              "source_family_id": "unresolved:fshf-official",
+              "independence_status": "unknown",
+              "url": "https://fshf.org/sq/fshf-sunday-league-9x9-mbyllet-java-e-pare-skuadrat-nisin-sezonin-e-ri-me-emocione-dhe-rivalitet/",
+              "retrieved_at_utc": "2026-11-20T22:22:08Z",
+              "observed_value": "Grupi B: Dymbëdhjeta – FB Passion 3-2",
+              "observation_note": "The official FSHF first-week report lists Dymbëdhjeta in Group B; the provider adds the descriptive prefix 'Klub Futbolli'."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "fshf-official",
+              "source_family_id": "unresolved:fshf-official",
+              "independence_status": "unknown",
+              "url": "https://fshf.org/sq/fshf-sunday-league-9x9-mbyllet-java-e-dyte-gola-dhe-rivalitet-ne-te-dy-grupet/",
+              "retrieved_at_utc": "2026-11-20T22:22:08Z",
+              "observed_value": "Grupi B: Sons 9×9 – Antigonean 2-5",
+              "observation_note": "The official FSHF second-week report lists Antigonean in Group B; the provider adds the suffix 'FT'."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "fshf-official",
+              "source_family_id": "unresolved:fshf-official",
+              "independence_status": "unknown",
+              "url": "https://fshf.org/sq/fshf-sunday-league-9x9-mbyllet-java-e-pare-skuadrat-nisin-sezonin-e-ri-me-emocione-dhe-rivalitet/",
+              "retrieved_at_utc": "2026-11-20T22:22:08Z",
+              "observed_value": "FSHF Sunday League 9×9, season 2026–2027, Group B",
+              "observation_note": "The official federation report identifies the 2026–2027 FSHF Sunday League 9×9 competition and its Group B."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "fshf-official",
+              "source_family_id": "unresolved:fshf-official",
+              "independence_status": "unknown",
+              "url": "https://fshf.org/sq/fshf-sunday-league-9x9-mbyllet-java-e-pare-skuadrat-nisin-sezonin-e-ri-me-emocione-dhe-rivalitet/",
+              "retrieved_at_utc": "2026-11-20T22:22:08Z",
+              "observed_value": "Federata Shqiptare e Futbollit (FSHF), official Albanian football federation competition report",
+              "observation_note": "The official FSHF publication identifies the federation and competition in Albania."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "not_found",
+          "evidence": [
+            {
+              "source_id": "fshf-official",
+              "source_family_id": "unresolved:fshf-official",
+              "independence_status": "unknown",
+              "url": "https://fshf.org/sq/fshf-sunday-league-9x9-mbyllet-java-e-pare-skuadrat-nisin-sezonin-e-ri-me-emocione-dhe-rivalitet/",
+              "retrieved_at_utc": "2026-11-20T22:22:08Z",
+              "observed_value": "First-week schedule/results cover 2–4 November 2026; no Dymbëdhëta–Antigonean fixture or 21-Nov kickoff is listed.",
+              "observation_note": "The source is the first-week report only; this records the scope of the reviewed official schedule, not proof that no later fixture exists."
+            },
+            {
+              "source_id": "fshf-official",
+              "source_family_id": "unresolved:fshf-official",
+              "independence_status": "unknown",
+              "url": "https://fshf.org/sq/fshf-sunday-league-9x9-mbyllet-java-e-dyte-gola-dhe-rivalitet-ne-te-dy-grupet/",
+              "retrieved_at_utc": "2026-11-20T22:22:08Z",
+              "observed_value": "Second-week results cover 9–11 November 2026; no Dymbëdhëta–Antigonean pairing or 21-Nov kickoff is listed.",
+              "observation_note": "The source is the second-week report only; it does not publish a full-season calendar."
+            },
+            {
+              "source_id": "fshf-official",
+              "source_family_id": "unresolved:fshf-official",
+              "independence_status": "unknown",
+              "url": "https://fshf.org/sq/fshf-sunday-league-9x9-mbyllet-java-e-trete-emocione-dhe-rivalitet-ne-te-dy-grupet/",
+              "retrieved_at_utc": "2026-11-20T22:22:08Z",
+              "observed_value": "Third-week results list matches played on 16 November 2026; no Dymbëdhëta–Antigonean pairing or 21-Nov kickoff is listed.",
+              "observation_note": "The latest reviewed official report covers week three and does not provide a future week-four schedule."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "not_found",
+          "evidence": [
+            {
+              "source_id": "fshf-official",
+              "source_family_id": "unresolved:fshf-official",
+              "independence_status": "unknown",
+              "url": "https://fshf.org/sq/fshf-sunday-league-9x9-mbyllet-java-e-pare-skuadrat-nisin-sezonin-e-ri-me-emocione-dhe-rivalitet/",
+              "retrieved_at_utc": "2026-11-20T22:22:08Z",
+              "observed_value": "Official first-week report contains Dymbëdhëta and Antigonean in separate fixtures; no direct pairing is shown.",
+              "observation_note": "The reviewed official report does not establish the provider's Dymbëdhëta–Antigonean fixture."
+            },
+            {
+              "source_id": "fshf-official",
+              "source_family_id": "unresolved:fshf-official",
+              "independence_status": "unknown",
+              "url": "https://fshf.org/sq/fshf-sunday-league-9x9-mbyllet-java-e-dyte-gola-dhe-rivalitet-ne-te-dy-grupet/",
+              "retrieved_at_utc": "2026-11-20T22:22:08Z",
+              "observed_value": "Official second-week report contains Dymbëdhëta and Antigonean in separate fixtures; no direct pairing is shown.",
+              "observation_note": "The reviewed official report does not establish a result or status for the exact pairing."
+            },
+            {
+              "source_id": "fshf-official",
+              "source_family_id": "unresolved:fshf-official",
+              "independence_status": "unknown",
+              "url": "https://fshf.org/sq/fshf-sunday-league-9x9-mbyllet-java-e-trete-emocione-dhe-rivalitet-ne-te-dy-grupet/",
+              "retrieved_at_utc": "2026-11-20T22:22:08Z",
+              "observed_value": "Official third-week report contains Dymbëdhëta–Sons 9×9 and Antigonean–Barrikada; no direct pairing is shown.",
+              "observation_note": "The latest reviewed official report does not establish a result or status for the exact pairing."
+            }
+          ]
+        }
+      }
     }
   ]
 }
