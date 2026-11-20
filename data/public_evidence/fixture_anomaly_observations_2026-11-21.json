@@ -2305,6 +2305,382 @@
           ]
         }
       }
+    },
+    {
+      "fixture": {
+        "home_team_name": "FC Dallas",
+        "away_team_name": "Portland Timbers",
+        "tournament_name": "MLS, Playoffs",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "mlssoccer",
+              "source_family_id": "unresolved:mlssoccer",
+              "independence_status": "unknown",
+              "url": "https://mlssoccer.com/playoffs/2026/news/fc-dallas-vs-portland-timbers-how-to-watch-stream-western-conference-round-one-game-1",
+              "retrieved_at_utc": "2026-11-20T22:58:00Z",
+              "observed_value": "FC Dallas",
+              "observation_note": "Official competition schedule identifies the home team."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "mlssoccer",
+              "source_family_id": "unresolved:mlssoccer",
+              "independence_status": "unknown",
+              "url": "https://mlssoccer.com/playoffs/2026/news/fc-dallas-vs-portland-timbers-how-to-watch-stream-western-conference-round-one-game-1",
+              "retrieved_at_utc": "2026-11-20T22:58:00Z",
+              "observed_value": "Portland Timbers",
+              "observation_note": "Official competition schedule identifies the away team."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "mlssoccer",
+              "source_family_id": "unresolved:mlssoccer",
+              "independence_status": "unknown",
+              "url": "https://mlssoccer.com/playoffs/2026/news/fc-dallas-vs-portland-timbers-how-to-watch-stream-western-conference-round-one-game-1",
+              "retrieved_at_utc": "2026-11-20T22:58:00Z",
+              "observed_value": "Audi 2026 MLS Cup Playoffs, Western Conference Round One Best-of-3 Series",
+              "observation_note": "Official competition schedule identifies the competition and season."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "mlssoccer",
+              "source_family_id": "unresolved:mlssoccer",
+              "independence_status": "unknown",
+              "url": "https://mlssoccer.com/playoffs/2026/news/fc-dallas-vs-portland-timbers-how-to-watch-stream-western-conference-round-one-game-1",
+              "retrieved_at_utc": "2026-11-20T22:58:00Z",
+              "observed_value": "Toyota Stadium, Frisco, Texas, United States",
+              "observation_note": "Official national competition or federation source identifies the country context."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "mlssoccer",
+              "source_family_id": "unresolved:mlssoccer",
+              "independence_status": "unknown",
+              "url": "https://mlssoccer.com/playoffs/2026/news/fc-dallas-vs-portland-timbers-how-to-watch-stream-western-conference-round-one-game-1",
+              "retrieved_at_utc": "2026-11-20T22:58:00Z",
+              "observed_value": "Saturday, Nov. 21 | 4 pm ET/1 pm PT",
+              "observation_note": "16:00 Eastern Standard Time (UTC−05:00) converts to 21:00 UTC; the manifest kickoff is 21:00 UTC."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "mlssoccer",
+              "source_family_id": "unresolved:mlssoccer",
+              "independence_status": "unknown",
+              "url": "https://mlssoccer.com/playoffs/2026/news/fc-dallas-vs-portland-timbers-how-to-watch-stream-western-conference-round-one-game-1",
+              "retrieved_at_utc": "2026-11-20T22:58:00Z",
+              "observed_value": "Saturday, Nov. 21 Game 1, FC Dallas (No. 2) vs Portland Timbers (No. 7)",
+              "observation_note": "Official MLS preview describes the 21 Nov Game 1 playoff fixture."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "Empoli",
+        "away_team_name": "Pisa",
+        "tournament_name": "Serie B",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "lega-b",
+              "source_family_id": "unresolved:lega-b",
+              "independence_status": "unknown",
+              "url": "https://www.legab.it/seriebkt/calendario/2026-2027/stagione-regolare/empoli",
+              "retrieved_at_utc": "2026-11-20T22:58:00Z",
+              "observed_value": "Empoli",
+              "observation_note": "Official competition schedule identifies the home team."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "lega-b",
+              "source_family_id": "unresolved:lega-b",
+              "independence_status": "unknown",
+              "url": "https://www.legab.it/seriebkt/calendario/2026-2027/stagione-regolare/empoli",
+              "retrieved_at_utc": "2026-11-20T22:58:00Z",
+              "observed_value": "Pisa",
+              "observation_note": "Official competition schedule identifies the away team."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "lega-b",
+              "source_family_id": "unresolved:lega-b",
+              "independence_status": "unknown",
+              "url": "https://www.legab.it/seriebkt/calendario/2026-2027/stagione-regolare/empoli",
+              "retrieved_at_utc": "2026-11-20T22:58:00Z",
+              "observed_value": "Serie BKT, Stagione 2026/2027, 12a Giornata",
+              "observation_note": "Official competition schedule identifies the competition and season."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "lega-b",
+              "source_family_id": "unresolved:lega-b",
+              "independence_status": "unknown",
+              "url": "https://www.legab.it/seriebkt/calendario/2026-2027/stagione-regolare/empoli",
+              "retrieved_at_utc": "2026-11-20T22:58:00Z",
+              "observed_value": "Lega B, Serie BKT (Italy)",
+              "observation_note": "Official Lega B competition calendar for Italy's Serie BKT."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "lega-b",
+              "source_family_id": "unresolved:lega-b",
+              "independence_status": "unknown",
+              "url": "https://www.legab.it/seriebkt/calendario/2026-2027/stagione-regolare/empoli",
+              "retrieved_at_utc": "2026-11-20T22:58:00Z",
+              "observed_value": "sabato, 21 novembre 2026, Empoli - Pisa, ore: 19:30",
+              "observation_note": "19:30 Italy local time (CET, UTC+01:00) converts to 18:30 UTC, matching the manifest."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "lega-b",
+              "source_family_id": "unresolved:lega-b",
+              "independence_status": "unknown",
+              "url": "https://www.legab.it/seriebkt/calendario/2026-2027/stagione-regolare/empoli",
+              "retrieved_at_utc": "2026-11-20T22:58:00Z",
+              "observed_value": "Giornata 12: sabato, 21 novembre 2026, Empoli - Pisa, ore: 19:30",
+              "observation_note": "Official Lega B calendar lists the upcoming match without a result."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "AIK",
+        "away_team_name": "Degerfors IF",
+        "tournament_name": "Allsvenskan",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "svenskfotboll",
+              "source_family_id": "unresolved:svenskfotboll",
+              "independence_status": "unknown",
+              "url": "https://www.svenskfotboll.se/nyheter/serier/2026/09/allsvenskans-slutomgangar-spikade",
+              "retrieved_at_utc": "2026-11-20T22:58:00Z",
+              "observed_value": "AIK",
+              "observation_note": "Official competition schedule identifies the home team."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "svenskfotboll",
+              "source_family_id": "unresolved:svenskfotboll",
+              "independence_status": "unknown",
+              "url": "https://www.svenskfotboll.se/nyheter/serier/2026/09/allsvenskans-slutomgangar-spikade",
+              "retrieved_at_utc": "2026-11-20T22:58:00Z",
+              "observed_value": "Degerfors IF",
+              "observation_note": "Official competition schedule identifies the away team."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "svenskfotboll",
+              "source_family_id": "unresolved:svenskfotboll",
+              "independence_status": "unknown",
+              "url": "https://www.svenskfotboll.se/nyheter/serier/2026/09/allsvenskans-slutomgangar-spikade",
+              "retrieved_at_utc": "2026-11-20T22:58:00Z",
+              "observed_value": "Allsvenskan 2026, Omgång 29",
+              "observation_note": "Official competition schedule identifies the competition and season."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "svenskfotboll",
+              "source_family_id": "unresolved:svenskfotboll",
+              "independence_status": "unknown",
+              "url": "https://www.svenskfotboll.se/nyheter/serier/2026/09/allsvenskans-slutomgangar-spikade",
+              "retrieved_at_utc": "2026-11-20T22:58:00Z",
+              "observed_value": "Svenska Fotbollförbundet, Sweden",
+              "observation_note": "Official national competition or federation source identifies the country context."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "svenskfotboll",
+              "source_family_id": "unresolved:svenskfotboll",
+              "independence_status": "unknown",
+              "url": "https://www.svenskfotboll.se/nyheter/serier/2026/09/allsvenskans-slutomgangar-spikade",
+              "retrieved_at_utc": "2026-11-20T22:58:00Z",
+              "observed_value": "Lördag 21 november, 15.00 AIK – Degerfors IF",
+              "observation_note": "15:00 Sweden local time (CET, UTC+01:00) converts to 14:00 UTC, matching the manifest."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "svenskfotboll",
+              "source_family_id": "unresolved:svenskfotboll",
+              "independence_status": "unknown",
+              "url": "https://www.svenskfotboll.se/nyheter/serier/2026/09/allsvenskans-slutomgangar-spikade",
+              "retrieved_at_utc": "2026-11-20T22:58:00Z",
+              "observed_value": "Omgång 29: Lördag 21 november, 15.00 AIK – Degerfors IF",
+              "observation_note": "Official Swedish FA schedule lists the fixture as scheduled."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "Omonia Aradippou",
+        "away_team_name": "Pafos FC",
+        "tournament_name": "1st Division",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "cfa-official",
+              "source_family_id": "unresolved:cfa-official",
+              "independence_status": "unknown",
+              "url": "https://www.cfa.com.cy/Gr/fixtures/68153713",
+              "retrieved_at_utc": "2026-11-20T22:58:00Z",
+              "observed_value": "ΟΜΟΝΟΙΑ ΑΡΑΔΙΠΠΟΥ",
+              "observation_note": "Official competition schedule identifies the home team."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "cfa-official",
+              "source_family_id": "unresolved:cfa-official",
+              "independence_status": "unknown",
+              "url": "https://www.cfa.com.cy/Gr/fixtures/68153713",
+              "retrieved_at_utc": "2026-11-20T22:58:00Z",
+              "observed_value": "ΠΑΦΟΣ F.C.",
+              "observation_note": "Official competition schedule identifies the away team."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "cfa-official",
+              "source_family_id": "unresolved:cfa-official",
+              "independence_status": "unknown",
+              "url": "https://www.cfa.com.cy/Gr/fixtures/68153713",
+              "retrieved_at_utc": "2026-11-20T22:58:00Z",
+              "observed_value": "10η Αγωνιστική, Παγκύπριο Πρωτάθλημα Α΄ Κατηγορίας 2026/27",
+              "observation_note": "Official competition schedule identifies the competition and season."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "cfa-official",
+              "source_family_id": "unresolved:cfa-official",
+              "independence_status": "unknown",
+              "url": "https://www.cfa.com.cy/Gr/fixtures/68153713",
+              "retrieved_at_utc": "2026-11-20T22:58:00Z",
+              "observed_value": "Κυπριακή Ομοσπονδία Ποδοσφαίρου, Κύπρος",
+              "observation_note": "Official national competition or federation source identifies the country context."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "cfa-official",
+              "source_family_id": "unresolved:cfa-official",
+              "independence_status": "unknown",
+              "url": "https://www.cfa.com.cy/Gr/fixtures/68153713",
+              "retrieved_at_utc": "2026-11-20T22:58:00Z",
+              "observed_value": "21-Νοεμβρίου-2026, 16:00",
+              "observation_note": "16:00 Cyprus local time (EET, UTC+02:00) converts to 14:00 UTC, matching the manifest."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "cfa-official",
+              "source_family_id": "unresolved:cfa-official",
+              "independence_status": "unknown",
+              "url": "https://www.cfa.com.cy/Gr/fixtures/68153713",
+              "retrieved_at_utc": "2026-11-20T22:58:00Z",
+              "observed_value": "21-Νοεμβρίου-2026: ΟΜΟΝΟΙΑ ΑΡΑΔΙΠΠΟΥ 16:00 ΠΑΦΟΣ F.C.",
+              "observation_note": "Official CFA matchweek 10 fixture listing; no result shown."
+            }
+          ]
+        }
+      }
     }
   ]
 }
