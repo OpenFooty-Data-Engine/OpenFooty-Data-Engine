@@ -27,10 +27,43 @@ jobs:
       - name: Check formatting and lint
         run: ruff check .
 
-  source-smoke:
+  source-change-gate:
+    # Live source probes should run only when source code/configuration changes on main.
+    # Documentation, evidence-packet and test-only merges must not call providers.
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    name: Detect source-related changes
+    runs-on: ubuntu-latest
+    outputs:
+      sources_changed: ${{ steps.filter.outputs.sources_changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Detect source code or configuration changes
+        id: filter
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.sha }}
+        run: |
+          if [ "$BEFORE_SHA" = "0000000000000000000000000000000000000000" ]; then
+            echo "sources_changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git diff --name-only "$BEFORE_SHA" "$AFTER_SHA" > changed-files.txt
+          echo "Changed files:"
+          cat changed-files.txt
+          if grep -Eq '^(src/|config/|pyproject\.toml$|requirements[^/]*\.txt$)' changed-files.txt; then
+            echo "sources_changed=true" >> "$GITHUB_OUTPUT"
+            echo "Live source checks enabled: source code/configuration changed."
+          else
+            echo "sources_changed=false" >> "$GITHUB_OUTPUT"
+            echo "Live source checks skipped: no source code/configuration changes."
+          fi
+
+  source-smoke:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.source-change-gate.outputs.sources_changed == 'true'
     name: Live OpenFootball source smoke test
-    needs: test
+    needs: [test, source-change-gate]
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -56,9 +89,9 @@ jobs:
           retention-days: 90
 
   candidate-source-smoke:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.source-change-gate.outputs.sources_changed == 'true'
     name: Live candidate source qualification — ${{ matrix.source_id }}
-    needs: test
+    needs: [test, source-change-gate]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
