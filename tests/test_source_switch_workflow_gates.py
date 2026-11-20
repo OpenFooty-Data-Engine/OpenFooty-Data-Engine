@@ -119,3 +119,9 @@ def test_p0_workflows_support_configurable_self_hosted_runner_without_fork_expos
     assert "if: github.event_name == 'push' && github.ref == 'refs/heads/main'" in tests
     assert "11footy qualification mode:" in release
     assert "provider_requests_sent=0" in release
+
+
+def test_live_smoke_records_known_unavailable_sources_as_incomplete_without_blocking_matrix() -> None:
+    text = _workflow("candidate-source-live-smoke.yml")
+    assert 'if [ "$SOURCE_ID" = "openplay" ] || [ "$SOURCE_ID" = "worldcup26" ]; then' in text
+    assert 'openfooty qualify-candidate-source "$SOURCE_ID" --output-dir "data/qualification/$SOURCE_ID" --allow-incomplete' in text
