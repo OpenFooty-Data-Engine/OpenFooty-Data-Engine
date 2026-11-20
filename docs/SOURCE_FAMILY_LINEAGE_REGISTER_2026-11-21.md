@@ -64,6 +64,32 @@ A source can be authoritative for a competition decision while its technical dat
 - TopikoScore: https://topikoscore.gr/agonas/309529-as-apollon-volados-asklipiou-pas-rodou
 - Ierapetra Football blog: https://ierapetra-football.blogspot.com/p/blog-page_04.html
 
+
+## Public provenance disclosures rechecked — 21 November 2026
+
+These disclosures improve publisher-role documentation but do **not** establish independent technical upstream families for the 548-event sample.
+
+| Publisher | Direct disclosure found | Lineage conclusion | Audit treatment |
+|---|---|---|---|
+| Stadiro / SportStatsAPI | Stadiro says its pages combine licensed data partners and leagues/federations. Its club-widget documentation credits SportStatsAPI; its terms identify Stadiro as operated by Modulout LLC, and the SportInsight newsroom is also published by Modulout LLC. | Stadiro and SportStatsAPI are same-operator services, not independent confirmations of one another. The underlying licensed partner/feed for any particular fixture remains undisclosed. | If both surfaces are encountered, keep them in one operator family; do not count them as two confirmations. For source-to-source independence against a league/federation, keep the underlying feed unresolved. |
+| TopikoScore | Its privacy notice says player, referee and match information is sourced from publicly posted competition-organizer material such as schedules, results and match sheets. Its terms describe the displayed data as unofficial and automatically gathered/updated. | It describes a republication/transcription role, not a separately authored fixture authority. The exact source document and organizer for each fixture still need to be recorded. | For a specific match, cite the named competition organizer's original document as the primary authority and treat TopikoScore as a derivative pointer only. Do not count it as an independent confirmation of that organizer. |
+| Sofascore | Its terms say platform results/statistics originate from various independent third-party sources, internal efforts or official applications. Its API FAQ says provider endpoints cannot be disclosed under partner agreements. | Explicitly multi-source, but upstream provider identity and event-to-feed mapping are undisclosed. | Keep technical lineage and independence unknown for each event; no independent-family count contribution. |
+| CheckLive | Its public About page describes its own prediction, momentum and market-counting methods, but does not identify the upstream fixture/result feed. | No usable upstream attribution found in the disclosure reviewed. | Keep technical lineage and independence unknown. Do not infer that its score is independently sourced. |
+
+### Evidence URLs
+
+- Stadiro data origin statement: https://stadiro.com/competitions/
+- Stadiro club widgets credit SportStatsAPI: https://stadiro.com/for-clubs/
+- Stadiro operator and terms: https://stadiro.com/legal/terms/
+- SportInsight / SportStatsAPI common publisher: https://stadiro.com/about/sportinsight/
+- TopikoScore source statement: https://topikoscore.gr/aporrito
+- TopikoScore disclaimer and automated collection: https://topikoscore.gr/oroi-xrisis
+- Sofascore third-party/internal/official-app source statement: https://www.sofascore.com/el/terms-and-conditions
+- Sofascore refusal to disclose provider endpoints: https://sofascore.helpscoutdocs.com/article/129-sports-data-api-availability
+- CheckLive public methodology page (no upstream fixture provider named): https://checklive.com/about
+
+**No source in this recheck is upgraded to `verified_independent`.** These are publisher-disclosure findings, not proof of feed lineage for individual fixture rows. The remaining source register entries stay at `unknown` until an explicit provider contract, feed credit, API attribution, or source-side statement ties the exact data to an upstream publisher.
+
 ## Next lineage gates
 
 1. Identify whether each publisher authors the fixture/status record itself or republishes a feed.
