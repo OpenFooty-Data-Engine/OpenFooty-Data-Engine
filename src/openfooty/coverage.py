@@ -9,8 +9,13 @@ from typing import Any
 from .csv_store import CsvStore
 
 EXPECTED_DATASETS = (
+    "teams",
     "fixtures",
     "results",
+    "goals",
+    "goalgetters",
+    "matchdays",
+    "result_types",
     "standings",
     "team_performance",
     "match_statistics",
@@ -159,7 +164,24 @@ def build_current_season_coverage(
             {"competition_id": cid, "competition_name": row.get("league_name") or cid},
         )
 
+    teams_by_id = {
+        row.get("team_id", ""): row for row in datasets["teams"] if row.get("team_id")
+    }
+    competition_team_ids: dict[str, set[str]] = defaultdict(set)
+    for fixture in current_fixtures:
+        cid = fixture.get("competition_id", "")
+        for team_id in (fixture.get("home_team_id", ""), fixture.get("away_team_id", "")):
+            if cid and team_id:
+                competition_team_ids[cid].add(team_id)
+    normalized_team_rows = [
+        {**teams_by_id[team_id], "competition_id": cid}
+        for cid, team_ids in competition_team_ids.items()
+        for team_id in sorted(team_ids)
+        if team_id in teams_by_id
+    ]
+
     normalized_by_competition = {
+        "teams": normalized_team_rows,
         "fixtures": current_fixtures,
         "results": current_results,
         "standings": current_standings,
