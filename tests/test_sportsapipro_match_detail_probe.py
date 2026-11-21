@@ -112,6 +112,7 @@ def test_probe_uses_full_bounded_rotation_and_records_provenance_fields(tmp_path
     assert report["provider_requests_attempted"] == 40
     assert report["selected_event_count"] == 40
     assert report["successful_detail_responses"] == 40
+    assert report["remaining_after_this_run"] == 10
     assert report["provenance_field_events"] == 40
     assert len(calls) == 40
     assert "sourceMetadata.provider" in report["provenance_key_paths_seen"]
@@ -158,6 +159,7 @@ def test_probe_state_prevents_repeating_already_attempted_fixture_ids(tmp_path, 
     assert second["selected_event_count"] == 10
     assert second["provider_requests_attempted"] == 10
     assert second["cumulative_attempted_event_count"] == 50
+    assert second["remaining_after_this_run"] == 0
 
 
 def test_switch_off_blocks_every_match_detail_request(tmp_path, monkeypatch):
