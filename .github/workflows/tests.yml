@@ -27,6 +27,69 @@ jobs:
       - name: Check formatting and lint
         run: ruff check .
 
+  offline-fixture-summary:
+    if: github.event_name == 'pull_request' && github.head_ref == 'ci/layer9-offline-summary-backfill-2026-11-21'
+    name: Rebuild private Layer 9 summary by stratum
+    needs: [test]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install offline summary tool
+        run: python -m pip install -e .
+      - name: Download frozen private 46-record evidence artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: sportsapipro-stratified-fixture-sample-44846575643
+          path: private/fixture-evidence
+          run-id: 44846575643
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Rebuild exact per-stratum verification summary
+        run: |
+          test -s private/fixture-evidence/fixture_sample_manifest.json
+          test -s private/fixture-evidence/verification_records.json
+          python scripts/build_fixture_verification_summary.py \
+            --manifest private/fixture-evidence/fixture_sample_manifest.json \
+            --records private/fixture-evidence/verification_records.json \
+            --output private/fixture_verification_summary.json
+      - name: Report aggregate coverage without exposing fixture payloads
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          summary = json.loads(Path("private/fixture_verification_summary.json").read_text())
+          lines = [
+              f"Sampled fixtures: {summary['sample_count']}",
+              f"Strata: {summary['strata_count']}",
+              f"Singleton strata: {summary['singleton_strata_count']}",
+              "",
+              "Field-level decided denominators and raw mismatch rates:",
+          ]
+          for field, result in sorted(summary["field_summaries"].items()):
+              lines.append(
+                  f"- {field}: decided={result['raw_decided_count']}; "
+                  f"mismatch_rate={result['raw_mismatch_rate']}; "
+                  f"not_checked={result['not_checked_count']}"
+              )
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as output:
+              output.write("\n".join(lines) + "\n")
+          PY
+      - name: Upload private per-stratum summary artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: fixture-verification-summary-by-stratum-${{ github.run_id }}
+          path: private/fixture_verification_summary.json
+          if-no-files-found: error
+          retention-days: 90
+
   source-change-gate:
     # Live source probes should run only when source code/configuration changes on main.
     # Documentation, evidence-packet and test-only merges must not call providers.
