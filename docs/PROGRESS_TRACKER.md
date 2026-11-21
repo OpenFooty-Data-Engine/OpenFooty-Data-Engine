@@ -690,3 +690,10 @@ Remaining priority: generate a current-season provider × competition × dataset
 - Weighted mismatch rates are home 0.33%, away 0.17%, competition 9.35%, country 0%, kickoff 4.25%, status 0.36%. These are conditional on decided weight only and are not global accuracy estimates.
 - Per-stratum output includes frame event/competition counts, sample count, sampling fraction, exact raw denominators, raw mismatch rates, weighted totals and weighted mismatch rates. Singleton strata mean confidence intervals remain not estimable.
 - No provider/API requests, production collection, source activation, canonical ingestion or model use occurred. Layer 9 remains IN PROGRESS pending evidence coverage and independent lineage verification.
+
+
+### Continuation update — raw payload provenance inspection (2026-11-21)
+
+- Inspected all 30 saved raw response files in the retained SportsAPI Pro qualification artifact. No event-level upstream source/provider identifier was present.
+- The only 31 occurrences of a key named `source` were 30 `timezone.source=auto` settings and one root-level `source=live` request setting; no `provider`-named keys were present. These values are not data-lineage metadata.
+- This independently confirms that the retained API payloads cannot be joined to the 55 public publisher families by upstream source identity. The provider's confidential lineage attestation remains required.
