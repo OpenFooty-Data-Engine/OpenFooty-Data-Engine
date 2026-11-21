@@ -663,3 +663,10 @@ Remaining priority: generate a current-season provider × competition × dataset
 - DFB's terms restrict database content to private use absent permission, reserve commercial use and commercial text/data mining, and prohibit unauthorized automated scraping. The disclosure does not grant rights to ingest, redistribute or commercially use these records. Keep this evidence research-only and do not activate DFB data for production/model use.
 - Sources: https://www.dfb.de/datenschutz-im-fussball · https://www.dfb.de/nutzungsbedingungen (sections 5, 7.1, 7.3–7.4) · https://www.fussball.de/newsdetail/dfbnet-in-neuem-erscheinungsbild/-/article-id/172860
 - Result: one source-specific lineage path clarified; **55 publisher families, zero technically verified independent families** remains the packet-level status.
+
+### Continuation update — FA Full-Time platform lineage and feed-access finding (2026-11-21)
+
+- The FA confirms that league/club administrators use Full-Time League Administration to create leagues and fixtures and submit results. Full-Time supports fixture generation, rescheduling and spreadsheet uploads, so the platform's role is established but the event-specific upstream for Wells City–Sidmouth Town is not.
+- The FA states public Full-Time feed snippets were removed from public pages after unlicensed websites scraped fixtures/results across leagues; snippets are available to logged-in league/team administrators. Do not scrape or reuse bulk feeds without permission.
+- FA Full-Time remains a separate official platform publisher, but no independence credit is awarded against the Western League or SportsAPI Pro without event-specific source-path evidence.
+- Sources: https://www.thefa.com/about-football-association/full-time-faqs · https://grassrootstechnology.thefa.com/support/solutions/articles/48001158072-embedding-league-tables-fixtures-tables-full-time-feeds- · https://fulltime.thefa.com/home/features.html
