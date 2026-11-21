@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "Public-source observations for sampled temporal-status anomalies and targeted broad schedule/publisher checks. Expanded on 21 November 2026 with twenty-two additional fixtures from official club, association and competition schedules and corroborating local reporting. This file intentionally contains no provider event IDs.",
+  "description": "Public-source observations for sampled temporal-status anomalies and targeted broad schedule/publisher checks. Expanded on 21 November 2026 with twenty-two additional fixtures from official club, association and competition schedules and corroborating local reporting. This file intentionally contains no provider event IDs. Three previously missing country fields have been supported by official county/national federation evidence.",
   "cases": [
     {
       "fixture": {
@@ -175,6 +175,29 @@
               "observation_note": "The official league page classifies the result as an away walkover, not an ordinarily played match. The provider's generic terminal status 'finished' is consistent only at the completed/not-completed level; preserve the walkover adjudication separately."
             }
           ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "witney-league",
+              "source_family_id": "unresolved:witney-league",
+              "independence_status": "unknown",
+              "url": "https://www.witneyfootball.co.uk/matchlge/1019/20261121-chadlington-stonesfield",
+              "retrieved_at_utc": "2026-11-21T06:42:27Z",
+              "observed_value": "Chadlington Sports Club, Chapel Road, Chadlington, Chipping Norton, Oxfordshire OX7 3NX",
+              "observation_note": "The official league match page locates the fixture venue in Oxfordshire; The FA's official County FA directory identifies Oxfordshire FA among County FAs across England."
+            },
+            {
+              "source_id": "the-fa",
+              "source_family_id": "unresolved:the-fa",
+              "independence_status": "unknown",
+              "url": "https://www.thefa.com/about-football-association/who-we-are/county-fas",
+              "retrieved_at_utc": "2026-11-21T06:42:27Z",
+              "observed_value": "The Football Association states that the County Football Associations listed are across England and lists Oxfordshire FA.",
+              "observation_note": "This official national directory places Oxfordshire FA within the County FAs across England; combined with the official match venue in Oxfordshire, this supports England."
+            }
+          ]
         }
       }
     },
@@ -254,6 +277,29 @@
               "retrieved_at_utc": "2026-11-20T22:04:31Z",
               "observed_value": "0 - 3 α.α.",
               "observation_note": "Official EPS Chios record uses the administrative award notation α.α.; classify as awarded, not played."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "eps-chios",
+              "source_family_id": "unresolved:eps-chios",
+              "independence_status": "unknown",
+              "url": "https://epsxiou.gr/static/board.php",
+              "retrieved_at_utc": "2026-11-21T06:42:27Z",
+              "observed_value": "Ένωση Ποδοσφαιρικών Σωματείων Χίου (EPS Chios)",
+              "observation_note": "The official local association identifies itself as the Chios football association."
+            },
+            {
+              "source_id": "epo",
+              "source_family_id": "unresolved:epo",
+              "independence_status": "unknown",
+              "url": "https://www.epo.gr/el/arthra/apofaseis-epitropis-efeseon-90",
+              "retrieved_at_utc": "2026-11-21T06:42:27Z",
+              "observed_value": "The Hellenic Football Federation's official decisions explicitly refer to the EPS Chios association.",
+              "observation_note": "The national Hellenic Football Federation identifies EPS Chios within its Greek football association system, supporting Greece."
             }
           ]
         }
@@ -373,6 +419,29 @@
             }
           ],
           "adjudication": "awarded"
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "eps-macedonia",
+              "source_family_id": "unresolved:eps-macedonia",
+              "independence_status": "unknown",
+              "url": "https://epsm.gr/contact.asp",
+              "retrieved_at_utc": "2026-11-21T06:42:27Z",
+              "observed_value": "Official EPS Macedonia contact address: Tsimiski 31, 54624 Thessaloniki.",
+              "observation_note": "The official local association publishes its Thessaloniki address; the Hellenic Football Federation identifies EPS Macedonia as a regional association in Greece."
+            },
+            {
+              "source_id": "epo",
+              "source_family_id": "unresolved:epo",
+              "independence_status": "unknown",
+              "url": "https://www.epo.gr/el/arthra/apofaseis-epitropis-efeseon-90",
+              "retrieved_at_utc": "2026-11-21T06:42:27Z",
+              "observed_value": "The Hellenic Football Federation's official decisions explicitly refer to the EPS Macedonia association.",
+              "observation_note": "The national Hellenic Football Federation identifies EPS Macedonia within its Greek football association system, supporting Greece."
+            }
+          ]
         }
       }
     },
