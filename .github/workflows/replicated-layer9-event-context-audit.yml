@@ -13,13 +13,31 @@ on:
         required: true
         type: string
         default: "20261121"
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/replicated-layer9-event-context-audit.yml"
+      - "scripts/build_replicated_stratified_fixture_sample.py"
+      - "scripts/build_fixture_verification_template.py"
+      - "scripts/build_fixture_verification_records.py"
+      - "scripts/build_identity_resolution_queue.py"
+      - "scripts/build_fixture_verification_summary.py"
+      - "src/openfooty/replicated_stratified_fixture_sample.py"
+      - "src/openfooty/replicated_stratified_sample.py"
+      - "src/openfooty/public_evidence_sample_filter.py"
+      - "src/openfooty/fixture_verification.py"
+      - "src/openfooty/fixture_verification_records.py"
+      - "src/openfooty/fixture_verification_template.py"
+      - "src/openfooty/identity_resolution.py"
+      - "data/public_evidence/fixture_anomaly_observations_2026-11-21_event_context_v2.json"
 
 permissions:
   actions: read
   contents: read
 
 concurrency:
-  group: layer9-event-context-audit-${{ inputs.source_run_id }}
+  group: layer9-event-context-audit-${{ github.event.inputs.source_run_id || '44799888244' }}
   cancel-in-progress: false
 
 jobs:
@@ -27,8 +45,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      SOURCE_RUN_ID: ${{ inputs.source_run_id }}
-      SAMPLE_SEED: ${{ inputs.seed }}
+      SOURCE_RUN_ID: ${{ github.event.inputs.source_run_id || '44799888244' }}
+      SAMPLE_SEED: ${{ github.event.inputs.seed || '20261121' }}
       OUTPUT_DIR: data/replicated-stratified-event-context-audit
       EVIDENCE_PACKET: data/public_evidence/fixture_anomaly_observations_2026-11-21_event_context_v2.json
     steps:
