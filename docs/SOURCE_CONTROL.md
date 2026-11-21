@@ -117,3 +117,18 @@ The manual GitHub Actions workflow updates only the selected source's enabled fi
 
 
 The P0 runtime boundaries have been tested at the request-gating/qualification layer. The latest bounded run (2026-11-20, Actions run 44732005430) returned HTTP 200 for StatsBomb (80 catalogue records) and open-matchday (280 fixture rows); openplay returned HTTP 404 on both attempted raw URLs; worldcup26 returned HTTP 500 on both fixtures and standings endpoints. These are endpoint observations, not rights or model-use approvals. OFF/no-call and ON/mock-call tests cover all four new remote probes and 11footy's release downloader/metadata requests. The Football-Data.co.uk local audit sends zero network requests. Full source-specific collection, normalization, lineage, freshness and prediction-readiness remain subsequent milestones and are not claimed complete.
+
+
+## Project-owner operating decision — full use within switch scope (2026-11-21)
+
+The project owner has confirmed that the absence of a separate legal-review memo must not, by itself, block technical progress or use of an enabled source. When the global switch and the individual source switch are ON, and the requested operation is explicitly present in `allowed_operations`, use the source to the full supported capacity of that operation. Do not arbitrarily reduce a permitted qualification run to a small sample solely because a separate legal-review milestone has not been completed.
+
+The operational controls remain mandatory:
+
+- Global switch OFF or individual source switch OFF means zero provider requests for that source.
+- ON permits only the operations explicitly listed in `allowed_operations`; it does not silently add collection, ingestion, training or prediction.
+- Every network request and data-write path must enforce the corresponding operation gate.
+- Technical data-quality, identity, conflict and lineage checks still govern whether observations can be promoted into canonical datasets or used for prediction. These are engineering controls, not a separate legal-review milestone.
+- Unknown upstream lineage must remain labelled unknown; full source use does not justify claiming independent corroboration.
+
+**Current SportsAPI Pro configuration:** global switch ON, source switch ON, and `qualification` is the only configured operation. The full 27-page qualification capture was used for Layer 9; this did not change the operation allowlist or authorize canonical ingestion/model use.
