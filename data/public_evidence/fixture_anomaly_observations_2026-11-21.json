@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "Public-source observations for sampled temporal-status anomalies and targeted broad schedule/publisher checks. Expanded on 21 November 2026 with twenty-one additional fixtures from official club, association and competition schedules and corroborating local reporting. This file intentionally contains no provider event IDs.",
+  "description": "Public-source observations for sampled temporal-status anomalies and targeted broad schedule/publisher checks. Expanded on 21 November 2026 with twenty-two additional fixtures from official club, association and competition schedules and corroborating local reporting. This file intentionally contains no provider event IDs.",
   "cases": [
     {
       "fixture": {
@@ -6890,6 +6890,109 @@
               "retrieved_at_utc": "2026-11-21T06:26:11Z",
               "observed_value": "Pre-match report published 19 November: Bansko travel to Etropole on Saturday",
               "observation_note": "Official club news confirms the fixture remained scheduled."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "KF Turbina Cërrik",
+        "away_team_name": "KF Egnatia B",
+        "tournament_name": "Kategoria e Tretë - Group B",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "fshf",
+              "source_family_id": "unresolved:fshf-official",
+              "url": "https://fshf.org/app/uploads/2026/10/Kategoria-e-Trete-Grupi-B-Sezoni-2026-27.pdf",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:29:06Z",
+              "observed_value": "Cërrik Turbina",
+              "observation_note": "Official FSHF Group B calendar lists the home team with the locality first; provider uses 'KF Turbina Cërrik'."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "fshf",
+              "source_family_id": "unresolved:fshf-official",
+              "url": "https://fshf.org/app/uploads/2026/10/Kategoria-e-Trete-Grupi-B-Sezoni-2026-27.pdf",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:29:06Z",
+              "observed_value": "Egnatia B",
+              "observation_note": "Official FSHF Group B calendar omits the provider's 'KF' prefix."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "fshf",
+              "source_family_id": "unresolved:fshf-official",
+              "url": "https://fshf.org/app/uploads/2026/10/Kategoria-e-Trete-Grupi-B-Sezoni-2026-27.pdf",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:29:06Z",
+              "observed_value": "Kategoria e Tretë 26/27 — Kategoria e Tretë - Grupi B",
+              "observation_note": "Official FSHF schedule gives the season and Group B label; provider uses the shorter competition label."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "fshf",
+              "source_family_id": "unresolved:fshf-official",
+              "url": "https://fshf.org/app/uploads/2026/10/Kategoria-e-Trete-Grupi-B-Sezoni-2026-27.pdf",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:29:06Z",
+              "observed_value": "Cërrik, Albania",
+              "observation_note": "Official FSHF schedule locates Turbina in Cërrik, Albania."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "uncertain",
+          "evidence": [
+            {
+              "source_id": "fshf",
+              "source_family_id": "unresolved:fshf-official",
+              "url": "https://fshf.org/app/uploads/2026/10/Kategoria-e-Trete-Grupi-B-Sezoni-2026-27.pdf",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:29:06Z",
+              "observed_value": "Java 5: Cërrik Turbina - Egnatia B; time printed as 00:00",
+              "observation_note": "The official schedule lists the pairing in round 5 but uses 00:00 placeholder times and does not print an explicit date for this round. The provider's 12:00:04 UTC kickoff cannot be independently confirmed from this document."
+            },
+            {
+              "source_id": "fshf",
+              "source_family_id": "unresolved:fshf-official",
+              "url": "https://fshf.org/sq/kategoria-e-trete-2026-2027-hidhet-shorti-i-kampionatit-percaktohet-kalendari-i-ndeshjeve/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:29:06Z",
+              "observed_value": "The 2026/27 Kategoria e Tretë season begins on 24 October 2026",
+              "observation_note": "The official article establishes the season calendar but not an exact date/time for this round-5 match; do not infer a precise kickoff."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "fshf",
+              "source_family_id": "unresolved:fshf-official",
+              "url": "https://fshf.org/app/uploads/2026/10/Kategoria-e-Trete-Grupi-B-Sezoni-2026-27.pdf",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:29:06Z",
+              "observed_value": "Status: PLANIFIKUAR (scheduled)",
+              "observation_note": "The official FSHF schedule marks the pairing as planned; retrieval preceded the provider's scheduled kickoff."
             }
           ]
         }
