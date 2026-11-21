@@ -107,7 +107,7 @@ def test_new_official_fixture_cases_preserve_alias_and_uncertainty_outcomes():
     assert turbina["kickoff_utc"]["outcome"] == "uncertain"
     assert turbina["status"]["outcome"] == "match"
 
-    etropole = cases["PFC Etropole"]["field_results"]
+    etropole = cases["PFC Etropole Etropole"]["field_results"]
     assert etropole["home_team"]["outcome"] == "alias_only"
     assert etropole["away_team"]["outcome"] == "alias_only"
     assert etropole["kickoff_utc"]["outcome"] == "match"
