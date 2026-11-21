@@ -164,6 +164,7 @@ This is a generic written sourcing statement, not the requested upstream disclos
 | Source family | Observations | Domains / source IDs |
 |---|---:|---|
 | `ntr-zacatecas` | 5 | `embed-rech-01.dialog.cm` |
+| `frf` | 5 | `www.frf.ro` |
 | `360flashgramshit` | 2 | `360flashgramshit.com` |
 | `checklive` | 2 | `checklive.com` |
 | `csasteaua` | 2 | `www.csasteaua.ro` |
