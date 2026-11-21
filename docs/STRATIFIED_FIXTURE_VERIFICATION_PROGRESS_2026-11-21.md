@@ -15,7 +15,7 @@ The latest successful offline rebuild has joined **68 sampled fixtures** to the 
 - Frozen frame: 6,149 events; SHA-256 `d4c4dc263e694bfea6598f36ff942188bad9ef1e1fcc85a5d3556cb675eb2fec`.
 - Frozen sample: 548 fixtures; seed `20261120`; manifest SHA-256 `466868e1c84c2a2ec4a7c3fb9ae12775980450be3b5c90a4b0391fdbbc0f0400`.
 - Evidence coverage: **68/548** fixtures have at least one checked field; **65** have all six fields checked; **3** are partial; **480** have no checked fields. Of 3,288 possible field outcomes, **405** are populated and **2,883** remain `not_checked`.
-- Source-family register: **74/74** IDs mapped; **0/74** technically verified independent of SportsAPI Pro.
+- Latest private artifact: **74** source-family IDs; the public evidence packet and lineage register now contain **76/76** mapped IDs after adding official country evidence for three existing partial cases. The two new families remain independence `unknown`; **0** families are technically verified independent of SportsAPI Pro. The updated private artifact will be rebuilt automatically after merge.
 - Administrative status adjudication: **34** classified (24 scheduled, 6 postponed, 3 awarded, 1 walkover); 514 unclassified.
 - Confidence intervals remain `NOT_ESTIMABLE_FROM_CURRENT_DESIGN`: the frozen design has one selected event per non-empty stratum. No global accuracy claim is made.
 
@@ -33,6 +33,12 @@ The raw mismatch denominator is `match + alias_only + mismatch`. Alias-only, unc
 | Status | 59 | 2 | 3.39% | 0 | 7 | 2 | 480 |
 
 These rates describe decided evidence only. They are not estimates of SportsAPI Pro's global accuracy.
+
+### Three country fields completed in the public packet — rebuild pending
+
+Official evidence has now been added for the country field of three already sampled fixtures: Chadlington–Stonesfield (England), AO Pyrgos Pyrgiou–AO Leon Afrodision (Greece), and AMS Nikopoli B–AS Makedonikos Litis B (Greece). The evidence comes from the official Witney league page and The FA's County FA directory, the Hellenic Football Federation (EPO), and the respective local association pages.
+
+These are not new sample entries and do not change the frozen frame or sample. The latest private artifact still reports three partial fixtures because it predates these packet changes. The offline audit rebuild will run automatically after this evidence change merges; until that artifact is inspected, the private-ledger field counts above remain unchanged.
 
 ### Identity resolution output
 
