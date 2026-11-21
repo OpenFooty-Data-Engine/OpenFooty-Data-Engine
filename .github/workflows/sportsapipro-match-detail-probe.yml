@@ -132,12 +132,16 @@ jobs:
               "sample_run_id": "${{ steps.sample.outputs.run_id }}",
           }
           (root / "match_detail_probe_report.json").write_text(json.dumps(report, indent=2) + "\n")
-          (root / "probe_state.json").write_text(json.dumps({
-              "schema_version": 1,
-              "attempted_event_ids": [],
-              "successful_event_ids": [],
-              "failed_event_ids": [],
-          }, indent=2) + "\n")
+          previous_state = Path("data/previous-probe/probe_state.json")
+          if previous_state.is_file():
+              (root / "probe_state.json").write_bytes(previous_state.read_bytes())
+          else:
+              (root / "probe_state.json").write_text(json.dumps({
+                  "schema_version": 1,
+                  "attempted_event_ids": [],
+                  "successful_event_ids": [],
+                  "failed_event_ids": [],
+              }, indent=2) + "\n")
           print(json.dumps(report, indent=2))
           PY
           fi
