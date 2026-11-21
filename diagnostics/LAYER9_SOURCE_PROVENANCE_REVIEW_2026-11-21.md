@@ -42,7 +42,7 @@ The existing weighted mismatch rates are descriptive among decided adjudicated c
 
 ## Source provenance review
 
-Twenty-three source families had been page-reviewed in the initial pass. This follow-up adds first-party and government-page reviews for five previously unreviewed families: EPS Macedonia, EPS Chios, the Andorran Football Federation, the Hellenic Football Federation, and EPS Rethymnou. Twenty-eight of the 49 observed source families have now received a page-level review. Exa was used to locate and cross-check legal/governance records; Firecrawl was used to inspect the first-party and government pages. This remains a page-level provenance screen, not an upstream lineage audit.
+Twenty-three source families had been page-reviewed in the initial pass. This follow-up adds first-party and government-page reviews for thirteen previously unreviewed families: EPS Macedonia, EPS Chios, the Andorran Football Federation, the Hellenic Football Federation, EPS Rethymnou, PFC Cherno More, Club Marconi, Marek 1915, FK Igman, SK Roeselare, KFC Houtvenne, FC Nantes, and SpVgg Unterhaching. Thirty-six of the 49 observed source families have now received a page-level review. Exa was used to locate and cross-check legal/governance records; Firecrawl was used to inspect the first-party and government pages. This remains a page-level provenance screen, not an upstream lineage audit.
 
 **Critical distinction:** a page can be on an official federation or league domain and publish genuine fixture information without proving that its data is independent of SportsAPI Pro's upstream provider. All 49 observed source families remain tagged `unresolved:*`; all evidence rows currently have independence status `unknown`. Therefore, none is promoted to `verified_independent` in this review.
 
@@ -80,6 +80,16 @@ Twenty-three source families had been page-reviewed in the initial pass. This fo
 | `unresolved:epo` — [Hellenic Football Federation](https://www.epo.gr/en) | The federation's December 2025 statutes describe EPO/HFF as a private-law non-profit association, established in 1926, registered with the Athens Court of First Instance, and a FIFA/UEFA member. The statutes describe 53 local football associations among its members. Its national-team programme publishes dated fixtures, competitions and results. | National federation publisher and legal status confirmed by its own current statutes; direct national-team calendar observed. The statutes do not by themselves prove the independence of fixture data from SportsAPI Pro. |
 | `unresolved:eps-rethymnou` — [EPS Rethymnou](https://www.epsr.gr/) | The association's homepage identifies the Ένωση Ποδοσφαιρικών Σωματείων Ρεθύμνου and says it is responsible for local league, cup and youth competitions. Its standings page exposes competition tables, with some local standings embedded from Google Sheets. A direct fixture schedule was not captured in this scrape. | Regional association publisher identity and competition role are supported by its own site; legal registration details and exact fixture-page evidence remain incomplete. Upstream independence unknown. |
 
+
+| `unresolved:chernomorepfc` — [PFC Cherno More](https://chernomorepfc.bg/) | The club's match page lists Spartak Varna vs Cherno More on 21 November 2026 at 17:15 in Efbet Liga at Stadion Spartak, and shows recent results. Contact details and the club's own history are published on the same domain. | Official participant-club source and direct fixture page; the inspected pages do not establish the club's exact legal operator. Upstream independence unknown. |
+| `unresolved:club-marconi` — [Club Marconi](https://www.clubmarconi.com.au/) | The official event page lists Australian Championship Round 6, Marconi Stallions vs Sydney Olympic, Saturday 21 November at 15:00 at Marconi Stadium. The 2026 annual report identifies the parent operator as Club Marconi Limited, ABN 60 000 196 832. | Publisher/operator identity is supported by the club's own annual report; participant-club fixture evidence matches the competition preview. Upstream fixture-data independence unknown. |
+| `unresolved:marek1915` — [Marek 1915](https://marek1915.com/) | Club article published 19 November 2026 says PFK Ludogorets 1945 II hosts FK Marek 1915 on 21 November at 14:30 for round 17 of the Bulgarian Second League, and includes the referee appointment. | Official participant-club schedule evidence; legal operator not established in the inspected pages. Upstream independence unknown. |
+| `unresolved:fkigman` — [FK Igman](https://fkigman.com/) | Club preview published 20 November 2026 states NK Jedinstvo Bihać hosts FK Igman Konjic on 21 November at 13:30 in the final autumn round of the WWin First League of the Federation of Bosnia and Herzegovina. The club site also provides results and standings. | Official participant-club fixture evidence; legal operator not established in the inspected pages. Upstream independence unknown. |
+| `unresolved:skroeselare` — [SK Roeselare](https://www.skroeselare.be/) | The club calendar lists KFC Houtvenne vs SK Roeselare on 21 November 2026 at 20:00. The club page identifies Sportkring Roeselare, formed on 1 July 2021 from a merger, and gives club number 8264 and contact details. | Official participant-club schedule and club identity evidence; exact legal form not established. Upstream independence unknown. |
+| `unresolved:kfchoutvenne` — [KFC Houtvenne](https://kfchoutvenne.be/) | The club's matches page lists Houtvenne A vs Sportkring Roeselare on 21 November 2026 at 20:00 in 1ste afdeling nationaal. The site identifies the club as founded in 1946, club number 4481, and gives its stadium and contact details. | Official participant-club schedule and club identity evidence; exact legal form not established. Upstream independence unknown. |
+| `unresolved:fcnantes` — [FC Nantes](https://www.fcnantes.com/) | Club notice dated 16 November 2026 states that the LFP moved the 13th-round Ligue 2 BKT match FC Nantes vs Grenoble Foot 38 from Saturday 21 November to Monday 23 November at 20:45 at Stade de la Beaujoire. | Official participant-club rescheduling notice that independently corroborates the club-side event transition; it attributes the decision to the LFP. Upstream independence unknown. |
+| `unresolved:unterhaching` — [SpVgg Unterhaching](https://www.spvggunterhaching.de/) | Club notice dated 18 November 2026 states that the Regionalliga away match at SpVgg Greuther Fürth II, scheduled for 21 November at 14:00, could not proceed because of a pitch closure and was rescheduled to 16 March 2027 at 18:30. | Official participant-club postponement/rescheduling notice; exact legal operator not established in the inspected pages. Map the event to the frozen provider frame before adjudication. Upstream independence unknown. |
+
 ### Event-context discrepancies requiring adjudication
 
 These examples show why publisher identity and fixture identity must be separate gates.
@@ -108,24 +118,16 @@ These are source-context issues, not proof that the provider is wrong in every c
 
 ## Remaining source families
 
-The following 21 source families remain individually page-unreviewed in the 49-family evidence set. The five newly reviewed families above remain unresolved for upstream independence. They remain `unresolved` and `unknown` for independence:
+The following 13 source families remain individually page-unreviewed in the 49-family evidence set. The five newly reviewed families above remain unresolved for upstream independence. They remain `unresolved` and `unknown` for independence:
 
 - `unresolved:abc-futbol` — abcfutbol.com.ar
-- `unresolved:chernomorepfc` — chernomorepfc.bg
-- `unresolved:club-marconi` — www.clubmarconi.com.au
-- `unresolved:kfchoutvenne` — kfchoutvenne.be
 - `unresolved:mlssoccer` — mlssoccer.com
 - `unresolved:uaefa` — uaefa.ae
 - `unresolved:united-fc` — utdfc.ae
-- `unresolved:unterhaching` — www.spvggunterhaching.de
 - `unresolved:ntr-zacatecas` — embed-rech-01.dialog.cm
 - `unresolved:rethnea` — rethnea.gr
-- `unresolved:fcnantes` — www.fcnantes.com
-- `unresolved:fkigman` — fkigman.com
 - `unresolved:royalgazette` — www.royalgazette.com
-- `unresolved:skroeselare` — www.skroeselare.be
 - `unresolved:soloascenso` — www.soloascenso.com.ar
-- `unresolved:marek1915` — marek1915.com
 - `unresolved:360flashgramshit` — 360flashgramshit.com
 - `unresolved:csasteaua` — www.csasteaua.ro
 - `unresolved:insport` — www.insport.gr
