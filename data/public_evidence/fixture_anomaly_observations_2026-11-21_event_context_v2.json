@@ -2227,6 +2227,42 @@
                 "away_team": "Rivers United",
                 "note": "PUNCH reports an indefinite postponement while SportNewsAfrica reports a move to 2 December; neither supplies a verified kickoff time and the reports conflict on the replacement status."
               }
+            },
+            {
+              "source_id": "sportinglagos",
+              "source_family_id": "unresolved:sportinglagos",
+              "independence_status": "unknown",
+              "url": "https://www.instagram.com/p/DfsQ7swN37M/",
+              "retrieved_at_utc": "2026-11-21T10:03:09Z",
+              "observed_value": "Official Sporting Lagos post: the game against Rivers United has been rescheduled for Wednesday, 2 December 2026.",
+              "observation_note": "First-party club Instagram post dated 13 November 2026. It confirms the replacement date but does not state a kickoff time or the prior scheduled date.",
+              "event_context": {
+                "competition": "Nigeria Premier Football League",
+                "competition_alias_basis": "The official club fixtures page identifies the Nigeria Premier Football League; the provider unique competition name is EuroMatch Nigeria Premier Football League.",
+                "home_team": "Sporting Lagos",
+                "home_team_alias_basis": "Sporting Lagos is the participant club publishing the fixture; provider label is Sporting Lagos FC.",
+                "away_team": "Rivers United",
+                "away_team_alias_basis": "The official club post and fixtures page identify Rivers United as the opponent.",
+                "note": "The club's current fixtures page lists Rivers United on Wednesday 2 December 2026 at 10:00 at Onikan Stadium; the page does not state a timezone. This does not link the replacement to the provider's 21 November 18:00 UTC row."
+              }
+            },
+            {
+              "source_id": "sportinglagos",
+              "source_family_id": "unresolved:sportinglagos",
+              "independence_status": "unknown",
+              "url": "https://www.sportinglagos.com/matches",
+              "retrieved_at_utc": "2026-11-21T10:03:09Z",
+              "observed_value": "Official club fixtures page lists Sporting Lagos vs Rivers United on Wednesday 2 December 2026 at 10:00, Onikan Stadium.",
+              "observation_note": "First-party club match list; displayed kickoff timezone is not specified and is not converted to UTC.",
+              "event_context": {
+                "competition": "Nigeria Premier Football League",
+                "competition_alias_basis": "The official club page identifies the NPFL in its competition section; the provider's unique competition name is EuroMatch Nigeria Premier Football League.",
+                "home_team": "Sporting Lagos",
+                "home_team_alias_basis": "The official club page lists Sporting Lagos as the home side.",
+                "away_team": "Rivers United",
+                "away_team_alias_basis": "The official club page lists Rivers United as the opponent.",
+                "note": "Local displayed time is 10:00 on 2 December 2026; timezone is not stated. No explicit source-to-provider linkage establishes that this is the same event as the provider's 21 November 18:00 UTC row."
+              }
             }
           ]
         },
@@ -2249,6 +2285,42 @@
                 "away_team": "Rivers United",
                 "note": "PUNCH reports an indefinite postponement while SportNewsAfrica reports a move to 2 December; neither supplies a verified kickoff time and the reports conflict on the replacement status."
               }
+            },
+            {
+              "source_id": "sportinglagos",
+              "source_family_id": "unresolved:sportinglagos",
+              "independence_status": "unknown",
+              "url": "https://www.instagram.com/p/DfsQ7swN37M/",
+              "retrieved_at_utc": "2026-11-21T10:03:09Z",
+              "observed_value": "Official Sporting Lagos post: the game against Rivers United has been rescheduled for Wednesday, 2 December 2026.",
+              "observation_note": "First-party club Instagram post dated 13 November 2026. It confirms the replacement date but does not state a kickoff time or the prior scheduled date.",
+              "event_context": {
+                "competition": "Nigeria Premier Football League",
+                "competition_alias_basis": "The official club fixtures page identifies the Nigeria Premier Football League; the provider unique competition name is EuroMatch Nigeria Premier Football League.",
+                "home_team": "Sporting Lagos",
+                "home_team_alias_basis": "Sporting Lagos is the participant club publishing the fixture; provider label is Sporting Lagos FC.",
+                "away_team": "Rivers United",
+                "away_team_alias_basis": "The official club post and fixtures page identify Rivers United as the opponent.",
+                "note": "The club's current fixtures page lists Rivers United on Wednesday 2 December 2026 at 10:00 at Onikan Stadium; the page does not state a timezone. This does not link the replacement to the provider's 21 November 18:00 UTC row."
+              }
+            },
+            {
+              "source_id": "sportinglagos",
+              "source_family_id": "unresolved:sportinglagos",
+              "independence_status": "unknown",
+              "url": "https://www.sportinglagos.com/matches",
+              "retrieved_at_utc": "2026-11-21T10:03:09Z",
+              "observed_value": "Official club fixtures page lists Sporting Lagos vs Rivers United on Wednesday 2 December 2026 at 10:00, Onikan Stadium.",
+              "observation_note": "First-party club match list; displayed kickoff timezone is not specified and is not converted to UTC.",
+              "event_context": {
+                "competition": "Nigeria Premier Football League",
+                "competition_alias_basis": "The official club page identifies the NPFL in its competition section; the provider's unique competition name is EuroMatch Nigeria Premier Football League.",
+                "home_team": "Sporting Lagos",
+                "home_team_alias_basis": "The official club page lists Sporting Lagos as the home side.",
+                "away_team": "Rivers United",
+                "away_team_alias_basis": "The official club page lists Rivers United as the opponent.",
+                "note": "Local displayed time is 10:00 on 2 December 2026; timezone is not stated. No explicit source-to-provider linkage establishes that this is the same event as the provider's 21 November 18:00 UTC row."
+              }
             }
           ]
         }
@@ -2256,7 +2328,7 @@
       "event_context_review": {
         "reviewed_date_utc": "2026-11-21",
         "derived_status_expected": "insufficient_context",
-        "rationale": "Conflicting secondary reports and no verified source kickoff; event identity and timing remain insufficient.",
+        "rationale": "The timeline is now supported by first-party club evidence: PUNCH's 8 November report describes the NPFL's initial postponement with a new date to follow; Sporting Lagos's 13 November official Instagram post confirms 2 December; and the club's current fixtures page lists Rivers United on 2 December at 10:00 at Onikan Stadium. The page does not state a timezone, and no source links this replacement to the provider's 21 November 18:00 UTC row. Keep insufficient_context; do not count the new date as corroboration of the provider timestamp.",
         "previous_field_outcomes": {
           "home_team": "alias_only",
           "away_team": "match",
