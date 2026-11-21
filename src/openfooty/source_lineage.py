@@ -218,6 +218,11 @@ def validate_source_lineage_registry(
             raise ValueError(
                 "source_family_inventory and provider_independence family sets differ"
             )
+        for source_id, family_id in source_families.items():
+            if inventory_source_ids.get(source_id) != family_id:
+                raise ValueError(
+                    f"source_family_inventory family mismatch for {source_id!r}"
+                )
 
     scope = registry.get("scope", {})
     if inventory is not None and scope.get("full_packet_source_family_count") != len(inventory):
