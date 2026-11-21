@@ -533,7 +533,7 @@ def build_verification_summary(
                         for field in field_category_estimates.values()
                         for result in field.values()
                     )
-                    else "FIELD_SPECIFIC_ESTIMATES_AVAILABLE"
+                    else "FIELD_SPECIFIC_ESTIMABILITY_REPORTED"
                 ),
                 "method": "stratified_srswor_with_finite_population_correction",
                 "reason": (
