@@ -56,6 +56,8 @@ def normalize_match(match: dict, *, expected_shortcut: str) -> dict:
     missing = [field for field in required if field not in match]
     if missing:
         raise ValueError(f"OpenLigaDB match is missing required fields: {missing}")
+    if not isinstance(match["matchID"], int):
+        raise ValueError("OpenLigaDB matchID must be an integer")
     if str(match["leagueShortcut"]).casefold() != expected_shortcut.casefold():
         raise ValueError("OpenLigaDB league shortcut does not match endpoint scope")
     if int(match["leagueSeason"]) != SEASON:
@@ -167,9 +169,9 @@ def collect_seasons(
             row["source_url"] = url
             normalized.append(row)
 
-    ids_by_league: dict[str, set[str]] = {}
-    for row in normalized:
-        ids_by_league.setdefault(row["league_shortcut"], set()).add(row["source_event_id"])
+    all_event_ids = [row["source_event_id"] for row in normalized]
+    if len(all_event_ids) != len(set(all_event_ids)):
+        raise ValueError("OpenLigaDB match IDs are not globally unique across collected competitions")
     report = {
         "report_id": "openligadb_quarantine_collection",
         "generated_at_utc": now,
@@ -184,7 +186,7 @@ def collect_seasons(
         "season": SEASON,
         "competition_count": len(summaries),
         "fixture_count": len(normalized),
-        "unique_source_event_ids": sum(len(values) for values in ids_by_league.values()),
+        "unique_source_event_ids": len(set(all_event_ids)),
         "competitions": summaries,
         "fixtures": normalized,
         "canonical_ingestion": False,
