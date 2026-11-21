@@ -125,6 +125,7 @@ jobs:
           python scripts/validate_probe_state_lineage.py \
             --probe-state data/private-evidence/sportsapipro-match-detail-probe/probe_state.json \
             --sample-manifest data/private-evidence/sportsapipro-probe-sample/fixture_sample_manifest.json \
+            --sample-summary data/private-evidence/sportsapipro-probe-sample/fixture_sample_summary.json \
             --target-manifest "$OUTPUT_DIR/fixture_sample_manifest.json" \
             --expected-sample-run-id "$PROBE_SAMPLE_RUN_ID" \
             --output "$OUTPUT_DIR/probe_state_validated.json"
