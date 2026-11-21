@@ -3756,6 +3756,101 @@
           ]
         }
       }
+    },
+    {
+      "fixture": {
+        "home_team_name": "Nairobi United",
+        "away_team_name": "Tusker FC",
+        "tournament_name": "Premier League",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "sportpesa-league",
+              "source_family_id": "unresolved:sportpesa-league",
+              "independence_status": "unknown",
+              "url": "https://footballkenya.org/sportpesa-league/fixtures",
+              "retrieved_at_utc": "2026-11-21T00:09:00Z",
+              "observed_value": "Nairobi United",
+              "observation_note": "The official SportPesa League fixture calendar lists Nairobi United as the home club against Tusker."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "sportpesa-league",
+              "source_family_id": "unresolved:sportpesa-league",
+              "independence_status": "unknown",
+              "url": "https://footballkenya.org/sportpesa-league/fixtures",
+              "retrieved_at_utc": "2026-11-21T00:09:00Z",
+              "observed_value": "Tusker",
+              "observation_note": "The official calendar uses Tusker; this is the provider's Tusker FC label for the same club."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "sportpesa-league",
+              "source_family_id": "unresolved:sportpesa-league",
+              "independence_status": "unknown",
+              "url": "https://footballkenya.org/sportpesa-league/fixtures",
+              "retrieved_at_utc": "2026-11-21T00:09:00Z",
+              "observed_value": "SportPesa League 2026/27",
+              "observation_note": "The official competition is branded SportPesa League; the provider labels it Premier League."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "sportpesa-league",
+              "source_family_id": "unresolved:sportpesa-league",
+              "independence_status": "unknown",
+              "url": "https://footballkenya.org/sportpesa-league/fixtures",
+              "retrieved_at_utc": "2026-11-21T00:09:00Z",
+              "observed_value": "Kenya's top flight since 1963",
+              "observation_note": "The official league page identifies the competition as Kenya's national top flight."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "mismatch",
+          "evidence": [
+            {
+              "source_id": "sportpesa-league",
+              "source_family_id": "unresolved:sportpesa-league",
+              "independence_status": "unknown",
+              "url": "https://footballkenya.org/sportpesa-league/fixtures",
+              "retrieved_at_utc": "2026-11-21T00:09:00Z",
+              "observed_value": "Wednesday 2 December 2026, 16:00 EAT — Nairobi United vs Tusker",
+              "observation_note": "The current official fixture calendar schedules the pairing for 2 December at 16:00 EAT (13:00 UTC), not the provider snapshot's 21 November 12:00 UTC."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "adjudication": "scheduled",
+          "evidence": [
+            {
+              "source_id": "sportpesa-league",
+              "source_family_id": "unresolved:sportpesa-league",
+              "independence_status": "unknown",
+              "url": "https://footballkenya.org/sportpesa-league/fixtures",
+              "retrieved_at_utc": "2026-11-21T00:09:00Z",
+              "observed_value": "Matchweek 8: Nairobi United vs Tusker, Wednesday 2 December 2026",
+              "observation_note": "The official calendar lists the fixture as upcoming with no result, supporting scheduled status rather than a completed match."
+            }
+          ]
+        }
+      }
     }
   ]
 }
