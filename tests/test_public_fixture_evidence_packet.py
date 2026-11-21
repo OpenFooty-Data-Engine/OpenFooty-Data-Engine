@@ -81,7 +81,7 @@ def test_packet_has_expected_publisher_family_count_after_alias_grouping():
         for result in case["field_results"].values()
         for evidence in result.get("evidence", [])
     }
-    assert len(families) == 74
+    assert len(families) == 76
 
 
 
@@ -243,6 +243,29 @@ def test_every_packet_source_family_has_a_lineage_register_entry():
     )
 
     assert families == registered
+
+
+def test_three_partial_country_fields_have_official_federation_evidence():
+    packet = json.loads(PACKET.read_text(encoding="utf-8"))
+    cases = {
+        item["fixture"]["home_team_name"]: item
+        for item in packet["cases"]
+    }
+
+    chadlington = cases["Chadlington"]["field_results"]["country"]
+    assert chadlington["outcome"] == "match"
+    assert {item["source_id"] for item in chadlington["evidence"]} == {
+        "witney-league",
+        "the-fa",
+    }
+
+    chios = cases["AO Pyrgos Pyrgiou"]["field_results"]["country"]
+    assert chios["outcome"] == "match"
+    assert "epo" in {item["source_id"] for item in chios["evidence"]}
+
+    macedonia = cases["AMS Nikopoli B"]["field_results"]["country"]
+    assert macedonia["outcome"] == "match"
+    assert "epo" in {item["source_id"] for item in macedonia["evidence"]}
 
 def test_carshalton_aveley_alias_preserves_exact_provider_fixture_key():
     packet = json.loads(PACKET.read_text(encoding="utf-8"))
