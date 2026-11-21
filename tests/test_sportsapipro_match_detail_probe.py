@@ -139,8 +139,9 @@ def test_probe_uses_full_bounded_rotation_and_records_provenance_fields(tmp_path
     assert all("odds" not in path for path in report["event_level_candidate_provenance_paths_seen"])
     saved = json.loads((tmp_path / "out" / "match_detail_probe_report.json").read_text())
     assert saved["results"][0]["identifier_candidates"]["customId"].startswith("custom-")
-    assert saved["results"][0]["identifier_candidates"]["season.id"] == 57777
-    assert saved["results"][0]["season_metadata"]["season_id"] == 57777
+    expected_season_id = 777 + int(saved["results"][0]["sample"]["tournament_id"])
+    assert saved["results"][0]["identifier_candidates"]["season.id"] == expected_season_id
+    assert saved["results"][0]["season_metadata"]["season_id"] == expected_season_id
     assert report["season_metadata_summary"]["season_id_found_this_run"] == 40
     assert report["season_metadata_summary"]["remaining_unique_tournament_count"] == 10
     assert report["selected_unique_tournament_count"] == 40
