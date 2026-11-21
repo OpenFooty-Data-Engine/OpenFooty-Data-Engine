@@ -75,18 +75,17 @@ jobs:
             --name "sportsapipro-stratified-fixture-sample-$SAMPLE_RUN_ID" \
             --dir data/private-l9
 
-      - name: Locate previous successful detail-probe state
+      - name: Locate latest completed detail-probe run
         id: previous
-        if: steps.source_gate.outputs.enabled == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          run_id="$(gh run list --workflow sportsapipro-match-detail-probe.yml --branch main --status completed --limit 20 --json databaseId,conclusion --jq '[.[] | select(.conclusion == "success")][0].databaseId // ""')"
+          run_id="$(gh run list --workflow sportsapipro-match-detail-probe.yml --branch main --status completed --limit 20 --json databaseId --jq '.[0].databaseId // ""')"
           echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
           echo "previous_successful_probe_run_id=$run_id"
 
       - name: Download previous probe state
-        if: steps.source_gate.outputs.enabled == 'true' && steps.previous.outputs.run_id != ''
+        if: steps.previous.outputs.run_id != ''
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
@@ -147,6 +146,12 @@ jobs:
       - name: Record disabled source state
         if: steps.source_gate.outputs.enabled != 'true'
         run: |
+          mkdir -p data/qualification/sportsapipro-match-details
+          if [[ -f data/previous-probe/probe_state.json ]]; then
+            cp data/previous-probe/probe_state.json data/qualification/sportsapipro-match-details/probe_state.json
+          else
+            printf '{"schema_version":1,"attempted_event_ids":[],"successful_event_ids":[],"failed_event_ids":[]}\\n' > data/qualification/sportsapipro-match-details/probe_state.json
+          fi
           python -m openfooty.source_skip_records \
             --source-id sportsapipro \
             --operation qualification \
