@@ -15,6 +15,21 @@ from typing import Any
 RESOLVED_OUTCOMES = {"match", "alias_only"}
 CONFLICT_OUTCOMES = {"mismatch"}
 UNCERTAIN_OUTCOMES = {"uncertain", "not_found"}
+ISO_ALPHA2_CODES = frozenset(
+    """
+    AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ
+    BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR
+    CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR
+    GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU
+    ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ
+    LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ
+    MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF
+    PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI
+    SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TJ TK TL TM TN TO TR TT
+    TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW
+    """.split()
+)
+NONSTANDARD_COUNTRY_CODES = {"EN", "NX", "WA", "XK"}
 
 
 def normalize_identity_name(value: object) -> str:
@@ -143,7 +158,65 @@ def _entity_entry(
     else:
         status = "unverified"
 
-    if status in {"evidence_supported", "alias_resolved"} and canonical_name:
+    alias_names: list[str] = []
+    if entity_type == "country":
+        code = str(source_native_id or "").upper()
+        alias_names = sorted(set(native_names + evidence_values))
+        has_conflict = any(outcome in CONFLICT_OUTCOMES for outcome in outcomes)
+        has_uncertainty = any(outcome in UNCERTAIN_OUTCOMES for outcome in outcomes)
+        has_evidence = any(outcome in RESOLVED_OUTCOMES for outcome in outcomes)
+        if code in ISO_ALPHA2_CODES and not has_conflict and not has_uncertainty and has_evidence:
+            status = (
+                "evidence_supported"
+                if any(outcome == "match" for outcome in outcomes)
+                else "alias_resolved"
+            )
+            canonical_name = (
+                native_names[0] if native_names
+                else candidates[0] if candidates
+                else code
+            )
+            canonical_id = f"country:{code}"
+            reason = (
+                "The source-native code is a valid ISO 3166-1 alpha-2 identifier; "
+                "name variants are retained as aliases and the code is the canonical key."
+            )
+        elif code and code not in ISO_ALPHA2_CODES and not has_conflict and not has_uncertainty and has_evidence:
+            status = "alias_review"
+            canonical_name = None
+            canonical_id = None
+            if code in NONSTANDARD_COUNTRY_CODES:
+                reason = (
+                    f"The provider country code {code} is non-standard; an explicit "
+                    "subdivision or country crosswalk is required before promotion."
+                )
+            else:
+                reason = (
+                    f"The provider country code {code} is not in the ISO alpha-2 "
+                    "allowlist; an explicit country crosswalk is required before promotion."
+                )
+        elif not code:
+            status = "missing_source_identifier"
+            canonical_name = None
+            canonical_id = None
+            reason = "The provider country code is missing."
+        elif has_conflict:
+            status = "held_conflict"
+            canonical_name = None
+            canonical_id = None
+            reason = "At least one country observation reports a confirmed mismatch."
+        elif has_uncertainty:
+            status = "held_uncertain"
+            canonical_name = None
+            canonical_id = None
+            reason = "Country evidence is uncertain or could not find an authoritative match."
+        else:
+            status = "unverified"
+            canonical_name = None
+            canonical_id = None
+            reason = "No evidence-backed country-code mapping is available."
+
+    if status in {"evidence_supported", "alias_resolved"} and canonical_name and not canonical_id:
         country_scope = countries[0] if countries else scope
         canonical_id = _canonical_id(entity_type, country_scope, canonical_name)
 
@@ -156,6 +229,7 @@ def _entity_entry(
         "country_scope": countries[0] if len(countries) == 1 else countries,
         "canonical_id": canonical_id,
         "canonical_name": canonical_name,
+        "alias_names": alias_names,
         "resolution_status": status,
         "reason": reason,
         "evidence_refs": refs,
@@ -401,6 +475,11 @@ def build_identity_resolution_outputs(
             "resolution_status": resolution_status,
             "reason": reason,
             "status_verification_outcome": status_outcome,
+            "kickoff_verification_outcome": kickoff_outcome,
+            "identity_field_outcomes": {
+                name: fields.get(name, {}).get("outcome", "not_checked")
+                for name in ("home_team", "away_team", "competition", "country")
+            },
             "evidence_refs": evidence_refs,
             "original_observation_sha256": _json_hash(original),
             "original_observation": original,
@@ -441,12 +520,16 @@ def build_identity_resolution_outputs(
     ))
     counts_by_type = Counter(item["entity_type"] for item in queue_items)
     counts_by_status = Counter(item["resolution_status"] for item in queue_items)
+    register_counts_by_type = Counter(item["entity_type"] for item in register_entities)
+    register_counts_by_status = Counter(item["resolution_status"] for item in register_entities)
     summary = {
         "source_id": source_id,
         "generated_at_utc": timestamp,
         "frame_sha256": manifest.get("frame_sha256"),
         "sample_size": len(sample),
         "identity_register_entries": len(register_entities),
+        "register_counts_by_entity_type": dict(sorted(register_counts_by_type.items())),
+        "register_counts_by_status": dict(sorted(register_counts_by_status.items())),
         "unresolved_queue_items": len(queue_items),
         "queue_counts_by_entity_type": dict(sorted(counts_by_type.items())),
         "queue_counts_by_status": dict(sorted(counts_by_status.items())),
