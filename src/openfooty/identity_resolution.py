@@ -1,0 +1,471 @@
+"""Build a private, evidence-backed identity register and unresolved queue.
+
+The builder is offline-only. It never fuzzy-matches names, never invents source
+IDs, and never assigns a canonical ID without supporting evidence.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import unicodedata
+from collections import Counter, defaultdict
+from datetime import datetime, timezone
+from typing import Any
+
+RESOLVED_OUTCOMES = {"match", "alias_only"}
+CONFLICT_OUTCOMES = {"mismatch"}
+UNCERTAIN_OUTCOMES = {"uncertain", "not_found"}
+
+
+def normalize_identity_name(value: object) -> str:
+    text = unicodedata.normalize("NFKD", str(value or ""))
+    text = "".join(char for char in text if not unicodedata.combining(char))
+    text = text.casefold()
+    text = re.sub(r"[^a-z0-9]+", " ", text)
+    return " ".join(text.split())
+
+
+def _json_hash(value: object) -> str:
+    payload = json.dumps(
+        value, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+    ).encode("utf-8")
+    return hashlib.sha256(payload).hexdigest()
+
+
+def _canonical_id(entity_type: str, scope: str, canonical_name: str) -> str:
+    payload = f"{entity_type}|{scope}|{normalize_identity_name(canonical_name)}"
+    return f"{entity_type}:{hashlib.sha256(payload.encode('utf-8')).hexdigest()[:20]}"
+
+
+def _evidence_refs(occurrences: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    unique: dict[tuple[str, ...], dict[str, Any]] = {}
+    for occurrence in occurrences:
+        for evidence in occurrence.get("evidence", []):
+            key = (
+                str(evidence.get("source_id", "")),
+                str(evidence.get("source_family_id", "")),
+                str(evidence.get("url", "")),
+                str(evidence.get("retrieved_at_utc", "")),
+                str(evidence.get("observed_value", "")),
+            )
+            unique[key] = {
+                field: evidence[field]
+                for field in (
+                    "source_id",
+                    "source_family_id",
+                    "url",
+                    "independence_status",
+                    "retrieved_at_utc",
+                    "observed_value",
+                    "observation_note",
+                )
+                if field in evidence
+            }
+    return [unique[key] for key in sorted(unique)]
+
+
+def _queue_priority(status: str) -> str:
+    if status in {"ambiguous", "held_conflict"}:
+        return "high"
+    if status in {
+        "alias_review",
+        "held_uncertain",
+        "missing_source_identifier",
+        "missing_season_metadata",
+    }:
+        return "medium"
+    return "low"
+
+
+def _entity_entry(
+    *,
+    entity_type: str,
+    source_id: str,
+    source_native_id: object,
+    source_native_names: list[str],
+    country_codes: list[str],
+    occurrences: list[dict[str, Any]],
+    scope: str = "",
+) -> dict[str, Any]:
+    native_names = sorted({name.strip() for name in source_native_names if name.strip()})
+    countries = sorted({code.upper() for code in country_codes if code})
+    outcomes = [str(item.get("outcome", "not_checked")) for item in occurrences]
+    evidence_values = [
+        str(evidence.get("observed_value", "")).strip()
+        for item in occurrences
+        if item.get("outcome") in RESOLVED_OUTCOMES
+        for evidence in item.get("evidence", [])
+        if str(evidence.get("observed_value", "")).strip()
+    ]
+    normalized_candidates = {
+        normalize_identity_name(value): value for value in evidence_values
+    }
+    candidates = [normalized_candidates[key] for key in sorted(normalized_candidates)]
+    refs = _evidence_refs(occurrences)
+    original_observations = [
+        item["original_observation"] for item in occurrences
+        if "original_observation" in item
+    ]
+    status = "unverified"
+    canonical_name = None
+    canonical_id = None
+    reason = "No supporting evidence has been recorded for this source-native identity."
+
+    if not source_native_id:
+        status = "missing_source_identifier"
+        reason = "The source-native entity identifier is absent from the retained observation."
+    elif len(native_names) > 1 or len(countries) > 1 or len(candidates) > 1:
+        status = "ambiguous"
+        reason = (
+            "The same source-native identifier has conflicting names, country scopes, "
+            "or independently observed canonical-name candidates; no mapping was promoted."
+        )
+    elif any(outcome in CONFLICT_OUTCOMES for outcome in outcomes):
+        status = "held_conflict"
+        reason = "At least one evidence record reports a confirmed identity mismatch."
+    elif any(outcome in UNCERTAIN_OUTCOMES for outcome in outcomes):
+        status = "held_uncertain"
+        reason = "At least one evidence record is uncertain or could not find an authoritative match."
+    elif any(outcome == "alias_only" for outcome in outcomes):
+        if len(candidates) == 1:
+            status = "alias_resolved"
+            canonical_name = candidates[0]
+            reason = "A documented alias is supported by retained evidence; the mapping remains traceable."
+        else:
+            status = "alias_review"
+            reason = "An alias outcome exists but no single canonical-name candidate is available."
+    elif any(outcome == "match" for outcome in outcomes) and len(candidates) == 1:
+        status = "evidence_supported"
+        canonical_name = candidates[0]
+        reason = "An exact identity match is supported by retained source evidence."
+    else:
+        status = "unverified"
+
+    if status in {"evidence_supported", "alias_resolved"} and canonical_name:
+        country_scope = countries[0] if countries else scope
+        canonical_id = _canonical_id(entity_type, country_scope, canonical_name)
+
+    observation_hash = _json_hash(original_observations)
+    return {
+        "entity_type": entity_type,
+        "source_id": source_id,
+        "source_native_id": str(source_native_id) if source_native_id else None,
+        "source_native_name": native_names[0] if len(native_names) == 1 else native_names,
+        "country_scope": countries[0] if len(countries) == 1 else countries,
+        "canonical_id": canonical_id,
+        "canonical_name": canonical_name,
+        "resolution_status": status,
+        "reason": reason,
+        "evidence_refs": refs,
+        "original_observation_sha256": observation_hash,
+        "original_observations": original_observations,
+    }
+
+
+def _queue_item(entry: dict[str, Any]) -> dict[str, Any]:
+    item = dict(entry)
+    item["priority"] = _queue_priority(entry["resolution_status"])
+    item["queue_status"] = "open"
+    return item
+
+
+def build_identity_resolution_outputs(
+    manifest: dict[str, Any],
+    records: list[dict[str, Any]],
+    *,
+    generated_at_utc: str | None = None,
+) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
+    """Return a resolved register, unresolved queue and compact summary."""
+    sample = manifest.get("sample")
+    if not isinstance(sample, list) or not sample:
+        raise ValueError("Manifest must contain a non-empty sample list")
+    if not isinstance(records, list):
+        raise ValueError("Verification records must be a list")
+
+    sample_by_id = {str(row.get("event_id", "")): row for row in sample}
+    if "" in sample_by_id or len(sample_by_id) != len(sample):
+        raise ValueError("Manifest has a missing or duplicate event_id")
+    records_by_id = {str(row.get("event_id", "")): row for row in records}
+    if "" in records_by_id or len(records_by_id) != len(records):
+        raise ValueError("Verification records have a missing or duplicate event_id")
+    if set(records_by_id) != set(sample_by_id):
+        raise ValueError("Verification records must cover the exact manifest sample")
+
+    source_id = str(manifest.get("source_id", "unknown"))
+    team_occurrences: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    competition_occurrences: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    country_occurrences: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    competition_seasons: dict[str, list[dict[str, Any]]] = defaultdict(list)
+
+    for event_id, original in sample_by_id.items():
+        record = records_by_id[event_id]
+        fields = record.get("field_results", {})
+        for side in ("home", "away"):
+            field_name = f"{side}_team"
+            field_result = fields.get(field_name, {})
+            native_id = original.get(f"{side}_team_id")
+            occurrence = {
+                "outcome": field_result.get("outcome", "not_checked"),
+                "evidence": field_result.get("evidence", []),
+                "source_native_name": original.get(f"{side}_team_name", ""),
+                "country_alpha2": original.get("country_alpha2", ""),
+                "event_id": event_id,
+                "original_observation": original,
+            }
+            team_occurrences[str(native_id or "")].append(occurrence)
+
+        competition_id = str(original.get("unique_tournament_id") or "")
+        competition_field = fields.get("competition", {})
+        competition_occurrences[competition_id].append({
+            "outcome": competition_field.get("outcome", "not_checked"),
+            "evidence": competition_field.get("evidence", []),
+            "source_native_name": original.get("unique_tournament_name")
+            or original.get("tournament_name", ""),
+            "country_alpha2": original.get("country_alpha2", ""),
+            "event_id": event_id,
+            "original_observation": original,
+        })
+
+        country_id = str(original.get("country_alpha2") or "")
+        country_field = fields.get("country", {})
+        country_occurrences[country_id].append({
+            "outcome": country_field.get("outcome", "not_checked"),
+            "evidence": country_field.get("evidence", []),
+            "source_native_name": original.get("country_name", ""),
+            "country_alpha2": country_id,
+            "event_id": event_id,
+            "original_observation": original,
+        })
+
+        season_scope_id = str(original.get("tournament_id") or "")
+        competition_seasons[season_scope_id].append(original)
+
+    register_entities: list[dict[str, Any]] = []
+    queue_items: list[dict[str, Any]] = []
+    team_map: dict[tuple[str, str], dict[str, Any]] = {}
+    competition_map: dict[str, dict[str, Any]] = {}
+    country_map: dict[str, dict[str, Any]] = {}
+
+    for native_id, occurrences in sorted(team_occurrences.items()):
+        names = [str(item.get("source_native_name", "")) for item in occurrences]
+        countries = [str(item.get("country_alpha2", "")) for item in occurrences]
+        entry = _entity_entry(
+            entity_type="team",
+            source_id=source_id,
+            source_native_id=native_id,
+            source_native_names=names,
+            country_codes=countries,
+            occurrences=occurrences,
+        )
+        if entry["resolution_status"] in {"evidence_supported", "alias_resolved"}:
+            register_entities.append(entry)
+            country = entry["country_scope"]
+            team_map[(native_id, str(country))] = entry
+        else:
+            queue_items.append(_queue_item(entry))
+
+    for native_id, occurrences in sorted(competition_occurrences.items()):
+        names = [str(item.get("source_native_name", "")) for item in occurrences]
+        countries = [str(item.get("country_alpha2", "")) for item in occurrences]
+        entry = _entity_entry(
+            entity_type="competition",
+            source_id=source_id,
+            source_native_id=native_id,
+            source_native_names=names,
+            country_codes=countries,
+            occurrences=occurrences,
+        )
+        if entry["resolution_status"] in {"evidence_supported", "alias_resolved"}:
+            register_entities.append(entry)
+            competition_map[native_id] = entry
+        else:
+            queue_items.append(_queue_item(entry))
+
+    for native_id, occurrences in sorted(country_occurrences.items()):
+        names = [str(item.get("source_native_name", "")) for item in occurrences]
+        entry = _entity_entry(
+            entity_type="country",
+            source_id=source_id,
+            source_native_id=native_id,
+            source_native_names=names,
+            country_codes=[native_id],
+            occurrences=occurrences,
+            scope=native_id,
+        )
+        if entry["resolution_status"] in {"evidence_supported", "alias_resolved"}:
+            entry["canonical_id"] = f"country:{native_id.upper()}"
+            register_entities.append(entry)
+            country_map[native_id] = entry
+        else:
+            queue_items.append(_queue_item(entry))
+
+    # The sample contains tournament IDs but no explicit season_id or season label.
+    # Preserve each season-scoped tournament ID in the queue rather than infer a season.
+    for native_id, observations in sorted(competition_seasons.items()):
+        if not native_id:
+            continue
+        first = observations[0]
+        season_entry = {
+            "entity_type": "competition_season",
+            "source_id": source_id,
+            "source_native_id": native_id,
+            "source_native_name": first.get("tournament_name"),
+            "country_scope": first.get("country_alpha2"),
+            "canonical_id": None,
+            "canonical_name": None,
+            "resolution_status": "missing_season_metadata",
+            "reason": (
+                "The retained sample exposes tournament_id but no explicit season_id "
+                "or season label; the competition-season crosswalk must remain unresolved."
+            ),
+            "evidence_refs": [],
+            "original_observation_sha256": _json_hash(observations),
+            "original_observations": observations,
+        }
+        queue_items.append(_queue_item(season_entry))
+
+    for event_id, original in sorted(sample_by_id.items()):
+        record = records_by_id[event_id]
+        fields = record.get("field_results", {})
+        home_id = str(original.get("home_team_id") or "")
+        away_id = str(original.get("away_team_id") or "")
+        competition_id = str(original.get("unique_tournament_id") or "")
+        country_id = str(original.get("country_alpha2") or "")
+        home = team_map.get((home_id, country_id))
+        away = team_map.get((away_id, country_id))
+        competition = competition_map.get(competition_id)
+        country = country_map.get(country_id)
+        kickoff_outcome = fields.get("kickoff_utc", {}).get("outcome", "not_checked")
+        identity_outcomes = [
+            fields.get(name, {}).get("outcome", "not_checked")
+            for name in ("home_team", "away_team", "competition", "country")
+        ]
+        status_outcome = fields.get("status", {}).get("outcome", "not_checked")
+        evidence = [
+            occurrence
+            for name in ("home_team", "away_team", "competition", "country", "kickoff_utc", "status")
+            for occurrence in [{
+                "outcome": fields.get(name, {}).get("outcome", "not_checked"),
+                "evidence": fields.get(name, {}).get("evidence", []),
+            }]
+        ]
+        evidence_refs = _evidence_refs(evidence)
+        canonical_fixture_id = None
+        resolution_status = "unverified"
+        reason = "No complete evidence-backed team, competition, country and kickoff crosswalk exists."
+
+        if any(outcome == "mismatch" for outcome in identity_outcomes) or kickoff_outcome == "mismatch":
+            resolution_status = "held_conflict"
+            reason = "At least one required fixture-identity field has a confirmed mismatch."
+        elif any(outcome in UNCERTAIN_OUTCOMES for outcome in identity_outcomes) or kickoff_outcome in UNCERTAIN_OUTCOMES:
+            resolution_status = "held_uncertain"
+            reason = "At least one required fixture-identity field is uncertain or not found."
+        elif (
+            home and away and competition and country
+            and kickoff_outcome == "match"
+        ):
+            canonical_fixture_id = _canonical_id(
+                "fixture",
+                str(competition["canonical_id"]),
+                "|".join([
+                    str(home["canonical_id"]),
+                    str(away["canonical_id"]),
+                    str(competition["canonical_id"]),
+                    str(original.get("kickoff_utc", "")),
+                ]),
+            )
+            resolution_status = "evidence_supported"
+            reason = "Ordered teams, competition, country and UTC kickoff have evidence-backed identity mappings."
+        elif any(outcome == "alias_only" for outcome in identity_outcomes):
+            resolution_status = "alias_review"
+            reason = "One or more identity fields rely on alias-only evidence and lack a completed canonical crosswalk."
+        elif any(outcome == "not_checked" for outcome in identity_outcomes) or kickoff_outcome == "not_checked":
+            resolution_status = "unverified"
+
+        fixture_entry = {
+            "entity_type": "fixture",
+            "source_id": source_id,
+            "source_native_id": event_id,
+            "source_native_name": (
+                f"{original.get('home_team_name', '')} vs {original.get('away_team_name', '')}"
+            ),
+            "country_scope": country_id,
+            "canonical_id": canonical_fixture_id,
+            "canonical_name": (
+                f"{home.get('canonical_name')} vs {away.get('canonical_name')}"
+                if canonical_fixture_id and home and away else None
+            ),
+            "resolution_status": resolution_status,
+            "reason": reason,
+            "status_verification_outcome": status_outcome,
+            "evidence_refs": evidence_refs,
+            "original_observation_sha256": _json_hash(original),
+            "original_observation": original,
+        }
+        if canonical_fixture_id:
+            register_entities.append(fixture_entry)
+        else:
+            queue_items.append(_queue_item(fixture_entry))
+
+        if status_outcome not in {"match", "alias_only"}:
+            queue_items.append(_queue_item({
+                "entity_type": "fixture_status",
+                "source_id": source_id,
+                "source_native_id": event_id,
+                "source_native_name": fixture_entry["source_native_name"],
+                "country_scope": country_id,
+                "canonical_id": None,
+                "canonical_name": None,
+                "resolution_status": (
+                    "held_conflict" if status_outcome == "mismatch"
+                    else "held_uncertain" if status_outcome in UNCERTAIN_OUTCOMES
+                    else "unverified"
+                ),
+                "reason": f"Fixture status outcome is {status_outcome}.",
+                "status_verification_outcome": status_outcome,
+                "evidence_refs": _evidence_refs([{
+                    "outcome": status_outcome,
+                    "evidence": fields.get("status", {}).get("evidence", []),
+                }]),
+                "original_observation_sha256": _json_hash(original),
+                "original_observation": original,
+            }))
+
+    timestamp = generated_at_utc or datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+    register_entities.sort(key=lambda item: (item["entity_type"], str(item["source_native_id"])))
+    queue_items.sort(key=lambda item: (
+        item["entity_type"], str(item.get("source_native_id") or ""), item["resolution_status"]
+    ))
+    counts_by_type = Counter(item["entity_type"] for item in queue_items)
+    counts_by_status = Counter(item["resolution_status"] for item in queue_items)
+    summary = {
+        "source_id": source_id,
+        "generated_at_utc": timestamp,
+        "frame_sha256": manifest.get("frame_sha256"),
+        "sample_size": len(sample),
+        "identity_register_entries": len(register_entities),
+        "unresolved_queue_items": len(queue_items),
+        "queue_counts_by_entity_type": dict(sorted(counts_by_type.items())),
+        "queue_counts_by_status": dict(sorted(counts_by_status.items())),
+        "provider_requests_attempted": 0,
+    }
+    register = {
+        "schema_version": "1.0",
+        "source_id": source_id,
+        "generated_at_utc": timestamp,
+        "frame_sha256": manifest.get("frame_sha256"),
+        "sample_size": len(sample),
+        "entities": register_entities,
+        "provider_requests_attempted": 0,
+    }
+    queue = {
+        "schema_version": "1.0",
+        "source_id": source_id,
+        "generated_at_utc": timestamp,
+        "frame_sha256": manifest.get("frame_sha256"),
+        "sample_size": len(sample),
+        "items": queue_items,
+        "provider_requests_attempted": 0,
+    }
+    return register, queue, summary
