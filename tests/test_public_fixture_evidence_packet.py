@@ -21,7 +21,7 @@ PACKET = (
 def test_public_evidence_packet_has_unique_fixture_keys_and_valid_fields():
     packet = json.loads(PACKET.read_text(encoding="utf-8"))
     cases = packet["cases"]
-    assert len(cases) == 57
+    assert len(cases) == 61
 
     keys = []
     source_families = {}
@@ -81,7 +81,7 @@ def test_packet_has_expected_publisher_family_count_after_alias_grouping():
         for result in case["field_results"].values()
         for evidence in result.get("evidence", [])
     }
-    assert len(families) == 67
+    assert len(families) == 68
 
 
 
@@ -101,6 +101,24 @@ def test_new_official_fixture_cases_preserve_alias_and_uncertainty_outcomes():
     assert dibba["away_team"]["outcome"] == "alias_only"
     assert dibba["competition"]["outcome"] == "alias_only"
     assert dibba["status"]["outcome"] == "match"
+
+    andorra = cases["UE Santa Coloma"]["field_results"]
+    assert andorra["away_team"]["outcome"] == "alias_only"
+    assert andorra["kickoff_utc"]["outcome"] == "match"
+
+    albania = cases["Partizani U17"]["field_results"]
+    assert albania["kickoff_utc"]["outcome"] == "uncertain"
+    assert albania["status"]["outcome"] == "match"
+
+    armenia = cases["FC Ararat"]["field_results"]
+    assert armenia["away_team"]["outcome"] == "alias_only"
+    assert armenia["competition"]["outcome"] == "alias_only"
+    assert armenia["kickoff_utc"]["outcome"] == "match"
+
+    argentina = cases["Talleres Remedios de Escalada"]["field_results"]
+    assert argentina["home_team"]["outcome"] == "alias_only"
+    assert argentina["competition"]["outcome"] == "alias_only"
+    assert argentina["kickoff_utc"]["outcome"] == "match"
 
     spartak = cases["FK Spartak Varna"]["field_results"]
     assert spartak["home_team"]["outcome"] == "alias_only"
@@ -167,6 +185,7 @@ def test_new_official_fixture_cases_preserve_alias_and_uncertainty_outcomes():
         "unresolved:royalgazette",
         "unresolved:orientepetrolero",
         "unresolved:diez",
+        "unresolved:ffa",
     }.issubset(new_families)
 
 
