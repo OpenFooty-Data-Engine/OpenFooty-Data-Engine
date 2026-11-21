@@ -385,3 +385,110 @@ def test_explicit_alias_mapping_is_rejected_without_same_event_context():
 
     with pytest.raises(ValueError, match="alias_only outcome is not allowed for event context insufficient_context"):
         _build_validated([sample], [record])
+
+
+def _probe_state(tournament_id: str = "10") -> dict:
+    return {
+        "schema_version": 1,
+        "source_id": "sportsapipro",
+        "resolved_season_tournament_ids": [tournament_id],
+        "season_metadata_by_tournament_id": {
+            tournament_id: {
+                "season_id": 2026,
+                "season_name": "2026/27",
+                "season_year": "2026",
+                "tournament_id": tournament_id,
+                "unique_tournament_id": 100,
+                "event_id": "100",
+                "retrieved_at_utc": "2026-11-21T11:45:00Z",
+            }
+        },
+    }
+
+
+def test_same_provider_probe_metadata_is_attached_without_canonical_resolution():
+    manifest = {
+        "source_id": "sportsapipro",
+        "frame_sha256": "a" * 64,
+        "sample": [_sample()],
+    }
+    register, queue, summary = build_identity_resolution_outputs(
+        manifest,
+        [_record()],
+        probe_state=_probe_state(),
+        generated_at_utc="2026-11-21T12:00:00Z",
+    )
+
+    season = next(
+        item for item in queue["items"]
+        if item["entity_type"] == "competition_season"
+    )
+    assert season["resolution_status"] == "source_metadata_observed_unmapped"
+    assert season["canonical_id"] is None
+    assert season["canonical_mapping_status"] == "unresolved"
+    assert season["source_metadata"] == {
+        "provenance_class": "same_provider_metadata",
+        "source_id": "sportsapipro",
+        "source_native_tournament_id": "10",
+        "source_native_season_id": "2026",
+        "season_name": "2026/27",
+        "season_year": "2026",
+        "unique_tournament_id": 100,
+        "event_id": "100",
+        "retrieved_at_utc": "2026-11-21T11:45:00Z",
+    }
+    assert not any(
+        item["entity_type"] == "competition_season"
+        for item in register["entities"]
+    )
+    assert summary["source_metadata_observed_competition_season_count"] == 1
+    assert summary["provider_requests_attempted"] == 0
+    assert queue["provider_requests_attempted"] == 0
+
+
+def test_probe_metadata_from_wrong_source_is_rejected():
+    manifest = {
+        "source_id": "sportsapipro",
+        "frame_sha256": "a" * 64,
+        "sample": [_sample()],
+    }
+    state = _probe_state()
+    state["source_id"] = "another-provider"
+
+    with pytest.raises(ValueError, match="accepted only for source_id sportsapipro"):
+        build_identity_resolution_outputs(manifest, [_record()], probe_state=state)
+
+
+def test_probe_metadata_tournament_key_mismatch_is_rejected():
+    manifest = {
+        "source_id": "sportsapipro",
+        "frame_sha256": "a" * 64,
+        "sample": [_sample()],
+    }
+    state = _probe_state()
+    state["season_metadata_by_tournament_id"]["10"]["tournament_id"] = "999"
+
+    with pytest.raises(ValueError, match="does not match mapping key 10"):
+        build_identity_resolution_outputs(manifest, [_record()], probe_state=state)
+
+
+def test_probe_metadata_for_unknown_tournament_is_reported_not_joined():
+    manifest = {
+        "source_id": "sportsapipro",
+        "frame_sha256": "a" * 64,
+        "sample": [_sample()],
+    }
+    state = _probe_state("999")
+    _, queue, summary = build_identity_resolution_outputs(
+        manifest, [_record()], probe_state=state
+    )
+
+    season = next(
+        item for item in queue["items"]
+        if item["entity_type"] == "competition_season"
+    )
+    assert season["resolution_status"] == "missing_season_metadata"
+    assert season["canonical_id"] is None
+    assert summary["unmatched_probe_season_metadata"] == [
+        {"tournament_id": "999", "season_id": 2026, "event_id": "100"}
+    ]

@@ -97,6 +97,7 @@ def _queue_priority(status: str) -> str:
         "held_uncertain",
         "missing_source_identifier",
         "missing_season_metadata",
+        "source_metadata_observed_unmapped",
     }:
         return "medium"
     return "low"
@@ -326,11 +327,76 @@ def _queue_item(entry: dict[str, Any]) -> dict[str, Any]:
     return item
 
 
+def _validated_probe_season_metadata(
+    probe_state: dict[str, Any] | None,
+    *,
+    source_id: str,
+    sample_tournament_ids: set[str],
+) -> tuple[dict[str, dict[str, Any]], str | None, list[dict[str, Any]]]:
+    """Validate same-provider season observations without canonicalizing them."""
+    if probe_state is None:
+        return {}, None, []
+    if not isinstance(probe_state, dict):
+        raise ValueError("Probe state must be a JSON object")
+    if probe_state.get("schema_version") != 1:
+        raise ValueError("Probe state schema_version must be 1")
+
+    metadata_by_tournament = probe_state.get("season_metadata_by_tournament_id", {})
+    resolved_ids = probe_state.get("resolved_season_tournament_ids", [])
+    if not isinstance(metadata_by_tournament, dict):
+        raise ValueError("Probe state season_metadata_by_tournament_id must be an object")
+    if not isinstance(resolved_ids, list):
+        raise ValueError("Probe state resolved_season_tournament_ids must be a list")
+
+    normalized_resolved = {str(value) for value in resolved_ids}
+    normalized_metadata: dict[str, dict[str, Any]] = {}
+    for raw_key, raw_metadata in metadata_by_tournament.items():
+        key = str(raw_key).strip()
+        if not key:
+            raise ValueError("Probe state contains an empty tournament ID key")
+        if not isinstance(raw_metadata, dict):
+            raise ValueError(f"Probe metadata for tournament {key} must be an object")
+        if str(raw_metadata.get("tournament_id", "")).strip() != key:
+            raise ValueError(
+                f"Probe metadata tournament_id does not match mapping key {key}"
+            )
+        if raw_metadata.get("season_id") in (None, ""):
+            raise ValueError(f"Probe metadata for tournament {key} has no season_id")
+        if key not in normalized_resolved:
+            raise ValueError(
+                f"Probe metadata for tournament {key} is absent from resolved_season_tournament_ids"
+            )
+        if not raw_metadata.get("event_id") or not raw_metadata.get("retrieved_at_utc"):
+            raise ValueError(
+                f"Probe metadata for tournament {key} lacks event_id or retrieved_at_utc"
+            )
+        normalized_metadata[key] = dict(raw_metadata)
+
+    if normalized_metadata and (
+        source_id != "sportsapipro" or probe_state.get("source_id") != "sportsapipro"
+    ):
+        raise ValueError(
+            "Non-empty probe season metadata is accepted only for source_id sportsapipro"
+        )
+
+    unmatched = [
+        {
+            "tournament_id": key,
+            "season_id": value.get("season_id"),
+            "event_id": value.get("event_id"),
+        }
+        for key, value in sorted(normalized_metadata.items())
+        if key not in sample_tournament_ids
+    ]
+    return normalized_metadata, _json_hash(probe_state), unmatched
+
+
 def build_identity_resolution_outputs(
     manifest: dict[str, Any],
     records: list[dict[str, Any]],
     *,
     generated_at_utc: str | None = None,
+    probe_state: dict[str, Any] | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
     """Return a resolved register, unresolved queue and compact summary."""
     sample = manifest.get("sample")
@@ -349,6 +415,18 @@ def build_identity_resolution_outputs(
         raise ValueError("Verification records must cover the exact manifest sample")
 
     source_id = str(manifest.get("source_id", "unknown"))
+    sample_tournament_ids = {
+        str(row.get("tournament_id"))
+        for row in sample
+        if row.get("tournament_id") not in (None, "")
+    }
+    probe_season_metadata, probe_state_sha256, unmatched_probe_metadata = (
+        _validated_probe_season_metadata(
+            probe_state,
+            source_id=source_id,
+            sample_tournament_ids=sample_tournament_ids,
+        )
+    )
     team_occurrences: dict[str, list[dict[str, Any]]] = defaultdict(list)
     competition_occurrences: dict[str, list[dict[str, Any]]] = defaultdict(list)
     country_occurrences: dict[str, list[dict[str, Any]]] = defaultdict(list)
@@ -479,6 +557,28 @@ def build_identity_resolution_outputs(
             "original_observation_sha256": _json_hash(observations),
             "original_observations": observations,
         }
+        observed_metadata = probe_season_metadata.get(native_id)
+        if observed_metadata is not None:
+            season_entry.update({
+                "resolution_status": "source_metadata_observed_unmapped",
+                "reason": (
+                    "Season metadata was observed in a SportsAPI Pro match-detail response. "
+                    "This is same-provider metadata, not independent corroboration, and it "
+                    "does not establish a canonical cross-source season mapping."
+                ),
+                "canonical_mapping_status": "unresolved",
+                "source_metadata": {
+                    "provenance_class": "same_provider_metadata",
+                    "source_id": "sportsapipro",
+                    "source_native_tournament_id": native_id,
+                    "source_native_season_id": str(observed_metadata["season_id"]),
+                    "season_name": observed_metadata.get("season_name"),
+                    "season_year": observed_metadata.get("season_year"),
+                    "unique_tournament_id": observed_metadata.get("unique_tournament_id"),
+                    "event_id": str(observed_metadata["event_id"]),
+                    "retrieved_at_utc": observed_metadata["retrieved_at_utc"],
+                },
+            })
         queue_items.append(_queue_item(season_entry))
 
     for event_id, original in sorted(sample_by_id.items()):
@@ -614,6 +714,13 @@ def build_identity_resolution_outputs(
         "unresolved_queue_items": len(queue_items),
         "queue_counts_by_entity_type": dict(sorted(counts_by_type.items())),
         "queue_counts_by_status": dict(sorted(counts_by_status.items())),
+        "probe_state_sha256": probe_state_sha256,
+        "source_metadata_observed_competition_season_count": sum(
+            1 for item in queue_items
+            if item["entity_type"] == "competition_season"
+            and item["resolution_status"] == "source_metadata_observed_unmapped"
+        ),
+        "unmatched_probe_season_metadata": unmatched_probe_metadata,
         "provider_requests_attempted": 0,
     }
     register = {
@@ -623,6 +730,7 @@ def build_identity_resolution_outputs(
         "frame_sha256": manifest.get("frame_sha256"),
         "sample_size": len(sample),
         "entities": register_entities,
+        "probe_state_sha256": probe_state_sha256,
         "provider_requests_attempted": 0,
     }
     queue = {
@@ -632,6 +740,7 @@ def build_identity_resolution_outputs(
         "frame_sha256": manifest.get("frame_sha256"),
         "sample_size": len(sample),
         "items": queue_items,
+        "probe_state_sha256": probe_state_sha256,
         "provider_requests_attempted": 0,
     }
     return register, queue, summary

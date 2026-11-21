@@ -12,12 +12,24 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--records", type=Path, required=True)
+    parser.add_argument(
+        "--probe-state",
+        type=Path,
+        help="Optional private SportsAPI Pro probe_state.json; consumed offline only.",
+    )
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
 
     manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
     records = json.loads(args.records.read_text(encoding="utf-8"))
-    register, queue, summary = build_identity_resolution_outputs(manifest, records)
+    probe_state = (
+        json.loads(args.probe_state.read_text(encoding="utf-8"))
+        if args.probe_state
+        else None
+    )
+    register, queue, summary = build_identity_resolution_outputs(
+        manifest, records, probe_state=probe_state
+    )
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
     (args.output_dir / "identity_resolution_register.json").write_text(
