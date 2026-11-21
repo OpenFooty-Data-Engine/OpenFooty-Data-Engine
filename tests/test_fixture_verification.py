@@ -318,7 +318,7 @@ def test_replicated_design_reports_fpc_estimates_and_distinguishes_census_strata
     assert summary["census_strata_count"] == 2
     assert summary["singleton_census_strata_count"] == 1
     assert summary["noncensus_singleton_strata_count"] == 0
-    assert summary["confidence_interval"]["status"] == "FIELD_SPECIFIC_ESTIMATES_AVAILABLE"
+    assert summary["confidence_interval"]["status"] == "FIELD_SPECIFIC_ESTIMABILITY_REPORTED"
 
     estimate = summary["field_category_estimates"]["home_team"]["match"]
     assert estimate["status"] == "ESTIMABLE"
