@@ -1267,7 +1267,8 @@
       "public_unique_tournament_id": 39648,
       "required_public_note_fragments": [
         "39648",
-        "2026-11-21T22:00:00.000Z"
+        "2026-11-21T22:00:00.000Z",
+        "Jornada 10"
       ],
       "evidence_urls": [
         "https://v2.football.sportsapipro.com/api/schedule/2026-11-21?page=26",
@@ -1277,7 +1278,9 @@
       "review_status": "probable",
       "confidence": "high",
       "provider_independence_status": "probable_shared_upstream",
-      "basis": "The archived SportsAPI Pro schedule response and the matched Sofascore page carry the exact same SofaScore-style customId HXwksMXwk and uniqueTournament ID 39648 for the same teams and 2026-11-21T22:00:00Z kickoff. The raw event also uses SofaScore-compatible fields (roundInfo, crowdsourcingEnabled, eventFilters). This is a high-confidence shared-namespace fingerprint and probable SofaScore-derived lineage, but it does not prove a direct contractual feed or identify Sofascore upstream providers."
+      "basis": "The archived SportsAPI Pro schedule response and the matched Sofascore page carry the exact same SofaScore-style customId HXwksMXwk and uniqueTournament ID 39648 for the same teams and 2026-11-21T22:00:00Z kickoff. The raw event also uses SofaScore-compatible fields (roundInfo, crowdsourcingEnabled, eventFilters). This is a high-confidence shared-namespace fingerprint and probable SofaScore-derived lineage, but it does not prove a direct contractual feed or identify Sofascore upstream providers.",
+      "provider_tournament_name": "Grupo 4",
+      "provider_unique_tournament_name": "Liga TDP Femenil"
     }
   ]
 }
