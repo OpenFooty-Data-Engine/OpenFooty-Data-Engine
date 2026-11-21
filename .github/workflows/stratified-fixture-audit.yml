@@ -7,6 +7,9 @@ on:
       - "data/public_evidence/fixture_anomaly_observations_2026-11-21.json"
       - "src/openfooty/fixture_verification.py"
       - "src/openfooty/fixture_verification_records.py"
+      - "src/openfooty/identity_resolution.py"
+      - "scripts/build_identity_resolution_queue.py"
+      - "tests/test_identity_resolution.py"
       - ".github/workflows/stratified-fixture-audit.yml"
   workflow_dispatch:
     inputs:
@@ -63,13 +66,19 @@ jobs:
           --manifest data/stratified-audit/fixture_sample_manifest.json
           --evidence-packet data/public_evidence/fixture_anomaly_observations_2026-11-21.json
           --output data/stratified-audit/verification_records.json
+      - name: Build private identity register and unresolved queue offline
+        run: >-
+          python scripts/build_identity_resolution_queue.py
+          --manifest data/stratified-audit/fixture_sample_manifest.json
+          --records data/stratified-audit/verification_records.json
+          --output-dir data/stratified-audit
       - name: Build private field-level verification summary
         run: >-
           python scripts/build_fixture_verification_summary.py
           --manifest data/stratified-audit/fixture_sample_manifest.json
           --records data/stratified-audit/verification_records.json
           --output data/stratified-audit/verification_summary.json
-      - name: Upload private sample manifest, summaries, template, records and field summary
+      - name: Upload private sample manifest, identity register, unresolved queue, summaries, template, records and field summary
         uses: actions/upload-artifact@v4
         with:
           name: sportsapipro-stratified-fixture-sample-${{ github.run_id }}
