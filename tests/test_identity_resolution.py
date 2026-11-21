@@ -246,6 +246,7 @@ def test_unicode_names_are_preserved_in_normalization():
 
 def _explicit_alias_evidence(
     value: str,
+    sample: dict,
     *,
     canonical_name: str,
     alias_names: list[str],
@@ -253,7 +254,15 @@ def _explicit_alias_evidence(
     context_status: str = "same_event",
 ) -> dict:
     evidence = _evidence(value)
-    evidence["event_context"] = {"status": context_status}
+    evidence["event_context"] = {
+        "competition": sample["unique_tournament_name"],
+        "home_team": sample["home_team_name"],
+        "away_team": sample["away_team_name"],
+        "kickoff_utc": sample["kickoff_utc"],
+        "note": "Official source confirms the same fixture for identity-resolution testing.",
+    }
+    if context_status != "same_event":
+        evidence["event_context"].pop("kickoff_utc")
     evidence["identity_resolution"] = {
         "relationship": relationship,
         "canonical_name": canonical_name,
@@ -272,12 +281,14 @@ def test_explicit_sponsor_alias_resolves_competition_with_same_event_evidence():
     record["field_results"]["competition"]["evidence"] = [
         _explicit_alias_evidence(
             "Mr Bit Vtora Liga",
+            sample,
             canonical_name="Vtora Liga",
             alias_names=aliases,
             relationship="sponsor_alias",
         ),
         _explicit_alias_evidence(
             "Втора лига",
+            sample,
             canonical_name="Vtora Liga",
             alias_names=aliases,
             relationship="sponsor_alias",
@@ -314,6 +325,7 @@ def test_explicit_alias_mapping_does_not_hide_undeclared_conflicting_name():
     first_record["field_results"]["competition"]["evidence"] = [
         _explicit_alias_evidence(
             "Mr Bit Vtora Liga",
+            first,
             canonical_name="Vtora Liga",
             alias_names=claim_aliases,
             relationship="sponsor_alias",
@@ -322,6 +334,7 @@ def test_explicit_alias_mapping_does_not_hide_undeclared_conflicting_name():
     second_record["field_results"]["competition"]["evidence"] = [
         _explicit_alias_evidence(
             "Vtora Liga 2",
+            second,
             canonical_name="Vtora Liga",
             alias_names=claim_aliases,
             relationship="sponsor_alias",
@@ -344,6 +357,7 @@ def test_explicit_alias_mapping_is_rejected_without_same_event_context():
     record["field_results"]["competition"]["evidence"] = [
         _explicit_alias_evidence(
             "Premier League sponsor",
+            sample,
             canonical_name="Premier League",
             alias_names=["Premier League sponsor"],
             relationship="sponsor_alias",
