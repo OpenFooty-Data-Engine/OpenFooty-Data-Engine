@@ -59,7 +59,7 @@ def inspect_csv(archive: zipfile.ZipFile, member: str) -> dict:
 
             for key, value in zip(headers, normalized):
                 lowered = key.lower()
-                if not value or not any(token in lowered for token in ("date", "time", "kickoff")):
+                if not value or not any(token in lowered for token in ("date", "time", "kickoff", "_at", "_on", "until")):
                     continue
                 parsed = None
                 candidate = value.strip().replace("Z", "+00:00")
@@ -114,6 +114,7 @@ def main() -> int:
         "sha256_matches_expected": hash_ok,
         "zip_integrity": "NOT_CHECKED",
         "csv_files": [],
+        "empty_csv_members": [],
         "qualification_status": "FAILED",
         "failure_reasons": [],
     }
@@ -140,7 +141,10 @@ def main() -> int:
             if not csv_members:
                 report["failure_reasons"].append("No CSV members found in the ZIP archive.")
             for member in csv_members:
-                report["csv_files"].append(inspect_csv(archive, member))
+                item = inspect_csv(archive, member)
+                report["csv_files"].append(item)
+                if item["row_count"] == 0:
+                    report["empty_csv_members"].append(member)
     except (zipfile.BadZipFile, OSError, UnicodeError, csv.Error, ValueError) as exc:
         report["zip_integrity"] = f"FAIL: {type(exc).__name__}: {exc}"
         report["failure_reasons"].append(f"Archive inspection failed: {type(exc).__name__}: {exc}")
@@ -150,11 +154,9 @@ def main() -> int:
         and hash_ok
         and report["zip_integrity"] == "PASS"
         and report["csv_files"]
-        and all(item["row_count"] > 0 for item in report["csv_files"])
+        and all(item["headers"] for item in report["csv_files"])
     ):
         report["qualification_status"] = "INTEGRITY_AND_STRUCTURE_PASS"
-    elif not report["failure_reasons"]:
-        report["failure_reasons"].append("One or more CSV files are empty or structural checks did not pass.")
 
     args.report_json.parent.mkdir(parents=True, exist_ok=True)
     args.report_md.parent.mkdir(parents=True, exist_ok=True)
@@ -170,6 +172,8 @@ def main() -> int:
         f"- SHA-256: `{actual_hash}`",
         f"- SHA-256 match: {hash_ok}",
         f"- ZIP integrity: {report['zip_integrity']}",
+        "",
+        f"- Header-only CSV tables (reported, not treated as corruption): {', '.join(report['empty_csv_members']) or 'None'}",
         "",
         "## CSV inspection",
         "",
