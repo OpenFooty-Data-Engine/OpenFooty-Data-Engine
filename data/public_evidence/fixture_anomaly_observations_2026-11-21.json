@@ -4040,6 +4040,101 @@
           ]
         }
       }
+    },
+    {
+      "fixture": {
+        "home_team_name": "Asteras Aktor U19",
+        "away_team_name": "Aris U19",
+        "tournament_name": "U19 Super League",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "slgr-official",
+              "source_family_id": "unresolved:slgr-official",
+              "independence_status": "unknown",
+              "url": "https://slgr.gr/en/youth/k19",
+              "retrieved_at_utc": "2026-11-21T00:13:00Z",
+              "observed_value": "ASTERAS AKTOR F.C.",
+              "observation_note": "The official Super League U19 calendar uses ASTERAS AKTOR F.C.; the provider uses Asteras Aktor U19."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "slgr-official",
+              "source_family_id": "unresolved:slgr-official",
+              "independence_status": "unknown",
+              "url": "https://slgr.gr/en/youth/k19",
+              "retrieved_at_utc": "2026-11-21T00:13:00Z",
+              "observed_value": "ARIS F.C.",
+              "observation_note": "The official Super League U19 calendar uses ARIS F.C.; the provider uses Aris U19."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "slgr-official",
+              "source_family_id": "unresolved:slgr-official",
+              "independence_status": "unknown",
+              "url": "https://slgr.gr/en/youth/k19",
+              "retrieved_at_utc": "2026-11-21T00:13:00Z",
+              "observed_value": "Super League U19, season 2026–2027",
+              "observation_note": "The official competition page identifies the youth competition as Super League U19; the provider uses U19 Super League."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "slgr-official",
+              "source_family_id": "unresolved:slgr-official",
+              "independence_status": "unknown",
+              "url": "https://slgr.gr/en/youth/k19",
+              "retrieved_at_utc": "2026-11-21T00:13:00Z",
+              "observed_value": "Super League Greece, Greece",
+              "observation_note": "The official national top-division organizer publishes the U19 competition schedule for Greek clubs."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "slgr-official",
+              "source_family_id": "unresolved:slgr-official",
+              "independence_status": "unknown",
+              "url": "https://slgr.gr/en/youth/k19",
+              "retrieved_at_utc": "2026-11-21T00:13:00Z",
+              "observed_value": "Saturday 21 November, 2026 — ASTERAS AKTOR F.C. 11:30 ARIS F.C.",
+              "observation_note": "11:30 Greece local time on 21 November (EET, UTC+02:00) converts to 09:30 UTC, matching the provider snapshot."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "adjudication": "scheduled",
+          "evidence": [
+            {
+              "source_id": "slgr-official",
+              "source_family_id": "unresolved:slgr-official",
+              "independence_status": "unknown",
+              "url": "https://slgr.gr/en/youth/k19",
+              "retrieved_at_utc": "2026-11-21T00:13:00Z",
+              "observed_value": "Saturday 21 November, 2026 — ASTERAS AKTOR F.C. vs ARIS F.C., no score shown",
+              "observation_note": "The official 2026/27 U19 schedule lists the pairing as upcoming without a result, supporting scheduled status."
+            }
+          ]
+        }
+      }
     }
   ]
 }
