@@ -146,6 +146,16 @@ def estimate_field_category_proportion(
             total_variance += (W_h ** 2) * (1 - n_h / N_h) * s2_h / n_h
 
     se = math.sqrt(max(0.0, total_variance))
+    # A zero plug-in variance in a small sample is not evidence of certainty.
+    # Keep the design variance visible, but suppress a degenerate CI. The
+    # normal approximation is also withheld until at least 30 observations.
+    ci_supported = len(sample) >= 30 and se > 0.0
+    ci = None
+    if ci_supported:
+        ci = [
+            max(0.0, estimate - confidence_z * se),
+            min(1.0, estimate + confidence_z * se),
+        ]
     return {
         "status": "ESTIMABLE",
         "category": category,
@@ -155,9 +165,11 @@ def estimate_field_category_proportion(
         "estimate": estimate,
         "variance": total_variance,
         "standard_error": se,
-        "confidence_interval_95": [
-            max(0.0, estimate - confidence_z * se),
-            min(1.0, estimate + confidence_z * se),
-        ],
+        "confidence_interval_95": ci,
+        "confidence_interval_status": (
+            "APPROXIMATE_NORMAL_CI" if ci_supported
+            else "NOT_REPORTED_SMALL_SAMPLE_OR_ZERO_ESTIMATED_VARIANCE"
+        ),
+        "confidence_interval_method": "normal_approximation_95_percent",
         "variance_method": "stratified_srswor_with_finite_population_correction",
     }
