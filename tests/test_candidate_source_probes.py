@@ -102,7 +102,7 @@ def test_candidate_source_probe_on_reaches_mocked_transport(tmp_path, source_id,
             elif "/en/api/" in request.full_url:
                 body = b"<p>All data is available via a REST API (JSON). Only first teams. Records kept by hand by volunteer reporters.</p>"
             else:
-                body = b"<p>21/11/2026 KFC Houtvenne - SK Roeselare 20:00</p>"
+                body = b'<time datetime="2026-11-21T20:00:00+01:00">21/11</time> KFC Houtvenne - SK Roeselare'
         else:
             body = b"# open dataset metadata\n"
         return Response(body)
