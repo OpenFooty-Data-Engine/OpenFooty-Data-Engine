@@ -92,6 +92,16 @@ jobs:
           --output-dir "$OUTPUT_DIR"
           --source-run-id "$SOURCE_RUN_ID"
           --seed "$SAMPLE_SEED"
+      - name: Validate optional probe artifact inputs
+        run: |
+          if [ -n "$PROBE_RUN_ID" ] && [ -z "$PROBE_SAMPLE_RUN_ID" ]; then
+            echo "probe_sample_run_id is required when probe_run_id is supplied" >&2
+            exit 1
+          fi
+          if [ -z "$PROBE_RUN_ID" ] && [ -n "$PROBE_SAMPLE_RUN_ID" ]; then
+            echo "probe_run_id is required when probe_sample_run_id is supplied" >&2
+            exit 1
+          fi
       - name: Download private match-detail probe artifact
         if: env.PROBE_RUN_ID != ''
         uses: actions/download-artifact@v4
