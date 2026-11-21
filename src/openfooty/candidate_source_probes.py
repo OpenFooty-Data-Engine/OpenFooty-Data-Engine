@@ -96,12 +96,13 @@ def _validate_body(body: bytes, kind: str) -> dict:
                 missing_rows.append(index)
                 continue
             ids.append(str(match["id"]))
+        duplicate_match_ids = len(ids) - len(set(ids))
         return {
-            "valid": bool(value) and not missing_rows,
+            "valid": bool(value) and not missing_rows and duplicate_match_ids == 0,
             "payload_type": "list",
             "record_count": len(value),
             "unique_match_ids": len(set(ids)),
-            "duplicate_match_ids": len(ids) - len(set(ids)),
+            "duplicate_match_ids": duplicate_match_ids,
             "invalid_record_indices": missing_rows[:20],
             "id_provider_values": sorted({
                 str(team.get("idProvider"))
@@ -429,6 +430,29 @@ def probe_source(source_id: str, output_dir: Path, *, opener: Callable = urlopen
             )
         except (UnicodeDecodeError, json.JSONDecodeError, csv.Error) as exc:
             validation = {"valid": False, "validation_error": f"{type(exc).__name__}: {exc}"}
+        if source_id == "uefa" and status == 200 and body:
+            expected_competition_id = (
+                "1" if name.startswith("ucl_")
+                else "2019" if name.startswith("uecl_")
+                else None
+            )
+            try:
+                payload = json.loads(body.decode("utf-8"))
+                observed_competition_ids = sorted({
+                    str(match.get("competition", {}).get("id"))
+                    for match in payload if isinstance(match, dict)
+                }) if isinstance(payload, list) else []
+                mismatches = (
+                    [value for value in observed_competition_ids
+                     if expected_competition_id is not None and value != expected_competition_id]
+                )
+                validation["expected_competition_id"] = expected_competition_id
+                validation["observed_competition_ids"] = observed_competition_ids
+                validation["competition_id_mismatch_count"] = len(mismatches)
+                validation["valid"] = bool(validation.get("valid")) and not mismatches
+            except (UnicodeDecodeError, json.JSONDecodeError):
+                validation["valid"] = False
+                validation["validation_error"] = "UEFA response was not valid JSON"
         result = {
             "name": name, "url": url, "http_status": status,
             "retrieved_at_utc": utc_now(), "body_bytes": len(body),
