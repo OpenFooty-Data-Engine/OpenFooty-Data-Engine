@@ -21,7 +21,7 @@ PACKET = (
 def test_public_evidence_packet_has_unique_fixture_keys_and_valid_fields():
     packet = json.loads(PACKET.read_text(encoding="utf-8"))
     cases = packet["cases"]
-    assert len(cases) == 53
+    assert len(cases) == 54
 
     keys = []
     source_families = {}
@@ -101,6 +101,12 @@ def test_new_official_fixture_cases_preserve_alias_and_uncertainty_outcomes():
     assert dibba["away_team"]["outcome"] == "alias_only"
     assert dibba["competition"]["outcome"] == "alias_only"
     assert dibba["status"]["outcome"] == "match"
+
+    sloga = cases["FK Sloga Doboj U17"]["field_results"]
+    assert sloga["home_team"]["outcome"] == "alias_only"
+    assert sloga["away_team"]["outcome"] == "alias_only"
+    assert sloga["kickoff_utc"]["outcome"] == "not_found"
+    assert sloga["status"]["outcome"] == "not_found"
 
     houtvenne = cases["KFC Houtvenne"]["field_results"]
     assert houtvenne["home_team"]["outcome"] == "alias_only"
