@@ -86,6 +86,8 @@ A source can be authoritative for a competition decision while its technical dat
 | `legentusfc` | Legentus FC (official club site) | Official match centre for Baynounah–Legentus, 21 November 2026: https://legentusfc.org/matches/2026-11-21-baynounah-sc-vs-legentus-fc/ | Club-authored match centre; no underlying fixture-feed attribution disclosed | Unknown |
 | `club-marconi` | Club Marconi (official club site) | Official Marconi Stallions–Sydney Olympic event page and Group C competition listing: https://www.clubmarconi.com.au/events/australian-championship-marconi-stallions-vs-sydney-olympic/ · https://www.clubmarconi.com.au/events/australian-championship/ | Club-authored event listing; no underlying fixture-feed attribution disclosed | Unknown |
 | `australian-championship` | Australian Championship competition publisher | Official Round 6 preview for Marconi Stallions–Sydney Olympic: https://australianchampionship.com.au/news/2026-australian-championship-round-6-preview | Competition publisher; technical upstream feed attribution not disclosed | Unknown |
+| `the-fa` | The Football Association (England) | Official County FA directory states that County FAs are across England and lists Oxfordshire FA | National federation directory; fixture-feed upstream unknown | Unknown |
+| `epo` | Hellenic Football Federation (EPO) | Official federation decisions reference EPS Chios and EPS Macedonia | National association publisher; fixture-feed upstream unknown | Unknown |
 
 ## Evidence URLs
 - FSHF official Kategoria e Tretë Group B 2026/27 calendar: https://fshf.org/app/uploads/2026/10/Kategoria-e-Trete-Grupi-B-Sezoni-2026-27.pdf
@@ -250,8 +252,6 @@ The following publisher families are now present in the public 68-case evidence 
 | `unresolved:rethnea` | `rethnea-sports` | Rethnea local sports report for AO Arkadi Aggelianon–AO Talos Melidoniou: https://rethnea.gr/i-routina-apokta-endiaferon-sto-topiko/ | Secondary local publisher; report gives 0–3 `α.α.` and no actual kickoff; technical upstream unknown |
 | `unresolved:fshf-official` | `fshf`, `fshf-official`, `fshf-match-search` | Official FSHF competition reports for Sunday League Group B and Abissnet Superiore schedules: https://fshf.org/sq/fshf-sunday-league-9x9-mbyllet-java-e-pare-skuadrat-nisin-sezonin-e-ri-me-emocione-dhe-rivalitet/ · https://fshf.org/sq/fshf-sunday-league-9x9-mbyllet-java-e-trete-emocione-dhe-rivalitet-ne-te-dy-grupet/ · https://fshf.org/sq/rikthehet-abissnet-superiore-java-e-12-te-nis-te-premten-dhe-mbyllet-te-diele/ | Official national federation publisher; Group B reports do not expose the full dated future fixture list; technical upstream unknown |
 
-| `the-fa` | The Football Association (England) | Official County FA directory states that County FAs are across England and lists Oxfordshire FA | Unknown | Unknown |
-| `epo` | Hellenic Football Federation (EPO) | Official federation decisions reference EPS Chios and EPS Macedonia | Unknown | Unknown |
 
 **Register coverage check (68-case public packet):** all 76 distinct `source_family_id` values in `data/public_evidence/fixture_anomaly_observations_2026-11-21.json` are represented in this register (76/76; no missing or extra IDs). This is a documentation-completeness check only; it does not establish technical independence. All 76 remain `unknown` for independence. The new national federation sources were added only to complete country evidence; they receive no independent-source credit.
 
