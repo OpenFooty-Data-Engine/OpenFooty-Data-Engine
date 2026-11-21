@@ -314,3 +314,40 @@ The original frame and sample remain unchanged:
 - Sample: 548 fixtures; seed `20261120`; manifest SHA-256 `466868e1c84c2a2ec4a7c3fb9ae12775980450be3b5c90a4b0391fdbbc0f0400`.
 
 All 548 strata still have one selected event, so design-based confidence intervals remain not estimable. The report makes no global accuracy claim. The offline rebuild made zero provider requests; SportsAPI Pro remains qualification-only, with no canonical ingestion or prediction use. Layer 9 remains **IN PROGRESS**.
+
+
+## Continuation update — 68-case evidence and identity-resolution output (21 November 2026)
+
+The latest offline rebuild succeeded in [workflow run #44876550515](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44876550515). Private artifact ID `14695649741`; SHA-256:
+
+`5dbee1a2b69d84f6f4b34bf6f28c6735ea891e2c63185c6b7a596266d6e9ee11`
+
+### Six-field evidence coverage
+
+| Measure | Count |
+|---|---:|
+| Sampled fixtures | 548 |
+| Fixtures with any checked field | 68 |
+| Fixtures with all six fields checked | 65 |
+| Fixtures with partial coverage | 3 |
+| Fixtures with no checked fields | 480 |
+| Possible field outcomes | 3,288 |
+| Checked field outcomes | 405 |
+| `not_checked` field outcomes | 2,883 |
+
+The 74 source-family IDs are all mapped in the lineage register; all remain upstream-independence `unknown`, with zero technically verified independent families. Confidence intervals remain not estimable because the frozen design selects one event per stratum.
+
+### Identity register and unresolved queue
+
+The offline builder produced:
+
+- **209 evidence-backed identity mappings**: 123 teams, 57 competitions, 17 countries and 12 fixtures.
+- 113 exact evidence-supported mappings and 96 documented alias mappings.
+- **3,137 unresolved queue items**: 972 teams, 477 competitions, 123 countries, 536 fixtures, 491 status-verification items and 538 competition-season records awaiting explicit season metadata.
+- Queue statuses: 2,496 unverified; 538 missing season metadata; 34 ambiguous; 26 alias review; 25 held uncertain; 17 held conflict; 1 missing source identifier.
+
+Every promoted mapping has a canonical ID, evidence references and an original-observation hash. Every unresolved item retains its original observation and hash and has no canonical ID. The provider sample exposes `tournament_id` but no explicit `season_id` or season label; these are queued rather than inferred. The builder made zero provider requests.
+
+The original frame (6,149 events), sample (548 fixtures), seed `20261120`, frame hash `d4c4dc263e694bfea6598f36ff942188bad9ef1e1fcc85a5d3556cb675eb2fec` and manifest hash `466868e1c84c2a2ec4a7c3fb9ae12775980450be3b5c90a4b0391fdbbc0f0400` remain unchanged.
+
+SportsAPI Pro remains qualification-only; full scheduled pagination is capped at 30 requests/run, with at most 60 of the 100 daily requests across two captures. No canonical ingestion, training or prediction use is enabled. Layer 9 remains **IN PROGRESS**.
