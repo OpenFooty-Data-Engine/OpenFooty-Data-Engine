@@ -33,6 +33,7 @@ on:
       - "data/public_evidence/fixture_anomaly_observations_2026-11-21_event_context_v2.json"
       - "data/public_evidence/fixture_anomaly_observations_2026-11-21_event_context_v3.json"
       - "data/public_evidence/fixture_anomaly_observations_2026-11-21_event_context_v4.json"
+      - "data/public_evidence/fixture_anomaly_observations_2026-11-21_event_context_v5.json"
 
 permissions:
   actions: read
@@ -50,7 +51,7 @@ jobs:
       SOURCE_RUN_ID: ${{ github.event.inputs.source_run_id || '44799888244' }}
       SAMPLE_SEED: ${{ github.event.inputs.seed || '20261121' }}
       OUTPUT_DIR: data/replicated-stratified-event-context-audit
-      EVIDENCE_PACKET: data/public_evidence/fixture_anomaly_observations_2026-11-21_event_context_v4.json
+      EVIDENCE_PACKET: data/public_evidence/fixture_anomaly_observations_2026-11-21_event_context_v5.json
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -73,7 +74,7 @@ jobs:
           --source-run-id "$SOURCE_RUN_ID"
           --seed "$SAMPLE_SEED"
       - name: Preserve versioned source-context packet
-        run: cp "$EVIDENCE_PACKET" "$OUTPUT_DIR/source_event_context_packet_v4.json"
+        run: cp "$EVIDENCE_PACKET" "$OUTPUT_DIR/source_event_context_packet_v5.json"
       - name: Build private six-field verification template
         run: >-
           python scripts/build_fixture_verification_template.py
