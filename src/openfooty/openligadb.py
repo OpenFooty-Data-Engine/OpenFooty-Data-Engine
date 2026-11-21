@@ -1,0 +1,222 @@
+"""Quarantined fixture/result collection from the independent OpenLigaDB community API."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Callable
+from urllib.request import Request, urlopen
+
+from . import source_control
+
+SOURCE_ID = "openligadb"
+USER_AGENT = "OpenFooty-Data-Engine/0.1 (+https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine)"
+TIMEOUT_SECONDS = 25
+SEASON = 2026
+
+SOURCE_ENDPOINTS = {
+    "premier_league": ("pl", f"https://api.openligadb.de/getmatchdata/pl/{SEASON}"),
+    "bundesliga": ("bl1", f"https://api.openligadb.de/getmatchdata/bl1/{SEASON}"),
+    "champions_league": ("ucl", f"https://api.openligadb.de/getmatchdata/ucl/{SEASON}"),
+    "europa_league": ("uel2026", f"https://api.openligadb.de/getmatchdata/uel2026/{SEASON}"),
+    "conference_league": ("uecl2026", f"https://api.openligadb.de/getmatchdata/uecl2026/{SEASON}"),
+}
+
+
+def _parse_utc(value: str) -> str:
+    parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    if parsed.tzinfo is None:
+        raise ValueError("OpenLigaDB matchDateTimeUTC must include a timezone")
+    return parsed.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
+
+
+def _final_score(match_results: list[dict]) -> dict | None:
+    candidates = [
+        item for item in match_results
+        if item.get("resultTypeKind") in {"After90Minutes", "AfterExtraTime", "AfterPenaltyShootout"}
+    ]
+    if not candidates:
+        candidates = [item for item in match_results if item.get("resultTypeID") == 2]
+    if not candidates:
+        return None
+    result = max(candidates, key=lambda item: int(item.get("resultOrderID") or 0))
+    return {
+        "home": result.get("pointsTeam1"),
+        "away": result.get("pointsTeam2"),
+        "result_type": result.get("resultTypeKind") or result.get("resultName"),
+        "result_order_id": result.get("resultOrderID"),
+    }
+
+
+def normalize_match(match: dict, *, expected_shortcut: str) -> dict:
+    """Validate and normalize one OpenLigaDB match without filling missing values."""
+    required = ("matchID", "matchDateTimeUTC", "leagueShortcut", "leagueSeason", "team1", "team2", "matchIsFinished")
+    missing = [field for field in required if field not in match]
+    if missing:
+        raise ValueError(f"OpenLigaDB match is missing required fields: {missing}")
+    if str(match["leagueShortcut"]).casefold() != expected_shortcut.casefold():
+        raise ValueError("OpenLigaDB league shortcut does not match endpoint scope")
+    if int(match["leagueSeason"]) != SEASON:
+        raise ValueError("OpenLigaDB season does not match endpoint scope")
+    for side in ("team1", "team2"):
+        team = match.get(side)
+        if not isinstance(team, dict) or not team.get("teamId") or not team.get("teamName"):
+            raise ValueError(f"OpenLigaDB {side} identity is incomplete")
+    if match["team1"]["teamId"] == match["team2"]["teamId"]:
+        raise ValueError("OpenLigaDB match has identical home and away team IDs")
+    if not isinstance(match["matchIsFinished"], bool):
+        raise ValueError("OpenLigaDB matchIsFinished must be boolean")
+    kickoff_utc = _parse_utc(str(match["matchDateTimeUTC"]))
+    results = match.get("matchResults") or []
+    goals = match.get("goals") or []
+    if not isinstance(results, list) or not isinstance(goals, list):
+        raise ValueError("OpenLigaDB result and goal collections must be arrays")
+    return {
+        "source_id": SOURCE_ID,
+        "source_event_id": str(match["matchID"]),
+        "league_id": match.get("leagueId"),
+        "league_name": match.get("leagueName"),
+        "league_shortcut": match["leagueShortcut"],
+        "season": int(match["leagueSeason"]),
+        "matchday": (match.get("group") or {}).get("groupOrderID"),
+        "matchday_name": (match.get("group") or {}).get("groupName"),
+        "home_team_id": str(match["team1"]["teamId"]),
+        "home_team": match["team1"]["teamName"],
+        "away_team_id": str(match["team2"]["teamId"]),
+        "away_team": match["team2"]["teamName"],
+        "kickoff_local": match.get("matchDateTime"),
+        "timezone_id": match.get("timeZoneID"),
+        "kickoff_utc": kickoff_utc,
+        "status": "completed" if match["matchIsFinished"] else "scheduled",
+        "match_is_finished": match["matchIsFinished"],
+        "full_time_score": _final_score(results) if match["matchIsFinished"] else None,
+        "match_results": results,
+        "goals": goals,
+        "last_update_datetime": match.get("lastUpdateDateTime"),
+    }
+
+
+def _fetch(url: str, *, opener: Callable = urlopen) -> tuple[int, bytes, dict]:
+    request = Request(
+        url,
+        headers={
+            "User-Agent": USER_AGENT,
+            "Accept": "application/json",
+        },
+    )
+    with opener(request, timeout=TIMEOUT_SECONDS) as response:
+        return (
+            getattr(response, "status", response.getcode()),
+            response.read(),
+            dict(response.headers.items()),
+        )
+
+
+def collect_seasons(
+    output_dir: str | Path,
+    *,
+    control_path: str | Path | None = None,
+    opener: Callable = urlopen,
+) -> dict:
+    """Collect supported 2026/27 competitions to quarantine, never canonical storage."""
+    control = control_path or source_control.CONFIG_PATH
+    source_control.require_source_operation(SOURCE_ID, "collection", path=control)
+    output = Path(output_dir)
+    output.mkdir(parents=True, exist_ok=True)
+    now = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+    normalized: list[dict] = []
+    summaries: list[dict] = []
+
+    for name, (shortcut, url) in SOURCE_ENDPOINTS.items():
+        source_control.require_source_operation(SOURCE_ID, "collection", path=control)
+        status, body, headers = _fetch(url, opener=opener)
+        if status != 200:
+            raise RuntimeError(f"OpenLigaDB {name} endpoint returned HTTP {status}")
+        payload = json.loads(body.decode("utf-8"))
+        if not isinstance(payload, list) or not payload:
+            raise ValueError(f"OpenLigaDB {name} endpoint returned no match records")
+        raw_path = output / f"openligadb_{name}.raw"
+        raw_path.write_bytes(body)
+        raw_hash = hashlib.sha256(body).hexdigest()
+        rows = [normalize_match(item, expected_shortcut=shortcut) for item in payload]
+        ids = [item["source_event_id"] for item in rows]
+        if len(ids) != len(set(ids)):
+            raise ValueError(f"OpenLigaDB {name} contains duplicate match IDs")
+        finished = sum(item["match_is_finished"] for item in rows)
+        summaries.append(
+            {
+                "competition": name,
+                "league_shortcut": shortcut,
+                "record_count": len(rows),
+                "unique_match_ids": len(set(ids)),
+                "duplicate_match_ids": len(ids) - len(set(ids)),
+                "finished_count": finished,
+                "scheduled_count": len(rows) - finished,
+                "score_record_count": sum(item["full_time_score"] is not None for item in rows),
+                "goal_record_count": sum(bool(item["goals"]) for item in rows),
+                "raw_file": raw_path.name,
+                "raw_sha256": raw_hash,
+                "response_headers": headers,
+            }
+        )
+        for row in rows:
+            row["retrieved_at_utc"] = now
+            row["raw_sha256"] = raw_hash
+            row["source_url"] = url
+            normalized.append(row)
+
+    ids_by_league: dict[str, set[str]] = {}
+    for row in normalized:
+        ids_by_league.setdefault(row["league_shortcut"], set()).add(row["source_event_id"])
+    report = {
+        "report_id": "openligadb_quarantine_collection",
+        "generated_at_utc": now,
+        "source_id": SOURCE_ID,
+        "source_identity": {
+            "publisher": "OpenLigaDB",
+            "collection_method": "registered users manually enter and maintain match data",
+            "publisher_states_no_third_party_database_imports": True,
+            "editorial_review": False,
+            "independence_from_sportsapipro": "unresolved",
+        },
+        "season": SEASON,
+        "competition_count": len(summaries),
+        "fixture_count": len(normalized),
+        "unique_source_event_ids": sum(len(values) for values in ids_by_league.values()),
+        "competitions": summaries,
+        "fixtures": normalized,
+        "canonical_ingestion": False,
+        "prediction_use_authorized": False,
+        "training_use_authorized": False,
+        "storage_boundary": "quarantine_only",
+    }
+    (output / "fixtures.json").write_text(
+        json.dumps(report, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    return {
+        "source_id": SOURCE_ID,
+        "decision": "QUARANTINE_COLLECTION_CAPTURED",
+        "competition_count": len(summaries),
+        "fixture_count": len(normalized),
+        "unique_source_event_ids": report["unique_source_event_ids"],
+        "canonical_ingestion": False,
+        "prediction_use_authorized": False,
+        "training_use_authorized": False,
+        "output": str(output / "fixtures.json"),
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--control-file", type=Path)
+    args = parser.parse_args()
+    print(json.dumps(collect_seasons(args.output_dir, control_path=args.control_file), sort_keys=True))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
