@@ -21,7 +21,7 @@ PACKET = (
 def test_public_evidence_packet_has_unique_fixture_keys_and_valid_fields():
     packet = json.loads(PACKET.read_text(encoding="utf-8"))
     cases = packet["cases"]
-    assert len(cases) == 67
+    assert len(cases) == 68
 
     keys = []
     source_families = {}
@@ -101,6 +101,11 @@ def test_new_official_fixture_cases_preserve_alias_and_uncertainty_outcomes():
     assert dibba["away_team"]["outcome"] == "alias_only"
     assert dibba["competition"]["outcome"] == "alias_only"
     assert dibba["status"]["outcome"] == "match"
+
+    turbina = cases["KF Turbina Cërrik"]["field_results"]
+    assert turbina["home_team"]["outcome"] == "alias_only"
+    assert turbina["kickoff_utc"]["outcome"] == "uncertain"
+    assert turbina["status"]["outcome"] == "match"
 
     etropole = cases["PFC Etropole"]["field_results"]
     assert etropole["home_team"]["outcome"] == "alias_only"
