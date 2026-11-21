@@ -138,6 +138,12 @@ These examples show why publisher identity and fixture identity must be separate
 
 These are source-context issues, not proof that the provider is wrong in every case. The evidence must be evaluated against the same fixture, season, competition, home/away order, kickoff, and status transition.
 
+## SportsAPI Pro upstream disclosure
+
+The provider's own [Terms of Service](https://sportsapipro.com/terms) describe an aggregated service using public sources, original processing and licensed third-party providers, but do not name those providers. Its [changelog](https://docs.sportsapipro.com/changelog) says V1, V2 and V3 are independent API versions sourced from different providers; the current qualification probe is V2 only. The V2/V6 documentation also identifies different upstream providers. See [the full upstream disclosure review](SPORTSAPIPRO_UPSTREAM_DISCLOSURE_2026-11-21.md).
+
+This confirms that upstreams are version-specific and potentially heterogeneous, but does not identify a named provider for any individual fixture. Keep all 50 candidate source families at `independence_status=unknown`. The probe now uses the documented V2 match-detail route and separates event-level candidate provenance fields from response-level and odds/bookmaker provider identifiers. Candidate fields are not proof of upstream identity.
+
 ## Remaining publisher identity and lineage work
 
 No source families remain page-unreviewed. All 50 have a page-level classification, but all 50 still have unresolved canonical source-family IDs and `independence_status=unknown`; **zero** have been verified independent.
