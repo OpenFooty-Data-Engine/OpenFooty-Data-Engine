@@ -713,6 +713,7 @@ def main() -> int:
         "selected_event_count": report.get("selected_event_count", 0),
         "successful_detail_responses": report.get("successful_detail_responses", 0),
         "provenance_field_events": report.get("provenance_field_events", 0),
+        "season_metadata_summary": report.get("season_metadata_summary", {}),
         "stop_reason": report.get("stop_reason"),
         "report": str(Path(args.output_dir) / "match_detail_probe_report.json"),
     }, indent=2))
