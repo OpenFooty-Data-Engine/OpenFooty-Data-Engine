@@ -454,6 +454,7 @@ def test_probe_metadata_from_wrong_source_is_rejected():
     manifest = {
         "source_id": "sportsapipro",
         "frame_sha256": "a" * 64,
+        "source_run_id": "44799888244",
         "sample": [_sample()],
     }
     state = _probe_state()
@@ -467,6 +468,7 @@ def test_probe_metadata_tournament_key_mismatch_is_rejected():
     manifest = {
         "source_id": "sportsapipro",
         "frame_sha256": "a" * 64,
+        "source_run_id": "44799888244",
         "sample": [_sample()],
     }
     state = _probe_state()
@@ -480,6 +482,7 @@ def test_probe_metadata_for_unknown_tournament_is_reported_not_joined():
     manifest = {
         "source_id": "sportsapipro",
         "frame_sha256": "a" * 64,
+        "source_run_id": "44799888244",
         "sample": [_sample()],
     }
     state = _probe_state("999")
