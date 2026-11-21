@@ -8,8 +8,8 @@ def manifest():
         "requested_date_utc": "2026-11-21",
         "frame_sha256": "abc",
         "sample": [
-            {"event_id": "1", "design_weight": 2, "stratum": {"country": "KE", "status": "notstarted"}},
-            {"event_id": "2", "design_weight": 3, "stratum": {"country": "UG", "status": "postponed"}},
+            {"event_id": "1", "design_weight": 2, "stratum": {"country": "KE", "status": "notstarted"}, "stratum_event_count": 20, "stratum_competition_count": 5},
+            {"event_id": "2", "design_weight": 3, "stratum": {"country": "UG", "status": "postponed"}, "stratum_event_count": 10, "stratum_competition_count": 3},
         ],
     }
 
@@ -217,3 +217,48 @@ def test_same_source_id_cannot_be_split_across_source_families():
     ]
     with pytest.raises(ValueError, match="assigned to conflicting source families"):
         validate_records(manifest(), [{"event_id": "1", "field_results": fields}])
+
+
+def test_summary_reports_exact_field_denominators_and_rates_per_stratum():
+    summary = build_verification_summary(manifest(), [
+        record("1", "mismatch"),
+        record("2", "alias_only"),
+    ])
+
+    assert summary["strata_count"] == 2
+    assert len(summary["stratum_summaries"]) == 2
+    by_country = {
+        item["stratum"]["country"]: item
+        for item in summary["stratum_summaries"]
+    }
+    assert by_country["KE"]["frame_event_count"] == 20
+    assert by_country["KE"]["frame_competition_count"] == 5
+    assert by_country["KE"]["sampled_event_fraction"] == 0.05
+
+    kenya_home = by_country["KE"]["field_summaries"]["home_team"]
+    assert kenya_home["raw_counts"]["mismatch"] == 1
+    assert kenya_home["raw_decided_count"] == 1
+    assert kenya_home["raw_mismatch_rate"] == 1.0
+    assert kenya_home["decided_weight"] == 2
+    assert kenya_home["weighted_mismatch_rate"] == 1.0
+    assert kenya_home["not_checked_count"] == 0
+
+    uganda_home = by_country["UG"]["field_summaries"]["home_team"]
+    assert uganda_home["raw_counts"]["alias_only"] == 1
+    assert uganda_home["raw_decided_count"] == 1
+    assert uganda_home["raw_mismatch_rate"] == 0.0
+    assert uganda_home["weighted_mismatch_rate"] == 0.0
+
+    kenya_status = by_country["KE"]["field_summaries"]["status"]
+    assert kenya_status["uncertain_count"] == 1
+    assert kenya_status["raw_decided_count"] == 0
+    assert kenya_status["raw_mismatch_rate"] is None
+    assert kenya_status["weighted_mismatch_rate"] is None
+
+
+def test_summary_rejects_missing_stratum_in_manifest():
+    invalid_manifest = manifest()
+    invalid_manifest["sample"][0].pop("stratum")
+    with pytest.raises(ValueError, match="missing or invalid stratum"):
+        build_verification_summary(invalid_manifest, [])
+

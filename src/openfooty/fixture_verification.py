@@ -208,6 +208,64 @@ def validate_records(
     return records_by_id
 
 
+def _new_field_totals() -> dict[str, Any]:
+    return {
+        "raw_counts": Counter(),
+        "weighted_totals": Counter(),
+        "source_families": set(),
+        "independent_source_families": set(),
+    }
+
+
+def _summarize_field_totals(totals: dict[str, Any]) -> dict[str, Any]:
+    raw = totals["raw_counts"]
+    weighted = totals["weighted_totals"]
+    raw_decided = sum(raw[key] for key in ("match", "alias_only", "mismatch"))
+    weighted_decided = sum(
+        weighted[key] for key in ("match", "alias_only", "mismatch")
+    )
+    return {
+        "raw_counts": dict(sorted(raw.items())),
+        "raw_decided_count": raw_decided,
+        "raw_mismatch_rate": (
+            round(raw["mismatch"] / raw_decided, 8) if raw_decided else None
+        ),
+        "weighted_totals": {
+            key: round(value, 6) for key, value in sorted(weighted.items())
+        },
+        "decided_weight": round(weighted_decided, 6),
+        "weighted_exact_match_rate": (
+            round(weighted["match"] / weighted_decided, 8)
+            if weighted_decided else None
+        ),
+        "weighted_alias_only_rate": (
+            round(weighted["alias_only"] / weighted_decided, 8)
+            if weighted_decided else None
+        ),
+        "weighted_corroboration_rate": (
+            round(
+                (weighted["match"] + weighted["alias_only"]) / weighted_decided,
+                8,
+            )
+            if weighted_decided else None
+        ),
+        "weighted_mismatch_rate": (
+            round(weighted["mismatch"] / weighted_decided, 8)
+            if weighted_decided else None
+        ),
+        "uncertain_count": raw["uncertain"],
+        "not_found_count": raw["not_found"],
+        "not_checked_count": raw["not_checked"],
+        "uncertain_weight": round(weighted["uncertain"], 6),
+        "not_found_weight": round(weighted["not_found"], 6),
+        "not_checked_weight": round(weighted["not_checked"], 6),
+        "distinct_source_families_seen": len(totals["source_families"]),
+        "verified_independent_source_families": len(
+            totals["independent_source_families"]
+        ),
+    }
+
+
 def build_verification_summary(
     manifest: dict[str, Any],
     records: list[dict[str, Any]],
@@ -215,16 +273,8 @@ def build_verification_summary(
     records_by_id = validate_records(manifest, records)
     sample = manifest["sample"]
     raw_state_counts = Counter()
-    field_totals = {
-        name: {
-            "raw_counts": Counter(),
-            "weighted_totals": Counter(),
-            "source_families": set(),
-            "independent_source_families": set(),
-        }
-        for name in FIELD_NAMES
-    }
-    stratum_counts = Counter()
+    field_totals = {name: _new_field_totals() for name in FIELD_NAMES}
+    stratum_totals: dict[str, dict[str, Any]] = {}
     status_adjudication_counts = Counter()
     status_adjudication_weighted = Counter()
     global_source_families, global_independent_families = set(), set()
@@ -232,8 +282,36 @@ def build_verification_summary(
     for sample_row in sample:
         event_id = str(sample_row["event_id"])
         weight = float(sample_row["design_weight"])
-        stratum = json.dumps(sample_row.get("stratum", {}), sort_keys=True, separators=(",", ":"))
-        stratum_counts[stratum] += 1
+        stratum_value = sample_row.get("stratum", {})
+        if not isinstance(stratum_value, dict) or not stratum_value:
+            raise ValueError(f"Manifest event {event_id} has a missing or invalid stratum")
+        stratum_key = json.dumps(
+            stratum_value, sort_keys=True, separators=(",", ":")
+        )
+        stratum_data = stratum_totals.setdefault(
+            stratum_key,
+            {
+                "stratum": stratum_value,
+                "sample_count": 0,
+                "design_weight_total": 0.0,
+                "frame_event_count": sample_row.get("stratum_event_count"),
+                "frame_competition_count": sample_row.get("stratum_competition_count"),
+                "field_totals": {
+                    name: _new_field_totals() for name in FIELD_NAMES
+                },
+            },
+        )
+        for key, sample_key in (
+            ("frame_event_count", "stratum_event_count"),
+            ("frame_competition_count", "stratum_competition_count"),
+        ):
+            observed_count = sample_row.get(sample_key)
+            if stratum_data[key] != observed_count:
+                raise ValueError(
+                    f"Manifest stratum {stratum_key} has inconsistent {sample_key}"
+                )
+        stratum_data["sample_count"] += 1
+        stratum_data["design_weight_total"] += weight
         record = records_by_id.get(event_id)
         raw_state_counts["recorded" if record else "pending_record"] += 1
         for field_name in FIELD_NAMES:
@@ -244,51 +322,58 @@ def build_verification_summary(
             )
             outcome = result["outcome"]
             totals = field_totals[field_name]
-            totals["raw_counts"][outcome] += 1
-            totals["weighted_totals"][outcome] += weight
+            stratum_field_totals = stratum_data["field_totals"][field_name]
+            for field_totals_target in (totals, stratum_field_totals):
+                field_totals_target["raw_counts"][outcome] += 1
+                field_totals_target["weighted_totals"][outcome] += weight
             if field_name == "status":
                 adjudication = result.get("adjudication", "unclassified")
                 status_adjudication_counts[adjudication] += 1
                 status_adjudication_weighted[adjudication] += weight
             for evidence in result["evidence"]:
                 family = evidence["source_family_id"]
-                totals["source_families"].add(family)
+                for field_totals_target in (totals, stratum_field_totals):
+                    field_totals_target["source_families"].add(family)
+                    if evidence["independence_status"] == "verified_independent":
+                        field_totals_target["independent_source_families"].add(family)
                 global_source_families.add(family)
                 if evidence["independence_status"] == "verified_independent":
-                    totals["independent_source_families"].add(family)
                     global_independent_families.add(family)
 
-    field_summaries = {}
-    for field_name, totals in field_totals.items():
-        weighted = totals["weighted_totals"]
-        decided = sum(weighted[key] for key in ("match", "alias_only", "mismatch"))
-        field_summaries[field_name] = {
-            "raw_counts": dict(sorted(totals["raw_counts"].items())),
-            "weighted_totals": {
-                key: round(value, 6) for key, value in sorted(weighted.items())
+    field_summaries = {
+        field_name: _summarize_field_totals(totals)
+        for field_name, totals in field_totals.items()
+    }
+    stratum_summaries = [
+        {
+            "stratum": stratum_data["stratum"],
+            "sample_count": stratum_data["sample_count"],
+            "frame_event_count": stratum_data["frame_event_count"],
+            "frame_competition_count": stratum_data["frame_competition_count"],
+            "sampled_event_fraction": (
+                round(
+                    stratum_data["sample_count"] / stratum_data["frame_event_count"],
+                    8,
+                )
+                if isinstance(stratum_data["frame_event_count"], int)
+                and stratum_data["frame_event_count"] > 0
+                else None
+            ),
+            "design_weight_total": round(
+                stratum_data["design_weight_total"], 6
+            ),
+            "field_summaries": {
+                field_name: _summarize_field_totals(totals)
+                for field_name, totals in stratum_data["field_totals"].items()
             },
-            "decided_weight": round(decided, 6),
-            "weighted_exact_match_rate": (
-                round(weighted["match"] / decided, 8) if decided else None
-            ),
-            "weighted_alias_only_rate": (
-                round(weighted["alias_only"] / decided, 8) if decided else None
-            ),
-            "weighted_corroboration_rate": (
-                round((weighted["match"] + weighted["alias_only"]) / decided, 8)
-                if decided else None
-            ),
-            "weighted_mismatch_rate": (
-                round(weighted["mismatch"] / decided, 8) if decided else None
-            ),
-            "uncertain_weight": round(weighted["uncertain"], 6),
-            "not_found_weight": round(weighted["not_found"], 6),
-            "not_checked_weight": round(weighted["not_checked"], 6),
-            "distinct_source_families_seen": len(totals["source_families"]),
-            "verified_independent_source_families": len(totals["independent_source_families"]),
         }
+        for _, stratum_data in sorted(stratum_totals.items())
+    ]
 
-    singleton_strata = sum(count == 1 for count in stratum_counts.values())
+    singleton_strata = sum(
+        stratum_data["sample_count"] == 1
+        for stratum_data in stratum_totals.values()
+    )
     summary = {
         "schema_version": 1,
         "report_type": "stratified_fixture_verification_summary",
@@ -298,7 +383,8 @@ def build_verification_summary(
         "sample_count": len(sample),
         "recorded_fixture_count": raw_state_counts["recorded"],
         "pending_fixture_count": raw_state_counts["pending_record"],
-        "strata_count": len(stratum_counts),
+        "strata_count": len(stratum_totals),
+        "stratum_summaries": stratum_summaries,
         "singleton_strata_count": singleton_strata,
         "field_summaries": field_summaries,
         "status_adjudication_summary": {
