@@ -670,3 +670,11 @@ Remaining priority: generate a current-season provider × competition × dataset
 - The FA states public Full-Time feed snippets were removed from public pages after unlicensed websites scraped fixtures/results across leagues; snippets are available to logged-in league/team administrators. Do not scrape or reuse bulk feeds without permission.
 - FA Full-Time remains a separate official platform publisher, but no independence credit is awarded against the Western League or SportsAPI Pro without event-specific source-path evidence.
 - Sources: https://www.thefa.com/about-football-association/full-time-faqs · https://grassrootstechnology.thefa.com/support/solutions/articles/48001158072-embedding-league-tables-fixtures-tables-full-time-feeds- · https://fulltime.thefa.com/home/features.html
+
+
+### Continuation update — SportsAPI Pro upstream disclosure and evidence-access gate (2026-11-21)
+
+- SportsAPI Pro's public terms describe an aggregated service using public sources, original processing and licensed third-party providers, but do not name those providers or expose event-level upstream mappings. The 55 publisher families therefore cannot yet be matched to the provider's actual source chain.
+- The terms permit internal audit retention of raw responses but prohibit publishing/sharing raw responses in bulk and say customers should not identify upstream providers in product, marketing or documentation without written agreement.
+- Resolution path: obtain a confidential per-event/per-competition lineage attestation and written permission to retain and, where allowed, disclose provenance metadata for the audit. Until then all 55 source families remain `unknown` for independence; zero are verified independent.
+- Source: https://sportsapipro.com/terms (last updated 1 September 2026).
