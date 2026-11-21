@@ -3,9 +3,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from collections import Counter
 from datetime import datetime, timezone
-import re
 from pathlib import Path
 from typing import Any
 
@@ -441,7 +441,8 @@ def build_verification_summary(
     stratum_totals: dict[str, dict[str, Any]] = {}
     status_adjudication_counts = Counter()
     status_adjudication_weighted = Counter()
-    global_source_families, global_independent_families = set(), set()\n    event_context_counts = Counter()
+    global_source_families, global_independent_families = set(), set()
+    event_context_counts = Counter()
 
     for sample_row in sample:
         event_id = str(sample_row["event_id"])
