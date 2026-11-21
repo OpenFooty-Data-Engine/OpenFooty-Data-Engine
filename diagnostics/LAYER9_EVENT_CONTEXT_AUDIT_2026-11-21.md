@@ -79,6 +79,25 @@ Every field has 961 `not_checked` outcomes. Missing values are neither dropped n
 
 The separate status-adjudication summary classifies 16 fixtures: 3 awarded, 2 postponed and 11 scheduled. The other 985 sampled fixtures remain unclassified in that summary.
 
+## Identity-resolution queue
+
+The offline identity register contains 126 entries: 28 competitions, 21 countries, 17 fixtures and 60 teams. Its 126 entries are classified as 59 `alias_resolved` and 67 `evidence_supported`.
+
+A separate unresolved queue contains 5,382 items:
+
+| Queue status | Items |
+|---|---:|
+| Unverified | 4,579 |
+| Missing season metadata | 730 |
+| Held uncertain | 43 |
+| Ambiguous | 12 |
+| Held conflict | 12 |
+| Alias review | 5 |
+| Missing source identifier | 1 |
+| **Total** | **5,382** |
+
+By entity type, the queue contains 1,934 team, 984 fixture, 974 fixture-status, 730 competition-season, 641 competition and 119 country items. These are identity-resolution queue items across different entity types, not 5,382 unique fixtures. Missing season metadata and unverified identities should be handled before any canonical promotion.
+
 ## Case update: Sporting Lagos vs Rivers United
 
 The apparent media conflict is chronological:
@@ -101,7 +120,7 @@ The 50th source family, `unresolved:sportinglagos`, is recorded separately. It i
 
 Next priorities:
 1. Investigate upstream data lineage and shared vendors across the 50 source families. Do not upgrade independence without evidence of independently produced or obtained fixture data relative to SportsAPI Pro.
-2. Resolve canonical source-family IDs and keep governing bodies, regional associations, clubs, media publishers and aggregators distinct.
+2. Resolve canonical source-family IDs and clear the 5,382-item identity queue, prioritizing 730 missing-season-metadata items and 4,579 unverified items. Keep governing bodies, regional associations, clubs, media publishers and aggregators distinct.
 3. Assess the 196 event-context observations still `not_assessed` and resolve the 24 `insufficient_context` observations only when source-observed competition, home/away order and timezone-aware kickoff are available.
 4. Continue the QSL, FSS, FSHF and Austrian Bundesliga extraction adjudications; do not overwrite the frozen provider frame.
 5. Expand field verification beyond the 40 fully checked fixtures. The 961 fixtures with no checked fields remain pending. Do not estimate population accuracy until the relevant field's sample adjudication is complete or a separately specified nonresponse method is validated.
