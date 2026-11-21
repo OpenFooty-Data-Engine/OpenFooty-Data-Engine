@@ -75,7 +75,7 @@ def test_candidate_source_workflow_checks_both_switches_before_probe() -> None:
     assert "global" in text
     assert "source.get(\"enabled\")" in text
     assert "qualification" in text
-    assert text.index("Enforce global and individual source switches") < text.index(
+    assert text.index("Enforce global, provider and manual quota switches") < text.index(
         "Run bounded read-only qualification probe"
     )
     assert "if: steps.source_gate.outputs.enabled == 'true'" in text
