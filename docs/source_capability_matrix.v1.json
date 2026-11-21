@@ -650,6 +650,83 @@
       ]
     },
     {
+      "source_id": "voetbalinbelgie",
+      "source_type": "independently_maintained_manual_reporting_publisher",
+      "control": {
+        "enabled": true,
+        "allowed_operations": [
+          "qualification"
+        ],
+        "rights_status": "PUBLIC_MANUAL_REPORTER_SOURCE; AUTOMATED_COLLECTION_SCOPE_PENDING"
+      },
+      "advertised_capabilities": [
+        "Belgian amateur first_team_fixtures",
+        "results",
+        "standings",
+        "historical_archives",
+        "REST_JSON_API_advertised"
+      ],
+      "observed_evidence": {
+        "qualification_date": "2026-11-21",
+        "publisher_methodology_url": "https://www.voetbalinbelgie.be/en/competities/",
+        "api_description_url": "https://www.voetbalinbelgie.be/en/api/",
+        "publisher_states_manual_volunteer_reporting": true,
+        "publisher_states_not_linked_to_associations": true,
+        "api_contract_published": false,
+        "fixture_sample": {
+          "sportsapipro_event_id": "16442505",
+          "competition": "Nationale 1 VV",
+          "provider_unique_tournament_id": "23226",
+          "home": "KFC Houtvenne",
+          "away": "Sportkring Roeselare",
+          "kickoff_utc": "2026-11-21T19:00:00Z",
+          "publisher_local_kickoff": "21/11/2026 20:00",
+          "club_pages_match": true,
+          "official_home_club_page_matches": true
+        },
+        "independence_from_sportsapipro": "UNRESOLVED; source's own manual collection is independent of association systems, but SportsAPI Pro may consume the same publisher"
+      },
+      "implementation": {
+        "adapter": "No production collector implemented; public HTML page qualification probe only",
+        "qualification": "Methodology, API description and two participant club pages are checked by live smoke test",
+        "canonical_ingestion": false,
+        "status": "manual_publisher_and_fixture_sample_qualified_collection_not_enabled"
+      },
+      "access_restrictions": [
+        "Public club and methodology pages; REST API advertised but no endpoint contract published."
+      ],
+      "freshness": {
+        "status": "SAMPLE_SNAPSHOT_2026-11-21",
+        "evidence": "Both club pages list the same upcoming fixture; no repeated polling or change-detection test yet."
+      },
+      "provenance": {
+        "status": "INDEPENDENT_MANUAL_REPORTING_PROCESS_VERIFIED_PROVIDER_LINEAGE_UNKNOWN",
+        "evidence": "Publisher states that volunteers manually maintain fixture/result data and that the site is not linked to football associations."
+      },
+      "model_use": {
+        "training": "BLOCKED_PENDING_COLLECTION_AND_LINEAGE_VERIFICATION",
+        "evaluation": "BLOCKED_PENDING_COLLECTION_AND_LINEAGE_VERIFICATION",
+        "prediction": "BLOCKED_PENDING_COLLECTION_AND_LINEAGE_VERIFICATION",
+        "reason": "One fixture sample is corroborated, but the API contract, coverage, freshness, stable IDs and provider-specific independence are not yet established."
+      },
+      "next_evidence": [
+        "Capture the live qualification artifact and verify all four endpoint checks",
+        "Obtain or identify the published REST API endpoint contract",
+        "Test ICS feed or other documented machine-readable schedule export",
+        "Measure full-season first-team competition coverage and stable fixture identifiers",
+        "Reconcile a stratified sample against club pages and SportsAPI Pro event IDs",
+        "Keep collection/model switches OFF until adapter and lineage gates pass"
+      ],
+      "evidence_refs": [
+        "https://www.voetbalinbelgie.be/en/competities/",
+        "https://www.voetbalinbelgie.be/en/api/",
+        "https://www.voetbalinbelgie.be/en/word-reporter/",
+        "https://www.voetbalinbelgie.be/en/clubs/h/houtvenne-kfc/",
+        "https://www.voetbalinbelgie.be/en/clubs/r/roeselare-sk/",
+        "https://kfchoutvenne.be/wedstrijden"
+      ]
+    },
+    {
       "source_id": "openfootapi",
       "source_type": "documented_aggregator_api",
       "control": {
