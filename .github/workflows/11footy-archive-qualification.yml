@@ -2,6 +2,12 @@ name: 11footy archive qualification
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - "feat/11footy-actions-archive-verification"
+    paths:
+      - ".github/workflows/11footy-archive-qualification.yml"
+      - "scripts/verify_11footy_archive.py"
   pull_request:
     paths:
       - ".github/workflows/11footy-archive-qualification.yml"
