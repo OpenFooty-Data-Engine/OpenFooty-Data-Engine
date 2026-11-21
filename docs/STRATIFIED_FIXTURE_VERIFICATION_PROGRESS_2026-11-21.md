@@ -276,3 +276,41 @@ The original frame and sample remain unchanged:
 - Sample: 548 fixtures; seed `20261120`; manifest SHA-256 `466868e1c84c2a2ec4a7c3fb9ae12775980450be3b5c90a4b0391fdbbc0f0400`.
 
 All 548 strata still have one selected event, so design-based confidence intervals remain not estimable. The report makes no global accuracy claim. The offline rebuild made zero provider requests; SportsAPI Pro remains qualification-only, with no canonical ingestion or prediction use. Layer 9 remains **IN PROGRESS**.
+
+
+## Continuation update — 65-case evidence packet and private rebuild (21 November 2026)
+
+The public evidence packet now contains 65 sampled fixtures and 71 source-family IDs. The lineage register maps all 71/71 IDs. All 71 families remain classified as upstream-independence **unknown**; no independent-source credit is inferred from official publisher status or separate domains.
+
+The private six-field report was rebuilt offline in [workflow run #44874851702](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44874851702), artifact ID `14694914965`, SHA-256 digest:
+
+`65ce2d0f0f4d881597a9e3f6a32c998dce783d3ecf93ddfdb3b81a76cdc1419d`
+
+### Updated field-level coverage
+
+| Measure | Count |
+|---|---:|
+| Sampled fixtures | 548 |
+| Fixtures with at least one checked field | 65 |
+| Fixtures with all six fields checked | 62 |
+| Fixtures with partial field coverage | 3 |
+| Fixtures with no checked fields | 483 |
+| Total possible field outcomes | 3,288 |
+| Checked field outcomes | 387 |
+| `not_checked` field outcomes | 2,901 |
+
+Important evidence qualifications:
+
+- KAS Eupen–Sporting Hasselt: the official Belgian Pro League's 15:00 CET kickoff converts to 14:00 UTC; the provider sample records 15:00 UTC.
+- FK Sloga Doboj U17–FK Sarajevo U17: the official NFSBiH Round 14 schedule lists different opponents for both clubs. Kickoff and status are `not_found`; this is not described as a proven cancellation or false fixture.
+- FK Veleçiku–KF Gramshi: the official FSHF PDF lists 15:00, while local reporting says the fixture moved to 13:00. The provider matches the reported revision, but kickoff remains uncertain pending an updated federation notice.
+- Devonshire Cougars–St. George's: 21:00 AST on 20 November converts to 01:00 UTC on 21 November. Post-kickoff status remains uncertain.
+- Central Argentino–Villa Cubas: 22:15 Argentina local time on 20 November converts to 01:15 UTC on 21 November; the post-match report confirms a 2–1 result, while the provider's pre-kickoff status was appropriate.
+- FSHF's Partizani U17 and KFF Vllaznia schedules contain 00:00 or ambiguous status fields; those outcomes remain uncertain.
+
+The original frame and sample remain unchanged:
+
+- Frame: 6,149 events; SHA-256 `d4c4dc263e694bfea6598f36ff942188bad9ef1e1fcc85a5d3556cb675eb2fec`.
+- Sample: 548 fixtures; seed `20261120`; manifest SHA-256 `466868e1c84c2a2ec4a7c3fb9ae12775980450be3b5c90a4b0391fdbbc0f0400`.
+
+All 548 strata still have one selected event, so design-based confidence intervals remain not estimable. The report makes no global accuracy claim. The offline rebuild made zero provider requests; SportsAPI Pro remains qualification-only, with no canonical ingestion or prediction use. Layer 9 remains **IN PROGRESS**.
