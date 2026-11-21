@@ -119,7 +119,7 @@ def test_probe_uses_full_bounded_rotation_and_records_provenance_fields(tmp_path
     assert report["remaining_after_this_run"] == 10
     assert report["provenance_field_events"] == 40
     assert len(calls) == 40
-    assert "sourceMetadata.provider" in report["provenance_key_paths_seen"]
+    assert "match.sourceMetadata.provider" in report["provenance_key_paths_seen"]
     saved = json.loads((tmp_path / "out" / "match_detail_probe_report.json").read_text())
     assert saved["results"][0]["identifier_candidates"]["customId"].startswith("custom-")
     assert saved["results"][0]["identifier_candidates"]["season.id"] == 777
