@@ -64,7 +64,7 @@ def main() -> None:
     )
     qualify_parser.add_argument(
         "source_id",
-        choices=("statsbomb", "football-data-co-uk", "openplay", "open-matchday", "worldcup26", "sportsapipro", "uefa", "voetbalinbelgie"),
+        choices=("statsbomb", "football-data-co-uk", "openplay", "open-matchday", "worldcup26", "sportsapipro", "uefa", "voetbalinbelgie", "openligadb"),
     )
     qualify_parser.add_argument("--output-dir")
     qualify_parser.add_argument("--local-csv")
