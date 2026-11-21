@@ -36,6 +36,9 @@ A source can be authoritative for a competition decision while its technical dat
 | `afa-argentina` | Asociación del Fútbol Argentino (AFA) | Official women's football matchday schedule | Unknown | Unknown |
 | `fss` | Football Association of Serbia (FSS) | Official Mozzart Bet Prva Liga 2026/27 fixtures and results | Unknown | Unknown |
 | `isthmian-league` | The Pitching In Isthmian Football League | Official Isthmian League match centre | Unknown | Unknown |
+| `fa-fulltime` | The Football Association Full-Time platform | Official FA Full-Time match record for Jewson Western Football League | Unknown | Unknown |
+| `western-league` | Jewson Western Football League | Official Premier Division team and competition pages | Unknown | Unknown |
+| `wells-city` | Wells City Football Club | Official club fixture list and contact page | Unknown | Unknown |
 | `carshalton-athletic` | Carshalton Athletic FC | Official club preview and contact page | Unknown | Unknown |
 | `fff-official` | Fédération Française de Football (FFF) | Official Ligue 3 Betclic J11–J15 programming and fixture schedule | Unknown | Unknown |
 | `rochdale-afc` | Rochdale AFC | Official club 2026/27 first-team fixtures and results | Unknown | Unknown |
@@ -108,9 +111,9 @@ These disclosures improve publisher-role documentation but do **not** establish 
 | Al Wasl Sports Club website | The official club website footer credits AJ Media ("Powered By AJ Media"). | This is a website/platform credit; the reviewed material does not identify AJ Media as the source of Al Wasl's fixture data. | Keep Al Wasl fixture lineage unknown. Do not merge the club schedule family with AJ Media based only on the footer. Source: https://alwaslsc.ae/matches |
 
 
-### Additional source families in the 38-fixture structured packet
+### Additional source families in the 44-fixture structured packet
 
-The following publisher families are now present in the private 38-fixture evidence packet. Their publisher roles are identifiable, but technical upstream lineage and independence remain **unknown** unless explicitly noted. These are publisher-family labels, not a count of independent confirmations.
+The following publisher families are now present in the private 44-fixture evidence packet. Their publisher roles are identifiable, but technical upstream lineage and independence remain **unknown** unless explicitly noted. These are publisher-family labels, not a count of independent confirmations.
 
 | Source-family ID | Source IDs | Publisher role and evidence location | Technical lineage / independence |
 |---|---|---|---|
@@ -143,6 +146,9 @@ The following publisher families are now present in the private 38-fixture evide
 | `unresolved:afa-argentina` | `afa-argentina` | Official AFA women's football fifth-date schedule listing Gimnasia–Independiente for 21 Nov 2026 at 11:00 Argentina local: https://www.afa.com.ar/441/posts/futbol-femenino-cronograma-para-la-quinta-fecha | Official national association publisher; technical upstream unknown; page published 27 Apr 2026 so kickoff remains uncertain |
 | `unresolved:fss` | `fss` | Official FSS First League 2026/27 current fixture list, including GFK Dubočica–OFK Vršac on 22 Nov 2026: https://fss.rs/takmicenje/mozzart-bet-prva-liga-srbije-26-27?script=lat | Official national federation publisher; technical upstream unknown |
 | `unresolved:isthmian-league` | `isthmian-league` | Official Isthmian League match centre: Carshalton Athletic–Aveley, Premier Division, 21 Nov 2026 at 15:00: https://www.isthmian.co.uk/match/6a590656ce9ef452b61f3587 | Competition organizer/publisher; technical upstream unknown |
+| `unresolved:fa-fulltime` | `fa-fulltime` | Official FA Full-Time fixture record for Wells City–Sidmouth Town, 21 Nov 2026 at 15:00: https://fulltime.thefa.com/displayFixture.html?id=29921650 | FA match-centre platform; technical upstream unknown |
+| `unresolved:western-league` | `western-league` | Official Jewson Western Football League Premier Division team page for Wells City: https://westernleague.co.uk/teams/premier-division/wells-city | Competition organizer/publisher; technical upstream unknown |
+| `unresolved:wells-city` | `wells-city` | Official Wells City first-team fixture list and contact page: https://www.wellscityfc.org.uk/teams/36639/fixtures-results · https://wellscityfc.org.uk/contact | Participating club publisher; technical upstream unknown |
 | `unresolved:carshalton-athletic` | `carshalton-athletic` | Official Carshalton Athletic preview (21 Nov 2026, 3pm) and contact/address page: https://www.carshaltonathletic.co.uk/cafc-vs-aveley-preview-4/ · https://www.carshaltonathletic.co.uk/contact-us-2/ | Participating club publisher; technical upstream unknown |
 | `unresolved:fff-official` | `fff-official` | Official FFF programming for Ligue 3 Betclic matchday 13: SC Bastia–FC Villefranche Beaujolais, 21 Nov 2026 at 14:45 Paris time: https://fff.fr/article/17461-j11-a-j15-la-programmation.html | Official national federation publisher; technical upstream unknown |
 | `unresolved:rochdale-afc` | `rochdale-afc` | Official Rochdale AFC fixture list for Northampton Town–Rochdale, 21 Nov 2026 at 15:00: https://rochdaleafc.co.uk/fixtures-results-2026-2027 | Official club publisher; technical upstream unknown |
