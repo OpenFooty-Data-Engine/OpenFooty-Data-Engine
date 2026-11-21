@@ -124,8 +124,15 @@ def test_layer9_audit_workflow_downloads_and_validates_probe_artifact_lineage():
     assert "probe_run_id:" in workflow
     assert "probe_sample_run_id:" in workflow
     assert "sportsapipro-match-detail-probe-${{ env.PROBE_RUN_ID }}" in workflow
-    assert "sportsapipro-stratified-fixture-sample-${{ env.PROBE_SAMPLE_RUN_ID }}" in workflow
+    assert "sportsapipro-stratified-fixture-sample-${{ steps.resolve_probe_sample.outputs.sample_run_id }}" in workflow
     assert "scripts/validate_probe_state_lineage.py" in workflow
     assert "--sample-summary data/private-evidence/sportsapipro-probe-sample/fixture_sample_summary.json" in workflow
     assert "--probe-state \"$OUTPUT_DIR/probe_state_validated.json\"" in workflow
     assert "Validate probe-state source-run and frozen-frame lineage" in workflow
+    assert "workflow_run:" in workflow
+    assert '"SportsAPI Pro sampled match-detail qualification probe"' in workflow
+    assert "github.event.workflow_run.id" in workflow
+    assert "Resolve sample run ID from completed probe artifact" in workflow
+    assert "steps.resolve_probe_sample.outputs.sample_run_id" in workflow
+    assert "fixture_sample_summary.json" in workflow
+    assert "Resolve audit source-run ID and deterministic seed" in workflow
