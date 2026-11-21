@@ -63,6 +63,17 @@ Therefore, official schedule pages that display a season name can help qualify a
 5. Derive a canonical season ID only from a validated canonical competition ID plus explicit season identity; retain provider-native season IDs separately when they become available.
 6. Add adversarial tests for wrong country, same-name competitions, split phases/groups, overlapping calendar years, and conflicting season labels.
 
+## First external season-evidence leads (not yet ingested)
+
+A bounded first-party research pass found official season evidence for three of the highest-weight candidates:
+
+1. **Isthmian League, South East Division** — the Isthmian League's own 16 July 2026 notice states that the 2026/27 season covers all four divisions, explicitly including South East, and links to the official 2026/27 fixtures. The notice supports the season label and division scope. It does not, by itself, prove every provider event or establish an upstream relationship. Sources: [official 2026/27 fixture release](https://www.isthmian.co.uk/articles/202627-isthmian-league-fixtures-released) and [official fixture index](https://www.isthmian.co.uk/fixtures?endDate=2026-08-31&startDate=2026-08-01).
+2. **U17 Gelişim Ligi, Group 2** — the Turkish Football Federation's 15 September 2026 notice states the Gelişim Ligleri 2026/27 season includes U17 and that group structures were set. It supports the 2026/27 competition-season label for the U17 development league, but the inspected notice does not independently establish the specific Group 2 membership or the provider's event pairing. Source: [TFF 2026–2027 Gelişim Ligleri notice](https://www.tff.org/default.aspx?4957pg=51&ftxtID=51343&pageID=831).
+3. **Bayernliga North** — the Bavarian Football Association's official 2026/27 league-allocation notice identifies Bayernliga Nord, its 18-team 2026/27 composition and both SpVgg Bayern Hof and DJK Ammerthal. The BFV club schedule separately displays the 21 November 2026 fixture between those teams under Bayernliga Nord. This is strong official competition-season evidence, although the match page also marks the fixture as cancelled/abgesetzt; do not treat it as confirmation of the provider's status. Sources: [BFV 2026/27 league allocation](https://www.bfv.de/news/bayernliga/2026/einteilung-bayernliga-nord-und-sud-2026-27), [SpVgg Bayern Hof official BFV schedule](https://www.bfv.de/mannschaften/016PA8MJSG000000VV0AG811VTE5EA5R), and [DJK Ammerthal official BFV schedule](https://www.bfv.de/mannschaften/016PAERNVS000000VV0AG80NVV8OQVTB).
+
+**Handling:** these are external season-evidence candidates only. The current builder has no validated external competition-season input, so none was inserted into the queue or promoted. They do not supply SportsAPI Pro's missing native `season_id`, and they do not establish source independence. The next code change must represent the source, exact competition, explicit season label, group/phase scope, and any same-event anchor separately from provider probe metadata.
+
+
 ## Other queue priorities
 
 - **Held conflicts (12):** investigate before broad low-priority unverified entities; never clear a conflict merely because a later schedule differs. Preserve different-event evidence as different-event.
