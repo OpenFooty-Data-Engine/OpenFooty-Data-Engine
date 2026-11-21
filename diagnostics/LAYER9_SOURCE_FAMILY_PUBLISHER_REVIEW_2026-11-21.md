@@ -99,20 +99,38 @@ This is a generic written sourcing statement, not the requested upstream disclos
 - FIFA entry for Football Association of Serbia: https://inside.fifa.com/en/associations/SRB/organisation
 - FIFA entry for Football Association of Hong Kong, China: https://fwctickets.fifa.com/en/associations/HKG/organisation
 
-## Remaining 29 source families — not yet individually verified
+
+## Third-pass publisher identity findings
+
+| Source family | Observations | Domains | Publisher identity finding | Status |
+|---|---:|---|---|---|
+| `mlssoccer` | 6 | `mlssoccer.com` | Major League Soccer, the professional league for the United States and Canada. Its official about page identifies the league and its address. | Publisher verified; upstream independence unknown |
+| `nzs` | 6 | `www.nzs.si` | Nogometna zveza Slovenije (Football Association of Slovenia), national governing association. Its official site describes its organisation and football-development role. | Publisher verified; upstream independence unknown |
+| `psl` | 6 | `www.psl.co.za` | National Soccer League trading as Premier Soccer League (PSL), administrator of professional football in South Africa. Its terms state that commercial use of site information requires PSL consent. This is a material rights flag for any commercial reuse. | Publisher verified; upstream independence unknown; commercial-use permission not established |
+| `qsl-official` | 6 | `qsl.qa` | Qatar Stars League, professional league operator. QSL says it manages the Doha Bank Stars League and other professional competitions; it was established by the Qatar Football Association's professionalisation process. | Publisher verified; upstream independence unknown |
+| `uaefa` | 6 | `uaefa.ae` | United Arab Emirates Football Association, national governing association. FIFA lists `uaefa.ae` as its official website. | Publisher verified; upstream independence unknown |
+| `united-fc` | 6 | `utdfc.ae` | United FC, professional football club based in Dubai. Its official club page identifies its 2022 founding and competition history. | Publisher verified; upstream independence unknown |
+| `unterhaching` | 6 | `www.spvggunterhaching.de` | SpVgg Unterhaching Fußball GmbH & Co. KGaA, the football operating company. Its legal notice identifies the registered entity; the DFB club database lists the official website. | Publisher verified; upstream independence unknown |
+| `frf` | 5 | `www.frf.ro` | Romanian Football Federation, national governing association. FIFA lists `frf.ro` as its official website. | Publisher verified; upstream independence unknown |
+
+### Evidence used for the third-pass classifications
+
+- MLS official about page: https://www.mlssoccer.com/about/
+- NZS organisation page and statutes: https://www.nzs.si/zveza/o-organizaciji ; https://www.nzs.si/Doc/Info/2024/1.0_Statut%20NZS_V4.0_%C4%8Distopis_12042023_ENG.pdf
+- PSL about and terms: https://www.psl.co.za/content/5488 ; https://www.psl.co.za/content/101801
+- QSL about and history: https://www.qsl.qa/en/about ; https://qsl.qa/index.php/en/qsl-history
+- FIFA entry for UAE Football Association: https://inside.fifa.com/en/associations/UAE/organisation
+- United FC official club page: https://utdfc.ae/en/club
+- Unterhaching legal notice and DFB club record: https://www.spvggunterhaching.de/impressum/ ; https://datencenter.dfb.de/clubs/spvgg-unterhaching-e-v
+- FIFA entry for Romanian Football Federation: https://inside.fifa.com/en/associations/ROU/organisation
+
+## Remaining 21 source families — not yet individually verified
+
 
 
 | Source family | Observations | Domains / source IDs |
 |---|---:|---|
 | `kfchoutvenne` | 6 | `kfchoutvenne.be` |
-| `mlssoccer` | 6 | `mlssoccer.com` |
-| `nzs` | 6 | `www.nzs.si` |
-| `psl` | 6 | `www.psl.co.za` |
-| `qsl-official` | 6 | `qsl.qa` |
-| `uaefa` | 6 | `uaefa.ae` |
-| `united-fc` | 6 | `utdfc.ae` |
-| `unterhaching` | 6 | `www.spvggunterhaching.de` |
-| `frf` | 5 | `www.frf.ro` |
 | `ntr-zacatecas` | 5 | `embed-rech-01.dialog.cm` |
 | `punch` | 5 | `punchng.com` |
 | `rethnea` | 5 | `rethnea.gr` |
