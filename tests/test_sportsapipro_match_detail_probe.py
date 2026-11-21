@@ -67,6 +67,7 @@ def build_inputs(root: Path, count=50):
 def detail_payload(sample):
     return {
         "success": True,
+        "sourceDescriptor": {"provider": "top-level-provider"},
         "match": {
             "id": int(sample["event_id"]),
             "customId": f"custom-{sample['event_id']}",
@@ -270,3 +271,32 @@ def test_probe_stops_on_authentication_or_quota_failure(tmp_path, monkeypatch):
     assert report["decision"] == "MATCH_DETAIL_PROBE_INTERRUPTED"
     assert "401" in report["stop_reason"]
     assert report["attempted_event_count"] == 0
+
+
+
+def test_probe_includes_partially_verified_sample_fixtures(tmp_path, monkeypatch):
+    manifest_path, records_path, sample = build_inputs(tmp_path, count=1)
+    records = json.loads(records_path.read_text(encoding="utf-8"))
+    records[0]["field_results"]["home_team"]["outcome"] = "match"
+    records_path.write_text(json.dumps(records), encoding="utf-8")
+    monkeypatch.setattr(source_control, "require_source_operation", lambda *_a, **_k: None)
+    monkeypatch.setattr(probe_module.time, "sleep", lambda *_a: None)
+
+    def opener(request, timeout=25):
+        event_id = request.full_url.rsplit("/", 1)[-1]
+        item = next(value for value in sample if value["event_id"] == event_id)
+        return FakeResponse(detail_payload(item))
+
+    report = run_probe(
+        manifest_path=manifest_path,
+        records_path=records_path,
+        output_dir=tmp_path / "partial",
+        max_requests=5,
+        api_key="test-key",
+        opener=opener,
+    )
+
+    assert report["selected_event_count"] == 1
+    assert report["results"][0]["sample"]["missing_fields"] == [
+        "away_team", "competition", "country", "kickoff_utc", "status"
+    ]
