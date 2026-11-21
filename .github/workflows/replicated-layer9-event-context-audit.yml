@@ -1,0 +1,97 @@
+name: Build Layer 9 event-context verification audit
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: "Successful full SportsAPI Pro qualification run ID"
+        required: true
+        type: string
+        default: "44799888244"
+      seed:
+        description: "Deterministic sampling seed"
+        required: true
+        type: string
+        default: "20261121"
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: layer9-event-context-audit-${{ inputs.source_run_id }}
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+      SAMPLE_SEED: ${{ inputs.seed }}
+      OUTPUT_DIR: data/replicated-stratified-event-context-audit
+      EVIDENCE_PACKET: data/public_evidence/fixture_anomaly_observations_2026-11-21_event_context_v2.json
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install OpenFooty package
+        run: python -m pip install -e .
+      - name: Download private full qualification artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: candidate-source-sportsapipro-qualification-${{ env.SOURCE_RUN_ID }}
+          run-id: ${{ env.SOURCE_RUN_ID }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: data/private-evidence/sportsapipro
+      - name: Build separate replicated sample and frozen design artifacts offline
+        run: >-
+          python scripts/build_replicated_stratified_fixture_sample.py
+          --evidence-dir data/private-evidence/sportsapipro
+          --output-dir "$OUTPUT_DIR"
+          --source-run-id "$SOURCE_RUN_ID"
+          --seed "$SAMPLE_SEED"
+      - name: Preserve versioned source-context packet
+        run: cp "$EVIDENCE_PACKET" "$OUTPUT_DIR/source_event_context_packet_v2.json"
+      - name: Build private six-field verification template
+        run: >-
+          python scripts/build_fixture_verification_template.py
+          --manifest "$OUTPUT_DIR/fixture_sample_manifest.json"
+          --output "$OUTPUT_DIR/verification_records_template.json"
+      - name: Filter versioned public observations to the replicated sample
+        run: >-
+          python -m openfooty.public_evidence_sample_filter
+          --manifest "$OUTPUT_DIR/fixture_sample_manifest.json"
+          --evidence-packet "$EVIDENCE_PACKET"
+          --output-packet "$OUTPUT_DIR/matched_public_evidence_packet.json"
+          --output-report "$OUTPUT_DIR/public_evidence_join_report.json"
+      - name: Build private verification records with derived event-context states
+        run: >-
+          python scripts/build_fixture_verification_records.py
+          --manifest "$OUTPUT_DIR/fixture_sample_manifest.json"
+          --evidence-packet "$OUTPUT_DIR/matched_public_evidence_packet.json"
+          --output "$OUTPUT_DIR/verification_records.json"
+      - name: Build private identity register and unresolved queue offline
+        run: >-
+          python scripts/build_identity_resolution_queue.py
+          --manifest "$OUTPUT_DIR/fixture_sample_manifest.json"
+          --records "$OUTPUT_DIR/verification_records.json"
+          --output-dir "$OUTPUT_DIR"
+      - name: Build private field-level verification and event-context summary
+        run: >-
+          python scripts/build_fixture_verification_summary.py
+          --manifest "$OUTPUT_DIR/fixture_sample_manifest.json"
+          --records "$OUTPUT_DIR/verification_records.json"
+          --output "$OUTPUT_DIR/verification_summary.json"
+      - name: Record input packet digest and offline execution boundary
+        run: |
+          sha256sum "$EVIDENCE_PACKET" > "$OUTPUT_DIR/evidence_packet_sha256.txt"
+          printf '%s\n' "provider_requests_attempted=0" "canonical_ingestion=false" "model_use_authorized=false" > "$OUTPUT_DIR/execution_boundary.txt"
+      - name: Upload private event-context audit artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: sportsapipro-replicated-event-context-audit-${{ github.run_id }}
+          path: data/replicated-stratified-event-context-audit/
+          if-no-files-found: error
+          retention-days: 30

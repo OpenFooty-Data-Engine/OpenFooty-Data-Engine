@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import unicodedata
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -75,7 +76,9 @@ def _parse_aware_timestamp(value: object) -> datetime | None:
 def _normalize_event_name(value: object) -> str:
     if not isinstance(value, str):
         return ""
-    return re.sub(r"[^a-z0-9]+", " ", value.casefold()).strip()
+    folded = unicodedata.normalize("NFKD", value.casefold())
+    unaccented = "".join(character for character in folded if not unicodedata.combining(character))
+    return re.sub(r"[^a-z0-9]+", " ", unaccented).strip()
 
 
 def _validate_event_context(
@@ -89,13 +92,21 @@ def _validate_event_context(
     """
     if context is None:
         return {"status": "not_assessed"}
+    if (
+        isinstance(context, dict)
+        and context.get("status") == "not_assessed"
+        and set(context).issubset({"status", "reason", "identity_match_basis"})
+    ):
+        return {"status": "not_assessed"}
     if not isinstance(context, dict):
         raise ValueError("evidence.event_context must be an object")
 
     allowed = {
         "competition", "home_team", "away_team", "kickoff_utc",
         "rescheduled_from_kickoff_utc", "rescheduled_to_kickoff_utc",
-        "event_identity_basis", "note",
+        "event_identity_basis", "competition_alias_basis",
+        "home_team_alias_basis", "away_team_alias_basis", "note",
+        "status", "reason", "identity_match_basis",
     }
     unknown = set(context) - allowed
     if unknown:
@@ -103,7 +114,10 @@ def _validate_event_context(
             "evidence.event_context contains unknown fields: "
             + ", ".join(sorted(str(key) for key in unknown))
         )
-    for key in ("competition", "home_team", "away_team", "event_identity_basis", "note"):
+    for key in (
+        "competition", "home_team", "away_team", "event_identity_basis",
+        "competition_alias_basis", "home_team_alias_basis", "away_team_alias_basis", "note",
+    ):
         value = context.get(key)
         if value is not None and (not isinstance(value, str) or not value.strip()):
             raise ValueError(f"evidence.event_context.{key} must be a non-empty string")
@@ -112,7 +126,12 @@ def _validate_event_context(
         if value is not None and _parse_aware_timestamp(value) is None:
             raise ValueError(f"evidence.event_context.{key} must be timezone-aware")
 
-    normalized = dict(context)
+    # Derived fields may be present when normalized records are revalidated;
+    # discard them and recompute from source-observed fields every time.
+    normalized = {
+        key: value for key, value in context.items()
+        if key not in {"status", "reason", "identity_match_basis"}
+    }
     required = ("competition", "home_team", "away_team", "kickoff_utc")
     missing = [key for key in required if not context.get(key)]
     if missing:
@@ -144,19 +163,33 @@ def _validate_event_context(
     )
     home_matches = _normalize_event_name(context["home_team"]) == _normalize_event_name(provider_home)
     away_matches = _normalize_event_name(context["away_team"]) == _normalize_event_name(provider_away)
-    if not competition_matches or not home_matches or not away_matches:
+    competition_alias = not competition_matches and bool(context.get("competition_alias_basis"))
+    home_alias = not home_matches and bool(context.get("home_team_alias_basis"))
+    away_alias = not away_matches and bool(context.get("away_team_alias_basis"))
+    identity_match_basis = {
+        "competition": "documented_alias" if competition_alias else "exact",
+        "home_team": "documented_alias" if home_alias else "exact",
+        "away_team": "documented_alias" if away_alias else "exact",
+    }
+    if (
+        not competition_matches and not competition_alias
+        or not home_matches and not home_alias
+        or not away_matches and not away_alias
+    ):
         mismatches = []
-        if not competition_matches:
+        if not competition_matches and not competition_alias:
             mismatches.append("competition")
-        if not home_matches:
+        if not home_matches and not home_alias:
             mismatches.append("home_team_or_order")
-        if not away_matches:
+        if not away_matches and not away_alias:
             mismatches.append("away_team_or_order")
         normalized.update({
             "status": "different_event",
             "reason": "source_fixture_identity_mismatch:" + ",".join(mismatches),
+            "identity_match_basis": identity_match_basis,
         })
         return normalized
+    normalized["identity_match_basis"] = identity_match_basis
 
     provider_kickoff = _parse_aware_timestamp(provider_fixture.get("kickoff_utc"))
     source_kickoff = _parse_aware_timestamp(context["kickoff_utc"])

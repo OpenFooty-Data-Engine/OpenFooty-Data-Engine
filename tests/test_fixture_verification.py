@@ -457,3 +457,81 @@ def test_event_context_summary_separates_unassessed_evidence():
     summary = build_verification_summary(manifest(), [record("1")])
     assert summary["event_context_summary"]["status_counts"]["not_assessed"] == 6
     assert summary["event_context_summary"]["fixture_identity_eligible_evidence_count"] == 0
+
+
+def test_event_context_accepts_documented_team_and_competition_aliases():
+    current = _context_manifest(
+        "Nantes", "Grenoble Foot 38", "Ligue 2", "2026-11-21T13:00:00Z"
+    )
+    row = _context_evidence(
+        competition="Ligue 2 BKT",
+        competition_alias_basis="Official LFP and club notices use the sponsor-branded Ligue 2 BKT name for this provider Ligue 2 competition.",
+        home_team="FC Nantes",
+        home_team_alias_basis="The official club's full name is FC Nantes; the provider shortens it to Nantes.",
+        away_team="Grenoble Foot 38",
+        kickoff_utc="2026-11-23T19:45:00Z",
+        rescheduled_from_kickoff_utc="2026-11-21T13:00:00Z",
+        rescheduled_to_kickoff_utc="2026-11-23T19:45:00Z",
+        event_identity_basis="Both official club notices state the original 21-Nov 14:00 CET fixture was moved by LFP to 23-Nov 20:45 CET.",
+    )
+    normalized = validate_records(current, [record("1", evidence_rows=[row])])
+    context = normalized["1"]["field_results"]["home_team"]["evidence"][0]["event_context"]
+    assert context["status"] == "rescheduled_same_event"
+    assert context["identity_match_basis"]["home_team"] == "documented_alias"
+    assert context["identity_match_basis"]["competition"] == "documented_alias"
+    assert context["identity_match_basis"]["away_team"] == "exact"
+
+
+def test_event_context_without_alias_basis_rejects_name_variants():
+    current = _context_manifest(
+        "Nantes", "Grenoble Foot 38", "Ligue 2", "2026-11-21T13:00:00Z"
+    )
+    row = _context_evidence(
+        competition="Ligue 2 BKT",
+        home_team="FC Nantes",
+        away_team="Grenoble Foot 38",
+        kickoff_utc="2026-11-21T13:00:00Z",
+    )
+    normalized = validate_records(current, [record("1", "mismatch", [row])])
+    context = normalized["1"]["field_results"]["home_team"]["evidence"][0]["event_context"]
+    assert context["status"] == "different_event"
+    assert "competition" in context["reason"]
+    assert "home_team_or_order" in context["reason"]
+
+
+def test_event_context_normalizes_unicode_diacritics():
+    current = _context_manifest(
+        "NK Jedinstvo Bihać", "FK Igman Konjic", "Prva Liga", "2026-11-21T12:30:00Z"
+    )
+    row = _context_evidence(
+        competition="Prva Liga",
+        home_team="NK Jedinstvo Bihac",
+        away_team="FK Igman Konjic",
+        kickoff_utc="2026-11-21T12:30:00Z",
+    )
+    normalized = validate_records(current, [record("1", evidence_rows=[row])])
+    context = normalized["1"]["field_results"]["home_team"]["evidence"][0]["event_context"]
+    assert context["status"] == "same_event"
+    assert context["identity_match_basis"]["home_team"] == "exact"
+
+
+def test_event_context_validation_is_idempotent():
+    current = _context_manifest(
+        "Nantes", "Grenoble Foot 38", "Ligue 2", "2026-11-21T13:00:00Z"
+    )
+    row = _context_evidence(
+        competition="Ligue 2 BKT",
+        competition_alias_basis="Sponsor-branded name for Ligue 2.",
+        home_team="FC Nantes",
+        home_team_alias_basis="Official full name; provider short label.",
+        away_team="Grenoble Foot 38",
+        kickoff_utc="2026-11-23T19:45:00Z",
+        rescheduled_from_kickoff_utc="2026-11-21T13:00:00Z",
+        rescheduled_to_kickoff_utc="2026-11-23T19:45:00Z",
+        event_identity_basis="Both official clubs confirm the LFP rescheduling.",
+    )
+    first = validate_records(current, [record("1", evidence_rows=[row])])["1"]
+    second = validate_records(current, [first])["1"]
+    first_context = first["field_results"]["home_team"]["evidence"][0]["event_context"]
+    second_context = second["field_results"]["home_team"]["evidence"][0]["event_context"]
+    assert first_context == second_context
