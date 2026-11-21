@@ -678,3 +678,15 @@ Remaining priority: generate a current-season provider × competition × dataset
 - The terms permit internal audit retention of raw responses but prohibit publishing/sharing raw responses in bulk and say customers should not identify upstream providers in product, marketing or documentation without written agreement.
 - Resolution path: obtain a confidential per-event/per-competition lineage attestation and written permission to retain and, where allowed, disclose provenance metadata for the audit. Until then all 55 source families remain `unknown` for independence; zero are verified independent.
 - Source: https://sportsapipro.com/terms (last updated 1 September 2026).
+
+
+### Continuation update — per-stratum summary backfill completed (2026-11-21, 04:44 EAT)
+
+- PR #340 merged as `68f7a6f0837f5f22570e0fbbe1226a39485a293d`; its Tests workflow #44851682589 passed, including tests and formatting/lint. The source-change filter kept live source probes skipped.
+- PR #341 merged as `1348b0db99bf4a074757adef52a2d04817d5c842`; workflow #44851859677 passed tests/lint and the offline summary backfill. All live OpenFootball, Football.TXT and candidate-source probes were skipped.
+- Private summary artifact: `fixture-verification-summary-by-stratum-44851859677`, ID `14685671628`, SHA-256 `cdc589dd11271f3c95dccd9a7683382eccde94d6fa3599a57eb7837e1e6b7519` (verified locally against GitHub's artifact digest).
+- Summary includes 548/548 stratum summaries, all singleton, covering the 6,149-event frame. It records 548 fixtures, zero pending, 55 source families and zero technically verified independent families.
+- Decided/raw mismatch results: home 46/2 (4.35%); away 46/1 (2.17%); competition 45/1 (2.22%); country 43/0 (0%); kickoff 35/8 (22.86%); status 41/2 (4.88%). The remaining field outcomes are not checked, uncertain or not found as detailed in the interim report.
+- Weighted mismatch rates are home 0.33%, away 0.17%, competition 9.35%, country 0%, kickoff 4.25%, status 0.36%. These are conditional on decided weight only and are not global accuracy estimates.
+- Per-stratum output includes frame event/competition counts, sample count, sampling fraction, exact raw denominators, raw mismatch rates, weighted totals and weighted mismatch rates. Singleton strata mean confidence intervals remain not estimable.
+- No provider/API requests, production collection, source activation, canonical ingestion or model use occurred. Layer 9 remains IN PROGRESS pending evidence coverage and independent lineage verification.
