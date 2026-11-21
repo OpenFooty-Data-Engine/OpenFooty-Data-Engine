@@ -4139,7 +4139,7 @@
     {
       "fixture": {
         "home_team_name": "Carshalton Athletic",
-        "away_team_name": "Aveley",
+        "away_team_name": "Aveley FC",
         "tournament_name": "Isthmian League, Premier Division",
         "date_utc": "2026-11-21"
       },
@@ -4159,7 +4159,7 @@
           ]
         },
         "away_team": {
-          "outcome": "match",
+          "outcome": "alias_only",
           "evidence": [
             {
               "source_id": "isthmian-league",
@@ -4168,7 +4168,7 @@
               "url": "https://www.isthmian.co.uk/match/6a590656ce9ef452b61f3587",
               "retrieved_at_utc": "2026-11-21T00:29:38Z",
               "observed_value": "Aveley",
-              "observation_note": "The official Isthmian League match centre lists Aveley as the away club."
+              "observation_note": "The official Isthmian League match centre shortens the provider's club label Aveley FC to Aveley; this is an entity alias, not an exact string match."
             }
           ]
         },

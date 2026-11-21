@@ -98,3 +98,15 @@ def test_every_packet_source_family_has_a_lineage_register_entry():
     )
 
     assert families == registered
+
+def test_carshalton_aveley_alias_preserves_exact_provider_fixture_key():
+    packet = json.loads(PACKET.read_text(encoding="utf-8"))
+    case = next(
+        item
+        for item in packet["cases"]
+        if item["fixture"]["home_team_name"] == "Carshalton Athletic"
+    )
+    assert case["fixture"]["away_team_name"] == "Aveley FC"
+    away = case["field_results"]["away_team"]
+    assert away["outcome"] == "alias_only"
+    assert {item["observed_value"] for item in away["evidence"]} == {"Aveley"}
