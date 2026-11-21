@@ -30,6 +30,7 @@ ISO_ALPHA2_CODES = frozenset(
     """.split()
 )
 NONSTANDARD_COUNTRY_CODES = {"EN", "NX", "WA", "XK"}
+COUNTRY_SUBDIVISION_CROSSWALKS = {"EN": "GB-ENG"}
 
 
 def normalize_identity_name(value: object) -> str:
@@ -180,6 +181,24 @@ def _entity_entry(
             reason = (
                 "The source-native code is a valid ISO 3166-1 alpha-2 identifier; "
                 "name variants are retained as aliases and the code is the canonical key."
+            )
+        elif (
+            code in COUNTRY_SUBDIVISION_CROSSWALKS
+            and not has_conflict
+            and not has_uncertainty
+            and has_evidence
+        ):
+            status = (
+                "evidence_supported"
+                if any(outcome == "match" for outcome in outcomes)
+                else "alias_resolved"
+            )
+            canonical_name = native_names[0] if native_names else code
+            canonical_id = f"country:{COUNTRY_SUBDIVISION_CROSSWALKS[code]}"
+            reason = (
+                f"The provider code {code} is explicitly crosswalked to "
+                f"{COUNTRY_SUBDIVISION_CROSSWALKS[code]} using official national "
+                "and local association evidence."
             )
         elif code and code not in ISO_ALPHA2_CODES and not has_conflict and not has_uncertainty and has_evidence:
             status = "alias_review"
