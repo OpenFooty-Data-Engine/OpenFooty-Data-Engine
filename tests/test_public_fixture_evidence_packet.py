@@ -21,7 +21,7 @@ PACKET = (
 def test_public_evidence_packet_has_unique_fixture_keys_and_valid_fields():
     packet = json.loads(PACKET.read_text(encoding="utf-8"))
     cases = packet["cases"]
-    assert len(cases) == 46
+    assert len(cases) == 49
 
     keys = []
     source_families = {}
@@ -81,7 +81,42 @@ def test_packet_has_expected_publisher_family_count_after_alias_grouping():
         for result in case["field_results"].values()
         for evidence in result.get("evidence", [])
     }
-    assert len(families) == 55
+    assert len(families) == 58
+
+
+
+def test_new_official_fixture_cases_preserve_alias_and_uncertainty_outcomes():
+    packet = json.loads(PACKET.read_text(encoding="utf-8"))
+    cases = {
+        item["fixture"]["home_team_name"]: item
+        for item in packet["cases"]
+    }
+
+    baynounah = cases["Baynounah SC"]["field_results"]
+    assert baynounah["home_team"]["outcome"] == "alias_only"
+    assert baynounah["competition"]["outcome"] == "alias_only"
+    assert baynounah["status"]["outcome"] == "match"
+
+    dibba = cases["Dibba Al-Hisn"]["field_results"]
+    assert dibba["away_team"]["outcome"] == "alias_only"
+    assert dibba["competition"]["outcome"] == "alias_only"
+    assert dibba["status"]["outcome"] == "match"
+
+    marconi = cases["Marconi Stallions"]["field_results"]
+    assert marconi["status"]["outcome"] == "uncertain"
+    assert all(marconi[field]["evidence"] for field in FIELD_NAMES)
+
+    new_families = {
+        evidence["source_family_id"]
+        for case in packet["cases"]
+        for result in case["field_results"].values()
+        for evidence in result.get("evidence", [])
+    }
+    assert {
+        "unresolved:legentusfc",
+        "unresolved:club-marconi",
+        "unresolved:australian-championship",
+    }.issubset(new_families)
 
 
 def test_every_packet_source_family_has_a_lineage_register_entry():
