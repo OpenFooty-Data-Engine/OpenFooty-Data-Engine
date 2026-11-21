@@ -37,6 +37,7 @@ def config_for(tmp_path, *, global_enabled=True, source_enabled=True):
     payload["sources"]["sportsapipro"]["enabled"] = source_enabled
     payload["sources"]["uefa"]["enabled"] = source_enabled
     payload["sources"]["voetbalinbelgie"]["enabled"] = source_enabled
+    payload["sources"]["openligadb"]["enabled"] = source_enabled
     payload["sources"]["football-data-co-uk"]["enabled"] = source_enabled
     payload["sources"]["11footy"]["enabled"] = source_enabled
     path = tmp_path / "source_controls.json"
@@ -96,6 +97,28 @@ def test_candidate_source_probe_on_reaches_mocked_transport(tmp_path, source_id,
                 "status": "UPCOMING",
                 "seasonYear": "2027",
             }]).encode()
+        elif source_id == "openligadb":
+            shortcut = next(
+                item for item in ("uel2026", "uecl2026", "bl1", "ucl", "pl")
+                if f"/getmatchdata/{item}/2026" in request.full_url
+            )
+            body = json.dumps([{
+                "matchID": 83156,
+                "matchDateTime": "2026-11-21T15:00:00",
+                "timeZoneID": "W. Europe Standard Time",
+                "leagueId": 4937,
+                "leagueName": f"League {shortcut}",
+                "leagueSeason": 2026,
+                "leagueShortcut": shortcut,
+                "matchDateTimeUTC": "2026-11-21T14:00:00Z",
+                "group": {"groupName": "12. Spieltag", "groupOrderID": 12, "groupID": 50633},
+                "team1": {"teamId": 40, "teamName": "Home FC"},
+                "team2": {"teamId": 16, "teamName": "Away FC"},
+                "matchIsFinished": False,
+                "matchResults": [],
+                "goals": [],
+                "lastUpdateDateTime": "2026-11-21T14:00:00",
+            }]).encode()
         elif source_id == "voetbalinbelgie":
             if "/en/competities/2026-2027/" in request.full_url:
                 body = b'<tr class="match-row"><td class="club club--home"><span class="club-comp-match-club__name">KFC Houtvenne</span></td><td class="result"><span class="match-result-pill match-result-pill--time"><time datetime="2026-11-21T20:00">20:00</time></span></td><td class="club club--away"><span class="club-comp-match-club__name">SK Roeselare</span></td><td class="actions"><a href="/en/wedstrijd/767085/21-11-2026-houtvenne-kfc-roeselare-sk/">H2H</a></td></tr>'
@@ -126,6 +149,12 @@ def test_candidate_source_probe_on_reaches_mocked_transport(tmp_path, source_id,
     if source_id == "voetbalinbelgie":
         assert report["source_identity"]["publisher"] == "Football in Belgium (Voetbal in België)"
         assert report["source_identity"]["collection_method"].startswith("publisher states fixtures")
+        assert report["source_identity"]["independence_from_sportsapipro"] == "unresolved"
+        assert len(report["source_evidence_summary"]) == 5
+        assert all(item["valid"] for item in report["source_evidence_summary"])
+    if source_id == "openligadb":
+        assert report["source_identity"]["publisher"] == "OpenLigaDB"
+        assert report["source_identity"]["publisher_states_no_third_party_database_imports"] is True
         assert report["source_identity"]["independence_from_sportsapipro"] == "unresolved"
         assert len(report["source_evidence_summary"]) == 5
         assert all(item["valid"] for item in report["source_evidence_summary"])
