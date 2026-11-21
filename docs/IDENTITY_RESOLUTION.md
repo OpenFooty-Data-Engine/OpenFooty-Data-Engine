@@ -1,0 +1,50 @@
+# Layer 9 identity resolution register and unresolved queue
+
+## Purpose
+
+Layer 9 must match team, fixture, competition and season identities across sources while preserving the original observations. Ambiguous mappings are held; a mapping is promoted only when its evidence is recorded. The identity builder implements that rule for the retained SportsAPI Pro qualification sample.
+
+## Offline operation
+
+`scripts/build_identity_resolution_queue.py` consumes only:
+
+- the private `fixture_sample_manifest.json`;
+- the private `verification_records.json`, which were built from the retained public evidence packet.
+
+It makes **zero provider requests**. It does not call a live API, fuzzy-match names, alter the frozen sample, or write to canonical production storage.
+
+The stratified fixture audit workflow creates three private artifacts:
+
+- `identity_resolution_register.json` — evidence-supported team, competition, country and fixture mappings;
+- `unresolved_identity_queue.json` — unresolved, ambiguous, conflicting, uncertain, alias-review and missing-season-metadata items;
+- `identity_resolution_summary.json` — counts by entity type and queue status.
+
+The files are uploaded with the private stratified sample artifact. Raw provider-native IDs and original observations remain in that access-controlled artifact; they are not copied into the public evidence packet.
+
+## Resolution rules
+
+- Only source-native IDs are used to group observations. Names are not fuzzy-matched.
+- Exact `match` and documented `alias_only` outcomes may support a mapping when all retained evidence agrees on one canonical-name candidate.
+- A canonical ID is generated deterministically from entity type, country scope and the evidence-supported canonical name. It is an internal OpenFooty ID, not a provider ID.
+- A fixture canonical ID is generated only when the specific fixture's home team, away team, competition, country and UTC kickoff are all supported and the required entity mappings exist.
+- Conflicting names or country scopes are marked `ambiguous`; mismatches are `held_conflict`; uncertain or not-found evidence is `held_uncertain`; records without evidence remain `unverified`.
+- Alias mappings remain traceable to their evidence. If different official observations provide conflicting canonical-name candidates, the mapping is held instead of guessed.
+- The source sample exposes `tournament_id` but no explicit `season_id` or season label. Each season-scoped tournament ID is therefore retained in the queue as `missing_season_metadata`; the builder does not infer a season.
+- Fixture status verification is retained separately from fixture identity. An uncertain status does not silently change a supported team or competition mapping.
+
+## Independence and permissions
+
+An identity mapping does not establish that its evidence publisher is technically independent of SportsAPI Pro. The source-family independence field is retained unchanged. The SportsAPI Pro operation allowlist remains `qualification` only; no canonical ingestion, training or prediction permission is granted by this builder.
+
+## Acceptance checks
+
+The test suite verifies that:
+
+1. evidence-backed mappings have canonical IDs and evidence references;
+2. alias mappings are traceable and remain distinguishable from exact matches;
+3. conflicting mappings are held in the unresolved queue;
+4. a fixture is not promoted when any required identity field or kickoff is unresolved;
+5. missing season metadata is explicitly queued;
+6. original observations and their hashes are preserved;
+7. the manifest and verification-record event IDs must match exactly;
+8. the process reports zero provider requests.
