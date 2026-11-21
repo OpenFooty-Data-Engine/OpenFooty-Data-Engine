@@ -66,6 +66,7 @@ A source can be authoritative for a competition decision while its technical dat
 | `stadiro` | Stadiro | League results and fixture aggregator | Unknown | Unknown |
 | `topikoscore` | TopikoScore | Local-league match database | Unknown | Unknown |
 | `ierapetra-football-blog` | Ierapetra Football blog | Non-official local football blog | Unknown | Unknown |
+| `ffa` | Football Federation of Armenia / Armenian Premier League (official competition publisher) | Official FC Ararat–FC BKMA match centre: https://premierleague.ffa.am/en/games/f96181 | National federation competition publisher; technical upstream unknown | Unknown |
 | `chernomorepfc` | PFC Cherno More (official club site) | Official upcoming fixture list for Spartak Varna–Cherno More: https://chernomorepfc.bg/machove/ | Club-authored fixture list; technical upstream unknown | Unknown |
 | `bermudafa` | Bermuda Football Association (official federation) | Official Premier Division fixture list: https://www.bermudafa.com/competitions/premier-division/fixtures | National association schedule; technical upstream unknown | Unknown |
 | `royalgazette` | The Royal Gazette (Bermuda news publisher) | Pre-match report for Devonshire Cougars–St George's: https://www.royalgazette.com/football/sport/article/20261120/cougars-seek-response-against-struggling-st-georges/ | News publisher; underlying fixture data lineage unknown | Unknown |
@@ -121,6 +122,10 @@ A source can be authoritative for a competition decision while its technical dat
 - The Royal Gazette pre-match report: https://www.royalgazette.com/football/sport/article/20261120/cougars-seek-response-against-struggling-st-georges/
 - Club Oriente Petrolero official fixture page: https://www.orientepetrolero.com.bo/
 - Diez.bo official schedule coverage: https://diez.bo/oriente-petrolero/el-calendario-que-le-espera-a-oriente-en-la-recta-final-del-torneo_1794315410
+- Federació Andorrana de Futbol official event listing: https://www.faf.ad/pnfg/NPcd/CAL_VisCalendario?cod_primaria=&fecha_filtrada=2026-11-21+20%3A30%3A00&codgrupo=732800&ver_evento=1&jornada=9&tipo=3&id_evento=732799#partit=ue-santa-coloma--fc-santa-coloma-b
+- Federata Shqiptare e Futbollit official Abissnet Superiore U17 calendar: https://fshf.org/app/uploads/2026/09/Kalendari-%E2%80%93-Abissnet-Superiore-U17-%E2%80%93-Sezoni-2026-27.pdf
+- Football Federation of Armenia official match centre: https://premierleague.ffa.am/en/games/f96181
+- Asociación del Fútbol Argentino official ascenso schedule: https://www.afa.com.ar/es/posts/calendario-y-cuerpos-arbitrales-para-las-proximas-rondas-del-ascenso
 
 
 ## Public provenance disclosures rechecked — 21 November 2026
@@ -145,9 +150,9 @@ These disclosures improve publisher-role documentation but do **not** establish 
 | Al Wasl Sports Club website | The official club website footer credits AJ Media ("Powered By AJ Media"). | This is a website/platform credit; the reviewed material does not identify AJ Media as the source of Al Wasl's fixture data. | Keep Al Wasl fixture lineage unknown. Do not merge the club schedule family with AJ Media based only on the footer. Source: https://alwaslsc.ae/matches |
 
 
-### Additional source families in the 57-case public evidence packet
+### Additional source families in the 61-case public evidence packet
 
-The following publisher families are now present in the public 57-case evidence packet. Their publisher roles are identifiable, but technical upstream lineage and independence remain **unknown** unless explicitly noted. These are publisher-family labels, not a count of independent confirmations.
+The following publisher families are now present in the public 61-case evidence packet. Their publisher roles are identifiable, but technical upstream lineage and independence remain **unknown** unless explicitly noted. These are publisher-family labels, not a count of independent confirmations.
 
 | Source-family ID | Source IDs | Publisher role and evidence location | Technical lineage / independence |
 |---|---|---|---|
@@ -176,6 +181,7 @@ The following publisher families are now present in the public 57-case evidence 
 | `unresolved:royalgazette` | `royalgazette` | Royal Gazette pre-match report for Devonshire Cougars–St George's: https://www.royalgazette.com/football/sport/article/20261120/cougars-seek-response-against-struggling-st-georges/ | News publisher; upstream data lineage unknown |
 | `unresolved:orientepetrolero` | `orientepetrolero` | Official Oriente Petrolero fixture listing: https://www.orientepetrolero.com.bo/ | Club publisher; technical upstream unknown |
 | `unresolved:diez` | `diez` | Diez.bo matchday 26 report: https://diez.bo/oriente-petrolero/el-calendario-que-le-espera-a-oriente-en-la-recta-final-del-torneo_1794315410 | Sports news publisher; upstream independence unknown |
+| `unresolved:ffa` | `ffa` | Official Armenian Premier League match centre for FC Ararat–FC BKMA: https://premierleague.ffa.am/en/games/f96181 | National federation competition publisher; technical upstream unknown |
 | `unresolved:uaefa` | `uaefa` | UAE Football Association official club/competition page: https://www.uaefa.ae/en/club/2 | Official federation publisher; no technical feed attribution disclosed; unknown |
 | `unresolved:legentusfc` | `legentusfc` | Official Legentus FC match centre for Baynounah–Legentus: https://legentusfc.org/matches/2026-11-21-baynounah-sc-vs-legentus-fc/ | Club-authored match centre; no underlying fixture-feed attribution disclosed; unknown |
 | `unresolved:club-marconi` | `club-marconi` | Official Club Marconi event page and Group C listing: https://www.clubmarconi.com.au/events/australian-championship-marconi-stallions-vs-sydney-olympic/ · https://www.clubmarconi.com.au/events/australian-championship/ | Club-authored event listing; no underlying fixture-feed attribution disclosed; unknown |
@@ -220,7 +226,7 @@ The following publisher families are now present in the public 57-case evidence 
 | `unresolved:rethnea` | `rethnea-sports` | Rethnea local sports report for AO Arkadi Aggelianon–AO Talos Melidoniou: https://rethnea.gr/i-routina-apokta-endiaferon-sto-topiko/ | Secondary local publisher; report gives 0–3 `α.α.` and no actual kickoff; technical upstream unknown |
 | `unresolved:fshf-official` | `fshf`, `fshf-official`, `fshf-match-search` | Official FSHF competition reports for Sunday League Group B and Abissnet Superiore schedules: https://fshf.org/sq/fshf-sunday-league-9x9-mbyllet-java-e-pare-skuadrat-nisin-sezonin-e-ri-me-emocione-dhe-rivalitet/ · https://fshf.org/sq/fshf-sunday-league-9x9-mbyllet-java-e-trete-emocione-dhe-rivalitet-ne-te-dy-grupet/ · https://fshf.org/sq/rikthehet-abissnet-superiore-java-e-12-te-nis-te-premten-dhe-mbyllet-te-diele/ | Official national federation publisher; Group B reports do not expose the full dated future fixture list; technical upstream unknown |
 
-**Register coverage check (57-case public packet):** all 67 distinct `source_family_id` values in `data/public_evidence/fixture_anomaly_observations_2026-11-21.json` are represented in this register (67/67; no missing or extra IDs). This is a documentation-completeness check only; it does not establish technical independence. All 67 remain `unknown` for independence.
+**Register coverage check (61-case public packet):** all 68 distinct `source_family_id` values in `data/public_evidence/fixture_anomaly_observations_2026-11-21.json` are represented in this register (68/68; no missing or extra IDs). This is a documentation-completeness check only; it does not establish technical independence. All 68 remain `unknown` for independence.
 
 Publisher aliases in the packet are deliberately grouped to avoid double-counting the same publisher: `fshf` → `unresolved:fshf-official`; `epsm-program` → `unresolved:eps-macedonia`; `insport-macedonia` → `unresolved:insport`; and `rethnea-sports` → `unresolved:rethnea`. The DFB and AFFA/PFL groupings are also explicit in the table above.
 
