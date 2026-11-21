@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "Public-source observations for sampled temporal-status anomalies and targeted broad schedule/publisher checks. Expanded on 21 November 2026 with eleven additional fixtures from official club, association and competition schedules. This file intentionally contains no provider event IDs.",
+  "description": "Public-source observations for sampled temporal-status anomalies and targeted broad schedule/publisher checks. Expanded on 21 November 2026 with fifteen additional fixtures from official club, association and competition schedules. This file intentionally contains no provider event IDs.",
   "cases": [
     {
       "fixture": {
@@ -5805,6 +5805,382 @@
               "retrieved_at_utc": "2026-11-21T06:10:35Z",
               "observed_value": "Next match: Oriente P. vs Independiente Petrolero, 21 November at 19:30",
               "observation_note": "The official club page lists the fixture as the next match; retrieval preceded kickoff."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "UE Santa Coloma",
+        "away_team_name": "Santa Coloma B",
+        "tournament_name": "Segona Divisio",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "faf",
+              "source_family_id": "unresolved:faf",
+              "url": "https://www.faf.ad/pnfg/NPcd/CAL_VisCalendario?cod_primaria=&fecha_filtrada=2026-11-21+20%3A30%3A00&codgrupo=732800&ver_evento=1&jornada=9&tipo=3&id_evento=732799#partit=ue-santa-coloma--fc-santa-coloma-b",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:12:07Z",
+              "observed_value": "UE Santa Coloma",
+              "observation_note": "Official FAF event page lists UE Santa Coloma as the home team."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "faf",
+              "source_family_id": "unresolved:faf",
+              "url": "https://www.faf.ad/pnfg/NPcd/CAL_VisCalendario?cod_primaria=&fecha_filtrada=2026-11-21+20%3A30%3A00&codgrupo=732800&ver_evento=1&jornada=9&tipo=3&id_evento=732799#partit=ue-santa-coloma--fc-santa-coloma-b",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:12:07Z",
+              "observed_value": "FC Santa Coloma B",
+              "observation_note": "Official FAF event page includes the club prefix 'FC'; provider uses the shorter 'Santa Coloma B'."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "faf",
+              "source_family_id": "unresolved:faf",
+              "url": "https://www.faf.ad/pnfg/NPcd/CAL_VisCalendario?cod_primaria=&fecha_filtrada=2026-11-21+20%3A30%3A00&codgrupo=732800&ver_evento=1&jornada=9&tipo=3&id_evento=732799#partit=ue-santa-coloma--fc-santa-coloma-b",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:12:07Z",
+              "observed_value": "Segona Divisió",
+              "observation_note": "Official FAF spelling includes the accent; provider uses the unaccented 'Segona Divisio'."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "faf",
+              "source_family_id": "unresolved:faf",
+              "url": "https://www.faf.ad/pnfg/NPcd/CAL_VisCalendario?cod_primaria=&fecha_filtrada=2026-11-21+20%3A30%3A00&codgrupo=732800&ver_evento=1&jornada=9&tipo=3&id_evento=732799#partit=ue-santa-coloma--fc-santa-coloma-b",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:12:07Z",
+              "observed_value": "Federació Andorrana de Futbol — Andorra",
+              "observation_note": "Official national federation calendar establishes the competition and country."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "faf",
+              "source_family_id": "unresolved:faf",
+              "url": "https://www.faf.ad/pnfg/NPcd/CAL_VisCalendario?cod_primaria=&fecha_filtrada=2026-11-21+20%3A30%3A00&codgrupo=732800&ver_evento=1&jornada=9&tipo=3&id_evento=732799#partit=ue-santa-coloma--fc-santa-coloma-b",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:12:07Z",
+              "observed_value": "21 November 2026, 20:30 Andorra local time (CET, UTC+01:00)",
+              "observation_note": "20:30 CET converts to 19:30 UTC, matching the provider timestamp."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "faf",
+              "source_family_id": "unresolved:faf",
+              "url": "https://www.faf.ad/pnfg/NPcd/CAL_VisCalendario?cod_primaria=&fecha_filtrada=2026-11-21+20%3A30%3A00&codgrupo=732800&ver_evento=1&jornada=9&tipo=3&id_evento=732799#partit=ue-santa-coloma--fc-santa-coloma-b",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:12:07Z",
+              "observed_value": "Official event listing for 21 November 2026, 20:30; no score shown",
+              "observation_note": "The official federation event page lists the fixture as scheduled; evidence was retrieved before kickoff."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "Partizani U17",
+        "away_team_name": "KF Shkodra U17",
+        "tournament_name": "U17 Abissnet Superiore",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "fshf",
+              "source_family_id": "unresolved:fshf",
+              "url": "https://fshf.org/app/uploads/2026/09/Kalendari-%E2%80%93-Abissnet-Superiore-U17-%E2%80%93-Sezoni-2026-27.pdf",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:12:07Z",
+              "observed_value": "Partizani",
+              "observation_note": "Official FSHF U17 schedule omits the age suffix in the team label; competition title identifies the U17 category."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "fshf",
+              "source_family_id": "unresolved:fshf",
+              "url": "https://fshf.org/app/uploads/2026/09/Kalendari-%E2%80%93-Abissnet-Superiore-U17-%E2%80%93-Sezoni-2026-27.pdf",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:12:07Z",
+              "observed_value": "KF Shkodra",
+              "observation_note": "Official FSHF U17 schedule omits the age suffix in the team label; competition title identifies the U17 category."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "fshf",
+              "source_family_id": "unresolved:fshf",
+              "url": "https://fshf.org/app/uploads/2026/09/Kalendari-%E2%80%93-Abissnet-Superiore-U17-%E2%80%93-Sezoni-2026-27.pdf",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:12:07Z",
+              "observed_value": "Abissnet Superiore U17 26/27",
+              "observation_note": "Official FSHF schedule uses the full season label; provider uses 'U17 Abissnet Superiore'."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "fshf",
+              "source_family_id": "unresolved:fshf",
+              "url": "https://fshf.org/app/uploads/2026/09/Kalendari-%E2%80%93-Abissnet-Superiore-U17-%E2%80%93-Sezoni-2026-27.pdf",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:12:07Z",
+              "observed_value": "Federata Shqiptare e Futbollit — Tirana, Albania",
+              "observation_note": "Official Albanian Football Association schedule identifies the Tirana venue and competition."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "uncertain",
+          "evidence": [
+            {
+              "source_id": "fshf",
+              "source_family_id": "unresolved:fshf",
+              "url": "https://fshf.org/app/uploads/2026/09/Kalendari-%E2%80%93-Abissnet-Superiore-U17-%E2%80%93-Sezoni-2026-27.pdf",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:12:07Z",
+              "observed_value": "21.11.2026 00:00 in the official schedule",
+              "observation_note": "The federation PDF publishes 00:00 for this fixture, which is not a reliable confirmed kickoff time; do not treat it as a mismatch against the provider's timestamp."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "fshf",
+              "source_family_id": "unresolved:fshf",
+              "url": "https://fshf.org/app/uploads/2026/09/Kalendari-%E2%80%93-Abissnet-Superiore-U17-%E2%80%93-Sezoni-2026-27.pdf",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:12:07Z",
+              "observed_value": "Status: PLANIFIKUAR (scheduled)",
+              "observation_note": "The official federation schedule marks the U17 fixture as planned."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "FC Ararat",
+        "away_team_name": "BKMA Yerevan",
+        "tournament_name": "Fastex Premier League",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "ffa",
+              "source_family_id": "unresolved:ffa",
+              "url": "https://premierleague.ffa.am/en/games/f96181",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:12:07Z",
+              "observed_value": "FC Ararat",
+              "observation_note": "Official Armenian Premier League match centre lists FC Ararat as the home team."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "ffa",
+              "source_family_id": "unresolved:ffa",
+              "url": "https://premierleague.ffa.am/en/games/f96181",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:12:07Z",
+              "observed_value": "FC BKMA",
+              "observation_note": "Official match centre uses 'FC BKMA'; provider uses 'BKMA Yerevan'."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "ffa",
+              "source_family_id": "unresolved:ffa",
+              "url": "https://premierleague.ffa.am/en/games/f96181",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:12:07Z",
+              "observed_value": "Armenian Premier League",
+              "observation_note": "Official league page uses the competition name 'Armenian Premier League'; provider uses the sponsor label 'Fastex Premier League'."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "ffa",
+              "source_family_id": "unresolved:ffa",
+              "url": "https://premierleague.ffa.am/en/games/f96181",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:12:07Z",
+              "observed_value": "Yerevan Republican Stadium, Armenia",
+              "observation_note": "Official match centre identifies the Yerevan venue and Armenian competition."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "ffa",
+              "source_family_id": "unresolved:ffa",
+              "url": "https://premierleague.ffa.am/en/games/f96181",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:12:07Z",
+              "observed_value": "21 November 2026, 19:00 Armenia local time (UTC+04:00)",
+              "observation_note": "19:00 Armenia time converts to 15:00 UTC, matching the provider timestamp."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "ffa",
+              "source_family_id": "unresolved:ffa",
+              "url": "https://premierleague.ffa.am/en/games/f96181",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:12:07Z",
+              "observed_value": "Matchday 14; fixture scheduled for 21.11.2026 at 19:00",
+              "observation_note": "Official league match centre lists the future fixture with no result; evidence was retrieved before kickoff."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "Talleres Remedios de Escalada",
+        "away_team_name": "Real Pilar",
+        "tournament_name": "Primera B, Promotion Playoffs",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "afa-argentina",
+              "source_family_id": "unresolved:afa-argentina",
+              "url": "https://www.afa.com.ar/es/posts/calendario-y-cuerpos-arbitrales-para-las-proximas-rondas-del-ascenso",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:12:07Z",
+              "observed_value": "Talleres (R.E.)",
+              "observation_note": "Official AFA schedule abbreviates Talleres Remedios de Escalada as 'Talleres (R.E.)'."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "afa-argentina",
+              "source_family_id": "unresolved:afa-argentina",
+              "url": "https://www.afa.com.ar/es/posts/calendario-y-cuerpos-arbitrales-para-las-proximas-rondas-del-ascenso",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:12:07Z",
+              "observed_value": "Real Pilar",
+              "observation_note": "Official AFA schedule identifies Real Pilar as the away team."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "afa-argentina",
+              "source_family_id": "unresolved:afa-argentina",
+              "url": "https://www.afa.com.ar/es/posts/calendario-y-cuerpos-arbitrales-para-las-proximas-rondas-del-ascenso",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:12:07Z",
+              "observed_value": "Primera B Metropolitana — Reducido Cuartos — Segundos partidos",
+              "observation_note": "Official AFA labels this as the second-leg quarter-final of the Primera B Metropolitana reduced playoff; provider uses 'Primera B, Promotion Playoffs'."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "afa-argentina",
+              "source_family_id": "unresolved:afa-argentina",
+              "url": "https://www.afa.com.ar/es/posts/calendario-y-cuerpos-arbitrales-para-las-proximas-rondas-del-ascenso",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:12:07Z",
+              "observed_value": "Estadio Talleres, Remedios de Escalada, Argentina",
+              "observation_note": "Official AFA schedule identifies the venue and Argentine competition."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "afa-argentina",
+              "source_family_id": "unresolved:afa-argentina",
+              "url": "https://www.afa.com.ar/es/posts/calendario-y-cuerpos-arbitrales-para-las-proximas-rondas-del-ascenso",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:12:07Z",
+              "observed_value": "21 November 2026, 15:00 Argentina local time (UTC-03:00)",
+              "observation_note": "15:00 Argentina time converts to 18:00 UTC, matching the provider timestamp."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "afa-argentina",
+              "source_family_id": "unresolved:afa-argentina",
+              "url": "https://www.afa.com.ar/es/posts/calendario-y-cuerpos-arbitrales-para-las-proximas-rondas-del-ascenso",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:12:07Z",
+              "observed_value": "Fixture scheduled for 21/11/2026 at 15:00 with refereeing crew assigned",
+              "observation_note": "Official AFA schedule confirms the upcoming playoff fixture and appointed officials."
             }
           ]
         }
