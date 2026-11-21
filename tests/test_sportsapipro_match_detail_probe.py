@@ -213,3 +213,60 @@ def test_probe_reports_missing_credential_without_sending_requests(tmp_path, mon
             opener=opener,
         )
     assert calls == []
+
+
+
+def test_probe_falls_back_to_alternate_documented_match_route(tmp_path, monkeypatch):
+    from io import BytesIO
+    from urllib.error import HTTPError
+
+    manifest_path, records_path, sample = build_inputs(tmp_path, count=1)
+    monkeypatch.setattr(source_control, "require_source_operation", lambda *_a, **_k: None)
+    monkeypatch.setattr(probe_module.time, "sleep", lambda *_a: None)
+    calls = []
+
+    def opener(request, timeout=25):
+        calls.append(request.full_url)
+        if "/v2/football/match/" in request.full_url:
+            raise HTTPError(request.full_url, 404, "Not Found", {}, BytesIO(b"not found"))
+        return FakeResponse(detail_payload(sample[0]))
+
+    report = run_probe(
+        manifest_path=manifest_path,
+        records_path=records_path,
+        output_dir=tmp_path / "fallback",
+        max_requests=4,
+        api_key="test-key",
+        opener=opener,
+    )
+
+    assert report["provider_requests_attempted"] == 2
+    assert report["successful_detail_responses"] == 1
+    assert report["decision"] == "MATCH_DETAIL_PROBE_COMPLETE"
+    assert "/v2/football/api/match/" in calls[1]
+
+
+def test_probe_stops_on_authentication_or_quota_failure(tmp_path, monkeypatch):
+    manifest_path, records_path, _ = build_inputs(tmp_path, count=20)
+    monkeypatch.setattr(source_control, "require_source_operation", lambda *_a, **_k: None)
+    monkeypatch.setattr(probe_module.time, "sleep", lambda *_a: None)
+    calls = []
+
+    def opener(request, timeout=25):
+        calls.append(request.full_url)
+        return FakeResponse({"error": "unauthorized"}, status=401)
+
+    report = run_probe(
+        manifest_path=manifest_path,
+        records_path=records_path,
+        output_dir=tmp_path / "auth-failure",
+        max_requests=20,
+        api_key="test-key",
+        opener=opener,
+    )
+
+    assert len(calls) == 1
+    assert report["provider_requests_attempted"] == 1
+    assert report["decision"] == "MATCH_DETAIL_PROBE_INTERRUPTED"
+    assert "401" in report["stop_reason"]
+    assert report["attempted_event_count"] == 0
