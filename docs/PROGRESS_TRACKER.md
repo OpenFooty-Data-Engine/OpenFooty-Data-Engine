@@ -1,3 +1,5 @@
+# OpenFooty Data Engine — Progress Tracker
+
 Last reconciled: 2026-11-21 (UTC; PR #333 merged; latest private Layer 9 verification artifact rebuilt to 46 evidence records; scheduled freshness capture pending)
 
 Last reconciled: 2026-11-21 (UTC; PRs #263–#264 merged; weighted verification ledger and administrative status adjudications implemented; 13 sampled fixtures checked; temporal anomaly review ongoing)
