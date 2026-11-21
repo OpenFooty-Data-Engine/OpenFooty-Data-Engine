@@ -24,6 +24,30 @@ The latest successful offline rebuild has joined the 46th public evidence case i
 - This offline rebuild made zero provider/API requests. The earlier 45-record artifact remains retained as historical evidence; its counts must not be mixed with this 46-record checkpoint.
 - Canonical ingestion remains false, model use remains unauthorized, and prediction readiness remains false. Layer 9 remains IN PROGRESS.
 
+### Per-stratum summary backfill — completed (21 Nov 2026, 04:44 EAT)
+
+The new offline summary code was merged in PR [#340](https://github.com/CyGhJa002/OpenFooty-Data-Engine/pull/340) and the backfill job in PR [#341](https://github.com/CyGhJa002/OpenFooty-Data-Engine/pull/341). The test suite, formatting and lint passed. The backfill downloaded only the retained private 46-record artifact; all live source/provider probes were skipped.
+
+- Workflow: [#44851859677](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44851859677).
+- Private artifact: `fixture-verification-summary-by-stratum-44851859677` (ID `14685671628`).
+- ZIP SHA-256: `cdc589dd11271f3c95dccd9a7683382eccde94d6fa3599a57eb7837e1e6b7519`; independently recomputed and matched GitHub's artifact digest.
+- The JSON contains **548 stratum summaries** for 548 sampled fixtures; all 548 are singleton strata. The stratum frame counts sum to **6,149** events. Each stratum includes frame event/competition counts, sample count, sampling fraction and six field-level summaries.
+- Summary ledger: 548 recorded fixtures, zero pending records, 55 source families, **zero technically verified independent families**.
+- Field-level decided denominators and raw mismatch rates (denominator = match + alias-only + mismatch):
+
+| Field | Decided n | Mismatch n | Raw mismatch rate | Not checked | Uncertain | Not found | Weighted mismatch rate |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Home team | 46 | 2 | 4.35% | 502 | 0 | 0 | 0.33% |
+| Away team | 46 | 1 | 2.17% | 502 | 0 | 0 | 0.17% |
+| Competition | 45 | 1 | 2.22% | 502 | 1 | 0 | 9.35% |
+| Country | 43 | 0 | 0.00% | 505 | 0 | 0 | 0.00% |
+| Kickoff UTC | 35 | 8 | 22.86% | 502 | 10 | 1 | 4.25% |
+| Status | 41 | 2 | 4.88% | 502 | 4 | 1 | 0.36% |
+
+These rates are descriptive among decided evidence only; weighted rates use decided weight only. They are **not** global accuracy estimates. Alias-only outcomes remain separate from exact matches. Strata with no decided evidence return null mismatch rates. Because every stratum has one sampled event, confidence intervals remain `NOT_ESTIMABLE_FROM_CURRENT_DESIGN`.
+
+The backfill made zero provider/API requests. The 502 fixtures without structured evidence remain a major evidence-coverage gap. Canonical ingestion remains false, model use remains unauthorized and Layer 9 remains IN PROGRESS.
+
 ### Next freshness checkpoint
 
 The natural freshness captures are scheduled for 06:00 and 18:00 UTC (09:00 and 21:00 EAT). At 03:51 EAT the first capture had not yet occurred. Inspect the natural 09:00 EAT run and its artifact, then inspect the 21:00 EAT capture. Do not manually dispatch the provider freshness workflow.
