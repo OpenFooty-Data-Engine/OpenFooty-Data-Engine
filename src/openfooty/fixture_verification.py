@@ -100,6 +100,7 @@ def _validate_event_context(
         "rescheduled_from_kickoff_utc", "rescheduled_to_kickoff_utc",
         "event_identity_basis", "competition_alias_basis",
         "home_team_alias_basis", "away_team_alias_basis", "note",
+        "status", "reason", "identity_match_basis",
     }
     unknown = set(context) - allowed
     if unknown:
@@ -119,7 +120,12 @@ def _validate_event_context(
         if value is not None and _parse_aware_timestamp(value) is None:
             raise ValueError(f"evidence.event_context.{key} must be timezone-aware")
 
-    normalized = dict(context)
+    # Derived fields may be present when normalized records are revalidated;
+    # discard them and recompute from source-observed fields every time.
+    normalized = {
+        key: value for key, value in context.items()
+        if key not in {"status", "reason", "identity_match_basis"}
+    }
     required = ("competition", "home_team", "away_team", "kickoff_utc")
     missing = [key for key in required if not context.get(key)]
     if missing:
