@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "Public-source observations for sampled temporal-status anomalies and targeted broad schedule/publisher checks. Expanded on 21 November 2026 with nineteen additional fixtures from official club, association and competition schedules and corroborating local reporting. This file intentionally contains no provider event IDs.",
+  "description": "Public-source observations for sampled temporal-status anomalies and targeted broad schedule/publisher checks. Expanded on 21 November 2026 with twenty-two additional fixtures from official club, association and competition schedules and corroborating local reporting. This file intentionally contains no provider event IDs.",
   "cases": [
     {
       "fixture": {
@@ -6621,6 +6621,378 @@
               "retrieved_at_utc": "2026-11-21T06:14:39Z",
               "observed_value": "Final score 2–1 to Central Argentino",
               "observation_note": "The post-match report confirms the fixture was completed; provider snapshot status 'notstarted' was appropriate before kickoff."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "Ludogorets II",
+        "away_team_name": "FC Marek 1915 Dupnitsa",
+        "tournament_name": "Vtora Liga",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "bfu-tournaments",
+              "source_family_id": "unresolved:bfu-tournaments",
+              "url": "https://bfu-tournaments.com/news/siediiski-naznaceniia-mr-bit-vtora-liga-17-krieg",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:25:01Z",
+              "observed_value": "ПФК Лудогорец 1945 II",
+              "observation_note": "Official Bulgarian Football Union appointments list uses the registered club name with PFK prefix and 1945."
+            },
+            {
+              "source_id": "vtoraliga",
+              "source_family_id": "unresolved:bfu-tournaments",
+              "url": "https://vtoraliga.bg/15352-marek-gostuva-v-razgrad-obyaven-e-sadiyskiat-naryad/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:25:01Z",
+              "observed_value": "ПФК Лудогорец 1945 II",
+              "observation_note": "Official Vtora Liga page uses the same formal club label."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "bfu-tournaments",
+              "source_family_id": "unresolved:bfu-tournaments",
+              "url": "https://bfu-tournaments.com/news/siediiski-naznaceniia-mr-bit-vtora-liga-17-krieg",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:25:01Z",
+              "observed_value": "ФК МАРЕК 1915",
+              "observation_note": "Official federation list uses the registered name; provider adds the city 'Dupnitsa'."
+            },
+            {
+              "source_id": "marek1915",
+              "source_family_id": "unresolved:marek1915",
+              "url": "https://marek1915.com/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:25:01Z",
+              "observed_value": "Марек 1915 (Дупница)",
+              "observation_note": "Official Marek club site identifies the club as Marek 1915 from Dupnitsa."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "bfu-tournaments",
+              "source_family_id": "unresolved:bfu-tournaments",
+              "url": "https://bfu-tournaments.com/news/siediiski-naznaceniia-mr-bit-vtora-liga-17-krieg",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:25:01Z",
+              "observed_value": "Mr Bit Втора лига — 17-и кръг",
+              "observation_note": "Official federation labels the competition 'Mr Bit Vtora Liga'; provider omits the sponsor prefix."
+            },
+            {
+              "source_id": "vtoraliga",
+              "source_family_id": "unresolved:bfu-tournaments",
+              "url": "https://vtoraliga.bg/15352-marek-gostuva-v-razgrad-obyaven-e-sadiyskiat-naryad/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:25:01Z",
+              "observed_value": "Втора лига",
+              "observation_note": "Official league page identifies the same Vtora Liga competition."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "bfu-tournaments",
+              "source_family_id": "unresolved:bfu-tournaments",
+              "url": "https://bfu-tournaments.com/news/siediiski-naznaceniia-mr-bit-vtora-liga-17-krieg",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:25:01Z",
+              "observed_value": "Разград, Bulgaria",
+              "observation_note": "Official schedule identifies Ludogorets II as the home club in Razgrad, Bulgaria."
+            },
+            {
+              "source_id": "marek1915",
+              "source_family_id": "unresolved:marek1915",
+              "url": "https://marek1915.com/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:25:01Z",
+              "observed_value": "Dupnitsa, Bulgaria",
+              "observation_note": "Official Marek club site identifies the away club's Bulgarian location."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "bfu-tournaments",
+              "source_family_id": "unresolved:bfu-tournaments",
+              "url": "https://bfu-tournaments.com/news/siediiski-naznaceniia-mr-bit-vtora-liga-17-krieg",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:25:01Z",
+              "observed_value": "Saturday 21 November 2026, 14:30 Bulgarian local time (EET, UTC+02:00)",
+              "observation_note": "14:30 EET converts to 12:30 UTC, matching the provider timestamp."
+            },
+            {
+              "source_id": "vtoraliga",
+              "source_family_id": "unresolved:bfu-tournaments",
+              "url": "https://vtoraliga.bg/15352-marek-gostuva-v-razgrad-obyaven-e-sadiyskiat-naryad/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:25:01Z",
+              "observed_value": "21 November 2026, 14:30 local time",
+              "observation_note": "Official Vtora Liga page confirms the same local kickoff."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "bfu-tournaments",
+              "source_family_id": "unresolved:bfu-tournaments",
+              "url": "https://bfu-tournaments.com/news/siediiski-naznaceniia-mr-bit-vtora-liga-17-krieg",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:25:01Z",
+              "observed_value": "Refereeing appointments published 19 November for the upcoming 17th round; match listed 21 November",
+              "observation_note": "The official federation's upcoming-round appointments confirm the fixture was scheduled; retrieval preceded kickoff."
+            },
+            {
+              "source_id": "marek1915",
+              "source_family_id": "unresolved:marek1915",
+              "url": "https://marek1915.com/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:25:01Z",
+              "observed_value": "Official club news on 20 November: squad travelled for the Ludogorets II away fixture",
+              "observation_note": "The official club's pre-match news confirms the fixture remained scheduled before kickoff."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "PFC Etropole",
+        "away_team_name": "FC Bansko Team Bansko",
+        "tournament_name": "Treta Liga - YZ",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "bfu-tournaments",
+              "source_family_id": "unresolved:bfu-tournaments",
+              "url": "https://www.bfu-tournaments.com/news/siediiski-naznaceniia-18-krieg-na-iugozapadna-imperiabet-treta-liga",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:26:11Z",
+              "observed_value": "ПРОФЕСИОНАЛЕН ФУТБОЛЕН КЛУБ ЕТРОПОЛЕ",
+              "observation_note": "Official Bulgarian Football Union schedule uses the full registered name; provider abbreviates it to PFC Etropole."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "bfu-tournaments",
+              "source_family_id": "unresolved:bfu-tournaments",
+              "url": "https://www.bfu-tournaments.com/news/siediiski-naznaceniia-18-krieg-na-iugozapadna-imperiabet-treta-liga",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:26:11Z",
+              "observed_value": "ФК Банско Тиим Сдружение",
+              "observation_note": "Official federation schedule uses the registered association name; provider uses FC Bansko Team Bansko."
+            },
+            {
+              "source_id": "fcbansko",
+              "source_family_id": "unresolved:fcbansko",
+              "url": "https://fcbansko.com/fk-bansko-bez-dvama-osnovni-futbolisti-sreshtu-etropole-v-presledvane-na-7-mi-poreden-mach-bez-zaguba/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:26:11Z",
+              "observed_value": "ФК Банско",
+              "observation_note": "Official FC Bansko article identifies the away club."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "bfu-tournaments",
+              "source_family_id": "unresolved:bfu-tournaments",
+              "url": "https://www.bfu-tournaments.com/news/siediiski-naznaceniia-18-krieg-na-iugozapadna-imperiabet-treta-liga",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:26:11Z",
+              "observed_value": "ЮгоЗападна IMPERIABET Трета Лига — 18-и кръг",
+              "observation_note": "Official BFU labels the competition Southwest Imperiabet Third League, round 18; provider uses 'Treta Liga - YZ'."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "bfu-tournaments",
+              "source_family_id": "unresolved:bfu-tournaments",
+              "url": "https://www.bfu-tournaments.com/news/siediiski-naznaceniia-18-krieg-na-iugozapadna-imperiabet-treta-liga",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:26:11Z",
+              "observed_value": "Етрополе, Bulgaria",
+              "observation_note": "Official federation schedule identifies Etropole as the home venue in Bulgaria."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "bfu-tournaments",
+              "source_family_id": "unresolved:bfu-tournaments",
+              "url": "https://www.bfu-tournaments.com/news/siediiski-naznaceniia-18-krieg-na-iugozapadna-imperiabet-treta-liga",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:26:11Z",
+              "observed_value": "Saturday 21 November 2026, 14:00 Bulgarian local time (EET, UTC+02:00)",
+              "observation_note": "14:00 EET converts to 12:00 UTC, matching the provider timestamp."
+            },
+            {
+              "source_id": "fcbansko",
+              "source_family_id": "unresolved:fcbansko",
+              "url": "https://fcbansko.com/fk-bansko-bez-dvama-osnovni-futbolisti-sreshtu-etropole-v-presledvane-na-7-mi-poreden-mach-bez-zaguba/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:26:11Z",
+              "observed_value": "Saturday 21 November, 14:00 local time",
+              "observation_note": "The official Bansko club pre-match article confirms the same local kickoff."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "bfu-tournaments",
+              "source_family_id": "unresolved:bfu-tournaments",
+              "url": "https://www.bfu-tournaments.com/news/siediiski-naznaceniia-18-krieg-na-iugozapadna-imperiabet-treta-liga",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:26:11Z",
+              "observed_value": "Refereeing appointments for the 18th round; PFC Etropole–FC Bansko listed for 21 November",
+              "observation_note": "Official federation appointments confirm the match was scheduled before kickoff."
+            },
+            {
+              "source_id": "fcbansko",
+              "source_family_id": "unresolved:fcbansko",
+              "url": "https://fcbansko.com/fk-bansko-bez-dvama-osnovni-futbolisti-sreshtu-etropole-v-presledvane-na-7-mi-poreden-mach-bez-zaguba/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:26:11Z",
+              "observed_value": "Pre-match report published 19 November: Bansko travel to Etropole on Saturday",
+              "observation_note": "Official club news confirms the fixture remained scheduled."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "KF Turbina Cërrik",
+        "away_team_name": "KF Egnatia B",
+        "tournament_name": "Kategoria e Tretë - Group B",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "fshf",
+              "source_family_id": "unresolved:fshf-official",
+              "url": "https://fshf.org/app/uploads/2026/10/Kategoria-e-Trete-Grupi-B-Sezoni-2026-27.pdf",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:29:06Z",
+              "observed_value": "Cërrik Turbina",
+              "observation_note": "Official FSHF Group B calendar lists the home team with the locality first; provider uses 'KF Turbina Cërrik'."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "fshf",
+              "source_family_id": "unresolved:fshf-official",
+              "url": "https://fshf.org/app/uploads/2026/10/Kategoria-e-Trete-Grupi-B-Sezoni-2026-27.pdf",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:29:06Z",
+              "observed_value": "Egnatia B",
+              "observation_note": "Official FSHF Group B calendar omits the provider's 'KF' prefix."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "fshf",
+              "source_family_id": "unresolved:fshf-official",
+              "url": "https://fshf.org/app/uploads/2026/10/Kategoria-e-Trete-Grupi-B-Sezoni-2026-27.pdf",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:29:06Z",
+              "observed_value": "Kategoria e Tretë 26/27 — Kategoria e Tretë - Grupi B",
+              "observation_note": "Official FSHF schedule gives the season and Group B label; provider uses the shorter competition label."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "fshf",
+              "source_family_id": "unresolved:fshf-official",
+              "url": "https://fshf.org/app/uploads/2026/10/Kategoria-e-Trete-Grupi-B-Sezoni-2026-27.pdf",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:29:06Z",
+              "observed_value": "Cërrik, Albania",
+              "observation_note": "Official FSHF schedule locates Turbina in Cërrik, Albania."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "uncertain",
+          "evidence": [
+            {
+              "source_id": "fshf",
+              "source_family_id": "unresolved:fshf-official",
+              "url": "https://fshf.org/app/uploads/2026/10/Kategoria-e-Trete-Grupi-B-Sezoni-2026-27.pdf",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:29:06Z",
+              "observed_value": "Java 5: Cërrik Turbina - Egnatia B; time printed as 00:00",
+              "observation_note": "The official schedule lists the pairing in round 5 but uses 00:00 placeholder times and does not print an explicit date for this round. The provider's 12:00:04 UTC kickoff cannot be independently confirmed from this document."
+            },
+            {
+              "source_id": "fshf",
+              "source_family_id": "unresolved:fshf-official",
+              "url": "https://fshf.org/sq/kategoria-e-trete-2026-2027-hidhet-shorti-i-kampionatit-percaktohet-kalendari-i-ndeshjeve/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:29:06Z",
+              "observed_value": "The 2026/27 Kategoria e Tretë season begins on 24 October 2026",
+              "observation_note": "The official article establishes the season calendar but not an exact date/time for this round-5 match; do not infer a precise kickoff."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "fshf",
+              "source_family_id": "unresolved:fshf-official",
+              "url": "https://fshf.org/app/uploads/2026/10/Kategoria-e-Trete-Grupi-B-Sezoni-2026-27.pdf",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:29:06Z",
+              "observed_value": "Status: PLANIFIKUAR (scheduled)",
+              "observation_note": "The official FSHF schedule marks the pairing as planned; retrieval preceded the provider's scheduled kickoff."
             }
           ]
         }
