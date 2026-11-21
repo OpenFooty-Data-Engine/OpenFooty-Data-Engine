@@ -43,7 +43,6 @@ The test suite verifies that:
 
 1. evidence-backed mappings have canonical IDs and evidence references;
 2. valid ISO country codes resolve through the code while preserving name variants, and non-standard codes remain held;
-2. alias mappings are traceable and remain distinguishable from exact matches;
 3. alias mappings are traceable and remain distinguishable from exact matches;
 4. conflicting mappings are held in the unresolved queue;
 5. a fixture is not promoted when any required identity field or kickoff is unresolved;
