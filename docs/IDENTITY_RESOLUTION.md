@@ -25,6 +25,9 @@ The files are uploaded with the private stratified sample artifact. Raw provider
 
 - Only source-native IDs are used to group observations. Names are not fuzzy-matched.
 - Exact `match` and documented `alias_only` outcomes may support a mapping when all retained evidence agrees on one canonical-name candidate.
+- Where official sources use a documented sponsor or registered-name variant, evidence may carry an explicit `identity_resolution` claim: `relationship` (`documented_alias` or `sponsor_alias`), `canonical_name`, `alias_names`, a written `basis`, and a supporting `basis_url`.
+- An explicit alias claim is accepted only when its evidence has event context classified as `same_event` or `rescheduled_same_event`. The canonical claims must agree, and every source-native name and observed evidence value must be covered by the canonical name or the declared aliases. Uncovered or conflicting names remain `ambiguous`; missing/insufficient event context remains `held_uncertain`.
+- Explicit alias metadata never overrides a `mismatch`, `uncertain` or `not_found` field outcome. It is a documented crosswalk, not fuzzy matching.
 - A canonical ID is generated deterministically from entity type, country scope and the evidence-supported canonical name. It is an internal OpenFooty ID, not a provider ID.
 - A fixture canonical ID is generated only when the specific fixture's home team, away team, competition, country and UTC kickoff are all supported and the required entity mappings exist.
 - Conflicting names or country scopes are marked `ambiguous`; mismatches are `held_conflict`; uncertain or not-found evidence is `held_uncertain`; records without evidence remain `unverified`.
@@ -49,4 +52,5 @@ The test suite verifies that:
 6. missing season metadata is explicitly queued;
 7. original observations and their hashes are preserved;
 8. the manifest and verification-record event IDs must match exactly;
-9. the process reports zero provider requests.
+9. the process reports zero provider requests;
+10. explicit documented-alias claims require same-event/rescheduled-event context and cover every observed name; conflicts and insufficient context remain held.

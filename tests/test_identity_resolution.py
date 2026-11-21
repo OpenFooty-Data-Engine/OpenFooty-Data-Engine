@@ -240,3 +240,120 @@ def test_record_ids_must_cover_exact_manifest_sample():
 def test_unicode_names_are_preserved_in_normalization():
     assert normalize_identity_name("Лудогорец 1945 II") == "лудогорец 1945 ii"
     assert normalize_identity_name("Bayern München") == "bayern munchen"
+
+
+def _explicit_alias_evidence(
+    value: str,
+    *,
+    canonical_name: str,
+    alias_names: list[str],
+    relationship: str = "documented_alias",
+    context_status: str = "same_event",
+) -> dict:
+    evidence = _evidence(value)
+    evidence["event_context"] = {"status": context_status}
+    evidence["identity_resolution"] = {
+        "relationship": relationship,
+        "canonical_name": canonical_name,
+        "alias_names": alias_names,
+        "basis": "Official same-event evidence documents this exact name relationship.",
+        "basis_url": "https://example.org/official-identity-notice",
+    }
+    return evidence
+
+
+def test_explicit_sponsor_alias_resolves_competition_with_same_event_evidence():
+    sample = _sample()
+    sample["unique_tournament_name"] = "Vtora Liga"
+    record = _record(competition=("alias_only", "Mr Bit Vtora Liga"))
+    aliases = ["Mr Bit Vtora Liga", "Втора лига"]
+    record["field_results"]["competition"]["evidence"] = [
+        _explicit_alias_evidence(
+            "Mr Bit Vtora Liga",
+            canonical_name="Vtora Liga",
+            alias_names=aliases,
+            relationship="sponsor_alias",
+        ),
+        _explicit_alias_evidence(
+            "Втора лига",
+            canonical_name="Vtora Liga",
+            alias_names=aliases,
+            relationship="sponsor_alias",
+        ),
+    ]
+
+    register, queue, _ = _build([sample], [record])
+    competition = next(
+        item for item in register["entities"]
+        if item["entity_type"] == "competition"
+    )
+    fixture = next(
+        item for item in register["entities"]
+        if item["entity_type"] == "fixture"
+    )
+    assert competition["resolution_status"] == "alias_resolved"
+    assert competition["canonical_name"] == "Vtora Liga"
+    assert set(competition["alias_names"]) >= set(aliases)
+    assert competition["evidence_refs"][0]["identity_resolution"]["relationship"] == "sponsor_alias"
+    assert fixture["resolution_status"] == "evidence_supported"
+    assert not any(
+        item["entity_type"] == "competition" for item in queue["items"]
+    )
+
+
+def test_explicit_alias_mapping_does_not_hide_undeclared_conflicting_name():
+    first = _sample("100")
+    second = _sample("101")
+    first["unique_tournament_name"] = "Vtora Liga"
+    second["unique_tournament_name"] = "Vtora Liga"
+    first_record = _record("100", competition=("alias_only", "Mr Bit Vtora Liga"))
+    second_record = _record("101", competition=("alias_only", "Vtora Liga 2"))
+    claim_aliases = ["Mr Bit Vtora Liga"]
+    first_record["field_results"]["competition"]["evidence"] = [
+        _explicit_alias_evidence(
+            "Mr Bit Vtora Liga",
+            canonical_name="Vtora Liga",
+            alias_names=claim_aliases,
+            relationship="sponsor_alias",
+        )
+    ]
+    second_record["field_results"]["competition"]["evidence"] = [
+        _explicit_alias_evidence(
+            "Vtora Liga 2",
+            canonical_name="Vtora Liga",
+            alias_names=claim_aliases,
+            relationship="sponsor_alias",
+        )
+    ]
+
+    register, queue, _ = _build([first, second], [first_record, second_record])
+    held = next(
+        item for item in queue["items"]
+        if item["entity_type"] == "competition"
+    )
+    assert held["resolution_status"] == "ambiguous"
+    assert held["canonical_id"] is None
+    assert not any(item["entity_type"] == "competition" for item in register["entities"])
+
+
+def test_explicit_alias_mapping_requires_same_event_context():
+    sample = _sample()
+    record = _record(competition=("alias_only", "Premier League sponsor"))
+    record["field_results"]["competition"]["evidence"] = [
+        _explicit_alias_evidence(
+            "Premier League sponsor",
+            canonical_name="Premier League",
+            alias_names=["Premier League sponsor"],
+            relationship="sponsor_alias",
+            context_status="insufficient_context",
+        )
+    ]
+
+    register, queue, _ = _build([sample], [record])
+    held = next(
+        item for item in queue["items"]
+        if item["entity_type"] == "competition"
+    )
+    assert held["resolution_status"] == "held_uncertain"
+    assert held["canonical_id"] is None
+    assert not any(item["entity_type"] == "competition" for item in register["entities"])

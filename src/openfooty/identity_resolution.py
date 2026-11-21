@@ -58,12 +58,18 @@ def _evidence_refs(occurrences: list[dict[str, Any]]) -> list[dict[str, Any]]:
     unique: dict[tuple[str, ...], dict[str, Any]] = {}
     for occurrence in occurrences:
         for evidence in occurrence.get("evidence", []):
+            identity_resolution = evidence.get("identity_resolution")
+            event_context = evidence.get("event_context")
             key = (
                 str(evidence.get("source_id", "")),
                 str(evidence.get("source_family_id", "")),
                 str(evidence.get("url", "")),
                 str(evidence.get("retrieved_at_utc", "")),
                 str(evidence.get("observed_value", "")),
+                json.dumps(identity_resolution, ensure_ascii=False, sort_keys=True)
+                if isinstance(identity_resolution, dict) else "",
+                json.dumps(event_context, ensure_ascii=False, sort_keys=True)
+                if isinstance(event_context, dict) else "",
             )
             unique[key] = {
                 field: evidence[field]
@@ -75,6 +81,8 @@ def _evidence_refs(occurrences: list[dict[str, Any]]) -> list[dict[str, Any]]:
                     "retrieved_at_utc",
                     "observed_value",
                     "observation_note",
+                    "identity_resolution",
+                    "event_context",
                 )
                 if field in evidence
             }
@@ -123,26 +131,100 @@ def _entity_entry(
         item["original_observation"] for item in occurrences
         if "original_observation" in item
     ]
+    explicit_claims: list[dict[str, Any]] = []
+    malformed_explicit_claim = False
+    context_ineligible_explicit_claim = False
+    for occurrence in occurrences:
+        if occurrence.get("outcome") not in RESOLVED_OUTCOMES:
+            continue
+        for evidence in occurrence.get("evidence", []):
+            claim = evidence.get("identity_resolution")
+            if claim is None:
+                continue
+            if not isinstance(claim, dict):
+                malformed_explicit_claim = True
+                continue
+            context = evidence.get("event_context", {})
+            if not isinstance(context, dict) or context.get("status") not in {
+                "same_event", "rescheduled_same_event"
+            }:
+                context_ineligible_explicit_claim = True
+                continue
+            relationship = str(claim.get("relationship", "")).strip()
+            canonical = str(claim.get("canonical_name", "")).strip()
+            aliases = claim.get("alias_names", [])
+            basis = str(claim.get("basis", "")).strip()
+            if (
+                relationship not in {"documented_alias", "sponsor_alias"}
+                or not canonical
+                or not isinstance(aliases, list)
+                or not basis
+            ):
+                malformed_explicit_claim = True
+                continue
+            explicit_claims.append(claim)
+
     status = "unverified"
     canonical_name = None
     canonical_id = None
+    alias_names: list[str] = []
     reason = "No supporting evidence has been recorded for this source-native identity."
 
     if not source_native_id:
         status = "missing_source_identifier"
         reason = "The source-native entity identifier is absent from the retained observation."
+    elif any(outcome in CONFLICT_OUTCOMES for outcome in outcomes):
+        status = "held_conflict"
+        reason = "At least one evidence record reports a confirmed identity mismatch."
+    elif any(outcome in UNCERTAIN_OUTCOMES for outcome in outcomes) or context_ineligible_explicit_claim:
+        status = "held_uncertain"
+        reason = "At least one evidence record is uncertain or its explicit alias claim lacks same-event/rescheduled-event context."
+    elif malformed_explicit_claim:
+        status = "ambiguous"
+        reason = "An explicit identity claim is malformed or lacks a documented relationship and basis."
+    elif explicit_claims:
+        canonical_values = sorted({
+            str(claim["canonical_name"]).strip()
+            for claim in explicit_claims
+        })
+        canonical_norms = {normalize_identity_name(value) for value in canonical_values}
+        declared_aliases = sorted({
+            str(alias).strip()
+            for claim in explicit_claims
+            for alias in claim.get("alias_names", [])
+            if str(alias).strip()
+        })
+        declared_alias_norms = {normalize_identity_name(value) for value in declared_aliases}
+        observed_names = native_names + evidence_values
+        canonical_norm = next(iter(canonical_norms)) if len(canonical_norms) == 1 else ""
+        uncovered_names = [
+            value for value in observed_names
+            if normalize_identity_name(value) != canonical_norm
+            and normalize_identity_name(value) not in declared_alias_norms
+        ]
+        if len(canonical_norms) != 1 or len(countries) > 1 or uncovered_names:
+            status = "ambiguous"
+            reason = (
+                "Explicit documented-alias claims conflict or fail to cover every "
+                "source-native/evidence name; no mapping was promoted."
+            )
+        else:
+            canonical_name = canonical_values[0]
+            alias_names = sorted({
+                value for value in declared_aliases + observed_names
+                if normalize_identity_name(value) != canonical_norm
+            })
+            status = "alias_resolved" if alias_names else "evidence_supported"
+            reason = (
+                "A documented alias mapping is supported by same-event evidence; "
+                "all retained source-native and observed names are traceable to one canonical identity."
+            )
     elif len(native_names) > 1 or len(countries) > 1 or len(candidates) > 1:
         status = "ambiguous"
         reason = (
             "The same source-native identifier has conflicting names, country scopes, "
             "or independently observed canonical-name candidates; no mapping was promoted."
         )
-    elif any(outcome in CONFLICT_OUTCOMES for outcome in outcomes):
-        status = "held_conflict"
-        reason = "At least one evidence record reports a confirmed identity mismatch."
-    elif any(outcome in UNCERTAIN_OUTCOMES for outcome in outcomes):
-        status = "held_uncertain"
-        reason = "At least one evidence record is uncertain or could not find an authoritative match."
     elif any(outcome == "alias_only" for outcome in outcomes):
         if len(candidates) == 1:
             status = "alias_resolved"
@@ -158,7 +240,6 @@ def _entity_entry(
     else:
         status = "unverified"
 
-    alias_names: list[str] = []
     if entity_type == "country":
         code = str(source_native_id or "").upper()
         alias_names = sorted(set(native_names + evidence_values))
