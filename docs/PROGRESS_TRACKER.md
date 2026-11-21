@@ -654,3 +654,19 @@ Remaining priority: generate a current-season provider × competition × dataset
 - Field outcomes: home 24 match / 20 alias-only / 2 mismatch; away 29 / 16 / 1; competition 15 match / 29 alias-only / 1 mismatch / 1 uncertain; country 43 match / 505 not checked; kickoff 27 match / 8 mismatch / 10 uncertain / 1 not found; status 39 match / 2 mismatch / 4 uncertain / 1 not found.
 - Separate administrative status adjudications remain **33** (23 scheduled, 6 postponed, 3 awarded, 1 walkover); 515 remain unclassified. The one-event-per-stratum design still reports `NOT_ESTIMABLE_FROM_CURRENT_DESIGN`. The packet identifies 55 source families and **zero technically verified independent families**. Weighted descriptive fields in the generated summary are not a global accuracy estimate and must not be promoted to one.
 - This 46-record private artifact supersedes the earlier 45-record artifact for the current checkpoint; the 45-record artifact remains retained as historical evidence. Canonical ingestion remains false, model use remains unauthorized, and prediction_ready remains false. Layer 9 remains IN PROGRESS.
+
+
+### Continuation update — DFBnet upstream and rights disclosure (2026-11-21)
+
+- Official DFB disclosures confirm that DFB GmbH & Co. KG operates DFBnet and FUSSBALL.DE, and that FUSSBALL.DE amateur-football fixture/result data comes from the DFBnet database. The sampled Viktoria Mitte U17–SC Borsigwalde U17 listing is therefore DFBnet-backed.
+- This resolves the technical upstream for the FUSSBALL.DE amateur-data presentation, not the upstream used by SportsAPI Pro. DFBnet and FUSSBALL.DE remain one DFB publisher family; no independent-family credit is awarded.
+- DFB's terms restrict database content to private use absent permission, reserve commercial use and commercial text/data mining, and prohibit unauthorized automated scraping. The disclosure does not grant rights to ingest, redistribute or commercially use these records. Keep this evidence research-only and do not activate DFB data for production/model use.
+- Sources: https://www.dfb.de/datenschutz-im-fussball · https://www.dfb.de/nutzungsbedingungen (sections 5, 7.1, 7.3–7.4) · https://www.fussball.de/newsdetail/dfbnet-in-neuem-erscheinungsbild/-/article-id/172860
+- Result: one source-specific lineage path clarified; **55 publisher families, zero technically verified independent families** remains the packet-level status.
+
+### Continuation update — FA Full-Time platform lineage and feed-access finding (2026-11-21)
+
+- The FA confirms that league/club administrators use Full-Time League Administration to create leagues and fixtures and submit results. Full-Time supports fixture generation, rescheduling and spreadsheet uploads, so the platform's role is established but the event-specific upstream for Wells City–Sidmouth Town is not.
+- The FA states public Full-Time feed snippets were removed from public pages after unlicensed websites scraped fixtures/results across leagues; snippets are available to logged-in league/team administrators. Do not scrape or reuse bulk feeds without permission.
+- FA Full-Time remains a separate official platform publisher, but no independence credit is awarded against the Western League or SportsAPI Pro without event-specific source-path evidence.
+- Sources: https://www.thefa.com/about-football-association/full-time-faqs · https://grassrootstechnology.thefa.com/support/solutions/articles/48001158072-embedding-league-tables-fixtures-tables-full-time-feeds- · https://fulltime.thefa.com/home/features.html
