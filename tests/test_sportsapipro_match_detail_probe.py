@@ -66,7 +66,7 @@ def build_inputs(root: Path, count=50):
         })
     manifest_path = root / "fixture_sample_manifest.json"
     records_path = root / "verification_records.json"
-    manifest_path.write_text(json.dumps({"seed": "20261120", "sample": sample}), encoding="utf-8")
+    manifest_path.write_text(json.dumps({"seed": "20261120", "source_run_id": "test-source-run", "frame_sha256": "test-frame", "sample": sample}), encoding="utf-8")
     records_path.write_text(json.dumps(records), encoding="utf-8")
     return manifest_path, records_path, sample
 
@@ -150,6 +150,9 @@ def test_probe_uses_full_bounded_rotation_and_records_provenance_fields(tmp_path
         for item in saved["results"][0]["same_provider_schedule_comparison"]
     )
     assert (tmp_path / "out" / "probe_state.json").is_file()
+    saved_state = json.loads((tmp_path / "out" / "probe_state.json").read_text())
+    assert saved_state["source_run_id"] == "test-source-run"
+    assert saved_state["frame_sha256"] == "test-frame"
 
 
 def test_probe_state_prevents_repeating_already_attempted_fixture_ids(tmp_path, monkeypatch):
