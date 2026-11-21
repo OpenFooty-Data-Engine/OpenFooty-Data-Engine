@@ -416,6 +416,7 @@ def run_probe(
                 attempts.append(perform(chosen_base.format(event_id=event_id)))
         except SourceControlError as error:
             report["switch_interruption"] = str(error)
+            report["stop_reason"] = f"Source switch/operation gate changed during run: {error}"
             break
 
         final_attempt = attempts[-1]
