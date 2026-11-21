@@ -65,7 +65,6 @@ jobs:
             exit 2
           fi
           openfooty qualify-candidate-source sportsapipro \
-            --sampled-schedule-pages \
             --output-dir data/qualification/sportsapipro
 
       - name: Download previous successful snapshot artifact
