@@ -541,3 +541,71 @@ def test_probe_metadata_requires_verified_lineage():
 
     with pytest.raises(ValueError, match="sample lineage has not been verified"):
         build_identity_resolution_outputs(manifest, [_record()], probe_state=state)
+
+
+def _external_season_evidence() -> dict:
+    return {
+        "schema_version": 1,
+        "evidence": [{
+            "source_native_tournament_id": "10",
+            "source_native_competition_id": "100",
+            "source_native_tournament_name": "Premier League 2026/27",
+            "country_alpha2": "GB",
+            "season_label": "2026/27",
+            "publisher_name": "Premier League",
+            "publisher_type": "league",
+            "source_family_id": "official:premierleague.com",
+            "source_url": "https://www.premierleague.com/season/2026-27",
+            "retrieved_at_utc": "2026-11-21T10:00:00Z",
+            "official_source_verified": True,
+            "review_status": "accepted",
+            "reviewer": "human-review",
+            "reviewed_at_utc": "2026-11-21T10:30:00Z",
+            "evidence_note": "Official competition page explicitly identifies the 2026/27 season.",
+        }],
+    }
+
+
+def test_external_official_season_evidence_resolves_only_with_canonical_competition():
+    register, queue, summary = build_identity_resolution_outputs(
+        {
+            "source_id": "sportsapipro",
+            "frame_sha256": "a" * 64,
+            "sample": [_sample()],
+        },
+        [_record()],
+        generated_at_utc="2026-11-21T11:00:00Z",
+        external_season_evidence=_external_season_evidence(),
+    )
+
+    season = next(
+        item for item in register["entities"]
+        if item["entity_type"] == "competition_season"
+    )
+    assert season["resolution_status"] == "evidence_supported"
+    assert season["canonical_name"] == "2026/27"
+    assert season["canonical_id"].startswith("competition_season:")
+    assert season["evidence_refs"][0]["independence_status"] == "unknown"
+    assert season["source_metadata"]["provenance_class"] == "external_official_competition_season"
+    assert not any(
+        item["entity_type"] == "competition_season"
+        for item in queue["items"]
+    )
+    assert summary["external_season_evidence_accepted_count"] == 1
+    assert summary["provider_requests_attempted"] == 0
+
+
+def test_external_season_evidence_cannot_be_joined_to_a_different_tournament():
+    packet = _external_season_evidence()
+    packet["evidence"][0]["source_native_tournament_id"] = "999"
+
+    with pytest.raises(ValueError, match="outside the frozen sample"):
+        build_identity_resolution_outputs(
+            {
+                "source_id": "sportsapipro",
+                "frame_sha256": "a" * 64,
+                "sample": [_sample()],
+            },
+            [_record()],
+            external_season_evidence=packet,
+        )
