@@ -174,6 +174,28 @@
           "cross_source_score_agreements": 119,
           "cross_source_score_conflicts": 1,
           "note": "Run predates PRs #223, #232 and #235; it does not verify shared supplemental dataset collection or the one-time migration backfill."
+        },
+        "cross_publisher_event_2": {
+          "openligadb": {
+            "match_id": 86528,
+            "home": "FC Arsenal",
+            "away": "Coventry City",
+            "kickoff_utc": "2026-08-21T19:00:00Z",
+            "full_time_score": "3-0"
+          },
+          "football_data_co_uk": {
+            "row_key": "E0|21/08/2026|20:00|Arsenal|Coventry",
+            "home": "Arsenal",
+            "away": "Coventry",
+            "local_kickoff": "2026-08-21T20:00:00+01:00",
+            "full_time_score": "3-0",
+            "xg": "1.88-0.20",
+            "shots": "20-4",
+            "shots_on_target": "6-1",
+            "corners": "8-2"
+          },
+          "identity_match": true,
+          "independence_from_sportsapipro": "unresolved"
         }
       },
       "implementation": {
