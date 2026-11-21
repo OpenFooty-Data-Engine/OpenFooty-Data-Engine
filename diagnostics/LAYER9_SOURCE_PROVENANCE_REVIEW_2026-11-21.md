@@ -42,7 +42,7 @@ The existing weighted mismatch rates are descriptive among decided adjudicated c
 
 ## Source provenance review
 
-Twenty-three source families had been page-reviewed in the initial pass. This follow-up adds first-party and government-page reviews for thirteen previously unreviewed families: EPS Macedonia, EPS Chios, the Andorran Football Federation, the Hellenic Football Federation, EPS Rethymnou, PFC Cherno More, Club Marconi, Marek 1915, FK Igman, SK Roeselare, KFC Houtvenne, FC Nantes, and SpVgg Unterhaching. Thirty-six of the 49 observed source families have now received a page-level review. Exa was used to locate and cross-check legal/governance records; Firecrawl was used to inspect the first-party and government pages. This remains a page-level provenance screen, not an upstream lineage audit.
+All 49 observed source families have now received a page-level review. The final thirteen reviews covered MLSsoccer, UAEFA, United FC, CSA Steaua, the NTR Zacatecas embedded-document host, ABC Futbol, Solo Ascenso, RethNea, The Royal Gazette, inSPORT, CheckLive, Sofascore, and 360FlashGramshit. Exa was used to locate and cross-check legal/governance records; Firecrawl was used to inspect first-party, publisher, and government pages. This is a complete page-level screen, not an upstream lineage audit.
 
 **Critical distinction:** a page can be on an official federation or league domain and publish genuine fixture information without proving that its data is independent of SportsAPI Pro's upstream provider. All 49 observed source families remain tagged `unresolved:*`; all evidence rows currently have independence status `unknown`. Therefore, none is promoted to `verified_independent` in this review.
 
@@ -90,6 +90,21 @@ Twenty-three source families had been page-reviewed in the initial pass. This fo
 | `unresolved:fcnantes` — [FC Nantes](https://www.fcnantes.com/) | Club notice dated 16 November 2026 states that the LFP moved the 13th-round Ligue 2 BKT match FC Nantes vs Grenoble Foot 38 from Saturday 21 November to Monday 23 November at 20:45 at Stade de la Beaujoire. | Official participant-club rescheduling notice that independently corroborates the club-side event transition; it attributes the decision to the LFP. Upstream independence unknown. |
 | `unresolved:unterhaching` — [SpVgg Unterhaching](https://www.spvggunterhaching.de/) | Club notice dated 18 November 2026 states that the Regionalliga away match at SpVgg Greuther Fürth II, scheduled for 21 November at 14:00, could not proceed because of a pitch closure and was rescheduled to 16 March 2027 at 18:30. | Official participant-club postponement/rescheduling notice; exact legal operator not established in the inspected pages. Map the event to the frozen provider frame before adjudication. Upstream independence unknown. |
 
+
+| `unresolved:mlssoccer` — [Major League Soccer](https://www.mlssoccer.com/) | The official MLS site identifies Major League Soccer and its New York office, describes the 30-club 2026 competition, and publishes a schedule-and-scores page with match dates, scores, competitions and venues. | Official league publisher and direct schedule source; the reviewed About page does not state the precise corporate legal entity. Upstream feed independence remains unknown. |
+| `unresolved:uaefa` — [UAE Football Association](https://www.uaefa.ae/en) | The official federation site lists national competitions and a match schedule. Search-indexed match cards expose fixtures and venues for 21–22 November 2026; the direct matches page was dynamically rendered and did not expose all rows in the scrape. | Official national federation and direct schedule publisher; exact legal form was not established from the inspected pages. Upstream independence unknown. |
+| `unresolved:united-fc` — [United FC](https://utdfc.ae/en) | The club's matchday page lists United FC vs Al Wahda on 21 November 2026 at 19:25 and identifies the one-off venue as Rashid Stadium, Dubai. The page also contains general Al Maktoum Stadium home-ground wording, so the event-specific venue note must take precedence. The merchandise terms name UNITED LIONS SPORTS SERVICES L.L.C. (trade licence 1103949; commercial register 1810490) as seller of goods only; this does not establish that entity as the football club's legal operator. | Official participant-club fixture page; legal operator of the football club remains unresolved. Upstream independence unknown. |
+| `unresolved:csasteaua` — [CSA Steaua București](https://www.csasteaua.ro/) | The official site identifies Clubul Sportiv al Armatei “Steaua București” and its football section. Its own history distinguishes the 1998 separation of the football section into a non-profit association from a 2003 company using the Steaua name; the current CSA military sports club must not be conflated with those separate entities. No current fixture schedule was captured on the reviewed football page. | Official public sports-club publisher; entity distinctions are material. This page did not provide direct fixture evidence. Upstream independence unknown. |
+| `unresolved:ntr-zacatecas` — embedded host `embed-rech-01.dialog.cm` | The observed host resolves to third-party embedded document publications with different named publishers (including Mineacademy de México and La Jornada Zacatecas). Separately, NTR Zacatecas' own privacy notice names TV Zac, S.A. de C.V. as responsible for its NTR websites. No inspected evidence links the observed embed host or its specific document to NTR. | **Publisher mapping unresolved.** Do not attribute the embedded document to NTR or TV Zac without the exact canonical document/page and a demonstrated link. No fixture corroboration accepted from the host-only mapping. |
+| `unresolved:abc-futbol` — [ABC Futbol](https://abcfutbol.com.ar/) | Argentine football-news site with dated articles and a direct programme article for the Torneo Regional Federal Amateur. The article explicitly attributes the schedule to the AFA Consejo Federal, making ABC a secondary publisher of the programme rather than the competition organizer. | Sports-media publisher; legal operator not established. Secondary schedule reporting is not independent fixture-data lineage. |
+| `unresolved:soloascenso` — [Solo Ascenso](https://www.soloascenso.com.ar/) | Its commercial/about page describes a digital media outlet covering seven Argentine promotion divisions, with daily team information, statistics, live matches and regional correspondents; it also has a contact page. | Secondary football media/live-score publisher; legal operator not established in the inspected pages. Upstream fixture-data lineage unknown. |
+| `unresolved:rethnea` — [RethNea](https://rethnea.gr/) | Its identity page names the owner as ΓΡΑΦΟΤΕΧΝΙΚΗ ΚΡΗΤΗΣ Α.Ε.Ε. (Grafotechniki Kriti A.E.E.), tax number 094137968 and GEMI 021923550000. It is a regional newspaper/news website with a sports section, not a football competition organizer. | Publisher and corporate owner identified; secondary media source. It cannot establish independent fixture-data lineage without article-level source tracing. |
+| `unresolved:royalgazette` — [The Royal Gazette](https://www.royalgazette.com/) | The publisher's archive identifies The Royal Gazette Ltd as a subsidiary of Bermuda Press (Holdings) Ltd, incorporated in Bermuda; the site is a daily newspaper with sports coverage. | Publisher identity supported; secondary media source, not a competition organizer. Upstream fixture-data lineage unknown. |
+| `unresolved:insport` — [inSPORT.gr](https://insport.gr/) | Greek sports-news site with dated match-programme articles and coverage grouped by Super League, Super League 2, Greek Football Federation and EPS Macedonia. Its 20 November page links to an EPS Macedonia programme for 28–29 November, illustrating that it republishes organizer schedules. | Sports-media publisher; legal operator not established. Republished association schedules must retain their original publisher attribution and are not independent corroboration. |
+| `unresolved:checklive` — [CheckLive](https://checklive.com/) | Live-score and prediction site covering 1,000+ leagues. Its privacy notice describes it as privately managed by a sole operator but does not name the legal person. Its own description says predictions and market indicators use internal models; no upstream fixture-data provider is disclosed. | Aggregator/prediction platform; legal operator and fixture-data lineage unresolved. Do not treat its scores as independent without source-level lineage. |
+| `unresolved:sofascore` — [Sofascore](https://www.sofascore.com/) | Terms identify Sofa IT d.o.o., Zagreb, OIB 96366258208, entered in the Zagreb Commercial Court register. The terms state that results/statistics can originate from third-party sources, internal work or official applications. Sofascore also documents user crowdsourcing of local match scores, start times and team data, with moderation/verification. | Publisher legal identity confirmed, but source lineage is heterogeneous and can include crowdsourced inputs. No match-specific independence from SportsAPI Pro is established. |
+| `unresolved:360flashgramshit` — [360FlashGramshit / Portali Lajm24](https://360flashgramshit.com/) | Local Albanian news portal; a 19 November article reports FK Veleçiku vs KF Gramshi on 21 November 2026 at 13:00 at Stadiumi Myslym Koçi, saying the teams agreed to move the match to Gramsh. The article author/source label is Portali Lajm24. | Secondary local-news publisher; legal operator not established. The reported venue agreement is a useful event-context lead, not official competition evidence or proof of independent upstream data. |
+
 ### Event-context discrepancies requiring adjudication
 
 These examples show why publisher identity and fixture identity must be separate gates.
@@ -116,29 +131,26 @@ These examples show why publisher identity and fixture identity must be separate
 
 These are source-context issues, not proof that the provider is wrong in every case. The evidence must be evaluated against the same fixture, season, competition, home/away order, kickoff, and status transition.
 
-## Remaining source families
+## Remaining publisher identity and lineage work
 
-The following 13 source families remain individually page-unreviewed in the 49-family evidence set. The five newly reviewed families above remain unresolved for upstream independence. They remain `unresolved` and `unknown` for independence:
+No source families remain page-unreviewed. All 49 have a page-level classification, but all 49 still have unresolved canonical source-family IDs and `independence_status=unknown`; **zero** have been verified independent.
 
-- `unresolved:abc-futbol` — abcfutbol.com.ar
-- `unresolved:mlssoccer` — mlssoccer.com
-- `unresolved:uaefa` — uaefa.ae
-- `unresolved:united-fc` — utdfc.ae
-- `unresolved:ntr-zacatecas` — embed-rech-01.dialog.cm
-- `unresolved:rethnea` — rethnea.gr
-- `unresolved:royalgazette` — www.royalgazette.com
-- `unresolved:soloascenso` — www.soloascenso.com.ar
-- `unresolved:360flashgramshit` — 360flashgramshit.com
-- `unresolved:csasteaua` — www.csasteaua.ro
-- `unresolved:insport` — www.insport.gr
-- `unresolved:checklive` — checklive.com
-- `unresolved:sofascore` — www.sofascore.com
+Outstanding issues from the final thirteen reviews include:
+- Exact legal operators remain unverified for ABC Futbol, Solo Ascenso, inSPORT, CheckLive and 360FlashGramshit.
+- The NTR Zacatecas family key points to a generic embedded-document host; the observed documents do not establish a relationship to NTR or TV Zac.
+- United FC's merchandise seller is identified, but that does not prove the football club's legal operator.
+- MLSsoccer and UAEFA are confirmed official league/federation publishers, but the inspected pages do not settle their precise legal forms.
+- Sofascore uses multiple third-party sources, internal data work and crowdsourced contributions; match-level lineage is required before any independence claim.
+- Secondary media (ABC Futbol, Solo Ascenso, RethNea, The Royal Gazette, inSPORT and 360FlashGramshit) must retain attribution to the original competition organizer or club where they republish schedules.
+
+Page-level publisher identification is not upstream independence. Do not promote any family to `verified_independent` without documented lineage relative to SportsAPI Pro.
+
 
 ## Required next gates
 
 1. **Resolve source-family identity:** map each source family to its legal publisher/operator, official status, competition scope, and stable canonical source ID. Keep regional associations, clubs, media, and aggregators distinct.
 2. **Prove upstream lineage:** require evidence that the publisher's fixture data is independently produced or obtained, not merely an official-looking page or a different URL. Until then keep `independence_status=unknown`.
-3. **Add event-context validation:** store the source's observed fixture identity and event date/time separately from the page publication date. Require matching competition/season, teams and home/away order, date/time or an explicitly evidenced rescheduling transition, and status context before an observation can corroborate a provider event.
+3. **Populate event-context evidence:** the validator is now implemented in PR #374. Populate each evidence record with source-observed competition, home/away order and timezone-aware kickoff. The validator derives same-event, explicitly rescheduled-same-event, different-event, insufficient-context or not-assessed status. Legacy evidence remains not-assessed until reviewed; different-event or insufficient-context evidence cannot support match/alias-only outcomes.
 4. **Adjudicate the discrepancies above:** preserve conflicting evidence and record a resolution reason; do not overwrite the frozen provider frame or historical artifacts.
 5. **Expand field verification:** the current 40 matched cases are a starting point, not a verified sample. Keep all unverified fields pending. Do not calculate population estimates or confidence intervals until each relevant field has complete sample adjudication, or a separately specified and validated nonresponse methodology is approved.
 6. **Re-run the audit after each accepted code/data change:** retain the source run, frame hash, allocation hash, manifest hash, artifact digest, and review version.
