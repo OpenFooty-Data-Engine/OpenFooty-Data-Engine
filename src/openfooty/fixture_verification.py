@@ -8,6 +8,8 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
+from openfooty.replicated_stratified_sample import estimate_field_category_proportion
+
 FIELD_NAMES = (
     "home_team",
     "away_team",
@@ -266,6 +268,13 @@ def _summarize_field_totals(totals: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def _group_sample_rows(sample: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
+    grouped: dict[str, list[dict[str, Any]]] = {}
+    for row in sample:
+        grouped.setdefault(str(row["stratum_id"]), []).append(row)
+    return grouped
+
+
 def build_verification_summary(
     manifest: dict[str, Any],
     records: list[dict[str, Any]],
@@ -413,6 +422,73 @@ def build_verification_summary(
         stratum_data["sample_count"] == 1
         for stratum_data in stratum_totals.values()
     )
+
+    # The replicated Layer 9 manifest carries a stable stratum_id and the
+    # full-frame stratum_event_count. Reconstruct n_h from the selected rows;
+    # never infer the sample allocation from the legacy one-per-stratum report.
+    replicated_design = bool(sample) and all(
+        isinstance(row.get("stratum_id"), str)
+        and row.get("stratum_id")
+        and isinstance(row.get("stratum_event_count"), int)
+        and row.get("stratum_event_count") > 0
+        for row in sample
+    )
+    field_category_estimates = None
+    design_stratum_counts = None
+    if replicated_design:
+        sample_counts = Counter(str(row["stratum_id"]) for row in sample)
+        design_rows = []
+        for row in sample:
+            design_row = dict(row)
+            design_row["stratum_population_size"] = int(row["stratum_event_count"])
+            design_row["stratum_sample_size"] = sample_counts[str(row["stratum_id"])]
+            design_rows.append(design_row)
+
+        design = {"sample": design_rows}
+        field_category_estimates = {}
+        for field_name in FIELD_NAMES:
+            outcomes = {}
+            for row in sample:
+                event_id = str(row["event_id"])
+                record = records_by_id.get(event_id)
+                outcome = (
+                    record["field_results"][field_name]["outcome"]
+                    if record is not None else None
+                )
+                outcomes[event_id] = None if outcome == "not_checked" else outcome
+
+            field_category_estimates[field_name] = {}
+            for category in sorted(FIELD_OUTCOMES - {"not_checked"}):
+                estimate = estimate_field_category_proportion(
+                    design, outcomes, category=category
+                )
+                # A long list of missing event IDs is already represented by
+                # the verification template and coverage report. Keep this
+                # summary compact while retaining the exact missing count.
+                missing_ids = estimate.pop("missing_event_ids", [])
+                if missing_ids:
+                    estimate["missing_fixture_count"] = len(missing_ids)
+                field_category_estimates[field_name][category] = estimate
+
+        design_stratum_counts = {
+            "replicated_strata_count": sum(
+                sample_counts[key] >= 2 and sample_counts[key] < int(rows[0]["stratum_event_count"])
+                for key, rows in _group_sample_rows(sample).items()
+            ),
+            "census_strata_count": sum(
+                sample_counts[key] == int(rows[0]["stratum_event_count"])
+                for key, rows in _group_sample_rows(sample).items()
+            ),
+            "singleton_census_strata_count": sum(
+                sample_counts[key] == 1 and int(rows[0]["stratum_event_count"]) == 1
+                for key, rows in _group_sample_rows(sample).items()
+            ),
+            "noncensus_singleton_strata_count": sum(
+                sample_counts[key] == 1 and int(rows[0]["stratum_event_count"]) > 1
+                for key, rows in _group_sample_rows(sample).items()
+            ),
+        }
+
     summary = {
         "schema_version": 1,
         "report_type": "stratified_fixture_verification_summary",
@@ -426,7 +502,9 @@ def build_verification_summary(
         "strata_count": len(stratum_totals),
         "stratum_summaries": stratum_summaries,
         "singleton_strata_count": singleton_strata,
+        **(design_stratum_counts or {}),
         "field_summaries": field_summaries,
+        **({"field_category_estimates": field_category_estimates} if replicated_design else {}),
         "status_adjudication_summary": {
             "raw_counts": dict(sorted(status_adjudication_counts.items())),
             "weighted_totals": {
@@ -446,19 +524,45 @@ def build_verification_summary(
         },
         "source_families_seen": len(global_source_families),
         "verified_independent_source_families_seen": len(global_independent_families),
-        "confidence_interval": {
-            "status": (
-                "NOT_ESTIMABLE_FROM_CURRENT_DESIGN"
-                if singleton_strata
-                else "REQUIRES_DESIGN_BASED_VARIANCE_IMPLEMENTATION"
-            ),
-            "reason": (
-                "The current sample selects one event per non-empty stratum, "
-                "so within-stratum variance cannot be estimated from this sample."
-                if singleton_strata
-                else "No confidence interval is calculated until the design-based variance estimator is implemented."
-            ),
-        },
+        "confidence_interval": (
+            {
+                "status": (
+                    "NOT_ESTIMABLE_INCOMPLETE_FIELD_VERIFICATION"
+                    if any(
+                        result["status"] != "ESTIMABLE"
+                        for field in field_category_estimates.values()
+                        for result in field.values()
+                    )
+                    else "FIELD_SPECIFIC_ESTIMABILITY_REPORTED"
+                ),
+                "method": "stratified_srswor_with_finite_population_correction",
+                "reason": (
+                    "Field/category estimates are reported separately. Each requires "
+                    "an adjudicated outcome for every sampled fixture in that field; "
+                    "not_checked values are treated as missing and are never dropped or imputed."
+                ),
+                "interval_caveat": (
+                    "Any reported interval is an approximate normal interval. Two "
+                    "observations per non-census stratum support a within-stratum "
+                    "variance calculation but do not guarantee precise estimates or "
+                    "nominal interval coverage, especially for rare or highly skewed outcomes."
+                ),
+            }
+            if replicated_design else
+            {
+                "status": (
+                    "NOT_ESTIMABLE_FROM_CURRENT_DESIGN"
+                    if singleton_strata
+                    else "REQUIRES_DESIGN_BASED_VARIANCE_IMPLEMENTATION"
+                ),
+                "reason": (
+                    "The legacy sample selects one event per non-empty stratum, "
+                    "so within-stratum variance cannot be estimated from this sample."
+                    if singleton_strata
+                    else "No confidence interval is calculated until the design-based variance estimator is implemented."
+                ),
+            }
+        ),
         "interpretation_rules": [
             "Alias-only outcomes are reported separately and are not counted as exact name matches.",
             "Uncertain, not-found and not-checked cases are never counted as matches.",

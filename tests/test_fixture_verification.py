@@ -280,3 +280,63 @@ def test_summary_rejects_missing_stratum_in_manifest():
     with pytest.raises(ValueError, match="missing or invalid stratum"):
         build_verification_summary(invalid_manifest, [])
 
+
+
+def replicated_manifest():
+    sample = []
+    strata = [
+        ("A", 4, 2, 2, {"country": "KE", "status": "played"}),
+        ("B", 2, 2, 1, {"country": "UG", "status": "played"}),
+        ("C", 1, 1, 1, {"country": "TZ", "status": "played"}),
+    ]
+    event = 1
+    for stratum_id, population, selected, weight, stratum in strata:
+        for _ in range(selected):
+            sample.append({
+                "event_id": str(event),
+                "design_weight": weight,
+                "stratum": stratum,
+                "stratum_id": stratum_id,
+                "stratum_event_count": population,
+                "stratum_competition_count": 1,
+            })
+            event += 1
+    return {
+        "source_id": "sportsapipro",
+        "requested_date_utc": "2026-11-21",
+        "frame_sha256": "replicated-frame",
+        "sample": sample,
+    }
+
+
+def test_replicated_design_reports_fpc_estimates_and_distinguishes_census_strata():
+    current = replicated_manifest()
+    records = [record(row["event_id"]) for row in current["sample"]]
+    summary = build_verification_summary(current, records)
+
+    assert summary["replicated_strata_count"] == 1
+    assert summary["census_strata_count"] == 2
+    assert summary["singleton_census_strata_count"] == 1
+    assert summary["noncensus_singleton_strata_count"] == 0
+    assert summary["confidence_interval"]["status"] == "FIELD_SPECIFIC_ESTIMABILITY_REPORTED"
+
+    estimate = summary["field_category_estimates"]["home_team"]["match"]
+    assert estimate["status"] == "ESTIMABLE"
+    assert estimate["population_fixture_count"] == 7
+    assert estimate["sampled_fixture_count"] == 5
+    assert estimate["variance_method"] == "stratified_srswor_with_finite_population_correction"
+    # A tiny sample is not promoted to a normal confidence interval.
+    assert estimate["confidence_interval_95"] is None
+
+
+def test_replicated_design_with_incomplete_field_verification_suppresses_estimates():
+    current = replicated_manifest()
+    records = [record("1"), record("2")]
+    summary = build_verification_summary(current, records)
+
+    assert summary["confidence_interval"]["status"] == "NOT_ESTIMABLE_INCOMPLETE_FIELD_VERIFICATION"
+    estimate = summary["field_category_estimates"]["home_team"]["match"]
+    assert estimate["status"] == "NOT_ESTIMABLE_INCOMPLETE_VERIFICATION"
+    assert estimate["missing_fixture_count"] == 3
+    assert estimate["estimate"] is None
+    assert estimate["confidence_interval_95"] is None
