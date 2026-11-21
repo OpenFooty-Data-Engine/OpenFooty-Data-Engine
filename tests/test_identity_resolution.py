@@ -205,6 +205,11 @@ def test_england_code_maps_to_gb_eng_with_official_evidence():
     assert country["canonical_id"] == "country:GB-ENG"
     assert country["resolution_status"] == "evidence_supported"
     assert country["evidence_refs"]
+    home_team = next(
+        item for item in register["entities"]
+        if item["entity_type"] == "team" and item["source_native_id"] == "1"
+    )
+    assert home_team["canonical_country_scope"] == "GB-ENG"
     assert not any(item["entity_type"] == "country" for item in queue["items"])
 
 
