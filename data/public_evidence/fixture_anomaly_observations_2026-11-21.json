@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "Public-source observations for sampled temporal-status anomalies and targeted broad schedule/publisher checks. Expanded on 21 November 2026 with eight additional fixtures from official club, association and competition schedules. This file intentionally contains no provider event IDs.",
+  "description": "Public-source observations for sampled temporal-status anomalies and targeted broad schedule/publisher checks. Expanded on 21 November 2026 with nineteen additional fixtures from official club, association and competition schedules and corroborating local reporting. This file intentionally contains no provider event IDs.",
   "cases": [
     {
       "fixture": {
@@ -5460,6 +5460,1167 @@
               "retrieved_at_utc": "2026-11-21T06:06:29Z",
               "observed_value": "No FK Sloga Doboj vs FK Sarajevo fixture appears in the official Round 14 schedule",
               "observation_note": "The federation page lists different opponents for both teams; this is recorded as not found, not as a proven cancellation or false fixture."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "FK Spartak Varna",
+        "away_team_name": "Cherno More Varna",
+        "tournament_name": "Parva Liga",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "chernomorepfc",
+              "source_family_id": "unresolved:chernomorepfc",
+              "url": "https://chernomorepfc.bg/machove/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:10:35Z",
+              "observed_value": "Спартак Вн (Spartak Varna)",
+              "observation_note": "Official PFC Cherno More fixture list shortens the home club to 'Spartak Vn'; provider uses 'FK Spartak Varna'."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "chernomorepfc",
+              "source_family_id": "unresolved:chernomorepfc",
+              "url": "https://chernomorepfc.bg/machove/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:10:35Z",
+              "observed_value": "Черно море (Cherno More)",
+              "observation_note": "Official PFC Cherno More fixture list uses the short club label 'Cherno More'; provider uses 'Cherno More Varna'."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "chernomorepfc",
+              "source_family_id": "unresolved:chernomorepfc",
+              "url": "https://chernomorepfc.bg/machove/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:10:35Z",
+              "observed_value": "Efbet Liga",
+              "observation_note": "Official club page labels the competition 'Efbet Liga'; provider uses 'Parva Liga'."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "chernomorepfc",
+              "source_family_id": "unresolved:chernomorepfc",
+              "url": "https://chernomorepfc.bg/machove/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:10:35Z",
+              "observed_value": "Stadion Spartak, Varna, Bulgaria",
+              "observation_note": "Official club page identifies the Varna stadium and Bulgarian league context."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "chernomorepfc",
+              "source_family_id": "unresolved:chernomorepfc",
+              "url": "https://chernomorepfc.bg/machove/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:10:35Z",
+              "observed_value": "21 November 2026, 17:15 local Bulgarian time (EET, UTC+02:00)",
+              "observation_note": "17:15 EET converts to 15:15 UTC, matching the provider timestamp."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "chernomorepfc",
+              "source_family_id": "unresolved:chernomorepfc",
+              "url": "https://chernomorepfc.bg/machove/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:10:35Z",
+              "observed_value": "Upcoming fixture: Spartak Vn vs Cherno More, 21.11.2026 at 17:15",
+              "observation_note": "The official club page lists the fixture under upcoming matches; retrieval preceded kickoff."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "Devonshire Cougars",
+        "away_team_name": "St. George's Cricket Club",
+        "tournament_name": "Premier Division",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "bermudafa",
+              "source_family_id": "unresolved:bermudafa",
+              "url": "https://www.bermudafa.com/competitions/premier-division/fixtures",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:10:35Z",
+              "observed_value": "Devonshire Recreation Club",
+              "observation_note": "Official Bermuda FA schedule uses the registered club label 'Devonshire Recreation Club'."
+            },
+            {
+              "source_id": "royalgazette",
+              "source_family_id": "unresolved:royalgazette",
+              "url": "https://www.royalgazette.com/football/sport/article/20261120/cougars-seek-response-against-struggling-st-georges/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:10:35Z",
+              "observed_value": "Devonshire Cougars",
+              "observation_note": "The Royal Gazette identifies the same club's Premier Division team as Devonshire Cougars."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "bermudafa",
+              "source_family_id": "unresolved:bermudafa",
+              "url": "https://www.bermudafa.com/competitions/premier-division/fixtures",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:10:35Z",
+              "observed_value": "St. George's CC",
+              "observation_note": "Official Bermuda FA schedule uses the short label 'St. George's CC'."
+            },
+            {
+              "source_id": "royalgazette",
+              "source_family_id": "unresolved:royalgazette",
+              "url": "https://www.royalgazette.com/football/sport/article/20261120/cougars-seek-response-against-struggling-st-georges/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:10:35Z",
+              "observed_value": "St George's Colts",
+              "observation_note": "The Royal Gazette uses the football-team label 'St George's Colts'; provider uses the club's full name."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "bermudafa",
+              "source_family_id": "unresolved:bermudafa",
+              "url": "https://www.bermudafa.com/competitions/premier-division/fixtures",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:10:35Z",
+              "observed_value": "Premier Division, Matchday 06",
+              "observation_note": "Official Bermuda FA fixture list labels the competition Premier Division."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "bermudafa",
+              "source_family_id": "unresolved:bermudafa",
+              "url": "https://www.bermudafa.com/competitions/premier-division/fixtures",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:10:35Z",
+              "observed_value": "Bermuda Football Association — Devonshire Recreation Club venue",
+              "observation_note": "The national association schedule establishes the Bermuda competition and venue."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "bermudafa",
+              "source_family_id": "unresolved:bermudafa",
+              "url": "https://www.bermudafa.com/competitions/premier-division/fixtures",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:10:35Z",
+              "observed_value": "Friday 20 November 2026, 21:00 Bermuda local time (AST, UTC-04:00)",
+              "observation_note": "21:00 AST on 20 November converts to 01:00 UTC on 21 November, matching the provider's UTC-day fixture."
+            },
+            {
+              "source_id": "royalgazette",
+              "source_family_id": "unresolved:royalgazette",
+              "url": "https://www.royalgazette.com/football/sport/article/20261120/cougars-seek-response-against-struggling-st-georges/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:10:35Z",
+              "observed_value": "Friday 20 November 2026, 9:00 PM local",
+              "observation_note": "The pre-match article confirms the 9:00 PM local kickoff; AST conversion is 01:00 UTC on 21 November."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "uncertain",
+          "evidence": [
+            {
+              "source_id": "bermudafa",
+              "source_family_id": "unresolved:bermudafa",
+              "url": "https://www.bermudafa.com/competitions/premier-division/fixtures",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:10:35Z",
+              "observed_value": "Fixture remains displayed under Upcoming Fixtures after its scheduled kickoff",
+              "observation_note": "The schedule confirms the planned match but was retrieved after kickoff and does not establish whether it was completed, postponed, or abandoned."
+            },
+            {
+              "source_id": "royalgazette",
+              "source_family_id": "unresolved:royalgazette",
+              "url": "https://www.royalgazette.com/football/sport/article/20261120/cougars-seek-response-against-struggling-st-georges/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:10:35Z",
+              "observed_value": "Pre-match report published 20 November: match scheduled for tonight at 9:00 PM",
+              "observation_note": "The article establishes the pre-match schedule but provides no post-match status; retain status as uncertain."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "Oriente Petrolero",
+        "away_team_name": "Club Independiente Petrolero",
+        "tournament_name": "División Profesional",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "orientepetrolero",
+              "source_family_id": "unresolved:orientepetrolero",
+              "url": "https://www.orientepetrolero.com.bo/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:10:35Z",
+              "observed_value": "Oriente P. / Oriente Petrolero",
+              "observation_note": "Official club page identifies the home club as Oriente Petrolero, abbreviated in the fixture heading as Oriente P."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "orientepetrolero",
+              "source_family_id": "unresolved:orientepetrolero",
+              "url": "https://www.orientepetrolero.com.bo/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:10:35Z",
+              "observed_value": "Independiente Petrolero",
+              "observation_note": "Official club fixture heading omits the provider's leading word 'Club'."
+            },
+            {
+              "source_id": "diez",
+              "source_family_id": "unresolved:diez",
+              "url": "https://diez.bo/oriente-petrolero/el-calendario-que-le-espera-a-oriente-en-la-recta-final-del-torneo_1794315410",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:10:35Z",
+              "observed_value": "Independiente",
+              "observation_note": "The match preview shortens the opponent to Independiente while identifying Oriente as the home club."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "orientepetrolero",
+              "source_family_id": "unresolved:orientepetrolero",
+              "url": "https://www.orientepetrolero.com.bo/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:10:35Z",
+              "observed_value": "Primera División de Bolivia",
+              "observation_note": "Official club description says Oriente competes in Bolivia's Primera División; provider uses 'División Profesional'."
+            },
+            {
+              "source_id": "diez",
+              "source_family_id": "unresolved:diez",
+              "url": "https://diez.bo/oriente-petrolero/el-calendario-que-le-espera-a-oriente-en-la-recta-final-del-torneo_1794315410",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:10:35Z",
+              "observed_value": "Liga de la División Profesional 2026, fecha 26",
+              "observation_note": "The sports report identifies the match as part of the 2026 professional division league."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "orientepetrolero",
+              "source_family_id": "unresolved:orientepetrolero",
+              "url": "https://www.orientepetrolero.com.bo/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:10:35Z",
+              "observed_value": "Santa Cruz de la Sierra, Bolivia; Estadio Tahuichi",
+              "observation_note": "Official club page identifies Oriente Petrolero as a club from Santa Cruz de la Sierra, Bolivia."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "orientepetrolero",
+              "source_family_id": "unresolved:orientepetrolero",
+              "url": "https://www.orientepetrolero.com.bo/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:10:35Z",
+              "observed_value": "21 November 2026, 19:30 Bolivia local time (UTC-04:00)",
+              "observation_note": "19:30 Bolivia time converts to 23:30 UTC, matching the provider timestamp. The club page's weekday word 'Viernes' conflicts with the calendar date."
+            },
+            {
+              "source_id": "diez",
+              "source_family_id": "unresolved:diez",
+              "url": "https://diez.bo/oriente-petrolero/el-calendario-que-le-espera-a-oriente-en-la-recta-final-del-torneo_1794315410",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:10:35Z",
+              "observed_value": "Saturday 21 November 2026, 19:30",
+              "observation_note": "The published match preview confirms Saturday 21 November at 19:30, resolving the club page's weekday-label typo."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "orientepetrolero",
+              "source_family_id": "unresolved:orientepetrolero",
+              "url": "https://www.orientepetrolero.com.bo/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:10:35Z",
+              "observed_value": "Next match: Oriente P. vs Independiente Petrolero, 21 November at 19:30",
+              "observation_note": "The official club page lists the fixture as the next match; retrieval preceded kickoff."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "UE Santa Coloma",
+        "away_team_name": "Santa Coloma B",
+        "tournament_name": "Segona Divisio",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "faf",
+              "source_family_id": "unresolved:faf",
+              "url": "https://www.faf.ad/pnfg/NPcd/CAL_VisCalendario?cod_primaria=&fecha_filtrada=2026-11-21+20%3A30%3A00&codgrupo=732800&ver_evento=1&jornada=9&tipo=3&id_evento=732799#partit=ue-santa-coloma--fc-santa-coloma-b",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:12:07Z",
+              "observed_value": "UE Santa Coloma",
+              "observation_note": "Official FAF event page lists UE Santa Coloma as the home team."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "faf",
+              "source_family_id": "unresolved:faf",
+              "url": "https://www.faf.ad/pnfg/NPcd/CAL_VisCalendario?cod_primaria=&fecha_filtrada=2026-11-21+20%3A30%3A00&codgrupo=732800&ver_evento=1&jornada=9&tipo=3&id_evento=732799#partit=ue-santa-coloma--fc-santa-coloma-b",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:12:07Z",
+              "observed_value": "FC Santa Coloma B",
+              "observation_note": "Official FAF event page includes the club prefix 'FC'; provider uses the shorter 'Santa Coloma B'."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "faf",
+              "source_family_id": "unresolved:faf",
+              "url": "https://www.faf.ad/pnfg/NPcd/CAL_VisCalendario?cod_primaria=&fecha_filtrada=2026-11-21+20%3A30%3A00&codgrupo=732800&ver_evento=1&jornada=9&tipo=3&id_evento=732799#partit=ue-santa-coloma--fc-santa-coloma-b",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:12:07Z",
+              "observed_value": "Segona Divisió",
+              "observation_note": "Official FAF spelling includes the accent; provider uses the unaccented 'Segona Divisio'."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "faf",
+              "source_family_id": "unresolved:faf",
+              "url": "https://www.faf.ad/pnfg/NPcd/CAL_VisCalendario?cod_primaria=&fecha_filtrada=2026-11-21+20%3A30%3A00&codgrupo=732800&ver_evento=1&jornada=9&tipo=3&id_evento=732799#partit=ue-santa-coloma--fc-santa-coloma-b",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:12:07Z",
+              "observed_value": "Federació Andorrana de Futbol — Andorra",
+              "observation_note": "Official national federation calendar establishes the competition and country."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "faf",
+              "source_family_id": "unresolved:faf",
+              "url": "https://www.faf.ad/pnfg/NPcd/CAL_VisCalendario?cod_primaria=&fecha_filtrada=2026-11-21+20%3A30%3A00&codgrupo=732800&ver_evento=1&jornada=9&tipo=3&id_evento=732799#partit=ue-santa-coloma--fc-santa-coloma-b",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:12:07Z",
+              "observed_value": "21 November 2026, 20:30 Andorra local time (CET, UTC+01:00)",
+              "observation_note": "20:30 CET converts to 19:30 UTC, matching the provider timestamp."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "faf",
+              "source_family_id": "unresolved:faf",
+              "url": "https://www.faf.ad/pnfg/NPcd/CAL_VisCalendario?cod_primaria=&fecha_filtrada=2026-11-21+20%3A30%3A00&codgrupo=732800&ver_evento=1&jornada=9&tipo=3&id_evento=732799#partit=ue-santa-coloma--fc-santa-coloma-b",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:12:07Z",
+              "observed_value": "Official event listing for 21 November 2026, 20:30; no score shown",
+              "observation_note": "The official federation event page lists the fixture as scheduled; evidence was retrieved before kickoff."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "Partizani U17",
+        "away_team_name": "KF Shkodra U17",
+        "tournament_name": "U17 Abissnet Superiore",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "fshf",
+              "source_family_id": "unresolved:fshf-official",
+              "url": "https://fshf.org/app/uploads/2026/09/Kalendari-%E2%80%93-Abissnet-Superiore-U17-%E2%80%93-Sezoni-2026-27.pdf",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:12:07Z",
+              "observed_value": "Partizani",
+              "observation_note": "Official FSHF U17 schedule omits the age suffix in the team label; competition title identifies the U17 category."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "fshf",
+              "source_family_id": "unresolved:fshf-official",
+              "url": "https://fshf.org/app/uploads/2026/09/Kalendari-%E2%80%93-Abissnet-Superiore-U17-%E2%80%93-Sezoni-2026-27.pdf",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:12:07Z",
+              "observed_value": "KF Shkodra",
+              "observation_note": "Official FSHF U17 schedule omits the age suffix in the team label; competition title identifies the U17 category."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "fshf",
+              "source_family_id": "unresolved:fshf-official",
+              "url": "https://fshf.org/app/uploads/2026/09/Kalendari-%E2%80%93-Abissnet-Superiore-U17-%E2%80%93-Sezoni-2026-27.pdf",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:12:07Z",
+              "observed_value": "Abissnet Superiore U17 26/27",
+              "observation_note": "Official FSHF schedule uses the full season label; provider uses 'U17 Abissnet Superiore'."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "fshf",
+              "source_family_id": "unresolved:fshf-official",
+              "url": "https://fshf.org/app/uploads/2026/09/Kalendari-%E2%80%93-Abissnet-Superiore-U17-%E2%80%93-Sezoni-2026-27.pdf",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:12:07Z",
+              "observed_value": "Federata Shqiptare e Futbollit — Tirana, Albania",
+              "observation_note": "Official Albanian Football Association schedule identifies the Tirana venue and competition."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "uncertain",
+          "evidence": [
+            {
+              "source_id": "fshf",
+              "source_family_id": "unresolved:fshf-official",
+              "url": "https://fshf.org/app/uploads/2026/09/Kalendari-%E2%80%93-Abissnet-Superiore-U17-%E2%80%93-Sezoni-2026-27.pdf",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:12:07Z",
+              "observed_value": "21.11.2026 00:00 in the official schedule",
+              "observation_note": "The federation PDF publishes 00:00 for this fixture, which is not a reliable confirmed kickoff time; do not treat it as a mismatch against the provider's timestamp."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "fshf",
+              "source_family_id": "unresolved:fshf-official",
+              "url": "https://fshf.org/app/uploads/2026/09/Kalendari-%E2%80%93-Abissnet-Superiore-U17-%E2%80%93-Sezoni-2026-27.pdf",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:12:07Z",
+              "observed_value": "Status: PLANIFIKUAR (scheduled)",
+              "observation_note": "The official federation schedule marks the U17 fixture as planned."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "FC Ararat",
+        "away_team_name": "BKMA Yerevan",
+        "tournament_name": "Fastex Premier League",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "ffa",
+              "source_family_id": "unresolved:ffa",
+              "url": "https://premierleague.ffa.am/en/games/f96181",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:12:07Z",
+              "observed_value": "FC Ararat",
+              "observation_note": "Official Armenian Premier League match centre lists FC Ararat as the home team."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "ffa",
+              "source_family_id": "unresolved:ffa",
+              "url": "https://premierleague.ffa.am/en/games/f96181",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:12:07Z",
+              "observed_value": "FC BKMA",
+              "observation_note": "Official match centre uses 'FC BKMA'; provider uses 'BKMA Yerevan'."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "ffa",
+              "source_family_id": "unresolved:ffa",
+              "url": "https://premierleague.ffa.am/en/games/f96181",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:12:07Z",
+              "observed_value": "Armenian Premier League",
+              "observation_note": "Official league page uses the competition name 'Armenian Premier League'; provider uses the sponsor label 'Fastex Premier League'."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "ffa",
+              "source_family_id": "unresolved:ffa",
+              "url": "https://premierleague.ffa.am/en/games/f96181",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:12:07Z",
+              "observed_value": "Yerevan Republican Stadium, Armenia",
+              "observation_note": "Official match centre identifies the Yerevan venue and Armenian competition."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "ffa",
+              "source_family_id": "unresolved:ffa",
+              "url": "https://premierleague.ffa.am/en/games/f96181",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:12:07Z",
+              "observed_value": "21 November 2026, 19:00 Armenia local time (UTC+04:00)",
+              "observation_note": "19:00 Armenia time converts to 15:00 UTC, matching the provider timestamp."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "ffa",
+              "source_family_id": "unresolved:ffa",
+              "url": "https://premierleague.ffa.am/en/games/f96181",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:12:07Z",
+              "observed_value": "Matchday 14; fixture scheduled for 21.11.2026 at 19:00",
+              "observation_note": "Official league match centre lists the future fixture with no result; evidence was retrieved before kickoff."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "Talleres Remedios de Escalada",
+        "away_team_name": "Real Pilar",
+        "tournament_name": "Primera B, Promotion Playoffs",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "afa-argentina",
+              "source_family_id": "unresolved:afa-argentina",
+              "url": "https://www.afa.com.ar/es/posts/calendario-y-cuerpos-arbitrales-para-las-proximas-rondas-del-ascenso",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:12:07Z",
+              "observed_value": "Talleres (R.E.)",
+              "observation_note": "Official AFA schedule abbreviates Talleres Remedios de Escalada as 'Talleres (R.E.)'."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "afa-argentina",
+              "source_family_id": "unresolved:afa-argentina",
+              "url": "https://www.afa.com.ar/es/posts/calendario-y-cuerpos-arbitrales-para-las-proximas-rondas-del-ascenso",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:12:07Z",
+              "observed_value": "Real Pilar",
+              "observation_note": "Official AFA schedule identifies Real Pilar as the away team."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "afa-argentina",
+              "source_family_id": "unresolved:afa-argentina",
+              "url": "https://www.afa.com.ar/es/posts/calendario-y-cuerpos-arbitrales-para-las-proximas-rondas-del-ascenso",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:12:07Z",
+              "observed_value": "Primera B Metropolitana — Reducido Cuartos — Segundos partidos",
+              "observation_note": "Official AFA labels this as the second-leg quarter-final of the Primera B Metropolitana reduced playoff; provider uses 'Primera B, Promotion Playoffs'."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "afa-argentina",
+              "source_family_id": "unresolved:afa-argentina",
+              "url": "https://www.afa.com.ar/es/posts/calendario-y-cuerpos-arbitrales-para-las-proximas-rondas-del-ascenso",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:12:07Z",
+              "observed_value": "Estadio Talleres, Remedios de Escalada, Argentina",
+              "observation_note": "Official AFA schedule identifies the venue and Argentine competition."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "afa-argentina",
+              "source_family_id": "unresolved:afa-argentina",
+              "url": "https://www.afa.com.ar/es/posts/calendario-y-cuerpos-arbitrales-para-las-proximas-rondas-del-ascenso",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:12:07Z",
+              "observed_value": "21 November 2026, 15:00 Argentina local time (UTC-03:00)",
+              "observation_note": "15:00 Argentina time converts to 18:00 UTC, matching the provider timestamp."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "afa-argentina",
+              "source_family_id": "unresolved:afa-argentina",
+              "url": "https://www.afa.com.ar/es/posts/calendario-y-cuerpos-arbitrales-para-las-proximas-rondas-del-ascenso",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:12:07Z",
+              "observed_value": "Fixture scheduled for 21/11/2026 at 15:00 with refereeing crew assigned",
+              "observation_note": "Official AFA schedule confirms the upcoming playoff fixture and appointed officials."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "Olympia Yerevan",
+        "away_team_name": "Ararat-Armenia II",
+        "tournament_name": "First League",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "ffa",
+              "source_family_id": "unresolved:ffa",
+              "url": "https://www.ffa.am/en/match-info/f98562",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:14:39Z",
+              "observed_value": "Olympia",
+              "observation_note": "Official Football Federation of Armenia match page lists Olympia as the home side."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "ffa",
+              "source_family_id": "unresolved:ffa",
+              "url": "https://www.ffa.am/en/match-info/f98562",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:14:39Z",
+              "observed_value": "Ararat-Armenia-2",
+              "observation_note": "Official FFA page uses the suffix '-2'; provider uses 'II'."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "ffa",
+              "source_family_id": "unresolved:ffa",
+              "url": "https://www.ffa.am/en/match-info/f98562",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:14:39Z",
+              "observed_value": "Հայաստանի Առաջին Խմբի Առաջնություն (Armenian First League)",
+              "observation_note": "Official FFA labels the competition Armenian First League; provider uses the generic 'First League'."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "ffa",
+              "source_family_id": "unresolved:ffa",
+              "url": "https://www.ffa.am/en/match-info/f98562",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:14:39Z",
+              "observed_value": "Yerevan, Armenia — Junior Sport Stadium",
+              "observation_note": "Official FFA match page identifies the Yerevan venue and Armenian competition."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "ffa",
+              "source_family_id": "unresolved:ffa",
+              "url": "https://www.ffa.am/en/match-info/f98562",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:14:39Z",
+              "observed_value": "21 November 2026, 15:00 Armenia local time (UTC+04:00)",
+              "observation_note": "15:00 Armenia time converts to 11:00 UTC, matching the provider timestamp."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "ffa",
+              "source_family_id": "unresolved:ffa",
+              "url": "https://www.ffa.am/en/match-info/f98562",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:14:39Z",
+              "observed_value": "Round 14; scheduled for 21.11.2026 at 15:00",
+              "observation_note": "Official FFA page lists the future fixture with no result; evidence was retrieved before kickoff."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "FK Veleçiku Koplik",
+        "away_team_name": "KF Gramshi",
+        "tournament_name": "Kategoria e Dytë, Group A",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "fshf",
+              "source_family_id": "unresolved:fshf-official",
+              "url": "https://fshf.org/app/uploads/2026/08/Kalendari-Kategoria-Dyte-Gr-A-26-27.pdf",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:14:39Z",
+              "observed_value": "Veleçiku",
+              "observation_note": "Official FSHF Group A schedule lists Veleçiku as the home team."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "fshf",
+              "source_family_id": "unresolved:fshf-official",
+              "url": "https://fshf.org/app/uploads/2026/08/Kalendari-Kategoria-Dyte-Gr-A-26-27.pdf",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:14:39Z",
+              "observed_value": "Gramshi",
+              "observation_note": "Official FSHF Group A schedule lists Gramshi as the away team."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "fshf",
+              "source_family_id": "unresolved:fshf-official",
+              "url": "https://fshf.org/app/uploads/2026/08/Kalendari-Kategoria-Dyte-Gr-A-26-27.pdf",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:14:39Z",
+              "observed_value": "Kategoria e Dytë 26/27 — Grupi A",
+              "observation_note": "Official FSHF schedule includes the season and Group A; provider uses 'Kategoria e Dytë, Group A'."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "fshf",
+              "source_family_id": "unresolved:fshf-official",
+              "url": "https://fshf.org/app/uploads/2026/08/Kalendari-Kategoria-Dyte-Gr-A-26-27.pdf",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:14:39Z",
+              "observed_value": "Koplik, Albania",
+              "observation_note": "Official FSHF schedule locates the originally listed fixture in Koplik, Albania."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "uncertain",
+          "evidence": [
+            {
+              "source_id": "fshf",
+              "source_family_id": "unresolved:fshf-official",
+              "url": "https://fshf.org/app/uploads/2026/08/Kalendari-Kategoria-Dyte-Gr-A-26-27.pdf",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:14:39Z",
+              "observed_value": "21 November 2026, 15:00 Albania local time",
+              "observation_note": "Official FSHF PDF lists 15:00 at Koplik, which converts to 14:00 UTC."
+            },
+            {
+              "source_id": "360flashgramshit",
+              "source_family_id": "unresolved:360flashgramshit",
+              "url": "https://360flashgramshit.com/fk-veleciku-kf-gramshi-ndeshja-zhvillohet-ne-gramsh-me-21-nentor-2026-ora-1300-thirrje-per-mbeshtetje-masive-ne-stadiumin-myslym-koci/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:14:39Z",
+              "observed_value": "21 November 2026, 13:00 Albania local time, moved to Gramsh",
+              "observation_note": "A 19 November local report says the two clubs agreed to move the match to Gramsh at 13:00, which converts to 12:00 UTC and matches the provider. Because the revised time is not confirmed by an updated FSHF notice, retain uncertainty."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "fshf",
+              "source_family_id": "unresolved:fshf-official",
+              "url": "https://fshf.org/app/uploads/2026/08/Kalendari-Kategoria-Dyte-Gr-A-26-27.pdf",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:14:39Z",
+              "observed_value": "Status: PLANIFIKUAR (scheduled)",
+              "observation_note": "The official FSHF schedule marks the fixture as planned."
+            },
+            {
+              "source_id": "360flashgramshit",
+              "source_family_id": "unresolved:360flashgramshit",
+              "url": "https://360flashgramshit.com/fk-veleciku-kf-gramshi-ndeshja-zhvillohet-ne-gramsh-me-21-nentor-2026-ora-1300-thirrje-per-mbeshtetje-masive-ne-stadiumin-myslym-koci/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:14:39Z",
+              "observed_value": "Match scheduled for 21 November 2026",
+              "observation_note": "The local report confirms the fixture remains scheduled despite the venue/time change."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "KFF Vllaznia",
+        "away_team_name": "Atletik Klub",
+        "tournament_name": "Kategoria Superiore Femra",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "fshf",
+              "source_family_id": "unresolved:fshf-official",
+              "url": "https://fshf.org/app/uploads/2026/09/Kalendari-Superiore-i-kampionatit-te-vajzave-Edicioni-2026-2027.pdf",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:14:39Z",
+              "observed_value": "Vllaznia Femra",
+              "observation_note": "Official FSHF women's competition schedule identifies Vllaznia Femra as the home side."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "fshf",
+              "source_family_id": "unresolved:fshf-official",
+              "url": "https://fshf.org/app/uploads/2026/09/Kalendari-Superiore-i-kampionatit-te-vajzave-Edicioni-2026-2027.pdf",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:14:39Z",
+              "observed_value": "Atletik Klub",
+              "observation_note": "Official FSHF women's competition schedule identifies Atletik Klub as the away side."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "fshf",
+              "source_family_id": "unresolved:fshf-official",
+              "url": "https://fshf.org/app/uploads/2026/09/Kalendari-Superiore-i-kampionatit-te-vajzave-Edicioni-2026-2027.pdf",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:14:39Z",
+              "observed_value": "Kategoria Superiore Vajza 26/27",
+              "observation_note": "Official FSHF uses 'Kategoria Superiore Vajza'; provider uses 'Kategoria Superiore Femra'."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "fshf",
+              "source_family_id": "unresolved:fshf-official",
+              "url": "https://fshf.org/app/uploads/2026/09/Kalendari-Superiore-i-kampionatit-te-vajzave-Edicioni-2026-2027.pdf",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:14:39Z",
+              "observed_value": "Shkodër, Albania",
+              "observation_note": "Official FSHF schedule locates the fixture in Shkodër, Albania."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "uncertain",
+          "evidence": [
+            {
+              "source_id": "fshf",
+              "source_family_id": "unresolved:fshf-official",
+              "url": "https://fshf.org/app/uploads/2026/09/Kalendari-Superiore-i-kampionatit-te-vajzave-Edicioni-2026-2027.pdf",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:14:39Z",
+              "observed_value": "21 November 2026, 00:00 in the official schedule",
+              "observation_note": "The official PDF shows 00:00, not a reliable confirmed kickoff time; do not treat it as a mismatch against the provider's 14:30:07 UTC timestamp."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "uncertain",
+          "evidence": [
+            {
+              "source_id": "fshf",
+              "source_family_id": "unresolved:fshf-official",
+              "url": "https://fshf.org/app/uploads/2026/09/Kalendari-Superiore-i-kampionatit-te-vajzave-Edicioni-2026-2027.pdf",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:14:39Z",
+              "observed_value": "Status text: I HEDHUR; no score shown",
+              "observation_note": "The official schedule lists the fixture but its status code is ambiguous; do not infer completed or scheduled status without a clearer source."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "Central Argentino de La Banda",
+        "away_team_name": "Villa Cubas",
+        "tournament_name": "Centro - Playoffs",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "abc-futbol",
+              "source_family_id": "unresolved:abc-futbol",
+              "url": "https://abcfutbol.com.ar/2026/11/21/central-argentino-lo-dio-vuelta-y-le-gano-a-villa-cubas-2-1-en-la-banda/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:14:39Z",
+              "observed_value": "Central Argentino",
+              "observation_note": "Local match report uses the shortened club name 'Central Argentino' for Central Argentino de La Banda."
+            },
+            {
+              "source_id": "soloascenso",
+              "source_family_id": "unresolved:soloascenso",
+              "url": "https://www.soloascenso.com.ar/notas/afa/programacion-de-semifinales-y-finales-del-regional-amateur/234558",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:14:39Z",
+              "observed_value": "Central Argentino de La Banda",
+              "observation_note": "Regional Amateur schedule report gives the full home-club name."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "abc-futbol",
+              "source_family_id": "unresolved:abc-futbol",
+              "url": "https://abcfutbol.com.ar/2026/11/21/central-argentino-lo-dio-vuelta-y-le-gano-a-villa-cubas-2-1-en-la-banda/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:14:39Z",
+              "observed_value": "Villa Cubas",
+              "observation_note": "Post-match report identifies Villa Cubas as the away team."
+            },
+            {
+              "source_id": "soloascenso",
+              "source_family_id": "unresolved:soloascenso",
+              "url": "https://www.soloascenso.com.ar/notas/afa/programacion-de-semifinales-y-finales-del-regional-amateur/234558",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:14:39Z",
+              "observed_value": "Villa Cubas de Catamarca",
+              "observation_note": "Schedule report identifies Villa Cubas de Catamarca as the away team."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "abc-futbol",
+              "source_family_id": "unresolved:abc-futbol",
+              "url": "https://abcfutbol.com.ar/2026/11/21/central-argentino-lo-dio-vuelta-y-le-gano-a-villa-cubas-2-1-en-la-banda/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:14:39Z",
+              "observed_value": "Torneo Regional Federal Amateur, Región Centro — semifinales",
+              "observation_note": "Post-match report identifies the regional amateur semifinal; provider uses 'Centro - Playoffs'."
+            },
+            {
+              "source_id": "soloascenso",
+              "source_family_id": "unresolved:soloascenso",
+              "url": "https://www.soloascenso.com.ar/notas/afa/programacion-de-semifinales-y-finales-del-regional-amateur/234558",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:14:39Z",
+              "observed_value": "Torneo Regional Federal Amateur, Región Centro — semifinales",
+              "observation_note": "Schedule report identifies the same regional semifinal."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "abc-futbol",
+              "source_family_id": "unresolved:abc-futbol",
+              "url": "https://abcfutbol.com.ar/2026/11/21/central-argentino-lo-dio-vuelta-y-le-gano-a-villa-cubas-2-1-en-la-banda/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:14:39Z",
+              "observed_value": "La Banda, Santiago del Estero, Argentina",
+              "observation_note": "The report identifies the venue and city in Argentina."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "abc-futbol",
+              "source_family_id": "unresolved:abc-futbol",
+              "url": "https://abcfutbol.com.ar/2026/11/18/lautaro-cazorla-dirige-el-viernes-central-argentino-villa-cubas/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:14:39Z",
+              "observed_value": "Friday 20 November 2026, 22:15 Argentina local time (UTC-03:00)",
+              "observation_note": "22:15 Argentina time on 20 November converts to 01:15 UTC on 21 November, matching the provider timestamp."
+            },
+            {
+              "source_id": "soloascenso",
+              "source_family_id": "unresolved:soloascenso",
+              "url": "https://www.soloascenso.com.ar/notas/afa/programacion-de-semifinales-y-finales-del-regional-amateur/234558",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:14:39Z",
+              "observed_value": "Friday 20 November 2026, 22:15",
+              "observation_note": "The Regional Amateur schedule report confirms the same local kickoff."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "adjudication": "scheduled",
+          "evidence": [
+            {
+              "source_id": "abc-futbol",
+              "source_family_id": "unresolved:abc-futbol",
+              "url": "https://abcfutbol.com.ar/2026/11/18/lautaro-cazorla-dirige-el-viernes-central-argentino-villa-cubas/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:14:39Z",
+              "observed_value": "Pre-match schedule: Friday 20 November at 22:15",
+              "observation_note": "The pre-match report establishes the fixture as scheduled at the provider snapshot time."
+            },
+            {
+              "source_id": "abc-futbol",
+              "source_family_id": "unresolved:abc-futbol",
+              "url": "https://abcfutbol.com.ar/2026/11/21/central-argentino-lo-dio-vuelta-y-le-gano-a-villa-cubas-2-1-en-la-banda/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:14:39Z",
+              "observed_value": "Final score 2–1 to Central Argentino",
+              "observation_note": "The post-match report confirms the fixture was completed; provider snapshot status 'notstarted' was appropriate before kickoff."
             }
           ]
         }

@@ -66,6 +66,16 @@ A source can be authoritative for a competition decision while its technical dat
 | `stadiro` | Stadiro | League results and fixture aggregator | Unknown | Unknown |
 | `topikoscore` | TopikoScore | Local-league match database | Unknown | Unknown |
 | `ierapetra-football-blog` | Ierapetra Football blog | Non-official local football blog | Unknown | Unknown |
+| `360flashgramshit` | 360 Flash Gramshit / Portali Lajm24 (local news publisher) | Report of the revised Veleçiku–Gramshi venue and kickoff: https://360flashgramshit.com/fk-veleciku-kf-gramshi-ndeshja-zhvillohet-ne-gramsh-me-21-nentor-2026-ora-1300-thirrje-per-mbeshtetje-masive-ne-stadiumin-myslym-koci/ | Local news publisher; underlying schedule lineage unknown | Unknown |
+| `abc-futbol` | ABC Futbol (Argentine football news publisher) | Central Argentino–Villa Cubas pre-match schedule and result report: https://abcfutbol.com.ar/2026/11/18/lautaro-cazorla-dirige-el-viernes-central-argentino-villa-cubas/ · https://abcfutbol.com.ar/2026/11/21/central-argentino-lo-dio-vuelta-y-le-gano-a-villa-cubas-2-1-en-la-banda/ | Local news publisher; schedule upstream unknown | Unknown |
+| `soloascenso` | Solo Ascenso (Argentine football news publisher) | Regional Amateur semifinal schedule: https://www.soloascenso.com.ar/notas/afa/programacion-de-semifinales-y-finales-del-regional-amateur/234558 | Sports news publisher; schedule upstream unknown | Unknown |
+| `ffa` | Football Federation of Armenia / Armenian Premier League (official competition publisher) | Official FC Ararat–FC BKMA match centre: https://premierleague.ffa.am/en/games/f96181 | National federation competition publisher; technical upstream unknown | Unknown |
+| `fshf` | Federata Shqiptare e Futbollit (official national association) | Official Abissnet Superiore U17 2026/27 schedule: https://fshf.org/app/uploads/2026/09/Kalendari-%E2%80%93-Abissnet-Superiore-U17-%E2%80%93-Sezoni-2026-27.pdf | National association schedule; technical upstream unknown | Unknown |
+| `chernomorepfc` | PFC Cherno More (official club site) | Official upcoming fixture list for Spartak Varna–Cherno More: https://chernomorepfc.bg/machove/ | Club-authored fixture list; technical upstream unknown | Unknown |
+| `bermudafa` | Bermuda Football Association (official federation) | Official Premier Division fixture list: https://www.bermudafa.com/competitions/premier-division/fixtures | National association schedule; technical upstream unknown | Unknown |
+| `royalgazette` | The Royal Gazette (Bermuda news publisher) | Pre-match report for Devonshire Cougars–St George's: https://www.royalgazette.com/football/sport/article/20261120/cougars-seek-response-against-struggling-st-georges/ | News publisher; underlying fixture data lineage unknown | Unknown |
+| `orientepetrolero` | Club Oriente Petrolero (official club site) | Official fixture listing for Oriente–Independiente Petrolero: https://www.orientepetrolero.com.bo/ | Club-authored fixture listing; technical upstream unknown | Unknown |
+| `diez` | Diez.bo (Bolivian sports news publisher) | Matchday 26 schedule report for Oriente–Independiente: https://diez.bo/oriente-petrolero/el-calendario-que-le-espera-a-oriente-en-la-recta-final-del-torneo_1794315410 | Sports news publisher quoting schedule information; upstream independence unknown | Unknown |
 | `kfchoutvenne` | KFC Houtvenne (official club site) | Official fixture schedule for Houtvenne A–Sportkring Roeselare: https://kfchoutvenne.be/ | Club-authored schedule; technical upstream unknown | Unknown |
 | `skroeselare` | SK Roeselare (official club site) | Official calendar confirming KFC Houtvenne–SK Roeselare: https://www.skroeselare.be/kalender | Club-authored calendar; technical upstream unknown | Unknown |
 | `fkigman` | FK Igman Konjic (official club site) | Official preview for NK Jedinstvo–FK Igman, 21 November 2026: https://fkigman.com/2026/11/20/najava-nk-jedinstvo-fk-igman/ | Club-authored match preview; technical upstream unknown | Unknown |
@@ -111,6 +121,22 @@ A source can be authoritative for a competition decision while its technical dat
 - Nogometni savez Federacije BiH official Druga liga Centar schedule: https://www.nsfbih.ba/sluzbena-lica-i-delegiranje/druga-liga-fbih-centar
 - Nogometni savez Federacije BiH official FK Mladost club profile: https://www.nsfbih.ba/klubovi/druga-liga-fbih-centar/687
 - NFSBiH official BH Youth League Under 17 schedule: https://www.nfsbih.ba/en/competitions/football-men/bh-youth-league-under-17/
+- PFC Cherno More official match list: https://chernomorepfc.bg/machove/
+- Bermuda Football Association official Premier Division fixtures: https://www.bermudafa.com/competitions/premier-division/fixtures
+- The Royal Gazette pre-match report: https://www.royalgazette.com/football/sport/article/20261120/cougars-seek-response-against-struggling-st-georges/
+- Club Oriente Petrolero official fixture page: https://www.orientepetrolero.com.bo/
+- Diez.bo official schedule coverage: https://diez.bo/oriente-petrolero/el-calendario-que-le-espera-a-oriente-en-la-recta-final-del-torneo_1794315410
+- Federació Andorrana de Futbol official event listing: https://www.faf.ad/pnfg/NPcd/CAL_VisCalendario?cod_primaria=&fecha_filtrada=2026-11-21+20%3A30%3A00&codgrupo=732800&ver_evento=1&jornada=9&tipo=3&id_evento=732799#partit=ue-santa-coloma--fc-santa-coloma-b
+- Federata Shqiptare e Futbollit official Abissnet Superiore U17 calendar: https://fshf.org/app/uploads/2026/09/Kalendari-%E2%80%93-Abissnet-Superiore-U17-%E2%80%93-Sezoni-2026-27.pdf
+- Football Federation of Armenia official match centre: https://premierleague.ffa.am/en/games/f96181
+- Asociación del Fútbol Argentino official ascenso schedule: https://www.afa.com.ar/es/posts/calendario-y-cuerpos-arbitrales-para-las-proximas-rondas-del-ascenso
+- Football Federation of Armenia official First League match page: https://www.ffa.am/en/match-info/f98562
+- FSHF official Kategoria e Dytë Group A calendar: https://fshf.org/app/uploads/2026/08/Kalendari-Kategoria-Dyte-Gr-A-26-27.pdf
+- Local report on the Veleçiku–Gramshi venue/time revision: https://360flashgramshit.com/fk-veleciku-kf-gramshi-ndeshja-zhvillohet-ne-gramsh-me-21-nentor-2026-ora-1300-thirrje-per-mbeshtetje-masive-ne-stadiumin-myslym-koci/
+- FSHF official Kategoria Superiore Femra calendar: https://fshf.org/app/uploads/2026/09/Kalendari-Superiore-i-kampionatit-te-vajzave-Edicioni-2026-2027.pdf
+- ABC Futbol Central Argentino pre-match schedule: https://abcfutbol.com.ar/2026/11/18/lautaro-cazorla-dirige-el-viernes-central-argentino-villa-cubas/
+- ABC Futbol Central Argentino–Villa Cubas result: https://abcfutbol.com.ar/2026/11/21/central-argentino-lo-dio-vuelta-y-le-gano-a-villa-cubas-2-1-en-la-banda/
+- Solo Ascenso Regional Amateur semifinal schedule: https://www.soloascenso.com.ar/notas/afa/programacion-de-semifinales-y-finales-del-regional-amateur/234558
 
 
 ## Public provenance disclosures rechecked — 21 November 2026
@@ -135,9 +161,9 @@ These disclosures improve publisher-role documentation but do **not** establish 
 | Al Wasl Sports Club website | The official club website footer credits AJ Media ("Powered By AJ Media"). | This is a website/platform credit; the reviewed material does not identify AJ Media as the source of Al Wasl's fixture data. | Keep Al Wasl fixture lineage unknown. Do not merge the club schedule family with AJ Media based only on the footer. Source: https://alwaslsc.ae/matches |
 
 
-### Additional source families in the 54-case public evidence packet
+### Additional source families in the 65-case public evidence packet
 
-The following publisher families are now present in the public 54-case evidence packet. Their publisher roles are identifiable, but technical upstream lineage and independence remain **unknown** unless explicitly noted. These are publisher-family labels, not a count of independent confirmations.
+The following publisher families are now present in the public 65-case evidence packet. Their publisher roles are identifiable, but technical upstream lineage and independence remain **unknown** unless explicitly noted. These are publisher-family labels, not a count of independent confirmations.
 
 | Source-family ID | Source IDs | Publisher role and evidence location | Technical lineage / independence |
 |---|---|---|---|
@@ -161,6 +187,15 @@ The following publisher families are now present in the public 54-case evidence 
 | `unresolved:kfchoutvenne` | `kfchoutvenne` | Official KFC Houtvenne fixture schedule: https://kfchoutvenne.be/ | Club-authored schedule; technical upstream unknown |
 | `unresolved:skroeselare` | `skroeselare` | Official SK Roeselare calendar: https://www.skroeselare.be/kalender | Club-authored calendar; technical upstream unknown |
 | `unresolved:fkigman` | `fkigman` | Official FK Igman preview for NK Jedinstvo–FK Igman: https://fkigman.com/2026/11/20/najava-nk-jedinstvo-fk-igman/ | Club-authored preview; technical upstream unknown |
+| `unresolved:chernomorepfc` | `chernomorepfc` | Official PFC Cherno More fixture list: https://chernomorepfc.bg/machove/ | Club publisher; upstream feed unknown |
+| `unresolved:bermudafa` | `bermudafa` | Official Bermuda FA Premier Division fixtures: https://www.bermudafa.com/competitions/premier-division/fixtures | National association; technical upstream unknown |
+| `unresolved:royalgazette` | `royalgazette` | Royal Gazette pre-match report for Devonshire Cougars–St George's: https://www.royalgazette.com/football/sport/article/20261120/cougars-seek-response-against-struggling-st-georges/ | News publisher; upstream data lineage unknown |
+| `unresolved:orientepetrolero` | `orientepetrolero` | Official Oriente Petrolero fixture listing: https://www.orientepetrolero.com.bo/ | Club publisher; technical upstream unknown |
+| `unresolved:diez` | `diez` | Diez.bo matchday 26 report: https://diez.bo/oriente-petrolero/el-calendario-que-le-espera-a-oriente-en-la-recta-final-del-torneo_1794315410 | Sports news publisher; upstream independence unknown |
+| `unresolved:ffa` | `ffa` | Official Armenian Premier League match centre for FC Ararat–FC BKMA: https://premierleague.ffa.am/en/games/f96181 | National federation competition publisher; technical upstream unknown |
+| `unresolved:360flashgramshit` | `360flashgramshit` | Local report of the Veleçiku–Gramshi rescheduled venue/time: https://360flashgramshit.com/fk-veleciku-kf-gramshi-ndeshja-zhvillohet-ne-gramsh-me-21-nentor-2026-ora-1300-thirrje-per-mbeshtetje-masive-ne-stadiumin-myslym-koci/ | Local news publisher; technical upstream unknown |
+| `unresolved:abc-futbol` | `abc-futbol` | Central Argentino–Villa Cubas schedule and result reports: https://abcfutbol.com.ar/2026/11/18/lautaro-cazorla-dirige-el-viernes-central-argentino-villa-cubas/ · https://abcfutbol.com.ar/2026/11/21/central-argentino-lo-dio-vuelta-y-le-gano-a-villa-cubas-2-1-en-la-banda/ | Local sports publisher; technical upstream unknown |
+| `unresolved:soloascenso` | `soloascenso` | Regional Amateur semifinal schedule report: https://www.soloascenso.com.ar/notas/afa/programacion-de-semifinales-y-finales-del-regional-amateur/234558 | Sports news publisher; technical upstream unknown |
 | `unresolved:uaefa` | `uaefa` | UAE Football Association official club/competition page: https://www.uaefa.ae/en/club/2 | Official federation publisher; no technical feed attribution disclosed; unknown |
 | `unresolved:legentusfc` | `legentusfc` | Official Legentus FC match centre for Baynounah–Legentus: https://legentusfc.org/matches/2026-11-21-baynounah-sc-vs-legentus-fc/ | Club-authored match centre; no underlying fixture-feed attribution disclosed; unknown |
 | `unresolved:club-marconi` | `club-marconi` | Official Club Marconi event page and Group C listing: https://www.clubmarconi.com.au/events/australian-championship-marconi-stallions-vs-sydney-olympic/ · https://www.clubmarconi.com.au/events/australian-championship/ | Club-authored event listing; no underlying fixture-feed attribution disclosed; unknown |
@@ -205,7 +240,7 @@ The following publisher families are now present in the public 54-case evidence 
 | `unresolved:rethnea` | `rethnea-sports` | Rethnea local sports report for AO Arkadi Aggelianon–AO Talos Melidoniou: https://rethnea.gr/i-routina-apokta-endiaferon-sto-topiko/ | Secondary local publisher; report gives 0–3 `α.α.` and no actual kickoff; technical upstream unknown |
 | `unresolved:fshf-official` | `fshf`, `fshf-official`, `fshf-match-search` | Official FSHF competition reports for Sunday League Group B and Abissnet Superiore schedules: https://fshf.org/sq/fshf-sunday-league-9x9-mbyllet-java-e-pare-skuadrat-nisin-sezonin-e-ri-me-emocione-dhe-rivalitet/ · https://fshf.org/sq/fshf-sunday-league-9x9-mbyllet-java-e-trete-emocione-dhe-rivalitet-ne-te-dy-grupet/ · https://fshf.org/sq/rikthehet-abissnet-superiore-java-e-12-te-nis-te-premten-dhe-mbyllet-te-diele/ | Official national federation publisher; Group B reports do not expose the full dated future fixture list; technical upstream unknown |
 
-**Register coverage check (54-case public packet):** all 62 distinct `source_family_id` values in `data/public_evidence/fixture_anomaly_observations_2026-11-21.json` are represented in this register (62/62; no missing or extra IDs). This is a documentation-completeness check only; it does not establish technical independence. All 62 remain `unknown` for independence.
+**Register coverage check (65-case public packet):** all 71 distinct `source_family_id` values in `data/public_evidence/fixture_anomaly_observations_2026-11-21.json` are represented in this register (71/71; no missing or extra IDs). This is a documentation-completeness check only; it does not establish technical independence. All 71 remain `unknown` for independence.
 
 Publisher aliases in the packet are deliberately grouped to avoid double-counting the same publisher: `fshf` → `unresolved:fshf-official`; `epsm-program` → `unresolved:eps-macedonia`; `insport-macedonia` → `unresolved:insport`; and `rethnea-sports` → `unresolved:rethnea`. The DFB and AFFA/PFL groupings are also explicit in the table above.
 
