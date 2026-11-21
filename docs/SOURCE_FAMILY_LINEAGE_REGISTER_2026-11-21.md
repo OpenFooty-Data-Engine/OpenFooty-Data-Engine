@@ -197,6 +197,18 @@ Publisher aliases in the packet are deliberately grouped to avoid double-countin
 
 **No source in this recheck is upgraded to `verified_independent`.** These are publisher-disclosure findings, not proof of feed lineage for individual fixture rows. The remaining source register entries stay at `unknown` until an explicit provider contract, feed credit, API attribution, or source-side statement ties the exact data to an upstream publisher.
 
+## SportsAPI Pro upstream disclosure — public terms review (21 November 2026)
+
+SportsAPI Pro's public Terms of Service (last updated 1 September 2026) describe the service as an **aggregated sports-data service**. The provider says its data is compiled and normalized from public sources, its own processing, and licensed third-party providers. The terms do not name those providers, disclose per-competition or per-fixture upstream mappings, or expose source IDs that can be joined to this audit's 548-event frame.
+
+The same terms state that customers may use the API data for analytics, research and commercial products; that separate third-party licenses are not required for intended API use; and that raw responses may be retained internally for auditability but must not be published or shared in bulk. They also say customers should not identify upstream providers in product, marketing or documentation unless explicitly agreed in writing.
+
+**Lineage conclusion:** the provider's aggregation model is disclosed, but the exact upstream feed for each fixture is not. This prevents technical independence testing against the 55 public publisher families. The provider's contractual statement about customer use rights is not a per-source upstream disclosure and does not prove that any particular official publisher is or is not the underlying feed.
+
+**Required resolution:** request a confidential source-lineage attestation or per-event/per-competition source-family mapping from SportsAPI Pro, together with written permission for the project to retain and, where permitted, disclose provenance metadata for independent verification. Until then, keep all 55 source families at `independence_status=unknown`, keep the evidence private, and do not claim independent corroboration.
+
+Sources: https://sportsapipro.com/terms
+
 ## Next lineage gates
 
 1. Identify whether each publisher authors the fixture/status record itself or republishes a feed.
