@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "Public-source observations for sampled temporal-status anomalies and targeted broad schedule/publisher checks. Expanded on 21 November 2026 with twenty additional fixtures from official club, association and competition schedules and corroborating local reporting. This file intentionally contains no provider event IDs.",
+  "description": "Public-source observations for sampled temporal-status anomalies and targeted broad schedule/publisher checks. Expanded on 21 November 2026 with twenty-one additional fixtures from official club, association and competition schedules and corroborating local reporting. This file intentionally contains no provider event IDs.",
   "cases": [
     {
       "fixture": {
@@ -6769,6 +6769,127 @@
               "retrieved_at_utc": "2026-11-21T06:25:01Z",
               "observed_value": "Official club news on 20 November: squad travelled for the Ludogorets II away fixture",
               "observation_note": "The official club's pre-match news confirms the fixture remained scheduled before kickoff."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "PFC Etropole",
+        "away_team_name": "FC Bansko Team Bansko",
+        "tournament_name": "Treta Liga - YZ",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "bfu-tournaments",
+              "source_family_id": "unresolved:bfu-tournaments",
+              "url": "https://www.bfu-tournaments.com/news/siediiski-naznaceniia-18-krieg-na-iugozapadna-imperiabet-treta-liga",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:26:11Z",
+              "observed_value": "ПРОФЕСИОНАЛЕН ФУТБОЛЕН КЛУБ ЕТРОПОЛЕ",
+              "observation_note": "Official Bulgarian Football Union schedule uses the full registered name; provider abbreviates it to PFC Etropole."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "bfu-tournaments",
+              "source_family_id": "unresolved:bfu-tournaments",
+              "url": "https://www.bfu-tournaments.com/news/siediiski-naznaceniia-18-krieg-na-iugozapadna-imperiabet-treta-liga",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:26:11Z",
+              "observed_value": "ФК Банско Тиим Сдружение",
+              "observation_note": "Official federation schedule uses the registered association name; provider uses FC Bansko Team Bansko."
+            },
+            {
+              "source_id": "fcbansko",
+              "source_family_id": "unresolved:fcbansko",
+              "url": "https://fcbansko.com/fk-bansko-bez-dvama-osnovni-futbolisti-sreshtu-etropole-v-presledvane-na-7-mi-poreden-mach-bez-zaguba/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:26:11Z",
+              "observed_value": "ФК Банско",
+              "observation_note": "Official FC Bansko article identifies the away club."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "bfu-tournaments",
+              "source_family_id": "unresolved:bfu-tournaments",
+              "url": "https://www.bfu-tournaments.com/news/siediiski-naznaceniia-18-krieg-na-iugozapadna-imperiabet-treta-liga",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:26:11Z",
+              "observed_value": "ЮгоЗападна IMPERIABET Трета Лига — 18-и кръг",
+              "observation_note": "Official BFU labels the competition Southwest Imperiabet Third League, round 18; provider uses 'Treta Liga - YZ'."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "bfu-tournaments",
+              "source_family_id": "unresolved:bfu-tournaments",
+              "url": "https://www.bfu-tournaments.com/news/siediiski-naznaceniia-18-krieg-na-iugozapadna-imperiabet-treta-liga",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:26:11Z",
+              "observed_value": "Етрополе, Bulgaria",
+              "observation_note": "Official federation schedule identifies Etropole as the home venue in Bulgaria."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "bfu-tournaments",
+              "source_family_id": "unresolved:bfu-tournaments",
+              "url": "https://www.bfu-tournaments.com/news/siediiski-naznaceniia-18-krieg-na-iugozapadna-imperiabet-treta-liga",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:26:11Z",
+              "observed_value": "Saturday 21 November 2026, 14:00 Bulgarian local time (EET, UTC+02:00)",
+              "observation_note": "14:00 EET converts to 12:00 UTC, matching the provider timestamp."
+            },
+            {
+              "source_id": "fcbansko",
+              "source_family_id": "unresolved:fcbansko",
+              "url": "https://fcbansko.com/fk-bansko-bez-dvama-osnovni-futbolisti-sreshtu-etropole-v-presledvane-na-7-mi-poreden-mach-bez-zaguba/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:26:11Z",
+              "observed_value": "Saturday 21 November, 14:00 local time",
+              "observation_note": "The official Bansko club pre-match article confirms the same local kickoff."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "bfu-tournaments",
+              "source_family_id": "unresolved:bfu-tournaments",
+              "url": "https://www.bfu-tournaments.com/news/siediiski-naznaceniia-18-krieg-na-iugozapadna-imperiabet-treta-liga",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:26:11Z",
+              "observed_value": "Refereeing appointments for the 18th round; PFC Etropole–FC Bansko listed for 21 November",
+              "observation_note": "Official federation appointments confirm the match was scheduled before kickoff."
+            },
+            {
+              "source_id": "fcbansko",
+              "source_family_id": "unresolved:fcbansko",
+              "url": "https://fcbansko.com/fk-bansko-bez-dvama-osnovni-futbolisti-sreshtu-etropole-v-presledvane-na-7-mi-poreden-mach-bez-zaguba/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:26:11Z",
+              "observed_value": "Pre-match report published 19 November: Bansko travel to Etropole on Saturday",
+              "observation_note": "Official club news confirms the fixture remained scheduled."
             }
           ]
         }
