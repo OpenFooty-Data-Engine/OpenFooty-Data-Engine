@@ -130,6 +130,10 @@ jobs:
             echo "Manual probe integration requires the exact probe sample run ID" >&2
             exit 1
           fi
+          if [ -n "$sample_run_id" ] && ! [[ "$sample_run_id" =~ ^[0-9]+$ ]]; then
+            echo "Probe sample run ID must be numeric" >&2
+            exit 1
+          fi
           echo "sample_run_id=$sample_run_id" >> "$GITHUB_OUTPUT"
           if [ -z "$sample_run_id" ]; then
             echo "Probe artifact contains no sample_run_id; continuing without probe metadata."
