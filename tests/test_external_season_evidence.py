@@ -1,0 +1,88 @@
+from __future__ import annotations
+
+import pytest
+
+from openfooty.external_season_evidence import (
+    canonical_competition_season_id,
+    validate_external_season_evidence,
+)
+
+
+def _record() -> dict:
+    return {
+        "source_native_tournament_id": "105646",
+        "source_native_competition_id": "501",
+        "source_native_tournament_name": "Isthmian League South East Division 2026/27",
+        "country_alpha2": "EN",
+        "season_label": "2026/27",
+        "publisher_name": "Isthmian Football League",
+        "publisher_type": "league",
+        "source_family_id": "official:isthmian.co.uk",
+        "source_url": "https://www.isthmian.co.uk/season-2026-27",
+        "retrieved_at_utc": "2026-11-21T10:00:00Z",
+        "official_source_verified": True,
+        "review_status": "accepted",
+        "reviewer": "human-review",
+        "reviewed_at_utc": "2026-11-21T10:30:00Z",
+        "evidence_note": "Official league page explicitly identifies the 2026/27 season and South East Division.",
+    }
+
+
+def _scope() -> dict:
+    return {
+        "105646": {
+            "country_alpha2": "EN",
+            "competition_native_id": "501",
+            "tournament_names": ["Isthmian League South East Division 2026/27"],
+        }
+    }
+
+
+def test_accepts_reviewed_official_evidence_for_exact_frozen_tournament():
+    packet = {"schema_version": 1, "evidence": [_record()]}
+    accepted, digest = validate_external_season_evidence(
+        packet, sample_tournaments=_scope()
+    )
+
+    assert list(accepted) == ["105646"]
+    assert accepted["105646"]["season_label"] == "2026/27"
+    assert accepted["105646"]["independence_status"] == "unknown"
+    assert len(digest) == 64
+
+
+@pytest.mark.parametrize(
+    ("field", "value", "message"),
+    [
+        ("country_alpha2", "TR", "country does not match"),
+        ("source_native_competition_id", "999", "competition does not match"),
+        ("source_native_tournament_name", "Isthmian Premier Division", "name does not exactly match"),
+        ("source_native_tournament_id", "999999", "outside the frozen sample"),
+        ("official_source_verified", False, "explicitly reviewed as official"),
+        ("review_status", "pending", "Only manually accepted"),
+        ("source_url", "http://example.org/season", "HTTPS URL"),
+        ("retrieved_at_utc", "2026-11-21T10:00:00", "must include a timezone"),
+    ],
+)
+def test_rejects_scope_or_provenance_failures(field, value, message):
+    record = _record()
+    record[field] = value
+    with pytest.raises(ValueError, match=message):
+        validate_external_season_evidence(
+            {"schema_version": 1, "evidence": [record]},
+            sample_tournaments=_scope(),
+        )
+
+
+def test_rejects_duplicate_records_for_same_provider_tournament():
+    with pytest.raises(ValueError, match="Duplicate external season evidence"):
+        validate_external_season_evidence(
+            {"schema_version": 1, "evidence": [_record(), _record()]},
+            sample_tournaments=_scope(),
+        )
+
+
+def test_canonical_season_id_is_stable_and_competition_scoped():
+    first = canonical_competition_season_id("competition:abc", "2026/27")
+    assert first == canonical_competition_season_id("competition:abc", "2026/27")
+    assert first != canonical_competition_season_id("competition:def", "2026/27")
+    assert first.startswith("competition_season:")
