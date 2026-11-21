@@ -659,10 +659,9 @@ def run_probe(
                 if item.get("season_metadata", {}).get("season_year") not in (None, "")
             ),
             "cumulative_resolved_tournament_count": len(resolved_tournament_ids),
-            "remaining_unique_tournament_count": max(
-                0, len(sample_tournament_ids & resolved_tournament_ids)
-            ) if sample_tournament_ids and sample_tournament_ids.issubset(resolved_tournament_ids)
-            else max(0, len(sample_tournament_ids) - len(sample_tournament_ids & resolved_tournament_ids)),
+            "remaining_unique_tournament_count": len(
+                sample_tournament_ids - resolved_tournament_ids
+            ),
         },
     })
     if not all_event_level_provenance_paths:
