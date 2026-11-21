@@ -188,7 +188,7 @@ def test_iso_country_code_resolves_name_variants_and_retains_aliases():
     assert not any(item["entity_type"] == "country" for item in queue["items"])
 
 
-def test_nonstandard_england_code_is_held_for_explicit_crosswalk():
+def test_england_code_maps_to_gb_eng_with_official_evidence():
     sample = _sample()
     sample["country_alpha2"] = "EN"
     sample["country_name"] = "England"
@@ -197,10 +197,29 @@ def test_nonstandard_england_code_is_held_for_explicit_crosswalk():
         [_record(country=("match", "England"))],
     )
 
+    country = next(
+        item for item in register["entities"]
+        if item["entity_type"] == "country"
+    )
+    assert country["source_native_id"] == "EN"
+    assert country["canonical_id"] == "country:GB-ENG"
+    assert country["resolution_status"] == "evidence_supported"
+    assert country["evidence_refs"]
+    assert not any(item["entity_type"] == "country" for item in queue["items"])
+
+
+def test_england_code_without_evidence_remains_unverified():
+    sample = _sample()
+    sample["country_alpha2"] = "EN"
+    sample["country_name"] = "England"
+    register, queue, _ = _build(
+        [sample],
+        [_record(country=("not_checked", None))],
+    )
+
     assert not any(item["entity_type"] == "country" for item in register["entities"])
     country = next(item for item in queue["items"] if item["entity_type"] == "country")
-    assert country["source_native_id"] == "EN"
-    assert country["resolution_status"] == "alias_review"
+    assert country["resolution_status"] == "unverified"
     assert country["canonical_id"] is None
 
 
