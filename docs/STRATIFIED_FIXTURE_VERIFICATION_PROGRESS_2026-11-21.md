@@ -6,41 +6,24 @@
 
 ## Scope and interpretation
 
-## Current status — 46 public evidence cases; latest private artifact has 45 (21 Nov 2026, 03:52 EAT)
+## Current status — 46 structured evidence records; latest private artifact reconciled (21 Nov 2026, 03:51 EAT)
 
-The public evidence packet now contains the seven sampled temporal anomalies and 39 broad schedule/publisher checks. The latest successfully rebuilt private six-field ledger still reflects the preceding 45-case packet; the 46th case is recorded publicly but awaits an updated offline artifact.
+The latest successful offline rebuild has joined the 46th public evidence case into the private six-field ledger. The new record is Viktoria Mitte U17–SC Borsigwalde U17. FUSSBALL.DE supports the pairing, country and competition alias, but explicitly labels the fixture provisional and not yet approved by the league administrator. Its kickoff is minute-aligned (11:15 CET / 10:15 UTC) but remains uncertain; status also remains uncertain. It is evidence, not a confirmed scheduled fixture.
 
-- Latest successful offline workflow run: [#44846122913](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44846122913), private artifact `sportsapipro-stratified-fixture-sample-44846122913` (ID `14683112766`). This artifact was built before the 46th public case was added.
-- Artifact inspection confirms 548 manifest rows, 548 six-field verification records and 45 records with structured public-source evidence.
-- **For the 45-case artifact: 267 of 3,288 field outcomes are populated; 3,021 remain `not_checked`.** It has 503 fixtures without any structured evidence. These figures do not yet include the 46th public observation.
-- **55 publisher/source families** appear in the current public evidence packet; zero are technically verified independent. The 45-case artifact reports zero verified-independent source families. The lineage register maps all 55/55 packet family IDs; this does not upgrade independence.
-- Six-field outcomes in the latest 45-case artifact:
-  - Home team: 23 exact matches, 20 alias-only, 2 mismatches.
-  - Away team: 28 exact matches, 16 alias-only, 1 mismatch.
-  - Competition: 15 exact matches, 28 alias-only, 1 mismatch, 1 uncertain.
-  - Country: 42 matches; 506 remain `not_checked`.
-  - UTC kickoff: 27 matches, 8 mismatches, 9 uncertain, 1 not-found.
-  - Status: 39 matches, 2 mismatches, 3 uncertain, 1 not-found.
-- Status adjudications in the latest 45-case artifact: **33 classified** — 23 scheduled, 6 postponed, 3 awarded and 1 walkover. The remaining 515 fixtures are unclassified. The 46th case is deliberately not adjudicated because its official fixture page labels it provisional.
-- Eight further official-publisher checks were added after the 38-record checkpoint:
-  - **Nairobi United–Tusker FC:** the official SportPesa League calendar now lists the pairing on 2 Dec 2026 at 16:00 EAT (=13:00 UTC), whereas the provider snapshot is dated 21 Nov at 12:00 UTC and marks it `postponed`. Kickoff is a confirmed mismatch; status remains uncertain because the current page does not document the prior date or reschedule history.
-  - **SC Bastia–FC Villefranche Beaujolais:** FFF's official Ligue 3 Betclic matchday 13 programme lists 21 Nov at 14:45 Paris time (=13:45 UTC), matching the provider's kickoff and scheduled status. The provider's shortened home-team and competition labels are recorded as aliases.
-  - **Northampton Town–Rochdale:** Rochdale AFC's official 2026/27 fixture list confirms 21 Nov at 15:00 GMT (=15:00 UTC), the home/away pairing and scheduled status; the competition's full label is Sky Bet League Two.
-  - **Asteras Aktor U19–Aris U19:** the official Super League Greece U19 calendar lists 21 Nov at 11:30 Greece time (=09:30 UTC), matching the provider kickoff and scheduled status. Club and competition labels are retained as aliases.
-  - **Carshalton Athletic–Aveley FC:** the official Isthmian League match centre and Carshalton Athletic's club preview confirm the Premier Division pairing on 21 Nov at 15:00 GMT. The private provider key `Aveley FC` is preserved exactly; the league's displayed `Aveley` is recorded as an alias. The status was observed as scheduled before kickoff.
-  - **Wells City–Sidmouth Town:** the official FA Full-Time fixture record and Wells City's 2026/27 fixture list confirm the Premier Division pairing on 21 Nov at 15:00 GMT, with Wells City's home ground in Somerset. The status was observed as scheduled before kickoff.
-  - **FC Bayern München U17–FC Ingolstadt 04 U17:** FC Bayern's official U17 schedule confirms the home/away pairing on 21 Nov; its 02:00 GMT-8 display converts to 10:00 UTC, matching the provider's 10:00:42Z kickoff at minute precision. The DFB's official 2026/27 U17 preliminary-round group list places both clubs in Group E, while the provider record says Group C; this is recorded as a competition-group mismatch.
-  - **Viktoria Mitte U17–SC Borsigwalde U17:** official FUSSBALL.DE pages list the Verbandsliga pairing for 21 Nov at 11:15 CET (=10:15 UTC), matching the provider's 10:15:42Z at minute precision. However, FUSSBALL.DE explicitly warns that the listing is provisional and has not yet been approved by the league administrator. The public record therefore preserves kickoff and status as `uncertain`, not confirmed scheduled. It is grouped under the existing DFB publisher family.
-- The first rebuild attempt [#44844401055](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44844401055) correctly failed closed because the Carshalton evidence key used `Aveley` rather than the private provider's exact `Aveley FC`. [PR #323](https://github.com/CyGhJa002/OpenFooty-Data-Engine/pull/323) corrected the key and retained the official label as `alias_only`; successful rebuild #44845493620 confirmed the exact-key join passes.
-- A subsequent attempt to rebuild after the 46th public case returned the already-existing run ID #44846122913; GitHub confirms no newer run was created. The private artifact figures above therefore remain explicitly at 45 cases. No provider/API request was made.
-- Earlier source conflicts remain preserved, including the QSL reverse-home/away 6-Nov Week 9 record against the provider's 21-Nov Al-Shahaniya–Al-Wakrah record; the provider record's status remains uncertain.
-- The generated 45-case summary reports `NOT_ESTIMABLE_FROM_CURRENT_DESIGN` for the confidence interval. One event per stratum does not support a conventional design-based variance estimate.
-
-These 46 public observations are a targeted evidence-development subset, not a random sample and not an accuracy estimate. Do not calculate a weighted accuracy rate. No canonical ingestion or prediction use is authorized.
+- Latest successful offline workflow run: [#44846575643](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44846575643), private artifact `sportsapipro-stratified-fixture-sample-44846575643` (ID `14683575600`).
+- Artifact SHA-256: `54c44b9488a0313053353311f93e2948c3fb0f89cc49400f9f0a1526b2ed75f7`; the downloaded ZIP was independently hashed and matched GitHub's artifact digest.
+- The artifact retains the frozen 548-event manifest and 6,149-event frame (frame SHA-256 `d4c4dc263e694bfea6598f36ff942188bad9ef1e1fcc85a5d3556cb675eb2fec`; snapshot captured `2026-11-20T19:15:07.068670Z`). It contains **46** fixtures with structured evidence.
+- **273/3,288** field outcomes are populated; **3,015** remain `not_checked`; 502 fixtures have no structured evidence.
+- Field outcomes: home 24 match / 20 alias-only / 2 mismatch; away 29 / 16 / 1; competition 15 match / 29 alias-only / 1 mismatch / 1 uncertain; country 43 match / 505 not checked; kickoff 27 match / 8 mismatch / 10 uncertain / 1 not found; status 39 match / 2 mismatch / 4 uncertain / 1 not found.
+- Separate administrative status adjudications remain **33** (23 scheduled, 6 postponed, 3 awarded, 1 walkover); 515 remain unclassified. The provisional 46th record is not counted as a confirmed scheduled fixture.
+- The evidence packet identifies **55 publisher/source families and zero technically verified independent families**. The lineage register maps all 55/55 packet family IDs; this is register completeness only, not an independence upgrade.
+- The one-event-per-stratum design still reports `NOT_ESTIMABLE_FROM_CURRENT_DESIGN`. No global accuracy rate or conventional confidence interval is claimed.
+- This offline rebuild made zero provider/API requests. The earlier 45-record artifact remains retained as historical evidence; its counts must not be mixed with this 46-record checkpoint.
+- Canonical ingestion remains false, model use remains unauthorized, and prediction readiness remains false. Layer 9 remains IN PROGRESS.
 
 ### Next freshness checkpoint
 
-The natural freshness captures are scheduled for 06:00 and 18:00 UTC (09:00 and 21:00 EAT). The 03:52 EAT check is before the first scheduled capture. Inspect the natural 09:00 EAT run and its artifact; then inspect the 21:00 EAT capture. Do not manually dispatch the provider freshness workflow.
+The natural freshness captures are scheduled for 06:00 and 18:00 UTC (09:00 and 21:00 EAT). At 03:51 EAT the first capture had not yet occurred. Inspect the natural 09:00 EAT run and its artifact, then inspect the 21:00 EAT capture. Do not manually dispatch the provider freshness workflow.
 
 
 ## Historical checkpoint — anomaly-only evidence (21 Nov 2026, 01:10 EAT; superseded by current status above)
