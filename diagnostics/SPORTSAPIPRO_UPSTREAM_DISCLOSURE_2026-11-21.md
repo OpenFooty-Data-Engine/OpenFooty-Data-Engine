@@ -57,6 +57,25 @@ The [Data Rights & Retention documentation](https://docs.sportsapipro.com/data-r
 
 The repository's current GitHub visibility is **private**. Raw match-detail responses remain confined to private qualification artifacts; this report contains only the provider's public policy statements and endpoint metadata, not raw API payloads.
 
+## Additional first-party publisher and legal-identity review (21 November 2026)
+
+A fresh live review of the provider's public homepage, About, Privacy, Contact and Terms pages found:
+
+- The About page says SportsAPI Pro sources from "professional sports data providers" (plural), but does not name any provider, identify which competitions/fields each provider supplies, or distinguish direct feeds from sublicensed/aggregated feeds.
+- The Privacy Policy (last updated 6 January 2026) repeats that sports data is aggregated from publicly available information, original data processing and licensed third-party providers. It does not name the data providers.
+- The Contact page publishes `support@sportsapipro.com`; the Terms publish `legal@sportsapipro.com`. The inspected first-party pages identify the service as "SportsAPI Pro" but do not state a registered legal company name, jurisdiction, company number or registered address. Treat the legal contracting entity as unresolved; do not infer it from the brand, email domain or site design.
+- The homepage markets five APIs (V1, V2, V3, V4 and V6), while the changelog's statement about three independently sourced versions specifically concerns the sports-data V1/V2/V3 family. V4 is identified as the odds API; V6 has separate per-sport documentation. Do not collapse these products or transfer one version's upstream attribution to another.
+
+### More precise rights boundary
+
+The live Terms (last updated 1 September 2026) and Data Rights summary (last modified 24 October 2026) expressly permit private internal statistical analysis, modeling, machine learning, backtesting and permanent retention of lawfully retrieved normalized/derived data. Raw responses may also be retained indefinitely for internal audit/provenance/reproducibility, but must not be publicly republished, shared in bulk or made available to third parties. Source/API version identifiers, receipt timestamps and internal hashes may be retained for an internal provenance chain; the terms prohibit using that metadata to publicly attribute data to third-party providers without written agreement.
+
+This makes private research/model use and public redistribution separate questions. The terms state that commercial use of API data is permitted within their restrictions, but that does not make the raw feed redistributable or identify the underlying licensors. Keep raw provider payloads in private artifacts and publish only aggregate/derived results where permitted. This is a technical source qualification note, not legal advice.
+
+### Outstanding written disclosure request (not sent)
+
+The public pages do not settle the identity of the contracting entity or V2 football match-data upstream. A written response from the provider is required before any candidate source family can be compared against a named upstream. The request checklist is recorded in [SPORTSAPIPRO_VENDOR_DISCLOSURE_REQUEST_DRAFT_2026-11-21.md](SPORTSAPIPRO_VENDOR_DISCLOSURE_REQUEST_DRAFT_2026-11-21.md). No email has been sent.
+
 ## Probe changes made
 
 The qualification probe now:
