@@ -52,7 +52,7 @@ openfooty source-check statsbomb noncommercial_research
 | OpenFootAPI | ON | Public-demo qualification only |
 | SportsAPI Pro | ON | Bounded qualification only |
 | UEFA | ON | First-party UCL/UECL qualification only |
-| Voetbal in België | ON | Manual-source fixture qualification only |
+| Voetbal in België | ON | Quarantine fixture collection only |
 
 ON means the source may perform only the listed operation. It does not mean the source is approved for production, canonical ingestion, prediction, or training.
 
@@ -160,4 +160,7 @@ The source is first-party and suitable for official fixture reconciliation, but 
 
 The publisher states that Belgian amateur fixtures/results are maintained manually by volunteer reporters and that the website is not linked to the football associations. Its 2026/27 club pages independently list KFC Houtvenne vs Sportkring Roeselare on 21 November at 20:00 Belgian time, matching the Layer 9 sample event and the home club's own schedule.
 
-The publisher advertises a REST/JSON API but does not publish endpoint paths or an API contract on its API page. The current switch therefore permits qualification only; it does not permit automated collection, canonical ingestion, prediction or training. Independence from SportsAPI Pro remains unresolved because the provider's upstream mapping is undisclosed. See [manual-source review](../diagnostics/VOETBAL_IN_BELGIE_INDEPENDENT_MANUAL_SOURCE_REVIEW_2026-11-21.md).
+The publisher advertises a REST/JSON API but does not publish endpoint paths or an API contract on its API page. The current collector therefore parses the public competition page's structured match rows and stores raw HTML plus normalized fixtures in quarantine. It is enabled for the First division Voetbal Vlaanderen, Men 2026/27 page only; canonical ingestion, prediction and training remain blocked. Independence from SportsAPI Pro remains unresolved because the provider's upstream mapping is undisclosed. See [manual-source review](../diagnostics/VOETBAL_IN_BELGIE_INDEPENDENT_MANUAL_SOURCE_REVIEW_2026-11-21.md).
+
+
+The quarantined collector is available as `python -m openfooty.voetbalinbelgie --output-dir data/quarantine/voetbalinbelgie`. An hourly GitHub Actions workflow captures raw page hashes and normalized fixture rows. This is a narrow competition source, not a claim of full Belgian league coverage.
