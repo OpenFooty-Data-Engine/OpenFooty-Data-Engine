@@ -71,7 +71,7 @@ def publish_file(
     token: str, repository: str, source_path: Path, target_path: str, commit: str
 ) -> None:
     encoded_path = "/".join(
-        __import__("urllib.parse", fromlist=["quote"]).quote(part, safe="")
+        quote(part, safe="")
         for part in target_path.split("/")
     )
     payload = {
