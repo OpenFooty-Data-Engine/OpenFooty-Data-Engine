@@ -4135,6 +4135,110 @@
           ]
         }
       }
+    },
+    {
+      "fixture": {
+        "home_team_name": "Carshalton Athletic",
+        "away_team_name": "Aveley",
+        "tournament_name": "Isthmian League, Premier Division",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "isthmian-league",
+              "source_family_id": "unresolved:isthmian-league",
+              "independence_status": "unknown",
+              "url": "https://www.isthmian.co.uk/match/6a590656ce9ef452b61f3587",
+              "retrieved_at_utc": "2026-11-21T00:29:38Z",
+              "observed_value": "Carshalton Athletic",
+              "observation_note": "The official Isthmian League match centre lists Carshalton Athletic as the home club."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "isthmian-league",
+              "source_family_id": "unresolved:isthmian-league",
+              "independence_status": "unknown",
+              "url": "https://www.isthmian.co.uk/match/6a590656ce9ef452b61f3587",
+              "retrieved_at_utc": "2026-11-21T00:29:38Z",
+              "observed_value": "Aveley",
+              "observation_note": "The official Isthmian League match centre lists Aveley as the away club."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "isthmian-league",
+              "source_family_id": "unresolved:isthmian-league",
+              "independence_status": "unknown",
+              "url": "https://www.isthmian.co.uk/match/6a590656ce9ef452b61f3587",
+              "retrieved_at_utc": "2026-11-21T00:29:38Z",
+              "observed_value": "Premier Division",
+              "observation_note": "The official match centre labels the competition Premier Division within the Isthmian League; the provider's label adds the league name."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "carshalton-athletic",
+              "source_family_id": "unresolved:carshalton-athletic",
+              "independence_status": "unknown",
+              "url": "https://www.carshaltonathletic.co.uk/contact-us-2/",
+              "retrieved_at_utc": "2026-11-21T00:29:38Z",
+              "observed_value": "Colston Avenue, Carshalton, Surrey SM5 2PW",
+              "observation_note": "The club's official contact page identifies its home address in Carshalton, Surrey, England, confirming the country field."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "isthmian-league",
+              "source_family_id": "unresolved:isthmian-league",
+              "independence_status": "unknown",
+              "url": "https://www.isthmian.co.uk/match/6a590656ce9ef452b61f3587",
+              "retrieved_at_utc": "2026-11-21T00:29:38Z",
+              "observed_value": "Sat 21 Nov 2026, 15:00",
+              "observation_note": "The official league match centre lists 15:00 local UK time (GMT, UTC+00:00), matching the provider's 15:00 UTC kickoff."
+            },
+            {
+              "source_id": "carshalton-athletic",
+              "source_family_id": "unresolved:carshalton-athletic",
+              "independence_status": "unknown",
+              "url": "https://www.carshaltonathletic.co.uk/cafc-vs-aveley-preview-4/",
+              "retrieved_at_utc": "2026-11-21T00:29:38Z",
+              "observed_value": "Saturday 21st November 2026; kick-off 3pm",
+              "observation_note": "The home club's preview independently confirms the same date and 3pm local kickoff; technical source independence remains unknown."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "adjudication": "scheduled",
+          "evidence": [
+            {
+              "source_id": "isthmian-league",
+              "source_family_id": "unresolved:isthmian-league",
+              "independence_status": "unknown",
+              "url": "https://www.isthmian.co.uk/match/6a590656ce9ef452b61f3587",
+              "retrieved_at_utc": "2026-11-21T00:29:38Z",
+              "observed_value": "Sat 21 Nov 2026, 15:00; match-centre event pending",
+              "observation_note": "The official match centre lists the fixture as upcoming with no result; retrieval occurred before the scheduled kickoff."
+            }
+          ]
+        }
+      }
     }
   ]
 }
