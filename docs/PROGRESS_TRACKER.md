@@ -768,3 +768,12 @@ Remaining priority: generate a current-season provider × competition × dataset
 - PR #354 was superseded after main advanced with the 68-case evidence and identity-queue build; its first CI run also exposed a test that hard-coded the old cron minute. The corrected replacement updates that regression test to assert the off-hour schedule.
 - The replacement changes the two daily captures from `0 6,18 * * *` to `17 6,18 * * *`, preserving the twice-daily cadence and full pagination cap of 30 requests per run (at most 60/100 free-tier requests per day). After merge, the next scheduled capture is expected at 18:17 UTC / 21:17 EAT.
 - No manual provider dispatch, switch change, operation-allowlist expansion, production collection, canonical ingestion, training or prediction use is performed.
+
+
+### Layer 9 country-evidence completion — offline rebuild pending (21 November 2026)
+
+- Added official country evidence to the three fixtures that were previously partial only because their country field was unchecked: Chadlington–Stonesfield (England), AO Pyrgos Pyrgiou–AO Leon Afrodision (Greece), and AMS Nikopoli B–AS Makedonikos Litis B (Greece).
+- Evidence uses the official Witney league match page plus The FA's County FA directory, the Hellenic Football Federation's official decisions, and the local EPS Chios / EPS Macedonia association pages.
+- Added two publisher families (`the-fa`, `epo`) to the public evidence packet and lineage register. Register coverage is now 76/76; all 76 remain technical-independence unknown and contribute zero independent-source credit.
+- The latest private artifact still reports 3 partial records and 74 source families because it predates these additions. The stratified audit workflow is push-to-main and will rebuild the private verification and identity artifacts after merge. Do not credit the three country checks or change summary denominators until that artifact is inspected.
+- No provider requests, sample changes, source-switch changes, allowlist changes, canonical ingestion, training or prediction use were made.
