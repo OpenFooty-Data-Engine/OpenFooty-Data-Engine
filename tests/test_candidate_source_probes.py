@@ -84,9 +84,11 @@ def test_candidate_source_probe_on_reaches_mocked_transport(tmp_path, source_id,
         elif source_id == "sportsapipro":
             body = b'{"success":true,"events":[]}'
         elif source_id == "uefa":
+            competition_id = "2019" if "competitionId=2019" in request.full_url else "1"
+            match_id = "2050416" if competition_id == "2019" else "2049696"
             body = json.dumps([{
-                "id": "2049696",
-                "competition": {"id": "1", "metaData": {"name": "UEFA Champions League"}},
+                "id": match_id,
+                "competition": {"id": competition_id, "metaData": {"name": "UEFA match"}},
                 "homeTeam": {"id": "63405", "idProvider": "FAME"},
                 "awayTeam": {"id": "50064", "idProvider": "FAME"},
                 "kickOffTime": {"dateTime": "2027-01-27T20:00:00Z"},
