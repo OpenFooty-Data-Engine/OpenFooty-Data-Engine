@@ -5,6 +5,8 @@ import json
 
 import pytest
 
+import pytest
+
 from openfooty.identity_resolution import (
     build_identity_resolution_outputs,
     normalize_identity_name,
@@ -336,7 +338,7 @@ def test_explicit_alias_mapping_does_not_hide_undeclared_conflicting_name():
     assert not any(item["entity_type"] == "competition" for item in register["entities"])
 
 
-def test_explicit_alias_mapping_requires_same_event_context():
+def test_explicit_alias_mapping_is_rejected_without_same_event_context():
     sample = _sample()
     record = _record(competition=("alias_only", "Premier League sponsor"))
     record["field_results"]["competition"]["evidence"] = [
@@ -349,11 +351,5 @@ def test_explicit_alias_mapping_requires_same_event_context():
         )
     ]
 
-    register, queue, _ = _build([sample], [record])
-    held = next(
-        item for item in queue["items"]
-        if item["entity_type"] == "competition"
-    )
-    assert held["resolution_status"] == "held_uncertain"
-    assert held["canonical_id"] is None
-    assert not any(item["entity_type"] == "competition" for item in register["entities"])
+    with pytest.raises(ValueError, match="alias_only outcome is not allowed for event context insufficient_context"):
+        _build([sample], [record])
