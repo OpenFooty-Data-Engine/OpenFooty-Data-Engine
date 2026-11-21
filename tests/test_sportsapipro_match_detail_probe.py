@@ -5,6 +5,7 @@ import pytest
 
 from openfooty import source_control
 from openfooty.source_control import SourceControlError
+import scripts.probe_sportsapipro_match_details as probe_module
 from scripts.probe_sportsapipro_match_details import (
     MAX_DETAIL_REQUESTS,
     run_probe,
@@ -97,6 +98,7 @@ def test_probe_uses_full_bounded_rotation_and_records_provenance_fields(tmp_path
         return FakeResponse(detail_payload(by_id[event_id]))
 
     monkeypatch.setattr(source_control, "require_source_operation", lambda *_a, **_k: None)
+    monkeypatch.setattr(probe_module.time, "sleep", lambda *_a: None)
     report = run_probe(
         manifest_path=manifest_path,
         records_path=records_path,
@@ -126,6 +128,7 @@ def test_probe_state_prevents_repeating_already_attempted_fixture_ids(tmp_path, 
     manifest_path, records_path, sample = build_inputs(tmp_path)
     by_id = {item["event_id"]: item for item in sample}
     monkeypatch.setattr(source_control, "require_source_operation", lambda *_a, **_k: None)
+    monkeypatch.setattr(probe_module.time, "sleep", lambda *_a: None)
 
     def opener(request, timeout=25):
         event_id = request.full_url.rsplit("/", 1)[-1]
