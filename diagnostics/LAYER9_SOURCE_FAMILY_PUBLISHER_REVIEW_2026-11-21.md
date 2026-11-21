@@ -111,7 +111,7 @@ This is a generic written sourcing statement, not the requested upstream disclos
 | `uaefa` | 6 | `uaefa.ae` | United Arab Emirates Football Association, national governing association. FIFA lists `uaefa.ae` as its official website. | Publisher verified; upstream independence unknown |
 | `united-fc` | 6 | `utdfc.ae` | United FC, professional football club based in Dubai. Its official club page identifies its 2022 founding and competition history. | Publisher verified; upstream independence unknown |
 | `unterhaching` | 6 | `www.spvggunterhaching.de` | SpVgg Unterhaching Fußball GmbH & Co. KGaA, the football operating company. Its legal notice identifies the registered entity; the DFB club database lists the official website. | Publisher verified; upstream independence unknown |
-| `frf` | 5 | `www.frf.ro` | Romanian Football Federation, national governing association. FIFA lists `frf.ro` as its official website. | Publisher verified; upstream independence unknown |
+| `kfchoutvenne` | 6 | `kfchoutvenne.be` | KFC Houtvenne, a Belgian football club. Its official site identifies the club, registration number 4481 and current competitions. | Publisher verified; upstream independence unknown |
 
 ### Evidence used for the third-pass classifications
 
@@ -122,26 +122,48 @@ This is a generic written sourcing statement, not the requested upstream disclos
 - FIFA entry for UAE Football Association: https://inside.fifa.com/en/associations/UAE/organisation
 - United FC official club page: https://utdfc.ae/en/club
 - Unterhaching legal notice and DFB club record: https://www.spvggunterhaching.de/impressum/ ; https://datencenter.dfb.de/clubs/spvgg-unterhaching-e-v
-- FIFA entry for Romanian Football Federation: https://inside.fifa.com/en/associations/ROU/organisation
+- KFC Houtvenne club, privacy and registration details: https://kfchoutvenne.be/club ; https://kfchoutvenne.be/privacybeleid
 
-## Remaining 21 source families — not yet individually verified
+
+## Fourth-pass publisher identity findings
+
+| Source family | Observations | Domains | Publisher identity finding | Status |
+|---|---:|---|---|---|
+| `punch` | 5 | `punchng.com` | PUNCH (Nigeria) Limited, registered newspaper and periodicals publisher. | Publisher verified; upstream independence unknown |
+| `fcnantes` | 4 | `www.fcnantes.com` | FC Nantes, a French professional sports company (SASP); the site's legal notice identifies the publisher and company registration. | Publisher verified; upstream independence unknown |
+| `fkigman` | 4 | `fkigman.com` | FK Igman Konjic, football club. The club site describes the team and the Federation of the Federation of Bosnia and Herzegovina lists the same club website/contact. | Publisher verified; upstream independence unknown |
+| `royalgazette` | 4 | `www.royalgazette.com` | The Royal Gazette, Bermuda daily newspaper owned by The Bermuda Press (Holdings) Ltd. | Publisher verified; upstream independence unknown |
+| `skroeselare` | 4 | `www.skroeselare.be` | Sportkring Roeselare (SK Roeselare), Belgian football club; its official club page states its founding/fusion history and current teams. | Publisher verified; upstream independence unknown |
+| `soloascenso` | 4 | `www.soloascenso.com.ar` | Solo Ascenso, an Argentine digital football-news medium focused on promotion/ascenso competitions. | Publisher verified as media; upstream independence unknown |
+| `gf38` | 3 | `gf38.fr` | Grenoble Foot 38; the site's legal notice identifies SASP Grenoble Foot 38 as the site owner/publisher. | Publisher verified; upstream independence unknown |
+| `marek1915` | 3 | `marek1915.com` | FC Marek 1915 (Dupnitsa), football club; the municipal authority confirms the site as the club's official website. | Publisher verified; upstream independence unknown |
+
+### Evidence used for the fourth-pass classifications
+
+- PUNCH (Nigeria) Limited about page: https://punchng.com/about-us/
+- FC Nantes legal notice: https://www.fcnantes.com/articles/article2809.php?num=11406
+- FK Igman official site and Federation club record: https://fkigman.com/ ; https://www.nsfbih.ba/klubovi/wwin-prva-liga-fbih/717
+- The Royal Gazette about page: https://www.royalgazette.com/about-us/
+- SK Roeselare club page: https://www.skroeselare.be/club
+- Solo Ascenso commercial/about page: https://www.soloascenso.com.ar/comercial/index.php
+- Grenoble Foot 38 legal notice: https://gf38.fr/mentions-legales/
+- Dupnitsa Municipality confirmation of Marek 1915's official website: https://www.dupnitsa.bg/currentNews-3743-content.html
+
+## Reviewed but publisher identity remains unresolved
+
+| Source family | Observations | Domains | Finding |
+|---|---:|---|---|
+| `rethnea` | 5 | `rethnea.gr` | Domain appears to be a regional Greek news publisher, but the exact legal publisher and relationship to the source-family label have not yet been established. |
+| `sportinglagos` | 4 | `www.sportinglagos.com`, `www.instagram.com` | The observed family combines a website and social account; the legal publisher/club operator and whether both sources are controlled by the same entity remain to be verified. |
+
+## Remaining 11 source families — not yet individually reviewed
+
 
 
 
 | Source family | Observations | Domains / source IDs |
 |---|---:|---|
-| `kfchoutvenne` | 6 | `kfchoutvenne.be` |
 | `ntr-zacatecas` | 5 | `embed-rech-01.dialog.cm` |
-| `punch` | 5 | `punchng.com` |
-| `rethnea` | 5 | `rethnea.gr` |
-| `fcnantes` | 4 | `www.fcnantes.com` |
-| `fkigman` | 4 | `fkigman.com` |
-| `royalgazette` | 4 | `www.royalgazette.com` |
-| `skroeselare` | 4 | `www.skroeselare.be` |
-| `soloascenso` | 4 | `www.soloascenso.com.ar` |
-| `sportinglagos` | 4 | `www.sportinglagos.com`, `www.instagram.com` |
-| `gf38` | 3 | `gf38.fr` |
-| `marek1915` | 3 | `marek1915.com` |
 | `360flashgramshit` | 2 | `360flashgramshit.com` |
 | `checklive` | 2 | `checklive.com` |
 | `csasteaua` | 2 | `www.csasteaua.ro` |
@@ -156,4 +178,4 @@ This is a generic written sourcing statement, not the requested upstream disclos
 
 **No source-family independence promotion is justified at this stage.** A national association, league, club, media outlet or score platform can be a genuine publisher and still republish data from SportsAPI Pro's upstream provider. Independence requires a documented, field-specific chain of custody and explicit provider disclosure—not just a different domain, official status, or matching event page.
 
-Next step: send the written disclosure request to SportsAPI Pro and continue publisher verification across the remaining 39 families. Until that is received and checked, keep the verified-independent count at **0/50** and preserve all production/model-use gates.
+Next step: send the written disclosure request to SportsAPI Pro and continue publisher verification across the remaining 11 unreviewed families and resolve the two reviewed-but-unresolved publisher identities. Until that is received and checked, keep the verified-independent count at **0/50** and preserve all production/model-use gates.
