@@ -21,7 +21,7 @@ PACKET = (
 def test_public_evidence_packet_has_unique_fixture_keys_and_valid_fields():
     packet = json.loads(PACKET.read_text(encoding="utf-8"))
     cases = packet["cases"]
-    assert len(cases) == 66
+    assert len(cases) == 67
 
     keys = []
     source_families = {}
@@ -81,7 +81,7 @@ def test_packet_has_expected_publisher_family_count_after_alias_grouping():
         for result in case["field_results"].values()
         for evidence in result.get("evidence", [])
     }
-    assert len(families) == 73
+    assert len(families) == 74
 
 
 
@@ -101,6 +101,12 @@ def test_new_official_fixture_cases_preserve_alias_and_uncertainty_outcomes():
     assert dibba["away_team"]["outcome"] == "alias_only"
     assert dibba["competition"]["outcome"] == "alias_only"
     assert dibba["status"]["outcome"] == "match"
+
+    etropole = cases["PFC Etropole"]["field_results"]
+    assert etropole["home_team"]["outcome"] == "alias_only"
+    assert etropole["away_team"]["outcome"] == "alias_only"
+    assert etropole["kickoff_utc"]["outcome"] == "match"
+    assert etropole["status"]["outcome"] == "match"
 
     ludogorets = cases["Ludogorets II"]["field_results"]
     assert ludogorets["home_team"]["outcome"] == "alias_only"
@@ -214,6 +220,7 @@ def test_new_official_fixture_cases_preserve_alias_and_uncertainty_outcomes():
         "unresolved:soloascenso",
         "unresolved:bfu-tournaments",
         "unresolved:marek1915",
+        "unresolved:fcbansko",
     }.issubset(new_families)
 
 
