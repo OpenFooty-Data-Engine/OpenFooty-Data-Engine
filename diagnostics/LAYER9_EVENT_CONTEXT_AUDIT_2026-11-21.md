@@ -96,6 +96,7 @@ The 50th source family, `unresolved:sportinglagos`, is recorded separately. It i
 - Latest audit source families seen: 50; verified independent: **0**.
 - All source-family independence statuses remain `unknown`.
 - Page-level publisher review is not proof of independent upstream data lineage.
+- EPS Rethymnou's official homepage explicitly credits Sofascore for its live-score/fixture widget. For those observations, EPSR and Sofascore are dependent publishers and must not be counted as two independent sources. This does not establish the upstream lineage of Sofascore relative to SportsAPI Pro.
 - The HKFA review records historical AFC Competition Management System adoption and a Genius Sports partnership; continued use by HKFA's current 2026/27 fixture page is not established.
 
 Next priorities:
