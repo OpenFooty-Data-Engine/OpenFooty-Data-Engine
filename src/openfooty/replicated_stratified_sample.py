@@ -29,8 +29,10 @@ def draw_replicated_stratified_sample(
     for row in frame:
         if "event_id" not in row or "stratum" not in row:
             raise ValueError("Every frame row requires event_id and stratum")
-        event_id = str(row["event_id"])
-        stratum = str(row["stratum"])
+        if row["event_id"] is None or row["stratum"] is None:
+            raise ValueError("event_id and stratum must be non-null")
+        event_id = str(row["event_id"]).strip()
+        stratum = str(row["stratum"]).strip()
         if not event_id or not stratum:
             raise ValueError("event_id and stratum must be non-empty")
         if event_id in seen:
