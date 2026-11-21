@@ -55,11 +55,18 @@ jobs:
           python scripts/build_fixture_verification_template.py
           --manifest data/replicated-stratified-audit/fixture_sample_manifest.json
           --output data/replicated-stratified-audit/verification_records_template.json
-      - name: Build private verification records from public observations
+      - name: Filter public observations to the replicated sample
+        run: >-
+          python -m openfooty.public_evidence_sample_filter
+          --manifest data/replicated-stratified-audit/fixture_sample_manifest.json
+          --evidence-packet data/public_evidence/fixture_anomaly_observations_2026-11-21.json
+          --output-packet data/replicated-stratified-audit/matched_public_evidence_packet.json
+          --output-report data/replicated-stratified-audit/public_evidence_join_report.json
+      - name: Build private verification records from matched public observations
         run: >-
           python scripts/build_fixture_verification_records.py
           --manifest data/replicated-stratified-audit/fixture_sample_manifest.json
-          --evidence-packet data/public_evidence/fixture_anomaly_observations_2026-11-21.json
+          --evidence-packet data/replicated-stratified-audit/matched_public_evidence_packet.json
           --output data/replicated-stratified-audit/verification_records.json
       - name: Build private identity register and unresolved queue offline
         run: >-
