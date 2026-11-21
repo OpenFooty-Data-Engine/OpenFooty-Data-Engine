@@ -23,6 +23,13 @@ on:
         required: false
         type: string
         default: ""
+  workflow_run:
+    workflows:
+      - "SportsAPI Pro sampled match-detail qualification probe"
+    types:
+      - completed
+    branches:
+      - main
   push:
     branches:
       - main
@@ -57,18 +64,20 @@ permissions:
   contents: read
 
 concurrency:
-  group: layer9-event-context-audit-${{ github.event.inputs.source_run_id || '44799888244' }}
+  group: layer9-event-context-audit-${{ github.event.workflow_run.id || github.event.inputs.source_run_id || '44799888244' }}
   cancel-in-progress: false
 
 jobs:
   audit:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      SOURCE_RUN_ID: ${{ github.event.inputs.source_run_id || '44799888244' }}
-      SAMPLE_SEED: ${{ github.event.inputs.seed || '20261121' }}
-      PROBE_RUN_ID: ${{ github.event.inputs.probe_run_id || '' }}
+      SOURCE_RUN_ID: ${{ github.event.inputs.source_run_id || '' }}
+      SAMPLE_SEED: ${{ github.event.inputs.seed || '' }}
+      PROBE_RUN_ID: ${{ github.event.inputs.probe_run_id || github.event.workflow_run.id || '' }}
       PROBE_SAMPLE_RUN_ID: ${{ github.event.inputs.probe_sample_run_id || '' }}
+      UPSTREAM_WORKFLOW_RUN_ID: ${{ github.event.workflow_run.id || '' }}
       OUTPUT_DIR: data/replicated-stratified-event-context-audit
       EVIDENCE_PACKET: data/public_evidence/fixture_anomaly_observations_2026-11-21_event_context_v8.json
     steps:
@@ -78,30 +87,18 @@ jobs:
           python-version: "3.12"
       - name: Install OpenFooty package
         run: python -m pip install -e .
-      - name: Download private full qualification artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: candidate-source-sportsapipro-qualification-${{ env.SOURCE_RUN_ID }}
-          run-id: ${{ env.SOURCE_RUN_ID }}
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          path: data/private-evidence/sportsapipro
-      - name: Build separate replicated sample and frozen design artifacts offline
-        run: >-
-          python scripts/build_replicated_stratified_fixture_sample.py
-          --evidence-dir data/private-evidence/sportsapipro
-          --output-dir "$OUTPUT_DIR"
-          --source-run-id "$SOURCE_RUN_ID"
-          --seed "$SAMPLE_SEED"
+
       - name: Validate optional probe artifact inputs
         run: |
-          if [ -n "$PROBE_RUN_ID" ] && [ -z "$PROBE_SAMPLE_RUN_ID" ]; then
-            echo "probe_sample_run_id is required when probe_run_id is supplied" >&2
+          if [ -n "$PROBE_RUN_ID" ] && [ -z "$PROBE_SAMPLE_RUN_ID" ] && [ "$GITHUB_EVENT_NAME" != "workflow_run" ]; then
+            echo "probe_sample_run_id is required for workflow_dispatch when probe_run_id is supplied" >&2
             exit 1
           fi
           if [ -z "$PROBE_RUN_ID" ] && [ -n "$PROBE_SAMPLE_RUN_ID" ]; then
             echo "probe_run_id is required when probe_sample_run_id is supplied" >&2
             exit 1
           fi
+
       - name: Download private match-detail probe artifact
         if: env.PROBE_RUN_ID != ''
         uses: actions/download-artifact@v4
@@ -110,25 +107,116 @@ jobs:
           run-id: ${{ env.PROBE_RUN_ID }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: data/private-evidence/sportsapipro-match-detail-probe
-      - name: Download exact sample artifact referenced by probe state
+
+      - name: Resolve sample run ID from completed probe artifact
+        id: resolve_probe_sample
         if: env.PROBE_RUN_ID != ''
+        env:
+          MANUAL_SAMPLE_RUN_ID: ${{ env.PROBE_SAMPLE_RUN_ID }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "workflow_run" ]; then
+            sample_run_id="$(python - <<'PY'
+          import json
+          from pathlib import Path
+          path = Path("data/private-evidence/sportsapipro-match-detail-probe/probe_state.json")
+          state = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+          print(str(state.get("sample_run_id") or "").strip())
+          PY
+          )"
+          else
+            sample_run_id="$MANUAL_SAMPLE_RUN_ID"
+          fi
+          if [ "$GITHUB_EVENT_NAME" != "workflow_run" ] && [ -z "$sample_run_id" ]; then
+            echo "Manual probe integration requires the exact probe sample run ID" >&2
+            exit 1
+          fi
+          echo "sample_run_id=$sample_run_id" >> "$GITHUB_OUTPUT"
+          if [ -z "$sample_run_id" ]; then
+            echo "Probe artifact contains no sample_run_id; continuing without probe metadata."
+          fi
+
+      - name: Download exact sample artifact referenced by probe state
+        if: steps.resolve_probe_sample.outputs.sample_run_id != ''
         uses: actions/download-artifact@v4
         with:
-          name: sportsapipro-stratified-fixture-sample-${{ env.PROBE_SAMPLE_RUN_ID }}
-          run-id: ${{ env.PROBE_SAMPLE_RUN_ID }}
+          name: sportsapipro-stratified-fixture-sample-${{ steps.resolve_probe_sample.outputs.sample_run_id }}
+          run-id: ${{ steps.resolve_probe_sample.outputs.sample_run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: data/private-evidence/sportsapipro-probe-sample
-      - name: Validate probe-state source-run and frozen-frame lineage
-        if: env.PROBE_RUN_ID != ''
+
+      - name: Resolve audit source-run ID and deterministic seed
+        id: audit_inputs
+        env:
+          RESOLVED_PROBE_SAMPLE_RUN_ID: ${{ steps.resolve_probe_sample.outputs.sample_run_id || '' }}
         run: |
-          test -n "$PROBE_SAMPLE_RUN_ID"
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          source_run_id = os.environ.get("SOURCE_RUN_ID", "").strip()
+          seed = os.environ.get("SAMPLE_SEED", "").strip()
+          sample_run_id = os.environ.get("RESOLVED_PROBE_SAMPLE_RUN_ID", "").strip()
+
+          if sample_run_id:
+              root = Path("data/private-evidence/sportsapipro-probe-sample")
+              manifest = json.loads((root / "fixture_sample_manifest.json").read_text(encoding="utf-8"))
+              summary = json.loads((root / "fixture_sample_summary.json").read_text(encoding="utf-8"))
+              if manifest.get("source_id") != "sportsapipro" or summary.get("source_id") != "sportsapipro":
+                  raise SystemExit("Probe sample artifact source_id is not sportsapipro")
+              if manifest.get("frame_sha256") != summary.get("frame_sha256"):
+                  raise SystemExit("Probe sample manifest and summary frame hashes differ")
+              if summary.get("sample_event_count") != len(manifest.get("sample", [])):
+                  raise SystemExit("Probe sample summary count does not match manifest")
+              if summary.get("seed") != manifest.get("seed"):
+                  raise SystemExit("Probe sample summary seed does not match manifest")
+              sample_source_run_id = str(summary.get("source_run_id") or "").strip()
+              if not sample_source_run_id:
+                  raise SystemExit("Probe sample summary lacks source_run_id")
+              if source_run_id and source_run_id != sample_source_run_id:
+                  raise SystemExit("Requested source_run_id conflicts with probe sample summary")
+              source_run_id = sample_source_run_id
+
+          if not source_run_id:
+              source_run_id = "44799888244"
+          if not seed:
+              seed = os.environ.get("UPSTREAM_WORKFLOW_RUN_ID", "").strip() or "20261121"
+
+          if not source_run_id.isdigit() or not seed.isdigit():
+              raise SystemExit("source_run_id and seed must be numeric strings")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"source_run_id={source_run_id}\n")
+              output.write(f"seed={seed}\n")
+          print(f"source_run_id={source_run_id}; seed={seed}; probe_sample_run_id={sample_run_id or 'none'}")
+          PY
+
+      - name: Download private full qualification artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: candidate-source-sportsapipro-qualification-${{ steps.audit_inputs.outputs.source_run_id }}
+          run-id: ${{ steps.audit_inputs.outputs.source_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: data/private-evidence/sportsapipro
+
+      - name: Build separate replicated sample and frozen design artifacts offline
+        run: >-
+          python scripts/build_replicated_stratified_fixture_sample.py
+          --evidence-dir data/private-evidence/sportsapipro
+          --output-dir "$OUTPUT_DIR"
+          --source-run-id "${{ steps.audit_inputs.outputs.source_run_id }}"
+          --seed "${{ steps.audit_inputs.outputs.seed }}"
+
+      - name: Validate probe-state source-run and frozen-frame lineage
+        if: steps.resolve_probe_sample.outputs.sample_run_id != ''
+        run: |
           python scripts/validate_probe_state_lineage.py \
             --probe-state data/private-evidence/sportsapipro-match-detail-probe/probe_state.json \
             --sample-manifest data/private-evidence/sportsapipro-probe-sample/fixture_sample_manifest.json \
             --sample-summary data/private-evidence/sportsapipro-probe-sample/fixture_sample_summary.json \
             --target-manifest "$OUTPUT_DIR/fixture_sample_manifest.json" \
-            --expected-sample-run-id "$PROBE_SAMPLE_RUN_ID" \
+            --expected-sample-run-id "${{ steps.resolve_probe_sample.outputs.sample_run_id }}" \
             --output "$OUTPUT_DIR/probe_state_validated.json"
+
       - name: Preserve versioned source-context packet
         run: cp "$EVIDENCE_PACKET" "$OUTPUT_DIR/source_event_context_packet_v8.json"
       - name: Build private six-field verification template
