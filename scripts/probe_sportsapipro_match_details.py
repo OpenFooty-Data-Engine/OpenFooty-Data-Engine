@@ -492,6 +492,9 @@ def run_probe(
         "decision": decision,
         "base_url_template": chosen_base,
         "attempted_event_count": len(set(attempted_ids) - already_attempted),
+        "remaining_after_this_run": max(
+            0, len(candidates) - len(set(attempted_ids) - already_attempted)
+        ),
         "cumulative_attempted_event_count": len(new_state["attempted_event_ids"]),
         "cumulative_successful_event_count": len(new_state["successful_event_ids"]),
         "cumulative_failed_event_count": len(new_state["failed_event_ids"]),
