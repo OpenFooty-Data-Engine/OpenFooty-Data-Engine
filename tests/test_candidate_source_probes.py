@@ -36,6 +36,7 @@ def config_for(tmp_path, *, global_enabled=True, source_enabled=True):
     payload["sources"]["worldcup26"]["enabled"] = source_enabled
     payload["sources"]["sportsapipro"]["enabled"] = source_enabled
     payload["sources"]["uefa"]["enabled"] = source_enabled
+    payload["sources"]["voetbalinbelgie"]["enabled"] = source_enabled
     payload["sources"]["football-data-co-uk"]["enabled"] = source_enabled
     payload["sources"]["11footy"]["enabled"] = source_enabled
     path = tmp_path / "source_controls.json"
@@ -95,6 +96,13 @@ def test_candidate_source_probe_on_reaches_mocked_transport(tmp_path, source_id,
                 "status": "UPCOMING",
                 "seasonYear": "2027",
             }]).encode()
+        elif source_id == "voetbalinbelgie":
+            if "/en/competities/" in request.full_url:
+                body = b"<p>This website is maintained by volunteer reporters and is not linked to the associations mentioned above.</p>"
+            elif "/en/api/" in request.full_url:
+                body = b"<p>All data is available via a REST API (JSON). Only first teams. Records kept by hand by volunteer reporters.</p>"
+            else:
+                body = b'<time datetime="2026-11-21T20:00:00+01:00">21/11</time> KFC Houtvenne - SK Roeselare'
         else:
             body = b"# open dataset metadata\n"
         return Response(body)
@@ -113,6 +121,12 @@ def test_candidate_source_probe_on_reaches_mocked_transport(tmp_path, source_id,
         assert report["source_identity"]["independence_from_sportsapipro"] == "unresolved"
         assert report["results"][0]["match_summary"]["unique_match_ids"] == 1
         assert report["results"][0]["match_summary"]["team_id_providers"] == ["FAME"]
+    if source_id == "voetbalinbelgie":
+        assert report["source_identity"]["publisher"] == "Football in Belgium (Voetbal in België)"
+        assert report["source_identity"]["collection_method"].startswith("publisher states fixtures")
+        assert report["source_identity"]["independence_from_sportsapipro"] == "unresolved"
+        assert len(report["source_evidence_summary"]) == 4
+        assert all(item["valid"] for item in report["source_evidence_summary"])
 
 
 def test_football_data_local_csv_audit_never_calls_provider(tmp_path):

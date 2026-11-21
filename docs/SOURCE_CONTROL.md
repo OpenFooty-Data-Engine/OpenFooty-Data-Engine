@@ -52,6 +52,7 @@ openfooty source-check statsbomb noncommercial_research
 | OpenFootAPI | ON | Public-demo qualification only |
 | SportsAPI Pro | ON | Bounded qualification only |
 | UEFA | ON | First-party UCL/UECL qualification only |
+| Voetbal in België | ON | Manual-source fixture qualification only |
 
 ON means the source may perform only the listed operation. It does not mean the source is approved for production, canonical ingestion, prediction, or training.
 
@@ -153,3 +154,10 @@ The project-owner decision to use an enabled source to the full supported capaci
 The `uefa` switch gates bounded read-only probes against UEFA's own match API for the 2026/27 Champions League and Conference League. Live samples returned stable match IDs, FAME team identifiers, competition IDs, UTC kickoff values and status fields. The Europa League test endpoint returned an empty array and is not included in the current coverage claim.
 
 The source is first-party and suitable for official fixture reconciliation, but independence from SportsAPI Pro's undisclosed upstream is not yet proven. The current switch therefore permits qualification only. Full pagination, repeated freshness checks, event-level reconciliation, a quarantine collection adapter and source-to-provider lineage review must pass before collection or model-use permissions are expanded. See [UEFA first-party qualification report](../diagnostics/UEFA_FIRST_PARTY_SOURCE_QUALIFICATION_2026-11-21.md).
+
+
+## Voetbal in België manual source — 2026-11-21
+
+The publisher states that Belgian amateur fixtures/results are maintained manually by volunteer reporters and that the website is not linked to the football associations. Its 2026/27 club pages independently list KFC Houtvenne vs Sportkring Roeselare on 21 November at 20:00 Belgian time, matching the Layer 9 sample event and the home club's own schedule.
+
+The publisher advertises a REST/JSON API but does not publish endpoint paths or an API contract on its API page. The current switch therefore permits qualification only; it does not permit automated collection, canonical ingestion, prediction or training. Independence from SportsAPI Pro remains unresolved because the provider's upstream mapping is undisclosed. See [manual-source review](../diagnostics/VOETBAL_IN_BELGIE_INDEPENDENT_MANUAL_SOURCE_REVIEW_2026-11-21.md).
