@@ -44,9 +44,10 @@ The test suite verifies that:
 1. evidence-backed mappings have canonical IDs and evidence references;
 2. valid ISO country codes resolve through the code while preserving name variants, and non-standard codes remain held;
 2. alias mappings are traceable and remain distinguishable from exact matches;
-3. conflicting mappings are held in the unresolved queue;
-4. a fixture is not promoted when any required identity field or kickoff is unresolved;
-5. missing season metadata is explicitly queued;
-6. original observations and their hashes are preserved;
-7. the manifest and verification-record event IDs must match exactly;
-8. the process reports zero provider requests.
+3. alias mappings are traceable and remain distinguishable from exact matches;
+4. conflicting mappings are held in the unresolved queue;
+5. a fixture is not promoted when any required identity field or kickoff is unresolved;
+6. missing season metadata is explicitly queued;
+7. original observations and their hashes are preserved;
+8. the manifest and verification-record event IDs must match exactly;
+9. the process reports zero provider requests.
