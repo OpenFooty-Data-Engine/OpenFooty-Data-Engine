@@ -70,20 +70,40 @@ This is a generic written sourcing statement, not the requested upstream disclos
 5. What is the contractual basis for the data and what evidence supports any claim that a source is independent of SportsAPI Pro's other upstreams?
 6. Can the provider supply a versioned source-to-field and source-to-competition mapping, with effective dates and a change history?
 
-## Remaining 39 source families — not yet individually verified
+
+## Second-pass publisher identity findings
+
+| Source family | Observations | Domains | Publisher identity finding | Status |
+|---|---:|---|---|---|
+| `adelaideunited` | 6 | `adelaideunited.com.au` | Adelaide United Football Club; the club's own site describes its history and ownership. Its privacy policy identifies Adelaide United Football Club Pty Ltd. | Publisher verified; upstream independence unknown |
+| `afa-argentina` | 6 | `www.afa.com.ar` | The Argentinian Football Association is the national member association, but FIFA lists `afa.org.ar` as its official website, not the observed `afa.com.ar`. The observed domain's ownership/redirect relationship is not established. | Publisher identity known; observed domain unresolved |
+| `bermudafa` | 6 | `www.bermudafa.com` | Bermuda Football Association; its official site identifies it as the governing body and FIFA lists the same domain. | Publisher verified; upstream independence unknown |
+| `bundesliga-at` | 6 | `cdn.bundesliga.at` | Österreichische Fußball-Bundesliga; its legal notice identifies it as the publisher/service provider and its statutes describe the association and its role organising Austrian professional football. | Publisher verified; upstream independence unknown |
+| `chernomorepfc` | 6 | `chernomorepfc.bg` | Professional Football Club Cherno More Varna; the Bulgarian company registry lists the active joint-stock company and the observed club website. | Publisher verified; upstream independence unknown |
+| `club-marconi` | 6 | `www.clubmarconi.com.au` | The site hosts the Marconi Stallions FC section and describes the football club's competition participation. The domain also represents the broader Club Marconi organisation, so the exact publishing unit should be retained in the family metadata. | Publisher identity verified; upstream independence unknown |
+| `eps-chios` | 6 | `epsxiou.gr`, `www.epsxiou.gr` | Ένωση Ποδοσφαιρικών Σωματείων Χίου (Chios Football Clubs Association), a regional football association. | Publisher identity verified; upstream independence unknown |
+| `faf` | 6 | `www.faf.ad` | Andorran Football Association, national governing association. FIFA lists `faf.ad` as its official website. | Publisher verified; upstream independence unknown |
+| `fss` | 6 | `fss.rs` | Football Association of Serbia, national governing association. FIFA lists `fss.rs` as its official website. | Publisher verified; upstream independence unknown |
+| `hkfa` | 6 | `www.hkfa.com` | Football Association of Hong Kong, China, national governing association. FIFA lists `hkfa.com` as its official website. | Publisher verified; upstream independence unknown |
+
+### Evidence used for the second-pass classifications
+
+- Adelaide United club history and legal identity: https://adelaideunited.com.au/our-history/ ; https://adelaideunited.com.au/privacy-policy/
+- FIFA entry for Argentina's association (official site listed as `afa.org.ar`): https://inside.fifa.com/en/associations/ARG/organisation
+- Bermuda Football Association about page and FIFA entry: https://www.bermudafa.com/about/about-us ; https://inside.fifa.com/about-fifa/associations/ber
+- Austrian Bundesliga legal notice and statutes: https://www.bundesliga.at/de/s/impressum ; https://cdn.bundesliga.at/downloads/2025-12-04/BL-Satzungen%20ab%2003122025_inkl-Anlage.pdf
+- Bulgarian company registry entry for PFC Cherno More: https://www.uic.bg/103253223
+- Marconi Stallions club page: https://www.clubmarconi.com.au/marconi-stallions/
+- EPS Chios official site: https://epsxiou.gr/
+- FIFA entry for Andorran Football Association: https://inside.fifa.com/en/associations/AND/organisation
+- FIFA entry for Football Association of Serbia: https://inside.fifa.com/en/associations/SRB/organisation
+- FIFA entry for Football Association of Hong Kong, China: https://fwctickets.fifa.com/en/associations/HKG/organisation
+
+## Remaining 29 source families — not yet individually verified
+
 
 | Source family | Observations | Domains / source IDs |
 |---|---:|---|
-| `adelaideunited` | 6 | `adelaideunited.com.au` |
-| `afa-argentina` | 6 | `www.afa.com.ar` |
-| `bermudafa` | 6 | `www.bermudafa.com` |
-| `bundesliga-at` | 6 | `cdn.bundesliga.at` |
-| `chernomorepfc` | 6 | `chernomorepfc.bg` |
-| `club-marconi` | 6 | `www.clubmarconi.com.au` |
-| `eps-chios` | 6 | `epsxiou.gr`, `www.epsxiou.gr` |
-| `faf` | 6 | `www.faf.ad` |
-| `fss` | 6 | `fss.rs` |
-| `hkfa` | 6 | `www.hkfa.com` |
 | `kfchoutvenne` | 6 | `kfchoutvenne.be` |
 | `mlssoccer` | 6 | `mlssoccer.com` |
 | `nzs` | 6 | `www.nzs.si` |
