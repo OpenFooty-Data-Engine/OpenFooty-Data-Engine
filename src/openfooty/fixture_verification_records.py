@@ -66,9 +66,10 @@ def build_verification_records(
             if "adjudication" in supplied:
                 target[field_name]["adjudication"] = supplied["adjudication"]
 
-    # Validate all populated evidence and ensure provider values remain manifest-derived.
-    validate_records(manifest, records)
-    return records
+    # Return the normalized validation output so derived event-context states and
+    # manifest-bound provider values are persisted in the inspectable audit artifact.
+    validated = validate_records(manifest, records)
+    return [validated[record["event_id"]] for record in records]
 
 
 def main() -> None:
