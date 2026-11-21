@@ -340,6 +340,45 @@ def build_verification_summary(
                 if evidence["independence_status"] == "verified_independent":
                     global_independent_families.add(family)
 
+    checked_field_outcomes = 0
+    fixtures_with_no_checked_fields = 0
+    fixtures_with_all_fields_checked = 0
+    fixtures_with_some_fields_unchecked = 0
+    for sample_row in sample:
+        record = records_by_id.get(str(sample_row["event_id"]))
+        checked_count = sum(
+            record is not None
+            and record["field_results"][field_name]["outcome"] != "not_checked"
+            for field_name in FIELD_NAMES
+        )
+        checked_field_outcomes += checked_count
+        if checked_count == 0:
+            fixtures_with_no_checked_fields += 1
+        elif checked_count == len(FIELD_NAMES):
+            fixtures_with_all_fields_checked += 1
+        else:
+            fixtures_with_some_fields_unchecked += 1
+
+    total_field_outcomes = len(sample) * len(FIELD_NAMES)
+    field_verification_coverage = {
+        "total_field_outcomes": total_field_outcomes,
+        "checked_field_outcomes": checked_field_outcomes,
+        "not_checked_field_outcomes": total_field_outcomes - checked_field_outcomes,
+        "fixtures_with_any_checked_field": (
+            len(sample) - fixtures_with_no_checked_fields
+        ),
+        "fixtures_with_all_fields_checked": fixtures_with_all_fields_checked,
+        "fixtures_with_some_fields_unchecked": fixtures_with_some_fields_unchecked,
+        "fixtures_with_no_fields_checked": fixtures_with_no_checked_fields,
+        "fixtures_with_incomplete_field_verification": (
+            len(sample) - fixtures_with_all_fields_checked
+        ),
+        "note": (
+            "pending_fixture_count counts missing verification records only; "
+            "this object separately measures field-level completeness."
+        ),
+    }
+
     field_summaries = {
         field_name: _summarize_field_totals(totals)
         for field_name, totals in field_totals.items()
@@ -383,6 +422,7 @@ def build_verification_summary(
         "sample_count": len(sample),
         "recorded_fixture_count": raw_state_counts["recorded"],
         "pending_fixture_count": raw_state_counts["pending_record"],
+        "field_verification_coverage": field_verification_coverage,
         "strata_count": len(stratum_totals),
         "stratum_summaries": stratum_summaries,
         "singleton_strata_count": singleton_strata,
