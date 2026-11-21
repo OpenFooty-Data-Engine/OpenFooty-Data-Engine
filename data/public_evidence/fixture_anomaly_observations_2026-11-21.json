@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "Public-source observations for sampled temporal-status anomalies and targeted broad schedule/publisher checks. Expanded on 21 November 2026 with three additional fixtures from official club and association schedules. This file intentionally contains no provider event IDs.",
+  "description": "Public-source observations for sampled temporal-status anomalies and targeted broad schedule/publisher checks. Expanded on 21 November 2026 with four additional fixtures from official club, association and competition schedules. This file intentionally contains no provider event IDs.",
   "cases": [
     {
       "fixture": {
@@ -4882,6 +4882,127 @@
               "retrieved_at_utc": "2026-11-21T05:57:51Z",
               "observed_value": "Round 6 preview describes the match as scheduled for 21 November; no post-match status in the preview",
               "observation_note": "The preview corroborates the planned match but does not establish whether it was completed, postponed, or abandoned; retain status as uncertain."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "KAS Eupen",
+        "away_team_name": "Koninklijke Sporting Hasselt",
+        "tournament_name": "Challenger Pro League",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "proleague",
+              "source_family_id": "unresolved:proleague",
+              "url": "https://www.proleague.be/wedstrijden/seizoen-2026-2027-challenger-pro-league-11-kas-eupen-vs-sporting-hasselt-974",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:02:03Z",
+              "observed_value": "KAS Eupen",
+              "observation_note": "Official Pro League match centre identifies KAS Eupen as the home team."
+            },
+            {
+              "source_id": "proleague",
+              "source_family_id": "unresolved:proleague",
+              "url": "https://www.proleague.be/teams/kas-eupen-21/fixtures-results",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:02:03Z",
+              "observed_value": "KAS Eupen",
+              "observation_note": "Official KAS Eupen schedule lists the club as the home team."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "proleague",
+              "source_family_id": "unresolved:proleague",
+              "url": "https://www.proleague.be/wedstrijden/seizoen-2026-2027-challenger-pro-league-11-kas-eupen-vs-sporting-hasselt-974",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:02:03Z",
+              "observed_value": "Sporting Hasselt",
+              "observation_note": "Official Pro League match centre uses 'Sporting Hasselt'; provider uses the longer 'Koninklijke Sporting Hasselt'."
+            },
+            {
+              "source_id": "proleague",
+              "source_family_id": "unresolved:proleague",
+              "url": "https://www.proleague.be/teams/kas-eupen-21/fixtures-results",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:02:03Z",
+              "observed_value": "Sporting Hasselt",
+              "observation_note": "Official KAS Eupen schedule uses the short club label 'Sporting Hasselt'."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "proleague",
+              "source_family_id": "unresolved:proleague",
+              "url": "https://www.proleague.be/wedstrijden/seizoen-2026-2027-challenger-pro-league-11-kas-eupen-vs-sporting-hasselt-974",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:02:03Z",
+              "observed_value": "Challenger Pro League, matchday 11",
+              "observation_note": "Official Pro League match centre identifies the Challenger Pro League."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "proleague",
+              "source_family_id": "unresolved:proleague",
+              "url": "https://www.proleague.be/wedstrijden/seizoen-2026-2027-challenger-pro-league-11-kas-eupen-vs-sporting-hasselt-974",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:02:03Z",
+              "observed_value": "Belgium — Pro League official competition page",
+              "observation_note": "The official Belgian Pro League competition publisher identifies the competition and Belgian clubs."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "mismatch",
+          "evidence": [
+            {
+              "source_id": "proleague",
+              "source_family_id": "unresolved:proleague",
+              "url": "https://www.proleague.be/wedstrijden/seizoen-2026-2027-challenger-pro-league-11-kas-eupen-vs-sporting-hasselt-974",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:02:03Z",
+              "observed_value": "Saturday 21 November 2026, 15:00 local Belgian time (CET, UTC+01:00)",
+              "observation_note": "Belgium is on CET (UTC+01:00) on 21 November; 15:00 CET converts to 14:00 UTC. The provider sample records 15:00 UTC, one hour later."
+            },
+            {
+              "source_id": "proleague",
+              "source_family_id": "unresolved:proleague",
+              "url": "https://www.proleague.be/teams/kas-eupen-21/fixtures-results",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:02:03Z",
+              "observed_value": "Saturday 21 November 2026, 15:00 local time",
+              "observation_note": "The official KAS Eupen schedule independently repeats the 15:00 local kickoff; CET conversion is 14:00 UTC."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "proleague",
+              "source_family_id": "unresolved:proleague",
+              "url": "https://www.proleague.be/wedstrijden/seizoen-2026-2027-challenger-pro-league-11-kas-eupen-vs-sporting-hasselt-974",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:02:03Z",
+              "observed_value": "Preview; scheduled for Saturday 21 November at 15:00",
+              "observation_note": "At evidence retrieval the scheduled kickoff was still in the future; the official match centre labels the fixture Preview."
             }
           ]
         }

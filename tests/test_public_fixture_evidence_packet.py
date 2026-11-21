@@ -21,7 +21,7 @@ PACKET = (
 def test_public_evidence_packet_has_unique_fixture_keys_and_valid_fields():
     packet = json.loads(PACKET.read_text(encoding="utf-8"))
     cases = packet["cases"]
-    assert len(cases) == 49
+    assert len(cases) == 50
 
     keys = []
     source_families = {}
@@ -81,7 +81,7 @@ def test_packet_has_expected_publisher_family_count_after_alias_grouping():
         for result in case["field_results"].values()
         for evidence in result.get("evidence", [])
     }
-    assert len(families) == 58
+    assert len(families) == 59
 
 
 
@@ -102,6 +102,11 @@ def test_new_official_fixture_cases_preserve_alias_and_uncertainty_outcomes():
     assert dibba["competition"]["outcome"] == "alias_only"
     assert dibba["status"]["outcome"] == "match"
 
+    kas_eupen = cases["KAS Eupen"]["field_results"]
+    assert kas_eupen["away_team"]["outcome"] == "alias_only"
+    assert kas_eupen["kickoff_utc"]["outcome"] == "mismatch"
+    assert kas_eupen["status"]["outcome"] == "match"
+
     marconi = cases["Marconi Stallions"]["field_results"]
     assert marconi["status"]["outcome"] == "uncertain"
     assert all(marconi[field]["evidence"] for field in FIELD_NAMES)
@@ -116,6 +121,7 @@ def test_new_official_fixture_cases_preserve_alias_and_uncertainty_outcomes():
         "unresolved:legentusfc",
         "unresolved:club-marconi",
         "unresolved:australian-championship",
+        "unresolved:proleague",
     }.issubset(new_families)
 
 
