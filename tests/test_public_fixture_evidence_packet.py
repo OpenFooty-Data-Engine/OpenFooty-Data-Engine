@@ -102,7 +102,9 @@ def test_new_official_fixture_cases_preserve_alias_and_uncertainty_outcomes():
     assert dibba["competition"]["outcome"] == "alias_only"
     assert dibba["status"]["outcome"] == "match"
 
-    sloga = cases["FK Sloga Doboj U17"]["field_results"]
+    sloga_case = cases["FK Sloga Doboj U17"]
+    assert sloga_case["fixture"]["tournament_name"] == "Premijer omladinska liga BiH U-17"
+    sloga = sloga_case["field_results"]
     assert sloga["home_team"]["outcome"] == "alias_only"
     assert sloga["away_team"]["outcome"] == "alias_only"
     assert sloga["kickoff_utc"]["outcome"] == "not_found"
