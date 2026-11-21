@@ -1821,7 +1821,6 @@
         },
         "status": {
           "outcome": "uncertain",
-          "adjudication": "postponed",
           "evidence": [
             {
               "source_id": "adelaideunited",
@@ -1885,7 +1884,9 @@
             "to": "uncertain",
             "reason": "Source event identity is different or insufficient; this source observation cannot corroborate the provider fixture."
           }
-        ]
+        ],
+        "previous_status_adjudication": "postponed",
+        "status_adjudication_downgraded": "Removed from the event-specific status summary because the evidence does not establish the same provider event."
       }
     },
     {
@@ -2025,7 +2026,6 @@
         },
         "status": {
           "outcome": "uncertain",
-          "adjudication": "postponed",
           "evidence": [
             {
               "source_id": "frf",
@@ -2090,7 +2090,9 @@
             "to": "uncertain",
             "reason": "Source event identity is different or insufficient; this source observation cannot corroborate the provider fixture."
           }
-        ]
+        ],
+        "previous_status_adjudication": "postponed",
+        "status_adjudication_downgraded": "Removed from the event-specific status summary because the evidence does not establish the same provider event."
       }
     },
     {
@@ -2230,7 +2232,6 @@
         },
         "status": {
           "outcome": "uncertain",
-          "adjudication": "postponed",
           "evidence": [
             {
               "source_id": "punch",
@@ -2295,7 +2296,9 @@
             "to": "uncertain",
             "reason": "Source event identity is different or insufficient; this source observation cannot corroborate the provider fixture."
           }
-        ]
+        ],
+        "previous_status_adjudication": "postponed",
+        "status_adjudication_downgraded": "Removed from the event-specific status summary because the evidence does not establish the same provider event."
       }
     },
     {
@@ -2423,7 +2426,6 @@
         },
         "status": {
           "outcome": "uncertain",
-          "adjudication": "postponed",
           "evidence": [
             {
               "source_id": "nzs",
@@ -2489,7 +2491,9 @@
             "to": "uncertain",
             "reason": "Source event identity is different or insufficient; this source observation cannot corroborate the provider fixture."
           }
-        ]
+        ],
+        "previous_status_adjudication": "postponed",
+        "status_adjudication_downgraded": "Removed from the event-specific status summary because the evidence does not establish the same provider event."
       }
     },
     {
@@ -8220,6 +8224,7 @@
     "insufficient_context_cases": 4,
     "field_outcomes_conservatively_downgraded_to_uncertain": 25,
     "original_packet_preserved": true,
-    "note": "Derived statuses are recalculated by the validator against the private sample manifest. The expected statuses here are reviewer intent and must match validator output before any evidence is accepted."
+    "note": "Derived statuses are recalculated by the validator against the private sample manifest. The expected statuses here are reviewer intent and must match validator output before any evidence is accepted.",
+    "status_adjudications_removed_due_to_event_identity": 4
   }
 }
