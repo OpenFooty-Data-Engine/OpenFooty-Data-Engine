@@ -760,3 +760,11 @@ Remaining priority: generate a current-season provider × competition × dataset
 - SportsAPI Pro remains enabled for qualification only. Full schedule pagination is capped at 30 requests per run and two daily runs are budgeted at no more than 60/100 requests. Global and provider switches remain ON; OFF still means zero requests. No canonical ingestion, training or prediction use is enabled.
 - The 06:00 UTC scheduled freshness run did not appear; repository Actions settings allow scheduled workflows and no manual dispatch was made. The next scheduled checkpoint is 18:00 UTC.
 - Layer 9 remains **IN PROGRESS**. The unresolved queue is now generated and actionable, but its 3,137 items and the 0/74 independent source-family result still require resolution.
+
+
+### Freshness schedule reliability mitigation — proposed (21 November 2026, 09:41 EAT)
+
+- The 06:00 UTC SportsAPI Pro scheduled run was not visible in Actions by 06:41 UTC. This is not evidence that the event was permanently dropped; GitHub documents that schedule events can be delayed or dropped during high load, especially at the start of an hour.
+- PR #354 was superseded after main advanced with the 68-case evidence and identity-queue build; its first CI run also exposed a test that hard-coded the old cron minute. The corrected replacement updates that regression test to assert the off-hour schedule.
+- The replacement changes the two daily captures from `0 6,18 * * *` to `17 6,18 * * *`, preserving the twice-daily cadence and full pagination cap of 30 requests per run (at most 60/100 free-tier requests per day). After merge, the next scheduled capture is expected at 18:17 UTC / 21:17 EAT.
+- No manual provider dispatch, switch change, operation-allowlist expansion, production collection, canonical ingestion, training or prediction use is performed.
