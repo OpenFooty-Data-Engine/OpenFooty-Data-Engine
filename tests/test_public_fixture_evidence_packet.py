@@ -21,7 +21,7 @@ PACKET = (
 def test_public_evidence_packet_has_unique_fixture_keys_and_valid_fields():
     packet = json.loads(PACKET.read_text(encoding="utf-8"))
     cases = packet["cases"]
-    assert len(cases) == 61
+    assert len(cases) == 65
 
     keys = []
     source_families = {}
@@ -81,7 +81,7 @@ def test_packet_has_expected_publisher_family_count_after_alias_grouping():
         for result in case["field_results"].values()
         for evidence in result.get("evidence", [])
     }
-    assert len(families) == 68
+    assert len(families) == 71
 
 
 
@@ -101,6 +101,23 @@ def test_new_official_fixture_cases_preserve_alias_and_uncertainty_outcomes():
     assert dibba["away_team"]["outcome"] == "alias_only"
     assert dibba["competition"]["outcome"] == "alias_only"
     assert dibba["status"]["outcome"] == "match"
+
+    olympia = cases["Olympia Yerevan"]["field_results"]
+    assert olympia["away_team"]["outcome"] == "alias_only"
+    assert olympia["kickoff_utc"]["outcome"] == "match"
+
+    veleciku = cases["FK Veleçiku Koplik"]["field_results"]
+    assert veleciku["kickoff_utc"]["outcome"] == "uncertain"
+    assert veleciku["status"]["outcome"] == "match"
+
+    vllaznia = cases["KFF Vllaznia"]["field_results"]
+    assert vllaznia["kickoff_utc"]["outcome"] == "uncertain"
+    assert vllaznia["status"]["outcome"] == "uncertain"
+
+    central = cases["Central Argentino de La Banda"]["field_results"]
+    assert central["home_team"]["outcome"] == "alias_only"
+    assert central["kickoff_utc"]["outcome"] == "match"
+    assert central["status"]["adjudication"] == "scheduled"
 
     andorra = cases["UE Santa Coloma"]["field_results"]
     assert andorra["away_team"]["outcome"] == "alias_only"
@@ -186,6 +203,9 @@ def test_new_official_fixture_cases_preserve_alias_and_uncertainty_outcomes():
         "unresolved:orientepetrolero",
         "unresolved:diez",
         "unresolved:ffa",
+        "unresolved:360flashgramshit",
+        "unresolved:abc-futbol",
+        "unresolved:soloascenso",
     }.issubset(new_families)
 
 
