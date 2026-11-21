@@ -33,8 +33,20 @@ jobs:
       - store_artifacts:
           path: test-results
           destination: ci-test-results
+      - run:
+          name: Publish latest reports to GitHub when configured
+          command: |
+            if [ -z "${GH_REPORTS_TOKEN:-}" ]; then
+              echo "GH_REPORTS_TOKEN is not configured; keeping reports as CircleCI artifacts."
+            else
+              python scripts/publish_circleci_reports.py || echo "WARNING: report publishing failed; CircleCI artifacts remain available."
+            fi
 
 workflows:
   build-and-test:
     jobs:
-      - test
+      - test:
+          filters:
+            branches:
+              ignore:
+                - ci-reports
