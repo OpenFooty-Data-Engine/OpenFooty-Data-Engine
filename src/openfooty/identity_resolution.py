@@ -19,11 +19,13 @@ UNCERTAIN_OUTCOMES = {"uncertain", "not_found"}
 
 
 def normalize_identity_name(value: object) -> str:
-    text = unicodedata.normalize("NFKD", str(value or ""))
-    text = "".join(char for char in text if not unicodedata.combining(char))
-    text = text.casefold()
-    text = re.sub(r"[^a-z0-9]+", " ", text)
-    return " ".join(text.split())
+    text = unicodedata.normalize("NFKD", str(value or "")).casefold()
+    characters = []
+    for character in text:
+        if unicodedata.combining(character):
+            continue
+        characters.append(character if character.isalnum() else " ")
+    return " ".join("".join(characters).split())
 
 
 def _json_hash(value: object) -> str:
@@ -363,6 +365,7 @@ def build_identity_resolution_outputs(
             reason = "At least one required fixture-identity field is uncertain or not found."
         elif (
             home and away and competition and country
+            and all(outcome in RESOLVED_OUTCOMES for outcome in identity_outcomes)
             and kickoff_outcome == "match"
         ):
             canonical_fixture_id = _canonical_id(
