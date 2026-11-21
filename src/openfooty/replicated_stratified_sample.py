@@ -122,7 +122,7 @@ def estimate_field_category_proportion(
     populations: dict[str, int] = {}
     samples: dict[str, int] = {}
     for row in sample:
-        h = str(row["stratum"])
+        h = str(row.get("stratum_id", row["stratum"]))
         by_stratum[h].append(int(outcomes[str(row["event_id"])] == category))
         populations[h] = int(row["stratum_population_size"])
         samples[h] = int(row["stratum_sample_size"])
