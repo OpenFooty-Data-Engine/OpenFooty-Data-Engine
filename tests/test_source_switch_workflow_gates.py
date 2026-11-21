@@ -75,7 +75,7 @@ def test_candidate_source_workflow_checks_both_switches_before_probe() -> None:
     assert "global" in text
     assert "source.get(\"enabled\")" in text
     assert "qualification" in text
-    assert text.index("Enforce global and individual source switches") < text.index(
+    assert text.index("Enforce global, provider and manual quota switches") < text.index(
         "Run bounded read-only qualification probe"
     )
     assert "if: steps.source_gate.outputs.enabled == 'true'" in text
@@ -281,3 +281,23 @@ def test_sportsapipro_freshness_workflow_is_switch_gated_and_uses_full_paginatio
     assert "source_skip_records --source-id sportsapipro --operation qualification" in text
     assert "sportsapipro-freshness-${{ github.run_id }}" in text
 
+
+
+
+def test_sportsapipro_match_detail_probe_is_switch_gated_and_daily_budgeted() -> None:
+    text = _workflow("sportsapipro-match-detail-probe.yml")
+    assert 'cron: "17 12 * * *"' in text
+    assert "require_source_operation(\"sportsapipro\", \"qualification\")" in text
+    assert "--max-requests 40" in text
+    assert "actions: read" in text
+    assert "sportsapipro-stratified-fixture-sample-" in text
+    assert "sportsapipro-match-detail-probe-" in text
+    assert "workflow_dispatch:" not in text
+
+
+def test_manual_sportsapipro_qualification_requires_explicit_quota_override() -> None:
+    text = _workflow("qualify-candidate-source.yml")
+    assert "allow_quota_override" in text
+    assert "MANUAL_DISPATCH_DEFAULT_OFF" in text
+    assert "ALLOW_QUOTA_OVERRIDE" in text
+    assert "--forced-reason MANUAL_DISPATCH_DEFAULT_OFF" in text

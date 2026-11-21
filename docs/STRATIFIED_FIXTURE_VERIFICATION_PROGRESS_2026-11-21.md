@@ -54,7 +54,7 @@ The rebuilt private artifact contains:
 ### Operational switches and freshness
 
 - Global master switch: ON; SportsAPI Pro provider switch: ON.
-- SportsAPI Pro operation scope remains `qualification` for Issue #253. Full schedule pagination remains enabled, capped at 30 requests per run; two daily captures use at most 60 of the free-tier 100-request daily allowance. This is the full configured qualification schedule capacity, not a reduced page sample.
+- SportsAPI Pro operation scope remains `qualification` for Issue #253. Full schedule pagination remains enabled at 30 requests per capture (60/day). The new daily match-detail probe uses up to 40 additional requests at 12:17 UTC, so the three scheduled workflows use at most 100/100 free-tier requests per UTC day. This preserves full schedule pagination and uses the remaining free-tier capacity for event-detail metadata.
 - No collection, canonical ingestion, training or prediction eligibility is enabled by this audit. No operation allowlist, model weights or production data were changed.
 - The 06:00 UTC scheduled run was not visible in Actions by 06:41 UTC. The workflow has now been moved to minute 17 (`17 6,18 * * *`) to reduce top-of-hour delivery risk. The first post-change natural capture is still pending; next expected run is 18:17 UTC (21:17 EAT). No manual freshness dispatch was used.
 
@@ -62,7 +62,7 @@ The rebuilt private artifact contains:
 
 No separate legal-review milestone is being used to block progress. The remaining independence gap is technical: the 76 publisher families cannot yet be linked to SportsAPI Pro's actual event-level source chain. The provider's public match-detail documentation describes `GET /v2/football/match/{matchId}` and exposes identifiers such as `customId` and `detailId`, but does not document an upstream source-family field. These identifiers are candidates for technical crosswalk investigation, not proof of source lineage.
 
-The next qualification-only step is a switch-gated, bounded match-detail probe over unresolved sampled fixtures. It will preserve raw responses and hashes, record any source/provider/origin fields if present, and distinguish same-provider metadata from independent corroboration. It will not change canonical ingestion or prediction eligibility.
+The qualification-only match-detail probe is now implemented as `.github/workflows/sportsapipro-match-detail-probe.yml`, scheduled daily at 12:17 UTC with a hard 40-request cap. It rotates through previously unprobed sampled fixtures, preserves raw responses and hashes in a private artifact, records any source/provider/origin fields if present, and captures season/team/competition identifiers to help resolve the identity queue. Match-detail responses remain same-provider metadata, not independent corroboration. The manual full-qualification workflow is default-off for SportsAPI Pro unless the user explicitly supplies the quota override, preventing an accidental breach of the 100-request daily budget.
 
 Canonical ingestion remains false, model use remains unauthorized, and prediction readiness remains false under Issue #253. Layer 9 remains **IN PROGRESS**: 480 fixtures still have no field evidence, 0/76 source families are technically independent, and confidence intervals remain non-estimable.
 

@@ -789,3 +789,14 @@ Remaining priority: generate a current-season provider × competition × dataset
 - Global and SportsAPI Pro switches remain ON; SportsAPI Pro remains qualification-only. Full schedule pagination is preserved at 30 requests per run and at most 60/day across two scheduled captures. The schedule now runs at minute 17 UTC; first natural post-change capture is pending at 18:17 UTC / 21:17 EAT. No manual freshness dispatch was made.
 - The documented `GET /v2/football/match/{matchId}` detail endpoint is the next technical probe target. It may enrich same-provider metadata and reveal candidate identifiers, but it will not be counted as independent corroboration. No separate legal-review milestone is a blocker.
 - Layer 9 remains IN PROGRESS because 480 fixtures lack field evidence, no independent source families are verified, and confidence intervals are not estimable. No canonical ingestion, training, prediction use or model-weight changes occurred.
+
+
+### Layer 9 full-capacity match-detail probe scheduled (21 November 2026)
+
+- Added `.github/workflows/sportsapipro-match-detail-probe.yml`, scheduled at 12:17 UTC, between the two full schedule snapshots at 06:17 and 18:17 UTC.
+- Daily request budget is now explicit: 30 full-pagination schedule requests + 40 match-detail requests + 30 full-pagination schedule requests = 100/100 free-tier requests/day. No paid tier is used.
+- The probe downloads the latest private Layer 9 sample artifact and the previous probe-state artifact, then selects up to 40 previously unprobed sample fixtures. It retains raw match-detail responses, response hashes, season/team/competition identifiers, and any keys resembling source/provider/origin/feed/upstream metadata.
+- Match-detail data are from SportsAPI Pro itself: they are useful for same-provider consistency and identity/season enrichment, but never count as independent corroboration. `customId` and `detailId` remain opaque candidate identifiers until cross-walk evidence proves their meaning.
+- The script rechecks `global` + `sportsapipro` + `qualification` before every provider request; OFF or disallowed operation yields zero requests. Provider-wide auth/rate-limit failures stop the run early.
+- The manual full-qualification workflow is now default-off for SportsAPI Pro unless an explicit quota override is supplied, preventing accidental use beyond the scheduled 100/day budget. Other candidate sources are unaffected.
+- The first natural probe is scheduled for 12:17 UTC / 15:17 EAT after merge. It will not change canonical ingestion, training, prediction use or model weights.
