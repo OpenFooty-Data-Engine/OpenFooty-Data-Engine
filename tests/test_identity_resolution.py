@@ -550,6 +550,9 @@ def _external_season_evidence() -> dict:
             "source_native_tournament_id": "10",
             "source_native_competition_id": "100",
             "source_native_tournament_name": "Premier League 2026/27",
+            "source_native_competition_name": "Premier League",
+            "canonical_competition_name": "Premier League",
+            "competition_relationship": "exact_name",
             "country_alpha2": "GB",
             "season_label": "2026/27",
             "publisher_name": "Premier League",
@@ -586,6 +589,12 @@ def test_external_official_season_evidence_resolves_only_with_canonical_competit
         item for item in register["entities"]
         if item["entity_type"] == "competition_season"
     )
+    competition = next(
+        item for item in register["entities"]
+        if item["entity_type"] == "competition" and item["source_native_id"] == "100"
+    )
+    assert competition["resolution_status"] == "evidence_supported"
+    assert competition["canonical_name"] == "Premier League"
     assert season["resolution_status"] == "evidence_supported"
     assert season["canonical_name"] == "2026/27"
     assert season["canonical_id"].startswith("competition_season:")
@@ -613,3 +622,34 @@ def test_external_season_evidence_cannot_be_joined_to_a_different_tournament():
             [_record()],
             external_season_evidence=packet,
         )
+
+
+def test_external_season_evidence_does_not_override_competition_conflict():
+    sample = _sample()
+    sample["country_alpha2"] = "EN"
+    packet = _external_season_evidence()
+    packet["evidence"][0]["country_alpha2"] = "EN"
+    register, queue, _ = build_identity_resolution_outputs(
+        {
+            "source_id": "sportsapipro",
+            "frame_sha256": "a" * 64,
+            "sample": [sample],
+        },
+        [_record(competition=("mismatch", "Different Competition"))],
+        external_season_evidence=packet,
+    )
+
+    assert not any(
+        item["entity_type"] == "competition" and item["source_native_id"] == "100"
+        for item in register["entities"]
+    )
+    season = next(
+        item for item in queue["items"]
+        if item["entity_type"] == "competition_season"
+    )
+    assert season["resolution_status"] == "source_metadata_observed_unmapped"
+    competition = next(
+        item for item in queue["items"]
+        if item["entity_type"] == "competition" and item["source_native_id"] == "100"
+    )
+    assert competition["resolution_status"] == "held_conflict"
