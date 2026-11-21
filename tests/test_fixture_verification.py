@@ -227,13 +227,13 @@ def test_summary_reports_exact_field_denominators_and_rates_per_stratum():
 
     assert summary["strata_count"] == 2
     assert len(summary["stratum_summaries"]) == 2
-    assert by_country["KE"]["frame_event_count"] == 20
-    assert by_country["KE"]["frame_competition_count"] == 5
-    assert by_country["KE"]["sampled_event_fraction"] == 0.05
     by_country = {
         item["stratum"]["country"]: item
         for item in summary["stratum_summaries"]
     }
+    assert by_country["KE"]["frame_event_count"] == 20
+    assert by_country["KE"]["frame_competition_count"] == 5
+    assert by_country["KE"]["sampled_event_fraction"] == 0.05
 
     kenya_home = by_country["KE"]["field_summaries"]["home_team"]
     assert kenya_home["raw_counts"]["mismatch"] == 1
