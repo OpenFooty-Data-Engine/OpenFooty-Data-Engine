@@ -557,6 +557,28 @@ def build_identity_resolution_outputs(
             "original_observation_sha256": _json_hash(observations),
             "original_observations": observations,
         }
+        observed_metadata = probe_season_metadata.get(native_id)
+        if observed_metadata is not None:
+            season_entry.update({
+                "resolution_status": "source_metadata_observed_unmapped",
+                "reason": (
+                    "Season metadata was observed in a SportsAPI Pro match-detail response. "
+                    "This is same-provider metadata, not independent corroboration, and it "
+                    "does not establish a canonical cross-source season mapping."
+                ),
+                "canonical_mapping_status": "unresolved",
+                "source_metadata": {
+                    "provenance_class": "same_provider_metadata",
+                    "source_id": "sportsapipro",
+                    "source_native_tournament_id": native_id,
+                    "source_native_season_id": str(observed_metadata["season_id"]),
+                    "season_name": observed_metadata.get("season_name"),
+                    "season_year": observed_metadata.get("season_year"),
+                    "unique_tournament_id": observed_metadata.get("unique_tournament_id"),
+                    "event_id": str(observed_metadata["event_id"]),
+                    "retrieved_at_utc": observed_metadata["retrieved_at_utc"],
+                },
+            })
         queue_items.append(_queue_item(season_entry))
 
     for event_id, original in sorted(sample_by_id.items()):
@@ -692,6 +714,13 @@ def build_identity_resolution_outputs(
         "unresolved_queue_items": len(queue_items),
         "queue_counts_by_entity_type": dict(sorted(counts_by_type.items())),
         "queue_counts_by_status": dict(sorted(counts_by_status.items())),
+        "probe_state_sha256": probe_state_sha256,
+        "source_metadata_observed_competition_season_count": sum(
+            1 for item in queue_items
+            if item["entity_type"] == "competition_season"
+            and item["resolution_status"] == "source_metadata_observed_unmapped"
+        ),
+        "unmatched_probe_season_metadata": unmatched_probe_metadata,
         "provider_requests_attempted": 0,
     }
     register = {
@@ -701,6 +730,7 @@ def build_identity_resolution_outputs(
         "frame_sha256": manifest.get("frame_sha256"),
         "sample_size": len(sample),
         "entities": register_entities,
+        "probe_state_sha256": probe_state_sha256,
         "provider_requests_attempted": 0,
     }
     queue = {
@@ -710,6 +740,7 @@ def build_identity_resolution_outputs(
         "frame_sha256": manifest.get("frame_sha256"),
         "sample_size": len(sample),
         "items": queue_items,
+        "probe_state_sha256": probe_state_sha256,
         "provider_requests_attempted": 0,
     }
     return register, queue, summary
