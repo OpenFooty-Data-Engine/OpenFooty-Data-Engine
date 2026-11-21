@@ -302,3 +302,30 @@ def test_manual_sportsapipro_qualification_requires_explicit_quota_override() ->
     assert "MANUAL_DISPATCH_DEFAULT_OFF" in text
     assert "ALLOW_QUOTA_OVERRIDE" in text
     assert "--forced-reason MANUAL_DISPATCH_DEFAULT_OFF" in text
+
+
+def test_offline_identity_and_audit_changes_do_not_launch_live_source_jobs() -> None:
+    import re
+
+    text = _workflow("tests.yml")
+    match = re.search(r"if grep -Eq '([^']+)' changed-files\.txt; then", text)
+    assert match, "Live source-change gate must use an explicit source-path allowlist"
+    allowlist = re.compile(match.group(1))
+
+    # Provider implementation/configuration changes remain eligible for live qualification.
+    assert allowlist.search("src/openfooty/candidate_source_probes.py")
+    assert allowlist.search("src/openfooty/openligadb_probe.py")
+    assert allowlist.search("src/openfooty/adapters/openligadb.py")
+    assert allowlist.search("config/source_controls.json")
+    assert allowlist.search("config/openfootball_competitions.toml")
+
+    # Offline-only changes must never consume provider quota on a main-branch push.
+    for path in (
+        "src/openfooty/identity_resolution.py",
+        "src/openfooty/fixture_verification.py",
+        "src/openfooty/replicated_stratified_sample.py",
+        "src/openfooty/public_evidence_sample_filter.py",
+        "tests/test_identity_resolution.py",
+        "docs/layer9.md",
+    ):
+        assert not allowlist.search(path), path
