@@ -1,0 +1,40 @@
+version: 2.1
+
+jobs:
+  test:
+    docker:
+      - image: cimg/python:3.12
+    working_directory: ~/project
+    steps:
+      - checkout
+      - run:
+          name: Upgrade pip
+          command: python -m pip install --upgrade pip
+      - run:
+          name: Install project and development dependencies
+          command: python -m pip install -e ".[dev]"
+      - run:
+          name: Run test suite and produce JUnit results
+          command: |
+            mkdir -p test-results
+            python -m pytest -q --junitxml=test-results/junit.xml
+      - run:
+          name: Run Ruff lint checks and save machine-readable report
+          command: |
+            mkdir -p test-results
+            set +e
+            python -m ruff check . --output-format=json > test-results/ruff-report.json
+            result=$?
+            set -e
+            python -m ruff check . --output-format=github
+            exit "$result"
+      - store_test_results:
+          path: test-results
+      - store_artifacts:
+          path: test-results
+          destination: ci-test-results
+
+workflows:
+  build-and-test:
+    jobs:
+      - test
