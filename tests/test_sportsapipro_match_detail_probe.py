@@ -54,6 +54,8 @@ def build_inputs(root: Path, count=50):
             "away_team_id": str(30000 + index),
             "away_team_name": f"Away {index}",
             "provider_prominence_decile": 9,
+            "tournament_id": 50000 + index,
+            "unique_tournament_id": str(70000 + index),
         })
         records.append({
             "event_id": event_id,
@@ -77,7 +79,11 @@ def detail_payload(sample):
             "id": int(sample["event_id"]),
             "customId": f"custom-{sample['event_id']}",
             "detailId": 1,
-            "season": {"id": 777, "name": "2026/27", "year": "2026/27"},
+            "season": {
+                "id": 777 + int(sample.get("tournament_id", 0)),
+                "name": "2026/27",
+                "year": "2026/27",
+            },
             "tournament": {
                 "id": 88,
                 "name": sample["tournament_name"],
@@ -133,7 +139,11 @@ def test_probe_uses_full_bounded_rotation_and_records_provenance_fields(tmp_path
     assert all("odds" not in path for path in report["event_level_candidate_provenance_paths_seen"])
     saved = json.loads((tmp_path / "out" / "match_detail_probe_report.json").read_text())
     assert saved["results"][0]["identifier_candidates"]["customId"].startswith("custom-")
-    assert saved["results"][0]["identifier_candidates"]["season.id"] == 777
+    assert saved["results"][0]["identifier_candidates"]["season.id"] == 57777
+    assert saved["results"][0]["season_metadata"]["season_id"] == 57777
+    assert report["season_metadata_summary"]["season_id_found_this_run"] == 40
+    assert report["season_metadata_summary"]["remaining_unique_tournament_count"] == 10
+    assert report["selected_unique_tournament_count"] == 40
     assert all(
         item["state"] == "match"
         for item in saved["results"][0]["same_provider_schedule_comparison"]
@@ -175,6 +185,54 @@ def test_probe_state_prevents_repeating_already_attempted_fixture_ids(tmp_path, 
     assert second["provider_requests_attempted"] == 10
     assert second["cumulative_attempted_event_count"] == 50
     assert second["remaining_after_this_run"] == 0
+
+
+def test_probe_prioritizes_distinct_unresolved_tournament_ids(tmp_path, monkeypatch):
+    manifest_path, records_path, sample = build_inputs(tmp_path, count=60)
+    for index, item in enumerate(sample):
+        item["tournament_id"] = 80000 + index // 2
+        item["unique_tournament_id"] = str(90000 + index // 2)
+    manifest_path.write_text(
+        json.dumps({"seed": "season-priority", "sample": sample}),
+        encoding="utf-8",
+    )
+    by_id = {item["event_id"]: item for item in sample}
+    monkeypatch.setattr(source_control, "require_source_operation", lambda *_a, **_k: None)
+    monkeypatch.setattr(probe_module.time, "sleep", lambda *_a: None)
+
+    def opener(request, timeout=25):
+        event_id = request.full_url.rsplit("/", 1)[-1]
+        return FakeResponse(detail_payload(by_id[event_id]))
+
+    first_dir = tmp_path / "season-first"
+    first = run_probe(
+        manifest_path=manifest_path,
+        records_path=records_path,
+        output_dir=first_dir,
+        max_requests=20,
+        api_key="test-key",
+        opener=opener,
+    )
+    assert first["provider_requests_attempted"] == 20
+    assert first["selected_unique_tournament_count"] == 20
+    assert len(set(first["selected_tournament_ids"])) == 20
+    assert first["season_metadata_summary"]["season_id_found_this_run"] == 20
+    assert first["season_metadata_summary"]["remaining_unique_tournament_count"] == 10
+
+    second = run_probe(
+        manifest_path=manifest_path,
+        records_path=records_path,
+        previous_state_path=first_dir / "probe_state.json",
+        output_dir=tmp_path / "season-second",
+        max_requests=20,
+        api_key="test-key",
+        opener=opener,
+    )
+    assert second["provider_requests_attempted"] == 20
+    assert second["selected_unique_tournament_count"] == 20
+    assert len(set(second["selected_tournament_ids"])) == 20
+    assert second["season_metadata_summary"]["season_id_found_this_run"] == 20
+    assert second["season_metadata_summary"]["remaining_unique_tournament_count"] == 0
 
 
 def test_switch_off_blocks_every_match_detail_request(tmp_path, monkeypatch):
