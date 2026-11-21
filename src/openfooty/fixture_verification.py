@@ -470,22 +470,29 @@ def build_verification_summary(
                     estimate["missing_fixture_count"] = len(missing_ids)
                 field_category_estimates[field_name][category] = estimate
 
+        grouped_sample = _group_sample_rows(sample)
         design_stratum_counts = {
+            # Matches the builder's count: all strata with at least two draws,
+            # including strata where the two draws exhaust the population.
             "replicated_strata_count": sum(
-                sample_counts[key] >= 2 and sample_counts[key] < int(rows[0]["stratum_event_count"])
-                for key, rows in _group_sample_rows(sample).items()
+                sample_counts[key] >= 2 for key in grouped_sample
+            ),
+            "noncensus_replicated_strata_count": sum(
+                sample_counts[key] >= 2
+                and sample_counts[key] < int(rows[0]["stratum_event_count"])
+                for key, rows in grouped_sample.items()
             ),
             "census_strata_count": sum(
                 sample_counts[key] == int(rows[0]["stratum_event_count"])
-                for key, rows in _group_sample_rows(sample).items()
+                for key, rows in grouped_sample.items()
             ),
             "singleton_census_strata_count": sum(
                 sample_counts[key] == 1 and int(rows[0]["stratum_event_count"]) == 1
-                for key, rows in _group_sample_rows(sample).items()
+                for key, rows in grouped_sample.items()
             ),
             "noncensus_singleton_strata_count": sum(
                 sample_counts[key] == 1 and int(rows[0]["stratum_event_count"]) > 1
-                for key, rows in _group_sample_rows(sample).items()
+                for key, rows in grouped_sample.items()
             ),
         }
 
@@ -505,6 +512,15 @@ def build_verification_summary(
         **(design_stratum_counts or {}),
         "field_summaries": field_summaries,
         **({"field_category_estimates": field_category_estimates} if replicated_design else {}),
+        "field_summary_interpretation": (
+            "Weighted mismatch rates are descriptive among decided, adjudicated outcomes "
+            "(match, alias_only and mismatch); they are not design-based population estimates. "
+            "Use field_category_estimates for population inference, which remains not estimable "
+            "until every sampled fixture has an adjudicated outcome for that field."
+            if replicated_design else
+            "Weighted mismatch rates are descriptive among decided, adjudicated outcomes "
+            "(match, alias_only and mismatch); they are not population estimates."
+        ),
         "status_adjudication_summary": {
             "raw_counts": dict(sorted(status_adjudication_counts.items())),
             "weighted_totals": {
