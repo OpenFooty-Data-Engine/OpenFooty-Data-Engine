@@ -291,6 +291,47 @@ def _validate_evidence(
             "observed_value": observed_value,
             "event_context": event_context,
         }
+        identity_resolution = item.get("identity_resolution")
+        if identity_resolution is not None:
+            if not isinstance(identity_resolution, dict):
+                raise ValueError(
+                    f"{field_name}.evidence[{index}] identity_resolution must be an object"
+                )
+            relationship = identity_resolution.get("relationship")
+            canonical_name = identity_resolution.get("canonical_name")
+            alias_names = identity_resolution.get("alias_names")
+            basis = identity_resolution.get("basis")
+            basis_url = identity_resolution.get("basis_url")
+            if relationship not in {"documented_alias", "sponsor_alias"}:
+                raise ValueError(
+                    f"{field_name}.evidence[{index}] has an invalid identity relationship"
+                )
+            if not isinstance(canonical_name, str) or not canonical_name.strip():
+                raise ValueError(
+                    f"{field_name}.evidence[{index}] identity_resolution needs canonical_name"
+                )
+            if not isinstance(alias_names, list) or any(
+                not isinstance(alias, str) or not alias.strip()
+                for alias in alias_names
+            ):
+                raise ValueError(
+                    f"{field_name}.evidence[{index}] identity_resolution alias_names must be non-empty strings"
+                )
+            if not isinstance(basis, str) or not basis.strip():
+                raise ValueError(
+                    f"{field_name}.evidence[{index}] identity_resolution needs a written basis"
+                )
+            if not isinstance(basis_url, str) or not basis_url.startswith(("https://", "http://")):
+                raise ValueError(
+                    f"{field_name}.evidence[{index}] identity_resolution needs an HTTP(S) basis_url"
+                )
+            normalized_item["identity_resolution"] = {
+                "relationship": relationship,
+                "canonical_name": canonical_name,
+                "alias_names": alias_names,
+                "basis": basis,
+                "basis_url": basis_url,
+            }
         if published is not None:
             normalized_item["published_at_utc"] = published
         observation_note = item.get("observation_note")
