@@ -81,7 +81,7 @@ def test_packet_has_expected_publisher_family_count_after_alias_grouping():
         for result in case["field_results"].values()
         for evidence in result.get("evidence", [])
     }
-    assert len(families) == 53
+    assert len(families) == 54
 
 
 def test_every_packet_source_family_has_a_lineage_register_entry():
