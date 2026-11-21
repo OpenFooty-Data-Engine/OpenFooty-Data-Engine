@@ -1,4 +1,5 @@
 import json
+from datetime import datetime, timezone
 from pathlib import Path
 
 import pytest
@@ -43,7 +44,7 @@ def build_inputs(root: Path, count=50):
         sample.append({
             "event_id": event_id,
             "kickoff_timestamp": 1795289400 + index,
-            "kickoff_utc": "2026-11-21T19:30:00Z",
+            "kickoff_utc": datetime.fromtimestamp(1795289400 + index, tz=timezone.utc).isoformat().replace("+00:00", "Z"),
             "status": "notstarted",
             "country_alpha2": "GB",
             "tournament_name": "Test League",
