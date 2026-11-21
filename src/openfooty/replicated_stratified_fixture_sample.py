@@ -163,7 +163,7 @@ def write_outputs(evidence_dir: str, output_dir: str, source_run_id: str, seed: 
         ("frozen_sample_allocation.json", allocation),
     ):
         (root / name).write_text(
-            json.dumps(payload, indent=2, ensure_ascii=False, sort_keys=True) + "\\n",
+            json.dumps(payload, indent=2, ensure_ascii=False, sort_keys=True) + "\n",
             encoding="utf-8",
         )
     return summary
