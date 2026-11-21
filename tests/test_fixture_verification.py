@@ -68,6 +68,24 @@ def test_missing_record_is_not_checked_not_match():
     assert summary["pending_fixture_count"] == 1
 
 
+def test_field_verification_coverage_distinguishes_missing_records_and_unchecked_fields():
+    partial = record("1")
+    partial["field_results"]["status"] = {"outcome": "not_checked", "evidence": []}
+    summary = build_verification_summary(manifest(), [partial])
+    coverage = summary["field_verification_coverage"]
+
+    assert summary["recorded_fixture_count"] == 1
+    assert summary["pending_fixture_count"] == 1
+    assert coverage["total_field_outcomes"] == 12
+    assert coverage["checked_field_outcomes"] == 5
+    assert coverage["not_checked_field_outcomes"] == 7
+    assert coverage["fixtures_with_any_checked_field"] == 1
+    assert coverage["fixtures_with_all_fields_checked"] == 0
+    assert coverage["fixtures_with_some_fields_unchecked"] == 1
+    assert coverage["fixtures_with_no_fields_checked"] == 1
+    assert coverage["fixtures_with_incomplete_field_verification"] == 2
+
+
 def test_source_families_are_deduplicated_and_unknown_is_not_independent():
     rows = [
         evidence("same-upstream", "verified_independent", "https://a.example/fixture"),
