@@ -82,8 +82,9 @@ duplicate tournament records, non-HTTPS URLs, missing provenance, unreviewed cla
 and timestamps without timezones. It hashes the complete packet for audit traceability.
 
 A validated season claim becomes a canonical `competition_season` register entry only
-when the exact tournament scope matches and the associated canonical competition and
-country are already evidence-supported. The internal season key is deterministic and
+when the exact tournament scope matches and the associated canonical competition is
+evidence-supported in the exact country scope. This does not promote a non-standard
+provider country code into a canonical country identity. The internal season key is deterministic and
 scoped to that canonical competition plus the explicit season label. If either parent
 identity is unresolved, the season evidence remains in the queue as
 `source_metadata_observed_unmapped`.
