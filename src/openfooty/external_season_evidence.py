@@ -46,7 +46,7 @@ def validate_external_season_evidence(
     """Validate accepted official-season claims against exact frozen-sample scope.
 
     The caller must separately require an evidence-supported canonical competition
-    (and country) before creating a canonical season mapping.
+    whose stored country scope exactly matches the evidence before creating a season mapping.
     """
     if packet is None:
         return {}, None
