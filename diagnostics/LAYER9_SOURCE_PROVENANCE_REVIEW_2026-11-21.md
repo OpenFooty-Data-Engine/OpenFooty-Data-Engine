@@ -41,6 +41,8 @@ The summary reports `NOT_ESTIMABLE_INCOMPLETE_FIELD_VERIFICATION`. That is corre
 
 This latest push-triggered audit did not consume the earlier match-detail probe: `probe_state_sha256=null` and `source_metadata_observed_competition_season_count=0`. PRs #397 and #398 now repair legacy sample-summary lineage and connect the next successful scheduled detail-probe completion to the offline audit. The 40 probe metadata observations have not yet been incorporated into an official audit artifact.
 
+The current offline identity builder produced 148 register entries (32 competitions, 21 countries, 23 fixtures and 72 teams) and 5,359 unresolved queue items: 4,571 unverified, 730 missing season metadata, 45 held uncertain, 12 ambiguous, 12 held conflict and 1 missing source identifier. These are queue items across multiple entity types, not unique fixtures.
+
 The existing weighted mismatch rates are descriptive among decided adjudicated cases only. They are not design-based population estimates. No confidence interval, prediction-readiness claim, or population-level accuracy claim is justified by the current verification coverage.
 
 ## Source provenance review
