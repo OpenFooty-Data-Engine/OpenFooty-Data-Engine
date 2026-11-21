@@ -673,7 +673,10 @@ def build_identity_resolution_outputs(
                     "retrieved_at_utc": observed_metadata["retrieved_at_utc"],
                 },
             })
-        queue_items.append(_queue_item(season_entry))
+        if season_entry["resolution_status"] == "evidence_supported":
+            register_entities.append(season_entry)
+        else:
+            queue_items.append(_queue_item(season_entry))
 
     for event_id, original in sorted(sample_by_id.items()):
         record = records_by_id[event_id]
