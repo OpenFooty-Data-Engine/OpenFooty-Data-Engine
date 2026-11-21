@@ -203,7 +203,9 @@ def _timestamp_is_aware(value: object) -> bool:
     return parsed.tzinfo is not None and parsed.utcoffset() is not None
 
 
-def _validate_evidence(\n    field_name: str, outcome: str, evidence: object, provider_fixture: dict[str, Any]\n) -> list[dict[str, Any]]:
+def _validate_evidence(
+    field_name: str, outcome: str, evidence: object, provider_fixture: dict[str, Any]
+) -> list[dict[str, Any]]:
     if not isinstance(evidence, list):
         raise ValueError(f"{field_name}.evidence must be a list")
     if outcome in {"match", "alias_only", "mismatch", "uncertain", "not_found"} and not evidence:
@@ -315,7 +317,9 @@ def validate_records(
             outcome = result.get("outcome", "not_checked")
             if outcome not in FIELD_OUTCOMES:
                 raise ValueError(f"Event {event_id} {field_name} has invalid outcome {outcome!r}")
-            evidence = _validate_evidence(\n                field_name, outcome, result.get("evidence", []), sample_by_id[event_id]\n            )
+            evidence = _validate_evidence(
+                field_name, outcome, result.get("evidence", []), sample_by_id[event_id]
+            )
             adjudication = result.get("adjudication")
             if adjudication is not None:
                 if field_name != "status":
