@@ -294,11 +294,22 @@ def build_verification_summary(
                 "stratum": stratum_value,
                 "sample_count": 0,
                 "design_weight_total": 0.0,
+                "frame_event_count": sample_row.get("stratum_event_count"),
+                "frame_competition_count": sample_row.get("stratum_competition_count"),
                 "field_totals": {
                     name: _new_field_totals() for name in FIELD_NAMES
                 },
             },
         )
+        for key, sample_key in (
+            ("frame_event_count", "stratum_event_count"),
+            ("frame_competition_count", "stratum_competition_count"),
+        ):
+            observed_count = sample_row.get(sample_key)
+            if stratum_data[key] != observed_count:
+                raise ValueError(
+                    f"Manifest stratum {stratum_key} has inconsistent {sample_key}"
+                )
         stratum_data["sample_count"] += 1
         stratum_data["design_weight_total"] += weight
         record = records_by_id.get(event_id)
@@ -337,6 +348,17 @@ def build_verification_summary(
         {
             "stratum": stratum_data["stratum"],
             "sample_count": stratum_data["sample_count"],
+            "frame_event_count": stratum_data["frame_event_count"],
+            "frame_competition_count": stratum_data["frame_competition_count"],
+            "sampled_event_fraction": (
+                round(
+                    stratum_data["sample_count"] / stratum_data["frame_event_count"],
+                    8,
+                )
+                if isinstance(stratum_data["frame_event_count"], int)
+                and stratum_data["frame_event_count"] > 0
+                else None
+            ),
             "design_weight_total": round(
                 stratum_data["design_weight_total"], 6
             ),
