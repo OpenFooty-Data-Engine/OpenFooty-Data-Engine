@@ -2,21 +2,21 @@
 
 ## Executive summary
 
-The latest offline audit confirms that the event-context validator is preventing weak or wrong-event evidence from being treated as fixture corroboration. The public packet contained 68 cases; 40 matched fixtures in the frozen 1,001-fixture sample. Those 40 fixtures have all six fields checked, while the other 961 sampled fixtures have no checked fields.
+The latest offline audit confirms that the event-context validator is preventing weak or wrong-event evidence from being treated as fixture corroboration. The public packet contained 70 cases; 42 matched fixtures in the frozen 1,001-fixture sample. Those 42 fixtures have all six fields checked, while the other 959 sampled fixtures have no checked fields.
 
-Of 295 evidence observations, 57 are eligible for fixture-identity corroboration: 50 same-event and 7 explicitly linked rescheduled-same-event observations. Another 18 are different-event, 24 have insufficient context, and 196 have not been assessed. Different-event and insufficient-context evidence cannot support `match` or `alias_only` outcomes.
+Of 309 evidence observations, 92 are eligible for fixture-identity corroboration: 85 same-event and 7 explicitly linked rescheduled-same-event observations. Another 18 are different-event, 24 have insufficient context, and 175 have not been assessed. Different-event and insufficient-context evidence cannot support `match` or `alias_only` outcomes.
 
 **The audit is not prediction-ready.** All six field-level population estimates and confidence intervals remain unavailable because 961 of 1,001 sampled fixtures have no adjudicated fields. The audit has seen 50 source families, but **zero have been verified independent** of SportsAPI Pro.
 
 ## Run and reproducibility
 
 - Repository: [OpenFooty-Data-Engine](https://github.com/CyGhJa002/OpenFooty-Data-Engine)
-- Audit workflow: [Run #44892582038](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44892582038)
-- Private artifact: [sportsapipro-replicated-event-context-audit-44892582038](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44892582038/artifacts/14702292425)
-- Artifact ID: `14702292425`; expiry: 2026-12-21
-- Artifact ZIP SHA-256: `b41f8f6cb9d6e9ad2526d73cea8bef9f78c36a12f25a44b0e09bae8fe1d756cc`
+- Audit workflow: [Run #44906109465](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44906109465)
+- Private artifact: [sportsapipro-replicated-event-context-audit-44906109465](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44906109465/artifacts/14707977490)
+- Artifact ID: `14707977490`; expiry: 2026-12-21
+- Artifact ZIP SHA-256: `c1f8763b527e992c5980711bb9050abc61940ac2439abf19310667d71398b715`
 - Source qualification run: `44799888244`; deterministic seed: `20261121`
-- Evidence packet SHA-256: `1cd63ae31e2dfc26941ba94e38f4abd67a1998a3003a2669963d6856079a5e32`
+- Evidence packet SHA-256: `7da29780356843f1ec7ec3bfc96a70807d0288da3796bcc383d0b356c9e07a43`
 - Frozen frame SHA-256: `d4c4dc263e694bfea6598f36ff942188bad9ef1e1fcc85a5d3556cb675eb2fec`
 - Sample manifest SHA-256: `b2f832e8f9457af564428309adffadb1b6fc7eff3072d7778dba04ef5c0ed321`
 - Allocation SHA-256: `6ff532ba6514f1d594e3ea9681d0fe55f425c12340a1a0ac47cba05a95529139`
@@ -35,13 +35,13 @@ The artifact ZIP digest was checked against the downloaded ZIP, and the packet d
 | Census strata | 166 |
 | Singleton census strata | 95 |
 | Two-unit census strata | 71 |
-| Public evidence cases supplied | 68 |
-| Cases matching this sample | 40 |
+| Public evidence cases supplied | 70 |
+| Cases matching this sample | 42 |
 | Cases outside this sample | 28 |
-| Fixtures with all six fields checked | 40 |
-| Fixtures with no fields checked | 961 |
-| Checked field outcomes | 240 |
-| Not-checked field outcomes | 5,766 |
+| Fixtures with all six fields checked | 42 |
+| Fixtures with no fields checked | 959 |
+| Checked field outcomes | 252 |
+| Not-checked field outcomes | 5,754 |
 | Total field outcomes | 6,006 |
 | Source families seen | 50 |
 | Source families verified independent | **0** |
@@ -53,12 +53,12 @@ The 453 strata sampled twice comprise 382 non-census replicated strata plus 71 t
 
 | Derived state | Evidence observations |
 |---|---:|
-| Same event | 50 |
+| Same event | 85 |
 | Explicitly rescheduled same event | 7 |
 | Different event | 18 |
 | Insufficient context | 24 |
-| Not assessed | 196 |
-| **Total** | **295** |
+| Not assessed | 175 |
+| **Total** | **309** |
 
 Only `same_event` and explicitly linked `rescheduled_same_event` observations are eligible for fixture-identity corroboration: 57 in total. Different-event and insufficient-context evidence cannot support `match` or `alias_only` outcomes. Legacy evidence without event-context metadata remains `not_assessed`; it is not silently promoted.
 
@@ -68,12 +68,12 @@ Raw mismatch rates below are calculated only among decided, adjudicated cases fo
 
 | Field | Decided cases | Mismatches | Raw mismatch rate | Uncertain | Not found |
 |---|---:|---:|---:|---:|---:|
-| Home team | 36 | 2 | 5.56% | 4 | 0 |
-| Away team | 35 | 1 | 2.86% | 5 | 0 |
-| Competition | 33 | 0 | 0.00% | 7 | 0 |
-| Country | 34 | 0 | 0.00% | 6 | 0 |
-| Kickoff UTC | 29 | 6 | 20.69% | 9 | 2 |
-| Status | 29 | 2 | 6.90% | 9 | 2 |
+| Home team | 38 | 2 | 5.26% | 4 | 0 |
+| Away team | 37 | 1 | 2.70% | 5 | 0 |
+| Competition | 35 | 0 | 0.00% | 7 | 0 |
+| Country | 35 | 0 | 0.00% | 7 | 0 |
+| Kickoff UTC | 31 | 6 | 19.35% | 9 | 2 |
+| Status | 30 | 2 | 6.67% | 10 | 2 |
 
 Every field has 961 `not_checked` outcomes. Missing values are neither dropped nor imputed. The confidence-interval status is `NOT_ESTIMABLE_INCOMPLETE_FIELD_VERIFICATION`; every field/category estimate is `NOT_ESTIMABLE_INCOMPLETE_VERIFICATION`; and `prediction_ready=false`.
 
@@ -81,22 +81,23 @@ The separate status-adjudication summary classifies 16 fixtures: 3 awarded, 2 po
 
 ## Identity-resolution queue
 
-The offline identity register contains 126 entries: 28 competitions, 21 countries, 17 fixtures and 60 teams. Its 126 entries are classified as 59 `alias_resolved` and 67 `evidence_supported`.
+The offline identity register contains 148 entries: 32 competitions, 21 countries, 23 fixtures and 72 teams. Its 148 entries are classified as 73 `alias_resolved` and 75 `evidence_supported`.
 
-A separate unresolved queue contains 5,382 items:
+A separate unresolved queue contains 5,359 items:
 
 | Queue status | Items |
 |---|---:|
-| Unverified | 4,579 |
+| Unverified | 4,571 |
 | Missing season metadata | 730 |
-| Held uncertain | 43 |
+| Held uncertain | 45 |
 | Ambiguous | 12 |
 | Held conflict | 12 |
-| Alias review | 5 |
 | Missing source identifier | 1 |
-| **Total** | **5,382** |
+| **Total** | **5,359** |
 
-By entity type, the queue contains 1,934 team, 984 fixture, 974 fixture-status, 730 competition-season, 641 competition and 119 country items. These are identity-resolution queue items across different entity types, not 5,382 unique fixtures. Missing season metadata and unverified identities should be handled before any canonical promotion.
+By entity type, the queue contains 1,922 team, 978 fixture, 973 fixture-status, 730 competition-season, 637 competition and 119 country items. These are identity-resolution queue items across different entity types, not 5,359 unique fixtures. Missing season metadata and unverified identities should be handled before any canonical promotion.
+
+This push-triggered audit did not consume the retained match-detail probe: `probe_state_sha256=null` and `source_metadata_observed_competition_season_count=0`. PRs #397 and #398 now repair the legacy sample-summary lineage and arrange for the next successful scheduled detail-probe completion to trigger the integrated offline audit automatically.
 
 ## Case update: Sporting Lagos vs Rivers United
 
@@ -120,10 +121,10 @@ The 50th source family, `unresolved:sportinglagos`, is recorded separately. It i
 
 Next priorities:
 1. Investigate upstream data lineage and shared vendors across the 50 source families. Do not upgrade independence without evidence of independently produced or obtained fixture data relative to SportsAPI Pro.
-2. Resolve canonical source-family IDs and clear the 5,382-item identity queue, prioritizing 730 missing-season-metadata items and 4,579 unverified items. Keep governing bodies, regional associations, clubs, media publishers and aggregators distinct.
-3. Assess the 196 event-context observations still `not_assessed` and resolve the 24 `insufficient_context` observations only when source-observed competition, home/away order and timezone-aware kickoff are available.
+2. Resolve canonical source-family IDs and clear the 5,359-item identity queue, prioritizing 730 missing-season-metadata items and 4,571 unverified items. Keep governing bodies, regional associations, clubs, media publishers and aggregators distinct.
+3. Assess the 175 event-context observations still `not_assessed` and resolve the 24 `insufficient_context` observations only when source-observed competition, home/away order and timezone-aware kickoff are available.
 4. Continue the QSL, FSS, FSHF and Austrian Bundesliga extraction adjudications; do not overwrite the frozen provider frame.
-5. Expand field verification beyond the 40 fully checked fixtures. The 961 fixtures with no checked fields remain pending. Do not estimate population accuracy until the relevant field's sample adjudication is complete or a separately specified nonresponse method is validated.
+5. Expand field verification beyond the 42 fully checked fixtures. The 959 fixtures with no checked fields remain pending. Do not estimate population accuracy until the relevant field's sample adjudication is complete or a separately specified nonresponse method is validated.
 6. Repeat the offline audit after accepted evidence/code changes and preserve the source run, frame, allocation, manifest, evidence-packet and artifact hashes.
 
 ## Authorization boundary
