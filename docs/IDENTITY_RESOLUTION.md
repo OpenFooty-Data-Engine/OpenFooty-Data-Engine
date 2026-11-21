@@ -29,6 +29,7 @@ The files are uploaded with the private stratified sample artifact. Raw provider
 - A fixture canonical ID is generated only when the specific fixture's home team, away team, competition, country and UTC kickoff are all supported and the required entity mappings exist.
 - Conflicting names or country scopes are marked `ambiguous`; mismatches are `held_conflict`; uncertain or not-found evidence is `held_uncertain`; records without evidence remain `unverified`.
 - Alias mappings remain traceable to their evidence. If different official observations provide conflicting canonical-name candidates, the mapping is held instead of guessed.
+- Country identifiers use a checked ISO 3166-1 alpha-2 allowlist as the canonical key; differing country-name spellings are retained as aliases. Provider-specific codes such as `EN`, `NX`, `WA` and `XK` remain queued until an explicit subdivision/country crosswalk is supported.
 - The source sample exposes `tournament_id` but no explicit `season_id` or season label. Each season-scoped tournament ID is therefore retained in the queue as `missing_season_metadata`; the builder does not infer a season.
 - Fixture status verification is retained separately from fixture identity. An uncertain status does not silently change a supported team or competition mapping.
 
@@ -41,6 +42,7 @@ An identity mapping does not establish that its evidence publisher is technicall
 The test suite verifies that:
 
 1. evidence-backed mappings have canonical IDs and evidence references;
+2. valid ISO country codes resolve through the code while preserving name variants, and non-standard codes remain held;
 2. alias mappings are traceable and remain distinguishable from exact matches;
 3. conflicting mappings are held in the unresolved queue;
 4. a fixture is not promoted when any required identity field or kickoff is unresolved;
