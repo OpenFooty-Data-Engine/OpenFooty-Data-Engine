@@ -76,6 +76,19 @@ def test_rejects_duplicate_fixture_ids():
         )
 
 
+def test_rejects_null_and_whitespace_fixture_identifiers():
+    for bad_row in (
+        {"event_id": None, "stratum": "A"},
+        {"event_id": "x", "stratum": None},
+        {"event_id": "   ", "stratum": "A"},
+        {"event_id": "x", "stratum": "   "},
+    ):
+        with pytest.raises(ValueError):
+            draw_replicated_stratified_sample(
+                [bad_row], seed=1, sample_sizes={}
+            )
+
+
 def test_field_estimate_requires_complete_sample_verification():
     design = draw_replicated_stratified_sample(
         frame(), seed=7, sample_sizes={"A": 3, "C": 2}
