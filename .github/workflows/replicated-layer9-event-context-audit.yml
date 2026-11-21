@@ -93,7 +93,7 @@ jobs:
           --source-run-id "$SOURCE_RUN_ID"
           --seed "$SAMPLE_SEED"
       - name: Download private match-detail probe artifact
-        if: env.PROBE_RUN_ID != '''
+        if: env.PROBE_RUN_ID != ''
         uses: actions/download-artifact@v4
         with:
           name: sportsapipro-match-detail-probe-${{ env.PROBE_RUN_ID }}
@@ -101,7 +101,7 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: data/private-evidence/sportsapipro-match-detail-probe
       - name: Download exact sample artifact referenced by probe state
-        if: env.PROBE_RUN_ID != '''
+        if: env.PROBE_RUN_ID != ''
         uses: actions/download-artifact@v4
         with:
           name: sportsapipro-stratified-fixture-sample-${{ env.PROBE_SAMPLE_RUN_ID }}
@@ -109,14 +109,14 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: data/private-evidence/sportsapipro-probe-sample
       - name: Validate probe-state source-run and frozen-frame lineage
-        if: env.PROBE_RUN_ID != '''
+        if: env.PROBE_RUN_ID != ''
         run: |
           test -n "$PROBE_SAMPLE_RUN_ID"
-          python scripts/validate_probe_state_lineage.py \\
-            --probe-state data/private-evidence/sportsapipro-match-detail-probe/probe_state.json \\
-            --sample-manifest data/private-evidence/sportsapipro-probe-sample/fixture_sample_manifest.json \\
-            --target-manifest "$OUTPUT_DIR/fixture_sample_manifest.json" \\
-            --expected-sample-run-id "$PROBE_SAMPLE_RUN_ID" \\
+          python scripts/validate_probe_state_lineage.py \
+            --probe-state data/private-evidence/sportsapipro-match-detail-probe/probe_state.json \
+            --sample-manifest data/private-evidence/sportsapipro-probe-sample/fixture_sample_manifest.json \
+            --target-manifest "$OUTPUT_DIR/fixture_sample_manifest.json" \
+            --expected-sample-run-id "$PROBE_SAMPLE_RUN_ID" \
             --output "$OUTPUT_DIR/probe_state_validated.json"
       - name: Preserve versioned source-context packet
         run: cp "$EVIDENCE_PACKET" "$OUTPUT_DIR/source_event_context_packet_v8.json"
@@ -141,15 +141,15 @@ jobs:
       - name: Build private identity register and unresolved queue offline
         run: |
           if [ -f "$OUTPUT_DIR/probe_state_validated.json" ]; then
-            python scripts/build_identity_resolution_queue.py \\
-              --manifest "$OUTPUT_DIR/fixture_sample_manifest.json" \\
-              --records "$OUTPUT_DIR/verification_records.json" \\
-              --probe-state "$OUTPUT_DIR/probe_state_validated.json" \\
+            python scripts/build_identity_resolution_queue.py \
+              --manifest "$OUTPUT_DIR/fixture_sample_manifest.json" \
+              --records "$OUTPUT_DIR/verification_records.json" \
+              --probe-state "$OUTPUT_DIR/probe_state_validated.json" \
               --output-dir "$OUTPUT_DIR"
           else
-            python scripts/build_identity_resolution_queue.py \\
-              --manifest "$OUTPUT_DIR/fixture_sample_manifest.json" \\
-              --records "$OUTPUT_DIR/verification_records.json" \\
+            python scripts/build_identity_resolution_queue.py \
+              --manifest "$OUTPUT_DIR/fixture_sample_manifest.json" \
+              --records "$OUTPUT_DIR/verification_records.json" \
               --output-dir "$OUTPUT_DIR"
           fi
       - name: Build private field-level verification and event-context summary
