@@ -5,11 +5,15 @@ import pytest
 
 from openfooty import source_control
 from openfooty.source_control import SourceControlError
-import scripts.probe_sportsapipro_match_details as probe_module
-from scripts.probe_sportsapipro_match_details import (
-    MAX_DETAIL_REQUESTS,
-    run_probe,
-)
+import importlib.util
+
+SCRIPT_PATH = Path(__file__).resolve().parents[1] / "scripts" / "probe_sportsapipro_match_details.py"
+SCRIPT_SPEC = importlib.util.spec_from_file_location("probe_sportsapipro_match_details", SCRIPT_PATH)
+assert SCRIPT_SPEC is not None and SCRIPT_SPEC.loader is not None
+probe_module = importlib.util.module_from_spec(SCRIPT_SPEC)
+SCRIPT_SPEC.loader.exec_module(probe_module)
+MAX_DETAIL_REQUESTS = probe_module.MAX_DETAIL_REQUESTS
+run_probe = probe_module.run_probe
 
 
 FIELDS = ("home_team", "away_team", "competition", "country", "kickoff_utc", "status")
