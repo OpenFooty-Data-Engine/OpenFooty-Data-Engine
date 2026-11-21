@@ -210,3 +210,34 @@ The source freshness workflow is scheduled for 06:00 and 18:00 UTC (09:00 and 21
 - No canonical ingestion, production collection, model training or prediction use has been authorized.
 - Continue verification beyond these 38 targeted cases, resolve source-family lineage before assigning independent status, expand the six-field evidence across the remaining 510 fixtures, then inspect the 21 Nov scheduled freshness snapshots.
 - Do not compute a weighted quality rate until evidence records are fully structured and the denominators/uncertainty are explicit. Do not report conventional confidence intervals under the current one-observation-per-stratum design.
+
+
+## Continuation update — independent reproduction and exact evidence coverage (21 November 2026)
+
+The retained full-pagination artifact was downloaded again from workflow run [#44799888244](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44799888244), artifact ID `14660807543`. An offline rebuild of all 27 captured schedule pages reproduced the 6,149-event UTC-day frame and its SHA-256 exactly:
+
+`d4c4dc263e694bfea6598f36ff942188bad9ef1e1fcc85a5d3556cb675eb2fec`
+
+The deterministic sample was rebuilt using seed `20261120`. The rebuilt sample contains the same 548 event IDs in the same order as the retained manifest. The manifest/frame have not been silently changed.
+
+### Exact field-level coverage
+
+| Measure | Count |
+|---|---:|
+| Sampled fixtures | 548 |
+| Fixtures with at least one checked field | 46 |
+| Fixtures with all six fields checked | 43 |
+| Fixtures with partial field coverage | 3 |
+| Fixtures with no checked fields | 502 |
+| Total possible field outcomes | 3,288 |
+| Checked field outcomes | 273 |
+| `not_checked` field outcomes | 3,015 |
+
+The old `pending_fixture_count=0` value counts missing record objects only. It must not be interpreted as completed verification. PR #344 merged to main as `a9969bad5788f9a3b6fe5a9a20987d3ff94952b1` and adds a separate `field_verification_coverage` object to the offline JSON summary, with regression tests distinguishing missing records from incomplete fields.
+
+### Remaining acceptance gaps
+
+- 502 sampled fixtures still have no checked fields; 3 more have incomplete six-field records.
+- No source family is yet technically verified independent of SportsAPI Pro (0/55).
+- Every one of the 548 sampled strata has one selected event, so within-stratum variance and conventional design-based confidence intervals remain not estimable.
+- The evidence reconstruction and reporting change made zero provider requests. The source remains enabled for qualification only; no operation allowlist, canonical ingestion, or prediction use was changed.
