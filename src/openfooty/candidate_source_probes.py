@@ -20,6 +20,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 from . import source_control
+from .voetbalinbelgie import parse_match_rows
 from .source_control import SourceControlError
 
 USER_AGENT = "OpenFooty-Data-Engine/0.1 (+https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine)"
@@ -51,6 +52,7 @@ SOURCE_URLS = {
     "voetbalinbelgie": [
         ("publisher_methodology", "https://www.voetbalinbelgie.be/en/competities/", "vib_methodology"),
         ("api_description", "https://www.voetbalinbelgie.be/en/api/", "vib_api"),
+        ("competition_schedule_page", "https://www.voetbalinbelgie.be/en/competities/2026-2027/nationaal/mannen/eerste-nationale-vv/", "vib_competition_page"),
         ("houtvenne_fixture_page", "https://www.voetbalinbelgie.be/en/clubs/h/houtvenne-kfc/", "vib_fixture"),
         ("roeselare_fixture_page", "https://www.voetbalinbelgie.be/en/clubs/r/roeselare-sk/", "vib_fixture"),
     ],
@@ -116,6 +118,30 @@ def _validate_body(body: bytes, kind: str) -> dict:
                 for team in (match.get("homeTeam", {}), match.get("awayTeam", {}))
                 if isinstance(team, dict) and team.get("idProvider") is not None
             }),
+        }
+    if kind == "vib_competition_page":
+        text = body.decode("utf-8-sig", errors="replace")
+        try:
+            fixtures = parse_match_rows(text)
+        except ValueError as exc:
+            return {"valid": False, "payload_type": "html", "reason": str(exc)}
+        target = next(
+            (
+                item for item in fixtures
+                if item["home_team"].casefold() == "kfc houtvenne"
+                and item["away_team"].casefold() == "sk roeselare"
+                and item["date_local"] == "2026-11-21"
+            ),
+            None,
+        )
+        ids = [item["source_event_id"] for item in fixtures]
+        return {
+            "valid": bool(target) and len(ids) == len(set(ids)),
+            "payload_type": "html_match_rows",
+            "record_count": len(fixtures),
+            "unique_source_event_ids": len(set(ids)),
+            "duplicate_source_event_ids": len(ids) - len(set(ids)),
+            "target_fixture": target,
         }
     if kind in {"vib_methodology", "vib_api", "vib_fixture"}:
         text = body.decode("utf-8-sig", errors="replace").casefold()
@@ -670,9 +696,10 @@ def probe_source(source_id: str, output_dir: Path, *, opener: Callable = urlopen
                 "collection_method": "publisher states fixtures and results are manually maintained by volunteer reporters and that it is not linked to the football associations",
                 "api_available": True,
                 "api_endpoint_documented": False,
-                "coverage": "Belgian amateur first-team competitions only",
+                "competition_page_collection": "public structured HTML rows parsed into quarantine",
+                "coverage": "Belgian amateur first-team competitions; this collector currently targets First division Voetbal Vlaanderen, Men 2026/27",
                 "independence_from_sportsapipro": "unresolved",
-                "production_scope": "candidate for independent fixture reconciliation; automated API collection not yet implemented",
+                "production_scope": "quarantined fixture collection for one competition; no canonical ingestion or model use",
             }
             if source_id == "voetbalinbelgie" else None
         ),
