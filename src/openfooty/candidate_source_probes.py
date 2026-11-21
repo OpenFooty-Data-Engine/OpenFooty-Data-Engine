@@ -48,6 +48,12 @@ SOURCE_URLS = {
         ("ucl_2026_27_matches", "https://match.uefa.com/v5/matches?competitionId=1&seasonYear=2027&limit=10&offset=0", "uefa_matches"),
         ("uecl_2026_27_matches", "https://match.uefa.com/v5/matches?competitionId=2019&seasonYear=2027&limit=10&offset=0", "uefa_matches"),
     ],
+    "voetbalinbelgie": [
+        ("publisher_methodology", "https://www.voetbalinbelgie.be/en/competities/", "vib_methodology"),
+        ("api_description", "https://www.voetbalinbelgie.be/en/api/", "vib_api"),
+        ("houtvenne_fixture_page", "https://www.voetbalinbelgie.be/en/clubs/h/houtvenne-kfc/", "vib_fixture"),
+        ("roeselare_fixture_page", "https://www.voetbalinbelgie.be/en/clubs/r/roeselare-sk/", "vib_fixture"),
+    ],
     "sportsapipro": [],  # Date-scoped endpoints are assembled at runtime below.
 }
 
@@ -110,6 +116,22 @@ def _validate_body(body: bytes, kind: str) -> dict:
                 for team in (match.get("homeTeam", {}), match.get("awayTeam", {}))
                 if isinstance(team, dict) and team.get("idProvider") is not None
             }),
+        }
+    if kind in {"vib_methodology", "vib_api", "vib_fixture"}:
+        text = body.decode("utf-8-sig", errors="replace").casefold()
+        if kind == "vib_methodology":
+            required_fragments = ("volunteer reporters", "not linked to the associations")
+        elif kind == "vib_api":
+            required_fragments = ("rest api", "json", "volunteer reporters", "first teams")
+        else:
+            required_fragments = ("kfc houtvenne", "sk roeselare", "21/11/2026", "20:00")
+        missing = [fragment for fragment in required_fragments if fragment not in text]
+        return {
+            "valid": not missing,
+            "payload_type": "html",
+            "character_count": len(text),
+            "required_fragments": list(required_fragments),
+            "missing_fragments": missing,
         }
     if kind == "csv":
         text = body.decode("utf-8-sig")
@@ -578,6 +600,17 @@ def probe_source(source_id: str, output_dir: Path, *, opener: Callable = urlopen
             except (OSError, UnicodeDecodeError, json.JSONDecodeError):
                 pass
 
+    if source_id == "voetbalinbelgie":
+        report_fixture_evidence = [
+            {
+                "name": item["name"],
+                "http_status": item["http_status"],
+                "valid": item["validation"].get("valid"),
+                "required_fragments": item["validation"].get("required_fragments", []),
+                "missing_fragments": item["validation"].get("missing_fragments", []),
+            }
+            for item in results
+        ]
     if source_id == "uefa":
         for item in results:
             if item["http_status"] == 200 and item["validation"].get("valid"):
@@ -630,7 +663,18 @@ def probe_source(source_id: str, output_dir: Path, *, opener: Callable = urlopen
                 "independence_from_sportsapipro": "unresolved",
                 "production_scope": "UEFA Champions League and UEFA Conference League fixtures/results only",
             }
-            if source_id == "uefa" else None
+            if source_id == "uefa" else
+            {
+                "publisher": "Football in Belgium (Voetbal in België)",
+                "source_role": "independently_maintained_manual_reporting_publisher",
+                "collection_method": "publisher states fixtures and results are manually maintained by volunteer reporters and that it is not linked to the football associations",
+                "api_available": True,
+                "api_endpoint_documented": False,
+                "coverage": "Belgian amateur first-team competitions only",
+                "independence_from_sportsapipro": "unresolved",
+                "production_scope": "candidate for independent fixture reconciliation; automated API collection not yet implemented",
+            }
+            if source_id == "voetbalinbelgie" else None
         ),
         "limitations": [
             "This is a bounded endpoint/repository qualification probe, not a full data import.",
