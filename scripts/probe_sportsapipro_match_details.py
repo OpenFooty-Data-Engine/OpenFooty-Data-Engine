@@ -256,11 +256,63 @@ def _unverified_candidates(manifest: dict, records: list[dict]) -> list[dict]:
 
 def _load_previous_state(path: str | Path | None) -> dict:
     if not path or not Path(path).is_file():
-        return {"attempted_event_ids": [], "successful_event_ids": [], "failed_event_ids": []}
+        return {
+            "attempted_event_ids": [],
+            "successful_event_ids": [],
+            "failed_event_ids": [],
+            "resolved_season_tournament_ids": [],
+            "season_metadata_by_tournament_id": {},
+        }
     payload = _read_json(path)
     if not isinstance(payload, dict):
         raise ValueError("Previous probe state must be a JSON object.")
+    payload.setdefault("resolved_season_tournament_ids", [])
+    payload.setdefault("season_metadata_by_tournament_id", {})
     return payload
+
+
+def _prioritize_season_metadata_candidates(
+    candidates: list[dict],
+    *,
+    seed: str,
+    resolved_tournament_ids: set[str],
+) -> list[dict]:
+    """Probe one event per unresolved per-season tournament before duplicate fixtures."""
+    grouped: dict[str, list[dict]] = {}
+    without_tournament: list[dict] = []
+    for item in candidates:
+        tournament_id = item.get("tournament_id")
+        if tournament_id in (None, ""):
+            without_tournament.append(item)
+        else:
+            grouped.setdefault(str(tournament_id), []).append(item)
+
+    def rank(item: dict) -> str:
+        return hashlib.sha256(
+            f"{seed}:{item.get('event_id', '')}".encode("utf-8")
+        ).hexdigest()
+
+    for group in grouped.values():
+        group.sort(key=rank)
+    unresolved = [
+        group for tournament_id, group in grouped.items()
+        if tournament_id not in resolved_tournament_ids
+    ]
+    resolved = [
+        group for tournament_id, group in grouped.items()
+        if tournament_id in resolved_tournament_ids
+    ]
+    unresolved.sort(key=lambda group: rank(group[0]))
+    resolved.sort(key=lambda group: rank(group[0]))
+    without_tournament.sort(key=rank)
+
+    # First cover as many distinct unresolved tournament IDs as possible.
+    # Then use remaining budget on other candidates while retaining determinism.
+    representatives = [group[0] for group in unresolved]
+    representatives.extend(group[0] for group in resolved)
+    duplicates = [item for group in unresolved + resolved for item in group[1:]]
+    duplicates.sort(key=rank)
+    return representatives + duplicates + without_tournament
 
 
 def _write_json(path: Path, payload: Any) -> None:
@@ -358,17 +410,42 @@ def run_probe(
 
     previous = _load_previous_state(previous_state_path)
     already_attempted = {str(value) for value in previous.get("attempted_event_ids", [])}
+    resolved_tournament_ids = {
+        str(value) for value in previous.get("resolved_season_tournament_ids", [])
+    }
+    season_metadata_by_tournament_id = dict(
+        previous.get("season_metadata_by_tournament_id", {})
+    )
     candidates = [
         item for item in _unverified_candidates(manifest, records)
         if str(item["event_id"]) not in already_attempted
     ]
-    selected = candidates[:max_requests]
+    ordered_candidates = _prioritize_season_metadata_candidates(
+        candidates,
+        seed=str(manifest.get("seed", "")),
+        resolved_tournament_ids=resolved_tournament_ids,
+    )
+    selected = ordered_candidates[:max_requests]
+    selected_tournament_ids = [
+        str(item["tournament_id"])
+        for item in selected
+        if item.get("tournament_id") not in (None, "")
+    ]
+    sample_tournament_ids = {
+        str(item["tournament_id"])
+        for item in manifest.get("sample", [])
+        if item.get("tournament_id") not in (None, "")
+    }
     report.update({
         "remaining_unprobed_candidates": len(candidates),
         "selected_event_count": len(selected),
         "remaining_after_this_run": max(0, len(candidates) - len(selected)),
         "selected_event_ids": [str(item["event_id"]) for item in selected],
+        "selected_tournament_ids": selected_tournament_ids,
+        "selected_unique_tournament_count": len(set(selected_tournament_ids)),
         "previously_attempted_event_count": len(already_attempted),
+        "season_metadata_probe_policy": "one event per unresolved tournament_id first; each successful season.id resolves that tournament_id for subsequent rotations",
+        "sample_unique_tournament_count": len(sample_tournament_ids),
     })
     if not selected:
         report["decision"] = "NO_UNPROBED_SAMPLE_FIXTURES_REMAIN"
@@ -466,9 +543,17 @@ def run_probe(
             if _is_non_lineage_provider_path(item["path"])
         ]
         identifiers = _identifier_candidates(event)
+        season_metadata = {
+            "season_id": _path_value(event, "season.id"),
+            "season_name": _path_value(event, "season.name"),
+            "season_year": _path_value(event, "season.year"),
+            "tournament_id": sample.get("tournament_id"),
+            "unique_tournament_id": sample.get("unique_tournament_id"),
+        }
         result = {
             "event_id": event_id,
             "sample": sample,
+            "season_metadata": season_metadata,
             "attempts": [{k: v for k, v in item.items() if k != "_body"} for item in attempts],
             "http_status": final_attempt["http_status"],
             "json_error": json_error,
@@ -494,6 +579,16 @@ def run_probe(
             report["successful_detail_responses"] += 1
             if event_provenance:
                 report["provenance_field_events"] += 1
+            tournament_id = sample.get("tournament_id")
+            season_id = season_metadata.get("season_id")
+            if tournament_id not in (None, "") and season_id not in (None, ""):
+                tournament_key = str(tournament_id)
+                resolved_tournament_ids.add(tournament_key)
+                season_metadata_by_tournament_id[tournament_key] = {
+                    **season_metadata,
+                    "event_id": event_id,
+                    "retrieved_at_utc": final_attempt["retrieved_at_utc"],
+                }
         else:
             failed_ids.add(event_id)
             report["failed_detail_responses"] += 1
@@ -506,6 +601,8 @@ def run_probe(
         "attempted_event_ids": sorted(set(attempted_ids)),
         "successful_event_ids": sorted(successful_ids),
         "failed_event_ids": sorted(failed_ids),
+        "resolved_season_tournament_ids": sorted(resolved_tournament_ids),
+        "season_metadata_by_tournament_id": season_metadata_by_tournament_id,
     }
     all_provenance_paths = sorted({
         item["path"]
@@ -547,6 +644,26 @@ def run_probe(
         "excluded_non_lineage_provider_paths_seen": all_excluded_non_lineage_paths,
         "candidate_event_level_provenance_found": bool(all_event_level_provenance_paths),
         "explicit_upstream_provider_identified": False,
+        "season_metadata_summary": {
+            "selected_tournament_count": len(set(selected_tournament_ids)),
+            "season_id_found_this_run": sum(
+                1 for item in report["results"]
+                if item.get("season_metadata", {}).get("season_id") not in (None, "")
+            ),
+            "season_name_found_this_run": sum(
+                1 for item in report["results"]
+                if item.get("season_metadata", {}).get("season_name") not in (None, "")
+            ),
+            "season_year_found_this_run": sum(
+                1 for item in report["results"]
+                if item.get("season_metadata", {}).get("season_year") not in (None, "")
+            ),
+            "cumulative_resolved_tournament_count": len(resolved_tournament_ids),
+            "remaining_unique_tournament_count": max(
+                0, len(sample_tournament_ids & resolved_tournament_ids)
+            ) if sample_tournament_ids and sample_tournament_ids.issubset(resolved_tournament_ids)
+            else max(0, len(sample_tournament_ids) - len(sample_tournament_ids & resolved_tournament_ids)),
+        },
     })
     if not all_event_level_provenance_paths:
         report["limitations"].append(
