@@ -21,7 +21,7 @@ PACKET = (
 def test_public_evidence_packet_has_unique_fixture_keys_and_valid_fields():
     packet = json.loads(PACKET.read_text(encoding="utf-8"))
     cases = packet["cases"]
-    assert len(cases) == 50
+    assert len(cases) == 53
 
     keys = []
     source_families = {}
@@ -81,7 +81,7 @@ def test_packet_has_expected_publisher_family_count_after_alias_grouping():
         for result in case["field_results"].values()
         for evidence in result.get("evidence", [])
     }
-    assert len(families) == 59
+    assert len(families) == 62
 
 
 
@@ -101,6 +101,21 @@ def test_new_official_fixture_cases_preserve_alias_and_uncertainty_outcomes():
     assert dibba["away_team"]["outcome"] == "alias_only"
     assert dibba["competition"]["outcome"] == "alias_only"
     assert dibba["status"]["outcome"] == "match"
+
+    houtvenne = cases["KFC Houtvenne"]["field_results"]
+    assert houtvenne["home_team"]["outcome"] == "alias_only"
+    assert houtvenne["competition"]["outcome"] == "alias_only"
+    assert houtvenne["kickoff_utc"]["outcome"] == "match"
+
+    jedinstvo = cases["NK Jedinstvo Bihać"]["field_results"]
+    assert jedinstvo["home_team"]["outcome"] == "alias_only"
+    assert jedinstvo["away_team"]["outcome"] == "match"
+    assert jedinstvo["kickoff_utc"]["outcome"] == "match"
+
+    unis = cases["FK UNIS Vogošća"]["field_results"]
+    assert unis["home_team"]["outcome"] == "alias_only"
+    assert unis["away_team"]["outcome"] == "alias_only"
+    assert unis["kickoff_utc"]["outcome"] == "match"
 
     kas_eupen = cases["KAS Eupen"]["field_results"]
     assert kas_eupen["away_team"]["outcome"] == "alias_only"
@@ -122,6 +137,9 @@ def test_new_official_fixture_cases_preserve_alias_and_uncertainty_outcomes():
         "unresolved:club-marconi",
         "unresolved:australian-championship",
         "unresolved:proleague",
+        "unresolved:kfchoutvenne",
+        "unresolved:skroeselare",
+        "unresolved:fkigman",
     }.issubset(new_families)
 
 
