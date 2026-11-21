@@ -2,11 +2,11 @@
 
 ## Decision
 
-**Independent manual publisher process: VERIFIED. Fixture sample match: VERIFIED. Automated production collection: NOT YET QUALIFIED. Independence relative to SportsAPI Pro: UNRESOLVED.**
+**Independent manual publisher process: VERIFIED. Fixture sample match: VERIFIED. Quarantine collection: ENABLED AND LIVE-TESTED. Canonical ingestion/model use: BLOCKED. Independence relative to SportsAPI Pro: UNRESOLVED.**
 
 Voetbal in België states that its fixture and result records are maintained manually by volunteer reporters and that it is not linked to the football associations whose competitions it covers. This is a distinct manual reporting process rather than an official association data feed.
 
-Its public site exposes a REST/JSON API for standings, results, fixtures and archives, but the public API page does not document endpoint paths or a machine-readable API contract. The qualification probe therefore checks the publisher's methodology, API description and two club schedule pages. It does not call the undocumented API.
+Its public site exposes a REST/JSON API for standings, results, fixtures and archives, but the public API page does not document endpoint paths or a machine-readable API contract. The qualification probe checks the publisher's methodology, API description, both club schedule pages and the full competition schedule page. The production collector parses the public structured match rows from that competition page and stores raw HTML plus normalized fixture records in quarantine. It does not call the undocumented API.
 
 ## Exact fixture match
 
@@ -47,13 +47,17 @@ This establishes an independent manual reporting operation relative to the assoc
 ## Implemented qualification switch
 
 - Added `voetbalinbelgie` as an independently controlled source switch.
-- Added live checks for publisher methodology, API description and both club pages.
+- Added live checks for publisher methodology, API description, both club pages and the full competition schedule page.
+- Added a structured match-row parser that extracts source event IDs, participant names, local kickoff, timezone-converted UTC kickoff, and available score/status fields.
+- Added a quarantine collector and hourly GitHub Actions workflow. Raw HTML and normalized fixtures are retained as a run artifact.
 - The checks require the manual-reporter and no-association-link statements, plus the exact fixture's participants, date and local kickoff.
 - Added the source to the CLI, live-smoke workflow, manual qualification workflow and manual source-switch menu.
-- The source is qualification-only. No canonical ingestion, predictions or model training are enabled.
+- The source is enabled for qualification and quarantine collection only. No canonical ingestion, predictions or model training are enabled.
 
 ## Production decision
 
-**Do not enable automated production collection yet.** The public API is advertised, but the actual endpoint contract, pagination, update semantics, coverage, and stable match identifiers are not documented on the public API page. A documented API route or an approved and tested page/ICS collector is required before collection can be promoted.
+**Quarantine collection is enabled for the First division Voetbal Vlaanderen, Men 2026/27 page only.** The collector uses the public structured match rows, extracts stable event IDs and team identities, converts local kickoff timestamps using the Europe/Brussels timezone, preserves raw HTML hashes, and stores normalized fixtures outside canonical storage. An hourly workflow refreshes the quarantine snapshot.
 
-For Layer 9, retain this as a high-value independently maintained manual source and add its event evidence to the next source-lineage review. Its publisher independence from the associations is verified; its independence from SportsAPI Pro remains unknown.
+The advertised REST API remains undocumented, so the collector uses the public competition page rather than the API. Coverage is limited to the selected competition page and must not be generalized to all Belgian competitions. Match-result adjudication, forfeits, postponed fixtures and longer-term freshness still need larger-sample validation.
+
+For Layer 9, retain this as a high-value independently maintained manual source and add its event evidence to the next source-lineage review. Its publisher independence from the associations is verified; its independence from SportsAPI Pro remains unknown. Canonical ingestion and model use remain disabled.
