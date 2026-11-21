@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "Public-source observations for sampled temporal-status anomalies and targeted broad schedule/publisher checks. Expanded on 21 November 2026 with nineteen additional fixtures from official club, association and competition schedules and corroborating local reporting. This file intentionally contains no provider event IDs.",
+  "description": "Public-source observations for sampled temporal-status anomalies and targeted broad schedule/publisher checks. Expanded on 21 November 2026 with twenty additional fixtures from official club, association and competition schedules and corroborating local reporting. This file intentionally contains no provider event IDs.",
   "cases": [
     {
       "fixture": {
@@ -6621,6 +6621,154 @@
               "retrieved_at_utc": "2026-11-21T06:14:39Z",
               "observed_value": "Final score 2–1 to Central Argentino",
               "observation_note": "The post-match report confirms the fixture was completed; provider snapshot status 'notstarted' was appropriate before kickoff."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "Ludogorets II",
+        "away_team_name": "FC Marek 1915 Dupnitsa",
+        "tournament_name": "Vtora Liga",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "bfu-tournaments",
+              "source_family_id": "unresolved:bfu-tournaments",
+              "url": "https://bfu-tournaments.com/news/siediiski-naznaceniia-mr-bit-vtora-liga-17-krieg",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:25:01Z",
+              "observed_value": "ПФК Лудогорец 1945 II",
+              "observation_note": "Official Bulgarian Football Union appointments list uses the registered club name with PFK prefix and 1945."
+            },
+            {
+              "source_id": "vtoraliga",
+              "source_family_id": "unresolved:bfu-tournaments",
+              "url": "https://vtoraliga.bg/15352-marek-gostuva-v-razgrad-obyaven-e-sadiyskiat-naryad/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:25:01Z",
+              "observed_value": "ПФК Лудогорец 1945 II",
+              "observation_note": "Official Vtora Liga page uses the same formal club label."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "bfu-tournaments",
+              "source_family_id": "unresolved:bfu-tournaments",
+              "url": "https://bfu-tournaments.com/news/siediiski-naznaceniia-mr-bit-vtora-liga-17-krieg",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:25:01Z",
+              "observed_value": "ФК МАРЕК 1915",
+              "observation_note": "Official federation list uses the registered name; provider adds the city 'Dupnitsa'."
+            },
+            {
+              "source_id": "marek1915",
+              "source_family_id": "unresolved:marek1915",
+              "url": "https://marek1915.com/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:25:01Z",
+              "observed_value": "Марек 1915 (Дупница)",
+              "observation_note": "Official Marek club site identifies the club as Marek 1915 from Dupnitsa."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "bfu-tournaments",
+              "source_family_id": "unresolved:bfu-tournaments",
+              "url": "https://bfu-tournaments.com/news/siediiski-naznaceniia-mr-bit-vtora-liga-17-krieg",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:25:01Z",
+              "observed_value": "Mr Bit Втора лига — 17-и кръг",
+              "observation_note": "Official federation labels the competition 'Mr Bit Vtora Liga'; provider omits the sponsor prefix."
+            },
+            {
+              "source_id": "vtoraliga",
+              "source_family_id": "unresolved:bfu-tournaments",
+              "url": "https://vtoraliga.bg/15352-marek-gostuva-v-razgrad-obyaven-e-sadiyskiat-naryad/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:25:01Z",
+              "observed_value": "Втора лига",
+              "observation_note": "Official league page identifies the same Vtora Liga competition."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "bfu-tournaments",
+              "source_family_id": "unresolved:bfu-tournaments",
+              "url": "https://bfu-tournaments.com/news/siediiski-naznaceniia-mr-bit-vtora-liga-17-krieg",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:25:01Z",
+              "observed_value": "Разград, Bulgaria",
+              "observation_note": "Official schedule identifies Ludogorets II as the home club in Razgrad, Bulgaria."
+            },
+            {
+              "source_id": "marek1915",
+              "source_family_id": "unresolved:marek1915",
+              "url": "https://marek1915.com/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:25:01Z",
+              "observed_value": "Dupnitsa, Bulgaria",
+              "observation_note": "Official Marek club site identifies the away club's Bulgarian location."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "bfu-tournaments",
+              "source_family_id": "unresolved:bfu-tournaments",
+              "url": "https://bfu-tournaments.com/news/siediiski-naznaceniia-mr-bit-vtora-liga-17-krieg",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:25:01Z",
+              "observed_value": "Saturday 21 November 2026, 14:30 Bulgarian local time (EET, UTC+02:00)",
+              "observation_note": "14:30 EET converts to 12:30 UTC, matching the provider timestamp."
+            },
+            {
+              "source_id": "vtoraliga",
+              "source_family_id": "unresolved:bfu-tournaments",
+              "url": "https://vtoraliga.bg/15352-marek-gostuva-v-razgrad-obyaven-e-sadiyskiat-naryad/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:25:01Z",
+              "observed_value": "21 November 2026, 14:30 local time",
+              "observation_note": "Official Vtora Liga page confirms the same local kickoff."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "bfu-tournaments",
+              "source_family_id": "unresolved:bfu-tournaments",
+              "url": "https://bfu-tournaments.com/news/siediiski-naznaceniia-mr-bit-vtora-liga-17-krieg",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:25:01Z",
+              "observed_value": "Refereeing appointments published 19 November for the upcoming 17th round; match listed 21 November",
+              "observation_note": "The official federation's upcoming-round appointments confirm the fixture was scheduled; retrieval preceded kickoff."
+            },
+            {
+              "source_id": "marek1915",
+              "source_family_id": "unresolved:marek1915",
+              "url": "https://marek1915.com/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:25:01Z",
+              "observed_value": "Official club news on 20 November: squad travelled for the Ludogorets II away fixture",
+              "observation_note": "The official club's pre-match news confirms the fixture remained scheduled before kickoff."
             }
           ]
         }
