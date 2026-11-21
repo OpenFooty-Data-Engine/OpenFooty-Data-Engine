@@ -241,3 +241,36 @@ The old `pending_fixture_count=0` value counts missing record objects only. It m
 - No source family is yet technically verified independent of SportsAPI Pro (0/55).
 - Every one of the 548 sampled strata has one selected event, so within-stratum variance and conventional design-based confidence intervals remain not estimable.
 - The evidence reconstruction and reporting change made zero provider requests. The source remains enabled for qualification only; no operation allowlist, canonical ingestion, or prediction use was changed.
+
+
+## Continuation update — 50-case evidence packet and private rebuild (21 November 2026)
+
+The public evidence packet has expanded to 50 sampled fixtures and 59 source-family IDs. The lineage register maps all 59/59 IDs. All 59 families remain classified as upstream-independence **unknown**; no independent-source credit is inferred from official publisher status or separate domains.
+
+The private six-field report was rebuilt offline in [workflow run #44873705290](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44873705290), artifact ID `14695255718`, SHA-256 digest:
+
+`58ca4e69b6bfeed1dc91b22d5b9df9c9443f1e55a7827766e7f0f30f51dd1bf2`
+
+### Updated field-level coverage
+
+| Measure | Count |
+|---|---:|
+| Sampled fixtures | 548 |
+| Fixtures with at least one checked field | 50 |
+| Fixtures with all six fields checked | 47 |
+| Fixtures with partial field coverage | 3 |
+| Fixtures with no checked fields | 498 |
+| Total possible field outcomes | 3,288 |
+| Checked field outcomes | 297 |
+| `not_checked` field outcomes | 2,991 |
+
+The new KAS Eupen–Koninklijke Sporting Hasselt case records a kickoff mismatch: the official Belgian Pro League schedule shows 15:00 local CET, which converts to 14:00 UTC; the provider sample records 15:00 UTC. The away-team label is an alias, not a mismatch.
+
+The Marconi Stallions–Sydney Olympic status remains uncertain because the official pages captured for the audit establish the planned fixture but not its post-kickoff state. Baynounah–Legentus and Dibba Al-Hisn–Dibba include documented publisher-name aliases.
+
+The original frame and sample remain unchanged:
+
+- Frame: 6,149 events; SHA-256 `d4c4dc263e694bfea6598f36ff942188bad9ef1e1fcc85a5d3556cb675eb2fec`.
+- Sample: 548 fixtures; seed `20261120`; manifest SHA-256 `466868e1c84c2a2ec4a7c3fb9ae12775980450be3b5c90a4b0391fdbbc0f0400`.
+
+All 548 strata still have one selected event, so design-based confidence intervals remain not estimable. The report makes no global accuracy claim. The offline rebuild made zero provider requests; SportsAPI Pro remains qualification-only, with no canonical ingestion or prediction use. Layer 9 remains **IN PROGRESS**.
