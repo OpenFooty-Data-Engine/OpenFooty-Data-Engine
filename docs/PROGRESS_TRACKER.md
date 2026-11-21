@@ -737,3 +737,15 @@ Remaining priority: generate a current-season provider × competition × dataset
 - FSHF's Partizani U17 and KFF Vllaznia PDFs contain 00:00 or ambiguous status fields; these remain uncertain, not forced into a mismatch.
 - The 548 strata still have one selected event each; confidence intervals remain not estimable. No global accuracy claim is made.
 - Offline rebuild made zero provider requests. SportsAPI Pro remains enabled for qualification only; no allowlist change, canonical ingestion or prediction use was made. Layer 9 remains IN PROGRESS.
+
+
+### Layer 9 execution update — 65-case evidence and scheduled-capture reliability (21 November 2026, 09:38 EAT)
+
+- Re-inspected the latest private artifact from workflow [#44874851702](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44874851702), artifact ID `14694914965`, SHA-256 `65ce2d0f0f4d881597a9e3f6a32c998dce783d3ecf93ddfdb3b81a76cdc1419d`.
+- Frozen design unchanged: 6,149-event frame, 548-event sample, seed `20261120`, frame SHA-256 `d4c4dc263e694bfea6598f36ff942188bad9ef1e1fcc85a5d3556cb675eb2fec`, manifest SHA-256 `466868e1c84c2a2ec4a7c3fb9ae12775980450be3b5c90a4b0391fdbbc0f0400`.
+- Evidence coverage is now 65/548 fixtures with any checked field; 62 fully checked, 3 partial, 483 with no checked fields. There are 387/3,288 populated field outcomes and 2,901 `not_checked`.
+- Source-family register is complete at 71/71 IDs, but verified independent families remain 0. The provider's retained payloads have no event-level upstream identifier; no independence is inferred from separate websites or official publisher status.
+- Status adjudications: 34 classified (24 scheduled, 6 postponed, 3 awarded, 1 walkover); 514 unclassified. Confidence intervals remain not estimable because the frozen design has one selected event per stratum.
+- The 06:00 UTC freshness run was not visible by 06:38 UTC / 09:38 EAT. GitHub documents that schedule events can be delayed or dropped during high load, especially at the start of an hour. The associated workflow is being moved from minute 00 to minute 17 while preserving the two daily captures and 30-request-per-run full-pagination budget. No manual dispatch was made.
+- Global and SportsAPI Pro switches remain ON; the provider operation allowlist remains `qualification` for Issue #253. No collection, canonical ingestion, training, prediction use, model weights or production data were changed.
+- No separate legal-review milestone is introduced. Technical upstream lineage remains an evidence gap, not a legal-review work item. Layer 9 remains IN PROGRESS pending the 483 fixtures without evidence, the 3 partial records, and technical independence findings.
