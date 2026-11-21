@@ -24,9 +24,10 @@ SOURCE_ID = "sportsapipro"
 OPERATION = "qualification"
 MAX_DETAIL_REQUESTS = 40
 MIN_REQUEST_INTERVAL_SECONDS = 1.0
-USER_AGENT = "OpenFooty-Data-Engine/0.1 (+https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine)"
+USER_AGENT = "OpenFooty-Data-Engine/0.1 (+https://github.com/CyGhJa002/OpenFooty-Data-Engine)"
 API_BASES = (
     "https://api.sportsapipro.com/v2/football/match/{event_id}",
+    "https://api.sportsapipro.com/v2/football/api/match/{event_id}",
     "https://v2.football.sportsapipro.com/api/match/{event_id}",
 )
 VERIFICATION_FIELDS = (
@@ -339,6 +340,7 @@ def run_probe(
     report.update({
         "remaining_unprobed_candidates": len(candidates),
         "selected_event_count": len(selected),
+        "remaining_after_this_run": max(0, len(candidates) - len(selected)),
         "selected_event_ids": [str(item["event_id"]) for item in selected],
         "previously_attempted_event_count": len(already_attempted),
     })
