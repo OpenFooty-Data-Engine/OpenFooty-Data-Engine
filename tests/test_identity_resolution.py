@@ -160,6 +160,65 @@ def test_uncertain_kickoff_holds_fixture_identity():
     assert fixture["canonical_id"] is None
 
 
+def test_iso_country_code_resolves_name_variants_and_retains_aliases():
+    first = _sample("100")
+    second = _sample("101")
+    first["country_alpha2"] = "BA"
+    first["country_name"] = "Bosnia & Herzegovina"
+    second["country_alpha2"] = "BA"
+    second["country_name"] = "Bosnia and Herzegovina"
+    records = [
+        _record("100", country=("match", "Bosnia & Herzegovina")),
+        _record("101", country=("match", "Bosnia and Herzegovina")),
+    ]
+
+    register, queue, summary = _build([first, second], records)
+    country = next(
+        item for item in register["entities"]
+        if item["entity_type"] == "country"
+    )
+    assert country["source_native_id"] == "BA"
+    assert country["canonical_id"] == "country:BA"
+    assert country["resolution_status"] == "evidence_supported"
+    assert set(country["alias_names"]) >= {
+        "Bosnia & Herzegovina",
+        "Bosnia and Herzegovina",
+    }
+    assert summary["register_counts_by_entity_type"]["country"] == 1
+    assert not any(item["entity_type"] == "country" for item in queue["items"])
+
+
+def test_nonstandard_england_code_is_held_for_explicit_crosswalk():
+    sample = _sample()
+    sample["country_alpha2"] = "EN"
+    sample["country_name"] = "England"
+    register, queue, _ = _build(
+        [sample],
+        [_record(country=("match", "England"))],
+    )
+
+    assert not any(item["entity_type"] == "country" for item in register["entities"])
+    country = next(item for item in queue["items"] if item["entity_type"] == "country")
+    assert country["source_native_id"] == "EN"
+    assert country["resolution_status"] == "alias_review"
+    assert country["canonical_id"] is None
+
+
+def test_fixture_queue_includes_field_level_outcomes():
+    register, queue, _ = _build(
+        [_sample()],
+        [_record(kickoff=("uncertain", None))],
+    )
+    fixture = next(item for item in queue["items"] if item["entity_type"] == "fixture")
+    assert fixture["kickoff_verification_outcome"] == "uncertain"
+    assert fixture["identity_field_outcomes"] == {
+        "home_team": "match",
+        "away_team": "match",
+        "competition": "match",
+        "country": "match",
+    }
+
+
 def test_original_fixture_observation_is_preserved_and_hashed():
     sample = _sample()
     _, queue, _ = _build([sample], [_record()])
