@@ -100,7 +100,8 @@ def test_field_estimate_uses_stratified_fpc_and_singleton_census():
     assert result["status"] == "ESTIMABLE"
     assert result["estimate"] == pytest.approx(1.0)
     assert result["variance"] == pytest.approx(0.0)
-    assert result["confidence_interval_95"] == [1.0, 1.0]
+    assert result["confidence_interval_95"] is None
+    assert result["confidence_interval_status"] == "NOT_REPORTED_SMALL_SAMPLE_OR_ZERO_ESTIMATED_VARIANCE"
 
 
 def test_nontrivial_field_variance_is_finite_and_bounded():
@@ -116,5 +117,5 @@ def test_nontrivial_field_variance_is_finite_and_bounded():
     )
     assert result["status"] == "ESTIMABLE"
     assert result["variance"] >= 0
-    assert 0 <= result["confidence_interval_95"][0] <= 1
-    assert 0 <= result["confidence_interval_95"][1] <= 1
+    assert result["confidence_interval_95"] is None
+    assert result["confidence_interval_status"] == "NOT_REPORTED_SMALL_SAMPLE_OR_ZERO_ESTIMATED_VARIANCE"
