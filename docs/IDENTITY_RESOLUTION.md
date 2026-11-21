@@ -54,3 +54,41 @@ The test suite verifies that:
 8. the manifest and verification-record event IDs must match exactly;
 9. the process reports zero provider requests;
 10. explicit documented-alias claims require same-event/rescheduled-event context and cover every observed name; conflicts and insufficient context remain held.
+
+
+## External official competition-season evidence
+
+The optional `external_season_evidence` packet is a separate, manually curated input to
+`build_identity_resolution_outputs`. It is not fixture-field evidence and is never
+constructed from SportsAPI Pro match-detail metadata.
+
+Packet shape:
+
+- `schema_version: 1`
+- `evidence: []`, containing one accepted record per exact source-native
+  `tournament_id`
+- exact `source_native_competition_id`, `source_native_tournament_name`, and
+  `country_alpha2` matching the frozen sample
+- explicit `season_label`
+- `publisher_name` and `publisher_type` (`league`, `federation`,
+  `association`, or `competition_organizer`)
+- `source_family_id`, HTTPS `source_url`, and timezone-aware
+  `retrieved_at_utc`
+- `official_source_verified: true`, `review_status: accepted`, reviewer identity,
+  timezone-aware review timestamp, and a concise evidence note
+
+The validator rejects unknown tournament IDs, mismatched country/competition/name,
+duplicate tournament records, non-HTTPS URLs, missing provenance, unreviewed claims,
+and timestamps without timezones. It hashes the complete packet for audit traceability.
+
+A validated season claim becomes a canonical `competition_season` register entry only
+when the exact tournament scope matches and the associated canonical competition and
+country are already evidence-supported. The internal season key is deterministic and
+scoped to that canonical competition plus the explicit season label. If either parent
+identity is unresolved, the season evidence remains in the queue as
+`source_metadata_observed_unmapped`.
+
+External official season evidence does **not** establish upstream data independence:
+`independence_status` remains `unknown`. It does not make fixture observations
+prediction-ready, authorize ingestion or training, alter the frozen sample, or issue
+provider requests. No season label or ID is inferred from dates or names.
