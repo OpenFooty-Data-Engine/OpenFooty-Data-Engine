@@ -57,6 +57,20 @@ All 50 source families observed in the latest audit have received a page-level r
 
 **Critical distinction:** a page can be on an official federation or league domain and publish genuine fixture information without proving that its data is independent of SportsAPI Pro's upstream provider. All 50 observed source families remain tagged `unresolved:*`; all evidence rows currently have independence status `unknown`. Therefore, none is promoted to `verified_independent` in this review.
 
+### SportsAPI Pro upstream disclosure and rights boundary
+
+A fresh first-party review of the provider's public documentation confirms that the football V2 upstream is still **unnamed**:
+
+- The [changelog](https://docs.sportsapipro.com/changelog) says V1, V2 and V3 are independent API versions sourced from different providers, but does not identify those providers by name.
+- The same changelog names **bet365 (provider 1)** as the sole provider for the documented odds WebSocket route. That disclosure is explicitly about odds; it is **not** evidence that bet365 supplies fixture, score or match-detail data. Do not map bet365 as the V2 fixture upstream.
+- The [Football V2 match endpoint reference](https://docs.sportsapipro.com/api-reference/football-v2/match) documents match, team, tournament, season, venue and status fields but does not expose a named upstream-publisher identifier in its example response.
+- The [Terms of Service](https://sportsapipro.com/terms), last updated 1 September 2026, describe SportsAPI Pro as an aggregator combining public sources, original data processing and licensed third-party providers. The terms do not name the fixture-data providers and instruct customers not to attribute data to a third-party provider in public products or documentation unless agreed in writing.
+- The [Data Rights summary](https://docs.sportsapipro.com/data-rights), last modified 24 October 2026, permits private retention of raw responses for audit/provenance/reproducibility and internal provenance metadata, but prohibits publishing or sharing raw responses in bulk. It also says provenance metadata is for the internal chain, not public third-party attribution.
+
+The private repository visibility was verified during this review. Raw responses and detailed provenance remain in private GitHub artifacts; no raw payloads are being published as public datasets. The current 40-response match-detail probe exposed `source=live`, `feedLocked=false` and `timezone.source=auto`, but no named event-level upstream. Those fields are not provider identities.
+
+**Decision:** no upstream provider is identified for V2 fixture/match data. The odds-only bet365 disclosure cannot be reused as fixture lineage. Keep all 50 source-family independence statuses `unknown` until provider-side written disclosure or match-specific independently sourced evidence establishes the upstream chain.
+
 | Source family | Page-level observation | Provenance decision |
 |---|---|---|
 | `unresolved:fshf-official` — [FSHF](https://fshf.org/garat/?query=matches) | The FSHF site exposes a competitions/matches area. The page returned a dynamic loading state rather than a complete match table in the scrape. | Federation publisher appears identifiable; fixture-level page extraction incomplete; upstream independence unknown. |
