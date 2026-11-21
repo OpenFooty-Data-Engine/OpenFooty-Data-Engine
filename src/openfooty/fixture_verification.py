@@ -92,6 +92,12 @@ def _validate_event_context(
     """
     if context is None:
         return {"status": "not_assessed"}
+    if (
+        isinstance(context, dict)
+        and context.get("status") == "not_assessed"
+        and set(context).issubset({"status", "reason", "identity_match_basis"})
+    ):
+        return {"status": "not_assessed"}
     if not isinstance(context, dict):
         raise ValueError("evidence.event_context must be an object")
 
