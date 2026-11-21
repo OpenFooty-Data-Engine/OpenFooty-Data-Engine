@@ -21,7 +21,7 @@ PACKET = (
 def test_public_evidence_packet_has_unique_fixture_keys_and_valid_fields():
     packet = json.loads(PACKET.read_text(encoding="utf-8"))
     cases = packet["cases"]
-    assert len(cases) == 54
+    assert len(cases) == 57
 
     keys = []
     source_families = {}
@@ -81,7 +81,7 @@ def test_packet_has_expected_publisher_family_count_after_alias_grouping():
         for result in case["field_results"].values()
         for evidence in result.get("evidence", [])
     }
-    assert len(families) == 62
+    assert len(families) == 67
 
 
 
@@ -101,6 +101,20 @@ def test_new_official_fixture_cases_preserve_alias_and_uncertainty_outcomes():
     assert dibba["away_team"]["outcome"] == "alias_only"
     assert dibba["competition"]["outcome"] == "alias_only"
     assert dibba["status"]["outcome"] == "match"
+
+    spartak = cases["FK Spartak Varna"]["field_results"]
+    assert spartak["home_team"]["outcome"] == "alias_only"
+    assert spartak["away_team"]["outcome"] == "alias_only"
+    assert spartak["kickoff_utc"]["outcome"] == "match"
+
+    bermuda = cases["Devonshire Cougars"]["field_results"]
+    assert bermuda["kickoff_utc"]["outcome"] == "match"
+    assert bermuda["status"]["outcome"] == "uncertain"
+
+    orient = cases["Oriente Petrolero"]["field_results"]
+    assert orient["away_team"]["outcome"] == "alias_only"
+    assert orient["kickoff_utc"]["outcome"] == "match"
+    assert orient["status"]["outcome"] == "match"
 
     sloga_case = cases["FK Sloga Doboj U17"]
     assert sloga_case["fixture"]["tournament_name"] == "Premijer omladinska liga BiH U-17"
@@ -148,6 +162,11 @@ def test_new_official_fixture_cases_preserve_alias_and_uncertainty_outcomes():
         "unresolved:kfchoutvenne",
         "unresolved:skroeselare",
         "unresolved:fkigman",
+        "unresolved:chernomorepfc",
+        "unresolved:bermudafa",
+        "unresolved:royalgazette",
+        "unresolved:orientepetrolero",
+        "unresolved:diez",
     }.issubset(new_families)
 
 
