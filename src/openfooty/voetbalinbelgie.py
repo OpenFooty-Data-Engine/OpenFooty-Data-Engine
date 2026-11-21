@@ -49,6 +49,7 @@ class _MatchRowParser(HTMLParser):
                 "score_home": None,
                 "score_away": None,
                 "date_from_link": None,
+                "source_event_path": None,
             }
             self.cell = None
         if self.row is None:
@@ -87,6 +88,7 @@ class _MatchRowParser(HTMLParser):
             match = re.search(r"/wedstrijd/(\d+)/(\d{2}-\d{2}-\d{4})-", href)
             if match:
                 self.row["source_event_id"] = match.group(1)
+                self.row["source_event_path"] = href
                 self.row["date_from_link"] = datetime.strptime(match.group(2), "%d-%m-%Y").date().isoformat()
 
     def handle_data(self, data: str) -> None:
@@ -149,7 +151,7 @@ def parse_match_rows(
             {
                 "source_id": SOURCE_ID,
                 "source_event_id": event_id,
-                "source_event_url": f"https://www.voetbalinbelgie.be/en/wedstrijd/{event_id}/",
+                "source_event_url": "https://www.voetbalinbelgie.be" + row["source_event_path"],
                 "competition": competition_name,
                 "season": season,
                 "home_team": row["home_team"],
