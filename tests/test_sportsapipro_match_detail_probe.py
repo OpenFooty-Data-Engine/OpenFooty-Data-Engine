@@ -89,6 +89,7 @@ def detail_payload(sample):
             "status": {"type": sample["status"]},
             "startTimestamp": sample["kickoff_timestamp"],
             "sourceMetadata": {"provider": "opaque-upstream"},
+            "odds": {"provider": "bookmaker-17", "source": "bookmaker-feed"},
         },
     }
 
@@ -119,8 +120,17 @@ def test_probe_uses_full_bounded_rotation_and_records_provenance_fields(tmp_path
     assert report["successful_detail_responses"] == 40
     assert report["remaining_after_this_run"] == 10
     assert report["provenance_field_events"] == 40
+    assert report["api_version"] == "v2"
+    assert report["documented_match_detail_endpoint_template"] == "https://api.sportsapipro.com/v2/football/api/match/{event_id}"
+    assert report["candidate_event_level_provenance_found"] is True
+    assert report["explicit_upstream_provider_identified"] is False
     assert len(calls) == 40
+    assert all("/v2/football/api/match/" in url for url, _timeout in calls)
     assert "match.sourceMetadata.provider" in report["provenance_key_paths_seen"]
+    assert "sourceDescriptor.provider" in report["provenance_key_paths_seen"]
+    assert "sourceMetadata.provider" in report["event_level_candidate_provenance_paths_seen"]
+    assert "odds.provider" in report["excluded_non_lineage_provider_paths_seen"]
+    assert all("odds" not in path for path in report["event_level_candidate_provenance_paths_seen"])
     saved = json.loads((tmp_path / "out" / "match_detail_probe_report.json").read_text())
     assert saved["results"][0]["identifier_candidates"]["customId"].startswith("custom-")
     assert saved["results"][0]["identifier_candidates"]["season.id"] == 777
@@ -224,10 +234,7 @@ def test_probe_reports_missing_credential_without_sending_requests(tmp_path, mon
 
 
 
-def test_probe_falls_back_to_alternate_documented_match_route(tmp_path, monkeypatch):
-    from io import BytesIO
-    from urllib.error import HTTPError
-
+def test_probe_uses_documented_v2_match_detail_endpoint(tmp_path, monkeypatch):
     manifest_path, records_path, sample = build_inputs(tmp_path, count=1)
     monkeypatch.setattr(source_control, "require_source_operation", lambda *_a, **_k: None)
     monkeypatch.setattr(probe_module.time, "sleep", lambda *_a: None)
@@ -235,23 +242,21 @@ def test_probe_falls_back_to_alternate_documented_match_route(tmp_path, monkeypa
 
     def opener(request, timeout=25):
         calls.append(request.full_url)
-        if "/v2/football/match/" in request.full_url:
-            raise HTTPError(request.full_url, 404, "Not Found", {}, BytesIO(b"not found"))
         return FakeResponse(detail_payload(sample[0]))
 
     report = run_probe(
         manifest_path=manifest_path,
         records_path=records_path,
-        output_dir=tmp_path / "fallback",
+        output_dir=tmp_path / "documented-v2",
         max_requests=4,
         api_key="test-key",
         opener=opener,
     )
 
-    assert report["provider_requests_attempted"] == 2
+    assert report["provider_requests_attempted"] == 1
     assert report["successful_detail_responses"] == 1
     assert report["decision"] == "MATCH_DETAIL_PROBE_COMPLETE"
-    assert "/v2/football/api/match/" in calls[1]
+    assert calls == ["https://api.sportsapipro.com/v2/football/api/match/10000"]
 
 
 def test_probe_stops_on_authentication_or_quota_failure(tmp_path, monkeypatch):

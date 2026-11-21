@@ -25,11 +25,9 @@ OPERATION = "qualification"
 MAX_DETAIL_REQUESTS = 40
 MIN_REQUEST_INTERVAL_SECONDS = 1.0
 USER_AGENT = "OpenFooty-Data-Engine/0.1 (+https://github.com/CyGhJa002/OpenFooty-Data-Engine)"
-API_BASES = (
-    "https://api.sportsapipro.com/v2/football/match/{event_id}",
-    "https://api.sportsapipro.com/v2/football/api/match/{event_id}",
-    "https://v2.football.sportsapipro.com/api/match/{event_id}",
-)
+API_VERSION = "v2"
+API_BASE_URL = "https://api.sportsapipro.com/v2/football"
+API_BASES = (f"{API_BASE_URL}/api/match/{{event_id}}",)
 VERIFICATION_FIELDS = (
     "home_team",
     "away_team",
@@ -39,6 +37,7 @@ VERIFICATION_FIELDS = (
     "status",
 )
 PROVENANCE_TERMS = ("source", "provider", "origin", "feed", "upstream", "vendor", "attribution")
+NON_LINEAGE_PROVIDER_CONTEXTS = {"odds", "bookmaker", "market", "betting", "price", "prices"}
 IDENTIFIER_PATHS = (
     "id",
     "customId",
@@ -157,6 +156,13 @@ def _identifier_candidates(event: dict) -> dict[str, Any]:
         for path in IDENTIFIER_PATHS
         if _path_value(event, path) is not None
     }
+
+def _is_non_lineage_provider_path(path: str) -> bool:
+    segments = [
+        segment.split("[", 1)[0].casefold()
+        for segment in path.replace("]", "").split(".")
+    ]
+    return any(segment in NON_LINEAGE_PROVIDER_CONTEXTS for segment in segments)
 
 
 def _first_value(payload: dict, paths: tuple[str, ...]) -> Any:
@@ -286,6 +292,19 @@ def run_probe(
         "report_type": "sportsapipro_match_detail_qualification_probe",
         "source_id": SOURCE_ID,
         "operation": OPERATION,
+        "api_version": API_VERSION,
+        "documented_base_url": API_BASE_URL,
+        "documented_match_detail_endpoint_template": API_BASES[0],
+        "provider_documentation_context": {
+            "terms_url": "https://sportsapipro.com/terms",
+            "changelog_url": "https://docs.sportsapipro.com/changelog",
+            "match_endpoint_docs_url": "https://docs.sportsapipro.com/api-reference/football-v2/match",
+            "data_rights_url": "https://docs.sportsapipro.com/data-rights",
+            "aggregation_disclosed": True,
+            "named_upstream_providers_disclosed": False,
+            "version_policy": "Public changelog states V1, V2 and V3 are independent API versions sourced from different providers; this probe covers V2 only.",
+            "retention_boundary": "Raw responses and provenance metadata are retained for private internal audit only; no public raw-response redistribution.",
+        },
         "generated_at_utc": generated_at,
         "sample_run_id": sample_run_id,
         "previous_probe_run_id": previous_probe_run_id,
@@ -298,6 +317,10 @@ def run_probe(
         "results": [],
         "limitations": [
             "Match-detail responses come from SportsAPI Pro itself and are not independent corroboration.",
+            "SportsAPI Pro's public terms describe an aggregated service using public sources, original processing and licensed third-party providers, but do not name the upstream providers.",
+            "Its public changelog says V1, V2 and V3 are independently sourced versions; this probe examines V2 only.",
+            "Candidate source/provider/origin/feed keys are not proof of upstream identity; manual semantic review is required.",
+            "Odds, bookmaker, market and betting provider identifiers are excluded from event-level lineage candidates.",
             "customId and detailId are opaque candidate identifiers; no upstream source identity is inferred from them.",
             "Raw responses are retained only in this private qualification artifact; nothing is promoted to canonical storage or prediction use.",
         ],
@@ -433,6 +456,15 @@ def run_probe(
                 json_error = f"{type(error).__name__}: {error}"
         event = _event_object(payload) if payload is not None else {}
         provenance = _walk_provenance_fields(payload) if isinstance(payload, dict) else []
+        event_provenance_all = _walk_provenance_fields(event) if event else []
+        event_provenance = [
+            item for item in event_provenance_all
+            if not _is_non_lineage_provider_path(item["path"])
+        ]
+        excluded_non_lineage_provenance = [
+            item for item in event_provenance_all
+            if _is_non_lineage_provider_path(item["path"])
+        ]
         identifiers = _identifier_candidates(event)
         result = {
             "event_id": event_id,
@@ -443,6 +475,8 @@ def run_probe(
             "top_level_keys": sorted(payload.keys()) if isinstance(payload, dict) else [],
             "event_keys": sorted(event.keys()),
             "provenance_key_paths": provenance,
+            "event_level_candidate_provenance_paths": event_provenance,
+            "excluded_non_lineage_provider_paths": excluded_non_lineage_provenance,
             "identifier_candidates": identifiers,
             "same_provider_schedule_comparison": (
                 _same_provider_comparison(event, sample) if event else []
@@ -458,7 +492,7 @@ def run_probe(
         if event and status == 200:
             successful_ids.add(event_id)
             report["successful_detail_responses"] += 1
-            if provenance:
+            if event_provenance:
                 report["provenance_field_events"] += 1
         else:
             failed_ids.add(event_id)
@@ -477,6 +511,16 @@ def run_probe(
         item["path"]
         for result in report["results"]
         for item in result.get("provenance_key_paths", [])
+    })
+    all_event_level_provenance_paths = sorted({
+        item["path"]
+        for result in report["results"]
+        for item in result.get("event_level_candidate_provenance_paths", [])
+    })
+    all_excluded_non_lineage_paths = sorted({
+        item["path"]
+        for result in report["results"]
+        for item in result.get("excluded_non_lineage_provider_paths", [])
     })
     if endpoint_resolution_failed:
         decision = "MATCH_DETAIL_ENDPOINT_NOT_RESOLVED"
@@ -499,12 +543,18 @@ def run_probe(
         "cumulative_successful_event_count": len(new_state["successful_event_ids"]),
         "cumulative_failed_event_count": len(new_state["failed_event_ids"]),
         "provenance_key_paths_seen": all_provenance_paths,
-        "explicit_event_level_source_attribution_found": bool(all_provenance_paths),
+        "event_level_candidate_provenance_paths_seen": all_event_level_provenance_paths,
+        "excluded_non_lineage_provider_paths_seen": all_excluded_non_lineage_paths,
+        "candidate_event_level_provenance_found": bool(all_event_level_provenance_paths),
+        "explicit_upstream_provider_identified": False,
     })
-    if not all_provenance_paths:
+    if not all_event_level_provenance_paths:
         report["limitations"].append(
-            "No source/provider/origin/feed/upstream/vendor/attribution key was found in the response payload fields inspected in this run."
+            "No event-level candidate source/provider/origin/feed/upstream/vendor/attribution key was found in the match object inspected in this run."
         )
+    report["limitations"].append(
+        "No upstream provider is identified automatically from candidate key names; a human must inspect the private raw response and provider documentation."
+    )
     _write_json(root / "match_detail_probe_report.json", report)
     _write_json(root / "probe_state.json", new_state)
     return report
