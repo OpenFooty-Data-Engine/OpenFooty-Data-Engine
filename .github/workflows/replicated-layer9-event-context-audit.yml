@@ -61,6 +61,11 @@ on:
       - "data/public_evidence/fixture_anomaly_observations_2026-11-21_event_context_v6.json"
       - "data/public_evidence/fixture_anomaly_observations_2026-11-21_event_context_v7.json"
       - "data/public_evidence/fixture_anomaly_observations_2026-11-21_event_context_v8.json"
+      - "data/public_evidence/fixture_anomaly_observations_2026-11-21_event_context_v9.json"
+      - "data/public_evidence/source_lineage_registry_2026-11-21.json"
+      - "src/openfooty/source_lineage.py"
+      - "scripts/validate_source_lineage_registry.py"
+      - "tests/test_source_lineage.py"
 
 permissions:
   actions: read
@@ -87,7 +92,7 @@ jobs:
       PROBE_SAMPLE_RUN_ID: ${{ github.event.inputs.probe_sample_run_id || (github.event_name == 'issue_comment' && '44894720364') || '' }}
       UPSTREAM_WORKFLOW_RUN_ID: ${{ github.event.workflow_run.id || '' }}
       OUTPUT_DIR: data/replicated-stratified-event-context-audit
-      EVIDENCE_PACKET: data/public_evidence/fixture_anomaly_observations_2026-11-21_event_context_v8.json
+      EVIDENCE_PACKET: data/public_evidence/fixture_anomaly_observations_2026-11-21_event_context_v9.json
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -230,7 +235,7 @@ jobs:
             --output "$OUTPUT_DIR/probe_state_validated.json"
 
       - name: Preserve versioned source-context packet
-        run: cp "$EVIDENCE_PACKET" "$OUTPUT_DIR/source_event_context_packet_v8.json"
+        run: cp "$EVIDENCE_PACKET" "$OUTPUT_DIR/source_event_context_packet_v9.json"
       - name: Build private six-field verification template
         run: >-
           python scripts/build_fixture_verification_template.py
@@ -243,6 +248,12 @@ jobs:
           --evidence-packet "$EVIDENCE_PACKET"
           --output-packet "$OUTPUT_DIR/matched_public_evidence_packet.json"
           --output-report "$OUTPUT_DIR/public_evidence_join_report.json"
+      - name: Validate source-family lineage and provider-independence safeguards
+        run: >-
+          python scripts/validate_source_lineage_registry.py
+          --evidence-packet "$OUTPUT_DIR/matched_public_evidence_packet.json"
+          --registry data/public_evidence/source_lineage_registry_2026-11-21.json
+          --output "$OUTPUT_DIR/source_lineage_validation.json"
       - name: Build private verification records with derived event-context states
         run: >-
           python scripts/build_fixture_verification_records.py
