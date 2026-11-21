@@ -156,7 +156,61 @@ This is a generic written sourcing statement, not the requested upstream disclos
 | `rethnea` | 5 | `rethnea.gr` | Domain appears to be a regional Greek news publisher, but the exact legal publisher and relationship to the source-family label have not yet been established. |
 | `sportinglagos` | 4 | `www.sportinglagos.com`, `www.instagram.com` | The observed family combines a website and social account; the legal publisher/club operator and whether both sources are controlled by the same entity remain to be verified. |
 
-## Remaining 11 source families — not yet individually reviewed
+
+## Fifth-pass publisher identity findings
+
+| Source family | Observations | Domains | Publisher identity finding | Status |
+|---|---:|---|---|---|
+| `ntr-zacatecas` | 5 | `embed-rech-01.dialog.cm` | The embedded document path identifies NTR Medios. NTR Zacatecas's privacy notice identifies TV Zac, S.A. de C.V. as the responsible publisher for NTR media properties. The observed `dialog.cm` host is a technical delivery/embedding domain, not itself established as the publisher. | Publisher identified; technical-host relationship unresolved |
+| `360flashgramshit` | 2 | `360flashgramshit.com` | Local Gramsh Albanian news site with sports coverage. The site publishes local football reports, but the legal operator is not disclosed on the pages reviewed. | Media category identified; legal publisher unresolved |
+| `checklive` | 2 | `checklive.com` | CheckLive is a live-score, predictions and betting-activity platform. It describes its own internal prediction/market calculations but does not disclose the upstream source of fixture/result records. | Platform identity verified; upstream role unknown |
+| `csasteaua` | 2 | `www.csasteaua.ro` | Clubul Sportiv al Armatei “Steaua București” (CSA Steaua București), official sports-club website owned and administered by the club. | Publisher verified; upstream independence unknown |
+| `epo` | 2 | `www.epo.gr` | Hellenic Football Federation (HFF/EPO), national governing association. FIFA lists `epo.gr` as its official website. | Publisher verified; upstream independence unknown |
+| `fmf-official` | 2 | `fmf.mx` | Federación Mexicana de Fútbol Asociación, A.C. (FMF), national governing association. Its official site identifies the institution and its role in Mexican football. | Publisher verified; upstream independence unknown |
+| `insport` | 2 | `www.insport.gr` | INSPORT.GR is a Greek sports-news and live-broadcast listing site; its pages refer users to ORASI.TV for live broadcasts. The legal publisher/operator was not identified. | Media category identified; legal publisher unresolved |
+| `sofascore` | 2 | `www.sofascore.com` | Sofascore is a live-score/statistics platform. Its corporate about page says it works with “top-tier data providers” for detailed statistics, so it is a downstream data platform rather than demonstrated independent primary publisher. | Platform identity verified; upstream providers undisclosed |
+| `sportnewsafrica` | 2 | `sportnewsafrica.com` | Sport News Africa (SNA), sports-media publisher; its privacy notice identifies Sport News Africa as the data controller/publisher. | Publisher verified as media; upstream independence unknown |
+| `eps-rethymnou` | 1 | `www.epsr.gr` | Ένωση Ποδοσφαιρικών Σωματείων Ρεθύμνου (Rethymno Football Clubs Association), regional association responsible for local league, cup and youth competitions. | Publisher verified; upstream independence unknown |
+| `frf` | 5 | `www.frf.ro` | Romanian Football Federation, national governing association. FIFA lists `frf.ro` as its official website. | Publisher verified; upstream independence unknown |
+
+### Evidence used for the fifth-pass classifications
+
+- NTR Zacatecas privacy notice: https://ntrzacatecas.com/aviso-de-privacidad/
+- 360flashgramshit local sports/news page: https://360flashgramshit.com/
+- CheckLive about page: https://checklive.com/about
+- CSA Steaua official terms and website: https://www.csasteaua.ro/termeni-si-conditii/ ; https://www.csasteaua.ro/
+- FIFA entry for Hellenic Football Federation: https://inside.fifa.com/associations/GRE/organisation
+- Mexican Football Federation about page: https://fmf.mx/sobre-la-federacion-mexicana-de-futbol/en
+- INSPORT.GR current sports-news page: https://www.insport.gr/index.asp
+- Sofascore corporate about page: https://corporate.sofascore.com/about
+- Sport News Africa privacy notice: https://sportnewsafrica.com/en/privacy.html
+- Rethymno Football Clubs Association official site: https://epsr.gr/
+- FIFA entry for Romanian Football Federation: https://inside.fifa.com/en/associations/ROU/organisation
+
+## Publisher identity / grouping follow-ups after 50-family review
+
+All 50 families have now been individually examined. The following issues remain open and must not be silently normalized:
+
+| Source family | Observations | Follow-up |
+|---|---:|---|
+| `bfu-tournaments` | 9 | Establish whether `bfu-tournaments.com` is BFU-operated and whether `vtoraliga.bg` is a separate third-party platform. |
+| `affa-pfl` | 7 | Split AFFA and PFL source IDs/domains unless a documented shared publisher/upstream relationship is provided. |
+| `australian-championship` | 12 | Separate the Football Australia competition publisher from the Monash Council domain appearing in the same family. |
+| `afa-argentina` | 6 | Resolve why the observed domain is `afa.com.ar` while FIFA lists `afa.org.ar` as the official association website. |
+| `rethnea` | 5 | Identify the legal publisher/operator of the regional Greek news site. |
+| `sportinglagos` | 4 | Verify the legal club/operator and whether the website and Instagram account are controlled by the same entity. |
+| `ntr-zacatecas` | 5 | Map the `dialog.cm` embed host to NTR Medios/TV Zac and determine whether it is merely a delivery host. |
+| `360flashgramshit` | 2 | Identify the legal publisher behind the local Gramsh news site. |
+| `insport` | 2 | Identify the legal publisher/operator of INSPORT.GR and its relationship to ORASI.TV. |
+| `sofascore` | 2 | Obtain the names of the “top-tier data providers” and the fields they supply. |
+| `checklive` | 2 | Obtain its upstream fixture/result sources; its internal prediction/market calculations do not establish fixture-data independence. |
+
+## Independence decision
+
+**No source-family independence promotion is justified.** All 50 families have a publisher-category review, but a genuine federation, league, club, media outlet or score platform can still republish data from SportsAPI Pro's upstream provider. Independence requires a documented, field-specific chain of custody and explicit provider disclosure—not just a different domain, official status, or matching event page.
+
+The SportsAPI Pro public terms remain generic and do not name upstreams. The written disclosure request is saved as a Gmail draft to `legal@sportsapipro.com`; it has not been sent. Until the provider responds and its claims are checked, keep the verified-independent count at **0/50** and preserve all production/model-use gates.
+
 
 
 
