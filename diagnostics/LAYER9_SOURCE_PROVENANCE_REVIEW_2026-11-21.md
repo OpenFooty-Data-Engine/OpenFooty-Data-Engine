@@ -42,7 +42,7 @@ The existing weighted mismatch rates are descriptive among decided adjudicated c
 
 ## Source provenance review
 
-Thirteen source pages across high-volume or high-value source families were inspected using Firecrawl. Exa was used to cross-check the statistical-methodology references. This is a page-level provenance screen, not an upstream lineage audit.
+Twenty-three source pages across high-volume or high-value source families were inspected using Firecrawl. Exa was used to cross-check the statistical-methodology references. This is a page-level provenance screen, not an upstream lineage audit.
 
 **Critical distinction:** a page can be on an official federation or league domain and publish genuine fixture information without proving that its data is independent of SportsAPI Pro's upstream provider. All 49 observed source families remain tagged `unresolved:*`; all evidence rows currently have independence status `unknown`. Therefore, none is promoted to `verified_independent` in this review.
 
@@ -62,6 +62,17 @@ Thirteen source pages across high-volume or high-value source families were insp
 | `unresolved:nzs` — [Nogometna zveza Slovenije](https://www.nzs.si/podrocja/novinarji/novice/pred-tekmo-koper-aluminij-431042) | The national association's 19 November preview states Koper vs Aluminij is scheduled for Monday 23 November 2026 at 17:30 local time. | Official association publication and event rescheduling evidence observed; upstream independence unknown. |
 | `unresolved:afa-argentina` — [AFA](https://www.afa.com.ar/441/posts/futbol-femenino-cronograma-para-la-quinta-fecha) | The cited page is dated 27 April 2026 and its extracted content includes earlier season fixtures/results, not a direct 21 November fixture schedule. | Official publisher identity apparent, but this page is not sufficient evidence for the sampled 21 November event; upstream independence unknown. |
 
+| `unresolved:bfu-tournaments` — [Bulgarian Football Union Tournaments](https://bfu-tournaments.com/news/siediiski-naznaceniia-mr-bit-vtora-liga-17-krieg) | The page states that the Bulgarian Football Union refereeing committee published appointments for round 17 and lists Ludogorets II vs Marek on 21 November 2026 at 14:30 Bulgarian time. | Strong direct fixture/appointment evidence; verify the portal's legal operator and upstream lineage before independence qualification. |
+| `unresolved:affa-pfl` — [AFFA](https://www.affa.az/index.php/news/misli-premyer-liqas-xii-turun-tyinatlar/81878) | The Azerbaijani Football Federations Association page exposes official league and referee-appointment content for the 12th round. | Association publisher identity apparent; event-level row and upstream lineage still require qualification. |
+| `unresolved:adelaideunited` — [Adelaide United](https://adelaideunited.com.au/news/ninja-a-league-women-fixture-updates/) | Club notice dated 11 November says the Matchweek 6 away fixture against Newcastle Jets scheduled for 21 November was postponed due to stadium availability, with a new date to follow. | Strong participant-club notice for the postponement; club source, not independent neutral confirmation. |
+| `unresolved:australian-championship` — [Australian Championship](https://australianchampionship.com.au/news/2026-australian-championship-round-6-preview) | Competition Round 6 preview dated 18 November lists Marconi Stallions vs Sydney Olympic on Saturday 21 November at 15:00 AEDT. This aligns with the sampled provider kickoff of 04:00 UTC. | Strong competition-organizer fixture evidence; upstream independence remains unknown. |
+| `unresolved:bundesliga-at` — [Austrian Bundesliga schedule PDF](https://cdn.bundesliga.at/downloads/2026-09-01/ADMIRAL-Bundesliga_Spielplan_Grunddurchgang_2026-27_bis-Runde-16.pdf) | PDF is an ADMIRAL Bundesliga 2026/27 schedule. Automated table extraction is malformed and conflicts with the existing field note for Grazer AK vs SK Rapid; the targeted extraction did not resolve the row reliably. | Official schedule document appears to be a primary league artifact, but the specific event is unresolved. Do not use the automated extraction as a pass/fail adjudication. |
+| `unresolved:frf` — [Romanian Football Federation](https://www.frf.ro/recomandate/avancronica-etapa-14-liga-2-casa-pariurilor-liderul-chindia-merge-in-ghencea-poli-timisoara-deplasare-la-suceava/) | Federation preview identifies Steaua București vs Chindia Târgoviște on Monday 23 November at 17:00 local time. The sampled provider row had the earlier 21 November kickoff and status `postponed`. | Strong official rescheduling evidence; keep the old kickoff and revised kickoff as separate observations. |
+| `unresolved:gf38` — [Grenoble Foot 38](https://gf38.fr/fc-nantes-gf38-la-rencontre-reprogrammee-au-lundi-23-novembre-a-20h45/) | Club notice dated 16 November says the LFP officially moved FC Nantes vs Grenoble Foot 38 from Saturday 21 November at 14:00 to Monday 23 November 2026 at 20:45. | Strong participant-club rescheduling notice; upstream independence unknown. |
+| `unresolved:punch` — [PUNCH](https://punchng.com/sporting-rivers-united-clash-postponed-indefinitely/) | Media report dated 8 November says Sporting Lagos vs Rivers United was postponed indefinitely. | Secondary media evidence only; not an official league or club notice. |
+| `unresolved:sportnewsafrica` — [Sport News Africa](https://sportnewsafrica.com/en/alerts/npfl-sporting-lagos-v-rivers-united-moved-to-2-december/) | Media report says Sporting Lagos announced the fixture was moved to 2 December, originally set for 18 November, citing the club's official X account. | Secondary report that conflicts with the indefinite-postponement wording in PUNCH. Retrieve the club/league primary notice before resolving. |
+| `unresolved:fmf-official` — [Mexican Football Federation](https://fmf.mx/noticia/se-presento-oficialmente-la-liga-tdp-femenil_2116) | Federation page is dated 25 September 2024 and announces the creation of Liga TDP Femenil. It does not establish a specific 21 November 2026 fixture. | Official competition context only; not event-level fixture evidence for this sample. |
+
 ### Event-context discrepancies requiring adjudication
 
 These examples show why publisher identity and fixture identity must be separate gates.
@@ -78,19 +89,22 @@ These examples show why publisher identity and fixture identity must be separate
 
 6. **Mineros de Zacatecas Femenil vs Agaveros F.C. Femenil, event `17495499`:** the source packet includes a pre-match article, an FMF competition announcement, and aggregator pages. A pre-match preview cannot independently verify the post-match status. The result/status field needs a result-specific source.
 
+7. **Australian Championship, event `17136002`:** the competition preview lists Marconi Stallions vs Sydney Olympic on 21 November at 15:00 AEDT, exactly corresponding to 04:00 UTC in the provider row. The fixture fields are corroborated by a competition-organizer page, but the match status remains unverified because the preview is pre-match.
+8. **Adelaide United, event `16893018`:** the club's 11 November notice confirms the 21 November Newcastle Jets away fixture was postponed due to stadium availability. This is strong club-level status evidence; the replacement date was not yet announced in that notice.
+9. **Steaua București vs Chindia Târgoviște, event `16608130`:** the FRF page identifies 23 November at 17:00 local time, while the provider row retained the earlier 21 November kickoff and is marked postponed. Treat this as a rescheduling transition, not a simple kickoff mismatch.
+10. **FC Nantes vs Grenoble Foot 38, event `16386022`:** GF38 states that the LFP moved the match from 21 November at 14:00 to 23 November at 20:45. This directly supports the postponed/rescheduled status, while the original and revised times must remain distinct.
+11. **Ludogorets II vs Marek, event `16419936`:** the Bulgarian Football Union Tournaments page lists the match for 21 November at 14:30 EET, matching the provider's 12:30 UTC kickoff. This is strong schedule evidence, subject to publisher/operator and upstream-lineage review.
+12. **Sporting Lagos vs Rivers United, event `17524837`:** PUNCH says postponed indefinitely, while Sport News Africa says the club moved the match to 2 December from 18 November. Neither page is the league's primary notice, and the reported original date differs from the provider's 21 November row. Keep the status/date unresolved until the club's own statement or NPFL notice is captured.
+13. **Austrian Bundesliga, event `16392160`:** the schedule PDF is a primary league document, but the extracted table is malformed and the automated targeted extraction conflicts with the current evidence note. This is a document-extraction quality issue; manual row-level review is required before adjudication.
+
 These are source-context issues, not proof that the provider is wrong in every case. The evidence must be evaluated against the same fixture, season, competition, home/away order, kickoff, and status transition.
 
 ## Remaining source families
 
-The following 36 source families were present in the 49-family evidence set but were not individually page-reviewed in this pass. They remain `unresolved` and `unknown` for independence:
+The following 26 source families were present in the 49-family evidence set but were not individually page-reviewed in this pass. They remain `unresolved` and `unknown` for independence:
 
-- `unresolved:bfu-tournaments` — bfu-tournaments.com; vtoraliga.bg
 - `unresolved:eps-macedonia` — epsm.gr; www.epsm.gr
 - `unresolved:abc-futbol` — abcfutbol.com.ar
-- `unresolved:affa-pfl` — pfl.az; www.affa.az
-- `unresolved:adelaideunited` — adelaideunited.com.au
-- `unresolved:australian-championship` — australianchampionship.com.au
-- `unresolved:bundesliga-at` — cdn.bundesliga.at
 - `unresolved:chernomorepfc` — chernomorepfc.bg
 - `unresolved:club-marconi` — www.clubmarconi.com.au
 - `unresolved:eps-chios` — epsxiou.gr; www.epsxiou.gr
@@ -100,23 +114,18 @@ The following 36 source families were present in the 49-family evidence set but 
 - `unresolved:uaefa` — uaefa.ae
 - `unresolved:united-fc` — utdfc.ae
 - `unresolved:unterhaching` — www.spvggunterhaching.de
-- `unresolved:frf` — www.frf.ro
 - `unresolved:ntr-zacatecas` — embed-rech-01.dialog.cm
-- `unresolved:punch` — punchng.com
 - `unresolved:rethnea` — rethnea.gr
 - `unresolved:fcnantes` — www.fcnantes.com
 - `unresolved:fkigman` — fkigman.com
 - `unresolved:royalgazette` — www.royalgazette.com
 - `unresolved:skroeselare` — www.skroeselare.be
 - `unresolved:soloascenso` — www.soloascenso.com.ar
-- `unresolved:gf38` — gf38.fr
 - `unresolved:marek1915` — marek1915.com
 - `unresolved:360flashgramshit` — 360flashgramshit.com
 - `unresolved:csasteaua` — www.csasteaua.ro
 - `unresolved:epo` — www.epo.gr
-- `unresolved:fmf-official` — fmf.mx
 - `unresolved:insport` — www.insport.gr
-- `unresolved:sportnewsafrica` — sportnewsafrica.com
 - `unresolved:checklive` — checklive.com
 - `unresolved:eps-rethymnou` — www.epsr.gr
 - `unresolved:sofascore` — www.sofascore.com
