@@ -44,6 +44,13 @@ UEFA's first-party match API independently lists:
 
 The distinct event identifiers and matching teams/kickoff show successful same-event reconciliation across the official UEFA publisher and the manually maintained OpenLigaDB database. This supports the data identity and corroboration pathway. It does not prove that SportsAPI Pro does not consume OpenLigaDB, so provider-specific independence remains unresolved.
 
+A second completed-match reconciliation was found between OpenLigaDB and Football-Data.co.uk:
+- OpenLigaDB match ID `86528`: FC Arsenal vs Coventry City, `2026-08-21T19:00:00Z`, full-time 3–0.
+- Football-Data.co.uk E0 row: Arsenal vs Coventry, 21 Aug 2026 at 20:00 UK local time, full-time 3–0.
+- The Football-Data row also contains xG (1.88–0.20), shots (20–4), shots on target (6–1), corners (8–2), and card counts.
+
+This is a second publisher-to-publisher match/result identity check. Football-Data.co.uk has no stable match ID in this CSV; its row is identified by league, date, time and participant names. This does not resolve SportsAPI Pro's upstream.
+
 ## Implemented source switch and collection scope
 
 - Added `openligadb` to the global/per-source control registry.
