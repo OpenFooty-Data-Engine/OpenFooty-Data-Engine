@@ -6,26 +6,64 @@
 
 ## Scope and interpretation
 
-## Current status — 46 structured evidence records; latest private artifact reconciled (21 Nov 2026, 03:51 EAT)
+## Current status — 68 structured fixture cases and identity queue (21 Nov 2026, 09:41 EAT)
 
-The latest successful offline rebuild has joined the 46th public evidence case into the private six-field ledger. The new record is Viktoria Mitte U17–SC Borsigwalde U17. FUSSBALL.DE supports the pairing, country and competition alias, but explicitly labels the fixture provisional and not yet approved by the league administrator. Its kickoff is minute-aligned (11:15 CET / 10:15 UTC) but remains uncertain; status also remains uncertain. It is evidence, not a confirmed scheduled fixture.
+The latest successful offline rebuild has joined **68 sampled fixtures** to the private six-field verification ledger and generated the first evidence-backed identity register plus an unresolved identity queue. The frozen frame and sample remain unchanged.
 
-- Latest successful offline workflow run: [#44846575643](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44846575643), private artifact `sportsapipro-stratified-fixture-sample-44846575643` (ID `14683575600`).
-- Artifact SHA-256: `54c44b9488a0313053353311f93e2948c3fb0f89cc49400f9f0a1526b2ed75f7`; the downloaded ZIP was independently hashed and matched GitHub's artifact digest.
-- The artifact retains the frozen 548-event manifest and 6,149-event frame (frame SHA-256 `d4c4dc263e694bfea6598f36ff942188bad9ef1e1fcc85a5d3556cb675eb2fec`; snapshot captured `2026-11-20T19:15:07.068670Z`). It contains **46** fixtures with structured evidence.
-- **273/3,288** field outcomes are populated; **3,015** remain `not_checked`; 502 fixtures have no structured evidence.
-- Field outcomes: home 24 match / 20 alias-only / 2 mismatch; away 29 / 16 / 1; competition 15 match / 29 alias-only / 1 mismatch / 1 uncertain; country 43 match / 505 not checked; kickoff 27 match / 8 mismatch / 10 uncertain / 1 not found; status 39 match / 2 mismatch / 4 uncertain / 1 not found.
-- Separate administrative status adjudications remain **33** (23 scheduled, 6 postponed, 3 awarded, 1 walkover); 515 remain unclassified. The provisional 46th record is not counted as a confirmed scheduled fixture.
-- The evidence packet identifies **55 publisher/source families and zero technically verified independent families**. The lineage register maps all 55/55 packet family IDs; this is register completeness only, not an independence upgrade.
-- **FA Full-Time lineage finding:** The FA confirms that league/club administrators manage fixtures and results in its Full-Time administration system, but also allows external spreadsheet uploads. The Wells City–Sidmouth Town record is therefore hosted in an official FA system, while its event-specific upstream remains unknown. Public feed snippets were removed after unlicensed bulk scraping; do not scrape or reuse bulk feeds without permission. This does not establish independence from the Western League or SportsAPI Pro.
-- **Raw-payload provenance check:** inspection of 30 saved qualification response files found no event-level upstream source/provider identifier. The only `source` values were 30 `timezone.source=auto` settings and one root-level request `source=live`; no `provider` keys were present. The raw payload therefore does not resolve the provider's upstream chain.
-- **SportsAPI Pro upstream disclosure:** its public terms describe an aggregator using public sources, internal processing and licensed third-party providers, but do not identify provider names or event-level source mappings. The terms permit internal audit retention of raw responses but prohibit public/bulk redistribution and ask customers not to name upstream providers publicly without written permission. A confidential per-event lineage attestation plus permission to retain provenance is now the required route to resolve independence; until then all 55 families remain unknown. Source: https://sportsapipro.com/terms
-- **DFB/FUSSBALL.DE lineage finding:** DFB's official disclosures identify DFBnet as the source database for FUSSBALL.DE amateur-football schedules/results. This resolves the upstream for the sampled FUSSBALL.DE U17 listing to DFBnet, but does not establish SportsAPI Pro's own upstream; the DFB family therefore contributes zero independent confirmations. DFB terms restrict database content to private use absent permission and reserve commercial reuse/data mining; no ingestion or commercial-use rights are inferred.
-- The one-event-per-stratum design still reports `NOT_ESTIMABLE_FROM_CURRENT_DESIGN`. No global accuracy rate or conventional confidence interval is claimed.
-- This offline rebuild made zero provider/API requests. The earlier 45-record artifact remains retained as historical evidence; its counts must not be mixed with this 46-record checkpoint.
-- Canonical ingestion remains false, model use remains unauthorized, and prediction readiness remains false. Layer 9 remains IN PROGRESS.
+- Latest private workflow: [#44876550515](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44876550515), artifact `sportsapipro-stratified-fixture-sample-44876550515` (ID `14695649741`).
+- Artifact SHA-256: `5dbee1a2b69d84f6f4b34bf6f28c6735ea891e2c63185c6b7a596266d6e9ee11`.
+- Frozen frame: 6,149 events; SHA-256 `d4c4dc263e694bfea6598f36ff942188bad9ef1e1fcc85a5d3556cb675eb2fec`.
+- Frozen sample: 548 fixtures; seed `20261120`; manifest SHA-256 `466868e1c84c2a2ec4a7c3fb9ae12775980450be3b5c90a4b0391fdbbc0f0400`.
+- Evidence coverage: **68/548** fixtures have at least one checked field; **65** have all six fields checked; **3** are partial; **480** have no checked fields. Of 3,288 possible field outcomes, **405** are populated and **2,883** remain `not_checked`.
+- Source-family register: **74/74** IDs mapped; **0/74** technically verified independent of SportsAPI Pro.
+- Administrative status adjudication: **34** classified (24 scheduled, 6 postponed, 3 awarded, 1 walkover); 514 unclassified.
+- Confidence intervals remain `NOT_ESTIMABLE_FROM_CURRENT_DESIGN`: the frozen design has one selected event per non-empty stratum. No global accuracy claim is made.
 
-### Per-stratum summary backfill — completed (21 Nov 2026, 04:44 EAT)
+### Latest 68-case six-field summary
+
+The raw mismatch denominator is `match + alias_only + mismatch`. Alias-only, uncertain, not-found and not-checked outcomes remain separate.
+
+| Field | Decided n | Mismatch n | Raw mismatch rate | Alias-only | Uncertain | Not found | Not checked |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Home team | 68 | 2 | 2.94% | 33 | 0 | 0 | 480 |
+| Away team | 68 | 1 | 1.47% | 31 | 0 | 0 | 480 |
+| Competition | 67 | 1 | 1.49% | 48 | 1 | 0 | 480 |
+| Country | 65 | 0 | 0.00% | 0 | 0 | 0 | 483 |
+| Kickoff UTC | 52 | 9 | 17.31% | 0 | 14 | 2 | 480 |
+| Status | 59 | 2 | 3.39% | 0 | 7 | 2 | 480 |
+
+These rates describe decided evidence only. They are not estimates of SportsAPI Pro's global accuracy.
+
+### Identity resolution output
+
+The latest private artifact also contains:
+
+- **209 evidence-backed mappings:** 123 teams, 57 competitions, 17 countries and 12 fixture identities. Of these, 113 are exact mappings and 96 are documented aliases. Each promoted mapping has a canonical ID, evidence references and an original-observation hash.
+- **3,137 unresolved items**, all retaining source-native observations and hashes, with no canonical ID promoted:
+  - 972 team identities
+  - 477 competition identities
+  - 123 country identities
+  - 536 fixture identities
+  - 491 fixture-status items
+  - 538 competition-season items missing explicit season metadata
+- Queue status: 2,496 unverified; 538 missing season metadata; 34 ambiguous; 26 alias review; 25 held uncertain; 17 held conflict; 1 missing source identifier.
+- The source payload has no explicit `season_id` or season label; the builder records that gap instead of inferring a season.
+- The identity build was offline and attempted **zero provider requests**. Ambiguous/conflicting items remain held; no fuzzy matching or original-observation rewrite was used.
+
+### Operational switches and freshness
+
+- Global master switch: ON; SportsAPI Pro provider switch: ON.
+- SportsAPI Pro operation scope remains `qualification` for Issue #253. The workflow uses full schedule pagination, capped at 30 requests per run; two daily captures use at most 60 of the free-tier 100-request daily allowance. This is the full configured qualification capacity, not a reduced page sample.
+- No collection, canonical ingestion, training or prediction eligibility is enabled by this audit. No operation allowlist, model weights or production data were changed.
+- The 06:00 UTC scheduled freshness run was not visible in Actions by 06:41 UTC (09:41 EAT). GitHub documents that scheduled events may be delayed or dropped under high load, especially at the start of an hour. This PR moves both daily captures to minute 17 to reduce that documented risk; the next expected capture after merge is 18:17 UTC (21:17 EAT). No manual provider dispatch was used.
+
+### Technical lineage versus legal review
+
+No separate legal-review milestone is being added as a blocker. The remaining independence gap is technical: the retained SportsAPI Pro payloads do not contain event-level upstream identifiers, so the 74 public publisher families cannot yet be linked to the provider's actual source chain. Independence remains unknown until technical lineage evidence is available.
+
+Canonical ingestion remains false, model use remains unauthorized, and prediction readiness remains false under Issue #253. Layer 9 remains **IN PROGRESS**; the 480 fixtures without field evidence, 3 partial records, 3,137 unresolved identity items, 0/74 independent families and non-estimable confidence intervals are not being relabelled as complete.
+
+### Historical per-stratum summary backfill — 46-record artifact (superseded; retained for audit trail)
 
 The new offline summary code was merged in PR [#340](https://github.com/CyGhJa002/OpenFooty-Data-Engine/pull/340) and the backfill job in PR [#341](https://github.com/CyGhJa002/OpenFooty-Data-Engine/pull/341). The test suite, formatting and lint passed. The backfill downloaded only the retained private 46-record artifact; all live source/provider probes were skipped.
 
