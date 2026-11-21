@@ -474,12 +474,18 @@ def run_probe(
         for result in report["results"]
         for item in result.get("provenance_key_paths", [])
     })
+    if endpoint_resolution_failed:
+        decision = "MATCH_DETAIL_ENDPOINT_NOT_RESOLVED"
+    elif report.get("stop_reason"):
+        decision = "MATCH_DETAIL_PROBE_INTERRUPTED"
+    elif report["successful_detail_responses"] == len(selected):
+        decision = "MATCH_DETAIL_PROBE_COMPLETE"
+    elif report["successful_detail_responses"] > 0:
+        decision = "MATCH_DETAIL_PROBE_PARTIAL"
+    else:
+        decision = "MATCH_DETAIL_PROBE_NO_VALID_DETAILS"
     report.update({
-        "decision": (
-            "MATCH_DETAIL_ENDPOINT_NOT_RESOLVED"
-            if endpoint_resolution_failed
-            else "MATCH_DETAIL_PROBE_COMPLETE"
-        ),
+        "decision": decision,
         "base_url_template": chosen_base,
         "attempted_event_count": len(set(attempted_ids) - already_attempted),
         "cumulative_attempted_event_count": len(new_state["attempted_event_ids"]),
