@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "Public-source observations for seven sampled temporal-status anomalies and targeted broad schedule/publisher checks. This file intentionally contains no provider event IDs.",
+  "description": "Public-source observations for sampled temporal-status anomalies and targeted broad schedule/publisher checks. Expanded on 21 November 2026 with three additional fixtures from official club and association schedules. This file intentionally contains no provider event IDs.",
   "cases": [
     {
       "fixture": {
@@ -4546,6 +4546,342 @@
               "retrieved_at_utc": "2026-11-21T00:49:11Z",
               "observed_value": "Wichtiger Hinweis zum Spielplan: Dieser Spielplan enthält vorläufige Spiele, die noch nicht vom Staffelleiter freigegeben worden sind.",
               "observation_note": "The official platform explicitly labels the fixture provisional and says it has not yet been released by the league administrator; do not classify it as confirmed scheduled."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "Baynounah SC",
+        "away_team_name": "Legentus FC",
+        "tournament_name": "UAE 2nd Division",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "legentusfc",
+              "source_family_id": "unresolved:legentusfc",
+              "url": "https://legentusfc.org/matches/2026-11-21-baynounah-sc-vs-legentus-fc/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T05:57:51Z",
+              "observed_value": "Baynounah",
+              "observation_note": "Official Legentus FC match centre shortens the provider label 'Baynounah SC' to 'Baynounah'."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "legentusfc",
+              "source_family_id": "unresolved:legentusfc",
+              "url": "https://legentusfc.org/matches/2026-11-21-baynounah-sc-vs-legentus-fc/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T05:57:51Z",
+              "observed_value": "Legentus FC",
+              "observation_note": "Official Legentus FC match centre names Legentus FC as the away team."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "legentusfc",
+              "source_family_id": "unresolved:legentusfc",
+              "url": "https://legentusfc.org/matches/2026-11-21-baynounah-sc-vs-legentus-fc/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T05:57:51Z",
+              "observed_value": "UAE Second Division 2026/27, Matchday 12",
+              "observation_note": "Official club match centre spells out 'Second Division'; provider uses '2nd Division'."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "legentusfc",
+              "source_family_id": "unresolved:legentusfc",
+              "url": "https://legentusfc.org/matches/2026-11-21-baynounah-sc-vs-legentus-fc/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T05:57:51Z",
+              "observed_value": "UAE Second Division; Armed Forces Officers Club, Abu Dhabi",
+              "observation_note": "Official club match centre identifies the UAE competition and Abu Dhabi venue."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "legentusfc",
+              "source_family_id": "unresolved:legentusfc",
+              "url": "https://legentusfc.org/matches/2026-11-21-baynounah-sc-vs-legentus-fc/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T05:57:51Z",
+              "observed_value": "21 November 2026, 20:00 GST",
+              "observation_note": "Gulf Standard Time is UTC+04:00; 20:00 GST converts to 16:00 UTC, matching the provider timestamp."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "legentusfc",
+              "source_family_id": "unresolved:legentusfc",
+              "url": "https://legentusfc.org/matches/2026-11-21-baynounah-sc-vs-legentus-fc/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T05:57:51Z",
+              "observed_value": "Status: upcoming; Next match",
+              "observation_note": "The official club page labels this as the upcoming next match; evidence was retrieved before the published kickoff."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "Dibba Al-Hisn",
+        "away_team_name": "Dibba Al-Fujairah",
+        "tournament_name": "Division 1",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "uaefa",
+              "source_family_id": "unresolved:uaefa",
+              "url": "https://uaefa.ae/en/competition/2572",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T05:57:51Z",
+              "observed_value": "Dibba Al-Hisn",
+              "observation_note": "Official UAE Football Association First Division fixture lists Dibba Al-Hisn as the home team."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "uaefa",
+              "source_family_id": "unresolved:uaefa",
+              "url": "https://uaefa.ae/en/competition/2572",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T05:57:51Z",
+              "observed_value": "Dibba",
+              "observation_note": "The official UAEFA fixture uses the short club label 'Dibba'; the provider uses 'Dibba Al-Fujairah'. Keep as alias reconciliation, not a mismatch."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "uaefa",
+              "source_family_id": "unresolved:uaefa",
+              "url": "https://uaefa.ae/en/competition/2572",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T05:57:51Z",
+              "observed_value": "First Division league",
+              "observation_note": "Official UAEFA page labels the competition 'First Division league'; provider uses 'Division 1'."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "uaefa",
+              "source_family_id": "unresolved:uaefa",
+              "url": "https://uaefa.ae/en/competition/2572",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T05:57:51Z",
+              "observed_value": "UAE Football Association — First Division league",
+              "observation_note": "The official UAE Football Association competition page establishes the country and competition context."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "uaefa",
+              "source_family_id": "unresolved:uaefa",
+              "url": "https://uaefa.ae/en/competition/2572",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T05:57:51Z",
+              "observed_value": "21 November 2026, 16:40 UAE local time",
+              "observation_note": "UAE local time is UTC+04:00; 16:40 converts to 12:40 UTC, matching the provider timestamp."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "uaefa",
+              "source_family_id": "unresolved:uaefa",
+              "url": "https://uaefa.ae/en/competition/2572",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T05:57:51Z",
+              "observed_value": "21 November 2026, 16:40; fixture shown as VS with no score",
+              "observation_note": "The official federation page shows the fixture as scheduled with no score; evidence was retrieved before kickoff."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "Marconi Stallions",
+        "away_team_name": "Sydney Olympic",
+        "tournament_name": "Australian Championship, Group C",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "club-marconi",
+              "source_family_id": "unresolved:club-marconi",
+              "url": "https://www.clubmarconi.com.au/events/australian-championship-marconi-stallions-vs-sydney-olympic/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T05:57:51Z",
+              "observed_value": "Marconi Stallions",
+              "observation_note": "Official Club Marconi event page identifies Marconi Stallions as the home team."
+            },
+            {
+              "source_id": "australian-championship",
+              "source_family_id": "unresolved:australian-championship",
+              "url": "https://australianchampionship.com.au/news/2026-australian-championship-round-6-preview",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T05:57:51Z",
+              "observed_value": "Marconi Stallions",
+              "observation_note": "Official Australian Championship Round 6 preview names Marconi Stallions as the home team."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "club-marconi",
+              "source_family_id": "unresolved:club-marconi",
+              "url": "https://www.clubmarconi.com.au/events/australian-championship-marconi-stallions-vs-sydney-olympic/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T05:57:51Z",
+              "observed_value": "Sydney Olympic",
+              "observation_note": "Official Club Marconi event page identifies Sydney Olympic as the away team."
+            },
+            {
+              "source_id": "australian-championship",
+              "source_family_id": "unresolved:australian-championship",
+              "url": "https://australianchampionship.com.au/news/2026-australian-championship-round-6-preview",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T05:57:51Z",
+              "observed_value": "Sydney Olympic",
+              "observation_note": "Official Australian Championship Round 6 preview names Sydney Olympic as the opponent."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "club-marconi",
+              "source_family_id": "unresolved:club-marconi",
+              "url": "https://www.clubmarconi.com.au/events/australian-championship/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T05:57:51Z",
+              "observed_value": "Australian Championship, Group C",
+              "observation_note": "Official club competition page identifies Marconi in Group C; its event page identifies this as Round 6."
+            },
+            {
+              "source_id": "australian-championship",
+              "source_family_id": "unresolved:australian-championship",
+              "url": "https://australianchampionship.com.au/news/2026-australian-championship-round-6-preview",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T05:57:51Z",
+              "observed_value": "2026 Australian Championship, Round 6",
+              "observation_note": "Official competition publisher labels the match as an Australian Championship Round 6 fixture."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "club-marconi",
+              "source_family_id": "unresolved:club-marconi",
+              "url": "https://www.clubmarconi.com.au/events/australian-championship-marconi-stallions-vs-sydney-olympic/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T05:57:51Z",
+              "observed_value": "Marconi Stadium, Sydney, Australia",
+              "observation_note": "Official Club Marconi event page identifies the home venue; the club is based in Sydney, Australia."
+            },
+            {
+              "source_id": "australian-championship",
+              "source_family_id": "unresolved:australian-championship",
+              "url": "https://australianchampionship.com.au/news/2026-australian-championship-round-6-preview",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T05:57:51Z",
+              "observed_value": "Marconi Stadium, Sydney, Australia",
+              "observation_note": "Official competition preview locates the fixture at Marconi Stadium, Sydney."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "club-marconi",
+              "source_family_id": "unresolved:club-marconi",
+              "url": "https://www.clubmarconi.com.au/events/australian-championship-marconi-stallions-vs-sydney-olympic/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T05:57:51Z",
+              "observed_value": "Saturday 21 November 2026, 3:00 PM AEDT",
+              "observation_note": "AEDT is UTC+11:00; 15:00 AEDT converts to 04:00 UTC, matching the provider timestamp."
+            },
+            {
+              "source_id": "australian-championship",
+              "source_family_id": "unresolved:australian-championship",
+              "url": "https://australianchampionship.com.au/news/2026-australian-championship-round-6-preview",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T05:57:51Z",
+              "observed_value": "Saturday 21 November 2026, 3:00 PM AEDT",
+              "observation_note": "Official competition preview confirms the same kickoff time; 15:00 AEDT converts to 04:00 UTC."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "uncertain",
+          "evidence": [
+            {
+              "source_id": "club-marconi",
+              "source_family_id": "unresolved:club-marconi",
+              "url": "https://www.clubmarconi.com.au/events/australian-championship-marconi-stallions-vs-sydney-olympic/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T05:57:51Z",
+              "observed_value": "Fixture advertised for 21 November at 3:00 PM AEDT; no result/status shown in the event page",
+              "observation_note": "The page confirms the scheduled fixture but does not establish its post-kickoff state at retrieval."
+            },
+            {
+              "source_id": "australian-championship",
+              "source_family_id": "unresolved:australian-championship",
+              "url": "https://australianchampionship.com.au/news/2026-australian-championship-round-6-preview",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T05:57:51Z",
+              "observed_value": "Round 6 preview describes the match as scheduled for 21 November; no post-match status in the preview",
+              "observation_note": "The preview corroborates the planned match but does not establish whether it was completed, postponed, or abandoned; retain status as uncertain."
             }
           ]
         }
