@@ -1,7 +1,8 @@
 """Strict validation for manually reviewed official competition-season evidence.
 
-This module does not fetch sources, infer seasons, establish source independence,
-or promote a mapping without an evidence-backed canonical competition identity.
+The packet supplies an explicit canonical competition reference as well as season
+evidence. The identity builder still applies conflict, uncertainty, and exact-scope
+guards before promoting either entity.
 """
 from __future__ import annotations
 
@@ -18,6 +19,7 @@ ALLOWED_PUBLISHER_TYPES = {
     "association",
     "competition_organizer",
 }
+ALLOWED_COMPETITION_RELATIONSHIPS = {"exact_name", "documented_alias"}
 
 
 def _packet_hash(value: object) -> str:
@@ -43,11 +45,7 @@ def validate_external_season_evidence(
     *,
     sample_tournaments: dict[str, dict[str, Any]],
 ) -> tuple[dict[str, dict[str, Any]], str | None]:
-    """Validate accepted official-season claims against exact frozen-sample scope.
-
-    The caller must separately require an evidence-supported canonical competition
-    whose stored country scope exactly matches the evidence before creating a season mapping.
-    """
+    """Validate reviewed official competition and season claims against sample scope."""
     if packet is None:
         return {}, None
     if not isinstance(packet, dict):
@@ -59,6 +57,7 @@ def validate_external_season_evidence(
         raise ValueError("External season evidence must contain an evidence list")
 
     accepted: dict[str, dict[str, Any]] = {}
+    competition_claims: dict[str, tuple[str, str, str]] = {}
     for index, item in enumerate(records):
         if not isinstance(item, dict):
             raise ValueError(f"External season evidence record {index} must be an object")
@@ -66,6 +65,9 @@ def validate_external_season_evidence(
             "source_native_tournament_id",
             "source_native_competition_id",
             "source_native_tournament_name",
+            "source_native_competition_name",
+            "canonical_competition_name",
+            "competition_relationship",
             "country_alpha2",
             "season_label",
             "publisher_name",
@@ -90,6 +92,16 @@ def validate_external_season_evidence(
             raise ValueError("Only manually accepted external season evidence is permitted")
         if item["publisher_type"] not in ALLOWED_PUBLISHER_TYPES:
             raise ValueError("External season evidence publisher_type is not an allowed official class")
+        relationship = str(item["competition_relationship"])
+        if relationship not in ALLOWED_COMPETITION_RELATIONSHIPS:
+            raise ValueError("External season evidence competition_relationship is invalid")
+        if relationship == "exact_name":
+            if str(item["source_native_competition_name"]).strip() != str(
+                item["canonical_competition_name"]
+            ).strip():
+                raise ValueError("exact_name competition evidence must use identical names")
+        elif not str(item.get("competition_alias_basis", "")).strip():
+            raise ValueError("documented_alias competition evidence requires competition_alias_basis")
 
         url = urlparse(str(item["source_url"]))
         if url.scheme != "https" or not url.netloc:
@@ -122,13 +134,33 @@ def validate_external_season_evidence(
             raise ValueError(
                 f"External season evidence tournament name does not exactly match {native_id}"
             )
+        if str(item["source_native_competition_name"]) not in scope["competition_names"]:
+            raise ValueError(
+                f"External season evidence competition name does not exactly match {native_id}"
+            )
         if native_id in accepted:
             raise ValueError(f"Duplicate external season evidence for tournament {native_id}")
 
+        competition_id = str(item["source_native_competition_id"])
+        claim = (
+            str(item["canonical_competition_name"]).strip(),
+            relationship,
+            str(item.get("competition_alias_basis", "")).strip(),
+        )
+        if competition_id in competition_claims and competition_claims[competition_id] != claim:
+            raise ValueError(
+                f"Conflicting canonical competition references for native competition {competition_id}"
+            )
+        competition_claims[competition_id] = claim
+
         accepted[native_id] = {
             "source_native_tournament_id": native_id,
-            "source_native_competition_id": str(item["source_native_competition_id"]),
+            "source_native_competition_id": competition_id,
             "source_native_tournament_name": str(item["source_native_tournament_name"]),
+            "source_native_competition_name": str(item["source_native_competition_name"]),
+            "canonical_competition_name": claim[0],
+            "competition_relationship": relationship,
+            "competition_alias_basis": claim[2],
             "country_alpha2": str(item["country_alpha2"]).upper(),
             "season_label": str(item["season_label"]).strip(),
             "publisher_name": str(item["publisher_name"]).strip(),

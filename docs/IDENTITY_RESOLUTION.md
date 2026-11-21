@@ -67,8 +67,11 @@ Packet shape:
 - `schema_version: 1`
 - `evidence: []`, containing one accepted record per exact source-native
   `tournament_id`
-- exact `source_native_competition_id`, `source_native_tournament_name`, and
-  `country_alpha2` matching the frozen sample
+- exact `source_native_competition_id`, `source_native_competition_name`,
+  `source_native_tournament_name`, and `country_alpha2` matching the frozen sample
+- explicit `canonical_competition_name` plus `competition_relationship`
+  (`exact_name` or `documented_alias`); aliases require a written
+  `competition_alias_basis`
 - explicit `season_label`
 - `publisher_name` and `publisher_type` (`league`, `federation`,
   `association`, or `competition_organizer`)
@@ -77,17 +80,25 @@ Packet shape:
 - `official_source_verified: true`, `review_status: accepted`, reviewer identity,
   timezone-aware review timestamp, and a concise evidence note
 
-The validator rejects unknown tournament IDs, mismatched country/competition/name,
-duplicate tournament records, non-HTTPS URLs, missing provenance, unreviewed claims,
-and timestamps without timezones. It hashes the complete packet for audit traceability.
+The validator rejects unknown tournament IDs, mismatched country/competition/name, duplicate tournament records, conflicting
+canonical competition references for one native competition, unsupported alias claims,
+non-HTTPS URLs, missing provenance, unreviewed claims, and timestamps without timezones. It hashes the complete packet for audit traceability.
 
-A validated season claim becomes a canonical `competition_season` register entry only
-when the exact tournament scope matches and the associated canonical competition is
-evidence-supported in the exact country scope. This does not promote a non-standard
-provider country code into a canonical country identity. The internal season key is deterministic and
-scoped to that canonical competition plus the explicit season label. If either parent
-identity is unresolved, the season evidence remains in the queue as
-`source_metadata_observed_unmapped`.
+A validated official claim can establish a canonical competition reference and
+its competition-season entry together. The builder first checks that no retained
+competition observation is a mismatch or uncertain/not-found result, that every native
+competition name and country scope matches the packet, and that any retained observed
+values agree with the explicit canonical/native names. A documented alias requires its
+own written basis. An existing canonical competition mapping is never replaced by a
+different reference.
+
+The season entry is promoted only when that canonical competition reference is
+evidence-supported in the exact country scope. The internal season key is deterministic
+and scoped to that canonical competition plus the explicit season label. If the
+competition parent is conflicted, uncertain, or inconsistent, its original hold is
+preserved and the season evidence remains in the queue as
+`source_metadata_observed_unmapped`. Non-standard provider country codes are not
+promoted into canonical country identities.
 
 External official season evidence does **not** establish upstream data independence:
 `independence_status` remains `unknown`. It does not make fixture observations

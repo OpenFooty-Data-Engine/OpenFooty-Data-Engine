@@ -565,6 +565,11 @@ def build_identity_resolution_outputs(
                 for item in observations
                 if str(item.get("tournament_name") or "")
             }),
+            "competition_names": sorted({
+                str(item.get("unique_tournament_name") or "")
+                for item in observations
+                if str(item.get("unique_tournament_name") or "")
+            }),
         }
     external_season_metadata, external_season_evidence_sha256 = (
         validate_external_season_evidence(
@@ -572,6 +577,114 @@ def build_identity_resolution_outputs(
             sample_tournaments=sample_tournaments,
         )
     )
+
+    # An accepted official season packet may also supply the explicit canonical
+    # competition reference. Promote that parent only when no conflicting or uncertain
+    # competition evidence exists and every retained native name/scope matches.
+    external_competition_claims = {}
+    for metadata in external_season_metadata.values():
+        competition_id = metadata["source_native_competition_id"]
+        external_competition_claims.setdefault(competition_id, metadata)
+
+    for competition_id, metadata in sorted(external_competition_claims.items()):
+        existing = competition_map.get(competition_id)
+        if existing is not None:
+            if (
+                existing.get("canonical_name") == metadata["canonical_competition_name"]
+                and str(existing.get("country_scope") or "").upper()
+                == metadata["country_alpha2"]
+            ):
+                continue
+            # Never replace an existing, differently resolved canonical competition.
+            continue
+
+        occurrences = competition_occurrences.get(competition_id, [])
+        if not occurrences:
+            continue
+        outcomes = [str(item.get("outcome", "not_checked")) for item in occurrences]
+        if any(outcome in CONFLICT_OUTCOMES for outcome in outcomes):
+            continue
+        if any(outcome in UNCERTAIN_OUTCOMES for outcome in outcomes):
+            continue
+
+        native_names = sorted({
+            str(item.get("source_native_name", "")).strip()
+            for item in occurrences
+            if str(item.get("source_native_name", "")).strip()
+        })
+        country_scopes = sorted({
+            str(item.get("country_alpha2", "")).upper()
+            for item in occurrences
+            if str(item.get("country_alpha2", ""))
+        })
+        if native_names != [metadata["source_native_competition_name"]]:
+            continue
+        if country_scopes != [metadata["country_alpha2"]]:
+            continue
+
+        canonical_name = metadata["canonical_competition_name"]
+        allowed_values = {canonical_name, metadata["source_native_competition_name"]}
+        observed_values = [
+            str(evidence.get("observed_value", "")).strip()
+            for occurrence in occurrences
+            if occurrence.get("outcome") in RESOLVED_OUTCOMES
+            for evidence in occurrence.get("evidence", [])
+            if str(evidence.get("observed_value", "")).strip()
+        ]
+        if any(value not in allowed_values for value in observed_values):
+            continue
+
+        is_alias = metadata["competition_relationship"] == "documented_alias"
+        original_observations = [
+            item["original_observation"]
+            for item in occurrences
+            if "original_observation" in item
+        ]
+        competition_entry = {
+            "entity_type": "competition",
+            "source_id": source_id,
+            "source_native_id": competition_id,
+            "source_native_name": native_names[0],
+            "country_scope": metadata["country_alpha2"],
+            "canonical_id": _canonical_id(
+                "competition", metadata["country_alpha2"], canonical_name
+            ),
+            "canonical_name": canonical_name,
+            "alias_names": (
+                [metadata["source_native_competition_name"]]
+                if is_alias and metadata["source_native_competition_name"] != canonical_name
+                else []
+            ),
+            "resolution_status": "alias_resolved" if is_alias else "evidence_supported",
+            "reason": (
+                "A manually reviewed official competition-season source explicitly "
+                "supports this canonical competition reference and exact source scope."
+            ),
+            "evidence_refs": [{
+                "source_id": "external_official_season",
+                "source_family_id": metadata["source_family_id"],
+                "url": metadata["source_url"],
+                "independence_status": "unknown",
+                "retrieved_at_utc": metadata["retrieved_at_utc"],
+                "observed_value": canonical_name,
+                "observation_note": metadata["evidence_note"],
+                "publisher_name": metadata["publisher_name"],
+                "publisher_type": metadata["publisher_type"],
+                "official_source_verified": True,
+                "competition_alias_basis": metadata["competition_alias_basis"],
+            }],
+            "original_observation_sha256": _json_hash(original_observations),
+            "original_observations": original_observations,
+        }
+        register_entities.append(competition_entry)
+        competition_map[competition_id] = competition_entry
+        queue_items = [
+            item for item in queue_items
+            if not (
+                item.get("entity_type") == "competition"
+                and str(item.get("source_native_id")) == competition_id
+            )
+        ]
 
     # The sample contains tournament IDs but no explicit season_id or season label.
     # Preserve each season-scoped tournament ID in the queue rather than infer a season.
@@ -605,6 +718,8 @@ def build_identity_resolution_outputs(
                 competition is not None
                 and str(competition.get("country_scope") or "").upper()
                 == str(external_metadata["country_alpha2"]).upper()
+                and competition.get("canonical_name")
+                == external_metadata["canonical_competition_name"]
             )
             if competition is not None and competition_country_matches:
                 canonical_id = canonical_competition_season_id(
@@ -618,7 +733,7 @@ def build_identity_resolution_outputs(
                     "reason": (
                         "A manually reviewed official competition-season record "
                         "explicitly covers this exact source-native tournament, country "
-                        "and season; the competition crosswalk is independently evidence-supported."
+                        "and season; the canonical competition reference is explicitly evidence-supported."
                     ),
                     "canonical_mapping_status": "evidence_supported",
                     "evidence_refs": [{
