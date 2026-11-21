@@ -262,7 +262,8 @@ def test_skip_record_helper_is_shared_by_source_workflows() -> None:
 
 def test_sportsapipro_freshness_workflow_is_switch_gated_and_uses_full_pagination_budget() -> None:
     text = _workflow("sportsapipro-freshness.yml")
-    assert 'cron: "0 6,18 * * *"' in text
+    assert 'cron: "17 6,18 * * *"' in text
+    assert "Run off the top of the hour" in text
     assert 'config["sources"]["sportsapipro"]' in text
     assert '"qualification" in source.get("allowed_operations", [])' in text
     assert text.index("Enforce global and SportsAPI Pro source switches") < text.index(
