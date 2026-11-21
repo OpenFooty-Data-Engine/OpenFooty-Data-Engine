@@ -5,8 +5,7 @@ import json
 
 import pytest
 
-import pytest
-
+from openfooty.fixture_verification import validate_records
 from openfooty.identity_resolution import (
     build_identity_resolution_outputs,
     normalize_identity_name,
@@ -74,13 +73,16 @@ def _record(
 
 
 def _build(samples: list[dict], records: list[dict]):
+    manifest = {
+        "source_id": "sportsapipro",
+        "frame_sha256": "a" * 64,
+        "sample": samples,
+    }
+    validated = validate_records(manifest, records)
+    normalized_records = [validated[str(record["event_id"])] for record in records]
     return build_identity_resolution_outputs(
-        {
-            "source_id": "sportsapipro",
-            "frame_sha256": "a" * 64,
-            "sample": samples,
-        },
-        records,
+        manifest,
+        normalized_records,
         generated_at_utc="2026-11-21T06:30:00Z",
     )
 
