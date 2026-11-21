@@ -83,7 +83,7 @@ python scripts/build_fixture_verification_summary.py \
   --output /private/fixture_verification_summary.json
 ```
 
-The aggregate output reports raw and design-weighted outcomes by field. The weighted mismatch rate uses only decided weight (`match + alias_only + mismatch`); uncertain, not-found and not-checked weights remain separate. Alias-only outcomes are not silently merged into exact matches. It also emits `stratum_summaries`, with exact raw outcome counts, raw decided denominators and mismatch rates, design-weighted totals and weighted mismatch rates for every field within every sampled stratum. Strata with no decided evidence return a null mismatch rate rather than zero. The per-stratum rates are descriptive; they do not create within-stratum replication or make the current confidence interval estimable.
+The aggregate output reports raw and design-weighted outcomes by field. The weighted mismatch rate uses only decided weight (`match + alias_only + mismatch`); uncertain, not-found and not-checked weights remain separate. Alias-only outcomes are not silently merged into exact matches. It also emits `stratum_summaries`, with each stratum's frame event/competition counts, sample count and sampling fraction, plus exact raw outcome counts, raw decided denominators and mismatch rates, design-weighted totals and weighted mismatch rates for every field. Strata with no decided evidence return a null mismatch rate rather than zero. The per-stratum rates are descriptive; they do not create within-stratum replication or make the current confidence interval estimable.
 
 ## Statistical limitation
 
