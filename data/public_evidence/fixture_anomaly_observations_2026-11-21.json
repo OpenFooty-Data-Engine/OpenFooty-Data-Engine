@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "Public-source observations for sampled temporal-status anomalies and targeted broad schedule/publisher checks. Expanded on 21 November 2026 with seven additional fixtures from official club, association and competition schedules. This file intentionally contains no provider event IDs.",
+  "description": "Public-source observations for sampled temporal-status anomalies and targeted broad schedule/publisher checks. Expanded on 21 November 2026 with eight additional fixtures from official club, association and competition schedules. This file intentionally contains no provider event IDs.",
   "cases": [
     {
       "fixture": {
@@ -5366,6 +5366,100 @@
               "retrieved_at_utc": "2026-11-21T06:05:09Z",
               "observed_value": "21 November 2026, 13:30; fixture listed with no score",
               "observation_note": "The official Federation schedule lists the fixture as upcoming; evidence was retrieved before kickoff."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "FK Sloga Doboj U17",
+        "away_team_name": "FK Sarajevo U17",
+        "tournament_name": "Premijer liga BiH U17",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "nfsbih",
+              "source_family_id": "unresolved:nfsbih",
+              "url": "https://www.nfsbih.ba/en/competitions/football-men/bh-youth-league-under-17/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:06:29Z",
+              "observed_value": "FK SLOGA DOBOJ",
+              "observation_note": "The official NFSBiH U17 competition schedule identifies FK Sloga Doboj in the same youth league; the provider adds the U17 suffix to the team label."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "nfsbih",
+              "source_family_id": "unresolved:nfsbih",
+              "url": "https://www.nfsbih.ba/en/competitions/football-men/bh-youth-league-under-17/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:06:29Z",
+              "observed_value": "FK SARAJEVO",
+              "observation_note": "The official NFSBiH U17 competition schedule identifies FK Sarajevo in the same youth league; the provider adds the U17 suffix to the team label."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "nfsbih",
+              "source_family_id": "unresolved:nfsbih",
+              "url": "https://www.nfsbih.ba/en/competitions/football-men/bh-youth-league-under-17/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:06:29Z",
+              "observed_value": "BH Youth League Under 17",
+              "observation_note": "The official federation names the competition 'BH Youth League Under 17'; provider uses 'Premijer liga BiH U17'."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "nfsbih",
+              "source_family_id": "unresolved:nfsbih",
+              "url": "https://www.nfsbih.ba/en/competitions/football-men/bh-youth-league-under-17/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:06:29Z",
+              "observed_value": "Nogometni/Fudbalski savez Bosne i Hercegovine — Bosnia and Herzegovina",
+              "observation_note": "The official national football association publishes the U17 competition schedule."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "not_found",
+          "evidence": [
+            {
+              "source_id": "nfsbih",
+              "source_family_id": "unresolved:nfsbih",
+              "url": "https://www.nfsbih.ba/en/competitions/football-men/bh-youth-league-under-17/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:06:29Z",
+              "observed_value": "Round 14 schedule does not list FK Sloga Doboj U17 vs FK Sarajevo U17 on 21 November; it lists NK Čelik vs FK Sloga Doboj on 22 November 15:00 and FK Sarajevo vs NK Široki Brijeg on 22 November 17:30",
+              "observation_note": "The official round schedule does not provide a kickoff for the provider's pairing. Do not infer a time from the different fixtures."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "not_found",
+          "evidence": [
+            {
+              "source_id": "nfsbih",
+              "source_family_id": "unresolved:nfsbih",
+              "url": "https://www.nfsbih.ba/en/competitions/football-men/bh-youth-league-under-17/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:06:29Z",
+              "observed_value": "No FK Sloga Doboj vs FK Sarajevo fixture appears in the official Round 14 schedule",
+              "observation_note": "The federation page lists different opponents for both teams; this is recorded as not found, not as a proven cancellation or false fixture."
             }
           ]
         }
