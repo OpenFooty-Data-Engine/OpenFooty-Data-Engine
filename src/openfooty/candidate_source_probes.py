@@ -676,6 +676,9 @@ def probe_source(source_id: str, output_dir: Path, *, opener: Callable = urlopen
             }
             if source_id == "voetbalinbelgie" else None
         ),
+        "source_evidence_summary": (
+            report_fixture_evidence if source_id == "voetbalinbelgie" else None
+        ),
         "limitations": [
             "This is a bounded endpoint/repository qualification probe, not a full data import.",
             "Raw observations remain outside canonical prediction-ready storage.",
