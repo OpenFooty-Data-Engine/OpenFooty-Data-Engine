@@ -1,8 +1,16 @@
 from __future__ import annotations
 
+import importlib.util
+from pathlib import Path
+
 import pytest
 
-from scripts.validate_probe_state_lineage import validate_probe_state_lineage
+SCRIPT_PATH = Path(__file__).resolve().parents[1] / "scripts" / "validate_probe_state_lineage.py"
+SCRIPT_SPEC = importlib.util.spec_from_file_location("validate_probe_state_lineage", SCRIPT_PATH)
+assert SCRIPT_SPEC is not None and SCRIPT_SPEC.loader is not None
+lineage_module = importlib.util.module_from_spec(SCRIPT_SPEC)
+SCRIPT_SPEC.loader.exec_module(lineage_module)
+validate_probe_state_lineage = lineage_module.validate_probe_state_lineage
 
 
 def _inputs():
