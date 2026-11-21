@@ -124,7 +124,7 @@ def _validate_body(body: bytes, kind: str) -> dict:
         elif kind == "vib_api":
             required_fragments = ("rest api", "json", "volunteer reporters", "first teams")
         else:
-            required_fragments = ("kfc houtvenne", "sk roeselare", "21/11/2026", "20:00")
+            required_fragments = ("kfc houtvenne", "sk roeselare", "2026-11-21t20:00:00+01:00")
         missing = [fragment for fragment in required_fragments if fragment not in text]
         return {
             "valid": not missing,
