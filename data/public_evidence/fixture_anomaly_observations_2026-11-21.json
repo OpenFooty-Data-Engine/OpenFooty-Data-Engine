@@ -4239,6 +4239,128 @@
           ]
         }
       }
+    },
+    {
+      "fixture": {
+        "home_team_name": "Wells City",
+        "away_team_name": "Sidmouth Town",
+        "tournament_name": "Western League, Premier Division",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "fa-fulltime",
+              "source_family_id": "unresolved:fa-fulltime",
+              "independence_status": "unknown",
+              "url": "https://fulltime.thefa.com/displayFixture.html?id=29921650",
+              "retrieved_at_utc": "2026-11-21T00:37:56Z",
+              "observed_value": "Wells City",
+              "observation_note": "The official FA Full-Time fixture record lists Wells City as the home team."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "fa-fulltime",
+              "source_family_id": "unresolved:fa-fulltime",
+              "independence_status": "unknown",
+              "url": "https://fulltime.thefa.com/displayFixture.html?id=29921650",
+              "retrieved_at_utc": "2026-11-21T00:37:56Z",
+              "observed_value": "Sidmouth Town",
+              "observation_note": "The official FA Full-Time fixture record lists Sidmouth Town as the away team."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "fa-fulltime",
+              "source_family_id": "unresolved:fa-fulltime",
+              "independence_status": "unknown",
+              "url": "https://fulltime.thefa.com/displayFixture.html?id=29921650",
+              "retrieved_at_utc": "2026-11-21T00:37:56Z",
+              "observed_value": "PRM",
+              "observation_note": "The official FA Full-Time page uses PRM for the Premier Division; the provider includes the Western League name."
+            },
+            {
+              "source_id": "western-league",
+              "source_family_id": "unresolved:western-league",
+              "independence_status": "unknown",
+              "url": "https://westernleague.co.uk/teams/premier-division/wells-city",
+              "retrieved_at_utc": "2026-11-21T00:37:56Z",
+              "observed_value": "Premier Division; Somerset FA",
+              "observation_note": "The official Western Football League lists Wells City in the Premier Division and identifies its county FA as Somerset FA."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "wells-city",
+              "source_family_id": "unresolved:wells-city",
+              "independence_status": "unknown",
+              "url": "https://wellscityfc.org.uk/contact",
+              "retrieved_at_utc": "2026-11-21T00:37:56Z",
+              "observed_value": "Athletic Ground, Rowdens Road, Wells, Somerset, BA5 1TU",
+              "observation_note": "The club's official contact page places its home ground in Wells, Somerset, England."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "fa-fulltime",
+              "source_family_id": "unresolved:fa-fulltime",
+              "independence_status": "unknown",
+              "url": "https://fulltime.thefa.com/displayFixture.html?id=29921650",
+              "retrieved_at_utc": "2026-11-21T00:37:56Z",
+              "observed_value": "21/11/26 15:00",
+              "observation_note": "The official FA Full-Time record lists 15:00 UK local time (GMT, UTC+00:00), matching the provider's 15:00 UTC kickoff."
+            },
+            {
+              "source_id": "wells-city",
+              "source_family_id": "unresolved:wells-city",
+              "independence_status": "unknown",
+              "url": "https://www.wellscityfc.org.uk/teams/36639/fixtures-results",
+              "retrieved_at_utc": "2026-11-21T00:37:56Z",
+              "observed_value": "Sat 21st November, KO 15:00",
+              "observation_note": "The club's official first-team fixture list confirms the same date and kickoff."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "adjudication": "scheduled",
+          "evidence": [
+            {
+              "source_id": "fa-fulltime",
+              "source_family_id": "unresolved:fa-fulltime",
+              "independence_status": "unknown",
+              "url": "https://fulltime.thefa.com/displayFixture.html?id=29921650",
+              "retrieved_at_utc": "2026-11-21T00:37:56Z",
+              "observed_value": "Upcoming fixture: 21/11/26 15:00, Wells City vs Sidmouth Town",
+              "observation_note": "The official FA fixture listing shows the match as upcoming, with no result recorded at retrieval before kickoff."
+            },
+            {
+              "source_id": "wells-city",
+              "source_family_id": "unresolved:wells-city",
+              "independence_status": "unknown",
+              "url": "https://www.wellscityfc.org.uk/teams/36639/fixtures-results",
+              "retrieved_at_utc": "2026-11-21T00:37:56Z",
+              "observed_value": "Preview",
+              "observation_note": "The club's fixture list marks the 21-November fixture as a preview rather than a completed result."
+            }
+          ]
+        }
+      }
     }
   ]
 }
