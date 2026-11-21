@@ -110,6 +110,7 @@ A source can be authoritative for a competition decision while its technical dat
 - FK Igman official match preview: https://fkigman.com/2026/11/20/najava-nk-jedinstvo-fk-igman/
 - Nogometni savez Federacije BiH official Druga liga Centar schedule: https://www.nsfbih.ba/sluzbena-lica-i-delegiranje/druga-liga-fbih-centar
 - Nogometni savez Federacije BiH official FK Mladost club profile: https://www.nsfbih.ba/klubovi/druga-liga-fbih-centar/687
+- NFSBiH official BH Youth League Under 17 schedule: https://www.nfsbih.ba/en/competitions/football-men/bh-youth-league-under-17/
 
 
 ## Public provenance disclosures rechecked — 21 November 2026
@@ -134,9 +135,9 @@ These disclosures improve publisher-role documentation but do **not** establish 
 | Al Wasl Sports Club website | The official club website footer credits AJ Media ("Powered By AJ Media"). | This is a website/platform credit; the reviewed material does not identify AJ Media as the source of Al Wasl's fixture data. | Keep Al Wasl fixture lineage unknown. Do not merge the club schedule family with AJ Media based only on the footer. Source: https://alwaslsc.ae/matches |
 
 
-### Additional source families in the 53-case public evidence packet
+### Additional source families in the 54-case public evidence packet
 
-The following publisher families are now present in the public 53-case evidence packet. Their publisher roles are identifiable, but technical upstream lineage and independence remain **unknown** unless explicitly noted. These are publisher-family labels, not a count of independent confirmations.
+The following publisher families are now present in the public 54-case evidence packet. Their publisher roles are identifiable, but technical upstream lineage and independence remain **unknown** unless explicitly noted. These are publisher-family labels, not a count of independent confirmations.
 
 | Source-family ID | Source IDs | Publisher role and evidence location | Technical lineage / independence |
 |---|---|---|---|
@@ -204,7 +205,7 @@ The following publisher families are now present in the public 53-case evidence 
 | `unresolved:rethnea` | `rethnea-sports` | Rethnea local sports report for AO Arkadi Aggelianon–AO Talos Melidoniou: https://rethnea.gr/i-routina-apokta-endiaferon-sto-topiko/ | Secondary local publisher; report gives 0–3 `α.α.` and no actual kickoff; technical upstream unknown |
 | `unresolved:fshf-official` | `fshf`, `fshf-official`, `fshf-match-search` | Official FSHF competition reports for Sunday League Group B and Abissnet Superiore schedules: https://fshf.org/sq/fshf-sunday-league-9x9-mbyllet-java-e-pare-skuadrat-nisin-sezonin-e-ri-me-emocione-dhe-rivalitet/ · https://fshf.org/sq/fshf-sunday-league-9x9-mbyllet-java-e-trete-emocione-dhe-rivalitet-ne-te-dy-grupet/ · https://fshf.org/sq/rikthehet-abissnet-superiore-java-e-12-te-nis-te-premten-dhe-mbyllet-te-diele/ | Official national federation publisher; Group B reports do not expose the full dated future fixture list; technical upstream unknown |
 
-**Register coverage check (53-case public packet):** all 62 distinct `source_family_id` values in `data/public_evidence/fixture_anomaly_observations_2026-11-21.json` are represented in this register (62/62; no missing or extra IDs). This is a documentation-completeness check only; it does not establish technical independence. All 62 remain `unknown` for independence.
+**Register coverage check (54-case public packet):** all 62 distinct `source_family_id` values in `data/public_evidence/fixture_anomaly_observations_2026-11-21.json` are represented in this register (62/62; no missing or extra IDs). This is a documentation-completeness check only; it does not establish technical independence. All 62 remain `unknown` for independence.
 
 Publisher aliases in the packet are deliberately grouped to avoid double-counting the same publisher: `fshf` → `unresolved:fshf-official`; `epsm-program` → `unresolved:eps-macedonia`; `insport-macedonia` → `unresolved:insport`; and `rethnea-sports` → `unresolved:rethnea`. The DFB and AFFA/PFL groupings are also explicit in the table above.
 
