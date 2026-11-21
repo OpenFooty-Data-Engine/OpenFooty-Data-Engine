@@ -346,7 +346,7 @@
     },
     {
       "source_family_id": "unresolved:sofascore",
-      "status": "unknown"
+      "status": "probable_shared_upstream"
     },
     {
       "source_family_id": "unresolved:soloascenso",
@@ -1234,6 +1234,50 @@
     "source_run_id": "44799888244",
     "sample_run_id": "44894720364",
     "probe_run_id": "44903035487",
-    "audit_run_id": "44911286440"
-  }
+    "audit_run_id": "44911286440",
+    "probable_shared_upstream_count": 1,
+    "verified_independent_from_provider_count": 0
+  },
+  "provider_lineage_observations": [
+    {
+      "observation_id": "sportsapipro-sofascore-mineros-20261121",
+      "provider_source_id": "sportsapipro",
+      "provider_request_name": "next_day_schedule_page_26",
+      "provider_request_url": "https://v2.football.sportsapipro.com/api/schedule/2026-11-21?page=26",
+      "provider_raw_file": "sportsapipro_next_day_schedule_page_26.raw",
+      "provider_raw_sha256": "817e74fe8647d5de45032ae5d705fd48fefbc983ff59151dc1865192660d411b",
+      "provider_event_id": 17495499,
+      "provider_custom_id": "HXwksMXwk",
+      "provider_unique_tournament_id": 39648,
+      "provider_start_timestamp": 1795298400,
+      "expected_kickoff_utc": "2026-11-21T22:00:00Z",
+      "provider_round": 10,
+      "home_team_name": "Mineros de Zacatecas Femenil",
+      "away_team_name": "Agaveros F.C. Femenil",
+      "required_provider_event_keys": [
+        "customId",
+        "roundInfo",
+        "crowdsourcingEnabled",
+        "eventFilters"
+      ],
+      "public_source_id": "sofascore",
+      "public_source_family_id": "unresolved:sofascore",
+      "public_source_url": "https://www.sofascore.com/es/football/match/agaverosc-femenil-mineros-de-zacatecas-femenil/HXwksMXwk",
+      "public_source_custom_id": "HXwksMXwk",
+      "public_unique_tournament_id": 39648,
+      "required_public_note_fragments": [
+        "39648",
+        "2026-11-21T22:00:00.000Z"
+      ],
+      "evidence_urls": [
+        "https://v2.football.sportsapipro.com/api/schedule/2026-11-21?page=26",
+        "https://www.sofascore.com/es/football/match/agaverosc-femenil-mineros-de-zacatecas-femenil/HXwksMXwk"
+      ],
+      "relationship": "probable_shared_namespace",
+      "review_status": "probable",
+      "confidence": "high",
+      "provider_independence_status": "probable_shared_upstream",
+      "basis": "The archived SportsAPI Pro schedule response and the matched Sofascore page carry the exact same SofaScore-style customId HXwksMXwk and uniqueTournament ID 39648 for the same teams and 2026-11-21T22:00:00Z kickoff. The raw event also uses SofaScore-compatible fields (roundInfo, crowdsourcingEnabled, eventFilters). This is a high-confidence shared-namespace fingerprint and probable SofaScore-derived lineage, but it does not prove a direct contractual feed or identify Sofascore upstream providers."
+    }
+  ]
 }
