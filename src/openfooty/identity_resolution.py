@@ -12,6 +12,11 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from typing import Any
 
+from openfooty.external_season_evidence import (
+    canonical_competition_season_id,
+    validate_external_season_evidence,
+)
+
 RESOLVED_OUTCOMES = {"match", "alias_only"}
 CONFLICT_OUTCOMES = {"mismatch"}
 UNCERTAIN_OUTCOMES = {"uncertain", "not_found"}
@@ -408,6 +413,7 @@ def build_identity_resolution_outputs(
     *,
     generated_at_utc: str | None = None,
     probe_state: dict[str, Any] | None = None,
+    external_season_evidence: dict[str, Any] | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
     """Return a resolved register, unresolved queue and compact summary."""
     sample = manifest.get("sample")
@@ -546,6 +552,27 @@ def build_identity_resolution_outputs(
         else:
             queue_items.append(_queue_item(entry))
 
+    sample_tournaments = {}
+    for native_id, observations in competition_seasons.items():
+        if not native_id:
+            continue
+        first_observation = observations[0]
+        sample_tournaments[native_id] = {
+            "country_alpha2": str(first_observation.get("country_alpha2") or ""),
+            "competition_native_id": str(first_observation.get("unique_tournament_id") or ""),
+            "tournament_names": sorted({
+                str(item.get("tournament_name") or "")
+                for item in observations
+                if str(item.get("tournament_name") or "")
+            }),
+        }
+    external_season_metadata, external_season_evidence_sha256 = (
+        validate_external_season_evidence(
+            external_season_evidence,
+            sample_tournaments=sample_tournaments,
+        )
+    )
+
     # The sample contains tournament IDs but no explicit season_id or season label.
     # Preserve each season-scoped tournament ID in the queue rather than infer a season.
     for native_id, observations in sorted(competition_seasons.items()):
@@ -569,8 +596,65 @@ def build_identity_resolution_outputs(
             "original_observation_sha256": _json_hash(observations),
             "original_observations": observations,
         }
+        external_metadata = external_season_metadata.get(native_id)
+        if external_metadata is not None:
+            competition = competition_map.get(
+                external_metadata["source_native_competition_id"]
+            )
+            competition_country_matches = (
+                competition is not None
+                and str(competition.get("country_scope") or "").upper()
+                == str(external_metadata["country_alpha2"]).upper()
+            )
+            if competition is not None and competition_country_matches:
+                canonical_id = canonical_competition_season_id(
+                    competition["canonical_id"],
+                    external_metadata["season_label"],
+                )
+                season_entry.update({
+                    "canonical_id": canonical_id,
+                    "canonical_name": external_metadata["season_label"],
+                    "resolution_status": "evidence_supported",
+                    "reason": (
+                        "A manually reviewed official competition-season record "
+                        "explicitly covers this exact source-native tournament, country "
+                        "and season; the competition crosswalk is independently evidence-supported."
+                    ),
+                    "canonical_mapping_status": "evidence_supported",
+                    "evidence_refs": [{
+                        "source_id": "external_official_season",
+                        "source_family_id": external_metadata["source_family_id"],
+                        "url": external_metadata["source_url"],
+                        "independence_status": "unknown",
+                        "retrieved_at_utc": external_metadata["retrieved_at_utc"],
+                        "observed_value": external_metadata["season_label"],
+                        "observation_note": external_metadata["evidence_note"],
+                        "publisher_name": external_metadata["publisher_name"],
+                        "publisher_type": external_metadata["publisher_type"],
+                        "official_source_verified": True,
+                    }],
+                    "source_metadata": {
+                        "provenance_class": "external_official_competition_season",
+                        **external_metadata,
+                        "canonical_competition_id": competition["canonical_id"],
+                    },
+                })
+            else:
+                season_entry.update({
+                    "resolution_status": "source_metadata_observed_unmapped",
+                    "reason": (
+                        "Official season evidence passed schema and exact source-scope "
+                        "checks, but the canonical competition identity is not evidence-supported "
+                        "in the exact country scope; no season mapping was promoted."
+                    ),
+                    "canonical_mapping_status": "unresolved",
+                    "source_metadata": {
+                        "provenance_class": "external_official_competition_season",
+                        **external_metadata,
+                    },
+                })
         observed_metadata = probe_season_metadata.get(native_id)
-        if observed_metadata is not None:
+        if external_metadata is None and observed_metadata is not None:
             season_entry.update({
                 "resolution_status": "source_metadata_observed_unmapped",
                 "reason": (
@@ -591,7 +675,10 @@ def build_identity_resolution_outputs(
                     "retrieved_at_utc": observed_metadata["retrieved_at_utc"],
                 },
             })
-        queue_items.append(_queue_item(season_entry))
+        if season_entry["resolution_status"] == "evidence_supported":
+            register_entities.append(season_entry)
+        else:
+            queue_items.append(_queue_item(season_entry))
 
     for event_id, original in sorted(sample_by_id.items()):
         record = records_by_id[event_id]
@@ -727,6 +814,8 @@ def build_identity_resolution_outputs(
         "queue_counts_by_entity_type": dict(sorted(counts_by_type.items())),
         "queue_counts_by_status": dict(sorted(counts_by_status.items())),
         "probe_state_sha256": probe_state_sha256,
+        "external_season_evidence_sha256": external_season_evidence_sha256,
+        "external_season_evidence_accepted_count": len(external_season_metadata),
         "source_metadata_observed_competition_season_count": sum(
             1 for item in queue_items
             if item["entity_type"] == "competition_season"
