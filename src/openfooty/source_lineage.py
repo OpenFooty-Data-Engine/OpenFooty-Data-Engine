@@ -37,6 +37,8 @@ def _validate_provider_lineage_observations(
     if not report_path.is_file():
         raise ValueError("provider artifact is missing qualification_report.json")
     qualification_report = json.loads(report_path.read_text(encoding="utf-8"))
+    if qualification_report.get("source_id") != registry.get("target_provider", {}).get("source_id"):
+        raise ValueError("provider qualification artifact belongs to the wrong source")
     report_results = {
         row.get("name"): row for row in qualification_report.get("results", [])
     }
@@ -87,8 +89,12 @@ def _validate_provider_lineage_observations(
             or report_row.get("raw_file") != raw_file
         ):
             raise ValueError("provider lineage request does not match qualification report")
-        if report_row.get("http_status") != 200 or report_row.get("transport_error") is not None:
-            raise ValueError("provider lineage source response was not a successful HTTP response")
+        if (
+            report_row.get("http_status") != 200
+            or report_row.get("transport_error") is not None
+            or report_row.get("validation", {}).get("valid") is not True
+        ):
+            raise ValueError("provider lineage source response was not a successful validated HTTP response")
         if report_row.get("sha256") != expected_hash:
             raise ValueError("provider lineage SHA-256 does not match qualification report")
 
@@ -109,9 +115,13 @@ def _validate_provider_lineage_observations(
 
         if event.get("customId") != observation.get("provider_custom_id"):
             raise ValueError("provider customId does not match recorded fingerprint")
-        unique_tournament_id = (
-            event.get("tournament", {}).get("uniqueTournament", {}).get("id")
-        )
+        tournament = event.get("tournament", {})
+        unique_tournament = tournament.get("uniqueTournament", {})
+        unique_tournament_id = unique_tournament.get("id")
+        if tournament.get("name") != observation.get("provider_tournament_name"):
+            raise ValueError("provider tournament name does not match fingerprint")
+        if unique_tournament.get("name") != observation.get("provider_unique_tournament_name"):
+            raise ValueError("provider uniqueTournament name does not match fingerprint")
         if unique_tournament_id != observation.get("provider_unique_tournament_id"):
             raise ValueError("provider uniqueTournament ID does not match recorded fingerprint")
         if event.get("homeTeam", {}).get("name") != observation.get("home_team_name"):
