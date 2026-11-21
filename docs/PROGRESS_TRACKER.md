@@ -1,6 +1,6 @@
 # OpenFooty Data Engine — Progress Tracker
 
-Last reconciled: 2026-11-21 (UTC; PR #333 merged; latest private Layer 9 verification artifact rebuilt to 46 evidence records; scheduled freshness capture pending)
+Last reconciled: 2026-11-21 (UTC; PR #344 merged; full-pagination frame and 548-event sample independently reproduced; 46 fixtures have structured evidence)
 
 Last reconciled: 2026-11-21 (UTC; PRs #263–#264 merged; weighted verification ledger and administrative status adjudications implemented; 13 sampled fixtures checked; temporal anomaly review ongoing)
 Repository: [CyGhJa002/OpenFooty-Data-Engine](https://github.com/CyGhJa002/OpenFooty-Data-Engine)
@@ -697,3 +697,14 @@ Remaining priority: generate a current-season provider × competition × dataset
 - Inspected all 30 saved raw response files in the retained SportsAPI Pro qualification artifact. No event-level upstream source/provider identifier was present.
 - The only 31 occurrences of a key named `source` were 30 `timezone.source=auto` settings and one root-level `source=live` request setting; no `provider`-named keys were present. These values are not data-lineage metadata.
 - This independently confirms that the retained API payloads cannot be joined to the 55 public publisher families by upstream source identity. The provider's confidential lineage attestation remains required.
+
+
+### Continuation update — frozen-frame reproduction and field-level coverage (2026-11-21)
+
+- Retrieved the retained private SportsAPI Pro full-pagination artifact from run [#44799888244](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44799888244), artifact ID `14660807543`. The original capture contains all 27 schedule pages, 9,731 unique event IDs, and 6,149 events in the required half-open UTC day interval.
+- Independently rebuilt the 6,149-event frame from the retained raw pages. Its SHA-256 exactly matches the frozen frame: `d4c4dc263e694bfea6598f36ff942188bad9ef1e1fcc85a5d3556cb675eb2fec`.
+- Re-ran the deterministic sampler with seed `20261120`. All 548 selected event IDs and their order match the retained private manifest exactly. The original frozen sample has not been replaced or edited.
+- Current private evidence coverage: 46/548 fixtures have at least one structured evidence record; 43 have all six fields checked; 3 have partial field coverage; 502 have no checked fields. Across 3,288 possible field outcomes, 273 are populated and 3,015 remain `not_checked`.
+- The previous `pending_fixture_count=0` means only that every sample row has a verification-record object. It did not mean all fields were checked. PR #344 merged to main as `a9969bad5788f9a3b6fe5a9a20987d3ff94952b1`; it adds explicit field-level completeness metrics and regression coverage.
+- The 548-stratum design still has one selected event per stratum, so a design-based confidence interval remains not estimable from this frozen sample. The 55 source-family IDs are mapped, but zero are technically verified independent of SportsAPI Pro.
+- The reconstruction and audit were offline and made zero provider requests. The global and SportsAPI Pro switches were not changed; canonical ingestion and model use remain disabled. Layer 9 remains IN PROGRESS.
