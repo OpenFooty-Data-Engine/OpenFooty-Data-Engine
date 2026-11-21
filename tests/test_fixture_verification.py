@@ -513,3 +513,25 @@ def test_event_context_normalizes_unicode_diacritics():
     context = normalized["1"]["field_results"]["home_team"]["evidence"][0]["event_context"]
     assert context["status"] == "same_event"
     assert context["identity_match_basis"]["home_team"] == "exact"
+
+
+def test_event_context_validation_is_idempotent():
+    current = _context_manifest(
+        "Nantes", "Grenoble Foot 38", "Ligue 2", "2026-11-21T13:00:00Z"
+    )
+    row = _context_evidence(
+        competition="Ligue 2 BKT",
+        competition_alias_basis="Sponsor-branded name for Ligue 2.",
+        home_team="FC Nantes",
+        home_team_alias_basis="Official full name; provider short label.",
+        away_team="Grenoble Foot 38",
+        kickoff_utc="2026-11-23T19:45:00Z",
+        rescheduled_from_kickoff_utc="2026-11-21T13:00:00Z",
+        rescheduled_to_kickoff_utc="2026-11-23T19:45:00Z",
+        event_identity_basis="Both official clubs confirm the LFP rescheduling.",
+    )
+    first = validate_records(current, [record("1", evidence_rows=[row])])["1"]
+    second = validate_records(current, [first])["1"]
+    first_context = first["field_results"]["home_team"]["evidence"][0]["event_context"]
+    second_context = second["field_results"]["home_team"]["evidence"][0]["event_context"]
+    assert first_context == second_context
