@@ -13,6 +13,16 @@ on:
         required: true
         type: string
         default: "20261121"
+      probe_run_id:
+        description: "Optional successful scheduled SportsAPI Pro detail-probe run ID"
+        required: false
+        type: string
+        default: ""
+      probe_sample_run_id:
+        description: "Exact successful sample-artifact run ID referenced by probe_state.json"
+        required: false
+        type: string
+        default: ""
   push:
     branches:
       - main
@@ -30,6 +40,10 @@ on:
       - "src/openfooty/fixture_verification_records.py"
       - "src/openfooty/fixture_verification_template.py"
       - "src/openfooty/identity_resolution.py"
+      - "scripts/probe_sportsapipro_match_details.py"
+      - "scripts/validate_probe_state_lineage.py"
+      - "tests/test_identity_resolution.py"
+      - "tests/test_probe_state_lineage.py"
       - "data/public_evidence/fixture_anomaly_observations_2026-11-21_event_context_v2.json"
       - "data/public_evidence/fixture_anomaly_observations_2026-11-21_event_context_v3.json"
       - "data/public_evidence/fixture_anomaly_observations_2026-11-21_event_context_v4.json"
@@ -53,6 +67,8 @@ jobs:
     env:
       SOURCE_RUN_ID: ${{ github.event.inputs.source_run_id || '44799888244' }}
       SAMPLE_SEED: ${{ github.event.inputs.seed || '20261121' }}
+      PROBE_RUN_ID: ${{ github.event.inputs.probe_run_id || '' }}
+      PROBE_SAMPLE_RUN_ID: ${{ github.event.inputs.probe_sample_run_id || '' }}
       OUTPUT_DIR: data/replicated-stratified-event-context-audit
       EVIDENCE_PACKET: data/public_evidence/fixture_anomaly_observations_2026-11-21_event_context_v8.json
     steps:
@@ -76,6 +92,32 @@ jobs:
           --output-dir "$OUTPUT_DIR"
           --source-run-id "$SOURCE_RUN_ID"
           --seed "$SAMPLE_SEED"
+      - name: Download private match-detail probe artifact
+        if: env.PROBE_RUN_ID != '''
+        uses: actions/download-artifact@v4
+        with:
+          name: sportsapipro-match-detail-probe-${{ env.PROBE_RUN_ID }}
+          run-id: ${{ env.PROBE_RUN_ID }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: data/private-evidence/sportsapipro-match-detail-probe
+      - name: Download exact sample artifact referenced by probe state
+        if: env.PROBE_RUN_ID != '''
+        uses: actions/download-artifact@v4
+        with:
+          name: sportsapipro-stratified-fixture-sample-${{ env.PROBE_SAMPLE_RUN_ID }}
+          run-id: ${{ env.PROBE_SAMPLE_RUN_ID }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: data/private-evidence/sportsapipro-probe-sample
+      - name: Validate probe-state source-run and frozen-frame lineage
+        if: env.PROBE_RUN_ID != '''
+        run: |
+          test -n "$PROBE_SAMPLE_RUN_ID"
+          python scripts/validate_probe_state_lineage.py \\
+            --probe-state data/private-evidence/sportsapipro-match-detail-probe/probe_state.json \\
+            --sample-manifest data/private-evidence/sportsapipro-probe-sample/fixture_sample_manifest.json \\
+            --target-manifest "$OUTPUT_DIR/fixture_sample_manifest.json" \\
+            --expected-sample-run-id "$PROBE_SAMPLE_RUN_ID" \\
+            --output "$OUTPUT_DIR/probe_state_validated.json"
       - name: Preserve versioned source-context packet
         run: cp "$EVIDENCE_PACKET" "$OUTPUT_DIR/source_event_context_packet_v8.json"
       - name: Build private six-field verification template
@@ -97,11 +139,19 @@ jobs:
           --evidence-packet "$OUTPUT_DIR/matched_public_evidence_packet.json"
           --output "$OUTPUT_DIR/verification_records.json"
       - name: Build private identity register and unresolved queue offline
-        run: >-
-          python scripts/build_identity_resolution_queue.py
-          --manifest "$OUTPUT_DIR/fixture_sample_manifest.json"
-          --records "$OUTPUT_DIR/verification_records.json"
-          --output-dir "$OUTPUT_DIR"
+        run: |
+          if [ -f "$OUTPUT_DIR/probe_state_validated.json" ]; then
+            python scripts/build_identity_resolution_queue.py \\
+              --manifest "$OUTPUT_DIR/fixture_sample_manifest.json" \\
+              --records "$OUTPUT_DIR/verification_records.json" \\
+              --probe-state "$OUTPUT_DIR/probe_state_validated.json" \\
+              --output-dir "$OUTPUT_DIR"
+          else
+            python scripts/build_identity_resolution_queue.py \\
+              --manifest "$OUTPUT_DIR/fixture_sample_manifest.json" \\
+              --records "$OUTPUT_DIR/verification_records.json" \\
+              --output-dir "$OUTPUT_DIR"
+          fi
       - name: Build private field-level verification and event-context summary
         run: >-
           python scripts/build_fixture_verification_summary.py
