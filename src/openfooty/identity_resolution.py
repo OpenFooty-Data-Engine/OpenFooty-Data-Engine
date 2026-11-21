@@ -601,10 +601,12 @@ def build_identity_resolution_outputs(
             competition = competition_map.get(
                 external_metadata["source_native_competition_id"]
             )
-            country_is_supported = (
-                str(external_metadata["country_alpha2"]) in country_map
+            competition_country_matches = (
+                competition is not None
+                and str(competition.get("country_scope") or "").upper()
+                == str(external_metadata["country_alpha2"]).upper()
             )
-            if competition is not None and country_is_supported:
+            if competition is not None and competition_country_matches:
                 canonical_id = canonical_competition_season_id(
                     competition["canonical_id"],
                     external_metadata["season_label"],
@@ -642,8 +644,8 @@ def build_identity_resolution_outputs(
                     "resolution_status": "source_metadata_observed_unmapped",
                     "reason": (
                         "Official season evidence passed schema and exact source-scope "
-                        "checks, but the canonical competition and country identities "
-                        "are not both evidence-supported; no season mapping was promoted."
+                        "checks, but the canonical competition identity is not evidence-supported "
+                        "in the exact country scope; no season mapping was promoted."
                     ),
                     "canonical_mapping_status": "unresolved",
                     "source_metadata": {
