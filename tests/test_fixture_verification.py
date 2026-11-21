@@ -314,7 +314,8 @@ def test_replicated_design_reports_fpc_estimates_and_distinguishes_census_strata
     records = [record(row["event_id"]) for row in current["sample"]]
     summary = build_verification_summary(current, records)
 
-    assert summary["replicated_strata_count"] == 1
+    assert summary["replicated_strata_count"] == 2
+    assert summary["noncensus_replicated_strata_count"] == 1
     assert summary["census_strata_count"] == 2
     assert summary["singleton_census_strata_count"] == 1
     assert summary["noncensus_singleton_strata_count"] == 0
@@ -327,6 +328,7 @@ def test_replicated_design_reports_fpc_estimates_and_distinguishes_census_strata
     assert estimate["variance_method"] == "stratified_srswor_with_finite_population_correction"
     # A tiny sample is not promoted to a normal confidence interval.
     assert estimate["confidence_interval_95"] is None
+    assert "not design-based population estimates" in summary["field_summary_interpretation"]
 
 
 def test_replicated_design_with_incomplete_field_verification_suppresses_estimates():
