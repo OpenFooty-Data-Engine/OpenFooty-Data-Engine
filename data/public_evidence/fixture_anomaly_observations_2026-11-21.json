@@ -4361,6 +4361,101 @@
           ]
         }
       }
+    },
+    {
+      "fixture": {
+        "home_team_name": "FC Bayern München U17",
+        "away_team_name": "FC Ingolstadt 04 U17",
+        "tournament_name": "U17-DFB Nachwuchsliga Vorrunde Gruppe C",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "fcbayern-u17",
+              "source_family_id": "unresolved:fcbayern",
+              "independence_status": "unknown",
+              "url": "https://fcbayern.com/de/match-center/matchplan/u17",
+              "retrieved_at_utc": "2026-11-21T00:45:11Z",
+              "observed_value": "FC Bayern U17",
+              "observation_note": "The official FC Bayern U17 schedule lists FC Bayern U17 as the home team in the 21 November fixture."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "fcbayern-u17",
+              "source_family_id": "unresolved:fcbayern",
+              "independence_status": "unknown",
+              "url": "https://fcbayern.com/de/match-center/matchplan/u17",
+              "retrieved_at_utc": "2026-11-21T00:45:11Z",
+              "observed_value": "FC Ingolstadt 04 U17",
+              "observation_note": "The official FC Bayern U17 schedule lists FC Ingolstadt 04 U17 as the away team."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "mismatch",
+          "evidence": [
+            {
+              "source_id": "dfb-u17",
+              "source_family_id": "unresolved:dfb",
+              "independence_status": "unknown",
+              "url": "https://dfb.de/news/das-sind-die-vorrundengruppen-in-den-dfb-nachwuchsligen",
+              "retrieved_at_utc": "2026-11-21T00:45:11Z",
+              "observed_value": "U17 DFB-Nachwuchsliga, Vorrunde Gruppe E; FC Bayern München and FC Ingolstadt 04 both listed in Gruppe E",
+              "observation_note": "The DFB's official 2026/27 U17 preliminary-round group list places both clubs in Group E, while the provider record labels the fixture Group C. This is a competition-group mismatch."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "dfb-u17",
+              "source_family_id": "unresolved:dfb",
+              "independence_status": "unknown",
+              "url": "https://dfb.de/news/das-sind-die-vorrundengruppen-in-den-dfb-nachwuchsligen",
+              "retrieved_at_utc": "2026-11-21T00:45:11Z",
+              "observed_value": "Deutscher Fußball-Bund (DFB), Germany",
+              "observation_note": "The official national federation identifies the competition and participating clubs in Germany."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "fcbayern-u17",
+              "source_family_id": "unresolved:fcbayern",
+              "independence_status": "unknown",
+              "url": "https://fcbayern.com/de/match-center/matchplan/u17",
+              "retrieved_at_utc": "2026-11-21T00:45:11Z",
+              "observed_value": "21 November 2026, 02:00 GMT-8",
+              "observation_note": "The official schedule's 02:00 GMT-8 display converts to 10:00 UTC, matching the provider's 10:00:42Z kickoff at minute precision; seconds are not published."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "adjudication": "scheduled",
+          "evidence": [
+            {
+              "source_id": "fcbayern-u17",
+              "source_family_id": "unresolved:fcbayern",
+              "independence_status": "unknown",
+              "url": "https://fcbayern.com/de/match-center/matchplan/u17",
+              "retrieved_at_utc": "2026-11-21T00:45:11Z",
+              "observed_value": "Next match: FC Bayern U17 vs FC Ingolstadt 04 U17, 21 November 2026",
+              "observation_note": "The official club schedule describes this future fixture as the next match; retrieval occurred before the scheduled kickoff and no result is shown."
+            }
+          ]
+        }
+      }
     }
   ]
 }
