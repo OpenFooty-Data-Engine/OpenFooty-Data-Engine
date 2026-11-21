@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "Public-source observations for sampled temporal-status anomalies and targeted broad schedule/publisher checks. Expanded on 21 November 2026 with four additional fixtures from official club, association and competition schedules. This file intentionally contains no provider event IDs.",
+  "description": "Public-source observations for sampled temporal-status anomalies and targeted broad schedule/publisher checks. Expanded on 21 November 2026 with seven additional fixtures from official club, association and competition schedules. This file intentionally contains no provider event IDs.",
   "cases": [
     {
       "fixture": {
@@ -5003,6 +5003,369 @@
               "retrieved_at_utc": "2026-11-21T06:02:03Z",
               "observed_value": "Preview; scheduled for Saturday 21 November at 15:00",
               "observation_note": "At evidence retrieval the scheduled kickoff was still in the future; the official match centre labels the fixture Preview."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "KFC Houtvenne",
+        "away_team_name": "Sportkring Roeselare",
+        "tournament_name": "Nationale 1 VV",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "kfchoutvenne",
+              "source_family_id": "unresolved:kfchoutvenne",
+              "url": "https://kfchoutvenne.be/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:05:09Z",
+              "observed_value": "Houtvenne A",
+              "observation_note": "Official KFC Houtvenne site uses the team label 'Houtvenne A'; provider uses 'KFC Houtvenne'."
+            },
+            {
+              "source_id": "skroeselare",
+              "source_family_id": "unresolved:skroeselare",
+              "url": "https://www.skroeselare.be/kalender",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:05:09Z",
+              "observed_value": "KFC Houtvenne",
+              "observation_note": "Official SK Roeselare calendar lists KFC Houtvenne as the home opponent."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "kfchoutvenne",
+              "source_family_id": "unresolved:kfchoutvenne",
+              "url": "https://kfchoutvenne.be/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:05:09Z",
+              "observed_value": "Sportkring Roeselare",
+              "observation_note": "Official KFC Houtvenne site uses the full opponent name."
+            },
+            {
+              "source_id": "skroeselare",
+              "source_family_id": "unresolved:skroeselare",
+              "url": "https://www.skroeselare.be/kalender",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:05:09Z",
+              "observed_value": "SK Roeselare",
+              "observation_note": "Opponent's official calendar uses the short club label 'SK Roeselare'."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "kfchoutvenne",
+              "source_family_id": "unresolved:kfchoutvenne",
+              "url": "https://kfchoutvenne.be/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:05:09Z",
+              "observed_value": "1ste afdeling nationaal",
+              "observation_note": "Official club site labels the competition '1ste afdeling nationaal'; provider uses 'Nationale 1 VV'."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "kfchoutvenne",
+              "source_family_id": "unresolved:kfchoutvenne",
+              "url": "https://kfchoutvenne.be/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:05:09Z",
+              "observed_value": "KFC Houtvenne, Westerlo, Belgium",
+              "observation_note": "Official Belgian club site identifies its home ground in Westerlo, Belgium."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "kfchoutvenne",
+              "source_family_id": "unresolved:kfchoutvenne",
+              "url": "https://kfchoutvenne.be/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:05:09Z",
+              "observed_value": "Saturday 21 November 2026, 20:00 local Belgian time",
+              "observation_note": "Belgium is on CET (UTC+01:00); 20:00 local converts to 19:00 UTC, matching the provider timestamp."
+            },
+            {
+              "source_id": "skroeselare",
+              "source_family_id": "unresolved:skroeselare",
+              "url": "https://www.skroeselare.be/kalender",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:05:09Z",
+              "observed_value": "Saturday 21 November 2026, 20:00 local time",
+              "observation_note": "Official opponent calendar repeats the 20:00 local kickoff; CET conversion is 19:00 UTC."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "kfchoutvenne",
+              "source_family_id": "unresolved:kfchoutvenne",
+              "url": "https://kfchoutvenne.be/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:05:09Z",
+              "observed_value": "Volgende match / Next match; Saturday 21 November 20:00",
+              "observation_note": "The official club site labels the fixture as the next match; retrieval preceded kickoff."
+            },
+            {
+              "source_id": "skroeselare",
+              "source_family_id": "unresolved:skroeselare",
+              "url": "https://www.skroeselare.be/kalender",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:05:09Z",
+              "observed_value": "Eerstvolgende match / Next match; Saturday 21 November 20:00",
+              "observation_note": "The official opponent calendar lists the same future fixture before kickoff."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "NK Jedinstvo Bihać",
+        "away_team_name": "FK Igman Konjic",
+        "tournament_name": "Prva Liga, Federacije BiH",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "nfsbih",
+              "source_family_id": "unresolved:nfsbih",
+              "url": "https://www.nsfbih.ba/sluzbena-lica-i-delegiranje/wwin-prva-liga-fbih",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:05:09Z",
+              "observed_value": "NK JEDINSTVO, Bihać",
+              "observation_note": "Official Federation schedule uses the shortened club label 'NK JEDINSTVO'."
+            },
+            {
+              "source_id": "fkigman",
+              "source_family_id": "unresolved:fkigman",
+              "url": "https://fkigman.com/2026/11/20/najava-nk-jedinstvo-fk-igman/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:05:09Z",
+              "observed_value": "NK Jedinstvo",
+              "observation_note": "Official FK Igman match preview uses 'NK Jedinstvo' for the home side."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "nfsbih",
+              "source_family_id": "unresolved:nfsbih",
+              "url": "https://www.nsfbih.ba/sluzbena-lica-i-delegiranje/wwin-prva-liga-fbih",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:05:09Z",
+              "observed_value": "FK IGMAN, Konjic",
+              "observation_note": "Official Federation schedule identifies FK Igman as the away side."
+            },
+            {
+              "source_id": "fkigman",
+              "source_family_id": "unresolved:fkigman",
+              "url": "https://fkigman.com/2026/11/20/najava-nk-jedinstvo-fk-igman/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:05:09Z",
+              "observed_value": "FK Igman Konjic",
+              "observation_note": "Official FK Igman club preview identifies its team as the away side."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "nfsbih",
+              "source_family_id": "unresolved:nfsbih",
+              "url": "https://www.nsfbih.ba/sluzbena-lica-i-delegiranje/wwin-prva-liga-fbih",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:05:09Z",
+              "observed_value": "WWIN Prva liga FBiH",
+              "observation_note": "Official Federation calls the competition 'WWIN Prva liga FBiH'; provider uses 'Prva Liga, Federacije BiH'."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "nfsbih",
+              "source_family_id": "unresolved:nfsbih",
+              "url": "https://www.nsfbih.ba/sluzbena-lica-i-delegiranje/wwin-prva-liga-fbih",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:05:09Z",
+              "observed_value": "Nogometni savez Federacije BiH — Bihać, Bosnia and Herzegovina",
+              "observation_note": "Official Federation schedule identifies the Federation of Bosnia and Herzegovina and Bihać venue."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "nfsbih",
+              "source_family_id": "unresolved:nfsbih",
+              "url": "https://www.nsfbih.ba/sluzbena-lica-i-delegiranje/wwin-prva-liga-fbih",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:05:09Z",
+              "observed_value": "21 November 2026, 13:30 local time",
+              "observation_note": "Bosnia and Herzegovina is on CET (UTC+01:00); 13:30 local converts to 12:30 UTC, matching the provider timestamp."
+            },
+            {
+              "source_id": "fkigman",
+              "source_family_id": "unresolved:fkigman",
+              "url": "https://fkigman.com/2026/11/20/najava-nk-jedinstvo-fk-igman/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:05:09Z",
+              "observed_value": "21 November 2026, 13:30 local time",
+              "observation_note": "Official FK Igman preview confirms the same local kickoff; CET conversion is 12:30 UTC."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "nfsbih",
+              "source_family_id": "unresolved:nfsbih",
+              "url": "https://www.nsfbih.ba/sluzbena-lica-i-delegiranje/wwin-prva-liga-fbih",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:05:09Z",
+              "observed_value": "21 November 2026, 13:30; fixture listed with no score",
+              "observation_note": "The official Federation schedule lists the fixture as upcoming; evidence was retrieved before kickoff."
+            },
+            {
+              "source_id": "fkigman",
+              "source_family_id": "unresolved:fkigman",
+              "url": "https://fkigman.com/2026/11/20/najava-nk-jedinstvo-fk-igman/",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:05:09Z",
+              "observed_value": "Tomorrow, 21 November 2026",
+              "observation_note": "Official club preview describes the match as the next scheduled fixture before kickoff."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "FK UNIS Vogošća",
+        "away_team_name": "FK Mladost Doboj-Kakanj",
+        "tournament_name": "2. Liga FBIH - Centar",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "nfsbih",
+              "source_family_id": "unresolved:nfsbih",
+              "url": "https://www.nsfbih.ba/sluzbena-lica-i-delegiranje/druga-liga-fbih-centar",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:05:09Z",
+              "observed_value": "FK UNIS, Vogošća",
+              "observation_note": "Official Federation schedule uses the short club label 'FK UNIS'."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "nfsbih",
+              "source_family_id": "unresolved:nfsbih",
+              "url": "https://www.nsfbih.ba/sluzbena-lica-i-delegiranje/druga-liga-fbih-centar",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:05:09Z",
+              "observed_value": "FK MLADOST, Doboj Kakanj",
+              "observation_note": "Official Federation schedule uses the short club label 'FK MLADOST'."
+            },
+            {
+              "source_id": "nfsbih",
+              "source_family_id": "unresolved:nfsbih",
+              "url": "https://www.nsfbih.ba/klubovi/druga-liga-fbih-centar/687",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:05:09Z",
+              "observed_value": "FK MLADOST, Doboj Kakanj",
+              "observation_note": "Official Federation club profile confirms the club identity and Doboj Kakanj location."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "nfsbih",
+              "source_family_id": "unresolved:nfsbih",
+              "url": "https://www.nsfbih.ba/sluzbena-lica-i-delegiranje/druga-liga-fbih-centar",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:05:09Z",
+              "observed_value": "Druga liga FBiH - Centar",
+              "observation_note": "Official Federation spells out 'Druga liga'; provider uses '2. Liga'."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "nfsbih",
+              "source_family_id": "unresolved:nfsbih",
+              "url": "https://www.nsfbih.ba/sluzbena-lica-i-delegiranje/druga-liga-fbih-centar",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:05:09Z",
+              "observed_value": "Nogometni savez Federacije BiH — Vogošća and Doboj Kakanj, Bosnia and Herzegovina",
+              "observation_note": "Official Federation competition schedule and club profile establish the country."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "nfsbih",
+              "source_family_id": "unresolved:nfsbih",
+              "url": "https://www.nsfbih.ba/sluzbena-lica-i-delegiranje/druga-liga-fbih-centar",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:05:09Z",
+              "observed_value": "21 November 2026, 13:30 local time",
+              "observation_note": "Bosnia and Herzegovina is on CET (UTC+01:00); 13:30 local converts to 12:30 UTC, matching the provider timestamp."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "nfsbih",
+              "source_family_id": "unresolved:nfsbih",
+              "url": "https://www.nsfbih.ba/sluzbena-lica-i-delegiranje/druga-liga-fbih-centar",
+              "independence_status": "unknown",
+              "retrieved_at_utc": "2026-11-21T06:05:09Z",
+              "observed_value": "21 November 2026, 13:30; fixture listed with no score",
+              "observation_note": "The official Federation schedule lists the fixture as upcoming; evidence was retrieved before kickoff."
             }
           ]
         }
