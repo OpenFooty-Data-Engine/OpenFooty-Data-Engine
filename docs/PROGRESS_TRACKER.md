@@ -1,6 +1,6 @@
 # OpenFooty Data Engine — Progress Tracker
 
-Last reconciled: 2026-11-21 (UTC; PR #350 merged; full-pagination frame and 548-event sample independently reproduced; 65 fixtures have structured evidence)
+Last reconciled: 2026-11-21 (UTC; PR #353 merged; 68 fixtures have structured evidence; private identity register and unresolved queue generated)
 
 Last reconciled: 2026-11-21 (UTC; PRs #263–#264 merged; weighted verification ledger and administrative status adjudications implemented; 13 sampled fixtures checked; temporal anomaly review ongoing)
 Repository: [CyGhJa002/OpenFooty-Data-Engine](https://github.com/CyGhJa002/OpenFooty-Data-Engine)
@@ -737,3 +737,26 @@ Remaining priority: generate a current-season provider × competition × dataset
 - FSHF's Partizani U17 and KFF Vllaznia PDFs contain 00:00 or ambiguous status fields; these remain uncertain, not forced into a mismatch.
 - The 548 strata still have one selected event each; confidence intervals remain not estimable. No global accuracy claim is made.
 - Offline rebuild made zero provider requests. SportsAPI Pro remains enabled for qualification only; no allowlist change, canonical ingestion or prediction use was made. Layer 9 remains IN PROGRESS.
+
+
+### Continuation update — 68-case evidence and identity queue (2026-11-21)
+
+- PR #352 added two official Bulgarian fixture checks and one Albanian FSHF schedule check. PR #353 corrected the exact raw Etropole home-team name and added the offline identity register and unresolved queue.
+- Latest private rebuild: [workflow run #44876550515](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44876550515), artifact ID `14695649741`, SHA-256 `5dbee1a2b69d84f6f4b34bf6f28c6735ea891e2c63185c6b7a596266d6e9ee11`.
+- The original frame and frozen sample are unchanged: 6,149 events; 548 fixtures; frame SHA-256 `d4c4dc263e694bfea6598f36ff942188bad9ef1e1fcc85a5d3556cb675eb2fec`; sample seed `20261120`; manifest SHA-256 `466868e1c84c2a2ec4a7c3fb9ae12775980450be3b5c90a4b0391fdbbc0f0400`.
+- Public evidence coverage: 68 fixtures have at least one checked field; 65 have all six fields checked; 3 are partial; 480 have no checked fields. Of 3,288 possible field outcomes, 405 are checked and 2,883 remain `not_checked`.
+- Source-family lineage register maps 74/74 source-family IDs. All 74 remain `unknown` for technical upstream independence; verified-independent families: 0.
+- The new private identity register contains 209 evidence-backed mappings: 123 teams, 57 competitions, 17 countries and 12 fixture identities. Of these, 113 are exact evidence-supported mappings and 96 are documented alias mappings. Every promoted mapping has a canonical ID, evidence references and an original-observation hash.
+- The private unresolved identity queue contains 3,137 items, all retaining original observations and hashes and none promoted to a canonical ID:
+  - 972 team identities
+  - 477 competition identities
+  - 123 country identities
+  - 536 fixture identities
+  - 491 fixture-status verification items
+  - 538 competition-season records awaiting explicit season metadata
+  - Status breakdown: 2,496 unverified; 538 missing season metadata; 34 ambiguous; 26 alias review; 25 held uncertain; 17 held conflict; 1 missing source identifier.
+- The sample does not expose an explicit `season_id` or season label. The queue records that gap instead of inferring a season. Ambiguous and conflicting mappings remain held.
+- The identity build is offline-only and made zero provider requests. The 548-stratum design still has one event per stratum, so confidence intervals remain not estimable and no global accuracy claim is made.
+- SportsAPI Pro remains enabled for qualification only. Full schedule pagination is capped at 30 requests per run and two daily runs are budgeted at no more than 60/100 requests. Global and provider switches remain ON; OFF still means zero requests. No canonical ingestion, training or prediction use is enabled.
+- The 06:00 UTC scheduled freshness run did not appear; repository Actions settings allow scheduled workflows and no manual dispatch was made. The next scheduled checkpoint is 18:00 UTC.
+- Layer 9 remains **IN PROGRESS**. The unresolved queue is now generated and actionable, but its 3,137 items and the 0/74 independent source-family result still require resolution.
