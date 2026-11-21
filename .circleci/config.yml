@@ -1,6 +1,5 @@
 version: 2.1
 
-# Initial CircleCI pipeline activation for PR #411.
 jobs:
   test:
     docker:
@@ -15,11 +14,25 @@ jobs:
           name: Install project and development dependencies
           command: python -m pip install -e ".[dev]"
       - run:
-          name: Run test suite
-          command: python -m pytest -q
+          name: Run test suite and produce JUnit results
+          command: |
+            mkdir -p test-results
+            python -m pytest -q --junitxml=test-results/junit.xml
       - run:
-          name: Run Ruff lint checks
-          command: python -m ruff check .
+          name: Run Ruff lint checks and save machine-readable report
+          command: |
+            mkdir -p test-results
+            set +e
+            python -m ruff check . --output-format=json > test-results/ruff-report.json
+            result=$?
+            set -e
+            python -m ruff check . --output-format=github
+            exit "$result"
+      - store_test_results:
+          path: test-results
+      - store_artifacts:
+          path: test-results
+          destination: ci-test-results
 
 workflows:
   build-and-test:
