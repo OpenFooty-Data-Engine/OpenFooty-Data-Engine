@@ -342,3 +342,118 @@ def test_replicated_design_with_incomplete_field_verification_suppresses_estimat
     assert estimate["missing_fixture_count"] == 3
     assert estimate["estimate"] is None
     assert estimate["confidence_interval_95"] is None
+
+
+def _context_manifest(home, away, competition, kickoff):
+    current = manifest()
+    current["sample"][0].update({
+        "home_team_name": home,
+        "away_team_name": away,
+        "tournament_name": competition,
+        "unique_tournament_name": competition,
+        "kickoff_utc": kickoff,
+    })
+    return current
+
+
+def _context_evidence(**context):
+    row = evidence()
+    row["event_context"] = context
+    return row
+
+
+def test_event_context_accepts_exact_fixture_identity():
+    current = _context_manifest(
+        "Al Wakrah", "Al Shahania", "Qatar Stars League", "2026-11-21T12:30:00Z"
+    )
+    row = _context_evidence(
+        competition="Qatar Stars League",
+        home_team="Al Wakrah",
+        away_team="Al Shahania",
+        kickoff_utc="2026-11-21T12:30:00+00:00",
+    )
+    normalized = validate_records(current, [record("1", evidence_rows=[row])])
+    context = normalized["1"]["field_results"]["home_team"]["evidence"][0]["event_context"]
+    assert context["status"] == "same_event"
+
+
+def test_qsl_reversed_home_away_and_wrong_date_is_different_event():
+    current = _context_manifest(
+        "Al Wakrah", "Al Shahania", "Qatar Stars League", "2026-11-21T12:30:00Z"
+    )
+    row = _context_evidence(
+        competition="Qatar Stars League",
+        home_team="Al Shahania",
+        away_team="Al Wakrah",
+        kickoff_utc="2026-11-06T16:30:00Z",
+    )
+    normalized = validate_records(current, [record("1", "mismatch", [row])])
+    context = normalized["1"]["field_results"]["home_team"]["evidence"][0]["event_context"]
+    assert context["status"] == "different_event"
+    assert "home_team_or_order" in context["reason"]
+
+
+def test_nzs_explicit_old_new_kickoff_chain_is_rescheduled_same_event():
+    current = _context_manifest(
+        "Koper", "Aluminij", "Prva Liga", "2026-11-21T16:00:00Z"
+    )
+    row = _context_evidence(
+        competition="Prva Liga",
+        home_team="Koper",
+        away_team="Aluminij",
+        kickoff_utc="2026-11-23T16:30:00Z",
+        rescheduled_from_kickoff_utc="2026-11-21T16:00:00Z",
+        rescheduled_to_kickoff_utc="2026-11-23T16:30:00Z",
+        event_identity_basis="Official NZS rescheduling notice links the same teams and fixture.",
+    )
+    normalized = validate_records(current, [record("1", evidence_rows=[row])])
+    context = normalized["1"]["field_results"]["home_team"]["evidence"][0]["event_context"]
+    assert context["status"] == "rescheduled_same_event"
+
+
+def test_fss_changed_home_team_is_different_event():
+    current = _context_manifest(
+        "SU Dinamo Jug Vranje", "OFK Vrsac", "Serbian First League", "2026-11-21T16:00:00Z"
+    )
+    row = _context_evidence(
+        competition="Serbian First League",
+        home_team="GFK Dubocica 1923",
+        away_team="OFK Vrsac",
+        kickoff_utc="2026-11-22T15:00:00Z",
+    )
+    normalized = validate_records(current, [record("1", "mismatch", [row])])
+    context = normalized["1"]["field_results"]["home_team"]["evidence"][0]["event_context"]
+    assert context["status"] == "different_event"
+
+
+def test_changed_kickoff_without_reschedule_link_is_insufficient_context():
+    current = _context_manifest("Koper", "Aluminij", "Prva Liga", "2026-11-21T16:00:00Z")
+    row = _context_evidence(
+        competition="Prva Liga",
+        home_team="Koper",
+        away_team="Aluminij",
+        kickoff_utc="2026-11-23T16:30:00Z",
+    )
+    normalized = validate_records(current, [record("1", "uncertain", [row])])
+    context = normalized["1"]["field_results"]["home_team"]["evidence"][0]["event_context"]
+    assert context["status"] == "insufficient_context"
+
+
+def test_event_context_mismatch_cannot_be_counted_as_field_match():
+    current = _context_manifest(
+        "Al Wakrah", "Al Shahania", "Qatar Stars League", "2026-11-21T12:30:00Z"
+    )
+    row = _context_evidence(
+        competition="Qatar Stars League",
+        home_team="Al Shahania",
+        away_team="Al Wakrah",
+        kickoff_utc="2026-11-06T16:30:00Z",
+    )
+    with pytest.raises(ValueError, match="not allowed for event context different_event"):
+        validate_records(current, [record("1", "match", [row])])
+
+
+def test_event_context_summary_separates_unassessed_evidence():
+    summary = build_verification_summary(manifest(), [record("1")])
+    assert summary["event_context_summary"]["status_counts"]["not_assessed"] == 6
+    assert summary["event_context_summary"]["fixture_identity_eligible_evidence_count"] == 0
