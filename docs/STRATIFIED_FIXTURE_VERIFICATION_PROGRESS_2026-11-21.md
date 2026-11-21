@@ -6,35 +6,38 @@
 
 ## Scope and interpretation
 
-## Current status — 42 structured fixture records (21 Nov 2026, 03:20 EAT)
+## Current status — 44 structured fixture records (21 Nov 2026, 03:42 EAT)
 
-The seven sampled temporal anomalies and 35 broad schedule/publisher checks are represented in the private six-field verification ledger.
+The seven sampled temporal anomalies and 37 broad schedule/publisher checks are represented in the private six-field verification ledger.
 
-- Latest offline workflow run: [#44843288097](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44843288097), private artifact `sportsapipro-stratified-fixture-sample-44843288097` (ID `14682260514`).
-- Artifact inspection confirms 548 manifest rows, 548 six-field verification records and 42 records with structured evidence.
-- **249 of 3,288 field outcomes are populated; 3,039 remain `not_checked`.** The 506 fixtures without any structured evidence remain pending.
-- **49 publisher/source families** appear in the public evidence packet; zero are technically verified independent. The generated summary reports zero verified-independent source families. The lineage register explicitly maps all 49/49 packet family IDs, enforced by a CI regression test; this does not upgrade independence.
+- Latest offline workflow run: [#44845493620](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44845493620), private artifact `sportsapipro-stratified-fixture-sample-44845493620` (ID `14682782422`).
+- Artifact inspection confirms 548 manifest rows, 548 six-field verification records and 44 records with structured public-source evidence.
+- **261 of 3,288 field outcomes are populated; 3,027 remain `not_checked`.** The 504 fixtures without any structured evidence remain pending.
+- **54 publisher/source families** appear in the public evidence packet; zero are technically verified independent. The generated summary reports zero verified-independent source families. The lineage register maps all 54/54 packet family IDs, enforced by a CI regression test; this does not upgrade independence.
 - Field outcomes:
-  - Home team: 20 exact matches, 20 alias-only, 2 mismatches.
-  - Away team: 26 exact matches, 15 alias-only, 1 mismatch.
-  - Competition: 15 exact matches, 26 alias-only, 1 uncertain.
-  - Country: 39 matches; 509 remain `not_checked`.
-  - UTC kickoff: 24 matches, 8 mismatches, 9 uncertain, 1 not-found.
-  - Status: 36 matches, 2 mismatches, 3 uncertain, 1 not-found.
-- Status adjudications: **30 classified** — 20 scheduled, 6 postponed, 3 awarded and 1 walkover. The remaining 518 fixtures are unclassified. Field-level status outcomes are separate from adjudication labels.
-- Four further official-publisher checks were added after the 38-record checkpoint:
+  - Home team: 22 exact matches, 20 alias-only, 2 mismatches.
+  - Away team: 27 exact matches, 16 alias-only, 1 mismatch.
+  - Competition: 15 exact matches, 28 alias-only, 1 uncertain.
+  - Country: 41 matches; 507 remain `not_checked`.
+  - UTC kickoff: 26 matches, 8 mismatches, 9 uncertain, 1 not-found.
+  - Status: 38 matches, 2 mismatches, 3 uncertain, 1 not-found.
+- Status adjudications: **32 classified** — 22 scheduled, 6 postponed, 3 awarded and 1 walkover. The remaining 516 fixtures are unclassified. Field-level status outcomes are separate from adjudication labels.
+- Six further official-publisher checks were added after the 38-record checkpoint:
   - **Nairobi United–Tusker FC:** the official SportPesa League calendar now lists the pairing on 2 Dec 2026 at 16:00 EAT (=13:00 UTC), whereas the provider snapshot is dated 21 Nov at 12:00 UTC and marks it `postponed`. Kickoff is a confirmed mismatch; status remains uncertain because the current page does not document the prior date or reschedule history.
   - **SC Bastia–FC Villefranche Beaujolais:** FFF's official Ligue 3 Betclic matchday 13 programme lists 21 Nov at 14:45 Paris time (=13:45 UTC), matching the provider's kickoff and scheduled status. The provider's shortened home-team and competition labels are recorded as aliases.
   - **Northampton Town–Rochdale:** Rochdale AFC's official 2026/27 fixture list confirms 21 Nov at 15:00 GMT (=15:00 UTC), the home/away pairing and scheduled status; the competition's full label is Sky Bet League Two.
   - **Asteras Aktor U19–Aris U19:** the official Super League Greece U19 calendar lists 21 Nov at 11:30 Greece time (=09:30 UTC), matching the provider kickoff and scheduled status. Club and competition labels are retained as aliases.
+  - **Carshalton Athletic–Aveley FC:** the official Isthmian League match centre and Carshalton Athletic's club preview confirm the Premier Division pairing on 21 Nov at 15:00 GMT. The private provider key `Aveley FC` is preserved exactly; the league's displayed `Aveley` is recorded as an alias. The status was observed as scheduled before kickoff.
+  - **Wells City–Sidmouth Town:** the official FA Full-Time fixture record and Wells City's 2026/27 fixture list confirm the Premier Division pairing on 21 Nov at 15:00 GMT, with Wells City's home ground in Somerset. The status was observed as scheduled before kickoff.
+- The first rebuild attempt [#44844401055](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44844401055) correctly failed closed because the Carshalton evidence key used `Aveley` rather than the private provider's exact `Aveley FC`. [PR #323](https://github.com/CyGhJa002/OpenFooty-Data-Engine/pull/323) corrected the key and retained the official label as `alias_only`; the successful rebuild #44845493620 confirms the exact-key join now passes.
 - Earlier source conflicts remain preserved, including the QSL reverse-home/away 6-Nov Week 9 record against the provider's 21-Nov Al-Shahaniya–Al-Wakrah record; the provider record's status remains uncertain.
 - The generated summary reports `NOT_ESTIMABLE_FROM_CURRENT_DESIGN` for the confidence interval. One event per stratum does not support a conventional design-based variance estimate.
 
-These 42 fixtures are a targeted evidence-development subset, not a random sample and not an accuracy estimate. Do not calculate a weighted accuracy rate from them. The latest audit rebuild used the existing frozen SportsAPI Pro artifact and public observation packet only; no provider/API requests were made. No canonical ingestion or prediction use is authorized.
+These 44 fixtures are a targeted evidence-development subset, not a random sample and not an accuracy estimate. Do not calculate a weighted accuracy rate from them. The latest audit rebuild used the existing frozen SportsAPI Pro artifact and public observation packet only; no provider/API requests were made. No canonical ingestion or prediction use is authorized.
 
 ### Next freshness checkpoint
 
-The natural freshness captures are scheduled for 06:00 and 18:00 UTC (09:00 and 21:00 EAT). The 02:38 EAT check is before the first scheduled capture. Inspect the natural 09:00 EAT run and its artifact; then inspect the 21:00 EAT capture. Do not manually dispatch the provider freshness workflow.
+The natural freshness captures are scheduled for 06:00 and 18:00 UTC (09:00 and 21:00 EAT). The 03:42 EAT check is before the first scheduled capture. Inspect the natural 09:00 EAT run and its artifact; then inspect the 21:00 EAT capture. Do not manually dispatch the provider freshness workflow.
 
 
 ## Historical checkpoint — anomaly-only evidence (21 Nov 2026, 01:10 EAT; superseded by current status above)
