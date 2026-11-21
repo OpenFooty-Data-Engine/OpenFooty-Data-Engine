@@ -74,3 +74,21 @@ def test_probe_state_lineage_rejects_different_frozen_frame():
             expected_sample_run_id="44894720364",
             sample_manifest_sha256="b" * 64,
         )
+
+
+def test_layer9_audit_workflow_downloads_and_validates_probe_artifact_lineage():
+    from pathlib import Path
+
+    workflow = (
+        Path(__file__).resolve().parents[1]
+        / ".github"
+        / "workflows"
+        / "replicated-layer9-event-context-audit.yml"
+    ).read_text(encoding="utf-8")
+    assert "probe_run_id:" in workflow
+    assert "probe_sample_run_id:" in workflow
+    assert "sportsapipro-match-detail-probe-${{ env.PROBE_RUN_ID }}" in workflow
+    assert "sportsapipro-stratified-fixture-sample-${{ env.PROBE_SAMPLE_RUN_ID }}" in workflow
+    assert "scripts/validate_probe_state_lineage.py" in workflow
+    assert "--probe-state \"$OUTPUT_DIR/probe_state_validated.json\"" in workflow
+    assert "Validate probe-state source-run and frozen-frame lineage" in workflow
