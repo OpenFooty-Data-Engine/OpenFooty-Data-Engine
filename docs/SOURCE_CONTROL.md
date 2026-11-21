@@ -51,6 +51,7 @@ openfooty source-check statsbomb noncommercial_research
 | worldcup26.ir | ON | Qualification only |
 | OpenFootAPI | ON | Public-demo qualification only |
 | SportsAPI Pro | ON | Bounded qualification only |
+| UEFA | ON | First-party UCL/UECL qualification only |
 
 ON means the source may perform only the listed operation. It does not mean the source is approved for production, canonical ingestion, prediction, or training.
 
@@ -77,6 +78,7 @@ openfooty qualify-candidate-source statsbomb
 openfooty qualify-candidate-source openplay
 openfooty qualify-candidate-source open-matchday
 openfooty qualify-candidate-source worldcup26
+openfooty qualify-candidate-source uefa
 ```
 
 The manual Actions workflow `Qualify candidate football source` runs the same gated probes and stores reports as artifacts. A bounded live smoke workflow also exercises these four sources after relevant changes. These probes save raw response hashes and small samples only; reports count every attempted provider request in `provider_requests_attempted` (not requests confirmed received). They do not import complete datasets or mark any competition prediction-ready.
@@ -144,3 +146,10 @@ The project-owner decision to use an enabled source to the full supported capaci
 - Two scheduled captures therefore use at most 60 of the account's 100 requests/day, leaving 40 requests/day of headroom.
 - Global and individual SportsAPI Pro switches are checked before any provider request. OFF still means zero requests.
 - The operation allowlist remains `qualification` only. This change does not authorize canonical collection, ingestion, training or prediction.
+
+
+## UEFA first-party source — 2026-11-21
+
+The `uefa` switch gates bounded read-only probes against UEFA's own match API for the 2026/27 Champions League and Conference League. Live samples returned stable match IDs, FAME team identifiers, competition IDs, UTC kickoff values and status fields. The Europa League test endpoint returned an empty array and is not included in the current coverage claim.
+
+The source is first-party and suitable for official fixture reconciliation, but independence from SportsAPI Pro's undisclosed upstream is not yet proven. The current switch therefore permits qualification only. Full pagination, repeated freshness checks, event-level reconciliation, a quarantine collection adapter and source-to-provider lineage review must pass before collection or model-use permissions are expanded. See [UEFA first-party qualification report](../diagnostics/UEFA_FIRST_PARTY_SOURCE_QUALIFICATION_2026-11-21.md).
