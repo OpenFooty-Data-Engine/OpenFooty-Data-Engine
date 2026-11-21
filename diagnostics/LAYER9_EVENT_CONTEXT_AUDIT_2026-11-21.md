@@ -6,7 +6,7 @@ The latest offline audit confirms that the event-context validator is preventing
 
 Of 309 evidence observations, 92 are eligible for fixture-identity corroboration: 85 same-event and 7 explicitly linked rescheduled-same-event observations. Another 18 are different-event, 24 have insufficient context, and 175 have not been assessed. Different-event and insufficient-context evidence cannot support `match` or `alias_only` outcomes.
 
-**The audit is not prediction-ready.** All six field-level population estimates and confidence intervals remain unavailable because 961 of 1,001 sampled fixtures have no adjudicated fields. The audit has seen 50 source families, but **zero have been verified independent** of SportsAPI Pro.
+**The audit is not prediction-ready.** All six field-level population estimates and confidence intervals remain unavailable because 959 of 1,001 sampled fixtures have no adjudicated fields. The audit has seen 50 source families, but **zero have been verified independent** of SportsAPI Pro.
 
 ## Run and reproducibility
 
@@ -60,7 +60,7 @@ The 453 strata sampled twice comprise 382 non-census replicated strata plus 71 t
 | Not assessed | 175 |
 | **Total** | **309** |
 
-Only `same_event` and explicitly linked `rescheduled_same_event` observations are eligible for fixture-identity corroboration: 57 in total. Different-event and insufficient-context evidence cannot support `match` or `alias_only` outcomes. Legacy evidence without event-context metadata remains `not_assessed`; it is not silently promoted.
+Only `same_event` and explicitly linked `rescheduled_same_event` observations are eligible for fixture-identity corroboration: 92 in total. Different-event and insufficient-context evidence cannot support `match` or `alias_only` outcomes. Legacy evidence without event-context metadata remains `not_assessed`; it is not silently promoted.
 
 ## Field outcomes — descriptive only
 
@@ -75,7 +75,7 @@ Raw mismatch rates below are calculated only among decided, adjudicated cases fo
 | Kickoff UTC | 31 | 6 | 19.35% | 9 | 2 |
 | Status | 30 | 2 | 6.67% | 10 | 2 |
 
-Every field has 961 `not_checked` outcomes. Missing values are neither dropped nor imputed. The confidence-interval status is `NOT_ESTIMABLE_INCOMPLETE_FIELD_VERIFICATION`; every field/category estimate is `NOT_ESTIMABLE_INCOMPLETE_VERIFICATION`; and `prediction_ready=false`.
+Every field has 959 `not_checked` outcomes. Missing values are neither dropped nor imputed. The confidence-interval status is `NOT_ESTIMABLE_INCOMPLETE_FIELD_VERIFICATION`; every field/category estimate is `NOT_ESTIMABLE_INCOMPLETE_VERIFICATION`; and `prediction_ready=false`.
 
 The separate status-adjudication summary classifies 16 fixtures: 3 awarded, 2 postponed and 11 scheduled. The other 985 sampled fixtures remain unclassified in that summary.
 
@@ -90,7 +90,6 @@ A separate unresolved queue contains 5,359 items:
 | Unverified | 4,571 |
 | Missing season metadata | 730 |
 | Held uncertain | 45 |
-| Ambiguous | 12 |
 | Held conflict | 12 |
 | Missing source identifier | 1 |
 | **Total** | **5,359** |
