@@ -52,4 +52,5 @@ The test suite verifies that:
 6. missing season metadata is explicitly queued;
 7. original observations and their hashes are preserved;
 8. the manifest and verification-record event IDs must match exactly;
-9. the process reports zero provider requests.
+9. the process reports zero provider requests;
+10. explicit documented-alias claims require same-event/rescheduled-event context and cover every observed name; conflicts and insufficient context remain held.
