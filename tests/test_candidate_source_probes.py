@@ -97,7 +97,9 @@ def test_candidate_source_probe_on_reaches_mocked_transport(tmp_path, source_id,
                 "seasonYear": "2027",
             }]).encode()
         elif source_id == "voetbalinbelgie":
-            if "/en/competities/" in request.full_url:
+            if "/en/competities/2026-2027/" in request.full_url:
+                body = b'<tr class="match-row"><td class="club club--home"><span class="club-comp-match-club__name">KFC Houtvenne</span></td><td class="result"><span class="match-result-pill match-result-pill--time"><time datetime="2026-11-21T20:00">20:00</time></span></td><td class="club club--away"><span class="club-comp-match-club__name">SK Roeselare</span></td><td class="actions"><a href="/en/wedstrijd/767085/21-11-2026-houtvenne-kfc-roeselare-sk/">H2H</a></td></tr>'
+            elif "/en/competities/" in request.full_url:
                 body = b"<p>This website is maintained by volunteer reporters and is not linked to the associations mentioned above.</p>"
             elif "/en/api/" in request.full_url:
                 body = b"<p>All data is available via a REST API (JSON). Only first teams. Records kept by hand by volunteer reporters.</p>"
@@ -125,7 +127,7 @@ def test_candidate_source_probe_on_reaches_mocked_transport(tmp_path, source_id,
         assert report["source_identity"]["publisher"] == "Football in Belgium (Voetbal in België)"
         assert report["source_identity"]["collection_method"].startswith("publisher states fixtures")
         assert report["source_identity"]["independence_from_sportsapipro"] == "unresolved"
-        assert len(report["source_evidence_summary"]) == 4
+        assert len(report["source_evidence_summary"]) == 5
         assert all(item["valid"] for item in report["source_evidence_summary"])
 
 

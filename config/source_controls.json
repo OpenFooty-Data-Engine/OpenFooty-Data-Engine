@@ -98,10 +98,11 @@
     "voetbalinbelgie": {
       "enabled": true,
       "allowed_operations": [
-        "qualification"
+        "qualification",
+        "collection"
       ],
-      "rights_status": "PUBLIC_MANUAL_REPORTER_SOURCE; AUTOMATED_COLLECTION_SCOPE_PENDING",
-      "notes": "Belgian amateur first-team fixture source. Publisher states records are manually maintained by volunteer reporters and the site is not linked to the football associations. Public REST API is advertised but the endpoint contract is not documented; current qualification checks public methodology/API pages and two club fixture pages only. SportsAPI Pro lineage remains unresolved."
+      "rights_status": "QUARANTINE_COLLECTION_ONLY; CANONICAL_INGESTION_AND_MODEL_USE_BLOCKED",
+      "notes": "Belgian amateur first-team fixture source. Publisher states records are manually maintained by volunteer reporters and the site is not linked to football associations. Live qualification covers methodology, API description, both participant club pages, and the full competition fixture page. Automated collection is permitted only into quarantine; canonical ingestion, prediction and training remain disabled. SportsAPI Pro lineage remains unresolved."
     }
   },
   "global": {

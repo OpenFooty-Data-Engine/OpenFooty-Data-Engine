@@ -655,9 +655,10 @@
       "control": {
         "enabled": true,
         "allowed_operations": [
-          "qualification"
+          "qualification",
+          "collection"
         ],
-        "rights_status": "PUBLIC_MANUAL_REPORTER_SOURCE; AUTOMATED_COLLECTION_SCOPE_PENDING"
+        "rights_status": "QUARANTINE_COLLECTION_ONLY; CANONICAL_INGESTION_AND_MODEL_USE_BLOCKED"
       },
       "advertised_capabilities": [
         "Belgian amateur first_team_fixtures",
@@ -687,17 +688,18 @@
         "independence_from_sportsapipro": "UNRESOLVED; source's own manual collection is independent of association systems, but SportsAPI Pro may consume the same publisher"
       },
       "implementation": {
-        "adapter": "No production collector implemented; public HTML page qualification probe only",
-        "qualification": "Methodology, API description and two participant club pages are checked by live smoke test",
+        "adapter": "HTML match-row parser and quarantined collection adapter",
+        "qualification": "Live probes for publisher provenance, API description, both club pages, and the full competition schedule page",
+        "collection": "Public competition page parsed to stable event IDs, team names, local kickoff and UTC kickoff; raw HTML and normalized records stored in quarantine",
         "canonical_ingestion": false,
-        "status": "manual_publisher_and_fixture_sample_qualified_collection_not_enabled"
+        "status": "quarantine_collection_enabled_canonical_and_model_gates_blocked"
       },
       "access_restrictions": [
         "Public club and methodology pages; REST API advertised but no endpoint contract published."
       ],
       "freshness": {
-        "status": "SAMPLE_SNAPSHOT_2026-11-21",
-        "evidence": "Both club pages list the same upcoming fixture; no repeated polling or change-detection test yet."
+        "status": "LIVE_FETCH_AND_QUARANTINE_COLLECTOR_TESTED",
+        "evidence": "Live competition page returned current fixtures; hourly refresh workflow will capture snapshots and raw hashes."
       },
       "provenance": {
         "status": "INDEPENDENT_MANUAL_REPORTING_PROCESS_VERIFIED_PROVIDER_LINEAGE_UNKNOWN",
@@ -710,12 +712,11 @@
         "reason": "One fixture sample is corroborated, but the API contract, coverage, freshness, stable IDs and provider-specific independence are not yet established."
       },
       "next_evidence": [
-        "Capture the live qualification artifact and verify all four endpoint checks",
-        "Obtain or identify the published REST API endpoint contract",
-        "Test ICS feed or other documented machine-readable schedule export",
-        "Measure full-season first-team competition coverage and stable fixture identifiers",
-        "Reconcile a stratified sample against club pages and SportsAPI Pro event IDs",
-        "Keep collection/model switches OFF until adapter and lineage gates pass"
+        "Run hourly quarantine collection and measure changes/freshness",
+        "Expand competition discovery beyond First division Voetbal Vlaanderen, Men 2026/27",
+        "Validate match results, forfeits, postponed fixtures and event status across a larger sample",
+        "Reconcile source event IDs and same-event values against SportsAPI Pro before asserting provider independence",
+        "Keep canonical ingestion and model use disabled until independent-source lineage is established"
       ],
       "evidence_refs": [
         "https://www.voetbalinbelgie.be/en/competities/",
