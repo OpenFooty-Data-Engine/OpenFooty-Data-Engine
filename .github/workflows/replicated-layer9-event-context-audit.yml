@@ -253,6 +253,7 @@ jobs:
           python scripts/validate_source_lineage_registry.py
           --evidence-packet "$OUTPUT_DIR/matched_public_evidence_packet.json"
           --registry data/public_evidence/source_lineage_registry_2026-11-21.json
+          --provider-artifact-dir data/private-evidence/sportsapipro
           --output "$OUTPUT_DIR/source_lineage_validation.json"
       - name: Build private verification records with derived event-context states
         run: >-

@@ -1,21 +1,193 @@
 """Validate field-scoped relationships between public fixture evidence sources."""
 from __future__ import annotations
 
+import hashlib
+import json
 from collections import defaultdict
+from datetime import datetime, timezone
+from pathlib import Path
 from typing import Any
 
 VALID_RELATIONSHIPS = {"secondary_republication", "reported_attribution"}
 VALID_REVIEW_STATUSES = {"verified", "lead_only"}
-VALID_PROVIDER_INDEPENDENCE = {"unknown"}
+VALID_PROVIDER_INDEPENDENCE = {"unknown", "probable_shared_upstream"}
+
+
+
+def _validate_provider_lineage_observations(
+    packet: dict[str, Any],
+    registry: dict[str, Any],
+    source_families: dict[str, str],
+    source_urls: dict[str, set[str]],
+    provider_map: dict[str, str],
+    provider_artifact_dir: Path | None,
+) -> int:
+    observations = registry.get("provider_lineage_observations", [])
+    if not isinstance(observations, list):
+        raise ValueError("provider_lineage_observations must be a list")
+    if observations and provider_artifact_dir is None:
+        raise ValueError("provider_artifact_dir is required for provider lineage observations")
+    if not observations:
+        if "probable_shared_upstream" in provider_map.values():
+            raise ValueError("probable_shared_upstream requires provider-specific lineage evidence")
+        return 0
+
+    root = provider_artifact_dir.resolve()
+    report_path = root / "qualification_report.json"
+    if not report_path.is_file():
+        raise ValueError("provider artifact is missing qualification_report.json")
+    qualification_report = json.loads(report_path.read_text(encoding="utf-8"))
+    if qualification_report.get("source_id") != registry.get("target_provider", {}).get("source_id"):
+        raise ValueError("provider qualification artifact belongs to the wrong source")
+    report_results = {
+        row.get("name"): row for row in qualification_report.get("results", [])
+    }
+    target_provider_id = registry.get("target_provider", {}).get("source_id")
+    observation_ids: set[str] = set()
+    supported_families: set[str] = set()
+
+    for observation in observations:
+        observation_id = observation.get("observation_id")
+        if (
+            not isinstance(observation_id, str)
+            or not observation_id.strip()
+            or observation_id in observation_ids
+        ):
+            raise ValueError("provider lineage observation IDs must be unique non-empty strings")
+        observation_ids.add(observation_id)
+        if observation.get("relationship") != "probable_shared_namespace":
+            raise ValueError("unsupported provider lineage relationship")
+        if observation.get("review_status") != "probable" or observation.get("confidence") != "high":
+            raise ValueError("provider namespace fingerprints must be high-confidence probable findings")
+        if observation.get("provider_source_id") != target_provider_id:
+            raise ValueError("provider lineage observation targets the wrong provider")
+
+        public_source_id = observation.get("public_source_id")
+        public_family_id = observation.get("public_source_family_id")
+        if public_source_id not in source_families:
+            raise ValueError("provider lineage observation references an unknown public source")
+        if source_families[public_source_id] != public_family_id:
+            raise ValueError("provider lineage public source family does not match evidence")
+        if observation.get("provider_independence_status") != "probable_shared_upstream":
+            raise ValueError("provider lineage observation must be marked probable_shared_upstream")
+        if provider_map.get(public_family_id) != "probable_shared_upstream":
+            raise ValueError("probable shared-upstream family status lacks matching provider evidence")
+
+        request_name = observation.get("provider_request_name")
+        request_url = observation.get("provider_request_url")
+        raw_file = observation.get("provider_raw_file")
+        expected_hash = observation.get("provider_raw_sha256")
+        if not all(
+            isinstance(value, str) and value.strip()
+            for value in (request_name, request_url, raw_file, expected_hash)
+        ):
+            raise ValueError("provider lineage observation needs request name, URL, raw file and SHA-256")
+        report_row = report_results.get(request_name)
+        if (
+            not report_row
+            or report_row.get("url") != request_url
+            or report_row.get("raw_file") != raw_file
+        ):
+            raise ValueError("provider lineage request does not match qualification report")
+        if (
+            report_row.get("http_status") != 200
+            or report_row.get("transport_error") is not None
+            or report_row.get("validation", {}).get("valid") is not True
+        ):
+            raise ValueError("provider lineage source response was not a successful validated HTTP response")
+        if report_row.get("sha256") != expected_hash:
+            raise ValueError("provider lineage SHA-256 does not match qualification report")
+
+        raw_path = (root / raw_file).resolve()
+        if raw_path.parent != root or not raw_path.is_file():
+            raise ValueError("provider lineage raw file is missing or outside provider artifact directory")
+        actual_hash = hashlib.sha256(raw_path.read_bytes()).hexdigest()
+        if actual_hash != expected_hash:
+            raise ValueError("provider lineage raw file SHA-256 mismatch")
+        response = json.loads(raw_path.read_text(encoding="utf-8"))
+        event_id = observation.get("provider_event_id")
+        matching_events = [
+            event for event in response.get("events", []) if event.get("id") == event_id
+        ]
+        if len(matching_events) != 1:
+            raise ValueError("provider lineage event ID is not unique in archived response")
+        event = matching_events[0]
+
+        if event.get("customId") != observation.get("provider_custom_id"):
+            raise ValueError("provider customId does not match recorded fingerprint")
+        tournament = event.get("tournament", {})
+        unique_tournament = tournament.get("uniqueTournament", {})
+        unique_tournament_id = unique_tournament.get("id")
+        if tournament.get("name") != observation.get("provider_tournament_name"):
+            raise ValueError("provider tournament name does not match fingerprint")
+        if unique_tournament.get("name") != observation.get("provider_unique_tournament_name"):
+            raise ValueError("provider uniqueTournament name does not match fingerprint")
+        if unique_tournament_id != observation.get("provider_unique_tournament_id"):
+            raise ValueError("provider uniqueTournament ID does not match recorded fingerprint")
+        if event.get("homeTeam", {}).get("name") != observation.get("home_team_name"):
+            raise ValueError("provider lineage home team does not match fixture evidence")
+        if event.get("awayTeam", {}).get("name") != observation.get("away_team_name"):
+            raise ValueError("provider lineage away team does not match fixture evidence")
+        if event.get("startTimestamp") != observation.get("provider_start_timestamp"):
+            raise ValueError("provider lineage start timestamp does not match fingerprint")
+        actual_kickoff = datetime.fromtimestamp(
+            event["startTimestamp"], tz=timezone.utc
+        ).isoformat().replace("+00:00", "Z")
+        if actual_kickoff != observation.get("expected_kickoff_utc"):
+            raise ValueError("provider lineage UTC kickoff does not match expected instant")
+        if event.get("roundInfo", {}).get("round") != observation.get("provider_round"):
+            raise ValueError("provider lineage round does not match fingerprint")
+        required_keys = observation.get("required_provider_event_keys", [])
+        if any(key not in event for key in required_keys):
+            raise ValueError("provider event is missing required SofaScore-compatible schema keys")
+
+        public_url = observation.get("public_source_url")
+        if public_url not in source_urls[public_source_id]:
+            raise ValueError("public source URL is not present in matched evidence packet")
+        public_custom_id = observation.get("public_source_custom_id")
+        if public_url.rstrip("/").split("/")[-1] != public_custom_id:
+            raise ValueError("public source URL does not carry the recorded customId")
+        if public_custom_id != observation.get("provider_custom_id"):
+            raise ValueError("public and provider customIds do not match")
+        if observation.get("public_unique_tournament_id") != unique_tournament_id:
+            raise ValueError("public and provider uniqueTournament IDs do not match")
+
+        note_fragments = observation.get("required_public_note_fragments", [])
+        matched_notes = [
+            item.get("observation_note", "")
+            for case in packet.get("cases", [])
+            for result in case.get("field_results", {}).values()
+            for item in result.get("evidence", [])
+            if item.get("source_id") == public_source_id and item.get("url") == public_url
+        ]
+        if not matched_notes or any(
+            not any(fragment in note for note in matched_notes)
+            for fragment in note_fragments
+        ):
+            raise ValueError("public source observation notes do not support provider fingerprint")
+        evidence_urls = observation.get("evidence_urls", [])
+        if request_url not in evidence_urls or public_url not in evidence_urls:
+            raise ValueError("provider lineage evidence URLs must include both provider and public source")
+        supported_families.add(public_family_id)
+
+    probable_families = {
+        family_id
+        for family_id, status in provider_map.items()
+        if status == "probable_shared_upstream"
+    }
+    if probable_families != supported_families:
+        raise ValueError("probable shared-upstream statuses and provider lineage evidence differ")
+    return len(supported_families)
 
 
 def validate_source_lineage_registry(
-    packet: dict[str, Any], registry: dict[str, Any]
+    packet: dict[str, Any],
+    registry: dict[str, Any],
+    provider_artifact_dir: Path | None = None,
 ) -> dict[str, Any]:
-    """Validate source-family assignments and evidence-backed lineage edges.
+    """Validate public-source relationships and provider-specific fingerprints.
 
-    This registry describes relationships among public evidence sources. It does
-    not infer whether any source is independent of the target API provider.
+    Probable shared namespaces are not upgraded to verified direct feeds.
     """
     cases = packet.get("cases")
     if not isinstance(cases, list):
@@ -224,6 +396,10 @@ def validate_source_lineage_registry(
                     f"source_family_inventory family mismatch for {source_id!r}"
                 )
 
+    probable_shared_upstream_count = _validate_provider_lineage_observations(
+        packet, registry, source_families, source_urls, provider_map, provider_artifact_dir
+    )
+
     scope = registry.get("scope", {})
     if inventory is not None and scope.get("full_packet_source_family_count") != len(inventory):
         raise ValueError("full_packet_source_family_count does not match inventory")
@@ -248,6 +424,11 @@ def validate_source_lineage_registry(
         "multi_source_case_count": multi_source_case_count,
         "verified_public_source_relationship_count": verified_relationship_count,
         "reported_attribution_lead_count": lead_count,
+        "probable_shared_upstream_count": probable_shared_upstream_count,
         "verified_independent_from_provider_count": 0,
-        "provider_independence_status": "unknown_for_all_observed_families",
+        "provider_independence_status": (
+            "mixed_probable_shared_upstream_and_unknown"
+            if probable_shared_upstream_count
+            else "unknown_for_all_observed_families"
+        ),
     }
