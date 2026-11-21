@@ -42,7 +42,7 @@ The existing weighted mismatch rates are descriptive among decided adjudicated c
 
 ## Source provenance review
 
-Twenty-three source pages across high-volume or high-value source families were inspected using Firecrawl. Exa was used to cross-check the statistical-methodology references. This is a page-level provenance screen, not an upstream lineage audit.
+Twenty-three source families had been page-reviewed in the initial pass. This follow-up adds first-party and government-page reviews for five previously unreviewed families: EPS Macedonia, EPS Chios, the Andorran Football Federation, the Hellenic Football Federation, and EPS Rethymnou. Twenty-eight of the 49 observed source families have now received a page-level review. Exa was used to locate and cross-check legal/governance records; Firecrawl was used to inspect the first-party and government pages. This remains a page-level provenance screen, not an upstream lineage audit.
 
 **Critical distinction:** a page can be on an official federation or league domain and publish genuine fixture information without proving that its data is independent of SportsAPI Pro's upstream provider. All 49 observed source families remain tagged `unresolved:*`; all evidence rows currently have independence status `unknown`. Therefore, none is promoted to `verified_independent` in this review.
 
@@ -73,6 +73,13 @@ Twenty-three source pages across high-volume or high-value source families were 
 | `unresolved:sportnewsafrica` — [Sport News Africa](https://sportnewsafrica.com/en/alerts/npfl-sporting-lagos-v-rivers-united-moved-to-2-december/) | Media report says Sporting Lagos announced the fixture was moved to 2 December, originally set for 18 November, citing the club's official X account. | Secondary report that conflicts with the indefinite-postponement wording in PUNCH. Retrieve the club/league primary notice before resolving. |
 | `unresolved:fmf-official` — [Mexican Football Federation](https://fmf.mx/noticia/se-presento-oficialmente-la-liga-tdp-femenil_2116) | Federation page is dated 25 September 2024 and announces the creation of Liga TDP Femenil. It does not establish a specific 21 November 2026 fixture. | Official competition context only; not event-level fixture evidence for this sample. |
 
+
+| `unresolved:eps-macedonia` — [EPS Macedonia](https://epsm.gr/) | The association's own 21–22 November 2026 programme lists competitions, rounds, home/away teams, venues and kickoff times. Its 2024 AGM notice states that the association's statutes are registered at the Thessaloniki Court of First Instance, association register no. 1471; the site gives its Thessaloniki office details. | Publisher and regional competition-organizer identity are well supported; legal registration is evidenced. Its current named membership in the HFF/EPO roster was not independently matched in this pass; upstream data lineage remains unknown. |
+| `unresolved:eps-chios` — [EPS Chios](https://www.epsxiou.gr/) | The site publishes current 2026/27 schedules for A/B divisions, cup groups, youth and women's competitions, plus results and standings. Its board and contact pages identify the association. A Greek Ministry of Sports decision dated 30 June 2026 validates the list of clubs entitled to vote at the association's 29 July AGM. | Official Chios regional football association and direct schedule publisher; government sports-body record supports its standing. Exact legal form/registration number was not extracted; upstream independence unknown. |
+| `unresolved:faf` — [Andorran Football Federation](https://www.faf.ad/) | The Government of Andorra's sports-entities directory lists FAF and its contact details. FAF's published statutes describe it as a private non-profit entity with its own legal personality, affiliated to FIFA and UEFA, and responsible for national official competitions. Its match-list page exposes the 2026/27 season and official competition calendar. | National federation identity and legal form are strongly supported by government and federation records; direct schedule publication observed. Upstream fixture-data independence remains unknown. |
+| `unresolved:epo` — [Hellenic Football Federation](https://www.epo.gr/en) | The federation's December 2025 statutes describe EPO/HFF as a private-law non-profit association, established in 1926, registered with the Athens Court of First Instance, and a FIFA/UEFA member. The statutes describe 53 local football associations among its members. Its national-team programme publishes dated fixtures, competitions and results. | National federation publisher and legal status confirmed by its own current statutes; direct national-team calendar observed. The statutes do not by themselves prove the independence of fixture data from SportsAPI Pro. |
+| `unresolved:eps-rethymnou` — [EPS Rethymnou](https://www.epsr.gr/) | The association's homepage identifies the Ένωση Ποδοσφαιρικών Σωματείων Ρεθύμνου and says it is responsible for local league, cup and youth competitions. Its standings page exposes competition tables, with some local standings embedded from Google Sheets. A direct fixture schedule was not captured in this scrape. | Regional association publisher identity and competition role are supported by its own site; legal registration details and exact fixture-page evidence remain incomplete. Upstream independence unknown. |
+
 ### Event-context discrepancies requiring adjudication
 
 These examples show why publisher identity and fixture identity must be separate gates.
@@ -101,14 +108,11 @@ These are source-context issues, not proof that the provider is wrong in every c
 
 ## Remaining source families
 
-The following 26 source families were present in the 49-family evidence set but were not individually page-reviewed in this pass. They remain `unresolved` and `unknown` for independence:
+The following 21 source families remain individually page-unreviewed in the 49-family evidence set. The five newly reviewed families above remain unresolved for upstream independence. They remain `unresolved` and `unknown` for independence:
 
-- `unresolved:eps-macedonia` — epsm.gr; www.epsm.gr
 - `unresolved:abc-futbol` — abcfutbol.com.ar
 - `unresolved:chernomorepfc` — chernomorepfc.bg
 - `unresolved:club-marconi` — www.clubmarconi.com.au
-- `unresolved:eps-chios` — epsxiou.gr; www.epsxiou.gr
-- `unresolved:faf` — www.faf.ad
 - `unresolved:kfchoutvenne` — kfchoutvenne.be
 - `unresolved:mlssoccer` — mlssoccer.com
 - `unresolved:uaefa` — uaefa.ae
@@ -124,10 +128,8 @@ The following 26 source families were present in the 49-family evidence set but 
 - `unresolved:marek1915` — marek1915.com
 - `unresolved:360flashgramshit` — 360flashgramshit.com
 - `unresolved:csasteaua` — www.csasteaua.ro
-- `unresolved:epo` — www.epo.gr
 - `unresolved:insport` — www.insport.gr
 - `unresolved:checklive` — checklive.com
-- `unresolved:eps-rethymnou` — www.epsr.gr
 - `unresolved:sofascore` — www.sofascore.com
 
 ## Required next gates
