@@ -139,7 +139,7 @@ def _provider_fingerprint_fixture(tmp_path):
             {
                 "id": 17495499,
                 "customId": "HXwksMXwk",
-                "tournament": {"uniqueTournament": {"id": 39648}},
+                "tournament": {"name": "Grupo 4", "uniqueTournament": {"name": "Liga TDP Femenil", "id": 39648}},
                 "homeTeam": {"name": "Mineros de Zacatecas Femenil"},
                 "awayTeam": {"name": "Agaveros F.C. Femenil"},
                 "startTimestamp": 1795298400,
@@ -161,6 +161,7 @@ def _provider_fingerprint_fixture(tmp_path):
                 "http_status": 200,
                 "raw_file": "sportsapipro_next_day_schedule_page_26.raw",
                 "sha256": raw_hash,
+                "validation": {"valid": True},
                 "transport_error": None,
             }
         ],
@@ -170,7 +171,7 @@ def _provider_fingerprint_fixture(tmp_path):
     )
     evidence_note = (
         "Sofascore Schema.org startDate 2026-11-21T22:00:00.000Z; "
-        "the page exposes the provider-matching tournament identifier 39648."
+        "the page exposes the provider-matching tournament identifier 39648 and Jornada 10."
     )
     provider_packet = {
         "cases": [
@@ -219,6 +220,8 @@ def _provider_fingerprint_fixture(tmp_path):
                 "provider_event_id": 17495499,
                 "provider_custom_id": "HXwksMXwk",
                 "provider_unique_tournament_id": 39648,
+                "provider_tournament_name": "Grupo 4",
+                "provider_unique_tournament_name": "Liga TDP Femenil",
                 "provider_start_timestamp": 1795298400,
                 "expected_kickoff_utc": "2026-11-21T22:00:00Z",
                 "provider_round": 10,
@@ -238,6 +241,7 @@ def _provider_fingerprint_fixture(tmp_path):
                 "required_public_note_fragments": [
                     "39648",
                     "2026-11-21T22:00:00.000Z",
+                    "Jornada 10",
                 ],
                 "evidence_urls": [request_url, public_url],
                 "relationship": "probable_shared_namespace",
