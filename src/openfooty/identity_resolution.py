@@ -171,20 +171,30 @@ def _entity_entry(
                 if any(outcome == "match" for outcome in outcomes)
                 else "alias_resolved"
             )
-            canonical_name = native_names[0] if native_names else (candidates[0] if candidates else code)
+            canonical_name = (
+                native_names[0] if native_names
+                else candidates[0] if candidates
+                else code
+            )
             canonical_id = f"country:{code}"
             reason = (
                 "The source-native code is a valid ISO 3166-1 alpha-2 identifier; "
                 "name variants are retained as aliases and the code is the canonical key."
             )
-        elif code in NONSTANDARD_COUNTRY_CODES and not has_conflict and not has_uncertainty and has_evidence:
+        elif code and code not in ISO_ALPHA2_CODES and not has_conflict and not has_uncertainty and has_evidence:
             status = "alias_review"
             canonical_name = None
             canonical_id = None
-            reason = (
-                f"The provider country code {code} is non-standard; an explicit "
-                "subdivision or country crosswalk is required before promotion."
-            )
+            if code in NONSTANDARD_COUNTRY_CODES:
+                reason = (
+                    f"The provider country code {code} is non-standard; an explicit "
+                    "subdivision or country crosswalk is required before promotion."
+                )
+            else:
+                reason = (
+                    f"The provider country code {code} is not in the ISO alpha-2 "
+                    "allowlist; an explicit country crosswalk is required before promotion."
+                )
         elif not code:
             status = "missing_source_identifier"
             canonical_name = None
