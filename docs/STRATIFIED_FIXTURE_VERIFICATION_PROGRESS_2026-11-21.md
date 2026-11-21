@@ -6,18 +6,19 @@
 
 ## Scope and interpretation
 
-## Current status — 68 structured fixture cases and identity queue (21 Nov 2026, 09:41 EAT)
+## Current status — 68 fully checked fixtures; 480 without evidence (21 Nov 2026, 09:48 EAT)
 
-The latest successful offline rebuild has joined **68 sampled fixtures** to the private six-field verification ledger and generated the first evidence-backed identity register plus an unresolved identity queue. The frozen frame and sample remain unchanged.
+The post-merge offline rebuild incorporated the three country-evidence additions. **All 68 fixtures currently represented in the public evidence packet now have all six verification fields checked.** The frozen 548-fixture sample and its source frame remain unchanged.
 
-- Latest private workflow: [#44876550515](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44876550515), artifact `sportsapipro-stratified-fixture-sample-44876550515` (ID `14695649741`).
-- Artifact SHA-256: `5dbee1a2b69d84f6f4b34bf6f28c6735ea891e2c63185c6b7a596266d6e9ee11`.
-- Frozen frame: 6,149 events; SHA-256 `d4c4dc263e694bfea6598f36ff942188bad9ef1e1fcc85a5d3556cb675eb2fec`.
-- Frozen sample: 548 fixtures; seed `20261120`; manifest SHA-256 `466868e1c84c2a2ec4a7c3fb9ae12775980450be3b5c90a4b0391fdbbc0f0400`.
-- Evidence coverage: **68/548** fixtures have at least one checked field; **65** have all six fields checked; **3** are partial; **480** have no checked fields. Of 3,288 possible field outcomes, **405** are populated and **2,883** remain `not_checked`.
-- Latest private artifact: **74** source-family IDs; the public evidence packet and lineage register now contain **76/76** mapped IDs after adding official country evidence for three existing partial cases. The two new families remain independence `unknown`; **0** families are technically verified independent of SportsAPI Pro. The updated private artifact will be rebuilt automatically after merge.
-- Administrative status adjudication: **34** classified (24 scheduled, 6 postponed, 3 awarded, 1 walkover); 514 unclassified.
-- Confidence intervals remain `NOT_ESTIMABLE_FROM_CURRENT_DESIGN`: the frozen design has one selected event per non-empty stratum. No global accuracy claim is made.
+- Latest rebuild workflow: [#44877146128](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44877146128), artifact `sportsapipro-stratified-fixture-sample-44877146128` (ID `14696910631`).
+- Artifact SHA-256: `78825a03c609edbf651629f1a62f9c5a3f4eb4f2170fdff54abf5b3156d8eba1`.
+- Frozen frame: **6,149** events; SHA-256 `d4c4dc263e694bfea6598f36ff942188bad9ef1e1fcc85a5d3556cb675eb2fec`.
+- Frozen sample: **548** fixtures; seed `20261120`; manifest SHA-256 `466868e1c84c2a2ec4a7c3fb9ae12775980450be3b5c90a4b0391fdbbc0f0400`.
+- Evidence coverage: **68/548** fixtures have checked fields; all **68** have all six fields checked; **480** have no checked fields. Of 3,288 possible field outcomes, **408** are populated and **2,880** remain `not_checked`.
+- All **548** verification records were generated; `pending_fixture_count=0` means no missing record rows, not that all 548 fixtures have evidence.
+- Source-family register: **76/76** IDs mapped; **0/76** technically verified independent of SportsAPI Pro.
+- Status adjudication: **34** classified (24 scheduled, 6 postponed, 3 awarded, 1 walkover); 514 unclassified.
+- Confidence intervals remain `NOT_ESTIMABLE_FROM_CURRENT_DESIGN`: the frozen design selects one event per non-empty stratum. No global accuracy claim is made.
 
 ### Latest 68-case six-field summary
 
@@ -28,46 +29,42 @@ The raw mismatch denominator is `match + alias_only + mismatch`. Alias-only, unc
 | Home team | 68 | 2 | 2.94% | 33 | 0 | 0 | 480 |
 | Away team | 68 | 1 | 1.47% | 31 | 0 | 0 | 480 |
 | Competition | 67 | 1 | 1.49% | 48 | 1 | 0 | 480 |
-| Country | 65 | 0 | 0.00% | 0 | 0 | 0 | 483 |
+| Country | 68 | 0 | 0.00% | 0 | 0 | 0 | 480 |
 | Kickoff UTC | 52 | 9 | 17.31% | 0 | 14 | 2 | 480 |
 | Status | 59 | 2 | 3.39% | 0 | 7 | 2 | 480 |
 
 These rates describe decided evidence only. They are not estimates of SportsAPI Pro's global accuracy.
 
-### Three country fields completed in the public packet — rebuild pending
-
-Official evidence has now been added for the country field of three already sampled fixtures: Chadlington–Stonesfield (England), AO Pyrgos Pyrgiou–AO Leon Afrodision (Greece), and AMS Nikopoli B–AS Makedonikos Litis B (Greece). The evidence comes from the official Witney league page and The FA's County FA directory, the Hellenic Football Federation (EPO), and the respective local association pages.
-
-These are not new sample entries and do not change the frozen frame or sample. The latest private artifact still reports three partial fixtures because it predates these packet changes. The offline audit rebuild will run automatically after this evidence change merges; until that artifact is inspected, the private-ledger field counts above remain unchanged.
-
 ### Identity resolution output
 
-The latest private artifact also contains:
+The rebuilt private artifact contains:
 
-- **209 evidence-backed mappings:** 123 teams, 57 competitions, 17 countries and 12 fixture identities. Of these, 113 are exact mappings and 96 are documented aliases. Each promoted mapping has a canonical ID, evidence references and an original-observation hash.
-- **3,137 unresolved items**, all retaining source-native observations and hashes, with no canonical ID promoted:
+- **243 evidence-backed mappings:** 123 teams, 57 competitions, 33 countries and 30 fixture identities. Of these, 147 are evidence-supported exact mappings and 96 are documented aliases. Every promoted mapping retains canonical IDs, evidence references and original-observation hashes.
+- **3,103 unresolved items**, none promoted to a canonical ID:
   - 972 team identities
   - 477 competition identities
-  - 123 country identities
-  - 536 fixture identities
+  - 107 country identities
+  - 518 fixture identities
   - 491 fixture-status items
   - 538 competition-season items missing explicit season metadata
-- Queue status: 2,496 unverified; 538 missing season metadata; 34 ambiguous; 26 alias review; 25 held uncertain; 17 held conflict; 1 missing source identifier.
-- The source payload has no explicit `season_id` or season label; the builder records that gap instead of inferring a season.
+- Queue status: 2,494 unverified; 538 missing season metadata; 25 held uncertain; 17 ambiguous; 17 held conflict; 11 alias review; 1 missing source identifier.
+- The source payload still has no explicit `season_id` or season label; the builder records that gap instead of inferring a season.
 - The identity build was offline and attempted **zero provider requests**. Ambiguous/conflicting items remain held; no fuzzy matching or original-observation rewrite was used.
 
 ### Operational switches and freshness
 
 - Global master switch: ON; SportsAPI Pro provider switch: ON.
-- SportsAPI Pro operation scope remains `qualification` for Issue #253. The workflow uses full schedule pagination, capped at 30 requests per run; two daily captures use at most 60 of the free-tier 100-request daily allowance. This is the full configured qualification capacity, not a reduced page sample.
+- SportsAPI Pro operation scope remains `qualification` for Issue #253. Full schedule pagination remains enabled, capped at 30 requests per run; two daily captures use at most 60 of the free-tier 100-request daily allowance. This is the full configured qualification schedule capacity, not a reduced page sample.
 - No collection, canonical ingestion, training or prediction eligibility is enabled by this audit. No operation allowlist, model weights or production data were changed.
-- The 06:00 UTC scheduled freshness run was not visible in Actions by 06:41 UTC (09:41 EAT). GitHub documents that scheduled events may be delayed or dropped under high load, especially at the start of an hour. This PR moves both daily captures to minute 17 to reduce that documented risk; the next expected capture after merge is 18:17 UTC (21:17 EAT). No manual provider dispatch was used.
+- The 06:00 UTC scheduled run was not visible in Actions by 06:41 UTC. The workflow has now been moved to minute 17 (`17 6,18 * * *`) to reduce top-of-hour delivery risk. The first post-change natural capture is still pending; next expected run is 18:17 UTC (21:17 EAT). No manual freshness dispatch was used.
 
-### Technical lineage versus legal review
+### Technical lineage — no separate legal-review blocker
 
-No separate legal-review milestone is being added as a blocker. The remaining independence gap is technical: the retained SportsAPI Pro payloads do not contain event-level upstream identifiers, so the 74 public publisher families cannot yet be linked to the provider's actual source chain. Independence remains unknown until technical lineage evidence is available.
+No separate legal-review milestone is being used to block progress. The remaining independence gap is technical: the 76 publisher families cannot yet be linked to SportsAPI Pro's actual event-level source chain. The provider's public match-detail documentation describes `GET /v2/football/match/{matchId}` and exposes identifiers such as `customId` and `detailId`, but does not document an upstream source-family field. These identifiers are candidates for technical crosswalk investigation, not proof of source lineage.
 
-Canonical ingestion remains false, model use remains unauthorized, and prediction readiness remains false under Issue #253. Layer 9 remains **IN PROGRESS**; the 480 fixtures without field evidence, 3 partial records, 3,137 unresolved identity items, 0/74 independent families and non-estimable confidence intervals are not being relabelled as complete.
+The next qualification-only step is a switch-gated, bounded match-detail probe over unresolved sampled fixtures. It will preserve raw responses and hashes, record any source/provider/origin fields if present, and distinguish same-provider metadata from independent corroboration. It will not change canonical ingestion or prediction eligibility.
+
+Canonical ingestion remains false, model use remains unauthorized, and prediction readiness remains false under Issue #253. Layer 9 remains **IN PROGRESS**: 480 fixtures still have no field evidence, 0/76 source families are technically independent, and confidence intervals remain non-estimable.
 
 ### Historical per-stratum summary backfill — 46-record artifact (superseded; retained for audit trail)
 
