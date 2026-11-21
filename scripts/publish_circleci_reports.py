@@ -10,6 +10,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.error import HTTPError, URLError
+from urllib.parse import quote
 from urllib.request import Request, urlopen
 
 
@@ -50,7 +51,7 @@ def api_request(token: str, method: str, path: str, payload: dict | None = None)
 
 def existing_blob_sha(token: str, repository: str, path: str) -> str | None:
     encoded_path = "/".join(
-        __import__("urllib.parse", fromlist=["quote"]).quote(part, safe="")
+        quote(part, safe="")
         for part in path.split("/")
     )
     try:
