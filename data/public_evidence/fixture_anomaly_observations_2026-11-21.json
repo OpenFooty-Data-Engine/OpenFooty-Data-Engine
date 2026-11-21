@@ -3945,6 +3945,101 @@
           ]
         }
       }
+    },
+    {
+      "fixture": {
+        "home_team_name": "Northampton Town",
+        "away_team_name": "Rochdale",
+        "tournament_name": "League Two",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "rochdale-afc",
+              "source_family_id": "unresolved:rochdale-afc",
+              "independence_status": "unknown",
+              "url": "https://rochdaleafc.co.uk/fixtures-results-2026-2027",
+              "retrieved_at_utc": "2026-11-21T00:12:00Z",
+              "observed_value": "Northampton Town",
+              "observation_note": "The official Rochdale AFC 2026/27 fixture list identifies Northampton Town as the home team."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "rochdale-afc",
+              "source_family_id": "unresolved:rochdale-afc",
+              "independence_status": "unknown",
+              "url": "https://rochdaleafc.co.uk/fixtures-results-2026-2027",
+              "retrieved_at_utc": "2026-11-21T00:12:00Z",
+              "observed_value": "Rochdale",
+              "observation_note": "The official Rochdale AFC fixture list identifies Rochdale as the away team."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "rochdale-afc",
+              "source_family_id": "unresolved:rochdale-afc",
+              "independence_status": "unknown",
+              "url": "https://rochdaleafc.co.uk/fixtures-results-2026-2027",
+              "retrieved_at_utc": "2026-11-21T00:12:00Z",
+              "observed_value": "Sky Bet League Two",
+              "observation_note": "The official club fixture list brands the competition Sky Bet League Two; the provider uses League Two."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "rochdale-afc",
+              "source_family_id": "unresolved:rochdale-afc",
+              "independence_status": "unknown",
+              "url": "https://rochdaleafc.co.uk/fixtures-results-2026-2027",
+              "retrieved_at_utc": "2026-11-21T00:12:00Z",
+              "observed_value": "Rochdale AFC official fixture list; England",
+              "observation_note": "The official English club fixture list identifies the League Two match in the English league system."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "rochdale-afc",
+              "source_family_id": "unresolved:rochdale-afc",
+              "independence_status": "unknown",
+              "url": "https://rochdaleafc.co.uk/fixtures-results-2026-2027",
+              "retrieved_at_utc": "2026-11-21T00:12:00Z",
+              "observed_value": "Sat Nov 21 2026, 3:00pm",
+              "observation_note": "The official club schedule lists 15:00 local UK time on 21 November 2026 (GMT, UTC+00:00), matching the provider's 15:00 UTC kickoff."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "adjudication": "scheduled",
+          "evidence": [
+            {
+              "source_id": "rochdale-afc",
+              "source_family_id": "unresolved:rochdale-afc",
+              "independence_status": "unknown",
+              "url": "https://rochdaleafc.co.uk/fixtures-results-2026-2027",
+              "retrieved_at_utc": "2026-11-21T00:12:00Z",
+              "observed_value": "Northampton Town – Rochdale, 21 November 2026, 3:00pm; no score shown",
+              "observation_note": "The official fixture list displays the match as upcoming with no score, supporting scheduled status."
+            }
+          ]
+        }
+      }
     }
   ]
 }
