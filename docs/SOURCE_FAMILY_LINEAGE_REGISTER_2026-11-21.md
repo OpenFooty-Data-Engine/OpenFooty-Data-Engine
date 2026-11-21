@@ -280,7 +280,7 @@ Inspection of 30 saved raw response files in the retained qualification artifact
 
 **Lineage conclusion:** the provider's aggregation model is disclosed, but the exact upstream feed for each fixture is not. This prevents technical independence testing against the 55 public publisher families. The provider's contractual statement about customer use rights is not a per-source upstream disclosure and does not prove that any particular official publisher is or is not the underlying feed.
 
-**Required resolution:** request a confidential source-lineage attestation or per-event/per-competition source-family mapping from SportsAPI Pro, together with written permission for the project to retain and, where permitted, disclose provenance metadata for independent verification. Until then, keep all 55 source families at `independence_status=unknown`, keep the evidence private, and do not claim independent corroboration.
+**Technical resolution path:** inspect the documented `GET /v2/football/match/{matchId}` detail endpoint for event-level provenance fields and test whether `customId`, `detailId` or other identifiers can be cross-walked to known source records. Treat these as candidate identifiers, not proof of upstream lineage. A provider-side event/source-family mapping may be recorded if available, but no separate legal-review milestone is a project blocker. Continue full qualification-only source use under the global and provider switches. Until technical lineage is established, keep all 76 source families at `independence_status=unknown`, keep the evidence private, and do not claim independent corroboration.
 
 Sources: https://sportsapipro.com/terms
 

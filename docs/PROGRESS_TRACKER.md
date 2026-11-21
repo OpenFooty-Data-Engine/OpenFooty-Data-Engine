@@ -777,3 +777,15 @@ Remaining priority: generate a current-season provider × competition × dataset
 - Added two publisher families (`the-fa`, `epo`) to the public evidence packet and lineage register. Register coverage is now 76/76; all 76 remain technical-independence unknown and contribute zero independent-source credit.
 - The latest private artifact still reports 3 partial records and 74 source families because it predates these additions. The stratified audit workflow is push-to-main and will rebuild the private verification and identity artifacts after merge. Do not credit the three country checks or change summary denominators until that artifact is inspected.
 - No provider requests, sample changes, source-switch changes, allowlist changes, canonical ingestion, training or prediction use were made.
+
+
+### Layer 9 rebuilt checkpoint — 68/68 investigated fixtures complete (21 November 2026, 09:48 EAT)
+
+- Post-merge offline rebuild: workflow [#44877146128](https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44877146128), private artifact ID `14696910631`, SHA-256 `78825a03c609edbf651629f1a62f9c5a3f4eb4f2170fdff54abf5b3156d8eba1`.
+- The three country fields added in PR #356 are now incorporated. All 68 fixtures in the public evidence packet have all six fields checked; 480 sampled fixtures have no field evidence. Total populated field outcomes: 408/3,288; not_checked: 2,880.
+- Frozen frame/sample unchanged: 6,149 frame events; 548 sample fixtures; seed `20261120`; frame SHA-256 `d4c4dc263e694bfea6598f36ff942188bad9ef1e1fcc85a5d3556cb675eb2fec`; manifest SHA-256 `466868e1c84c2a2ec4a7c3fb9ae12775980450be3b5c90a4b0391fdbbc0f0400`.
+- Source-family register: 76/76 mapped, 0 technically verified independent. Confidence intervals remain not estimable because all 548 strata are singletons.
+- Identity register: 243 evidence-backed mappings (123 teams, 57 competitions, 33 countries, 30 fixtures); unresolved queue: 3,103 items (972 teams, 477 competitions, 107 countries, 518 fixtures, 491 status items, 538 missing season metadata). The offline rebuild attempted zero provider requests.
+- Global and SportsAPI Pro switches remain ON; SportsAPI Pro remains qualification-only. Full schedule pagination is preserved at 30 requests per run and at most 60/day across two scheduled captures. The schedule now runs at minute 17 UTC; first natural post-change capture is pending at 18:17 UTC / 21:17 EAT. No manual freshness dispatch was made.
+- The documented `GET /v2/football/match/{matchId}` detail endpoint is the next technical probe target. It may enrich same-provider metadata and reveal candidate identifiers, but it will not be counted as independent corroboration. No separate legal-review milestone is a blocker.
+- Layer 9 remains IN PROGRESS because 480 fixtures lack field evidence, no independent source families are verified, and confidence intervals are not estimable. No canonical ingestion, training, prediction use or model-weight changes occurred.
