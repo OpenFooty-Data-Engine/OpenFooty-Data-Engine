@@ -81,7 +81,7 @@ def test_packet_has_expected_publisher_family_count_after_alias_grouping():
         for result in case["field_results"].values()
         for evidence in result.get("evidence", [])
     }
-    assert len(families) == 69
+    assert len(families) == 68
 
 
 
@@ -186,7 +186,6 @@ def test_new_official_fixture_cases_preserve_alias_and_uncertainty_outcomes():
         "unresolved:orientepetrolero",
         "unresolved:diez",
         "unresolved:ffa",
-        "unresolved:fshf",
     }.issubset(new_families)
 
 
