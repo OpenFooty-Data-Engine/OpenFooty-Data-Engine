@@ -1,6 +1,13 @@
 name: Build private stratified fixture verification sample
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "data/public_evidence/fixture_anomaly_observations_2026-11-21.json"
+      - "src/openfooty/fixture_verification.py"
+      - "src/openfooty/fixture_verification_records.py"
+      - ".github/workflows/stratified-fixture-audit.yml"
   workflow_dispatch:
     inputs:
       source_run_id:
@@ -19,13 +26,16 @@ permissions:
   contents: read
 
 concurrency:
-  group: stratified-fixture-audit-${{ inputs.source_run_id }}
+  group: stratified-fixture-audit-${{ inputs.source_run_id || '44799888244' }}
   cancel-in-progress: false
 
 jobs:
   sample:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      SOURCE_RUN_ID: ${{ inputs.source_run_id || '44799888244' }}
+      SAMPLE_SEED: ${{ inputs.seed || '20261120' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -36,12 +46,12 @@ jobs:
       - name: Download private full qualification artifact
         uses: actions/download-artifact@v4
         with:
-          name: candidate-source-sportsapipro-qualification-${{ inputs.source_run_id }}
-          run-id: ${{ inputs.source_run_id }}
+          name: candidate-source-sportsapipro-qualification-${{ env.SOURCE_RUN_ID }}
+          run-id: ${{ env.SOURCE_RUN_ID }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: data/private-evidence/sportsapipro
       - name: Build deterministic stratified sample offline
-        run: python scripts/build_stratified_fixture_sample.py --evidence-dir data/private-evidence/sportsapipro --output-dir data/stratified-audit --source-run-id "${{ inputs.source_run_id }}" --seed "${{ inputs.seed }}"
+        run: python scripts/build_stratified_fixture_sample.py --evidence-dir data/private-evidence/sportsapipro --output-dir data/stratified-audit --source-run-id "$SOURCE_RUN_ID" --seed "$SAMPLE_SEED"
       - name: Build private six-field verification template
         run: >-
           python scripts/build_fixture_verification_template.py

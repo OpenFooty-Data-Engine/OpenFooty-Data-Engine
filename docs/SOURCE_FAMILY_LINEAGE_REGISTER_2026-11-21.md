@@ -66,6 +66,9 @@ A source can be authoritative for a competition decision while its technical dat
 | `stadiro` | Stadiro | League results and fixture aggregator | Unknown | Unknown |
 | `topikoscore` | TopikoScore | Local-league match database | Unknown | Unknown |
 | `ierapetra-football-blog` | Ierapetra Football blog | Non-official local football blog | Unknown | Unknown |
+| `legentusfc` | Legentus FC (official club site) | Official match centre for Baynounah–Legentus, 21 November 2026: https://legentusfc.org/matches/2026-11-21-baynounah-sc-vs-legentus-fc/ | Club-authored match centre; no underlying fixture-feed attribution disclosed | Unknown |
+| `club-marconi` | Club Marconi (official club site) | Official Marconi Stallions–Sydney Olympic event page and Group C competition listing: https://www.clubmarconi.com.au/events/australian-championship-marconi-stallions-vs-sydney-olympic/ · https://www.clubmarconi.com.au/events/australian-championship/ | Club-authored event listing; no underlying fixture-feed attribution disclosed | Unknown |
+| `australian-championship` | Australian Championship competition publisher | Official Round 6 preview for Marconi Stallions–Sydney Olympic: https://australianchampionship.com.au/news/2026-australian-championship-round-6-preview | Competition publisher; technical upstream feed attribution not disclosed | Unknown |
 
 ## Evidence URLs
 
@@ -91,6 +94,10 @@ A source can be authoritative for a competition decision while its technical dat
 - Stadiro: https://stadiro.com/leagues/mexico/liga-tdp-femenil/results/
 - TopikoScore: https://topikoscore.gr/agonas/309529-as-apollon-volados-asklipiou-pas-rodou
 - Ierapetra Football blog: https://ierapetra-football.blogspot.com/p/blog-page_04.html
+- Legentus FC official match centre: https://legentusfc.org/matches/2026-11-21-baynounah-sc-vs-legentus-fc/
+- Club Marconi official Australian Championship event: https://www.clubmarconi.com.au/events/australian-championship-marconi-stallions-vs-sydney-olympic/
+- Club Marconi official Group C competition listing: https://www.clubmarconi.com.au/events/australian-championship/
+- Australian Championship official Round 6 preview: https://australianchampionship.com.au/news/2026-australian-championship-round-6-preview
 
 
 ## Public provenance disclosures rechecked — 21 November 2026
@@ -115,9 +122,9 @@ These disclosures improve publisher-role documentation but do **not** establish 
 | Al Wasl Sports Club website | The official club website footer credits AJ Media ("Powered By AJ Media"). | This is a website/platform credit; the reviewed material does not identify AJ Media as the source of Al Wasl's fixture data. | Keep Al Wasl fixture lineage unknown. Do not merge the club schedule family with AJ Media based only on the footer. Source: https://alwaslsc.ae/matches |
 
 
-### Additional source families in the 46-case public evidence packet
+### Additional source families in the 49-case public evidence packet
 
-The following publisher families are now present in the public 46-case evidence packet. Their publisher roles are identifiable, but technical upstream lineage and independence remain **unknown** unless explicitly noted. These are publisher-family labels, not a count of independent confirmations.
+The following publisher families are now present in the public 49-case evidence packet. Their publisher roles are identifiable, but technical upstream lineage and independence remain **unknown** unless explicitly noted. These are publisher-family labels, not a count of independent confirmations.
 
 | Source-family ID | Source IDs | Publisher role and evidence location | Technical lineage / independence |
 |---|---|---|---|
@@ -138,6 +145,9 @@ The following publisher families are now present in the public 46-case evidence 
 | `unresolved:punch` | `punch` | PUNCH report of the NPFL Sporting Lagos–Rivers United postponement: https://punchng.com/sporting-rivers-united-clash-postponed-indefinitely/ | Secondary press report citing the NPFL's official social announcement; direct original-post capture unavailable |
 | `unresolved:sportnewsafrica` | `sportnewsafrica` | SportNewsAfrica report of the Sporting Lagos–Rivers United reschedule: https://sportnewsafrica.com/en/alerts/npfl-sporting-lagos-v-rivers-united-moved-to-2-december/ | Secondary sports-news publisher; upstream announcement lineage not independently established |
 | `unresolved:uaefa` | `uaefa` | UAE Football Association official club/competition page: https://www.uaefa.ae/en/club/2 | Official federation publisher; no technical feed attribution disclosed; unknown |
+| `unresolved:legentusfc` | `legentusfc` | Official Legentus FC match centre for Baynounah–Legentus: https://legentusfc.org/matches/2026-11-21-baynounah-sc-vs-legentus-fc/ | Club-authored match centre; no underlying fixture-feed attribution disclosed; unknown |
+| `unresolved:club-marconi` | `club-marconi` | Official Club Marconi event page and Group C listing: https://www.clubmarconi.com.au/events/australian-championship-marconi-stallions-vs-sydney-olympic/ · https://www.clubmarconi.com.au/events/australian-championship/ | Club-authored event listing; no underlying fixture-feed attribution disclosed; unknown |
+| `unresolved:australian-championship` | `australian-championship` | Official Australian Championship Round 6 preview: https://australianchampionship.com.au/news/2026-australian-championship-round-6-preview | Competition publisher; no technical upstream feed attribution disclosed; unknown |
 | `unresolved:united-fc` | `united-fc` | Official United FC fixture schedule: https://utdfc.ae/en/matches/upcoming | Club-authored schedule; no underlying fixture-feed attribution disclosed; unknown |
 | `unresolved:mlssoccer` | `mlssoccer` | Official MLS Cup Playoffs FC Dallas–Portland preview: https://mlssoccer.com/playoffs/2026/news/fc-dallas-vs-portland-timbers-how-to-watch-stream-western-conference-round-one-game-1 | Official competition publisher; technical upstream unknown |
 | `unresolved:lega-b` | `lega-b` | Official Serie BKT 2026/27 Empoli calendar: https://www.legab.it/seriebkt/calendario/2026-2027/stagione-regolare/empoli | Official competition organizer; technical upstream unknown |
@@ -178,7 +188,7 @@ The following publisher families are now present in the public 46-case evidence 
 | `unresolved:rethnea` | `rethnea-sports` | Rethnea local sports report for AO Arkadi Aggelianon–AO Talos Melidoniou: https://rethnea.gr/i-routina-apokta-endiaferon-sto-topiko/ | Secondary local publisher; report gives 0–3 `α.α.` and no actual kickoff; technical upstream unknown |
 | `unresolved:fshf-official` | `fshf`, `fshf-official`, `fshf-match-search` | Official FSHF competition reports for Sunday League Group B and Abissnet Superiore schedules: https://fshf.org/sq/fshf-sunday-league-9x9-mbyllet-java-e-pare-skuadrat-nisin-sezonin-e-ri-me-emocione-dhe-rivalitet/ · https://fshf.org/sq/fshf-sunday-league-9x9-mbyllet-java-e-trete-emocione-dhe-rivalitet-ne-te-dy-grupet/ · https://fshf.org/sq/rikthehet-abissnet-superiore-java-e-12-te-nis-te-premten-dhe-mbyllet-te-diele/ | Official national federation publisher; Group B reports do not expose the full dated future fixture list; technical upstream unknown |
 
-**Register coverage check (46-case public packet):** all 55 distinct `source_family_id` values in `data/public_evidence/fixture_anomaly_observations_2026-11-21.json` are represented in this register (55/55; no missing or extra IDs). This is a documentation-completeness check only; it does not establish technical independence. All 55 remain `unknown` for independence.
+**Register coverage check (49-case public packet):** all 58 distinct `source_family_id` values in `data/public_evidence/fixture_anomaly_observations_2026-11-21.json` are represented in this register (58/58; no missing or extra IDs). This is a documentation-completeness check only; it does not establish technical independence. All 58 remain `unknown` for independence.
 
 Publisher aliases in the packet are deliberately grouped to avoid double-counting the same publisher: `fshf` → `unresolved:fshf-official`; `epsm-program` → `unresolved:eps-macedonia`; `insport-macedonia` → `unresolved:insport`; and `rethnea-sports` → `unresolved:rethnea`. The DFB and AFFA/PFL groupings are also explicit in the table above.
 
