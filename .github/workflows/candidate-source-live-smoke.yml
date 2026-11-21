@@ -29,6 +29,7 @@ jobs:
           - open-matchday
           - worldcup26
           - uefa
+          - voetbalinbelgie
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
