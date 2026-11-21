@@ -4456,6 +4456,100 @@
           ]
         }
       }
+    },
+    {
+      "fixture": {
+        "home_team_name": "Viktoria Mitte U17",
+        "away_team_name": "SC Borsigwalde U17",
+        "tournament_name": "U17 Verbandsliga Berlin",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "fussball-de",
+              "source_family_id": "unresolved:dfb",
+              "independence_status": "unknown",
+              "url": "https://www.fussball.de/mannschaft/viktoria-mitte-u17-viktoria-mitte-berlin/-/saison/2627/team-id/019BNC67HG000000VV0AG811VULDG4DT",
+              "retrieved_at_utc": "2026-11-21T00:49:11Z",
+              "observed_value": "Viktoria Mitte U17",
+              "observation_note": "The official FUSSBALL.DE team schedule lists Viktoria Mitte U17 as the home team."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "fussball-de",
+              "source_family_id": "unresolved:dfb",
+              "independence_status": "unknown",
+              "url": "https://www.fussball.de/mannschaft/sc-borsigwalde-sc-borsigwalde-berlin/-/saison/2627/team-id/011MI9VJH0000000VTVG0001VTR8C1K7",
+              "retrieved_at_utc": "2026-11-21T00:49:11Z",
+              "observed_value": "SC Borsigwalde",
+              "observation_note": "The official FUSSBALL.DE match listing identifies SC Borsigwalde as the away team; the provider's U17 suffix is a team-category label."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "fussball-de",
+              "source_family_id": "unresolved:dfb",
+              "independence_status": "unknown",
+              "url": "https://www.fussball.de/mannschaft/sc-borsigwalde-sc-borsigwalde-berlin/-/saison/2627/team-id/011MI9VJH0000000VTVG0001VTR8C1K7",
+              "retrieved_at_utc": "2026-11-21T00:49:11Z",
+              "observed_value": "B-Junioren Berlin-Liga; Spielklasse Verbandsliga",
+              "observation_note": "The official team page identifies the youth class and Verbandsliga; the provider's U17 Verbandsliga Berlin label is a normalized competition alias."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "fussball-de",
+              "source_family_id": "unresolved:dfb",
+              "independence_status": "unknown",
+              "url": "https://www.fussball.de/mannschaft/viktoria-mitte-u17-viktoria-mitte-berlin/-/saison/2627/team-id/019BNC67HG000000VV0AG811VULDG4DT",
+              "retrieved_at_utc": "2026-11-21T00:49:11Z",
+              "observed_value": "B-Junioren, Berlin, Germany",
+              "observation_note": "The official FUSSBALL.DE team page identifies the Berlin association and the German competition context."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "uncertain",
+          "evidence": [
+            {
+              "source_id": "fussball-de",
+              "source_family_id": "unresolved:dfb",
+              "independence_status": "unknown",
+              "url": "https://www.fussball.de/mannschaft/sc-borsigwalde-sc-borsigwalde-berlin/-/saison/2627/team-id/011MI9VJH0000000VTVG0001VTR8C1K7",
+              "retrieved_at_utc": "2026-11-21T00:49:11Z",
+              "observed_value": "Samstag, 21.11.2026 - 11:15 Uhr (Verbandsliga)",
+              "observation_note": "11:15 CET converts to 10:15 UTC, matching the provider's 10:15:42Z at minute precision; however, FUSSBALL.DE explicitly warns that this match is preliminary and has not yet been approved by the league administrator, so the kickoff is not final."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "uncertain",
+          "evidence": [
+            {
+              "source_id": "fussball-de",
+              "source_family_id": "unresolved:dfb",
+              "independence_status": "unknown",
+              "url": "https://www.fussball.de/mannschaft/sc-borsigwalde-sc-borsigwalde-berlin/-/saison/2627/team-id/011MI9VJH0000000VTVG0001VTR8C1K7",
+              "retrieved_at_utc": "2026-11-21T00:49:11Z",
+              "observed_value": "Wichtiger Hinweis zum Spielplan: Dieser Spielplan enthält vorläufige Spiele, die noch nicht vom Staffelleiter freigegeben worden sind.",
+              "observation_note": "The official platform explicitly labels the fixture provisional and says it has not yet been released by the league administrator; do not classify it as confirmed scheduled."
+            }
+          ]
+        }
+      }
     }
   ]
 }

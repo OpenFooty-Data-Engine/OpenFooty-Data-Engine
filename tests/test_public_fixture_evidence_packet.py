@@ -21,7 +21,7 @@ PACKET = (
 def test_public_evidence_packet_has_unique_fixture_keys_and_valid_fields():
     packet = json.loads(PACKET.read_text(encoding="utf-8"))
     cases = packet["cases"]
-    assert len(cases) == 45
+    assert len(cases) == 46
 
     keys = []
     source_families = {}
@@ -110,3 +110,16 @@ def test_carshalton_aveley_alias_preserves_exact_provider_fixture_key():
     away = case["field_results"]["away_team"]
     assert away["outcome"] == "alias_only"
     assert {item["observed_value"] for item in away["evidence"]} == {"Aveley"}
+
+def test_fussball_de_provisional_fixture_remains_uncertain():
+    packet = json.loads(PACKET.read_text(encoding="utf-8"))
+    case = next(
+        item
+        for item in packet["cases"]
+        if item["fixture"]["home_team_name"] == "Viktoria Mitte U17"
+    )
+    assert case["fixture"]["away_team_name"] == "SC Borsigwalde U17"
+    assert case["field_results"]["kickoff_utc"]["outcome"] == "uncertain"
+    status = case["field_results"]["status"]
+    assert status["outcome"] == "uncertain"
+    assert "vorläufige Spiele" in status["evidence"][0]["observed_value"]
