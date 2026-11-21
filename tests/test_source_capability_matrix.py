@@ -103,6 +103,19 @@ def test_matrix_control_states_match_runtime_source_controls():
         assert source["control"]["rights_status"] == configured["rights_status"]
 
 
+def test_sportsapipro_matrix_reflects_live_qualification_and_open_layer9_gates():
+    matrix = load_strict_json(MATRIX_PATH)
+    source = next(item for item in matrix["sources"] if item["source_id"] == "sportsapipro")
+
+    assert source["control"]["allowed_operations"] == ["qualification"]
+    assert source["implementation"]["status"] == "live_qualification_completed_layer9_in_progress"
+    assert "27 pages, 30 requests" in source["implementation"]["qualification"]
+    assert source["freshness"]["status"] == "FULL_PAGINATION_CAPTURED; SCHEDULED_MONITOR_PENDING_FIRST_RUN"
+    assert "483 sampled fixtures" in source["next_evidence"][0]
+    assert "zero source families are technically verified independent" in source["model_use"]["reason"]
+    assert all("user-owned free API key" not in item.lower() for item in source["next_evidence"])
+
+
 def test_matrix_is_descriptive_only_and_does_not_authorize_activation():
     matrix = load_strict_json(MATRIX_PATH)
 

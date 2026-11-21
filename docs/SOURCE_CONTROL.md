@@ -132,3 +132,15 @@ The operational controls remain mandatory:
 - Unknown upstream lineage must remain labelled unknown; full source use does not justify claiming independent corroboration.
 
 **Current SportsAPI Pro configuration:** global switch ON, source switch ON, and `qualification` is the only configured operation. The full 27-page qualification capture was used for Layer 9; this did not change the operation allowlist or authorize canonical ingestion/model use.
+
+
+## SportsAPI Pro full-pagination schedule budget — 2026-11-21
+
+The project-owner decision to use an enabled source to the full supported capacity of its allowed operation is now applied to the recurring qualification freshness monitor.
+
+- The 06:00 and 18:00 UTC captures use full schedule pagination, not the six-page sampled mode.
+- The qualification command's page cap is 30; the current full schedule contains 27 pages and the full qualification capture used 30 provider requests.
+- A runtime validation step rejects a run if request accounting or the maximum page limit exceeds 30.
+- Two scheduled captures therefore use at most 60 of the account's 100 requests/day, leaving 40 requests/day of headroom.
+- Global and individual SportsAPI Pro switches are checked before any provider request. OFF still means zero requests.
+- The operation allowlist remains `qualification` only. This change does not authorize canonical collection, ingestion, training or prediction.

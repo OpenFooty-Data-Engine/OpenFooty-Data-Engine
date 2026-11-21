@@ -85,7 +85,7 @@
         "qualification"
       ],
       "rights_status": "FREE_TIER_ACCOUNT_KEY_REQUIRED",
-      "notes": "New candidate from official vendor documentation. Qualification only until a user-owned free API key is configured; 100 requests/day across all sports. Do not store credentials in the repository or use a paid plan."
+      "notes": "User-owned free API key is configured. Qualification-only scope remains enabled. Use full schedule pagination, capped at 30 requests per run; two scheduled captures per day use at most 60 of the 100-request/day account limit. Do not store credentials in the repository or use a paid plan."
     }
   },
   "global": {

@@ -3,7 +3,7 @@ name: SportsAPI Pro schedule freshness monitor
 on:
   schedule:
     # Two captures on the same UTC date make a comparable pair.
-    # Sampled mode uses at most six requests per run (about twelve per day).
+    # Full pagination is capped at 30 pages/requests per run; two daily captures use at most 60 of the 100-request/day free-tier limit.
     - cron: "0 6,18 * * *"
 
 permissions:
@@ -54,7 +54,7 @@ jobs:
           echo "run_id=$previous_run_id" >> "$GITHUB_OUTPUT"
           echo "Previous completed run: ${previous_run_id:-none}"
 
-      - name: Capture bounded current schedule snapshot
+      - name: Capture full current schedule snapshot
         id: capture
         if: steps.source_gate.outputs.enabled == 'true'
         env:
@@ -65,7 +65,6 @@ jobs:
             exit 2
           fi
           openfooty qualify-candidate-source sportsapipro \
-            --sampled-schedule-pages \
             --output-dir data/qualification/sportsapipro
 
       - name: Download previous successful snapshot artifact
@@ -78,8 +77,37 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: data/previous
 
-      - name: Compare snapshots when the requested UTC date matches
+      - name: Validate full pagination request budget
+        id: budget
         if: steps.source_gate.outputs.enabled == 'true' && steps.capture.outcome == 'success'
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("data/qualification/sportsapipro/qualification_report.json").read_text())
+          policy = report.get("request_policy", {})
+          requests = report.get("requests_attempted")
+          provider_requests = report.get("provider_requests_attempted")
+          maximum_pages = policy.get("maximum_schedule_pages")
+          if any(value is None for value in (requests, provider_requests, maximum_pages)):
+              raise SystemExit("Qualification report is missing request-budget metadata.")
+          if requests > 30 or provider_requests > 30 or maximum_pages > 30:
+              raise SystemExit(
+                  f"Full-pagination budget exceeded: requests={requests}, "
+                  f"provider_requests={provider_requests}, maximum_schedule_pages={maximum_pages}"
+              )
+          if requests != provider_requests:
+              raise SystemExit(
+                  f"Request accounting mismatch: requests={requests}, provider_requests={provider_requests}"
+              )
+          print(
+              f"Full pagination validated: {requests}/30 requests this run; "
+              "at most 60/100 requests per day across two scheduled captures."
+          )
+          PY
+
+      - name: Compare snapshots when the requested UTC date matches
+        if: steps.source_gate.outputs.enabled == 'true' && steps.capture.outcome == 'success' && steps.budget.outcome == 'success'
         run: |
           if [ -f data/previous/qualification_report.json ]; then
             python scripts/compare_sportsapipro_snapshots.py \
