@@ -124,7 +124,7 @@ These disclosures improve publisher-role documentation but do **not** establish 
 
 ### Additional source families in the 49-case public evidence packet
 
-The following publisher families are now present in the public 46-case evidence packet. Their publisher roles are identifiable, but technical upstream lineage and independence remain **unknown** unless explicitly noted. These are publisher-family labels, not a count of independent confirmations.
+The following publisher families are now present in the public 49-case evidence packet. Their publisher roles are identifiable, but technical upstream lineage and independence remain **unknown** unless explicitly noted. These are publisher-family labels, not a count of independent confirmations.
 
 | Source-family ID | Source IDs | Publisher role and evidence location | Technical lineage / independence |
 |---|---|---|---|
@@ -188,7 +188,7 @@ The following publisher families are now present in the public 46-case evidence 
 | `unresolved:rethnea` | `rethnea-sports` | Rethnea local sports report for AO Arkadi Aggelianon–AO Talos Melidoniou: https://rethnea.gr/i-routina-apokta-endiaferon-sto-topiko/ | Secondary local publisher; report gives 0–3 `α.α.` and no actual kickoff; technical upstream unknown |
 | `unresolved:fshf-official` | `fshf`, `fshf-official`, `fshf-match-search` | Official FSHF competition reports for Sunday League Group B and Abissnet Superiore schedules: https://fshf.org/sq/fshf-sunday-league-9x9-mbyllet-java-e-pare-skuadrat-nisin-sezonin-e-ri-me-emocione-dhe-rivalitet/ · https://fshf.org/sq/fshf-sunday-league-9x9-mbyllet-java-e-trete-emocione-dhe-rivalitet-ne-te-dy-grupet/ · https://fshf.org/sq/rikthehet-abissnet-superiore-java-e-12-te-nis-te-premten-dhe-mbyllet-te-diele/ | Official national federation publisher; Group B reports do not expose the full dated future fixture list; technical upstream unknown |
 
-**Register coverage check (49-case public packet):** all 58 distinct `source_family_id` values in `data/public_evidence/fixture_anomaly_observations_2026-11-21.json` are represented in this register (58/58; no missing or extra IDs). This is a documentation-completeness check only; it does not establish technical independence. All 55 remain `unknown` for independence.
+**Register coverage check (49-case public packet):** all 58 distinct `source_family_id` values in `data/public_evidence/fixture_anomaly_observations_2026-11-21.json` are represented in this register (58/58; no missing or extra IDs). This is a documentation-completeness check only; it does not establish technical independence. All 58 remain `unknown` for independence.
 
 Publisher aliases in the packet are deliberately grouped to avoid double-counting the same publisher: `fshf` → `unresolved:fshf-official`; `epsm-program` → `unresolved:eps-macedonia`; `insport-macedonia` → `unresolved:insport`; and `rethnea-sports` → `unresolved:rethnea`. The DFB and AFFA/PFL groupings are also explicit in the table above.
 
