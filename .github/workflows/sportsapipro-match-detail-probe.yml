@@ -1,0 +1,163 @@
+name: SportsAPI Pro sampled match-detail qualification probe
+
+on:
+  schedule:
+    # Off-hour slot between the two full schedule captures.
+    # Daily maximum: 30 schedule calls + 40 detail calls + 30 schedule calls = 100.
+    - cron: "17 12 * * *"
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: sportsapipro-match-detail-qualification
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install project
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e .
+
+      - name: Enforce global and provider switches
+        id: source_gate
+        run: |
+          python - <<'PY'
+          from openfooty.source_control import SourceControlError, require_source_operation
+          import os
+
+          try:
+              require_source_operation("sportsapipro", "qualification")
+              enabled = True
+              reason = "GLOBAL_AND_PROVIDER_SWITCHES_ON; qualification allowed"
+          except SourceControlError as error:
+              enabled = False
+              reason = str(error)
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"enabled={str(enabled).lower()}\n")
+              output.write(f"reason={reason}\n")
+          print(f"source_gate_enabled={enabled}; reason={reason}")
+          PY
+
+      - name: Locate latest successful private Layer 9 sample
+        id: sample
+        if: steps.source_gate.outputs.enabled == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run_id="$(gh run list --workflow stratified-fixture-audit.yml --branch main --status completed --limit 20 --json databaseId,conclusion --jq '[.[] | select(.conclusion == "success")][0].databaseId // ""')"
+          echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
+          echo "latest_successful_sample_run_id=$run_id"
+
+      - name: Download latest private sample artifact
+        if: steps.source_gate.outputs.enabled == 'true' && steps.sample.outputs.run_id != ''
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SAMPLE_RUN_ID: ${{ steps.sample.outputs.run_id }}
+        run: |
+          mkdir -p data/private-l9
+          gh run download "$SAMPLE_RUN_ID" \
+            --name "sportsapipro-stratified-fixture-sample-$SAMPLE_RUN_ID" \
+            --dir data/private-l9
+
+      - name: Locate previous successful detail-probe state
+        id: previous
+        if: steps.source_gate.outputs.enabled == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run_id="$(gh run list --workflow sportsapipro-match-detail-probe.yml --branch main --status completed --limit 20 --json databaseId,conclusion --jq '[.[] | select(.conclusion == "success")][0].databaseId // ""')"
+          echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
+          echo "previous_successful_probe_run_id=$run_id"
+
+      - name: Download previous probe state
+        if: steps.source_gate.outputs.enabled == 'true' && steps.previous.outputs.run_id != ''
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREVIOUS_RUN_ID: ${{ steps.previous.outputs.run_id }}
+        run: |
+          mkdir -p data/previous-probe
+          gh run download "$PREVIOUS_RUN_ID" \
+            --name "sportsapipro-match-detail-probe-$PREVIOUS_RUN_ID" \
+            --dir data/previous-probe
+
+      - name: Probe up to 40 previously unprobed sampled fixtures
+        if: steps.source_gate.outputs.enabled == 'true'
+        env:
+          SPORTSAPI_PRO_API_KEY: ${{ secrets.SPORTSAPI_PRO_API_KEY }}
+          SAMPLE_RUN_ID: ${{ steps.sample.outputs.run_id }}
+          PREVIOUS_PROBE_RUN_ID: ${{ steps.previous.outputs.run_id }}
+        run: |
+          mkdir -p data/qualification/sportsapipro-match-details
+          if [[ -f data/private-l9/fixture_sample_manifest.json && -f data/private-l9/verification_records.json ]]; then
+            python scripts/probe_sportsapipro_match_details.py \
+              --manifest data/private-l9/fixture_sample_manifest.json \
+              --records data/private-l9/verification_records.json \
+              --previous-state data/previous-probe/probe_state.json \
+              --sample-run-id "$SAMPLE_RUN_ID" \
+              --previous-probe-run-id "$PREVIOUS_PROBE_RUN_ID" \
+              --output-dir data/qualification/sportsapipro-match-details \
+              --max-requests 40
+          else
+            python - <<'PY'
+          import json
+          from pathlib import Path
+          from datetime import datetime, timezone
+          root = Path("data/qualification/sportsapipro-match-details")
+          root.mkdir(parents=True, exist_ok=True)
+          now = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+          report = {
+              "schema_version": 1,
+              "source_id": "sportsapipro",
+              "operation": "qualification",
+              "decision": "SKIPPED_NO_SUCCESSFUL_PRIVATE_SAMPLE_ARTIFACT",
+              "generated_at_utc": now,
+              "provider_requests_attempted": 0,
+              "max_requests": 40,
+              "sample_run_id": "${{ steps.sample.outputs.run_id }}",
+          }
+          (root / "match_detail_probe_report.json").write_text(json.dumps(report, indent=2) + "\n")
+          (root / "probe_state.json").write_text(json.dumps({
+              "schema_version": 1,
+              "attempted_event_ids": [],
+              "successful_event_ids": [],
+              "failed_event_ids": [],
+          }, indent=2) + "\n")
+          print(json.dumps(report, indent=2))
+          PY
+          fi
+          echo "Daily scheduled budget: at most 30 + 40 + 30 = 100 free-tier requests." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Record disabled source state
+        if: steps.source_gate.outputs.enabled != 'true'
+        run: |
+          python -m openfooty.source_skip_records \
+            --source-id sportsapipro \
+            --operation qualification \
+            --output-dir data/qualification/sportsapipro-match-details
+          echo "provider_requests_attempted=0; reason=${{ steps.source_gate.outputs.reason }}" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload private match-detail probe artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sportsapipro-match-detail-probe-${{ github.run_id }}
+          path: data/qualification/sportsapipro-match-details/
+          if-no-files-found: warn
+          retention-days: 30
