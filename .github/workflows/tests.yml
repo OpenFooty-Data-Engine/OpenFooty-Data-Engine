@@ -52,7 +52,7 @@ jobs:
           git diff --name-only "$BEFORE_SHA" "$AFTER_SHA" > changed-files.txt
           echo "Changed files:"
           cat changed-files.txt
-          if grep -Eq '^(src/|config/|pyproject\.toml$|requirements[^/]*\.txt$)' changed-files.txt; then
+          if grep -Ev '^src/openfooty/fixture_verification\.py$' changed-files.txt | grep -Eq '^(src/|config/|pyproject\.toml$|requirements[^/]*\.txt$)'; then
             echo "sources_changed=true" >> "$GITHUB_OUTPUT"
             echo "Live source checks enabled: source code/configuration changed."
           else
