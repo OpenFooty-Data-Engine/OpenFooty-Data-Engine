@@ -85,7 +85,7 @@
         "qualification"
       ],
       "rights_status": "FREE_TIER_ACCOUNT_KEY_REQUIRED",
-      "notes": "User-owned free API key is configured. Qualification-only scope remains enabled. Use full schedule pagination, capped at 30 requests per run; two scheduled captures per day use at most 60 of the 100-request/day account limit. Do not store credentials in the repository or use a paid plan."
+      "notes": "User-owned free API key is configured. Qualification-only scope remains enabled. Two full schedule captures use at most 30 requests each (60/day); one daily match-detail probe uses at most 40 (40/day), for a scheduled maximum of 100/100 free-tier requests. Manual full qualification is quota-guarded by default and requires an explicit override. Do not store credentials in the repository or use a paid plan."
     }
   },
   "global": {
