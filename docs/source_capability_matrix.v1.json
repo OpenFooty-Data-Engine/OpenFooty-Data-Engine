@@ -551,6 +551,105 @@
       ]
     },
     {
+      "source_id": "uefa",
+      "source_type": "first_party_competition_api",
+      "control": {
+        "enabled": true,
+        "allowed_operations": [
+          "qualification"
+        ],
+        "rights_status": "FIRST_PARTY_OFFICIAL_API; COLLECTION_AND_MODEL_GATES_PENDING"
+      },
+      "advertised_capabilities": [
+        "fixtures",
+        "results",
+        "competition_metadata",
+        "team_identifiers",
+        "match_identifiers",
+        "UTC_kickoff",
+        "match_status",
+        "matchday_and_round_metadata",
+        "lineups_and_match_statistics_endpoints"
+      ],
+      "observed_evidence": {
+        "qualification_date": "2026-11-21",
+        "endpoints": [
+          {
+            "name": "UEFA Champions League 2026/27 matches",
+            "url": "https://match.uefa.com/v5/matches?competitionId=1&seasonYear=2027&limit=10&offset=0",
+            "http_status": 200,
+            "non_empty_json_array": true,
+            "fields_observed": [
+              "id",
+              "competition.id",
+              "homeTeam.id",
+              "awayTeam.id",
+              "kickOffTime.dateTime",
+              "status",
+              "seasonYear"
+            ],
+            "sample_match_id": "2049696",
+            "sample_kickoff_utc": "2027-01-27T20:00:00Z"
+          },
+          {
+            "name": "UEFA Conference League 2026/27 matches",
+            "url": "https://match.uefa.com/v5/matches?competitionId=2019&seasonYear=2027&limit=10&offset=0",
+            "http_status": 200,
+            "non_empty_json_array": true,
+            "fields_observed": [
+              "id",
+              "competition.id",
+              "homeTeam.id",
+              "awayTeam.id",
+              "kickOffTime.dateTime",
+              "status",
+              "seasonYear"
+            ],
+            "sample_match_id": "2050416",
+            "sample_kickoff_utc": "2026-12-17T20:00:00Z"
+          }
+        ],
+        "team_identifier_namespace": "FAME",
+        "technical_upstream": "UEFA competition-management data; no separate upstream publisher identified in inspected match payload",
+        "independence_from_sportsapipro": "UNRESOLVED; direct official publisher is established, provider-side upstream mapping is not"
+      },
+      "implementation": {
+        "adapter": "Bounded read-only live qualification probe added; collection adapter not yet implemented",
+        "qualification": "Direct UEFA API endpoints and stable match/team identifiers live-tested; CI probe pending",
+        "canonical_ingestion": false,
+        "status": "first_party_endpoint_live_checked_not_production_qualified"
+      },
+      "access_restrictions": [
+        "Public JSON endpoints returned without API credentials in the tested requests."
+      ],
+      "freshness": {
+        "status": "LIVE_ENDPOINT_RESPONDED_ON_2026-11-21",
+        "evidence": "Sample requests returned current 2026/27 UCL and UECL schedule records; full pagination and repeated freshness monitoring not yet tested."
+      },
+      "provenance": {
+        "status": "FIRST_PARTY_PUBLISHER_IDENTIFIED_UPSTREAM_NOT_FULLY_RESOLVED",
+        "evidence": "UEFA-owned match API host; team IDs identify FAME namespace. FAME is an identifier/administration system, not yet proven to be the event-data origin for every field."
+      },
+      "model_use": {
+        "training": "BLOCKED_PENDING_FULL_COLLECTION_AND_LINEAGE_VERIFICATION",
+        "evaluation": "BLOCKED_PENDING_FULL_COLLECTION_AND_LINEAGE_VERIFICATION",
+        "prediction": "BLOCKED_PENDING_FULL_COLLECTION_AND_LINEAGE_VERIFICATION",
+        "reason": "Live endpoint availability and official publisher identity are established, but full schedule integrity, freshness, source lineage and fixture-level reconciliation are not yet complete."
+      },
+      "next_evidence": [
+        "Run live CI qualification with the source switch ON and OFF",
+        "Implement bounded full pagination and duplicate detection",
+        "Reconcile a stratified sample against UEFA match centre pages and the existing SportsAPI Pro archive",
+        "Confirm whether SportsAPI Pro uses the same UEFA data path before counting UEFA as independent corroboration",
+        "Add a quarantined collection adapter before considering canonical use"
+      ],
+      "evidence_refs": [
+        "https://match.uefa.com/v5/matches",
+        "https://kb.analyticom.de/comet/uefa-digital-api",
+        "https://www.uefa.com/"
+      ]
+    },
+    {
       "source_id": "openfootapi",
       "source_type": "documented_aggregator_api",
       "control": {

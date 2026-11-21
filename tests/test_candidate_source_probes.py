@@ -35,6 +35,7 @@ def config_for(tmp_path, *, global_enabled=True, source_enabled=True):
     payload["sources"]["open-matchday"]["enabled"] = source_enabled
     payload["sources"]["worldcup26"]["enabled"] = source_enabled
     payload["sources"]["sportsapipro"]["enabled"] = source_enabled
+    payload["sources"]["uefa"]["enabled"] = source_enabled
     payload["sources"]["football-data-co-uk"]["enabled"] = source_enabled
     payload["sources"]["11footy"]["enabled"] = source_enabled
     path = tmp_path / "source_controls.json"
@@ -82,6 +83,18 @@ def test_candidate_source_probe_on_reaches_mocked_transport(tmp_path, source_id,
             body = b'{"events":[]}'
         elif source_id == "sportsapipro":
             body = b'{"success":true,"events":[]}'
+        elif source_id == "uefa":
+            competition_id = "2019" if "competitionId=2019" in request.full_url else "1"
+            match_id = "2050416" if competition_id == "2019" else "2049696"
+            body = json.dumps([{
+                "id": match_id,
+                "competition": {"id": competition_id, "metaData": {"name": "UEFA match"}},
+                "homeTeam": {"id": "63405", "idProvider": "FAME"},
+                "awayTeam": {"id": "50064", "idProvider": "FAME"},
+                "kickOffTime": {"dateTime": "2027-01-27T20:00:00Z"},
+                "status": "UPCOMING",
+                "seasonYear": "2027",
+            }]).encode()
         else:
             body = b"# open dataset metadata\n"
         return Response(body)
@@ -95,6 +108,11 @@ def test_candidate_source_probe_on_reaches_mocked_transport(tmp_path, source_id,
     assert report["provider_requests_attempted"] == len(calls)
     assert report["canonical_ingestion"] is False
     assert report["model_use_authorized"] is False
+    if source_id == "uefa":
+        assert report["source_identity"]["publisher"] == "Union of European Football Associations (UEFA)"
+        assert report["source_identity"]["independence_from_sportsapipro"] == "unresolved"
+        assert report["results"][0]["match_summary"]["unique_match_ids"] == 1
+        assert report["results"][0]["match_summary"]["team_id_providers"] == ["FAME"]
 
 
 def test_football_data_local_csv_audit_never_calls_provider(tmp_path):

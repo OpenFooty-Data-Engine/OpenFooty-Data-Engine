@@ -44,6 +44,10 @@ SOURCE_URLS = {
         ("premier_league_fixtures", "https://worldcup26.ir/get/soccer/eng.1/fixtures?status=all", "json"),
         ("premier_league_standings", "https://worldcup26.ir/get/soccer/eng.1/standings?season=2026", "json"),
     ],
+    "uefa": [
+        ("ucl_2026_27_matches", "https://match.uefa.com/v5/matches?competitionId=1&seasonYear=2027&limit=10&offset=0", "uefa_matches"),
+        ("uecl_2026_27_matches", "https://match.uefa.com/v5/matches?competitionId=2019&seasonYear=2027&limit=10&offset=0", "uefa_matches"),
+    ],
     "sportsapipro": [],  # Date-scoped endpoints are assembled at runtime below.
 }
 
@@ -63,6 +67,50 @@ def _validate_body(body: bytes, kind: str) -> dict:
                                            if isinstance(value.get(key), list)), None)}
         return {"valid": isinstance(value, list), "payload_type": type(value).__name__,
                 "record_count": len(value) if isinstance(value, list) else None}
+    if kind == "uefa_matches":
+        value = json.loads(body.decode("utf-8"))
+        if not isinstance(value, list) or not value:
+            return {"valid": False, "payload_type": type(value).__name__,
+                    "record_count": len(value) if isinstance(value, list) else None,
+                    "reason": "expected_non_empty_match_array"}
+        required = ("id", "competition", "homeTeam", "awayTeam", "kickOffTime", "status")
+        missing_rows = []
+        ids = []
+        for index, match in enumerate(value):
+            if not isinstance(match, dict) or any(key not in match for key in required):
+                missing_rows.append(index)
+                continue
+            if not isinstance(match.get("id"), (str, int)):
+                missing_rows.append(index)
+                continue
+            if not all(
+                isinstance(match.get(key), dict) for key in
+                ("competition", "homeTeam", "awayTeam", "kickOffTime")
+            ):
+                missing_rows.append(index)
+                continue
+            if not match["competition"].get("id") or not match["homeTeam"].get("id") or not match["awayTeam"].get("id"):
+                missing_rows.append(index)
+                continue
+            if not match["kickOffTime"].get("dateTime") or not match["status"]:
+                missing_rows.append(index)
+                continue
+            ids.append(str(match["id"]))
+        duplicate_match_ids = len(ids) - len(set(ids))
+        return {
+            "valid": bool(value) and not missing_rows and duplicate_match_ids == 0,
+            "payload_type": "list",
+            "record_count": len(value),
+            "unique_match_ids": len(set(ids)),
+            "duplicate_match_ids": duplicate_match_ids,
+            "invalid_record_indices": missing_rows[:20],
+            "id_provider_values": sorted({
+                str(team.get("idProvider"))
+                for match in value if isinstance(match, dict)
+                for team in (match.get("homeTeam", {}), match.get("awayTeam", {}))
+                if isinstance(team, dict) and team.get("idProvider") is not None
+            }),
+        }
     if kind == "csv":
         text = body.decode("utf-8-sig")
         rows = list(csv.DictReader(text.splitlines()))
@@ -382,6 +430,29 @@ def probe_source(source_id: str, output_dir: Path, *, opener: Callable = urlopen
             )
         except (UnicodeDecodeError, json.JSONDecodeError, csv.Error) as exc:
             validation = {"valid": False, "validation_error": f"{type(exc).__name__}: {exc}"}
+        if source_id == "uefa" and status == 200 and body:
+            expected_competition_id = (
+                "1" if name.startswith("ucl_")
+                else "2019" if name.startswith("uecl_")
+                else None
+            )
+            try:
+                payload = json.loads(body.decode("utf-8"))
+                observed_competition_ids = sorted({
+                    str(match.get("competition", {}).get("id"))
+                    for match in payload if isinstance(match, dict)
+                }) if isinstance(payload, list) else []
+                mismatches = (
+                    [value for value in observed_competition_ids
+                     if expected_competition_id is not None and value != expected_competition_id]
+                )
+                validation["expected_competition_id"] = expected_competition_id
+                validation["observed_competition_ids"] = observed_competition_ids
+                validation["competition_id_mismatch_count"] = len(mismatches)
+                validation["valid"] = bool(validation.get("valid")) and not mismatches
+            except (UnicodeDecodeError, json.JSONDecodeError):
+                validation["valid"] = False
+                validation["validation_error"] = "UEFA response was not valid JSON"
         result = {
             "name": name, "url": url, "http_status": status,
             "retrieved_at_utc": utc_now(), "body_bytes": len(body),
@@ -507,6 +578,33 @@ def probe_source(source_id: str, output_dir: Path, *, opener: Callable = urlopen
             except (OSError, UnicodeDecodeError, json.JSONDecodeError):
                 pass
 
+    if source_id == "uefa":
+        for item in results:
+            if item["http_status"] == 200 and item["validation"].get("valid"):
+                try:
+                    payload = json.loads((output_dir / item["raw_file"]).read_text(encoding="utf-8"))
+                    kickoffs = [
+                        match.get("kickOffTime", {}).get("dateTime")
+                        for match in payload if isinstance(match, dict)
+                    ]
+                    statuses = Counter(
+                        str(match.get("status", "unknown"))
+                        for match in payload if isinstance(match, dict)
+                    )
+                    item["match_summary"] = {
+                        "competition_id": payload[0].get("competition", {}).get("id") if payload else None,
+                        "competition_name": payload[0].get("competition", {}).get("metaData", {}).get("name") if payload else None,
+                        "season_years": sorted({str(match.get("seasonYear")) for match in payload if match.get("seasonYear") is not None}),
+                        "match_count": len(payload),
+                        "unique_match_ids": item["validation"].get("unique_match_ids"),
+                        "duplicate_match_ids": item["validation"].get("duplicate_match_ids"),
+                        "kickoff_utc_min": min(kickoffs) if kickoffs else None,
+                        "kickoff_utc_max": max(kickoffs) if kickoffs else None,
+                        "status_counts": dict(statuses),
+                        "team_id_providers": item["validation"].get("id_provider_values", []),
+                    }
+                except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+                    item["match_summary"] = {"summary_error": "archived_payload_unreadable"}
     success = all(item["http_status"] == 200 and item["validation"].get("valid")
                   for item in results)
     if source_id == "sportsapipro":
@@ -523,6 +621,17 @@ def probe_source(source_id: str, output_dir: Path, *, opener: Callable = urlopen
         "successful_responses": sum(item["http_status"] == 200 for item in results),
         "decision": "QUALIFICATION_SAMPLES_CAPTURED" if success else "QUALIFICATION_INCOMPLETE",
         "results": results,
+        "source_identity": (
+            {
+                "publisher": "Union of European Football Associations (UEFA)",
+                "source_role": "first_party_competition_publisher",
+                "api_host": "match.uefa.com",
+                "team_identifier_namespace": "FAME",
+                "independence_from_sportsapipro": "unresolved",
+                "production_scope": "UEFA Champions League and UEFA Conference League fixtures/results only",
+            }
+            if source_id == "uefa" else None
+        ),
         "limitations": [
             "This is a bounded endpoint/repository qualification probe, not a full data import.",
             "Raw observations remain outside canonical prediction-ready storage.",
