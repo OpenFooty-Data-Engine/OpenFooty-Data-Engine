@@ -567,11 +567,13 @@ def _external_season_evidence() -> dict:
 
 
 def test_external_official_season_evidence_resolves_only_with_canonical_competition():
+    sample = _sample()
+    sample["country_alpha2"] = "EN"
     register, queue, summary = build_identity_resolution_outputs(
         {
             "source_id": "sportsapipro",
             "frame_sha256": "a" * 64,
-            "sample": [_sample()],
+            "sample": [sample],
         },
         [_record()],
         generated_at_utc="2026-11-21T11:00:00Z",
