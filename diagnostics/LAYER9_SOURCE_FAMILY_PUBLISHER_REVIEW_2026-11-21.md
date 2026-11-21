@@ -1,0 +1,121 @@
+# Layer 9 source-family publisher review — 21 November 2026
+
+## Scope and conclusion
+
+This is a first-pass publisher-identity review of the 50 source families represented in the matched public evidence packet from the offline Layer 9 audit.
+
+- Matched fixture cases: **42**
+- Evidence observations: **309**
+- Distinct source families: **50**
+- Verified independent source families: **0 of 50**
+- Publisher identity classification does not establish upstream-data independence.
+
+The source-family IDs remain `unresolved:<family>`. The classifications below are research findings only; none is an accepted independence determination or a production source qualification.
+
+## First-pass publisher identity findings
+
+| Source family | Observations | Domains / source IDs | Publisher identity finding | Status |
+|---|---:|---|---|---|
+| `fshf-official` | 24 | `fshf.org` | Federata Shqiptare e Futbollit (Albanian Football Association), national governing federation. Its statute identifies it as a legal association and the competent body for organising football in Albania. | Publisher verified; upstream independence unknown |
+| `nfsbih` | 18 | `nfsbih.ba`, `www.nfsbih.ba`, `www.nsfbih.ba` | Nogometni/Fudbalski savez Bosne i Hercegovine (Bosnia and Herzegovina Football Federation), national governing association. FIFA lists the official website; the federation statute describes its legal status. | Publisher verified; upstream independence unknown |
+| `sportpesa-league` | 18 | `footballkenya.org` | Football Kenya Federation (FKF) operates the SportPesa League. The FKF site identifies the federation as governing body and says it has organised the league since 1963. | Publisher/operator verified; upstream independence unknown |
+| `australian-championship` | 12 | `australianchampionship.com.au`, `www.monash.vic.gov.au` | Football Australia announced and developed the Australian Championship as the national second tier. The Monash Council domain appearing in the same family is a different publisher and must not be assumed to be the competition operator. | Competition operator verified; family-domain split review required |
+| `cfa-official` | 12 | `www.cfa.com.cy` | Cyprus Football Association, national governing association. FIFA identifies `cfa.com.cy` as its official website. | Publisher verified; upstream independence unknown |
+| `ffa` | 12 | `www.ffa.am`, `premierleague.ffa.am` | Football Federation of Armenia, national governing association. FIFA identifies `ffa.am` as its official website. | Publisher verified; upstream independence unknown |
+| `bfu-tournaments` | 9 | `bfu-tournaments.com`, `vtoraliga.bg` | Bulgarian Football Union (BFU) is a verified national federation, but the relationship between `bfu-tournaments.com` and BFU was not established. VtoraLiga.bg describes itself as a live-score/statistics platform and says its results/statistics are provided by third parties; its terms do not establish BFU ownership. | Split/unresolved; do not attribute both domains to BFU |
+| `eps-macedonia` | 8 | `epsm.gr`, `www.epsm.gr` | Ένωση Ποδοσφαιρικών Σωματείων Μακεδονίας (Macedonia Football Clubs Association), a regional football-clubs association, not the national Hellenic Football Federation. | Publisher identity verified; upstream independence unknown |
+| `abc-futbol` | 7 | `abcfutbol.com.ar` | ABC FUTBOL describes itself as a digital newspaper specialising in sport. It is a media publisher, not a national football association. | Publisher identity verified; upstream independence unknown |
+| `affa-pfl` | 7 | `www.affa.az`, `pfl.az` | The family combines AFFA (Association of Football Federations of Azerbaijan, national association) and PFL (Professional Football League) source IDs/domains. These are distinct publisher identities and should be split unless a documented common upstream relationship is established. | Split candidate; independence unknown |
+| `swiss-fa` | 7 | `www.football.ch`, `matchcenter.football.ch` | Swiss Football Association / Association Suisse de Football match centre. The match centre publishes the 2026/27 Swiss competition structure. | Publisher identity verified; upstream independence unknown |
+
+### Evidence used for the first-pass classifications
+
+- FSHF statute: https://fshf.org/wp-content/uploads/2024/10/Statusi-FSHF-FINAL-22092025.pdf
+- FIFA directory entry for NFSBiH: https://legal.fifa.com/en/associations/BIH/organisation
+- NFSBiH statute: https://www.nfsbih.ba/images/2025-D/Dokumenti_2025/STATUT_12.07.2025_FINALNO.pdf
+- FKF official site: https://footballkenya.org/certified
+- FKF SportPesa League governance page: https://footballkenya.org/sportpesa-league/about
+- Football Australia launch announcement: https://australianchampionship.com.au/news/football-australia-unveils-australian-championship
+- Football Australia 2026 groups announcement: https://australianchampionship.com.au/news/australian-championship-groups-confirmed-2026
+- FIFA directory entry for Cyprus FA: https://inside.fifa.com/associations/CYP/organisation
+- FIFA directory entry for Football Federation of Armenia: https://support.tickets.fifa.com/en/associations/ARM/organisation
+- BFU statute: https://bfunion.bg/uploads/2023-01-17/BFU-Statute-16022018-LAST_ENGL.pdf
+- VtoraLiga.bg privacy and terms: https://vtoraliga.bg/privacy-policy-2/ ; https://vtoraliga.bg/obshti-uslovia/
+- EPS Macedonia official site: https://epsm.gr/
+- ABC FUTBOL about page: https://abcfutbol.com.ar/
+- FIFA directory entry for AFFA: https://inside.fifa.com/en/associations/AZE/organisation
+- PFL site: https://pfl.az/
+- Swiss FA match centre: https://matchcenter.football.ch/default.aspx
+
+## SportsAPI Pro upstream disclosure
+
+SportsAPI Pro's published Terms of Service (last updated 1 September 2026) describe the service as an aggregated sports-data service compiled from:
+- publicly available sources,
+- original data processing, and
+- licensed third-party providers.
+
+The published terms do **not** name the upstream providers, distinguish direct publishers from downstream aggregators, provide competition-by-competition source mappings, or identify which of the 50 observed families supplied particular fields. The terms also ask customers not to attribute data to third-party providers in product/marketing/documentation unless agreed in writing.
+
+Terms: https://www.sportsapipro.com/terms  
+Legal contact stated in the terms: `legal@sportsapipro.com`
+
+This is a generic written sourcing statement, not the requested upstream disclosure. It does not permit any of the 50 families to be classified as independent. A written response from SportsAPI Pro is still required.
+
+### Questions required in the written disclosure
+
+1. For each of the 50 domains/source families, is it a direct publisher, official competition/association feed, licensed data vendor, downstream aggregator, or merely a public page used for reconciliation?
+2. Which upstream source supplies fixtures, event status, kickoff, competition identity, team identity, scores and each statistical field?
+3. Are any of the 50 domains resellers, syndication partners, white-label products, shared CMS instances, or mirrors of another listed family?
+4. Does SportsAPI Pro ingest directly from these sites, from an intermediary, or from a common upstream feed?
+5. What is the contractual basis for the data and what evidence supports any claim that a source is independent of SportsAPI Pro's other upstreams?
+6. Can the provider supply a versioned source-to-field and source-to-competition mapping, with effective dates and a change history?
+
+## Remaining 39 source families — not yet individually verified
+
+| Source family | Observations | Domains / source IDs |
+|---|---:|---|
+| `adelaideunited` | 6 | `adelaideunited.com.au` |
+| `afa-argentina` | 6 | `www.afa.com.ar` |
+| `bermudafa` | 6 | `www.bermudafa.com` |
+| `bundesliga-at` | 6 | `cdn.bundesliga.at` |
+| `chernomorepfc` | 6 | `chernomorepfc.bg` |
+| `club-marconi` | 6 | `www.clubmarconi.com.au` |
+| `eps-chios` | 6 | `epsxiou.gr`, `www.epsxiou.gr` |
+| `faf` | 6 | `www.faf.ad` |
+| `fss` | 6 | `fss.rs` |
+| `hkfa` | 6 | `www.hkfa.com` |
+| `kfchoutvenne` | 6 | `kfchoutvenne.be` |
+| `mlssoccer` | 6 | `mlssoccer.com` |
+| `nzs` | 6 | `www.nzs.si` |
+| `psl` | 6 | `www.psl.co.za` |
+| `qsl-official` | 6 | `qsl.qa` |
+| `uaefa` | 6 | `uaefa.ae` |
+| `united-fc` | 6 | `utdfc.ae` |
+| `unterhaching` | 6 | `www.spvggunterhaching.de` |
+| `frf` | 5 | `www.frf.ro` |
+| `ntr-zacatecas` | 5 | `embed-rech-01.dialog.cm` |
+| `punch` | 5 | `punchng.com` |
+| `rethnea` | 5 | `rethnea.gr` |
+| `fcnantes` | 4 | `www.fcnantes.com` |
+| `fkigman` | 4 | `fkigman.com` |
+| `royalgazette` | 4 | `www.royalgazette.com` |
+| `skroeselare` | 4 | `www.skroeselare.be` |
+| `soloascenso` | 4 | `www.soloascenso.com.ar` |
+| `sportinglagos` | 4 | `www.sportinglagos.com`, `www.instagram.com` |
+| `gf38` | 3 | `gf38.fr` |
+| `marek1915` | 3 | `marek1915.com` |
+| `360flashgramshit` | 2 | `360flashgramshit.com` |
+| `checklive` | 2 | `checklive.com` |
+| `csasteaua` | 2 | `www.csasteaua.ro` |
+| `epo` | 2 | `www.epo.gr` |
+| `fmf-official` | 2 | `fmf.mx` |
+| `insport` | 2 | `www.insport.gr` |
+| `sofascore` | 2 | `www.sofascore.com` |
+| `sportnewsafrica` | 2 | `sportnewsafrica.com` |
+| `eps-rethymnou` | 1 | `www.epsr.gr` |
+
+## Independence decision
+
+**No source-family independence promotion is justified at this stage.** A national association, league, club, media outlet or score platform can be a genuine publisher and still republish data from SportsAPI Pro's upstream provider. Independence requires a documented, field-specific chain of custody and explicit provider disclosure—not just a different domain, official status, or matching event page.
+
+Next step: send the written disclosure request to SportsAPI Pro and continue publisher verification across the remaining 39 families. Until that is received and checked, keep the verified-independent count at **0/50** and preserve all production/model-use gates.
