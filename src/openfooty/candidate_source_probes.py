@@ -634,6 +634,10 @@ def probe_source(source_id: str, output_dir: Path, *, opener: Callable = urlopen
                 "valid": item["validation"].get("valid"),
                 "required_fragments": item["validation"].get("required_fragments", []),
                 "missing_fragments": item["validation"].get("missing_fragments", []),
+                "record_count": item["validation"].get("record_count"),
+                "unique_source_event_ids": item["validation"].get("unique_source_event_ids"),
+                "duplicate_source_event_ids": item["validation"].get("duplicate_source_event_ids"),
+                "target_fixture": item["validation"].get("target_fixture"),
             }
             for item in results
         ]
