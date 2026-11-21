@@ -69,7 +69,7 @@ The URL ends in the exact same `customId`, and the evidence captured from the pa
 
 **Finding: `probable_shared_upstream` for the SofaScore family, high confidence, one fixture.** The exact customId and unique-tournament identifier match is a strong shared-namespace fingerprint. It is likely that SportsAPI Pro is returning a SofaScore-derived event record or a record from the same SofaScore namespace.
 
-This is deliberately **not** marked as a verified direct feed. A shared identifier namespace could also be copied or relayed by an intermediary. SofaScore's support documentation says it cannot publish upstream data-source endpoints because of agreements with its providers: https://sofascore.helpscoutdocs.com/article/129-sports-data-api-availability?lng=en. SportsAPI Pro's terms describe aggregated public and licensed sources but do not map sources to fields or competitions: https://www.sportsapipro.com/terms.
+This is deliberately **not** marked as a verified direct feed. A shared identifier namespace could also be copied or relayed by an intermediary. SofaScore's support documentation says it cannot publish upstream data-source endpoints because of agreements with its providers: https://sofascore.helpscoutdocs.com/article/129-sports-data-api-availability?lng=hr. SportsAPI Pro's terms describe aggregated public and licensed sources but do not map sources to fields or competitions: https://www.sportsapipro.com/terms.
 
 The practical consequence is that SofaScore must **not** be counted as an independent confirmation of SportsAPI Pro for this event. Its own upstream source remains unknown.
 
@@ -85,7 +85,7 @@ The original NPFL X post was not captured in the evidence packet. Therefore this
 
 ## 5. Aggregator and mixed-lineage sources
 
-- **Sofascore** is a mixed-source platform, not a primary publisher by default. Its terms state that results/statistics can originate from third parties, internal efforts, or official applications; its corporate page also refers to top-tier data providers. Neither page identifies the provider for the sampled Liga TDP Femenil event. The exact customId and uniqueTournament ID match now make this a probable shared-namespace case, not an independent confirmation. Sources: https://www.sofascore.com/terms-and-conditions, https://corporate.sofascore.com/about, and https://sofascore.helpscoutdocs.com/article/129-sports-data-api-availability?lng=en
+- **Sofascore** is a mixed-source platform, not a primary publisher by default. Its terms state that results/statistics can originate from third parties, internal efforts, or official applications; its corporate page also refers to top-tier data providers. Neither page identifies the provider for the sampled Liga TDP Femenil event. The exact customId and uniqueTournament ID match now make this a probable shared-namespace case, not an independent confirmation. Sources: https://www.sofascore.com/terms-and-conditions, https://corporate.sofascore.com/about, and https://sofascore.helpscoutdocs.com/article/129-sports-data-api-availability?lng=hr
 - **CheckLive** displays the same Liga TDP Femenil event and machine-readable kickoff, but its upstream fixture source and relationship to Sofascore/SportsAPI Pro remain undisclosed.
 - **VtoraLiga.bg** describes third-party-provided scores/statistics. Its upstream provider is not named, so it cannot be counted as a verified independent source.
 - **NTR Zacatecas** observations were delivered through an embedded `dialog.cm` host. The technical host-to-publisher relationship remains unresolved.
