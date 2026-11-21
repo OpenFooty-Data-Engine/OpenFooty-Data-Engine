@@ -286,7 +286,8 @@ def test_sportsapipro_freshness_workflow_is_switch_gated_and_uses_full_paginatio
 
 def test_sportsapipro_match_detail_probe_is_switch_gated_and_daily_budgeted() -> None:
     text = _workflow("sportsapipro-match-detail-probe.yml")
-    assert 'cron: "17 12 * * *"' in text
+    assert 'cron: "30 9 * * *"' in text
+    assert "12:30 EAT (09:30 UTC)" in text
     assert "require_source_operation(\"sportsapipro\", \"qualification\")" in text
     assert "--max-requests 40" in text
     assert "actions: read" in text
