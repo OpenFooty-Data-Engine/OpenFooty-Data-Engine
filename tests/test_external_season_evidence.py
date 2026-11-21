@@ -13,6 +13,10 @@ def _record() -> dict:
         "source_native_tournament_id": "105646",
         "source_native_competition_id": "501",
         "source_native_tournament_name": "Isthmian League South East Division 2026/27",
+        "source_native_competition_name": "Isthmian League South East Division",
+        "canonical_competition_name": "Isthmian South East",
+        "competition_relationship": "documented_alias",
+        "competition_alias_basis": "The official 2026/27 allocation page uses the short competition label Isthmian South East.",
         "country_alpha2": "EN",
         "season_label": "2026/27",
         "publisher_name": "Isthmian Football League",
@@ -34,6 +38,7 @@ def _scope() -> dict:
             "country_alpha2": "EN",
             "competition_native_id": "501",
             "tournament_names": ["Isthmian League South East Division 2026/27"],
+            "competition_names": ["Isthmian League South East Division"],
         }
     }
 
@@ -46,6 +51,8 @@ def test_accepts_reviewed_official_evidence_for_exact_frozen_tournament():
 
     assert list(accepted) == ["105646"]
     assert accepted["105646"]["season_label"] == "2026/27"
+    assert accepted["105646"]["canonical_competition_name"] == "Isthmian South East"
+    assert accepted["105646"]["competition_relationship"] == "documented_alias"
     assert accepted["105646"]["independence_status"] == "unknown"
     assert len(digest) == 64
 
@@ -55,7 +62,8 @@ def test_accepts_reviewed_official_evidence_for_exact_frozen_tournament():
     [
         ("country_alpha2", "TR", "country does not match"),
         ("source_native_competition_id", "999", "competition does not match"),
-        ("source_native_tournament_name", "Isthmian Premier Division", "name does not exactly match"),
+        ("source_native_tournament_name", "Isthmian Premier Division", "tournament name does not exactly match"),
+        ("source_native_competition_name", "Isthmian Premier Division", "competition name does not exactly match"),
         ("source_native_tournament_id", "999999", "outside the frozen sample"),
         ("official_source_verified", False, "explicitly reviewed as official"),
         ("review_status", "pending", "Only manually accepted"),
@@ -86,3 +94,41 @@ def test_canonical_season_id_is_stable_and_competition_scoped():
     assert first == canonical_competition_season_id("competition:abc", "2026/27")
     assert first != canonical_competition_season_id("competition:def", "2026/27")
     assert first.startswith("competition_season:")
+
+
+def test_exact_competition_name_relationship_requires_identical_names():
+    record = _record()
+    record["competition_relationship"] = "exact_name"
+    record["canonical_competition_name"] = "Different Official Label"
+    record.pop("competition_alias_basis")
+    with pytest.raises(ValueError, match="identical names"):
+        validate_external_season_evidence(
+            {"schema_version": 1, "evidence": [record]},
+            sample_tournaments=_scope(),
+        )
+
+
+def test_documented_competition_alias_requires_written_basis():
+    record = _record()
+    record.pop("competition_alias_basis")
+    with pytest.raises(ValueError, match="requires competition_alias_basis"):
+        validate_external_season_evidence(
+            {"schema_version": 1, "evidence": [record]},
+            sample_tournaments=_scope(),
+        )
+
+
+def test_conflicting_canonical_competition_references_are_rejected():
+    first = _record()
+    second = _record()
+    second["source_native_tournament_id"] = "105647"
+    second["source_native_tournament_name"] = "Isthmian League South East Division 2026/27"
+    second["canonical_competition_name"] = "Different Competition"
+    second["competition_alias_basis"] = "Contradictory official mapping."
+    scope = _scope()
+    scope["105647"] = dict(scope["105646"])
+    with pytest.raises(ValueError, match="Conflicting canonical competition references"):
+        validate_external_season_evidence(
+            {"schema_version": 1, "evidence": [first, second]},
+            sample_tournaments=scope,
+        )
