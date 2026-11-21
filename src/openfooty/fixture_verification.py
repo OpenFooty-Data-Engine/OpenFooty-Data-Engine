@@ -3,8 +3,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from collections import Counter
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -50,6 +51,147 @@ STATUS_ADJUDICATIONS = {
     "abandoned",
 }
 
+EVENT_CONTEXT_STATES = {
+    "same_event",
+    "rescheduled_same_event",
+    "different_event",
+    "insufficient_context",
+    "not_assessed",
+}
+
+
+def _parse_aware_timestamp(value: object) -> datetime | None:
+    if not isinstance(value, str) or not value:
+        return None
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if parsed.tzinfo is None or parsed.utcoffset() is None:
+        return None
+    return parsed.astimezone(timezone.utc)
+
+
+def _normalize_event_name(value: object) -> str:
+    if not isinstance(value, str):
+        return ""
+    return re.sub(r"[^a-z0-9]+", " ", value.casefold()).strip()
+
+
+def _validate_event_context(
+    context: object,
+    provider_fixture: dict[str, Any],
+) -> dict[str, Any]:
+    """Derive event identity from source-observed fixture context.
+
+    A changed kickoff is never treated as a reschedule by itself. Explicit
+    old/new kickoff linkage and a documented identity basis are required.
+    """
+    if context is None:
+        return {"status": "not_assessed"}
+    if not isinstance(context, dict):
+        raise ValueError("evidence.event_context must be an object")
+
+    allowed = {
+        "competition", "home_team", "away_team", "kickoff_utc",
+        "rescheduled_from_kickoff_utc", "rescheduled_to_kickoff_utc",
+        "event_identity_basis", "note",
+    }
+    unknown = set(context) - allowed
+    if unknown:
+        raise ValueError(
+            "evidence.event_context contains unknown fields: "
+            + ", ".join(sorted(str(key) for key in unknown))
+        )
+    for key in ("competition", "home_team", "away_team", "event_identity_basis", "note"):
+        value = context.get(key)
+        if value is not None and (not isinstance(value, str) or not value.strip()):
+            raise ValueError(f"evidence.event_context.{key} must be a non-empty string")
+    for key in ("kickoff_utc", "rescheduled_from_kickoff_utc", "rescheduled_to_kickoff_utc"):
+        value = context.get(key)
+        if value is not None and _parse_aware_timestamp(value) is None:
+            raise ValueError(f"evidence.event_context.{key} must be timezone-aware")
+
+    normalized = dict(context)
+    required = ("competition", "home_team", "away_team", "kickoff_utc")
+    missing = [key for key in required if not context.get(key)]
+    if missing:
+        normalized.update({
+            "status": "insufficient_context",
+            "reason": "missing_source_context:" + ",".join(missing),
+        })
+        return normalized
+
+    provider_competitions = [
+        provider_fixture.get("tournament_name"),
+        provider_fixture.get("unique_tournament_name"),
+    ]
+    provider_competitions = [
+        value for value in provider_competitions if isinstance(value, str) and value.strip()
+    ]
+    provider_home = provider_fixture.get("home_team_name")
+    provider_away = provider_fixture.get("away_team_name")
+    if not provider_competitions or not provider_home or not provider_away:
+        normalized.update({
+            "status": "insufficient_context",
+            "reason": "provider_fixture_context_incomplete",
+        })
+        return normalized
+
+    competition_matches = any(
+        _normalize_event_name(context["competition"]) == _normalize_event_name(value)
+        for value in provider_competitions
+    )
+    home_matches = _normalize_event_name(context["home_team"]) == _normalize_event_name(provider_home)
+    away_matches = _normalize_event_name(context["away_team"]) == _normalize_event_name(provider_away)
+    if not competition_matches or not home_matches or not away_matches:
+        mismatches = []
+        if not competition_matches:
+            mismatches.append("competition")
+        if not home_matches:
+            mismatches.append("home_team_or_order")
+        if not away_matches:
+            mismatches.append("away_team_or_order")
+        normalized.update({
+            "status": "different_event",
+            "reason": "source_fixture_identity_mismatch:" + ",".join(mismatches),
+        })
+        return normalized
+
+    provider_kickoff = _parse_aware_timestamp(provider_fixture.get("kickoff_utc"))
+    source_kickoff = _parse_aware_timestamp(context["kickoff_utc"])
+    if provider_kickoff is None:
+        normalized.update({
+            "status": "insufficient_context",
+            "reason": "provider_kickoff_missing_or_invalid",
+        })
+        return normalized
+    if source_kickoff == provider_kickoff:
+        normalized.update({"status": "same_event", "reason": "teams_competition_and_kickoff_match"})
+        return normalized
+
+    rescheduled_from = _parse_aware_timestamp(context.get("rescheduled_from_kickoff_utc"))
+    rescheduled_to = _parse_aware_timestamp(context.get("rescheduled_to_kickoff_utc"))
+    identity_basis = context.get("event_identity_basis")
+    if (
+        rescheduled_from == provider_kickoff
+        and rescheduled_to == source_kickoff
+        and isinstance(identity_basis, str)
+        and identity_basis.strip()
+    ):
+        normalized.update({
+            "status": "rescheduled_same_event",
+            "reason": "explicit_old_new_kickoff_link_and_identity_basis",
+        })
+        return normalized
+
+    normalized.update({
+        "status": "insufficient_context",
+        "reason": "kickoff_differs_without_verified_reschedule_link",
+    })
+    return normalized
+
+
 
 def _timestamp_is_aware(value: object) -> bool:
     if not isinstance(value, str) or not value:
@@ -61,7 +203,9 @@ def _timestamp_is_aware(value: object) -> bool:
     return parsed.tzinfo is not None and parsed.utcoffset() is not None
 
 
-def _validate_evidence(field_name: str, outcome: str, evidence: object) -> list[dict[str, str]]:
+def _validate_evidence(
+    field_name: str, outcome: str, evidence: object, provider_fixture: dict[str, Any]
+) -> list[dict[str, Any]]:
     if not isinstance(evidence, list):
         raise ValueError(f"{field_name}.evidence must be a list")
     if outcome in {"match", "alias_only", "mismatch", "uncertain", "not_found"} and not evidence:
@@ -97,6 +241,14 @@ def _validate_evidence(field_name: str, outcome: str, evidence: object) -> list[
         published = item.get("published_at_utc")
         if published is not None and not _timestamp_is_aware(published):
             raise ValueError(f"{field_name}.evidence[{index}] published_at_utc must be timezone-aware")
+        event_context = _validate_event_context(item.get("event_context"), provider_fixture)
+        if outcome in {"match", "alias_only"} and event_context["status"] in {
+            "different_event", "insufficient_context"
+        }:
+            raise ValueError(
+                f"{field_name} {outcome} outcome is not allowed for event context "
+                f"{event_context['status']}"
+            )
         normalized_item = {
             "source_id": item["source_id"],
             "source_family_id": item["source_family_id"],
@@ -104,6 +256,7 @@ def _validate_evidence(field_name: str, outcome: str, evidence: object) -> list[
             "independence_status": item["independence_status"],
             "retrieved_at_utc": item["retrieved_at_utc"],
             "observed_value": observed_value,
+            "event_context": event_context,
         }
         if published is not None:
             normalized_item["published_at_utc"] = published
@@ -164,7 +317,9 @@ def validate_records(
             outcome = result.get("outcome", "not_checked")
             if outcome not in FIELD_OUTCOMES:
                 raise ValueError(f"Event {event_id} {field_name} has invalid outcome {outcome!r}")
-            evidence = _validate_evidence(field_name, outcome, result.get("evidence", []))
+            evidence = _validate_evidence(
+                field_name, outcome, result.get("evidence", []), sample_by_id[event_id]
+            )
             adjudication = result.get("adjudication")
             if adjudication is not None:
                 if field_name != "status":
@@ -287,6 +442,7 @@ def build_verification_summary(
     status_adjudication_counts = Counter()
     status_adjudication_weighted = Counter()
     global_source_families, global_independent_families = set(), set()
+    event_context_counts = Counter()
 
     for sample_row in sample:
         event_id = str(sample_row["event_id"])
@@ -340,6 +496,7 @@ def build_verification_summary(
                 status_adjudication_counts[adjudication] += 1
                 status_adjudication_weighted[adjudication] += weight
             for evidence in result["evidence"]:
+                event_context_counts[evidence["event_context"]["status"]] += 1
                 family = evidence["source_family_id"]
                 for field_totals_target in (totals, stratum_field_totals):
                     field_totals_target["source_families"].add(family)
@@ -511,6 +668,18 @@ def build_verification_summary(
         "singleton_strata_count": singleton_strata,
         **(design_stratum_counts or {}),
         "field_summaries": field_summaries,
+        "event_context_summary": {
+            "evidence_count": sum(event_context_counts.values()),
+            "status_counts": dict(sorted(event_context_counts.items())),
+            "fixture_identity_eligible_evidence_count": (
+                event_context_counts["same_event"] + event_context_counts["rescheduled_same_event"]
+            ),
+            "note": (
+                "Only same_event and explicitly linked rescheduled_same_event evidence is "
+                "eligible as event-level corroboration. Different-event and insufficient-context "
+                "evidence cannot support match or alias_only field outcomes."
+            ),
+        },
         **({"field_category_estimates": field_category_estimates} if replicated_design else {}),
         "field_summary_interpretation": (
             "Weighted mismatch rates are descriptive among decided, adjudicated outcomes "
