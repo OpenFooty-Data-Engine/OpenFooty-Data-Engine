@@ -8,8 +8,8 @@ def manifest():
         "requested_date_utc": "2026-11-21",
         "frame_sha256": "abc",
         "sample": [
-            {"event_id": "1", "design_weight": 2, "stratum": {"country": "KE", "status": "notstarted"}},
-            {"event_id": "2", "design_weight": 3, "stratum": {"country": "UG", "status": "postponed"}},
+            {"event_id": "1", "design_weight": 2, "stratum": {"country": "KE", "status": "notstarted"}, "stratum_event_count": 20, "stratum_competition_count": 5},
+            {"event_id": "2", "design_weight": 3, "stratum": {"country": "UG", "status": "postponed"}, "stratum_event_count": 10, "stratum_competition_count": 3},
         ],
     }
 
@@ -227,6 +227,9 @@ def test_summary_reports_exact_field_denominators_and_rates_per_stratum():
 
     assert summary["strata_count"] == 2
     assert len(summary["stratum_summaries"]) == 2
+    assert by_country["KE"]["frame_event_count"] == 20
+    assert by_country["KE"]["frame_competition_count"] == 5
+    assert by_country["KE"]["sampled_event_fraction"] == 0.05
     by_country = {
         item["stratum"]["country"]: item
         for item in summary["stratum_summaries"]
