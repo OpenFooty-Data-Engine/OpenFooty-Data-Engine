@@ -38,7 +38,7 @@ VERIFICATION_FIELDS = (
     "kickoff_utc",
     "status",
 )
-PROVENANCE_TERMS = ("source", "provider", "origin", "feed", "upstream")
+PROVENANCE_TERMS = ("source", "provider", "origin", "feed", "upstream", "vendor", "attribution")
 IDENTIFIER_PATHS = (
     "id",
     "customId",
@@ -230,12 +230,15 @@ def _unverified_candidates(manifest: dict, records: list[dict]) -> list[dict]:
         if not event_id or not isinstance(record, dict):
             continue
         field_results = record.get("field_results", {})
-        if all(
-            isinstance(field_results.get(field), dict)
-            and field_results[field].get("outcome") == "not_checked"
-            for field in VERIFICATION_FIELDS
-        ):
-            candidates.append(sample)
+        missing_fields = [
+            field for field in VERIFICATION_FIELDS
+            if not isinstance(field_results.get(field), dict)
+            or field_results[field].get("outcome") == "not_checked"
+        ]
+        if missing_fields:
+            candidate = dict(sample)
+            candidate["missing_fields"] = missing_fields
+            candidates.append(candidate)
     seed = str(manifest.get("seed", ""))
     candidates.sort(
         key=lambda item: hashlib.sha256(
@@ -429,7 +432,7 @@ def run_probe(
             except (UnicodeDecodeError, json.JSONDecodeError) as error:
                 json_error = f"{type(error).__name__}: {error}"
         event = _event_object(payload) if payload is not None else {}
-        provenance = _walk_provenance_fields(event)
+        provenance = _walk_provenance_fields(payload) if isinstance(payload, dict) else []
         identifiers = _identifier_candidates(event)
         result = {
             "event_id": event_id,
@@ -497,7 +500,7 @@ def run_probe(
     })
     if not all_provenance_paths:
         report["limitations"].append(
-            "No event-level source/provider/origin/feed/upstream key was found in the match object fields inspected in this run."
+            "No source/provider/origin/feed/upstream/vendor/attribution key was found in the response payload fields inspected in this run."
         )
     _write_json(root / "match_detail_probe_report.json", report)
     _write_json(root / "probe_state.json", new_state)
