@@ -88,6 +88,8 @@ A source can be authoritative for a competition decision while its technical dat
 | `australian-championship` | Australian Championship competition publisher | Official Round 6 preview for Marconi Stallions–Sydney Olympic: https://australianchampionship.com.au/news/2026-australian-championship-round-6-preview | Competition publisher; technical upstream feed attribution not disclosed | Unknown |
 
 ## Evidence URLs
+- FSHF official Kategoria e Tretë Group B 2026/27 calendar: https://fshf.org/app/uploads/2026/10/Kategoria-e-Trete-Grupi-B-Sezoni-2026-27.pdf
+- FSHF official announcement of the 2026/27 Kategoria e Tretë calendar: https://fshf.org/sq/kategoria-e-trete-2026-2027-hidhet-shorti-i-kampionatit-percaktohet-kalendari-i-ndeshjeve/
 
 - Cyprus FA: https://www.cfa.com.cy/En/fixtures/68156121
 - MLS: https://mlssoccer.com/playoffs/2026/news/fc-dallas-vs-portland-timbers-how-to-watch-stream-western-conference-round-one-game-1
@@ -164,9 +166,9 @@ These disclosures improve publisher-role documentation but do **not** establish 
 | Al Wasl Sports Club website | The official club website footer credits AJ Media ("Powered By AJ Media"). | This is a website/platform credit; the reviewed material does not identify AJ Media as the source of Al Wasl's fixture data. | Keep Al Wasl fixture lineage unknown. Do not merge the club schedule family with AJ Media based only on the footer. Source: https://alwaslsc.ae/matches |
 
 
-### Additional source families in the 67-case public evidence packet
+### Additional source families in the 68-case public evidence packet
 
-The following publisher families are now present in the public 67-case evidence packet. Their publisher roles are identifiable, but technical upstream lineage and independence remain **unknown** unless explicitly noted. These are publisher-family labels, not a count of independent confirmations.
+The following publisher families are now present in the public 68-case evidence packet. Their publisher roles are identifiable, but technical upstream lineage and independence remain **unknown** unless explicitly noted. These are publisher-family labels, not a count of independent confirmations.
 
 | Source-family ID | Source IDs | Publisher role and evidence location | Technical lineage / independence |
 |---|---|---|---|
@@ -246,7 +248,7 @@ The following publisher families are now present in the public 67-case evidence 
 | `unresolved:rethnea` | `rethnea-sports` | Rethnea local sports report for AO Arkadi Aggelianon–AO Talos Melidoniou: https://rethnea.gr/i-routina-apokta-endiaferon-sto-topiko/ | Secondary local publisher; report gives 0–3 `α.α.` and no actual kickoff; technical upstream unknown |
 | `unresolved:fshf-official` | `fshf`, `fshf-official`, `fshf-match-search` | Official FSHF competition reports for Sunday League Group B and Abissnet Superiore schedules: https://fshf.org/sq/fshf-sunday-league-9x9-mbyllet-java-e-pare-skuadrat-nisin-sezonin-e-ri-me-emocione-dhe-rivalitet/ · https://fshf.org/sq/fshf-sunday-league-9x9-mbyllet-java-e-trete-emocione-dhe-rivalitet-ne-te-dy-grupet/ · https://fshf.org/sq/rikthehet-abissnet-superiore-java-e-12-te-nis-te-premten-dhe-mbyllet-te-diele/ | Official national federation publisher; Group B reports do not expose the full dated future fixture list; technical upstream unknown |
 
-**Register coverage check (67-case public packet):** all 74 distinct `source_family_id` values in `data/public_evidence/fixture_anomaly_observations_2026-11-21.json` are represented in this register (74/74; no missing or extra IDs). This is a documentation-completeness check only; it does not establish technical independence. All 74 remain `unknown` for independence.
+**Register coverage check (68-case public packet):** all 74 distinct `source_family_id` values in `data/public_evidence/fixture_anomaly_observations_2026-11-21.json` are represented in this register (74/74; no missing or extra IDs). This is a documentation-completeness check only; it does not establish technical independence. All 74 remain `unknown` for independence.
 
 Publisher aliases in the packet are deliberately grouped to avoid double-counting the same publisher: `fshf` → `unresolved:fshf-official`; `epsm-program` → `unresolved:eps-macedonia`; `insport-macedonia` → `unresolved:insport`; and `rethnea-sports` → `unresolved:rethnea`. The DFB and AFFA/PFL groupings are also explicit in the table above.
 
