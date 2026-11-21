@@ -73,10 +73,14 @@ def _record(
 
 
 def _build(samples: list[dict], records: list[dict]):
+    normalized_samples = [
+        {**sample, "design_weight": sample.get("design_weight", 1.0)}
+        for sample in samples
+    ]
     manifest = {
         "source_id": "sportsapipro",
         "frame_sha256": "a" * 64,
-        "sample": samples,
+        "sample": normalized_samples,
     }
     validated = validate_records(manifest, records)
     normalized_records = [validated[str(record["event_id"])] for record in records]
