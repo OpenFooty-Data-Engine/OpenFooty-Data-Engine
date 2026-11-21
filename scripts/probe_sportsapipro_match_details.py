@@ -443,8 +443,13 @@ def run_probe(
             ),
         }
         report["results"].append(result)
+        status = final_attempt["http_status"]
+        if status in (401, 403, 429) or status is None or (isinstance(status, int) and status >= 500):
+            report["failed_detail_responses"] += 1
+            report["stop_reason"] = f"Provider/transport failure ({status}); stopped to protect the daily request budget."
+            break
         attempted_ids.append(event_id)
-        if event and final_attempt["http_status"] == 200:
+        if event and status == 200:
             successful_ids.add(event_id)
             report["successful_detail_responses"] += 1
             if provenance:
@@ -527,8 +532,11 @@ def main() -> int:
         "selected_event_count": report.get("selected_event_count", 0),
         "successful_detail_responses": report.get("successful_detail_responses", 0),
         "provenance_field_events": report.get("provenance_field_events", 0),
+        "stop_reason": report.get("stop_reason"),
         "report": str(Path(args.output_dir) / "match_detail_probe_report.json"),
     }, indent=2))
+    if report.get("decision") == "MATCH_DETAIL_ENDPOINT_NOT_RESOLVED" or report.get("stop_reason"):
+        return 1
     return 0
 
 
