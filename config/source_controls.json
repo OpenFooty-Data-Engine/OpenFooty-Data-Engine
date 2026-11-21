@@ -86,6 +86,14 @@
       ],
       "rights_status": "FREE_TIER_ACCOUNT_KEY_REQUIRED",
       "notes": "User-owned free API key is configured. Qualification-only scope remains enabled. Two full schedule captures use at most 30 requests each (60/day); one daily match-detail probe uses at most 40 (40/day), for a scheduled maximum of 100/100 free-tier requests. Manual full qualification is quota-guarded by default and requires an explicit override. Do not store credentials in the repository or use a paid plan."
+    },
+    "uefa": {
+      "enabled": true,
+      "allowed_operations": [
+        "qualification"
+      ],
+      "rights_status": "FIRST_PARTY_OFFICIAL_API; COLLECTION_AND_MODEL_GATES_PENDING",
+      "notes": "Direct UEFA match API qualification for UCL and Conference League only. Independence from SportsAPI Pro remains unresolved; no collection, canonical ingestion, prediction or training yet."
     }
   },
   "global": {
