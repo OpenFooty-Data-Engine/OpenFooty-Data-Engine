@@ -17,6 +17,9 @@ def _canonical_hash(value: object) -> str:
 
 
 def build_replicated_audit(report: dict, frame: list[dict], *, seed: int, source_run_id: str):
+    # Work on a copy because the established stratum builder annotates rows
+    # with derived metadata. The caller's frozen input frame must stay intact.
+    frame = [dict(row) for row in frame]
     # Reuse the established, documented stratum definitions, but do not use
     # the old two-stage selected sample. This call only annotates frame rows
     # with the same prominence decile and snapshot metadata.
