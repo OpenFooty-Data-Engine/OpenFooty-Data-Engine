@@ -13,6 +13,11 @@ on:
           - open-matchday
           - worldcup26
           - sportsapipro
+      allow_quota_override:
+        description: "SportsAPI Pro only: permit a manual run of up to 30 extra requests after checking the free-tier daily quota."
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -64,9 +69,14 @@ jobs:
         if: steps.source_gate.outputs.enabled != 'true'
         env:
           SOURCE_ID: ${{ inputs.source_id }}
+          SKIP_REASON: ${{ steps.source_gate.outputs.reason }}
         run: |
-          python -m openfooty.source_skip_records --source-id "$SOURCE_ID" --operation qualification
-          echo "status=SKIPPED_SOURCE_SWITCH_OFF_OR_OPERATION_NOT_ALLOWED; source=$SOURCE_ID; provider_requests_sent=0" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$SKIP_REASON" = "MANUAL_DISPATCH_DEFAULT_OFF" ]; then
+            python -m openfooty.source_skip_records --source-id "$SOURCE_ID" --operation qualification --forced-reason MANUAL_DISPATCH_DEFAULT_OFF
+          else
+            python -m openfooty.source_skip_records --source-id "$SOURCE_ID" --operation qualification
+          fi
+          echo "status=SKIPPED_SOURCE_SWITCH_OFF_OR_OPERATION_NOT_ALLOWED; source=$SOURCE_ID; reason=$SKIP_REASON; provider_requests_sent=0" >> "$GITHUB_STEP_SUMMARY"
       - name: Upload qualification evidence
         if: always() && steps.source_gate.outputs.enabled == 'true'
         uses: actions/upload-artifact@v4
