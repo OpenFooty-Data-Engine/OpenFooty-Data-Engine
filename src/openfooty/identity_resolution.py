@@ -235,9 +235,14 @@ def _entity_entry(
             canonical_id = None
             reason = "No evidence-backed country-code mapping is available."
 
+    country_scope = countries[0] if countries else scope
+    canonical_country_scope = COUNTRY_SUBDIVISION_CROSSWALKS.get(
+        str(country_scope).upper(), country_scope
+    )
     if status in {"evidence_supported", "alias_resolved"} and canonical_name and not canonical_id:
-        country_scope = countries[0] if countries else scope
-        canonical_id = _canonical_id(entity_type, country_scope, canonical_name)
+        canonical_id = _canonical_id(
+            entity_type, str(canonical_country_scope), canonical_name
+        )
 
     observation_hash = _json_hash(original_observations)
     return {
@@ -246,6 +251,7 @@ def _entity_entry(
         "source_native_id": str(source_native_id) if source_native_id else None,
         "source_native_name": native_names[0] if len(native_names) == 1 else native_names,
         "country_scope": countries[0] if len(countries) == 1 else countries,
+        "canonical_country_scope": canonical_country_scope,
         "canonical_id": canonical_id,
         "canonical_name": canonical_name,
         "alias_names": alias_names,
