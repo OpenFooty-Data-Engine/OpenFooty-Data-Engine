@@ -598,6 +598,8 @@ def run_probe(
         "source_id": SOURCE_ID,
         "generated_at_utc": utc_now(),
         "sample_run_id": sample_run_id,
+        "source_run_id": str(manifest.get("source_run_id", "")),
+        "frame_sha256": str(manifest.get("frame_sha256", "")),
         "attempted_event_ids": sorted(set(attempted_ids)),
         "successful_event_ids": sorted(successful_ids),
         "failed_event_ids": sorted(failed_ids),

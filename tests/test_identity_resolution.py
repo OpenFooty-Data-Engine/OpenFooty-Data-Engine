@@ -391,6 +391,9 @@ def _probe_state(tournament_id: str = "10") -> dict:
     return {
         "schema_version": 1,
         "source_id": "sportsapipro",
+        "source_run_id": "44799888244",
+        "frame_sha256": "a" * 64,
+        "lineage_verified": True,
         "resolved_season_tournament_ids": [tournament_id],
         "season_metadata_by_tournament_id": {
             tournament_id: {
@@ -410,6 +413,7 @@ def test_same_provider_probe_metadata_is_attached_without_canonical_resolution()
     manifest = {
         "source_id": "sportsapipro",
         "frame_sha256": "a" * 64,
+        "source_run_id": "44799888244",
         "sample": [_sample()],
     }
     register, queue, summary = build_identity_resolution_outputs(
@@ -450,6 +454,7 @@ def test_probe_metadata_from_wrong_source_is_rejected():
     manifest = {
         "source_id": "sportsapipro",
         "frame_sha256": "a" * 64,
+        "source_run_id": "44799888244",
         "sample": [_sample()],
     }
     state = _probe_state()
@@ -463,6 +468,7 @@ def test_probe_metadata_tournament_key_mismatch_is_rejected():
     manifest = {
         "source_id": "sportsapipro",
         "frame_sha256": "a" * 64,
+        "source_run_id": "44799888244",
         "sample": [_sample()],
     }
     state = _probe_state()
@@ -476,6 +482,7 @@ def test_probe_metadata_for_unknown_tournament_is_reported_not_joined():
     manifest = {
         "source_id": "sportsapipro",
         "frame_sha256": "a" * 64,
+        "source_run_id": "44799888244",
         "sample": [_sample()],
     }
     state = _probe_state("999")
@@ -492,3 +499,45 @@ def test_probe_metadata_for_unknown_tournament_is_reported_not_joined():
     assert summary["unmatched_probe_season_metadata"] == [
         {"tournament_id": "999", "season_id": 2026, "event_id": "100"}
     ]
+
+
+def test_probe_metadata_rejects_source_run_mismatch():
+    manifest = {
+        "source_id": "sportsapipro",
+        "frame_sha256": "a" * 64,
+        "source_run_id": "44799888244",
+        "sample": [_sample()],
+    }
+    state = _probe_state()
+    state["source_run_id"] = "different-run"
+
+    with pytest.raises(ValueError, match="source_run_id does not match target manifest"):
+        build_identity_resolution_outputs(manifest, [_record()], probe_state=state)
+
+
+def test_probe_metadata_rejects_frame_mismatch():
+    manifest = {
+        "source_id": "sportsapipro",
+        "frame_sha256": "a" * 64,
+        "source_run_id": "44799888244",
+        "sample": [_sample()],
+    }
+    state = _probe_state()
+    state["frame_sha256"] = "b" * 64
+
+    with pytest.raises(ValueError, match="frame_sha256 does not match target manifest"):
+        build_identity_resolution_outputs(manifest, [_record()], probe_state=state)
+
+
+def test_probe_metadata_requires_verified_lineage():
+    manifest = {
+        "source_id": "sportsapipro",
+        "frame_sha256": "a" * 64,
+        "source_run_id": "44799888244",
+        "sample": [_sample()],
+    }
+    state = _probe_state()
+    state.pop("lineage_verified")
+
+    with pytest.raises(ValueError, match="sample lineage has not been verified"):
+        build_identity_resolution_outputs(manifest, [_record()], probe_state=state)

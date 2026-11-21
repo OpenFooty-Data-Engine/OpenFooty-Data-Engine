@@ -332,6 +332,7 @@ def _validated_probe_season_metadata(
     *,
     source_id: str,
     sample_tournament_ids: set[str],
+    manifest: dict[str, Any],
 ) -> tuple[dict[str, dict[str, Any]], str | None, list[dict[str, Any]]]:
     """Validate same-provider season observations without canonicalizing them."""
     if probe_state is None:
@@ -340,6 +341,16 @@ def _validated_probe_season_metadata(
         raise ValueError("Probe state must be a JSON object")
     if probe_state.get("schema_version") != 1:
         raise ValueError("Probe state schema_version must be 1")
+    if probe_state.get("lineage_verified") is not True:
+        raise ValueError("Probe state sample lineage has not been verified")
+    expected_source_run_id = str(manifest.get("source_run_id", ""))
+    expected_frame_sha256 = str(manifest.get("frame_sha256", ""))
+    if not expected_source_run_id or not expected_frame_sha256:
+        raise ValueError("Target manifest lacks source_run_id or frame_sha256")
+    if str(probe_state.get("source_run_id", "")) != expected_source_run_id:
+        raise ValueError("Probe state source_run_id does not match target manifest")
+    if str(probe_state.get("frame_sha256", "")) != expected_frame_sha256:
+        raise ValueError("Probe state frame_sha256 does not match target manifest")
 
     metadata_by_tournament = probe_state.get("season_metadata_by_tournament_id", {})
     resolved_ids = probe_state.get("resolved_season_tournament_ids", [])
@@ -425,6 +436,7 @@ def build_identity_resolution_outputs(
             probe_state,
             source_id=source_id,
             sample_tournament_ids=sample_tournament_ids,
+            manifest=manifest,
         )
     )
     team_occurrences: dict[str, list[dict[str, Any]]] = defaultdict(list)
