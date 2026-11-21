@@ -553,6 +553,38 @@ def probe_source(source_id: str, output_dir: Path, *, opener: Callable = urlopen
             except (UnicodeDecodeError, json.JSONDecodeError):
                 validation["valid"] = False
                 validation["validation_error"] = "UEFA response was not valid JSON"
+        if source_id == "openligadb" and status == 200 and body:
+            expected_shortcuts = {
+                "premier_league_2026_27": "pl",
+                "bundesliga_2026_27": "bl1",
+                "champions_league_2026_27": "ucl",
+                "europa_league_2026_27": "uel2026",
+                "conference_league_2026_27": "uecl2026",
+            }
+            try:
+                payload = json.loads(body.decode("utf-8"))
+                expected_shortcut = expected_shortcuts[name]
+                observed_shortcuts = sorted({
+                    str(row.get("leagueShortcut"))
+                    for row in payload if isinstance(row, dict)
+                }) if isinstance(payload, list) else []
+                observed_seasons = sorted({
+                    str(row.get("leagueSeason"))
+                    for row in payload if isinstance(row, dict)
+                }) if isinstance(payload, list) else []
+                mismatches = (
+                    len(observed_shortcuts) != 1
+                    or observed_shortcuts != [expected_shortcut]
+                    or observed_seasons != ["2026"]
+                )
+                validation["expected_shortcut"] = expected_shortcut
+                validation["observed_shortcuts"] = observed_shortcuts
+                validation["observed_seasons"] = observed_seasons
+                validation["scope_mismatch"] = mismatches
+                validation["valid"] = bool(validation.get("valid")) and not mismatches
+            except (UnicodeDecodeError, json.JSONDecodeError, KeyError):
+                validation["valid"] = False
+                validation["validation_error"] = "OpenLigaDB response failed endpoint-scope validation"
         result = {
             "name": name, "url": url, "http_status": status,
             "retrieved_at_utc": utc_now(), "body_bytes": len(body),
