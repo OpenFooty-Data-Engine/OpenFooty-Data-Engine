@@ -3850,6 +3850,101 @@
           ]
         }
       }
+    },
+    {
+      "fixture": {
+        "home_team_name": "Bastia",
+        "away_team_name": "FC Villefranche Beaujolais",
+        "tournament_name": "Ligue 3 ",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "fff-official",
+              "source_family_id": "unresolved:fff-official",
+              "independence_status": "unknown",
+              "url": "https://fff.fr/article/17461-j11-a-j15-la-programmation.html",
+              "retrieved_at_utc": "2026-11-21T00:10:00Z",
+              "observed_value": "SC Bastia",
+              "observation_note": "The official FFF programme uses the full club name SC Bastia; the provider uses the shortened Bastia label."
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "fff-official",
+              "source_family_id": "unresolved:fff-official",
+              "independence_status": "unknown",
+              "url": "https://fff.fr/article/17461-j11-a-j15-la-programmation.html",
+              "retrieved_at_utc": "2026-11-21T00:10:00Z",
+              "observed_value": "FC Villefranche Beaujolais",
+              "observation_note": "The official FFF programme lists FC Villefranche Beaujolais as the away team."
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "fff-official",
+              "source_family_id": "unresolved:fff-official",
+              "independence_status": "unknown",
+              "url": "https://fff.fr/article/17461-j11-a-j15-la-programmation.html",
+              "retrieved_at_utc": "2026-11-21T00:10:00Z",
+              "observed_value": "LIGUE 3 Betclic",
+              "observation_note": "The FFF article explicitly identifies the competition as Ligue 3 Betclic; the provider uses the shorter Ligue 3 label."
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "fff-official",
+              "source_family_id": "unresolved:fff-official",
+              "independence_status": "unknown",
+              "url": "https://fff.fr/article/17461-j11-a-j15-la-programmation.html",
+              "retrieved_at_utc": "2026-11-21T00:10:00Z",
+              "observed_value": "Fédération Française de Football (FFF), France",
+              "observation_note": "The national federation publishes the official competition programming for French clubs."
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "fff-official",
+              "source_family_id": "unresolved:fff-official",
+              "independence_status": "unknown",
+              "url": "https://fff.fr/article/17461-j11-a-j15-la-programmation.html",
+              "retrieved_at_utc": "2026-11-21T00:10:00Z",
+              "observed_value": "Samedi 21 novembre 2026, 14h45 (heure de Paris)",
+              "observation_note": "14:45 in France on 21 November is 13:45 UTC (CET, UTC+01:00), matching the provider snapshot."
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "adjudication": "scheduled",
+          "evidence": [
+            {
+              "source_id": "fff-official",
+              "source_family_id": "unresolved:fff-official",
+              "independence_status": "unknown",
+              "url": "https://fff.fr/article/17461-j11-a-j15-la-programmation.html",
+              "retrieved_at_utc": "2026-11-21T00:10:00Z",
+              "observed_value": "13e journée — samedi 21 novembre 2026: SC Bastia – FC Villefranche Beaujolais",
+              "observation_note": "The official FFF programming lists the fixture for the upcoming 13th matchday; no result is published in the fixture programme."
+            }
+          ]
+        }
+      }
     }
   ]
 }
