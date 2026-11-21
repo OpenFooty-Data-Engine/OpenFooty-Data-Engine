@@ -73,6 +73,18 @@ def _record(
 
 
 def _build(samples: list[dict], records: list[dict]):
+    return build_identity_resolution_outputs(
+        {
+            "source_id": "sportsapipro",
+            "frame_sha256": "a" * 64,
+            "sample": samples,
+        },
+        records,
+        generated_at_utc="2026-11-21T06:30:00Z",
+    )
+
+
+def _build_validated(samples: list[dict], records: list[dict]):
     normalized_samples = [
         {**sample, "design_weight": sample.get("design_weight", 1.0)}
         for sample in samples
@@ -301,7 +313,7 @@ def test_explicit_sponsor_alias_resolves_competition_with_same_event_evidence():
         ),
     ]
 
-    register, queue, _ = _build([sample], [record])
+    register, queue, _ = _build_validated([sample], [record])
     competition = next(
         item for item in register["entities"]
         if item["entity_type"] == "competition"
@@ -347,7 +359,7 @@ def test_explicit_alias_mapping_does_not_hide_undeclared_conflicting_name():
         )
     ]
 
-    register, queue, _ = _build([first, second], [first_record, second_record])
+    register, queue, _ = _build_validated([first, second], [first_record, second_record])
     held = next(
         item for item in queue["items"]
         if item["entity_type"] == "competition"
@@ -372,4 +384,4 @@ def test_explicit_alias_mapping_is_rejected_without_same_event_context():
     ]
 
     with pytest.raises(ValueError, match="alias_only outcome is not allowed for event context insufficient_context"):
-        _build([sample], [record])
+        _build_validated([sample], [record])
