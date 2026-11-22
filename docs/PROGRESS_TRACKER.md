@@ -1,6 +1,6 @@
 # OpenFooty Data Engine — Progress Tracker
 
-Last reconciled: 2026-11-22 (UTC; PR #435 merged; Layer 9 acceptance replay 10/10; validator and private artifact integration in PR #436)
+Last reconciled: 2026-11-22 (UTC; PRs #435 and #436 merged; Layer 9 acceptance complete; validator CI passed)
 
 Last reconciled: 2026-11-21 (UTC; PRs #263–#264 merged; weighted verification ledger and administrative status adjudications implemented; 13 sampled fixtures checked; temporal anomaly review ongoing)
 Repository: [jacksonader003-ship-it/OpenFooty-Data-Engine](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine)
@@ -9,7 +9,7 @@ This tracker records implementation separately from verification. Statuses are e
 
 ## Current checkpoint — Layer 9 acceptance (22 November 2026)
 
-**Layer 9 acceptance criteria are met, pending the automated acceptance-validator CI and post-merge private artifact check in PR #436.** The uploaded project PDF requires ambiguous mappings to be held, verified mappings to have supporting evidence, and original observations to remain preserved. It does not require the unresolved queue to be empty.
+**Layer 9 is COMPLETE against the uploaded project PDF's acceptance criteria.** PR #436 merged the acceptance validator and private workflow integration; Tests run #45049547535 passed, including formatting/lint. The same 10 acceptance checks were evaluated offline against the retained audit artifact and all passed. The uploaded project PDF requires ambiguous mappings to be held, verified mappings to have supporting evidence, and original observations to remain preserved. It does not require the unresolved queue to be empty.
 
 The retained audit shows 185 evidence-supported/alias-resolved identity mappings, all with evidence references and original hashes; 12 conflicts and 45 uncertain identities remain held with no canonical links; and all 5,322 unresolved queue items remain without canonical links and retain original hashes. The indexed cross-check replay compared 20 fields across eight remaining source-lineage pairs, with ten exact agreements and ten name/country variants. Zero pairs are verified independent, so all eight remain held. The LFP shared-upstream case is grouped correctly at field level.
 
@@ -826,3 +826,13 @@ Remaining priority: generate a current-season provider × competition × dataset
 - Workflow safeguard finding during PR #435: an existing pull-request trigger caused one unintended Voetbal in België quarantine collection before the trigger was removed. The run captured 8 fixtures (raw SHA-256 `d4fa9b92763420c2c646d661cf1f05f38d1a5014e1b15a288480d1a0ab70dffe`, artifact ID `14765055503`). It did not promote data: canonical ingestion, training and prediction remain false. PR #435 removes the pull-request trigger; the existing hourly scheduled and manual quarantine collection remain separate. No SportsAPI Pro request was made by this run.
 
 - A second pre-existing pull-request trigger also started one OpenLigaDB quarantine collection attempt (run 45048847678). Its first API read timed out after 25 seconds; the workflow failed before producing a quarantine artifact. No fixture was promoted. PR #435 removes the pull-request trigger from this collector as well; the existing hourly and manual schedules remain. Do not rerun this failed collection merely to clear the check.
+
+
+### Layer 9 final acceptance — complete (22 November 2026)
+
+- PR #436 merged as `a90273644a07bf4a9981cbf6fa5aff7286fa276a`; it adds the reproducible acceptance validator, tests, private workflow step and public completion report.
+- Required Tests workflow #45049547535 passed. The source-related live probe job was skipped.
+- The offline acceptance replay passed 10/10 checks: 185 verified mappings have evidence and hashes; 57 ambiguous mappings remain held; all 5,322 unresolved queue items have no canonical links and retain original hashes; six-field verification records exist; and eight cross-source lineage pairs are held, not promoted.
+- Layer 9 completion is defined by the PDF: hold ambiguity, evidence verified mappings, preserve original observations. An empty unresolved queue and a non-zero independent-family count are not acceptance requirements. Unknown source lineage remains an explicit data-quality backlog and is never promoted.
+- The post-merge private audit workflow is configured to rebuild the detailed JSON/Markdown acceptance artifact from previously retained data only. Its run is not independently inspectable through the current GitHub connector; the offline replay is the verified evidence for this checkpoint.
+- **Layer 9: COMPLETE.** Canonical ingestion, training, prediction readiness and model use remain false. Layer 10 and other project work are not included in this completion.
