@@ -101,6 +101,17 @@ def test_name_variants_are_reviewed_without_being_mislabeled_as_conflicts():
     assert report["pairs"][0]["promotion_permitted"] is False
 
 
+def test_country_name_variants_are_reviewed_without_forcing_a_conflict():
+    manifest, records = _inputs(
+        _evidence("publisher-a", "family-a", "England"),
+        _evidence("publisher-b", "family-b", "United Kingdom"),
+        field="country",
+    )
+    report = build_crosscheck_report(manifest, records)
+    assert report["pairs"][0]["conflicts"] == 0
+    assert report["pairs"][0]["name_variants_requiring_review"] == 1
+
+
 def test_controlled_status_disagreement_is_reported_but_narrative_is_not_comparable():
     manifest, records = _inputs(
         _evidence("publisher-a", "family-a", "postponed"),
