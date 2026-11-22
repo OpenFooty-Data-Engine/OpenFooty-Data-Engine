@@ -307,6 +307,47 @@
       "reviewer": "OpenFooty-Data-Engine research agent",
       "reviewed_at_utc": "2026-11-22T13:18:33Z",
       "evidence_note": "The official Erovnuli Liga match centre identifies Samtredia vs Telavi on 21 November 2026 (https://www.erovnuliliga.ge/en/game/9242-smt-tel) and Gori vs Odishi 1919 on the same date (https://www.erovnuliliga.ge/en/game/9241-gor-ods), matching sampled events 15384643 and 15384646. The Georgian Football Federation's official 2026 competition regulations https://gff.ge/sites/default/files/2026-04/2026%20%E1%83%AC%E1%83%9A%E1%83%98%E1%83%A1%20%E1%83%93%E1%83%94%E1%83%91%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90%20(1).pdf explicitly names the 2026 Georgian Championship and includes Erovnuli Liga 2 as one of its competitions. This confirms the calendar-year 2026 competition-season identity only; upstream data independence remains unknown."
+    },
+    {
+      "source_native_tournament_id": "38566",
+      "source_native_competition_id": "1900",
+      "source_native_tournament_name": "Super League",
+      "source_native_competition_name": "Indian Super League",
+      "canonical_competition_name": "Indian Super League",
+      "competition_relationship": "exact_name",
+      "country_alpha2": "IN",
+      "season_label": "2026/27",
+      "publisher_name": "Indian Super League",
+      "publisher_type": "league",
+      "source_family_id": "official:indiansuperleague.com",
+      "source_url": "https://www.indiansuperleague.com/news/upbeat-chennaiyin-host-punjab-fc-at-marina-arena",
+      "retrieved_at_utc": "2026-11-22T13:24:10Z",
+      "official_source_verified": true,
+      "review_status": "accepted",
+      "reviewer": "OpenFooty-Data-Engine research agent",
+      "reviewed_at_utc": "2026-11-22T13:24:10Z",
+      "evidence_note": "The official Indian Super League's 20 November 2026 preview explicitly identifies the Chennaiyin FC vs Punjab FC fixture as part of the 2026-27 season, with kick-off on 21 November. The league's official preview https://www.indiansuperleague.com/news/new-look-fc-goa-test-unbeaten-northeast-united-in-guwahati confirms NorthEast United FC vs FC Goa on the same date; official match reports https://www.indiansuperleague.com/news/messi-bouli-on-target-as-punjab-fc-draw-1-1-against-chennaiyin-fc and https://www.indiansuperleague.com/news/nemil-strike-hands-fc-goa-1-0-win-over-wasteful-northeast-united-fc confirm both sampled events 17212453 and 17212455. The All India Football Federation's official announcement https://www.the-aiff.com/article/indian-super-league-2026-27-to-proceed-with-13-clubs independently confirms the 2026-27 competition season. This establishes competition-season identity only; upstream data independence remains unknown."
+    },
+    {
+      "source_native_tournament_id": "17034",
+      "source_native_competition_id": "11613",
+      "source_native_tournament_name": "Liga Nacional, Apertura",
+      "source_native_competition_name": "Liga Hondubet, Apertura",
+      "canonical_competition_name": "Liga Hondubet",
+      "competition_relationship": "documented_alias",
+      "competition_alias_basis": "The official league identifies the competition organizer and brand as Liga Hondubet and identifies the current phase as Torneo Apertura 2026. The provider's 'Liga Hondubet, Apertura' is the phase-specific competition label for the official Liga Hondubet Apertura tournament.",
+      "country_alpha2": "HN",
+      "season_label": "Apertura 2026",
+      "publisher_name": "Liga Nacional de Fútbol de Honduras (Liga Hondubet)",
+      "publisher_type": "league",
+      "source_family_id": "official:lnphn.com",
+      "source_url": "https://www.lnphn.com/2026/11/20/la-jornada-15-del-apertura-2026-llega-con-dos-clasicos-y-un-derbi-pampero",
+      "retrieved_at_utc": "2026-11-22T13:24:10Z",
+      "official_source_verified": true,
+      "review_status": "accepted",
+      "reviewer": "OpenFooty-Data-Engine research agent",
+      "reviewed_at_utc": "2026-11-22T13:24:10Z",
+      "evidence_note": "The official Liga Hondubet article dated 20 November 2026 explicitly identifies Jornada 15 of the Torneo Apertura 2026 and lists both sampled fixtures for 21 November: Génesis vs Independiente (event 17487332) and Estrella Roja vs Lobos UPNFM (event 17487339). The official Genesis–Club Atlético Independiente match report https://www.lnphn.com/2026/11/21/remontada-con-perfume-a-postemporada-para-el-genesis-que-saca-triunfo-clave confirms the first event result. The league's official homepage identifies Liga Hondubet as the official league brand. This confirms the phase-specific competition-season identity only; upstream data independence remains unknown."
     }
   ]
 }
