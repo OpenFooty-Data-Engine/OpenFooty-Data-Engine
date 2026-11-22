@@ -1,9 +1,21 @@
 # OpenFooty Data Engine — Progress Tracker
 
-Last reconciled: 2026-11-22 (UTC; PRs #435–#441 merged; Layer 9 acceptance complete; Layer 10 manual collection run and artifact inspection verified; natural scheduled execution pending)
+Last reconciled: 2026-11-22 (UTC; PR #445 merged and Layer 4 alias-integrity tests passed; Layer 9 acceptance complete; Layer 10 natural scheduled execution pending)
 Repository: [jacksonader003-ship-it/OpenFooty-Data-Engine](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine)
 
 This tracker records implementation separately from verification. Statuses are evidence-based and must not be upgraded merely because code has been committed.
+
+## Layer 4 checkpoint — season roster alias integrity (22 November 2026)
+
+**A focused Layer 4 regression safeguard is merged; Layer 4 itself remains IN PROGRESS.**
+
+- PR #445 merged to `main` as `d782145a60b1f2182186d7e45e15e622805fda48`.
+- Tests workflow [#45063647797](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45063647797) passed the full test suite and formatting/lint.
+- The new test checks every configured La Liga, Premier League and Bundesliga 2026/27 alias: each target must belong to that season's official roster, and normalized aliases must not resolve to conflicting clubs.
+- This is regression protection for deterministic identity normalization only. It does not verify fixture pairings, kickoff instants, statuses, scores, source rights or fixture completeness.
+- No provider requests, source-control changes, canonical promotion or model-use authorization occurred.
+
+**Remaining Layer 4 acceptance work:** demonstrate that upcoming fixtures are collected from qualified/verified sources, preserve complete fixture provenance, reconcile event identities, and flag conflicting kickoff information. Keep ambiguous or conflicting records held. The next natural collection run is still required to observe whether PR #439's exact provider-name aliases improve the OpenLigaDB roster audit; do not use a manual dispatch as a substitute.
 
 ## Current checkpoint — Layer 10 automated collection (22 November 2026)
 
