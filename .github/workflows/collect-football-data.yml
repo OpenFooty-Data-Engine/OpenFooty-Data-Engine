@@ -2,8 +2,8 @@ name: Collect Football Data
 
 on:
   schedule:
-    # Normal daily collection at 06:15 UTC.
-    - cron: "15 6 * * *"
+    # Normal daily collection at 23:30 East Africa Time (20:30 UTC).
+    - cron: "30 20 * * *"
   workflow_dispatch:
 
 permissions:
