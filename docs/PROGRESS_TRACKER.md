@@ -1,9 +1,18 @@
 # OpenFooty Data Engine — Progress Tracker
 
-Last reconciled: 2026-11-23 (UTC; PRs #456/#457 merged: consolidated Layer 11 run manifest and CLI integration; 524 tests and Ruff passed)
+Last reconciled: 2026-11-23 (UTC; PRs #456/#457 and #458 merged; Layer 11 diagnostics publication implementation is in main; PR #458 Tests and Ruff passed)
 Repository: [jacksonader003-ship-it/OpenFooty-Data-Engine](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine)
 
 This tracker records implementation separately from verification. Statuses are evidence-based and must not be upgraded merely because code has been committed.
+
+## Layer 11 — consolidated run diagnostics and durable publication (23 November 2026)
+
+- PRs [#456](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/pull/456) and [#457](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/pull/457) added the versioned collection-run manifest, JSON/Markdown report generation, CLI integration, workflow summary, and retained 90-day artifact. Their required test runs passed (522 tests for #456; 524 tests for #457) with Ruff.
+- PR [#458](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/pull/458) merged as `e59b815bc0df1ceff7699346a4cb65e7b2175207`. Its Tests workflow [#45074903119](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45074903119) passed, including the test and Ruff steps. The separate 11footy qualification workflow [#45074903124](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45074903124) completed successfully with its release download/signature steps skipped because the source remains disabled.
+- The collection workflow now stages each eligible report under `diagnostics/runs/YYYY/MM/DD/` and publishes the JSON/Markdown pair to the dedicated `diagnostics-reports` branch. Publication is restricted to `refs/heads/main`, requires successful report generation, refuses path collisions, and uses a `[skip ci]` commit. The collection workflow alone has `contents: write`; the separate Tests workflow remains read-only. The existing Actions summary and 90-day artifact remain in place.
+- The helper tests cover UTC date placement, preservation of both report formats, non-main rejection and overwrite refusal. No provider API requests were made for this implementation; no source controls, ingestion, training or prediction settings were changed.
+- **Layer 11 remains IN PROGRESS.** Durable publication code is merged but has not yet been verified by a naturally scheduled collection run. Also outstanding: fuller per-step request/record instrumentation (counts remain null where a step does not report them). Do not manually dispatch collection to verify publication, because that could make provider requests.
+
 
 ## Layer 4 checkpoint — retained fixture artifact reconciliation (22 November 2026)
 
