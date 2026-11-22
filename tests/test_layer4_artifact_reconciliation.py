@@ -118,6 +118,9 @@ def test_artifact_reconciliation_keeps_missing_timezone_unverified(tmp_path):
     assert sample_case["openfootball"]["record_hash"] == "hash-0"
     assert report["comparisons"][1]["reconciliation"]["status_counts"]["KICKOFF_UNVERIFIABLE"] == 18
     assert report["comparisons"][1]["openfootball_timezone_coverage"]["local_time_present_count"] == 0
+    assert report["comparisons"][0]["status_observation_counts"] == {"scheduled|scheduled": 20}
+    assert report["comparisons"][0]["calendar_date_offset_counts_utc_minus_openfootball_local_date"] == {"0": 20}
+    assert report["acceptance"]["fixture_status_transitions_verified"] is False
     assert report["acceptance"]["ordered_pairing_reconciliation_passed"] is True
     assert report["acceptance"]["kickoff_instants_verified"] is False
     assert report["acceptance"]["canonical_promotion_authorized"] is False
