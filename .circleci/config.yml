@@ -61,15 +61,10 @@ jobs:
           name: Publish latest reports to GitHub
           command: |
             mkdir -p circleci-monitor
-            if [ -z "${GH_REPORTS_TOKEN:-}" ]; then
-              publish_status=1
-              echo "GH_REPORTS_TOKEN is missing; GitHub report publishing did not run."
-            else
-              set +e
-              python scripts/publish_circleci_reports.py
-              publish_status=$?
-              set -e
-            fi
+            set +e
+            python scripts/publish_circleci_reports.py
+            publish_status=$?
+            set -e
             if [ "$publish_status" -eq 0 ]; then
               printf '{"status":"success"}\n' > circleci-monitor/publish-status.json
             else
