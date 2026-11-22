@@ -1,6 +1,6 @@
 # OpenFooty Data Engine — Progress Tracker
 
-Last reconciled: 2026-11-23 (UTC; Layer 10 scheduled trigger observed; full-cycle reliability remains open; Layer 9 acceptance complete)
+Last reconciled: 2026-11-23 (UTC; PR #456 merged: consolidated Layer 11 run manifest and deterministic Markdown summary; 522 tests and Ruff passed)
 Repository: [jacksonader003-ship-it/OpenFooty-Data-Engine](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine)
 
 This tracker records implementation separately from verification. Statuses are evidence-based and must not be upgraded merely because code has been committed.
@@ -57,6 +57,17 @@ The earlier 57/66 review remains historical evidence for the 17 November artifac
 - Do not infer the cancellation cause without run-level evidence. Do not use manual dispatch as a substitute for schedule acceptance.
 - The phone, Streamlit app, and user device being offline are not prerequisites for a GitHub-hosted `ubuntu-latest` runner.
 - **Handoff:** Layer 10 schedule-trigger acceptance is closed as verified; the incomplete-run/repeatability gate remains an explicit operational follow-up. No source promotion or model-use authorization follows.
+
+### Layer 11 reporting checkpoint — 23 November 2026
+
+- PR [#456](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/pull/456) merged; merge commit `542a2f7aa2cb012a256763ebddeab34c7f45343b`.
+- Added `schemas/collection_run_report.v1.schema.json` and `src/openfooty/run_reporting.py`.
+- Added `openfooty run-report`; collection workflow now emits `run_<run_id>.json` and `run_<run_id>.md` after collection/coverage steps under `if: always()`.
+- JSON and Markdown are included in the existing `openfooty-csv-<run_id>` artifact (90-day retention); Markdown is also appended to the Actions job summary.
+- Manifest records workflow run identity, parser version, source controls/rights status, step outcomes, evidence file size and SHA-256. Skipped/failed/cancelled/unknown steps remain distinct.
+- Missing request/record counters remain null; the report does not infer zero or authorize source promotion/model use.
+- CI run [#45073430459](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45073430459): 522 tests passed; Ruff passed.
+- **Still open:** no real collection run has yet produced and independently verified this new manifest; no durable dated report has yet been committed to the repository; request/record counters need deeper step instrumentation.
 
 ## Current checkpoint — Layer 9 acceptance (22 November 2026)
 
@@ -140,7 +151,7 @@ StatsBomb catalogue qualification succeeded but found zero 2026/27 entries, so h
 | 8 | Player information | NOT STARTED | No player/squad/injury/suspension adapter has passed source qualification and permission review. OpenFootAPI lineups are Developer-tier paid features and are excluded under the no-paid-services rule. |
 | 9 | Identity and data verification | COMPLETE (acceptance) | PR #436 and the offline replay passed all 10 PDF-defined acceptance checks: ambiguous mappings are held, evidence-supported mappings retain references/hashes, and original observations are preserved. Unresolved identities, source-lineage reviews and field-verification gaps remain a data-quality backlog; no canonical promotion or prediction authorization follows. |
 | 10 | Automated collection | IN PROGRESS | PRs #437–#446 implement retries, aliases, operations documentation and the 23:30 EAT schedule. Manual run #45052786035 succeeded and was inspected. Natural scheduled trigger is now verified by run [#45071056852](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45071056852), but that run was cancelled before OpenLigaDB completed. Full-cycle scheduled success, artifact completeness and cache/observation repeatability remain open; see the 23 November checkpoint above. |
-| 11 | Diagnostics and reporting | IN PROGRESS | PRs #440–#444 added versioned collection-audit, current-season coverage, source-qualification and OpenFootAPI public-demo report schemas with tests. Collection workflow currently generates current-season coverage JSON and uploads processed data/skip records as 90-day artifacts; a consolidated run manifest, deterministic Markdown summary and durable dated repository publication remain unimplemented. Issue [#455](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/455) now tracks P9 acceptance, including explicit partial/cancelled-run status and loop-safe publication. |
+| 11 | Diagnostics and reporting | IN PROGRESS | PRs #440–#444 established versioned audit/coverage/qualification schemas. PR [#456](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/pull/456) merged as `542a2f7`; adds a versioned run manifest, deterministic Markdown summary, source-switch/rights/step-state capture, SHA-256 evidence inventory, and workflow artifact + Actions summary integration. CI run [#45073430459](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45073430459) passed 522 tests and Ruff. Remaining: durable dated repository publication, better per-step request/record instrumentation (currently null when not reported), and verification from a real collection run. Tracked by Issue #455. |
 | 12 | Production readiness | IN PROGRESS | Post-merge main run 44734680471 passed 200 tests, Ruff, OpenFootball smoke and all candidate diagnostic jobs. This is not production readiness: OpenPlay and WorldCup26 remain incomplete, OpenLigaDB is quarantined, source rights/lineage and 20-competition coverage remain unresolved. |
 
 ## Current source status
