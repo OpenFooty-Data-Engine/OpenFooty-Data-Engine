@@ -465,6 +465,7 @@ def main() -> None:
         import os
         from datetime import datetime, timezone
 
+        from . import __version__
         from .run_reporting import build_run_report, write_run_report
 
         controls_path = Path("config/source_controls.json")
@@ -506,6 +507,7 @@ def main() -> None:
             "finished_at_utc": datetime.now(timezone.utc).isoformat(),
             "generated_at_utc": datetime.now(timezone.utc).isoformat(),
             "job_status": os.environ.get("JOB_STATUS", "unknown"),
+            "parser_version": __version__,
         }
         evidence = [
             "collection_audit.json",
