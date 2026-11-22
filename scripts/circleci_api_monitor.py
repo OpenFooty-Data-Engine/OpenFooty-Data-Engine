@@ -83,9 +83,11 @@ def collect_failed_step_names(project_parts: list[str], job_number, token: str):
 
 def main() -> int:
     token = os.environ.get("CIRCLECI_API_TOKEN", "").strip()
-    slug = os.environ.get(
-        "CIRCLECI_PROJECT_SLUG", "gh/CyGhJa002/OpenFooty-Data-Engine"
-    ).strip()
+    default_slug = "gh/{}/{}".format(
+        os.environ.get("CIRCLE_PROJECT_USERNAME", "jacksonader003-ship-it").strip(),
+        os.environ.get("CIRCLE_PROJECT_REPONAME", "OpenFooty-Data-Engine").strip(),
+    )
+    slug = os.environ.get("CIRCLECI_PROJECT_SLUG", default_slug).strip()
     branch = os.environ.get("CIRCLECI_BRANCH", os.environ.get("CIRCLE_BRANCH", "main")).strip()
     limit = min(max(int(os.environ.get("CIRCLECI_PIPELINE_LIMIT", "15")), 1), 50)
     if not token:

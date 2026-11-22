@@ -5,7 +5,7 @@ on CircleCI. This workflow does **not** depend on GitHub Actions runners.
 
 ## Configure CircleCI environment variables
 
-Open the CircleCI project for `CyGhJa002/OpenFooty-Data-Engine`, then go to
+Open the CircleCI project connected to `jacksonader003-ship-it/OpenFooty-Data-Engine`, then go to
 **Project Settings → Environment Variables**.
 
 1. Add `CIRCLECI_API_TOKEN` and paste the read-scoped CircleCI personal API
