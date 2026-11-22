@@ -108,6 +108,7 @@ def _provenance(row: dict[str, Any]) -> dict[str, Any]:
                 "match_finished_flag",
                 "match_results_json",
                 "result_verification_status",
+                "score_after_90",
             )
             if field in row
         },
