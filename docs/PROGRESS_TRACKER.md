@@ -1,6 +1,6 @@
 # OpenFooty Data Engine — Progress Tracker
 
-Last reconciled: 2026-11-23 (UTC; PRs #456–#459 merged; OpenLigaDB partial-run telemetry is under validation)
+Last reconciled: 2026-11-23 (UTC; PRs #456–#460 merged; OpenLigaDB partial-run telemetry implementation passed CI)
 Repository: [jacksonader003-ship-it/OpenFooty-Data-Engine](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine)
 
 This tracker records implementation separately from verification. Statuses are evidence-based and must not be upgraded merely because code has been committed.
@@ -13,7 +13,8 @@ This tracker records implementation separately from verification. Statuses are e
 - The helper tests cover UTC date placement, preservation of both report formats, non-main rejection and overwrite refusal. No provider API requests were made for this implementation; no source controls, ingestion, training or prediction settings were changed.
 - **PR #459** merged as `137dcd0d788a11eb90a0de047a1d068b157dac29`; its Tests workflow [#45075120845](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45075120845) passed. The post-merge Tests workflow [#45075446725](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45075446725) also passed.
 - Natural scheduled collection run [#45071056852](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45071056852) was cancelled during `openfooty collect-openligadb`. Its logs show OpenFootball completed all eight configured competitions with 2,916 fixtures and 441 results (zero errors; 16 warnings); coverage reporting and the 90-day CSV artifact upload completed. The OpenLigaDB command was interrupted after it started; the available logs say only \"The operation was canceled\" and do not identify who or what initiated cancellation. This run predates the durable publication implementation and does not verify publication.
-- Follow-up work adds incremental OpenLigaDB progress telemetry: endpoint-call attempts/successes/failures and parsed match-record counts are written atomically as collection proceeds, so a later cancellation can still leave partial counters for the consolidated run report. These counters represent logical endpoint calls; retries internal to the HTTP fetcher are not separately counted. Other uninstrumented counts remain null rather than being inferred as zero.
+- PR [#460](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/pull/460) merged as `af81c0bf7f4ff42dd0bd953dd2d21ead9da62f6b`. Tests workflow [#45076412910](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45076412910) passed 528 tests and Ruff; post-merge workflow [#45076468505](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45076468505) also passed, including the OpenFootball source smoke test.
+- The merged implementation writes OpenLigaDB endpoint-call attempts/successes/failures and parsed match-record counts atomically as collection proceeds, so a later cancellation can still leave partial counters for the consolidated run report. These counters represent logical endpoint calls; retries internal to the HTTP fetcher are not separately counted. Other uninstrumented counts remain null rather than being inferred as zero.
 - **Layer 11 remains IN PROGRESS.** Durable publication still requires a successful naturally scheduled run after the implementation was merged. Do not manually dispatch collection to verify publication, because that could make provider requests.
 
 
