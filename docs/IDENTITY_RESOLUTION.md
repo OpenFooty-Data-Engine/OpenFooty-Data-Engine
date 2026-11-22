@@ -141,10 +141,10 @@ country in the 1,001-event manifest:
 - `11259` — Meridianbet 2. CFL (2026/27)
 - `46601` — Erovnuli Liga 2 (2026)
 
-The successful 2026-11-22 replicated audit #45026524679 confirmed the first
-thirteen records. The Montenegro and Georgia records were added afterwards
-and await confirmation by the next replicated audit. None of these records
-proves source independence.
+The successful 2026-11-22 replicated audit #45026963556 confirmed all
+fifteen records. The Montenegro and Georgia records resolved four queue items
+in total: two competition identities and two competition-season identities.
+None of these records proves source independence.
 
 Evidence-packet changes do not launch a separate push-triggered audit. They are
 consumed by the next successful scheduled probe-triggered audit or an explicit
