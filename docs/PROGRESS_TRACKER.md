@@ -1,6 +1,6 @@
 # OpenFooty Data Engine — Progress Tracker
 
-Last reconciled: 2026-11-22 (UTC; PR #445 Layer 4 safeguard and PR #446 23:30 EAT schedule merged; Layer 9 acceptance complete; Layer 10 natural scheduled execution pending)
+Last reconciled: 2026-11-23 (UTC; Layer 10 scheduled trigger observed; full-cycle reliability remains open; Layer 9 acceptance complete)
 Repository: [jacksonader003-ship-it/OpenFooty-Data-Engine](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine)
 
 This tracker records implementation separately from verification. Statuses are evidence-based and must not be upgraded merely because code has been committed.
@@ -33,7 +33,7 @@ The earlier 57/66 review remains historical evidence for the 17 November artifac
 
 **Remaining Layer 4 acceptance work:** demonstrate that upcoming fixtures are collected from qualified/verified sources, preserve complete fixture provenance, reconcile event identities, and flag conflicting kickoff information. Keep ambiguous or conflicting records held. The next natural collection run is still required to observe whether PR #439's exact provider-name aliases improve the OpenLigaDB roster audit; do not use a manual dispatch as a substitute.
 
-## Current checkpoint — Layer 10 automated collection (22 November 2026)
+## Current checkpoint — Layer 10 automated collection (23 November 2026)
 
 **Manual execution is VERIFIED; scheduled execution and repeatability remain PENDING.**
 
@@ -46,6 +46,17 @@ The earlier 57/66 review remains historical evidence for the 17 November artifac
 - PR #446 merged the daily schedule `30 20 * * *` (20:30 UTC / 23:30 East Africa Time, UTC+3), with matching collection-operations documentation and a regression test. The first eligible natural run after merge must be observed with event `schedule` before scheduled-trigger acceptance can pass. GitHub Actions schedule delivery may be delayed, so do not treat the configured cron alone as execution evidence.
 - Repeatability is still pending: inspect the next natural run to confirm that the OpenLigaDB cache and observation CSV restore together, unchanged change markers avoid unnecessary full-season retrieval, and existing observations remain intact. Do not dispatch another manual run merely to test repeatability.
 - Preserve the active 2026/27-only scope, keep historical-season imports disabled, and do not contact SportsAPI Pro without specific explicit permission. No source promotion or prediction authorization follows from this successful manual run.
+
+### Layer 10 scheduled-trigger checkpoint — 23 November 2026
+
+**The natural scheduled trigger is now VERIFIED; end-to-end scheduled collection is NOT complete.**
+
+- Natural run: [Actions #45071056852](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45071056852), event `schedule`, started 2026-11-23 21:15 UTC (2026-11-24 00:15 EAT), approximately 45 minutes after the configured 20:30 UTC / 23:30 EAT cron.
+- The run was **cancelled** before the combined collection completed. OpenFootball collection and coverage report generation completed; the artifact was uploaded. OpenLigaDB collection was cancelled partway through.
+- This proves GitHub delivered the natural schedule event. It does not prove a complete scheduled collection or repeatability. Do not claim Layer 10 fully complete until a natural scheduled run completes both collectors, uploads the expected audit/report artifacts, and demonstrates cache/state restoration and unchanged-marker behavior.
+- Do not infer the cancellation cause without run-level evidence. Do not use manual dispatch as a substitute for schedule acceptance.
+- The phone, Streamlit app, and user device being offline are not prerequisites for a GitHub-hosted `ubuntu-latest` runner.
+- **Handoff:** Layer 10 schedule-trigger acceptance is closed as verified; the incomplete-run/repeatability gate remains an explicit operational follow-up. No source promotion or model-use authorization follows.
 
 ## Current checkpoint — Layer 9 acceptance (22 November 2026)
 
@@ -128,7 +139,7 @@ StatsBomb catalogue qualification succeeded but found zero 2026/27 entries, so h
 | 7 | Match statistics | BLOCKED | No broad, current-season match-statistics source has passed the required rights, provenance and coverage gates. OpenFootAPI xG/shot maps are Developer-tier paid features; StatsBomb is historical, dataset-specific non-commercial research. Keep unsupported statistics missing rather than estimated. |
 | 8 | Player information | NOT STARTED | No player/squad/injury/suspension adapter has passed source qualification and permission review. OpenFootAPI lineups are Developer-tier paid features and are excluded under the no-paid-services rule. |
 | 9 | Identity and data verification | COMPLETE (acceptance) | PR #436 and the offline replay passed all 10 PDF-defined acceptance checks: ambiguous mappings are held, evidence-supported mappings retain references/hashes, and original observations are preserved. Unresolved identities, source-lineage reviews and field-verification gaps remain a data-quality backlog; no canonical promotion or prediction authorization follows. |
-| 10 | Automated collection | IN PROGRESS | PR #437 added bounded OpenFootball Git retries; PR #438 documented the manual run; PR #439 added exact OpenLigaDB roster aliases. Manual run [#45052786035](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45052786035) succeeded and its artifact #14766352697 was inspected. Natural daily schedule execution and post-alias cache/observation repeatability remain pending. |
+| 10 | Automated collection | IN PROGRESS | PRs #437–#446 implement retries, aliases, operations documentation and the 23:30 EAT schedule. Manual run #45052786035 succeeded and was inspected. Natural scheduled trigger is now verified by run [#45071056852](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45071056852), but that run was cancelled before OpenLigaDB completed. Full-cycle scheduled success, artifact completeness and cache/observation repeatability remain open; see the 23 November checkpoint above. |
 | 11 | Diagnostics and reporting | IN PROGRESS | PR #440 added versioned schemas for collection-audit v4 and current-season coverage v1. PR #441 fixed optional CircleCI report publishing. PR #442 merged as `6f076745794fc7fd9d58390d7e5b0c971a0ceb50`: it adds the v1 source-qualification report schema, versions provider/local-file reports, and adds positive/negative tests. PR tests #45061417457 and post-merge main tests #45061480678 passed; the post-merge bounded candidate-source smoke #45061480672 also passed. That main push also ran the overlapping four-source candidate matrix in Tests run #45061480678; PR #443 removes that duplicate path for future runs. Initial PR smoke #45061206113 generated seven artifacts from seven configured sources (19 bounded requests); six captured samples and OpenPlay remained incomplete. All seven reports carried `schema_version=1`, `canonical_ingestion=false`, and `model_use_authorized=false`; SportsAPI Pro was not in the matrix and received no requests. PR #443 merged as `ea702c81cb6c2f9c50317600ca91be0aff4c62d4`, removing the duplicate four-source probe matrix from `tests.yml`; post-merge tests #45061737531 passed, with no live source jobs triggered by that workflow-only change. The dedicated candidate-source workflow skips PRs, preventing PR-triggered provider probes. PR #444 merged as `0aea19901cac469ceb6ce2d55b9ddce8d28ac4fd`: it adds a Draft 2020-12 schema for the retained OpenFootAPI public-demo qualification report, versions that historical evidence snapshot, and tests both conformance and rejection of model-use authorization. PR tests #45062396728 and post-merge main tests #45062444270 passed; no live provider probes ran. The report remains technical evidence only, not source approval. Remaining: broader diagnostic-artifact contracts, full source/category coverage and freshness, and end-to-end confirmation that reports are durably published to the repository. |
 | 12 | Production readiness | IN PROGRESS | Post-merge main run 44734680471 passed 200 tests, Ruff, OpenFootball smoke and all candidate diagnostic jobs. This is not production readiness: OpenPlay and WorldCup26 remain incomplete, OpenLigaDB is quarantined, source rights/lineage and 20-competition coverage remain unresolved. |
 
