@@ -104,6 +104,10 @@ def _provenance(row: dict[str, Any]) -> dict[str, Any]:
                 "kickoff_date",
                 "kickoff_time_local",
                 "kickoff_timezone",
+                "result_observation_status",
+                "match_finished_flag",
+                "match_results_json",
+                "result_verification_status",
             )
             if field in row
         },
