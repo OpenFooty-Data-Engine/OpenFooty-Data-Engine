@@ -90,15 +90,34 @@ def test_ineligible_event_context_is_excluded():
     assert report["ineligible_or_unassessed_observations"] == 1
 
 
-def test_disagreement_is_reported_not_silently_corrected():
+def test_name_variants_are_reviewed_without_being_mislabeled_as_conflicts():
     manifest, records = _inputs(
         _evidence("publisher-a", "family-a", "Alpha FC"),
         _evidence("publisher-b", "family-b", "Alpha United"),
     )
     report = build_crosscheck_report(manifest, records)
-    assert report["pairs"][0]["conflicts"] == 1
-    assert report["pairs"][0]["agreements"] == 0
+    assert report["pairs"][0]["conflicts"] == 0
+    assert report["pairs"][0]["name_variants_requiring_review"] == 1
     assert report["pairs"][0]["promotion_permitted"] is False
+
+
+def test_controlled_status_disagreement_is_reported_but_narrative_is_not_comparable():
+    manifest, records = _inputs(
+        _evidence("publisher-a", "family-a", "postponed"),
+        _evidence("publisher-b", "family-b", "completed"),
+        field="status",
+    )
+    report = build_crosscheck_report(manifest, records)
+    assert report["pairs"][0]["conflicts"] == 1
+
+    manifest, records = _inputs(
+        _evidence("publisher-a", "family-a", "Pre-match preview published today"),
+        _evidence("publisher-b", "family-b", "Fixture listed in upcoming matches"),
+        field="status",
+    )
+    report = build_crosscheck_report(manifest, records)
+    assert report["pairs"][0]["conflicts"] == 0
+    assert report["pairs"][0]["field_comparison_count"] == 0
 
 
 def test_kickoff_comparison_normalizes_utc_offsets_and_flags_near_matches():
@@ -117,6 +136,14 @@ def test_kickoff_comparison_normalizes_utc_offsets_and_flags_near_matches():
     )
     report = build_crosscheck_report(manifest, records)
     assert report["pairs"][0]["near_matches_requiring_review"] == 1
+
+    manifest, records = _inputs(
+        _evidence("publisher-a", "family-a", "Friday 20 November 2026, 22:15 Argentina local time (UTC-03:00)"),
+        _evidence("publisher-b", "family-b", "Saturday 21 November 2026, 3:15 AM AEDT"),
+        field="kickoff_utc",
+    )
+    report = build_crosscheck_report(manifest, records)
+    assert report["pairs"][0]["agreements"] == 1
 
 
 def test_records_must_cover_exact_sample_and_reject_duplicate_ids():
