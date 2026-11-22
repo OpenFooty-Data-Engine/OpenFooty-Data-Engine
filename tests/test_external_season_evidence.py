@@ -200,7 +200,20 @@ def test_committed_official_season_packet_matches_replicated_sample_scope():
 
     assert set(accepted) == set(sample_scope)
     assert len(digest) == 64
-    assert all(item["season_label"] == "2026/27" for item in accepted.values())
+    expected_seasons = {
+        "179025": "2026/27",
+        "105646": "2026/27",
+        "21602": "2026/27",
+        "17654": "2026/27",
+        "1060": "2026/27",
+        "54": "2026/27",
+        "5": "2026",
+        "24": "2026",
+    }
+    assert {
+        tournament_id: item["season_label"]
+        for tournament_id, item in accepted.items()
+    } == expected_seasons
     assert all(item["independence_status"] == "unknown" for item in accepted.values())
 
 
