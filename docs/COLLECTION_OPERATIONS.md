@@ -7,6 +7,8 @@ GitHub Actions workflow: `.github/workflows/collect-football-data.yml`
 - Runs daily at 06:15 UTC.
 - Uses the configured OpenFootball 2026/27 candidate catalogue.
 - Performs a shallow public Git clone; no sports API key or GitHub API token is required.
+- Retries transient Git transport/process failures up to three total attempts per Git command, with bounded 1- and 2-second delays; permanent validation/parser failures are not retried.
+- Uses a shared concurrency group so scheduled and manually triggered runs do not overlap; OpenLigaDB's persisted change-marker state and observation CSV are restored from the Actions cache to avoid full-season refetches when markers are unchanged.
 - Writes normalized CSV files under `data/processed/`.
 - Derives provisional standings and team-performance snapshots from completed results.
 - Uploads the normalized CSV files and `collection_audit.json` as a workflow artifact retained for 90 days.
@@ -22,6 +24,12 @@ The first manual combined run succeeded: [Actions run 44060793385](https://githu
 M1's first-run execution and artifact delivery are verified. Repeatability is not yet accepted: inspect a second run to confirm that the OpenLigaDB change-marker cache and observation CSV are restored, unchanged markers skip full-season retrieval, and all existing observations remain present. The first run alone cannot prove persistence.
 
 The OpenLigaDB artifact exposed a material La Liga roster contamination: four Dutch clubs appear in the `la1` data and four official 2026/27 clubs are absent. Do not promote or use those observations. OpenFootball's latest completed result was 58 days old, with 447 past-dated fixtures missing results; do not use the stale result snapshot for current predictions.
+
+## Retry and idempotency behavior
+
+OpenFootball retrieval retries are bounded per Git command. The collection writes through keyed CSV upserts, so rerunning a completed source collection does not create duplicate canonical keys. OpenLigaDB separately polls current-group change markers and skips full-season match retrieval when the marker and supplemental schema version are unchanged; its state file and provider-observation CSV must both be restored together. If the observation CSV is absent, the adapter deliberately forces a refresh rather than trusting a marker-only cache.
+
+A failed workflow still uploads any available processed files and source-switch skip records with `if: always()`. Inspect the run summary and artifact before retrying a failed run; do not blindly rerun a source that may have partially completed. A workflow's configured schedule or a successful push-triggered CI job is not proof that the daily `schedule` event has executed. Verify a natural scheduled run before claiming the Layer 10 scheduled-execution acceptance criterion.
 
 ## On-demand collection
 
