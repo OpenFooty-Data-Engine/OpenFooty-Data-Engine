@@ -17,7 +17,7 @@ Official fixture-date review has now checked all 81 offsets in this 22 November 
 
 The earlier 57/66 review remains historical evidence for the 17 November artifact and is not reused as a count for this later snapshot. No observations were changed or promoted, and source rights, independence, canonical ingestion and prediction use remain unapproved.
 
-**Next Layer 4 priorities:** (1) observe the first natural 23:30 EAT collection and verify that the current roster aliases are reflected in the adapter audit; (2) check all 81 calendar-date offsets against official league/club schedules while preserving the timezone caveat; (3) reconcile the 111 status differences and subsequent status changes; (4) obtain timezone provenance for OpenFootball local kickoffs before attempting instant-level comparison.
+**Next Layer 4 priorities:** (1) observe the first natural 23:30 EAT collection and verify that current roster aliases are reflected in the adapter audit; (2) revisit the nine Bundesliga Matchday 24 dates after the DFL's announced scheduling window begins the week of 21 December; (3) reconcile the 111 status-observation differences and subsequent state changes; (4) obtain timezone provenance for OpenFootball local kickoffs before attempting instant-level comparison.
 
 ## Layer 4 checkpoint — season roster alias integrity (22 November 2026)
 
