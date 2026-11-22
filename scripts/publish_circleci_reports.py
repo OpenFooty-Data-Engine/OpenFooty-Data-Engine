@@ -19,6 +19,8 @@ REPORT_BRANCH = "ci-reports"
 REPORT_FILES = {
     "test-results/junit.xml": "latest/junit.xml",
     "test-results/ruff-report.json": "latest/ruff-report.json",
+    "circleci-monitor/circleci-status.json": "circleci-monitor/latest/circleci-status.json",
+    "circleci-monitor/README.md": "circleci-monitor/latest/README.md",
 }
 
 
@@ -105,6 +107,16 @@ def main() -> int:
         print("Required CircleCI repository/commit metadata is missing.", file=sys.stderr)
         return 1
 
+    for required_report in ("test-results/junit.xml", "test-results/ruff-report.json"):
+        if not Path(required_report).is_file():
+            print(f"Expected test report is missing: {required_report}", file=sys.stderr)
+            return 1
+
+    available_reports = {
+        source: target
+        for source, target in REPORT_FILES.items()
+        if Path(source).is_file()
+    }
     metadata = {
         "repository": repository,
         "commit": commit,
@@ -112,7 +124,7 @@ def main() -> int:
         "workflow_id": os.environ.get("CIRCLE_WORKFLOW_ID", ""),
         "build_number": os.environ.get("CIRCLE_BUILD_NUM", ""),
         "published_at": datetime.now(timezone.utc).isoformat(),
-        "reports": list(REPORT_FILES.values()),
+        "reports": list(available_reports.values()),
     }
     metadata_path = Path("test-results/run-metadata.json")
     metadata_path.parent.mkdir(parents=True, exist_ok=True)
@@ -123,11 +135,8 @@ def main() -> int:
     try:
         # Confirm that the dedicated archive branch exists before attempting writes.
         api_request(token, "GET", f"/repos/{repository}/git/ref/heads/{REPORT_BRANCH}")
-        for source, target in REPORT_FILES.items():
-            source_path = Path(source)
-            if not source_path.is_file():
-                raise RuntimeError(f"Expected report file is missing: {source}")
-            publish_file(token, repository, source_path, target, commit)
+        for source, target in available_reports.items():
+            publish_file(token, repository, Path(source), target, commit)
         publish_file(
             token,
             repository,
