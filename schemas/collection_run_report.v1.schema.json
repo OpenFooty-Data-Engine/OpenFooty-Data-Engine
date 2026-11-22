@@ -9,6 +9,7 @@
     "generated_at_utc",
     "run",
     "status",
+    "parser_version",
     "sources",
     "steps",
     "evidence",
@@ -352,6 +353,10 @@
       "items": {
         "type": "string"
       }
+    },
+    "parser_version": {
+      "type": "string",
+      "minLength": 1
     }
   }
 }
