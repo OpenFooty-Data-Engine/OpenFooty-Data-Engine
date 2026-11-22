@@ -32,9 +32,7 @@ def normalize_value(value: object) -> str:
 _TIMEZONE_ABBREVIATIONS = {
     "UTC": 0, "GMT": 0, "WET": 0, "WEST": 1, "BST": 1,
     "CET": 1, "CEST": 2, "EET": 2, "EEST": 3,
-    "AST": -4, "ADT": -3, "EST": -5, "EDT": -4,
-    "CST": -6, "CDT": -5, "MST": -7, "MDT": -6,
-    "PST": -8, "PDT": -7, "AEST": 10, "AEDT": 11,
+    "AEST": 10, "AEDT": 11,
     "ACST": 9.5, "ACDT": 10.5, "NZST": 12, "NZDT": 13,
 }
 
@@ -301,7 +299,7 @@ def build_crosscheck_report(
                 },
                 "independence_status": independence,
                 "event_count": len(events),
-                "field_comparison_count": agreements + conflicts + near_matches,
+                "field_comparison_count": agreements + conflicts + near_matches + name_variants,
                 "agreements": agreements,
                 "conflicts": conflicts,
                 "near_matches_requiring_review": near_matches,
