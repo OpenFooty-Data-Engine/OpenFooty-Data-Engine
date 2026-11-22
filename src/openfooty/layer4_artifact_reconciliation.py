@@ -114,6 +114,9 @@ def _openfootball_rows(
             "kickoff_time_local": fixture.get("kickoff_time_local"),
             "kickoff_timezone": fixture.get("kickoff_timezone"),
             "status": fixture.get("status"),
+            "result_observation_status": (
+                "result_present" if fixture.get("status") == "finished" else "result_not_reported"
+            ),
             "source_id": fixture.get("source_id", "openfootball_football_json"),
             "source_record_id": fixture.get("fixture_id", ""),
             "source_record_id_kind": "normalized_fixture_id_not_provider_native_id",
@@ -131,6 +134,19 @@ def _openligadb_rows(
 ) -> list[dict[str, Any]]:
     rows = []
     for observation in observations:
+        try:
+            result_items = json.loads(observation.get("match_results_json") or "[]")
+        except (TypeError, ValueError):
+            result_items = []
+        if not isinstance(result_items, list):
+            result_items = []
+        after_90 = next(
+            (
+                item for item in result_items
+                if isinstance(item, dict) and item.get("resultTypeKind") == "After90Minutes"
+            ),
+            None,
+        )
         rows.append({
             "competition_key": config["key"],
             "season": SEASON,
@@ -140,6 +156,14 @@ def _openligadb_rows(
             "away_team_name": observation.get("team2_name"),
             "kickoff_utc": observation.get("kickoff_utc"),
             "status": "finished" if observation.get("match_finished_flag") == "true" else "scheduled",
+            "result_observation_status": "result_present" if after_90 else "result_missing",
+            "match_finished_flag": observation.get("match_finished_flag"),
+            "match_results_json": observation.get("match_results_json"),
+            "result_verification_status": observation.get("result_verification_status"),
+            "score_after_90": (
+                {"home": after_90.get("pointsTeam1"), "away": after_90.get("pointsTeam2")}
+                if after_90 else None
+            ),
             "source_id": observation.get("source_id", "openligadb"),
             "source_record_id": observation.get("source_record_id") or observation.get("match_id", ""),
             "source_record_id_kind": "provider_native_match_id",
@@ -194,16 +218,30 @@ def build_artifact_reconciliation(
             left_source_label="openfootball",
             right_source_label="openligadb",
         )
-        status_observations: Counter[str] = Counter()
+        result_availability: Counter[str] = Counter()
+        provider_flag_result_inconsistencies = []
         calendar_date_offsets: Counter[int] = Counter()
         for case in reconciliation["cases"]:
             left_case = case.get("openfootball")
             right_case = case.get("openligadb")
             if not left_case or not right_case:
                 continue
-            status_observations[
-                f"{left_case.get('status')}|{right_case.get('status')}"
+            result_availability[
+                f"{left_case.get('result_observation_status')}|finished_flag={right_case.get('match_finished_flag')}|{right_case.get('result_observation_status')}"
             ] += 1
+            if (
+                right_case.get("match_finished_flag") == "false"
+                and right_case.get("result_observation_status") == "result_present"
+            ):
+                provider_flag_result_inconsistencies.append({
+                    "openligadb_source_record_id": right_case.get("source_record_id"),
+                    "home_team_name": right_case.get("home_team_name"),
+                    "away_team_name": right_case.get("away_team_name"),
+                    "kickoff_utc": right_case.get("kickoff_utc"),
+                    "score_after_90": right_case.get("score_after_90"),
+                    "result_verification_status": right_case.get("result_verification_status"),
+                    "openfootball_result_observation_status": left_case.get("result_observation_status"),
+                })
             local_date = left_case.get("kickoff_date")
             utc_kickoff = right_case.get("kickoff_utc")
             if local_date and utc_kickoff:
@@ -232,7 +270,23 @@ def build_artifact_reconciliation(
                 "openfootball": len(left),
                 "openligadb": len(right),
             },
-            "status_observation_counts": dict(sorted(status_observations.items())),
+            "result_availability_vs_finished_flag_counts": dict(sorted(result_availability.items())),
+            "openfootball_result_availability_counts": dict(sorted(Counter(row.get("result_observation_status") for row in left).items())),
+            "openligadb_result_availability_counts": dict(sorted(Counter(row.get("result_observation_status") for row in right).items())),
+            "openligadb_finished_flag_counts": dict(sorted(Counter(row.get("match_finished_flag") for row in right).items())),
+            "openligadb_result_verification_status_counts": dict(sorted(Counter(row.get("result_verification_status") for row in right).items())),
+            "result_availability_mismatch_count": sum(
+                (left_case.get("result_observation_status") == "result_present")
+                != (right_case.get("result_observation_status") == "result_present")
+                for case in reconciliation["cases"]
+                if (left_case := case.get("openfootball")) and (right_case := case.get("openligadb"))
+            ),
+            "unverified_openligadb_results_present_count": sum(
+                row.get("result_observation_status") == "result_present"
+                and row.get("result_verification_status") == "unverified"
+                for row in right
+            ),
+            "provider_flag_result_inconsistencies": provider_flag_result_inconsistencies,
             "calendar_date_offset_counts_utc_minus_openfootball_local_date": {
                 str(offset): count for offset, count in sorted(calendar_date_offsets.items())
             },
@@ -266,6 +320,7 @@ def build_artifact_reconciliation(
                 for item in comparisons
             ),
             "fixture_status_transitions_verified": False,
+            "score_verification_authorized": False,
             "kickoff_instants_verified": all(
                 item["reconciliation"]["status_counts"]["KICKOFF_UNVERIFIABLE"] == 0
                 and item["reconciliation"]["status_counts"]["KICKOFF_CONFLICT"] == 0
