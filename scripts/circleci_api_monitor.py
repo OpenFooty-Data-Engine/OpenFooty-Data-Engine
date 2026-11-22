@@ -86,7 +86,7 @@ def main() -> int:
     slug = os.environ.get(
         "CIRCLECI_PROJECT_SLUG", "gh/CyGhJa002/OpenFooty-Data-Engine"
     ).strip()
-    branch = os.environ.get("CIRCLECI_BRANCH", "main").strip()
+    branch = os.environ.get("CIRCLECI_BRANCH", os.environ.get("CIRCLE_BRANCH", "main")).strip()
     limit = min(max(int(os.environ.get("CIRCLECI_PIPELINE_LIMIT", "15")), 1), 50)
     if not token:
         print("Missing required GitHub Actions secret: CIRCLECI_API_TOKEN", file=sys.stderr)
