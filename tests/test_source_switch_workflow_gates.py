@@ -24,6 +24,13 @@ def test_openligadb_probe_is_gated_before_network_probe() -> None:
     assert text.index("Enforce OpenLigaDB manual switch") < text.index("Run read-only provider qualification probe")
 
 
+def test_daily_collection_runs_at_2330_eat_via_utc_cron() -> None:
+    text = _workflow("collect-football-data.yml")
+    assert '# Normal daily collection at 23:30 East Africa Time (20:30 UTC).' in text
+    assert '    - cron: "30 20 * * *"' in text
+    assert "  workflow_dispatch:" in text
+
+
 def test_daily_collection_keeps_openfootball_independent_and_gates_openligadb() -> None:
     text = _workflow("collect-football-data.yml")
     assert "Collect configured OpenFootball competitions\n        if: steps.openfootball_gate.outputs.enabled == 'true'\n        run:" in text
