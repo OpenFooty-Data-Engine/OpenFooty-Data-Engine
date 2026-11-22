@@ -123,6 +123,7 @@ def build_run_report(
             "job_status": str(metadata.get("job_status", "unknown")).upper(),
         },
         "status": status,
+        "parser_version": str(metadata.get("parser_version", "unknown")),
         "sources": sources,
         "steps": steps,
         "evidence": evidence,
