@@ -3,6 +3,7 @@ from openfooty.roster_validation import (
     BUNDESLIGA_2026_REFERENCE_ID,
     BUNDESLIGA_2026_REFERENCE_URL,
     BUNDESLIGA_2026_TEAMS,
+    LALIGA_2026_ALIASES,
     LALIGA_2026_TEAMS,
     PREMIER_LEAGUE_2026_ALIASES,
     PREMIER_LEAGUE_2026_REFERENCE_ID,
@@ -202,3 +203,28 @@ def test_bundesliga_provider_native_elversberg_name_matches_2026_roster():
     assert summary["missing_expected_teams"] == []
     assert summary["unexpected_teams"] == []
     assert all(row["roster_status"] == "ROSTER_MATCH" for row in audits)
+
+def test_all_season_roster_aliases_target_known_teams_without_collisions():
+    roster_configs = (
+        (LALIGA_2026_TEAMS, LALIGA_2026_ALIASES),
+        (PREMIER_LEAGUE_2026_TEAMS, PREMIER_LEAGUE_2026_ALIASES),
+        (BUNDESLIGA_2026_TEAMS, BUNDESLIGA_2026_ALIASES),
+    )
+
+    for expected_teams, aliases in roster_configs:
+        expected_names = {normalize_team_name(team) for team in expected_teams}
+        normalized_alias_targets = {}
+
+        for alias, canonical in aliases.items():
+            normalized_alias = normalize_team_name(alias)
+            normalized_canonical = normalize_team_name(canonical)
+
+            assert normalized_canonical in expected_names, (
+                f"{alias!r} targets a team outside the season roster: {canonical!r}"
+            )
+            previous_target = normalized_alias_targets.setdefault(
+                normalized_alias, normalized_canonical
+            )
+            assert previous_target == normalized_canonical, (
+                f"Normalized alias {alias!r} maps to conflicting teams"
+            )
