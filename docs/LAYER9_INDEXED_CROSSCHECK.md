@@ -15,7 +15,7 @@ Inputs are the already-retained private sample manifest and verification records
 1. Validate that the verification records cover the exact manifest event IDs. Reject missing or duplicate IDs.
 2. Visit the six Layer 9 fields (home team, away team, competition, country, UTC kickoff, and status).
 3. Admit only evidence whose event context is explicitly `same_event` or `rescheduled_same_event`. Different-event, insufficient-context, and unassessed observations are excluded from pair comparisons.
-4. Group evidence by `source_family_id`, not by domain or source ID. If a family ID is missing, use an unresolved placeholder and retain unknown independence.
+4. Group evidence by documented `upstream_family_id` when present; otherwise group by `source_family_id`. Preserve the publisher family and source ID separately. If lineage is not documented, retain the unresolved family and unknown independence.
 5. Generate candidate pairs only between distinct source families for the same event and field. This indexed process avoids comparing every observation against every other observation across the full dataset.
 6. Compare normalized text without modifying original evidence. Team and competition name differences are `name_variant_review`, not automatic conflicts. Narrative status descriptions are not compared unless both normalize to a recognized controlled status. Country values are compared by country text (or the final comma-delimited country component); differing country labels are held as variants for review rather than asserted as conflicts.
 7. Parse kickoff times only when an explicit UTC offset or supported unambiguous timezone is present. Up to 60 seconds is agreement, up to one hour is a near-match requiring review, and larger differences are conflicts. Local times without a timezone remain not comparable; no timezone is guessed.
@@ -27,7 +27,7 @@ Inputs are the already-retained private sample manifest and verification records
 - Candidate generation is not identity adjudication.
 - No automatic identity promotion is performed; `automatic_identity_promotions` is always zero.
 - No candidate can change a canonical ID, original observation, conflict, or source-family status.
-- Two different domains, publishers, source IDs, or matching values do not prove independent upstream data.
+- Two different domains, publishers, source IDs, or matching values do not prove independent upstream data. Field-level shared-upstream evidence takes precedence over publisher separation for that field.
 - Same-family sources never count as independent corroboration.
 - Near kickoff matches and disagreements are surfaced, never silently corrected.
 - The report keeps `canonical_ingestion=false` and `prediction_ready=false`.
