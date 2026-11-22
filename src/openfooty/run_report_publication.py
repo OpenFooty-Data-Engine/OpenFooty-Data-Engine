@@ -19,8 +19,6 @@ def prepare_durable_run_report(
     The caller publishes the returned files on a dedicated diagnostics branch.
     This function never performs Git operations or overwrites an existing path.
     """
-    import shutil
-
     if ref != "refs/heads/main":
         raise ValueError("durable run reports may only be published from refs/heads/main")
 
