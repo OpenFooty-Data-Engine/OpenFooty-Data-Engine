@@ -41,24 +41,40 @@ jobs:
           command: |
             mkdir -p circleci-monitor
             if [ -z "${CIRCLECI_API_TOKEN:-}" ]; then
-              printf '%s\n' "CIRCLECI_API_TOKEN is not configured in CircleCI project environment variables. Monitoring was skipped." > circleci-monitor/SKIPPED.txt
-              echo "CircleCI API monitor skipped: add the read-scoped CIRCLECI_API_TOKEN in CircleCI Project Settings > Environment Variables."
+              printf '%s\n' "CIRCLECI_API_TOKEN is missing; monitor did not run." > circleci-monitor/SKIPPED.txt
+              monitor_status=1
             else
               set +e
               python scripts/circleci_api_monitor.py
               monitor_status=$?
               set -e
-              if [ "$monitor_status" -ne 0 ]; then
-                printf 'CircleCI monitor exited with code %s. See this job output for details.\n' "$monitor_status" > circleci-monitor/ERROR.txt
+            fi
+            if [ "$monitor_status" -eq 0 ] && [ -s circleci-monitor/circleci-status.json ]; then
+              printf '{"status":"success"}\n' > circleci-monitor/monitor-status.json
+            else
+              printf '{"status":"failure","exit_code":%s}\n' "$monitor_status" > circleci-monitor/monitor-status.json
+              if [ ! -s circleci-monitor/ERROR.txt ]; then
+                printf 'CircleCI monitor failed or produced no status report (exit %s).\n' "$monitor_status" > circleci-monitor/ERROR.txt
               fi
             fi
       - run:
-          name: Publish latest reports to GitHub when configured
+          name: Publish latest reports to GitHub
           command: |
+            mkdir -p circleci-monitor
             if [ -z "${GH_REPORTS_TOKEN:-}" ]; then
-              echo "GH_REPORTS_TOKEN is not configured; keeping reports as CircleCI artifacts."
+              publish_status=1
+              echo "GH_REPORTS_TOKEN is missing; GitHub report publishing did not run."
             else
-              python scripts/publish_circleci_reports.py || echo "WARNING: report publishing failed; CircleCI artifacts remain available."
+              set +e
+              python scripts/publish_circleci_reports.py
+              publish_status=$?
+              set -e
+            fi
+            if [ "$publish_status" -eq 0 ]; then
+              printf '{"status":"success"}\n' > circleci-monitor/publish-status.json
+            else
+              printf '{"status":"failure","exit_code":%s}\n' "$publish_status" > circleci-monitor/publish-status.json
+              echo "GitHub report publishing failed; see this step output."
             fi
       - store_test_results:
           path: test-results
@@ -69,15 +85,17 @@ jobs:
           path: circleci-monitor
           destination: circleci-monitor
       - run:
-          name: Fail the job if tests or lint checks failed
+          name: Enforce test, lint, monitoring, and report-publishing results
           command: |
             pytest_status=$(python -c "import json; print(json.load(open('test-results/pytest-status.json'))['pytest_exit_code'])")
             ruff_status=$(python -c "import json; print(json.load(open('test-results/ruff-status.json'))['ruff_exit_code'])")
-            if [ "$pytest_status" -ne 0 ] || [ "$ruff_status" -ne 0 ]; then
-              echo "Validation failed: pytest=$pytest_status, ruff=$ruff_status"
+            monitor_status=$(python -c "import json; print(json.load(open('circleci-monitor/monitor-status.json'))['status'])")
+            publish_status=$(python -c "import json; print(json.load(open('circleci-monitor/publish-status.json'))['status'])")
+            if [ "$pytest_status" -ne 0 ] || [ "$ruff_status" -ne 0 ] || [ "$monitor_status" != "success" ] || [ "$publish_status" != "success" ]; then
+              echo "Validation failed: pytest=$pytest_status, ruff=$ruff_status, monitor=$monitor_status, report_publishing=$publish_status"
               exit 1
             fi
-            echo "Pytest and Ruff passed."
+            echo "Tests, lint, CircleCI API monitoring, and GitHub report publishing passed."
 
 workflows:
   build-and-test:
