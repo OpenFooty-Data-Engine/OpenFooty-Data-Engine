@@ -26,8 +26,14 @@ def validate_layer9_acceptance(
     if not isinstance(records, list) or not isinstance(crosscheck.get("pairs"), list):
         raise ValueError("Verification records and cross-check pairs must be lists")
 
-    verified = [item for item in entities if item.get("resolution_status") in VERIFIED_STATUSES]
-    held = [item for item in queue_items if item.get("resolution_status") in HELD_STATUSES]
+    verified = [
+        item for item in entities
+        if item.get("resolution_status") in VERIFIED_STATUSES
+    ]
+    held = [
+        item for item in queue_items
+        if item.get("resolution_status") in HELD_STATUSES
+    ]
     missing_verified_evidence = [
         item for item in verified
         if not item.get("evidence_refs") or not item.get("original_observation_sha256")
@@ -67,7 +73,7 @@ def validate_layer9_acceptance(
     )
 
     checks = {
-        "verified_mappings_have_evidence_and_original_hashes": not missing_verified_evidence,
+        "verified_mappings_have_evidence_and_hashes": not missing_verified_evidence,
         "unresolved_queue_is_maintained": len(queue_items) > 0,
         "unresolved_items_have_no_canonical_links": not unsafe_queue_links,
         "unresolved_items_retain_original_hashes": not missing_queue_hashes,
@@ -82,8 +88,8 @@ def validate_layer9_acceptance(
         "schema_version": 1,
         "status": "complete" if passed else "incomplete",
         "acceptance_basis": (
-            "Project PDF Layer 9 acceptance: ambiguous mappings are held; "
-            "verified mappings have supporting evidence; original observations remain preserved."
+            "Project PDF Layer 9: hold ambiguous mappings, evidence verified mappings, "
+            "and preserve original observations."
         ),
         "checks": checks,
         "counts": {
@@ -116,7 +122,7 @@ def validate_layer9_acceptance(
             "model_use_authorized": False,
         },
         "failure_counts": {
-            "verified_mappings_missing_evidence_or_hash": len(missing_verified_evidence),
+            "verified_missing_evidence_or_hash": len(missing_verified_evidence),
             "unresolved_items_with_canonical_links": len(unsafe_queue_links),
             "unresolved_items_missing_original_hash": len(missing_queue_hashes),
             "malformed_held_items": len(malformed_held),
@@ -147,9 +153,9 @@ def render_markdown(report: dict[str, Any]) -> str:
         "",
         "## Remaining data-quality work",
         "",
-        "- Unknown source lineage remains held; zero independent source pairs does not authorize a promotion.",
-        "- Unresolved identities remain in the queue with no canonical links until evidence is sufficient.",
-        "- This acceptance result does not authorize canonical ingestion, training or prediction.",
+        "- Unknown source lineage stays held; no independent pair is promoted.",
+        "- Unresolved identities stay queued without canonical links until evidence is sufficient.",
+        "- This result does not authorize ingestion, training or prediction.",
         "",
     ])
     return "\n".join(lines)
