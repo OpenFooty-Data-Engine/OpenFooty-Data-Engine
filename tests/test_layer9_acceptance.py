@@ -55,8 +55,10 @@ def _inputs():
             "independence_status": "unknown",
             "review_required": True,
             "promotion_permitted": False,
+            "field_comparison_count": 1,
         }],
         "source_family_pair_count": 1,
+        "eligible_event_context_observations": 2,
         "verified_independent_pair_count": 0,
         "automatic_identity_promotions": 0,
         "canonical_ingestion": False,
@@ -77,6 +79,15 @@ def test_acceptance_allows_held_unresolved_queue_and_unknown_source_lineage():
     assert report["open_data_quality_work"]["source_lineage_review_required"] is True
     assert report["safety"]["canonical_ingestion"] is False
     assert report["safety"]["prediction_ready"] is False
+
+
+def test_acceptance_fails_if_cross_source_verification_has_no_real_pairs():
+    register, queue, records, crosscheck = _inputs()
+    crosscheck["pairs"] = []
+    crosscheck["source_family_pair_count"] = 0
+    report = validate_layer9_acceptance(register, queue, records, crosscheck)
+    assert report["status"] == "incomplete"
+    assert report["checks"]["cross_source_verification_has_real_evidence"] is False
 
 
 def test_acceptance_fails_if_a_verified_mapping_has_no_evidence():
