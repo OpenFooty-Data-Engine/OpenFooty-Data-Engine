@@ -274,7 +274,7 @@ class OpenLigaDBAdapter:
             telemetry_file.parent.mkdir(parents=True, exist_ok=True)
             temporary = telemetry_file.with_suffix(telemetry_file.suffix + ".tmp")
             temporary.write_text(
-                json.dumps(telemetry, indent=2, sort_keys=True) + "\\n",
+                json.dumps(telemetry, indent=2, sort_keys=True) + "\n",
                 encoding="utf-8",
             )
             temporary.replace(telemetry_file)
