@@ -89,7 +89,7 @@ def main() -> int:
     branch = os.environ.get("CIRCLECI_BRANCH", os.environ.get("CIRCLE_BRANCH", "main")).strip()
     limit = min(max(int(os.environ.get("CIRCLECI_PIPELINE_LIMIT", "15")), 1), 50)
     if not token:
-        print("Missing required GitHub Actions secret: CIRCLECI_API_TOKEN", file=sys.stderr)
+        print("Missing CIRCLECI_API_TOKEN in CircleCI project environment variables.", file=sys.stderr)
         return 2
     parts = slug.split("/")
     if len(parts) != 3:
