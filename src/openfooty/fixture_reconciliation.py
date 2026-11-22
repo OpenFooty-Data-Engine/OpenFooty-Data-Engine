@@ -94,6 +94,19 @@ def _provenance(row: dict[str, Any]) -> dict[str, Any]:
         "away_team_name": row.get("away_team_name"),
         "kickoff_utc": row.get("kickoff_utc"),
         "status": row.get("status"),
+        **{
+            field: row[field]
+            for field in (
+                "source_record_id_kind",
+                "record_hash",
+                "parser_version",
+                "fixture_id",
+                "kickoff_date",
+                "kickoff_time_local",
+                "kickoff_timezone",
+            )
+            if field in row
+        },
     }
 
 
