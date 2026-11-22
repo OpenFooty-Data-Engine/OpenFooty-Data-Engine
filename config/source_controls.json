@@ -79,12 +79,10 @@
       "notes": "OpenFootball JSON collection is limited to configured 2026-27 files; Football.TXT remains a separate quarantine dataset. Global and this source switch gate both."
     },
     "sportsapipro": {
-      "enabled": true,
-      "allowed_operations": [
-        "qualification"
-      ],
-      "rights_status": "FREE_TIER_ACCOUNT_KEY_REQUIRED",
-      "notes": "User-owned free API key is configured. Qualification-only scope remains enabled. Two full schedule captures use at most 30 requests each (60/day); one daily match-detail probe uses at most 40 (40/day), for a scheduled maximum of 100/100 free-tier requests. Manual full qualification is quota-guarded by default and requires an explicit override. Do not store credentials in the repository or use a paid plan."
+      "enabled": false,
+      "allowed_operations": [],
+      "rights_status": "USER_REQUESTED_NO_CONTACT",
+      "notes": "User explicitly instructed that OpenFooty must not contact SportsAPI Pro. Keep this source switch OFF with no allowed operations. Do not send API requests, disclosure requests, follow-ups or other external requests unless the user gives specific explicit permission. Previously retained artifacts remain available for offline audit only."
     },
     "uefa": {
       "enabled": true,

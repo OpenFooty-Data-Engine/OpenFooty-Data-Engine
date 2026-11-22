@@ -1,10 +1,7 @@
 name: SportsAPI Pro sampled match-detail qualification probe
 
 on:
-  schedule:
-    # Daily qualification-only detail probe at 14:30 EAT (11:30 UTC).
-    # Daily maximum: 30 schedule calls + 40 detail calls + 30 schedule calls = 100.
-    - cron: "30 11 * * *"
+  workflow_dispatch:
 
 permissions:
   actions: read

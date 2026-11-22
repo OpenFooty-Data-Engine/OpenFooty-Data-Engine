@@ -923,11 +923,9 @@
       "source_id": "sportsapipro",
       "source_type": "aggregated_football_data_api",
       "control": {
-        "enabled": true,
-        "allowed_operations": [
-          "qualification"
-        ],
-        "rights_status": "FREE_TIER_ACCOUNT_KEY_REQUIRED"
+        "enabled": false,
+        "allowed_operations": [],
+        "rights_status": "USER_REQUESTED_NO_CONTACT"
       },
       "advertised_capabilities": [
         "current_season_fixtures_and_results",
@@ -981,7 +979,7 @@
         "adapter": "Qualification-only API client integrated; production collection adapter not implemented.",
         "qualification": "Full-pagination live capture completed 2026-11-20/21 with the user-owned free key: 27 pages, 30 requests and a 6,149-event frame. The frozen sample contains 548 fixtures; public evidence covers 65 (62 complete, 3 partial), with Layer 9 still in progress.",
         "canonical_ingestion": false,
-        "status": "live_qualification_completed_layer9_in_progress"
+        "status": "user_requested_no_contact_hold"
       },
       "access_restrictions": [
         "All API requests require a user-owned API key; signup is required.",
@@ -992,8 +990,8 @@
         "Never store the API key in source control; use a GitHub Actions secret."
       ],
       "freshness": {
-        "status": "FULL_PAGINATION_CAPTURED; SCHEDULED_MONITOR_PENDING_FIRST_RUN",
-        "evidence": "The full 27-page qualification capture is archived in Actions run 44799888244. The recurring freshness workflow is configured for 06:00/18:00 UTC with full pagination and a 30-request per-run guard; no scheduled run has yet appeared."
+        "status": "PAUSED_USER_REQUESTED_NO_CONTACT",
+        "evidence": "Scheduled freshness and match-detail workflows are disabled. Existing retained artifacts remain available for offline audit; no new provider requests are permitted without specific explicit user permission."
       },
       "provenance": {
         "status": "AGGREGATOR_UPSTREAM_LINEAGE_NOT_ROW_LEVEL_VERIFIED",
@@ -1006,11 +1004,8 @@
         "reason": "Vendor terms describe internal modelling as permitted, but Layer 9 independent fixture verification remains incomplete (65/548 evidence fixtures, 483 with no evidence, 3 partial), and zero source families are technically verified independent. Project-level completeness, conflict, data-quality and provenance gates remain open. The project-owner decision removes a separate legal-review milestone but does not waive these engineering gates."
       },
       "next_evidence": [
-        "Complete public evidence for the remaining 483 sampled fixtures and the 3 partially verified fixtures.",
-        "Resolve technical upstream lineage for the 71 mapped publisher families; currently zero are verified independent of SportsAPI Pro.",
-        "Keep the 100-request/day free-plan limit enforced; full scheduled pagination is capped at 30 requests per run and at most 60 requests/day across two captures.",
-        "Continue current-season fixture, statistics and missingness qualification without promoting data into canonical ingestion.",
-        "Reassess collection, training, evaluation and prediction only after Layer 9 acceptance and the applicable project-level data-quality and provenance gates."
+        "Do not contact SportsAPI Pro or make API requests unless the user gives specific explicit permission.",
+        "Continue Layer 9 using already-retained artifacts and other eligible public sources only."
       ],
       "evidence_refs": [
         "https://docs.sportsapipro.com/api-reference/football-v2/coverage",

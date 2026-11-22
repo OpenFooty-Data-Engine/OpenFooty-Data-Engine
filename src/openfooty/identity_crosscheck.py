@@ -146,11 +146,12 @@ def _field_agreement(field: str, left: object, right: object) -> str:
     return "not_comparable"
 
 
-def _evidence_key(item: dict[str, Any]) -> tuple[str, str, str]:
+def _evidence_key(item: dict[str, Any]) -> tuple[str, str, str, str]:
     source_id = str(item.get("source_id") or "unknown")
-    family = str(item.get("source_family_id") or f"unresolved:{source_id}")
+    publisher_family = str(item.get("source_family_id") or f"unresolved:{source_id}")
+    lineage_family = str(item.get("upstream_family_id") or publisher_family)
     url = str(item.get("url") or "")
-    return family, source_id, url
+    return lineage_family, source_id, url, publisher_family
 
 
 def build_crosscheck_report(
@@ -200,16 +201,21 @@ def build_crosscheck_report(
                     ineligible_observations += 1
                     continue
                 eligible_observations += 1
-                family, source_id, url = _evidence_key(evidence)
+                family, source_id, url, publisher_family = _evidence_key(evidence)
                 current = evidence_by_family.get(family)
                 candidate = {
-                    "source_family_id": family,
+                    "source_family_id": publisher_family,
+                    "upstream_family_id": (
+                        family if family != publisher_family else None
+                    ),
                     "source_id": source_id,
                     "url": url,
                     "observed_value": evidence.get("observed_value"),
                     "independence_status": evidence.get("independence_status", "unknown"),
                     "event_context_status": context_status,
                     "retrieved_at_utc": evidence.get("retrieved_at_utc"),
+                    "upstream_lineage_status": evidence.get("upstream_lineage_status"),
+                    "upstream_lineage_basis_url": evidence.get("upstream_lineage_basis_url"),
                 }
                 # Keep one deterministic representative per family and field.
                 if current is None or (
@@ -335,7 +341,8 @@ def build_crosscheck_report(
         "schema_version": 1,
         "generated_at_utc": generated_at_utc
         or datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
-        "algorithm": "indexed_same_event_source_family_pairing_v1",
+        "algorithm": "indexed_same_event_lineage_family_pairing_v2",
+        "lineage_grouping": "upstream_family_id when explicitly documented; otherwise source_family_id",
         "input_sha256": hashlib.sha256(digest_payload).hexdigest(),
         "manifest_sample_count": len(sample),
         "verification_record_count": len(records),

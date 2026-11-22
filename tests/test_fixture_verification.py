@@ -217,6 +217,29 @@ def test_evidence_preserves_source_observation_and_provider_snapshot_value():
     )
 
 
+def test_documented_field_level_shared_upstream_lineage_is_preserved():
+    item = evidence("club-publisher", "unknown")
+    item.update({
+        "upstream_family_id": "league-organizer",
+        "upstream_lineage_status": "documented_shared_upstream",
+        "upstream_lineage_basis_url": "https://league.example/fixture-notice",
+    })
+    normalized = validate_records(
+        manifest(), [record("1", evidence_rows=[item])]
+    )["1"]["field_results"]["home_team"]["evidence"][0]
+    assert normalized["source_family_id"] == "club-publisher"
+    assert normalized["upstream_family_id"] == "league-organizer"
+    assert normalized["upstream_lineage_status"] == "documented_shared_upstream"
+
+
+def test_upstream_lineage_metadata_requires_explicit_basis():
+    invalid = evidence("club-publisher", "unknown")
+    invalid["upstream_family_id"] = "league-organizer"
+    invalid["upstream_lineage_status"] = "documented_shared_upstream"
+    with pytest.raises(ValueError, match="HTTPS upstream_lineage_basis_url"):
+        validate_records(manifest(), [record("1", evidence_rows=[invalid])])
+
+
 def test_evidence_rejects_missing_observed_source_value():
     invalid = evidence()
     invalid.pop("observed_value")

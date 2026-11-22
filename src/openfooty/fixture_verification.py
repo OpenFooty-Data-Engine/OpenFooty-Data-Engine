@@ -332,6 +332,34 @@ def _validate_evidence(
                 "basis": basis,
                 "basis_url": basis_url,
             }
+        upstream_family_id = item.get("upstream_family_id")
+        upstream_lineage_status = item.get("upstream_lineage_status")
+        upstream_lineage_basis_url = item.get("upstream_lineage_basis_url")
+        lineage_fields_present = any(
+            value is not None
+            for value in (
+                upstream_family_id,
+                upstream_lineage_status,
+                upstream_lineage_basis_url,
+            )
+        )
+        if lineage_fields_present:
+            if not isinstance(upstream_family_id, str) or not upstream_family_id.strip():
+                raise ValueError("upstream lineage metadata needs upstream_family_id")
+            if upstream_lineage_status != "documented_shared_upstream":
+                raise ValueError(
+                    "upstream lineage metadata needs documented_shared_upstream status"
+                )
+            if (
+                not isinstance(upstream_lineage_basis_url, str)
+                or not upstream_lineage_basis_url.startswith("https://")
+            ):
+                raise ValueError(
+                    "upstream lineage metadata needs an HTTPS upstream_lineage_basis_url"
+                )
+            normalized_item["upstream_family_id"] = upstream_family_id
+            normalized_item["upstream_lineage_status"] = upstream_lineage_status
+            normalized_item["upstream_lineage_basis_url"] = upstream_lineage_basis_url
         if published is not None:
             normalized_item["published_at_utc"] = published
         observation_note = item.get("observation_note")

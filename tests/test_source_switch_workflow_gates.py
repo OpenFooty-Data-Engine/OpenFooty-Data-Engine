@@ -264,40 +264,67 @@ def test_skip_record_helper_is_shared_by_source_workflows() -> None:
     assert "refusing to write a false skip record" in helper
 
 
-def test_sportsapipro_freshness_workflow_is_switch_gated_and_uses_full_pagination_budget() -> None:
+def test_openligadb_quarantine_collector_does_not_run_on_pull_request_updates() -> None:
+    text = _workflow("collect-openligadb.yml")
+    assert "schedule:" in text
+    assert "workflow_dispatch:" in text
+    assert "pull_request:" not in text
+    collector = (ROOT / "src" / "openfooty" / "openligadb.py").read_text(encoding="utf-8")
+    assert "require_source_operation" in collector
+    assert 'SOURCE_ID = "openligadb"' in collector
+    assert 'source_control.require_source_operation(SOURCE_ID, "collection"' in collector
+
+
+def test_voetbalinbelgie_collection_does_not_run_on_pull_request_updates() -> None:
+    text = _workflow("collect-voetbalinbelgie.yml")
+    assert "schedule:" in text
+    assert "workflow_dispatch:" in text
+    assert "pull_request:" not in text
+    collector = (ROOT / "src" / "openfooty" / "voetbalinbelgie.py").read_text(encoding="utf-8")
+    assert "source_control.require_source_operation(" in collector
+    assert 'SOURCE_ID, "collection"' in collector
+
+
+def test_sportsapipro_freshness_workflow_is_manual_only_and_switch_gated() -> None:
     text = _workflow("sportsapipro-freshness.yml")
-    assert 'cron: "17 6,18 * * *"' in text
-    assert "Run off the top of the hour" in text
+    assert "schedule:" not in text
+    assert "workflow_dispatch:" in text
     assert 'config["sources"]["sportsapipro"]' in text
     assert '"qualification" in source.get("allowed_operations", [])' in text
     assert text.index("Enforce global and SportsAPI Pro source switches") < text.index(
         "Capture full current schedule snapshot"
     )
     assert "if: steps.source_gate.outputs.enabled == 'true'" in text
-    assert "--sampled-schedule-pages" not in text
-    assert "Validate full pagination request budget" in text
-    assert "maximum_schedule_pages" in text
-    assert "provider_requests_attempted" in text
-    assert "at most 60/100 requests per day" in text
-    assert text.index("Validate full pagination request budget") < text.index(
-        "Compare snapshots when the requested UTC date matches"
-    )
     assert "source_skip_records --source-id sportsapipro --operation qualification" in text
     assert "sportsapipro-freshness-${{ github.run_id }}" in text
 
 
-
-
-def test_sportsapipro_match_detail_probe_is_switch_gated_and_daily_budgeted() -> None:
+def test_sportsapipro_match_detail_probe_is_manual_only_and_switch_gated() -> None:
     text = _workflow("sportsapipro-match-detail-probe.yml")
-    assert 'cron: "30 11 * * *"' in text
-    assert "14:30 EAT (11:30 UTC)" in text
+    assert "schedule:" not in text
+    assert "workflow_dispatch:" in text
+    assert 'cron: "30 11 * * *"' not in text
     assert "require_source_operation(\"sportsapipro\", \"qualification\")" in text
+    assert "if: steps.source_gate.outputs.enabled == 'true'" in text
     assert "--max-requests 40" in text
     assert "actions: read" in text
     assert "sportsapipro-stratified-fixture-sample-" in text
     assert "sportsapipro-match-detail-probe-" in text
-    assert "workflow_dispatch:" not in text
+
+
+def test_sportsapipro_is_disabled_in_controls_and_capability_matrix() -> None:
+    import json
+
+    controls = json.loads((ROOT / "config" / "source_controls.json").read_text())
+    matrix = json.loads((ROOT / "docs" / "source_capability_matrix.v1.json").read_text())
+    source = controls["sources"]["sportsapipro"]
+    row = next(item for item in matrix["sources"] if item["source_id"] == "sportsapipro")
+    assert source["enabled"] is False
+    assert source["allowed_operations"] == []
+    assert source["rights_status"] == "USER_REQUESTED_NO_CONTACT"
+    assert row["control"]["enabled"] is False
+    assert row["control"]["allowed_operations"] == []
+    assert row["control"]["rights_status"] == "USER_REQUESTED_NO_CONTACT"
 
 
 def test_manual_sportsapipro_qualification_requires_explicit_quota_override() -> None:
@@ -316,11 +343,11 @@ def test_offline_identity_and_audit_changes_do_not_launch_live_source_jobs() -> 
     assert match, "Live source-change gate must use an explicit source-path allowlist"
     allowlist = re.compile(match.group(1))
 
-    # Provider implementation/configuration changes remain eligible for live qualification.
+    # Provider implementation and season/catalogue configuration changes may run bounded live checks.
+    # Source-switch state changes are offline-only so turning a provider OFF never starts another probe.
     assert allowlist.search("src/openfooty/candidate_source_probes.py")
     assert allowlist.search("src/openfooty/openligadb_probe.py")
     assert allowlist.search("src/openfooty/adapters/openligadb.py")
-    assert allowlist.search("config/source_controls.json")
     assert allowlist.search("config/openfootball_competitions.toml")
 
     # Offline-only changes must never consume provider quota on a main-branch push.
@@ -331,5 +358,6 @@ def test_offline_identity_and_audit_changes_do_not_launch_live_source_jobs() -> 
         "src/openfooty/public_evidence_sample_filter.py",
         "tests/test_identity_resolution.py",
         "docs/layer9.md",
+        "config/source_controls.json",
     ):
         assert not allowlist.search(path), path

@@ -35,6 +35,10 @@ def config_for(tmp_path, *, global_enabled=True, source_enabled=True):
     payload["sources"]["open-matchday"]["enabled"] = source_enabled
     payload["sources"]["worldcup26"]["enabled"] = source_enabled
     payload["sources"]["sportsapipro"]["enabled"] = source_enabled
+    # Mock-only tests explicitly opt into the operation in their temporary config.
+    payload["sources"]["sportsapipro"]["allowed_operations"] = (
+        ["qualification"] if source_enabled else []
+    )
     payload["sources"]["uefa"]["enabled"] = source_enabled
     payload["sources"]["voetbalinbelgie"]["enabled"] = source_enabled
     payload["sources"]["openligadb"]["enabled"] = source_enabled

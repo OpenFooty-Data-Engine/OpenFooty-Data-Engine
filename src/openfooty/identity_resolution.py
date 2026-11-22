@@ -88,6 +88,9 @@ def _evidence_refs(occurrences: list[dict[str, Any]]) -> list[dict[str, Any]]:
                     "observation_note",
                     "identity_resolution",
                     "event_context",
+                    "upstream_family_id",
+                    "upstream_lineage_status",
+                    "upstream_lineage_basis_url",
                 )
                 if field in evidence
             }

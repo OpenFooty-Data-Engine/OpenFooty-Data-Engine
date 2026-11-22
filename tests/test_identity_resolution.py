@@ -144,6 +144,23 @@ def test_documented_alias_is_resolved_with_evidence_not_fuzzy_matching():
     )
 
 
+def test_field_level_upstream_lineage_is_preserved_in_identity_evidence_refs():
+    record = _record()
+    record["field_results"]["kickoff_utc"]["evidence"][0].update({
+        "upstream_family_id": "lfp-official",
+        "upstream_lineage_status": "documented_shared_upstream",
+        "upstream_lineage_basis_url": "https://www.lfp.fr/article/official-notice",
+    })
+    register, _, _ = _build([_sample()], [record])
+    fixture = next(item for item in register["entities"] if item["entity_type"] == "fixture")
+    evidence = next(
+        item for item in fixture["evidence_refs"]
+        if item.get("upstream_family_id") == "lfp-official"
+    )
+    assert evidence["upstream_lineage_status"] == "documented_shared_upstream"
+    assert evidence["upstream_lineage_basis_url"].startswith("https://")
+
+
 def test_conflicting_names_for_same_native_team_id_are_held_as_ambiguous():
     first = _sample("100")
     second = _sample("101")
