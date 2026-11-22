@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: openfooty-data-collection
@@ -87,6 +87,7 @@ jobs:
         if: always()
         run: openfooty coverage-report --data-dir data/processed --output data/processed/current_season_coverage.json --season 2026-27
       - name: Generate consolidated run diagnostics
+        id: run_report
         if: always()
         env:
           OPENFOOTBALL_ENABLED: ${{ steps.openfootball_gate.outputs.enabled }}
@@ -98,6 +99,63 @@ jobs:
         run: |
           openfooty run-report --data-dir data/processed --output-dir data/processed
           cat "data/processed/run_${GITHUB_RUN_ID}.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish durable run diagnostics to dedicated branch
+        id: run_report_publication
+        if: always() && github.ref == 'refs/heads/main' && steps.run_report.outcome == 'success'
+        env:
+          GITHUB_REF: ${{ github.ref }}
+          GITHUB_OUTPUT: ${{ github.output }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          import os
+          from openfooty.run_report_publication import prepare_durable_run_report
+
+          report_json = "data/processed/run_" + os.environ["GITHUB_RUN_ID"] + ".json"
+          report_markdown = "data/processed/run_" + os.environ["GITHUB_RUN_ID"] + ".md"
+          json_path, markdown_path = prepare_durable_run_report(
+              report_json, report_markdown, "publication", ref=os.environ["GITHUB_REF"]
+          )
+          report = json.loads(open(report_json, encoding="utf-8").read())
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write("report_dir=" + json_path.parent.relative_to("publication").as_posix() + "\\n")
+              output.write("report_id=" + str(report["report_id"]) + "\\n")
+          print("Staged durable report: " + json_path.as_posix())
+          PY
+          report_dir="diagnostics/runs/${{ steps.run_report_publication.outputs.report_dir }}"
+          report_id="${{ steps.run_report_publication.outputs.report_id }}"
+          temp_dir="$(mktemp -d)"
+          cp "publication/$report_dir/run_$report_id.json" "$temp_dir/"
+          cp "publication/$report_dir/run_$report_id.md" "$temp_dir/"
+          set +e
+          git ls-remote --exit-code --heads origin diagnostics-reports >/dev/null
+          branch_status=$?
+          set -e
+          if [ "$branch_status" -eq 0 ]; then
+            git fetch origin diagnostics-reports
+            git checkout --force -B diagnostics-reports origin/diagnostics-reports
+          elif [ "$branch_status" -eq 2 ]; then
+            git checkout --orphan diagnostics-reports
+            git rm -rf . >/dev/null 2>&1 || true
+          else
+            echo "Unable to inspect diagnostics-reports branch (git ls-remote exit $branch_status)." >&2
+            exit "$branch_status"
+          fi
+          mkdir -p "$report_dir"
+          test ! -e "$report_dir/run_$report_id.json"
+          test ! -e "$report_dir/run_$report_id.md"
+          cp "$temp_dir/run_$report_id.json" "$report_dir/"
+          cp "$temp_dir/run_$report_id.md" "$report_dir/"
+          git add -- "$report_dir/run_$report_id.json" "$report_dir/run_$report_id.md"
+          if git diff --cached --quiet; then
+            echo "No new diagnostics files to publish."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "diagnostics: publish collection run $report_id [skip ci]"
+          git push origin diagnostics-reports
       - name: Upload machine-readable source-switch skip records
         if: always()
         uses: actions/upload-artifact@v4
