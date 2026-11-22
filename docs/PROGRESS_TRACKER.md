@@ -814,3 +814,5 @@ Remaining priority: generate a current-season provider × competition × dataset
 
 
 - Workflow safeguard finding during PR #435: an existing pull-request trigger caused one unintended Voetbal in België quarantine collection before the trigger was removed. The run captured 8 fixtures (raw SHA-256 `d4fa9b92763420c2c646d661cf1f05f38d1a5014e1b15a288480d1a0ab70dffe`, artifact ID `14765055503`). It did not promote data: canonical ingestion, training and prediction remain false. PR #435 removes the pull-request trigger; the existing hourly scheduled and manual quarantine collection remain separate. No SportsAPI Pro request was made by this run.
+
+- A second pre-existing pull-request trigger also started one OpenLigaDB quarantine collection attempt (run 45048847678). Its first API read timed out after 25 seconds; the workflow failed before producing a quarantine artifact. No fixture was promoted. PR #435 removes the pull-request trigger from this collector as well; the existing hourly and manual schedules remain. Do not rerun this failed collection merely to clear the check.
