@@ -115,3 +115,65 @@ def test_write_run_report_creates_json_and_markdown(tmp_path):
     json_path, markdown_path = write_run_report(report, tmp_path / "reports")
     assert json.loads(json_path.read_text()) == report
     assert markdown_path.read_text() == render_run_markdown(report)
+
+
+
+def test_cli_run_report_writes_workflow_artifacts(tmp_path, monkeypatch, capsys):
+    import sys
+
+    from openfooty.cli import main
+
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "config").mkdir()
+    (tmp_path / "data" / "processed").mkdir(parents=True)
+    controls = {
+        "global": {"enabled": True},
+        "sources": {
+            "openfootball": {
+                "enabled": False,
+                "allowed_operations": [],
+                "rights_status": "public_source",
+            },
+            "openligadb": {
+                "enabled": True,
+                "allowed_operations": ["collection"],
+                "rights_status": "public_api",
+            },
+        },
+    }
+    (tmp_path / "config" / "source_controls.json").write_text(json.dumps(controls))
+    monkeypatch.setenv("GITHUB_RUN_ID", "98765")
+    monkeypatch.setenv("GITHUB_RUN_ATTEMPT", "1")
+    monkeypatch.setenv("GITHUB_WORKFLOW", "Collect Football Data")
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "schedule")
+    monkeypatch.setenv("GITHUB_SHA", "deadbeef")
+    monkeypatch.setenv("GITHUB_REF", "refs/heads/main")
+    monkeypatch.setenv("OPENFOOTBALL_ENABLED", "false")
+    monkeypatch.setenv("OPENFOOTBALL_OUTCOME", "skipped")
+    monkeypatch.setenv("OPENLIGADB_ENABLED", "true")
+    monkeypatch.setenv("OPENLIGADB_OUTCOME", "success")
+    monkeypatch.setenv("COVERAGE_OUTCOME", "success")
+    monkeypatch.setenv("JOB_STATUS", "success")
+    monkeypatch.setattr(sys, "argv", ["openfooty", "run-report"])
+
+    main()
+
+    report_path = tmp_path / "data" / "processed" / "run_98765.json"
+    markdown_path = tmp_path / "data" / "processed" / "run_98765.md"
+    report = json.loads(report_path.read_text())
+    assert report["status"] == "PARTIAL"
+    assert report["parser_version"] != ""
+    assert report["run"]["event"] == "schedule"
+    assert report["steps"][1]["status"] == "SKIPPED"
+    assert markdown_path.is_file()
+    assert "PARTIAL" in capsys.readouterr().out
+
+
+def test_empty_step_list_cannot_be_reported_as_success(tmp_path):
+    report = build_run_report(
+        metadata={"job_status": "success", "run_id": "empty"},
+        source_controls={"sources": {}},
+        step_outcomes=[],
+        root=tmp_path,
+    )
+    assert report["status"] == "INCOMPLETE"
