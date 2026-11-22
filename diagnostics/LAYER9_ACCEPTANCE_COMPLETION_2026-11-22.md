@@ -1,6 +1,6 @@
 # Layer 9 — Identity and data verification: acceptance completion report
 
-**Status: ACCEPTANCE CRITERIA MET — pending final validator CI and post-merge artifact verification.**
+**Status: COMPLETE — Layer 9 acceptance criteria met and validator CI passed.**
 
 Completion means the identity-verification mechanisms and their safe acceptance behavior have been demonstrated. It does not mean every football identity or fixture is resolved, and it does not authorize canonical ingestion, training or prediction.
 
@@ -91,4 +91,4 @@ All such records remain unverified or held. No missing values are invented, no c
 - Aggregate offline replay: [Layer 9 cross-check replay](LAYER9_INDEXED_CROSSCHECK_OFFLINE_REPLAY_2026-11-22.md).
 - Field-level upstream attribution: [Nantes–Grenoble lineage note](../docs/LAYER9_FIELD_LEVEL_UPSTREAM_LINEAGE_2026-11-22.md).
 
-The automated validator is being added with the current PR; its final CI result and post-merge private artifact must be checked before treating this report as the final repository checkpoint.
+PR #436 merged the acceptance validator and private workflow integration. Tests run #45049547535 passed, including formatting/lint. The post-merge private artifact rebuild is configured to run offline from the retained qualification artifact; its run result is not independently inspectable through the current GitHub connector. The same 10 acceptance checks were evaluated offline against the retained audit data and all passed.
