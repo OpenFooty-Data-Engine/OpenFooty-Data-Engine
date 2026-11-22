@@ -383,7 +383,7 @@ class OpenLigaDBAdapter:
             for dataset, endpoint in supplemental_endpoints.items():
                 self.sleeper(1.0)
                 try:
-                    payload = self.fetcher(endpoint)
+                    payload = fetch(endpoint)
                     if isinstance(payload, list):
                         supplemental_payloads[dataset] = payload
                     else:
