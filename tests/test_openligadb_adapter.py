@@ -405,3 +405,58 @@ def test_supplemental_schema_backfill_runs_when_matchday_marker_is_unchanged(tmp
     assert "/getgrouptable/pl/2026" in calls
     assert "/getgoalgetters/pl/2026" in calls
     assert "/getavailablegroups/pl/2026" in calls
+
+
+def test_shared_observations_preserve_duplicate_result_kind_and_order_rows():
+    matches = [{
+        "matchID": 87412,
+        "matchDateTimeUTC": "2026-10-13T19:00:00Z",
+        "matchIsFinished": True,
+        "team1": {"teamId": 1, "teamName": "Viking"},
+        "team2": {"teamId": 2, "teamName": "FC Bayern München"},
+        "matchResults": [
+            {
+                "resultID": 129519,
+                "resultTypeKind": "HalfTime",
+                "resultOrderID": 1,
+                "pointsTeam1": 2,
+                "pointsTeam2": 0,
+            },
+            {
+                "resultID": 129520,
+                "resultTypeKind": "HalfTime",
+                "resultOrderID": 1,
+                "pointsTeam1": 0,
+                "pointsTeam2": 0,
+            },
+            {
+                "resultID": 129521,
+                "resultTypeKind": "After90Minutes",
+                "resultOrderID": 2,
+                "pointsTeam1": 3,
+                "pointsTeam2": 3,
+            },
+        ],
+    }]
+    provider_rows = parse_match_observations(
+        _league("ucl"),
+        matches,
+        retrieved_at_utc="2026-11-22T15:19:25Z",
+    )
+    observations = parse_shared_observations(provider_rows)
+    result_rows = [row for row in observations if row["dataset"] == "results"]
+
+    assert len(result_rows) == 3
+    assert len({row["field_name"] for row in result_rows}) == 3
+    half_time_rows = [
+        row for row in result_rows if row["field_name"].startswith("score:HalfTime:1:")
+    ]
+    assert len(half_time_rows) == 2
+    preserved_scores = {
+        (
+            json.loads(row["observed_value"])["pointsTeam1"],
+            json.loads(row["observed_value"])["pointsTeam2"],
+        )
+        for row in half_time_rows
+    }
+    assert preserved_scores == {(2, 0), (0, 0)}
