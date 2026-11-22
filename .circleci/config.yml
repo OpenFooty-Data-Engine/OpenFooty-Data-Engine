@@ -28,11 +28,24 @@ jobs:
             set -e
             python -m ruff check . --output-format=github
             exit "$result"
+      - run:
+          name: Collect recent CircleCI pipeline and job status
+          command: |
+            mkdir -p circleci-monitor
+            if [ -z "${CIRCLECI_API_TOKEN:-}" ]; then
+              printf '%s\n' "CIRCLECI_API_TOKEN is not configured in CircleCI project environment variables. Monitoring was skipped." > circleci-monitor/SKIPPED.txt
+              echo "CircleCI API monitor skipped: add the read-scoped CIRCLECI_API_TOKEN in CircleCI Project Settings > Environment Variables."
+            else
+              python scripts/circleci_api_monitor.py
+            fi
       - store_test_results:
           path: test-results
       - store_artifacts:
           path: test-results
           destination: ci-test-results
+      - store_artifacts:
+          path: circleci-monitor
+          destination: circleci-monitor
       - run:
           name: Publish latest reports to GitHub when configured
           command: |
@@ -50,3 +63,13 @@ workflows:
             branches:
               ignore:
                 - ci-reports
+
+  scheduled-build-and-test:
+    triggers:
+      - schedule:
+          cron: "15 6 * * *"
+          filters:
+            branches:
+              only: main
+    jobs:
+      - test
