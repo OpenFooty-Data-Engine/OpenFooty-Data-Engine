@@ -267,6 +267,46 @@
       "reviewer": "OpenFooty-Data-Engine research agent",
       "reviewed_at_utc": "2026-11-22T13:13:45Z",
       "evidence_note": "The Ghana Football Association's official 23 July 2026 fixture-release announcement explicitly identifies the 2026/27 Ghana Premier League season. Its official 18 November match-officials notice and 20 November preview identify the sampled 21 November 2026 Matchday 12 fixture Vision FC vs Debibi United FC, matching event 17036275: https://www.ghanafa.org/match-officials-announced-for-ghana-premier-league-matchday-12 and https://www.ghanafa.org/premier-league-vision-fc-seek-redemption-against-debibi-united-in-matchday-12-opener. This confirms exact competition and season identity only; upstream data independence remains unknown."
+    },
+    {
+      "source_native_tournament_id": "11259",
+      "source_native_competition_id": "717",
+      "source_native_tournament_name": "2. CFL",
+      "source_native_competition_name": "Meridianbet 2. CFL",
+      "canonical_competition_name": "Meridianbet 2. CFL",
+      "competition_relationship": "exact_name",
+      "country_alpha2": "ME",
+      "season_label": "2026/27",
+      "publisher_name": "Football Association of Montenegro (FSCG)",
+      "publisher_type": "association",
+      "source_family_id": "official:fscg.me",
+      "source_url": "https://fscg.me/takmicenja/druga-liga/",
+      "retrieved_at_utc": "2026-11-22T13:18:33Z",
+      "official_source_verified": true,
+      "review_status": "accepted",
+      "reviewer": "OpenFooty-Data-Engine research agent",
+      "reviewed_at_utc": "2026-11-22T13:18:33Z",
+      "evidence_note": "The official FSCG competition page identifies the competition as Meridianbet 2. CFL and lists the sampled 21 November 2026 fixtures Berane 1–2 Rudar and Grbalj 5–1 Iskra. The official FSCG season schedule PDF https://fscg.me/files/documents/7195/2.CFL.pdf explicitly identifies the competition as Meridianbet 2.CFL 26/27 - 2026/2027. The official Grbalj–Iskra match page https://fscg.me/utakmice/grbalj-iskra-9279833/ independently confirms the match date, round and 26/27 competition label; the official Berane and Rudar club pages also list the 21 November fixture. This confirms competition-season identity only; upstream data independence remains unknown."
+    },
+    {
+      "source_native_tournament_id": "46601",
+      "source_native_competition_id": "726",
+      "source_native_tournament_name": "Erovnuli Liga 2",
+      "source_native_competition_name": "Erovnuli Liga 2",
+      "canonical_competition_name": "Erovnuli Liga 2",
+      "competition_relationship": "exact_name",
+      "country_alpha2": "GE",
+      "season_label": "2026",
+      "publisher_name": "Erovnuli Liga",
+      "publisher_type": "league",
+      "source_family_id": "official:erovnuliliga.ge",
+      "source_url": "https://www.erovnuliliga.ge/en/game/9242-smt-tel",
+      "retrieved_at_utc": "2026-11-22T13:18:33Z",
+      "official_source_verified": true,
+      "review_status": "accepted",
+      "reviewer": "OpenFooty-Data-Engine research agent",
+      "reviewed_at_utc": "2026-11-22T13:18:33Z",
+      "evidence_note": "The official Erovnuli Liga match centre identifies Samtredia vs Telavi on 21 November 2026 (https://www.erovnuliliga.ge/en/game/9242-smt-tel) and Gori vs Odishi 1919 on the same date (https://www.erovnuliliga.ge/en/game/9241-gor-ods), matching sampled events 15384643 and 15384646. The Georgian Football Federation's official 2026 competition regulations https://gff.ge/sites/default/files/2026-04/2026%20%E1%83%AC%E1%83%9A%E1%83%98%E1%83%A1%20%E1%83%93%E1%83%94%E1%83%91%E1%83%A3%E1%83%9A%E1%83%94%E1%83%91%E1%83%90%20(1).pdf explicitly names the 2026 Georgian Championship and includes Erovnuli Liga 2 as one of its competitions. This confirms the calendar-year 2026 competition-season identity only; upstream data independence remains unknown."
     }
   ]
 }
