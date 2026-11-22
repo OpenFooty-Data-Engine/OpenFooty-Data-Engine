@@ -1,11 +1,21 @@
 # OpenFooty Data Engine — Progress Tracker
 
-Last reconciled: 2026-11-21 (UTC; PR #353 merged; 68 fixtures have structured evidence; private identity register and unresolved queue generated)
+Last reconciled: 2026-11-22 (UTC; PR #435 merged; Layer 9 acceptance replay 10/10; validator and private artifact integration in PR #436)
 
 Last reconciled: 2026-11-21 (UTC; PRs #263–#264 merged; weighted verification ledger and administrative status adjudications implemented; 13 sampled fixtures checked; temporal anomaly review ongoing)
-Repository: [CyGhJa002/OpenFooty-Data-Engine](https://github.com/CyGhJa002/OpenFooty-Data-Engine)
+Repository: [jacksonader003-ship-it/OpenFooty-Data-Engine](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine)
 
 This tracker records implementation separately from verification. Statuses are evidence-based and must not be upgraded merely because code has been committed.
+
+## Current checkpoint — Layer 9 acceptance (22 November 2026)
+
+**Layer 9 acceptance criteria are met, pending the automated acceptance-validator CI and post-merge private artifact check in PR #436.** The uploaded project PDF requires ambiguous mappings to be held, verified mappings to have supporting evidence, and original observations to remain preserved. It does not require the unresolved queue to be empty.
+
+The retained audit shows 185 evidence-supported/alias-resolved identity mappings, all with evidence references and original hashes; 12 conflicts and 45 uncertain identities remain held with no canonical links; and all 5,322 unresolved queue items remain without canonical links and retain original hashes. The indexed cross-check replay compared 20 fields across eight remaining source-lineage pairs, with ten exact agreements and ten name/country variants. Zero pairs are verified independent, so all eight remain held. The LFP shared-upstream case is grouped correctly at field level.
+
+The Layer 9 acceptance gate does not authorize data promotion. Canonical ingestion, training, prediction readiness and model use remain false. The eight source-lineage reviews, 4,553 unverified identity items, 684 missing season metadata items, and 5,754 pending field-verification outcomes remain explicit data-quality work.
+
+SportsAPI Pro is disabled with no allowed operations. Its scheduled workflows are removed; do not contact the provider without specific explicit user permission. PR-triggered collection has also been removed from the Voetbal in België and OpenLigaDB quarantine collectors.
 
 ## Issue #111 — OpenFootball regional Football.TXT extension (partially complete)
 
