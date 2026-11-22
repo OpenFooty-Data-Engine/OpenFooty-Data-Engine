@@ -137,7 +137,7 @@ def _field_agreement(field: str, left: object, right: object) -> str:
         a, b = _country_value(left), _country_value(right)
         if not a or not b:
             return "not_comparable"
-        return "agree" if a == b else "conflict"
+        return "agree" if a == b else "country_variant_review"
     if field == "status":
         a, b = _status_value(left), _status_value(right)
         if not a or not b:
@@ -274,7 +274,7 @@ def build_crosscheck_report(
             for field in event["fields"].values()
         )
         name_variants = sum(
-            field["agreement"] == "name_variant_review"
+            field["agreement"] in {"name_variant_review", "country_variant_review"}
             for event in events
             for field in event["fields"].values()
         )
