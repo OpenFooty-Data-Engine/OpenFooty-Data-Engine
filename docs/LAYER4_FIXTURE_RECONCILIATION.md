@@ -72,3 +72,23 @@ The report is diagnostic only. It does not change source observations, cache
 state, fixture IDs, canonical data, training data or predictions. A roster
 pass and matching ordered pairings do not qualify source rights or source
 independence.
+
+
+## Result availability is not a fixture-state transition
+
+The retained-artifact replay keeps three separate observations: OpenFootball's
+result availability, OpenLigaDB's `match_finished_flag`, and whether OpenLigaDB
+contains an `After90Minutes` result. These fields are not interchangeable.
+An OpenFootball `result_not_reported` value means the normalized source row has
+no reported result; it does not mean the fixture is scheduled. An OpenLigaDB
+finished flag is not, by itself, independent score verification.
+
+The replay preserves the provider's result JSON and verification status. It
+reports a provider-internal inconsistency when `match_finished_flag=false` but
+an `After90Minutes` score exists. All result observations marked unverified
+remain unverified; the report never promotes them automatically.
+
+The 22 November retained artifact contains one such inconsistency: OpenLigaDB
+match `83243` (SV Werder Bremen vs Hamburger SV) has a 2–0 After90Minutes score
+while its finished flag is false. The official Bundesliga Matchday 10 page
+records a 4–0 final. This is a held score conflict, not a corrected record.
