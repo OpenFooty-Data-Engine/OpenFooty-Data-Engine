@@ -70,3 +70,15 @@ def test_unknown_source_fails_closed(tmp_path):
     path = make_config(tmp_path)
     with pytest.raises(KeyError, match="Unknown source"):
         source_status("missing", path=path)
+
+
+def test_openligadb_collection_is_allowed_while_reconciliation_stays_blocked():
+    from pathlib import Path
+
+    controls = Path(__file__).resolve().parents[1] / "config" / "source_controls.json"
+
+    assert operation_is_allowed("openligadb", "collection", path=controls)
+    assert not operation_is_allowed("openligadb", "reconciliation", path=controls)
+    require_source_operation("openligadb", "collection", path=controls)
+    with pytest.raises(SourceControlError, match="not allowed"):
+        require_source_operation("openligadb", "reconciliation", path=controls)
