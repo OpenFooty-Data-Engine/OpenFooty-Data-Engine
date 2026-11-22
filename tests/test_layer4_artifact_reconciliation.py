@@ -1,5 +1,6 @@
 import csv
 import io
+import json
 import zipfile
 
 import pytest
@@ -15,7 +16,7 @@ def _csv_bytes(rows, fields):
     return stream.getvalue().encode()
 
 
-def _artifact(tmp_path, *, unknown_team=False):
+def _artifact(tmp_path, *, unknown_team=False, flag_result_inconsistency=False):
     teams = []
     fixtures = []
     observations = []
@@ -52,8 +53,13 @@ def _artifact(tmp_path, *, unknown_team=False):
         observations.append({
             "source_id": "openligadb", "league_shortcut": "pl", "league_season": "2026",
             "match_id": str(index + 1), "kickoff_utc": "2026-11-22T15:00:00Z",
-            "match_finished_flag": "false", "team1_name": provider_names[index],
-            "team2_name": away_name, "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
+            "match_finished_flag": "false",
+            "match_results_json": json.dumps(
+                [{"resultTypeKind": "After90Minutes", "pointsTeam1": 2, "pointsTeam2": 0}]
+            ) if flag_result_inconsistency and index == 0 else "[]",
+            "result_verification_status": "unverified",
+            "team1_name": provider_names[index], "team2_name": away_name,
+            "source_url": "https://api.openligadb.de/getmatchdata/pl/2026",
             "retrieved_at_utc": "2026-11-22T12:00:00Z", "parser_version": "2",
             "source_record_id": str(index + 1), "record_hash": f"provider-hash-{index}",
         })
@@ -91,8 +97,10 @@ def _artifact(tmp_path, *, unknown_team=False):
         observations.append({
             "source_id": "openligadb", "league_shortcut": "bl1", "league_season": "2026",
             "match_id": str(1000 + index), "kickoff_utc": "2026-11-22T15:00:00Z",
-            "match_finished_flag": "false", "team1_name": provider_bl[index],
-            "team2_name": provider_bl[next_index], "source_url": "https://api.openligadb.de/getmatchdata/bl1/2026",
+            "match_finished_flag": "false", "match_results_json": "[]",
+            "result_verification_status": "unverified",
+            "team1_name": provider_bl[index], "team2_name": provider_bl[next_index],
+            "source_url": "https://api.openligadb.de/getmatchdata/bl1/2026",
             "retrieved_at_utc": "2026-11-22T12:00:00Z", "parser_version": "2",
             "source_record_id": str(1000 + index), "record_hash": f"bl-provider-hash-{index}",
         })
@@ -118,9 +126,14 @@ def test_artifact_reconciliation_keeps_missing_timezone_unverified(tmp_path):
     assert sample_case["openfootball"]["record_hash"] == "hash-0"
     assert report["comparisons"][1]["reconciliation"]["status_counts"]["KICKOFF_UNVERIFIABLE"] == 18
     assert report["comparisons"][1]["openfootball_timezone_coverage"]["local_time_present_count"] == 0
-    assert report["comparisons"][0]["status_observation_counts"] == {"scheduled|scheduled": 20}
+    assert report["comparisons"][0]["result_availability_vs_finished_flag_counts"] == {
+        "result_not_reported|finished_flag=false|result_missing": 20
+    }
+    assert report["comparisons"][0]["openligadb_result_verification_status_counts"] == {"unverified": 20}
+    assert report["comparisons"][0]["provider_flag_result_inconsistencies"] == []
     assert report["comparisons"][0]["calendar_date_offset_counts_utc_minus_openfootball_local_date"] == {"0": 20}
     assert report["acceptance"]["fixture_status_transitions_verified"] is False
+    assert report["acceptance"]["score_verification_authorized"] is False
     assert report["acceptance"]["ordered_pairing_reconciliation_passed"] is True
     assert report["acceptance"]["kickoff_instants_verified"] is False
     assert report["acceptance"]["canonical_promotion_authorized"] is False
@@ -138,3 +151,14 @@ def test_artifact_reconciliation_requires_all_source_snapshots(tmp_path):
         archive.writestr("teams.csv", "team_id,name\\n")
     with pytest.raises(ValueError, match="fixtures.csv"):
         build_artifact_reconciliation(path)
+
+
+def test_finished_flag_false_with_after_90_score_is_reported_as_internal_inconsistency(tmp_path):
+    report = build_artifact_reconciliation(
+        _artifact(tmp_path, flag_result_inconsistency=True)
+    )
+    inconsistencies = report["comparisons"][0]["provider_flag_result_inconsistencies"]
+
+    assert len(inconsistencies) == 1
+    assert inconsistencies[0]["score_after_90"] == {"home": 2, "away": 0}
+    assert inconsistencies[0]["result_verification_status"] == "unverified"
