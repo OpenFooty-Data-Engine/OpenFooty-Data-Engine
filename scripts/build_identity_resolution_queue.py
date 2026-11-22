@@ -17,6 +17,14 @@ def main() -> None:
         type=Path,
         help="Optional private SportsAPI Pro probe_state.json; consumed offline only.",
     )
+    parser.add_argument(
+        "--external-season-evidence",
+        type=Path,
+        help=(
+            "Optional manually reviewed official competition-season evidence JSON; "
+            "consumed offline only."
+        ),
+    )
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
 
@@ -27,8 +35,16 @@ def main() -> None:
         if args.probe_state
         else None
     )
+    external_season_evidence = (
+        json.loads(args.external_season_evidence.read_text(encoding="utf-8"))
+        if args.external_season_evidence
+        else None
+    )
     register, queue, summary = build_identity_resolution_outputs(
-        manifest, records, probe_state=probe_state
+        manifest,
+        records,
+        probe_state=probe_state,
+        external_season_evidence=external_season_evidence,
     )
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
@@ -39,7 +55,8 @@ def main() -> None:
         json.dumps(queue, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
     (args.output_dir / "identity_resolution_summary.json").write_text(
-        json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        json.dumps(summary, sort_keys=True, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
     )
     print(json.dumps(summary, sort_keys=True))
 

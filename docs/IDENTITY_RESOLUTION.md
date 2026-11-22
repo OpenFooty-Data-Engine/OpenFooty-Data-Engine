@@ -104,3 +104,16 @@ External official season evidence does **not** establish upstream data independe
 `independence_status` remains `unknown`. It does not make fixture observations
 prediction-ready, authorize ingestion or training, alter the frozen sample, or issue
 provider requests. No season label or ID is inferred from dates or names.
+
+
+### Workflow integration for external season evidence
+
+The offline identity-queue CLI accepts the optional
+`--external-season-evidence` argument. The stratified audit workflow reads
+`data/public_evidence/external_competition_season_evidence.json` when that file
+exists and passes it to the validator. The committed starter packet is empty;
+no competition-season identity is promoted by default. Add only manually reviewed,
+accepted records that satisfy the exact frozen-sample scope and provenance checks.
+A change to this packet triggers the offline stratified audit workflow. This path
+makes no provider requests and does not authorize source independence, ingestion,
+prediction or model training.
