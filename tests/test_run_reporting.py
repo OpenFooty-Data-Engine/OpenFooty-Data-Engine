@@ -93,6 +93,14 @@ def test_missing_evidence_is_explicit_and_hashes_are_sha256(tmp_path):
     assert report["summary"]["evidence_files_missing"] == 1
 
 
+def test_uninstrumented_counts_remain_null_not_zero(tmp_path):
+    report = _report(tmp_path)
+    assert report["steps"][0]["requests_attempted"] == 2
+    assert report["steps"][1]["requests_attempted"] is None
+    assert report["summary"]["provider_requests_attempted"] is None
+    assert report["summary"]["records_observed"] is None
+
+
 def test_markdown_is_deterministic_and_includes_partial_status(tmp_path):
     report = _report(tmp_path)
     first = render_run_markdown(report)
