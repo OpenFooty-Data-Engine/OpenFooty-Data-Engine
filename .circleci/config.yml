@@ -39,11 +39,11 @@ jobs:
                   else
                     python scripts/publish_circleci_reports.py || echo "WARNING: report publishing failed; CircleCI artifacts remain available."
                   fi
-            - store_test_results:
-                path: test-results
-            - store_artifacts:
-                path: test-results
-                destination: ci-test-results
+      - store_test_results:
+          path: test-results
+      - store_artifacts:
+          path: test-results
+          destination: ci-test-results
 
 workflows:
   build-and-test:
