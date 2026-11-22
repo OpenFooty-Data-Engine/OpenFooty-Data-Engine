@@ -11,6 +11,8 @@ on:
       - "src/openfooty/identity_crosscheck.py"
       - "scripts/build_identity_resolution_queue.py"
       - "scripts/build_identity_crosscheck_report.py"
+      - "scripts/validate_layer9_acceptance.py"
+      - "tests/test_layer9_acceptance.py"
       - "tests/test_identity_resolution.py"
       - "tests/test_identity_crosscheck.py"
   workflow_dispatch:
@@ -80,6 +82,15 @@ jobs:
           --manifest data/stratified-audit/fixture_sample_manifest.json
           --records data/stratified-audit/verification_records.json
           --output data/stratified-audit/identity_crosscheck_candidates.json
+      - name: Validate Layer 9 acceptance from retained evidence offline
+        run: >-
+          python scripts/validate_layer9_acceptance.py
+          --register data/stratified-audit/identity_resolution_register.json
+          --queue data/stratified-audit/unresolved_identity_queue.json
+          --records data/stratified-audit/verification_records.json
+          --crosscheck data/stratified-audit/identity_crosscheck_candidates.json
+          --output-json data/stratified-audit/layer9_acceptance_report.json
+          --output-md data/stratified-audit/layer9_acceptance_report.md
       - name: Build private field-level verification summary
         run: >-
           python scripts/build_fixture_verification_summary.py
