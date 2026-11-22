@@ -96,7 +96,7 @@ def main() -> int:
         print("CIRCLECI_PROJECT_SLUG must be provider/organization/project.", file=sys.stderr)
         return 2
 
-    encoded_slug = quote(slug, safe="")
+    encoded_slug = quote(slug, safe="/")
     pipeline_url = f"{API}/project/{encoded_slug}/pipeline?{urlencode({'branch': branch})}"
     pipelines = paginated(pipeline_url, token, "items", max_pages=5)[:limit]
     report = {
