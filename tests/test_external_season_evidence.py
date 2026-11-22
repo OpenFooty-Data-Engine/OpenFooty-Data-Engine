@@ -222,6 +222,18 @@ def test_committed_official_season_packet_matches_replicated_sample_scope():
             "tournament_names": ["Premier League"],
             "competition_names": ["Ghana Premier League"],
         },
+        "11259": {
+            "country_alpha2": "ME",
+            "competition_native_id": "717",
+            "tournament_names": ["2. CFL"],
+            "competition_names": ["Meridianbet 2. CFL"],
+        },
+        "46601": {
+            "country_alpha2": "GE",
+            "competition_native_id": "726",
+            "tournament_names": ["Erovnuli Liga 2"],
+            "competition_names": ["Erovnuli Liga 2"],
+        },
     }
 
     accepted, digest = validate_external_season_evidence(
@@ -244,6 +256,8 @@ def test_committed_official_season_packet_matches_replicated_sample_scope():
         "1107": "2026/27",
         "883": "2026/27",
         "9949": "2026/27",
+        "11259": "2026/27",
+        "46601": "2026",
     }
     assert {
         tournament_id: item["season_label"]
