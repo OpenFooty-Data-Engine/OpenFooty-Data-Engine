@@ -71,3 +71,11 @@ def test_replicated_evidence_changes_do_not_trigger_an_unprobed_push_audit():
     push_section = workflow.split("  workflow_dispatch:", 1)[0]
     assert '.github/workflows/replicated-layer9-event-context-audit.yml' not in push_section
     assert "external_competition_season_evidence.json" not in push_section
+
+
+def test_evidence_and_workflow_wiring_changes_do_not_launch_unprobed_push_audits():
+    single = (REPO_ROOT / ".github" / "workflows" / "stratified-fixture-audit.yml").read_text(encoding="utf-8")
+    single_push = single.split("  workflow_dispatch:", 1)[0]
+    assert "external_competition_season_evidence.json" not in single_push
+    assert ".github/workflows/stratified-fixture-audit.yml" not in single_push
+    assert "tests/test_identity_resolution_cli.py" not in single_push
