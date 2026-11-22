@@ -87,134 +87,6 @@
       ]
     },
     {
-      "source_id": "openligadb",
-      "source_type": "documented_public_api",
-      "control": {
-        "enabled": true,
-        "allowed_operations": [
-          "qualification",
-          "collection",
-          "reconciliation"
-        ],
-        "rights_status": "ODBL_WITH_COMPETITION_SPECIFIC_HOLDS"
-      },
-      "advertised_capabilities": [
-        "competition_catalogue",
-        "fixtures",
-        "results",
-        "match_result_types"
-      ],
-      "observed_evidence": {
-        "catalogue": "88 distinct shortcuts in 2026 catalogue probe",
-        "target_competitions": {
-          "Premier League": {
-            "matches": 380,
-            "finished_or_result_rows": 100,
-            "future_rows": 280
-          },
-          "La Liga": {
-            "matches": 380,
-            "finished_or_result_rows": 109,
-            "future_rows": 261
-          },
-          "Bundesliga": {
-            "matches": 306,
-            "finished_or_result_rows": 81,
-            "future_rows": 225
-          },
-          "2. Bundesliga": {
-            "matches": 306,
-            "finished_or_result_rows": 99,
-            "future_rows": 207
-          },
-          "UEFA Champions League": {
-            "matches": 144,
-            "finished_or_result_rows": 72,
-            "future_rows": 72
-          },
-          "UEFA Europa League": {
-            "matches": 144,
-            "finished_or_result_rows": 72,
-            "future_rows": 72
-          },
-          "UEFA Conference League": {
-            "matches": 108,
-            "finished_or_result_rows": 54,
-            "future_rows": 54
-          },
-          "FIFA World Cup 2026": {
-            "matches": 104,
-            "finished_flags": 104,
-            "regulation_result_semantics": "95 finished matches lack After90Minutes; Unknown result-kind rows unresolved"
-          }
-        },
-        "important_quality_findings": [
-          "La Liga roster aligns only 16/20; 140/380 fixtures involve foreign-club contamination",
-          "Stale finished flags and missing result rows reproduced in live recheck",
-          "Conflicting duplicate result rows exist in UEFA samples"
-        ],
-        "latest_scheduled_run": {
-          "run_id": "44762481174",
-          "run_commit": "1454c63619d7f8deabe16c4bc6afad08f6d477d4",
-          "season": 2026,
-          "updated_competitions": [
-            "bl1",
-            "bl2",
-            "ucl",
-            "uel2026",
-            "uecl2026",
-            "wm26"
-          ],
-          "match_rows_seen": 1112,
-          "match_rows_retained": 1872,
-          "roster_audit_rows": 1066,
-          "held_roster_fixture_rows": 1066,
-          "out_of_roster_team_appearances": 464,
-          "cross_source_score_comparisons": 120,
-          "cross_source_score_agreements": 119,
-          "cross_source_score_conflicts": 1,
-          "note": "Run predates PRs #223, #232 and #235; it does not verify shared supplemental dataset collection or the one-time migration backfill."
-        }
-      },
-      "implementation": {
-        "adapter": "Implemented as current-season provider-native collector",
-        "storage": "provider_match_observations.csv",
-        "canonical_ingestion": false,
-        "status": "collection_enabled; supplemental adapter implemented; first supplemental backfill pending next scheduled run"
-      },
-      "access_restrictions": [
-        "Documented public API; no key observed as required",
-        "ODbL 1.0 attribution and share-alike obligations apply to redistribution of modified databases",
-        "Respect polling markers, caching, rate limits and descriptive User-Agent"
-      ],
-      "freshness": {
-        "status": "MIXED_AND_NOT_ACCEPTED",
-        "evidence": "Live catalogue and recheck exist, but stale status/result metadata and source update delays were reproduced"
-      },
-      "provenance": {
-        "status": "PARTIAL",
-        "evidence": "Provider-native IDs, raw result JSON, source URL, retrieval time, parser version and hashes retained; community-entered upstream verification is limited"
-      },
-      "model_use": {
-        "training": "BLOCKED",
-        "evaluation": "BLOCKED",
-        "prediction": "BLOCKED",
-        "reason": "Observations remain unverified; competition identity and result defects remain quarantined"
-      },
-      "next_evidence": [
-        "Resolve La Liga contamination",
-        "Reconcile fixture identities, kickoffs and scores by competition",
-        "Verify corrections and freshness over repeated runs"
-      ],
-      "evidence_refs": [
-        "docs/SOURCE_REGISTER.md",
-        "docs/TARGET_SOURCE_COVERAGE_MATRIX_2026-11-18.md",
-        "Issue #77",
-        "Issue #88",
-        "Issue #115"
-      ]
-    },
-    {
       "source_id": "openplay",
       "source_type": "candidate_dataset_or_aggregator",
       "control": {
@@ -725,6 +597,153 @@
         "https://www.voetbalinbelgie.be/en/clubs/h/houtvenne-kfc/",
         "https://www.voetbalinbelgie.be/en/clubs/r/roeselare-sk/",
         "https://kfchoutvenne.be/wedstrijden"
+      ]
+    },
+    {
+      "source_id": "openligadb",
+      "source_type": "independently_maintained_community_match_database",
+      "control": {
+        "enabled": true,
+        "allowed_operations": [
+          "qualification",
+          "collection"
+        ],
+        "rights_status": "COMMUNITY_MANUAL_SOURCE; QUARANTINE_COLLECTION_ONLY; MODEL_USE_BLOCKED"
+      },
+      "advertised_capabilities": [
+        "fixtures",
+        "results",
+        "matchday_groups",
+        "team_ids",
+        "match_ids",
+        "UTC_kickoff",
+        "match_status",
+        "goal_events",
+        "match_results",
+        "last_update_timestamp"
+      ],
+      "observed_evidence": {
+        "qualification_date": "2026-11-21",
+        "publisher_data_origin": "Registered users manually enter and maintain schedules/results; publisher states it does not import third-party databases.",
+        "editorial_review": false,
+        "completeness_or_timeliness_guaranteed": false,
+        "live_2026_27_coverage": {
+          "pl": {
+            "matches": 380,
+            "unique_match_ids": 380,
+            "duplicates": 0,
+            "invalid_records": 0,
+            "finished": 100,
+            "not_finished": 280,
+            "result_records": 100,
+            "goal_records": 94
+          },
+          "bl1": {
+            "matches": 306,
+            "unique_match_ids": 306,
+            "duplicates": 0,
+            "invalid_records": 0,
+            "finished": 82,
+            "not_finished": 224,
+            "result_records": 87,
+            "goal_records": 79
+          },
+          "ucl": {
+            "matches": 144,
+            "unique_match_ids": 144,
+            "duplicates": 0,
+            "invalid_records": 0,
+            "finished": 72,
+            "not_finished": 72,
+            "result_records": 72,
+            "goal_records": 71
+          },
+          "uel2026": {
+            "matches": 144,
+            "unique_match_ids": 144,
+            "duplicates": 0,
+            "invalid_records": 0,
+            "finished": 72,
+            "not_finished": 72,
+            "result_records": 72,
+            "goal_records": 69
+          },
+          "uecl2026": {
+            "matches": 108,
+            "unique_match_ids": 108,
+            "duplicates": 0,
+            "invalid_records": 0,
+            "finished": 54,
+            "not_finished": 54,
+            "result_records": 54,
+            "goal_records": 49
+          },
+          "total_matches": 1082
+        },
+        "excluded_coverage": {
+          "la1_2026": {
+            "records": 0,
+            "reason": "empty API response; no active 2026/27 LaLiga shortcut found in league index"
+          }
+        },
+        "cross_publisher_event": {
+          "openligadb": {
+            "match_id": 87528,
+            "home": "Villarreal CF",
+            "away": "Manchester United FC",
+            "kickoff_utc": "2027-01-27T20:00:00Z"
+          },
+          "uefa": {
+            "match_id": "2049692",
+            "home": "Villarreal",
+            "away": "Man Utd",
+            "kickoff_utc": "2027-01-27T20:00:00Z"
+          },
+          "identity_match": true,
+          "independence_from_sportsapipro": "unresolved"
+        }
+      },
+      "implementation": {
+        "adapter": "Multi-competition JSON collector with raw SHA-256 preservation and normalized fixture/result/goal records",
+        "qualification": "Five live endpoints validated; one event reconciled against UEFA",
+        "collection": "Quarantine only",
+        "canonical_ingestion": false,
+        "status": "quarantine_collection_enabled_for_five_competitions"
+      },
+      "access_restrictions": [
+        "Public JSON endpoints; no API credentials used in qualification."
+      ],
+      "freshness": {
+        "status": "LIVE_2026-11-21",
+        "evidence": "Each competition payload exposes matchDateTimeUTC and lastUpdateDateTime; repeated polling and measured update lag are still pending."
+      },
+      "provenance": {
+        "status": "INDEPENDENT_MANUAL_COMMUNITY_COLLECTION_PUBLISHER_IDENTIFIED",
+        "evidence": "Publisher states registered users manually enter match data and third-party database imports are not used."
+      },
+      "model_use": {
+        "training": "BLOCKED",
+        "evaluation": "BLOCKED",
+        "prediction": "BLOCKED",
+        "reason": "Community data has no editorial review or accuracy guarantee; result lag and provider-specific upstream relationship remain to be assessed."
+      },
+      "next_evidence": [
+        "Run hourly quarantine collection and compare raw hashes/freshness",
+        "Reconcile 100 completed matches and 100 future fixtures against official league/UEFA sources",
+        "Investigate Bundesliga 82 finished vs 87 non-empty result arrays",
+        "Track result/goal completeness by competition",
+        "Resolve whether SportsAPI Pro consumes OpenLigaDB before counting provider independence",
+        "Do not promote to canonical/model use before acceptance gates pass"
+      ],
+      "evidence_refs": [
+        "https://openligadb.de/en/license",
+        "https://api.openligadb.de/getavailableleagues",
+        "https://api.openligadb.de/getmatchdata/pl/2026",
+        "https://api.openligadb.de/getmatchdata/bl1/2026",
+        "https://api.openligadb.de/getmatchdata/ucl/2026",
+        "https://api.openligadb.de/getmatchdata/uel2026/2026",
+        "https://api.openligadb.de/getmatchdata/uecl2026/2026",
+        "https://match.uefa.com/v5/matches?competitionId=1&seasonYear=2027&limit=10&offset=0"
       ]
     },
     {

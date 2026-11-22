@@ -15,6 +15,7 @@ on:
           - sportsapipro
           - uefa
           - voetbalinbelgie
+          - openligadb
       allow_quota_override:
         description: "SportsAPI Pro only: permit a manual run of up to 30 extra requests after checking the free-tier daily quota."
         required: false

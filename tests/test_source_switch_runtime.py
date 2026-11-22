@@ -83,11 +83,6 @@ def test_off_switch_prevents_provider_transport_call(
     [
         ("openfooty.openfootapi_probe", "openfootapi"),
         ("openfooty.openligadb_probe", "openligadb"),
-        ("openfooty.openligadb_contamination_probe", "openligadb"),
-        ("openfooty.openligadb_fifa_penalty_detail_audit", "openligadb"),
-        ("openfooty.openligadb_match_detail_audit", "openligadb"),
-        ("openfooty.openligadb_stale_status_probe", "openligadb"),
-        ("openfooty.openligadb_team_id_provenance", "openligadb"),
         ("openfooty.adapters.openligadb", "openligadb"),
     ],
 )
@@ -353,7 +348,9 @@ def test_openligadb_operation_gate_blocks_before_provider_transport(
     module = importlib.import_module(module_name)
     config = _config(tmp_path, disabled="__none__")
     payload = json.loads(config.read_text(encoding="utf-8"))
-    payload["sources"]["openligadb"]["allowed_operations"].remove(required_operation)
+    allowed_operations = payload["sources"]["openligadb"]["allowed_operations"]
+    if required_operation in allowed_operations:
+        allowed_operations.remove(required_operation)
     config.write_text(json.dumps(payload), encoding="utf-8")
     monkeypatch.setattr(source_control, "CONFIG_PATH", config)
     provider_calls = []

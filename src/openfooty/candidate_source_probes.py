@@ -56,6 +56,13 @@ SOURCE_URLS = {
         ("houtvenne_fixture_page", "https://www.voetbalinbelgie.be/en/clubs/h/houtvenne-kfc/", "vib_fixture"),
         ("roeselare_fixture_page", "https://www.voetbalinbelgie.be/en/clubs/r/roeselare-sk/", "vib_fixture"),
     ],
+    "openligadb": [
+        ("premier_league_2026_27", "https://api.openligadb.de/getmatchdata/pl/2026", "openligadb_matches"),
+        ("bundesliga_2026_27", "https://api.openligadb.de/getmatchdata/bl1/2026", "openligadb_matches"),
+        ("champions_league_2026_27", "https://api.openligadb.de/getmatchdata/ucl/2026", "openligadb_matches"),
+        ("europa_league_2026_27", "https://api.openligadb.de/getmatchdata/uel2026/2026", "openligadb_matches"),
+        ("conference_league_2026_27", "https://api.openligadb.de/getmatchdata/uecl2026/2026", "openligadb_matches"),
+    ],
     "sportsapipro": [],  # Date-scoped endpoints are assembled at runtime below.
 }
 
@@ -75,6 +82,51 @@ def _validate_body(body: bytes, kind: str) -> dict:
                                            if isinstance(value.get(key), list)), None)}
         return {"valid": isinstance(value, list), "payload_type": type(value).__name__,
                 "record_count": len(value) if isinstance(value, list) else None}
+    if kind == "openligadb_matches":
+        value = json.loads(body.decode("utf-8"))
+        if not isinstance(value, list) or not value:
+            return {"valid": False, "payload_type": type(value).__name__,
+                    "record_count": len(value) if isinstance(value, list) else None,
+                    "reason": "expected_non_empty_match_array"}
+        ids = []
+        missing_rows = []
+        malformed_kickoffs = []
+        for index, match in enumerate(value):
+            if not isinstance(match, dict):
+                missing_rows.append(index)
+                continue
+            team1, team2 = match.get("team1"), match.get("team2")
+            required_ok = (
+                isinstance(match.get("matchID"), int)
+                and isinstance(match.get("matchDateTimeUTC"), str)
+                and isinstance(team1, dict) and bool(team1.get("teamId")) and bool(team1.get("teamName"))
+                and isinstance(team2, dict) and bool(team2.get("teamId")) and bool(team2.get("teamName"))
+                and isinstance(match.get("matchIsFinished"), bool)
+                and isinstance(match.get("leagueSeason"), int)
+                and isinstance(match.get("leagueShortcut"), str)
+            )
+            if not required_ok:
+                missing_rows.append(index)
+                continue
+            try:
+                datetime.fromisoformat(match["matchDateTimeUTC"].replace("Z", "+00:00"))
+            except ValueError:
+                malformed_kickoffs.append(index)
+            ids.append(str(match["matchID"]))
+        duplicates = len(ids) - len(set(ids))
+        return {
+            "valid": bool(value) and not missing_rows and not malformed_kickoffs and duplicates == 0,
+            "payload_type": "list",
+            "record_count": len(value),
+            "unique_match_ids": len(set(ids)),
+            "duplicate_match_ids": duplicates,
+            "invalid_record_indices": missing_rows[:20],
+            "malformed_kickoff_indices": malformed_kickoffs[:20],
+            "finished_count": sum(bool(row.get("matchIsFinished")) for row in value if isinstance(row, dict)),
+            "scheduled_count": sum(not bool(row.get("matchIsFinished")) for row in value if isinstance(row, dict)),
+            "score_record_count": sum(bool(row.get("matchResults")) for row in value if isinstance(row, dict)),
+            "goal_record_count": sum(bool(row.get("goals")) for row in value if isinstance(row, dict)),
+        }
     if kind == "uefa_matches":
         value = json.loads(body.decode("utf-8"))
         if not isinstance(value, list) or not value:
@@ -501,6 +553,38 @@ def probe_source(source_id: str, output_dir: Path, *, opener: Callable = urlopen
             except (UnicodeDecodeError, json.JSONDecodeError):
                 validation["valid"] = False
                 validation["validation_error"] = "UEFA response was not valid JSON"
+        if source_id == "openligadb" and status == 200 and body:
+            expected_shortcuts = {
+                "premier_league_2026_27": "pl",
+                "bundesliga_2026_27": "bl1",
+                "champions_league_2026_27": "ucl",
+                "europa_league_2026_27": "uel2026",
+                "conference_league_2026_27": "uecl2026",
+            }
+            try:
+                payload = json.loads(body.decode("utf-8"))
+                expected_shortcut = expected_shortcuts[name]
+                observed_shortcuts = sorted({
+                    str(row.get("leagueShortcut"))
+                    for row in payload if isinstance(row, dict)
+                }) if isinstance(payload, list) else []
+                observed_seasons = sorted({
+                    str(row.get("leagueSeason"))
+                    for row in payload if isinstance(row, dict)
+                }) if isinstance(payload, list) else []
+                mismatches = (
+                    len(observed_shortcuts) != 1
+                    or observed_shortcuts != [expected_shortcut]
+                    or observed_seasons != ["2026"]
+                )
+                validation["expected_shortcut"] = expected_shortcut
+                validation["observed_shortcuts"] = observed_shortcuts
+                validation["observed_seasons"] = observed_seasons
+                validation["scope_mismatch"] = mismatches
+                validation["valid"] = bool(validation.get("valid")) and not mismatches
+            except (UnicodeDecodeError, json.JSONDecodeError, KeyError):
+                validation["valid"] = False
+                validation["validation_error"] = "OpenLigaDB response failed endpoint-scope validation"
         result = {
             "name": name, "url": url, "http_status": status,
             "retrieved_at_utc": utc_now(), "body_bytes": len(body),
@@ -626,6 +710,22 @@ def probe_source(source_id: str, output_dir: Path, *, opener: Callable = urlopen
             except (OSError, UnicodeDecodeError, json.JSONDecodeError):
                 pass
 
+    if source_id == "openligadb":
+        report_fixture_evidence = [
+            {
+                "name": item["name"],
+                "http_status": item["http_status"],
+                "valid": item["validation"].get("valid"),
+                "record_count": item["validation"].get("record_count"),
+                "unique_match_ids": item["validation"].get("unique_match_ids"),
+                "duplicate_match_ids": item["validation"].get("duplicate_match_ids"),
+                "finished_count": item["validation"].get("finished_count"),
+                "scheduled_count": item["validation"].get("scheduled_count"),
+                "score_record_count": item["validation"].get("score_record_count"),
+                "goal_record_count": item["validation"].get("goal_record_count"),
+            }
+            for item in results
+        ]
     if source_id == "voetbalinbelgie":
         report_fixture_evidence = [
             {
@@ -705,10 +805,21 @@ def probe_source(source_id: str, output_dir: Path, *, opener: Callable = urlopen
                 "independence_from_sportsapipro": "unresolved",
                 "production_scope": "quarantined fixture collection for one competition; no canonical ingestion or model use",
             }
-            if source_id == "voetbalinbelgie" else None
+            if source_id == "voetbalinbelgie" else
+            {
+                "publisher": "OpenLigaDB",
+                "source_role": "independently_maintained_community_match_database",
+                "collection_method": "registered users manually enter and maintain match schedules and results",
+                "publisher_states_no_third_party_database_imports": True,
+                "editorial_review": False,
+                "data_completeness_guaranteed": False,
+                "independence_from_sportsapipro": "unresolved",
+                "production_scope": "quarantine fixtures/results for Premier League, Bundesliga, UCL, UEL and UECL 2026/27",
+            }
+            if source_id == "openligadb" else None
         ),
         "source_evidence_summary": (
-            report_fixture_evidence if source_id == "voetbalinbelgie" else None
+            report_fixture_evidence if source_id in {"voetbalinbelgie", "openligadb"} else None
         ),
         "limitations": [
             "This is a bounded endpoint/repository qualification probe, not a full data import.",

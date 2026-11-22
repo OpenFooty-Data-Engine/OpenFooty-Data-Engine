@@ -14,11 +14,10 @@
       "enabled": true,
       "allowed_operations": [
         "qualification",
-        "collection",
-        "reconciliation"
+        "collection"
       ],
-      "rights_status": "ODBL_WITH_COMPETITION_SPECIFIC_HOLDS",
-      "notes": "Collect current-season provider observations across configured competitions; retain source-native records even where competition data quality varies."
+      "rights_status": "COMMUNITY_MANUAL_SOURCE; QUARANTINE_COLLECTION_ONLY; MODEL_USE_BLOCKED",
+      "notes": "OpenLigaDB is a user-entered community database. Publisher states records are manually entered and no third-party database imports are used. Live scope: 2026/27 Premier League, Bundesliga, Champions League, Europa League and Conference League. Data is not editorially reviewed and completeness/timeliness are not guaranteed. Collection is quarantine-only; canonical ingestion, prediction and training remain disabled. Independence from SportsAPI Pro remains unresolved."
     },
     "openplay": {
       "enabled": true,

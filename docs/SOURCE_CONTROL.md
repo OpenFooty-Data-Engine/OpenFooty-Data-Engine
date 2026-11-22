@@ -53,6 +53,7 @@ openfooty source-check statsbomb noncommercial_research
 | SportsAPI Pro | ON | Bounded qualification only |
 | UEFA | ON | First-party UCL/UECL qualification only |
 | Voetbal in België | ON | Quarantine fixture collection only |
+| OpenLigaDB | ON | Quarantine fixture/result collection only |
 
 ON means the source may perform only the listed operation. It does not mean the source is approved for production, canonical ingestion, prediction, or training.
 
@@ -164,3 +165,10 @@ The publisher advertises a REST/JSON API but does not publish endpoint paths or 
 
 
 The quarantined collector is available as `python -m openfooty.voetbalinbelgie --output-dir data/quarantine/voetbalinbelgie`. An hourly GitHub Actions workflow captures raw page hashes and normalized fixture rows. This is a narrow competition source, not a claim of full Belgian league coverage.
+
+
+## OpenLigaDB independent community source — 2026-11-21
+
+OpenLigaDB is a community database whose publisher states that registered users manually enter and maintain schedules/results and that third-party database imports are not used. The live 2026/27 API checks returned 1,082 records across Premier League (380), Bundesliga (306), Champions League (144), Europa League (144) and Conference League (108), with zero duplicate match IDs and zero invalid fixture identity/kickoff records. LaLiga was excluded because the 2026/27 endpoint returned no records.
+
+The source has no editorial review or completeness/timeliness guarantee. It is enabled for qualification and quarantine collection only. Its collector preserves raw JSON hashes and normalized fixtures/results/goals; it does not write canonical records or authorize prediction/training. Its upstream relationship to SportsAPI Pro remains unresolved. See [OpenLigaDB source review](../diagnostics/OPENLIGADB_INDEPENDENT_COMMUNITY_SOURCE_REVIEW_2026-11-21.md).
