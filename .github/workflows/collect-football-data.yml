@@ -43,6 +43,7 @@ jobs:
           path: |
             data/cache/openligadb_state.json
             data/processed/provider_match_observations.csv
+            data/processed/source_observations.csv
           key: openligadb-state-${{ github.run_id }}
           restore-keys: |
             openligadb-state-
