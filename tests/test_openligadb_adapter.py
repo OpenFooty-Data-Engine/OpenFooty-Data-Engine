@@ -449,7 +449,9 @@ def test_shared_observations_preserve_duplicate_result_kind_and_order_rows():
     assert len(result_rows) == 3
     assert len({row["field_name"] for row in result_rows}) == 3
     half_time_rows = [
-        row for row in result_rows if row["field_name"].startswith("score:HalfTime:1:")
+        row for row in result_rows
+        if row["field_name"] == "score:HalfTime:1"
+        or row["field_name"].startswith("score:HalfTime:1:duplicate:")
     ]
     assert len(half_time_rows) == 2
     preserved_scores = {
@@ -460,3 +462,90 @@ def test_shared_observations_preserve_duplicate_result_kind_and_order_rows():
         for row in half_time_rows
     }
     assert preserved_scores == {(2, 0), (0, 0)}
+
+
+def test_parser_version_migration_rebuilds_shared_observations_without_refetch(tmp_path):
+    matches = [{
+        "matchID": 87412,
+        "matchDateTimeUTC": "2026-10-13T19:00:00Z",
+        "matchIsFinished": True,
+        "team1": {"teamId": 1, "teamName": "Viking"},
+        "team2": {"teamId": 2, "teamName": "FC Bayern München"},
+        "matchResults": [
+            {
+                "resultID": 129519,
+                "resultTypeKind": "HalfTime",
+                "resultOrderID": 1,
+                "pointsTeam1": 2,
+                "pointsTeam2": 0,
+            },
+            {
+                "resultID": 129520,
+                "resultTypeKind": "HalfTime",
+                "resultOrderID": 1,
+                "pointsTeam1": 0,
+                "pointsTeam2": 0,
+            },
+        ],
+    }]
+    store = CsvStore(tmp_path / "csv")
+    provider_rows = parse_match_observations(
+        _league("ucl"), matches, retrieved_at_utc="2026-11-22T15:19:25Z"
+    )
+    store.upsert(
+        "provider_match_observations",
+        provider_rows,
+        ("source_id", "league_shortcut", "league_season", "match_id"),
+    )
+
+    # Simulate the legacy flattened ledger: the second duplicate overwrote
+    # the first under the old shared-observation field key.
+    legacy_rows = parse_shared_observations(provider_rows)
+    legacy_half_time = next(
+        row for row in legacy_rows if row["field_name"] == "score:HalfTime:1"
+    )
+    legacy_half_time = dict(legacy_half_time)
+    legacy_half_time["observed_value"] = json.dumps(matches[0]["matchResults"][1])
+    store.upsert("source_observations", [legacy_half_time], ("observation_id",))
+
+    state_path = tmp_path / "cache" / "state.json"
+    state_path.parent.mkdir(parents=True, exist_ok=True)
+    state_path.write_text(json.dumps({
+        "last_changed": {
+            "ucl:2026": {
+                "current_group_id": "1",
+                "last_changed": "2026-11-20T10:00:00Z",
+            }
+        },
+        "supplemental_versions": {"ucl:2026": 1},
+        "parser_version": "1",
+    }), encoding="utf-8")
+
+    calls = []
+
+    def fake_fetch(path):
+        calls.append(path)
+        if path == "/getavailableleagues/2026":
+            return [_league("ucl")]
+        if path == "/getresulttypes":
+            return []
+        if path == "/getcurrentgroup/ucl":
+            return {"groupOrderID": 1}
+        if path == "/getlastchangedate/ucl/2026/1":
+            return "2026-11-20T10:00:00Z"
+        raise AssertionError(f"unexpected provider fetch during local parser migration: {path}")
+
+    report = OpenLigaDBAdapter(fetcher=fake_fetch, sleeper=lambda _: None).collect(
+        store, state_path=state_path
+    )
+
+    assert "/getmatchdata/ucl/2026" not in calls
+    result_rows = [
+        row for row in store.read("source_observations")
+        if row["dataset"] == "results"
+        and row["entity_key"] == "openligadb:ucl:2026:87412"
+    ]
+    assert len(result_rows) == 2
+    assert {json.loads(row["observed_value"])["pointsTeam1"] for row in result_rows} == {0, 2}
+    assert report["records_seen"] == 0
+    assert json.loads(state_path.read_text(encoding="utf-8"))["parser_version"] == "2"
