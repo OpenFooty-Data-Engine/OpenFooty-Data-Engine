@@ -374,7 +374,7 @@ def test_offline_identity_and_audit_changes_do_not_launch_live_source_jobs() -> 
 
 def test_collection_diagnostics_publish_append_only_to_dedicated_branch():
     workflow = _workflow("collect-football-data.yml")
-    assert "permissions:\\n  contents: write" in workflow
+    assert "permissions:\n  contents: write" in workflow
     assert "id: run_report" in workflow
     assert "id: run_report_publication" in workflow
     assert "github.ref == 'refs/heads/main'" in workflow
