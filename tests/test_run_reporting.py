@@ -1,0 +1,117 @@
+import json
+from pathlib import Path
+
+from jsonschema import Draft202012Validator
+
+from openfooty.run_reporting import build_run_report, render_run_markdown, write_run_report
+
+
+ROOT = Path(__file__).resolve().parents[1]
+SCHEMA = ROOT / "schemas" / "collection_run_report.v1.schema.json"
+
+
+def _report(tmp_path, job_status="success", outcomes=None):
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data" / "current_season_coverage.json").write_text('{"summary": {}}')
+    return build_run_report(
+        metadata={
+            "run_id": "12345",
+            "run_attempt": 1,
+            "workflow": "Collect Football Data",
+            "event": "schedule",
+            "commit_sha": "abc123",
+            "ref": "refs/heads/main",
+            "started_at_utc": "2026-11-23T20:30:00Z",
+            "finished_at_utc": "2026-11-23T20:31:00Z",
+            "job_status": job_status,
+            "generated_at_utc": "2026-11-23T20:31:01Z",
+        },
+        source_controls={
+            "global": {"enabled": True},
+            "sources": {
+                "openfootball": {
+                    "enabled": True,
+                    "allowed_operations": ["collection"],
+                    "rights_status": "approved_public_source",
+                },
+                "openligadb": {
+                    "enabled": False,
+                    "allowed_operations": [],
+                    "rights_status": "public_api",
+                },
+            },
+        },
+        step_outcomes=outcomes or [
+            {"step_id": "openfootball", "status": "success", "source_id": "openfootball",
+             "operation": "collection", "requests_attempted": 2, "requests_succeeded": 2,
+             "records_observed": 380},
+            {"step_id": "openligadb", "status": "skipped", "source_id": "openligadb",
+             "operation": "collection"},
+        ],
+        evidence_paths=["data/current_season_coverage.json", "data/missing.json"],
+        root=tmp_path,
+    )
+
+
+def test_run_report_matches_versioned_schema(tmp_path):
+    report = _report(tmp_path)
+    schema = json.loads(SCHEMA.read_text())
+    Draft202012Validator.check_schema(schema)
+    Draft202012Validator(schema).validate(report)
+
+
+def test_skipped_source_is_partial_not_successful_empty_collection(tmp_path):
+    report = _report(tmp_path)
+    assert report["status"] == "PARTIAL"
+    assert report["summary"]["steps_skipped"] == 1
+    assert report["sources"][1]["enabled"] is False
+    assert "not a successful empty collection" in report["limitations"][0]
+
+
+def test_cancelled_job_is_never_reported_as_success(tmp_path):
+    report = _report(tmp_path, job_status="cancelled", outcomes=[
+        {"step_id": "openfootball", "status": "success"},
+        {"step_id": "openligadb", "status": "cancelled"},
+    ])
+    assert report["status"] == "CANCELLED"
+    assert report["summary"]["steps_cancelled"] == 1
+
+
+def test_failed_step_is_reported_as_failed(tmp_path):
+    report = _report(tmp_path, job_status="failure", outcomes=[
+        {"step_id": "openfootball", "status": "failure"},
+    ])
+    assert report["status"] == "FAILED"
+
+
+def test_missing_evidence_is_explicit_and_hashes_are_sha256(tmp_path):
+    report = _report(tmp_path)
+    available, missing = report["evidence"]
+    assert available["available"] is True
+    assert len(available["sha256"]) == 64
+    assert missing["available"] is False
+    assert report["summary"]["evidence_files_missing"] == 1
+
+
+def test_uninstrumented_counts_remain_null_not_zero(tmp_path):
+    report = _report(tmp_path)
+    assert report["steps"][0]["requests_attempted"] == 2
+    assert report["steps"][1]["requests_attempted"] is None
+    assert report["summary"]["provider_requests_attempted"] is None
+    assert report["summary"]["records_observed"] is None
+
+
+def test_markdown_is_deterministic_and_includes_partial_status(tmp_path):
+    report = _report(tmp_path)
+    first = render_run_markdown(report)
+    second = render_run_markdown(report)
+    assert first == second
+    assert "**Status:** PARTIAL" in first
+    assert "SKIPPED" in first
+
+
+def test_write_run_report_creates_json_and_markdown(tmp_path):
+    report = _report(tmp_path)
+    json_path, markdown_path = write_run_report(report, tmp_path / "reports")
+    assert json.loads(json_path.read_text()) == report
+    assert markdown_path.read_text() == render_run_markdown(report)

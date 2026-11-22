@@ -126,6 +126,13 @@ def main() -> None:
     coverage_parser.add_argument("--season", default="2026-27")
     coverage_parser.add_argument("--freshness-days", type=int, default=21)
 
+    run_report_parser = subparsers.add_parser(
+        "run-report",
+        help="Write a deterministic per-run JSON manifest and Markdown diagnostics summary",
+    )
+    run_report_parser.add_argument("--data-dir", default="data/processed")
+    run_report_parser.add_argument("--output-dir", default="data/processed")
+
     schedule_diff_parser = subparsers.add_parser(
         "schedule-diff",
         help="Compare two local raw schedule snapshots without making provider requests",
@@ -454,6 +461,77 @@ def main() -> None:
             "report": str(output_path),
             "summary": report["summary"],
         }, sort_keys=True))
+    elif args.command == "run-report":
+        import os
+        from datetime import datetime, timezone
+
+        from . import __version__
+        from .run_reporting import build_run_report, write_run_report
+
+        controls_path = Path("config/source_controls.json")
+        controls = json.loads(controls_path.read_text(encoding="utf-8"))
+        openfootball_enabled = os.environ.get("OPENFOOTBALL_ENABLED", "true").lower() == "true"
+        openligadb_enabled = os.environ.get("OPENLIGADB_ENABLED", "true").lower() == "true"
+
+        def step_state(enabled: bool, outcome: str) -> str:
+            return outcome.lower() if enabled else "skipped"
+
+        steps = [
+            {
+                "step_id": "openfootball_collection",
+                "status": step_state(openfootball_enabled, os.environ.get("OPENFOOTBALL_OUTCOME", "unknown")),
+                "source_id": "openfootball",
+                "operation": "collection",
+            },
+            {
+                "step_id": "openligadb_collection",
+                "status": step_state(openligadb_enabled, os.environ.get("OPENLIGADB_OUTCOME", "unknown")),
+                "source_id": "openligadb",
+                "operation": "collection",
+            },
+            {
+                "step_id": "current_season_coverage",
+                "status": os.environ.get("COVERAGE_OUTCOME", "unknown").lower(),
+                "source_id": None,
+                "operation": "reporting",
+            },
+        ]
+        metadata = {
+            "run_id": os.environ.get("GITHUB_RUN_ID", "local"),
+            "run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT", "1"),
+            "workflow": os.environ.get("GITHUB_WORKFLOW", "local"),
+            "event": os.environ.get("GITHUB_EVENT_NAME", "local"),
+            "commit_sha": os.environ.get("GITHUB_SHA", "unknown"),
+            "ref": os.environ.get("GITHUB_REF", "unknown"),
+            "started_at_utc": os.environ.get("RUN_STARTED_AT_UTC"),
+            "finished_at_utc": datetime.now(timezone.utc).isoformat(),
+            "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+            "job_status": os.environ.get("JOB_STATUS", "unknown"),
+            "parser_version": __version__,
+        }
+        evidence = [
+            "collection_audit.json",
+            "current_season_coverage.json",
+            "openligadb_collection_report.json",
+            "openligadb_roster_audit.json",
+        ]
+        report = build_run_report(
+            metadata=metadata,
+            source_controls=controls,
+            step_outcomes=steps,
+            evidence_paths=evidence,
+            root=args.data_dir,
+        )
+        json_path, markdown_path = write_run_report(report, args.output_dir)
+        print(json.dumps({
+            "status": report["status"],
+            "json_report": str(json_path),
+            "markdown_report": str(markdown_path),
+            "summary": report["summary"],
+        }, indent=2, sort_keys=True))
+        print(markdown_path.read_text(encoding="utf-8"))
+        if report["status"] in {"FAILED", "CANCELLED", "INCOMPLETE"}:
+            raise SystemExit(1)
     elif args.command == "schedule-diff":
         from .schedule_freshness import compare_schedule_files
 
