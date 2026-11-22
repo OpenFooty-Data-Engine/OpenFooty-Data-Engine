@@ -210,6 +210,18 @@ def test_committed_official_season_packet_matches_replicated_sample_scope():
             "tournament_names": ["Mozzart Bet Superliga"],
             "competition_names": ["Mozzart Bet Superliga"],
         },
+        "883": {
+            "country_alpha2": "NX",
+            "competition_native_id": "200",
+            "tournament_names": ["Premiership"],
+            "competition_names": ["NIFL Premiership"],
+        },
+        "9949": {
+            "country_alpha2": "GH",
+            "competition_native_id": "1191",
+            "tournament_names": ["Premier League"],
+            "competition_names": ["Ghana Premier League"],
+        },
     }
 
     accepted, digest = validate_external_season_evidence(
@@ -230,6 +242,8 @@ def test_committed_official_season_packet_matches_replicated_sample_scope():
         "219": "2026/27",
         "207": "2026/27",
         "1107": "2026/27",
+        "883": "2026/27",
+        "9949": "2026/27",
     }
     assert {
         tournament_id: item["season_label"]
