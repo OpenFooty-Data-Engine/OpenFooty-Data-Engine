@@ -145,11 +145,11 @@ country in the 1,001-event manifest:
 - `4429` — Uzbekistan Super League (2026)
 - `193725` — Liga A2 Amateur (2026/27)
 
-The successful 2026-11-22 replicated audit #45027442772 confirmed the first
-seventeen records. The Uzbekistan and Malaysia records were added after that
-run and await the next replicated audit. The India and Honduras additions
-resolved four queue items in total: two competition identities and two
-competition-season identities.
+The successful 2026-11-22 replicated audit #45028990320 confirmed all
+nineteen records. The Uzbekistan and Malaysia additions resolved four queue
+items in total: two competition identities and two competition-season
+identities. The audit retained source independence as unknown for all nineteen
+records and made zero provider requests.
 None of these records proves source independence.
 
 Evidence-packet changes do not launch a separate push-triggered audit. They are
