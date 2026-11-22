@@ -13,6 +13,7 @@ SCHEMAS = {
     "collection_audit": ROOT / "schemas" / "collection_audit.v4.schema.json",
     "coverage": ROOT / "schemas" / "current_season_coverage.v1.schema.json",
     "source_qualification": ROOT / "schemas" / "source_qualification_report.v1.schema.json",
+    "openfootapi_public_demo": ROOT / "schemas" / "openfootapi_public_demo_probe.v1.schema.json",
 }
 
 
@@ -171,5 +172,21 @@ def test_source_qualification_schema_rejects_model_use_authorization():
         "limitations": [],
     }
     schema = json.loads(SCHEMAS["source_qualification"].read_text(encoding="utf-8"))
+    validator = Draft202012Validator(schema)
+    assert list(validator.iter_errors(report))
+
+
+
+def test_openfootapi_public_demo_probe_evidence_matches_versioned_schema():
+    report_path = ROOT / "diagnostics" / "openfootapi_public_demo_probe_2026-11-18.json"
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    _validate_report("openfootapi_public_demo", report)
+
+
+def test_openfootapi_probe_schema_rejects_model_use_authorization():
+    report_path = ROOT / "diagnostics" / "openfootapi_public_demo_probe_2026-11-18.json"
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    report["model_use_authorized"] = True
+    schema = json.loads(SCHEMAS["openfootapi_public_demo"].read_text(encoding="utf-8"))
     validator = Draft202012Validator(schema)
     assert list(validator.iter_errors(report))
