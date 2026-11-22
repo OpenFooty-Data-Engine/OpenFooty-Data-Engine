@@ -139,7 +139,7 @@ def test_kickoff_comparison_normalizes_utc_offsets_and_flags_near_matches():
 
     manifest, records = _inputs(
         _evidence("publisher-a", "family-a", "Friday 20 November 2026, 22:15 Argentina local time (UTC-03:00)"),
-        _evidence("publisher-b", "family-b", "Saturday 21 November 2026, 3:15 AM AEDT"),
+        _evidence("publisher-b", "family-b", "Saturday 21 November 2026, 12:15 PM AEDT"),
         field="kickoff_utc",
     )
     report = build_crosscheck_report(manifest, records)
