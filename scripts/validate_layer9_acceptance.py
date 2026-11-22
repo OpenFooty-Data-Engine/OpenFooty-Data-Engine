@@ -81,6 +81,14 @@ def validate_layer9_acceptance(
         "identity_register_retains_original_hashes": not missing_register_hashes,
         "six_field_verification_records_exist": bool(records) and not malformed_records,
         "cross_source_candidates_are_held_not_promoted": not malformed_pairs,
+        "cross_source_verification_has_real_evidence": (
+            crosscheck.get("eligible_event_context_observations", 0) > 0
+            and bool(crosscheck["pairs"])
+            and any(
+                pair.get("field_comparison_count", 0) > 0
+                for pair in crosscheck["pairs"]
+            )
+        ),
         "canonical_ingestion_and_prediction_remain_disabled": crosscheck_safety,
     }
     passed = all(checks.values())
