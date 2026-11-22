@@ -100,6 +100,18 @@ PREMIER_LEAGUE_2026_ALIASES = {
     "Nott'm Forest": "Nottingham Forest",
     "Notts Forest": "Nottingham Forest",
     "Spurs": "Tottenham Hotspur",
+    # Exact provider-native 2026/27 names observed in the retained OpenLigaDB
+    # catalogue; these map to the official season register, not fuzzy matches.
+    "Brentford F.C.": "Brentford",
+    "Chelsea FC": "Chelsea",
+    "Crystal Palace FC": "Crystal Palace",
+    "Everton FC": "Everton",
+    "FC Arsenal": "Arsenal",
+    "FC Liverpool": "Liverpool",
+    "Fulham FC": "Fulham",
+    "Manchester United FC": "Manchester United",
+    "Newcastle United FC": "Newcastle United",
+    "Tottenham Hotspur FC": "Tottenham Hotspur",
 }
 
 BUNDESLIGA_2026_REFERENCE_ID = "bundesliga-2026-27-official-clubs"
@@ -136,6 +148,7 @@ BUNDESLIGA_2026_ALIASES = {
     "Schalke": "FC Schalke 04",
     "Schalke 04": "FC Schalke 04",
     "Elversberg": "SV Elversberg",
+    "SV 07 Elversberg": "SV Elversberg",
     "Paderborn": "SC Paderborn 07",
     "Augsburg": "FC Augsburg",
     "Frankfurt": "Eintracht Frankfurt",
