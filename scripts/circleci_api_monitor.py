@@ -81,13 +81,19 @@ def collect_failed_step_names(project_parts: list[str], job_number, token: str):
     return failed
 
 
+def project_slug() -> str:
+    """Resolve the current CircleCI project, allowing an explicit override."""
+    explicit_slug = os.environ.get("CIRCLECI_PROJECT_SLUG", "").strip()
+    if explicit_slug:
+        return explicit_slug
+    owner = os.environ.get("CIRCLE_PROJECT_USERNAME", "jacksonader003-ship-it").strip()
+    project = os.environ.get("CIRCLE_PROJECT_REPONAME", "OpenFooty-Data-Engine").strip()
+    return f"gh/{owner}/{project}"
+
+
 def main() -> int:
     token = os.environ.get("CIRCLECI_API_TOKEN", "").strip()
-    default_slug = "gh/{}/{}".format(
-        os.environ.get("CIRCLE_PROJECT_USERNAME", "jacksonader003-ship-it").strip(),
-        os.environ.get("CIRCLE_PROJECT_REPONAME", "OpenFooty-Data-Engine").strip(),
-    )
-    slug = os.environ.get("CIRCLECI_PROJECT_SLUG", default_slug).strip()
+    slug = project_slug()
     branch = os.environ.get("CIRCLECI_BRANCH", os.environ.get("CIRCLE_BRANCH", "main")).strip()
     limit = min(max(int(os.environ.get("CIRCLECI_PIPELINE_LIMIT", "15")), 1), 50)
     if not token:

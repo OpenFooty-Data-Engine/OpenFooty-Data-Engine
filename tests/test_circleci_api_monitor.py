@@ -85,19 +85,18 @@ def test_failed_step_collection_skips_invalid_project_or_missing_job(monkeypatch
         ["gh", "org", "repo"], None, "read-token"
     ) == []
 
+
 def test_default_project_slug_uses_current_circleci_repository(monkeypatch):
     monkeypatch.delenv("CIRCLECI_PROJECT_SLUG", raising=False)
     monkeypatch.setenv("CIRCLE_PROJECT_USERNAME", "jacksonader003-ship-it")
     monkeypatch.setenv("CIRCLE_PROJECT_REPONAME", "OpenFooty-Data-Engine")
 
-    default_slug = "gh/{}/{}".format(
-        __import__("os").environ["CIRCLE_PROJECT_USERNAME"],
-        __import__("os").environ["CIRCLE_PROJECT_REPONAME"],
-    )
-    assert default_slug == "gh/jacksonader003-ship-it/OpenFooty-Data-Engine"
+    assert monitor.project_slug() == "gh/jacksonader003-ship-it/OpenFooty-Data-Engine"
 
 
-def test_explicit_circleci_project_slug_overrides_default(monkeypatch):
+def test_explicit_circleci_project_slug_overrides_repository_metadata(monkeypatch):
     monkeypatch.setenv("CIRCLECI_PROJECT_SLUG", "gh/custom-owner/custom-repo")
-    assert __import__("os").environ["CIRCLECI_PROJECT_SLUG"] == "gh/custom-owner/custom-repo"
+    monkeypatch.setenv("CIRCLE_PROJECT_USERNAME", "jacksonader003-ship-it")
+    monkeypatch.setenv("CIRCLE_PROJECT_REPONAME", "OpenFooty-Data-Engine")
 
+    assert monitor.project_slug() == "gh/custom-owner/custom-repo"
