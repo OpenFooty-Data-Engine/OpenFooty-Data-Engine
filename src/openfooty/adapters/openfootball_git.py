@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import subprocess
+import time
 from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath
 from typing import Any
@@ -17,9 +18,19 @@ class OpenFootballGitSource:
     REPOSITORY_URL = "https://github.com/openfootball/football.json.git"
     SOURCE_ID = "openfootball_football_json"
 
-    def __init__(self, cache_root: str | Path = "data/cache/sources"):
+    def __init__(
+        self,
+        cache_root: str | Path = "data/cache/sources",
+        *,
+        max_attempts: int = 3,
+        sleeper=time.sleep,
+    ):
+        if max_attempts < 1:
+            raise ValueError("max_attempts must be at least 1")
         self.cache_root = Path(cache_root)
         self.repository_dir = self.cache_root / "openfootball-football-json"
+        self.max_attempts = max_attempts
+        self.sleeper = sleeper
 
     @staticmethod
     def validate_relative_path(path: str) -> PurePosixPath:
@@ -33,16 +44,25 @@ class OpenFootballGitSource:
         return relative
 
     def _run_git(self, arguments: list[str]) -> None:
-        try:
-            subprocess.run(
-                ["git", *arguments],
-                check=True,
-                capture_output=True,
-                text=True,
-                timeout=180,
-            )
-        except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as error:
-            raise SourceFetchError(f"Public Git source retrieval failed: {error}") from error
+        last_error = None
+        for attempt in range(self.max_attempts):
+            try:
+                subprocess.run(
+                    ["git", *arguments],
+                    check=True,
+                    capture_output=True,
+                    text=True,
+                    timeout=180,
+                )
+                return
+            except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as error:
+                last_error = error
+                if attempt + 1 < self.max_attempts:
+                    delay = min(2 ** attempt, 8)
+                    self.sleeper(delay)
+        raise SourceFetchError(
+            f"Public Git source retrieval failed after {self.max_attempts} attempts: {last_error}"
+        ) from last_error
 
     def prepare_season(self, season_folder: str, ref: str = "master") -> None:
         folder = PurePosixPath(season_folder)
