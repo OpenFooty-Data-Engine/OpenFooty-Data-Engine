@@ -10,8 +10,6 @@ on:
       - "src/openfooty/identity_resolution.py"
       - "scripts/build_identity_resolution_queue.py"
       - "tests/test_identity_resolution.py"
-      - "tests/test_identity_resolution_cli.py"
-      - ".github/workflows/stratified-fixture-audit.yml"
   workflow_dispatch:
     inputs:
       source_run_id:
