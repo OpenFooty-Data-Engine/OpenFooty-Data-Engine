@@ -348,6 +348,47 @@
       "reviewer": "OpenFooty-Data-Engine research agent",
       "reviewed_at_utc": "2026-11-22T13:24:10Z",
       "evidence_note": "The official Liga Hondubet article dated 20 November 2026 explicitly identifies Jornada 15 of the Torneo Apertura 2026 and lists both sampled fixtures for 21 November: Génesis vs Independiente (event 17487332) and Estrella Roja vs Lobos UPNFM (event 17487339). The official Genesis–Club Atlético Independiente match report https://www.lnphn.com/2026/11/21/remontada-con-perfume-a-postemporada-para-el-genesis-que-saca-triunfo-clave confirms the first event result. The league's official homepage identifies Liga Hondubet as the official league brand. This confirms the phase-specific competition-season identity only; upstream data independence remains unknown."
+    },
+    {
+      "source_native_tournament_id": "4429",
+      "source_native_competition_id": "772",
+      "source_native_tournament_name": "Super League",
+      "source_native_competition_name": "Uzbekistan Super League",
+      "canonical_competition_name": "Uzbekistan Super League",
+      "competition_relationship": "exact_name",
+      "country_alpha2": "UZ",
+      "season_label": "2026",
+      "publisher_name": "Uzbekistan Professional Football League (UzPFL)",
+      "publisher_type": "league",
+      "source_family_id": "official:pfl.uz",
+      "source_url": "https://pfl.uz/news/superliga-xorazm-buxoro-bilan-durang-qayd-etdi",
+      "retrieved_at_utc": "2026-11-22T13:40:12Z",
+      "official_source_verified": true,
+      "review_status": "accepted",
+      "reviewer": "OpenFooty-Data-Engine research agent",
+      "reviewed_at_utc": "2026-11-22T13:40:12Z",
+      "evidence_note": "The official PFL.UZ match report dated 21 November 2026 identifies the Uzbekistan Super League (Superliga) 28th-round fixture Xorazm vs Buxoro and records the 0-0 result, matching sampled event 15462355 (PFK Xorazm vs FC Buxoro). The official PFL announcement https://pfl.uz/en/news/superleague-2026-official-draw-is-done explicitly identifies the Superleague-2026 season, and the official 2026 Superliga regulations at https://cdn.pfl.uz/match/fe576059-4e69-4fe3-a120-9d074f136660-eccf5e2d-b8c6-4a28-889c-f19d7e1a6055.pdf state that the regulations govern the 2026-year Superliga competition. This supports the calendar-year 2026 competition-season identity only; it does not establish upstream data independence."
+    },
+    {
+      "source_native_tournament_id": "193725",
+      "source_native_competition_id": "36439",
+      "source_native_tournament_name": "Liga A2, Zone Two",
+      "source_native_competition_name": "Liga A2",
+      "canonical_competition_name": "Liga A2 Amateur",
+      "competition_relationship": "documented_alias",
+      "competition_alias_basis": "The official Amateur Football League (AFL) identifies Liga A2 Amateur 2026/2027 as the competition it organizes. Its official fixture page and 6 November 2026 schedule list Johor Darul Ta'zim Academy vs KGKU FC in the Central zone on 21 November at 16:45, matching sampled event 17544708; KGKU FC is the official schedule abbreviation for the sampled provider name Kampong Ku FC. The provider's 'Liga A2' is the short label for the official 'Liga A2 Amateur' competition.",
+      "country_alpha2": "MY",
+      "season_label": "2026/27",
+      "publisher_name": "Amateur Football League (AFL), Malaysia",
+      "publisher_type": "competition_organizer",
+      "source_family_id": "official:the-afl.my",
+      "source_url": "https://the-afl.my/match-fixtures/",
+      "retrieved_at_utc": "2026-11-22T13:41:56Z",
+      "official_source_verified": true,
+      "review_status": "accepted",
+      "reviewer": "OpenFooty-Data-Engine research agent",
+      "reviewed_at_utc": "2026-11-22T13:41:56Z",
+      "evidence_note": "The official AFL match-fixtures page lists Johor Darul Ta'zim Academy vs KGKU FC on 21 November 2026 at 16:45 at Stadium Taman Ungku Tun Aminah, matching sampled event 17544708 (JDT Academy vs Kampong Ku FC; 08:45 UTC, equivalent to 16:45 Malaysia time). The official AFL announcement https://the-afl.my/18-pasukan-meriahkan-saingan-liga-a2-amateur-2026-2027/ dated 2 November 2026 identifies Liga A2 Amateur 2026/2027, states that the competition is organized by the Amateur Football League, and lists JDT Academy and KGKU FC among participating teams. The official schedule PDF https://the-afl.my/wp-content/uploads/2019/04/KEMASKINI-JADUAL-PERTANDINGAN-LIGA-A2-AMATEUR-20262027-KEMASKINI-6-NOVEMBER-2026.pdf lists the exact 21 November fixture in the Central zone. This supports the competition-season identity and documented short-name crosswalk only; it does not establish upstream data independence."
     }
   ]
 }

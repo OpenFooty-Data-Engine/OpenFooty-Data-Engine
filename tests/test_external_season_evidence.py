@@ -246,6 +246,18 @@ def test_committed_official_season_packet_matches_replicated_sample_scope():
             "tournament_names": ["Liga Nacional, Apertura"],
             "competition_names": ["Liga Hondubet, Apertura"],
         },
+        "4429": {
+            "country_alpha2": "UZ",
+            "competition_native_id": "772",
+            "tournament_names": ["Super League"],
+            "competition_names": ["Uzbekistan Super League"],
+        },
+        "193725": {
+            "country_alpha2": "MY",
+            "competition_native_id": "36439",
+            "tournament_names": ["Liga A2, Zone Two"],
+            "competition_names": ["Liga A2"],
+        },
     }
 
     accepted, digest = validate_external_season_evidence(
@@ -272,6 +284,8 @@ def test_committed_official_season_packet_matches_replicated_sample_scope():
         "46601": "2026",
         "38566": "2026/27",
         "17034": "Apertura 2026",
+        "4429": "2026",
+        "193725": "2026/27",
     }
     assert {
         tournament_id: item["season_label"]
