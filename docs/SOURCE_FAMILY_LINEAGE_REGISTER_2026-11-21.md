@@ -296,3 +296,20 @@ Sources: https://sportsapipro.com/terms
 5. Keep every unresolved source at `independence_status=unknown`; do not count it as independent.
 
 This register covers publishers used in the temporal-anomaly review only. It is not a completed lineage audit for all 548 sample events.
+
+
+## Superseding update — 22 November 2026
+
+The earlier "SportsAPI Pro upstream disclosure" technical resolution path that described scheduled match-detail probes is **withdrawn**. The user has explicitly instructed that OpenFooty must not contact SportsAPI Pro again without specific explicit permission.
+
+- `config/source_controls.json` now holds SportsAPI Pro OFF with no allowed operations.
+- Scheduled SportsAPI Pro freshness and match-detail workflows have been removed; only manual, switch-gated workflows remain.
+- Do not make API calls, disclosure requests, follow-ups or other external requests to SportsAPI Pro.
+- Previously retained qualification artifacts may be reused for offline analysis only.
+- This hold does not change the lineage result: all 76 publisher families in the 68-case packet remain `unknown` for technical independence, with zero verified independent families.
+
+## Event-specific upstream attribution — Nantes–Grenoble rescheduling
+
+The FC Nantes and Grenoble Foot 38 notices both attribute the rescheduling decision to the LFP, and the LFP's own notice confirms the change. The kickoff/status evidence from those notices is therefore grouped under the documented shared upstream family `lfp-official` for those fields only. This is not an independent-family qualification. See [the field-level lineage note](LAYER9_FIELD_LEVEL_UPSTREAM_LINEAGE_2026-11-22.md).
+
+The source-family register remains provisional. The eight other source-family pairs surfaced by the indexed cross-check engine remain unresolved and receive no independence credit until event-specific upstream evidence is found.
