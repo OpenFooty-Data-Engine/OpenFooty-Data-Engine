@@ -6,10 +6,11 @@ It never promotes identities or infers source independence.
 from __future__ import annotations
 
 from collections import defaultdict
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from itertools import combinations
 import hashlib
 import json
+import re
 import unicodedata
 from typing import Any
 
@@ -28,16 +29,94 @@ def normalize_value(value: object) -> str:
     return " ".join("".join(chars).split())
 
 
+_TIMEZONE_ABBREVIATIONS = {
+    "UTC": 0, "GMT": 0, "WET": 0, "WEST": 1, "BST": 1,
+    "CET": 1, "CEST": 2, "EET": 2, "EEST": 3,
+    "AST": -4, "ADT": -3, "EST": -5, "EDT": -4,
+    "CST": -6, "CDT": -5, "MST": -7, "MDT": -6,
+    "PST": -8, "PDT": -7, "AEST": 10, "AEDT": 11,
+    "ACST": 9.5, "ACDT": 10.5, "NZST": 12, "NZDT": 13,
+}
+
+
 def _utc(value: object) -> datetime | None:
+    """Parse only timestamps with an explicit UTC offset or known timezone."""
     if not isinstance(value, str) or not value.strip():
         return None
+    text = value.strip()
+    iso = re.search(
+        r"\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}"
+        r"(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})",
+        text,
+    )
+    if iso:
+        try:
+            return datetime.fromisoformat(
+                iso.group(0).replace("Z", "+00:00")
+            ).astimezone(timezone.utc)
+        except ValueError:
+            pass
+
+    date_match = re.search(r"\b(\d{1,2}\s+[A-Za-z]+\s+\d{4})\b", text)
+    time_match = re.search(r"\b(\d{1,2}:\d{2})\s*(AM|PM)?\b", text, re.I)
+    if not date_match or not time_match:
+        return None
     try:
-        parsed = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+        date_value = datetime.strptime(date_match.group(1), "%d %B %Y").date()
+    except ValueError:
+        try:
+            date_value = datetime.strptime(date_match.group(1), "%d %b %Y").date()
+        except ValueError:
+            return None
+    time_text = time_match.group(1)
+    meridiem = time_match.group(2)
+    try:
+        parsed_time = datetime.strptime(
+            time_text + (f" {meridiem.upper()}" if meridiem else ""),
+            "%I:%M %p" if meridiem else "%H:%M",
+        ).time()
     except ValueError:
         return None
-    if parsed.tzinfo is None or parsed.utcoffset() is None:
-        return None
-    return parsed.astimezone(timezone.utc)
+
+    offset_match = re.search(
+        r"\b(?:UTC|GMT)\s*([+-])\s*(\d{1,2}):?(\d{2})\b",
+        text,
+        re.I,
+    )
+    if offset_match:
+        minutes = int(offset_match.group(2)) * 60 + int(offset_match.group(3))
+        if offset_match.group(1) == "-":
+            minutes = -minutes
+        zone = timezone(timedelta(minutes=minutes))
+    else:
+        abbreviation = re.search(
+            r"\b(" + "|".join(_TIMEZONE_ABBREVIATIONS) + r")\b",
+            text.upper(),
+        )
+        if not abbreviation:
+            return None
+        zone = timezone(timedelta(hours=_TIMEZONE_ABBREVIATIONS[abbreviation.group(1)]))
+    return datetime.combine(date_value, parsed_time, tzinfo=zone).astimezone(timezone.utc)
+
+
+def _country_value(value: object) -> str:
+    text = str(value or "").strip()
+    if "," in text:
+        text = text.rsplit(",", 1)[1].strip()
+    return normalize_value(text)
+
+
+def _status_value(value: object) -> str | None:
+    normalized = normalize_value(value)
+    return {
+        "scheduled": "scheduled", "upcoming": "scheduled",
+        "notstarted": "scheduled", "not started": "scheduled",
+        "postponed": "postponed", "cancelled": "cancelled",
+        "canceled": "cancelled", "live": "live", "inplay": "live",
+        "in play": "live", "finished": "completed",
+        "completed": "completed", "full time": "completed",
+        "abandoned": "abandoned", "awarded": "awarded",
+    }.get(normalized)
 
 
 def _field_agreement(field: str, left: object, right: object) -> str:
@@ -51,10 +130,22 @@ def _field_agreement(field: str, left: object, right: object) -> str:
         if delta <= 3600:
             return "near_match_review"
         return "conflict"
-    a, b = normalize_value(left), normalize_value(right)
-    if not a or not b:
-        return "not_comparable"
-    return "agree" if a == b else "conflict"
+    if field in {"home_team", "away_team", "competition"}:
+        a, b = normalize_value(left), normalize_value(right)
+        if not a or not b:
+            return "not_comparable"
+        return "agree" if a == b else "name_variant_review"
+    if field == "country":
+        a, b = _country_value(left), _country_value(right)
+        if not a or not b:
+            return "not_comparable"
+        return "agree" if a == b else "conflict"
+    if field == "status":
+        a, b = _status_value(left), _status_value(right)
+        if not a or not b:
+            return "not_comparable"
+        return "agree" if a == b else "conflict"
+    return "not_comparable"
 
 
 def _evidence_key(item: dict[str, Any]) -> tuple[str, str, str]:
@@ -184,6 +275,11 @@ def build_crosscheck_report(
             for event in events
             for field in event["fields"].values()
         )
+        name_variants = sum(
+            field["agreement"] == "name_variant_review"
+            for event in events
+            for field in event["fields"].values()
+        )
         statuses = {
             evidence["independence_status"]
             for event in events
@@ -209,8 +305,9 @@ def build_crosscheck_report(
                 "agreements": agreements,
                 "conflicts": conflicts,
                 "near_matches_requiring_review": near_matches,
-                "priority_score": agreements * 3 + near_matches - conflicts * 2
-                + len(events) * 2,
+                "name_variants_requiring_review": name_variants,
+                "priority_score": agreements * 3 + near_matches + name_variants
+                - conflicts * 2 + len(events) * 2,
                 "review_required": True,
                 "promotion_permitted": False,
                 "events": sorted(events, key=lambda item: item["event_id"]),
