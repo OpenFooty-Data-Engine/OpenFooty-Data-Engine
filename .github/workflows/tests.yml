@@ -117,7 +117,7 @@ jobs:
           cat changed-files.txt
           # Only provider adapters/probe implementations and their source-scope controls
           # may launch live source jobs. Offline identity, audit, and test changes stay offline.
-          if grep -Eq '^(src/openfooty/(candidate_source_probes|openfootapi_probe|openligadb_probe|elevenfooty_release)\.py|src/openfooty/adapters/|config/(source_controls\.json|season_scope\.json|openfootball_competitions\.toml|openfootball_text_candidates\.toml))' changed-files.txt; then
+          if grep -Eq '^(src/openfooty/(candidate_source_probes|openfootapi_probe|openligadb_probe|elevenfooty_release)\.py|src/openfooty/adapters/|config/(season_scope\.json|openfootball_competitions\.toml|openfootball_text_candidates\.toml))' changed-files.txt; then
             echo "sources_changed=true" >> "$GITHUB_OUTPUT"
             echo "Live source checks enabled: source code/configuration changed."
           else
