@@ -1,11 +1,7 @@
 name: SportsAPI Pro schedule freshness monitor
 
 on:
-  schedule:
-    # Two captures on the same UTC date make a comparable pair.
-    # Run off the top of the hour to reduce documented schedule-delivery delays/drops.
-    # Full pagination is capped at 30 requests per run (60/day); the separate 12:17 UTC match-detail probe uses at most 40, for a scheduled maximum of 100/day.
-    - cron: "17 6,18 * * *"
+  workflow_dispatch:
 
 permissions:
   contents: read
