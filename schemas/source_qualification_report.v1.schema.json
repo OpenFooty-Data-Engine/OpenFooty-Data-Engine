@@ -1,0 +1,222 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openfooty.local/schemas/source_qualification_report.v1.schema.json",
+  "title": "OpenFooty source qualification report v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "report_id",
+    "generated_at_utc",
+    "source_id",
+    "operation",
+    "provider_requests_attempted",
+    "decision",
+    "canonical_ingestion",
+    "model_use_authorized",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "report_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "generated_at_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "operation": {
+      "enum": [
+        "qualification",
+        "local_file_qualification"
+      ]
+    },
+    "provider_requests_attempted": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "canonical_ingestion": {
+      "const": false
+    },
+    "model_use_authorized": {
+      "const": false
+    },
+    "decision": {
+      "enum": [
+        "QUALIFICATION_SAMPLES_CAPTURED",
+        "QUALIFICATION_INCOMPLETE",
+        "LOCAL_FILE_STRUCTURALLY_READ",
+        "LOCAL_FILE_EMPTY_OR_INVALID"
+      ]
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "requests_attempted": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "successful_responses": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "credential_configured": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "url",
+          "http_status",
+          "retrieved_at_utc",
+          "body_bytes",
+          "sha256",
+          "raw_file",
+          "validation",
+          "response_headers",
+          "transport_error"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "http_status": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 599
+          },
+          "retrieved_at_utc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "body_bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sha256": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "raw_file": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "validation": {
+            "type": "object"
+          },
+          "response_headers": {
+            "type": "object"
+          },
+          "transport_error": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "input_file_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "row_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "columns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source_identity": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "source_evidence_summary": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "request_policy": {
+      "type": "object"
+    },
+    "schedule_audit": {
+      "type": "object"
+    },
+    "pagination_integrity": {
+      "type": "object"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "qualification"
+          }
+        },
+        "required": [
+          "operation"
+        ]
+      },
+      "then": {
+        "required": [
+          "requests_attempted",
+          "successful_responses",
+          "results"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "local_file_qualification"
+          }
+        },
+        "required": [
+          "operation"
+        ]
+      },
+      "then": {
+        "required": [
+          "input_file_name",
+          "row_count",
+          "columns"
+        ]
+      }
+    }
+  ],
+  "additionalProperties": true
+}

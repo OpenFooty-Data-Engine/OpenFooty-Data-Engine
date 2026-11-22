@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SCHEMAS = {
     "collection_audit": ROOT / "schemas" / "collection_audit.v4.schema.json",
     "coverage": ROOT / "schemas" / "current_season_coverage.v1.schema.json",
+    "source_qualification": ROOT / "schemas" / "source_qualification_report.v1.schema.json",
 }
 
 
@@ -99,5 +100,76 @@ def test_report_schema_rejects_missing_top_level_summary(tmp_path):
     )
     report.pop("summary")
     schema = json.loads(SCHEMAS["coverage"].read_text(encoding="utf-8"))
+    validator = Draft202012Validator(schema)
+    assert list(validator.iter_errors(report))
+
+
+
+def test_source_qualification_report_matches_versioned_schema():
+    report = {
+        "schema_version": 1,
+        "report_id": "example_source_qualification",
+        "generated_at_utc": "2026-11-22T07:00:00Z",
+        "source_id": "example-source",
+        "operation": "qualification",
+        "canonical_ingestion": False,
+        "model_use_authorized": False,
+        "requests_attempted": 1,
+        "provider_requests_attempted": 1,
+        "successful_responses": 1,
+        "decision": "QUALIFICATION_SAMPLES_CAPTURED",
+        "results": [{
+            "name": "sample_endpoint",
+            "url": "https://example.invalid/fixtures",
+            "http_status": 200,
+            "retrieved_at_utc": "2026-11-22T07:00:00Z",
+            "body_bytes": 12,
+            "sha256": "a" * 64,
+            "raw_file": "sample_endpoint.raw",
+            "validation": {"valid": True},
+            "response_headers": {},
+            "transport_error": None,
+        }],
+        "limitations": ["A successful response does not establish source rights."],
+    }
+    _validate_report("source_qualification", report)
+
+
+def test_local_file_qualification_report_matches_versioned_schema():
+    report = {
+        "schema_version": 1,
+        "report_id": "football_data_local_csv_qualification",
+        "generated_at_utc": "2026-11-22T07:00:00Z",
+        "source_id": "football-data-co-uk",
+        "operation": "local_file_qualification",
+        "provider_requests_attempted": 0,
+        "input_file_name": "fixtures.csv",
+        "row_count": 1,
+        "columns": ["HomeTeam", "AwayTeam"],
+        "decision": "LOCAL_FILE_STRUCTURALLY_READ",
+        "canonical_ingestion": False,
+        "model_use_authorized": False,
+        "limitations": ["The local file was not independently verified."],
+    }
+    _validate_report("source_qualification", report)
+
+
+def test_source_qualification_schema_rejects_model_use_authorization():
+    report = {
+        "schema_version": 1,
+        "report_id": "unsafe_report",
+        "generated_at_utc": "2026-11-22T07:00:00Z",
+        "source_id": "example-source",
+        "operation": "local_file_qualification",
+        "provider_requests_attempted": 0,
+        "input_file_name": "fixtures.csv",
+        "row_count": 1,
+        "columns": ["HomeTeam"],
+        "decision": "LOCAL_FILE_STRUCTURALLY_READ",
+        "canonical_ingestion": False,
+        "model_use_authorized": True,
+        "limitations": [],
+    }
+    schema = json.loads(SCHEMAS["source_qualification"].read_text(encoding="utf-8"))
     validator = Draft202012Validator(schema)
     assert list(validator.iter_errors(report))

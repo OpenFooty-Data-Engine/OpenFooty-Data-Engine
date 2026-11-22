@@ -775,6 +775,7 @@ def probe_source(source_id: str, output_dir: Path, *, opener: Callable = urlopen
             item["validation"].get("success") is True for item in results
         )
     report = {
+        "schema_version": 1,
         "report_id": f"{source_id.replace('-', '_')}_qualification",
         "generated_at_utc": utc_now(), "source_id": source_id,
         "operation": "qualification", "canonical_ingestion": False,
@@ -936,6 +937,7 @@ def audit_football_data_csv(csv_path: Path, output_dir: Path, *,
         columns = reader.fieldnames or []
         count = sum(1 for _ in reader)
     report = {
+        "schema_version": 1,
         "report_id": "football_data_local_csv_qualification",
         "generated_at_utc": utc_now(), "source_id": "football-data-co-uk",
         "operation": "local_file_qualification", "provider_requests_attempted": 0,
