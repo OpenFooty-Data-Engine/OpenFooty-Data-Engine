@@ -62,18 +62,21 @@ jobs:
           command: |
             mkdir -p circleci-monitor
             if [ -z "${GH_REPORTS_TOKEN:-}" ]; then
-              publish_status=1
-              echo "GH_REPORTS_TOKEN is missing; GitHub report publishing did not run."
+              publish_status="skipped"
+              echo "GH_REPORTS_TOKEN is not configured; reports remain available as CircleCI artifacts."
             else
               set +e
               python scripts/publish_circleci_reports.py
-              publish_status=$?
+              publisher_exit=$?
               set -e
+              if [ "$publisher_exit" -eq 0 ]; then
+                publish_status="success"
+              else
+                publish_status="failure"
+              fi
             fi
-            if [ "$publish_status" -eq 0 ]; then
-              printf '{"status":"success"}\n' > circleci-monitor/publish-status.json
-            else
-              printf '{"status":"failure","exit_code":%s}\n' "$publish_status" > circleci-monitor/publish-status.json
+            printf '{"status":"%s"}\n' "$publish_status" > circleci-monitor/publish-status.json
+            if [ "$publish_status" = "failure" ]; then
               echo "GitHub report publishing failed; see this step output."
             fi
       - store_test_results:
@@ -91,11 +94,15 @@ jobs:
             ruff_status=$(python -c "import json; print(json.load(open('test-results/ruff-status.json'))['ruff_exit_code'])")
             monitor_status=$(python -c "import json; print(json.load(open('circleci-monitor/monitor-status.json'))['status'])")
             publish_status=$(python -c "import json; print(json.load(open('circleci-monitor/publish-status.json'))['status'])")
-            if [ "$pytest_status" -ne 0 ] || [ "$ruff_status" -ne 0 ] || [ "$monitor_status" != "success" ] || [ "$publish_status" != "success" ]; then
+            if [ "$pytest_status" -ne 0 ] || [ "$ruff_status" -ne 0 ] || [ "$monitor_status" != "success" ] || [ "$publish_status" = "failure" ]; then
               echo "Validation failed: pytest=$pytest_status, ruff=$ruff_status, monitor=$monitor_status, report_publishing=$publish_status"
               exit 1
             fi
-            echo "Tests, lint, CircleCI API monitoring, and GitHub report publishing passed."
+            if [ "$publish_status" = "skipped" ]; then
+              echo "Tests, lint, and CircleCI API monitoring passed; GitHub report publishing was skipped and reports remain as CircleCI artifacts."
+            else
+              echo "Tests, lint, CircleCI API monitoring, and GitHub report publishing passed."
+            fi
 
 workflows:
   build-and-test:

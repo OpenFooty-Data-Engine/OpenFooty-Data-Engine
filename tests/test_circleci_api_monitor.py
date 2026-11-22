@@ -100,3 +100,73 @@ def test_explicit_circleci_project_slug_overrides_repository_metadata(monkeypatc
     monkeypatch.setenv("CIRCLE_PROJECT_REPONAME", "OpenFooty-Data-Engine")
 
     assert monitor.project_slug() == "gh/custom-owner/custom-repo"
+
+def test_main_writes_current_repository_pipeline_and_job_statuses(
+    monkeypatch, tmp_path
+):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("CIRCLECI_API_TOKEN", "test-read-token")
+    monkeypatch.setenv("CIRCLE_PROJECT_USERNAME", "jacksonader003-ship-it")
+    monkeypatch.setenv("CIRCLE_PROJECT_REPONAME", "OpenFooty-Data-Engine")
+    monkeypatch.setenv("CIRCLE_BRANCH", "test/circleci-response-contract-20261122")
+    monkeypatch.delenv("CIRCLECI_PROJECT_SLUG", raising=False)
+    monkeypatch.delenv("CIRCLECI_BRANCH", raising=False)
+
+    def fake_get_json(url, token):
+        assert token == "test-read-token"
+        if "/project/gh/" in url and url.endswith("/pipeline?branch=test%2Fcircleci-response-contract-20261122"):
+            return {
+                "items": [{
+                    "id": "pipeline-1",
+                    "number": 42,
+                    "state": "created",
+                    "created_at": "2026-11-22T12:00:00Z",
+                    "vcs": {"revision": "abc123", "branch": "test/circleci-response-contract-20261122"},
+                }]
+            }
+        if "/pipeline/pipeline-1/workflow" in url:
+            return {
+                "items": [{
+                    "id": "workflow-1",
+                    "name": "build-and-test",
+                    "status": "success",
+                    "created_at": "2026-11-22T12:00:01Z",
+                    "stopped_at": "2026-11-22T12:01:00Z",
+                }]
+            }
+        if "/workflow/workflow-1/job" in url:
+            return {
+                "items": [{
+                    "id": "job-1",
+                    "name": "test",
+                    "job_number": 99,
+                    "status": "success",
+                    "type": "build",
+                    "web_url": "https://app.circleci.com/jobs/99",
+                }]
+            }
+        raise AssertionError(f"Unexpected CircleCI API URL: {url}")
+
+    monkeypatch.setattr(monitor, "get_json", fake_get_json)
+
+    assert monitor.main() == 0
+    report = __import__("json").loads(
+        (tmp_path / "circleci-monitor" / "circleci-status.json").read_text()
+    )
+    assert report["project_slug"] == "gh/jacksonader003-ship-it/OpenFooty-Data-Engine"
+    assert report["branch_filter"] == "test/circleci-response-contract-20261122"
+    assert report["pipeline_count"] == 1
+    assert report["pipelines"][0]["workflows"][0]["jobs"][0]["status"] == "success"
+    assert "Pipeline #42" in (
+        tmp_path / "circleci-monitor" / "README.md"
+    ).read_text()
+
+
+def test_main_refuses_to_claim_monitor_success_without_api_token(
+    monkeypatch, tmp_path
+):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.delenv("CIRCLECI_API_TOKEN", raising=False)
+
+    assert monitor.main() == 2
+    assert not (tmp_path / "circleci-monitor" / "circleci-status.json").exists()
