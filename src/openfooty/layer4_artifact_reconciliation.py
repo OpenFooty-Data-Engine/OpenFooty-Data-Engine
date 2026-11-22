@@ -276,7 +276,8 @@ def build_artifact_reconciliation(
             "openligadb_finished_flag_counts": dict(sorted(Counter(row.get("match_finished_flag") for row in right).items())),
             "openligadb_result_verification_status_counts": dict(sorted(Counter(row.get("result_verification_status") for row in right).items())),
             "result_availability_mismatch_count": sum(
-                left_case.get("result_observation_status") != right_case.get("result_observation_status")
+                (left_case.get("result_observation_status") == "result_present")
+                != (right_case.get("result_observation_status") == "result_present")
                 for case in reconciliation["cases"]
                 if (left_case := case.get("openfootball")) and (right_case := case.get("openligadb"))
             ),
