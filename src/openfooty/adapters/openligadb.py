@@ -9,8 +9,8 @@ from __future__ import annotations
 
 from ..source_control import require_source_operation
 
-import hashlib
 from collections import Counter
+import hashlib
 import json
 import random
 import time
@@ -190,7 +190,7 @@ def parse_shared_observations(match_rows: list[dict[str, str]]) -> list[dict[str
                 # occur. The native result ID is stable; the row index is a
                 # deterministic fallback when the provider omits that ID.
                 duplicate_id = result.get("resultID")
-                suffix = str(duplicate_id) if duplicate_id is not None else str(index)
+                suffix = f"{duplicate_id if duplicate_id is not None else 'missing'}:row:{index}"
                 field_name = f"{field_name}:duplicate:{suffix}"
             result_fields[field_name] = json.dumps(
                 result, sort_keys=True, ensure_ascii=False
