@@ -271,7 +271,8 @@ def test_openligadb_quarantine_collector_does_not_run_on_pull_request_updates() 
     assert "pull_request:" not in text
     collector = (ROOT / "src" / "openfooty" / "openligadb.py").read_text(encoding="utf-8")
     assert "require_source_operation" in collector
-    assert '"openligadb", "collection"' in collector
+    assert 'SOURCE_ID = "openligadb"' in collector
+    assert 'source_control.require_source_operation(SOURCE_ID, "collection"' in collector
 
 
 def test_voetbalinbelgie_collection_does_not_run_on_pull_request_updates() -> None:
