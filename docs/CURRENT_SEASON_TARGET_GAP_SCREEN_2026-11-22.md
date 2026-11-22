@@ -44,7 +44,9 @@ The RFEF page identifies the 2026/27 Segunda División season and links the full
 - Season dates: https://www.legab.it/news/ecco-le-date-della-serie-bkt-2026-2027
 - 2026/27 calendar announcement: https://www.legab.it/news/ecco-la-serie-bkt-2026-2027
 
-The official calendar page explicitly labels the season 2026/2027 and exposes current round fixtures/results. The official standings page explicitly labels the 2026/2027 season and displays overall, home and away standings. This is the clearest combined current-season fixtures/results/standings source among the five candidates in this screen.
+The official calendar page explicitly labels the season 2026/2027 and exposes current round fixtures/results. The official standings page explicitly labels the 2026/2027 season and displays overall, home and away standings.
+
+**Rights hold:** Lega B's published Terms and Conditions of Use (https://www.legab.it/termini-e-condizioni-duso) state that, unless otherwise specified, site content is protected by intellectual-property rights and any partial or complete reproduction requires prior written authorization from Lega B. The terms also warn that some data/statistics may be supplied by technology partners or data providers and remain subject to their rights and restrictions. The site's `/robots.txt` could not be retrieved in this screen, so automated-access policy is not established. Decision: keep Serie B at **DISCOVERED / HELD FOR REUSE PERMISSION**; do not scrape, download, archive or integrate its current-season content unless the relevant permission is already established through an applicable licence. No contact or permission request was sent.
 
 **French Ligue 2**
 - Official 2026/2027 fixtures calendar: https://ligue1.com/en/calendar/ligue2
@@ -65,8 +67,8 @@ CAF identifies the finals as 19 June–17 July 2027, hosted by Kenya, Tanzania a
 
 For each candidate, the following remain open:
 
-1. Review the site's current terms, licence and reuse restrictions.
-2. Inspect `robots.txt` and any documented automated-access policy.
+1. Review the site's current terms, licence and reuse restrictions. For Lega B, prior written authorization is expressly required for reproduction of site content; keep the source held absent an applicable licence.
+2. Inspect `robots.txt` and any documented automated-access policy. Lega B's robots.txt could not be retrieved during this screen; this is unknown, not permission.
 3. Establish whether the current-season page has stable structured data (JSON-LD, embedded JSON, downloadable CSV/PDF or documented public endpoint) without bypassing access controls.
 4. Record exact current-season competition/season identifiers and source-native team identifiers.
 5. Test a small, permitted current-season sample and preserve raw response/page evidence, URL, UTC retrieval timestamp and content hash.
