@@ -128,7 +128,7 @@
     "ordered_fixture_pairing_identity": "PASS_FOR_THIS_RETAINED_SNAPSHOT",
     "roster_name_crosswalk_coverage": "PASS_FOR_OBSERVED_TEAMS_ONLY",
     "kickoff_instant_verification": "NOT_VERIFIED",
-    "official_schedule_date_reconciliation": "PENDING_FOR_81_CALENDAR_DATE_OFFSETS",
+    "official_schedule_date_reconciliation": "72_OF_81_CONFIRMED_TO_OFFICIAL_DATES; 9_BUNDESLIGA_MATCHDAY_24_PENDING",
     "fixture_status_transition_verification": "NOT_VERIFIED",
     "natural_scheduled_collection": "NOT_VERIFIED",
     "collection_repeatability": "NOT_VERIFIED",
@@ -140,10 +140,71 @@
   "limitations": [
     "The retained artifact was triggered manually, not by the new 23:30 EAT schedule.",
     "OpenFootball has no timezone on any of the 686 Premier League/Bundesliga fixtures, so no UTC instant comparison is possible.",
-    "The 81 calendar-date offsets compare an OpenLigaDB UTC date with an OpenFootball local date; they are not automatically true schedule conflicts.",
+    "Of the 81 UTC-date versus OpenFootball-local-date offsets, 72 are confirmed to the official schedule date and nine Bundesliga Matchday 24 dates remain unresolved. This is calendar-date evidence only, not exact kickoff-instant verification.",
     "The embedded roster audit still reports all 686 provider fixtures held. The explicit current alias crosswalk maps all observed names to the official 2026/27 rosters, but the next natural collection must recompute the adapter audit using the current registry.",
     "The 111 finished-versus-result_not_reported differences are observation-status discrepancies, not proven state transitions.",
     "The prior official review of 57 of 66 date offsets applies to the 2026-11-17 artifact and must not be carried forward to this later snapshot.",
     "No source observations were changed, linked, promoted, or used for training or prediction."
-  ]
+  ],
+  "official_date_reconciliation": {
+    "reviewed_at": "2026-11-22",
+    "premier_league": {
+      "calendar_date_offsets": 47,
+      "confirmed_to_official_schedule": 47,
+      "unresolved": 0,
+      "evidence_groups": [
+        {
+          "matchweeks": "10-16",
+          "count": 31,
+          "reference": "https://www.premierleague.com/en/news/4675097/all-380-fixtures-for-season-2026-27",
+          "published": "2026-10-19"
+        },
+        {
+          "matchweeks": "21-23",
+          "count": 16,
+          "reference": "https://www.premierleague.com/en/news/4764482/fixture-amendments-for-premier-league-matches-in-january-and-early-february",
+          "published": "2026-11-19"
+        }
+      ]
+    },
+    "bundesliga": {
+      "calendar_date_offsets": 34,
+      "matchdays_12_to_18_confirmed_to_official_schedule": 25,
+      "matchday_24_unresolved": 9,
+      "confirmed_reference": "https://www.bundesliga.com/en/bundesliga/news/confirmed-kick-off-times-dates-2026-27-fixtures-23955/",
+      "matchday_references": [
+        "https://www.bundesliga.com/en/bundesliga/matchday/2026-2027/12",
+        "https://www.bundesliga.com/en/bundesliga/matchday/cn/13",
+        "https://www.bundesliga.com/en/bundesliga/matchday/cn/14",
+        "https://www.bundesliga.com/en/bundesliga/matchday/2026-2027/15",
+        "https://www.bundesliga.com/en/bundesliga/matchday/cn/16",
+        "https://www.bundesliga.com/en/bundesliga/matchday/2026-2027/17",
+        "https://www.bundesliga.com/en/bundesliga/matchday/cn/18"
+      ],
+      "unresolved_matchday_24_fixtures": [
+        "1. FC Union Berlin vs FC Augsburg",
+        "Bayer 04 Leverkusen vs TSG 1899 Hoffenheim",
+        "Borussia Mönchengladbach vs VfB Stuttgart",
+        "Eintracht Frankfurt vs Borussia Dortmund",
+        "FC Bayern München vs SC Freiburg",
+        "Hamburger SV vs SC Paderborn 07",
+        "FC Schalke 04 vs 1. FC Köln",
+        "SV 07 Elversberg vs RB Leipzig",
+        "SV Werder Bremen vs 1. FSV Mainz 05"
+      ],
+      "unresolved_date_values": {
+        "openfootball_local_date": "2027-03-03",
+        "openligadb_utc_calendar_date": "2027-03-02",
+        "note": "The DFL stated exact scheduling for the next round would be no later than the week beginning 2026-12-21."
+      },
+      "scheduling_status_reference": "https://www.bundesliga.com/en/bundesliga/news/confirmed-kick-off-times-dates-2026-27-fixtures-23955/"
+    },
+    "overall": {
+      "calendar_date_offsets": 81,
+      "confirmed_to_official_schedule": 72,
+      "unresolved": 9,
+      "confirmation_rate": 0.8889
+    },
+    "interpretation": "The official schedules confirm the OpenLigaDB UTC calendar dates for 72 of the 81 date offsets. The remaining nine Bundesliga Matchday 24 fixtures were not yet assigned exact dates in the official scheduling announcement. This validates calendar dates only; it does not verify exact kickoff instants or OpenFootball timezone provenance."
+  }
 }
