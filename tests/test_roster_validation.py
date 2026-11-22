@@ -149,3 +149,56 @@ def test_bundesliga_2026_roster_matches_official_register_with_aliases():
     assert summary["unexpected_teams"] == []
     assert len(audits) == 18
     assert all(row["roster_status"] == "ROSTER_MATCH" for row in audits)
+
+
+
+def test_premier_league_provider_native_names_match_2026_official_roster():
+    provider_names = (
+        "AFC Bournemouth", "Aston Villa", "Brentford F.C.",
+        "Brighton & Hove Albion", "Chelsea FC", "Coventry City",
+        "Crystal Palace FC", "Everton FC", "FC Arsenal", "FC Liverpool",
+        "Fulham FC", "Hull City", "Ipswich Town", "Leeds United",
+        "Manchester City", "Manchester United FC", "Newcastle United FC",
+        "Nottingham Forest", "Sunderland", "Tottenham Hotspur FC",
+    )
+    rows = [
+        _row(index + 1, team, provider_names[(index + 1) % len(provider_names)])
+        for index, team in enumerate(provider_names)
+    ]
+
+    summary, audits = audit_competition_roster(
+        rows,
+        expected_teams=PREMIER_LEAGUE_2026_TEAMS,
+        aliases=PREMIER_LEAGUE_2026_ALIASES,
+        reference_id=PREMIER_LEAGUE_2026_REFERENCE_ID,
+        reference_url=PREMIER_LEAGUE_2026_REFERENCE_URL,
+    )
+
+    assert summary["status"] == "PASS"
+    assert summary["missing_expected_teams"] == []
+    assert summary["unexpected_teams"] == []
+    assert all(row["roster_status"] == "ROSTER_MATCH" for row in audits)
+
+
+def test_bundesliga_provider_native_elversberg_name_matches_2026_roster():
+    provider_names = tuple(
+        "SV 07 Elversberg" if team == "SV Elversberg" else team
+        for team in BUNDESLIGA_2026_TEAMS
+    )
+    rows = [
+        _row(index + 1, team, provider_names[(index + 1) % len(provider_names)])
+        for index, team in enumerate(provider_names)
+    ]
+
+    summary, audits = audit_competition_roster(
+        rows,
+        expected_teams=BUNDESLIGA_2026_TEAMS,
+        aliases=BUNDESLIGA_2026_ALIASES,
+        reference_id=BUNDESLIGA_2026_REFERENCE_ID,
+        reference_url=BUNDESLIGA_2026_REFERENCE_URL,
+    )
+
+    assert summary["status"] == "PASS"
+    assert summary["missing_expected_teams"] == []
+    assert summary["unexpected_teams"] == []
+    assert all(row["roster_status"] == "ROSTER_MATCH" for row in audits)
