@@ -1,0 +1,47 @@
+# Layer 9 indexed cross-source verification
+
+## Goal
+
+Reduce the time spent locating useful cross-check evidence without weakening the Layer 9 rules in the project specification. The engine indexes retained evidence by fixture and field, groups observations by source family, and ranks source-family pairs for review.
+
+## Offline command
+
+`python scripts/build_identity_crosscheck_report.py --manifest PATH --records PATH --output PATH`
+
+Inputs are the already-retained private sample manifest and verification records. The command performs no HTTP requests, provider calls, scraping, or source discovery. The report is added to the private stratified audit artifact as `identity_crosscheck_candidates.json`.
+
+## Matching algorithm
+
+1. Validate that the verification records cover the exact manifest event IDs. Reject missing or duplicate IDs.
+2. Visit the six Layer 9 fields (home team, away team, competition, country, UTC kickoff, and status).
+3. Admit only evidence whose event context is explicitly `same_event` or `rescheduled_same_event`. Different-event, insufficient-context, and unassessed observations are excluded from pair comparisons.
+4. Group evidence by `source_family_id`, not by domain or source ID. If a family ID is missing, use an unresolved placeholder and retain unknown independence.
+5. Generate candidate pairs only between distinct source families for the same event and field. This indexed process avoids comparing every observation against every other observation across the full dataset.
+6. Compare normalized text without modifying original evidence. Compare kickoff timestamps as timezone-aware UTC instants: up to 60 seconds is agreement, up to one hour is a near-match requiring review, and larger differences are conflicts.
+7. Rank pairs by repeated event coverage, field agreement, near-matches and conflicts. The report retains source IDs, URLs, timestamps, event context, field values and each comparison.
+8. Award independent corroboration credit only when both source-family records already carry the explicit status `verified_independent`. Unknown lineage remains unknown.
+
+## Safety rules
+
+- Candidate generation is not identity adjudication.
+- No automatic identity promotion is performed; `automatic_identity_promotions` is always zero.
+- No candidate can change a canonical ID, original observation, conflict, or source-family status.
+- Two different domains, publishers, source IDs, or matching values do not prove independent upstream data.
+- Same-family sources never count as independent corroboration.
+- Near kickoff matches and disagreements are surfaced, never silently corrected.
+- The report keeps `canonical_ingestion=false` and `prediction_ready=false`.
+- Existing raw observations and hashes remain untouched.
+
+## How this speeds up the review
+
+Instead of manually opening every source record and trying to discover which sources overlap, reviewers receive a ranked list of the source-family pairs that have the most same-event evidence and the greatest field coverage. The highest-value pairs can be reviewed first for publisher/feed attribution. Repeated evidence is grouped, and source-family pairs with conflicts are made visible early.
+
+The algorithm accelerates evidence triage; it cannot manufacture missing evidence or prove technical independence. The unresolved queue must remain honest until the supporting source documentation and event-level checks are complete.
+
+## Acceptance tests
+
+`tests/test_identity_crosscheck.py` verifies Unicode-safe normalization, same-event filtering, distinct-family pairing, independence-credit rules, conflict preservation, timezone-aware kickoff comparison, and exact sample coverage. The workflow runs this report offline and uploads it with the private audit artifact.
+
+## Scope boundary
+
+This implementation uses only already-retained artifacts. It does not contact SportsAPI Pro or any other provider, change provider switches, request permissions, import historical seasons, promote a source, or enable training/prediction.
