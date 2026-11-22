@@ -130,6 +130,11 @@ def test_artifact_reconciliation_keeps_missing_timezone_unverified(tmp_path):
         "result_not_reported|finished_flag=false|result_missing": 20
     }
     assert report["comparisons"][0]["openligadb_result_verification_status_counts"] == {"unverified": 20}
+    assert report["comparisons"][0]["openfootball_result_availability_counts"] == {"result_not_reported": 20}
+    assert report["comparisons"][0]["openligadb_result_availability_counts"] == {"result_missing": 20}
+    assert report["comparisons"][0]["openligadb_finished_flag_counts"] == {"false": 20}
+    assert report["comparisons"][0]["result_availability_mismatch_count"] == 0
+    assert report["comparisons"][0]["unverified_openligadb_results_present_count"] == 0
     assert report["comparisons"][0]["provider_flag_result_inconsistencies"] == []
     assert report["comparisons"][0]["calendar_date_offset_counts_utc_minus_openfootball_local_date"] == {"0": 20}
     assert report["acceptance"]["fixture_status_transitions_verified"] is False
@@ -160,5 +165,6 @@ def test_finished_flag_false_with_after_90_score_is_reported_as_internal_inconsi
     inconsistencies = report["comparisons"][0]["provider_flag_result_inconsistencies"]
 
     assert len(inconsistencies) == 1
+    assert report["comparisons"][0]["result_availability_mismatch_count"] == 1
     assert inconsistencies[0]["score_after_90"] == {"home": 2, "away": 0}
     assert inconsistencies[0]["result_verification_status"] == "unverified"
