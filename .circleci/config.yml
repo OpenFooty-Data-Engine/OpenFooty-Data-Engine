@@ -14,33 +14,36 @@ jobs:
           name: Install project and development dependencies
           command: python -m pip install -e ".[dev]"
       - run:
+          name: Prepare report directory
+          command: mkdir -p test-results
+      - run:
           name: Run test suite and produce JUnit results
-          command: |
-            mkdir -p test-results
-            python -m pytest -q --junitxml=test-results/junit.xml
+          command: python -m pytest -q --junitxml=test-results/junit.xml
       - run:
           name: Run Ruff lint checks and save machine-readable report
           command: |
-            mkdir -p test-results
             set +e
             python -m ruff check . --output-format=json > test-results/ruff-report.json
             result=$?
             set -e
             python -m ruff check . --output-format=github
             exit "$result"
+      - when:
+          condition: always
+          steps:
+            - run:
+                name: Publish latest reports to GitHub when configured
+                command: |
+                  if [ -z "${GH_REPORTS_TOKEN:-}" ]; then
+                    echo "GH_REPORTS_TOKEN is not configured; skipping GitHub report publishing."
+                  else
+                    python scripts/publish_circleci_reports.py || echo "WARNING: report publishing failed; CircleCI artifacts remain available."
+                  fi
       - store_test_results:
           path: test-results
       - store_artifacts:
           path: test-results
           destination: ci-test-results
-      - run:
-          name: Publish latest reports to GitHub when configured
-          command: |
-            if [ -z "${GH_REPORTS_TOKEN:-}" ]; then
-              echo "GH_REPORTS_TOKEN is not configured; keeping reports as CircleCI artifacts."
-            else
-              python scripts/publish_circleci_reports.py || echo "WARNING: report publishing failed; CircleCI artifacts remain available."
-            fi
 
 workflows:
   build-and-test:
