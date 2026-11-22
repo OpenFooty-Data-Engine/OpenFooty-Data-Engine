@@ -121,7 +121,7 @@ the accepted tournament IDs are not all present in that different manifest.
 Keeping the workflows separate prevents an evidence record from being applied
 outside its frozen sample.
 
-The packet contains eleven manually reviewed official season records, each
+The packet contains thirteen manually reviewed official season records, each
 matched against the native tournament ID, competition ID, native names and
 country in the 1,001-event manifest:
 
@@ -136,11 +136,13 @@ country in the 1,001-event manifest:
 - `219` — SuperLiga României (2026/27)
 - `207` — Taça de Portugal (2026/27)
 - `1107` — Mozzart Bet Superliga (2026/27)
+- `883` — NIFL Premiership / BOYLE Sports Premiership (2026/27)
+- `9949` — Ghana Premier League (2026/27)
 
-The successful 2026-11-22 replicated audit confirmed the first three records.
-The five records from the next evidence batch and these three latest records
-were added after that run and await confirmation by the next scheduled
-probe-triggered audit. None of these records proves source independence.
+The successful 2026-11-22 replicated audit #45025788206 confirmed the first
+eleven records. The NIFL and Ghana records were added after that run and await
+confirmation by the next replicated audit. None of these records proves source
+independence.
 
 Evidence-packet changes do not launch a separate push-triggered audit. They are
 consumed by the next successful scheduled probe-triggered audit or an explicit
