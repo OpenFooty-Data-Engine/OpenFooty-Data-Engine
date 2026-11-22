@@ -1,6 +1,6 @@
 # OpenFooty Data Engine — Progress Tracker
 
-Last reconciled: 2026-11-23 (UTC; PR #456 merged: consolidated Layer 11 run manifest and deterministic Markdown summary; 522 tests and Ruff passed)
+Last reconciled: 2026-11-23 (UTC; PRs #456/#457 merged: consolidated Layer 11 run manifest and CLI integration; 524 tests and Ruff passed)
 Repository: [jacksonader003-ship-it/OpenFooty-Data-Engine](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine)
 
 This tracker records implementation separately from verification. Statuses are evidence-based and must not be upgraded merely because code has been committed.
@@ -66,7 +66,7 @@ The earlier 57/66 review remains historical evidence for the 17 November artifac
 - JSON and Markdown are included in the existing `openfooty-csv-<run_id>` artifact (90-day retention); Markdown is also appended to the Actions job summary.
 - Manifest records workflow run identity, parser version, source controls/rights status, step outcomes, evidence file size and SHA-256. Skipped/failed/cancelled/unknown steps remain distinct.
 - Missing request/record counters remain null; the report does not infer zero or authorize source promotion/model use.
-- CI run [#45073430459](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45073430459): 522 tests passed; Ruff passed.
+- CI run [#45073430459](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45073430459): 522 tests passed; Ruff passed. Follow-up PR [#457](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/pull/457), merge commit `829464b48ea9e80a5e8c68cdeaefb77b99c38fa7`, added CLI integration and empty-run safety; CI run [#45073638408](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45073638408) passed 524 tests and Ruff.
 - **Still open:** no real collection run has yet produced and independently verified this new manifest; no durable dated report has yet been committed to the repository; request/record counters need deeper step instrumentation.
 
 ## Current checkpoint — Layer 9 acceptance (22 November 2026)
