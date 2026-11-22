@@ -143,10 +143,10 @@ country in the 1,001-event manifest:
 - `38566` — Indian Super League (2026/27)
 - `17034` — Liga Hondubet, Apertura (Apertura 2026)
 
-The successful 2026-11-22 replicated audit #45026963556 confirmed the first
-fifteen records. The India and Honduras records were added afterwards and
-await confirmation by the next replicated audit. None of these records proves
-source independence.
+The successful 2026-11-22 replicated audit #45027442772 confirmed all
+seventeen records. The India and Honduras additions resolved four queue items
+in total: two competition identities and two competition-season identities.
+None of these records proves source independence.
 
 Evidence-packet changes do not launch a separate push-triggered audit. They are
 consumed by the next successful scheduled probe-triggered audit or an explicit
