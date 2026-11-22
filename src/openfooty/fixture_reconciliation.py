@@ -111,6 +111,14 @@ def reconcile_fixture_sets(
     as ambiguous; changed kickoffs are reported, never auto-classified as a
     reschedule. Source-only records remain explicit in the report.
     """
+    if (
+        not isinstance(left_source_label, str)
+        or not left_source_label.strip()
+        or not isinstance(right_source_label, str)
+        or not right_source_label.strip()
+        or left_source_label == right_source_label
+    ):
+        raise ValueError("Source labels must be non-empty and distinct")
     left = _validate_rows(left_fixtures, left_source_label)
     right = _validate_rows(right_fixtures, right_source_label)
     grouped: dict[str, dict[tuple[str, str, str, str], list[dict[str, Any]]]] = {
