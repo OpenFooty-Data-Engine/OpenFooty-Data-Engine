@@ -348,6 +348,26 @@
       "reviewer": "OpenFooty-Data-Engine research agent",
       "reviewed_at_utc": "2026-11-22T13:24:10Z",
       "evidence_note": "The official Liga Hondubet article dated 20 November 2026 explicitly identifies Jornada 15 of the Torneo Apertura 2026 and lists both sampled fixtures for 21 November: Génesis vs Independiente (event 17487332) and Estrella Roja vs Lobos UPNFM (event 17487339). The official Genesis–Club Atlético Independiente match report https://www.lnphn.com/2026/11/21/remontada-con-perfume-a-postemporada-para-el-genesis-que-saca-triunfo-clave confirms the first event result. The league's official homepage identifies Liga Hondubet as the official league brand. This confirms the phase-specific competition-season identity only; upstream data independence remains unknown."
+    },
+    {
+      "source_native_tournament_id": "4429",
+      "source_native_competition_id": "772",
+      "source_native_tournament_name": "Super League",
+      "source_native_competition_name": "Uzbekistan Super League",
+      "canonical_competition_name": "Uzbekistan Super League",
+      "competition_relationship": "exact_name",
+      "country_alpha2": "UZ",
+      "season_label": "2026",
+      "publisher_name": "Uzbekistan Professional Football League (UzPFL)",
+      "publisher_type": "league",
+      "source_family_id": "official:pfl.uz",
+      "source_url": "https://pfl.uz/news/superliga-xorazm-buxoro-bilan-durang-qayd-etdi",
+      "retrieved_at_utc": "2026-11-22T13:40:12Z",
+      "official_source_verified": true,
+      "review_status": "accepted",
+      "reviewer": "OpenFooty-Data-Engine research agent",
+      "reviewed_at_utc": "2026-11-22T13:40:12Z",
+      "evidence_note": "The official PFL.UZ match report dated 21 November 2026 identifies the Uzbekistan Super League (Superliga) 28th-round fixture Xorazm vs Buxoro and records the 0-0 result, matching sampled event 15462355 (PFK Xorazm vs FC Buxoro). The official PFL announcement https://pfl.uz/en/news/superleague-2026-official-draw-is-done explicitly identifies the Superleague-2026 season, and the official 2026 Superliga regulations at https://cdn.pfl.uz/match/fe576059-4e69-4fe3-a120-9d074f136660-eccf5e2d-b8c6-4a28-889c-f19d7e1a6055.pdf state that the regulations govern the 2026-year Superliga competition. This supports the calendar-year 2026 competition-season identity only; it does not establish upstream data independence."
     }
   ]
 }
