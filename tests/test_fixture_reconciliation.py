@@ -122,3 +122,13 @@ def test_report_never_authorizes_canonical_or_prediction_use():
 
     assert report["canonical_promotion_authorized"] is False
     assert report["prediction_use_authorized"] is False
+
+
+def test_source_labels_must_be_distinct():
+    with pytest.raises(ValueError, match="non-empty and distinct"):
+        reconcile_fixture_sets(
+            [fixture("source-a", "1")],
+            [fixture("source-b", "9")],
+            left_source_label="same",
+            right_source_label="same",
+        )
