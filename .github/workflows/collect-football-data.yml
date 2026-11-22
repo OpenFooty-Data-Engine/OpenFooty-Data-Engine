@@ -104,7 +104,6 @@ jobs:
         if: always() && github.ref == 'refs/heads/main' && steps.run_report.outcome == 'success'
         env:
           GITHUB_REF: ${{ github.ref }}
-          GITHUB_OUTPUT: ${{ github.output }}
         run: |
           set -euo pipefail
           python - <<'PY'
@@ -123,7 +122,7 @@ jobs:
               output.write("report_id=" + str(report["report_id"]) + "\\n")
           print("Staged durable report: " + json_path.as_posix())
           PY
-          report_dir="diagnostics/runs/${{ steps.run_report_publication.outputs.report_dir }}"
+          report_dir="${{ steps.run_report_publication.outputs.report_dir }}"
           report_id="${{ steps.run_report_publication.outputs.report_id }}"
           temp_dir="$(mktemp -d)"
           cp "publication/$report_dir/run_$report_id.json" "$temp_dir/"
