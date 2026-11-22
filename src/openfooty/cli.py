@@ -416,7 +416,13 @@ def main() -> None:
         from .csv_store import CsvStore
 
         store = CsvStore(args.data_dir)
-        report = OpenLigaDBAdapter().collect(store, state_path=args.state_file, force=args.force)
+        telemetry_path = Path(args.data_dir) / "openligadb_collection_progress.json"
+        report = OpenLigaDBAdapter().collect(
+            store,
+            state_path=args.state_file,
+            force=args.force,
+            telemetry_path=telemetry_path,
+        )
         report_path = Path(args.data_dir) / "openligadb_collection_report.json"
         report_path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
         roster_report_path = Path(args.data_dir) / "openligadb_roster_audit.json"
@@ -476,6 +482,12 @@ def main() -> None:
         def step_state(enabled: bool, outcome: str) -> str:
             return outcome.lower() if enabled else "skipped"
 
+        progress_path = Path(args.data_dir) / "openligadb_collection_progress.json"
+        try:
+            openligadb_metrics = json.loads(progress_path.read_text(encoding="utf-8"))
+        except (FileNotFoundError, json.JSONDecodeError):
+            openligadb_metrics = {}
+
         steps = [
             {
                 "step_id": "openfootball_collection",
@@ -488,6 +500,10 @@ def main() -> None:
                 "status": step_state(openligadb_enabled, os.environ.get("OPENLIGADB_OUTCOME", "unknown")),
                 "source_id": "openligadb",
                 "operation": "collection",
+                "requests_attempted": openligadb_metrics.get("endpoint_calls_attempted"),
+                "requests_succeeded": openligadb_metrics.get("endpoint_calls_succeeded"),
+                "requests_failed": openligadb_metrics.get("endpoint_calls_failed"),
+                "records_observed": openligadb_metrics.get("records_observed"),
             },
             {
                 "step_id": "current_season_coverage",
@@ -513,6 +529,7 @@ def main() -> None:
             "collection_audit.json",
             "current_season_coverage.json",
             "openligadb_collection_report.json",
+            "openligadb_collection_progress.json",
             "openligadb_roster_audit.json",
         ]
         report = build_run_report(
