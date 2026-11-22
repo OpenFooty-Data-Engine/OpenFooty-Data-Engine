@@ -24,7 +24,7 @@ from ..csv_store import CsvStore
 from ..roster_validation import COMPETITION_ROSTERS, audit_competition_roster
 
 SOURCE_ID = "openligadb"
-PARSER_VERSION = "1"
+PARSER_VERSION = "2"
 SUPPLEMENTAL_COLLECTION_VERSION = 1
 API_ROOT = "https://api.openligadb.de"
 SEASON = 2026
@@ -181,14 +181,18 @@ def parse_shared_observations(match_rows: list[dict[str, str]]) -> list[dict[str
             )
             for index, result in result_rows
         )
+        seen_result_keys = Counter()
         for index, result in result_rows:
             kind = str(result.get("resultTypeKind") or result.get("resultTypeID") or "unknown")
             order = str(result.get("resultOrderID") or index)
+            result_key = (kind, order)
             field_name = f"score:{kind}:{order}"
-            if result_key_counts[(kind, order)] > 1:
-                # Preserve every provider row when duplicate result kinds/orders
-                # occur. The native result ID is stable; the row index is a
-                # deterministic fallback when the provider omits that ID.
+            duplicate_index = seen_result_keys[result_key]
+            seen_result_keys[result_key] += 1
+            if result_key_counts[result_key] > 1 and duplicate_index > 0:
+                # Keep the legacy key for the first row so parser migration can
+                # replace the old flattened value; suffix subsequent rows so
+                # every provider-native duplicate survives without collision.
                 duplicate_id = result.get("resultID")
                 suffix = f"{duplicate_id if duplicate_id is not None else 'missing'}:row:{index}"
                 field_name = f"{field_name}:duplicate:{suffix}"
@@ -250,6 +254,7 @@ class OpenLigaDBAdapter:
             state = json.loads(state_file.read_text(encoding="utf-8"))
         except (FileNotFoundError, json.JSONDecodeError):
             state = {"last_changed": {}, "supplemental_versions": {}}
+        parser_migration_needed = state.get("parser_version") != PARSER_VERSION
 
         catalogue = self.fetcher(f"/getavailableleagues/{SEASON}")
         if not isinstance(catalogue, list):
@@ -422,8 +427,17 @@ class OpenLigaDBAdapter:
 
         # The shared observations dataset makes every collected field available
         # alongside observations from the other source adapters.
+        # Rebuild shared match observations once when the parser changes.
+        # This is local-only: use persisted provider-native rows, not another
+        # provider fetch, so existing records receive the duplicate-preserving
+        # representation even when change markers are unchanged.
+        match_rows_for_shared = (
+            store.read("provider_match_observations")
+            if parser_migration_needed
+            else all_rows
+        )
         shared_rows = (
-            parse_shared_observations(all_rows)
+            parse_shared_observations(match_rows_for_shared)
             + all_supplemental_rows
             + all_goal_rows
             + all_match_detail_rows
@@ -466,6 +480,7 @@ class OpenLigaDBAdapter:
                 {
                     "last_changed": changed_state,
                     "supplemental_versions": supplemental_versions,
+                    "parser_version": PARSER_VERSION,
                 },
                 indent=2,
                 sort_keys=True,
