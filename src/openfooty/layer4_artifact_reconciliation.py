@@ -5,6 +5,8 @@ import argparse
 import csv
 import hashlib
 import json
+from collections import Counter
+from datetime import date
 import zipfile
 from pathlib import Path
 from typing import Any
@@ -192,6 +194,24 @@ def build_artifact_reconciliation(
             left_source_label="openfootball",
             right_source_label="openligadb",
         )
+        status_observations: Counter[str] = Counter()
+        calendar_date_offsets: Counter[int] = Counter()
+        for case in reconciliation["cases"]:
+            left_case = case.get("openfootball")
+            right_case = case.get("openligadb")
+            if not left_case or not right_case:
+                continue
+            status_observations[
+                f"{left_case.get('status')}|{right_case.get('status')}"
+            ] += 1
+            local_date = left_case.get("kickoff_date")
+            utc_kickoff = right_case.get("kickoff_utc")
+            if local_date and utc_kickoff:
+                try:
+                    offset = (date.fromisoformat(utc_kickoff[:10]) - date.fromisoformat(local_date)).days
+                except ValueError:
+                    continue
+                calendar_date_offsets[offset] += 1
         comparisons.append({
             "competition_id": competition_id,
             "competition_name": config["name"],
@@ -212,6 +232,15 @@ def build_artifact_reconciliation(
                 "openfootball": len(left),
                 "openligadb": len(right),
             },
+            "status_observation_counts": dict(sorted(status_observations.items())),
+            "calendar_date_offset_counts_utc_minus_openfootball_local_date": {
+                str(offset): count for offset, count in sorted(calendar_date_offsets.items())
+            },
+            "calendar_date_offset_warning": (
+                "UTC calendar date is compared with an OpenFootball local date; "
+                "without the OpenFootball timezone this is not an instant or "
+                "authoritative schedule comparison."
+            ),
         })
 
     artifact_file = Path(artifact_path)
@@ -236,6 +265,7 @@ def build_artifact_reconciliation(
                 and item["openligadb_roster_reaudit"]["status"] == "PASS"
                 for item in comparisons
             ),
+            "fixture_status_transitions_verified": False,
             "kickoff_instants_verified": all(
                 item["reconciliation"]["status_counts"]["KICKOFF_UNVERIFIABLE"] == 0
                 and item["reconciliation"]["status_counts"]["KICKOFF_CONFLICT"] == 0
