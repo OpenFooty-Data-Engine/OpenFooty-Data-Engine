@@ -1,45 +1,47 @@
-# CircleCI API monitoring
+# CircleCI-native testing and monitoring
 
-This integration uses a read-scoped CircleCI personal API token from GitHub Actions.
-It does not require a CircleCI connector inside ChatGPT.
+The project runs tests, Ruff lint checks, and CircleCI history monitoring directly
+on CircleCI. This workflow does **not** depend on GitHub Actions runners.
 
-## Configure the secret
+## Configure CircleCI environment variables
 
-1. Open the repository's **Settings → Secrets and variables → Actions**.
-2. Select **New repository secret**.
-3. Set the name to `CIRCLECI_API_TOKEN`.
-4. Paste the read-scoped CircleCI personal token into the secret value field and save.
-5. Do not add the token to a workflow file, repository variable, issue, commit, or chat.
+Open the CircleCI project for `CyGhJa002/OpenFooty-Data-Engine`, then go to
+**Project Settings → Environment Variables**.
 
-The workflow uses the project slug `gh/CyGhJa002/OpenFooty-Data-Engine` and checks
-the `main` branch by default. If CircleCI Project Settings shows a different
-slug, update `CIRCLECI_PROJECT_SLUG` in
-`.github/workflows/circleci-api-monitor.yml`.
+1. Add `CIRCLECI_API_TOKEN` and paste the read-scoped CircleCI personal API
+   token. This is required for the monitoring report. Do not put the token in
+   source files, commits, issues, or chat.
+2. Optionally add `GH_REPORTS_TOKEN`, a GitHub fine-grained personal access
+   token with **Contents: Read and write** access to this repository. This lets
+   CircleCI publish reports to the existing `ci-reports` branch. Without it,
+   the reports remain available as CircleCI artifacts.
 
-## Run it
+A GitHub Actions secret is not automatically available to CircleCI. The
+read-scoped token previously added as the GitHub Actions secret must also be
+added to CircleCI Project Settings under the same variable name.
 
-After the workflow is merged and the secret is configured, open **Actions → CircleCI
-API monitor → Run workflow**. It also runs daily at 06:15 UTC.
+## What runs
 
-The workflow collects recent pipeline, workflow and job metadata, and failed step
-names where CircleCI's legacy build-detail endpoint makes them available. It
-publishes:
-- a 30-day GitHub Actions artifact for each run; and
-- the latest JSON and Markdown reports under
+- The `build-and-test` workflow runs on pushes and pull requests.
+- A scheduled run executes daily at **06:15 UTC** on `main`.
+- The test job installs the project and development dependencies, runs
+  `pytest`, runs Ruff, and collects recent CircleCI pipeline/workflow/job
+  metadata when `CIRCLECI_API_TOKEN` is configured.
+- JUnit, Ruff, and CircleCI monitoring reports are stored as CircleCI
+  artifacts. When `GH_REPORTS_TOKEN` is configured, available reports are
+  also published to `ci-reports/latest/` and
   `ci-reports/circleci-monitor/latest/`.
 
-The report includes CircleCI job links so full console output can be opened in
-CircleCI using the user's normal access controls.
+If `CIRCLECI_API_TOKEN` is missing, the test and lint steps still run; the
+monitoring step records a `SKIPPED.txt` artifact instead of pretending that a
+monitoring report was generated.
 
 ## Data handling
 
-Raw console output is deliberately **not copied** into GitHub reports. Build logs
-can contain credentials, private URLs, personal data, or other sensitive values.
-The monitor records statuses, timestamps, IDs, failed step names and job links,
-not raw stdout/stderr or expiring presigned log URLs.
+The monitor stores pipeline, workflow, and job statuses, timestamps,
+identifiers, failed step names, and CircleCI job links. It deliberately does
+not copy raw console output or expiring log URLs into GitHub reports, because
+logs can contain credentials, private URLs, or personal data.
 
-The CircleCI token is read-only and is passed only as the
-`CIRCLECI_API_TOKEN` Actions secret. GitHub Actions uses its repository-scoped
-`GITHUB_TOKEN` to update the existing `ci-reports` branch. The workflow does not
-trigger or rerun CircleCI jobs, approve jobs, cancel jobs, or change project
-settings.
+The CircleCI API token is read-only. The optional GitHub token is used only by
+the report publisher to update files on the dedicated `ci-reports` branch.
