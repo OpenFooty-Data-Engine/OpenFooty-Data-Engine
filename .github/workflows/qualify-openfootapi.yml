@@ -1,0 +1,76 @@
+name: Qualify OpenFootAPI Public Demo
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 6 * * 0"
+  push:
+    branches: [main]
+    paths:
+      - "src/openfooty/openfootapi_probe.py"
+      - "tests/test_openfootapi_probe.py"
+      - ".github/workflows/qualify-openfootapi.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: openfootapi-public-demo-qualification
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out engine
+        uses: actions/checkout@v4
+      - name: Enforce OpenFootAPI manual switch
+        id: source_gate
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          config = json.loads(Path("config/source_controls.json").read_text())
+          state = config["sources"]["openfootapi"]
+          enabled = bool(config.get("global", {}).get("enabled", True) and state.get("enabled") and "qualification" in state.get("allowed_operations", []))
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              output.write("enabled=" + str(enabled).lower() + chr(10))
+          print("OpenFootAPI switch: " + ("ON" if enabled else "OFF"))
+          PY
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install OpenFooty package
+        run: python -m pip install -e .
+      - name: Run bounded read-only public-demo probe
+        if: steps.source_gate.outputs.enabled == 'true'
+        id: probe
+        continue-on-error: true
+        run: |
+          python -m openfooty.openfootapi_probe
+      - name: Upload raw responses and qualification report
+        if: always() && steps.source_gate.outputs.enabled == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: openfootapi-public-demo-${{ github.run_id }}
+          path: data/qualification/openfootapi/
+          if-no-files-found: error
+          retention-days: 90
+      - name: Record disabled source state
+        if: steps.source_gate.outputs.enabled != 'true'
+        run: |
+          python -m openfooty.source_skip_records --source-id openfootapi --operation qualification
+          echo "status=SKIPPED_SOURCE_SWITCH_OFF_OR_OPERATION_NOT_ALLOWED; OpenFootAPI probe skipped: switch OFF or qualification not allowed." >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload machine-readable switch skip record
+        if: always() && steps.source_gate.outputs.enabled != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: openfootapi-switch-skip-${{ github.run_id }}
+          path: data/source-switch-skips/*.json
+          if-no-files-found: error
+          retention-days: 90
+      - name: Fail if required API endpoints were not captured
+        if: steps.probe.outcome == 'failure'
+        run: exit 1

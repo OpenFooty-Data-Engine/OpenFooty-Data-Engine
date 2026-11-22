@@ -1,0 +1,61 @@
+name: 11footy archive qualification
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "feat/11footy-actions-archive-verification"
+    paths:
+      - ".github/workflows/11footy-archive-qualification.yml"
+      - "scripts/verify_11footy_archive.py"
+  pull_request:
+    paths:
+      - ".github/workflows/11footy-archive-qualification.yml"
+      - "scripts/verify_11footy_archive.py"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: 11footy-archive-qualification-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify-release:
+    name: Download and verify 11footy Premier League release
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download published release archive
+        env:
+          RELEASE_URL: https://github.com/fm-devlab/11footy-dataset/releases/download/11footy-2026-11-10/england.premier-league.csv.zip
+        run: |
+          mkdir -p .work/11footy reports
+          curl --fail --location --retry 3 --retry-delay 2 \
+            --output .work/11footy/england.premier-league.csv.zip \
+            "$RELEASE_URL"
+          stat --printf="Downloaded bytes: %s\n" .work/11footy/england.premier-league.csv.zip
+
+      - name: Verify checksum, ZIP integrity and CSV contents
+        run: |
+          python scripts/verify_11footy_archive.py \
+            .work/11footy/england.premier-league.csv.zip \
+            --report-json reports/11footy_archive_verification.json \
+            --report-md reports/11footy_archive_verification.md
+
+      - name: Upload verification reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: 11footy-archive-qualification-${{ github.run_id }}
+          path: reports/
+          if-no-files-found: warn
+          retention-days: 30

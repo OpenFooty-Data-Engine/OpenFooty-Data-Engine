@@ -1,0 +1,89 @@
+name: Build private replicated Layer 9 fixture audit sample
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: "Successful full SportsAPI Pro qualification run ID"
+        required: true
+        type: string
+        default: "44799888244"
+      seed:
+        description: "Deterministic sampling seed"
+        required: true
+        type: string
+        default: "20261121"
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: replicated-layer9-audit-${{ inputs.source_run_id }}
+  cancel-in-progress: false
+
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+      SAMPLE_SEED: ${{ inputs.seed }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install OpenFooty package
+        run: python -m pip install -e .
+      - name: Download private full qualification artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: candidate-source-sportsapipro-qualification-${{ env.SOURCE_RUN_ID }}
+          run-id: ${{ env.SOURCE_RUN_ID }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: data/private-evidence/sportsapipro
+      - name: Build separate replicated sample and frozen design artifacts offline
+        run: >-
+          python scripts/build_replicated_stratified_fixture_sample.py
+          --evidence-dir data/private-evidence/sportsapipro
+          --output-dir data/replicated-stratified-audit
+          --source-run-id "$SOURCE_RUN_ID"
+          --seed "$SAMPLE_SEED"
+      - name: Build private six-field verification template
+        run: >-
+          python scripts/build_fixture_verification_template.py
+          --manifest data/replicated-stratified-audit/fixture_sample_manifest.json
+          --output data/replicated-stratified-audit/verification_records_template.json
+      - name: Filter public observations to the replicated sample
+        run: >-
+          python -m openfooty.public_evidence_sample_filter
+          --manifest data/replicated-stratified-audit/fixture_sample_manifest.json
+          --evidence-packet data/public_evidence/fixture_anomaly_observations_2026-11-21.json
+          --output-packet data/replicated-stratified-audit/matched_public_evidence_packet.json
+          --output-report data/replicated-stratified-audit/public_evidence_join_report.json
+      - name: Build private verification records from matched public observations
+        run: >-
+          python scripts/build_fixture_verification_records.py
+          --manifest data/replicated-stratified-audit/fixture_sample_manifest.json
+          --evidence-packet data/replicated-stratified-audit/matched_public_evidence_packet.json
+          --output data/replicated-stratified-audit/verification_records.json
+      - name: Build private identity register and unresolved queue offline
+        run: >-
+          python scripts/build_identity_resolution_queue.py
+          --manifest data/replicated-stratified-audit/fixture_sample_manifest.json
+          --records data/replicated-stratified-audit/verification_records.json
+          --output-dir data/replicated-stratified-audit
+      - name: Build private field-level verification summary
+        run: >-
+          python scripts/build_fixture_verification_summary.py
+          --manifest data/replicated-stratified-audit/fixture_sample_manifest.json
+          --records data/replicated-stratified-audit/verification_records.json
+          --output data/replicated-stratified-audit/verification_summary.json
+      - name: Upload private replicated sample, frozen frame, allocation and verification artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: sportsapipro-replicated-stratified-fixture-sample-${{ github.run_id }}
+          path: data/replicated-stratified-audit/
+          if-no-files-found: error
+          retention-days: 30

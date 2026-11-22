@@ -1,0 +1,1286 @@
+{
+  "schema_version": 1,
+  "review_id": "layer9-source-lineage-review-2026-11-21",
+  "target_provider": {
+    "source_id": "sportsapipro",
+    "provider_independence_status": "unknown",
+    "basis": "SportsAPI Pro public terms describe a blend of public sources, original processing and licensed third-party providers but do not disclose provider-to-source mappings. No disclosure request was sent."
+  },
+  "source_family_splits": [
+    {
+      "source_id": "affa",
+      "from_family_id": "unresolved:affa-pfl",
+      "to_family_id": "unresolved:affa",
+      "publisher": "Association of Football Federations of Azerbaijan (AFFA)",
+      "reason": "Distinct national association publisher and domain from the Professional Football League (PFL)."
+    },
+    {
+      "source_id": "pfl",
+      "from_family_id": "unresolved:affa-pfl",
+      "to_family_id": "unresolved:pfl",
+      "publisher": "Azerbaijan Professional Football League (PFL)",
+      "reason": "Separate league publisher and domain from AFFA; no shared publisher identity was evidenced."
+    },
+    {
+      "source_id": "vtoraliga",
+      "from_family_id": "unresolved:bfu-tournaments",
+      "to_family_id": "unresolved:vtoraliga",
+      "publisher": "VtoraLiga.bg third-party-fed scores/statistics platform",
+      "reason": "Different domain and publisher role; terms describe third-party-provided scores/statistics. It must not be grouped with the BFU-branded domain."
+    }
+  ],
+  "source_relationships": [
+    {
+      "relationship_id": "insport-secondary-epsm-programme",
+      "child_source_id": "insport-macedonia",
+      "child_source_family_id": "unresolved:insport",
+      "parent_source_id": "epsm-program",
+      "parent_source_family_id": "unresolved:eps-macedonia",
+      "relationship": "secondary_republication",
+      "review_status": "verified",
+      "scope_fields": [
+        "kickoff_utc",
+        "status"
+      ],
+      "evidence_urls": [
+        "https://www.insport.gr/article.asp?code=20853",
+        "https://www.epsm.gr/article.asp?code=14955"
+      ],
+      "basis": "The matched evidence packet explicitly records that INSPORT is a secondary reproduction agreeing with the current official EPS Macedonia programme and is not counted as an independent confirmation. The official EPSM programme records the administrative 3-0 award; INSPORT is therefore derivative for these fixture observations. This is a relationship between public evidence sources, not proof of SportsAPI Pro upstream lineage.",
+      "reviewed_on": "2026-11-21"
+    },
+    {
+      "relationship_id": "punch-reports-npfl-x-announcement",
+      "child_source_id": "punch",
+      "child_source_family_id": "unresolved:punch",
+      "parent_source_id": "npfl-official-x",
+      "parent_source_family_id": "unresolved:npfl-official-social",
+      "relationship": "reported_attribution",
+      "review_status": "lead_only",
+      "scope_fields": [
+        "kickoff_utc",
+        "status"
+      ],
+      "evidence_urls": [
+        "https://punchng.com/sporting-rivers-united-clash-postponed-indefinitely/"
+      ],
+      "basis": "PUNCH states that the NPFL announced the postponement on its official X account. The original NPFL post was not captured in the matched evidence packet, so this attribution is retained as a lead and not treated as a verified lineage edge.",
+      "reviewed_on": "2026-11-21"
+    }
+  ],
+  "aggregator_roles": [
+    {
+      "source_id": "sofascore",
+      "source_family_id": "unresolved:sofascore",
+      "role": "mixed_source_aggregator",
+      "upstream_status": "undisclosed",
+      "basis": "Sofascore terms state that results/statistics may originate from third parties, internal efforts or official applications; its corporate page also refers to top-tier data providers. The event page also shares the provider-matching tournament identifier 39648, which is a lead only."
+    },
+    {
+      "source_id": "checklive",
+      "source_family_id": "unresolved:checklive",
+      "role": "live_score_platform",
+      "upstream_status": "undisclosed",
+      "basis": "The event page exposes matching event metadata but the packet and public evidence reviewed do not identify its upstream fixture source or relationship to Sofascore/SportsAPI Pro."
+    },
+    {
+      "source_id": "vtoraliga",
+      "source_family_id": "unresolved:vtoraliga",
+      "role": "third_party_fed_score_statistics_platform",
+      "upstream_status": "undisclosed",
+      "basis": "Its terms describe scores/statistics as supplied by third parties, without naming the upstream providers."
+    }
+  ],
+  "provider_independence": [
+    {
+      "source_family_id": "unresolved:360flashgramshit",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:abc-futbol",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:adelaideunited",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:afa-argentina",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:affa",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:alwasl",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:ancaf-girabola",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:australian-championship",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:bermudafa",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:bfu-tournaments",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:bundesliga-at",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:carshalton-athletic",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:ccmariners",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:cfa-official",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:checklive",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:chernomorepfc",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:club-marconi",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:csasteaua",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:dfb",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:diez",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:epo",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:eps-chios",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:eps-macedonia",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:eps-rethymnou",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:fa-fulltime",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:faf",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:fcbansko",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:fcbayern",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:fcnantes",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:ffa",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:fff-official",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:fkigman",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:fmf-official",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:frf",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:fshf-official",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:fss",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:gf38",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:hkfa",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:insport",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:isthmian-league",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:kfchoutvenne",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:kleague",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:lega-b",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:legentusfc",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:marek1915",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:mlssoccer",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:nfsbih",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:npfl",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:ntr-zacatecas",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:nzs",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:orientepetrolero",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:perthglory",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:pfl",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:proleague",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:psl",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:punch",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:qsl-official",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:rethnea",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:rochdale-afc",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:royalgazette",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:sfl",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:skroeselare",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:slgr-official",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:sofascore",
+      "status": "probable_shared_upstream"
+    },
+    {
+      "source_family_id": "unresolved:soloascenso",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:spfl",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:sportinglagos",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:sportnewsafrica",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:sportpesa-league",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:svenskfotboll",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:swiss-fa",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:the-fa",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:uaefa",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:united-fc",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:unterhaching",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:vtoraliga",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:wells-city",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:western-league",
+      "status": "unknown"
+    },
+    {
+      "source_family_id": "unresolved:witney-league",
+      "status": "unknown"
+    }
+  ],
+  "source_family_inventory": [
+    {
+      "source_family_id": "unresolved:360flashgramshit",
+      "source_ids": [
+        "360flashgramshit"
+      ],
+      "domains": [
+        "360flashgramshit.com"
+      ],
+      "observation_count": 2
+    },
+    {
+      "source_family_id": "unresolved:abc-futbol",
+      "source_ids": [
+        "abc-futbol"
+      ],
+      "domains": [
+        "abcfutbol.com.ar"
+      ],
+      "observation_count": 7
+    },
+    {
+      "source_family_id": "unresolved:adelaideunited",
+      "source_ids": [
+        "adelaideunited"
+      ],
+      "domains": [
+        "adelaideunited.com.au"
+      ],
+      "observation_count": 6
+    },
+    {
+      "source_family_id": "unresolved:afa-argentina",
+      "source_ids": [
+        "afa-argentina"
+      ],
+      "domains": [
+        "www.afa.com.ar"
+      ],
+      "observation_count": 12
+    },
+    {
+      "source_family_id": "unresolved:affa",
+      "source_ids": [
+        "affa"
+      ],
+      "domains": [
+        "www.affa.az"
+      ],
+      "observation_count": 6
+    },
+    {
+      "source_family_id": "unresolved:alwasl",
+      "source_ids": [
+        "alwasl"
+      ],
+      "domains": [
+        "www.alwaslsc.ae"
+      ],
+      "observation_count": 4
+    },
+    {
+      "source_family_id": "unresolved:ancaf-girabola",
+      "source_ids": [
+        "girabola"
+      ],
+      "domains": [
+        "www.ligaunitelgirabola.com"
+      ],
+      "observation_count": 6
+    },
+    {
+      "source_family_id": "unresolved:australian-championship",
+      "source_ids": [
+        "australian-championship"
+      ],
+      "domains": [
+        "australianchampionship.com.au",
+        "www.monash.vic.gov.au"
+      ],
+      "observation_count": 12
+    },
+    {
+      "source_family_id": "unresolved:bermudafa",
+      "source_ids": [
+        "bermudafa"
+      ],
+      "domains": [
+        "www.bermudafa.com"
+      ],
+      "observation_count": 6
+    },
+    {
+      "source_family_id": "unresolved:bfu-tournaments",
+      "source_ids": [
+        "bfu-tournaments"
+      ],
+      "domains": [
+        "bfu-tournaments.com",
+        "www.bfu-tournaments.com"
+      ],
+      "observation_count": 12
+    },
+    {
+      "source_family_id": "unresolved:bundesliga-at",
+      "source_ids": [
+        "bundesliga-at"
+      ],
+      "domains": [
+        "cdn.bundesliga.at"
+      ],
+      "observation_count": 6
+    },
+    {
+      "source_family_id": "unresolved:carshalton-athletic",
+      "source_ids": [
+        "carshalton-athletic"
+      ],
+      "domains": [
+        "www.carshaltonathletic.co.uk"
+      ],
+      "observation_count": 2
+    },
+    {
+      "source_family_id": "unresolved:ccmariners",
+      "source_ids": [
+        "ccmariners"
+      ],
+      "domains": [
+        "ccmariners.com.au"
+      ],
+      "observation_count": 3
+    },
+    {
+      "source_family_id": "unresolved:cfa-official",
+      "source_ids": [
+        "cfa-official"
+      ],
+      "domains": [
+        "www.cfa.com.cy"
+      ],
+      "observation_count": 12
+    },
+    {
+      "source_family_id": "unresolved:checklive",
+      "source_ids": [
+        "checklive"
+      ],
+      "domains": [
+        "checklive.com"
+      ],
+      "observation_count": 2
+    },
+    {
+      "source_family_id": "unresolved:chernomorepfc",
+      "source_ids": [
+        "chernomorepfc"
+      ],
+      "domains": [
+        "chernomorepfc.bg"
+      ],
+      "observation_count": 6
+    },
+    {
+      "source_family_id": "unresolved:club-marconi",
+      "source_ids": [
+        "club-marconi"
+      ],
+      "domains": [
+        "www.clubmarconi.com.au"
+      ],
+      "observation_count": 6
+    },
+    {
+      "source_family_id": "unresolved:csasteaua",
+      "source_ids": [
+        "csasteaua"
+      ],
+      "domains": [
+        "www.csasteaua.ro"
+      ],
+      "observation_count": 2
+    },
+    {
+      "source_family_id": "unresolved:dfb",
+      "source_ids": [
+        "dfb",
+        "dfb-nuernberg",
+        "dfb-u17",
+        "fussball-de"
+      ],
+      "domains": [
+        "datencenter.dfb.de",
+        "dfb.de",
+        "www.fussball.de"
+      ],
+      "observation_count": 15
+    },
+    {
+      "source_family_id": "unresolved:diez",
+      "source_ids": [
+        "diez"
+      ],
+      "domains": [
+        "diez.bo"
+      ],
+      "observation_count": 3
+    },
+    {
+      "source_family_id": "unresolved:epo",
+      "source_ids": [
+        "epo"
+      ],
+      "domains": [
+        "www.epo.gr"
+      ],
+      "observation_count": 2
+    },
+    {
+      "source_family_id": "unresolved:eps-chios",
+      "source_ids": [
+        "eps-chios"
+      ],
+      "domains": [
+        "epsxiou.gr",
+        "www.epsxiou.gr"
+      ],
+      "observation_count": 6
+    },
+    {
+      "source_family_id": "unresolved:eps-macedonia",
+      "source_ids": [
+        "eps-macedonia",
+        "epsm-program"
+      ],
+      "domains": [
+        "epsm.gr",
+        "www.epsm.gr"
+      ],
+      "observation_count": 8
+    },
+    {
+      "source_family_id": "unresolved:eps-rethymnou",
+      "source_ids": [
+        "eps-rethymnou"
+      ],
+      "domains": [
+        "www.epsr.gr"
+      ],
+      "observation_count": 1
+    },
+    {
+      "source_family_id": "unresolved:fa-fulltime",
+      "source_ids": [
+        "fa-fulltime"
+      ],
+      "domains": [
+        "fulltime.thefa.com"
+      ],
+      "observation_count": 5
+    },
+    {
+      "source_family_id": "unresolved:faf",
+      "source_ids": [
+        "faf"
+      ],
+      "domains": [
+        "www.faf.ad"
+      ],
+      "observation_count": 13
+    },
+    {
+      "source_family_id": "unresolved:fcbansko",
+      "source_ids": [
+        "fcbansko"
+      ],
+      "domains": [
+        "fcbansko.com"
+      ],
+      "observation_count": 3
+    },
+    {
+      "source_family_id": "unresolved:fcbayern",
+      "source_ids": [
+        "fcbayern-u17"
+      ],
+      "domains": [
+        "fcbayern.com"
+      ],
+      "observation_count": 4
+    },
+    {
+      "source_family_id": "unresolved:fcnantes",
+      "source_ids": [
+        "fcnantes"
+      ],
+      "domains": [
+        "www.fcnantes.com"
+      ],
+      "observation_count": 4
+    },
+    {
+      "source_family_id": "unresolved:ffa",
+      "source_ids": [
+        "ffa"
+      ],
+      "domains": [
+        "premierleague.ffa.am",
+        "www.ffa.am"
+      ],
+      "observation_count": 12
+    },
+    {
+      "source_family_id": "unresolved:fff-official",
+      "source_ids": [
+        "fff-official"
+      ],
+      "domains": [
+        "fff.fr"
+      ],
+      "observation_count": 6
+    },
+    {
+      "source_family_id": "unresolved:fkigman",
+      "source_ids": [
+        "fkigman"
+      ],
+      "domains": [
+        "fkigman.com"
+      ],
+      "observation_count": 4
+    },
+    {
+      "source_family_id": "unresolved:fmf-official",
+      "source_ids": [
+        "fmf-official"
+      ],
+      "domains": [
+        "fmf.mx"
+      ],
+      "observation_count": 2
+    },
+    {
+      "source_family_id": "unresolved:frf",
+      "source_ids": [
+        "frf"
+      ],
+      "domains": [
+        "www.frf.ro"
+      ],
+      "observation_count": 5
+    },
+    {
+      "source_family_id": "unresolved:fshf-official",
+      "source_ids": [
+        "fshf",
+        "fshf-match-search",
+        "fshf-official"
+      ],
+      "domains": [
+        "fshf.org"
+      ],
+      "observation_count": 43
+    },
+    {
+      "source_family_id": "unresolved:fss",
+      "source_ids": [
+        "fss"
+      ],
+      "domains": [
+        "fss.rs"
+      ],
+      "observation_count": 6
+    },
+    {
+      "source_family_id": "unresolved:gf38",
+      "source_ids": [
+        "gf38"
+      ],
+      "domains": [
+        "gf38.fr"
+      ],
+      "observation_count": 3
+    },
+    {
+      "source_family_id": "unresolved:hkfa",
+      "source_ids": [
+        "hkfa"
+      ],
+      "domains": [
+        "www.hkfa.com"
+      ],
+      "observation_count": 6
+    },
+    {
+      "source_family_id": "unresolved:insport",
+      "source_ids": [
+        "insport-macedonia"
+      ],
+      "domains": [
+        "www.insport.gr"
+      ],
+      "observation_count": 2
+    },
+    {
+      "source_family_id": "unresolved:isthmian-league",
+      "source_ids": [
+        "isthmian-league"
+      ],
+      "domains": [
+        "www.isthmian.co.uk"
+      ],
+      "observation_count": 5
+    },
+    {
+      "source_family_id": "unresolved:kfchoutvenne",
+      "source_ids": [
+        "kfchoutvenne"
+      ],
+      "domains": [
+        "kfchoutvenne.be"
+      ],
+      "observation_count": 6
+    },
+    {
+      "source_family_id": "unresolved:kleague",
+      "source_ids": [
+        "kleague"
+      ],
+      "domains": [
+        "kleague.com"
+      ],
+      "observation_count": 6
+    },
+    {
+      "source_family_id": "unresolved:lega-b",
+      "source_ids": [
+        "lega-b"
+      ],
+      "domains": [
+        "www.legab.it"
+      ],
+      "observation_count": 6
+    },
+    {
+      "source_family_id": "unresolved:legentusfc",
+      "source_ids": [
+        "legentusfc"
+      ],
+      "domains": [
+        "legentusfc.org"
+      ],
+      "observation_count": 6
+    },
+    {
+      "source_family_id": "unresolved:marek1915",
+      "source_ids": [
+        "marek1915"
+      ],
+      "domains": [
+        "marek1915.com"
+      ],
+      "observation_count": 3
+    },
+    {
+      "source_family_id": "unresolved:mlssoccer",
+      "source_ids": [
+        "mlssoccer"
+      ],
+      "domains": [
+        "mlssoccer.com"
+      ],
+      "observation_count": 6
+    },
+    {
+      "source_family_id": "unresolved:nfsbih",
+      "source_ids": [
+        "nfsbih"
+      ],
+      "domains": [
+        "nfsbih.ba",
+        "www.nfsbih.ba",
+        "www.nsfbih.ba"
+      ],
+      "observation_count": 25
+    },
+    {
+      "source_family_id": "unresolved:npfl",
+      "source_ids": [
+        "npfl"
+      ],
+      "domains": [
+        "npfl.com.ng"
+      ],
+      "observation_count": 6
+    },
+    {
+      "source_family_id": "unresolved:ntr-zacatecas",
+      "source_ids": [
+        "ntr-zacatecas"
+      ],
+      "domains": [
+        "embed-rech-01.dialog.cm"
+      ],
+      "observation_count": 5
+    },
+    {
+      "source_family_id": "unresolved:nzs",
+      "source_ids": [
+        "nzs"
+      ],
+      "domains": [
+        "www.nzs.si"
+      ],
+      "observation_count": 6
+    },
+    {
+      "source_family_id": "unresolved:orientepetrolero",
+      "source_ids": [
+        "orientepetrolero"
+      ],
+      "domains": [
+        "www.orientepetrolero.com.bo"
+      ],
+      "observation_count": 6
+    },
+    {
+      "source_family_id": "unresolved:perthglory",
+      "source_ids": [
+        "perthglory"
+      ],
+      "domains": [
+        "perthglory.com.au"
+      ],
+      "observation_count": 4
+    },
+    {
+      "source_family_id": "unresolved:pfl",
+      "source_ids": [
+        "pfl"
+      ],
+      "domains": [
+        "pfl.az"
+      ],
+      "observation_count": 1
+    },
+    {
+      "source_family_id": "unresolved:proleague",
+      "source_ids": [
+        "proleague"
+      ],
+      "domains": [
+        "www.proleague.be"
+      ],
+      "observation_count": 9
+    },
+    {
+      "source_family_id": "unresolved:psl",
+      "source_ids": [
+        "psl"
+      ],
+      "domains": [
+        "www.psl.co.za"
+      ],
+      "observation_count": 6
+    },
+    {
+      "source_family_id": "unresolved:punch",
+      "source_ids": [
+        "punch"
+      ],
+      "domains": [
+        "punchng.com"
+      ],
+      "observation_count": 5
+    },
+    {
+      "source_family_id": "unresolved:qsl-official",
+      "source_ids": [
+        "qsl-official"
+      ],
+      "domains": [
+        "qsl.qa"
+      ],
+      "observation_count": 6
+    },
+    {
+      "source_family_id": "unresolved:rethnea",
+      "source_ids": [
+        "rethnea-sports"
+      ],
+      "domains": [
+        "rethnea.gr"
+      ],
+      "observation_count": 5
+    },
+    {
+      "source_family_id": "unresolved:rochdale-afc",
+      "source_ids": [
+        "rochdale-afc"
+      ],
+      "domains": [
+        "rochdaleafc.co.uk"
+      ],
+      "observation_count": 6
+    },
+    {
+      "source_family_id": "unresolved:royalgazette",
+      "source_ids": [
+        "royalgazette"
+      ],
+      "domains": [
+        "www.royalgazette.com"
+      ],
+      "observation_count": 4
+    },
+    {
+      "source_family_id": "unresolved:sfl",
+      "source_ids": [
+        "sfl"
+      ],
+      "domains": [
+        "sfl.ch"
+      ],
+      "observation_count": 6
+    },
+    {
+      "source_family_id": "unresolved:skroeselare",
+      "source_ids": [
+        "skroeselare"
+      ],
+      "domains": [
+        "www.skroeselare.be"
+      ],
+      "observation_count": 4
+    },
+    {
+      "source_family_id": "unresolved:slgr-official",
+      "source_ids": [
+        "slgr-official"
+      ],
+      "domains": [
+        "slgr.gr"
+      ],
+      "observation_count": 6
+    },
+    {
+      "source_family_id": "unresolved:sofascore",
+      "source_ids": [
+        "sofascore"
+      ],
+      "domains": [
+        "www.sofascore.com"
+      ],
+      "observation_count": 2
+    },
+    {
+      "source_family_id": "unresolved:soloascenso",
+      "source_ids": [
+        "soloascenso"
+      ],
+      "domains": [
+        "www.soloascenso.com.ar"
+      ],
+      "observation_count": 4
+    },
+    {
+      "source_family_id": "unresolved:spfl",
+      "source_ids": [
+        "spfl"
+      ],
+      "domains": [
+        "spfl.co.uk"
+      ],
+      "observation_count": 6
+    },
+    {
+      "source_family_id": "unresolved:sportinglagos",
+      "source_ids": [
+        "sportinglagos"
+      ],
+      "domains": [
+        "www.instagram.com",
+        "www.sportinglagos.com"
+      ],
+      "observation_count": 4
+    },
+    {
+      "source_family_id": "unresolved:sportnewsafrica",
+      "source_ids": [
+        "sportnewsafrica"
+      ],
+      "domains": [
+        "sportnewsafrica.com"
+      ],
+      "observation_count": 2
+    },
+    {
+      "source_family_id": "unresolved:sportpesa-league",
+      "source_ids": [
+        "sportpesa-league"
+      ],
+      "domains": [
+        "footballkenya.org"
+      ],
+      "observation_count": 18
+    },
+    {
+      "source_family_id": "unresolved:svenskfotboll",
+      "source_ids": [
+        "svenskfotboll"
+      ],
+      "domains": [
+        "www.svenskfotboll.se"
+      ],
+      "observation_count": 6
+    },
+    {
+      "source_family_id": "unresolved:swiss-fa",
+      "source_ids": [
+        "swiss-fa"
+      ],
+      "domains": [
+        "matchcenter.football.ch",
+        "www.football.ch"
+      ],
+      "observation_count": 7
+    },
+    {
+      "source_family_id": "unresolved:the-fa",
+      "source_ids": [
+        "the-fa"
+      ],
+      "domains": [
+        "www.thefa.com"
+      ],
+      "observation_count": 1
+    },
+    {
+      "source_family_id": "unresolved:uaefa",
+      "source_ids": [
+        "uaefa"
+      ],
+      "domains": [
+        "uaefa.ae",
+        "www.uaefa.ae"
+      ],
+      "observation_count": 9
+    },
+    {
+      "source_family_id": "unresolved:united-fc",
+      "source_ids": [
+        "united-fc"
+      ],
+      "domains": [
+        "utdfc.ae"
+      ],
+      "observation_count": 6
+    },
+    {
+      "source_family_id": "unresolved:unterhaching",
+      "source_ids": [
+        "unterhaching"
+      ],
+      "domains": [
+        "www.spvggunterhaching.de"
+      ],
+      "observation_count": 6
+    },
+    {
+      "source_family_id": "unresolved:vtoraliga",
+      "source_ids": [
+        "vtoraliga"
+      ],
+      "domains": [
+        "vtoraliga.bg"
+      ],
+      "observation_count": 3
+    },
+    {
+      "source_family_id": "unresolved:wells-city",
+      "source_ids": [
+        "wells-city"
+      ],
+      "domains": [
+        "wellscityfc.org.uk",
+        "www.wellscityfc.org.uk"
+      ],
+      "observation_count": 3
+    },
+    {
+      "source_family_id": "unresolved:western-league",
+      "source_ids": [
+        "western-league"
+      ],
+      "domains": [
+        "westernleague.co.uk"
+      ],
+      "observation_count": 1
+    },
+    {
+      "source_family_id": "unresolved:witney-league",
+      "source_ids": [
+        "witney-league"
+      ],
+      "domains": [
+        "www.witneyfootball.co.uk"
+      ],
+      "observation_count": 6
+    }
+  ],
+  "scope": {
+    "full_packet_case_count": 70,
+    "full_packet_evidence_observation_count": 497,
+    "full_packet_source_family_count": 79,
+    "full_packet_source_id_count": 85,
+    "matched_case_count": 42,
+    "evidence_observation_count": 309,
+    "source_family_count": 52,
+    "source_id_count": 55,
+    "multi_source_case_count": 15,
+    "frame_sha256": "d4c4dc263e694bfea6598f36ff942188bad9ef1e1fcc85a5d3556cb675eb2fec",
+    "source_run_id": "44799888244",
+    "sample_run_id": "44894720364",
+    "probe_run_id": "44903035487",
+    "audit_run_id": "44911286440",
+    "probable_shared_upstream_count": 1,
+    "verified_independent_from_provider_count": 0
+  },
+  "provider_lineage_observations": [
+    {
+      "observation_id": "sportsapipro-sofascore-mineros-20261121",
+      "provider_source_id": "sportsapipro",
+      "provider_request_name": "next_day_schedule_page_26",
+      "provider_request_url": "https://v2.football.sportsapipro.com/api/schedule/2026-11-21?page=26",
+      "provider_raw_file": "sportsapipro_next_day_schedule_page_26.raw",
+      "provider_raw_sha256": "817e74fe8647d5de45032ae5d705fd48fefbc983ff59151dc1865192660d411b",
+      "provider_event_id": 17495499,
+      "provider_custom_id": "HXwksMXwk",
+      "provider_unique_tournament_id": 39648,
+      "provider_start_timestamp": 1795298400,
+      "expected_kickoff_utc": "2026-11-21T22:00:00Z",
+      "provider_round": 10,
+      "home_team_name": "Mineros de Zacatecas Femenil",
+      "away_team_name": "Agaveros F.C. Femenil",
+      "required_provider_event_keys": [
+        "customId",
+        "roundInfo",
+        "crowdsourcingEnabled",
+        "eventFilters"
+      ],
+      "public_source_id": "sofascore",
+      "public_source_family_id": "unresolved:sofascore",
+      "public_source_url": "https://www.sofascore.com/es/football/match/agaverosc-femenil-mineros-de-zacatecas-femenil/HXwksMXwk",
+      "public_source_custom_id": "HXwksMXwk",
+      "public_unique_tournament_id": 39648,
+      "required_public_note_fragments": [
+        "39648",
+        "2026-11-21T22:00:00.000Z",
+        "Jornada 10"
+      ],
+      "evidence_urls": [
+        "https://v2.football.sportsapipro.com/api/schedule/2026-11-21?page=26",
+        "https://www.sofascore.com/es/football/match/agaverosc-femenil-mineros-de-zacatecas-femenil/HXwksMXwk"
+      ],
+      "relationship": "probable_shared_namespace",
+      "review_status": "probable",
+      "confidence": "high",
+      "provider_independence_status": "probable_shared_upstream",
+      "basis": "The archived SportsAPI Pro schedule response and the matched Sofascore page carry the exact same SofaScore-style customId HXwksMXwk and uniqueTournament ID 39648 for the same teams and 2026-11-21T22:00:00Z kickoff. The raw event also uses SofaScore-compatible fields (roundInfo, crowdsourcingEnabled, eventFilters). This is a high-confidence shared-namespace fingerprint and probable SofaScore-derived lineage, but it does not prove a direct contractual feed or identify Sofascore upstream providers.",
+      "provider_tournament_name": "Grupo 4",
+      "provider_unique_tournament_name": "Liga TDP Femenil"
+    }
+  ]
+}

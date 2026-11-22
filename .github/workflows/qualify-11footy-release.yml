@@ -1,0 +1,182 @@
+name: Qualify 11footy release integrity
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_mode:
+        description: "Keep OFF for a no-request gate check; ON explicitly permits release retrieval."
+        required: true
+        default: "off"
+        type: choice
+        options:
+          - "off"
+          - "on"
+      release_tag:
+        description: "11footy release tag"
+        required: true
+        default: "11footy-2026-11-10"
+        type: string
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/qualify-11footy-release.yml
+      - config/source_controls.json
+      - src/openfooty/elevenfooty_release.py
+      - tests/test_source_switch_workflow_gates.py
+
+permissions:
+  contents: read
+
+jobs:
+  retrieve-and-verify:
+    # Optional no-cost self-hosted runner. Fork PRs are forced onto GitHub-hosted runners.
+    runs-on: ${{ fromJSON((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && '["ubuntu-latest"]' || vars.OPENFOOTY_RUNNER_LABELS || '["ubuntu-latest"]') }}
+    timeout-minutes: 30
+    steps:
+      - name: Check out engine configuration
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install OpenFooty
+        run: python -m pip install -e .
+      - name: Read 11footy manual source switch
+        id: source_gate
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          RUN_MODE: ${{ inputs.run_mode || 'off' }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          config = json.loads(Path("config/source_controls.json").read_text())
+          state = config["sources"]["11footy"]
+          # Pull-request verification is always a forced-OFF, zero-request run.
+          # Manual dispatch defaults to OFF; ON requires explicit operator choice.
+          enabled = bool(os.environ["EVENT_NAME"] != "pull_request" and os.environ["RUN_MODE"] == "on" and config.get("global", {}).get("enabled", True) and state["enabled"] and "qualification" in state["allowed_operations"])
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              output.write("enabled=" + str(enabled).lower() + "\n")
+          print("11footy qualification mode: " + ("ON" if enabled else "OFF"))
+          if not enabled:
+              print("provider_requests_sent=0")
+          PY
+
+      - name: Download original release assets
+        if: steps.source_gate.outputs.enabled == 'true'
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag || '11footy-2026-11-10' }}
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          python -m openfooty.elevenfooty_release download "$RELEASE_TAG" evidence
+          test -s evidence/england.premier-league.csv.zip
+          test -s evidence/SHA256SUMS
+          test -s evidence/SHA256SUMS.sig
+
+      - name: Verify release asset metadata and publisher checksum
+        if: steps.source_gate.outputs.enabled == 'true'
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag || '11footy-2026-11-10' }}
+        run: |
+          set -euo pipefail
+          python -m openfooty.elevenfooty_release metadata "$RELEASE_TAG" evidence/release-metadata.json
+          python - <<'PY'
+          import json, pathlib, hashlib
+          release = json.loads(pathlib.Path("evidence/release-metadata.json").read_text())
+          asset = next((a for a in release["assets"] if a["name"] == "england.premier-league.csv.zip"), None)
+          assert asset, "Premier League archive absent from release metadata"
+          path = pathlib.Path("evidence/england.premier-league.csv.zip")
+          assert path.stat().st_size == asset["size"], f"Size mismatch: {path.stat().st_size} != {asset['size']}"
+          expected = asset.get("digest")
+          assert expected and expected.startswith("sha256:"), "GitHub release metadata has no SHA-256 digest"
+          actual = hashlib.sha256(path.read_bytes()).hexdigest()
+          assert actual == expected.removeprefix("sha256:"), f"GitHub asset digest mismatch: {actual}"
+          print(f"GitHub asset digest verified: {actual}")
+          PY
+          grep -E '^[0-9a-f]{64}  england\.premier-league\.csv\.zip$' evidence/SHA256SUMS > evidence/epl-checksum-entry.txt
+          test -s evidence/epl-checksum-entry.txt
+          (cd evidence && sha256sum -c --ignore-missing SHA256SUMS)
+
+      - name: Verify OpenSSH signature when trusted signer key is configured
+        if: steps.source_gate.outputs.enabled == 'true'
+        id: signature
+        env:
+          SIGNER_PUBLIC_KEY: ${{ vars.FOOTY_11FOOTY_SIGNER_PUBLIC_KEY }}
+          SIGNER_IDENTITY: ${{ vars.FOOTY_11FOOTY_SIGNER_IDENTITY }}
+        run: |
+          set -euo pipefail
+          if [ -z "$SIGNER_PUBLIC_KEY" ] || [ -z "$SIGNER_IDENTITY" ]; then
+            echo "No independently trusted 11footy signing public key/identity is configured."
+            echo "Checking signature mathematics only; this does not authenticate the publisher."
+            if ssh-keygen -Y check-novalidate -n 11footy-dataset \
+              -s evidence/SHA256SUMS.sig < evidence/SHA256SUMS; then
+              echo "status=CRYPTOGRAPHICALLY_VALID_UNTRUSTED_SIGNER" >> "$GITHUB_OUTPUT"
+              echo "Signature is mathematically valid, but signer identity remains untrusted."
+            else
+              echo "status=INVALID_SIGNATURE" >> "$GITHUB_OUTPUT"
+              exit 1
+            fi
+            exit 0
+          fi
+          printf '%s\n' "$SIGNER_PUBLIC_KEY" > evidence/trusted_signer.pub
+          ssh-keygen -lf evidence/trusted_signer.pub
+          printf '%s %s\n' "$SIGNER_IDENTITY" "$SIGNER_PUBLIC_KEY" > evidence/allowed_signers
+          ssh-keygen -Y verify -f evidence/allowed_signers \
+            -I "$SIGNER_IDENTITY" -n 11footy-dataset \
+            -s evidence/SHA256SUMS.sig < evidence/SHA256SUMS
+          echo "status=VERIFIED" >> "$GITHUB_OUTPUT"
+
+      - name: Write verification summary
+        if: always() && steps.source_gate.outputs.enabled == 'true'
+        env:
+          SIGNATURE_STATUS: ${{ steps.signature.outputs.status }}
+          RELEASE_TAG: ${{ inputs.release_tag || '11footy-2026-11-10' }}
+        run: |
+          set -euo pipefail
+          {
+            echo "# 11footy release integrity retrieval"
+            echo
+            echo "- Release: $RELEASE_TAG"
+            echo "- Original EPL CSV ZIP, SHA256SUMS and SHA256SUMS.sig downloaded by GitHub Actions."
+            echo "- GitHub asset digest and SHA256SUMS EPL entry: checked by preceding step."
+            echo "- OpenSSH signature status: ${SIGNATURE_STATUS:-NOT_REACHED}."
+            echo "- This workflow does not authorize ingestion, training, or prediction use."
+          } >> "$GITHUB_STEP_SUMMARY"
+          {
+            echo "release_tag=$RELEASE_TAG"
+            echo "signature_status=${SIGNATURE_STATUS:-NOT_REACHED}"
+          } > evidence/verification-status.txt
+
+      - name: Record disabled source state
+        if: steps.source_gate.outputs.enabled != 'true'
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          RUN_MODE: ${{ inputs.run_mode || 'off' }}
+        run: |
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            python -m openfooty.source_skip_records --source-id 11footy --operation qualification --forced-reason PULL_REQUEST_FORCED_OFF
+          elif [ "$RUN_MODE" != "on" ]; then
+            python -m openfooty.source_skip_records --source-id 11footy --operation qualification --forced-reason MANUAL_DISPATCH_DEFAULT_OFF
+          else
+            python -m openfooty.source_skip_records --source-id 11footy --operation qualification
+          fi
+          echo "status=SKIPPED_SOURCE_SWITCH_OFF_OR_OPERATION_NOT_ALLOWED; 11footy qualification skipped because its manual switch is OFF or qualification is not permitted." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload machine-readable switch skip record
+        if: always() && steps.source_gate.outputs.enabled != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: 11footy-switch-skip-${{ github.run_id }}
+          path: data/source-switch-skips/*.json
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Upload original evidence and logs
+        if: always() && steps.source_gate.outputs.enabled == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: 11footy-release-integrity-${{ inputs.release_tag || '11footy-2026-11-10' }}-${{ github.run_id }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 30

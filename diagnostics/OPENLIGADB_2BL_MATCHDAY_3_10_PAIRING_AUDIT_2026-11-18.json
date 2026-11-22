@@ -1,0 +1,567 @@
+{
+  "audit": "2. Bundesliga 2026/27 MD3-MD10 ordered pairing audit",
+  "official_source": {
+    "name": "DFL 2. Bundesliga fixture list",
+    "status": "2 July 2026, subject to change",
+    "url": "https://media.dfl.de/sites/3/2026/07/EN_uvW2SdCp_Bundesliga-2_Fixture-List_2026_27.pdf",
+    "pages": "3-5"
+  },
+  "provider_source": {
+    "name": "OpenLigaDB",
+    "workflow_run_id": 44318059264,
+    "artifact_id": 14433022672,
+    "artifact_zip_sha256": "3d83d7f9f73f5a30fc6739caa2fd7f82a4f68cc5dd611552cbc524a1aa015cf2",
+    "provider_payload_sha256": "df07387a9be26abd2d6a097bedf152d099bec67d52fa9a0438e477842531198c"
+  },
+  "normalization": {
+    "Dynamo_Dresden": "provider label Dynamo Dresden",
+    "Energie_Cottbus": "provider label Energie Cottbus",
+    "VfL_Bochum": "provider label VfL Bochum"
+  },
+  "summary": {
+    "official_pairings": 72,
+    "exact_ordered_pairing_matches": 72,
+    "missing": 0,
+    "duplicates": 0,
+    "matchdays": {
+      "3": {
+        "expected": 9,
+        "matched": 9
+      },
+      "4": {
+        "expected": 9,
+        "matched": 9
+      },
+      "5": {
+        "expected": 9,
+        "matched": 9
+      },
+      "6": {
+        "expected": 9,
+        "matched": 9
+      },
+      "7": {
+        "expected": 9,
+        "matched": 9
+      },
+      "8": {
+        "expected": 9,
+        "matched": 9
+      },
+      "9": {
+        "expected": 9,
+        "matched": 9
+      },
+      "10": {
+        "expected": 9,
+        "matched": 9
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "matchday": 3,
+      "provider_match_id": 83539,
+      "dfl_home": "FC St. Pauli",
+      "dfl_away": "1. FC Kaiserslautern",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 3,
+      "provider_match_id": 83540,
+      "dfl_home": "1. FC Heidenheim 1846",
+      "dfl_away": "SG Dynamo Dresden",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 3,
+      "provider_match_id": 83541,
+      "dfl_home": "SV Darmstadt 98",
+      "dfl_away": "Hannover 96",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 3,
+      "provider_match_id": 83542,
+      "dfl_home": "1. FC Nürnberg",
+      "dfl_away": "DSC Arminia Bielefeld",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 3,
+      "provider_match_id": 83543,
+      "dfl_home": "VfL Bochum 1848",
+      "dfl_away": "VfL Osnabrück",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 3,
+      "provider_match_id": 83544,
+      "dfl_home": "Karlsruher SC",
+      "dfl_away": "VfL Wolfsburg",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 3,
+      "provider_match_id": 83545,
+      "dfl_home": "1. FC Magdeburg",
+      "dfl_away": "Holstein Kiel",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 3,
+      "provider_match_id": 83546,
+      "dfl_home": "Eintracht Braunschweig",
+      "dfl_away": "Hertha BSC",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 3,
+      "provider_match_id": 83547,
+      "dfl_home": "FC Energie Cottbus",
+      "dfl_away": "SpVgg Greuther Fürth",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 4,
+      "provider_match_id": 83548,
+      "dfl_home": "VfL Wolfsburg",
+      "dfl_away": "FC Energie Cottbus",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 4,
+      "provider_match_id": 83550,
+      "dfl_home": "Hannover 96",
+      "dfl_away": "Karlsruher SC",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 4,
+      "provider_match_id": 83554,
+      "dfl_home": "1. FC Kaiserslautern",
+      "dfl_away": "SV Darmstadt 98",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 4,
+      "provider_match_id": 83556,
+      "dfl_home": "Hertha BSC",
+      "dfl_away": "1. FC Magdeburg",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 4,
+      "provider_match_id": 83557,
+      "dfl_home": "SG Dynamo Dresden",
+      "dfl_away": "VfL Bochum 1848",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 4,
+      "provider_match_id": 83558,
+      "dfl_home": "Holstein Kiel",
+      "dfl_away": "1. FC Nürnberg",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 4,
+      "provider_match_id": 83559,
+      "dfl_home": "DSC Arminia Bielefeld",
+      "dfl_away": "FC St. Pauli",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 4,
+      "provider_match_id": 83560,
+      "dfl_home": "SpVgg Greuther Fürth",
+      "dfl_away": "1. FC Heidenheim 1846",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 4,
+      "provider_match_id": 83561,
+      "dfl_home": "VfL Osnabrück",
+      "dfl_away": "Eintracht Braunschweig",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 5,
+      "provider_match_id": 83565,
+      "dfl_home": "FC St. Pauli",
+      "dfl_away": "VfL Wolfsburg",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 5,
+      "provider_match_id": 83567,
+      "dfl_home": "1. FC Heidenheim 1846",
+      "dfl_away": "Holstein Kiel",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 5,
+      "provider_match_id": 83569,
+      "dfl_home": "SV Darmstadt 98",
+      "dfl_away": "DSC Arminia Bielefeld",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 5,
+      "provider_match_id": 83570,
+      "dfl_home": "1. FC Nürnberg",
+      "dfl_away": "Hannover 96",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 5,
+      "provider_match_id": 83573,
+      "dfl_home": "VfL Bochum 1848",
+      "dfl_away": "SpVgg Greuther Fürth",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 5,
+      "provider_match_id": 83582,
+      "dfl_home": "Karlsruher SC",
+      "dfl_away": "FC Energie Cottbus",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 5,
+      "provider_match_id": 83587,
+      "dfl_home": "1. FC Magdeburg",
+      "dfl_away": "1. FC Kaiserslautern",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 5,
+      "provider_match_id": 83588,
+      "dfl_home": "Eintracht Braunschweig",
+      "dfl_away": "SG Dynamo Dresden",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 5,
+      "provider_match_id": 83589,
+      "dfl_home": "VfL Osnabrück",
+      "dfl_away": "Hertha BSC",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 6,
+      "provider_match_id": 83591,
+      "dfl_home": "VfL Wolfsburg",
+      "dfl_away": "SV Darmstadt 98",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 6,
+      "provider_match_id": 83593,
+      "dfl_home": "Hannover 96",
+      "dfl_away": "VfL Bochum 1848",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 6,
+      "provider_match_id": 83595,
+      "dfl_home": "1. FC Kaiserslautern",
+      "dfl_away": "Eintracht Braunschweig",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 6,
+      "provider_match_id": 83597,
+      "dfl_home": "Karlsruher SC",
+      "dfl_away": "1. FC Nürnberg",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 6,
+      "provider_match_id": 83598,
+      "dfl_home": "SG Dynamo Dresden",
+      "dfl_away": "Hertha BSC",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 6,
+      "provider_match_id": 83600,
+      "dfl_home": "Holstein Kiel",
+      "dfl_away": "VfL Osnabrück",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 6,
+      "provider_match_id": 83604,
+      "dfl_home": "DSC Arminia Bielefeld",
+      "dfl_away": "1. FC Heidenheim 1846",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 6,
+      "provider_match_id": 83606,
+      "dfl_home": "SpVgg Greuther Fürth",
+      "dfl_away": "1. FC Magdeburg",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 6,
+      "provider_match_id": 83607,
+      "dfl_home": "FC Energie Cottbus",
+      "dfl_away": "FC St. Pauli",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 7,
+      "provider_match_id": 83608,
+      "dfl_home": "FC St. Pauli",
+      "dfl_away": "Karlsruher SC",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 7,
+      "provider_match_id": 83609,
+      "dfl_home": "1. FC Heidenheim 1846",
+      "dfl_away": "1. FC Kaiserslautern",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 7,
+      "provider_match_id": 83611,
+      "dfl_home": "SV Darmstadt 98",
+      "dfl_away": "FC Energie Cottbus",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 7,
+      "provider_match_id": 83613,
+      "dfl_home": "Hertha BSC",
+      "dfl_away": "SpVgg Greuther Fürth",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 7,
+      "provider_match_id": 83615,
+      "dfl_home": "1. FC Nürnberg",
+      "dfl_away": "VfL Wolfsburg",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 7,
+      "provider_match_id": 83616,
+      "dfl_home": "VfL Bochum 1848",
+      "dfl_away": "DSC Arminia Bielefeld",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 7,
+      "provider_match_id": 83617,
+      "dfl_home": "1. FC Magdeburg",
+      "dfl_away": "Hannover 96",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 7,
+      "provider_match_id": 83620,
+      "dfl_home": "Eintracht Braunschweig",
+      "dfl_away": "Holstein Kiel",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 7,
+      "provider_match_id": 83622,
+      "dfl_home": "VfL Osnabrück",
+      "dfl_away": "SG Dynamo Dresden",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 8,
+      "provider_match_id": 83626,
+      "dfl_home": "VfL Wolfsburg",
+      "dfl_away": "1. FC Heidenheim 1846",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 8,
+      "provider_match_id": 83627,
+      "dfl_home": "Hannover 96",
+      "dfl_away": "FC St. Pauli",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 8,
+      "provider_match_id": 83628,
+      "dfl_home": "1. FC Kaiserslautern",
+      "dfl_away": "VfL Bochum 1848",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 8,
+      "provider_match_id": 83629,
+      "dfl_home": "Karlsruher SC",
+      "dfl_away": "SV Darmstadt 98",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 8,
+      "provider_match_id": 83630,
+      "dfl_home": "SG Dynamo Dresden",
+      "dfl_away": "1. FC Magdeburg",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 8,
+      "provider_match_id": 83632,
+      "dfl_home": "Holstein Kiel",
+      "dfl_away": "Hertha BSC",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 8,
+      "provider_match_id": 83635,
+      "dfl_home": "DSC Arminia Bielefeld",
+      "dfl_away": "VfL Osnabrück",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 8,
+      "provider_match_id": 83639,
+      "dfl_home": "SpVgg Greuther Fürth",
+      "dfl_away": "Eintracht Braunschweig",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 8,
+      "provider_match_id": 83641,
+      "dfl_home": "FC Energie Cottbus",
+      "dfl_away": "1. FC Nürnberg",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 9,
+      "provider_match_id": 83645,
+      "dfl_home": "1. FC Heidenheim 1846",
+      "dfl_away": "FC Energie Cottbus",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 9,
+      "provider_match_id": 83648,
+      "dfl_home": "SV Darmstadt 98",
+      "dfl_away": "FC St. Pauli",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 9,
+      "provider_match_id": 83650,
+      "dfl_home": "Hertha BSC",
+      "dfl_away": "DSC Arminia Bielefeld",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 9,
+      "provider_match_id": 83652,
+      "dfl_home": "1. FC Nürnberg",
+      "dfl_away": "1. FC Kaiserslautern",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 9,
+      "provider_match_id": 83655,
+      "dfl_home": "VfL Bochum 1848",
+      "dfl_away": "VfL Wolfsburg",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 9,
+      "provider_match_id": 83658,
+      "dfl_home": "Holstein Kiel",
+      "dfl_away": "SG Dynamo Dresden",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 9,
+      "provider_match_id": 83659,
+      "dfl_home": "1. FC Magdeburg",
+      "dfl_away": "Karlsruher SC",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 9,
+      "provider_match_id": 83660,
+      "dfl_home": "Eintracht Braunschweig",
+      "dfl_away": "Hannover 96",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 9,
+      "provider_match_id": 83661,
+      "dfl_home": "VfL Osnabrück",
+      "dfl_away": "SpVgg Greuther Fürth",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 10,
+      "provider_match_id": 83663,
+      "dfl_home": "VfL Wolfsburg",
+      "dfl_away": "VfL Osnabrück",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 10,
+      "provider_match_id": 83664,
+      "dfl_home": "FC St. Pauli",
+      "dfl_away": "1. FC Nürnberg",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 10,
+      "provider_match_id": 83665,
+      "dfl_home": "Hannover 96",
+      "dfl_away": "SG Dynamo Dresden",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 10,
+      "provider_match_id": 83667,
+      "dfl_home": "SV Darmstadt 98",
+      "dfl_away": "1. FC Magdeburg",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 10,
+      "provider_match_id": 83668,
+      "dfl_home": "1. FC Kaiserslautern",
+      "dfl_away": "Hertha BSC",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 10,
+      "provider_match_id": 83669,
+      "dfl_home": "Karlsruher SC",
+      "dfl_away": "1. FC Heidenheim 1846",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 10,
+      "provider_match_id": 83671,
+      "dfl_home": "DSC Arminia Bielefeld",
+      "dfl_away": "Eintracht Braunschweig",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 10,
+      "provider_match_id": 83673,
+      "dfl_home": "SpVgg Greuther Fürth",
+      "dfl_away": "Holstein Kiel",
+      "pairing_status": "exact_ordered_pairing_match"
+    },
+    {
+      "matchday": 10,
+      "provider_match_id": 83674,
+      "dfl_home": "FC Energie Cottbus",
+      "dfl_away": "VfL Bochum 1848",
+      "pairing_status": "exact_ordered_pairing_match"
+    }
+  ]
+}

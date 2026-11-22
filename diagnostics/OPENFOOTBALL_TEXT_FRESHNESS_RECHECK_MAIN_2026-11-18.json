@@ -1,0 +1,76 @@
+{
+  "report_type": "openfootball_text_candidate_post_merge_freshness_audit",
+  "observed_at_utc": "2026-11-18T17:59:12Z",
+  "repository_commit": "3f3fa520b0b9528375d7d15f8e99525606010d51",
+  "workflow_run_id": 44364604077,
+  "workflow_run_url": "https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/actions/runs/44364604077",
+  "artifact_id": 14455493330,
+  "artifact_name": "openfootball-text-candidates-main-44364604077",
+  "artifact_sha256": "2e49df1b759df149ed385984df2b7e06edd26564c0c82d2d43034f59b24f48fa",
+  "source_family_id": "openfootball",
+  "source_commit": "63df627f3c87ce71708f016522ea236cf74332c3",
+  "freshness_threshold_days": 14,
+  "totals": {
+    "competitions": 5,
+    "fixtures_expected": 1422,
+    "fixtures_parsed": 1422,
+    "results": 248,
+    "scheduled_fixtures": 1174,
+    "stale_competitions": 5,
+    "fixture_counts_match": true
+  },
+  "competitions": [
+    {
+      "id": "fr-ligue-1",
+      "fixtures": 306,
+      "results": 45,
+      "source_file_age_days": 58,
+      "latest_result_age_days": 59,
+      "latest_result_date": "2026-09-20",
+      "freshness": "stale"
+    },
+    {
+      "id": "nl-eredivisie",
+      "fixtures": 306,
+      "results": 63,
+      "source_file_age_days": 58,
+      "latest_result_age_days": 59,
+      "latest_result_date": "2026-09-20",
+      "freshness": "stale"
+    },
+    {
+      "id": "pt-primeira-liga",
+      "fixtures": 306,
+      "results": 62,
+      "source_file_age_days": 58,
+      "latest_result_age_days": 59,
+      "latest_result_date": "2026-09-20",
+      "freshness": "stale"
+    },
+    {
+      "id": "sco-premiership",
+      "fixtures": 198,
+      "results": 42,
+      "source_file_age_days": 48,
+      "latest_result_age_days": 59,
+      "latest_result_date": "2026-09-20",
+      "freshness": "stale"
+    },
+    {
+      "id": "tr-super-lig",
+      "fixtures": 306,
+      "results": 36,
+      "source_file_age_days": 43,
+      "latest_result_age_days": 72,
+      "latest_result_date": "2026-09-07",
+      "freshness": "stale"
+    }
+  ],
+  "decision": "ALL_FIVE_CANDIDATES_REMAIN_QUARANTINED",
+  "limitations": [
+    "All five files originate from the same OpenFootball Europe commit; not independent providers.",
+    "Fixture count agreement and parser success establish structure only, not correctness.",
+    "All five fail the 14-day source freshness threshold; latest result ages are 59-72 days.",
+    "No independent reconciliation or permission to use these observations for production, training or prediction is established."
+  ]
+}

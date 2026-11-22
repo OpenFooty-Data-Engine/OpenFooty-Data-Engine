@@ -1,0 +1,331 @@
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+WORKFLOWS = ROOT / ".github" / "workflows"
+
+
+def _workflow(name: str) -> str:
+    return (WORKFLOWS / name).read_text(encoding="utf-8")
+
+
+def test_openfootapi_probe_is_gated_before_network_probe() -> None:
+    text = _workflow("qualify-openfootapi.yml")
+    assert "config/source_controls.json" in text
+    assert '"openfootapi"' in text
+    assert "if: steps.source_gate.outputs.enabled == 'true'" in text
+    assert text.index("Enforce OpenFootAPI manual switch") < text.index("Run bounded read-only public-demo probe")
+
+
+def test_openligadb_probe_is_gated_before_network_probe() -> None:
+    text = _workflow("qualify-openligadb.yml")
+    assert '"openligadb"' in text
+    assert "if: steps.source_gate.outputs.enabled == 'true'" in text
+    assert text.index("Enforce OpenLigaDB manual switch") < text.index("Run read-only provider qualification probe")
+
+
+def test_daily_collection_keeps_openfootball_independent_and_gates_openligadb() -> None:
+    text = _workflow("collect-football-data.yml")
+    assert "Collect configured OpenFootball competitions\n        if: steps.openfootball_gate.outputs.enabled == 'true'\n        run:" in text
+    assert "Poll and collect OpenLigaDB provider observations\n        if: steps.openligadb_gate.outputs.enabled == 'true'" in text
+    assert "Process collected OpenLigaDB observations\n        if: steps.openligadb_gate.outputs.enabled == 'true'" in text
+
+
+def test_all_openligadb_live_audit_workflows_are_gated() -> None:
+    cases = {
+        "audit-openligadb-contamination.yml": "Run read-only single-match provenance comparison",
+        "audit-openligadb-match-85382.yml": "Run read-only repeated endpoint audit",
+        "audit-openligadb-stale-status.yml": "Re-fetch the ten provider-native match IDs",
+        "audit-openligadb-team-id-provenance.yml": "Run read-only cross-competition roster audit",
+    }
+    for filename, network_step in cases.items():
+        text = _workflow(filename)
+        assert '"openligadb"' in text, filename
+        assert "if: steps.source_gate.outputs.enabled == 'true'" in text, filename
+        assert text.index("Enforce OpenLigaDB manual switch") < text.index(network_step), filename
+
+
+def test_11footy_release_workflow_checks_switch_before_download() -> None:
+    text = _workflow("qualify-11footy-release.yml")
+    assert '"11footy"' in text
+    assert text.index("Read 11footy manual source switch") < text.index("Download original release assets")
+    assert "if: steps.source_gate.outputs.enabled == 'true'" in text
+
+
+def test_fifa_penalty_audit_is_gated_by_openligadb_switch() -> None:
+    text = _workflow("audit-fifa-penalty-details.yml")
+    assert '"openligadb"' in text
+    assert "if: steps.source_gate.outputs.enabled == 'true'" in text
+    assert text.index("Enforce OpenLigaDB manual switch") < text.index(
+        "Retrieve source-native result types and four penalty match details"
+    )
+
+
+
+def test_11footy_release_download_and_metadata_use_runtime_gate_helpers() -> None:
+    text = _workflow("qualify-11footy-release.yml")
+    assert "python -m openfooty.elevenfooty_release download" in text
+    assert "python -m openfooty.elevenfooty_release metadata" in text
+    assert "curl --fail" not in text
+    assert "urllib.request.urlopen" not in text
+
+
+def test_candidate_source_workflow_checks_both_switches_before_probe() -> None:
+    text = _workflow("qualify-candidate-source.yml")
+    assert "global" in text
+    assert "source.get(\"enabled\")" in text
+    assert "qualification" in text
+    assert text.index("Enforce global, provider and manual quota switches") < text.index(
+        "Run bounded read-only qualification probe"
+    )
+    assert "if: steps.source_gate.outputs.enabled == 'true'" in text
+
+
+def test_candidate_live_smoke_workflow_is_switch_gated_and_bounded() -> None:
+    text = _workflow("candidate-source-live-smoke.yml")
+    assert "statsbomb" in text and "openplay" in text
+    assert "open-matchday" in text and "worldcup26" in text
+    assert "global" in text and "source.get(\"enabled\")" in text
+    assert text.index("Enforce global and individual source switches") < text.index(
+        "Probe bounded live metadata and data samples"
+    )
+    assert "if: steps.source_gate.outputs.enabled == 'true'" in text
+
+
+def test_incomplete_qualification_can_be_recorded_without_promoting_data() -> None:
+    cli = (ROOT / "src" / "openfooty" / "cli.py").read_text(encoding="utf-8")
+    assert '"--allow-incomplete"' in cli
+    assert "qualification remains incomplete" in cli
+    assert "no data was promoted" in cli
+
+def test_11footy_workflow_pull_request_path_is_forced_off_and_dispatch_defaults_off() -> None:
+    text = _workflow("qualify-11footy-release.yml")
+    assert "pull_request:" in text
+    assert 'RUN_MODE: ${{ inputs.run_mode || \'off\' }}' in text
+    assert 'default: "off"' in text
+    assert 'os.environ["EVENT_NAME"] != "pull_request"' in text
+    assert 'os.environ["RUN_MODE"] == "on"' in text
+    assert "provider_requests_sent=0" in text
+    assert "  push:" not in text
+
+
+def test_p0_workflows_support_configurable_self_hosted_runner_without_fork_exposure() -> None:
+    tests = _workflow("tests.yml")
+    release = _workflow("qualify-11footy-release.yml")
+    for workflow in (tests, release):
+        assert "OPENFOOTY_RUNNER_LABELS" in workflow
+        assert "fromJSON(" in workflow
+        assert "github.event.pull_request.head.repo.full_name != github.repository" in workflow
+    assert "if: github.event_name == 'push' && github.ref == 'refs/heads/main'" in tests
+    assert "11footy qualification mode:" in release
+    assert "provider_requests_sent=0" in release
+
+
+def test_live_smoke_records_known_unavailable_sources_as_incomplete_without_blocking_matrix() -> None:
+    text = _workflow("candidate-source-live-smoke.yml")
+    assert 'if [ "$SOURCE_ID" = "openplay" ] || [ "$SOURCE_ID" = "worldcup26" ]; then' in text
+    assert 'openfooty qualify-candidate-source "$SOURCE_ID" --output-dir "data/qualification/$SOURCE_ID" --allow-incomplete' in text
+
+
+def test_main_candidate_smoke_records_worldcup_incomplete_without_failing_matrix() -> None:
+    text = _workflow("tests.yml")
+    assert 'if [ "$SOURCE_ID" = "openplay" ] || [ "$SOURCE_ID" = "worldcup26" ]; then' in text
+    assert 'openfooty qualify-candidate-source "$SOURCE_ID" --output-dir "data/qualification/$SOURCE_ID" --allow-incomplete' in text
+
+
+def test_openfootball_collection_checks_global_and_individual_switch_before_network() -> None:
+    text = _workflow("collect-football-data.yml")
+    assert 'state = config["sources"]["openfootball"]' in text
+    assert '"collection" in state.get("allowed_operations", [])' in text
+    assert "config.get(\"global\", {}).get(\"enabled\", True)" in text
+    assert text.index("Enforce OpenFootball source switch") < text.index(
+        "Collect configured OpenFootball competitions"
+    )
+    assert "if: steps.openfootball_gate.outputs.enabled == 'true'" in text
+
+
+def test_openfootball_cli_collection_commands_enforce_runtime_source_switch() -> None:
+    cli = (ROOT / "src" / "openfooty" / "cli.py").read_text(encoding="utf-8")
+    assert 'require_source_operation("openfootball", "collection")' in cli
+    assert 'require_source_operation("openfootball", "quarantine_collection")' in cli
+
+
+def test_openfootball_source_is_registered_in_both_controls_and_capability_matrix() -> None:
+    import json
+
+    controls = json.loads((ROOT / "config" / "source_controls.json").read_text())
+    matrix = json.loads((ROOT / "docs" / "source_capability_matrix.v1.json").read_text())
+    assert controls["sources"]["openfootball"]["enabled"] is True
+    assert set(controls["sources"]["openfootball"]["allowed_operations"]) == {
+        "collection", "quarantine_collection"
+    }
+    row = next(item for item in matrix["sources"] if item["source_id"] == "openfootball")
+    assert row["control"]["allowed_operations"] == controls["sources"]["openfootball"]["allowed_operations"]
+
+
+
+def test_manual_switch_workflow_exposes_every_configured_source() -> None:
+    import json
+
+    controls = json.loads(
+        (ROOT / "config" / "source_controls.json").read_text(encoding="utf-8")
+    )
+    text = _workflow("manual-source-switch.yml")
+    options = text.split("        options:", 1)[1].split("      state:", 1)[0]
+    for source_id in controls["sources"]:
+        assert f"- {source_id}" in options, source_id
+
+
+
+def test_global_master_switch_description_is_explicit() -> None:
+    workflow = _workflow("manual-source-switch.yml")
+    assert "individual source or the global master switch" in workflow
+
+
+def test_manual_switch_workflow_exposes_openfootball_source() -> None:
+    text = _workflow("manual-source-switch.yml")
+    assert "          - openfootball" in text
+    assert "          - all-sources" in text
+
+
+def test_manual_switch_workflow_keeps_capability_matrix_in_sync() -> None:
+    text = _workflow("manual-source-switch.yml")
+    assert "Sync source capability matrix control snapshot" in text
+    assert 'state = controls["sources"][row["source_id"]]' in text
+    assert "git add config/source_controls.json docs/source_capability_matrix.v1.json" in text
+
+
+def test_disabled_provider_workflows_write_machine_readable_skip_records() -> None:
+    cases = {
+        "qualify-candidate-source.yml": "--source-id \"$SOURCE_ID\" --operation qualification",
+        "qualify-openligadb.yml": "--source-id openligadb --operation qualification",
+        "qualify-openfootapi.yml": "--source-id openfootapi --operation qualification",
+        "qualify-11footy-release.yml": "--source-id 11footy --operation qualification",
+        "collect-football-data.yml": "--source-id openfootball --operation collection",
+    }
+    for filename, command in cases.items():
+        text = _workflow(filename)
+        assert "openfooty.source_skip_records" in text, filename
+        assert command in text, filename
+        assert "provider_requests_attempted" not in text or "source-switch-skips" in text
+
+
+def test_daily_collection_uploads_machine_readable_skip_records_for_both_sources() -> None:
+    text = _workflow("collect-football-data.yml")
+    assert "--source-id openfootball --operation collection" in text
+    assert "--source-id openligadb --operation collection" in text
+    assert "Upload machine-readable source-switch skip records" in text
+    assert "data/source-switch-skips/*.json" in text
+
+
+def test_individual_qualification_workflows_upload_skip_records_when_disabled() -> None:
+    for filename, artifact in (
+        ("qualify-openligadb.yml", "openligadb-switch-skip-"),
+        ("qualify-openfootapi.yml", "openfootapi-switch-skip-"),
+        ("qualify-11footy-release.yml", "11footy-switch-skip-"),
+    ):
+        text = _workflow(filename)
+        assert artifact in text, filename
+        assert "if: always() && steps.source_gate.outputs.enabled != 'true'" in text, filename
+
+
+def test_all_openligadb_audit_switch_off_paths_write_skip_records() -> None:
+    workflows = (
+        "audit-openligadb-contamination.yml",
+        "audit-openligadb-match-85382.yml",
+        "audit-openligadb-stale-status.yml",
+        "audit-openligadb-team-id-provenance.yml",
+        "audit-fifa-penalty-details.yml",
+    )
+    for filename in workflows:
+        text = _workflow(filename)
+        assert "--source-id openligadb --operation reconciliation" in text, filename
+        assert "Upload machine-readable switch skip record" in text, filename
+        assert "data/source-switch-skips/*.json" in text, filename
+
+
+def test_candidate_live_smoke_uploads_machine_readable_skip_record() -> None:
+    text = _workflow("candidate-source-live-smoke.yml")
+    assert "openfooty.source_skip_records" in text
+    assert "Upload machine-readable switch skip record" in text
+    assert "data/source-switch-skips/*.json" in text
+
+
+def test_skip_record_helper_is_shared_by_source_workflows() -> None:
+    helper = (ROOT / "src" / "openfooty" / "source_skip_records.py").read_text(encoding="utf-8")
+    assert '"provider_requests_attempted": 0' in helper
+    assert "GLOBAL_SWITCH_OFF" in helper
+    assert "SOURCE_SWITCH_OFF" in helper
+    assert "OPERATION_NOT_ALLOWED" in helper
+    assert "refusing to write a false skip record" in helper
+
+
+def test_sportsapipro_freshness_workflow_is_switch_gated_and_uses_full_pagination_budget() -> None:
+    text = _workflow("sportsapipro-freshness.yml")
+    assert 'cron: "17 6,18 * * *"' in text
+    assert "Run off the top of the hour" in text
+    assert 'config["sources"]["sportsapipro"]' in text
+    assert '"qualification" in source.get("allowed_operations", [])' in text
+    assert text.index("Enforce global and SportsAPI Pro source switches") < text.index(
+        "Capture full current schedule snapshot"
+    )
+    assert "if: steps.source_gate.outputs.enabled == 'true'" in text
+    assert "--sampled-schedule-pages" not in text
+    assert "Validate full pagination request budget" in text
+    assert "maximum_schedule_pages" in text
+    assert "provider_requests_attempted" in text
+    assert "at most 60/100 requests per day" in text
+    assert text.index("Validate full pagination request budget") < text.index(
+        "Compare snapshots when the requested UTC date matches"
+    )
+    assert "source_skip_records --source-id sportsapipro --operation qualification" in text
+    assert "sportsapipro-freshness-${{ github.run_id }}" in text
+
+
+
+
+def test_sportsapipro_match_detail_probe_is_switch_gated_and_daily_budgeted() -> None:
+    text = _workflow("sportsapipro-match-detail-probe.yml")
+    assert 'cron: "30 11 * * *"' in text
+    assert "14:30 EAT (11:30 UTC)" in text
+    assert "require_source_operation(\"sportsapipro\", \"qualification\")" in text
+    assert "--max-requests 40" in text
+    assert "actions: read" in text
+    assert "sportsapipro-stratified-fixture-sample-" in text
+    assert "sportsapipro-match-detail-probe-" in text
+    assert "workflow_dispatch:" not in text
+
+
+def test_manual_sportsapipro_qualification_requires_explicit_quota_override() -> None:
+    text = _workflow("qualify-candidate-source.yml")
+    assert "allow_quota_override" in text
+    assert "MANUAL_DISPATCH_DEFAULT_OFF" in text
+    assert "ALLOW_QUOTA_OVERRIDE" in text
+    assert "--forced-reason MANUAL_DISPATCH_DEFAULT_OFF" in text
+
+
+def test_offline_identity_and_audit_changes_do_not_launch_live_source_jobs() -> None:
+    import re
+
+    text = _workflow("tests.yml")
+    match = re.search(r"if grep -Eq '([^']+)' changed-files\.txt; then", text)
+    assert match, "Live source-change gate must use an explicit source-path allowlist"
+    allowlist = re.compile(match.group(1))
+
+    # Provider implementation/configuration changes remain eligible for live qualification.
+    assert allowlist.search("src/openfooty/candidate_source_probes.py")
+    assert allowlist.search("src/openfooty/openligadb_probe.py")
+    assert allowlist.search("src/openfooty/adapters/openligadb.py")
+    assert allowlist.search("config/source_controls.json")
+    assert allowlist.search("config/openfootball_competitions.toml")
+
+    # Offline-only changes must never consume provider quota on a main-branch push.
+    for path in (
+        "src/openfooty/identity_resolution.py",
+        "src/openfooty/fixture_verification.py",
+        "src/openfooty/replicated_stratified_sample.py",
+        "src/openfooty/public_evidence_sample_filter.py",
+        "tests/test_identity_resolution.py",
+        "docs/layer9.md",
+    ):
+        assert not allowlist.search(path), path

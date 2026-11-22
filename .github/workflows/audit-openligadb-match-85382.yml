@@ -1,0 +1,69 @@
+name: Audit OpenLigaDB Match 85382 Goal Events
+on:
+  workflow_dispatch:
+    inputs:
+      repetitions:
+        description: Number of paired season/single endpoint retrievals
+        required: true
+        default: "3"
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: openligadb-match-85382-goal-audit
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enforce OpenLigaDB manual switch
+        id: source_gate
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          config = json.loads(Path("config/source_controls.json").read_text())
+          state = config["sources"]["openligadb"]
+          enabled = bool(config.get("global", {}).get("enabled", True) and state.get("enabled") and "reconciliation" in state.get("allowed_operations", []))
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              output.write("enabled=" + str(enabled).lower() + chr(10))
+          print("OpenLigaDB audit switch: " + ("ON" if enabled else "OFF"))
+          PY
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install engine and test dependencies
+        run: python -m pip install -e ".[dev]"
+      - name: Run focused tests
+        run: pytest -q tests/test_openligadb_match_detail_audit.py
+      - name: Run read-only repeated endpoint audit
+        if: steps.source_gate.outputs.enabled == 'true'
+        run: |
+          python -m openfooty.openligadb_match_detail_audit \
+            --output data/qualification/openligadb_match_85382_goal_audit.json \
+            --repetitions "${{ inputs.repetitions }}" \
+            --delay-seconds 60
+      - name: Record disabled source state
+        if: steps.source_gate.outputs.enabled != 'true'
+        run: |
+          python -m openfooty.source_skip_records --source-id openligadb --operation reconciliation
+          echo "status=SKIPPED_SOURCE_SWITCH_OFF_OR_OPERATION_NOT_ALLOWED; OpenLigaDB network audit skipped: switch OFF or reconciliation not allowed." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload machine-readable switch skip record
+        if: always() && steps.source_gate.outputs.enabled != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: openligadb-audit-switch-skip-${{ github.run_id }}
+          path: data/source-switch-skips/*.json
+          if-no-files-found: error
+          retention-days: 90
+      - name: Upload raw endpoint evidence and comparison
+        if: always() && steps.source_gate.outputs.enabled == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: openligadb-match-85382-goal-audit-${{ github.run_id }}
+          path: data/qualification/openligadb_match_85382_goal_audit.json
+          if-no-files-found: error
+          retention-days: 90

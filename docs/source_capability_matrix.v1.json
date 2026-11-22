@@ -1,0 +1,1042 @@
+{
+  "schema_version": 1,
+  "milestone": "P1",
+  "title": "Machine-readable source capability and operation matrix",
+  "generated_at_utc": "2026-11-20",
+  "baseline_ref": "main",
+  "baseline_commit": "f827355d8daab426f98cd8896df654301beaed50",
+  "purpose": "Separate provider-advertised capabilities from observed evidence, implementation state, access restrictions, freshness, provenance, and permitted downstream use. This is an evidence register, not an activation list.",
+  "interpretation": {
+    "advertised": "Capability described by the source or its documentation; not independently proven.",
+    "observed": "Capability or record counts actually inspected in retained project evidence.",
+    "implementation_status": "Whether an OpenFooty adapter or bounded qualification workflow exists.",
+    "model_use": "Current project permission based on the recorded source and upstream restrictions; unknown means blocked.",
+    "unknown_values": "Unknown, unverified, or not inspected values must remain explicit and must not be treated as zero or as permission."
+  },
+  "sources": [
+    {
+      "source_id": "11footy",
+      "source_type": "published_dataset_release",
+      "control": {
+        "enabled": true,
+        "allowed_operations": [
+          "qualification"
+        ],
+        "rights_status": "HOLD_UPSTREAM_PROVENANCE_AND_MODEL_USE"
+      },
+      "advertised_capabilities": [
+        "fixtures",
+        "results",
+        "team_statistics",
+        "match_events",
+        "shots",
+        "lineups",
+        "player_absences",
+        "xg"
+      ],
+      "observed_evidence": {
+        "release": "11footy-2026-11-10",
+        "retrieval": "GitHub Actions retrieval run 44360660655; artifact 14453619765",
+        "competition_slice": "England Premier League 2026/27",
+        "rows": {
+          "matches": 9880,
+          "seasons": 26
+        },
+        "signature_math": "OpenSSH detached signature check passed; signer identity not authenticated",
+        "integrity": "ZIP CRC, CSV structure, 25 tested foreign-key relationships, duplicate natural-key checks and basic played-score consistency checks passed",
+        "coverage_scope": "One EPL release asset structurally audited; not a broad verified coverage claim"
+      },
+      "implementation": {
+        "adapter": "No production collection adapter approved",
+        "qualification": "Release retrieval and structural audit workflow exists",
+        "canonical_ingestion": false
+      },
+      "access_restrictions": [
+        "CC BY-NC 4.0 notice",
+        "Publisher authority over upstream records unresolved",
+        "Personal-data-heavy tables excluded from initial qualification"
+      ],
+      "freshness": {
+        "status": "NOT_ESTABLISHED",
+        "evidence": "A subsequent independently inspected release and correction history have not been established"
+      },
+      "provenance": {
+        "status": "INCOMPLETE",
+        "blockers": [
+          "Trusted signer identity",
+          "Table/layer-specific upstream lineage",
+          "Redistribution authority"
+        ]
+      },
+      "model_use": {
+        "training": "BLOCKED",
+        "evaluation": "BLOCKED",
+        "prediction": "BLOCKED",
+        "reason": "Upstream rights and intended-use permissions remain unresolved"
+      },
+      "next_evidence": [
+        "Authenticate signing-key fingerprint independently",
+        "Obtain layer-specific lineage and rights schedule",
+        "Complete stratified independent reconciliation",
+        "Inspect a subsequent release for freshness and corrections"
+      ],
+      "evidence_refs": [
+        "docs/11FOOTY_QUALIFICATION_CONTROLS.md",
+        "diagnostics/11footy_release_audit_2026-11-18.json",
+        "Issue #139"
+      ]
+    },
+    {
+      "source_id": "openplay",
+      "source_type": "candidate_dataset_or_aggregator",
+      "control": {
+        "enabled": true,
+        "allowed_operations": [
+          "qualification"
+        ],
+        "rights_status": "HOLD_UPSTREAM_LINEAGE"
+      },
+      "advertised_capabilities": [
+        "football_data_compilation; exact competition and data-type scope requires source-specific verification"
+      ],
+      "observed_evidence": {
+        "status": "No production dataset coverage accepted in current evidence snapshot",
+        "latest_probe_2026_11_20": {
+          "run_id": "44780602638",
+          "requests_attempted": 2,
+          "successful_responses": 0,
+          "http_statuses": [
+            404,
+            404
+          ],
+          "decision": "QUALIFICATION_INCOMPLETE"
+        }
+      },
+      "implementation": {
+        "adapter": "No production adapter approved",
+        "qualification": "Source-screening only",
+        "canonical_ingestion": false
+      },
+      "access_restrictions": [
+        "Upstream lineage and provider rights unresolved"
+      ],
+      "freshness": {
+        "status": "NOT_ESTABLISHED; latest bounded paths 404"
+      },
+      "provenance": {
+        "status": "INCOMPLETE",
+        "blockers": [
+          "Upstream source identity and per-record lineage not established"
+        ]
+      },
+      "model_use": {
+        "training": "BLOCKED",
+        "evaluation": "BLOCKED",
+        "prediction": "BLOCKED"
+      },
+      "next_evidence": [
+        "Identify upstream providers per competition and data type",
+        "Verify row-level provenance",
+        "Review each upstream licence and access policy"
+      ],
+      "evidence_refs": [
+        "config/source_controls.json",
+        "diagnostics/openfooty_cycle5_source_screen_2026-11-18.json"
+      ]
+    },
+    {
+      "source_id": "statsbomb",
+      "source_type": "research_dataset",
+      "control": {
+        "enabled": true,
+        "allowed_operations": [
+          "qualification",
+          "noncommercial_research"
+        ],
+        "rights_status": "NONCOMMERCIAL_RESEARCH_SCOPE"
+      },
+      "advertised_capabilities": [
+        "competition_and_season_catalogue",
+        "historical_match_metadata",
+        "historical_event_streams",
+        "match_lineups_and_player_rosters",
+        "selected_match_360_data"
+      ],
+      "observed_evidence": {
+        "status": "Repository tree inventory and competitions.json inspected; bulk match/event/lineup/360 file contents have not yet been downloaded or audited.",
+        "inventory_repository": "hudl/open-data",
+        "inventory_commit": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
+        "inventory_retrieved_at_utc": "2026-11-20",
+        "competition_season_rows": 80,
+        "unique_competitions": 24,
+        "data_files": {
+          "competitions_catalogue": 1,
+          "match_metadata": 80,
+          "event_streams": 4235,
+          "lineups": 4235,
+          "selected_match_360": 426,
+          "total": 8977
+        },
+        "total_data_bytes": 16126670930,
+        "target_competitions_present": [
+          "Premier League",
+          "La Liga",
+          "1. Bundesliga",
+          "Serie A",
+          "Ligue 1",
+          "Champions League",
+          "UEFA Europa League",
+          "African Cup of Nations",
+          "FIFA World Cup"
+        ],
+        "scope": "Catalogue rechecked; still no 2026/27 entries, so no current-season StatsBomb ingestion.",
+        "limitations": "Git tree sizes and file paths establish repository inventory only. They do not establish successful download, JSON integrity, event schema coverage, per-match completeness, or permission for uses outside the published non-commercial research terms.",
+        "current_season_assessment": {
+          "season": "2026/27",
+          "catalogue_rows": 0,
+          "decision": "NO_CURRENT_SEASON_PAYLOADS_ELIGIBLE; historical payloads excluded"
+        },
+        "latest_probe_2026_11_20": {
+          "run_id": "44780602638",
+          "requests_attempted": 1,
+          "successful_responses": 1,
+          "competition_season_rows": 80,
+          "decision": "QUALIFICATION_SAMPLE_CAPTURED",
+          "current_season_2026_27_catalogue_rows": 0
+        }
+      },
+      "implementation": {
+        "adapter": "No bulk collection adapter implemented yet; dataset-aware downloader/parser remains next engineering step.",
+        "qualification": "Public repository inventory and competition catalogue inspected; no bulk payload retrieval performed.",
+        "canonical_ingestion": false,
+        "status": "inventory_verified; payload_integrity_and_adapter_not_implemented"
+      },
+      "access_restrictions": [
+        "StatsBomb describes the repository as freely available for public research and genuine football-analytics interest.",
+        "Published/shared research, analysis or insights must credit StatsBomb and use its logo from the Media Pack.",
+        "Keep use within non-commercial research scope; verify any dataset-specific conditions before collection or reuse."
+      ],
+      "freshness": {
+        "status": "HISTORICAL_DATASET; NOT_A_LIVE_OR_CURRENT_SEASON_FEED",
+        "evidence": "80 competition-season catalogue rows; last-updated metadata varies by competition and season."
+      },
+      "provenance": {
+        "status": "REPOSITORY_LEVEL_COMMIT_PINNED; FILE_LEVEL_AUDIT_PENDING",
+        "evidence": "Repository tree paths, file sizes, competitions.json and commit SHA retained; individual raw match/event/lineup/360 files not yet downloaded.",
+        "blockers": [
+          "Bulk file integrity and schema audit",
+          "Per-match coverage reconciliation",
+          "Resumable raw-evidence storage and retrieval report"
+        ]
+      },
+      "model_use": {
+        "training": "RESTRICTED_TO_APPROVED_NONCOMMERCIAL_RESEARCH_DATASET_TERMS",
+        "evaluation": "RESTRICTED_TO_APPROVED_NONCOMMERCIAL_RESEARCH_DATASET_TERMS",
+        "prediction": "NOT_APPROVED_FOR_PRODUCTION"
+      },
+      "next_evidence": [
+        "Implement a resumable, competition-aware research downloader for every eligible StatsBomb open-data file category.",
+        "Pin the upstream commit and retain raw bytes, per-file SHA-256, source path, retrieval timestamp, competition/season/match IDs and request outcome.",
+        "Measure selected target-competition match counts and storage requirements before bulk retrieval.",
+        "Validate event, lineup and 360 JSON structures and preserve missing files as explicit unavailable outcomes.",
+        "Keep all material in research-only storage and retain StatsBomb attribution."
+      ],
+      "evidence_refs": [
+        "https://github.com/hudl/open-data/tree/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data",
+        "https://github.com/hudl/open-data/blob/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/README.md",
+        "config/source_controls.json",
+        "docs/SOURCE_REGISTER.md"
+      ]
+    },
+    {
+      "source_id": "football-data-co-uk",
+      "source_type": "website_and_downloadable_data",
+      "control": {
+        "enabled": true,
+        "allowed_operations": [
+          "qualification",
+          "permission_followup"
+        ],
+        "rights_status": "WRITTEN_PERMISSION_REQUIRED_FOR_AUTOMATION_AND_MODEL_TRAINING"
+      },
+      "advertised_capabilities": [
+        "historical_fixtures",
+        "historical_results",
+        "selected_match_statistics_and_odds"
+      ],
+      "observed_evidence": {
+        "status": "Source policy reviewed; no OpenFooty automated collection adapter or approved data import"
+      },
+      "implementation": {
+        "adapter": "Not implemented for this project",
+        "qualification": "Terms review and permission follow-up only",
+        "canonical_ingestion": false
+      },
+      "access_restrictions": [
+        "Published policy permits private personal betting/academic research via manual download or light automation no more than twice weekly",
+        "Daily automated collection and AI/data-training use are not permitted absent written permission"
+      ],
+      "freshness": {
+        "status": "NOT_MONITORED_BY_OPENFOOTY"
+      },
+      "provenance": {
+        "status": "SOURCE_IDENTITY_KNOWN; RECORD_LEVEL_AUDIT_NOT_PERFORMED"
+      },
+      "model_use": {
+        "training": "BLOCKED_ABSENT_WRITTEN_PERMISSION",
+        "evaluation": "RESTRICTED_TO_PUBLISHED_PERSONAL_OR_ACADEMIC_RESEARCH_SCOPE",
+        "prediction": "BLOCKED_FOR_AUTOMATED_APP_PIPELINE_ABSENT_PERMISSION"
+      },
+      "next_evidence": [
+        "Seek written permission for the intended automation and model-training scope",
+        "If permission is not granted, retain exclusion from automated pipeline"
+      ],
+      "evidence_refs": [
+        "docs/SOURCE_REGISTER.md",
+        "https://football-data.co.uk/contact.php",
+        "https://football-data.co.uk/data.php"
+      ]
+    },
+    {
+      "source_id": "open-matchday",
+      "source_type": "aggregated_dataset",
+      "control": {
+        "enabled": true,
+        "allowed_operations": [
+          "qualification"
+        ],
+        "rights_status": "HOLD_UPSTREAM_PROVIDER_RIGHTS"
+      },
+      "advertised_capabilities": [
+        "fixtures_and_results_for_advertised_competition_catalogue",
+        "daily_build_claim"
+      ],
+      "observed_evidence": {
+        "status": "Publisher build summary and league inventory inspected; no complete row-level provenance audit accepted",
+        "latest_probe_2026_11_20": {
+          "run_id": "44780602638",
+          "requests_attempted": 2,
+          "successful_responses": 2,
+          "premier_league_fixture_rows": 280,
+          "columns": [
+            "gw",
+            "date",
+            "time",
+            "home",
+            "away"
+          ],
+          "decision": "QUALIFICATION_SAMPLES_CAPTURED",
+          "limitations": "Aggregator; upstream provider lineage and source-specific reuse permissions remain unresolved."
+        }
+      },
+      "implementation": {
+        "adapter": "No production adapter approved",
+        "qualification": "Candidate screening only",
+        "canonical_ingestion": false
+      },
+      "access_restrictions": [
+        "Non-commercial use with attribution stated by publisher",
+        "Publisher explicitly leaves upstream provider terms applicable",
+        "Football-Data.co.uk-derived content remains restricted for automated AI/data training absent permission"
+      ],
+      "freshness": {
+        "status": "PUBLISHER_CLAIM_NOT_INDEPENDENTLY_VERIFIED"
+      },
+      "provenance": {
+        "status": "MIXED_UPSTREAMS; PER_COMPETITION_AND_DATA_TYPE_LINEAGE_REQUIRED"
+      },
+      "model_use": {
+        "training": "BLOCKED_UNTIL_UPSTREAM_RIGHTS_RESOLVED",
+        "evaluation": "RESTRICTED_BY_EACH_UPSTREAM_SOURCE",
+        "prediction": "BLOCKED"
+      },
+      "next_evidence": [
+        "Inspect raw files and row-level provenance",
+        "Map upstream per competition and data category",
+        "Apply upstream restrictions before any use"
+      ],
+      "evidence_refs": [
+        "docs/SOURCE_REGISTER.md",
+        "diagnostics/openfooty_cycle5_source_screen_2026-11-18.json",
+        "Issue #11"
+      ]
+    },
+    {
+      "source_id": "worldcup26",
+      "source_type": "documented_api_candidate",
+      "control": {
+        "enabled": true,
+        "allowed_operations": [
+          "qualification"
+        ],
+        "rights_status": "HOLD_UPSTREAM_IDENTITY_AND_DATA_RIGHTS"
+      },
+      "advertised_capabilities": [
+        "fixtures",
+        "scoreboards",
+        "standings",
+        "match_events",
+        "competition_catalogue"
+      ],
+      "observed_evidence": {
+        "status": "Direct live endpoint retrieval for meta, leagues and fixtures was inaccessible through the audit retrieval path; no current payload, freshness or coverage verified",
+        "latest_probe_2026_11_20": {
+          "run_id": "44780602638",
+          "requests_attempted": 2,
+          "successful_responses": 0,
+          "http_statuses": [
+            500,
+            500
+          ],
+          "decision": "QUALIFICATION_INCOMPLETE"
+        }
+      },
+      "implementation": {
+        "adapter": "No production adapter approved",
+        "qualification": "Discovery and no-key endpoint screening only",
+        "canonical_ingestion": false
+      },
+      "access_restrictions": [
+        "Upstream lineage and reuse rights unknown",
+        "No access-control bypass or alternate authenticated route authorized"
+      ],
+      "freshness": {
+        "status": "NOT_VERIFIED"
+      },
+      "provenance": {
+        "status": "UNKNOWN"
+      },
+      "model_use": {
+        "training": "BLOCKED",
+        "evaluation": "BLOCKED",
+        "prediction": "BLOCKED"
+      },
+      "next_evidence": [
+        "Obtain maintainer-provided endpoint snapshots and lineage documentation",
+        "Verify source-specific licence and reuse scope",
+        "Test competition and match-level coverage and freshness"
+      ],
+      "evidence_refs": [
+        "config/source_controls.json",
+        "diagnostics/openfooty_cycle5_source_screen_2026-11-18.json",
+        "Issue #188"
+      ]
+    },
+    {
+      "source_id": "uefa",
+      "source_type": "first_party_competition_api",
+      "control": {
+        "enabled": true,
+        "allowed_operations": [
+          "qualification"
+        ],
+        "rights_status": "FIRST_PARTY_OFFICIAL_API; COLLECTION_AND_MODEL_GATES_PENDING"
+      },
+      "advertised_capabilities": [
+        "fixtures",
+        "results",
+        "competition_metadata",
+        "team_identifiers",
+        "match_identifiers",
+        "UTC_kickoff",
+        "match_status",
+        "matchday_and_round_metadata",
+        "lineups_and_match_statistics_endpoints"
+      ],
+      "observed_evidence": {
+        "qualification_date": "2026-11-21",
+        "endpoints": [
+          {
+            "name": "UEFA Champions League 2026/27 matches",
+            "url": "https://match.uefa.com/v5/matches?competitionId=1&seasonYear=2027&limit=10&offset=0",
+            "http_status": 200,
+            "non_empty_json_array": true,
+            "fields_observed": [
+              "id",
+              "competition.id",
+              "homeTeam.id",
+              "awayTeam.id",
+              "kickOffTime.dateTime",
+              "status",
+              "seasonYear"
+            ],
+            "sample_match_id": "2049696",
+            "sample_kickoff_utc": "2027-01-27T20:00:00Z"
+          },
+          {
+            "name": "UEFA Conference League 2026/27 matches",
+            "url": "https://match.uefa.com/v5/matches?competitionId=2019&seasonYear=2027&limit=10&offset=0",
+            "http_status": 200,
+            "non_empty_json_array": true,
+            "fields_observed": [
+              "id",
+              "competition.id",
+              "homeTeam.id",
+              "awayTeam.id",
+              "kickOffTime.dateTime",
+              "status",
+              "seasonYear"
+            ],
+            "sample_match_id": "2050416",
+            "sample_kickoff_utc": "2026-12-17T20:00:00Z"
+          }
+        ],
+        "team_identifier_namespace": "FAME",
+        "technical_upstream": "UEFA competition-management data; no separate upstream publisher identified in inspected match payload",
+        "independence_from_sportsapipro": "UNRESOLVED; direct official publisher is established, provider-side upstream mapping is not"
+      },
+      "implementation": {
+        "adapter": "Bounded read-only live qualification probe added; collection adapter not yet implemented",
+        "qualification": "Direct UEFA API endpoints and stable match/team identifiers live-tested; CI probe pending",
+        "canonical_ingestion": false,
+        "status": "first_party_endpoint_live_checked_not_production_qualified"
+      },
+      "access_restrictions": [
+        "Public JSON endpoints returned without API credentials in the tested requests."
+      ],
+      "freshness": {
+        "status": "LIVE_ENDPOINT_RESPONDED_ON_2026-11-21",
+        "evidence": "Sample requests returned current 2026/27 UCL and UECL schedule records; full pagination and repeated freshness monitoring not yet tested."
+      },
+      "provenance": {
+        "status": "FIRST_PARTY_PUBLISHER_IDENTIFIED_UPSTREAM_NOT_FULLY_RESOLVED",
+        "evidence": "UEFA-owned match API host; team IDs identify FAME namespace. FAME is an identifier/administration system, not yet proven to be the event-data origin for every field."
+      },
+      "model_use": {
+        "training": "BLOCKED_PENDING_FULL_COLLECTION_AND_LINEAGE_VERIFICATION",
+        "evaluation": "BLOCKED_PENDING_FULL_COLLECTION_AND_LINEAGE_VERIFICATION",
+        "prediction": "BLOCKED_PENDING_FULL_COLLECTION_AND_LINEAGE_VERIFICATION",
+        "reason": "Live endpoint availability and official publisher identity are established, but full schedule integrity, freshness, source lineage and fixture-level reconciliation are not yet complete."
+      },
+      "next_evidence": [
+        "Run live CI qualification with the source switch ON and OFF",
+        "Implement bounded full pagination and duplicate detection",
+        "Reconcile a stratified sample against UEFA match centre pages and the existing SportsAPI Pro archive",
+        "Confirm whether SportsAPI Pro uses the same UEFA data path before counting UEFA as independent corroboration",
+        "Add a quarantined collection adapter before considering canonical use"
+      ],
+      "evidence_refs": [
+        "https://match.uefa.com/v5/matches",
+        "https://kb.analyticom.de/comet/uefa-digital-api",
+        "https://www.uefa.com/"
+      ]
+    },
+    {
+      "source_id": "voetbalinbelgie",
+      "source_type": "independently_maintained_manual_reporting_publisher",
+      "control": {
+        "enabled": true,
+        "allowed_operations": [
+          "qualification",
+          "collection"
+        ],
+        "rights_status": "QUARANTINE_COLLECTION_ONLY; CANONICAL_INGESTION_AND_MODEL_USE_BLOCKED"
+      },
+      "advertised_capabilities": [
+        "Belgian amateur first_team_fixtures",
+        "results",
+        "standings",
+        "historical_archives",
+        "REST_JSON_API_advertised"
+      ],
+      "observed_evidence": {
+        "qualification_date": "2026-11-21",
+        "publisher_methodology_url": "https://www.voetbalinbelgie.be/en/competities/",
+        "api_description_url": "https://www.voetbalinbelgie.be/en/api/",
+        "publisher_states_manual_volunteer_reporting": true,
+        "publisher_states_not_linked_to_associations": true,
+        "api_contract_published": false,
+        "fixture_sample": {
+          "sportsapipro_event_id": "16442505",
+          "competition": "Nationale 1 VV",
+          "provider_unique_tournament_id": "23226",
+          "home": "KFC Houtvenne",
+          "away": "Sportkring Roeselare",
+          "kickoff_utc": "2026-11-21T19:00:00Z",
+          "publisher_local_kickoff": "21/11/2026 20:00",
+          "club_pages_match": true,
+          "official_home_club_page_matches": true
+        },
+        "independence_from_sportsapipro": "UNRESOLVED; source's own manual collection is independent of association systems, but SportsAPI Pro may consume the same publisher"
+      },
+      "implementation": {
+        "adapter": "HTML match-row parser and quarantined collection adapter",
+        "qualification": "Live probes for publisher provenance, API description, both club pages, and the full competition schedule page",
+        "collection": "Public competition page parsed to stable event IDs, team names, local kickoff and UTC kickoff; raw HTML and normalized records stored in quarantine",
+        "canonical_ingestion": false,
+        "status": "quarantine_collection_enabled_canonical_and_model_gates_blocked"
+      },
+      "access_restrictions": [
+        "Public club and methodology pages; REST API advertised but no endpoint contract published."
+      ],
+      "freshness": {
+        "status": "LIVE_FETCH_AND_QUARANTINE_COLLECTOR_TESTED",
+        "evidence": "Live competition page returned current fixtures; hourly refresh workflow will capture snapshots and raw hashes."
+      },
+      "provenance": {
+        "status": "INDEPENDENT_MANUAL_REPORTING_PROCESS_VERIFIED_PROVIDER_LINEAGE_UNKNOWN",
+        "evidence": "Publisher states that volunteers manually maintain fixture/result data and that the site is not linked to football associations."
+      },
+      "model_use": {
+        "training": "BLOCKED_PENDING_COLLECTION_AND_LINEAGE_VERIFICATION",
+        "evaluation": "BLOCKED_PENDING_COLLECTION_AND_LINEAGE_VERIFICATION",
+        "prediction": "BLOCKED_PENDING_COLLECTION_AND_LINEAGE_VERIFICATION",
+        "reason": "One fixture sample is corroborated, but the API contract, coverage, freshness, stable IDs and provider-specific independence are not yet established."
+      },
+      "next_evidence": [
+        "Run hourly quarantine collection and measure changes/freshness",
+        "Expand competition discovery beyond First division Voetbal Vlaanderen, Men 2026/27",
+        "Validate match results, forfeits, postponed fixtures and event status across a larger sample",
+        "Reconcile source event IDs and same-event values against SportsAPI Pro before asserting provider independence",
+        "Keep canonical ingestion and model use disabled until independent-source lineage is established"
+      ],
+      "evidence_refs": [
+        "https://www.voetbalinbelgie.be/en/competities/",
+        "https://www.voetbalinbelgie.be/en/api/",
+        "https://www.voetbalinbelgie.be/en/word-reporter/",
+        "https://www.voetbalinbelgie.be/en/clubs/h/houtvenne-kfc/",
+        "https://www.voetbalinbelgie.be/en/clubs/r/roeselare-sk/",
+        "https://kfchoutvenne.be/wedstrijden"
+      ]
+    },
+    {
+      "source_id": "openligadb",
+      "source_type": "independently_maintained_community_match_database",
+      "control": {
+        "enabled": true,
+        "allowed_operations": [
+          "qualification",
+          "collection"
+        ],
+        "rights_status": "COMMUNITY_MANUAL_SOURCE; QUARANTINE_COLLECTION_ONLY; MODEL_USE_BLOCKED"
+      },
+      "advertised_capabilities": [
+        "fixtures",
+        "results",
+        "matchday_groups",
+        "team_ids",
+        "match_ids",
+        "UTC_kickoff",
+        "match_status",
+        "goal_events",
+        "match_results",
+        "last_update_timestamp"
+      ],
+      "observed_evidence": {
+        "qualification_date": "2026-11-21",
+        "publisher_data_origin": "Registered users manually enter and maintain schedules/results; publisher states it does not import third-party databases.",
+        "editorial_review": false,
+        "completeness_or_timeliness_guaranteed": false,
+        "live_2026_27_coverage": {
+          "pl": {
+            "matches": 380,
+            "unique_match_ids": 380,
+            "duplicates": 0,
+            "invalid_records": 0,
+            "finished": 100,
+            "not_finished": 280,
+            "result_records": 100,
+            "goal_records": 94
+          },
+          "bl1": {
+            "matches": 306,
+            "unique_match_ids": 306,
+            "duplicates": 0,
+            "invalid_records": 0,
+            "finished": 82,
+            "not_finished": 224,
+            "result_records": 87,
+            "goal_records": 79
+          },
+          "ucl": {
+            "matches": 144,
+            "unique_match_ids": 144,
+            "duplicates": 0,
+            "invalid_records": 0,
+            "finished": 72,
+            "not_finished": 72,
+            "result_records": 72,
+            "goal_records": 71
+          },
+          "uel2026": {
+            "matches": 144,
+            "unique_match_ids": 144,
+            "duplicates": 0,
+            "invalid_records": 0,
+            "finished": 72,
+            "not_finished": 72,
+            "result_records": 72,
+            "goal_records": 69
+          },
+          "uecl2026": {
+            "matches": 108,
+            "unique_match_ids": 108,
+            "duplicates": 0,
+            "invalid_records": 0,
+            "finished": 54,
+            "not_finished": 54,
+            "result_records": 54,
+            "goal_records": 49
+          },
+          "total_matches": 1082
+        },
+        "excluded_coverage": {
+          "la1_2026": {
+            "records": 0,
+            "reason": "empty API response; no active 2026/27 LaLiga shortcut found in league index"
+          }
+        },
+        "cross_publisher_event": {
+          "openligadb": {
+            "match_id": 87528,
+            "home": "Villarreal CF",
+            "away": "Manchester United FC",
+            "kickoff_utc": "2027-01-27T20:00:00Z"
+          },
+          "uefa": {
+            "match_id": "2049692",
+            "home": "Villarreal",
+            "away": "Man Utd",
+            "kickoff_utc": "2027-01-27T20:00:00Z"
+          },
+          "identity_match": true,
+          "independence_from_sportsapipro": "unresolved"
+        }
+      },
+      "implementation": {
+        "adapter": "Multi-competition JSON collector with raw SHA-256 preservation and normalized fixture/result/goal records",
+        "qualification": "Five live endpoints validated; one event reconciled against UEFA",
+        "collection": "Quarantine only",
+        "canonical_ingestion": false,
+        "status": "quarantine_collection_enabled_for_five_competitions"
+      },
+      "access_restrictions": [
+        "Public JSON endpoints; no API credentials used in qualification."
+      ],
+      "freshness": {
+        "status": "LIVE_2026-11-21",
+        "evidence": "Each competition payload exposes matchDateTimeUTC and lastUpdateDateTime; repeated polling and measured update lag are still pending."
+      },
+      "provenance": {
+        "status": "INDEPENDENT_MANUAL_COMMUNITY_COLLECTION_PUBLISHER_IDENTIFIED",
+        "evidence": "Publisher states registered users manually enter match data and third-party database imports are not used."
+      },
+      "model_use": {
+        "training": "BLOCKED",
+        "evaluation": "BLOCKED",
+        "prediction": "BLOCKED",
+        "reason": "Community data has no editorial review or accuracy guarantee; result lag and provider-specific upstream relationship remain to be assessed."
+      },
+      "next_evidence": [
+        "Run hourly quarantine collection and compare raw hashes/freshness",
+        "Reconcile 100 completed matches and 100 future fixtures against official league/UEFA sources",
+        "Investigate Bundesliga 82 finished vs 87 non-empty result arrays",
+        "Track result/goal completeness by competition",
+        "Resolve whether SportsAPI Pro consumes OpenLigaDB before counting provider independence",
+        "Do not promote to canonical/model use before acceptance gates pass"
+      ],
+      "evidence_refs": [
+        "https://openligadb.de/en/license",
+        "https://api.openligadb.de/getavailableleagues",
+        "https://api.openligadb.de/getmatchdata/pl/2026",
+        "https://api.openligadb.de/getmatchdata/bl1/2026",
+        "https://api.openligadb.de/getmatchdata/ucl/2026",
+        "https://api.openligadb.de/getmatchdata/uel2026/2026",
+        "https://api.openligadb.de/getmatchdata/uecl2026/2026",
+        "https://match.uefa.com/v5/matches?competitionId=1&seasonYear=2027&limit=10&offset=0"
+      ]
+    },
+    {
+      "source_id": "openfootapi",
+      "source_type": "documented_aggregator_api",
+      "control": {
+        "enabled": true,
+        "allowed_operations": [
+          "qualification"
+        ],
+        "rights_status": "HOLD_PER_UPSTREAM_SOURCE_LICENCE"
+      },
+      "advertised_capabilities": [
+        "fixtures",
+        "results",
+        "standings",
+        "competitions",
+        "stable_identifiers",
+        "UTC_kickoff",
+        "scheduled_live_finished_postponed_cancelled_statuses",
+        "source_metadata"
+      ],
+      "observed_evidence": {
+        "public_demo": "Limited to five records",
+        "complete_response": "Free Starter API key required; full free-tier quota and response coverage not yet verified",
+        "source_lineage_families": [
+          "OpenLigaDB",
+          "ESPN",
+          "Football-Data.co.uk",
+          "OpenFootball"
+        ],
+        "official_terms_review_2026_11_20": {
+          "free_starter": "$0/month; 5,000 authenticated requests/month; 60 requests/minute; no credit card; fixtures, results, standings, competition catalogue, search and health",
+          "internal_model_use": "Provider terms permit internal statistical research, model training, evaluation and validation only for data lawfully received",
+          "retention": "No maximum retention period for responses lawfully received under the provider terms",
+          "minimum_account_age": "18+",
+          "demo_key": "Public demo key is capped at five results and 30 requests/minute per address; provider says it is not intended to be built on",
+          "upstream_rights": "Each competition response carries source/licence metadata; upstream obligations remain independently applicable"
+        },
+        "project_recheck": "No account or API key was created and no new live API request was made during this review."
+      },
+      "implementation": {
+        "adapter": "No production adapter approved",
+        "qualification": "Public-demo probe and qualification workflow exist",
+        "canonical_ingestion": false
+      },
+      "access_restrictions": [
+        "No paid key required for evaluation according to reviewed docs; free Starter key required for complete responses",
+        "Provider terms do not override upstream source restrictions",
+        "Football-Data.co.uk-derived records blocked absent written permission",
+        "Provider Terms require the account holder to be at least 18",
+        "Public demo key is for limited testing only and is not intended for an application integration",
+        "Developer-tier xG, shot maps, live events, lineups and odds are paid features and excluded by the no-paid-services constraint"
+      ],
+      "freshness": {
+        "status": "NOT_VERIFIED_AT_FULL_FEED_LEVEL"
+      },
+      "provenance": {
+        "status": "ROW_LEVEL_SEMANTICS_NOT_VALIDATED",
+        "blockers": [
+          "Per-competition and per-data-type source/licence matrix",
+          "Actual free-tier quotas and complete response coverage",
+          "Actual Starter-key responses and row-level meta.sources/licence fields have not yet been inspected"
+        ]
+      },
+      "model_use": {
+        "training": "CONDITIONAL_ONLY_FOR_LAWFULLY_RECEIVED_RECORDS; CURRENTLY_BLOCKED",
+        "evaluation": "CONDITIONAL_ONLY_FOR_LAWFULLY_RECEIVED_RECORDS; CURRENTLY_BLOCKED",
+        "prediction": "BLOCKED"
+      },
+      "next_evidence": [
+        "Archive health, competition and representative match responses",
+        "Build 20-target-competition source/licence matrix",
+        "Validate row-level attribution and per-record licence metadata",
+        "Test free-tier quota, freshness, corrections and future fixture reconciliation",
+        "Only if the account holder meets the provider's 18+ requirement, obtain a free Starter key and verify bounded fixtures/standings responses; do not use the demo key for integration",
+        "Capture and reconcile meta.sources and the applicable upstream licence for each competition/data category before any model-use decision"
+      ],
+      "evidence_refs": [
+        "Issue #190",
+        "diagnostics/openfootapi_public_demo_probe_2026-11-18.json",
+        "diagnostics/openfooty_cycle5_source_screen_2026-11-18.json"
+      ]
+    },
+    {
+      "source_id": "openfootball",
+      "source_type": "public_domain_repository",
+      "control": {
+        "enabled": true,
+        "allowed_operations": [
+          "collection",
+          "quarantine_collection"
+        ],
+        "rights_status": "CC0_OPENFOOTBALL_SOURCE_FAMILY"
+      },
+      "advertised_capabilities": [
+        "current_season_fixtures",
+        "current_season_results",
+        "match_schedules",
+        "limited_score_data"
+      ],
+      "observed_evidence": {
+        "current_season": "2026-27",
+        "configured_json_competitions": 8,
+        "configured_football_txt_candidates": 5,
+        "evidence_boundary": "Configured paths and parser coverage are documented; candidate files are not automatically verified as fresh or complete.",
+        "latest_tracker_status": "Some Football.TXT sources failed 14-day freshness gates in the 2026-11-17/18 audit; do not promote stale observations.",
+        "live_smoke_run": "44742796446",
+        "live_current_season_counts": {
+          "competitions": 8,
+          "seasons": 8,
+          "teams": 156,
+          "fixtures": 2916,
+          "completed_results": 441,
+          "derived_standings": 156,
+          "derived_team_performance": 156
+        },
+        "live_audit": {
+          "passed": true,
+          "errors": 0,
+          "warnings": 16
+        },
+        "latest_live_smoke_run": "44780602638",
+        "latest_live_current_season_counts": {
+          "competitions": 8,
+          "seasons": 8,
+          "teams": 156,
+          "fixtures": 2916,
+          "completed_results": 441,
+          "derived_standings": 156,
+          "derived_team_performance": 156,
+          "shared_observations": 27427
+        },
+        "latest_result_freshness": {
+          "latest_completed_result_date": "2026-09-20",
+          "age_days_at_retrieval": 61,
+          "past_dated_fixtures_without_results": 447,
+          "warning": "The 2026-11-20 smoke run confirms stale/missing result coverage despite successful fixture retrieval."
+        }
+      },
+      "implementation": {
+        "adapter": "OpenFootball JSON and Football.TXT parsers and Git source collectors exist",
+        "storage": "JSON collector writes data/processed; Football.TXT collector writes data/candidates/openfootball_text",
+        "canonical_ingestion": true,
+        "season_scope": "Only configured 2026-27 files are eligible"
+      },
+      "access_restrictions": [
+        "Respect repository/source terms and request limits; preserve source URLs and retrieval timestamps."
+      ],
+      "freshness": {
+        "status": "LIVE_FIXTURE_CATALOGUE_PRESENT_RESULTS_STALE",
+        "evidence": "Main run 44780602638 retrieved eight 2026/27 files and 2,916 fixtures; all eight competitions' latest completed result remains 2026-09-20 (61 days old), with 447 past-dated fixtures missing results."
+      },
+      "provenance": {
+        "status": "PARTIAL",
+        "evidence": "Source URL, retrieval timestamp, parser version and stable record IDs are retained; cross-source identity and completeness remain under review."
+      },
+      "model_use": {
+        "training": "BLOCKED_PENDING_WARNING_REVIEW_AND_INDEPENDENT_VALIDATION",
+        "evaluation": "BLOCKED_PENDING_WARNING_REVIEW_AND_INDEPENDENT_VALIDATION",
+        "prediction": "BLOCKED_PENDING_WARNING_REVIEW_AND_INDEPENDENT_VALIDATION"
+      },
+      "next_evidence": [
+        "Recheck all configured 2026-27 file timestamps and result freshness",
+        "Run current-season-only integration tests",
+        "Verify all collection commands respect the global and OpenFootball switches",
+        "Reconcile fixture identities and results before any downstream use"
+      ],
+      "evidence_refs": [
+        "config/openfootball_competitions.toml",
+        "config/openfootball_text_candidates.toml",
+        "docs/OPENFOOTBALL_TEXT_QUALIFICATION.md",
+        "docs/OPENFOOTBALL_TARGET_COVERAGE_MATRIX_2026-11-18.md"
+      ]
+    },
+    {
+      "source_id": "sportsapipro",
+      "source_type": "aggregated_football_data_api",
+      "control": {
+        "enabled": true,
+        "allowed_operations": [
+          "qualification"
+        ],
+        "rights_status": "FREE_TIER_ACCOUNT_KEY_REQUIRED"
+      },
+      "advertised_capabilities": [
+        "current_season_fixtures_and_results",
+        "standings",
+        "team_match_statistics",
+        "match_incidents",
+        "lineups_and_formations",
+        "player_match_statistics",
+        "player_season_statistics",
+        "shotmaps_and_shot_level_xg",
+        "player_xg_and_xa",
+        "team_squads"
+      ],
+      "observed_evidence": {
+        "evidence_type": "official_vendor_documentation_reviewed_2026-11-20; not an independent live project probe",
+        "free_plan": {
+          "requests_per_day": 100,
+          "price_usd": 0,
+          "card_required": false,
+          "quota_scope": "shared across all SportsAPI Pro sports APIs",
+          "rate_limit_per_minute": 10,
+          "rate_limit_per_day": 100,
+          "evidence_url": "https://www.sportsapipro.com/pricing"
+        },
+        "premier_league_2026_27": {
+          "unique_tournament_id": 17,
+          "season_id": 96668,
+          "documented_player_match_fields_approx": 72,
+          "player_xg_xa": true,
+          "shot_level_xg_xgot": true,
+          "physical_metrics": true,
+          "measurement_date": "2026-09-10"
+        },
+        "match_example": {
+          "competition": "Bundesliga",
+          "season_id": 97464,
+          "match_id": 16434052,
+          "documented_real_response_date": "2026-09-24",
+          "documented_endpoints": [
+            "statistics",
+            "incidents",
+            "lineups",
+            "shotmap",
+            "player_statistics"
+          ]
+        },
+        "documented_team_statistics": "40+ metrics per period on top competitions, including possession, xG, shots, passing, duels and corners",
+        "documentation_scope": "Vendor examples and coverage statements plus an OpenFooty full-pagination live qualification snapshot; the snapshot is not row-level independent upstream verification."
+      },
+      "implementation": {
+        "adapter": "Qualification-only API client integrated; production collection adapter not implemented.",
+        "qualification": "Full-pagination live capture completed 2026-11-20/21 with the user-owned free key: 27 pages, 30 requests and a 6,149-event frame. The frozen sample contains 548 fixtures; public evidence covers 65 (62 complete, 3 partial), with Layer 9 still in progress.",
+        "canonical_ingestion": false,
+        "status": "live_qualification_completed_layer9_in_progress"
+      },
+      "access_restrictions": [
+        "All API requests require a user-owned API key; signup is required.",
+        "Free plan is documented as 100 requests per UTC day shared across all sports; no payment card is required.",
+        "Terms permit internal analysis, modelling, machine learning, backtesting and permanent retention of lawfully retrieved data.",
+        "Raw responses may be retained internally but must not be published, bulk-shared or exposed to third parties.",
+        "Resale, redistribution, sublicensing, public republishing and public API/feed/mirror operation are prohibited.",
+        "Never store the API key in source control; use a GitHub Actions secret."
+      ],
+      "freshness": {
+        "status": "FULL_PAGINATION_CAPTURED; SCHEDULED_MONITOR_PENDING_FIRST_RUN",
+        "evidence": "The full 27-page qualification capture is archived in Actions run 44799888244. The recurring freshness workflow is configured for 06:00/18:00 UTC with full pagination and a 30-request per-run guard; no scheduled run has yet appeared."
+      },
+      "provenance": {
+        "status": "AGGREGATOR_UPSTREAM_LINEAGE_NOT_ROW_LEVEL_VERIFIED",
+        "evidence": "Vendor terms describe aggregation from public sources, original processing and licensed third-party providers; the reviewed docs do not establish per-record upstream lineage."
+      },
+      "model_use": {
+        "training": "BLOCKED_PENDING_LAYER9_VERIFICATION_AND_DATA_QUALITY_GATES",
+        "evaluation": "BLOCKED_PENDING_LAYER9_VERIFICATION_AND_DATA_QUALITY_GATES",
+        "prediction": "BLOCKED_PENDING_LAYER9_VERIFICATION_AND_DATA_QUALITY_GATES",
+        "reason": "Vendor terms describe internal modelling as permitted, but Layer 9 independent fixture verification remains incomplete (65/548 evidence fixtures, 483 with no evidence, 3 partial), and zero source families are technically verified independent. Project-level completeness, conflict, data-quality and provenance gates remain open. The project-owner decision removes a separate legal-review milestone but does not waive these engineering gates."
+      },
+      "next_evidence": [
+        "Complete public evidence for the remaining 483 sampled fixtures and the 3 partially verified fixtures.",
+        "Resolve technical upstream lineage for the 71 mapped publisher families; currently zero are verified independent of SportsAPI Pro.",
+        "Keep the 100-request/day free-plan limit enforced; full scheduled pagination is capped at 30 requests per run and at most 60 requests/day across two captures.",
+        "Continue current-season fixture, statistics and missingness qualification without promoting data into canonical ingestion.",
+        "Reassess collection, training, evaluation and prediction only after Layer 9 acceptance and the applicable project-level data-quality and provenance gates."
+      ],
+      "evidence_refs": [
+        "https://docs.sportsapipro.com/api-reference/football-v2/coverage",
+        "https://docs.sportsapipro.com/api-reference/football-v2/what-you-get",
+        "https://docs.sportsapipro.com/rate-limits",
+        "https://docs.sportsapipro.com/authentication",
+        "https://sportsapipro.com/terms",
+        "https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44799888244",
+        "https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44874851702"
+      ]
+    }
+  ],
+  "global_safety_rules": [
+    "A source switch being enabled does not authorize an operation absent its allowed_operations entry and applicable rights/provenance gates.",
+    "Advertised capability is never counted as observed or validated coverage.",
+    "A source-family mirror or aggregator is not independent corroboration of its upstream source.",
+    "Unknown, held, stale, conflicting or unverified observations do not enter canonical prediction inputs or training.",
+    "No source is activated, no model weights are changed, and no prediction behavior is changed by this matrix."
+  ],
+  "p1_acceptance": {
+    "matrix_covers_all_configured_sources": true,
+    "advertised_and_observed_capabilities_separated": true,
+    "implementation_access_freshness_provenance_and_model_use_recorded": true,
+    "automated_schema_and_config_reconciliation_tests": "PASSED: Draft 2020-12 schemas validate the source capability matrix and runtime source controls; strict JSON parsing rejects duplicate keys; configured-source equality, required-field/type checks and control-state reconciliation pass. Verified in main Actions run 44736176336 (203 tests; Ruff passed).",
+    "review_of_each_evidence_reference": "COMPLETED: all repository paths resolve and linked tracking issues were inspected on 2026-11-20; source-specific qualification gaps remain open as recorded in the evidence review.",
+    "live_provider_requests": false,
+    "production_ingestion_or_model_use": false
+  }
+}

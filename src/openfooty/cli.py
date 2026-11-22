@@ -1,0 +1,495 @@
+"""Command-line entry point."""
+
+import argparse
+import json
+from pathlib import Path
+
+
+def _derive_performance(store, catalogue) -> dict[str, list[dict[str, str]]]:
+    from .derived import derive_standings_and_performance
+
+    derived = derive_standings_and_performance(
+        store.read("fixtures"),
+        store.read("results"),
+        store.read("teams"),
+    )
+    for dataset, records in derived.items():
+        store.write(dataset, records)
+    return derived
+
+
+def _write_audit(store, catalogue, data_dir: str) -> dict:
+    from .audit import audit_collection
+
+    report = audit_collection(store, catalogue)
+    report_path = Path(data_dir) / "collection_audit.json"
+    report_path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    print(json.dumps(report["summary"], sort_keys=True))
+    if not report["summary"]["passed"]:
+        for error in report["errors"]:
+            print(f"AUDIT ERROR: {error}")
+        raise SystemExit(1)
+    return report
+
+
+def _load_catalogue():
+    from .catalogue import load_competitions
+
+    config = Path(__file__).resolve().parents[2] / "config" / "openfootball_competitions.toml"
+    return load_competitions(config)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(prog="openfooty", description="Independent football data engine")
+    subparsers = parser.add_subparsers(dest="command")
+    subparsers.add_parser("status", help="Show the current engine foundation status")
+    subparsers.add_parser("datasets", help="List the supported CSV dataset schemas")
+    subparsers.add_parser("catalogue", help="List candidate OpenFootball competitions")
+
+    subparsers.add_parser("source-status", help="Show every source's manual switch and rights gate")
+    switch_parser = subparsers.add_parser(
+        "source-switch", help="Switch one source, or toggle the global master switch with source_id=all-sources"
+    )
+    switch_parser.add_argument("source_id")
+    switch_parser.add_argument("state", choices=("on", "off"))
+    check_parser = subparsers.add_parser(
+        "source-check", help="Check whether a source is enabled for a specific operation"
+    )
+    check_parser.add_argument("source_id")
+    check_parser.add_argument("operation")
+
+    qualify_parser = subparsers.add_parser(
+        "qualify-candidate-source",
+        help="Run a bounded read-only probe or qualify a local Football-Data.co.uk CSV",
+    )
+    qualify_parser.add_argument(
+        "source_id",
+        choices=("statsbomb", "football-data-co-uk", "openplay", "open-matchday", "worldcup26", "sportsapipro", "uefa", "voetbalinbelgie", "openligadb"),
+    )
+    qualify_parser.add_argument("--output-dir")
+    qualify_parser.add_argument("--local-csv")
+    qualify_parser.add_argument(
+        "--sampled-schedule-pages", action="store_true",
+        help="For SportsAPI Pro freshness checks, fetch page 1, page 2 and the reported final page only.",
+    )
+    qualify_parser.add_argument(
+        "--allow-incomplete", action="store_true",
+        help="Return success while preserving an explicit incomplete qualification report (diagnostic workflows only).",
+    )
+
+    collect_parser = subparsers.add_parser(
+        "collect-openfootball",
+        help="Collect configured OpenFootball files and derive standings/performance",
+    )
+    collect_parser.add_argument("--cache-dir", default="data/cache/sources")
+    collect_parser.add_argument("--data-dir", default="data/processed")
+
+    text_collect_parser = subparsers.add_parser(
+        "collect-openfootball-text",
+        help="Collect candidate Football.TXT data into a separate quarantine CSV store",
+    )
+    text_collect_parser.add_argument(
+        "--config", default="config/openfootball_text_candidates.toml"
+    )
+    text_collect_parser.add_argument("--cache-dir", default="data/cache/sources")
+    text_collect_parser.add_argument(
+        "--data-dir", default="data/candidates/openfootball_text"
+    )
+
+    derive_parser = subparsers.add_parser(
+        "derive-performance",
+        help="Rebuild provisional standings and team-performance CSVs from stored results",
+    )
+    derive_parser.add_argument("--data-dir", default="data/processed")
+
+    api_parser = subparsers.add_parser(
+        "collect-openligadb",
+        help="Collect OpenLigaDB provider-native observations into the shared ledger and compatibility export",
+    )
+    api_parser.add_argument("--data-dir", default="data/processed")
+    api_parser.add_argument("--state-file", default="data/cache/openligadb_state.json")
+    api_parser.add_argument("--force", action="store_true", help="Refresh all available candidate leagues")
+
+    reconcile_parser = subparsers.add_parser(
+        "audit-openligadb",
+        help="Audit OpenLigaDB provider observations against OpenFootball fixtures/results",
+    )
+    reconcile_parser.add_argument("--data-dir", default="data/processed")
+    reconcile_parser.add_argument("--output-dir", default="data/processed")
+
+    coverage_parser = subparsers.add_parser(
+        "coverage-report",
+        help="Write an evidence-based current-season provider and dataset coverage inventory",
+    )
+    coverage_parser.add_argument("--data-dir", default="data/processed")
+    coverage_parser.add_argument("--output", default="data/processed/current_season_coverage.json")
+    coverage_parser.add_argument("--season", default="2026-27")
+    coverage_parser.add_argument("--freshness-days", type=int, default=21)
+
+    schedule_diff_parser = subparsers.add_parser(
+        "schedule-diff",
+        help="Compare two local raw schedule snapshots without making provider requests",
+    )
+    schedule_diff_parser.add_argument("previous_snapshot")
+    schedule_diff_parser.add_argument("current_snapshot")
+    schedule_diff_parser.add_argument("--requested-date-utc")
+    schedule_diff_parser.add_argument("--previous-captured-at-utc")
+    schedule_diff_parser.add_argument("--current-captured-at-utc")
+    schedule_diff_parser.add_argument("--output")
+
+    args = parser.parse_args()
+
+    if args.command == "source-status":
+        from .source_control import load_source_controls
+
+        controls = load_source_controls()
+        global_switch = "ON" if controls.get("global", {}).get("enabled", True) else "OFF"
+        print(f"GLOBAL SOURCE SWITCH: {global_switch}")
+        for source_id, state in sorted(controls["sources"].items()):
+            switch = "ON" if state["enabled"] and controls.get("global", {}).get("enabled", True) else "OFF"
+            operations = ", ".join(state.get("allowed_operations", [])) or "none"
+            print(
+                f"{source_id}: {switch} | operations={operations} | "
+                f"rights={state.get('rights_status', 'UNSPECIFIED')}"
+            )
+    elif args.command == "source-switch":
+        from .source_control import set_global_source_enabled, set_source_enabled
+
+        if args.source_id == "all-sources":
+            state = set_global_source_enabled(args.state == "on")
+            print(json.dumps({"scope": "all-sources", **state}, indent=2))
+        else:
+            state = set_source_enabled(args.source_id, args.state == "on")
+            print(json.dumps({"source_id": args.source_id, **state}, indent=2))
+    elif args.command == "source-check":
+        from .source_control import require_source_operation, SourceControlError
+
+        try:
+            require_source_operation(args.source_id, args.operation)
+        except (SourceControlError, KeyError) as error:
+            print(f"SOURCE BLOCKED: {error}")
+            raise SystemExit(2) from error
+        print(f"SOURCE ALLOWED: {args.source_id} / {args.operation}")
+    elif args.command == "qualify-candidate-source":
+        from .candidate_source_probes import audit_football_data_csv, probe_source
+        from .source_control import SourceControlError
+
+        output = Path(args.output_dir or f"data/qualification/{args.source_id}")
+        try:
+            if args.source_id == "football-data-co-uk":
+                if not args.local_csv:
+                    print("ERROR: --local-csv is required; automated provider downloads are not implemented.")
+                    raise SystemExit(2)
+                report = audit_football_data_csv(Path(args.local_csv), output)
+            else:
+                probe_options = (
+                    {"sampled_schedule_pages": True}
+                    if args.sampled_schedule_pages else {}
+                )
+                report = probe_source(args.source_id, output, **probe_options)
+        except (SourceControlError, OSError, ValueError) as error:
+            print(json.dumps({
+                "source_id": args.source_id, "decision": "BLOCKED_OR_FAILED",
+                "error": str(error), "provider_requests_attempted": 0,
+            }, indent=2))
+            raise SystemExit(2) from error
+        print(json.dumps({
+            "source_id": args.source_id, "decision": report["decision"],
+            "requests_attempted": report.get("requests_attempted", 0),
+            "provider_requests_attempted": report.get("provider_requests_attempted", 0),
+            "report": str(output / "qualification_report.json"),
+        }, indent=2))
+        if report["decision"] not in {"QUALIFICATION_SAMPLES_CAPTURED", "LOCAL_FILE_STRUCTURALLY_READ"}:
+            if args.allow_incomplete:
+                print("WARNING: qualification remains incomplete; no data was promoted.")
+            else:
+                raise SystemExit(1)
+    elif args.command == "datasets":
+        from .schemas import SCHEMAS
+        for name, columns in SCHEMAS.items():
+            print(f"{name}: {', '.join(columns)}")
+    elif args.command == "catalogue":
+        catalogue = _load_catalogue()
+        for item in catalogue["competitions"]:
+            print(f"{item['competition_id']}: {item['name']} ({item['season_id']}; {item['path']})")
+    elif args.command == "collect-openfootball":
+        from .source_control import require_source_operation, SourceControlError
+
+        try:
+            require_source_operation("openfootball", "collection")
+        except (SourceControlError, KeyError) as error:
+            print(json.dumps({"source_id": "openfootball", "status": getattr(error, "status", "SOURCE_OPERATION_BLOCKED"), "provider_requests_attempted": 0, "decision": "SKIPPED_OR_BLOCKED"}))
+            raise SystemExit(2) from error
+
+        from .adapters.openfootball import OpenFootballAdapter, flatten_shared_observations
+        from .adapters.openfootball_git import OpenFootballGitSource
+        from .csv_store import CsvStore
+
+        catalogue = _load_catalogue()
+        source = OpenFootballGitSource(args.cache_dir)
+        store = CsvStore(args.data_dir)
+        adapter = OpenFootballAdapter()
+        for item in catalogue["competitions"]:
+            payload = source.fetch_json_file(item["path"], ref=catalogue["ref"])
+            retrieved_at = source.retrieved_at_utc()
+            rows = adapter.parse_season(
+                payload, competition_id=item["competition_id"], season_id=item["season_id"],
+                country=item["country"], source_url=source.source_url(item["path"], ref=catalogue["ref"]),
+                retrieved_at_utc=retrieved_at,
+            )
+            keys = {
+                "competitions": ("competition_id",), "seasons": ("season_id",),
+                "teams": ("team_id",), "fixtures": ("fixture_id",), "results": ("fixture_id",),
+            }
+            for dataset, records in rows.items():
+                store.upsert(dataset, records, keys[dataset])
+            shared_observations = flatten_shared_observations(rows)
+            store.upsert("source_observations", shared_observations, ("observation_id",))
+            print(
+                f"Collected {item['name']} ({item['season_id']}); "
+                f"shared observations={len(shared_observations)}"
+            )
+        _derive_performance(store, catalogue)
+        row_counts = {
+            dataset: len(store.read(dataset))
+            for dataset in ("competitions", "seasons", "teams", "fixtures", "results", "standings", "team_performance", "source_observations")
+        }
+        print("CSV row counts: " + ", ".join(f"{dataset}={count}" for dataset, count in sorted(row_counts.items())))
+        _write_audit(store, catalogue, args.data_dir)
+    elif args.command == "collect-openfootball-text":
+        from .source_control import require_source_operation, SourceControlError
+
+        try:
+            require_source_operation("openfootball", "quarantine_collection")
+        except (SourceControlError, KeyError) as error:
+            print(json.dumps({"source_id": "openfootball", "status": getattr(error, "status", "SOURCE_OPERATION_BLOCKED"), "provider_requests_attempted": 0, "decision": "SKIPPED_OR_BLOCKED"}))
+            raise SystemExit(2) from error
+
+        from datetime import date, datetime, timezone
+
+        from .adapters.openfootball_text import OpenFootballTextAdapter
+        from .adapters.openfootball_text_git import OpenFootballTextGitSource
+        from .csv_store import CsvStore
+        from .football_txt_catalogue import load_text_competitions
+
+        catalogue = load_text_competitions(args.config)
+        source = OpenFootballTextGitSource(args.cache_dir)
+        store = CsvStore(args.data_dir)
+        adapter = OpenFootballTextAdapter()
+        report = {
+            "source_family_id": catalogue["source_family_id"],
+            "source_id": catalogue["source_id"],
+            "collection_started_at_utc": datetime.now(timezone.utc).isoformat(),
+            "qualification_status": "candidate_quarantine",
+            "competitions": [],
+        }
+        for item in catalogue["competitions"]:
+            retrieved_at = source.retrieved_at_utc()
+            text_payload = source.fetch_text_file(
+                item["repository"], item["path"], ref=catalogue["ref"]
+            )
+            rows = adapter.parse_season(
+                text_payload,
+                competition_id=item["competition_id"],
+                competition_name=item["name"],
+                country=item["country"],
+                season_id=item["season_id"],
+                season_start_year=item["season_start_year"],
+                source_url=source.source_url(
+                    item["repository"], item["path"], ref=catalogue["ref"]
+                ),
+                retrieved_at_utc=retrieved_at,
+            )
+            keys = {
+                "competitions": ("competition_id",),
+                "seasons": ("season_id",),
+                "teams": ("team_id",),
+                "fixtures": ("fixture_id",),
+                "results": ("fixture_id",),
+            }
+            written = {}
+            for dataset, records in rows.items():
+                written[dataset] = store.upsert(dataset, records, keys[dataset])
+            source_file_modified = source.file_last_commit_at(
+                item["repository"], item["path"], ref=catalogue["ref"]
+            )
+            source_file_modified_dt = datetime.fromisoformat(source_file_modified).astimezone(timezone.utc)
+            source_file_modified_utc = source_file_modified_dt.isoformat(timespec="seconds").replace("+00:00", "Z")
+            source_age_days = (datetime.now(timezone.utc) - source_file_modified_dt).days
+            fixture_dates = [row["kickoff_date"] for row in rows["fixtures"]]
+            fixture_date_by_id = {
+                row["fixture_id"]: row["kickoff_date"] for row in rows["fixtures"]
+            }
+            result_dates = [
+                fixture_date_by_id[row["fixture_id"]]
+                for row in rows["results"]
+                if row["fixture_id"] in fixture_date_by_id
+            ]
+            latest_result_date = max(result_dates) if result_dates else ""
+            latest_result_age_days = (
+                (datetime.now(timezone.utc).date() - date.fromisoformat(latest_result_date)).days
+                if latest_result_date else None
+            )
+            freshness_status = (
+                "fresh"
+                if source_age_days <= catalogue["freshness_max_age_days"]
+                and latest_result_age_days is not None
+                and latest_result_age_days <= catalogue["freshness_max_age_days"]
+                else "stale"
+            )
+            report["competitions"].append({
+                "competition_id": item["competition_id"],
+                "season_id": item["season_id"],
+                "repository": item["repository"],
+                "path": item["path"],
+                "licence": item["licence"],
+                "source_commit": source.commit_sha(item["repository"]),
+                "source_file_last_modified_at_utc": source_file_modified_utc,
+                "source_age_days": source_age_days,
+                "freshness_max_age_days": catalogue["freshness_max_age_days"],
+                "freshness_status": freshness_status,
+                "source_url": source.source_url(
+                    item["repository"], item["path"], ref=catalogue["ref"]
+                ),
+                "retrieved_at_utc": retrieved_at,
+                "rows_written": written,
+                "expected_fixture_count": item["expected_match_count"],
+                "fixtures_parsed": len(rows["fixtures"]),
+                "fixture_count_matches_expected": (
+                    len(rows["fixtures"]) == item["expected_match_count"]
+                ),
+                "fixture_date_start": min(fixture_dates) if fixture_dates else "",
+                "fixture_date_end": max(fixture_dates) if fixture_dates else "",
+                "results_parsed": len(rows["results"]),
+                "result_date_start": min(result_dates) if result_dates else "",
+                "result_date_end": latest_result_date,
+                "latest_result_age_days": latest_result_age_days,
+                "scheduled_fixtures": sum(
+                    row["status"] == "scheduled" for row in rows["fixtures"]
+                ),
+                "qualification_status": "candidate_quarantine",
+            })
+            print(
+                f"Candidate collected: {item['name']} "
+                f"fixtures={len(rows['fixtures'])} results={len(rows['results'])}"
+            )
+        report["collection_finished_at_utc"] = datetime.now(timezone.utc).isoformat()
+        report_path = Path(args.data_dir) / "openfootball_text_collection_report.json"
+        report_path.write_text(
+            json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+        )
+        print(json.dumps({
+            "competitions": len(report["competitions"]),
+            "fixtures": sum(row["fixtures_parsed"] for row in report["competitions"]),
+            "results": sum(row["results_parsed"] for row in report["competitions"]),
+            "report": str(report_path),
+            "qualification_status": report["qualification_status"],
+        }, sort_keys=True))
+    elif args.command == "derive-performance":
+        from .csv_store import CsvStore
+        catalogue = _load_catalogue()
+        store = CsvStore(args.data_dir)
+        derived = _derive_performance(store, catalogue)
+        print("Derived CSV row counts: " + ", ".join(f"{name}={len(rows)}" for name, rows in sorted(derived.items())))
+        _write_audit(store, catalogue, args.data_dir)
+    elif args.command == "collect-openligadb":
+        from .source_control import operation_is_allowed, source_status
+
+        if not operation_is_allowed("openligadb", "collection"):
+            state = source_status("openligadb")
+            status = "SKIPPED_SOURCE_SWITCH_OFF" if not state["enabled"] else "SKIPPED_OPERATION_NOT_ALLOWED"
+            print(json.dumps({
+                "source_id": "openligadb",
+                "operation": "collection",
+                "status": status,
+                "provider_requests_sent": 0,
+            }, sort_keys=True))
+            return
+        from .adapters.openligadb import OpenLigaDBAdapter
+        from .csv_store import CsvStore
+
+        store = CsvStore(args.data_dir)
+        report = OpenLigaDBAdapter().collect(store, state_path=args.state_file, force=args.force)
+        report_path = Path(args.data_dir) / "openligadb_collection_report.json"
+        report_path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        roster_report_path = Path(args.data_dir) / "openligadb_roster_audit.json"
+        roster_report_path.write_text(
+            json.dumps(report.get("roster_audits", []), indent=2, sort_keys=True) + "\n",
+            encoding="utf-8",
+        )
+        print(json.dumps(report, sort_keys=True))
+    elif args.command == "audit-openligadb":
+        from .source_control import operation_is_allowed, source_status
+
+        if not operation_is_allowed("openligadb", "reconciliation"):
+            state = source_status("openligadb")
+            status = "SKIPPED_SOURCE_SWITCH_OFF" if not state["enabled"] else "SKIPPED_OPERATION_NOT_ALLOWED"
+            print(json.dumps({
+                "source_id": "openligadb",
+                "operation": "reconciliation",
+                "status": status,
+                "provider_requests_sent": 0,
+            }, sort_keys=True))
+            return
+        from .cross_source_audit import write_audit
+
+        summary = write_audit(Path(args.data_dir), Path(args.output_dir))
+        print(json.dumps(summary, indent=2, sort_keys=True))
+    elif args.command == "coverage-report":
+        from .coverage import build_current_season_coverage
+        from .csv_store import CsvStore
+
+        report = build_current_season_coverage(
+            CsvStore(args.data_dir),
+            current_season=args.season,
+            freshness_days=args.freshness_days,
+        )
+        output_path = Path(args.output)
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        output_path.write_text(
+            json.dumps(report, indent=2, sort_keys=True) + "\n",
+            encoding="utf-8",
+        )
+        print(json.dumps({
+            "report": str(output_path),
+            "summary": report["summary"],
+        }, sort_keys=True))
+    elif args.command == "schedule-diff":
+        from .schedule_freshness import compare_schedule_files
+
+        try:
+            report = compare_schedule_files(
+                args.previous_snapshot,
+                args.current_snapshot,
+                requested_date_utc=args.requested_date_utc,
+                previous_captured_at_utc=args.previous_captured_at_utc,
+                current_captured_at_utc=args.current_captured_at_utc,
+            )
+        except (OSError, ValueError, json.JSONDecodeError) as error:
+            print(json.dumps({
+                "decision": "SCHEDULE_DIFF_FAILED",
+                "error": str(error),
+                "provider_requests_attempted": 0,
+            }, indent=2))
+            raise SystemExit(2) from error
+
+        if args.output:
+            output_path = Path(args.output)
+            output_path.parent.mkdir(parents=True, exist_ok=True)
+            output_path.write_text(
+                json.dumps(report, indent=2, sort_keys=True) + "\n",
+                encoding="utf-8",
+            )
+        print(json.dumps(report, indent=2, sort_keys=True))
+    elif args.command == "status":
+        from . import __version__
+        print(
+            f"OpenFooty Data Engine {__version__}: CSV foundation ready; "
+            "OpenFootball website/repository source and OpenLigaDB public API collection adapter available."
+        )
+    else:
+        parser.print_help()
+
+
+if __name__ == "__main__":
+    main()

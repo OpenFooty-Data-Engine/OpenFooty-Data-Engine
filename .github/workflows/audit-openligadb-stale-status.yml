@@ -1,0 +1,85 @@
+name: OpenLigaDB La Liga Stale-Status Live Recheck
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "src/openfooty/openligadb_stale_status_probe.py"
+      - "tests/test_openligadb_stale_status_probe.py"
+      - ".github/workflows/audit-openligadb-stale-status.yml"
+  push:
+    branches: [main]
+    paths:
+      - "src/openfooty/openligadb_stale_status_probe.py"
+      - ".github/workflows/audit-openligadb-stale-status.yml"
+  workflow_dispatch:
+    inputs:
+      delay_seconds:
+        description: "Delay between provider match-detail requests, in seconds (0–10)"
+        required: false
+        default: "1.1"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: openligadb-laliga-stale-status-live-recheck
+  cancel-in-progress: false
+
+jobs:
+  recheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enforce OpenLigaDB manual switch
+        id: source_gate
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          config = json.loads(Path("config/source_controls.json").read_text())
+          state = config["sources"]["openligadb"]
+          enabled = bool(config.get("global", {}).get("enabled", True) and state.get("enabled") and "reconciliation" in state.get("allowed_operations", []))
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              output.write("enabled=" + str(enabled).lower() + chr(10))
+          print("OpenLigaDB audit switch: " + ("ON" if enabled else "OFF"))
+          PY
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install project
+        run: python -m pip install -e ".[dev]"
+      - name: Run focused probe tests
+        run: pytest -q tests/test_openligadb_stale_status_probe.py
+      - name: Re-fetch the ten provider-native match IDs
+        if: steps.source_gate.outputs.enabled == 'true'
+        env:
+          OPENLIGADB_PROBE_DELAY_SECONDS: ${{ inputs.delay_seconds || '1.1' }}
+        run: |
+          mkdir -p data/qualification
+          python -m openfooty.openligadb_stale_status_probe > data/qualification/openligadb_laliga_stale_status_live_recheck.json
+          cat data/qualification/openligadb_laliga_stale_status_live_recheck.json
+      - name: Record disabled source state
+        if: steps.source_gate.outputs.enabled != 'true'
+        run: |
+          python -m openfooty.source_skip_records --source-id openligadb --operation reconciliation
+          echo "status=SKIPPED_SOURCE_SWITCH_OFF_OR_OPERATION_NOT_ALLOWED; OpenLigaDB network audit skipped: switch OFF or reconciliation not allowed." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload machine-readable switch skip record
+        if: always() && steps.source_gate.outputs.enabled != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: openligadb-audit-switch-skip-${{ github.run_id }}
+          path: data/source-switch-skips/*.json
+          if-no-files-found: error
+          retention-days: 90
+      - name: Upload immutable live recheck report
+        if: always() && steps.source_gate.outputs.enabled == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: openligadb-laliga-stale-status-recheck-${{ github.run_id }}
+          path: data/qualification/openligadb_laliga_stale_status_live_recheck.json
+          if-no-files-found: ignore
+          retention-days: 90

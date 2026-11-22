@@ -1,0 +1,135 @@
+{
+  "report_type": "11footy_release_initial_integrity_and_structure_audit",
+  "generated_at": "2026-11-18T17:38:00Z",
+  "repository": "Cyber-Ghorst/OpenFooty-Data-Engine",
+  "source": {
+    "repository": "fm-devlab/11footy-dataset",
+    "release_tag": "11footy-2026-11-10",
+    "release_published_at": "2026-11-11T00:13:37Z",
+    "asset": "england.premier-league.csv.zip",
+    "asset_size_bytes": 33832010,
+    "asset_sha256": "1611ac251fbb98f1abe4ea1a4e7b5f8dcd77906f7a6c1b57f62108d7b1c08d7f",
+    "asset_digest_matches_github_release_metadata": true,
+    "asset_digest_matches_publisher_sha256sums": true,
+    "publisher_manifest_file": "SHA256SUMS",
+    "detached_signature_file": "SHA256SUMS.sig",
+    "signature_format": "OpenSSH SSHSIG",
+    "signature_namespace": "11footy-dataset",
+    "embedded_key_algorithm": "ssh-ed25519",
+    "embedded_key_fingerprint": "SHA256:EVCaZvE/5gajykcbJc24NjdMRNi7N260ZDODL5549mA",
+    "trusted_signer_configured_at_initial_run": false,
+    "signature_authentication_status": "CRYPTOGRAPHICALLY_VALID_UNTRUSTED_SIGNER",
+    "signature_authentication_note": "OpenSSH ssh-keygen -Y check-novalidate passed for namespace 11footy-dataset using the public key embedded in the signature. This establishes cryptographic consistency of the signed manifest, but does not authenticate the key as belonging to 11footy.",
+    "declared_license": "CC BY-NC 4.0",
+    "license_evidence": [
+      "Archive format_version.csv declares CC BY-NC 4.0",
+      "Upstream README states free for non-commercial use and requests credit to 11footy",
+      "Upstream LICENSE states CC BY-NC 4.0"
+    ],
+    "upstream_rights_and_provenance_status": "UNRESOLVED",
+    "upstream_rights_and_provenance_note": "Upstream repository metadata reports NOASSERTION and its README does not identify underlying data providers or establish their redistribution rights.",
+    "trusted_signer_configured": false
+  },
+  "retrieval": {
+    "workflow_run_id": 44360660655,
+    "workflow_run_url": "https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/actions/runs/44360660655",
+    "job": "retrieve-and-verify",
+    "job_conclusion": "success",
+    "artifact_id": 14453619765,
+    "artifact_name": "11footy-release-integrity-11footy-2026-11-10-44360660655",
+    "artifact_size_bytes": 33843193,
+    "artifact_sha256": "acbd40680d65cff4898ae99eb7de80080f411b301b7f01e82695253846c4574d",
+    "artifact_downloaded_to_audit_environment": true,
+    "retention_days": 30,
+    "previous_initial_run_id": 44359343450,
+    "previous_initial_artifact_id": 14451718854
+  },
+  "archive_audit": {
+    "zip_crc_test": "passed",
+    "csv_table_count": 26,
+    "row_counts": {
+      "matches": 9880,
+      "seasons": 26,
+      "teams": 45,
+      "venues": 61,
+      "referees": 189,
+      "match_events": 596014,
+      "shots": 176556,
+      "match_players": 344270,
+      "match_team_sheets": 19200,
+      "match_team_statistics": 36076,
+      "player_match_statistics": 337475,
+      "player_season_totals": 16635,
+      "player_match_event_counts": 244885,
+      "standings": 19200,
+      "squad_memberships": 24179,
+      "team_season_totals": 520,
+      "head_to_head": 772,
+      "player_absences": 323,
+      "applied_corrections": 5
+    },
+    "match_date_range": {
+      "first": "2001-08-18",
+      "last": "2027-05-30"
+    },
+    "match_status_counts": {
+      "played": 9600,
+      "scheduled": 280
+    },
+    "current_season_2026_27": {
+      "season_id": "270",
+      "matches": 380,
+      "played": 100,
+      "scheduled": 280,
+      "teams": 20,
+      "date_range": [
+        "2026-08-21",
+        "2027-05-30"
+      ]
+    },
+    "duplicate_natural_key_rows_found": 0,
+    "malformed_csv_rows_found": 0,
+    "tested_foreign_key_relations_with_missing_targets": 0,
+    "tested_foreign_key_relations": 25,
+    "played_match_score_or_winner_inconsistencies": 0,
+    "data_layer_counts": {
+      "match_events": {
+        "play_by_play": 454131,
+        "summary": 141883
+      },
+      "match_team_statistics": {
+        "report": 19200,
+        "feed": 16876
+      },
+      "shots": {
+        "tracked": 118406,
+        "commentary": 58150
+      }
+    },
+    "null_handling": "Preserve empty CSV fields as NULL/unknown; do not impute them as zero.",
+    "semantic_constraints": [
+      "Team statistics use report/feed layers; apply the upstream documented default selection rather than summing both.",
+      "Match events use summary/play_by_play layers; avoid double-counting goals and cards across layers.",
+      "Shots use tracked/commentary layers; tracked rows contain positional tracking while commentary rows may not.",
+      "The 2026-27 scheduled fixtures have no match results; do not treat them as played."
+    ]
+  },
+  "decision": {
+    "status": "QUARANTINED_NOT_QUALIFIED",
+    "allowed": [
+      "Read-only research and structural audit under non-commercial restrictions"
+    ],
+    "prohibited_until_all_gates_pass": [
+      "Canonical production ingestion",
+      "Prediction calculations",
+      "Model training",
+      "Commercial use"
+    ],
+    "remaining_gates": [
+      "Independently establish that the embedded Ed25519 key fingerprint belongs to the 11footy publisher",
+      "Establish upstream source provenance and redistribution/training rights",
+      "Reconcile a stratified sample against independent trusted records",
+      "Verify a subsequent release for repeatability"
+    ]
+  }
+}
