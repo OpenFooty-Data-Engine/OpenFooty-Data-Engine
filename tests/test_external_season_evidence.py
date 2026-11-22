@@ -234,6 +234,18 @@ def test_committed_official_season_packet_matches_replicated_sample_scope():
             "tournament_names": ["Erovnuli Liga 2"],
             "competition_names": ["Erovnuli Liga 2"],
         },
+        "38566": {
+            "country_alpha2": "IN",
+            "competition_native_id": "1900",
+            "tournament_names": ["Super League"],
+            "competition_names": ["Indian Super League"],
+        },
+        "17034": {
+            "country_alpha2": "HN",
+            "competition_native_id": "11613",
+            "tournament_names": ["Liga Nacional, Apertura"],
+            "competition_names": ["Liga Hondubet, Apertura"],
+        },
     }
 
     accepted, digest = validate_external_season_evidence(
@@ -258,6 +270,8 @@ def test_committed_official_season_packet_matches_replicated_sample_scope():
         "9949": "2026/27",
         "11259": "2026/27",
         "46601": "2026",
+        "38566": "2026/27",
+        "17034": "Apertura 2026",
     }
     assert {
         tournament_id: item["season_label"]

@@ -121,7 +121,7 @@ the accepted tournament IDs are not all present in that different manifest.
 Keeping the workflows separate prevents an evidence record from being applied
 outside its frozen sample.
 
-The packet contains fifteen manually reviewed official season records, each
+The packet contains seventeen manually reviewed official season records, each
 matched against the native tournament ID, competition ID, native names and
 country in the 1,001-event manifest:
 
@@ -140,11 +140,13 @@ country in the 1,001-event manifest:
 - `9949` — Ghana Premier League (2026/27)
 - `11259` — Meridianbet 2. CFL (2026/27)
 - `46601` — Erovnuli Liga 2 (2026)
+- `38566` — Indian Super League (2026/27)
+- `17034` — Liga Hondubet, Apertura (Apertura 2026)
 
-The successful 2026-11-22 replicated audit #45026963556 confirmed all
-fifteen records. The Montenegro and Georgia records resolved four queue items
-in total: two competition identities and two competition-season identities.
-None of these records proves source independence.
+The successful 2026-11-22 replicated audit #45026963556 confirmed the first
+fifteen records. The India and Honduras records were added afterwards and
+await confirmation by the next replicated audit. None of these records proves
+source independence.
 
 Evidence-packet changes do not launch a separate push-triggered audit. They are
 consumed by the next successful scheduled probe-triggered audit or an explicit
