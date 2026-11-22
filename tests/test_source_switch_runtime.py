@@ -47,6 +47,37 @@ class _Response:
         ("openfooty.adapters.openligadb", "openligadb"),
     ],
 )
+def test_off_switch_prevents_provider_transport_call(
+    tmp_path, monkeypatch, module_name, call
+):
+    import importlib
+
+    module = importlib.import_module(module_name)
+    config = _config(tmp_path, disabled=call)
+    monkeypatch.setattr(source_control, "CONFIG_PATH", config)
+    provider_calls = []
+
+    def transport(*args, **kwargs):
+        provider_calls.append((args, kwargs))
+        return _Response()
+
+    if module_name == "openfooty.openfootapi_probe":
+        monkeypatch.setattr(module.urllib.request, "urlopen", transport)
+        with pytest.raises(source_control.SourceControlError) as error:
+            module.request_json("/v1/health", tmp_path / "out")
+    elif module_name == "openfooty.openligadb_probe":
+        monkeypatch.setattr(module, "urlopen", transport)
+        with pytest.raises(source_control.SourceControlError) as error:
+            module.fetch_json("/getavailableleagues/2026")
+    else:
+        with pytest.raises(source_control.SourceControlError) as error:
+            module.fetch_json("/getavailableleagues/2026", opener=transport)
+
+    assert error.value.status == "SKIPPED_SOURCE_SWITCH_OFF"
+    assert "SKIPPED_SOURCE_SWITCH_OFF" in str(error.value)
+    assert provider_calls == []
+
+
 @pytest.mark.parametrize(
     ("module_name", "call"),
     [
