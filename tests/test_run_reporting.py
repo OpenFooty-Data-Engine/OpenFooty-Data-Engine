@@ -142,6 +142,14 @@ def test_cli_run_report_writes_workflow_artifacts(tmp_path, monkeypatch, capsys)
         },
     }
     (tmp_path / "config" / "source_controls.json").write_text(json.dumps(controls))
+    (tmp_path / "data" / "processed" / "openligadb_collection_progress.json").write_text(
+        json.dumps({
+            "endpoint_calls_attempted": 7,
+            "endpoint_calls_succeeded": 6,
+            "endpoint_calls_failed": 1,
+            "records_observed": 24,
+        })
+    )
     monkeypatch.setenv("GITHUB_RUN_ID", "98765")
     monkeypatch.setenv("GITHUB_RUN_ATTEMPT", "1")
     monkeypatch.setenv("GITHUB_WORKFLOW", "Collect Football Data")
@@ -165,6 +173,11 @@ def test_cli_run_report_writes_workflow_artifacts(tmp_path, monkeypatch, capsys)
     assert report["parser_version"] != ""
     assert report["run"]["event"] == "schedule"
     assert report["steps"][1]["status"] == "SKIPPED"
+    openligadb_step = next(step for step in report["steps"] if step["step_id"] == "openligadb_collection")
+    assert openligadb_step["requests_attempted"] == 7
+    assert openligadb_step["requests_succeeded"] == 6
+    assert openligadb_step["requests_failed"] == 1
+    assert openligadb_step["records_observed"] == 24
     assert markdown_path.is_file()
     assert "PARTIAL" in capsys.readouterr().out
 
