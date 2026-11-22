@@ -79,6 +79,21 @@ def test_same_family_never_counts_as_independent_even_with_two_source_ids():
     assert report["verified_independent_pair_count"] == 0
 
 
+def test_documented_shared_upstream_groups_different_publishers_as_one_lineage():
+    left = _evidence("fcnantes", "unresolved:fcnantes", "LFP moved the match")
+    right = _evidence("gf38", "unresolved:gf38", "LFP officialised the move")
+    for item in (left, right):
+        item.update({
+            "upstream_family_id": "lfp-official",
+            "upstream_lineage_status": "documented_shared_upstream",
+            "upstream_lineage_basis_url": "https://www.lfp.fr/article/fc-nantes-grenoble-foot-38-decale-au-lundi-23-novembre-a-20-h-45",
+        })
+    manifest, records = _inputs(left, right, field="kickoff_utc")
+    report = build_crosscheck_report(manifest, records)
+    assert report["source_family_pair_count"] == 0
+    assert report["verified_independent_pair_count"] == 0
+
+
 def test_ineligible_event_context_is_excluded():
     manifest, records = _inputs(
         _evidence("publisher-a", "family-a", "Alpha FC", context="same_event"),
