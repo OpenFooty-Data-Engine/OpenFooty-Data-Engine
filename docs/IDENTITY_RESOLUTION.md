@@ -121,7 +121,7 @@ the accepted tournament IDs are not all present in that different manifest.
 Keeping the workflows separate prevents an evidence record from being applied
 outside its frozen sample.
 
-The packet contains seventeen manually reviewed official season records, each
+The packet contains eighteen manually reviewed official season records, each
 matched against the native tournament ID, competition ID, native names and
 country in the 1,001-event manifest:
 
@@ -142,6 +142,7 @@ country in the 1,001-event manifest:
 - `46601` — Erovnuli Liga 2 (2026)
 - `38566` — Indian Super League (2026/27)
 - `17034` — Liga Hondubet, Apertura (Apertura 2026)
+- `4429` — Uzbekistan Super League (2026)
 
 The successful 2026-11-22 replicated audit #45027442772 confirmed all
 seventeen records. The India and Honduras additions resolved four queue items
