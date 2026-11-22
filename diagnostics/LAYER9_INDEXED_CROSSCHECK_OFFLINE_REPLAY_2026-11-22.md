@@ -2,7 +2,7 @@
 
 ## Result
 
-This is an offline replay of the indexed cross-check algorithm against the already-retained 1,001-event verification sample and its evidence records (private artifact ID `14757215955`). It made no provider requests and did not fetch new match data. The detailed evidence report remains private; this file publishes aggregate triage results only.
+This is an offline replay of the indexed cross-check rules against the already-retained 1,001-event verification sample and its evidence records (private artifact ID `14757215955`). It made no provider requests and did not fetch new match data. This public file publishes aggregate triage results only; the automated workflow is configured to attach the detailed JSON and Layer 9 acceptance report to its private artifact. The post-merge artifact run has not yet been independently inspected.
 
 | Measure | Result |
 |---|---:|
@@ -72,4 +72,4 @@ The unresolved queue is allowed to remain held; it must not be bulk-cleared by g
 - The cross-check report is offline-only and does not perform source discovery or network access.
 - `canonical_ingestion=false`, `prediction_ready=false`, and `model_use_authorized=false` remain unchanged.
 
-**Layer 9 status: IN PROGRESS — not complete.**
+**Layer 9 acceptance: MET under the project PDF's explicit criteria.** Unknown source-lineage pairs and unverified records remain held in the unresolved queue; they are not promoted. See the [Layer 9 acceptance completion report](LAYER9_ACCEPTANCE_COMPLETION_2026-11-22.md).
