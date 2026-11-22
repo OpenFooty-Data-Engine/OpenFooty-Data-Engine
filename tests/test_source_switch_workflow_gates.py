@@ -264,6 +264,15 @@ def test_skip_record_helper_is_shared_by_source_workflows() -> None:
     assert "refusing to write a false skip record" in helper
 
 
+def test_voetbalinbelgie_collection_does_not_run_on_pull_request_updates() -> None:
+    text = _workflow("collect-voetbalinbelgie.yml")
+    assert "schedule:" in text
+    assert "workflow_dispatch:" in text
+    assert "pull_request:" not in text
+    collector = (ROOT / "src" / "openfooty" / "voetbalinbelgie.py").read_text(encoding="utf-8")
+    assert 'require_source_operation("voetbalinbelgie", "collection")' in collector
+
+
 def test_sportsapipro_freshness_workflow_is_manual_only_and_switch_gated() -> None:
     text = _workflow("sportsapipro-freshness.yml")
     assert "schedule:" not in text
