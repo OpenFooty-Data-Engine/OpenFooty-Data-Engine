@@ -180,7 +180,7 @@ def test_empty_step_list_cannot_be_reported_as_success(tmp_path):
 
 
 def test_durable_publication_uses_utc_date_and_preserves_both_formats(tmp_path):
-    from openfooty.run_reporting import prepare_durable_run_report
+    from openfooty.run_report_publication import prepare_durable_run_report
 
     report = _report(tmp_path)
     json_path, markdown_path = write_run_report(report, tmp_path / "generated")
@@ -197,7 +197,7 @@ def test_durable_publication_uses_utc_date_and_preserves_both_formats(tmp_path):
 def test_durable_publication_rejects_non_main_refs(tmp_path):
     import pytest
 
-    from openfooty.run_reporting import prepare_durable_run_report
+    from openfooty.run_report_publication import prepare_durable_run_report
 
     report = _report(tmp_path)
     json_path, markdown_path = write_run_report(report, tmp_path / "generated")
@@ -210,7 +210,7 @@ def test_durable_publication_rejects_non_main_refs(tmp_path):
 def test_durable_publication_never_overwrites_an_existing_run(tmp_path):
     import pytest
 
-    from openfooty.run_reporting import prepare_durable_run_report
+    from openfooty.run_report_publication import prepare_durable_run_report
 
     report = _report(tmp_path)
     json_path, markdown_path = write_run_report(report, tmp_path / "generated")
