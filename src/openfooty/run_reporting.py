@@ -20,6 +20,8 @@ def _normalise_state(value: str | None) -> str:
 def _run_status(job_status: str, steps: list[dict[str, Any]]) -> str:
     job = _normalise_state(job_status)
     states = [step["status"] for step in steps]
+    if not states:
+        return "INCOMPLETE"
     if job == "cancelled" or "cancelled" in states:
         return "CANCELLED"
     if job == "failure" or "failure" in states:
