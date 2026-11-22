@@ -285,7 +285,7 @@ class OpenLigaDBAdapter:
             telemetry["last_outcome"] = "IN_PROGRESS"
             persist_telemetry()
             try:
-                payload = fetch(endpoint)
+                payload = self.fetcher(endpoint)
             except Exception:
                 telemetry["endpoint_calls_failed"] += 1
                 telemetry["last_outcome"] = "FAILED"
@@ -383,7 +383,7 @@ class OpenLigaDBAdapter:
             for dataset, endpoint in supplemental_endpoints.items():
                 self.sleeper(1.0)
                 try:
-                    payload = fetch(endpoint)
+                    payload = self.fetcher(endpoint)
                     if isinstance(payload, list):
                         supplemental_payloads[dataset] = payload
                     else:
