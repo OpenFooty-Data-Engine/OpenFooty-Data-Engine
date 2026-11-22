@@ -118,8 +118,8 @@ jobs:
           )
           report = json.loads(open(report_json, encoding="utf-8").read())
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-              output.write("report_dir=" + json_path.parent.relative_to("publication").as_posix() + "\\n")
-              output.write("report_id=" + str(report["report_id"]) + "\\n")
+              output.write("report_dir=" + json_path.parent.relative_to("publication").as_posix() + "\n")
+              output.write("report_id=" + str(report["report_id"]) + "\n")
           print("Staged durable report: " + json_path.as_posix())
           PY
           report_dir="${{ steps.run_report_publication.outputs.report_dir }}"
