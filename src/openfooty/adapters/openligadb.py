@@ -168,12 +168,30 @@ def parse_shared_observations(match_rows: list[dict[str, str]]) -> list[dict[str
             "last_update_utc": row["last_update_utc"],
         }
         result_fields = {}
-        for index, result in enumerate(json.loads(row["match_results_json"])):
-            if not isinstance(result, dict):
-                continue
+        result_rows = [
+            (index, result)
+            for index, result in enumerate(json.loads(row["match_results_json"]))
+            if isinstance(result, dict)
+        ]
+        result_key_counts = Counter(
+            (
+                str(result.get("resultTypeKind") or result.get("resultTypeID") or "unknown"),
+                str(result.get("resultOrderID") or index),
+            )
+            for index, result in result_rows
+        )
+        for index, result in result_rows:
             kind = str(result.get("resultTypeKind") or result.get("resultTypeID") or "unknown")
             order = str(result.get("resultOrderID") or index)
-            result_fields[f"score:{kind}:{order}"] = json.dumps(
+            field_name = f"score:{kind}:{order}"
+            if result_key_counts[(kind, order)] > 1:
+                # Preserve every provider row when duplicate result kinds/orders
+                # occur. The native result ID is stable; the row index is a
+                # deterministic fallback when the provider omits that ID.
+                duplicate_id = result.get("resultID")
+                suffix = str(duplicate_id) if duplicate_id is not None else str(index)
+                field_name = f"{field_name}:duplicate:{suffix}"
+            result_fields[field_name] = json.dumps(
                 result, sort_keys=True, ensure_ascii=False
             )
         for dataset, fields in (("fixtures", fixture_fields), ("results", result_fields)):
