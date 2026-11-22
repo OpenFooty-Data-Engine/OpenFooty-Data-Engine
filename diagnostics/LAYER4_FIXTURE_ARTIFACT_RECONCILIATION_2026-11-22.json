@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "report_type": "layer4_retained_artifact_pairing_reconciliation",
+  "reviewed_at": "2026-11-22",
+  "season_scope": "2026/27",
+  "input_artifact": {
+    "workflow": "Collect Football Data",
+    "workflow_run_id": 45052786035,
+    "event": "workflow_dispatch",
+    "workflow_run_head_sha": "fd60176d79151919f65c1d9b4ea10f5a95247158",
+    "artifact_id": 14766352697,
+    "artifact_name": "openfooty-csv-45052786035",
+    "file_name": "openfooty-csv-45052786035.zip",
+    "size_bytes": 8912407,
+    "sha256": "6a60f79fc185bfc8bd51014b6d205da1609997139c5a3a3bef1596dee2c106b6",
+    "natural_schedule_execution": false
+  },
+  "method": {
+    "pairing_identity": "competition + season + ordered home team + ordered away team",
+    "team_resolution": "explicit season-scoped official-roster names and finite provider-name aliases",
+    "fuzzy_matching": false,
+    "reversed_home_away_treated_as_same": false,
+    "kickoff_instant_comparison": "not possible because OpenFootball kickoff_timezone is blank",
+    "calendar_date_offset_definition": "OpenLigaDB UTC calendar date minus OpenFootball kickoff_date",
+    "calendar_date_offsets_are_authoritative_schedule_differences": false
+  },
+  "competitions": [
+    {
+      "competition_id": "eng-pl",
+      "name": "Premier League",
+      "openfootball_fixture_count": 380,
+      "openligadb_observation_count": 380,
+      "openfootball_unique_ordered_pairings": 380,
+      "openligadb_unique_ordered_pairings": 380,
+      "ordered_pairings_matched": 380,
+      "openfootball_only_pairings": 0,
+      "openligadb_only_pairings": 0,
+      "duplicate_openfootball_pairings": 0,
+      "duplicate_openligadb_pairings": 0,
+      "team_identity_coverage": {
+        "openfootball_unique_teams": 20,
+        "openligadb_unique_teams": 20,
+        "mapped_to_2026_27_official_roster": 20,
+        "unmapped_names": 0
+      },
+      "kickoff_coverage": {
+        "openfootball_timezone_present": 0,
+        "openfootball_local_time_present": 380,
+        "openligadb_timezone_aware_utc_kickoffs": 380,
+        "exact_utc_instants_verified": 0
+      },
+      "calendar_date_offset_counts_utc_minus_openfootball_local_date": {
+        "0": 333,
+        "1": 38,
+        "2": 6,
+        "-1": 3
+      },
+      "status_observation_counts": {
+        "result_not_reported|scheduled": 280,
+        "result_not_reported|finished": 55,
+        "finished|finished": 45
+      },
+      "openligadb_finished_vs_openfootball_result_not_reported": 55,
+      "embedded_roster_audit": {
+        "status": "HELD",
+        "held_fixture_count": 380,
+        "note": "This is the audit embedded in the retained artifact; it predates replay with the current alias registry."
+      },
+      "current_explicit_alias_crosswalk_covers_all_observed_teams": true
+    },
+    {
+      "competition_id": "de-bundesliga",
+      "name": "Bundesliga",
+      "openfootball_fixture_count": 306,
+      "openligadb_observation_count": 306,
+      "openfootball_unique_ordered_pairings": 306,
+      "openligadb_unique_ordered_pairings": 306,
+      "ordered_pairings_matched": 306,
+      "openfootball_only_pairings": 0,
+      "openligadb_only_pairings": 0,
+      "duplicate_openfootball_pairings": 0,
+      "duplicate_openligadb_pairings": 0,
+      "team_identity_coverage": {
+        "openfootball_unique_teams": 18,
+        "openligadb_unique_teams": 18,
+        "mapped_to_2026_27_official_roster": 18,
+        "unmapped_names": 0
+      },
+      "kickoff_coverage": {
+        "openfootball_timezone_present": 0,
+        "openfootball_local_time_present": 108,
+        "openligadb_timezone_aware_utc_kickoffs": 306,
+        "exact_utc_instants_verified": 0
+      },
+      "calendar_date_offset_counts_utc_minus_openfootball_local_date": {
+        "0": 272,
+        "1": 15,
+        "-1": 19
+      },
+      "status_observation_counts": {
+        "result_not_reported|scheduled": 217,
+        "result_not_reported|finished": 56,
+        "finished|finished": 33
+      },
+      "openligadb_finished_vs_openfootball_result_not_reported": 56,
+      "embedded_roster_audit": {
+        "status": "HELD",
+        "held_fixture_count": 306,
+        "note": "This is the audit embedded in the retained artifact; it predates replay with the current alias registry."
+      },
+      "current_explicit_alias_crosswalk_covers_all_observed_teams": true
+    }
+  ],
+  "overall": {
+    "openfootball_fixtures": 686,
+    "openligadb_observations": 686,
+    "ordered_pairings_matched": 686,
+    "source_only_pairings": 0,
+    "duplicate_pairings": 0,
+    "calendar_dates_same": 605,
+    "calendar_date_offsets": 81,
+    "openligadb_finished_vs_openfootball_result_not_reported": 111,
+    "openfootball_timezone_present": 0,
+    "openligadb_timezone_aware_utc_kickoffs": 686,
+    "exact_utc_kickoff_instants_verified": 0
+  },
+  "acceptance": {
+    "ordered_fixture_pairing_identity": "PASS_FOR_THIS_RETAINED_SNAPSHOT",
+    "roster_name_crosswalk_coverage": "PASS_FOR_OBSERVED_TEAMS_ONLY",
+    "kickoff_instant_verification": "NOT_VERIFIED",
+    "official_schedule_date_reconciliation": "PENDING_FOR_81_CALENDAR_DATE_OFFSETS",
+    "fixture_status_transition_verification": "NOT_VERIFIED",
+    "natural_scheduled_collection": "NOT_VERIFIED",
+    "collection_repeatability": "NOT_VERIFIED",
+    "source_rights_qualification": "NOT_AUTHORIZED",
+    "source_independence": "NOT_VERIFIED",
+    "canonical_promotion_authorized": false,
+    "prediction_use_authorized": false
+  },
+  "limitations": [
+    "The retained artifact was triggered manually, not by the new 23:30 EAT schedule.",
+    "OpenFootball has no timezone on any of the 686 Premier League/Bundesliga fixtures, so no UTC instant comparison is possible.",
+    "The 81 calendar-date offsets compare an OpenLigaDB UTC date with an OpenFootball local date; they are not automatically true schedule conflicts.",
+    "The embedded roster audit still reports all 686 provider fixtures held. The explicit current alias crosswalk maps all observed names to the official 2026/27 rosters, but the next natural collection must recompute the adapter audit using the current registry.",
+    "The 111 finished-versus-result_not_reported differences are observation-status discrepancies, not proven state transitions.",
+    "The prior official review of 57 of 66 date offsets applies to the 2026-11-17 artifact and must not be carried forward to this later snapshot.",
+    "No source observations were changed, linked, promoted, or used for training or prediction."
+  ]
+}
