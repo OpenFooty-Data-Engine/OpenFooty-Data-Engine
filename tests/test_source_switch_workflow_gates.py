@@ -370,3 +370,18 @@ def test_offline_identity_and_audit_changes_do_not_launch_live_source_jobs() -> 
         "config/source_controls.json",
     ):
         assert not allowlist.search(path), path
+
+
+def test_collection_diagnostics_publish_append_only_to_dedicated_branch():
+    workflow = _workflow("collect-football-data.yml")
+    assert "permissions:\n  contents: write" in workflow
+    assert "id: run_report" in workflow
+    assert "id: run_report_publication" in workflow
+    assert "github.ref == 'refs/heads/main'" in workflow
+    assert "steps.run_report.outcome == 'success'" in workflow
+    assert "diagnostics-reports" in workflow
+    assert "git push origin diagnostics-reports" in workflow
+    assert "[skip ci]" in workflow
+    assert "test ! -e \"$report_dir/run_$report_id.json\"" in workflow
+    assert "test ! -e \"$report_dir/run_$report_id.md\"" in workflow
+    assert "retention-days: 90" in workflow

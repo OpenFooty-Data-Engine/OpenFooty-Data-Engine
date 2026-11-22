@@ -177,3 +177,50 @@ def test_empty_step_list_cannot_be_reported_as_success(tmp_path):
         root=tmp_path,
     )
     assert report["status"] == "INCOMPLETE"
+
+
+def test_durable_publication_uses_utc_date_and_preserves_both_formats(tmp_path):
+    from openfooty.run_report_publication import prepare_durable_run_report
+
+    report = _report(tmp_path)
+    json_path, markdown_path = write_run_report(report, tmp_path / "generated")
+    published_json, published_markdown = prepare_durable_run_report(
+        json_path, markdown_path, tmp_path / "publication", ref="refs/heads/main"
+    )
+    assert published_json.relative_to(tmp_path / "publication").as_posix() == (
+        "diagnostics/runs/2026/11/23/run_12345.json"
+    )
+    assert json.loads(published_json.read_text()) == report
+    assert published_markdown.read_text() == render_run_markdown(report)
+
+
+def test_durable_publication_rejects_non_main_refs(tmp_path):
+    import pytest
+
+    from openfooty.run_report_publication import prepare_durable_run_report
+
+    report = _report(tmp_path)
+    json_path, markdown_path = write_run_report(report, tmp_path / "generated")
+    with pytest.raises(ValueError, match="refs/heads/main"):
+        prepare_durable_run_report(
+            json_path, markdown_path, tmp_path / "publication", ref="refs/heads/feature"
+        )
+
+
+def test_durable_publication_never_overwrites_an_existing_run(tmp_path):
+    import pytest
+
+    from openfooty.run_report_publication import prepare_durable_run_report
+
+    report = _report(tmp_path)
+    json_path, markdown_path = write_run_report(report, tmp_path / "generated")
+    publication = tmp_path / "publication"
+    first_json, _ = prepare_durable_run_report(
+        json_path, markdown_path, publication, ref="refs/heads/main"
+    )
+    first_json.write_text("preserve me")
+    with pytest.raises(FileExistsError, match="refusing to overwrite"):
+        prepare_durable_run_report(
+            json_path, markdown_path, publication, ref="refs/heads/main"
+        )
+    assert first_json.read_text() == "preserve me"
