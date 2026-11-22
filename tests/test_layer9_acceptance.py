@@ -112,7 +112,9 @@ def test_acceptance_fails_if_cross_source_candidate_is_promoted():
     crosscheck["automatic_identity_promotions"] = 1
     report = validate_layer9_acceptance(register, queue, records, crosscheck)
     assert report["status"] == "incomplete"
-    assert report["checks"]["canonical_ingestion_and_prediction_remain_disabled"] is False
+    assert (
+        report["checks"]["canonical_ingestion_and_prediction_remain_disabled"] is False
+    )
 
 
 def test_acceptance_fails_if_a_six_field_record_is_incomplete():
