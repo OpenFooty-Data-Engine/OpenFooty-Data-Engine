@@ -77,3 +77,16 @@ The retained OpenLigaDB `la1` artifact was compared with the official LALIGA EA 
 The complete methodology, artifact/file SHA-256 values, and all 140 held OpenLigaDB match IDs are in [OPENLIGADB_LALIGA_OFFICIAL_FIXTURE_RECONCILIATION_2026-11-17.md](OPENLIGADB_LALIGA_OFFICIAL_FIXTURE_RECONCILIATION_2026-11-17.md).
 
 **Decision remains conservative:** all 380 observations stay in the provider evidence/quarantine layer. The 240 matches are corroborated for ordered fixture-pair identity only; kickoff instants, scores, result semantics, completeness and correction latency are not verified. The 140 contaminated rows remain held. No canonical mapping, result promotion, standings, training or prediction use is authorized.
+
+
+
+## Provider-native Premier League and Bundesliga name aliases — 2026-11-22
+
+Inspection of the retained combined-collection artifact found exact OpenLigaDB team-name spellings that were not represented in the season-scoped alias maps:
+
+- Premier League: `Brentford F.C.`, `Chelsea FC`, `Crystal Palace FC`, `Everton FC`, `FC Arsenal`, `FC Liverpool`, `Fulham FC`, `Manchester United FC`, `Newcastle United FC`, and `Tottenham Hotspur FC`.
+- Bundesliga: `SV 07 Elversberg`, corresponding to the official register's `SV Elversberg`.
+
+The validator now maps these exact observed strings to the existing official 2026/27 club-register names. No fuzzy matching or automatic team-ID linking is introduced. Regression tests exercise the observed provider-native names against the season-scoped official registers.
+
+**Interpretation remains limited to roster membership.** A `ROSTER_MATCH` status does not verify fixture pairings, kickoff times, scores, result semantics, completeness, or source rights. The provider-native observations remain `unverified` and `prediction_ready=false`; this alias correction does not authorize canonical promotion, training, or prediction use. The next scheduled collection will recompute the separate roster audit from the already persisted observations; no provider refresh is required for this code-only correction.
