@@ -1,0 +1,220 @@
+"""Deterministic per-run diagnostics manifest and Markdown summary."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+REPORT_SCHEMA_VERSION = 1
+STEP_STATES = {"success", "failure", "cancelled", "skipped", "unknown"}
+
+
+def _normalise_state(value: str | None) -> str:
+    state = str(value or "unknown").strip().lower()
+    return state if state in STEP_STATES else "unknown"
+
+
+def _run_status(job_status: str, steps: list[dict[str, Any]]) -> str:
+    job = _normalise_state(job_status)
+    states = [step["status"] for step in steps]
+    if job == "cancelled" or "cancelled" in states:
+        return "CANCELLED"
+    if job == "failure" or "failure" in states:
+        return "FAILED"
+    if "unknown" in states:
+        return "INCOMPLETE"
+    if "skipped" in states:
+        return "PARTIAL"
+    return "SUCCEEDED"
+
+
+def _evidence_file(path: Path, root: Path) -> dict[str, Any]:
+    try:
+        relative = path.resolve().relative_to(root.resolve()).as_posix()
+    except ValueError:
+        relative = path.as_posix()
+    if not path.is_file():
+        return {"path": relative, "available": False, "size_bytes": None, "sha256": None}
+    payload = path.read_bytes()
+    return {
+        "path": relative,
+        "available": True,
+        "size_bytes": len(payload),
+        "sha256": hashlib.sha256(payload).hexdigest(),
+    }
+
+
+def build_run_report(
+    *,
+    metadata: dict[str, Any],
+    source_controls: dict[str, Any],
+    step_outcomes: list[dict[str, Any]],
+    evidence_paths: list[str] | None = None,
+    root: str | Path = ".",
+) -> dict[str, Any]:
+    """Build a deterministic manifest; no provider requests or data mutation occur."""
+    root_path = Path(root)
+    sources_config = source_controls.get("sources", {})
+    sources = []
+    for source_id, config in sorted(sources_config.items()):
+        enabled = bool(source_controls.get("global", {}).get("enabled", True) and config.get("enabled"))
+        sources.append({
+            "source_id": source_id,
+            "enabled": enabled,
+            "allowed_operations": sorted(config.get("allowed_operations", [])),
+            "rights_status": str(config.get("rights_status", "UNSPECIFIED")),
+        })
+
+    steps = []
+    for item in step_outcomes:
+        state = _normalise_state(item.get("status"))
+        steps.append({
+            "step_id": str(item.get("step_id", "unnamed")),
+            "status": state.upper(),
+            "source_id": item.get("source_id"),
+            "operation": item.get("operation"),
+            "requests_attempted": int(item.get("requests_attempted", 0)),
+            "requests_succeeded": int(item.get("requests_succeeded", 0)),
+            "requests_failed": int(item.get("requests_failed", 0)),
+            "records_observed": int(item.get("records_observed", 0)),
+            "records_held": int(item.get("records_held", 0)),
+            "records_verified": int(item.get("records_verified", 0)),
+            "records_stale": int(item.get("records_stale", 0)),
+        })
+    steps.sort(key=lambda item: item["step_id"])
+
+    evidence = [
+        _evidence_file(root_path / path, root_path)
+        for path in sorted(set(evidence_paths or []))
+    ]
+    status = _run_status(str(metadata.get("job_status", "unknown")), [
+        {"status": step["status"].lower()} for step in steps
+    ])
+    return {
+        "schema_version": REPORT_SCHEMA_VERSION,
+        "report_id": str(metadata.get("run_id") or "local-run"),
+        "generated_at_utc": str(metadata.get("generated_at_utc") or datetime.now(timezone.utc).isoformat()),
+        "run": {
+            "run_id": str(metadata.get("run_id") or "local"),
+            "run_attempt": int(metadata.get("run_attempt", 1)),
+            "workflow": str(metadata.get("workflow", "local")),
+            "event": str(metadata.get("event", "local")),
+            "commit_sha": str(metadata.get("commit_sha", "unknown")),
+            "ref": str(metadata.get("ref", "unknown")),
+            "started_at_utc": metadata.get("started_at_utc"),
+            "finished_at_utc": metadata.get("finished_at_utc"),
+            "job_status": str(metadata.get("job_status", "unknown")).upper(),
+        },
+        "status": status,
+        "sources": sources,
+        "steps": steps,
+        "evidence": evidence,
+        "summary": {
+            "steps_total": len(steps),
+            "steps_succeeded": sum(step["status"] == "SUCCESS" for step in steps),
+            "steps_skipped": sum(step["status"] == "SKIPPED" for step in steps),
+            "steps_failed": sum(step["status"] == "FAILURE" for step in steps),
+            "steps_cancelled": sum(step["status"] == "CANCELLED" for step in steps),
+            "evidence_files_available": sum(item["available"] for item in evidence),
+            "evidence_files_missing": sum(not item["available"] for item in evidence),
+            "provider_requests_attempted": sum(step["requests_attempted"] for step in steps),
+            "provider_requests_succeeded": sum(step["requests_succeeded"] for step in steps),
+            "provider_requests_failed": sum(step["requests_failed"] for step in steps),
+            "records_observed": sum(step["records_observed"] for step in steps),
+            "records_held": sum(step["records_held"] for step in steps),
+            "records_verified": sum(step["records_verified"] for step in steps),
+            "records_stale": sum(step["records_stale"] for step in steps),
+        },
+        "limitations": [
+            "A step marked skipped is not a successful empty collection.",
+            "Request and record counts are zero only when no step-level counts were supplied; zero does not imply provider capability or source coverage.",
+            "This manifest records workflow evidence; it does not authorize canonical ingestion, source promotion, training, or model use.",
+        ],
+    }
+
+
+def render_run_markdown(report: dict[str, Any]) -> str:
+    """Render a stable human-readable summary from the machine-readable manifest."""
+    run = report["run"]
+    summary = report["summary"]
+    lines = [
+        f"# OpenFooty collection run {run['run_id']}",
+        "",
+        f"- **Status:** {report['status']}",
+        f"- **Workflow:** {run['workflow']}",
+        f"- **Trigger:** {run['event']}",
+        f"- **Commit:** {run['commit_sha']}",
+        f"- **Ref:** {run['ref']}",
+        f"- **Generated:** {report['generated_at_utc']}",
+        "",
+        "## Step outcomes",
+        "",
+        "| Step | Status | Source | Operation |",
+        "|---|---|---|---|",
+    ]
+    for step in report["steps"]:
+        lines.append(
+            f"| {step['step_id']} | {step['status']} | "
+            f"{step['source_id'] or '—'} | {step['operation'] or '—'} |"
+        )
+    lines.extend([
+        "",
+        "## Totals",
+        "",
+        f"- Steps: {summary['steps_succeeded']} succeeded, "
+        f"{summary['steps_skipped']} skipped, {summary['steps_failed']} failed, "
+        f"{summary['steps_cancelled']} cancelled (of {summary['steps_total']})",
+        f"- Provider requests: {summary['provider_requests_attempted']} attempted, "
+        f"{summary['provider_requests_succeeded']} succeeded, "
+        f"{summary['provider_requests_failed']} failed",
+        f"- Records: {summary['records_observed']} observed, "
+        f"{summary['records_held']} held, {summary['records_verified']} verified, "
+        f"{summary['records_stale']} stale",
+        f"- Evidence files: {summary['evidence_files_available']} available, "
+        f"{summary['evidence_files_missing']} missing",
+        "",
+        "## Source controls",
+        "",
+        "| Source | Enabled | Allowed operations | Rights status |",
+        "|---|---:|---|---|",
+    ])
+    for source in report["sources"]:
+        lines.append(
+            f"| {source['source_id']} | {'yes' if source['enabled'] else 'no'} | "
+            f"{', '.join(source['allowed_operations']) or 'none'} | {source['rights_status']} |"
+        )
+    lines.extend(["", "## Evidence files", ""])
+    if report["evidence"]:
+        for item in report["evidence"]:
+            digest = item["sha256"] or "not available"
+            lines.append(
+                f"- `{item['path']}` — "
+                f"{'available' if item['available'] else 'missing'}; "
+                f"SHA-256: `{digest}`"
+            )
+    else:
+        lines.append("- No evidence paths were supplied.")
+    lines.extend(["", "## Limitations", ""])
+    lines.extend(f"- {item}" for item in report["limitations"])
+    return "\n".join(lines) + "\n"
+
+
+def write_run_report(
+    report: dict[str, Any],
+    output_dir: str | Path,
+) -> tuple[Path, Path]:
+    """Write JSON and its deterministic Markdown companion."""
+    directory = Path(output_dir)
+    directory.mkdir(parents=True, exist_ok=True)
+    stem = report["report_id"]
+    json_path = directory / f"run_{stem}.json"
+    markdown_path = directory / f"run_{stem}.md"
+    json_path.write_text(
+        json.dumps(report, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    markdown_path.write_text(render_run_markdown(report), encoding="utf-8")
+    return json_path, markdown_path
