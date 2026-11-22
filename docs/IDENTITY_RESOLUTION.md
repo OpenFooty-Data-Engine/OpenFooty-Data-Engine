@@ -139,10 +139,10 @@ country in the 1,001-event manifest:
 - `883` — NIFL Premiership / BOYLE Sports Premiership (2026/27)
 - `9949` — Ghana Premier League (2026/27)
 
-The successful 2026-11-22 replicated audit #45025788206 confirmed the first
-eleven records. The NIFL and Ghana records were added after that run and await
-confirmation by the next replicated audit. None of these records proves source
-independence.
+The successful 2026-11-22 replicated audit #45026524679 confirmed all
+thirteen records. The two latest records resolved four queue items in total:
+two competition identities and two competition-season identities. None of
+these records proves source independence.
 
 Evidence-packet changes do not launch a separate push-triggered audit. They are
 consumed by the next successful scheduled probe-triggered audit or an explicit
