@@ -8,12 +8,15 @@ on:
       - "src/openfooty/fixture_verification.py"
       - "src/openfooty/fixture_verification_records.py"
       - "src/openfooty/identity_resolution.py"
+      - "src/openfooty/identity_crosscheck.py"
       - "scripts/build_identity_resolution_queue.py"
+      - "scripts/build_identity_crosscheck_report.py"
       - "tests/test_identity_resolution.py"
+      - "tests/test_identity_crosscheck.py"
   workflow_dispatch:
     inputs:
       source_run_id:
-        description: "Successful full SportsAPI Pro qualification run ID"
+        description: "Previously retained full qualification artifact run ID (offline reuse only)"
         required: true
         type: string
         default: "44799888244"
@@ -45,7 +48,7 @@ jobs:
           python-version: "3.12"
       - name: Install OpenFooty package
         run: python -m pip install -e .
-      - name: Download private full qualification artifact
+      - name: Download previously retained private qualification artifact (no provider request)
         uses: actions/download-artifact@v4
         with:
           name: candidate-source-sportsapipro-qualification-${{ env.SOURCE_RUN_ID }}
@@ -71,13 +74,19 @@ jobs:
           --manifest data/stratified-audit/fixture_sample_manifest.json
           --records data/stratified-audit/verification_records.json
           --output-dir data/stratified-audit
+      - name: Build indexed cross-source review queue offline
+        run: >-
+          python scripts/build_identity_crosscheck_report.py
+          --manifest data/stratified-audit/fixture_sample_manifest.json
+          --records data/stratified-audit/verification_records.json
+          --output data/stratified-audit/identity_crosscheck_candidates.json
       - name: Build private field-level verification summary
         run: >-
           python scripts/build_fixture_verification_summary.py
           --manifest data/stratified-audit/fixture_sample_manifest.json
           --records data/stratified-audit/verification_records.json
           --output data/stratified-audit/verification_summary.json
-      - name: Upload private sample manifest, identity register, unresolved queue, summaries, template, records and field summary
+      - name: Upload private sample, identity, cross-check and field-verification artifacts
         uses: actions/upload-artifact@v4
         with:
           name: sportsapipro-stratified-fixture-sample-${{ github.run_id }}
