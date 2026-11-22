@@ -18,6 +18,8 @@ permissions:
 
 jobs:
   smoke:
+    # Keep provider calls off pull-request CI; use main pushes or explicit manual dispatch.
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
