@@ -264,6 +264,16 @@ def test_skip_record_helper_is_shared_by_source_workflows() -> None:
     assert "refusing to write a false skip record" in helper
 
 
+def test_openligadb_quarantine_collector_does_not_run_on_pull_request_updates() -> None:
+    text = _workflow("collect-openligadb.yml")
+    assert "schedule:" in text
+    assert "workflow_dispatch:" in text
+    assert "pull_request:" not in text
+    collector = (ROOT / "src" / "openfooty" / "openligadb.py").read_text(encoding="utf-8")
+    assert "require_source_operation" in collector
+    assert '"openligadb", "collection"' in collector
+
+
 def test_voetbalinbelgie_collection_does_not_run_on_pull_request_updates() -> None:
     text = _workflow("collect-voetbalinbelgie.yml")
     assert "schedule:" in text
