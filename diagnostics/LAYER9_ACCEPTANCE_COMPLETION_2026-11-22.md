@@ -1,8 +1,6 @@
 # Layer 9 — Identity and data verification: acceptance completion report
 
-<badge>Not part of this file</badge>
-
-**Status: COMPLETE against the Layer 9 acceptance criteria in the uploaded project PDF.**
+**Status: ACCEPTANCE CRITERIA MET — pending final validator CI and post-merge artifact verification.**
 
 Completion means the identity-verification mechanisms and their safe acceptance behavior have been demonstrated. It does not mean every football identity or fixture is resolved, and it does not authorize canonical ingestion, training or prediction.
 
