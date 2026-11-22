@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import zipfile
 from pathlib import Path
@@ -213,11 +214,20 @@ def build_artifact_reconciliation(
             },
         })
 
+    artifact_file = Path(artifact_path)
+    metadata = {
+        "file_name": artifact_file.name,
+        "size_bytes": artifact_file.stat().st_size,
+        "sha256": hashlib.sha256(artifact_file.read_bytes()).hexdigest(),
+    }
+    if artifact_metadata:
+        metadata.update(artifact_metadata)
+
     return {
         "schema_version": 1,
         "report_type": "layer4_fixture_artifact_reconciliation",
         "season_scope": SEASON,
-        "artifact_metadata": artifact_metadata or {},
+        "artifact_metadata": metadata,
         "comparisons": comparisons,
         "acceptance": {
             "ordered_pairing_reconciliation_passed": all(
