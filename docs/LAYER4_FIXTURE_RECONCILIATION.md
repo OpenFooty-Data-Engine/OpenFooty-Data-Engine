@@ -44,3 +44,31 @@ This is an offline diagnostic only. It does not fetch provider data, alter
 retained observations, select a preferred source, merge records, create
 canonical fixture IDs, or authorize canonical promotion or prediction use.
 Source rights and independence must be qualified separately.
+
+
+## Retained artifact replay
+
+Use `scripts/reconcile_layer4_collection_artifact.py` to compare the current
+season OpenFootball normalized fixture snapshot with retained OpenLigaDB
+provider observations from a collection ZIP:
+
+```bash
+python scripts/reconcile_layer4_collection_artifact.py openfooty-csv.zip \\
+  --output diagnostics/layer4_fixture_reconciliation.json
+```
+
+The replay uses explicit season-scoped aliases from the official roster
+registers and a small explicit OpenFootball-name crosswalk. Unknown names fail
+closed; no fuzzy matching is used. It emits fixture-pairing cases and reruns
+OpenLigaDB roster membership against the current alias registry.
+
+OpenFootball local kickoff values are never converted to UTC unless a source
+timezone is present. A matching ordered home/away pairing therefore remains
+`KICKOFF_UNVERIFIABLE` when the OpenFootball timezone is absent, even if the
+OpenLigaDB record has a timezone-aware UTC instant. This is intentional: the
+replay cannot verify kickoff instants from local wall-clock values alone.
+
+The report is diagnostic only. It does not change source observations, cache
+state, fixture IDs, canonical data, training data or predictions. A roster
+pass and matching ordered pairings do not qualify source rights or source
+independence.
