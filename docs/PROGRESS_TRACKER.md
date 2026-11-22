@@ -5,6 +5,18 @@ Repository: [jacksonader003-ship-it/OpenFooty-Data-Engine](https://github.com/ja
 
 This tracker records implementation separately from verification. Statuses are evidence-based and must not be upgraded merely because code has been committed.
 
+## Layer 4 checkpoint — retained fixture artifact reconciliation (22 November 2026)
+
+**PR #447, #448 and #450 are merged.** The fail-closed reconciler, retained ZIP replay CLI, provenance preservation, artifact hashing, status matrix and calendar-date offset reporting are now in `main`. PR #450 validation run [#45067576853](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45067576853) passed all 513 tests and Ruff formatting/lint. Live provider smoke jobs were skipped.
+
+The offline recheck of retained collection run [#45052786035](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45052786035), artifact ID `14766352697`, is recorded in `diagnostics/LAYER4_FIXTURE_ARTIFACT_RECONCILIATION_2026-11-22.json` (ZIP SHA-256 `6a60f79fc185bfc8bd51014b6d205da1609997139c5a3a3bef1596dee2c106b6`). It found 686/686 ordered home/away pairings across Premier League (380/380) and Bundesliga (306/306), with zero source-only or duplicate pairings after explicit 2026/27 team-name crosswalks. The current explicit crosswalk covers all 20/20 PL and 18/18 Bundesliga observed team names.
+
+**Important limits:** this is fixture identity evidence only. OpenFootball has no timezone on any of these 686 rows; therefore exact UTC kickoff instants remain unverified. Comparing OpenLigaDB UTC calendar dates with OpenFootball local dates produces 81 offsets (PL 47; Bundesliga 34), but these are not authoritative schedule conflicts. The later artifact also has 111 cases where OpenLigaDB says `finished` while OpenFootball says `result_not_reported`; these are status-observation differences, not proven transitions. The artifact's embedded roster audit still reports 686 fixtures held; only the current alias crosswalk was replayed offline, and the next natural collection must recompute the adapter audit.
+
+The earlier official review of 57/66 date offsets applies only to the 17 November artifact; it must not be carried forward to this later 22 November snapshot. The 81 new date offsets need their own official fixture-by-fixture checks. No observations were changed or promoted, and source rights, independence, canonical ingestion and prediction use remain unapproved.
+
+**Next Layer 4 priorities:** (1) observe the first natural 23:30 EAT collection and verify that the current roster aliases are reflected in the adapter audit; (2) check all 81 calendar-date offsets against official league/club schedules while preserving the timezone caveat; (3) reconcile the 111 status differences and subsequent status changes; (4) obtain timezone provenance for OpenFootball local kickoffs before attempting instant-level comparison.
+
 ## Layer 4 checkpoint — season roster alias integrity (22 November 2026)
 
 **A focused Layer 4 regression safeguard is merged; Layer 4 itself remains IN PROGRESS.**
