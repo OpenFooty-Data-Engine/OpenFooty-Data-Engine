@@ -31,6 +31,20 @@ def _run_status(job_status: str, steps: list[dict[str, Any]]) -> str:
     return "SUCCEEDED"
 
 
+def _reported_count(item: dict[str, Any], key: str) -> int | None:
+    value = item.get(key)
+    return None if value is None else max(0, int(value))
+
+
+def _aggregate_count(steps: list[dict[str, Any]], key: str) -> int | None:
+    values = [step[key] for step in steps]
+    return sum(values) if values and all(value is not None for value in values) else None
+
+
+def _display_count(value: int | None) -> str:
+    return str(value) if value is not None else "not reported"
+
+
 def _evidence_file(path: Path, root: Path) -> dict[str, Any]:
     try:
         relative = path.resolve().relative_to(root.resolve()).as_posix()
@@ -76,13 +90,13 @@ def build_run_report(
             "status": state.upper(),
             "source_id": item.get("source_id"),
             "operation": item.get("operation"),
-            "requests_attempted": int(item.get("requests_attempted", 0)),
-            "requests_succeeded": int(item.get("requests_succeeded", 0)),
-            "requests_failed": int(item.get("requests_failed", 0)),
-            "records_observed": int(item.get("records_observed", 0)),
-            "records_held": int(item.get("records_held", 0)),
-            "records_verified": int(item.get("records_verified", 0)),
-            "records_stale": int(item.get("records_stale", 0)),
+            "requests_attempted": _reported_count(item, "requests_attempted"),
+            "requests_succeeded": _reported_count(item, "requests_succeeded"),
+            "requests_failed": _reported_count(item, "requests_failed"),
+            "records_observed": _reported_count(item, "records_observed"),
+            "records_held": _reported_count(item, "records_held"),
+            "records_verified": _reported_count(item, "records_verified"),
+            "records_stale": _reported_count(item, "records_stale"),
         })
     steps.sort(key=lambda item: item["step_id"])
 
@@ -120,17 +134,17 @@ def build_run_report(
             "steps_cancelled": sum(step["status"] == "CANCELLED" for step in steps),
             "evidence_files_available": sum(item["available"] for item in evidence),
             "evidence_files_missing": sum(not item["available"] for item in evidence),
-            "provider_requests_attempted": sum(step["requests_attempted"] for step in steps),
-            "provider_requests_succeeded": sum(step["requests_succeeded"] for step in steps),
-            "provider_requests_failed": sum(step["requests_failed"] for step in steps),
-            "records_observed": sum(step["records_observed"] for step in steps),
-            "records_held": sum(step["records_held"] for step in steps),
-            "records_verified": sum(step["records_verified"] for step in steps),
-            "records_stale": sum(step["records_stale"] for step in steps),
+            "provider_requests_attempted": _aggregate_count(steps, "requests_attempted"),
+            "provider_requests_succeeded": _aggregate_count(steps, "requests_succeeded"),
+            "provider_requests_failed": _aggregate_count(steps, "requests_failed"),
+            "records_observed": _aggregate_count(steps, "records_observed"),
+            "records_held": _aggregate_count(steps, "records_held"),
+            "records_verified": _aggregate_count(steps, "records_verified"),
+            "records_stale": _aggregate_count(steps, "records_stale"),
         },
         "limitations": [
             "A step marked skipped is not a successful empty collection.",
-            "Request and record counts are zero only when no step-level counts were supplied; zero does not imply provider capability or source coverage.",
+            "Request and record counts remain null when step-level instrumentation did not report them; missing counts are never converted to zero.",
             "This manifest records workflow evidence; it does not authorize canonical ingestion, source promotion, training, or model use.",
         ],
     }
@@ -167,12 +181,13 @@ def render_run_markdown(report: dict[str, Any]) -> str:
         f"- Steps: {summary['steps_succeeded']} succeeded, "
         f"{summary['steps_skipped']} skipped, {summary['steps_failed']} failed, "
         f"{summary['steps_cancelled']} cancelled (of {summary['steps_total']})",
-        f"- Provider requests: {summary['provider_requests_attempted']} attempted, "
-        f"{summary['provider_requests_succeeded']} succeeded, "
-        f"{summary['provider_requests_failed']} failed",
-        f"- Records: {summary['records_observed']} observed, "
-        f"{summary['records_held']} held, {summary['records_verified']} verified, "
-        f"{summary['records_stale']} stale",
+        f"- Provider requests: {_display_count(summary['provider_requests_attempted'])} attempted, "
+        f"{_display_count(summary['provider_requests_succeeded'])} succeeded, "
+        f"{_display_count(summary['provider_requests_failed'])} failed",
+        f"- Records: {_display_count(summary['records_observed'])} observed, "
+        f"{_display_count(summary['records_held'])} held, "
+        f"{_display_count(summary['records_verified'])} verified, "
+        f"{_display_count(summary['records_stale'])} stale",
         f"- Evidence files: {summary['evidence_files_available']} available, "
         f"{summary['evidence_files_missing']} missing",
         "",
