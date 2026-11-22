@@ -17,9 +17,10 @@ Inputs are the already-retained private sample manifest and verification records
 3. Admit only evidence whose event context is explicitly `same_event` or `rescheduled_same_event`. Different-event, insufficient-context, and unassessed observations are excluded from pair comparisons.
 4. Group evidence by `source_family_id`, not by domain or source ID. If a family ID is missing, use an unresolved placeholder and retain unknown independence.
 5. Generate candidate pairs only between distinct source families for the same event and field. This indexed process avoids comparing every observation against every other observation across the full dataset.
-6. Compare normalized text without modifying original evidence. Compare kickoff timestamps as timezone-aware UTC instants: up to 60 seconds is agreement, up to one hour is a near-match requiring review, and larger differences are conflicts.
-7. Rank pairs by repeated event coverage, field agreement, near-matches and conflicts. The report retains source IDs, URLs, timestamps, event context, field values and each comparison.
-8. Award independent corroboration credit only when both source-family records already carry the explicit status `verified_independent`. Unknown lineage remains unknown.
+6. Compare normalized text without modifying original evidence. Team and competition name differences are `name_variant_review`, not automatic conflicts. Narrative status descriptions are not compared unless both normalize to a recognized controlled status. Country values are compared by country text (or the final comma-delimited country component).
+7. Parse kickoff times only when an explicit UTC offset or supported unambiguous timezone is present. Up to 60 seconds is agreement, up to one hour is a near-match requiring review, and larger differences are conflicts. Local times without a timezone remain not comparable; no timezone is guessed.
+8. Rank pairs by repeated event coverage, field agreement, name variants, near-matches and conflicts. The report retains source IDs, URLs, timestamps, event context, field values and each comparison.
+9. Award independent corroboration credit only when both source-family records already carry the explicit status `verified_independent`. Unknown lineage remains unknown.
 
 ## Safety rules
 
@@ -40,7 +41,7 @@ The algorithm accelerates evidence triage; it cannot manufacture missing evidenc
 
 ## Acceptance tests
 
-`tests/test_identity_crosscheck.py` verifies Unicode-safe normalization, same-event filtering, distinct-family pairing, independence-credit rules, conflict preservation, timezone-aware kickoff comparison, and exact sample coverage. The workflow runs this report offline and uploads it with the private audit artifact.
+`tests/test_identity_crosscheck.py` verifies Unicode-safe normalization, same-event filtering, distinct-family pairing, independence-credit rules, conflict preservation, alias-aware text comparison, timezone-aware kickoff comparison, and exact sample coverage. The workflow runs this report offline and uploads it with the private audit artifact.
 
 ## Scope boundary
 
