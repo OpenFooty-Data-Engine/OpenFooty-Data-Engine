@@ -1,0 +1,46 @@
+# Layer 4 — fail-closed fixture reconciliation utility
+
+## Purpose
+
+The fixture collector has to distinguish fixture identity from roster membership.
+A team being on the official season roster does not prove that a particular
+ordered home/away pairing or kickoff is correct. This utility provides a
+repeatable offline comparison of two retained fixture snapshots.
+
+## Contract
+
+Callers provide explicit, season-scoped canonical keys for competition and
+each team. The utility does not infer aliases or use fuzzy matching. Each
+input row must retain source ID, source record ID, source URL, retrieval time,
+season, competition key and ordered home/away keys.
+
+The comparison emits one case per ordered pairing:
+
+- `MATCH`: the ordered identity and exact timezone-aware UTC instant agree.
+- `KICKOFF_CONFLICT`: identity agrees but the UTC instants differ.
+- `KICKOFF_UNVERIFIABLE`: at least one kickoff is missing or lacks a timezone.
+- `SOURCE_ONLY`: the ordered fixture appears in only one snapshot.
+- `AMBIGUOUS_DUPLICATE_PAIRING`: either source has multiple records for the same ordered identity.
+
+Original source values and provenance are retained in each case. A kickoff
+difference is never automatically treated as a reschedule; the original and
+observed values remain visible for separate evidence review. Reversed home/away
+order is a different identity. Duplicate pairings are held rather than
+arbitrarily joined.
+
+## Current evidence baseline
+
+The retained 2026/27 OpenLigaDB/OpenFootball comparison found 686/686 ordered
+pairings across Premier League and Bundesliga, with 66 calendar-date differences.
+The subsequent official schedule review confirmed 57 and left nine Bundesliga
+Matchday 24 dates unresolved. The La Liga official-calendar review confirmed
+240/380 ordered pairings and held 140 provider pairings containing out-of-roster
+clubs. These historical findings remain evidence snapshots; this utility does
+not rewrite or retroactively promote them.
+
+## Safety boundary
+
+This is an offline diagnostic only. It does not fetch provider data, alter
+retained observations, select a preferred source, merge records, create
+canonical fixture IDs, or authorize canonical promotion or prediction use.
+Source rights and independence must be qualified separately.
