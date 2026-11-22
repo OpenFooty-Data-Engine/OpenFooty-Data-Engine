@@ -140,7 +140,7 @@
   "limitations": [
     "The retained artifact was triggered manually, not by the new 23:30 EAT schedule.",
     "OpenFootball has no timezone on any of the 686 Premier League/Bundesliga fixtures, so no UTC instant comparison is possible.",
-    "The 81 calendar-date offsets compare an OpenLigaDB UTC date with an OpenFootball local date; they are not automatically true schedule conflicts.",
+    "Of the 81 UTC-date versus OpenFootball-local-date offsets, 72 are confirmed to the official schedule date and nine Bundesliga Matchday 24 dates remain unresolved. This is calendar-date evidence only, not exact kickoff-instant verification.",
     "The embedded roster audit still reports all 686 provider fixtures held. The explicit current alias crosswalk maps all observed names to the official 2026/27 rosters, but the next natural collection must recompute the adapter audit using the current registry.",
     "The 111 finished-versus-result_not_reported differences are observation-status discrepancies, not proven state transitions.",
     "The prior official review of 57 of 66 date offsets applies to the 2026-11-17 artifact and must not be carried forward to this later snapshot.",
