@@ -192,6 +192,24 @@ def test_committed_official_season_packet_matches_replicated_sample_scope():
             "tournament_names": ["Allsvenskan"],
             "competition_names": ["Allsvenskan"],
         },
+        "219": {
+            "country_alpha2": "RO",
+            "competition_native_id": "152",
+            "tournament_names": ["Superliga"],
+            "competition_names": ["SuperLiga României"],
+        },
+        "207": {
+            "country_alpha2": "PT",
+            "competition_native_id": "336",
+            "tournament_names": ["Taça de Portugal"],
+            "competition_names": ["Taça de Portugal"],
+        },
+        "1107": {
+            "country_alpha2": "RS",
+            "competition_native_id": "210",
+            "tournament_names": ["Mozzart Bet Superliga"],
+            "competition_names": ["Mozzart Bet Superliga"],
+        },
     }
 
     accepted, digest = validate_external_season_evidence(
@@ -209,6 +227,9 @@ def test_committed_official_season_packet_matches_replicated_sample_scope():
         "54": "2026/27",
         "5": "2026",
         "24": "2026",
+        "219": "2026/27",
+        "207": "2026/27",
+        "1107": "2026/27",
     }
     assert {
         tournament_id: item["season_label"]
