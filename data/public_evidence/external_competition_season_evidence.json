@@ -1,4 +1,66 @@
 {
   "schema_version": 1,
-  "evidence": []
-}\n
+  "evidence": [
+    {
+      "source_native_tournament_id": "179025",
+      "source_native_competition_id": "33726",
+      "source_native_tournament_name": "U17 Gelişim Ligi, 2. Grup",
+      "source_native_competition_name": "U17 Gelişim Ligi",
+      "canonical_competition_name": "U17 Gelişim Ligi",
+      "competition_relationship": "exact_name",
+      "country_alpha2": "TR",
+      "season_label": "2026/27",
+      "publisher_name": "Türkiye Futbol Federasyonu (TFF)",
+      "publisher_type": "federation",
+      "source_family_id": "official:tff.org",
+      "source_url": "https://www.tff.org/default.aspx?ftxtID=51219&pageID=228",
+      "retrieved_at_utc": "2026-11-22T12:36:49Z",
+      "official_source_verified": true,
+      "review_status": "accepted",
+      "reviewer": "OpenFooty-Data-Engine research agent",
+      "reviewed_at_utc": "2026-11-22T12:36:49Z",
+      "evidence_note": "TFF's official notice dated 2026-08-26 confirms the 2026-2027 Gelişim Ligleri groups, including U17. The official U17 fixtures/standings page at https://www.tff.org/Default.aspx?grupID=3854&pageID=1752 exposes the 2.GRUP selector and lists Büyükçekmece Gücü FK and Tekirdağspor, matching sampled event 17067004. This supports the 2026/27 season identity only; it does not establish upstream data independence."
+    },
+    {
+      "source_native_tournament_id": "105646",
+      "source_native_competition_id": "19126",
+      "source_native_tournament_name": "Isthmian League, South East Division",
+      "source_native_competition_name": "Isthmian League, South East Division",
+      "canonical_competition_name": "Isthmian South East",
+      "competition_relationship": "documented_alias",
+      "competition_alias_basis": "The official Isthmian League 2026/27 allocation notice labels the 22-team division 'Isthmian South East'; The FA's official 2026/27 NLS allocation notice and allocation document label it 'Isthmian League – South East'. These are official short and full labels for the same Step 4 division.",
+      "country_alpha2": "EN",
+      "season_label": "2026/27",
+      "publisher_name": "Isthmian Football League",
+      "publisher_type": "league",
+      "source_family_id": "official:isthmian.co.uk",
+      "source_url": "https://www.isthmian.co.uk/articles/club-allocations-for-202627-season",
+      "retrieved_at_utc": "2026-11-22T12:36:49Z",
+      "official_source_verified": true,
+      "review_status": "accepted",
+      "reviewer": "OpenFooty-Data-Engine research agent",
+      "reviewed_at_utc": "2026-11-22T12:36:49Z",
+      "evidence_note": "The official league notice dated 2026-05-14 explicitly identifies the 2026/27 season and lists Isthmian South East as a 22-team division. Its listed clubs include Ashford United, Sheppey United, Eastbourne Town and Whitstable Town, which appear in sampled events 16549063 and 16549067. The FA independently publishes the 2026/27 National League System allocations at https://www.thefa.com/news/2026/may/14/nls-club-allocations-2026-27. This is a competition-label crosswalk and season identity only, not evidence of upstream data independence."
+    },
+    {
+      "source_native_tournament_id": "21602",
+      "source_native_competition_id": "1089",
+      "source_native_tournament_name": "Bayernliga North",
+      "source_native_competition_name": "Bayernliga Nord",
+      "canonical_competition_name": "Bayernliga Nord",
+      "competition_relationship": "exact_name",
+      "country_alpha2": "DE",
+      "season_label": "2026/27",
+      "publisher_name": "Bayerischer Fußball-Verband (BFV)",
+      "publisher_type": "association",
+      "source_family_id": "official:bfv.de",
+      "source_url": "https://www.bfv.de/mspw/bayernliga/2026-27/bayernliga-nord/bayernliga-nord-die-saisonvorschau",
+      "retrieved_at_utc": "2026-11-22T12:36:49Z",
+      "official_source_verified": true,
+      "review_status": "accepted",
+      "reviewer": "OpenFooty-Data-Engine research agent",
+      "reviewed_at_utc": "2026-11-22T12:36:49Z",
+      "evidence_note": "BFV's official season preview dated 2026-07-11 is explicitly titled Bayernliga Nord: Saisonvorschau 2026/27 and lists the 18 clubs for that season, including SpVgg Bayern Hof and DJK Ammerthal from sampled event 16481973. BFV's official 2026-06-12 division-allocation notice at https://www.bfv.de/news/bayernliga/2026/einteilung-bayernliga-nord-und-sud-2026-27 independently confirms the 2026/27 Bayernliga Nord competition. This supports season identity only; it does not establish upstream data independence."
+    }
+  ]
+}

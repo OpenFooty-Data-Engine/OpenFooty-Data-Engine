@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+import json
+from pathlib import Path
+
 import pytest
 
 from openfooty.external_season_evidence import (
@@ -132,3 +135,48 @@ def test_conflicting_canonical_competition_references_are_rejected():
             {"schema_version": 1, "evidence": [first, second]},
             sample_tournaments=scope,
         )
+
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_committed_official_season_packet_matches_replicated_sample_scope():
+    packet_path = REPO_ROOT / "data" / "public_evidence" / "external_competition_season_evidence.json"
+    packet = json.loads(packet_path.read_text(encoding="utf-8"))
+    sample_scope = {
+        "179025": {
+            "country_alpha2": "TR",
+            "competition_native_id": "33726",
+            "tournament_names": ["U17 Gelişim Ligi, 2. Grup"],
+            "competition_names": ["U17 Gelişim Ligi"],
+        },
+        "105646": {
+            "country_alpha2": "EN",
+            "competition_native_id": "19126",
+            "tournament_names": ["Isthmian League, South East Division"],
+            "competition_names": ["Isthmian League, South East Division"],
+        },
+        "21602": {
+            "country_alpha2": "DE",
+            "competition_native_id": "1089",
+            "tournament_names": ["Bayernliga North"],
+            "competition_names": ["Bayernliga Nord"],
+        },
+    }
+
+    accepted, digest = validate_external_season_evidence(
+        packet, sample_tournaments=sample_scope
+    )
+
+    assert set(accepted) == set(sample_scope)
+    assert len(digest) == 64
+    assert all(item["season_label"] == "2026/27" for item in accepted.values())
+    assert all(item["independence_status"] == "unknown" for item in accepted.values())
+
+
+def test_committed_packet_is_rejected_outside_its_frozen_sample_scope():
+    packet_path = REPO_ROOT / "data" / "public_evidence" / "external_competition_season_evidence.json"
+    packet = json.loads(packet_path.read_text(encoding="utf-8"))
+
+    with pytest.raises(ValueError, match="outside the frozen sample"):
+        validate_external_season_evidence(packet, sample_tournaments={})

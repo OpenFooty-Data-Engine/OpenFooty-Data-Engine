@@ -5,14 +5,11 @@ on:
     branches: [main]
     paths:
       - "data/public_evidence/fixture_anomaly_observations_2026-11-21.json"
-      - "data/public_evidence/external_competition_season_evidence.json"
       - "src/openfooty/fixture_verification.py"
       - "src/openfooty/fixture_verification_records.py"
       - "src/openfooty/identity_resolution.py"
       - "scripts/build_identity_resolution_queue.py"
       - "tests/test_identity_resolution.py"
-      - "tests/test_identity_resolution_cli.py"
-      - ".github/workflows/stratified-fixture-audit.yml"
   workflow_dispatch:
     inputs:
       source_run_id:
@@ -69,18 +66,11 @@ jobs:
           --evidence-packet data/public_evidence/fixture_anomaly_observations_2026-11-21.json
           --output data/stratified-audit/verification_records.json
       - name: Build private identity register and unresolved queue offline
-        shell: bash
-        run: |
-          args=(
-            --manifest data/stratified-audit/fixture_sample_manifest.json
-            --records data/stratified-audit/verification_records.json
-            --output-dir data/stratified-audit
-          )
-          evidence=data/public_evidence/external_competition_season_evidence.json
-          if [ -f "$evidence" ]; then
-            args+=(--external-season-evidence "$evidence")
-          fi
-          python scripts/build_identity_resolution_queue.py "${args[@]}"
+        run: >-
+          python scripts/build_identity_resolution_queue.py
+          --manifest data/stratified-audit/fixture_sample_manifest.json
+          --records data/stratified-audit/verification_records.json
+          --output-dir data/stratified-audit
       - name: Build private field-level verification summary
         run: >-
           python scripts/build_fixture_verification_summary.py

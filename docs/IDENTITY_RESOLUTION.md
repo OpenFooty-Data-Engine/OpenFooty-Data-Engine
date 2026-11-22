@@ -109,11 +109,28 @@ provider requests. No season label or ID is inferred from dates or names.
 ### Workflow integration for external season evidence
 
 The offline identity-queue CLI accepts the optional
-`--external-season-evidence` argument. The stratified audit workflow reads
-`data/public_evidence/external_competition_season_evidence.json` when that file
-exists and passes it to the validator. The committed starter packet is empty;
-no competition-season identity is promoted by default. Add only manually reviewed,
-accepted records that satisfy the exact frozen-sample scope and provenance checks.
-A change to this packet triggers the offline stratified audit workflow. This path
-makes no provider requests and does not authorize source independence, ingestion,
+`--external-season-evidence` argument. This packet is consumed by
+`.github/workflows/replicated-layer9-event-context-audit.yml`, which builds the
+1,001-event replicated sample and validates the packet against that exact
+manifest. The workflow passes the packet alongside the validated probe state
+when one is available.
+
+The separate `.github/workflows/stratified-fixture-audit.yml` builds a
+548-event single-per-stratum sample. It does not consume this packet because
+the accepted tournament IDs are not all present in that different manifest.
+Keeping the workflows separate prevents an evidence record from being applied
+outside its frozen sample.
+
+The packet currently contains manually reviewed official 2026/27 season evidence
+for SportsAPI Pro tournament IDs `179025` (TFF U17 Gelişim Ligi, 2. Grup),
+`105646` (Isthmian South East), and `21602` (Bayernliga Nord). Each record
+matches the native tournament ID, competition ID, native names and country in
+the 1,001-event manifest. The offline audit must still confirm the resulting
+competition and season resolutions; these records do not prove source
+independence.
+
+Evidence-packet changes do not launch a separate push-triggered audit. They are
+consumed by the next successful scheduled probe-triggered audit or an explicit
+manual dispatch. This avoids an extra Actions run without a current probe
+lineage. The audit makes no provider requests and does not authorize ingestion,
 prediction or model training.

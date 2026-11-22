@@ -48,3 +48,34 @@ def test_cli_passes_optional_external_season_evidence_to_builder(tmp_path, monke
     assert (output / "identity_resolution_register.json").exists()
     assert (output / "unresolved_identity_queue.json").exists()
     assert (output / "identity_resolution_summary.json").exists()
+
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_replicated_audit_consumes_external_season_evidence():
+    workflow = (REPO_ROOT / ".github" / "workflows" / "replicated-layer9-event-context-audit.yml").read_text(encoding="utf-8")
+    assert "external_competition_season_evidence.json" in workflow
+    assert "--external-season-evidence" in workflow
+    assert "probe_state_validated.json" in workflow
+
+
+def test_single_stratum_audit_does_not_consume_replicated_sample_evidence():
+    workflow = (REPO_ROOT / ".github" / "workflows" / "stratified-fixture-audit.yml").read_text(encoding="utf-8")
+    assert "external_competition_season_evidence.json" not in workflow
+    assert "--external-season-evidence" not in workflow
+
+
+def test_replicated_evidence_changes_do_not_trigger_an_unprobed_push_audit():
+    workflow = (REPO_ROOT / ".github" / "workflows" / "replicated-layer9-event-context-audit.yml").read_text(encoding="utf-8")
+    push_section = workflow.split("  workflow_dispatch:", 1)[0]
+    assert '.github/workflows/replicated-layer9-event-context-audit.yml' not in push_section
+    assert "external_competition_season_evidence.json" not in push_section
+
+
+def test_evidence_and_workflow_wiring_changes_do_not_launch_unprobed_push_audits():
+    single = (REPO_ROOT / ".github" / "workflows" / "stratified-fixture-audit.yml").read_text(encoding="utf-8")
+    single_push = single.split("  workflow_dispatch:", 1)[0]
+    assert "external_competition_season_evidence.json" not in single_push
+    assert ".github/workflows/stratified-fixture-audit.yml" not in single_push
+    assert "tests/test_identity_resolution_cli.py" not in single_push
