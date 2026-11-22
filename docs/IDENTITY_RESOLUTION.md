@@ -121,13 +121,23 @@ the accepted tournament IDs are not all present in that different manifest.
 Keeping the workflows separate prevents an evidence record from being applied
 outside its frozen sample.
 
-The packet currently contains manually reviewed official 2026/27 season evidence
-for SportsAPI Pro tournament IDs `179025` (TFF U17 Gelişim Ligi, 2. Grup),
-`105646` (Isthmian South East), and `21602` (Bayernliga Nord). Each record
-matches the native tournament ID, competition ID, native names and country in
-the 1,001-event manifest. The offline audit must still confirm the resulting
-competition and season resolutions; these records do not prove source
-independence.
+The packet contains eight manually reviewed official season records, each
+matched against the native tournament ID, competition ID, native names and
+country in the 1,001-event manifest:
+
+- `179025` — TFF U17 Gelişim Ligi, 2. Grup (2026/27)
+- `105646` — Isthmian South East (2026/27)
+- `21602` — Bayernliga Nord (2026/27)
+- `17654` — FKF Kenyan Premier League / SportPesa League (2026/27)
+- `1060` — Swiss Super League / Brack Super League (2026/27)
+- `54` — Scottish Premiership / William Hill Premiership (2026/27)
+- `5` — Eliteserien (2026)
+- `24` — Allsvenskan (2026)
+
+The successful 2026-11-22 replicated audit confirmed the first three records.
+The five additional records were added after that run and await confirmation
+by the next scheduled probe-triggered audit. None of these records proves
+source independence.
 
 Evidence-packet changes do not launch a separate push-triggered audit. They are
 consumed by the next successful scheduled probe-triggered audit or an explicit

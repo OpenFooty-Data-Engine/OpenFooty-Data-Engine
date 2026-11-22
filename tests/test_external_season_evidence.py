@@ -162,6 +162,36 @@ def test_committed_official_season_packet_matches_replicated_sample_scope():
             "tournament_names": ["Bayernliga North"],
             "competition_names": ["Bayernliga Nord"],
         },
+        "17654": {
+            "country_alpha2": "KE",
+            "competition_native_id": "1644",
+            "tournament_names": ["Premier League"],
+            "competition_names": ["FKF Kenyan Premier League"],
+        },
+        "1060": {
+            "country_alpha2": "CH",
+            "competition_native_id": "215",
+            "tournament_names": ["Swiss Super League"],
+            "competition_names": ["Swiss Super League"],
+        },
+        "54": {
+            "country_alpha2": "SX",
+            "competition_native_id": "36",
+            "tournament_names": ["Scottish Premiership"],
+            "competition_names": ["Scottish Premiership"],
+        },
+        "5": {
+            "country_alpha2": "NO",
+            "competition_native_id": "20",
+            "tournament_names": ["Eliteserien"],
+            "competition_names": ["Eliteserien"],
+        },
+        "24": {
+            "country_alpha2": "SE",
+            "competition_native_id": "40",
+            "tournament_names": ["Allsvenskan"],
+            "competition_names": ["Allsvenskan"],
+        },
     }
 
     accepted, digest = validate_external_season_evidence(
@@ -170,7 +200,20 @@ def test_committed_official_season_packet_matches_replicated_sample_scope():
 
     assert set(accepted) == set(sample_scope)
     assert len(digest) == 64
-    assert all(item["season_label"] == "2026/27" for item in accepted.values())
+    expected_seasons = {
+        "179025": "2026/27",
+        "105646": "2026/27",
+        "21602": "2026/27",
+        "17654": "2026/27",
+        "1060": "2026/27",
+        "54": "2026/27",
+        "5": "2026",
+        "24": "2026",
+    }
+    assert {
+        tournament_id: item["season_label"]
+        for tournament_id, item in accepted.items()
+    } == expected_seasons
     assert all(item["independence_status"] == "unknown" for item in accepted.values())
 
 
