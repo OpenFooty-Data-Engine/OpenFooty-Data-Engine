@@ -226,6 +226,47 @@
       "reviewer": "OpenFooty-Data-Engine research agent",
       "reviewed_at_utc": "2026-11-22T12:46:59Z",
       "evidence_note": "The official league announcement dated 19 November 2026 states that the 16th round is played in the 2026/27 season and lists Crvena Zvezda vs Radnik and Mladost vs Železničar for 21 November, matching sampled events 16326501 and 16326506. This confirms season identity and the full/short competition-label crosswalk only; upstream independence remains unknown."
+    },
+    {
+      "source_native_tournament_id": "883",
+      "source_native_competition_id": "200",
+      "source_native_tournament_name": "Premiership",
+      "source_native_competition_name": "NIFL Premiership",
+      "canonical_competition_name": "BOYLE Sports Premiership",
+      "competition_relationship": "documented_alias",
+      "competition_alias_basis": "The NI Football League's official 2026/27 fixture centre labels the competition Premiership, and its official 19 November 2026 guide names the same top-flight competition BOYLE Sports Premiership. The provider's NIFL Premiership is the generic name for this sponsor-branded league competition.",
+      "country_alpha2": "NX",
+      "season_label": "2026/27",
+      "publisher_name": "Northern Ireland Football League",
+      "publisher_type": "league",
+      "source_family_id": "official:nifootballleague.com",
+      "source_url": "https://www.nifootballleague.com/premiership/2026-2027/fixtures/",
+      "retrieved_at_utc": "2026-11-22T13:13:45Z",
+      "official_source_verified": true,
+      "review_status": "accepted",
+      "reviewer": "OpenFooty-Data-Engine research agent",
+      "reviewed_at_utc": "2026-11-22T13:13:45Z",
+      "evidence_note": "The official NI Football League fixture centre explicitly uses the 2026-2027 season path and lists the sampled 21 November 2026 fixtures Dungannon Swifts vs Crusaders and Linfield vs Limavady United. Official match-centre pages confirm the exact fixtures: https://www.nifootballleague.com/premiership/2026-2027/fixtures/2026-11-21-dungannon-swifts-v-crusaders/ and https://www.nifootballleague.com/premiership/2026-2027/fixtures/2026-11-21-linfield-v-limavady-united/. The league's 19 November 2026 guide identifies the branded BOYLE Sports Premiership programme. This confirms season identity and the generic/branded competition-name crosswalk only; upstream data independence remains unknown."
+    },
+    {
+      "source_native_tournament_id": "9949",
+      "source_native_competition_id": "1191",
+      "source_native_tournament_name": "Premier League",
+      "source_native_competition_name": "Ghana Premier League",
+      "canonical_competition_name": "Ghana Premier League",
+      "competition_relationship": "exact_name",
+      "country_alpha2": "GH",
+      "season_label": "2026/27",
+      "publisher_name": "Ghana Football Association",
+      "publisher_type": "federation",
+      "source_family_id": "official:ghanafa.org",
+      "source_url": "https://ghanafa.org/ghana-premier-league-2026-27-season-fixtures-released",
+      "retrieved_at_utc": "2026-11-22T13:13:45Z",
+      "official_source_verified": true,
+      "review_status": "accepted",
+      "reviewer": "OpenFooty-Data-Engine research agent",
+      "reviewed_at_utc": "2026-11-22T13:13:45Z",
+      "evidence_note": "The Ghana Football Association's official 23 July 2026 fixture-release announcement explicitly identifies the 2026/27 Ghana Premier League season. Its official 18 November match-officials notice and 20 November preview identify the sampled 21 November 2026 Matchday 12 fixture Vision FC vs Debibi United FC, matching event 17036275: https://www.ghanafa.org/match-officials-announced-for-ghana-premier-league-matchday-12 and https://www.ghanafa.org/premier-league-vision-fc-seek-redemption-against-debibi-united-in-matchday-12-opener. This confirms exact competition and season identity only; upstream data independence remains unknown."
     }
   ]
 }
