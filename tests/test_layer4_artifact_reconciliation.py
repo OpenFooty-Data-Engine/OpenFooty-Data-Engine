@@ -19,12 +19,6 @@ def _artifact(tmp_path, *, unknown_team=False):
     teams = []
     fixtures = []
     observations = []
-    official = [
-        "AFC Bournemouth", "Arsenal", "Aston Villa", "Brentford", "Brighton & Hove Albion",
-        "Chelsea", "Coventry City", "Crystal Palace", "Everton", "Fulham", "Hull City",
-        "Ipswich Town", "Leeds United", "Liverpool", "Manchester City", "Manchester United",
-        "Newcastle United", "Nottingham Forest", "Sunderland", "Tottenham Hotspur",
-    ]
     openfootball_names = [
         "AFC Bournemouth", "Arsenal FC", "Aston Villa FC", "Brentford FC",
         "Brighton & Hove Albion FC", "Chelsea FC", "Coventry City FC", "Crystal Palace FC",
@@ -39,8 +33,8 @@ def _artifact(tmp_path, *, unknown_team=False):
         "Manchester City", "Manchester United FC", "Newcastle United FC", "Nottingham Forest",
         "Sunderland", "Tottenham Hotspur FC",
     ]
-    for index, (official_name, of_name, provider_name) in enumerate(
-        zip(official, openfootball_names, provider_names, strict=True)
+    for index, (of_name, provider_name) in enumerate(
+        zip(openfootball_names, provider_names, strict=True)
     ):
         teams.append({"team_id": f"team-{index}", "name": of_name})
     for index in range(20):
@@ -63,14 +57,6 @@ def _artifact(tmp_path, *, unknown_team=False):
             "retrieved_at_utc": "2026-11-22T12:00:00Z", "parser_version": "2",
             "source_record_id": str(index + 1), "record_hash": f"provider-hash-{index}",
         })
-    bundesliga = [
-        "FC Bayern München", "Borussia Dortmund", "RB Leipzig", "VfB Stuttgart",
-        "TSG Hoffenheim", "Bayer 04 Leverkusen", "Sport-Club Freiburg",
-        "Eintracht Frankfurt", "FC Augsburg", "1. FSV Mainz 05",
-        "1. FC Union Berlin", "Borussia Mönchengladbach", "Hamburger SV",
-        "1. FC Köln", "SV Werder Bremen", "FC Schalke 04", "SV Elversberg",
-        "SC Paderborn 07",
-    ]
     openfootball_bl = [
         "FC Bayern München", "Borussia Dortmund", "RB Leipzig", "VfB Stuttgart",
         "TSG 1899 Hoffenheim", "Bayer 04 Leverkusen", "SC Freiburg",
@@ -127,6 +113,9 @@ def test_artifact_reconciliation_keeps_missing_timezone_unverified(tmp_path):
     assert comparison["reconciliation"]["status_counts"]["SOURCE_ONLY"] == 0
     assert comparison["reconciliation"]["status_counts"]["AMBIGUOUS_DUPLICATE_PAIRING"] == 0
     assert comparison["openfootball_timezone_coverage"]["timezone_present_count"] == 0
+    sample_case = comparison["reconciliation"]["cases"][0]
+    assert sample_case["openfootball"]["source_record_id_kind"] == "normalized_fixture_id_not_provider_native_id"
+    assert sample_case["openfootball"]["record_hash"] == "hash-0"
     assert report["comparisons"][1]["reconciliation"]["status_counts"]["KICKOFF_UNVERIFIABLE"] == 18
     assert report["comparisons"][1]["openfootball_timezone_coverage"]["local_time_present_count"] == 0
     assert report["acceptance"]["ordered_pairing_reconciliation_passed"] is True
