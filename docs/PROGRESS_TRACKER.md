@@ -1,6 +1,6 @@
 # OpenFooty Data Engine — Progress Tracker
 
-Last reconciled: 2026-11-22 (UTC; PR #445 merged and Layer 4 alias-integrity tests passed; Layer 9 acceptance complete; Layer 10 natural scheduled execution pending)
+Last reconciled: 2026-11-22 (UTC; PR #445 Layer 4 safeguard and PR #446 23:30 EAT schedule merged; Layer 9 acceptance complete; Layer 10 natural scheduled execution pending)
 Repository: [jacksonader003-ship-it/OpenFooty-Data-Engine](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine)
 
 This tracker records implementation separately from verification. Statuses are evidence-based and must not be upgraded merely because code has been committed.
@@ -27,7 +27,7 @@ This tracker records implementation separately from verification. Statuses are e
 - The run's coverage summary observed 22 competitions and 352 competition/dataset cells: 118 present, 234 missing, 0 stale, 0 held and 0 verified. Normalized outputs reported 2,916 fixtures, 441 results, 156 teams, 156 standings rows and 156 team-performance rows; match-statistics rows remain 0. These are collection/coverage counts, not source qualification or prediction-readiness evidence.
 - OpenLigaDB retained 1,492 provider-native records and reported 27,884 goal observations and 8,952 match-detail observations. Its records remain `result_verification_status=unverified` and `prediction_ready=false`; roster/identity mismatches and result anomalies remain held. No OpenLigaDB observations are promoted to canonical results, training or prediction.
 - Six optional group-standings requests returned HTTP 404; they did not fail the collection job. No SportsAPI Pro step or request was part of this workflow run.
-- This change proposes the daily schedule `30 20 * * *` (20:30 UTC / 23:30 East Africa Time, UTC+3); the cron and operations documentation are updated together in the schedule-change PR. The first eligible natural run after merge must be observed with event `schedule` before scheduled-trigger acceptance can pass. GitHub Actions schedule delivery may be delayed, so do not treat the configured cron alone as execution evidence.
+- PR #446 merged the daily schedule `30 20 * * *` (20:30 UTC / 23:30 East Africa Time, UTC+3), with matching collection-operations documentation and a regression test. The first eligible natural run after merge must be observed with event `schedule` before scheduled-trigger acceptance can pass. GitHub Actions schedule delivery may be delayed, so do not treat the configured cron alone as execution evidence.
 - Repeatability is still pending: inspect the next natural run to confirm that the OpenLigaDB cache and observation CSV restore together, unchanged change markers avoid unnecessary full-season retrieval, and existing observations remain intact. Do not dispatch another manual run merely to test repeatability.
 - Preserve the active 2026/27-only scope, keep historical-season imports disabled, and do not contact SportsAPI Pro without specific explicit permission. No source promotion or prediction authorization follows from this successful manual run.
 
