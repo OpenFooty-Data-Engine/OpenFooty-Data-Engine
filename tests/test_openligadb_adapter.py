@@ -148,8 +148,18 @@ def test_collection_polls_change_markers_and_skips_unchanged(tmp_path):
     store = CsvStore(tmp_path / "csv")
     state_path = tmp_path / "cache" / "state.json"
     adapter = OpenLigaDBAdapter(fetcher=fake_fetch, sleeper=lambda _: None)
-    first = adapter.collect(store, state_path=state_path)
+    telemetry_path = tmp_path / "reports" / "openligadb_progress.json"
+    first = adapter.collect(
+        store, state_path=state_path, telemetry_path=telemetry_path
+    )
     assert first["records_seen"] == 1
+    assert first["requests_attempted"] == 10
+    assert first["requests_succeeded"] == 10
+    assert first["requests_failed"] == 0
+    assert first["records_observed"] == 1
+    progress = json.loads(telemetry_path.read_text(encoding="utf-8"))
+    assert progress["endpoint_calls_attempted"] == 10
+    assert progress["last_outcome"] == "SUCCEEDED"
     assert first["records_written_or_updated"] == 1
     assert first["records_retained"] == 1
     assert first["shared_observations_seen"] == 24
