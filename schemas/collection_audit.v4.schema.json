@@ -1,0 +1,242 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openfooty.local/schemas/collection_audit.v4.schema.json",
+  "title": "OpenFooty collection audit report v4",
+  "type": "object",
+  "required": [
+    "audit_version",
+    "schema_version",
+    "source_id",
+    "retrieved_at_utc",
+    "freshness_policy",
+    "summary",
+    "competitions_detail",
+    "errors",
+    "warnings"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "audit_version": {
+      "const": "4"
+    },
+    "schema_version": {
+      "const": "4"
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "retrieved_at_utc": {
+      "type": "string",
+      "minLength": 1
+    },
+    "freshness_policy": {
+      "type": "object",
+      "required": [
+        "max_completed_result_age_days",
+        "warning_only"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "max_completed_result_age_days": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "warning_only": {
+          "type": "boolean"
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "competitions",
+        "seasons",
+        "teams",
+        "fixtures",
+        "results",
+        "standings",
+        "team_performance",
+        "errors",
+        "warnings",
+        "passed"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "competitions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "seasons": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "teams": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fixtures": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "results": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "standings": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "team_performance": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "errors": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "warnings": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "passed": {
+          "type": "boolean"
+        }
+      }
+    },
+    "competitions_detail": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "competition_id",
+          "name",
+          "expected_source_rows",
+          "normalized_fixture_rows",
+          "coverage_percent",
+          "fixture_catalogue_coverage_percent",
+          "completed_results",
+          "fixtures_without_results",
+          "result_coverage_percent",
+          "past_fixture_count",
+          "past_fixtures_with_results",
+          "past_fixtures_without_results",
+          "past_result_coverage_percent",
+          "future_fixture_count",
+          "latest_completed_result_date",
+          "latest_result_age_days",
+          "future_fixtures_without_results",
+          "standings_rows",
+          "team_performance_rows"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "competition_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "expected_source_rows": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "normalized_fixture_rows": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "coverage_percent": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "fixture_catalogue_coverage_percent": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "completed_results": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "fixtures_without_results": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "result_coverage_percent": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "past_fixture_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "past_fixtures_with_results": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "past_fixtures_without_results": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "past_result_coverage_percent": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "future_fixture_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "latest_completed_result_date": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "latest_result_age_days": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "future_fixtures_without_results": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "standings_rows": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "team_performance_rows": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
