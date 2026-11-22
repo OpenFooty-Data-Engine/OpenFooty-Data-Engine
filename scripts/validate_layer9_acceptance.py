@@ -154,7 +154,7 @@ def render_markdown(report: dict[str, Any]) -> str:
         "## Remaining data-quality work",
         "",
         "- Unknown source lineage stays held; no independent pair is promoted.",
-        "- Unresolved identities stay queued without canonical links until evidence is sufficient.",
+        "- Unresolved identities stay queued without canonical links until supported.",
         "- This result does not authorize ingestion, training or prediction.",
         "",
     ])
