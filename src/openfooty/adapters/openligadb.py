@@ -240,6 +240,7 @@ class OpenLigaDBAdapter:
         *,
         state_path: str | Path,
         force: bool = False,
+        telemetry_path: str | Path | None = None,
     ) -> dict:
         """Poll group change markers and refresh changed seasons into the project collection CSV."""
         from ..source_control import require_source_operation
@@ -256,7 +257,47 @@ class OpenLigaDBAdapter:
             state = {"last_changed": {}, "supplemental_versions": {}}
         parser_migration_needed = state.get("parser_version") != PARSER_VERSION
 
-        catalogue = self.fetcher(f"/getavailableleagues/{SEASON}")
+        telemetry = {
+            "source_id": SOURCE_ID,
+            "endpoint_calls_attempted": 0,
+            "endpoint_calls_succeeded": 0,
+            "endpoint_calls_failed": 0,
+            "records_observed": 0,
+            "last_endpoint": None,
+            "last_outcome": "NOT_STARTED",
+        }
+        telemetry_file = Path(telemetry_path) if telemetry_path is not None else None
+
+        def persist_telemetry() -> None:
+            if telemetry_file is None:
+                return
+            telemetry_file.parent.mkdir(parents=True, exist_ok=True)
+            temporary = telemetry_file.with_suffix(telemetry_file.suffix + ".tmp")
+            temporary.write_text(
+                json.dumps(telemetry, indent=2, sort_keys=True) + "\\n",
+                encoding="utf-8",
+            )
+            temporary.replace(telemetry_file)
+
+        def fetch(endpoint: str):
+            telemetry["endpoint_calls_attempted"] += 1
+            telemetry["last_endpoint"] = endpoint
+            telemetry["last_outcome"] = "IN_PROGRESS"
+            persist_telemetry()
+            try:
+                payload = fetch(endpoint)
+            except Exception:
+                telemetry["endpoint_calls_failed"] += 1
+                telemetry["last_outcome"] = "FAILED"
+                persist_telemetry()
+                raise
+            telemetry["endpoint_calls_succeeded"] += 1
+            telemetry["last_outcome"] = "SUCCEEDED"
+            persist_telemetry()
+            return payload
+
+        persist_telemetry()
+        catalogue = fetch(f"/getavailableleagues/{SEASON}")
         if not isinstance(catalogue, list):
             raise TypeError("OpenLigaDB season catalogue must be a JSON array")
         by_shortcut = {
@@ -266,7 +307,7 @@ class OpenLigaDBAdapter:
         }
         # This endpoint documents the semantic kinds for result IDs. We preserve
         # result payloads unchanged until independent score reconciliation.
-        result_types = self.fetcher("/getresulttypes")
+        result_types = fetch("/getresulttypes")
         if not isinstance(result_types, list):
             result_types = []
 
@@ -285,7 +326,7 @@ class OpenLigaDBAdapter:
             if league is None:
                 skipped.append({"shortcut": shortcut, "reason": "not_in_season_catalogue"})
                 continue
-            current_group = self.fetcher(f"/getcurrentgroup/{shortcut}")
+            current_group = fetch(f"/getcurrentgroup/{shortcut}")
             if not isinstance(current_group, dict):
                 skipped.append({"shortcut": shortcut, "reason": "current_group_unavailable"})
                 continue
@@ -293,7 +334,7 @@ class OpenLigaDBAdapter:
             if group_id is None:
                 skipped.append({"shortcut": shortcut, "reason": "current_group_id_missing"})
                 continue
-            marker = self.fetcher(
+            marker = fetch(
                 f"/getlastchangedate/{shortcut}/{SEASON}/{group_id}"
             )
             markers = {
@@ -317,7 +358,7 @@ class OpenLigaDBAdapter:
                 })
                 continue
             self.sleeper(1.0)
-            matches = self.fetcher(f"/getmatchdata/{shortcut}/{SEASON}")
+            matches = fetch(f"/getmatchdata/{shortcut}/{SEASON}")
             if not isinstance(matches, list):
                 raise TypeError(f"Match data for {shortcut} must be a JSON array")
             retrieved_at = _utc_now()
@@ -328,6 +369,8 @@ class OpenLigaDBAdapter:
                 result_type_catalogue=result_types,
             )
             all_rows.extend(rows)
+            telemetry["records_observed"] += len(rows)
+            persist_telemetry()
             supplemental_payloads = {}
             supplemental_errors = []
             supplemental_endpoints = {
@@ -340,7 +383,7 @@ class OpenLigaDBAdapter:
             for dataset, endpoint in supplemental_endpoints.items():
                 self.sleeper(1.0)
                 try:
-                    payload = self.fetcher(endpoint)
+                    payload = fetch(endpoint)
                     if isinstance(payload, list):
                         supplemental_payloads[dataset] = payload
                     else:
@@ -500,6 +543,11 @@ class OpenLigaDBAdapter:
             "updated_competitions": updated,
             "skipped_competitions": skipped,
             "records_seen": len(all_rows),
+            "requests_attempted": telemetry["endpoint_calls_attempted"],
+            "requests_succeeded": telemetry["endpoint_calls_succeeded"],
+            "requests_failed": telemetry["endpoint_calls_failed"],
+            "records_observed": telemetry["records_observed"],
+            "request_count_scope": "logical_endpoint_calls; internal HTTP retries are not counted separately",
             "records_written_or_updated": records_written_or_updated,
             "records_retained": records_retained,
             "shared_observations_seen": len(shared_rows),
