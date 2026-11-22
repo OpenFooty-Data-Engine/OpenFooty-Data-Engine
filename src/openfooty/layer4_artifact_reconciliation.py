@@ -114,7 +114,9 @@ def _openfootball_rows(
             "kickoff_time_local": fixture.get("kickoff_time_local"),
             "kickoff_timezone": fixture.get("kickoff_timezone"),
             "status": fixture.get("status"),
-            "result_observation_status": fixture.get("status"),
+            "result_observation_status": (
+                "result_present" if fixture.get("status") == "finished" else "result_not_reported"
+            ),
             "source_id": fixture.get("source_id", "openfootball_football_json"),
             "source_record_id": fixture.get("fixture_id", ""),
             "source_record_id_kind": "normalized_fixture_id_not_provider_native_id",
@@ -136,8 +138,13 @@ def _openligadb_rows(
             result_items = json.loads(observation.get("match_results_json") or "[]")
         except (TypeError, ValueError):
             result_items = []
+        if not isinstance(result_items, list):
+            result_items = []
         after_90 = next(
-            (item for item in result_items if item.get("resultTypeKind") == "After90Minutes"),
+            (
+                item for item in result_items
+                if isinstance(item, dict) and item.get("resultTypeKind") == "After90Minutes"
+            ),
             None,
         )
         rows.append({
@@ -233,6 +240,7 @@ def build_artifact_reconciliation(
                     "kickoff_utc": right_case.get("kickoff_utc"),
                     "score_after_90": right_case.get("score_after_90"),
                     "result_verification_status": right_case.get("result_verification_status"),
+                    "openfootball_result_observation_status": left_case.get("result_observation_status"),
                 })
             local_date = left_case.get("kickoff_date")
             utc_kickoff = right_case.get("kickoff_utc")
@@ -263,7 +271,20 @@ def build_artifact_reconciliation(
                 "openligadb": len(right),
             },
             "result_availability_vs_finished_flag_counts": dict(sorted(result_availability.items())),
+            "openfootball_result_availability_counts": dict(sorted(Counter(row.get("result_observation_status") for row in left).items())),
+            "openligadb_result_availability_counts": dict(sorted(Counter(row.get("result_observation_status") for row in right).items())),
+            "openligadb_finished_flag_counts": dict(sorted(Counter(row.get("match_finished_flag") for row in right).items())),
             "openligadb_result_verification_status_counts": dict(sorted(Counter(row.get("result_verification_status") for row in right).items())),
+            "result_availability_mismatch_count": sum(
+                left_case.get("result_observation_status") != right_case.get("result_observation_status")
+                for case in reconciliation["cases"]
+                if (left_case := case.get("openfootball")) and (right_case := case.get("openligadb"))
+            ),
+            "unverified_openligadb_results_present_count": sum(
+                row.get("result_observation_status") == "result_present"
+                and row.get("result_verification_status") == "unverified"
+                for row in right
+            ),
             "provider_flag_result_inconsistencies": provider_flag_result_inconsistencies,
             "calendar_date_offset_counts_utc_minus_openfootball_local_date": {
                 str(offset): count for offset, count in sorted(calendar_date_offsets.items())
