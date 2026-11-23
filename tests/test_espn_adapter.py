@@ -1,0 +1,103 @@
+import json
+from datetime import date, datetime, timezone
+
+import pytest
+
+from openfooty.adapters.espn import collect_window, normalize_event
+
+
+def _event(status="STATUS_SCHEDULED", state="pre", completed=False):
+    return {
+        "id": "401879227",
+        "date": "2026-11-28T15:00Z",
+        "season": {"year": 2026},
+        "competitions": [{
+            "venue": {"fullName": "Elland Road"},
+            "status": {"type": {
+                "name": status, "state": state, "completed": completed,
+                "detail": "Sat, November 28th at 10:00 AM EST",
+                "description": "Scheduled" if not completed else "Full Time",
+            }},
+            "competitors": [
+                {"homeAway": "home", "team": {"id": "357", "displayName": "Leeds United"}},
+                {"homeAway": "away", "team": {"id": "371", "displayName": "Coventry City"}},
+            ],
+        }],
+    }
+
+
+def test_normalize_preserves_source_identity_utc_venue_and_scheduled_state():
+    row = normalize_event(
+        _event(), league_slug="eng.1", retrieved_at_utc="2026-11-23T20:00:00Z"
+    )
+    assert row["source_event_id"] == "401879227"
+    assert row["home_team"] == "Leeds United"
+    assert row["away_team"] == "Coventry City"
+    assert row["kickoff_utc"] == "2026-11-28T15:00:00Z"
+    assert row["venue"] == "Elland Road"
+    assert row["status"] == "scheduled"
+    assert row["status_type"] == "STATUS_SCHEDULED"
+
+
+def test_status_mapping_preserves_full_time_and_unknown_values():
+    completed = normalize_event(
+        _event("STATUS_FULL_TIME", "post", True),
+        league_slug="eng.1",
+        retrieved_at_utc="2026-11-23T20:00:00Z",
+    )
+    unknown = normalize_event(
+        _event("STATUS_UNRECOGNIZED", "post", True),
+        league_slug="eng.1",
+        retrieved_at_utc="2026-11-23T20:00:00Z",
+    )
+    assert completed["status"] == "completed"
+    assert completed["status_completed"] is True
+    assert unknown["status"] == "unknown"
+    assert unknown["status_type"] == "STATUS_UNRECOGNIZED"
+
+
+def test_normalize_rejects_missing_timezone_and_unqualified_league():
+    event = _event()
+    event["date"] = "2026-11-28T15:00:00"
+    with pytest.raises(ValueError, match="explicit timezone"):
+        normalize_event(event, league_slug="eng.1", retrieved_at_utc="2026-11-23T20:00:00Z")
+    with pytest.raises(ValueError, match="Unqualified"):
+        normalize_event(_event(), league_slug="ger.1", retrieved_at_utc="2026-11-23T20:00:00Z")
+
+
+def test_collect_window_deduplicates_and_writes_quarantine_report(tmp_path):
+    def fake_fetcher(slug, match_date):
+        events = [_event()] if slug == "eng.1" and match_date == date(2026, 11, 28) else []
+        return {
+            "url": f"https://example.invalid/{slug}/{match_date:%Y%m%d}",
+            "payload": {"leagues": [{"name": "Test"}], "events": events},
+        }
+
+    result = collect_window(
+        tmp_path,
+        start_date=date(2026, 11, 28),
+        days=1,
+        fetcher=fake_fetcher,
+        retrieved_at=datetime(2026, 11, 23, 20, 0, tzinfo=timezone.utc),
+    )
+    assert result["fixture_count"] == 1
+    report = json.loads((tmp_path / "espn_fixtures.json").read_text())
+    assert report["storage_boundary"] == "quarantine_only"
+    assert report["canonical_ingestion"] is False
+    assert report["prediction_use"] is False
+    assert report["fixtures"][0]["source_event_id"] == "401879227"
+
+
+def test_collect_window_rejects_duplicate_event_ids(tmp_path):
+    def fake_fetcher(slug, match_date):
+        events = [_event(), _event()] if slug == "eng.1" else []
+        return {"url": "https://example.invalid", "payload": {"events": events}}
+
+    with pytest.raises(ValueError, match="duplicate fixtures"):
+        collect_window(
+            tmp_path,
+            start_date=date(2026, 11, 28),
+            days=1,
+            fetcher=fake_fetcher,
+            retrieved_at=datetime(2026, 11, 23, 20, 0, tzinfo=timezone.utc),
+        )
