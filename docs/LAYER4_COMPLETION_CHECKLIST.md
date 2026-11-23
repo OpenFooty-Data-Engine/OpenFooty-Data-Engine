@@ -6,6 +6,10 @@ Target inventory: 20 competitions (19 active/current or future targets; FIFA Wor
 
 This checklist follows the Layer 4 objectives and acceptance criteria in the original project guideline. A provider returning data, a configured switch, a quarantine snapshot, or a sample match does not by itself establish verified fixture coverage.
 
+## Additional discovery — 24 November 2026
+
+The ESPN public scoreboard was queried for the three remaining second-tier targets. Current-season metadata and future observations were returned for Segunda División (`esp.2`), Serie B (`ita.2`) and Ligue 2 (`fra.2`). One sample each for Segunda and Serie B was reconciled against official schedules; Ligue 2 has five observed future rows but full-round reconciliation remains outstanding. This discovery is recorded in [ESPN second-tier fixture discovery](ESPN_SECOND_TIER_DISCOVERY_2026-11-24.md). These three competitions are **not enabled** in the ESPN adapter; the allowlist remains limited to Premier League, Ligue 1 and Primeira Liga. The evidence does not change the Layer 4 status.
+
 ## Acceptance criteria
 
 | Requirement | Current evidence | Status |
