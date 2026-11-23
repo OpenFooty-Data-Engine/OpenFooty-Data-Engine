@@ -159,7 +159,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: openfooty-live-source-smoke-${{ github.run_id }}
-          path: |\n            data/processed/*\n            data/quarantine/raw_website_evidence/
+          path: |
+            data/processed/*
+            data/quarantine/raw_website_evidence/
           if-no-files-found: warn
           retention-days: 90
 
