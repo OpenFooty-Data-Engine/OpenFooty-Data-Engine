@@ -93,7 +93,6 @@ def test_preflight_requires_both_collection_and_prediction_allowlist_entries(tmp
         "sources": {
             "example": {
                 "enabled": True,
-                "allowed_operations": ["prediction"],
                 "rights_status": "TEST",
                 "status": "DOWNSTREAM_USE_APPROVED",
                 "approved_use_scope": "prediction only",
@@ -131,7 +130,6 @@ def test_preflight_accepts_only_explicitly_collection_and_prediction_approved_so
         "sources": {
             "example": {
                 "enabled": True,
-                "allowed_operations": ["collection", "prediction"],
                 "rights_status": "TEST",
                 "status": "DOWNSTREAM_USE_APPROVED",
                 "approved_use_scope": "explicit collection and prediction test scope",
