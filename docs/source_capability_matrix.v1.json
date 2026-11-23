@@ -260,27 +260,61 @@
         "rights_status": "MANUAL_RESEARCH_ONLY_MAX_2_PER_WEEK; NO_AUTOMATED_DAILY_COLLECTION; MODEL_TRAINING_AND_REDISTRIBUTION_NOT_APPROVED"
       },
       "advertised_capabilities": [
-        "historical_fixtures",
-        "historical_results",
-        "selected_match_statistics_and_odds"
+        "completed_match_results",
+        "historical_match_statistics",
+        "historical_odds"
       ],
       "observed_evidence": {
-        "status": "Current 2026/27 CSV listings are visible for Spanish Segunda, Italian Serie B and French Ligue 2; no files were downloaded in this review.",
+        "status": "Bounded 2026/27 CSV qualification test completed; files contain completed results only, not upcoming fixtures.",
         "retrieval_date": "2026-11-23",
         "competitions_covered": [
           "2026/27 Spanish Segunda División",
           "2026/27 Italian Serie B",
           "2026/27 French Ligue 2"
         ],
-        "page_last_updated": {
-          "spain": "2026-11-16",
-          "italy": "2026-11-09",
-          "france": "2026-10-26"
-        }
+        "row_counts": {
+          "spanish_segunda": 151,
+          "italian_serie_b": 110,
+          "french_ligue_2": 108
+        },
+        "latest_completed_match_dates": {
+          "spanish_segunda": "2026-11-16",
+          "italian_serie_b": "2026-11-08",
+          "french_ligue_2": "2026-11-07"
+        },
+        "columns_per_file": 113,
+        "completed_result_rows": {
+          "spanish_segunda": 151,
+          "italian_serie_b": 110,
+          "french_ligue_2": 108
+        },
+        "future_dated_rows": {
+          "spanish_segunda": 0,
+          "italian_serie_b": 0,
+          "french_ligue_2": 0
+        },
+        "missing_full_time_results": {
+          "spanish_segunda": 0,
+          "italian_serie_b": 0,
+          "french_ligue_2": 0
+        },
+        "duplicate_date_home_away_keys": {
+          "spanish_segunda": 0,
+          "italian_serie_b": 0,
+          "french_ligue_2": 0
+        },
+        "direct_files": [
+          "https://www.football-data.co.uk/mmz4281/2627/SP2.csv",
+          "https://www.football-data.co.uk/mmz4281/2627/I2.csv",
+          "https://www.football-data.co.uk/mmz4281/2627/F2.csv"
+        ],
+        "raw_payload_retained": false,
+        "payload_sha256": null,
+        "conclusion": "Not an upcoming-fixture feed; cannot satisfy Layer 4 fixture discovery/collection acceptance."
       },
       "implementation": {
         "adapter": "Not implemented for this project",
-        "qualification": "Terms review and permission follow-up only",
+        "qualification": "Three 2026/27 CSVs inspected in bounded result-only qualification test",
         "canonical_ingestion": false
       },
       "access_restrictions": [
@@ -289,11 +323,16 @@
         "Upstream source lineage and rights remain assessment items."
       ],
       "freshness": {
-        "status": "CURRENT_2026_27_LISTINGS_FOUND; SOURCE_UPDATES_TWICE_WEEKLY; NO_FILE_RETRIEVED",
-        "note": "Page-level discovery only; actual CSV contents, timestamp completeness and fixture status fields remain untested."
+        "status": "COMPLETED_RESULTS_ONLY",
+        "note": "Latest completed-match rows are dated 2026-11-16, 2026-11-08 and 2026-11-07 respectively; no future fixture rows were present."
       },
       "provenance": {
-        "status": "PUBLISHER_IDENTIFIED; UPSTREAM_ACKNOWLEDGEMENTS_PRESENT; FULL_UPSTREAM_RIGHTS_CHAIN_UNRESOLVED"
+        "status": "PUBLISHER_IDENTIFIED_UPSTREAM_ACKNOWLEDGEMENTS_PRESENT_RIGHTS_CHAIN_INCOMPLETE",
+        "blockers": [
+          "Football-Data.co.uk Notes.txt attributes results to XScores, match statistics to BBC/Flashscore/ESPN/Bundesliga.de/Gazzetta.it/Football.fr, and odds to Betbrain and bookmakers",
+          "No complete upstream rights schedule for retaining, redistributing or using records in model training/prediction",
+          "No raw payload retained and no payload hash claimed"
+        ]
       },
       "model_use": {
         "training": "BLOCKED_ABSENT_WRITTEN_PERMISSION",
@@ -301,16 +340,20 @@
         "prediction": "BLOCKED_FOR_AUTOMATED_APP_PIPELINE_ABSENT_PERMISSION"
       },
       "next_evidence": [
-        "Only after a documented non-commercial manual research scope is approved, retrieve the current CSVs no more than twice weekly.",
-        "Inspect fixture fields and status semantics; exclude odds/statistics unless separately approved.",
-        "Obtain written permission before any automated daily collection, redistribution or model training."
+        "Keep this source out of upcoming-fixture discovery; assess separately for historical results only",
+        "Do not automate daily collection or enable training/redistribution without the applicable rights decision",
+        "Use a distinct qualified future-fixture source for these competitions"
       ],
       "evidence_refs": [
         "https://www.football-data.co.uk/data.php",
         "https://www.football-data.co.uk/spainm.php",
         "https://www.football-data.co.uk/italym.php",
         "https://www.football-data.co.uk/francem.php",
-        "https://football-data.co.uk/contact.php"
+        "https://football-data.co.uk/contact.php",
+        "https://www.football-data.co.uk/notes.txt",
+        "https://www.football-data.co.uk/mmz4281/2627/SP2.csv",
+        "https://www.football-data.co.uk/mmz4281/2627/I2.csv",
+        "https://www.football-data.co.uk/mmz4281/2627/F2.csv"
       ]
     },
     {
