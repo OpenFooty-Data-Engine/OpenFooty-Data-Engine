@@ -2158,7 +2158,7 @@
         "allowed_operations": [
           "qualification"
         ],
-        "rights_status": "API_CONTENT_COPY_MODIFY_ALLOWED_SUBJECT_TO_THIRD_PARTY_RIGHTS; UPSTREAM_LINEAGE_UNRESOLVED; TECHNICAL_TEST_ONLY"
+        "rights_status": "API_CONTENT_COPY_MODIFY_ALLOWED_SUBJECT_TO_THIRD_PARTY_RIGHTS; API_FOOTBALL_UPSTREAM_RIGHTS_UNRESOLVED; UPSTREAM_LINEAGE_UNRESOLVED; TECHNICAL_TEST_ONLY"
       },
       "advertised_capabilities": [
         "fixtures",
@@ -2240,7 +2240,8 @@
         "Third-party content may be used only if owner permission exists or use is legally permitted",
         "Do not scrape TheSportsDB website",
         "Free API is for development projects; app-store publishing requires paid subscription",
-        "Free endpoint result limits: eventsday 3, eventsseason 15; 30 requests/minute"
+        "Free endpoint result limits: eventsday 3, eventsseason 15; 30 requests/minute",
+        "API-Sports/API-Football Terms of Service: https://api-sports.io/terms — API-Sports does not grant a licence for use/publication of its data in user applications, websites or products; users must obtain necessary permissions from competent authorities/rightsholders."
       ],
       "freshness": {
         "status": "SAMPLE_FRESHNESS_ONLY",
@@ -2252,14 +2253,15 @@
           "idAPIfootball field suggests upstream API-Football linkage but source-specific lineage and rights are not established",
           "No raw payload retained in repository; payload hash therefore not claimed",
           "No complete competition coverage or independent Serie B reconciliation",
-          "Premier League next-event timestamp has no timezone offset or identifier; one sample cannot establish regional timezone semantics."
+          "Premier League next-event timestamp has no timezone offset or identifier; one sample cannot establish regional timezone semantics.",
+          "The TheSportsDB Premier League event exposes idAPIfootball=1557469. API-Sports/API-Football Terms of Service state API-Sports does not grant a licence for use/publication of its data in user products; required permissions must be obtained from competent rights holders. No sublicence or rights-holder permission instrument for the upstream records has been supplied."
         ]
       },
       "model_use": {
         "training": "BLOCKED",
         "evaluation": "BLOCKED",
         "prediction": "BLOCKED",
-        "reason": "Technical-test-only source; upstream rights and intended-use scope unresolved."
+        "reason": "API content may be copied/modified under TheSportsDB terms subject to third-party rights; this sample exposes an API-Football upstream ID and API-Sports terms do not grant publication/use rights. No upstream permission instrument or sublicence is documented. Keep blocked."
       },
       "next_evidence": [
         "Establish record-level upstream source and rights",
@@ -2267,7 +2269,8 @@
         "Test result caps and fixture completeness over rolling date windows",
         "Independently reconcile Serie B and remaining league samples",
         "Assess free-tier terms against the intended private research and retention scope",
-        "Reconcile the Premier League next-event record's timezone with an explicit provider contract and verify multiple fixtures across date boundaries."
+        "Reconcile the Premier League next-event record's timezone with an explicit provider contract and verify multiple fixtures across date boundaries.",
+        "Obtain documentary rights-holder permission or a valid sublicence for API-Football-linked records and intended storage/use; a TheSportsDB API permission does not itself establish upstream rights."
       ],
       "evidence_refs": [
         "https://www.thesportsdb.com/docs_terms_of_use.php",
@@ -2275,7 +2278,8 @@
         "https://www.spl.com.sa/en/news/rsl-schedule-2026-27",
         "https://www.thesportsdb.com/forum_topic.php?t=5871",
         "https://www.thesportsdb.com/api/v1/json/123/eventsnextleague.php?id=4328",
-        "https://www.premierleague.com/en/news/4725574/fixture-amendments-for-premier-league-matches-in-november"
+        "https://www.premierleague.com/en/news/4725574/fixture-amendments-for-premier-league-matches-in-november",
+        "https://api-sports.io/terms"
       ]
     },
     {
