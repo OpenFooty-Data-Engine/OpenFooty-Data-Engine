@@ -98,6 +98,14 @@
           },
           "interpretation": "Strong technical fixture sample and archive integrity evidence for one EPL season. The 11footy release was built 10 November; nine rows dated 21–22 November still had status scheduled and latest played result was 8 November, so the full feed is stale as of 23 November. No postponed/cancelled/live enum is supplied.",
           "decision": "TECHNICAL_TEST_ONLY; no canonical ingestion, retention for model training, redistribution or prediction"
+        },
+        "cross_source_epl_reconciliation_2026_11_23": {
+          "openfootball_pairings_matched": 380,
+          "kickoff_differences": 51,
+          "kickoff_exact_matches": 329,
+          "status_mismatches": 55,
+          "official_schedule_spotcheck_matchup_and_time_matches": "11/11",
+          "note": "Cross-source differences are diagnostic only; no data was promoted or merged."
         }
       },
       "implementation": {
@@ -1331,6 +1339,33 @@
           "dfl_next_scheduling_window": "No later than week beginning 2026-12-21",
           "previously_unresolved_date_differences": 9,
           "decision": "Keep all nine reconciliation cases unverified; no automatic date/time correction."
+        },
+        "cross_source_epl_reconciliation_2026_11_23": {
+          "comparison_sources": [
+            "openfootball_football_json",
+            "11footy-2026-11-10"
+          ],
+          "competition": "English Premier League",
+          "season": "2026/27",
+          "fixtures_matched_by_ordered_home_away_pairing": 380,
+          "openfootball_fixture_rows": 380,
+          "elevenfooty_fixture_rows": 380,
+          "kickoff_local_date_time_exact_matches": 329,
+          "kickoff_differences": 51,
+          "kickoff_difference_breakdown": {
+            "date_and_time": 30,
+            "time_only": 19,
+            "date_only": 2
+          },
+          "status_mismatches": 55,
+          "status_mismatch_interpretation": "11footy marked 100 matches played; OpenFootball marked only 45 completed and 335 unknown. 55 matches played in 11footy remained unknown in OpenFootball.",
+          "official_spotcheck": {
+            "source_url": "https://www.premierleague.com/en/news/4675097/all-380-fixtures-for-the-202627-premier-league-season",
+            "window": "2026-11-23 to 2026-11-29",
+            "elevenfooty_rows_checked": 11,
+            "matchups_and_kickoff_times_matching": 11
+          },
+          "decision": "Flag all 51 kickoff differences and 55 status gaps for review; do not automatically overwrite OpenFootball with 11footy because 11footy remains technical-test-only and its upstream rights/lineage are unresolved."
         }
       },
       "implementation": {
