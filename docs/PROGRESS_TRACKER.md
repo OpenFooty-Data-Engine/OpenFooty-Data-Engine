@@ -1,5 +1,16 @@
 # OpenFooty Data Engine — Progress Tracker
 
+## Layer 4 source-rights checkpoint — five remaining current-season gaps (23 November 2026)
+
+- Added central source-control entries for RFEF Segunda, Lega B Serie B, LFP Ligue 2, Saudi Pro League and CAF AFCON 2027 qualifier schedules.
+- RFEF and CAF remain `DISCOVERED` with discovery-only permissions. CAF qualifier schedules are not AFCON finals fixtures.
+- Lega B, LFP and SPL remain `HELD` with their source switches OFF and no allowed operations because current terms require written authorization for the intended reproduction/automated use.
+- The change does not add a qualified fixture source, verified competition or current-season coverage. No scraping, API requests, downloads, permission outreach, canonical writes or downstream use occurred.
+- Regression tests assert that disallowed qualification, collection, quarantine and downstream operations fail closed.
+- Detailed evidence: [Layer 4 current-season source rights checkpoint](LAYER4_CURRENT_SEASON_SOURCE_RIGHTS_2026-11-23.md).
+- **Layer 4 remains IN PROGRESS.** Its fixture-source, provenance, identity/kickoff reconciliation and conflict-reporting acceptance gates remain open.
+
+
 ## Layer 2 completion — public website extraction (23 November 2026)
 
 **Layer 2 is COMPLETE for the exact objectives and acceptance criteria in the project specification.**
