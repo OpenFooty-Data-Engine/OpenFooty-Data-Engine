@@ -140,3 +140,14 @@ All 17 allowlisted 2026/27 fixture CSVs were retrieved from the public Open-matc
 Evidence: `diagnostics/open_matchday_17_competition_public_snapshot_screen_2026-11-23.json`.
 
 Decision: the 17 competition files are present and structurally parseable, but remain quarantine-only. The 3,410 future-date candidates are not confirmed scheduled fixtures until official reconciliation; the 215 zero-time rows remain unresolved.
+
+
+### 23 November 2026 — Saudi Pro League quarantine collector
+
+SportsEvents24 is now enabled for Saudi Pro League 2026/27 quarantine collection through a new source-gated Python adapter and daily GitHub Actions workflow. The selected tournament ID is 5473 (Roshn Saudi League 2026/27). Duplicate catalogue ID 158003 is excluded because it returns the same nine fixtures with null timezone-confidence.
+
+The 26–28 November Matchweek 13 sample matched the official SPL revised schedule **9/9** for ordered teams, date, UTC kickoff and venue. The API documents 100 requests/day/IP, 10/minute/IP, 100 rows/page and 5,000 rows/month/IP; the collector limits each run to a seven-day window, paginates within a five-page cap, waits at least 6.1 seconds between pages and stops on HTTP 429 without retrying. Raw JSON and SHA-256 hashes are stored in private 30-day quarantine artifacts.
+
+The API exposes `category=upcoming/result`, not official scheduled/live/postponed/cancelled states. Row-level upstream lineage is absent. All records preserve provider fields and retain `lifecycle_status=unknown`; canonical ingestion, training and prediction remain disabled.
+
+**Updated collection eligibility: 18/20.** Saudi Pro League is added to the 17 Open-matchday quarantine targets. FIFA World Cup 2026 is complete and AFCON 2027 finals fixtures are not yet published.

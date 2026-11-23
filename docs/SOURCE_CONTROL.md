@@ -236,3 +236,20 @@ Open-matchday is therefore re-enabled for its existing allowlisted 17-competitio
 - Downstream: canonical ingestion, redistribution, analytics, training and prediction remain disabled pending data-quality and provenance validation.
 
 The public-accessibility rule does not make an aggregator independent of its upstreams and does not repair missing kickoff times, timezones, fixture IDs, lifecycle states, stale records or duplicate observations. Preserve all such uncertainty. The 17-competition collector covers the current target set except Saudi Pro League, FIFA World Cup and AFCON 2027. FIFA World Cup 2026 is completed; AFCON finals fixtures are not yet published.
+
+
+## SportsEvents24 — Saudi Pro League quarantine collector
+
+The project-owner public-accessibility rule enables this anonymous structured API for quarantine collection:
+- Source status: `QUARANTINE_ONLY`
+- Switch: ON
+- Operations: `qualification`, `quarantine_collection`
+- Competition: Roshn Saudi League 2026/27, tournament ID `5473`
+- Collector: `src/openfooty/sportsevents24_quarantine.py`
+- Workflow: `.github/workflows/collect-sportsevents24-saudi-quarantine.yml`
+- Schedule: daily, rolling seven-day fixture window
+- Quota controls: maximum five pages/run, 6.1-second minimum between pages, 2 MB response limit; stop on HTTP 429 and preserve Retry-After
+- Storage: private quarantine artifact, 30 days
+- Downstream: no canonical ingestion, redistribution, analytics, training or prediction.
+
+The duplicate catalogue tournament ID `158003` is excluded; it returned the same nine upcoming fixtures as `5473` but with null timezone-confidence. The API's `upcoming/result` category is not a lifecycle state, and its schema omits row-level upstream source links. Preserve both limitations. Official SPL Matchweek 13 sample reconciliation passed 9/9.

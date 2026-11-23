@@ -80,3 +80,14 @@ The three targets outside the collector are Saudi Pro League, FIFA World Cup and
 - Collector remains capped at two runs per ISO week and 30-day private quarantine retention. No direct upstream provider requests or technical access-control bypass is permitted.
 
 This 17/20 count replaces the earlier 11/20 count for collection eligibility only. Prediction readiness remains separately unapproved and requires field-level quality checks.
+
+
+## Saudi Pro League addition — 23 November 2026
+
+The public-accessibility blanket-permission rule is now applied to the anonymous SportsEvents24 structured API. A gated, quota-aware quarantine collector is implemented and enabled for Roshn Saudi League 2026/27 tournament ID `5473`. The collector requests a rolling seven-day window once daily, respects the provider's 100 requests/day/IP, 10 requests/minute/IP, 100 rows/page and 5,000 rows/month/IP limits, honors `Retry-After` by stopping on HTTP 429, and retains raw JSON payloads with SHA-256 in a private 30-day artifact.
+
+The source is `QUARANTINE_ONLY`; it is not prediction-ready. Nine 26–28 November Matchweek 13 fixtures matched the official SPL revised calendar 9/9 for ordered teams, dates, UTC kickoff times and venues. A duplicate tournament catalogue ID (`158003`) returned the same nine fixtures but with null timezone-confidence; the collector uses ID `5473` only. The API's `upcoming/result` category is not an official lifecycle status, and row-level upstream lineage is absent. Lifecycle remains unknown.
+
+**Updated Layer 4 collection-eligibility count: 18/20.** This adds Saudi Pro League to the 17 competition targets enabled for quarantine collection. FIFA World Cup 2026 is complete; AFCON 2027 finals fixtures remain unpublished. This 18/20 figure is collection eligibility only, not canonical or prediction readiness.
+
+Evidence: `diagnostics/sportsevents24_saudi_pro_league_qualification_2026-11-23.json`, `src/openfooty/sportsevents24_quarantine.py`, and `.github/workflows/collect-sportsevents24-saudi-quarantine.yml`.

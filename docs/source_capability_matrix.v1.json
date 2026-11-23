@@ -2304,11 +2304,12 @@
       "source_id": "sportsevents24",
       "source_type": "anonymous_public_beta_api",
       "control": {
-        "enabled": false,
+        "enabled": true,
         "allowed_operations": [
-          "qualification"
+          "qualification",
+          "quarantine_collection"
         ],
-        "rights_status": "TECHNICAL_TEST_ONLY; DATA_REUSE_LICENCE_AND_UPSTREAM_LINEAGE_UNVERIFIED"
+        "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER; QUARANTINE_COLLECTION_ONLY"
       },
       "advertised_capabilities": [
         "fixtures",
@@ -2375,16 +2376,30 @@
             "official_source_url": "https://www.premierleague.com/en/news/4725574"
           },
           "saudi_pro_league_sample": {
+            "tournament_id": 5473,
+            "duplicate_tournament_id_excluded": 158003,
+            "duplicate_tournament_id_reason": "Same nine fixtures returned with lower/null timezone-confidence; primary ID 5473 provides high confidence.",
+            "window": "2026-11-23 to 2026-12-01 (to exclusive)",
             "rows": 9,
             "timezone_confidence": {
               "high": 9
             },
-            "latest_updated_at_utc": "2026-11-10T02:04:52.095627Z",
-            "independent_official_reconciliation": true,
             "official_schedule_pairing_date_time_venue_matches": 9,
-            "official_source_url": "https://www.spl.com.sa/en/news/rsl-schedule-2026-27",
+            "official_source_url": "https://www.spl.com.sa/en/fixtures-results",
             "official_schedule_pdf_url": "https://images.spl.com.sa/image/private/fl_attachment/prd/m54jmnwpd2embhoz8bvb.pdf",
-            "note": "All nine returned MW13 fixtures for 26-28 Nov matched the official revised SPL schedule for ordered teams, date, UTC kickoff and venue; sample rows not retained."
+            "fixture_ids": [
+              "414765",
+              "6145713",
+              "6145716",
+              "6145715",
+              "6145717",
+              "414848",
+              "414720",
+              "6145714",
+              "8430415"
+            ],
+            "latest_updated_at_utc": "2026-11-10T02:04:52.095627Z",
+            "note": "Nine 26–28 Nov matchweek fixtures from tournament 5473 matched the official revised SPL PDF for ordered teams, dates, kickoff instants and venues. Raw event response retained only in tool extraction, not in repository."
           },
           "raw_event_payloads_retained": false,
           "quota_accounting": "Per-response usage counters reported one request each; the anonymous account endpoint later returned zero usage despite prior calls. Per-IP quota accounting could not be independently reconciled.",
@@ -2440,31 +2455,29 @@
         }
       },
       "implementation": {
-        "adapter": "None",
-        "qualification": "Bounded catalogue and event-sample checks only",
-        "canonical_ingestion": false
+        "adapter": "src/openfooty/sportsevents24_quarantine.py",
+        "qualification": "Bounded public API and official SPL reconciliation",
+        "canonical_ingestion": false,
+        "collection": "Daily 7-day Saudi Pro League fixture window; private 30-day quarantine artifact; quota-aware pagination"
       },
       "access_restrictions": [
-        "Public beta has scoped requests only; no bulk export",
-        "No explicit data reuse licence was found in the API documentation or about page",
-        "Publisher says it aggregates public data from many sources but the API omits source/federation URLs and row-level upstream lineage",
-        "No retention, redistribution, analytics, training or prediction approval",
-        "The event category is not an official fixture status; postponed/cancelled/live states are not documented",
-        "Pagination and full target coverage have not been verified"
+        "Public anonymous beta API; no signup, key or Authorization header required.",
+        "Enforce 100 requests/day/IP, 10 requests/minute/IP, 100 rows/page and 5,000 rows/month/IP.",
+        "No unfiltered bulk download; collector uses tournament ID 5473 only.",
+        "Stop on HTTP 429 and honor Retry-After; no retries that evade rate limits.",
+        "Provider category upcoming/result is not a lifecycle state; preserve lifecycle as unknown.",
+        "No row-level upstream lineage; keep all observations quarantined and do not treat provider as independent corroboration."
       ],
       "freshness": {
-        "status": "MIXED_SAMPLE_FRESHNESS; FULL_FEED_FRESHNESS_UNVERIFIED",
-        "evidence": "Premier League sample updatedAt 2026-11-22; Saudi sample updatedAt 2026-11-10 (13 days before qualification). No recurring freshness SLA or deletion/change feed was verified. Ligue 2 sample updatedAt values were 2026-11-18 and 2026-11-01; one is 22 days old. Both timezone-confidence values were null."
+        "status": "SAMPLE_MATCHED_OFFICIAL; DAILY_QUARANTINE_COLLECTION_ENABLED",
+        "evidence": "Nine 26–28 November 2026 Saudi Pro League fixtures matched the official SPL revised calendar 9/9 for teams, date, UTC kickoff and venue. Sample updatedAt is 10 November; daily capture is required to monitor freshness."
       },
       "provenance": {
-        "status": "INSUFFICIENT; UPSTREAM_LINEAGE_AND_DATA_REUSE_RIGHTS_UNVERIFIED",
+        "status": "UPSTREAM_LINEAGE_ABSENT; QUARANTINE_ONLY",
         "blockers": [
-          "No explicit data reuse licence found in API documentation or about page.",
-          "API schema excludes external source/federation links and provides no row-level upstream lineage.",
-          "No official postponed/cancelled/live status; category upcoming/result is elapsed-time based.",
-          "Catalogue pagination not completed; first-page absence cannot be treated as no coverage.",
-          "Ligue 2 sample matched 2/2 official fixtures, but upstream row-level lineage and an explicit data reuse licence remain absent; timezone-confidence was null for both rows and one updatedAt was 22 days old.",
-          "The updated_since filter surfaced one recent reschedule but is not a deletion/cancellation feed; official fixture status still cannot be inferred."
+          "API omits external source/federation links and row-level upstream lineage.",
+          "The duplicate catalogue tournament ID 158003 returns the same nine events but null timezone-confidence; collector selects 5473 and records the duplicate ID in evidence.",
+          "Event category upcoming/result is not official lifecycle status."
         ]
       },
       "model_use": {
@@ -2473,13 +2486,10 @@
         "prediction": "BLOCKED"
       },
       "next_evidence": [
-        "Find explicit data reuse terms and permitted retention/redistribution/training activities.",
-        "Obtain upstream source and federation lineage for each competition and fixture.",
-        "Independently reconcile Saudi sample and additional target competitions.",
-        "Verify pagination and season completeness within published quotas.",
-        "Determine whether a reliable postponed/cancelled/live state exists; do not infer from upcoming/result category.",
-        "Do not enable collection or downstream use while rights and lineage remain unresolved.",
-        "Ligue 2 sample matched 2/2 official LFP fixtures; verify source rights and lineage before any use."
+        "Run the daily Saudi quarantine workflow and preserve raw response SHA-256, usage counters and response headers.",
+        "Reconcile every captured fixture with the latest official SPL revised schedule.",
+        "Monitor updatedAt age, duplicate IDs and changes to scheduled kickoff/venue.",
+        "Keep all observations quarantined; do not canonicalize, train or predict until lifecycle and provenance quality gates pass."
       ],
       "evidence_refs": [
         "https://sportsevents24.com/api",
