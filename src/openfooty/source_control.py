@@ -140,15 +140,16 @@ def require_source_operation(
         raise SourceControlError(
             f"Downstream operation '{operation}' requires DOWNSTREAM_USE_APPROVED status."
         )
-    if operation in MODEL_OPERATIONS and state.get("model_readiness", {}).get(operation) is not True:
-        raise SourceControlError(
-            f"Model operation '{operation}' requires model_readiness.{operation}=true after the Model Data Readiness Gate passes."
-        )
     if operation not in state.get("allowed_operations", []):
         raise SourceControlError(
             f"Operation '{operation}' is not allowed for '{source_id}'. "
             f"Allowed: {', '.join(state.get('allowed_operations', [])) or 'none'}. "
             f"Rights status: {state.get('rights_status', 'UNSPECIFIED')}."
+        )
+
+    if operation in MODEL_OPERATIONS and state.get("model_readiness", {}).get(operation) is not True:
+        raise SourceControlError(
+            f"Model operation '{operation}' requires model_readiness.{operation}=true after the Model Data Readiness Gate passes."
         )
 
 
