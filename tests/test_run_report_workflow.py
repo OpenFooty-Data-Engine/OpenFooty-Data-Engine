@@ -14,7 +14,8 @@ def test_durable_report_publication_uses_values_from_current_step_process():
     # GitHub step outputs are only available to subsequent steps, not the
     # shell commands later in the same step that creates those outputs.
     assert "steps.run_report_publication.outputs." not in publication_step
-    assert "IFS=$'\\t' read -r report_dir report_id < <(python - <<'PY'" in publication_step
+    assert 'report_id="$GITHUB_RUN_ID"' in publication_step
+    assert 'report_dir="diagnostics/runs/$report_date"' in publication_step
+    assert "run report ID does not match GitHub run ID" in publication_step
     assert 'cp "publication/$report_dir/run_$report_id.json"' in publication_step
     assert 'cp "publication/$report_dir/run_$report_id.md"' in publication_step
-    assert "print(report_dir + chr(9) + report_id)" in publication_step
