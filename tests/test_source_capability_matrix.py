@@ -153,6 +153,8 @@ def test_matrix_schema_metadata_and_nested_field_types():
 
 
 def test_open_matchday_is_quarantine_only_after_fixture_probe():
+    from openfooty.source_control import operation_is_allowed
+
     controls = load_strict_json(CONTROLS_PATH)
     matrix = load_strict_json(MATRIX_PATH)
     configured = controls["sources"]["open-matchday"]
@@ -161,6 +163,8 @@ def test_open_matchday_is_quarantine_only_after_fixture_probe():
     assert configured["enabled"] is True
     assert configured["status"] == "QUARANTINE_ONLY"
     assert configured["allowed_operations"] == ["qualification", "quarantine_collection"]
+    assert operation_is_allowed("open-matchday", "quarantine_collection", path=CONTROLS_PATH)
+    assert not operation_is_allowed("open-matchday", "collection", path=CONTROLS_PATH)
     assert configured["rights_status"] == "NON_COMMERCIAL_ATTRIBUTION; UPSTREAM_RIGHTS_UNRESOLVED; QUARANTINE_ONLY"
     assert observed["implementation"]["canonical_ingestion"] is False
     assert observed["model_use"]["training"] == "BLOCKED"
