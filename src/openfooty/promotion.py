@@ -74,3 +74,43 @@ def validate_promotion_batch(
         "source_ids": authorization["source_ids"],
         "write_performed": False,
     }
+
+
+def promote_staged_observations(
+    envelopes: list[Mapping[str, Any]],
+    store: Any,
+    *,
+    control_path: str | None = None,
+) -> dict[str, Any]:
+    """Promote only after whole-batch authorization and conflict validation succeed."""
+    records_by_dataset: dict[str, list[Mapping[str, Any]]] = {}
+    for envelope in envelopes:
+        provider_id = envelope.get("provider_source_id")
+        expected_registry_id = registry_source_id(provider_id) if isinstance(provider_id, str) else None
+        if not expected_registry_id or envelope.get("registry_source_id") != expected_registry_id:
+            raise PromotionError("Staged source identity is missing or does not match the explicit alias map")
+        if envelope.get("qualification_status") != "UNVERIFIED_QUARANTINED":
+            raise PromotionError("Staged observation has an unexpected qualification status")
+        if envelope.get("canonical_ingestion") is not False:
+            raise PromotionError("Staged observation must not claim prior canonical ingestion")
+        for dataset, records in envelope.get("normalized_records", {}).items():
+            records_by_dataset.setdefault(dataset, []).extend(records)
+
+    existing = {
+        dataset: store.read(dataset)
+        for dataset in records_by_dataset
+    }
+    decision = validate_promotion_batch(
+        records_by_dataset, existing, control_path=control_path
+    )
+    key_fields = {
+        "competitions": ("competition_id",),
+        "seasons": ("season_id",),
+        "teams": ("team_id",),
+        "fixtures": ("fixture_id",),
+        "results": ("fixture_id",),
+    }
+    # The entire batch is preflighted before the first canonical write.
+    for dataset, records in records_by_dataset.items():
+        store.upsert(dataset, records, key_fields[dataset])
+    return {**decision, "write_performed": True}
