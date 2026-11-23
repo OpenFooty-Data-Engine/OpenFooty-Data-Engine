@@ -3,6 +3,7 @@ import json
 
 import pytest
 
+from openfooty.csv_store import CsvStore
 from openfooty.promotion import PromotionError, promote_staged_observations, validate_promotion_batch
 from openfooty.quarantine import QuarantineStore, registry_source_id
 
@@ -190,3 +191,32 @@ def test_promotion_rejects_record_provenance_mismatch_with_envelope(tmp_path):
         promote_staged_observations(
             [envelope], EmptyStore(), staging_root=tmp_path / "staging"
         )
+
+
+
+def test_authorized_promotion_uses_multi_dataset_transaction(tmp_path):
+    controls = _controls(
+        tmp_path / "controls.json",
+        status="DOWNSTREAM_USE_APPROVED",
+        operations=["qualification", "collection", "canonical_ingestion"],
+    )
+    staging = QuarantineStore(tmp_path / "staging")
+    envelope = staging.retain(
+        provider_source_id="openfootball_football_json",
+        source_url="https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
+        retrieved_at_utc="2026-11-23T10:00:00Z",
+        competition_id="eng-pl",
+        season_id="eng-pl:2026-27",
+        raw_payload=b'{"matches":[]}',
+        normalized_records={"competitions": [_record()]},
+    )
+    canonical = CsvStore(tmp_path / "canonical")
+    decision = promote_staged_observations(
+        [envelope],
+        canonical,
+        staging_root=tmp_path / "staging",
+        control_path=str(controls),
+    )
+    assert decision["transactional_write"] is True
+    assert decision["write_performed"] is True
+    assert canonical.read("competitions")[0]["competition_id"] == "eng-pl"

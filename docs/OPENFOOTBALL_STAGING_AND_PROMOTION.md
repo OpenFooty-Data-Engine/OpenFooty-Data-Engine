@@ -28,6 +28,10 @@ command is expected to fail closed with zero canonical writes until the source's
 rights and activity-specific approval are independently established and explicitly
 recorded. This implementation does not change the source registry or its permissions.
 
-The promotion service validates the whole batch before its first write. The current
-CSV store writes datasets individually; a future transactional storage layer should
-provide cross-dataset atomicity before broad production promotion is enabled.
+The promotion service validates the whole batch before its first write, builds complete
+replacement snapshots, and commits them through the CSV store's recoverable multi-dataset
+transaction. Staged files and backups are prepared before replacement; an interrupted
+transaction is rolled back on the next store open/read. This protects against partial
+commits after process interruption, but several CSV files cannot be made simultaneously
+visible to concurrent readers by ordinary filesystem renames. A transactional database
+remains the stronger option before broad concurrent production promotion is enabled.

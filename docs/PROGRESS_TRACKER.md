@@ -990,3 +990,12 @@ OpenLigaDB and Voetbal in België collection entry points now request `quarantin
 - PR validation run [#45145452770](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45145452770) passed **581 tests** and Ruff. Live-source jobs were skipped on the PR validation path.
 - OpenFootball's source status and permissions are unchanged: collection only, with no canonical-ingestion permission. Promotion remains blocked under the current registry with zero canonical writes. No provider collection workflow was manually dispatched and no records were promoted.
 - The CSV backend still writes datasets individually; cross-dataset transactional atomicity remains a prerequisite before broad production promotion.
+
+
+## Recoverable canonical promotion transactions — implementation in review
+
+- Added a multi-dataset CSV transaction API that prepares every replacement file and backup before replacing any canonical dataset.
+- A durable transaction manifest distinguishes prepared and committed transactions. If the process is interrupted before commit, the next store initialization/read restores prior files and removes newly created partial outputs.
+- Canonical promotion now builds all replacement snapshots after whole-batch authorization and conflict checks, then submits them through one transaction rather than sequential per-dataset upserts.
+- Tests cover successful multi-dataset commits, rollback after a replacement error, recovery after simulated process termination, and authorized promotion through the transaction API.
+- Important boundary: filesystem renames cannot provide simultaneous visibility of multiple CSV files to concurrent readers. This is recoverable transaction safety, not full database isolation. No production promotion or source-permission change is part of this milestone.
