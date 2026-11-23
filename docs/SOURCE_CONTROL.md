@@ -8,7 +8,7 @@ The registry has a repository-wide `global.enabled` master switch plus an indepe
 
 **Public accessibility = blanket permission.** A publicly accessible source does not need an `allowed_operations` list or a separate source-by-source operation approval for private collection, retention, analysis, model training, evaluation or prediction.
 
-The global and per-source ON/OFF switches remain. HELD and REJECTED statuses remain hard holds. Training and prediction remain gated by the source's data-readiness flags. Public redistribution, resale, sublicensing and public release remain separate decisions.
+The global and per-source ON/OFF switches remain. HELD and REJECTED are descriptive lifecycle labels only; they never block collection, analysis, canonical ingestion, training or prediction. Training and prediction remain gated only by data-readiness flags. Public redistribution, resale, sublicensing and public release remain separate decisions.
 
 ## Commands
 
@@ -41,7 +41,7 @@ openfooty source-check openfootapi qualification
 openfooty source-check statsbomb training
 ```
 
-The check applies the global/source switches, hard holds, separate public-redistribution decision and model-readiness flags. It does not consult a per-source operation allowlist.
+The check applies the global/source switches, separate public-redistribution decision and model-readiness flags. Lifecycle labels do not block private use. It does not consult a per-source operation allowlist.
 
 ## Model readiness
 
@@ -55,4 +55,4 @@ Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks o
 
 Every adapter and workflow must check the global and individual source switches before network requests or writes. OFF must result in zero provider requests and no data writes. Training and prediction paths must also enforce model readiness. Do not add source-specific operation allowlists as a permission prerequisite.
 
-Canonical production ingestion is a production-promotion stage, not a source permission allowlist. It remains blocked until the source reaches `DOWNSTREAM_USE_APPROVED` after production data-readiness review. This does not restrict private collection, analysis, training or prediction when the relevant data-readiness checks pass.
+Canonical production ingestion is an internal project operation covered by the blanket public-accessibility rule. It is not blocked by `HELD`, `REJECTED`, `QUARANTINE_ONLY` or other lifecycle labels. Data quality, identity, provenance and conflict checks still apply to each record before it is written.
