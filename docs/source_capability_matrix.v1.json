@@ -1590,6 +1590,42 @@
             "https://en.legaseriea.it/serie-a/fixtures-results"
           ],
           "decision": "Manual sample reconciliation only. Keep conflicts and missing data explicit; no timezone/status inference or automatic correction."
+        },
+        "official_epl_schedule_reconciliation_2026_11_23": {
+          "upstream_repository": "https://github.com/openfootball/england",
+          "upstream_file": "2026-27/1-premierleague.txt",
+          "upstream_file_blob_sha": "16951647b091ccb607e652453482f28865284e0b",
+          "upstream_repository_commit": "9ee7a0c351805c99cc334478a9bf04b7d0432fec",
+          "official_schedule_url": "https://www.premierleague.com/en/news/4675097/all-380-fixtures-for-the-202627-premier-league-season",
+          "retrieval_date": "2026-11-23",
+          "openfootball_fixture_rows": 380,
+          "official_schedule_parsed_rows": 381,
+          "official_schedule_distinct_ordered_pairings": 380,
+          "ordered_pairings_matched": 380,
+          "official_duplicate_ordered_pairing": {
+            "count": 1,
+            "pairing": "Liverpool vs Brighton",
+            "dates": [
+              "2026-10-24",
+              "2026-10-25"
+            ],
+            "decision": "FLAGGED_OFFICIAL_PAGE_DUPLICATE; do not choose one date automatically"
+          },
+          "unambiguous_date_comparisons": 379,
+          "date_matches": 333,
+          "date_differences": 46,
+          "explicit_same_date_kickoff_comparisons": 67,
+          "explicit_same_date_kickoff_matches": 67,
+          "explicit_same_date_kickoff_differences": 0,
+          "limitations": [
+            "Official page does not provide an explicit kickoff time for every fixture; only explicit time-on-same-date comparisons are counted.",
+            "Date differences are flagged and are not automatically treated as reschedules.",
+            "No fixture-level official page payload or row-level comparison table was retained.",
+            "This check does not verify postponed, cancelled or live status."
+          ],
+          "decision": "ORDERED_PAIRINGS_VERIFIED; DATE_RECONCILIATION_REQUIRED; OFFICIAL_DUPLICATE_FLAGGED",
+          "canonical_ingestion": false,
+          "prediction_use_authorized": false
         }
       },
       "implementation": {
@@ -1629,7 +1665,8 @@
         "config/openfootball_text_candidates.toml",
         "docs/OPENFOOTBALL_TEXT_QUALIFICATION.md",
         "docs/OPENFOOTBALL_TARGET_COVERAGE_MATRIX_2026-11-18.md",
-        "diagnostics/openfootball_live_source_smoke_2026-11-23.json"
+        "diagnostics/openfootball_live_source_smoke_2026-11-23.json",
+        "https://www.premierleague.com/en/news/4675097/all-380-fixtures-for-the-202627-premier-league-season"
       ]
     },
     {
