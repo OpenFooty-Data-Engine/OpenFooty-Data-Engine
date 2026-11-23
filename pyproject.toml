@@ -12,6 +12,7 @@ dependencies = []
 
 [project.optional-dependencies]
 collect = ["requests>=2.31", "beautifulsoup4>=4.12"]
+database = ["psycopg[binary]>=3.2"]
 dev = ["pytest>=8.0", "ruff>=0.5", "jsonschema>=4.23"]
 
 [project.scripts]
