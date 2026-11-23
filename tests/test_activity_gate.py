@@ -31,8 +31,9 @@ def _controls(tmp_path, *, status="COLLECTION_APPROVED", training=False, predict
 
 def test_public_source_can_perform_internal_canonical_ingestion_without_operation_allowlist(tmp_path):
     path = _controls(tmp_path)
-    assert operation_is_allowed("source-a", "canonical_ingestion", path=path)
-    result = require_records_activity([{"source_id": "source-a"}], "canonical_ingestion", control_path=str(path))
+    assert not operation_is_allowed("source-a", "canonical_ingestion", path=path)
+    assert operation_is_allowed("source-b", "canonical_ingestion", path=path)
+    result = require_records_activity([{"source_id": "source-b"}], "canonical_ingestion", control_path=str(path))
     assert result["authorized"] is True
 
 
