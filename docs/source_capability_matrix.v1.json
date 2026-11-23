@@ -2530,10 +2530,11 @@
           "saudi_pro_league": "Official fixture/time comparison incomplete."
         },
         "raw_payloads_retained": false,
-        "note": "The adapter is restricted to the three competitions with exact bounded official schedule matches. This is not a whole-season completeness claim."
+        "note": "The adapter is restricted to the three competitions with exact bounded official schedule matches. This is not a whole-season completeness claim.",
+        "snapshot_diff_implementation": "Compares source event IDs across the current and previous successful artifact; reports additions, missing-from-current-window, kickoff changes, status changes and team identity changes. Missing rows are not cancellations and no automatic corrections occur."
       },
       "implementation": {
-        "adapter": "src/openfooty/adapters/espn.py; bounded quarantine collector",
+        "adapter": "src/openfooty/adapters/espn.py; daily/manual quarantine collector with cross-run snapshot comparison",
         "qualification": "Public scoreboard samples independently compared with official league schedules",
         "canonical_ingestion": false
       },
@@ -2555,8 +2556,8 @@
         "prediction": "BLOCKED"
       },
       "next_evidence": [
-        "Run the manual quarantine collector and inspect its first artifact.",
-        "Compare a second collection against the first and verify new, missing, changed-kickoff and status changes without treating missing rows as cancellations.",
+        "Inspect the first daily quarantine artifact and confirm it establishes the baseline.",
+        "Inspect the next daily artifact and verify added, missing-from-window, kickoff, status and team-identity changes without treating missing rows as cancellations.",
         "Verify real postponed and cancelled event-state semantics before claiming lifecycle coverage.",
         "Expand official schedule validation before adding any further competition slug."
       ],
