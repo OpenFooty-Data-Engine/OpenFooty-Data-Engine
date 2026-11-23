@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 
 
@@ -21,3 +22,27 @@ def test_layer4_completion_checklist_records_open_requirements():
     assert "all five source files" in text
     assert "917 future-date candidates" in text
     assert "No permission requests or third-party outreach are sent." in text
+
+
+
+def test_thesportsdb_premier_league_sample_remains_qualification_only():
+    root = Path(__file__).resolve().parents[1]
+    controls = json.loads(
+        (root / "config/source_controls.json").read_text(encoding="utf-8")
+    )
+    source = controls["sources"]["thesportsdb"]
+    assert source["status"] == "TECHNICAL_TEST_ONLY"
+    assert source["allowed_operations"] == ["qualification"]
+    assert "UPSTREAM_LINEAGE_UNRESOLVED" in source["rights_status"]
+
+    matrix = json.loads(
+        (root / "docs/source_capability_matrix.v1.json").read_text(encoding="utf-8")
+    )
+    evidence = next(
+        item for item in matrix["sources"] if item["source_id"] == "thesportsdb"
+    )["observed_evidence"]
+    premier_league = evidence["premier_league_2026_27"]
+    assert premier_league["events_returned"] == 1
+    assert premier_league["event_id"] == "2494106"
+    assert premier_league["timezone_offset_or_identifier"] is None
+    assert evidence["provenance_warning"].find("upstream rights schedule") >= 0

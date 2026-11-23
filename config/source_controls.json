@@ -719,7 +719,8 @@
         ],
         "competitions_covered": [
           "2026/27 Saudi-Arabian Pro League (league ID 4668)",
-          "2026/27 Italian Serie B (league ID 4394)"
+          "2026/27 Italian Serie B (league ID 4394)",
+          "2026/27 English Premier League (league ID 4328)"
         ],
         "access_method": "Official read-only API v1 with documented shared free key 123; no website scraping. Tested eventsday.php, eventsnextleague.php and eventsseason.php endpoints. Free API documented 30 requests/minute; endpoint-specific free result limits apply.",
         "public_access_evidence": [
@@ -730,12 +731,14 @@
           "https://www.thesportsdb.com/api/v1/json/123/eventsnextleague.php?id=4668",
           "https://www.thesportsdb.com/api/v1/json/123/eventsseason.php?id=4394&s=2026-2027",
           "https://www.spl.com.sa/en/news/rsl-schedule-2026-27",
-          "https://www.thesportsdb.com/forum_topic.php?t=5871"
+          "https://www.thesportsdb.com/forum_topic.php?t=5871",
+          "https://www.thesportsdb.com/api/v1/json/123/eventsnextleague.php?id=4328",
+          "https://www.premierleague.com/en/news/4725574/fixture-amendments-for-premier-league-matches-in-november"
         ],
         "retrieval_date": "2026-11-23",
         "reviewer": null,
         "review_date": "2026-11-23",
-        "next_review_trigger": "Establish upstream lineage and rights for API-Football-linked records; inspect all required target competitions; test schedule completeness, free result caps, status semantics, UTC/local timezone accuracy, and official schedule reconciliation before any source promotion.",
+        "next_review_trigger": "Establish record-level upstream source and rights for API-Football-linked records; inspect all required target competitions; test schedule completeness, free result caps, status semantics, UTC/local timezone accuracy and official schedule reconciliation before any source promotion.",
         "raw_evidence_location": null,
         "retrieval_timestamp_utc": null,
         "payload_sha256": null

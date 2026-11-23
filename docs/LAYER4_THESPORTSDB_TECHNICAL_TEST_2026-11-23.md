@@ -16,6 +16,7 @@ This is not blanket approval for all underlying football fixture records. The sa
 |---|---:|---|---|
 | Saudi Pro League 2026/27 | 4668 | `eventsday.php?d=2026-11-26&s=Soccer&l=4668` | 3 fixtures |
 | Italian Serie B 2026/27 | 4394 | `eventsday.php?d=2026-11-24&s=Soccer&l=4394` | 3 fixtures |
+| English Premier League 2026/27 | 4328 | `eventsnextleague.php?id=4328` | 1 next-event fixture |
 
 Saudi sample:
 - Event 2573410 — Al-Faisaly vs Al-Diriyah, 26 November, API timestamp 17:30
@@ -30,6 +31,16 @@ Serie B sample:
 - Event 2547799 — Palermo vs Südtirol, 24 November, API timestamp 19:00
 
 No official independent Serie B reconciliation was performed in this bounded test.
+
+## Premier League 2026/27 next-event sample
+
+- Endpoint: `https://www.thesportsdb.com/api/v1/json/123/eventsnextleague.php?id=4328`
+- HTTP response: 200; one event returned under the documented free-tier league-next endpoint.
+- Event 2494106 — Brentford vs Everton, 23 November 2026, API timestamp `2026-11-23T20:00:00`, status `NS`, postponed flag `no`.
+- The event also carries `idAPIfootball=1557469`, which is evidence of an API-Football-linked upstream identifier, not proof of the underlying rights chain.
+- The Premier League's official November fixture-amendment page confirms Brentford vs Everton on Monday 23 November at 20:00 GMT. Pairing and displayed kickoff matched 1/1.
+- The API timestamp contains no UTC offset or timezone identifier, and local-time fields are null. The displayed 20:00 value agrees with the official GMT schedule, but one event does not establish a general timezone contract.
+- This is a single next-event sample, not full matchday or season coverage. It does not increase approved-coverage counts.
 
 ## Free-tier limits observed
 

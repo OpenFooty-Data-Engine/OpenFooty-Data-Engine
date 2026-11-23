@@ -2173,7 +2173,25 @@
           "eventsnextleague_returned": 1,
           "free_requests_per_minute": 30
         },
-        "provenance_warning": "Observed event records include idAPIfootball, but no documented record-level upstream rights schedule was found. This does not establish lawful upstream lineage."
+        "provenance_warning": "Observed event records include idAPIfootball, including upstream event ID 1557469 for the Premier League sample, but no documented record-level upstream rights schedule was found. This does not establish lawful upstream lineage.",
+        "premier_league_2026_27": {
+          "league_id": "4328",
+          "endpoint": "eventsnextleague.php?id=4328",
+          "http_status": 200,
+          "events_returned": 1,
+          "event_id": "2494106",
+          "upstream_event_id_api_football": "1557469",
+          "fixture": "Brentford vs Everton",
+          "season": "2026-2027",
+          "api_timestamp": "2026-11-23T20:00:00",
+          "api_status": "NS",
+          "postponed_flag": "no",
+          "timezone_offset_or_identifier": null,
+          "official_source_url": "https://www.premierleague.com/en/news/4725574/fixture-amendments-for-premier-league-matches-in-november",
+          "official_match_url": "https://www.premierleague.com/en/match/2645297/brentford-vs-everton/overview",
+          "official_reconciliation": "Premier League official November amendment page confirms Brentford vs Everton on Monday 23 November at 20:00 GMT; pairing and displayed kickoff match 1/1.",
+          "limitations": "Single next-event sample only. API timestamp has no UTC offset or timezone identifier; do not infer a general timezone convention. idAPIfootball indicates API-Football linkage, but record-level upstream rights remain unresolved."
+        }
       },
       "implementation": {
         "adapter": "No production adapter implemented",
@@ -2189,14 +2207,15 @@
       ],
       "freshness": {
         "status": "SAMPLE_FRESHNESS_ONLY",
-        "evidence": "One 2026-11-23 technical session retrieved 26 November Saudi fixtures and 24 November Serie B fixtures; no recurring freshness validation."
+        "evidence": "One 2026-11-23 technical session retrieved 26 November Saudi fixtures, 24 November Serie B fixtures and one same-day Premier League next event. The Premier League sample matched the official 20:00 GMT schedule 1/1, but no recurring freshness validation or full-season coverage is established."
       },
       "provenance": {
         "status": "INCOMPLETE",
         "blockers": [
           "idAPIfootball field suggests upstream API-Football linkage but source-specific lineage and rights are not established",
           "No raw payload retained in repository; payload hash therefore not claimed",
-          "No complete competition coverage or independent Serie B reconciliation"
+          "No complete competition coverage or independent Serie B reconciliation",
+          "Premier League next-event timestamp has no timezone offset or identifier; one sample cannot establish regional timezone semantics."
         ]
       },
       "model_use": {
@@ -2210,13 +2229,16 @@
         "Verify API timezone contract for all target regions and DST transitions",
         "Test result caps and fixture completeness over rolling date windows",
         "Independently reconcile Serie B and remaining league samples",
-        "Assess free-tier terms against the intended private research and retention scope"
+        "Assess free-tier terms against the intended private research and retention scope",
+        "Reconcile the Premier League next-event record's timezone with an explicit provider contract and verify multiple fixtures across date boundaries."
       ],
       "evidence_refs": [
         "https://www.thesportsdb.com/docs_terms_of_use.php",
         "https://www.thesportsdb.com/docs/api",
         "https://www.spl.com.sa/en/news/rsl-schedule-2026-27",
-        "https://www.thesportsdb.com/forum_topic.php?t=5871"
+        "https://www.thesportsdb.com/forum_topic.php?t=5871",
+        "https://www.thesportsdb.com/api/v1/json/123/eventsnextleague.php?id=4328",
+        "https://www.premierleague.com/en/news/4725574/fixture-amendments-for-premier-league-matches-in-november"
       ]
     },
     {
