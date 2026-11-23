@@ -1,13 +1,13 @@
 # OpenFooty Data Engine — Progress Tracker
 
-Last reconciled: 2026-11-23 (UTC; PRs #456–#460 merged; OpenLigaDB partial-run telemetry implementation passed CI)
+Last reconciled: 2026-11-23 (UTC; PRs #456–#462 merged; 07:00 EAT schedule configured; first post-change natural run not yet observed)
 Repository: [jacksonader003-ship-it/OpenFooty-Data-Engine](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine)
 
 This tracker records implementation separately from verification. Statuses are evidence-based and must not be upgraded merely because code has been committed.
 
 ## Layer 11 — consolidated run diagnostics and durable publication (23 November 2026)
 
-- Daily main collection schedule updated by PR (pending): `0 4 * * *` UTC = **07:00 EAT** (UTC+3). This replaces the previous 23:30 EAT schedule. Workflow YAML, collection operations documentation and the cron regression test are updated together. The first natural 07:00 EAT run after merge must be observed; do not manually dispatch collection to verify it.
+- PR [#462](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/pull/462) merged as `cf69619eca6a9541843a3289bd12792525293691`; the main collection schedule is configured at `0 4 * * *` UTC = **07:00 EAT** (UTC+3). Workflow YAML, collection operations documentation and the cron regression test are updated together. At 07:06 EAT on 23 November 2026, no post-merge natural `schedule` run was yet visible and the `diagnostics-reports` branch did not exist. GitHub may delay cron delivery; keep the acceptance gate open until a natural run completes and publishes both report files. Do not manually dispatch collection to verify it.
 
 - PRs [#456](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/pull/456) and [#457](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/pull/457) added the versioned collection-run manifest, JSON/Markdown report generation, CLI integration, workflow summary, and retained 90-day artifact. Their required test runs passed (522 tests for #456; 524 tests for #457) with Ruff.
 - PR [#458](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/pull/458) merged as `e59b815bc0df1ceff7699346a4cb65e7b2175207`. Its Tests workflow [#45074903119](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45074903119) passed, including the test and Ruff steps. The separate 11footy qualification workflow [#45074903124](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45074903124) completed successfully with its release download/signature steps skipped because the source remains disabled.
