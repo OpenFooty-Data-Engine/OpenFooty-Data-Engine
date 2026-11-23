@@ -6,6 +6,16 @@ from pathlib import Path
 from typing import Any
 
 CONFIG_PATH = Path(__file__).resolve().parents[2] / "config" / "source_controls.json"
+VALID_SOURCE_STATUSES = {
+    "DISCOVERED",
+    "ASSESSMENT_REQUIRED",
+    "TECHNICAL_TEST_ONLY",
+    "QUARANTINE_ONLY",
+    "COLLECTION_APPROVED",
+    "DOWNSTREAM_USE_APPROVED",
+    "HELD",
+    "REJECTED",
+}
 
 
 class SourceControlError(RuntimeError):
@@ -26,6 +36,15 @@ def load_source_controls(path: str | Path | None = None) -> dict[str, Any]:
     payload = json.loads(config_path.read_text(encoding="utf-8"))
     if payload.get("schema_version") != 1 or not isinstance(payload.get("sources"), dict):
         raise ValueError(f"Invalid source controls file: {config_path}")
+    for source_id, source in payload["sources"].items():
+        status = source.get("status")
+        if status not in VALID_SOURCE_STATUSES:
+            raise ValueError(
+                f"Invalid or missing source status for '{source_id}': {status!r}. "
+                f"Expected one of: {', '.join(sorted(VALID_SOURCE_STATUSES))}."
+            )
+        if not isinstance(source.get("approved_use_scope", ""), str):
+            raise ValueError(f"Invalid approved_use_scope for source '{source_id}'.")
     payload.setdefault("global", {"enabled": True})
     if not isinstance(payload["global"], dict) or not isinstance(payload["global"].get("enabled", True), bool):
         raise ValueError(f"Invalid global source switch in: {config_path}")

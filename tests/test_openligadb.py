@@ -38,6 +38,8 @@ def _controls(path, *, enabled=True, global_enabled=True, operations=None):
                 "enabled": enabled,
                 "allowed_operations": operations or ["qualification", "collection"],
                 "rights_status": "TEST",
+                "status": "QUARANTINE_ONLY",
+                "approved_use_scope": "quarantine collection only",
             }
         },
     }

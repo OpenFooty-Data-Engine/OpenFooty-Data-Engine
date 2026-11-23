@@ -27,7 +27,9 @@
           "enabled",
           "allowed_operations",
           "rights_status",
-          "notes"
+          "notes",
+          "status",
+          "approved_use_scope"
         ],
         "additionalProperties": false,
         "properties": {
@@ -46,6 +48,22 @@
             "minLength": 1
           },
           "notes": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "DISCOVERED",
+              "ASSESSMENT_REQUIRED",
+              "TECHNICAL_TEST_ONLY",
+              "QUARANTINE_ONLY",
+              "COLLECTION_APPROVED",
+              "DOWNSTREAM_USE_APPROVED",
+              "HELD",
+              "REJECTED"
+            ]
+          },
+          "approved_use_scope": {
             "type": "string"
           }
         }
