@@ -97,6 +97,7 @@ def test_preflight_requires_both_collection_and_prediction_allowlist_entries(tmp
                 "rights_status": "TEST",
                 "status": "DOWNSTREAM_USE_APPROVED",
                 "approved_use_scope": "prediction only",
+                "model_readiness": {"training": False, "prediction": True},
             }
         },
     }))
@@ -134,6 +135,7 @@ def test_preflight_accepts_only_explicitly_collection_and_prediction_approved_so
                 "rights_status": "TEST",
                 "status": "DOWNSTREAM_USE_APPROVED",
                 "approved_use_scope": "explicit collection and prediction test scope",
+                "model_readiness": {"training": False, "prediction": True},
             }
         },
     }))
