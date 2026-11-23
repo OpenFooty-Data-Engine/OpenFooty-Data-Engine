@@ -124,6 +124,36 @@ jobs:
           )
           echo "Staged durable report: publication/$report_dir/run_$report_id.json"
           temp_dir="$(mktemp -d)"
+          cp "publication/$report_dir/run_$report_id.json" "$temp_dir/"
+          cp "publication/$report_dir/run_$report_id.md" "$temp_dir/"
+          set +e
+          git ls-remote --exit-code --heads origin diagnostics-reports >/dev/null
+          branch_status=$?
+          set -e
+          if [ "$branch_status" -eq 0 ]; then
+            git fetch origin diagnostics-reports
+            git checkout --force -B diagnostics-reports origin/diagnostics-reports
+          elif [ "$branch_status" -eq 2 ]; then
+            git checkout --orphan diagnostics-reports
+            git rm -rf . >/dev/null 2>&1 || true
+          else
+            echo "Unable to inspect diagnostics-reports branch (git ls-remote exit $branch_status)." >&2
+            exit "$branch_status"
+          fi
+          mkdir -p "$report_dir"
+          test ! -e "$report_dir/run_$report_id.json"
+          test ! -e "$report_dir/run_$report_id.md"
+          cp "$temp_dir/run_$report_id.json" "$report_dir/"
+          cp "$temp_dir/run_$report_id.md" "$report_dir/"
+          git add -- "$report_dir/run_$report_id.json" "$report_dir/run_$report_id.md"
+          if git diff --cached --quiet; then
+            echo "No new diagnostics files to publish."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "diagnostics: publish collection run $report_id [skip ci]"
+          git push origin diagnostics-reports
       - name: Upload machine-readable source-switch skip records
         if: always()
         uses: actions/upload-artifact@v4
