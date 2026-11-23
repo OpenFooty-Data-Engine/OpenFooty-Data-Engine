@@ -23,6 +23,7 @@ def make_config(tmp_path):
                 "rights_status": "HOLD",
                 "status": "TECHNICAL_TEST_ONLY",
                 "approved_use_scope": "qualification only",
+                "model_readiness": {"training": False, "prediction": False},
             }
         },
     }))
@@ -213,6 +214,7 @@ def test_public_quarantine_source_can_use_model_operations_when_explicitly_enabl
     payload["sources"]["example"]["approved_use_scope"] = (
         "Private model use permitted after the Model Data Readiness Gate; no canonical ingestion or redistribution."
     )
+    payload["sources"]["example"]["model_readiness"][operation] = True
     path.write_text(json.dumps(payload), encoding="utf-8")
 
     assert operation_is_allowed("example", operation, path=path)
@@ -224,7 +226,8 @@ def test_quarantine_model_operations_still_require_explicit_allowlist(tmp_path, 
     path = make_config(tmp_path)
     payload = json.loads(path.read_text(encoding="utf-8"))
     payload["sources"]["example"]["status"] = "QUARANTINE_ONLY"
-    payload["sources"]["example"]["allowed_operations"] = ["qualification", "quarantine_collection"]
+    payload["sources"]["example"]["allowed_operations"] = ["qualification", "quarantine_collection", operation]
+    payload["sources"]["example"]["model_readiness"][operation] = True
     path.write_text(json.dumps(payload), encoding="utf-8")
 
     assert not operation_is_allowed("example", operation, path=path)
@@ -239,3 +242,27 @@ def test_current_quarantine_sources_are_not_model_enabled_until_readiness_passes
     for source_id in ("openligadb", "open-matchday", "sportsevents24", "spl-fantasy-mirror", "espn"):
         assert not operation_is_allowed(source_id, "training", path=controls)
         assert not operation_is_allowed(source_id, "prediction", path=controls)
+
+
+
+@pytest.mark.parametrize("operation", ["training", "prediction"])
+def test_model_operation_requires_readiness_flag_even_when_allowlisted(tmp_path, operation):
+    path = make_config(tmp_path)
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    payload["sources"]["example"]["status"] = "QUARANTINE_ONLY"
+    payload["sources"]["example"]["allowed_operations"] = ["qualification", "quarantine_collection", operation]
+    payload["sources"]["example"]["model_readiness"][operation] = False
+    path.write_text(json.dumps(payload), encoding="utf-8")
+
+    assert not operation_is_allowed("example", operation, path=path)
+    with pytest.raises(SourceControlError, match="Model Data Readiness Gate passes"):
+        require_source_operation("example", operation, path=path)
+
+
+def test_all_current_sources_start_with_model_operations_disabled():
+    from pathlib import Path
+
+    controls = Path(__file__).resolve().parents[1] / "config" / "source_controls.json"
+    payload = json.loads(controls.read_text(encoding="utf-8"))
+    for source in payload["sources"].values():
+        assert source["model_readiness"] == {"training": False, "prediction": False}
