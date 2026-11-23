@@ -1435,6 +1435,111 @@
         "https://sportstatsapi.com/faq/",
         "https://sportstatsapi.com/docs/quickstart/"
       ]
+    },
+    {
+      "source_id": "thesportsdb",
+      "source_type": "community_sports_data_api",
+      "control": {
+        "enabled": true,
+        "allowed_operations": [
+          "qualification"
+        ],
+        "rights_status": "API_CONTENT_COPY_MODIFY_ALLOWED_SUBJECT_TO_THIRD_PARTY_RIGHTS; UPSTREAM_LINEAGE_UNRESOLVED; TECHNICAL_TEST_ONLY"
+      },
+      "advertised_capabilities": [
+        "fixtures",
+        "results",
+        "team_ids",
+        "league_ids",
+        "event_status",
+        "kickoff_timestamps",
+        "venues"
+      ],
+      "observed_evidence": {
+        "saudi_2026_27": {
+          "league_id": "4668",
+          "endpoint": "eventsday.php?d=2026-11-26&s=Soccer&l=4668",
+          "events_returned": 3,
+          "fixtures": [
+            "Al-Faisaly vs Al-Diriyah",
+            "Al-Fateh vs Al-Riyadh",
+            "Abha vs Al-Shabab"
+          ],
+          "status": "NS",
+          "event_ids": [
+            "2573410",
+            "2573411",
+            "2573416"
+          ],
+          "official_reconciliation": "All three pairings and date confirmed by SPL's revised official matchweek 13 schedule; API time values 14:25/15:05/17:30 align with UTC, while SPL PDF local times are 17:25/18:05/20:30."
+        },
+        "serie_b_2026_27": {
+          "league_id": "4394",
+          "endpoint": "eventsday.php?d=2026-11-24&s=Soccer&l=4394",
+          "events_returned": 3,
+          "fixtures": [
+            "Benevento vs Empoli",
+            "Cesena vs Ascoli",
+            "Palermo vs Südtirol"
+          ],
+          "status": "NS",
+          "event_ids": [
+            "2547796",
+            "2547797",
+            "2547799"
+          ],
+          "official_reconciliation": "No independent official schedule reconciliation performed in this test."
+        },
+        "endpoint_limits": {
+          "eventsseason_free_limit": 15,
+          "eventsday_free_limit": 3,
+          "eventsnextleague_returned": 1,
+          "free_requests_per_minute": 30
+        },
+        "provenance_warning": "Observed event records include idAPIfootball, but no documented record-level upstream rights schedule was found. This does not establish lawful upstream lineage."
+      },
+      "implementation": {
+        "adapter": "No production adapter implemented",
+        "qualification": "Narrow public API technical test only",
+        "canonical_ingestion": false
+      },
+      "access_restrictions": [
+        "API terms permit copy/modify of API-returned content subject to third-party rights",
+        "Third-party content may be used only if owner permission exists or use is legally permitted",
+        "Do not scrape TheSportsDB website",
+        "Free API is for development projects; app-store publishing requires paid subscription",
+        "Free endpoint result limits: eventsday 3, eventsseason 15; 30 requests/minute"
+      ],
+      "freshness": {
+        "status": "SAMPLE_FRESHNESS_ONLY",
+        "evidence": "One 2026-11-23 technical session retrieved 26 November Saudi fixtures and 24 November Serie B fixtures; no recurring freshness validation."
+      },
+      "provenance": {
+        "status": "INCOMPLETE",
+        "blockers": [
+          "idAPIfootball field suggests upstream API-Football linkage but source-specific lineage and rights are not established",
+          "No raw payload retained in repository; payload hash therefore not claimed",
+          "No complete competition coverage or independent Serie B reconciliation"
+        ]
+      },
+      "model_use": {
+        "training": "BLOCKED",
+        "evaluation": "BLOCKED",
+        "prediction": "BLOCKED",
+        "reason": "Technical-test-only source; upstream rights and intended-use scope unresolved."
+      },
+      "next_evidence": [
+        "Establish record-level upstream source and rights",
+        "Verify API timezone contract for all target regions and DST transitions",
+        "Test result caps and fixture completeness over rolling date windows",
+        "Independently reconcile Serie B and remaining league samples",
+        "Assess free-tier terms against the intended private research and retention scope"
+      ],
+      "evidence_refs": [
+        "https://www.thesportsdb.com/docs_terms_of_use.php",
+        "https://www.thesportsdb.com/docs/api",
+        "https://www.spl.com.sa/en/news/rsl-schedule-2026-27"
+      ]
     }
   ],
   "global_safety_rules": [
