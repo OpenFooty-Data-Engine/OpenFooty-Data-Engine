@@ -117,3 +117,45 @@ PR #123's live smoke run 44274810307 successfully parsed the eight configured 20
 There are 447 past-dated fixtures without result rows across these competitions and 16 freshness/completeness warnings. The workflow's `passed=true` reflects warning-only freshness policy; it does not mean the data is fresh or prediction-ready. Fixture kickoff timezone fields are blank in this artifact, so exact kickoff instants remain unverified.
 
 **Decision unchanged:** OpenFootball remains parser-tested, not validated or active. The latest results are 59 days old against the 21-day threshold. Do not promote results into model inputs or training. Discovery coverage remains 15/20 and prediction readiness is unchanged.
+
+
+## Public-source recheck — 2026-11-23
+
+This section records new public-source discovery and bounded fixture checks. It does not change source-control status or grant canonical/model-use approval. A discovery candidate is not an eligible production source.
+
+### Newly discovered current-season coverage
+
+| Target | Public source evidence | Bounded technical result | Decision |
+|---|---|---|---|
+| Spain — Segunda División | open-matchday 2026/27 fixture CSV; LALIGA official schedule and match page | CSV: 290 upcoming rows, 0 duplicate natural keys, 0 `00:00` kickoff placeholders. Independent check: AD Ceuta–UD Almería, 2026-11-23 20:30, matches LALIGA's published fixture/time. | New candidate; one match checked only. Keep quarantined pending broader reconciliation and row-level lineage. |
+| Italy — Serie B | open-matchday 2026/27 fixture CSV; Lega B official calendar | CSV: 260 upcoming rows, 0 duplicate natural keys, 0 `00:00` placeholders. Independent check: Juve Stabia–Catanzaro, 2026-11-24 19:00, matches Lega B's official calendar. | New candidate; one match checked only. Keep quarantined pending broader reconciliation and row-level lineage. |
+| France — Ligue 2 | open-matchday 2026/27 fixture CSV; LFP official calendar and rescheduling notice | CSV: 191 upcoming rows, 0 duplicate natural keys, but 90/191 rows (47.1%) use `00:00` as kickoff. FC Nantes–Grenoble, 2026-11-23 20:45, matches the LFP rescheduling notice. | Candidate fails kickoff completeness. Do not use its placeholder times as real kickoffs; seek a better feed or independently repair every affected row. |
+| Saudi Arabia — Saudi Pro League | Official SPL 2026/27 fixture/results page and season announcement | SPL states the 2026/27 season is a 306-match schedule running 2026-08-13 to 2027-05-29. The public page is organized by matchweek; no automated extraction or independent row-level comparison was completed in this pass. | New official-source lead; not yet technically qualified for canonical ingestion. |
+
+### AFCON 2027 distinction
+
+CAF has published the AFCON 2027 qualifying schedule and matchday windows. The current qualifying competition must be represented separately from the AFCON 2027 finals. The finals are scheduled for 2027-06-19 to 2027-07-17, but a finals match-by-match schedule was not established in this recheck. Do not count qualifier fixtures as finals fixtures.
+
+### Updated discovery accounting
+
+- Previous screened target coverage: 15/20.
+- New current-season target source leads: Segunda División, Serie B, Ligue 2 and Saudi Pro League.
+- Target competitions with at least one newly identified public source lead: **19/20**; AFCON 2027 finals remains the outstanding target.
+- This is a discovery count only. It is **not** 19 eligible or prediction-ready competitions. The three open-matchday CSV leads remain subject to the source's own published disclaimer and upstream lineage; Ligue 2 also fails kickoff completeness. Saudi SPL still needs an adapter and row-level qualification.
+- No source status was changed by this recheck. No held/quarantine source was promoted. The existing source-control register remains authoritative for operational enablement.
+
+### Evidence URLs
+
+- open-matchday fixture index: https://github.com/oladeeayo/open-matchday/blob/master/LEAGUE_INDEX.md
+- open-matchday disclaimer and upstream lineage: https://github.com/oladeeayo/open-matchday/blob/master/DISCLAIMER.md
+- Segunda División CSV: https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/ESP_2_segunda-division/fixtures_2627.csv
+- Serie B CSV: https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/ITA_2_serie-b/fixtures_2627.csv
+- Ligue 2 CSV: https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/FRA_2_ligue-2/fixtures_2627.csv
+- LALIGA official Segunda schedule: https://www.laliga.com/laliga-hypermotion
+- LALIGA official Ceuta–Almería match: https://www.laliga.com/en-US/match/temporada-2026-2027-laliga-hypermotion-ad-ceuta-fc-ud-almeria-15
+- Lega B official Juve Stabia calendar: https://www.legab.it/seriebkt/calendario/2026-2027/stagione-regolare/juve-stabia
+- LFP official Ligue 2 calendar: https://www.lfp.fr/article/ligue-2-bkt-le-calendrier-de-la-saison-2026-2027
+- LFP official Nantes–Grenoble rescheduling notice: https://www.lfp.fr/article/fc-nantes-grenoble-foot-38-decale-au-lundi-23-novembre-a-20-h45
+- Saudi Pro League official fixtures: https://www.spl.com.sa/en/fixtures-results
+- Saudi Pro League 2026/27 schedule announcement: https://www.spl.com.sa/en/news/spl-announces-2026-27-rsl-fixture-schedule
+- CAF official AFCON 2027 qualifier schedule: https://www.cafonline.com/afcon2025/news/totalenergies-caf-afcon-pamoja-2027-md-1-2-qualifiers-fixtures-kick-off-times-and-venues/
