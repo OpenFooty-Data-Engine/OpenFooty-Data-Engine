@@ -448,6 +448,172 @@
         "retrieval_timestamp_utc": null,
         "payload_sha256": null
       }
+    },
+    "rfef_segunda": {
+      "enabled": true,
+      "allowed_operations": [
+        "discovery"
+      ],
+      "rights_status": "MANUAL_REFERENCE_ONLY; REUSE_RIGHTS_UNRESOLVED",
+      "notes": "Official 2026/27 Segunda División calendar and PDF are publicly discoverable. The reviewed legal notice did not establish an express reuse licence. Manual reference only; no automated extraction, archival, canonical ingestion, training or prediction.",
+      "status": "DISCOVERED",
+      "approved_use_scope": "Discovery and manual reference only; collection/retention and downstream use are not approved.",
+      "source_register": {
+        "source_family": "RFEF official competition schedule",
+        "publisher_operator": "Royal Spanish Football Federation (RFEF)",
+        "canonical_source_url": "https://rfef.es/es/noticias/calendario-completo-segunda-division-temporada-202627",
+        "data_categories": [
+          "fixtures"
+        ],
+        "competitions_covered": [
+          "2026/27 Spanish Segunda División"
+        ],
+        "access_method": "Manual review of official public calendar article/PDF; no automated extraction.",
+        "public_access_evidence": [
+          "https://rfef.es/es/noticias/calendario-completo-segunda-division-temporada-202627",
+          "https://rfef.es/sites/default/files/2026-06/Campeonato_de_Segunda_Division.pdf",
+          "https://rfef.es/es/aviso-legal",
+          "https://rfef.es/robots.txt"
+        ],
+        "retrieval_date": "2026-11-23",
+        "reviewer": null,
+        "review_date": "2026-11-23",
+        "next_review_trigger": "Only after an express reuse licence or written permission covering automated collection and retention is established.",
+        "raw_evidence_location": null,
+        "retrieval_timestamp_utc": null,
+        "payload_sha256": null
+      }
+    },
+    "lega_b_serie_b": {
+      "enabled": false,
+      "allowed_operations": [],
+      "rights_status": "WRITTEN_AUTHORIZATION_REQUIRED_FOR_REPRODUCTION; THIRD_PARTY_RIGHTS_UNRESOLVED",
+      "notes": "Lega B publishes the 2026/27 calendar, but its terms require prior written authorization for partial or complete reproduction of site content; third-party data/statistics may carry separate rights. No permission request has been sent.",
+      "status": "HELD",
+      "approved_use_scope": "No collection, retention, redistribution, canonical ingestion, training or prediction unless applicable written authorization is obtained.",
+      "source_register": {
+        "source_family": "Lega B official Serie B schedule",
+        "publisher_operator": "Lega Nazionale Professionisti Serie B",
+        "canonical_source_url": "https://www.legab.it/seriebkt/calendario",
+        "data_categories": [
+          "fixtures",
+          "results",
+          "standings"
+        ],
+        "competitions_covered": [
+          "2026/27 Italian Serie B"
+        ],
+        "access_method": "Public official calendar/standings pages; no automated access or download performed.",
+        "public_access_evidence": [
+          "https://www.legab.it/seriebkt/calendario",
+          "https://www.legab.it/seriebkt/classifica",
+          "https://www.legab.it/termini-e-condizioni-duso"
+        ],
+        "retrieval_date": "2026-11-23",
+        "reviewer": null,
+        "review_date": "2026-11-23",
+        "next_review_trigger": "Only after written authorization from Lega B and separate confirmation of any third-party data rights.",
+        "raw_evidence_location": null,
+        "retrieval_timestamp_utc": null,
+        "payload_sha256": null
+      }
+    },
+    "lfp_ligue_2": {
+      "enabled": false,
+      "allowed_operations": [],
+      "rights_status": "WRITTEN_PERMISSION_REQUIRED_FOR_REPRODUCTION_AND_REUSE",
+      "notes": "LFP publishes a 2026/27 Ligue 2 calendar. Its general terms limit use to personal consultation and prohibit reproduction or reuse without prior written authorization. No permission request has been sent.",
+      "status": "HELD",
+      "approved_use_scope": "No automated collection, retention, redistribution, canonical ingestion, training or prediction without written permission.",
+      "source_register": {
+        "source_family": "LFP official Ligue 2 schedule",
+        "publisher_operator": "Ligue de Football Professionnel (LFP)",
+        "canonical_source_url": "https://www.lfp.fr/calendriers/2011",
+        "data_categories": [
+          "fixtures"
+        ],
+        "competitions_covered": [
+          "2026/27 French Ligue 2"
+        ],
+        "access_method": "Public official calendar page/PDF; manual terms review only.",
+        "public_access_evidence": [
+          "https://www.lfp.fr/calendriers/2011",
+          "https://www.lfp.fr/article/publication-du-calendrier-general-de-la-ligue-2-bkt-pour-la-saison-2026-2027",
+          "https://esportgaming.brandcenter.lfp.fr/cgu/"
+        ],
+        "retrieval_date": "2026-11-23",
+        "reviewer": null,
+        "review_date": "2026-11-23",
+        "next_review_trigger": "Only after written permission explicitly covering the intended collection, retention and reuse.",
+        "raw_evidence_location": null,
+        "retrieval_timestamp_utc": null,
+        "payload_sha256": null
+      }
+    },
+    "saudi_pro_league": {
+      "enabled": false,
+      "allowed_operations": [],
+      "rights_status": "EXPLICIT_WRITTEN_PERMISSION_REQUIRED_FOR_AUTOMATION_AND_REUSE",
+      "notes": "SPL publishes a current 2026/27 fixture calendar, but its terms prohibit automated systems without explicit written permission and restrict copying, reproduction, distribution and derivative works without prior written consent. SPL terms also disclaim accuracy/completeness warranties. No permission request or automated request was made.",
+      "status": "HELD",
+      "approved_use_scope": "No automated collection, retention, redistribution, canonical ingestion, training or prediction without explicit written permission.",
+      "source_register": {
+        "source_family": "Saudi Pro League official fixtures",
+        "publisher_operator": "Saudi Pro League (SPL)",
+        "canonical_source_url": "https://www.spl.com.sa/en/fixtures-results",
+        "data_categories": [
+          "fixtures",
+          "results"
+        ],
+        "competitions_covered": [
+          "2026/27 Roshn Saudi League"
+        ],
+        "access_method": "Manual review of official fixtures page, revised calendar announcement and terms; no automated access.",
+        "public_access_evidence": [
+          "https://www.spl.com.sa/en/fixtures-results",
+          "https://www.spl.com.sa/en/news/rsl-schedule-2026-27",
+          "https://www.spl.com.sa/en/terms-and-conditions"
+        ],
+        "retrieval_date": "2026-11-23",
+        "reviewer": null,
+        "review_date": "2026-11-23",
+        "next_review_trigger": "Only after explicit written permission covering automated access and the exact intended reuse.",
+        "raw_evidence_location": null,
+        "retrieval_timestamp_utc": null,
+        "payload_sha256": null
+      }
+    },
+    "caf_afcon_2027": {
+      "enabled": true,
+      "allowed_operations": [
+        "discovery"
+      ],
+      "rights_status": "QUALIFIER_REFERENCE_ONLY; FINALS_FIXTURES_AND_REUSE_RIGHTS_UNRESOLVED",
+      "notes": "CAF has published AFCON 2027 qualifier groups and matchday schedules. These are qualifying fixtures, not the finals tournament fixture list. Reviewed public material does not establish permission for automated bulk retention or model use.",
+      "status": "DISCOVERED",
+      "approved_use_scope": "Discovery/manual reference for published qualifiers only; no finals coverage, automated collection, retention, redistribution, training or prediction approval.",
+      "source_register": {
+        "source_family": "CAF AFCON 2027 qualifier schedule",
+        "publisher_operator": "Confédération Africaine de Football (CAF)",
+        "canonical_source_url": "https://www.cafonline.com/afcon2025/",
+        "data_categories": [
+          "qualifying_fixtures"
+        ],
+        "competitions_covered": [
+          "2027 Africa Cup of Nations qualifiers; finals fixture list not established"
+        ],
+        "access_method": "Manual review of CAF public qualifier announcements; no automated extraction.",
+        "public_access_evidence": [
+          "https://www.cafonline.com/afcon2025/news/road-to-afcon-2027-totalenergies-caf-afcon-pamoja-2027-qualifiers-take-centre-stage-as-matchdays-1-and-2-kick-off/"
+        ],
+        "retrieval_date": "2026-11-23",
+        "reviewer": null,
+        "review_date": "2026-11-23",
+        "next_review_trigger": "After finals fixtures are published and the applicable CAF terms/licence expressly support the proposed collection and retention.",
+        "raw_evidence_location": null,
+        "retrieval_timestamp_utc": null,
+        "payload_sha256": null
+      }
     }
   },
   "global": {
