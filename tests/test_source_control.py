@@ -226,7 +226,7 @@ def test_quarantine_model_operations_still_require_explicit_allowlist(tmp_path, 
     path = make_config(tmp_path)
     payload = json.loads(path.read_text(encoding="utf-8"))
     payload["sources"]["example"]["status"] = "QUARANTINE_ONLY"
-    payload["sources"]["example"]["allowed_operations"] = ["qualification", "quarantine_collection", operation]
+    payload["sources"]["example"]["allowed_operations"] = ["qualification", "quarantine_collection"]
     payload["sources"]["example"]["model_readiness"][operation] = True
     path.write_text(json.dumps(payload), encoding="utf-8")
 
