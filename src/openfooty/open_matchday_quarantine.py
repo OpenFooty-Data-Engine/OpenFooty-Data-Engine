@@ -446,7 +446,7 @@ def _fetch(url: str, *, opener: Callable = urlopen) -> tuple[int, bytes, dict]:
         "",
     )
     if "text/html" in content_type.casefold():
-        raise ValueError("source returned HTML instead of the allowlisted CSV")
+        raise ValueError("source returned HTML instead of the expected text payload")
     return status, body, headers
 
 
@@ -539,7 +539,7 @@ def collect_quarantine(
     opener: Callable = urlopen,
     retrieved_at: datetime | None = None,
 ) -> dict:
-    """Collect three allowlisted fixture CSVs to quarantine; never canonical storage."""
+    """Collect 18 allowlisted fixture CSVs and publisher metadata to quarantine."""
     control = control_path or source_control.CONFIG_PATH
     source_control.require_source_operation(
         SOURCE_ID, "quarantine_collection", path=control
@@ -667,6 +667,8 @@ def collect_quarantine(
         "publisher_requests_attempted": len(SOURCE_FILES) + len(metadata_files),
         "upstream_provider_requests_attempted": 0,
         "fixture_count": len(all_fixtures),
+        "publisher_metadata_files": metadata_files,
+        "source_registry_snapshot": source_registry_snapshot,
         "raw_files": raw_files,
         "output_dir": str(output),
         "canonical_ingestion": False,
