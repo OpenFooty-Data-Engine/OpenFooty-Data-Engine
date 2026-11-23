@@ -19,14 +19,21 @@ def test_open_matchday_snapshot_baseline_requires_successful_diff():
     assert text.count("steps.diff.outcome == 'success'") == 2
 
 
-def test_openfootapi_probe_is_gated_before_network_probe() -> None:
+def test_openfootapi_probe_is_manual_only_per_run_gated_and_does_not_retain_raw_artifacts() -> None:
     text = _workflow("qualify-openfootapi.yml")
     assert "config/source_controls.json" in text
     assert '"openfootapi"' in text
+    assert "workflow_dispatch:" in text
+    assert "schedule:" not in text
+    assert "pull_request:" not in text
+    assert "inputs.confirm_18_plus" in text
+    assert "OPENFOOTAPI_PR_ATTESTATION" not in text
+    assert "vars.OPENFOOTAPI_18_PLUS_CONFIRMED" not in text
     assert "if: steps.source_gate.outputs.enabled == 'true'" in text
-    assert "OPENFOOTAPI_PR_ATTESTATION" in text
-    assert "operator has confirmed in this conversation that they are 18 or older" in text
-    assert text.index("Enforce OpenFootAPI manual switch and age eligibility") < text.index("Run bounded read-only public-demo target fixture probe")
+    assert text.index("Enforce OpenFootAPI manual switch and per-run age eligibility") < text.index("Run bounded read-only public-demo target fixture probe")
+    assert "Upload raw responses and qualification report" not in text
+    assert "data/qualification/openfootapi/" not in text.split("uses: actions/upload-artifact@v4")[-1]
+    assert "Publish aggregate-only run summary" in text
 
 
 def test_openligadb_probe_is_gated_before_network_probe() -> None:

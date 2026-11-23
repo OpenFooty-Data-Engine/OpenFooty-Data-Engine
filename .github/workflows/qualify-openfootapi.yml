@@ -8,14 +8,6 @@ on:
         required: true
         type: boolean
         default: false
-  schedule:
-    - cron: "41 6 * * 0"
-  pull_request:
-    paths:
-      - "src/openfooty/openfootapi_probe.py"
-      - "tests/test_openfootapi_probe.py"
-      - ".github/workflows/qualify-openfootapi.yml"
-      - "config/target_competitions.toml"
 
 permissions:
   contents: read
@@ -31,27 +23,22 @@ jobs:
     steps:
       - name: Check out engine
         uses: actions/checkout@v4
-      - name: Enforce OpenFootAPI manual switch and age eligibility
+      - name: Enforce OpenFootAPI manual switch and per-run age eligibility
         id: source_gate
         env:
-          OPENFOOTAPI_18_PLUS_CONFIRMED: ${{ inputs.confirm_18_plus || vars.OPENFOOTAPI_18_PLUS_CONFIRMED }}
-          OPENFOOTAPI_PR_ATTESTATION: ${{ github.event.pull_request.body }}
+          OPENFOOTAPI_18_PLUS_CONFIRMED: ${{ inputs.confirm_18_plus }}
         run: |
           python - <<'PY'
           import json, os
           from pathlib import Path
           config = json.loads(Path("config/source_controls.json").read_text())
           state = config["sources"]["openfootapi"]
-          eligible = (
-              os.environ.get("OPENFOOTAPI_18_PLUS_CONFIRMED", "").lower() == "true"
-              or "operator has confirmed in this conversation that they are 18 or older"
-              in os.environ.get("OPENFOOTAPI_PR_ATTESTATION", "").lower()
-          )
+          eligible = os.environ.get("OPENFOOTAPI_18_PLUS_CONFIRMED", "").lower() == "true"
           source_allowed = bool(config.get("global", {}).get("enabled", True) and state.get("enabled") and "qualification" in state.get("allowed_operations", []))
           enabled = bool(source_allowed and eligible)
           with open(os.environ["GITHUB_OUTPUT"], "a") as output:
               output.write("enabled=" + str(enabled).lower() + chr(10))
-          print("OpenFootAPI switch: " + ("ON" if enabled else "OFF or 18+ eligibility not confirmed"))
+          print("OpenFootAPI switch: " + ("ON" if enabled else "OFF or per-run 18+ eligibility not confirmed"))
           PY
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -65,18 +52,35 @@ jobs:
         continue-on-error: true
         run: |
           python -m openfooty.openfootapi_probe
-      - name: Upload raw responses and qualification report
+      - name: Publish aggregate-only run summary
         if: always() && steps.source_gate.outputs.enabled == 'true'
-        uses: actions/upload-artifact@v4
-        with:
-          name: openfootapi-target-fixture-qualification-${{ github.run_id }}
-          path: data/qualification/openfootapi/
-          if-no-files-found: error
-          retention-days: 90
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report_path = Path("data/qualification/openfootapi/qualification_report.json")
+          if not report_path.exists():
+              with open(Path(__import__("os").environ["GITHUB_STEP_SUMMARY"]), "a") as summary:
+                  summary.write("## OpenFootAPI qualification (aggregate only)\n\nNo aggregate report was produced; inspect the probe step outcome.\n")
+              raise SystemExit(0)
+          report = json.loads(report_path.read_text())
+          fields = (
+              "decision", "requests_attempted", "successful_json_responses",
+              "target_competitions_total", "target_competitions_matched",
+              "target_fixture_queries_attempted", "target_fixture_queries_successful",
+              "target_competitions_with_sample_fixtures", "fixture_sample_records_returned",
+          )
+          with open(Path(__import__("os").environ["GITHUB_STEP_SUMMARY"]), "a") as summary:
+              summary.write("## OpenFootAPI qualification (aggregate only)\n\n")
+              summary.write("| Metric | Value |\n|---|---:|\n")
+              for field in fields:
+                  summary.write(f"| {field} | {report.get(field, 'not reported')} |\n")
+              summary.write("\nRaw response bodies and row-level fixture samples are not published or retained as workflow artifacts.\n")
+          PY
       - name: Record skipped source state or eligibility gate
         if: steps.source_gate.outputs.enabled != 'true'
         env:
-          OPENFOOTAPI_18_PLUS_CONFIRMED: ${{ vars.OPENFOOTAPI_18_PLUS_CONFIRMED }}
+          OPENFOOTAPI_18_PLUS_CONFIRMED: ${{ inputs.confirm_18_plus }}
         run: |
           python - <<'PY'
           import json, os
@@ -99,7 +103,7 @@ jobs:
           output.write_text(json.dumps(record, indent=2) + chr(10), encoding="utf-8")
           print(json.dumps(record, indent=2))
           PY
-          echo "status=SKIPPED; OpenFootAPI probe was not run because the source switch or 18+ eligibility gate is off." >> "$GITHUB_STEP_SUMMARY"
+          echo "status=SKIPPED; OpenFootAPI probe was not run because the source switch or per-run 18+ eligibility gate is off." >> "$GITHUB_STEP_SUMMARY"
       - name: Upload machine-readable switch skip record
         if: always() && steps.source_gate.outputs.enabled != 'true'
         uses: actions/upload-artifact@v4
@@ -107,7 +111,7 @@ jobs:
           name: openfootapi-switch-skip-${{ github.run_id }}
           path: data/source-switch-skips/*.json
           if-no-files-found: error
-          retention-days: 90
+          retention-days: 30
       - name: Fail if required or target fixture probes were not captured
         if: steps.probe.outcome == 'failure'
         run: exit 1
