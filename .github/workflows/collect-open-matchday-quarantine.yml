@@ -36,7 +36,7 @@ jobs:
           PY
       - name: Record held source
         if: steps.source_gate.outputs.enabled != 'true'
-        run: echo "Open-matchday is HELD; no fixture CSV requests were sent." >> "$GITHUB_STEP_SUMMARY"
+        run: echo "Open-matchday quarantine collection is not enabled; no fixture CSV requests were sent." >> "$GITHUB_STEP_SUMMARY"
       - name: Determine ISO week
         if: steps.source_gate.outputs.enabled == 'true'
         id: week
