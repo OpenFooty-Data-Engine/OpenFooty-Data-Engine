@@ -804,6 +804,11 @@ def collect_quarantine(
             if not failed_competitions and len(summaries) == len(collection_files)
             else "QUARANTINE_COLLECTION_PARTIAL"
         ),
+        "collection_status": (
+            "complete_for_approved_scope"
+            if not failed_competitions and len(summaries) == len(collection_files)
+            else "partial_for_approved_scope"
+        ),
         "publisher_requests_attempted": len(collection_files) + len(metadata_files),
         "upstream_provider_requests_attempted": 0,
         "competition_files_expected": len(collection_files),
@@ -812,6 +817,13 @@ def collect_quarantine(
         "fixture_count": len(all_fixtures),
         "publisher_metadata_files": metadata_files,
         "source_registry_snapshot": source_registry_snapshot,
+        "target_competition_ids": [
+            item["target_competition_id"] for item in SOURCE_FILES
+        ],
+        "collection_approved_target_competition_ids": [
+            item["target_competition_id"] for item in collection_files
+        ],
+        "not_collected_competitions": not_collected_competitions,
         "raw_files": raw_files,
         "error_files": error_files,
         "failed_competitions": failed_competitions,
