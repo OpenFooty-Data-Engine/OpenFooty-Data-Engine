@@ -84,7 +84,14 @@ The existing switch-gated OpenLigaDB collection/snapshot-diff path remains the r
 
 A fresh sample of OpenLigaDB 2. Bundesliga Matchdays 12–18 returned 63 fixture records. All 63 ordered home/away pairings matched the official DFL 2. Bundesliga season schedule, and all 63 kickoff dates fell within the official DFL matchday date ranges. The DFL schedule used for this check publishes date windows, not exact kickoffs, so exact kickoff times are not claimed as verified.
 
-The existing daily OpenLigaDB quarantine collector is being extended to include the bl2 endpoint. The source remains under its existing quarantine collection switch; no canonical ingestion or prediction path is changed. This increases OpenLigaDB's collection scope from five to six competitions. Status remains limited: matchIsFinished=false is unknown, not a scheduled/postponed/cancelled/live state.
+The existing daily OpenLigaDB quarantine collector has been extended to include the bl2 endpoint. The source remains under its existing quarantine collection switch; no canonical ingestion or prediction path is changed. This increases OpenLigaDB's collection scope from five to six competitions. Status remains limited: matchIsFinished=false is unknown, not a scheduled/postponed/cancelled/live state.
 
 Official DFL reference: https://media.dfl.de/sites/2/2026/07/DE_mgKX2qjj_2.-Bundesliga_Spielplan_2026_27.pdf
 Machine-readable evidence: diagnostics/layer4_openligadb_2bundesliga_recheck_2026-11-23.json.
+
+## GitHub implementation checkpoint — 23 November 2026
+
+- PR #550 (live EPL/Bundesliga source reconciliation and WorldCup26 rejection) merged to main as cfc91c10c421f9946debb43969862901f7033035. Tests workflow #45232338665 passed.
+- PR #551 (add OpenLigaDB 2. Bundesliga endpoint to the daily quarantine collector) merged to main as d40f6b9bf0282e2cd6fb0609a8f1a43311e08c09. Tests workflow #45233786344 passed.
+- The OpenLigaDB source switch remains ON and the exact allowed operation remains quarantine_collection. The daily collector now requests six competitions, including 2. Bundesliga. The next naturally scheduled run will verify the full-season 2. Bundesliga response and snapshot diff; no manual dispatch was used.
+- Layer 4 remains IN PROGRESS; fixture accuracy evidence does not yet establish scheduled/live/postponed/cancelled lifecycle coverage or full 20-competition coverage.
