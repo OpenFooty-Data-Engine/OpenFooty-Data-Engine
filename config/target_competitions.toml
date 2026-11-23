@@ -202,10 +202,10 @@ name = "Saudi Pro League"
 region = "Saudi Arabia"
 season_id = "saudi-pro-league:2026-27"
 season_label = "2026/27"
-source_assessment_status = "HELD_REUSE_PERMISSION_REQUIRED"
-source_assessment = "Official 2026/27 revised calendar is published. A manual spot-check of five OpenFootAPI Matchweek 13 samples (26–27 November 2026) matched all five official matchups and local kickoff times. This validates only a small technical sample: OpenFootAPI labels the underlying feed FotMob Unlicensed-Beta, TheSportsDB remains technical-test-only, and SPL terms require written permission for automated collection/reuse. No full-season feed is collection-approved."
-evidence = ["docs/CURRENT_SEASON_GAP_RIGHTS_AND_OPEN_DATA_RECHECK_2026-11-22.md"]
-coverage_ids = []
+source_assessment_status = "QUARANTINE_CANDIDATE"
+source_assessment = "SportsEvents24 anonymous public API collector is enabled for daily seven-day quarantine snapshots using Roshn Saudi League 2026/27 tournament ID 5473. Nine 26–28 November fixtures matched the official revised SPL schedule 9/9 for ordered teams, dates, UTC kickoff and venue. A duplicate catalogue ID 158003 returns the same fixtures with null timezone-confidence and is excluded. API limits are enforced; provider category is not lifecycle status; upstream row-level lineage remains absent. No canonical ingestion, training or prediction."
+evidence = ["diagnostics/sportsevents24_saudi_pro_league_qualification_2026-11-23.json", "docs/LAYER4_COMPLETION_CHECKLIST.md"]
+coverage_ids = ["sportsevents24:5473"]
 
 [[competitions]]
 competition_id = "fifa-world-cup"
