@@ -1,0 +1,62 @@
+name: Delete restricted OpenFootAPI qualification artifact
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/delete-openfootapi-artifact.yml
+
+permissions:
+  actions: write
+
+jobs:
+  delete-restricted-artifact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify exact artifact identity before deletion
+        id: verify
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          artifact_id="14830757537"
+          expected_name="openfootapi-target-fixture-qualification-45201963983"
+          expected_run_id="45201963983"
+          url="https://api.github.com/repos/$GH_REPOSITORY/actions/artifacts/$artifact_id"
+          http_code="$(curl -sS -o artifact.json -w '%{http_code}' \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" "$url")"
+          if [ "$http_code" = "404" ]; then
+            echo "already_absent=true" >> "$GITHUB_OUTPUT"
+            echo "The exact restricted artifact is already absent."
+            exit 0
+          fi
+          test "$http_code" = "200"
+          actual_name="$(jq -r '.name' artifact.json)"
+          actual_run_id="$(jq -r '.workflow_run.id' artifact.json)"
+          actual_expired="$(jq -r '.expired' artifact.json)"
+          test "$actual_name" = "$expected_name"
+          test "$actual_run_id" = "$expected_run_id"
+          test "$actual_expired" = "false"
+          echo "already_absent=false" >> "$GITHUB_OUTPUT"
+          echo "Verified artifact ID, exact name, originating run and active state."
+      - name: Delete only the verified restricted artifact
+        if: steps.verify.outputs.already_absent != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          url="https://api.github.com/repos/$GH_REPOSITORY/actions/artifacts/14830757537"
+          http_code="$(curl -sS -o delete-response.json -w '%{http_code}' -X DELETE \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" "$url")"
+          test "$http_code" = "204"
+          verify_code="$(curl -sS -o verify-after.json -w '%{http_code}' \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" "$url")"
+          test "$verify_code" = "404"
+          echo "Deleted artifact 14830757537 and verified that GitHub no longer returns it."
