@@ -918,7 +918,52 @@
           "demo_key": "Public demo key is capped at five results and 30 requests/minute per address; provider says it is not intended to be built on",
           "upstream_rights": "Each competition response carries source/licence metadata; upstream obligations remain independently applicable"
         },
-        "project_recheck": "No account or API key was created and no new live API request was made during this review."
+        "project_recheck": "A bounded public-demo qualification ran on 2026-11-23 after operator 18+ confirmation. 21/21 JSON responses succeeded; 19/20 targets mapped; 12 targets returned five-row samples (60 rows total). The five-row cap and unclear total_count/window semantics prevent completeness claims. Source/licence metadata is provider-asserted; row-level fixture source/license fields are absent. The source remains qualification-only.",
+        "latest_public_demo_qualification": {
+          "workflow_run_id": 45201963983,
+          "artifact_id": 14830757537,
+          "retrieved_at_utc": "2026-11-23T15:10:09.218500Z",
+          "requests_attempted": 21,
+          "successful_json_responses": 21,
+          "target_competitions": 20,
+          "provider_catalogue_matches": 19,
+          "target_fixture_queries_successful": 19,
+          "targets_with_nonempty_samples": 12,
+          "sample_records_returned": 60,
+          "preview_limit_per_competition": 5,
+          "provider_reported_total_count_sum": 2353,
+          "targets_with_zero_rows_in_default_window": [
+            "esp-segunda-division",
+            "it-serie-b",
+            "fr-ligue-2",
+            "pt-primeira-liga",
+            "sco-premiership",
+            "tr-super-lig",
+            "fifa-world-cup"
+          ],
+          "target_not_in_catalogue": [
+            "afcon"
+          ],
+          "provider_source_license_labels": {
+            "FotMob — Unlicensed-Beta (owner-approved factual data)": 9,
+            "Football-Data.co.uk — Free-Open-Data": 9,
+            "OpenLigaDB — ODbL-1.0": 1,
+            "not_provided": 1
+          },
+          "sampled_statuses": "All 60 sample rows were returned with provider status scheduled.",
+          "match_row_source_or_license_fields": 0,
+          "team_source_refs": 60,
+          "caveats": [
+            "Five-row preview limit; pagination is present for all 12 non-empty samples.",
+            "Provider qualification notes say the default query window is today +/- three days, but provider total_count values are season-sized and scope semantics require clarification.",
+            "Provider source/licence labels are assertions, not independently verified upstream rights.",
+            "Fixture rows contain no row-level source/licence fields; team sourceRefs are present.",
+            "The three second-division feeds identify Football-Data.co.uk, but their current CSVs contain completed results and zero future fixtures.",
+            "Nine FotMob-backed target feeds carry an Unlicensed-Beta label; no downstream use is approved.",
+            "AFCON is absent from the provider catalogue."
+          ],
+          "decision": "TECHNICAL_TEST_ONLY; no source promotion or canonical ingestion"
+        }
       },
       "implementation": {
         "adapter": "No production adapter approved",
@@ -934,14 +979,19 @@
         "Developer-tier xG, shot maps, live events, lineups and odds are paid features and excluded by the no-paid-services constraint"
       ],
       "freshness": {
-        "status": "NOT_VERIFIED_AT_FULL_FEED_LEVEL"
+        "status": "SAMPLE_FRESHNESS_OBSERVED; FULL_FEED_FRESHNESS_UNVERIFIED",
+        "evidence": "All 60 returned sample rows were provider-labelled scheduled. Sample timestamps and full feed update cadence require independent schedule reconciliation; no production freshness SLA established."
       },
       "provenance": {
-        "status": "ROW_LEVEL_SEMANTICS_NOT_VALIDATED",
+        "status": "PARTIAL; UPSTREAM_RIGHTS_AND_FIXTURE_LEVEL_LINEAGE_UNVERIFIED",
         "blockers": [
-          "Per-competition and per-data-type source/licence matrix",
-          "Actual free-tier quotas and complete response coverage",
-          "Actual Starter-key responses and row-level meta.sources/licence fields have not yet been inspected"
+          "No row-level fixture source/license fields in the 60 samples.",
+          "Team sourceRefs exist for all 60 sample rows, but do not establish fixture-level lineage.",
+          "Nine FotMob-backed target feeds are labelled Unlicensed-Beta; exact owner approval and permitted activities are not evidenced.",
+          "Football-Data.co.uk and FixtureDownload source labels need reconciliation with their own terms and permission evidence.",
+          "OpenLigaDB ODbL obligations must be evaluated for any retained or redistributed derived database.",
+          "Provider's current-window note and competition total_count semantics need clarification.",
+          "AFCON is not present in the provider catalogue."
         ]
       },
       "model_use": {
@@ -950,17 +1000,18 @@
         "prediction": "BLOCKED"
       },
       "next_evidence": [
-        "Archive health, competition and representative match responses",
-        "Build 20-target-competition source/licence matrix",
-        "Validate row-level attribution and per-record licence metadata",
-        "Test free-tier quota, freshness, corrections and future fixture reconciliation",
-        "Only if the account holder meets the provider's 18+ requirement, obtain a free Starter key and verify bounded fixtures/standings responses; do not use the demo key for integration",
-        "Capture and reconcile meta.sources and the applicable upstream licence for each competition/data category before any model-use decision"
+        "Clarify whether meta.total_count represents all season fixtures or the default current UTC window and validate pagination without exceeding public-demo limits.",
+        "Independently reconcile representative kickoff/team/status samples for each of the 12 populated targets.",
+        "Verify upstream permission and permitted retention/downstream activities for each source and data category.",
+        "Investigate the seven zero-row queries; do not interpret a zero current-window response as absence of the competition's full schedule.",
+        "Find an independently documented AFCON 2027 finals source when the finals schedule is published.",
+        "Do not promote the source or use the sampled data in a model until the source-specific rights and quality gates pass."
       ],
       "evidence_refs": [
         "Issue #190",
         "diagnostics/openfootapi_public_demo_probe_2026-11-18.json",
-        "diagnostics/openfooty_cycle5_source_screen_2026-11-18.json"
+        "diagnostics/openfooty_cycle5_source_screen_2026-11-18.json",
+        "diagnostics/openfootapi_target_fixture_qualification_2026-11-23.json"
       ]
     },
     {
