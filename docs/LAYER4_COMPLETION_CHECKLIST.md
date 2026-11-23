@@ -47,6 +47,18 @@ This screen is discovery-only. No new API requests, account registrations, crede
 
 These candidates do not change source controls or approved coverage. No paid plan, trial, subscription, secret, or deployment was changed. The only currently collection-approved current-season feed remains the CC0 OpenFootball family, subject to the recorded freshness, date, timezone and lifecycle-status limitations.
 
+## ESPN public scoreboard — bounded fixture source qualification (23 November 2026)
+
+A no-key public scoreboard endpoint was tested through an alternate browser path after Firecrawl retrieval credits were exhausted. The repository now has a switch-gated ESPN adapter and tests. Its source switch is ON with `QUARANTINE_ONLY` status and permits only qualification/quarantine collection. The adapter allowlists only three competitions:
+
+- **Premier League:** 10/10 ordered pairings and 10/10 published kickoff date/time values matched the official November fixture amendments.
+- **Ligue 1:** 5/5 ordered pairings and 5/5 kickoff date/time values matched the official Matchday 12 broadcast schedule after converting published local times to UTC.
+- **Primeira Liga:** 4/4 ordered pairings and 4/4 kickoff date/time values matched Liga Portugal's official Matchday 12 scheduling circular.
+
+A separate seven-match Premier League completed sample returned `STATUS_FULL_TIME`; the 19 upcoming checked fixtures returned `STATUS_SCHEDULED`. This confirms scheduled and full-time states only. No real postponed/cancelled sample has yet been validated. The adapter preserves event IDs, UTC kickoffs, team IDs, venue, status type, request URL and retrieval time; it rejects all league slugs outside the three qualified competitions and writes to a separate quarantine report. It does not update canonical fixtures or prediction inputs.
+
+Other ESPN competitions remain excluded or unverified: LaLiga timezone basis unresolved, Serie A has a kickoff conflict, Bundesliga matchday mapping needs further official reconciliation, and Eredivisie/Scottish/Saudi coverage is not yet validated. Evidence: `docs/ESPN_FIXTURE_SOURCE_QUALIFICATION_2026-11-23.md` and `diagnostics/espn_fixture_source_qualification_2026-11-23.json`.
+
 ## Required next evidence
 
 1. Inspect the next two daily OpenFootball runs: first run must establish a baseline; second run must produce a real comparison. Verify openfootball_fixture_change_report.json.
