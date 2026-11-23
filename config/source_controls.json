@@ -162,7 +162,7 @@
         "permission_followup"
       ],
       "rights_status": "MANUAL_RESEARCH_ONLY_MAX_2_PER_WEEK; NO_AUTOMATED_DAILY_COLLECTION; MODEL_TRAINING_AND_REDISTRIBUTION_NOT_APPROVED",
-      "notes": "Current 2026/27 CSV listings are visible for Spanish Segunda, Italian Serie B and French Ligue 2. The source's published research policy is limited to non-commercial use and manual download/light automation at most twice weekly; the project has not obtained written permission for automated daily collection, redistribution or model training. Upstream data lineage/rights remain assessment items. No current-season CSV was downloaded in this review.",
+      "notes": "Current-season 2026/27 CSVs were directly inspected in a bounded qualification test. The files contain only completed matches/results, not upcoming fixtures: Spanish Segunda 151 rows (latest 2026-11-16), Italian Serie B 110 rows (latest 2026-11-08), French Ligue 2 108 rows (latest 2026-11-07); all rows had final scores, with zero future-dated rows and zero duplicate date/home/away keys. Therefore these CSVs are not an upcoming-fixture source for Layer 4. Source remains ASSESSMENT_REQUIRED and qualification/permission-follow-up only; no raw files retained. Existing non-commercial manual research limit and no-automated-daily/model-training/redistribution restrictions remain.",
       "status": "ASSESSMENT_REQUIRED",
       "approved_use_scope": "Qualification and permission follow-up only. No automated daily collection, canonical ingestion, redistribution, training or prediction use. Manual research use remains unactivated pending a documented scope decision and source-rights review.",
       "source_register": {
