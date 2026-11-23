@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "report_type": "layer4_alternative_no_cost_source_screen",
+  "review_date": "2026-11-23",
+  "no_api_requests_made": true,
+  "no_account_or_token_created": true,
+  "no_secrets_accessed_or_changed": true,
+  "no_paid_plan_or_trial_activated": true,
+  "no_provider_contact_or_permission_request_sent": true,
+  "candidates": [
+    {
+      "source_id": "api-ninjas",
+      "official_terms_url": "https://api-ninjas.com/terms",
+      "pricing_url": "https://api-ninjas.com/pricing",
+      "plan": "Free",
+      "monthly_request_limit": 3000,
+      "hourly_request_limit": 100,
+      "data_caching_storing_allowed": false,
+      "commercial_use_allowed": false,
+      "output_sharing_allowed": false,
+      "attribution_required": true,
+      "prohibited_competitive_database_use": true,
+      "layer4_decision": "NOT_ELIGIBLE_FREE_TIER_NO_STORAGE",
+      "reason": "Layer 4 requires persistent fixture collection; the Free plan prohibits caching/storing and sharing output. The terms also prohibit use of output to develop, train, maintain or operate a competing API, software, database or service."
+    },
+    {
+      "source_id": "football-data.org",
+      "official_pricing_url": "https://www.football-data.org/pricing",
+      "api_reference_url": "https://www.football-data.org/documentation/api",
+      "match_resource_url": "https://docs.football-data.org/general/v4/match.html",
+      "plan": "Free",
+      "competition_limit": 12,
+      "calls_per_minute": 10,
+      "fixtures_available": true,
+      "schedules_delayed": true,
+      "scores_delayed": true,
+      "api_token_required": true,
+      "utc_kickoff_and_status_fields_documented": true,
+      "explicit_data_reuse_license_found": false,
+      "layer4_decision": "DISCOVERY_ONLY_RIGHTS_UNVERIFIED",
+      "reason": "Potential schedule and status coverage, but no separate licence or permission for persistent storage, redistribution or downstream prediction use was located in the official materials reviewed. No token/account was created and no API request was made."
+    },
+    {
+      "source_id": "sportmonks",
+      "official_terms_url": "https://www.sportmonks.com/terms-of-service/",
+      "integrity_and_provenance_url": "https://www.sportmonks.com/integrity-support/",
+      "free_plan_rate_limit_url": "https://docs.sportmonks.com/v3/api/rate-limit",
+      "fixture_state_reference_url": "https://docs.sportmonks.com/v3/tutorials-and-guides/tutorials/includes/states",
+      "plan": "Free",
+      "free_competitions": [
+        "Danish Superliga",
+        "Scottish Premiership"
+      ],
+      "free_calls_per_entity_per_hour": 3000,
+      "documented_fixture_state_count": 25,
+      "api_data_storage_transfer_distribution_allowed_by_provider_terms": true,
+      "direct_data_resale_allowed": false,
+      "provider_claims_official_competition_rights": false,
+      "partner_provenance_varies": true,
+      "account_entitlement_verified": false,
+      "upstream_rights_verified": false,
+      "layer4_decision": "DISCOVERY_ONLY_ENTITLEMENT_AND_UPSTREAM_RIGHTS_UNVERIFIED",
+      "reason": "Potentially useful for Scottish Premiership and fixture lifecycle states. Provider terms permit storage/distribution of API data, but the provider does not claim official competition rights and uses specialist partners for some data. No account entitlement, token, per-competition upstream provenance or rights instrument was verified; no API request was made."
+    }
+  ]
+}

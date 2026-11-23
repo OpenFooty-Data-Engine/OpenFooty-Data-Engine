@@ -36,6 +36,17 @@ This checklist follows the Layer 4 objectives and acceptance criteria in the ori
 - **OpenFootAPI:** 21/21 JSON requests succeeded; 19/20 targets mapped; 12 targets returned five-row samples (60 rows). The source remains TECHNICAL_TEST_ONLY. Provider source labels are assertions, not independently verified rights; FotMob and FixtureDownload/Football-Data upstream restrictions remain unresolved.
 - **OpenLigaDB:** matchIsFinished=true maps to completed; false maps to unknown. It cannot independently distinguish scheduled, live, postponed or cancelled states.
 
+## Additional no-cost source screen — 23 November 2026
+
+This screen is discovery-only. No new API requests, account registrations, credentials, secrets, subscriptions, or provider contacts were used.
+
+- **API Ninjas Free:** 3,000 calls/month and 100 calls/hour, but the Free plan explicitly disallows data caching/storing, commercial use, and sharing/distributing output to third parties; attribution is required. Its terms also prohibit using output to develop, train, maintain or operate a competing API, software, database or service. This is not eligible for Layer 4's persistent fixture repository. No API request was made.
+- **football-data.org Free:** 12 competitions, fixtures, delayed scores/schedules and 10 calls/minute. Its Match resource documents UTC kickoff and status fields, which could help fixture-state coverage. However, no separate data-reuse licence or permission for persistent storage, redistribution or downstream prediction use was located in the official documentation reviewed. An API token is required. Discovery-only; no account or token was created and no API request was made.
+- **Sportmonks Free:** the documented free plan covers the Danish Superliga and Scottish Premiership (one current Layer 4 target) and allows 3,000 requests per entity per hour. Its state reference documents 25 states, including not started, in-play, postponed, suspended, cancelled, abandoned and full time. Sportmonks' terms allow storage, transfer and distribution of API data but prohibit reselling it; its integrity page says it does not claim official rights on behalf of leagues and that some data comes from specialist partners, with provenance available per datapoint. Account entitlement and upstream/competition rights were not verified; no token was accessed and no API request was made. Discovery-only.
+- **TheSportsDB:** remains qualification-only because its API-Football-linked records lack a documented upstream permission chain; its free next-event endpoint is also capped at one event per league request.
+
+These candidates do not change source controls or approved coverage. No paid plan, trial, subscription, secret, or deployment was changed. The only currently collection-approved current-season feed remains the CC0 OpenFootball family, subject to the recorded freshness, date, timezone and lifecycle-status limitations.
+
 ## Required next evidence
 
 1. Inspect the next two daily OpenFootball runs: first run must establish a baseline; second run must produce a real comparison. Verify openfootball_fixture_change_report.json.
@@ -45,6 +56,9 @@ This checklist follows the Layer 4 objectives and acceptance criteria in the ori
 5. Find a source with documented rights for Saudi Pro League fixtures, or retain the current held/manual-reference disposition. No permission requests have been sent.
 6. Obtain reliable fixture-state information for postponed, cancelled and live matches from a source whose collection and downstream use are explicitly permitted.
 7. Continue duplicate and kickoff reconciliation with provenance preserved; never infer a reschedule or cancellation from a missing row or date change.
+8. Obtain an explicit data-reuse and storage permission basis for football-data.org before creating an account/token or making any API request.
+9. Revisit Sportmonks only after account entitlement and per-competition upstream provenance/rights are verified; no trial, paid, secret-changing or deployment action is authorized by this source screen.
+10. Do not use API Ninjas Free for persisted Layer 4 fixtures because its terms prohibit caching/storing and sharing output.
 
 ## Non-promotion guardrails
 

@@ -71,3 +71,20 @@ def test_openfootball_epl_official_schedule_reconciliation_is_aggregate_and_flag
     assert evidence["canonical_ingestion"] is False
     assert evidence["prediction_use_authorized"] is False
     assert "No fixture-level official page payload" in evidence["limitations"][2]
+
+
+
+def test_layer4_alternative_source_screen_does_not_activate_unqualified_providers():
+    root = Path(__file__).resolve().parents[1]
+    report = json.loads(
+        (root / "diagnostics/layer4_alternative_source_screen_2026-11-23.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert report["no_api_requests_made"] is True
+    assert report["no_account_or_token_created"] is True
+    candidates = {item["source_id"]: item for item in report["candidates"]}
+    assert candidates["api-ninjas"]["layer4_decision"] == "NOT_ELIGIBLE_FREE_TIER_NO_STORAGE"
+    assert candidates["api-ninjas"]["data_caching_storing_allowed"] is False
+    assert candidates["football-data.org"]["layer4_decision"] == "DISCOVERY_ONLY_RIGHTS_UNVERIFIED"
+    assert candidates["sportmonks"]["layer4_decision"] == "DISCOVERY_ONLY_ENTITLEMENT_AND_UPSTREAM_RIGHTS_UNVERIFIED"
