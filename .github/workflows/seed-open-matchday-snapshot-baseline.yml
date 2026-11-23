@@ -1,0 +1,37 @@
+name: Seed Open-matchday snapshot baseline from retained artifact
+
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  seed-baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install OpenFooty
+        run: python -m pip install -e .
+      - name: Download the retained second capture (no source requests)
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: 14826163565
+          path: .cache/openmatchday_seed
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: 45192774626
+      - name: Validate and prepare the retained baseline
+        run: python -m openfooty.seed_open_matchday_snapshot --input .cache/openmatchday_seed/fixtures.json --output .cache/openmatchday_snapshot.json
+      - name: Persist the baseline for the next scheduled collection
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/openmatchday_snapshot.json
+          key: openmatchday-snapshot-seed-2026-11-23
