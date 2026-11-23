@@ -35,7 +35,7 @@ Failed or unknown quality checks exclude affected records from the relevant mode
 
 ## Source switches and holds
 
-The global master switch and each source's individual ON/OFF switch remain mandatory. OFF prevents new network retrieval through the controlled execution paths. HELD and REJECTED statuses remain hard operational holds. These controls are not source-by-source permission lists.
+The global master switch and each source's individual ON/OFF switch remain mandatory. OFF prevents new network retrieval through the controlled execution paths. HELD and REJECTED are descriptive lifecycle labels only and never block private collection, retention, analysis, canonical ingestion, training, evaluation or prediction. These labels may record historical review findings, but they are not permission gates.
 
 Model training and prediction require the relevant `model_readiness` flag to be true after the Model Data Readiness Gate passes. These flags express technical readiness, not rights permission. Public redistribution and other separate public-release activities require a distinct project decision.
 
