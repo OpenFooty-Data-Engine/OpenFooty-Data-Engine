@@ -1,0 +1,230 @@
+# Canonical inventory of the 20 target competitions in PROJECT_GUIDELINES.md.
+# These are configuration identities, not provider IDs and not proof of source eligibility.
+target_season = "2026-27"
+target_count = 20
+assessment_basis = [
+  "docs/OPENFOOTBALL_TARGET_COVERAGE_MATRIX_2026-11-18.md",
+  "docs/TARGET_SOURCE_COVERAGE_MATRIX_2026-11-18.md",
+  "docs/CURRENT_SEASON_TARGET_GAP_SCREEN_2026-11-22.md",
+  "docs/CURRENT_SEASON_GAP_RIGHTS_AND_OPEN_DATA_RECHECK_2026-11-22.md"
+]
+
+[[competitions]]
+competition_id = "eng-premier-league"
+name = "Premier League"
+region = "England"
+season_id = "eng-premier-league:2026-27"
+season_label = "2026/27"
+source_assessment_status = "CANDIDATE_REVIEWED_QUARANTINE"
+source_assessment = "OpenFootball current-season candidate; OpenLigaDB has a known score/identity reconciliation backlog and remains quarantine-only."
+evidence = ["docs/TARGET_SOURCE_COVERAGE_MATRIX_2026-11-18.md", "docs/OPENLIGADB_QUALIFICATION.md"]
+coverage_ids = ["eng-pl", "pl"]
+
+[[competitions]]
+competition_id = "eng-championship"
+name = "Championship"
+region = "England"
+season_id = "eng-championship:2026-27"
+season_label = "2026/27"
+source_assessment_status = "CANDIDATE_STALE_OR_INCOMPLETE"
+source_assessment = "OpenFootball current-season candidate; no independent qualified source established."
+evidence = ["docs/OPENFOOTBALL_TARGET_COVERAGE_MATRIX_2026-11-18.md"]
+coverage_ids = ["eng-championship"]
+
+[[competitions]]
+competition_id = "esp-la-liga"
+name = "La Liga"
+region = "Spain"
+season_id = "esp-la-liga:2026-27"
+season_label = "2026/27"
+source_assessment_status = "HELD_CONTAMINATED_CANDIDATE"
+source_assessment = "OpenFootball candidate; OpenLigaDB La Liga feed has documented out-of-roster contamination and remains held."
+evidence = ["docs/TARGET_SOURCE_COVERAGE_MATRIX_2026-11-18.md", "docs/OPENLIGADB_ROSTER_AUDIT.md"]
+coverage_ids = ["es-laliga", "la1"]
+
+[[competitions]]
+competition_id = "esp-segunda-division"
+name = "Segunda División"
+region = "Spain"
+season_id = "esp-segunda-division:2026-27"
+season_label = "2026/27"
+source_assessment_status = "MANUAL_REFERENCE_ONLY_RIGHTS_UNRESOLVED"
+source_assessment = "RFEF publishes a current-season calendar; reuse rights are not established for automated extraction, archival or model use."
+evidence = ["docs/CURRENT_SEASON_GAP_RIGHTS_AND_OPEN_DATA_RECHECK_2026-11-22.md"]
+coverage_ids = []
+
+[[competitions]]
+competition_id = "de-bundesliga"
+name = "Bundesliga"
+region = "Germany"
+season_id = "de-bundesliga:2026-27"
+season_label = "2026/27"
+source_assessment_status = "CANDIDATE_REVIEWED_QUARANTINE"
+source_assessment = "OpenFootball candidate; OpenLigaDB candidate has limited official spot-checks and unresolved whole-feed reconciliation."
+evidence = ["docs/TARGET_SOURCE_COVERAGE_MATRIX_2026-11-18.md"]
+coverage_ids = ["de-bundesliga", "bl1"]
+
+[[competitions]]
+competition_id = "de-2-bundesliga"
+name = "2. Bundesliga"
+region = "Germany"
+season_id = "de-2-bundesliga:2026-27"
+season_label = "2026/27"
+source_assessment_status = "QUARANTINE_CANDIDATE"
+source_assessment = "OpenLigaDB candidate with bounded official spot-checks only; full identity, kickoff, score and completeness reconciliation remains open."
+evidence = ["docs/TARGET_SOURCE_COVERAGE_MATRIX_2026-11-18.md"]
+coverage_ids = ["bl2"]
+
+[[competitions]]
+competition_id = "it-serie-a"
+name = "Serie A"
+region = "Italy"
+season_id = "it-serie-a:2026-27"
+season_label = "2026/27"
+source_assessment_status = "CANDIDATE_STALE_OR_INCOMPLETE"
+source_assessment = "OpenFootball current-season candidate; no independent OpenLigaDB shortcut was found."
+evidence = ["docs/OPENFOOTBALL_TARGET_COVERAGE_MATRIX_2026-11-18.md"]
+coverage_ids = ["it-serie-a"]
+
+[[competitions]]
+competition_id = "it-serie-b"
+name = "Serie B"
+region = "Italy"
+season_id = "it-serie-b:2026-27"
+season_label = "2026/27"
+source_assessment_status = "HELD_REUSE_PERMISSION_REQUIRED"
+source_assessment = "Lega B official calendar/standings are discoverable, but published terms require prior written authorisation for reproduction; no collection or reuse is approved."
+evidence = ["docs/CURRENT_SEASON_GAP_RIGHTS_AND_OPEN_DATA_RECHECK_2026-11-22.md"]
+coverage_ids = []
+
+[[competitions]]
+competition_id = "fr-ligue-1"
+name = "Ligue 1"
+region = "France"
+season_id = "fr-ligue-1:2026-27"
+season_label = "2026/27"
+source_assessment_status = "CANDIDATE_STALE_OR_INCOMPLETE"
+source_assessment = "OpenFootball current-season JSON candidate; Football.TXT is a same-family duplicate and stale."
+evidence = ["docs/OPENFOOTBALL_TARGET_COVERAGE_MATRIX_2026-11-18.md"]
+coverage_ids = ["fr-ligue-1"]
+
+[[competitions]]
+competition_id = "fr-ligue-2"
+name = "Ligue 2"
+region = "France"
+season_id = "fr-ligue-2:2026-27"
+season_label = "2026/27"
+source_assessment_status = "HELD_REUSE_PERMISSION_REQUIRED"
+source_assessment = "LFP publishes the current-season calendar, but terms restrict reproduction without prior written authorisation; no automated collection or model reuse is approved."
+evidence = ["docs/CURRENT_SEASON_GAP_RIGHTS_AND_OPEN_DATA_RECHECK_2026-11-22.md"]
+coverage_ids = []
+
+[[competitions]]
+competition_id = "uefa-champions-league"
+name = "UEFA Champions League"
+region = "Europe"
+season_id = "uefa-champions-league:2026-27"
+season_label = "2026/27"
+source_assessment_status = "QUARANTINE_CANDIDATE"
+source_assessment = "OpenLigaDB 2026/27 candidate; duplicate halftime observations remain unresolved and full competition verification is incomplete."
+evidence = ["docs/TARGET_SOURCE_COVERAGE_MATRIX_2026-11-18.md"]
+coverage_ids = ["ucl"]
+
+[[competitions]]
+competition_id = "uefa-europa-league"
+name = "UEFA Europa League"
+region = "Europe"
+season_id = "uefa-europa-league:2026-27"
+season_label = "2026/27"
+source_assessment_status = "QUARANTINE_CONFLICT_RETAINED"
+source_assessment = "OpenLigaDB candidate; conflicting raw full-time observation remains preserved/held even though UEFA official evidence supports 2-1 for the adjudicated match."
+evidence = ["docs/TARGET_SOURCE_COVERAGE_MATRIX_2026-11-18.md", "docs/PROGRESS_TRACKER.md"]
+coverage_ids = ["uel2026"]
+
+[[competitions]]
+competition_id = "uefa-conference-league"
+name = "UEFA Conference League"
+region = "Europe"
+season_id = "uefa-conference-league:2026-27"
+season_label = "2026/27"
+source_assessment_status = "QUARANTINE_CANDIDATE"
+source_assessment = "OpenLigaDB 2026/27 candidate; duplicate halftime observations remain unresolved and full competition verification is incomplete."
+evidence = ["docs/TARGET_SOURCE_COVERAGE_MATRIX_2026-11-18.md"]
+coverage_ids = ["uecl2026"]
+
+[[competitions]]
+competition_id = "nl-eredivisie"
+name = "Eredivisie"
+region = "Netherlands"
+season_id = "nl-eredivisie:2026-27"
+season_label = "2026/27"
+source_assessment_status = "CANDIDATE_STALE_OR_INCOMPLETE"
+source_assessment = "OpenFootball current-season JSON candidate; Football.TXT is a same-family duplicate and stale."
+evidence = ["docs/OPENFOOTBALL_TARGET_COVERAGE_MATRIX_2026-11-18.md"]
+coverage_ids = ["nl-eredivisie"]
+
+[[competitions]]
+competition_id = "pt-primeira-liga"
+name = "Primeira Liga"
+region = "Portugal"
+season_id = "pt-primeira-liga:2026-27"
+season_label = "2026/27"
+source_assessment_status = "CANDIDATE_STALE_OR_INCOMPLETE"
+source_assessment = "OpenFootball current-season JSON candidate; Football.TXT is a same-family duplicate and stale."
+evidence = ["docs/OPENFOOTBALL_TARGET_COVERAGE_MATRIX_2026-11-18.md"]
+coverage_ids = ["pt-primeira-liga"]
+
+[[competitions]]
+competition_id = "sco-premiership"
+name = "Premiership"
+region = "Scotland"
+season_id = "sco-premiership:2026-27"
+season_label = "2026/27"
+source_assessment_status = "CANDIDATE_STALE_OR_INCOMPLETE"
+source_assessment = "OpenFootball Football.TXT candidate has 198 fixtures and 42 results; latest result date is 2026-09-20 and the feed failed freshness."
+evidence = ["docs/OPENFOOTBALL_TARGET_COVERAGE_MATRIX_2026-11-18.md"]
+coverage_ids = ["sco-premiership"]
+
+[[competitions]]
+competition_id = "tr-super-lig"
+name = "Süper Lig"
+region = "Türkiye"
+season_id = "tr-super-lig:2026-27"
+season_label = "2026/27"
+source_assessment_status = "CANDIDATE_STALE_OR_INCOMPLETE"
+source_assessment = "OpenFootball Football.TXT candidate has 306 fixtures and 36 results; latest result date is 2026-09-07 and the feed failed freshness."
+evidence = ["docs/OPENFOOTBALL_TARGET_COVERAGE_MATRIX_2026-11-18.md"]
+coverage_ids = ["tr-super-lig"]
+
+[[competitions]]
+competition_id = "saudi-pro-league"
+name = "Saudi Pro League"
+region = "Saudi Arabia"
+season_id = "saudi-pro-league:2026-27"
+season_label = "2026/27"
+source_assessment_status = "HELD_REUSE_PERMISSION_REQUIRED"
+source_assessment = "Official 2026/27 calendar is published, but SPL terms restrict automated bulk collection and commercial copying/derivatives without written permission."
+evidence = ["docs/CURRENT_SEASON_GAP_RIGHTS_AND_OPEN_DATA_RECHECK_2026-11-22.md"]
+coverage_ids = []
+
+[[competitions]]
+competition_id = "fifa-world-cup"
+name = "FIFA World Cup"
+region = "International"
+season_id = "fifa-world-cup:2026"
+season_label = "2026 tournament"
+source_assessment_status = "HISTORICAL_TOURNAMENT_CANDIDATE_HELD"
+source_assessment = "OpenLigaDB has 2026 tournament observations, but 95/104 finished matches lack an After90Minutes result and result semantics remain unresolved; this tournament is not the 2026/27 league season."
+evidence = ["docs/TARGET_SOURCE_COVERAGE_MATRIX_2026-11-18.md"]
+coverage_ids = ["wm26"]
+
+[[competitions]]
+competition_id = "afcon"
+name = "Africa Cup of Nations"
+region = "Africa"
+season_id = "afcon:2027"
+season_label = "2027 tournament"
+source_assessment_status = "MANUAL_REFERENCE_ONLY_RIGHTS_UNRESOLVED"
+source_assessment = "CAF has published qualifier groups/schedules, but bulk storage, model-training and commercial model-use rights are not established; qualifier schedules are not finals fixtures."
+evidence = ["docs/CURRENT_SEASON_GAP_RIGHTS_AND_OPEN_DATA_RECHECK_2026-11-22.md"]
+coverage_ids = []
