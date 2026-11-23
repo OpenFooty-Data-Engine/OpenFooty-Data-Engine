@@ -149,3 +149,39 @@ def test_loads_unique_configured_sources():
     assert policies["openfootball"].allowed_hosts == ("raw.githubusercontent.com",)
     assert policies["openligadb"].allowed_hosts == ("api.openligadb.de",)
     assert policies["statsbomb"].operation == "noncommercial_research"
+
+
+def test_cli_writes_failure_report_when_extraction_fails(tmp_path: Path, monkeypatch):
+    import sys
+    import openfooty.website_extraction as extraction
+
+    class BrokenExtractor:
+        def __init__(self, *_args, **_kwargs):
+            pass
+
+        def extract(self, _url):
+            raise ExtractionError("simulated upstream failure")
+
+    monkeypatch.setattr(extraction, "PublicWebsiteExtractor", BrokenExtractor)
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "openfooty-extract-public-source",
+            "openfootball",
+            "https://raw.githubusercontent.com/example/fixture.json",
+            "--evidence-dir",
+            str(tmp_path),
+        ],
+    )
+    with pytest.raises(SystemExit) as error:
+        extraction.main()
+    assert error.value.code == 2
+
+    reports = list((tmp_path / "openfootball").glob("failure_*.json"))
+    assert len(reports) == 1
+    report = json.loads(reports[0].read_text(encoding="utf-8"))
+    assert report["status"] == "FAILED"
+    assert report["error"] == "simulated upstream failure"
+    assert report["raw_evidence_preserved"] is False
+    assert report["prediction_use_authorized"] is False
