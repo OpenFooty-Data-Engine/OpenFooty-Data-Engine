@@ -27,7 +27,7 @@ The OpenLigaDB artifact exposed a material La Liga roster contamination: four Du
 
 ## Retry and idempotency behavior
 
-OpenFootball retrieval retries are bounded per Git command. The collection writes through keyed CSV upserts, so rerunning a completed source collection does not create duplicate canonical keys. OpenLigaDB separately polls current-group change markers and skips full-season match retrieval when the marker and supplemental schema version are unchanged; its state file and provider-observation CSV must both be restored together. If the observation CSV is absent, the adapter deliberately forces a refresh rather than trusting a marker-only cache.
+OpenFootball retrieval retries are bounded per Git command. Raw payloads are addressed by SHA-256 in quarantine; normalized envelopes are stored separately. The collector does not upsert canonical keys. OpenLigaDB separately polls current-group change markers and skips full-season match retrieval when the marker and supplemental schema version are unchanged; its state file and provider-observation CSV must both be restored together. If the observation CSV is absent, the adapter deliberately forces a refresh rather than trusting a marker-only cache.
 
 A failed workflow still uploads any available processed files and source-switch skip records with `if: always()`. Inspect the run summary and artifact before retrying a failed run; do not blindly rerun a source that may have partially completed. A workflow's configured schedule or a successful push-triggered CI job is not proof that the daily `schedule` event has executed. Verify a natural scheduled run before claiming the Layer 10 scheduled-execution acceptance criterion.
 

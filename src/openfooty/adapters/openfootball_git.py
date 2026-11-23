@@ -93,15 +93,22 @@ class OpenFootballGitSource:
             "-C", str(self.repository_dir), "sparse-checkout", "set", season_folder,
         ])
 
-    def fetch_json_file(self, path: str, ref: str = "master") -> dict[str, Any]:
+    def fetch_raw_file(self, path: str, ref: str = "master") -> bytes:
+        """Return exact checked-out source bytes for immutable evidence retention."""
         relative = self.validate_relative_path(path)
         self.prepare_season(relative.parts[0], ref=ref)
         target = self.repository_dir.joinpath(*relative.parts)
         if not target.is_file():
             raise SourceFetchError(f"Source file not found after checkout: {path}")
         try:
-            payload = json.loads(target.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError) as error:
+            return target.read_bytes()
+        except OSError as error:
+            raise SourceFetchError(f"Unable to read source bytes {path}: {error}") from error
+
+    def fetch_json_file(self, path: str, ref: str = "master") -> dict[str, Any]:
+        try:
+            payload = json.loads(self.fetch_raw_file(path, ref=ref).decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError) as error:
             raise SourceFetchError(f"Unable to parse source JSON {path}: {error}") from error
         if not isinstance(payload, dict) or not isinstance(payload.get("matches"), list):
             raise SourceFetchError(f"Unexpected OpenFootball JSON structure: {path}")

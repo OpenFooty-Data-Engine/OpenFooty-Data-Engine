@@ -79,10 +79,17 @@ def main() -> None:
 
     collect_parser = subparsers.add_parser(
         "collect-openfootball",
-        help="Collect configured OpenFootball files and derive standings/performance",
+        help="Collect exact OpenFootball payloads into source-specific quarantine; never writes canonical datasets",
     )
     collect_parser.add_argument("--cache-dir", default="data/cache/sources")
-    collect_parser.add_argument("--data-dir", default="data/processed")
+    collect_parser.add_argument("--data-dir", default="data/quarantine/openfootball")
+
+    promote_parser = subparsers.add_parser(
+        "promote-staged-openfootball",
+        help="Attempt explicit, rights-gated promotion of retained OpenFootball observations",
+    )
+    promote_parser.add_argument("--staging-dir", default="data/quarantine/openfootball")
+    promote_parser.add_argument("--data-dir", default="data/processed")
 
     text_collect_parser = subparsers.add_parser(
         "collect-openfootball-text",
@@ -231,6 +238,10 @@ def main() -> None:
         for item in catalogue["competitions"]:
             print(f"{item['competition_id']}: {item['name']} ({item['season_id']}; {item['path']})")
     elif args.command == "collect-openfootball":
+        from datetime import datetime, timezone
+        from .adapters.openfootball import OpenFootballAdapter
+        from .adapters.openfootball_git import OpenFootballGitSource
+        from .quarantine import QuarantineStore
         from .source_control import require_source_operation, SourceControlError
 
         try:
@@ -239,41 +250,64 @@ def main() -> None:
             print(json.dumps({"source_id": "openfootball", "status": getattr(error, "status", "SOURCE_OPERATION_BLOCKED"), "provider_requests_attempted": 0, "decision": "SKIPPED_OR_BLOCKED"}))
             raise SystemExit(2) from error
 
-        from .adapters.openfootball import OpenFootballAdapter, flatten_shared_observations
-        from .adapters.openfootball_git import OpenFootballGitSource
-        from .csv_store import CsvStore
-
         catalogue = _load_catalogue()
         source = OpenFootballGitSource(args.cache_dir)
-        store = CsvStore(args.data_dir)
+        staging = QuarantineStore(args.data_dir)
         adapter = OpenFootballAdapter()
+        staged = 0
         for item in catalogue["competitions"]:
-            payload = source.fetch_json_file(item["path"], ref=catalogue["ref"])
-            retrieved_at = source.retrieved_at_utc()
+            raw_payload = source.fetch_raw_file(item["path"], ref=catalogue["ref"])
+            payload = json.loads(raw_payload.decode("utf-8"))
+            retrieved_at = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+            source_url = source.source_url(item["path"], ref=catalogue["ref"])
             rows = adapter.parse_season(
                 payload, competition_id=item["competition_id"], season_id=item["season_id"],
-                country=item["country"], source_url=source.source_url(item["path"], ref=catalogue["ref"]),
+                country=item["country"], source_url=source_url, retrieved_at_utc=retrieved_at,
+            )
+            envelope = staging.retain(
+                provider_source_id=source.SOURCE_ID,
+                source_url=source_url,
                 retrieved_at_utc=retrieved_at,
+                competition_id=item["competition_id"],
+                season_id=item["season_id"],
+                raw_payload=raw_payload,
+                normalized_records=rows,
             )
-            keys = {
-                "competitions": ("competition_id",), "seasons": ("season_id",),
-                "teams": ("team_id",), "fixtures": ("fixture_id",), "results": ("fixture_id",),
-            }
-            for dataset, records in rows.items():
-                store.upsert(dataset, records, keys[dataset])
-            shared_observations = flatten_shared_observations(rows)
-            store.upsert("source_observations", shared_observations, ("observation_id",))
+            staged += 1
             print(
-                f"Collected {item['name']} ({item['season_id']}); "
-                f"shared observations={len(shared_observations)}"
+                f"Quarantined {item['name']} ({item['season_id']}); "
+                f"payload_sha256={envelope['payload_sha256']}; canonical_ingestion=false"
             )
-        _derive_performance(store, catalogue)
-        row_counts = {
-            dataset: len(store.read(dataset))
-            for dataset in ("competitions", "seasons", "teams", "fixtures", "results", "standings", "team_performance", "source_observations")
-        }
-        print("CSV row counts: " + ", ".join(f"{dataset}={count}" for dataset, count in sorted(row_counts.items())))
-        _write_audit(store, catalogue, args.data_dir)
+        print(json.dumps({
+            "source_id": "openfootball",
+            "provider_source_id": source.SOURCE_ID,
+            "decision": "OBSERVATIONS_STAGED_ONLY",
+            "competitions_staged": staged,
+            "staging_dir": str(Path(args.data_dir)),
+            "canonical_ingestion": False,
+            "prediction_use_authorized": False,
+        }, sort_keys=True))
+    elif args.command == "promote-staged-openfootball":
+        from .csv_store import CsvStore
+        from .promotion import PromotionError, promote_staged_observations
+
+        staging_root = Path(args.staging_dir)
+        envelopes = []
+        for observation_path in sorted((staging_root / "observations").glob("*.json")):
+            envelopes.append(json.loads(observation_path.read_text(encoding="utf-8")))
+        try:
+            report = promote_staged_observations(
+                envelopes, CsvStore(args.data_dir), staging_root=staging_root
+            )
+        except (PromotionError, OSError, ValueError) as error:
+            print(json.dumps({
+                "decision": "PROMOTION_BLOCKED",
+                "error": str(error),
+                "canonical_writes": 0,
+                "staged_observations": len(envelopes),
+            }, sort_keys=True))
+            raise SystemExit(2) from error
+        print(json.dumps(report, sort_keys=True))
     elif args.command == "collect-openfootball-text":
         from .source_control import require_source_operation, SourceControlError
 

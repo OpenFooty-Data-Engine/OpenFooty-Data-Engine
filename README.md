@@ -54,17 +54,23 @@ List the configured competitions:
 openfooty catalogue
 ```
 
-Collect the configured season into CSV files:
+Collect the configured season into source-specific quarantine:
 
 ```bash
 openfooty collect-openfootball
 ```
 
-By default, the Git cache is stored under `data/cache/sources` and normalized CSV files under `data/processed`. These paths can be changed with `--cache-dir` and `--data-dir`.
+By default, the Git cache is stored under `data/cache/sources`; exact source bytes and normalized observation envelopes are retained under `data/quarantine/openfootball`. This command does not write canonical CSV datasets or derive standings/performance.
 
-A daily GitHub Actions workflow and manual trigger are provided in `Collect Football Data`; resulting CSV files are uploaded as 90-day artifacts. See [Collection Operations](docs/COLLECTION_OPERATIONS.md).
+Canonical promotion is a separate command:
 
-The initial milestone now provides schemas, CSV persistence, validation, live retrieval, and the first adapter. The collector also derives provisional standings and team-performance CSVs from completed results, preserving source provenance and documenting its ranking method. Additional website and API adapters are added only after their access rules, licence, polling requirements and data coverage are verified.
+```bash
+openfooty promote-staged-openfootball
+```
+
+It verifies retained raw-payload hashes, explicit source identity, batch-level canonical-ingestion permission and natural-key conflicts before writing. OpenFootball currently has collection permission only, so promotion is expected to fail closed with zero canonical writes. No source permission is implied by technical collection. See [OpenFootball staging and promotion](docs/OPENFOOTBALL_STAGING_AND_PROMOTION.md) and [Collection Operations](docs/COLLECTION_OPERATIONS.md).
+
+The CSV repository continues to support canonical datasets and derived calculations, but those are no longer written directly by the OpenFootball collector.
 
 ## Additional OpenFootball regional repositories (candidate quarantine)
 

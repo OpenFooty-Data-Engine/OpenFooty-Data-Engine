@@ -161,6 +161,7 @@ jobs:
           name: openfooty-live-source-smoke-${{ github.run_id }}
           path: |
             data/processed/*
+            data/quarantine/openfootball/
             data/quarantine/raw_website_evidence/
           if-no-files-found: warn
           retention-days: 90

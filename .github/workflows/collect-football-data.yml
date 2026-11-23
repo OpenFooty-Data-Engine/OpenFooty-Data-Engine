@@ -167,7 +167,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: openfooty-csv-${{ github.run_id }}
-          path: data/processed/*
+          path: |
+            data/processed/*
+            data/quarantine/openfootball/
           if-no-files-found: warn
           retention-days: 90
 \t' read -r report_dir report_id < <(python - <<'PY'

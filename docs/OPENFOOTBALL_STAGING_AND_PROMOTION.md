@@ -1,0 +1,33 @@
+# OpenFootball collection and canonical promotion boundary
+
+OpenFootball retrieval is a collection activity, not permission to write canonical
+entities. The `collect-openfootball` command now stores exact source bytes under
+`data/quarantine/openfootball/raw/` and normalized, provenance-bearing envelopes
+under `data/quarantine/openfootball/observations/`. It does not update canonical
+CSV datasets, derive standings, or mark records prediction-ready.
+
+Each envelope keeps the adapter's provider source ID, the explicit registry source
+ID, exact source URL, UTC retrieval timestamp, competition and season, raw payload
+SHA-256, relative raw evidence path, normalized observations, and explicit
+`canonical_ingestion=false` / `prediction_use_authorized=false` flags.
+
+The only source-ID bridge is the explicit mapping
+`openfootball_football_json -> openfootball`. Unknown IDs are rejected; no fuzzy
+matching or inference is performed.
+
+## Promotion boundary
+
+`promote-staged-openfootball` is a separate operation. Before any canonical write,
+it verifies every raw payload hash, validates the source mapping and staged status,
+checks the complete batch through `require_records_activity(..., "canonical_ingestion")`,
+and refuses conflicting natural keys rather than silently overwriting them.
+
+OpenFootball currently has collection permission only. It does not have
+`canonical_ingestion` in its status/operation allowlist. Therefore the promotion
+command is expected to fail closed with zero canonical writes until the source's
+rights and activity-specific approval are independently established and explicitly
+recorded. This implementation does not change the source registry or its permissions.
+
+The promotion service validates the whole batch before its first write. The current
+CSV store writes datasets individually; a future transactional storage layer should
+provide cross-dataset atomicity before broad production promotion is enabled.
