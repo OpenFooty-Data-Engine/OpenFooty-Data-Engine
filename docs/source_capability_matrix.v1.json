@@ -1994,6 +1994,143 @@
         "https://www.spl.com.sa/en/news/rsl-schedule-2026-27",
         "https://www.thesportsdb.com/forum_topic.php?t=5871"
       ]
+    },
+    {
+      "source_id": "sportsevents24",
+      "source_type": "anonymous_public_beta_api",
+      "control": {
+        "enabled": false,
+        "allowed_operations": [
+          "qualification"
+        ],
+        "rights_status": "TECHNICAL_TEST_ONLY; DATA_REUSE_LICENCE_AND_UPSTREAM_LINEAGE_UNVERIFIED"
+      },
+      "advertised_capabilities": [
+        "fixtures",
+        "results",
+        "tournament_catalogue",
+        "event_ids",
+        "UTC_start_time",
+        "venue",
+        "updated_at",
+        "timezone_confidence"
+      ],
+      "observed_evidence": {
+        "api_documentation": {
+          "url": "https://sportsevents24.com/api",
+          "openapi_url": "https://sportsevents24.com/api/openapi.json",
+          "automated_access": "API docs state automated tools should use the structured API; no signup, approval or Authorization header required.",
+          "limits": {
+            "requests_per_day_per_ip": 100,
+            "requests_per_minute_per_ip": 10,
+            "rows_per_response": 100,
+            "rows_per_month_per_ip": 5000,
+            "future_days": 30,
+            "past_days": 7
+          },
+          "bulk_access": "Unfiltered bulk downloads are not available; requests require country+sport_id or a single tournament_id.",
+          "status_semantics": "Event schema category is upcoming/result and is based on elapsed time, not confirmation of completion. No official scheduled/live/postponed/cancelled status field is documented.",
+          "lineage": "API docs say external source and federation website links are excluded."
+        },
+        "qualification_2026_11_23": {
+          "data_requests_attempted": 11,
+          "catalogue_countries_queried": [
+            "GB",
+            "EN",
+            "ES",
+            "DE",
+            "IT",
+            "FR",
+            "PT",
+            "NL",
+            "SA"
+          ],
+          "observed_target_tournament_names": [
+            "Premier League 2026/2027",
+            "EFL Championship 2026/2027",
+            "Herren – Bundesliga 2026/2027",
+            "Herren – 2.Bundesliga 2026/2027",
+            "Serie A 2026/2027",
+            "Ligue 1 McDonald's 2026/2027",
+            "Ligue 2 BKT 2026/2027",
+            "VriendenLoterij Eredivisie 2026/2027",
+            "Keuken Kampioen Divisie 2026/27",
+            "Roshn Saudi League 2026/27"
+          ],
+          "pagination_complete": false,
+          "premier_league_sample": {
+            "rows": 10,
+            "official_schedule_pairing_date_time_matches": 10,
+            "timezone_confidence": {
+              "high": 6,
+              "medium": 1,
+              "null": 3
+            },
+            "official_source_url": "https://www.premierleague.com/en/news/4725574"
+          },
+          "saudi_pro_league_sample": {
+            "rows": 9,
+            "timezone_confidence": {
+              "high": 9
+            },
+            "latest_updated_at_utc": "2026-11-10T02:04:52.095627Z",
+            "independent_official_reconciliation": true,
+            "official_schedule_pairing_date_time_venue_matches": 9,
+            "official_source_url": "https://www.spl.com.sa/en/news/rsl-schedule-2026-27",
+            "official_schedule_pdf_url": "https://images.spl.com.sa/image/private/fl_attachment/prd/m54jmnwpd2embhoz8bvb.pdf",
+            "note": "All nine returned MW13 fixtures for 26-28 Nov matched the official revised SPL schedule for ordered teams, date, UTC kickoff and venue; sample rows not retained."
+          },
+          "raw_event_payloads_retained": false,
+          "quota_accounting": "Per-response usage counters reported one request each; the anonymous account endpoint later returned zero usage despite prior calls. Per-IP quota accounting could not be independently reconciled."
+        }
+      },
+      "implementation": {
+        "adapter": "None",
+        "qualification": "Bounded catalogue and event-sample checks only",
+        "canonical_ingestion": false
+      },
+      "access_restrictions": [
+        "Public beta has scoped requests only; no bulk export",
+        "No explicit data reuse licence was found in the API documentation or about page",
+        "Publisher says it aggregates public data from many sources but the API omits source/federation URLs and row-level upstream lineage",
+        "No retention, redistribution, analytics, training or prediction approval",
+        "The event category is not an official fixture status; postponed/cancelled/live states are not documented",
+        "Pagination and full target coverage have not been verified"
+      ],
+      "freshness": {
+        "status": "MIXED_SAMPLE_FRESHNESS; FULL_FEED_FRESHNESS_UNVERIFIED",
+        "evidence": "Premier League sample updatedAt 2026-11-22; Saudi sample updatedAt 2026-11-10 (13 days before qualification). No recurring freshness SLA or deletion/change feed was verified."
+      },
+      "provenance": {
+        "status": "INSUFFICIENT; UPSTREAM_LINEAGE_AND_DATA_REUSE_RIGHTS_UNVERIFIED",
+        "blockers": [
+          "No explicit data reuse licence found in API documentation or about page.",
+          "API schema excludes external source/federation links and provides no row-level upstream lineage.",
+          "No official postponed/cancelled/live status; category upcoming/result is elapsed-time based.",
+          "Catalogue pagination not completed; first-page absence cannot be treated as no coverage.",
+          "Saudi sample has not been independently reconciled; duplicate/alias Saudi tournament entries are present."
+        ]
+      },
+      "model_use": {
+        "training": "BLOCKED",
+        "evaluation": "BLOCKED",
+        "prediction": "BLOCKED"
+      },
+      "next_evidence": [
+        "Find explicit data reuse terms and permitted retention/redistribution/training activities.",
+        "Obtain upstream source and federation lineage for each competition and fixture.",
+        "Independently reconcile Saudi sample and additional target competitions.",
+        "Verify pagination and season completeness within published quotas.",
+        "Determine whether a reliable postponed/cancelled/live state exists; do not infer from upcoming/result category.",
+        "Do not enable collection or downstream use while rights and lineage remain unresolved."
+      ],
+      "evidence_refs": [
+        "https://sportsevents24.com/api",
+        "https://sportsevents24.com/api/openapi.json",
+        "https://sportsevents24.com/about",
+        "https://www.premierleague.com/en/news/4725574",
+        "diagnostics/sportsevents24_technical_qualification_2026-11-23.json"
+      ]
     }
   ],
   "global_safety_rules": [
