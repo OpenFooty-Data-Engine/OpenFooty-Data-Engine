@@ -1,3 +1,11 @@
+## EPL OpenFootball–11footy cross-source reconciliation (23 November 2026)
+
+The 380 2026/27 EPL fixtures in OpenFootball JSON and the 11footy release were compared by ordered home/away team pairing. **All 380 pairings matched.** Local kickoff date/time matched exactly for 329; **51 differed** (30 date and time, 19 time only, 2 date only). There were **55 status gaps**: 11footy marks 100 matches played, while OpenFootball marks only 45 completed and leaves 55 of those matches unknown. A manual official Premier League comparison confirmed the 11 11footy fixtures dated 23–29 November match official matchups and GMT kick-off times 11/11.
+
+These are reconciliation findings, not an instruction to replace one source with another. OpenFootball is collection-approved CC0 but has stale/missing result and kickoff observations; 11footy remains technical-test-only with unresolved upstream lineage/rights, an unauthenticated signer identity, manifest omissions and no second release. Preserve all 51 kickoff differences and 55 status gaps as review candidates; no automatic correction or cross-source merge is allowed.
+
+Machine-readable aggregate report: diagnostics/football_fixture_cross_source_reconciliation_2026-11-23.json.
+
 ## 11footy EPL fixture sample reconciliation (23 November 2026)
 
 The existing Actions evidence artifact from run #44360660655 was reopened and the EPL 2026/27 season audited. The 380-row season has 100 played and 280 scheduled rows; 271 kickoffs are after 23 November. All 380 rows have minute-precision UTC kickoffs and venue IDs, with zero duplicate match IDs and zero duplicate season/home/away/local-date keys. The latest played kickoff is 8 November; nine rows dated 21–22 November still carry status scheduled in the 10 November build, so the full feed is stale.
