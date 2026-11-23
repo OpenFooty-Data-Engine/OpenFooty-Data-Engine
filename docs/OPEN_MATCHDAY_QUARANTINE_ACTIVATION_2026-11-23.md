@@ -29,7 +29,7 @@ The fixture CSV schema is gw,date,time,home,away. It contains no provider-native
 - hashes each normalized source row and the raw payload
 - records all fixture statuses as unknown; a future date is only a date candidate, not a confirmed scheduled status
 - leaves UTC kickoff null and does not infer a timezone
-- treats 00:00 as a placeholder, not a verified kickoff time
+- preserves 00:00 as an unverified source value and does not treat it as a verified kickoff time
 - preserves the publisher's fixed CET-1 warning; summer times may be one hour off local time
 
 ## Promotion requirements
@@ -42,4 +42,4 @@ Do not promote this source beyond quarantine until:
 4. kickoff timezone and placeholder limitations are resolved; and
 5. a second live snapshot demonstrates that the change detector reports added, removed and changed rows accurately.
 
-The first scheduled run is triggered by the merge of the workflow. Its artifact and hashes must be inspected before claiming live collection is healthy.
+The first live run is triggered by the merge (push event); subsequent scheduled runs are Monday and Thursday at 05:17 UTC. Its artifact and hashes must be inspected before claiming live collection is healthy.
