@@ -101,3 +101,66 @@ def test_collect_window_rejects_duplicate_event_ids(tmp_path):
             fetcher=fake_fetcher,
             retrieved_at=datetime(2026, 11, 23, 20, 0, tzinfo=timezone.utc),
         )
+
+
+def test_compare_snapshots_flags_added_missing_kickoff_status_and_identity_changes():
+    from openfooty.adapters.espn import compare_snapshots
+
+    previous = {
+        "fixtures": [
+            {
+                "source_event_id": "same",
+                "kickoff_utc": "2026-11-28T15:00:00Z",
+                "status_type": "STATUS_SCHEDULED",
+                "status": "scheduled",
+                "home_team_id": "357",
+                "away_team_id": "371",
+            },
+            {
+                "source_event_id": "missing",
+                "kickoff_utc": "2026-11-29T15:00:00Z",
+                "status_type": "STATUS_SCHEDULED",
+                "status": "scheduled",
+                "home_team_id": "1",
+                "away_team_id": "2",
+            },
+        ]
+    }
+    current = [
+        {
+            "source_event_id": "same",
+            "kickoff_utc": "2026-11-28T16:00:00Z",
+            "status_type": "STATUS_FULL_TIME",
+            "status": "completed",
+            "home_team_id": "357",
+            "away_team_id": "999",
+        },
+        {
+            "source_event_id": "added",
+            "kickoff_utc": "2026-11-30T15:00:00Z",
+            "status_type": "STATUS_SCHEDULED",
+            "status": "scheduled",
+            "home_team_id": "3",
+            "away_team_id": "4",
+        },
+    ]
+
+    diff = compare_snapshots(previous, current)
+    assert diff["counts"] == {
+        "added": 1,
+        "missing_from_current_window": 1,
+        "kickoff_changed": 1,
+        "status_changed": 1,
+        "identity_changed": 1,
+    }
+    assert diff["missing_event_ids_not_cancellation"] == ["missing"]
+    assert diff["missing_means_cancelled"] is False
+    assert diff["automatic_corrections"] == 0
+
+
+def test_compare_snapshots_requires_previous_fixture_list():
+    from openfooty.adapters.espn import compare_snapshots
+
+    with pytest.raises(ValueError, match="fixtures list"):
+        compare_snapshots({}, [])
+
