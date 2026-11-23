@@ -46,3 +46,24 @@ def test_thesportsdb_premier_league_sample_remains_qualification_only():
     assert premier_league["event_id"] == "2494106"
     assert premier_league["timezone_offset_or_identifier"] is None
     assert evidence["provenance_warning"].find("upstream rights schedule") >= 0
+
+
+
+def test_openfootball_epl_official_schedule_reconciliation_is_aggregate_and_flags_conflicts():
+    root = Path(__file__).resolve().parents[1]
+    matrix = json.loads(
+        (root / "docs/source_capability_matrix.v1.json").read_text(encoding="utf-8")
+    )
+    evidence = next(
+        item for item in matrix["sources"] if item["source_id"] == "openfootball"
+    )["observed_evidence"]["official_epl_schedule_reconciliation_2026_11_23"]
+    assert evidence["openfootball_fixture_rows"] == 380
+    assert evidence["ordered_pairings_matched"] == 380
+    assert evidence["unambiguous_date_comparisons"] == 379
+    assert evidence["date_differences"] == 46
+    assert evidence["explicit_same_date_kickoff_matches"] == 67
+    assert evidence["explicit_same_date_kickoff_differences"] == 0
+    assert evidence["official_duplicate_ordered_pairing"]["count"] == 1
+    assert evidence["canonical_ingestion"] is False
+    assert evidence["prediction_use_authorized"] is False
+    assert "No fixture-level official page payload" in evidence["limitations"][2]
