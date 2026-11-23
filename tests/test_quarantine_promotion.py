@@ -1,0 +1,150 @@
+import hashlib
+import json
+
+import pytest
+
+from openfooty.promotion import PromotionError, promote_staged_observations, validate_promotion_batch
+from openfooty.quarantine import QuarantineStore, registry_source_id
+
+
+def _controls(path, *, status="COLLECTION_APPROVED", operations=None):
+    path.write_text(json.dumps({
+        "schema_version": 1,
+        "global": {"enabled": True},
+        "sources": {
+            "openfootball": {
+                "enabled": True,
+                "status": status,
+                "allowed_operations": operations or ["qualification", "collection"],
+                "approved_use_scope": "test fixture",
+            }
+        },
+    }), encoding="utf-8")
+    return path
+
+
+def _record():
+    return {
+        "competition_id": "eng-pl",
+        "name": "Premier League",
+        "country": "England",
+        "competition_type": "domestic_league",
+        "gender": "",
+        "age_group": "",
+        "is_active": "",
+        "source_id": "openfootball_football_json",
+        "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
+        "retrieved_at_utc": "2026-11-23T10:00:00Z",
+        "parser_version": "1",
+        "source_record_id": "",
+        "record_hash": "",
+    }
+
+
+def test_registry_alias_is_explicit_and_unknown_ids_fail_closed():
+    assert registry_source_id("openfootball_football_json") == "openfootball"
+    with pytest.raises(ValueError, match="Unmapped"):
+        registry_source_id("openfootball-ish")
+
+
+def test_quarantine_retains_exact_raw_bytes_and_provenance(tmp_path):
+    raw = b'{ "matches": [], "name": "Premier League" }\n'
+    store = QuarantineStore(tmp_path)
+    envelope = store.retain(
+        provider_source_id="openfootball_football_json",
+        source_url="https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
+        retrieved_at_utc="2026-11-23T10:00:00Z",
+        competition_id="eng-pl",
+        season_id="eng-pl:2026-27",
+        raw_payload=raw,
+        normalized_records={"competitions": [_record()]},
+    )
+    raw_path = tmp_path / envelope["raw_payload_path"]
+    assert raw_path.read_bytes() == raw
+    assert envelope["payload_sha256"] == hashlib.sha256(raw).hexdigest()
+    assert envelope["registry_source_id"] == "openfootball"
+    assert envelope["canonical_ingestion"] is False
+    assert envelope["prediction_use_authorized"] is False
+
+
+def test_current_openfootball_permissions_block_canonical_promotion(tmp_path):
+    controls = _controls(tmp_path / "controls.json")
+    record = _record()
+    with pytest.raises(PromotionError, match="blocked"):
+        validate_promotion_batch(
+            {"competitions": [record]}, {"competitions": []}, control_path=str(controls)
+        )
+
+
+def test_mixed_or_unknown_sources_fail_whole_promotion_batch(tmp_path):
+    controls = tmp_path / "controls.json"
+    _controls(controls, status="DOWNSTREAM_USE_APPROVED",
+              operations=["qualification", "collection", "canonical_ingestion"])
+    allowed = _record()
+    unknown = {**_record(), "source_id": "unknown_provider"}
+    with pytest.raises(PromotionError, match="Unmapped"):
+        validate_promotion_batch(
+            {"competitions": [allowed, unknown]}, {"competitions": []},
+            control_path=str(controls),
+        )
+
+
+def test_conflicting_canonical_key_is_never_silently_overwritten(tmp_path):
+    controls = tmp_path / "controls.json"
+    _controls(controls, status="DOWNSTREAM_USE_APPROVED",
+              operations=["qualification", "collection", "canonical_ingestion"])
+    incoming = _record()
+    existing = {**incoming, "name": "Conflicting name"}
+    with pytest.raises(PromotionError, match="refusing overwrite"):
+        validate_promotion_batch(
+            {"competitions": [incoming]}, {"competitions": [existing]},
+            control_path=str(controls),
+        )
+
+
+def test_promotion_verifies_raw_hash_and_writes_nothing_when_denied(tmp_path):
+    staging = QuarantineStore(tmp_path / "staging")
+    raw = b'{"matches":[]}'
+    envelope = staging.retain(
+        provider_source_id="openfootball_football_json",
+        source_url="https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
+        retrieved_at_utc="2026-11-23T10:00:00Z",
+        competition_id="eng-pl",
+        season_id="eng-pl:2026-27",
+        raw_payload=raw,
+        normalized_records={"competitions": [_record()]},
+    )
+    class EmptyStore:
+        def read(self, dataset):
+            return []
+        def upsert(self, dataset, records, key_fields):
+            raise AssertionError("unauthorized promotion must not write")
+    with pytest.raises(PromotionError, match="blocked"):
+        promote_staged_observations(
+            [envelope], EmptyStore(), staging_root=tmp_path / "staging"
+        )
+    assert (tmp_path / "staging" / envelope["raw_payload_path"]).read_bytes() == raw
+
+
+def test_promotion_rejects_tampered_raw_evidence_before_authorization(tmp_path):
+    staging = QuarantineStore(tmp_path / "staging")
+    raw = b'{"matches":[]}'
+    envelope = staging.retain(
+        provider_source_id="openfootball_football_json",
+        source_url="https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
+        retrieved_at_utc="2026-11-23T10:00:00Z",
+        competition_id="eng-pl",
+        season_id="eng-pl:2026-27",
+        raw_payload=raw,
+        normalized_records={"competitions": [_record()]},
+    )
+    (tmp_path / "staging" / envelope["raw_payload_path"]).write_bytes(b"tampered")
+    class EmptyStore:
+        def read(self, dataset):
+            return []
+        def upsert(self, dataset, records, key_fields):
+            raise AssertionError("must not write")
+    with pytest.raises(PromotionError, match="SHA-256"):
+        promote_staged_observations(
+            [envelope], EmptyStore(), staging_root=tmp_path / "staging"
+        )
