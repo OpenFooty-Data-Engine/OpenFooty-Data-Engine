@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "report_type": "openfootball_four_competition_official_reconciliation",
+  "review_date": "2026-11-23",
+  "source_id": "openfootball_football_json",
+  "season": "2026-27",
+  "sample_window_utc_dates": [
+    "2026-11-23",
+    "2026-11-29"
+  ],
+  "source_artifact": {
+    "workflow_run_id": 45116552452,
+    "artifact_id": 14792225839,
+    "artifact_name": "openfooty-csv-45116552452",
+    "retrieved_at_utc": "2026-11-23T05:15:17.538843Z",
+    "zip_sha256": "a1caf21d9d14b78405afe865c68b673220d7f34421c0bea2c9ff8fa6bee025e2",
+    "fixtures_csv_sha256": "fdee9ca316208afe168bc171b36c607c5a66cb8c9971594471e12eec8f66045d"
+  },
+  "official_sources": [
+    {
+      "competition": "Premier League",
+      "url": "https://www.premierleague.com/en/news/4725574",
+      "document": "November fixture amendments"
+    },
+    {
+      "competition": "Bundesliga",
+      "url": "https://products.bundesliga.com/fixtures/export/pdf?league%5B0%5D=1d570dd9-b10b-44de-9f64-8c91e56bf168&matchday%5B0%5D=11&season=b2f90c16-d6ef-40b1-a974-e6b1bf102c2a",
+      "document": "Matchday 11 official fixture export, generated 22 Nov 2026 18:31 CET"
+    },
+    {
+      "competition": "LaLiga",
+      "url": "https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-14",
+      "document": "Matchday 14 official schedule"
+    },
+    {
+      "competition": "Ligue 1",
+      "url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+      "document": "Matchday 12 official TV programming"
+    }
+  ],
+  "summary": {
+    "sample_rows": 38,
+    "ordered_team_pairings_matched": 38,
+    "date_matches": 25,
+    "date_conflicts": 13,
+    "source_clock_values_present": 28,
+    "source_clock_matches": 20,
+    "source_clock_conflicts": 8,
+    "source_clock_values_missing": 10,
+    "date_and_clock_exact_matches": 20,
+    "source_timezone_identifiers_present": 0
+  },
+  "by_competition": {
+    "eng-pl": {
+      "sample": 10,
+      "pairings_matched": 10,
+      "date_matches": 3,
+      "date_conflicts": 7,
+      "source_clock_present": 10,
+      "clock_matches": 2,
+      "clock_conflicts": 8,
+      "clock_missing": 0,
+      "timezone_present": 0,
+      "reference": "https://www.premierleague.com/en/news/4725574"
+    },
+    "de-bundesliga": {
+      "sample": 9,
+      "pairings_matched": 9,
+      "date_matches": 9,
+      "date_conflicts": 0,
+      "source_clock_present": 9,
+      "clock_matches": 9,
+      "clock_conflicts": 0,
+      "clock_missing": 0,
+      "timezone_present": 0,
+      "reference": "https://products.bundesliga.com/fixtures/export/pdf?league%5B0%5D=1d570dd9-b10b-44de-9f64-8c91e56bf168&matchday%5B0%5D=11&season=b2f90c16-d6ef-40b1-a974-e6b1bf102c2a"
+    },
+    "es-laliga": {
+      "sample": 10,
+      "pairings_matched": 10,
+      "date_matches": 4,
+      "date_conflicts": 6,
+      "source_clock_present": 0,
+      "clock_matches": 0,
+      "clock_conflicts": 0,
+      "clock_missing": 10,
+      "timezone_present": 0,
+      "reference": "https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-14"
+    },
+    "fr-ligue-1": {
+      "sample": 9,
+      "pairings_matched": 9,
+      "date_matches": 9,
+      "date_conflicts": 0,
+      "source_clock_present": 9,
+      "clock_matches": 9,
+      "clock_conflicts": 0,
+      "clock_missing": 0,
+      "timezone_present": 0,
+      "reference": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027"
+    }
+  },
+  "interpretation": [
+    "All 38 team pairings matched the official league schedules.",
+    "Premier League: 7 of 10 fixture dates conflicted; 8 of 10 kickoff clock values conflicted.",
+    "Bundesliga: all nine local kickoff clock values and dates matched, but timezone identifiers were missing.",
+    "LaLiga: all ten source kickoff clock values were missing; six of ten dates conflicted.",
+    "Ligue 1: all nine dates and local kickoff clock values matched, but timezone identifiers were missing.",
+    "All 38 source rows used result_not_reported; this is not an authoritative scheduled/live/postponed/cancelled state."
+  ],
+  "decision": "Manual sample reconciliation only. Keep conflicts and missing values explicit; no automated correction, timezone inference or scheduled-status inference."
+}

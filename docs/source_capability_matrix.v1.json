@@ -1388,6 +1388,76 @@
           "time_only_conflicts": 1,
           "timezone_identifiers_present": 0,
           "decision": "All ten ordered pairings matched official schedule, but 8/10 kickoff observations conflict; all timezone fields are null. Keep source fixture times unverified and do not auto-correct."
+        },
+        "four_competition_official_reconciliation_2026_11_23": {
+          "workflow_run_id": 45116552452,
+          "artifact_id": 14792225839,
+          "artifact_zip_sha256": "a1caf21d9d14b78405afe865c68b673220d7f34421c0bea2c9ff8fa6bee025e2",
+          "fixtures_csv_sha256": "fdee9ca316208afe168bc171b36c607c5a66cb8c9971594471e12eec8f66045d",
+          "retrieved_at_utc": "2026-11-23T05:15:17.538843Z",
+          "official_sources": [
+            "https://www.premierleague.com/en/news/4725574",
+            "https://products.bundesliga.com/fixtures/export/pdf?league%5B0%5D=1d570dd9-b10b-44de-9f64-8c91e56bf168&matchday%5B0%5D=11&season=b2f90c16-d6ef-40b1-a974-e6b1bf102c2a",
+            "https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-14",
+            "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027"
+          ],
+          "sample_total": 38,
+          "ordered_team_pairings_matched": 38,
+          "date_matches": 25,
+          "date_conflicts": 13,
+          "source_clock_values_present": 28,
+          "source_clock_matches": 20,
+          "source_clock_conflicts": 8,
+          "source_clock_values_missing": 10,
+          "date_and_clock_exact_matches": 20,
+          "source_timezone_identifiers_present": 0,
+          "by_competition": {
+            "eng-pl": {
+              "sample": 10,
+              "pairings_matched": 10,
+              "date_matches": 3,
+              "date_conflicts": 7,
+              "source_clock_present": 10,
+              "clock_matches": 2,
+              "clock_conflicts": 8,
+              "clock_missing": 0,
+              "timezone_present": 0
+            },
+            "de-bundesliga": {
+              "sample": 9,
+              "pairings_matched": 9,
+              "date_matches": 9,
+              "date_conflicts": 0,
+              "source_clock_present": 9,
+              "clock_matches": 9,
+              "clock_conflicts": 0,
+              "clock_missing": 0,
+              "timezone_present": 0
+            },
+            "es-laliga": {
+              "sample": 10,
+              "pairings_matched": 10,
+              "date_matches": 4,
+              "date_conflicts": 6,
+              "source_clock_present": 0,
+              "clock_matches": 0,
+              "clock_conflicts": 0,
+              "clock_missing": 10,
+              "timezone_present": 0
+            },
+            "fr-ligue-1": {
+              "sample": 9,
+              "pairings_matched": 9,
+              "date_matches": 9,
+              "date_conflicts": 0,
+              "source_clock_present": 9,
+              "clock_matches": 9,
+              "clock_conflicts": 0,
+              "clock_missing": 0,
+              "timezone_present": 0
+            }
+          },
+          "decision": "All team pairings matched in the sample. Preserve 13 date conflicts, 8 clock conflicts and 10 missing source clock values. No timezone identifiers were supplied. Do not auto-correct or infer scheduled status."
         }
       },
       "implementation": {
