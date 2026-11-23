@@ -68,7 +68,7 @@ ON means the source may perform only the listed operation. Private training/pred
 - OpenFootAPI remains public-demo qualification-only until live payloads and each underlying provider's terms are verified.
 - Football-Data.co.uk remains subject to conservative public-access request limits; private model use is permitted by project policy once data quality passes and training/prediction operations are enabled.
 - open-matchday remains an aggregator, not an independent upstream source; under the project-owner public-accessibility rule it is enabled for quarantine collection only.
-- openplay and worldcup26 remain qualification-only until their upstream lineage and reuse rights are documented.
+- openplay and worldcup26 remain qualification-only until their upstream lineage and data-quality evidence are sufficient; public-access policy permission does not make an unverified payload model-ready.
 - StatsBomb observations retain their dataset-specific provenance and attribution metadata; private model training/prediction is permitted by project policy after model-readiness checks.
 - OpenFootball's existing collection is separate and is not controlled by these eight candidate-source switches.
 
@@ -92,11 +92,11 @@ Football-Data.co.uk is deliberately local-file-only until its download and model
 openfooty qualify-candidate-source football-data-co-uk --local-csv /path/to/league.csv
 ```
 
-This checks CSV readability and row/column structure; it does not fetch data or authorize training. Written permission remains required for automated downloads and model-training use under the current source policy.
+This checks CSV readability and row/column structure only; it does not fetch data or establish model readiness. Public-access policy permits private model use, but the data must pass the Model Data Readiness Gate and the training/prediction operation must be explicitly enabled.
 
 ## Extending the controls
 
-Before connecting another adapter or workflow, it must call `require_source_operation(source_id, operation)` or the equivalent `operation_is_allowed` check before making network requests or writing data. A source must not be enabled for a broader operation merely because its switch is ON. Update the allowed operations only after the rights and data-quality gates are evidenced.
+Before connecting another adapter or workflow, it must call `require_source_operation(source_id, operation)` or the equivalent `operation_is_allowed` check before making network requests or writing data. A source must not be enabled for a broader operation merely because its switch is ON. Update the allowed operations when the corresponding operational and data-quality readiness checks are evidenced; a separate rights memo is not required solely for private model training or prediction under the project policy.
 
 
 ## Execution-path integration status — 2026-11-19
@@ -111,7 +111,7 @@ The central switch registry is implemented, but an ON/OFF setting is not the sam
 | OpenFootAPI | Public-demo qualification probe | Public-demo qualification only |
 | openplay | Bounded read-only README/data-dictionary qualification probe | Qualification metadata only; not a complete data adapter |
 | StatsBomb | Bounded read-only competitions catalogue probe | Qualification metadata only; event/lineup data adapter not yet implemented |
-| Football-Data.co.uk | Local user-supplied CSV structural audit; no network downloader | Local qualification only; automated collection and model training remain permission-gated |
+| Football-Data.co.uk | Local user-supplied CSV structural audit; no network downloader | Qualification only; private model use permitted by policy after data-readiness checks; automated retrieval remains conservatively controlled |
 | open-matchday | Bounded league-index and Premier League fixture-sample probe | Small sample only; no bulk league adapter |
 | worldcup26.ir | Bounded fixtures and standings JSON endpoint probe | Qualification sample only; no canonical ingestion |
 
@@ -122,7 +122,7 @@ A source OFF must prevent new network retrieval through every applicable adapter
 The manual GitHub Actions workflow updates only the selected source's enabled field. It does not modify allowed_operations, source provenance or verification state.
 
 
-The P0 runtime boundaries have been tested at the request-gating/qualification layer. The latest bounded run (2026-11-20, Actions run 44732005430) returned HTTP 200 for StatsBomb (80 catalogue records) and open-matchday (280 fixture rows); openplay returned HTTP 404 on both attempted raw URLs; worldcup26 returned HTTP 500 on both fixtures and standings endpoints. These are endpoint observations, not rights or model-use approvals. OFF/no-call and ON/mock-call tests cover all four new remote probes and 11footy's release downloader/metadata requests. The Football-Data.co.uk local audit sends zero network requests. Full source-specific collection, normalization, lineage, freshness and prediction-readiness remain subsequent milestones and are not claimed complete.
+The P0 runtime boundaries have been tested at the request-gating/qualification layer. The latest bounded run (2026-11-20, Actions run 44732005430) returned HTTP 200 for StatsBomb (80 catalogue records) and open-matchday (280 fixture rows); openplay returned HTTP 404 on both attempted raw URLs; worldcup26 returned HTTP 500 on both fixtures and standings endpoints. These are endpoint observations, not data-quality or model-readiness approvals. OFF/no-call and ON/mock-call tests cover all four new remote probes and 11footy's release downloader/metadata requests. The Football-Data.co.uk local audit sends zero network requests. Full source-specific collection, normalization, lineage, freshness and prediction-readiness remain subsequent milestones and are not claimed complete.
 
 
 ## Project-owner operating decision — full use within switch scope (2026-11-21)
@@ -213,12 +213,12 @@ The global switch, source switch, status mapping, and exact `allowed_operations`
 | DISCOVERED | discovery |
 | ASSESSMENT_REQUIRED | discovery, qualification, permission follow-up |
 | TECHNICAL_TEST_ONLY | qualification |
-| QUARANTINE_ONLY | qualification and quarantine collection only |
-| COLLECTION_APPROVED | qualification and collection |
+| QUARANTINE_ONLY | qualification and quarantine collection; private training/prediction when explicitly allowlisted and the Model Data Readiness Gate passes |
+| COLLECTION_APPROVED | qualification and collection; private training/prediction when explicitly allowlisted and the Model Data Readiness Gate passes |
 | DOWNSTREAM_USE_APPROVED | collection stages plus only explicitly allowlisted downstream activities |
 | HELD / REJECTED | none |
 
-The source allowlist remains an independent second gate. Downstream activities are never inferred from a broad status: redistribution, analytics, training, prediction and non-commercial research require the exact matching operation to be listed. The OpenLigaDB and Voetbal in België collectors now use the distinct `quarantine_collection` operation; their `QUARANTINE_ONLY` status cannot authorize general `collection`.
+The source allowlist remains an independent second gate. Private training and prediction are permitted by the project policy without a separate rights approval, but the exact operation must be allowlisted and the Model Data Readiness Gate must pass. Redistribution, analytics and non-commercial research remain separate operations requiring explicit allowlisting. The OpenLigaDB and Voetbal in België collectors use the distinct `quarantine_collection` operation; `QUARANTINE_ONLY` does not authorize general `collection`.
 
 
 ## Project-owner blanket-permission rule — 2026-11-23
@@ -233,7 +233,7 @@ Open-matchday is therefore re-enabled for its existing allowlisted 17-competitio
 - Allowed operations: `qualification`, `quarantine_collection`
 - Schedule: twice weekly, maximum two collection runs per ISO week
 - Retention: private quarantine evidence, 30 days
-- Downstream: canonical ingestion, redistribution, analytics, training and prediction remain disabled pending data-quality and provenance validation.
+- Canonical ingestion and redistribution remain disabled. Private training/prediction are permitted by project policy but are not enabled until the data-quality and provenance checks pass.
 
 The public-accessibility rule does not make an aggregator independent of its upstreams and does not repair missing kickoff times, timezones, fixture IDs, lifecycle states, stale records or duplicate observations. Preserve all such uncertainty. The 17-competition collector covers the current target set except Saudi Pro League, FIFA World Cup and AFCON 2027. FIFA World Cup 2026 is completed; AFCON finals fixtures are not yet published.
 
@@ -250,7 +250,7 @@ The project-owner public-accessibility rule enables this anonymous structured AP
 - Schedule: daily, rolling seven-day fixture window
 - Quota controls: maximum five pages/run, 6.1-second minimum between pages, 2 MB response limit; stop on HTTP 429 and preserve Retry-After
 - Storage: private quarantine artifact, 30 days
-- Downstream: no canonical ingestion, redistribution, analytics, training or prediction.
+- No canonical ingestion or redistribution. Private training/prediction are permitted by project policy but remain disabled until model-readiness checks pass.
 
 The duplicate catalogue tournament ID `158003` is excluded; it returned the same nine upcoming fixtures as `5473` but with null timezone-confidence. The API's `upcoming/result` category is not a lifecycle state, and its schema omits row-level upstream source links. Preserve both limitations. Official SPL Matchweek 13 sample reconciliation passed 9/9.
 
