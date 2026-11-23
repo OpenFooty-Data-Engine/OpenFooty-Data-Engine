@@ -22,7 +22,7 @@ PARSER_VERSION = "2"
 MAX_REQUESTS_PER_RUN = 50
 TIMEOUT_SECONDS = 25
 USER_AGENT = "OpenFooty-Data-Engine/0.1 (+https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine)"
-# These three competitions passed bounded, independent official-schedule checks.
+# These five competitions passed bounded, independent official-schedule checks.
 QUALIFIED_LEAGUES = {
     "eng.1": "Premier League",
     "fra.1": "Ligue 1",
