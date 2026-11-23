@@ -36,6 +36,7 @@ def config_for(tmp_path, *, global_enabled=True, source_enabled=True):
     payload["sources"]["worldcup26"]["enabled"] = source_enabled
     payload["sources"]["sportsapipro"]["enabled"] = source_enabled
     # Mock-only tests explicitly opt into the operation in their temporary config.
+    payload["sources"]["sportsapipro"]["status"] = "TECHNICAL_TEST_ONLY"  # mock transport only
     payload["sources"]["sportsapipro"]["allowed_operations"] = (
         ["qualification"] if source_enabled else []
     )
