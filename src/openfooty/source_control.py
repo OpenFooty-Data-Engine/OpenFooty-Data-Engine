@@ -19,6 +19,7 @@ STATUS_OPERATION_ALLOWLIST = {
     "HELD": set(),
     "REJECTED": set(),
 }
+MODEL_OPERATIONS = {"training", "prediction"}
 DOWNSTREAM_OPERATIONS = {
     "canonical_ingestion", "noncommercial_research", "redistribution", "analytics",
 }
@@ -105,6 +106,7 @@ def operation_is_allowed(
         and operation in state.get("allowed_operations", [])
         and operation in STATUS_OPERATION_ALLOWLIST[state["status"]]
         and (operation not in DOWNSTREAM_OPERATIONS or state["status"] == "DOWNSTREAM_USE_APPROVED")
+        and (operation not in MODEL_OPERATIONS or state.get("model_readiness", {}).get(operation) is True)
     )
 
 
@@ -137,6 +139,10 @@ def require_source_operation(
     if operation in DOWNSTREAM_OPERATIONS and state["status"] != "DOWNSTREAM_USE_APPROVED":
         raise SourceControlError(
             f"Downstream operation '{operation}' requires DOWNSTREAM_USE_APPROVED status."
+        )
+    if operation in MODEL_OPERATIONS and state.get("model_readiness", {}).get(operation) is not True:
+        raise SourceControlError(
+            f"Model operation '{operation}' requires model_readiness.{operation}=true after the Model Data Readiness Gate passes."
         )
     if operation not in state.get("allowed_operations", []):
         raise SourceControlError(
