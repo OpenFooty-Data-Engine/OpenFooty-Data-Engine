@@ -103,7 +103,7 @@ def test_preflight_uses_blanket_permission_and_model_readiness(tmp_path):
     response = build_preflight_response(
         request, integration_path=integration, source_controls_path=controls
     )
-    assert response["request_status"] == "BLOCKED_NOT_PREDICTION_READY"
+    assert response["request_status"] == "READY_FOR_QUALIFIED_COLLECTION"
     gate = response["integration_gates"]["source_gate_results"]["example"]
     assert gate["prediction_allowed"] is True
     assert gate["collection_allowed"] is True
