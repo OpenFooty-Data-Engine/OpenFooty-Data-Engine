@@ -969,3 +969,12 @@ Remaining priority: generate a current-season provider × competition × dataset
 - Layer 9 completion is defined by the PDF: hold ambiguity, evidence verified mappings, preserve original observations. An empty unresolved queue and a non-zero independent-family count are not acceptance requirements. Unknown source lineage remains an explicit data-quality backlog and is never promoted.
 - The post-merge private audit workflow is configured to rebuild the detailed JSON/Markdown acceptance artifact from previously retained data only. Its run is not independently inspectable through the current GitHub connector; the offline replay is the verified evidence for this checkpoint.
 - **Layer 9: COMPLETE.** Canonical ingestion, training, prediction readiness and model use remain false. Layer 10 and other project work are not included in this completion.
+
+
+## Revised guideline source register and activity gates — implementation
+
+The source registry now contains the complete field set from section 6 for all 12 configured sources. Unknown reviewer, exact retrieval timestamp, raw payload location or payload hash values remain null where the existing evidence does not establish them. The registry preserves existing statuses and source switches.
+
+A central status-to-operation gate now supplements the global switch, per-source switch and exact operation allowlist. `HELD` and `REJECTED` block all operations; `TECHNICAL_TEST_ONLY` permits qualification only; `QUARANTINE_ONLY` permits only qualification and the explicit `quarantine_collection` operation; and collection/downstream statuses are further restricted by each source's operation allowlist. Downstream activities require `DOWNSTREAM_USE_APPROVED` and their own explicit allowlist entry.
+
+OpenLigaDB and Voetbal in België collection entry points now request `quarantine_collection`, preserving their raw/quarantine-only storage boundaries. The shared website extractor's OpenLigaDB policy uses the same operation. No source was promoted, no global/per-source switch was enabled, and no prediction/training permission was added.
