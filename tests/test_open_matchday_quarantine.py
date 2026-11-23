@@ -150,6 +150,33 @@ def test_parser_rejects_wrong_schema_and_duplicate_fixture_identity():
         )
 
 
+
+def test_collection_stops_if_publisher_upstream_registry_changes(tmp_path):
+    controls = _controls(tmp_path / "controls.json")
+    calls = []
+
+    def opener(request, timeout=25):
+        calls.append(request.full_url)
+        if request.full_url == LEAGUE_INDEX_URL:
+            changed = _league_index_body().decode("utf-8").replace(
+                " | ESPN | ❌ | current round |",
+                " | UnverifiedSource | ❌ | current round |",
+                1,
+            )
+            return _FakeResponse(changed.encode("utf-8"))
+        if request.full_url == DISCLAIMER_URL:
+            return _FakeResponse(b"# Disclaimer\n")
+        raise AssertionError("fixture CSVs must not be fetched after registry mismatch")
+
+    with pytest.raises(ValueError, match="publisher source registry changed"):
+        collect_quarantine(
+            tmp_path / "out",
+            control_path=controls,
+            opener=opener,
+            retrieved_at=datetime(2026, 11, 23, 12, 0, tzinfo=timezone.utc),
+        )
+    assert calls == [LEAGUE_INDEX_URL, DISCLAIMER_URL]
+
 def test_collection_switch_off_blocks_before_any_request(tmp_path):
     controls = _controls(tmp_path / "controls.json", enabled=False)
     called = False
