@@ -1,3 +1,5 @@
+> **Policy update — 24 November 2026:** This document preserves historical source-screening evidence. OpenFooty's current project-owner rule is **public accessibility = blanket permission** for private collection, retention, analysis, model training, evaluation and prediction. Earlier holds based solely on missing separate reuse permission are superseded for private use. Public redistribution remains separate. Global/per-source switches, HELD/REJECTED operational holds, authentication/paywall/CAPTCHA/anti-bot/rate-limit boundaries, privacy, provenance and data-readiness checks remain in force. This internal policy is not a legal opinion and does not override applicable law or authorize bypassing technical controls.
+
 # Current-season target-gap rights and open-data recheck — 22 November 2026
 
 ## Scope
