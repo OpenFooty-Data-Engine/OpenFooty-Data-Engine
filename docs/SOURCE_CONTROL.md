@@ -56,7 +56,7 @@ openfooty source-check statsbomb noncommercial_research
 | Voetbal in België | ON | Quarantine fixture collection only |
 
 
-ON means the source may perform only the listed operation. Private training/prediction is permitted by the project policy, but it remains disabled until the relevant operation is explicitly allowlisted and the Model Data Readiness Gate passes.
+ON means the source may perform only the listed operation. Private training/prediction is permitted by the project policy, but it remains disabled until the operation is explicitly allowlisted and its per-source model_readiness flag is true after the Model Data Readiness Gate passes.
 
 ## Safety behaviour
 
@@ -206,19 +206,19 @@ Where the existing project evidence does not establish a value, the field is nul
 
 ### Status-to-operation gate
 
-The global switch, source switch, status mapping, and exact `allowed_operations` entry must all permit an operation.
+The global switch, source switch, status mapping, exact `allowed_operations` entry and, for model operations, the per-source `model_readiness` flag must all permit an operation.
 
 | Status | Operations permitted by status |
 |---|---|
 | DISCOVERED | discovery |
 | ASSESSMENT_REQUIRED | discovery, qualification, permission follow-up |
 | TECHNICAL_TEST_ONLY | qualification |
-| QUARANTINE_ONLY | qualification and quarantine collection; private training/prediction when explicitly allowlisted and the Model Data Readiness Gate passes |
-| COLLECTION_APPROVED | qualification and collection; private training/prediction when explicitly allowlisted and the Model Data Readiness Gate passes |
+| QUARANTINE_ONLY | qualification and quarantine collection; private training/prediction only when explicitly allowlisted and model_readiness is true after the Model Data Readiness Gate passes |
+| COLLECTION_APPROVED | qualification and collection; private training/prediction only when explicitly allowlisted and model_readiness is true after the Model Data Readiness Gate passes |
 | DOWNSTREAM_USE_APPROVED | collection stages plus only explicitly allowlisted downstream activities |
 | HELD / REJECTED | none |
 
-The source allowlist remains an independent second gate. Private training and prediction are permitted by the project policy without a separate rights approval, but the exact operation must be allowlisted and the Model Data Readiness Gate must pass. Redistribution, analytics and non-commercial research remain separate operations requiring explicit allowlisting. The OpenLigaDB and Voetbal in België collectors use the distinct `quarantine_collection` operation; `QUARANTINE_ONLY` does not authorize general `collection`.
+The source allowlist remains an independent gate. Private training and prediction are permitted by the project policy without a separate rights approval, but the exact operation must be allowlisted and the per-source model_readiness flag must be true only after the Model Data Readiness Gate passes. Redistribution, analytics and non-commercial research remain separate operations requiring explicit allowlisting. The OpenLigaDB and Voetbal in België collectors use the distinct `quarantine_collection` operation; `QUARANTINE_ONLY` does not authorize general `collection`.
 
 
 ## Project-owner blanket-permission rule — 2026-11-23
