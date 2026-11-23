@@ -35,7 +35,8 @@ TIME_CONVENTION_NOTE = (
 
 SOURCE_FILES = (
     {
-        "competition_id": "esp-segunda", "competition_name": "Spanish Segunda División",
+        "competition_id": "esp-segunda",
+        "target_competition_id": "esp-segunda-division", "competition_name": "Spanish Segunda División",
         "folder": "ESP_2_segunda-division", "index_league_name": "Segunda División",
         "country": "Spain", "fixture_spine": "current round",
         "path": "data/ESP_2_segunda-division/fixtures_2627.csv",
@@ -46,7 +47,8 @@ SOURCE_FILES = (
         "upstream_sources": ["ESPN"],
     },
     {
-        "competition_id": "ita-serie-b", "competition_name": "Italian Serie B",
+        "competition_id": "ita-serie-b",
+        "target_competition_id": "it-serie-b", "competition_name": "Italian Serie B",
         "folder": "ITA_2_serie-b", "index_league_name": "Serie B",
         "country": "Italy", "fixture_spine": "current round",
         "path": "data/ITA_2_serie-b/fixtures_2627.csv",
@@ -57,7 +59,8 @@ SOURCE_FILES = (
         "upstream_sources": ["ESPN"],
     },
     {
-        "competition_id": "fra-ligue-2", "competition_name": "French Ligue 2",
+        "competition_id": "fra-ligue-2",
+        "target_competition_id": "fr-ligue-2", "competition_name": "French Ligue 2",
         "folder": "FRA_2_ligue-2", "index_league_name": "Ligue 2",
         "country": "France", "fixture_spine": "full season",
         "path": "data/FRA_2_ligue-2/fixtures_2627.csv",
@@ -68,7 +71,8 @@ SOURCE_FILES = (
         "upstream_sources": ["fixturedownload", "ESPN"],
     },
     {
-        "competition_id": "eng-premier-league", "competition_name": "Premier League",
+        "competition_id": "eng-premier-league",
+        "target_competition_id": "eng-premier-league", "competition_name": "Premier League",
         "folder": "ENG_1_premier-league", "index_league_name": "Premier League",
         "country": "England", "fixture_spine": "full season",
         "path": "data/ENG_1_premier-league/fixtures_2627.csv",
@@ -79,7 +83,8 @@ SOURCE_FILES = (
         "upstream_sources": ["fixturedownload", "ESPN", "fd.co.uk"],
     },
     {
-        "competition_id": "esp-la-liga", "competition_name": "La Liga",
+        "competition_id": "esp-la-liga",
+        "target_competition_id": "esp-la-liga", "competition_name": "La Liga",
         "folder": "ESP_1_la-liga", "index_league_name": "La Liga",
         "country": "Spain", "fixture_spine": "full season",
         "path": "data/ESP_1_la-liga/fixtures_2627.csv",
@@ -90,7 +95,8 @@ SOURCE_FILES = (
         "upstream_sources": ["fixturedownload", "ESPN", "fd.co.uk"],
     },
     {
-        "competition_id": "ger-bundesliga", "competition_name": "Bundesliga",
+        "competition_id": "ger-bundesliga",
+        "target_competition_id": "de-bundesliga", "competition_name": "Bundesliga",
         "folder": "GER_1_bundesliga", "index_league_name": "Bundesliga",
         "country": "Germany", "fixture_spine": "full season",
         "path": "data/GER_1_bundesliga/fixtures_2627.csv",
@@ -101,7 +107,8 @@ SOURCE_FILES = (
         "upstream_sources": ["OpenLigaDB", "fixturedownload", "ESPN", "fd.co.uk"],
     },
     {
-        "competition_id": "ita-serie-a", "competition_name": "Serie A",
+        "competition_id": "ita-serie-a",
+        "target_competition_id": "it-serie-a", "competition_name": "Serie A",
         "folder": "ITA_1_serie-a", "index_league_name": "Serie A",
         "country": "Italy", "fixture_spine": "full season",
         "path": "data/ITA_1_serie-a/fixtures_2627.csv",
@@ -112,7 +119,8 @@ SOURCE_FILES = (
         "upstream_sources": ["fixturedownload", "ESPN", "fd.co.uk"],
     },
     {
-        "competition_id": "fra-ligue-1", "competition_name": "Ligue 1",
+        "competition_id": "fra-ligue-1",
+        "target_competition_id": "fr-ligue-1", "competition_name": "Ligue 1",
         "folder": "FRA_1_ligue-1", "index_league_name": "Ligue 1",
         "country": "France", "fixture_spine": "full season",
         "path": "data/FRA_1_ligue-1/fixtures_2627.csv",
@@ -124,6 +132,7 @@ SOURCE_FILES = (
     },
     {
         "competition_id": "uefa-champions-league",
+        "target_competition_id": "uefa-champions-league",
         "competition_name": "UEFA Champions League",
         "folder": "UEFA_1_champions-league",
         "index_league_name": "UEFA Champions League",
@@ -138,6 +147,7 @@ SOURCE_FILES = (
     },
     {
         "competition_id": "uefa-europa-league",
+        "target_competition_id": "uefa-europa-league",
         "competition_name": "UEFA Europa League",
         "folder": "UEFA_1_europa-league",
         "index_league_name": "UEFA Europa League",
@@ -152,6 +162,7 @@ SOURCE_FILES = (
     },
     {
         "competition_id": "uefa-conference-league",
+        "target_competition_id": "uefa-conference-league",
         "competition_name": "UEFA Conference League",
         "folder": "UEFA_1_conference-league",
         "index_league_name": "UEFA Conference League",
@@ -165,7 +176,8 @@ SOURCE_FILES = (
         "include_round_in_fixture_id": True,
     },
     {
-        "competition_id": "eng-championship", "competition_name": "EFL Championship",
+        "competition_id": "eng-championship",
+        "target_competition_id": "eng-championship", "competition_name": "EFL Championship",
         "folder": "ENG_2_championship", "index_league_name": "EFL Championship",
         "country": "England", "fixture_spine": "full season",
         "path": "data/ENG_2_championship/fixtures_2627.csv",
@@ -176,7 +188,8 @@ SOURCE_FILES = (
         "upstream_sources": ["fixturedownload", "ESPN", "fd.co.uk"],
     },
     {
-        "competition_id": "sco-premiership", "competition_name": "Scottish Premiership",
+        "competition_id": "sco-premiership",
+        "target_competition_id": "sco-premiership", "competition_name": "Scottish Premiership",
         "folder": "SCO_1_premiership", "index_league_name": "Scottish Premiership",
         "country": "Scotland", "fixture_spine": "full season",
         "path": "data/SCO_1_premiership/fixtures_2627.csv",
@@ -187,7 +200,8 @@ SOURCE_FILES = (
         "upstream_sources": ["fixturedownload", "ESPN", "fd.co.uk"],
     },
     {
-        "competition_id": "ger-2-bundesliga", "competition_name": "2. Bundesliga",
+        "competition_id": "ger-2-bundesliga",
+        "target_competition_id": "de-2-bundesliga", "competition_name": "2. Bundesliga",
         "folder": "GER_2_2-bundesliga", "index_league_name": "2. Bundesliga",
         "country": "Germany", "fixture_spine": "full season",
         "path": "data/GER_2_2-bundesliga/fixtures_2627.csv",
@@ -198,7 +212,8 @@ SOURCE_FILES = (
         "upstream_sources": ["OpenLigaDB", "ESPN", "fd.co.uk"],
     },
     {
-        "competition_id": "pt-primeira-liga", "competition_name": "Primeira Liga",
+        "competition_id": "pt-primeira-liga",
+        "target_competition_id": "pt-primeira-liga", "competition_name": "Primeira Liga",
         "folder": "POR_1_primeira-liga", "index_league_name": "Primeira Liga",
         "country": "Portugal", "fixture_spine": "full season",
         "path": "data/POR_1_primeira-liga/fixtures_2627.csv",
@@ -209,7 +224,8 @@ SOURCE_FILES = (
         "upstream_sources": ["fixturedownload", "ESPN", "fd.co.uk"],
     },
     {
-        "competition_id": "ned-eredivisie", "competition_name": "Eredivisie",
+        "competition_id": "ned-eredivisie",
+        "target_competition_id": "nl-eredivisie", "competition_name": "Eredivisie",
         "folder": "NED_1_eredivisie", "index_league_name": "Eredivisie",
         "country": "Netherlands", "fixture_spine": "full season",
         "path": "data/NED_1_eredivisie/fixtures_2627.csv",
@@ -220,7 +236,8 @@ SOURCE_FILES = (
         "upstream_sources": ["fixturedownload", "ESPN", "fd.co.uk"],
     },
     {
-        "competition_id": "tur-super-lig", "competition_name": "Süper Lig",
+        "competition_id": "tur-super-lig",
+        "target_competition_id": "tr-super-lig", "competition_name": "Süper Lig",
         "folder": "TUR_1_super-lig", "index_league_name": "Süper Lig",
         "country": "Turkey", "fixture_spine": "full season",
         "path": "data/TUR_1_super-lig/fixtures_2627.csv",
@@ -342,6 +359,7 @@ def parse_fixture_csv(
             {
                 "source_id": SOURCE_ID,
                 "competition_id": source_file["competition_id"],
+                "target_competition_id": source_file["target_competition_id"],
                 "competition": source_file["competition_name"],
                 "season": SEASON,
                 "round": values["gw"] or None,
@@ -520,7 +538,12 @@ def _validate_source_registry(
                 f"{source_file['folder']} publisher source registry changed: "
                 f"expected {expected!r}, observed {observed!r}"
             )
-        snapshot.append({**entry, "registry_match": True})
+        snapshot.append({
+            **entry,
+            "source_competition_id": source_file["competition_id"],
+            "target_competition_id": source_file["target_competition_id"],
+            "registry_match": True,
+        })
     return snapshot
 
 
@@ -693,6 +716,9 @@ def collect_quarantine(
         "competition_files_failed": len(failed_competitions),
         "publisher_metadata_files": metadata_files,
         "source_registry_snapshot": source_registry_snapshot,
+        "target_competition_ids": [
+            item["target_competition_id"] for item in SOURCE_FILES
+        ],
         "raw_files": raw_files,
         "error_files": error_files,
         "failed_competitions": failed_competitions,
