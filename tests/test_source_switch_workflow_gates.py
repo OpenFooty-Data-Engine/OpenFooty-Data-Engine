@@ -43,11 +43,34 @@ def test_openligadb_probe_is_gated_before_network_probe() -> None:
     assert text.index("Enforce OpenLigaDB manual switch") < text.index("Run read-only provider qualification probe")
 
 
-def test_daily_collection_runs_at_0700_eat_via_utc_cron() -> None:
+def test_daily_collection_runs_at_0140_eat_via_utc_cron() -> None:
     text = _workflow("collect-football-data.yml")
-    assert '# Normal daily collection at 07:00 East Africa Time (04:00 UTC).' in text
-    assert '    - cron: "0 4 * * *"' in text
+    assert "# Daily collection at 01:40 East Africa Time (22:40 UTC previous day)." in text
+    assert '    - cron: "40 22 * * *"' in text
     assert "  workflow_dispatch:" in text
+
+
+def test_all_scheduled_collection_and_quarantine_jobs_use_0140_eat() -> None:
+    daily = (
+        "collect-football-data.yml",
+        "collect-openligadb.yml",
+        "collect-sportsevents24-saudi-quarantine.yml",
+        "layer4-spl-fantasy-mirror-quarantine.yml",
+        "layer4-espn-fixture-quarantine.yml",
+    )
+    for filename in daily:
+        assert 'cron: "40 22 * * *"' in _workflow(filename), filename
+
+    football_txt = _workflow("football_txt_qualification.yml")
+    assert 'cron: "40 22 * * 0"' in football_txt
+    matchday = _workflow("collect-open-matchday-quarantine.yml")
+    assert 'cron: "40 22 * * 0"' in matchday
+    assert 'cron: "40 22 * * 3"' in matchday
+
+    sunday_probe = _workflow("qualify-openligadb.yml")
+    assert 'cron: "40 22 * * 6"' in sunday_probe
+    wyscout = _workflow("wyscout-figshare-metadata-audit.yml")
+    assert 'cron: "40 22 * * 0"' in wyscout
 
 
 def test_daily_collection_keeps_openfootball_independent_and_gates_openligadb() -> None:
