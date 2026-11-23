@@ -106,24 +106,70 @@ jobs:
           GITHUB_REF: ${{ github.ref }}
         run: |
           set -euo pipefail
-          python - <<'PY'
+          IFS=          temp_dir="$(mktemp -d)"
+          cp "publication/$report_dir/run_$report_id.json" "$temp_dir/"
+          cp "publication/$report_dir/run_$report_id.md" "$temp_dir/"
+          set +e
+          git ls-remote --exit-code --heads origin diagnostics-reports >/dev/null
+          branch_status=$?
+          set -e
+          if [ "$branch_status" -eq 0 ]; then
+            git fetch origin diagnostics-reports
+            git checkout --force -B diagnostics-reports origin/diagnostics-reports
+          elif [ "$branch_status" -eq 2 ]; then
+            git checkout --orphan diagnostics-reports
+            git rm -rf . >/dev/null 2>&1 || true
+          else
+            echo "Unable to inspect diagnostics-reports branch (git ls-remote exit $branch_status)." >&2
+            exit "$branch_status"
+          fi
+          mkdir -p "$report_dir"
+          test ! -e "$report_dir/run_$report_id.json"
+          test ! -e "$report_dir/run_$report_id.md"
+          cp "$temp_dir/run_$report_id.json" "$report_dir/"
+          cp "$temp_dir/run_$report_id.md" "$report_dir/"
+          git add -- "$report_dir/run_$report_id.json" "$report_dir/run_$report_id.md"
+          if git diff --cached --quiet; then
+            echo "No new diagnostics files to publish."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "diagnostics: publish collection run $report_id [skip ci]"
+          git push origin diagnostics-reports
+      - name: Upload machine-readable source-switch skip records
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: source-switch-skips-${{ github.run_id }}
+          path: data/source-switch-skips/*.json
+          if-no-files-found: ignore
+          retention-days: 90
+      - name: Upload collected CSV datasets
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: openfooty-csv-${{ github.run_id }}
+          path: data/processed/*
+          if-no-files-found: warn
+          retention-days: 90
+\t' read -r report_dir report_id < <(python - <<'PY'
           import json
           import os
           from openfooty.run_report_publication import prepare_durable_run_report
 
           report_json = "data/processed/run_" + os.environ["GITHUB_RUN_ID"] + ".json"
           report_markdown = "data/processed/run_" + os.environ["GITHUB_RUN_ID"] + ".md"
-          json_path, markdown_path = prepare_durable_run_report(
+          json_path, _ = prepare_durable_run_report(
               report_json, report_markdown, "publication", ref=os.environ["GITHUB_REF"]
           )
           report = json.loads(open(report_json, encoding="utf-8").read())
-          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-              output.write("report_dir=" + json_path.parent.relative_to("publication").as_posix() + "\n")
-              output.write("report_id=" + str(report["report_id"]) + "\n")
-          print("Staged durable report: " + json_path.as_posix())
+          report_id = str(report["report_id"])
+          report_dir = json_path.parent.relative_to("publication").as_posix()
+          print(report_dir + "\\t" + report_id)
           PY
-          report_dir="${{ steps.run_report_publication.outputs.report_dir }}"
-          report_id="${{ steps.run_report_publication.outputs.report_id }}"
+          )
+          echo "Staged durable report: publication/$report_dir/run_$report_id.json"
           temp_dir="$(mktemp -d)"
           cp "publication/$report_dir/run_$report_id.json" "$temp_dir/"
           cp "publication/$report_dir/run_$report_id.md" "$temp_dir/"
