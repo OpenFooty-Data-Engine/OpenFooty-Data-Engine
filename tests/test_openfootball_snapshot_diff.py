@@ -223,3 +223,49 @@ def test_run_diff_writes_report_and_advances_baseline(tmp_path):
     assert second["baseline_available"] is True
     assert second["change_counts"]["changed_identity_count"] == 0
     assert second["change_counts"]["unchanged_identity_count"] == 1
+
+
+def test_build_snapshot_refuses_to_replace_baseline_with_empty_observations(tmp_path):
+    observations = tmp_path / "observations"
+    observations.mkdir()
+    with pytest.raises(ValueError, match="snapshot is empty"):
+        build_snapshot(observations)
+
+
+def test_payload_hash_changes_are_reported_separately_from_fixture_changes():
+    old = {
+        "source_id": "openfootball",
+        "season_scope": "configured 2026/27 source files",
+        "generated_at_utc": "2026-11-22T14:00:00Z",
+        "fixture_count": 1,
+        "unique_fixture_ids": 1,
+        "duplicate_fixture_ids": [],
+        "competition_payload_sha256": {"eng-pl": "a" * 64},
+        "fixtures": [
+            {
+                "fixture_id": "same", "competition_id": "eng-pl", "season_id": "2026-27",
+                "home_team_id": "home", "away_team_id": "away",
+                "kickoff_date": "2026-12-01", "kickoff_time_local": "15:00",
+                "kickoff_timezone": "", "status": "unknown", "round": "MD12",
+                "venue": "", "payload_sha256": "a" * 64,
+            }
+        ],
+    }
+    new = {
+        **old,
+        "generated_at_utc": "2026-11-23T14:00:00Z",
+        "competition_payload_sha256": {"eng-pl": "b" * 64},
+        "fixtures": [{**old["fixtures"][0], "payload_sha256": "b" * 64}],
+    }
+
+    report = compare_snapshots(old, new)
+
+    assert report["change_counts"]["changed_identity_count"] == 0
+    assert report["change_counts"]["unchanged_identity_count"] == 1
+    assert report["payload_hash_changes"] == [
+        {
+            "competition_id": "eng-pl",
+            "previous_sha256": "a" * 64,
+            "current_sha256": "b" * 64,
+        }
+    ]
