@@ -132,3 +132,51 @@ def test_source_labels_must_be_distinct():
             left_source_label="same",
             right_source_label="same",
         )
+
+
+def test_missing_source_record_id_is_allowed_with_stable_record_evidence():
+    left = fixture("openfootball", "unused", kickoff=None)
+    del left["source_record_id"]
+    left["fixture_id"] = "openfootball:fixture:stable-generated-key"
+    left["record_hash"] = "a" * 64
+
+    report = reconcile_fixture_sets(
+        [left],
+        [fixture("openligadb", "86528")],
+    )
+
+    case = report["cases"][0]
+    assert case["status"] == "KICKOFF_UNVERIFIABLE"
+    assert case["left"]["source_record_id"] is None
+    assert case["left"]["source_record_id_kind"] == "not_provided_by_source"
+    assert case["left"]["fixture_id"] == "openfootball:fixture:stable-generated-key"
+    assert case["left"]["record_hash"] == "a" * 64
+
+
+def test_missing_source_record_id_without_stable_reference_is_rejected():
+    row = fixture("openfootball", "unused")
+    del row["source_record_id"]
+
+    with pytest.raises(ValueError, match="source_record_id or a stable record_hash/fixture_id"):
+        reconcile_fixture_sets([row], [fixture("openligadb", "86528")])
+
+
+def test_non_string_source_record_id_is_rejected():
+    row = fixture("openfootball", "unused")
+    row["source_record_id"] = 123
+    row["fixture_id"] = "openfootball:fixture:stable-generated-key"
+
+    with pytest.raises(ValueError, match="source_record_id must be a string or null"):
+        reconcile_fixture_sets([row], [fixture("openligadb", "86528")])
+
+
+def test_reconciliation_does_not_mutate_input_rows_when_defaulting_id_kind():
+    left = fixture("source-a", "1")
+    right = fixture("source-b", "9")
+    original_left = dict(left)
+    original_right = dict(right)
+
+    reconcile_fixture_sets([left], [right])
+
+    assert left == original_left
+    assert right == original_right

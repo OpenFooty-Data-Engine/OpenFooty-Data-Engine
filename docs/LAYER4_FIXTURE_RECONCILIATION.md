@@ -92,3 +92,10 @@ The 22 November retained artifact contains one such inconsistency: OpenLigaDB
 match `83243` (SV Werder Bremen vs Hamburger SV) has a 2–0 After90Minutes score
 while its finished flag is false. The official Bundesliga Matchday 10 page
 records a 4–0 final. This is a held score conflict, not a corrected record.
+
+
+## Source-native fixture identifiers are optional when the provider has none
+
+OpenFootball's current JSON fixture feed does not expose a provider-native fixture identifier. The normalized artifact preserves a generated fixture key and record hash, but these are not represented as source-native IDs. The reconciliation utility therefore accepts a missing `source_record_id` only when a stable `record_hash` or `fixture_id` is retained. It reports `source_record_id: null` and `source_record_id_kind: not_provided_by_source`; it never fabricates a provider identifier. A row without either a provider ID or a stable record reference is rejected.
+
+This change only relaxes the provenance requirement where the source itself supplies no identifier. It does not relax the exact-UTC kickoff rule: a local wall-clock time without a timezone remains `KICKOFF_UNVERIFIABLE`.

@@ -23,7 +23,6 @@ REQUIRED_FIELDS = (
     "home_team_key",
     "away_team_key",
     "source_id",
-    "source_record_id",
     "source_url",
     "retrieved_at_utc",
 )
@@ -49,6 +48,7 @@ def _validate_rows(rows: object, label: str) -> list[dict[str, Any]]:
     for index, row in enumerate(rows):
         if not isinstance(row, dict):
             raise ValueError(f"{label} fixture {index} must be an object")
+        row = dict(row)
         missing = [
             field for field in REQUIRED_FIELDS
             if not isinstance(row.get(field), str) or not row[field].strip()
@@ -58,6 +58,35 @@ def _validate_rows(rows: object, label: str) -> list[dict[str, Any]]:
                 f"{label} fixture {index} is missing required fields: "
                 + ", ".join(missing)
             )
+        source_record_id = row.get("source_record_id")
+        if source_record_id is not None and not isinstance(source_record_id, str):
+            raise ValueError(
+                f"{label} fixture {index} source_record_id must be a string or null"
+            )
+        if isinstance(source_record_id, str) and not source_record_id.strip():
+            source_record_id = None
+        if source_record_id is None:
+            stable_reference = any(
+                isinstance(row.get(field), str) and row[field].strip()
+                for field in ("record_hash", "fixture_id")
+            )
+            if not stable_reference:
+                raise ValueError(
+                    f"{label} fixture {index} requires source_record_id or "
+                    "a stable record_hash/fixture_id reference"
+                )
+            row["source_record_id"] = None
+            if (
+                not isinstance(row.get("source_record_id_kind"), str)
+                or not row["source_record_id_kind"].strip()
+            ):
+                row["source_record_id_kind"] = "not_provided_by_source"
+        else:
+            if (
+                not isinstance(row.get("source_record_id_kind"), str)
+                or not row["source_record_id_kind"].strip()
+            ):
+                row["source_record_id_kind"] = "provided_by_source"
         if row["home_team_key"] == row["away_team_key"]:
             raise ValueError(f"{label} fixture {index} has identical home and away keys")
         if not row["source_url"].startswith(("https://", "http://")):
@@ -83,7 +112,7 @@ def _provenance(row: dict[str, Any]) -> dict[str, Any]:
     """Return source lineage and original values without rewriting them."""
     return {
         "source_id": row["source_id"],
-        "source_record_id": row["source_record_id"],
+        "source_record_id": row.get("source_record_id"),
         "source_url": row["source_url"],
         "retrieved_at_utc": row["retrieved_at_utc"],
         "competition_key": row["competition_key"],
