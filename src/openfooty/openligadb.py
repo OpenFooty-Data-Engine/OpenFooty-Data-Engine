@@ -124,7 +124,7 @@ def collect_seasons(
 ) -> dict:
     """Collect supported 2026/27 competitions to quarantine, never canonical storage."""
     control = control_path or source_control.CONFIG_PATH
-    source_control.require_source_operation(SOURCE_ID, "collection", path=control)
+    source_control.require_source_operation(SOURCE_ID, "quarantine_collection", path=control)
     output = Path(output_dir)
     output.mkdir(parents=True, exist_ok=True)
     now = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
@@ -132,7 +132,7 @@ def collect_seasons(
     summaries: list[dict] = []
 
     for name, (shortcut, url) in SOURCE_ENDPOINTS.items():
-        source_control.require_source_operation(SOURCE_ID, "collection", path=control)
+        source_control.require_source_operation(SOURCE_ID, "quarantine_collection", path=control)
         status, body, headers = _fetch(url, opener=opener)
         if status != 200:
             raise RuntimeError(f"OpenLigaDB {name} endpoint returned HTTP {status}")
