@@ -171,7 +171,6 @@ def test_open_matchday_is_quarantine_only_after_fixture_probe():
     assert "2026/27 Saudi Pro League" not in configured["source_register"]["competitions_covered"]
     assert observed["observed_evidence"]["quarantine_allowlist"]["configured_target_competition_count"] == 17
     assert observed["implementation"]["canonical_ingestion"] is False
-    assert observed["implementation"]["canonical_ingestion"] is False
     assert observed["model_use"]["training"] == "BLOCKED"
     assert observed["model_use"]["prediction"] == "BLOCKED"
 
