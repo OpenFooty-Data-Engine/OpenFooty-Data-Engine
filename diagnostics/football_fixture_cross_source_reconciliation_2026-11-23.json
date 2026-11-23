@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "report_type": "football_fixture_cross_source_reconciliation",
+  "review_date": "2026-11-23",
+  "competition": "English Premier League",
+  "season": "2026/27",
+  "sources": {
+    "left": {
+      "source_id": "openfootball_football_json",
+      "snapshot_run_id": 45200027313,
+      "rows": 380,
+      "retrieved_at_utc": "2026-11-23T14:59:12Z"
+    },
+    "right": {
+      "source_id": "11footy",
+      "release_tag": "11footy-2026-11-10",
+      "season_id": 270,
+      "rows": 380,
+      "archive_sha256": "1611ac251fbb98f1abe4ea1a4e7b5f8dcd77906f7a6c1b57f62108d7b1c08d7f"
+    }
+  },
+  "identity_reconciliation": {
+    "identity_key": "ordered home team + away team",
+    "left_rows": 380,
+    "right_rows": 380,
+    "matched_pairings": 380,
+    "left_only": 0,
+    "right_only": 0
+  },
+  "kickoff_reconciliation": {
+    "timezone_comparison": "11footy UTC timestamps converted to Europe/London; OpenFootball kickoff_time_local compared as local time",
+    "exact_date_and_time_matches": 329,
+    "differences": 51,
+    "difference_breakdown": {
+      "date_and_time": 30,
+      "time_only": 19,
+      "date_only": 2
+    },
+    "automatic_correction": false
+  },
+  "status_reconciliation": {
+    "elevenfooty": {
+      "played": 100,
+      "scheduled": 280
+    },
+    "openfootball": {
+      "completed": 45,
+      "unknown": 335
+    },
+    "mismatches": 55,
+    "interpretation": "55 matches marked played by 11footy remain unknown in OpenFootball; 11footy release's latest played kickoff is 8 November and its release build date is 10 November."
+  },
+  "official_spotcheck": {
+    "source_url": "https://www.premierleague.com/en/news/4675097/all-380-fixtures-for-the-202627-premier-league-season",
+    "date_window": "2026-11-23 to 2026-11-29",
+    "elevenfooty_rows_checked": 11,
+    "matchup_matches": 11,
+    "kickoff_time_matches": 11
+  },
+  "decision": "Flag all differences for human review. Do not merge or overwrite canonical records: 11footy remains TECHNICAL_TEST_ONLY and upstream rights/lineage are unresolved; OpenFootball observations remain independently incomplete."
+}
