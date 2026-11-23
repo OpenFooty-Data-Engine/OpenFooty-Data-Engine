@@ -21,7 +21,7 @@ A bounded, read-only technical qualification inspected the publisher's 2026/27 f
 
 - Spanish Segunda División: 290 fixture rows, 22 distinct teams, dates 23 November 2026–30 May 2027, zero duplicate ordered (date, home, away) keys.
 - Italian Serie B: 260 fixture rows, 20 distinct teams, dates 24 November 2026–14 May 2027, zero duplicate ordered keys.
-- French Ligue 2: 191 fixture rows, 18 distinct teams, dates 23 November 2026–21 May 2027, zero duplicate ordered keys; 90 rows use 00:00 placeholder times.
+- French Ligue 2: 191 fixture rows, 18 distinct teams, dates 23 November 2026–21 May 2027, zero duplicate ordered keys; 90 rows contain 00:00 values whose kickoff validity is unverified.
 
 The CSV schema is only gw,date,time,home,away: it provides no provider-native fixture ID, timezone identifier or explicit fixture status. The publisher documents a fixed CET-1 time convention. Its own terms allow non-commercial use with attribution but explicitly state that upstream provider terms still apply; the league index attributes these samples to ESPN (Segunda and Serie B) and fixturedownload plus ESPN (Ligue 2). Row-level upstream lineage and source-specific reuse scope remain unresolved.
 
