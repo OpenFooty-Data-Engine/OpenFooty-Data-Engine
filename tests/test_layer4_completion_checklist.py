@@ -13,4 +13,7 @@ def test_layer4_completion_checklist_records_open_requirements():
     assert "Conflicting kickoff information flagged" in text
     assert "AFCON 2027" in text
     assert "Matchday 24" in text
+    assert "Football.TXT" in text
+    assert "all five source files" in text
+    assert "917 future-date candidates" in text
     assert "No permission requests or third-party outreach are sent." in text
