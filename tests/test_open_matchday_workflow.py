@@ -20,5 +20,5 @@ def test_open_matchday_workflow_is_twice_weekly_and_quarantine_only():
     assert "Check source-control gate before any collection request" in workflow
     assert "steps.source_gate.outputs.enabled == 'true'" in workflow
     assert 'operation_is_allowed("open-matchday", "quarantine_collection")' in workflow
-    assert 'Open-matchday is HELD; no fixture CSV requests were sent.' in workflow
+    assert 'Open-matchday quarantine collection is not enabled; no fixture CSV requests were sent.' in workflow
     assert "fixture_change_report.json" in workflow
