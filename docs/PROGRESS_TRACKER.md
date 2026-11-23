@@ -1,5 +1,7 @@
 ## Open-matchday quarantine expansion — 18 target competitions configured (23 November 2026)
 
+Correction to the prior Open-matchday capture record: runs `45191209209` and `45192774626` both completed the three-file, 741-row quarantine collection and uploaded evidence; the second run failed only at the snapshot-diff step. Run `45193181932` was correctly blocked by the two-run weekly cap. The new workflow now requires a successful diff before it can replace the saved baseline.
+
 The publisher's generated `LEAGUE_INDEX.md` lists 75 competitions; **18 of the 20 OpenFooty target competitions** have a corresponding 2026/27 fixture folder. Saudi Pro League and AFCON 2027 are not listed. I expanded the allowlist from the three previously collected second-division feeds to those 18 target folders, still strictly under `QUARANTINE_ONLY`.
 
 The collector now snapshots the publisher's `LEAGUE_INDEX.md` and `DISCLAIMER.md` on every run, checks each folder, league name, country, upstream-source list and fixture-spine against the reviewed allowlist, and refuses collection if the publisher registry has changed. UEFA fixture IDs include the round so repeat pairings cannot collide. The workflow now saves a new comparison baseline only after the snapshot diff succeeds.
