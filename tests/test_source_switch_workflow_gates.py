@@ -313,7 +313,7 @@ def test_skip_record_helper_is_shared_by_source_workflows() -> None:
     assert '"provider_requests_attempted": 0' in helper
     assert "GLOBAL_SWITCH_OFF" in helper
     assert "SOURCE_SWITCH_OFF" in helper
-    assert "OPERATION_NOT_ALLOWED" in helper
+    assert "SOURCE_STATUS_HELD" in helper
     assert "refusing to write a false skip record" in helper
 
 
