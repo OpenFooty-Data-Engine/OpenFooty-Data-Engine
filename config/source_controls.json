@@ -457,15 +457,15 @@
       }
     },
     "voetbalinbelgie": {
-      "enabled": true,
+      "enabled": false,
       "allowed_operations": [
         "qualification",
-        "quarantine_collection"
+        "permission_followup"
       ],
-      "rights_status": "QUARANTINE_COLLECTION_ONLY; CANONICAL_INGESTION_AND_MODEL_USE_BLOCKED",
-      "notes": "Belgian amateur first-team fixture source. Publisher states records are manually maintained by volunteer reporters and the site is not linked to football associations. Live qualification covers methodology, API description, both participant club pages, and the full competition fixture page. Automated collection is permitted only into quarantine; canonical ingestion, prediction and training remain disabled. SportsAPI Pro lineage remains unresolved.",
-      "status": "QUARANTINE_ONLY",
-      "approved_use_scope": "Quarantine fixture collection only; canonical ingestion, training and prediction remain blocked.",
+      "rights_status": "HOLD_PUBLISHER_API_PERMISSION; AUTOMATED_COLLECTION_NOT_AUTHORIZED",
+      "notes": "The publisher's robots.txt explicitly says automated, repeated, bulk or commercial collection for applications/products/services requires a dedicated API key; its API page says free API use is for football clubs publishing their own results and other/commercial use requires a quote. The current page-scraping collector is not authorized. Source switch OFF; no network calls, quarantine collection, canonical ingestion, prediction or training until publisher permission/API access is secured.",
+      "status": "DISCOVERED_PERMISSION_REQUIRED",
+      "approved_use_scope": "Manual discovery and permission follow-up only. Do not automate, collect or store match data until a dedicated API key and appropriate use permission are obtained.",
       "source_register": {
         "source_family": "Voetbal in België manually maintained competition website",
         "publisher_operator": "Voetbal in België / volunteer reporters",
