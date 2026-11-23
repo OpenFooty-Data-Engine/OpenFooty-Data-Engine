@@ -999,3 +999,14 @@ OpenLigaDB and Voetbal in België collection entry points now request `quarantin
 - Canonical promotion now builds all replacement snapshots after whole-batch authorization and conflict checks, then submits them through one transaction rather than sequential per-dataset upserts.
 - Tests cover successful multi-dataset commits, rollback after a replacement error, recovery after simulated process termination, and authorized promotion through the transaction API.
 - Important boundary: filesystem renames cannot provide simultaneous visibility of multiple CSV files to concurrent readers. This is recoverable transaction safety, not full database isolation. No production promotion or source-permission change is part of this milestone.
+
+
+## Recoverable canonical promotion transactions — COMPLETE (23 November 2026)
+
+- PR [#479](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/pull/479) merged as `d91266fd0d261b7cb8e0b42c5fddc732cfc2b506`.
+- CI run [#45146969133](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45146969133) passed **585 tests** and Ruff.
+- Canonical promotion now stages all replacement CSV files and backups, writes a transaction manifest, replaces the datasets, and records commit only after all replacements complete.
+- Interrupted prepared transactions are rolled back when the store is next initialized or read. Failure-injection tests cover rollback on replacement error and simulated process termination/restart.
+- Authorized promotion uses the single multi-dataset transaction API after whole-batch rights and conflict checks.
+- This provides recoverable commit/rollback, not simultaneous multi-file visibility to concurrent readers. A transactional database remains preferable for concurrent production access.
+- No source permission changes, live provider collection, or record promotion occurred.
