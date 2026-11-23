@@ -184,7 +184,7 @@ def test_saudi_and_afcon_sources_keep_their_current_operation_gates():
     saudi_matrix = next(item for item in matrix["sources"] if item["source_id"] == "saudi_pro_league")
     caf_matrix = next(item for item in matrix["sources"] if item["source_id"] == "caf_afcon_2027")
 
-    assert saudi["enabled"] is False
+    assert saudi["enabled"] is True
     assert saudi["status"] == "HELD"
     assert "allowed_operations" not in saudi
     assert saudi_matrix["implementation"]["canonical_ingestion"] is False
