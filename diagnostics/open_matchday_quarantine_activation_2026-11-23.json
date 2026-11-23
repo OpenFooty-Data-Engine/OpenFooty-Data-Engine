@@ -1,0 +1,65 @@
+{
+  "report_id": "open_matchday_quarantine_activation",
+  "date": "2026-11-23",
+  "source_id": "open-matchday",
+  "decision": "QUARANTINE_ONLY_ACTIVATED",
+  "permitted_operations": [
+    "qualification",
+    "quarantine_collection"
+  ],
+  "blocked_operations": [
+    "collection",
+    "canonical_ingestion",
+    "redistribution",
+    "analytics",
+    "training",
+    "prediction"
+  ],
+  "competitions": [
+    "Spanish Segunda División",
+    "Italian Serie B",
+    "French Ligue 2"
+  ],
+  "collection_policy": {
+    "max_runs_per_iso_week": 2,
+    "schedule_utc": [
+      "Monday 05:17",
+      "Thursday 05:17"
+    ],
+    "direct_upstream_provider_requests": false,
+    "allowed_urls_only": true
+  },
+  "storage": {
+    "path": "data/quarantine/open-matchday",
+    "delivery": "private GitHub Actions artifact",
+    "retention_days": 30,
+    "raw_payload_sha256": "computed_at_each_live_run"
+  },
+  "publisher_terms": "Informational non-commercial use with attribution; publisher states upstream provider terms remain applicable.",
+  "upstream_sources_by_competition": {
+    "Spanish Segunda División": [
+      "ESPN"
+    ],
+    "Italian Serie B": [
+      "ESPN"
+    ],
+    "French Ligue 2": [
+      "fixturedownload",
+      "ESPN"
+    ]
+  },
+  "limitations": [
+    "No provider-native fixture IDs",
+    "No explicit fixture status",
+    "No timezone identifier; publisher documents fixed CET-1 convention",
+    "90 Ligue 2 rows use 00:00 placeholder time",
+    "Upstream row-level rights unresolved",
+    "No canonical ingestion or model use"
+  ],
+  "technical_probe_rows": {
+    "spanish_segunda": 290,
+    "italian_serie_b": 260,
+    "french_ligue_2": 191
+  },
+  "first_live_run": "Triggered on merge; pending CI/action result"
+}
