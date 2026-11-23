@@ -73,7 +73,7 @@ Postponed, cancelled, suspended and delayed states have not yet been independent
 ## Next checks
 
 1. Inspect the first five-competition quarantine artifact and verify 35 request results, unique IDs and no duplicate natural keys.
-2. Inspect the next daily artifact and verify snapshot diffs detect additions, missing-from-window rows, kickoff changes, status changes and team-identity changes without treating missing rows as cancellations.
+2. Inspect the next daily artifact and verify snapshot diffs detect additions, missing-from-window rows, kickoff changes, status changes, time-valid changes and team-identity changes without treating missing rows as cancellations.
 3. Test real postponed/cancelled examples before claiming lifecycle-state coverage.
 4. Resolve Ligue 2's exact date/time discrepancy before enabling `fra.2`.
 5. Keep Layer 4 in progress until target coverage, lifecycle states, duplicate handling and live change detection meet acceptance criteria.
