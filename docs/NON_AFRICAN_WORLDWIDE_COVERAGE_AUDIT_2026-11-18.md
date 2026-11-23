@@ -1,3 +1,5 @@
+> **Project-owner policy update — 24 November 2026:** Public accessibility = blanket permission for private collection, retention, analysis, canonical ingestion, training, evaluation and prediction. Source lifecycle labels such as `HELD` and `REJECTED`, and earlier source-specific private-use holds, are historical metadata only; they do not block use. The sources previously listed as held have been re-enabled where their source switch was OFF. Keep data-quality validation, source-native uncertainty, model-readiness flags, global/source switches and technical access boundaries. Public redistribution remains separate.
+
 # Non-African worldwide coverage audit — 2026-11-18
 
 ## Scope and safety
