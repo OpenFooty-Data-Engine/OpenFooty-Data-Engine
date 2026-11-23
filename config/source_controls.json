@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "Project-owner policy: public accessibility grants blanket project permission for private collection, retention, analytics, model training, evaluation and prediction. No per-source operation allowlists apply. Global/per-source switches, hard holds, technical access boundaries and model data-readiness checks remain. Redistribution and public release are separate decisions.",
+  "description": "Project-owner policy: public accessibility grants blanket permission for private collection, retention, analytics, model training, evaluation, prediction and internal canonical ingestion, regardless of HELD/REJECTED lifecycle labels. No per-source operation allowlists or status-based private-use holds apply. Global/per-source ON/OFF switches and model data-readiness checks remain. Public redistribution is separate.",
   "sources": {
     "11footy": {
       "enabled": true,
