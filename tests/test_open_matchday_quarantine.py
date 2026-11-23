@@ -192,15 +192,16 @@ def test_collection_records_partial_capture_without_overwriting_baseline(tmp_pat
         (tmp_path / "out" / "fixtures.json").read_text(encoding="utf-8")
     )
     assert result["decision"] == "QUARANTINE_COLLECTION_PARTIAL"
-    assert result["fixture_count"] == 16
+    assert result["fixture_count"] == 2
     assert len(result["failed_competitions"]) == 1
-    assert report["collection_status"] == "partial"
-    assert report["competition_files_expected"] == 17
-    assert report["competition_files_collected"] == 16
+    assert report["collection_status"] == "partial_for_approved_scope"
+    assert report["competition_files_expected"] == 3
+    assert report["competition_files_collected"] == 2
     assert report["competition_files_failed"] == 1
     assert report["failed_competitions"][0]["http_status"] == 404
-    assert len(report["raw_files"]) == 16
+    assert len(report["raw_files"]) == 2
     assert len(report["error_files"]) == 1
+    assert len(report["not_collected_competitions"]) == 14
     assert report["canonical_ingestion"] is False
 
 
@@ -279,6 +280,20 @@ def _league_index_body():
     return ("\n".join(lines) + "\n").encode("utf-8")
 
 
+
+def test_collection_approval_gate_matches_current_rights_scope():
+    approved = {
+        item["target_competition_id"]
+        for item in SOURCE_FILES
+        if item["collection_approved"]
+    }
+    assert approved == {
+        "esp-segunda-division",
+        "it-serie-b",
+        "fr-ligue-2",
+    }
+    assert len(SOURCE_FILES) == 17
+
 def test_parse_league_index_preserves_upstream_source_and_fixture_spine():
     index = parse_league_index(_league_index_body().decode("utf-8"))
     assert len(index) == 17
@@ -288,7 +303,7 @@ def test_parse_league_index_preserves_upstream_source_and_fixture_spine():
     assert index["UEFA_1_champions-league"]["fixture_spine"] == "full season"
 
 
-def test_collects_only_seventeen_allowlisted_target_fixture_files_to_quarantine(
+def test_collects_only_three_rights_approved_target_fixture_files_to_quarantine(
     tmp_path,
 ):
     controls = _controls(tmp_path / "controls.json")
@@ -316,22 +331,32 @@ def test_collects_only_seventeen_allowlisted_target_fixture_files_to_quarantine(
     )
     payload_path = tmp_path / "out" / "fixtures.json"
     payload = json.loads(payload_path.read_text(encoding="utf-8"))
-    expected_urls = {item["url"] for item in SOURCE_FILES}
+    approved_files = [item for item in SOURCE_FILES if item["collection_approved"]]
+    expected_urls = {item["url"] for item in approved_files}
     expected_urls.update({LEAGUE_INDEX_URL, DISCLAIMER_URL})
     assert len(SOURCE_FILES) == 17
-    assert len(calls) == 19
+    assert len(approved_files) == 3
+    assert len(calls) == 5
     assert set(calls) == expected_urls
     assert result["decision"] == "QUARANTINE_COLLECTION_CAPTURED"
-    assert result["fixture_count"] == 17
-    assert result["publisher_requests_attempted"] == 19
+    assert result["fixture_count"] == 3
+    assert result["publisher_requests_attempted"] == 5
     assert result["upstream_provider_requests_attempted"] == 0
-    assert payload["publisher_requests_attempted"] == 19
-    assert payload["competition_files_expected"] == 17
-    assert payload["competition_files_collected"] == 17
+    assert payload["publisher_requests_attempted"] == 5
+    assert payload["competition_files_expected"] == 3
+    assert payload["competition_files_collected"] == 3
     assert payload["competition_files_failed"] == 0
     assert len(payload["publisher_metadata_files"]) == 2
     assert len(payload["source_registry_snapshot"]) == 17
-    assert len(payload["raw_files"]) == 17
+    assert len(payload["raw_files"]) == 3
+    assert len(payload["target_competition_ids"]) == 17
+    assert len(payload["collection_approved_target_competition_ids"]) == 3
+    assert len(payload["not_collected_competitions"]) == 14
+    assert all(
+        item["reason"] == "UPSTREAM_RIGHTS_REVIEW_REQUIRED"
+        for item in payload["not_collected_competitions"]
+    )
+    assert payload["collection_status"] == "complete_for_approved_scope"
     assert payload["season"] == "2026/27"
     assert payload["canonical_ingestion"] is False
     assert payload["prediction_use_authorized"] is False
@@ -340,10 +365,10 @@ def test_collects_only_seventeen_allowlisted_target_fixture_files_to_quarantine(
     assert payload["storage_boundary"] == "quarantine_only"
     diff = compare_snapshots(payload, payload)
     assert diff["baseline_available"] is True
-    assert diff["change_counts"]["unchanged_fixture_count"] == 17
+    assert diff["change_counts"]["unchanged_fixture_count"] == 3
     assert diff["change_counts"]["changed_fixture_count"] == 0
     assert diff["review_required"] is False
-    assert len(list((tmp_path / "out" / "raw").glob("*.csv"))) == 17
+    assert len(list((tmp_path / "out" / "raw").glob("*.csv"))) == 3
     assert len(list((tmp_path / "out" / "metadata").glob("*.md"))) == 2
     assert all(row["status"] == "unknown" for row in payload["fixtures"])
 
