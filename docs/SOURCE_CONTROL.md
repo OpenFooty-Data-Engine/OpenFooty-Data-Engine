@@ -42,7 +42,7 @@ openfooty source-check statsbomb noncommercial_research
 | Source | Initial switch | Permitted operation |
 |---|---:|---|
 | 11footy | ON | Qualification only |
-| OpenLigaDB | ON | Qualification and quarantine collection only |
+| OpenLigaDB | ON | Qualification and quarantine collection only |\n| ESPN | ON | Qualification and competition-scoped quarantine collection only (Premier League, Ligue 1, Primeira Liga) |
 | OpenFootball | ON | Current-season collection and separate quarantine collection |
 | openplay | ON | Qualification only |
 | StatsBomb | ON | Qualification and non-commercial research within its terms |
@@ -105,7 +105,7 @@ The central switch registry is implemented, but an ON/OFF setting is not the sam
 | Source | Wired execution path | Current scope |
 |---|---|---|
 | 11footy | Runtime-gated Python release downloader/metadata fetcher used by the workflow | Qualification only; every HTTP request checks global/source/operation gates |
-| OpenLigaDB | Collection/reconciliation CLI and read-only qualification probe | Quarantined observations and reconciliation only |
+| OpenLigaDB | Collection/reconciliation CLI and read-only qualification probe | Quarantined observations and reconciliation only |\n| ESPN | `src/openfooty/adapters/espn.py` and manual quarantine CLI | Only the three independently checked competition feeds; no canonical ingestion or model use |
 | OpenFootAPI | Public-demo qualification probe | Public-demo qualification only |
 | openplay | Bounded read-only README/data-dictionary qualification probe | Qualification metadata only; not a complete data adapter |
 | StatsBomb | Bounded read-only competitions catalogue probe | Qualification metadata only; event/lineup data adapter not yet implemented |
