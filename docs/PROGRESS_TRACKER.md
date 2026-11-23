@@ -1,3 +1,11 @@
+## Open-matchday quarantine expansion — 18 target competitions configured (23 November 2026)
+
+The publisher's generated `LEAGUE_INDEX.md` lists 75 competitions; **18 of the 20 OpenFooty target competitions** have a corresponding 2026/27 fixture folder. Saudi Pro League and AFCON 2027 are not listed. I expanded the allowlist from the three previously collected second-division feeds to those 18 target folders, still strictly under `QUARANTINE_ONLY`.
+
+The collector now snapshots the publisher's `LEAGUE_INDEX.md` and `DISCLAIMER.md` on every run, checks each folder, league name, country, upstream-source list and fixture-spine against the reviewed allowlist, and refuses collection if the publisher registry has changed. UEFA fixture IDs include the round so repeat pairings cannot collide. The workflow now saves a new comparison baseline only after the snapshot diff succeeds.
+
+**This is configured, not yet collected.** The two-run weekly request budget was consumed by the two 23 November captures (741 rows across three competitions each). The first eligible run of the expanded allowlist is scheduled for **30 November 2026 at 05:17 UTC (08:17 EAT)**. All future captures remain quarantine-only; upstream rights, fixture accuracy, exact status and timezone are unresolved. No direct upstream-provider requests are made.
+
 ## OpenFootball live fixture/status smoke run (23 November 2026)
 
 Main-branch run `45200027313` successfully retrieved the eight configured 2026/27 OpenFootball competition files into quarantine. The current sample contains **2,916 fixtures across 8 competitions and 156 teams**. Parser version 2 now maps valid full-time scores to `completed` and rows without a full-time score to `unknown`.
