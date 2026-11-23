@@ -1,0 +1,45 @@
+{
+  "report_id": "open_matchday_two_snapshot_comparison",
+  "reviewed_at_utc": "2026-11-23T14:22:00Z",
+  "source_id": "open-matchday",
+  "season": "2026/27",
+  "method": "offline comparison of the two retained private Actions artifacts; no new source requests",
+  "snapshots": [
+    {
+      "workflow_run_id": 45191209209,
+      "artifact_id": 14824904619,
+      "generated_at_utc": "2026-11-23T14:09:56.326733Z",
+      "artifact_zip_sha256": "a1140e28d9fc4540b51f2bc90933cd65d6d6eadb3266c9b9f2831ef157f3bbbd"
+    },
+    {
+      "workflow_run_id": 45192774626,
+      "artifact_id": 14826163565,
+      "generated_at_utc": "2026-11-23T14:18:36.618981Z",
+      "artifact_zip_sha256": "1990ff9762f466102fde7ff6097048d7f0c8a573491121d718fa0fbd7e947b94"
+    }
+  ],
+  "elapsed_seconds": 520,
+  "first_fixture_count": 741,
+  "second_fixture_count": 741,
+  "comparison": {
+    "added_fixture_ids": 0,
+    "missing_fixture_ids": 0,
+    "changed_fixture_rows": 0,
+    "unchanged_fixture_ids": 741,
+    "duplicate_fixture_ids_first": 0,
+    "duplicate_fixture_ids_second": 0
+  },
+  "raw_payload_hashes": {
+    "esp-segunda": "52bab7b01861b026a3936ed293f7425b0ad9433cd5afd32f48b21ed5a80641c2",
+    "ita-serie-b": "83046fb8d5f34edf4c3a3f11749b16422a0c90ce0e6a34b8c987a3e73a612fdd",
+    "fra-ligue-2": "8b166a94925cb4245cbe5d694afafa2ea252cdfaecf5a219d0be47a6faeb5ffc"
+  },
+  "payload_hashes_identical": true,
+  "raw_file_sha256_recomputed_in_both_artifacts": true,
+  "interpretation": "The two source snapshots were byte-identical for all three competition CSV payloads and all 741 normalized fixture rows were unchanged over this 8m40s interval. This is a short-interval stability observation only; it does not prove long-term freshness, correctness, or change-detector operation.",
+  "automation_note": "The first diff-enabled workflow run captured the second snapshot successfully but its diff step failed because the collector envelope omitted top-level season. PR #500 adds the season field and preserves a successfully collected snapshot even if future diff reporting fails. The next valid scheduled capture will establish the cache baseline; a later capture is needed to verify automated diff execution.",
+  "source_requests_in_this_audit": 0,
+  "canonical_ingestion": false,
+  "prediction_use_authorized": false,
+  "training_use_authorized": false
+}
