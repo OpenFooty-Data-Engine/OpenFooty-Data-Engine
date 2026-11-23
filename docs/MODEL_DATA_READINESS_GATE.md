@@ -1,8 +1,8 @@
 # Model Data Readiness Gate
 
-**Purpose:** operational quality gate for private model training, evaluation and prediction under the project-owner public-accessibility policy.
+**Purpose:** operational quality safeguards for private model training, evaluation and prediction under the project-owner public-accessibility policy.
 
-Public accessibility grants project permission to use the data for private model training and prediction. This checklist determines whether the data is technically reliable enough to use. It is not a separate rights-approval gate.
+**Public accessibility = blanket permission.** This checklist is about whether the data is technically reliable enough to use, not whether a source has separately authorised each operation.
 
 ## Required checks before a dataset enters a model run
 
@@ -15,13 +15,13 @@ Public accessibility grants project permission to use the data for private model
 
 ## Operational rule
 
-- The project policy permits private training, evaluation and prediction from publicly accessible data.
-- TECHNICAL_TEST_ONLY, HELD, REJECTED, disabled sources and disabled operations remain blocked by source controls.
-- QUARANTINE_ONLY does not itself mean model use is prohibited. It may be used in a controlled model run only after the checks above pass, the source's training or prediction operation is explicitly allowlisted, and the matching model_readiness flag is true.
+- Publicly accessible data is permitted for private training, evaluation and prediction without a source-specific operation allowlist.
+- Global/per-source OFF switches and HELD/REJECTED source statuses block execution.
+- Quarantine is not a model-use prohibition. A quarantined dataset can be used in a controlled model run once its relevant data-readiness checks pass and its `model_readiness.training` or `model_readiness.prediction` flag is true.
 - A failed check excludes the affected source, competition or field from that model run. It does not erase the source or its raw evidence.
 - Do not promote data into canonical production storage merely because it was used in an experimental model run.
 - Do not change the model's agreed weights merely because a new source becomes available. Evaluate impact with out-of-sample metrics first.
 
 ## Per-run record
 
-Every source starts with model_readiness.training=false and model_readiness.prediction=false. Set a flag true only after the relevant source/competition/field checks above pass. Every training or prediction run should record run ID and timestamp UTC; model and feature-code versions; source snapshot IDs and payload hashes; competitions, seasons and fixture cutoff; rows/features included and excluded, with reasons; leakage checks and validation split; evaluation metrics and calibration; prediction probabilities and eventual result linkage.
+Every source starts with `model_readiness.training=false` and `model_readiness.prediction=false`. Set a flag true only after the relevant source/competition/field checks above pass. Every training or prediction run should record run ID and timestamp UTC; model and feature-code versions; source snapshot IDs and payload hashes; competitions, seasons and fixture cutoff; rows/features included and excluded, with reasons; leakage checks and validation split; evaluation metrics and calibration; prediction probabilities and eventual result linkage.
