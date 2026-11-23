@@ -84,6 +84,13 @@ def main() -> None:
     collect_parser.add_argument("--cache-dir", default="data/cache/sources")
     collect_parser.add_argument("--data-dir", default="data/quarantine/openfootball")
 
+    promote_parser = subparsers.add_parser(
+        "promote-staged-openfootball",
+        help="Attempt explicit, rights-gated promotion of retained OpenFootball observations",
+    )
+    promote_parser.add_argument("--staging-dir", default="data/quarantine/openfootball")
+    promote_parser.add_argument("--data-dir", default="data/processed")
+
     text_collect_parser = subparsers.add_parser(
         "collect-openfootball-text",
         help="Collect candidate Football.TXT data into a separate quarantine CSV store",
@@ -280,6 +287,27 @@ def main() -> None:
             "canonical_ingestion": False,
             "prediction_use_authorized": False,
         }, sort_keys=True))
+    elif args.command == "promote-staged-openfootball":
+        from .csv_store import CsvStore
+        from .promotion import PromotionError, promote_staged_observations
+
+        staging_root = Path(args.staging_dir)
+        envelopes = []
+        for observation_path in sorted((staging_root / "observations").glob("*.json")):
+            envelopes.append(json.loads(observation_path.read_text(encoding="utf-8")))
+        try:
+            report = promote_staged_observations(
+                envelopes, CsvStore(args.data_dir), staging_root=staging_root
+            )
+        except (PromotionError, OSError, ValueError) as error:
+            print(json.dumps({
+                "decision": "PROMOTION_BLOCKED",
+                "error": str(error),
+                "canonical_writes": 0,
+                "staged_observations": len(envelopes),
+            }, sort_keys=True))
+            raise SystemExit(2) from error
+        print(json.dumps(report, sort_keys=True))
     elif args.command == "collect-openfootball-text":
         from .source_control import require_source_operation, SourceControlError
 
