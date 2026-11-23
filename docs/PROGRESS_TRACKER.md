@@ -1,3 +1,13 @@
+## Open-matchday snapshot comparison — offline evidence (23 November 2026)
+
+I downloaded the two retained quarantine artifacts from workflow runs `45191209209` and `45192774626` and compared the normalized fixture snapshots offline. Each contained 741 fixtures: Spanish Segunda 290, Italian Serie B 260 and French Ligue 2 191. All three raw source payload SHA-256 values were identical between the runs. The comparison found 741 unchanged fixture IDs, zero new or missing fixtures, zero identity/date/time/round/source-row changes, and zero payload-hash changes.
+
+Important schema detail: both artifacts pre-date PR #500 and therefore lacked the top-level `season` field required by the snapshot-diff validator. For the offline comparison only, I added the already-known `2026/27` season field in memory to match the current schema; I did not alter the downloaded artifacts. PR #500 added `season: 2026/27` to new collector reports and guarded snapshot persistence so a failed diff cannot overwrite the baseline. This PR adds a direct integration assertion that a collector-generated report is accepted by `compare_snapshots`.
+
+This is retrospective offline evidence, **not** live validation of the repaired scheduled workflow. The two-run weekly request budget was consumed on 23 November; the next eligible scheduled collection is Monday 30 November 2026 at 05:17 UTC (08:17 EAT). No provider requests were made for this offline comparison. All fixture statuses remain `unknown`; the source remains `QUARANTINE_ONLY`, with no canonical ingestion, redistribution, training or prediction authorization.
+
+Machine-readable report: `diagnostics/open_matchday_offline_snapshot_reconciliation_2026-11-23.json`.
+
 ## Football-Data.co.uk CSV qualification correction (23 November 2026)
 
 A bounded test of the actual 2026/27 CSV files corrects the earlier page-only assumption: these files are completed-match result datasets, not upcoming-fixture schedules.
