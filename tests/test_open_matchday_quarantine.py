@@ -1,6 +1,8 @@
 import hashlib
 import json
+import tomllib
 from datetime import datetime, timezone
+from pathlib import Path
 
 import pytest
 
@@ -79,6 +81,8 @@ def test_parser_preserves_missing_status_id_and_timezone_and_hashes_row():
         payload_sha256=payload_hash,
     )
     row = fixtures[0]
+    assert row["target_competition_id"] == source_file["target_competition_id"]
+    assert summary["target_competition_id"] == source_file["target_competition_id"]
     assert row["source_record_id"] is None
     assert row["source_record_id_status"] == "not_provided_by_source"
     assert row["status"] == "unknown"
@@ -279,6 +283,27 @@ def _league_index_body():
     return ("\n".join(lines) + "\n").encode("utf-8")
 
 
+
+def test_source_allowlist_maps_to_exact_target_inventory():
+    root = Path(__file__).resolve().parents[1]
+    target_config = tomllib.loads(
+        (root / "config/target_competitions.toml").read_text(encoding="utf-8")
+    )
+    target_ids = {
+        item["competition_id"] for item in target_config["competitions"]
+    }
+    source_target_ids = {
+        item["target_competition_id"] for item in SOURCE_FILES
+    }
+    assert len(SOURCE_FILES) == 17
+    assert len(source_target_ids) == 17
+    assert source_target_ids.issubset(target_ids)
+    assert target_ids - source_target_ids == {
+        "saudi-pro-league",
+        "fifa-world-cup",
+        "afcon",
+    }
+
 def test_parse_league_index_preserves_upstream_source_and_fixture_spine():
     index = parse_league_index(_league_index_body().decode("utf-8"))
     assert len(index) == 17
@@ -333,6 +358,8 @@ def test_collects_only_seventeen_allowlisted_target_fixture_files_to_quarantine(
     assert len(payload["source_registry_snapshot"]) == 17
     assert len(payload["raw_files"]) == 17
     assert payload["season"] == "2026/27"
+    assert len(payload["target_competition_ids"]) == 17
+    assert len(set(payload["target_competition_ids"])) == 17
     assert payload["canonical_ingestion"] is False
     assert payload["prediction_use_authorized"] is False
     assert payload["training_use_authorized"] is False
