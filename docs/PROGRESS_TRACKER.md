@@ -4,7 +4,7 @@
 
 The three second-division fixture feeds are now enabled in **QUARANTINE_ONLY** mode, rather than left as technical-test-only. The new collector is limited to the public GitHub fixture CSVs for Spanish Segunda, Italian Serie B and French Ligue 2. It is capped at two collection runs per ISO week, makes no direct calls to ESPN or fixturedownload, and stores raw/normalized evidence in private GitHub Actions artifacts for 30 days. The source is not connected to canonical ingestion, model evaluation, training, prediction or redistribution.
 
-The source publisher grants informational non-commercial use with attribution but states that upstream provider terms still apply. Therefore the source remains quarantine-only until row-level upstream lineage and provider-specific rights are resolved. Missing timezone/status fields remain unknown; `00:00` is treated as a placeholder, not a verified kickoff. The first live run is triggered by the merge of the activation workflow; it must pass before any live-collection claim is made.
+The source publisher grants informational non-commercial use with attribution but states that upstream provider terms still apply. Therefore the source remains quarantine-only until row-level upstream lineage and provider-specific rights are resolved. Missing timezone/status fields remain unknown; `00:00` values remain unverified and are not treated as confirmed kickoff times. The first live run is triggered by the merge of the activation workflow; it must pass before any live-collection claim is made.
 
 
 ## Saudi Pro League and AFCON 2027 schedule refresh (23 November 2026)
