@@ -1,0 +1,54 @@
+{
+  "report_id": "spl_fantasy_mirror_qualification_2026_11_23",
+  "source_id": "spl-fantasy-mirror",
+  "retrieved_at_utc": "2026-11-23",
+  "source_repository": "https://github.com/TopMarx/spl",
+  "files": {
+    "fixtures_csv": {
+      "path": "data/2026/csv/fixtures.csv",
+      "github_blob_sha": "f641072ef66056512e687ea8666b74f515f4fe9f"
+    },
+    "fetch_manifest": {
+      "path": "latest/fetch-manifest.json",
+      "github_blob_sha": "92d9c1b145c87a98099d8c135cd70d84596b92b6"
+    }
+  },
+  "manifest": {
+    "season": 2026,
+    "last_run": "2026-11-21T02:34:22.157593+00:00",
+    "current_gw": 13,
+    "expected_count": 76,
+    "fetched_count": 76,
+    "failed_ids": [],
+    "completed": true,
+    "event_status": "event-status unavailable"
+  },
+  "aggregate": {
+    "fixtures": 306,
+    "future_dated_candidates_after_2026_11_23": 201,
+    "finished": 104,
+    "not_finished": 202,
+    "missing_kickoffs": 0,
+    "missing_team_ids": 0,
+    "duplicate_fixture_ids": 0,
+    "duplicate_natural_keys": 0
+  },
+  "official_schedule_reconciliation": {
+    "window": "2026-11-26/28",
+    "fixtures": 9,
+    "ordered_pairings_matched": 9,
+    "kickoff_utc_matched": 9,
+    "official_reference": "https://images.spl.com.sa/image/private/fl_attachment/prd/m54jmnwpd2embhoz8bvb.pdf"
+  },
+  "limitations": [
+    "Fantasy fixture IDs are not official SPL match numbers.",
+    "No venue field or explicit scheduled/live/postponed/cancelled enum.",
+    "Mirror declares official Fantasy SPL API upstream but does not provide row-level upstream lineage.",
+    "Manifest timestamp is 2026-11-21; repeated capture is needed for freshness.",
+    "Only fixtures.csv and fetch-manifest.json are in scope; no player or manager data is collected."
+  ],
+  "decision": "QUARANTINE_ONLY",
+  "canonical_ingestion": false,
+  "training_use": false,
+  "prediction_use": false
+}

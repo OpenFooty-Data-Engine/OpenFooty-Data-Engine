@@ -1,0 +1,33 @@
+name: Layer 4 Saudi SPL public fixture mirror quarantine
+
+on:
+  schedule:
+    - cron: "50 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install project
+        run: python -m pip install -e .
+      - name: Capture fixtures-only public snapshot
+        run: python -m openfooty.adapters.spl_fantasy_mirror --output-dir data/quarantine/spl-fantasy-mirror
+      - name: Upload private quarantine evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: spl-fantasy-mirror-${{ github.run_id }}
+          path: |
+            data/quarantine/spl-fantasy-mirror/spl_fixtures.json
+            data/quarantine/spl-fantasy-mirror/spl_fixtures_raw.csv
+            data/quarantine/spl-fantasy-mirror/spl_fetch_manifest_raw.json
+          if-no-files-found: error
+          retention-days: 30

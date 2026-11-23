@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "Global master switch plus independent per-source switches. Enabled states still require allowed operations and applicable access, provenance, integrity and downstream-use gates.",
+  "description": "Project-owner policy: public accessibility is blanket permission for OpenFooty project use. Global and per-source switches and operation allowlists still apply; never bypass technical access controls, authentication, CAPTCHAs, robots restrictions or rate limits. Quality, provenance, privacy and downstream-use gates remain separate.",
   "sources": {
     "11footy": {
       "enabled": true,
@@ -821,6 +821,44 @@
         "review_date": "2026-11-23",
         "next_review_trigger": "Expand independent official schedule checks, verify lifecycle states and duplicate behaviour, and inspect natural scheduled quarantine artifacts.",
         "raw_evidence_location": null,
+        "retrieval_timestamp_utc": null,
+        "payload_sha256": null
+      }
+    },
+    "spl-fantasy-mirror": {
+      "enabled": true,
+      "allowed_operations": [
+        "qualification",
+        "quarantine_collection"
+      ],
+      "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER; QUARANTINE_COLLECTION_ONLY",
+      "status": "QUARANTINE_ONLY",
+      "approved_use_scope": "Private quarantine collection of the public 2026/27 fixtures CSV and fetch manifest only. No player/manager data, canonical ingestion, redistribution, analytics, training or prediction.",
+      "notes": "Public TopMarx/spl GitHub fixture mirror for Saudi Pro League 2026/27. Collect only data/2026/csv/fixtures.csv and latest/fetch-manifest.json. Do not collect player, manager, picks, mini-league or other personal/player-level files. The README says fixtures are fetched from the official Fantasy SPL API; MIT covers code only and the data notice says underlying data belongs to the league/data providers. The project-owner public-accessibility rule enables private quarantine collection. Audit: 306 rows, 201 future-dated candidates, 104 finished, zero missing kickoffs/team IDs and zero duplicate IDs/natural keys; next nine fixtures matched official revised SPL calendar 9/9 for pairings and kickoff instants. Fantasy fixture IDs are not official SPL match numbers. finished=false remains unknown, not scheduled/live/postponed/cancelled.",
+      "source_register": {
+        "source_family": "TopMarx/spl public Fantasy Saudi Pro League fixture mirror",
+        "publisher_operator": "TopMarx repository maintainer",
+        "canonical_source_url": "https://github.com/TopMarx/spl",
+        "data_categories": [
+          "fixtures",
+          "results",
+          "team_ids",
+          "kickoff_timestamps"
+        ],
+        "competitions_covered": [
+          "Saudi Pro League 2026/27"
+        ],
+        "access_method": "Public raw GitHub CSV and JSON files; anonymous read-only retrieval; no credentials or direct Fantasy SPL API calls",
+        "public_access_evidence": [
+          "https://github.com/TopMarx/spl",
+          "https://raw.githubusercontent.com/TopMarx/spl/main/data/2026/csv/fixtures.csv",
+          "https://raw.githubusercontent.com/TopMarx/spl/main/latest/fetch-manifest.json"
+        ],
+        "retrieval_date": "2026-11-23",
+        "reviewer": null,
+        "review_date": "2026-11-23",
+        "next_review_trigger": "Daily capture; verify raw hashes, manifest freshness, duplicate keys, kickoff changes and official SPL reconciliation.",
+        "raw_evidence_location": "Private GitHub Actions quarantine artifact; diagnostics/spl_fantasy_mirror_qualification_2026-11-23.json",
         "retrieval_timestamp_utc": null,
         "payload_sha256": null
       }

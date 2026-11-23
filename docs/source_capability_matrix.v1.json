@@ -2600,6 +2600,94 @@
         "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
         "https://ligaportugal.pt/backoffice/assets/Comunicado_Oficial_n_58_Marcacao_de_jogos_das_Jornadas_6_a_12_da_Liga_Portugal_Betclic_85394259b8.pdf"
       ]
+    },
+    {
+      "source_id": "spl-fantasy-mirror",
+      "source_type": "public_github_fixture_mirror",
+      "control": {
+        "enabled": true,
+        "allowed_operations": [
+          "qualification",
+          "quarantine_collection"
+        ],
+        "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER; QUARANTINE_COLLECTION_ONLY"
+      },
+      "advertised_capabilities": [
+        "fixtures",
+        "results",
+        "team_ids",
+        "kickoff_timestamps",
+        "finished_flag",
+        "started_flag"
+      ],
+      "observed_evidence": {
+        "audit_date": "2026-11-23",
+        "repository": "https://github.com/TopMarx/spl",
+        "fixture_file": "data/2026/csv/fixtures.csv",
+        "fixture_file_blob_sha": "f641072ef66056512e687ea8666b74f515f4fe9f",
+        "manifest_file": "latest/fetch-manifest.json",
+        "manifest_blob_sha": "92d9c1b145c87a98099d8c135cd70d84596b92b6",
+        "manifest_last_run_utc": "2026-11-21T02:34:22.157593+00:00",
+        "rows": 306,
+        "future_dated_candidates_after_2026_11_23": 201,
+        "finished_rows": 104,
+        "not_finished_rows": 202,
+        "missing_kickoffs": 0,
+        "missing_team_ids": 0,
+        "duplicate_fixture_ids": 0,
+        "duplicate_natural_keys": 0,
+        "official_schedule_check": {
+          "fixtures": 9,
+          "ordered_pairings_matched": 9,
+          "kickoff_utc_matched": 9,
+          "window": "2026-11-26 to 2026-11-28",
+          "official_reference": "https://images.spl.com.sa/image/private/fl_attachment/prd/m54jmnwpd2embhoz8bvb.pdf"
+        },
+        "limitations": [
+          "Fantasy fixture IDs are not official SPL match numbers.",
+          "No venue field or explicit scheduled/live/postponed/cancelled enum.",
+          "Mirror declares Fantasy SPL API upstream but has no row-level upstream lineage.",
+          "Manifest timestamp is 21-Nov; freshness requires repeated capture.",
+          "Only fixtures.csv and fetch-manifest.json are collected; no player/manager data."
+        ]
+      },
+      "implementation": {
+        "adapter": "src/openfooty/adapters/spl_fantasy_mirror.py",
+        "canonical_ingestion": false,
+        "collection": "Daily private quarantine capture of fixtures CSV and manifest with SHA-256 hashes; fixtures-only scope."
+      },
+      "access_restrictions": [
+        "Read only the two allowlisted public GitHub files; no direct Fantasy SPL API calls.",
+        "Do not collect player, manager, picks, mini-league or personal/player-level data.",
+        "Preserve Fantasy fixture IDs as source-native IDs, not official SPL IDs.",
+        "finished=false remains unknown, not a lifecycle state.",
+        "No canonical ingestion, redistribution, analytics, training or prediction."
+      ],
+      "freshness": {
+        "status": "PUBLIC_SNAPSHOT_AUDITED; DAILY_QUARANTINE_CAPTURE_ENABLED_PENDING_FIRST_RUN",
+        "evidence": "Manifest last_run 2026-11-21T02:34:22Z; 306 fixtures and 201 future-dated candidates; nine upcoming fixtures matched official calendar 9/9."
+      },
+      "provenance": {
+        "status": "MIRROR_LINEAGE_DECLARED; ROW_LEVEL_UPSTREAM_LINEAGE_ABSENT",
+        "evidence": "README identifies official Fantasy SPL API as upstream. MIT covers code; data notice attributes underlying data to league/providers. Raw CSV and manifest hashes are retained."
+      },
+      "model_use": {
+        "training": "BLOCKED",
+        "evaluation": "BLOCKED",
+        "prediction": "BLOCKED"
+      },
+      "next_evidence": [
+        "Inspect first scheduled artifact and verify both payload hashes.",
+        "Compare every captured future fixture with latest official SPL revised calendar.",
+        "Monitor manifest freshness and changes across repeated snapshots.",
+        "Keep all records quarantined until lifecycle and provenance gates pass."
+      ],
+      "evidence_refs": [
+        "https://github.com/TopMarx/spl",
+        "https://raw.githubusercontent.com/TopMarx/spl/main/data/2026/csv/fixtures.csv",
+        "https://raw.githubusercontent.com/TopMarx/spl/main/latest/fetch-manifest.json",
+        "https://images.spl.com.sa/image/private/fl_attachment/prd/m54jmnwpd2embhoz8bvb.pdf"
+      ]
     }
   ],
   "global_safety_rules": [
@@ -2607,7 +2695,8 @@
     "Advertised capability is never counted as observed or validated coverage.",
     "A source-family mirror or aggregator is not independent corroboration of its upstream source.",
     "Unknown, held, stale, conflicting or unverified observations do not enter canonical prediction inputs or training.",
-    "No source is activated, no model weights are changed, and no prediction behavior is changed by this matrix."
+    "No source is activated, no model weights are changed, and no prediction behavior is changed by this matrix.",
+    "Project-owner policy: public accessibility is blanket permission for OpenFooty project use; technical access controls, authentication, CAPTCHAs, robots restrictions and rate limits must never be bypassed. Quality, provenance, privacy and downstream-use gates remain separate."
   ],
   "p1_acceptance": {
     "matrix_covers_all_configured_sources": true,
