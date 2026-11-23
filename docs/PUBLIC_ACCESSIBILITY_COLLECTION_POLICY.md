@@ -34,7 +34,7 @@ Use a public access path that is genuinely available without bypassing a control
 
 Permission to train or predict is not a declaration that a dataset is ready. Before a source, competition or field is admitted to a training or prediction run, the pipeline must enforce the checks in Model Data Readiness Gate, including source and competition identity, stable IDs and provenance; duplicate detection, conflicting observations and missingness; kickoff timestamps and timezone handling; freshness, season coverage and fixture lifecycle uncertainty; no fabricated or silently imputed values; leakage-safe feature construction using only information available before kickoff; chronological validation, calibration and performance monitoring.
 
-Quarantine is a storage/validation state, not a statement that model use is prohibited by this project's public-accessibility policy. A quarantined dataset may be used in a controlled training, evaluation or prediction run only when its model-use readiness checks pass and the relevant operation is explicitly enabled. Failed or unknown checks must keep affected records out of that run; do not promote them by assumption.
+Quarantine is a storage/validation state, not a statement that model use is prohibited by this project's public-accessibility policy. A quarantined dataset may be used in a controlled training, evaluation or prediction run only when its model-use readiness checks pass and the relevant operation is explicitly enabled with its per-source model_readiness flag set true. Failed or unknown checks must keep affected records out of that run; do not promote them by assumption.
 
 ## Evidence and provenance
 
