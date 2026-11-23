@@ -54,7 +54,11 @@ jobs:
           if [ -z "$START_DATE" ]; then
             START_DATE="$(date -u +%F)"
           fi
-          ARGS=(--output-dir data/quarantine/espn --start-date "$START_DATE" --days "$DAYS_INPUT")
+          DAYS="$DAYS_INPUT"
+          if [ -z "$DAYS" ]; then
+            DAYS="7"
+          fi
+          ARGS=(--output-dir data/quarantine/espn --start-date "$START_DATE" --days "$DAYS")
           if [ -f data/quarantine/espn/previous/espn_fixtures.json ]; then
             ARGS+=(--previous-file data/quarantine/espn/previous/espn_fixtures.json)
           fi
