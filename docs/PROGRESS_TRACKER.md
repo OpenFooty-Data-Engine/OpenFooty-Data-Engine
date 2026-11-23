@@ -1,3 +1,11 @@
+## Open-matchday 17-target quarantine expansion configured (23 November 2026)
+
+The publisher's generated index lists 75 competitions; **17 of the 20 project targets** have corresponding 2026/27 fixture folders. The missing target folders are Saudi Pro League, FIFA World Cup and AFCON 2027. Belgian Pro League is excluded because it is not a project target.
+
+The collector now allowlists those 17 target folders, snapshots `LEAGUE_INDEX.md` and `DISCLAIMER.md` on each run, and validates folder, league, country, upstream-source list and fixture-spine before downloading CSVs. It preserves per-file errors and partial captures; a partial run exits non-zero and cannot advance the snapshot baseline. UEFA fixture identities include round to distinguish repeat pairings. No direct upstream-provider requests are made.
+
+The expanded 17-target capture has **not yet run**. The two weekly quarantine requests for 2026-W48 were already consumed by runs #45191209209 and #45192774626 (741 rows each from the former three-file allowlist). The next eligible capture is scheduled for **30 November 2026 at 05:17 UTC (08:17 EAT)**. All data remain `QUARANTINE_ONLY`; upstream rights, row-level lineage, exact status and timezone remain unresolved. No canonical ingestion, redistribution, training or prediction is enabled.
+
 ## Open-matchday upstream terms audit (23 November 2026)
 
 The publisher's own `DISCLAIMER.md` grants informational non-commercial use with attribution but explicitly says upstream provider terms still apply. Its source pipeline lists ESPN and FixtureDownload among the inputs. Two upstream restrictions are material:

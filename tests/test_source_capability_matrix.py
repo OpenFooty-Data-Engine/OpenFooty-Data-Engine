@@ -166,6 +166,10 @@ def test_open_matchday_is_quarantine_only_after_fixture_probe():
     assert operation_is_allowed("open-matchday", "quarantine_collection", path=CONTROLS_PATH)
     assert not operation_is_allowed("open-matchday", "collection", path=CONTROLS_PATH)
     assert configured["rights_status"] == "NON_COMMERCIAL_ATTRIBUTION; ESPN_AND_FIXTUREDOWNLOAD_UPSTREAM_TERMS_UNRESOLVED; QUARANTINE_ONLY"
+    assert len(configured["source_register"]["competitions_covered"]) == 17
+    assert len(observed["observed_evidence"]["quarantine_allowlist"]["allowlisted_fixture_paths"]) == 17
+    assert "2026/27 Saudi Pro League" not in configured["source_register"]["competitions_covered"]
+    assert observed["observed_evidence"]["quarantine_allowlist"]["configured_target_competition_count"] == 17
     assert observed["implementation"]["canonical_ingestion"] is False
     assert observed["model_use"]["training"] == "BLOCKED"
     assert observed["model_use"]["prediction"] == "BLOCKED"
