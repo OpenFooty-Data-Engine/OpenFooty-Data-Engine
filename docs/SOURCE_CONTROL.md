@@ -172,3 +172,19 @@ The quarantined collector is available as `python -m openfooty.voetbalinbelgie -
 OpenLigaDB is a community database whose publisher states that registered users manually enter and maintain schedules/results and that third-party database imports are not used. The live 2026/27 API checks returned 1,082 records across Premier League (380), Bundesliga (306), Champions League (144), Europa League (144) and Conference League (108), with zero duplicate match IDs and zero invalid fixture identity/kickoff records. LaLiga was excluded because the 2026/27 endpoint returned no records.
 
 The source has no editorial review or completeness/timeliness guarantee. It is enabled for qualification and quarantine collection only. Its collector preserves raw JSON hashes and normalized fixtures/results/goals; it does not write canonical records or authorize prediction/training. Its upstream relationship to SportsAPI Pro remains unresolved. See [OpenLigaDB source review](../diagnostics/OPENLIGADB_INDEPENDENT_COMMUNITY_SOURCE_REVIEW_2026-11-21.md).
+
+
+## Guideline source-status register
+
+Each source entry in `config/source_controls.json` now carries a required `status` from the guideline's source-status model and an `approved_use_scope` description. The supported statuses are:
+
+- `DISCOVERED`
+- `ASSESSMENT_REQUIRED`
+- `TECHNICAL_TEST_ONLY`
+- `QUARANTINE_ONLY`
+- `COLLECTION_APPROVED`
+- `DOWNSTREAM_USE_APPROVED`
+- `HELD`
+- `REJECTED`
+
+The registry validates the status value and fails closed when it is missing or invalid. The status is descriptive governance metadata; the global switch, per-source switch and operation allowlist remain independently enforced. Adding a status does not broaden an operation allowlist or authorize an activity outside the recorded scope. Existing source-specific controls are unchanged.
