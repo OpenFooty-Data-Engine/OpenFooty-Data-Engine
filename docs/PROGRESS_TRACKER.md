@@ -1,3 +1,11 @@
+## Saudi Pro League manual fixture spot-check (23 November 2026)
+
+The official SPL revised 2026/27 calendar, published 9 November, lists 81 fixtures across Matchweeks 13–21 from 26 November 2026 through 30 January 2027, plus postponed Matchweek 9 fixtures. A manual comparison of the five Saudi Pro League rows in the OpenFootAPI public-demo preview against the official SPL Matchweek 13 schedule found **5/5 matchup and local kickoff-time matches** for 26–27 November.
+
+This is a bounded technical accuracy check, not source activation. The OpenFootAPI metadata labels the underlying feed FotMob `Unlicensed-Beta`, with no consent instrument supplied. SPL terms still require written permission for automated collection/reuse. No fixture rows were copied into canonical storage, no SPL automated access was performed, and no model use is approved.
+
+Official references: [SPL revised 2026/27 calendar](https://www.spl.com.sa/en/news/rsl-schedule-2026-27), [SPL fixtures/results](https://www.spl.com.sa/en/fixtures-results), and [official schedule PDF](https://images.spl.com.sa/image/private/fl_attachment/prd/m54jmnwpd2embhoz8bvb.pdf).
+
 ## FIFA World Cup 2026 Layer 4 lifecycle disposition (23 November 2026)
 
 FIFA's official schedule and tournament support page confirm the 2026 World Cup ran from 11 June to 19 July 2026 and has concluded. Therefore, **no upcoming fixtures are expected** for the 2026 tournament as of this review date. This target is not a missing future-fixture source gap for Layer 4; it is marked `COMPLETED_NO_UPCOMING_FIXTURES`.
