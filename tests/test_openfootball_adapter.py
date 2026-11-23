@@ -39,7 +39,8 @@ def test_parse_season_preserves_source_local_time_and_missing_result():
     assert rows["fixtures"][1]["kickoff_date"] == "2026-11-28"
     assert rows["fixtures"][1]["kickoff_time_local"] == "15:00"
     assert rows["fixtures"][1]["kickoff_timezone"] == ""
-    assert rows["fixtures"][1]["status"] == "result_not_reported"
+    assert rows["fixtures"][0]["status"] == "completed"
+    assert rows["fixtures"][1]["status"] == "unknown"
     assert rows["results"][0]["home_score"] == "3"
     assert rows["results"][0]["half_time_away_score"] == "0"
     assert rows["fixtures"][0]["source_id"] == "openfootball_football_json"
@@ -65,7 +66,7 @@ def test_invalid_or_missing_scores_do_not_create_results():
         retrieved_at_utc="2026-11-17T07:00:00Z",
     )
     assert rows["results"] == []
-    assert rows["fixtures"][0]["status"] == "result_not_reported"
+    assert rows["fixtures"][0]["status"] == "unknown"
 
 
 def test_openfootball_rows_flatten_into_shared_observations():
