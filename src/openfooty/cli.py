@@ -126,6 +126,17 @@ def main() -> None:
     coverage_parser.add_argument("--season", default="2026-27")
     coverage_parser.add_argument("--freshness-days", type=int, default=21)
 
+    target_coverage_parser = subparsers.add_parser(
+        "target-coverage-report",
+        help="Report configured target competitions separately from observed current-season data",
+    )
+    target_coverage_parser.add_argument("--data-dir", default="data/processed")
+    target_coverage_parser.add_argument(
+        "--output", default="data/processed/target_competition_coverage.json"
+    )
+    target_coverage_parser.add_argument("--season", default="2026-27")
+    target_coverage_parser.add_argument("--freshness-days", type=int, default=21)
+
     run_report_parser = subparsers.add_parser(
         "run-report",
         help="Write a deterministic per-run JSON manifest and Markdown diagnostics summary",
@@ -461,6 +472,27 @@ def main() -> None:
         output_path.parent.mkdir(parents=True, exist_ok=True)
         output_path.write_text(
             json.dumps(report, indent=2, sort_keys=True) + "\n",
+            encoding="utf-8",
+        )
+        print(json.dumps({
+            "report": str(output_path),
+            "summary": report["summary"],
+        }, sort_keys=True))
+    elif args.command == "target-coverage-report":
+        from .coverage import build_current_season_coverage
+        from .csv_store import CsvStore
+        from .target_coverage import build_target_coverage_report
+
+        observed = build_current_season_coverage(
+            CsvStore(args.data_dir),
+            current_season=args.season,
+            freshness_days=args.freshness_days,
+        )
+        report = build_target_coverage_report(observed)
+        output_path = Path(args.output)
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        output_path.write_text(
+            json.dumps(report, indent=2, sort_keys=True) + "\\n",
             encoding="utf-8",
         )
         print(json.dumps({
