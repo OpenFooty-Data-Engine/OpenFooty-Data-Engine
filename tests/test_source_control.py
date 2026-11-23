@@ -188,3 +188,16 @@ def test_football_data_second_division_candidate_remains_manual_research_only():
         assert not operation_is_allowed("football-data-co-uk", operation, path=controls)
         with pytest.raises(SourceControlError):
             require_source_operation("football-data-co-uk", operation, path=controls)
+
+
+def test_espn_switch_allows_only_qualification_and_quarantine_collection():
+    from pathlib import Path
+
+    controls = Path(__file__).resolve().parents[1] / "config" / "source_controls.json"
+
+    assert operation_is_allowed("espn", "qualification", path=controls)
+    assert operation_is_allowed("espn", "quarantine_collection", path=controls)
+    assert not operation_is_allowed("espn", "collection", path=controls)
+    assert not operation_is_allowed("espn", "canonical_ingestion", path=controls)
+    assert not operation_is_allowed("espn", "prediction", path=controls)
+    require_source_operation("espn", "quarantine_collection", path=controls)
