@@ -332,7 +332,7 @@ def test_source_workflow_gate_expression_is_valid_and_has_expected_operations(
     ("module_name", "required_operation"),
     [
         ("openfooty.openligadb_probe", "qualification"),
-        ("openfooty.adapters.openligadb", "collection"),
+        ("openfooty.adapters.openligadb", "quarantine_collection"),
         ("openfooty.openligadb_contamination_probe", "reconciliation"),
         ("openfooty.openligadb_fifa_penalty_detail_audit", "reconciliation"),
         ("openfooty.openligadb_match_detail_audit", "reconciliation"),
