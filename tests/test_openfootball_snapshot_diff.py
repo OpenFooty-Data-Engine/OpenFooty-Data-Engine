@@ -269,3 +269,33 @@ def test_payload_hash_changes_are_reported_separately_from_fixture_changes():
             "current_sha256": "b" * 64,
         }
     ]
+
+
+def test_build_snapshot_uses_latest_observation_and_preserves_history(tmp_path):
+    observations = tmp_path / "observations"
+    older = _envelope("eng-pl", "old-fixture", date="2026-12-01", payload_hash="a" * 64)
+    newer = _envelope("eng-pl", "new-fixture", date="2026-12-02", payload_hash="b" * 64)
+    older["retrieved_at_utc"] = "2026-11-22T14:00:00Z"
+    newer["retrieved_at_utc"] = "2026-11-23T14:00:00Z"
+    _write_envelope(observations, "older.json", older)
+    _write_envelope(observations, "newer.json", newer)
+
+    snapshot = build_snapshot(observations)
+
+    assert snapshot["fixture_count"] == 1
+    assert snapshot["fixtures"][0]["fixture_id"] == "new-fixture"
+    assert snapshot["source_observation_count"] == 2
+    assert snapshot["superseded_observation_count"] == 1
+    assert snapshot["competition_payload_sha256"]["eng-pl"] == "b" * 64
+    assert len(snapshot["observation_history"]["eng-pl"]) == 2
+
+
+def test_build_snapshot_rejects_conflicting_latest_observations(tmp_path):
+    observations = tmp_path / "observations"
+    first = _envelope("eng-pl", "fixture-1", payload_hash="a" * 64)
+    second = _envelope("eng-pl", "fixture-2", payload_hash="b" * 64)
+    _write_envelope(observations, "first.json", first)
+    _write_envelope(observations, "second.json", second)
+
+    with pytest.raises(ValueError, match="Conflicting latest"):
+        build_snapshot(observations)
