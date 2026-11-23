@@ -372,7 +372,7 @@
         "daily_build_claim"
       ],
       "observed_evidence": {
-        "status": "Publisher build summary and league inventory inspected; no complete row-level provenance audit accepted",
+        "status": "Publisher index reviewed: 17 of 20 project target folders are present. Only the three competitions in the existing approved_use_scope are collected; 14 additional target folders remain held for upstream-rights assessment. No row-level provenance audit or downstream-use approval.",
         "latest_probe_2026_11_20": {
           "run_id": "44780602638",
           "requests_attempted": 2,
@@ -472,6 +472,78 @@
           },
           "collection_boundary": "OpenFooty collector reads only the three publisher GitHub fixture CSVs; it makes no direct requests to ESPN or FixtureDownload.",
           "decision": "Keep QUARANTINE_ONLY; no canonical ingestion, downstream analytics, training, prediction or redistribution."
+        },
+        "publisher_index_review": {
+          "reviewed_at": "2026-11-23",
+          "advertised_competition_count": 75,
+          "target_competition_folders_present": 17,
+          "target_competition_folders_missing": [
+            "Saudi Pro League",
+            "FIFA World Cup",
+            "AFCON 2027"
+          ],
+          "non_target_folder_excluded": [
+            "Belgian Pro League"
+          ],
+          "publisher_index_url": "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/LEAGUE_INDEX.md",
+          "disclaimer_url": "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/DISCLAIMER.md",
+          "interpretation": "Publisher-advertised folder presence only; not proof of current CSV availability, completeness, accuracy or upstream rights."
+        },
+        "quarantine_allowlist": {
+          "configured_target_competition_count": 17,
+          "collection_approved_target_competition_count": 3,
+          "collection_approved_target_competition_ids": [
+            "esp-segunda-division",
+            "it-serie-b",
+            "fr-ligue-2"
+          ],
+          "held_for_upstream_rights_review_count": 14,
+          "held_target_competition_ids": [
+            "eng-premier-league",
+            "esp-la-liga",
+            "de-bundesliga",
+            "it-serie-a",
+            "fr-ligue-1",
+            "uefa-champions-league",
+            "uefa-europa-league",
+            "uefa-conference-league",
+            "eng-championship",
+            "sco-premiership",
+            "de-2-bundesliga",
+            "pt-primeira-liga",
+            "nl-eredivisie",
+            "tr-super-lig"
+          ],
+          "actual_expanded_capture_status": "PENDING_NEXT_ELIGIBLE_COLLECTION",
+          "next_eligible_collection_utc": "2026-11-30T05:17:00Z",
+          "metadata_snapshots_required": [
+            "LEAGUE_INDEX.md",
+            "DISCLAIMER.md"
+          ],
+          "source_registry_must_match_allowlist": true,
+          "partial_capture_preserves_successful_files": true,
+          "partial_capture_skips_snapshot_baseline_advance": true,
+          "direct_upstream_provider_requests": 0,
+          "storage_boundary": "quarantine_only"
+        },
+        "prior_capture": {
+          "workflow_runs": [
+            45191209209,
+            45192774626
+          ],
+          "fixture_count_per_run": 741,
+          "competition_count_per_run": 3,
+          "prior_allowlist": [
+            "esp-segunda",
+            "ita-serie-b",
+            "fra-ligue-2"
+          ],
+          "run_outcomes": {
+            "45191209209": "collection_and_artifact_upload_succeeded",
+            "45192774626": "collection_and_artifact_upload_succeeded_but_snapshot_diff_failed"
+          },
+          "weekly_budget_blocked_run": 45193181932,
+          "note": "Both budgeted runs fetched 741 rows from the three already-approved competitions. The second run failed only at the snapshot-diff step. The third attempt was blocked by the two-run weekly cap."
         }
       },
       "implementation": {
@@ -480,18 +552,31 @@
         "canonical_ingestion": false,
         "storage": "data/quarantine/open-matchday; private GitHub Actions artifact retention 30 days",
         "collection_schedule": "Twice weekly maximum (Monday and Thursday UTC); weekly cache budget blocks additional runs.",
-        "direct_upstream_requests": false
+        "direct_upstream_requests": false,
+        "quarantine_allowlist_target_competitions": 17,
+        "collection_approved_target_competitions": 3,
+        "held_target_competitions": 14,
+        "publisher_metadata_snapshots": [
+          "LEAGUE_INDEX.md",
+          "DISCLAIMER.md"
+        ],
+        "source_registry_validation": "Exact folder, league, country, upstream-source list and fixture-spine match required for all 17 target folders before any CSV fetch",
+        "collection_gate": "Fetch only the three competitions in approved_use_scope; do not request the other 14 until upstream-rights review approves them",
+        "partial_capture_behavior": "Per-file HTTP/transport/parse failures are recorded without discarding successful files; command exits non-zero and workflow does not diff or advance baseline",
+        "snapshot_baseline_guard": "Baseline is persisted only after successful collection and successful offline diff",
+        "prediction_use": false
       },
       "access_restrictions": [
         "Publisher permits informational non-commercial use with attribution; attribution to open-matchday is required.",
         "Publisher disclaimer states upstream provider terms remain applicable; row-level upstream rights remain unresolved.",
-        "Only the three allowlisted 2026/27 fixture CSV files are collected; no results, odds, goals or match statistics are collected.",
+        "Only Spanish Segunda División, Italian Serie B and French Ligue 2 are currently within approved_use_scope and fetched by the collector.",
+        "Fourteen additional target folders are held for source-specific upstream-rights review; their CSV files are not fetched or retained.",
         "QUARANTINE_ONLY: no canonical ingestion, redistribution, analytics, training or prediction use.",
-        "Maximum two collection runs per ISO week; GitHub raw repository only; no direct requests to ESPN, fixturedownload or other upstream providers."
+        "Maximum two collection runs per ISO week; publisher GitHub raw files only; no direct requests to upstream providers."
       ],
       "freshness": {
-        "status": "QUARANTINE_COLLECTION_ENABLED; FIRST_LIVE_RUN_PENDING",
-        "evidence": "The publisher advertises daily refresh; OpenFooty is capped at two quarantine snapshot runs per ISO week. Live freshness has not yet been validated."
+        "status": "QUARANTINE_COLLECTION_CAPTURED_FOR_3_APPROVED_FILES; 17_TARGET_REGISTRY_PENDING_EXPANDED_VALIDATION",
+        "evidence": "Two runs collected 741 rows from the three approved files; a third run was blocked by the weekly cap. The expanded registry is validated offline in code; the next eligible scheduled collection is 2026-11-30."
       },
       "provenance": {
         "status": "PARTIAL; UPSTREAM_RIGHTS_UNRESOLVED",
@@ -507,11 +592,11 @@
         "prediction": "BLOCKED"
       },
       "next_evidence": [
-        "Verify first live quarantine workflow run and SHA-256 hashes for all three files",
-        "Run the second weekly snapshot and compare added/removed/changed fixture rows",
-        "Map row-level upstream provenance and review the exact upstream provider terms",
-        "Reconcile fixture identities and kickoff details against official competition schedules",
-        "Resolve missing status/timezone fields and French Ligue 2 00:00 values before any promotion"
+        "On the next eligible run, snapshot the publisher index/disclaimer and collect only the three currently approved CSVs",
+        "Verify raw payload SHA-256 hashes, metadata snapshots, and partial-capture reporting",
+        "Complete source-specific upstream-rights review for the 14 held target folders before any collection",
+        "Reconcile the three collected files against official competition schedules and resolve timezone/status/placeholder gaps",
+        "Keep all rows in quarantine; do not canonicalize, redistribute, train or predict"
       ],
       "evidence_refs": [
         "docs/SOURCE_REGISTER.md",
