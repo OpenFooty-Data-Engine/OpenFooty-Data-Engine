@@ -773,6 +773,9 @@ def collect_quarantine(
         "fixture_count": len(all_fixtures),
         "publisher_metadata_files": metadata_files,
         "source_registry_snapshot": source_registry_snapshot,
+        "target_competition_ids": [
+            item["target_competition_id"] for item in SOURCE_FILES
+        ],
         "raw_files": raw_files,
         "error_files": error_files,
         "failed_competitions": failed_competitions,
