@@ -1,9 +1,13 @@
 # OpenFooty Data Engine — Progress Tracker
 
-Last reconciled: 2026-11-23 (UTC; PRs #456–#463 merged; 07:00 EAT schedule configured; no post-merge natural main collection run visible at 07:21 EAT)
+Last reconciled: 2026-11-23 (UTC; PRs #456–#464 merged; 07:00 EAT schedule configured; no post-merge natural main collection run visible at 07:21 EAT)
 Repository: [jacksonader003-ship-it/OpenFooty-Data-Engine](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine)
 
 This tracker records implementation separately from verification. Statuses are evidence-based and must not be upgraded merely because code has been committed.
+
+## Layer 3 checkpoint — additional 2026/27 European competition candidates (23 November 2026)
+
+A pinned read-only review of the CC0 `openfootball/europe` repository found and parsed three additional current-season Football.TXT files: Czech Republic First League (240 fixtures/71 scored), Greece Super League (182/35), and Switzerland Super League (132/54). Each latest scored date is 2026-09-20, 64 days stale at review time; kickoff timezone is blank and local clock times are incomplete. These competitions are outside the original 20-target denominator, so the existing 15/20 target-candidate count is unchanged. They are same-family OpenFootball candidates, not independent corroboration. No active config, adapter, canonical data or prediction use changed. See the refreshed non-African competition inventory and coverage audit.
 
 ## Layer 7 checkpoint — SportScore API contract refresh (23 November 2026)
 
