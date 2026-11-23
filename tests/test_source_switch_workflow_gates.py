@@ -9,6 +9,12 @@ def _workflow(name: str) -> str:
     return (WORKFLOWS / name).read_text(encoding="utf-8")
 
 
+
+def test_open_matchday_snapshot_baseline_requires_successful_diff():
+    text = (Path(__file__).resolve().parents[1] / ".github/workflows/collect-open-matchday-quarantine.yml").read_text()
+    assert "id: diff" in text
+    assert text.count("steps.diff.outcome == 'success'") == 2
+
 def test_openfootapi_probe_is_gated_before_network_probe() -> None:
     text = _workflow("qualify-openfootapi.yml")
     assert "config/source_controls.json" in text
