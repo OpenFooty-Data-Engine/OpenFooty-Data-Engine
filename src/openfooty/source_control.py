@@ -137,7 +137,7 @@ def require_source_operation(
         )
     if operation not in STATUS_OPERATION_ALLOWLIST[state["status"]]:
         raise SourceControlError(
-            f"Source '{source_id}' status '{state['status']}' does not permit operation '{operation}'."
+            f"Source '{source_id}' status '{state['status']}' does not permit operation '{operation}' (not allowed by source status)."
         )
     if operation in DOWNSTREAM_OPERATIONS and state["status"] != "DOWNSTREAM_USE_APPROVED":
         raise SourceControlError(
