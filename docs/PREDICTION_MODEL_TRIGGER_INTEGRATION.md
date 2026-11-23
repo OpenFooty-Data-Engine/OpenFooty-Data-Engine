@@ -4,9 +4,7 @@
 
 The prediction application may request an on-demand refresh for one selected
 fixture. OpenFooty remains an independent collection and validation engine;
-the prediction application is a downstream, read-only consumer. A request
-from the model does not bypass source rights, identity, freshness, or data-quality
-gates.
+the prediction application is a downstream, read-only consumer. Public accessibility grants project permission for private model training and prediction. A request from the model does not bypass technical access controls, identity, freshness, provenance or data-quality gates.
 
 The first milestone is a bounded preflight workflow. It validates the request
 and reports whether collection and prediction use are authorized. It does not
@@ -50,15 +48,15 @@ provider_requests_attempted=0.
 This is intentional. Current sources still have unresolved freshness, identity,
 rights, or model-use qualification. OpenLigaDB and Voetbal in België remain
 quarantine-only. SportsAPI Pro remains disabled and prohibited. No source is
-enabled for prediction use by this integration.
+model-ready or enabled for prediction use by this integration.
 
 ## Activation gates
 
 Do not enable collection or prediction use until all are evidenced:
 
 1. A current-season source passes freshness and fixture-identity checks.
-2. Terms, upstream lineage, retention and intended prediction use are cleared.
-3. The source is allowed for the relevant operation in source_controls.json.
+2. The source is reachable through a public route without bypassing access controls; record source lineage and preserve unknowns rather than fabricating them. A separate rights approval is not required solely for private model use under the project policy.
+3. The source is allowed for the relevant operation in source_controls.json, and its model_readiness.prediction flag is true after the Model Data Readiness Gate passes.
 4. The fixture resolves unambiguously; unresolved aliases are held.
 5. Returned fields carry source URL, retrieval time, parser version, native
    identity where available, and verification status.
