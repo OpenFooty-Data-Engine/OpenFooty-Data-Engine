@@ -509,7 +509,9 @@
         ],
         "source_registry_validation": "Exact folder, league, country, upstream-source list and fixture-spine match required before CSV collection",
         "fixture_identity": "Competition-season-home-away hash; UEFA competitions include round to distinguish repeat pairings",
-        "prediction_use": false
+        "prediction_use": false,
+        "partial_capture_behavior": "Per-file HTTP/transport/parse failures are recorded without discarding successful files; collection report and available raw/error evidence are written; command exits non-zero and workflow does not diff or advance the snapshot baseline.",
+        "snapshot_baseline_guard": "Baseline is persisted only after a successful collection and successful offline diff."
       },
       "access_restrictions": [
         "Publisher permits informational non-commercial use with attribution; attribution to open-matchday is required.",
