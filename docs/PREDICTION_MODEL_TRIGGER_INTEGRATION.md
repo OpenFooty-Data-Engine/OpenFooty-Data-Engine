@@ -26,7 +26,7 @@ scheduled collection.
 
 ## Request contract
 
-Send one JSON object with exactly these fields:
+Send the workflow dispatch two inputs: request_id (the same correlation identifier) and request_json. The request_json value must be one JSON object with exactly these fields:
 
 | Field | Type | Rule |
 |---|---|---|
