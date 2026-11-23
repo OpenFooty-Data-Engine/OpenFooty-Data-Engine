@@ -7,9 +7,9 @@ On 2026-11-17 the project owner explicitly authorized expansion from website-onl
 ## Live catalogue evidence
 
 The corrected probe in GitHub Actions run `44053171617` parsed all four documented lower-camel-case catalogue fields for all 88 returned catalogue rows and found 88 distinct shortcuts. Of the seven configured target shortcuts, the 2026 catalogue contained:
-- Premier League (`pl`): 380 matches, 100 finished flags/result rows, 280 future fixtures with explicit UTC kickoffs.
-- La Liga (`la1`): 380 matches, 109 finished flags/result rows, 261 future fixtures with explicit UTC kickoffs.
-- Bundesliga (`bl1`): 306 matches, 81 finished flags/result rows, 225 future fixtures with explicit UTC kickoffs.
+- Premier League (`pl`): 380 matches, 100 finished flags/result rows, 280 future-kickoff candidates with explicit UTC kickoffs (not confirmed scheduled statuses).
+- La Liga (`la1`): 380 matches, 109 finished flags/result rows, 261 future-kickoff candidates with explicit UTC kickoffs (not confirmed scheduled statuses).
+- Bundesliga (`bl1`): 306 matches, 81 finished flags/result rows, 225 future-kickoff candidates with explicit UTC kickoffs (not confirmed scheduled statuses).
 - Serie A (`it1`), Ligue 1 (`fr1`), Eredivisie (`nl1`) and Primeira Liga (`pt1`) were absent from that catalogue response.
 
 These are provider-returned counts, not independently verified fixture or score counts.
