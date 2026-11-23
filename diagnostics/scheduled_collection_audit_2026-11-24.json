@@ -1,0 +1,258 @@
+{
+  "schema_version": 1,
+  "report_type": "scheduled_collection_audit",
+  "audit_generated_at_utc": "2026-11-23T23:43:33Z",
+  "local_timezone": "Africa/Nairobi",
+  "local_date": "2026-11-24",
+  "scheduled_time_eat": "01:40",
+  "expected_schedule_utc": "2026-11-23T22:40:00Z",
+  "observed_run_window_utc": {
+    "first": "2026-11-23T23:25:59Z",
+    "last": "2026-11-23T23:31:31Z",
+    "delay_minutes": {
+      "minimum": 45.98,
+      "maximum": 51.52
+    }
+  },
+  "overall_status": "COLLECTION_WORKFLOWS_SUCCEEDED_DATA_REMAINS_UNVERIFIED_OR_QUARANTINED",
+  "scheduled_runs": [
+    {
+      "workflow": "Collect Saudi Pro League fixtures to quarantine",
+      "run_id": 45288760322,
+      "created_at_utc": "2026-11-23T23:25:59Z",
+      "conclusion": "success",
+      "artifact_id": 14871809028,
+      "artifact_name": "sportsevents24-saudi-quarantine-45288760322-1",
+      "artifact_size_bytes": 3935,
+      "artifact_sha256": "6c47a62cacca1eac8e0d2230f6406775c81bc0e269e30ef588c33079c0dbdbd4",
+      "url": "https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45288760322"
+    },
+    {
+      "workflow": "Collect OpenLigaDB quarantine fixtures and results",
+      "run_id": 45288984305,
+      "created_at_utc": "2026-11-23T23:27:33Z",
+      "conclusion": "success",
+      "artifact_id": 14871689885,
+      "artifact_name": "openligadb-quarantine-45288984305",
+      "artifact_size_bytes": 377207,
+      "artifact_sha256": "a78cb12fbcfeda59a106f8115be0ece1ca7cf4a36e5574f76cb1654017bec9a2",
+      "url": "https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45288984305"
+    },
+    {
+      "workflow": "Layer 4 ESPN fixture quarantine",
+      "run_id": 45289134814,
+      "created_at_utc": "2026-11-23T23:28:37Z",
+      "conclusion": "success",
+      "artifact_id": 14872389043,
+      "artifact_name": "espn-layer4-fixtures-45289134814",
+      "artifact_size_bytes": 2622,
+      "artifact_sha256": "1476e6ea3ee005bb86e1a335a68885af2b6ae6db59d30bededbb0935438b871f",
+      "url": "https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45289134814"
+    },
+    {
+      "workflow": "Layer 4 Saudi SPL public fixture mirror quarantine",
+      "run_id": 45289160486,
+      "created_at_utc": "2026-11-23T23:28:48Z",
+      "conclusion": "success",
+      "artifact_id": 14873910333,
+      "artifact_name": "spl-fantasy-mirror-45289160486",
+      "artifact_size_bytes": 13815,
+      "artifact_sha256": "eece9f6651d65a23fbaa917779c6b0b38816b50000fbf2dc1e036e51b69c5639",
+      "url": "https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45289160486"
+    },
+    {
+      "workflow": "Collect Football Data",
+      "run_id": 45289548764,
+      "created_at_utc": "2026-11-23T23:31:31Z",
+      "conclusion": "success",
+      "artifact_id": 14873716382,
+      "artifact_name": "openfooty-csv-45289548764",
+      "artifact_size_bytes": 8675217,
+      "artifact_sha256": "a5eea307d492e9765ecf0fc6cf96b348b47a60b641b0a724a7c8efc95e125288",
+      "url": "https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45289548764",
+      "head_sha": "7f6828d1ca1ebcf200b4bb3f23960f0461140c3c"
+    }
+  ],
+  "source_results": {
+    "openfootball": {
+      "retrieval_at_utc": "2026-11-23T23:31:46Z",
+      "competitions": 8,
+      "total_match_rows": 2916,
+      "unique_fixture_ids": 2916,
+      "duplicate_fixture_ids": 0,
+      "duplicate_natural_keys": 0,
+      "future_date_rows_after_2026_11_23": 1959,
+      "future_rows_missing_time": 1462,
+      "timezone_metadata": "not supplied in source CSV/JSON rows",
+      "snapshot_baseline_available": false,
+      "interpretation": "Useful broad date-level fixture catalogue, but most future rows lack a kickoff time and no timezone is identified. Do not use its local-looking time values as UTC without separate verification."
+    },
+    "openligadb": {
+      "retrieval_at_utc": "2026-11-23T23:27:42Z",
+      "competitions": 6,
+      "fixture_rows": 1276,
+      "unique_source_event_ids": 1276,
+      "duplicate_source_event_ids": 0,
+      "duplicate_natural_keys": 0,
+      "missing_kickoff_utc": 0,
+      "future_kickoff_candidates": 810,
+      "unknown_lifecycle_rows": 852,
+      "completed_rows": 424,
+      "competition_counts": [
+        {
+          "competition": "Premier League",
+          "rows": 380,
+          "future_candidates": 270
+        },
+        {
+          "competition": "Bundesliga",
+          "rows": 306,
+          "future_candidates": 216
+        },
+        {
+          "competition": "2. Bundesliga",
+          "rows": 306,
+          "future_candidates": 198
+        },
+        {
+          "competition": "Champions League",
+          "rows": 32,
+          "future_candidates": 0
+        },
+        {
+          "competition": "Europa League",
+          "rows": 144,
+          "future_candidates": 72
+        },
+        {
+          "competition": "Conference League",
+          "rows": 108,
+          "future_candidates": 54
+        }
+      ],
+      "snapshot_baseline_available": false,
+      "limitations": [
+        "matchIsFinished=false does not distinguish scheduled, postponed, cancelled or live",
+        "UCL response contains only 32 rows and no future candidates; not qualified for upcoming UCL discovery",
+        "future_kickoff_candidate is a date/time heuristic, not a confirmed lifecycle status"
+      ]
+    },
+    "espn": {
+      "retrieval_at_utc": "2026-11-23T23:28:49Z",
+      "competitions": 3,
+      "requests": 21,
+      "fixture_rows": 27,
+      "unique_source_event_ids": 27,
+      "duplicate_source_event_ids": 0,
+      "duplicate_natural_keys": 0,
+      "missing_kickoff_utc": 0,
+      "status_counts": {
+        "scheduled": 26,
+        "completed": 1
+      },
+      "competition_counts": [
+        {
+          "competition": "Premier League",
+          "rows": 11
+        },
+        {
+          "competition": "Ligue 1",
+          "rows": 9
+        },
+        {
+          "competition": "Primeira Liga",
+          "rows": 7
+        }
+      ],
+      "limitations": [
+        "Seven-day sample only",
+        "Fixture observations only; no team performance, lineups, injuries or match statistics verified by this run"
+      ]
+    },
+    "spl_fantasy_mirror": {
+      "retrieval_at_utc": "2026-11-23T23:28:58Z",
+      "fixture_rows": 306,
+      "unique_source_fixture_ids": 306,
+      "duplicate_source_fixture_ids": 0,
+      "duplicate_natural_keys": 0,
+      "missing_kickoff_utc": 0,
+      "future_dated_candidates": 201,
+      "finished_rows": 104,
+      "unknown_status_rows": 202,
+      "future_rows_at_23_00_utc": 99,
+      "future_rows_at_00_00_utc": 18,
+      "manifest_last_run_utc": "2026-11-21T02:34:22.157593Z",
+      "manifest_age_days_at_retrieval": 2.87,
+      "limitations": [
+        "Manifest reports event-status unavailable",
+        "finished=false remains unknown, not scheduled",
+        "117 future rows use concentrated 23:00Z or 00:00Z times; treat these as unresolved placeholder-like times until independently reconciled"
+      ]
+    },
+    "sportsevents24": {
+      "retrieval_at_utc": "2026-11-23T23:26:09Z",
+      "fixture_rows": 9,
+      "requests": 1,
+      "unique_provider_event_ids": 9,
+      "duplicate_provider_event_ids": 0,
+      "duplicate_natural_keys": 0,
+      "missing_kickoff_utc": 0,
+      "timezone": "Asia/Riyadh",
+      "timezone_confidence": "high",
+      "lifecycle_status": "unknown for all 9",
+      "provider_updated_at_utc": "2026-11-10T02:04:52.095627Z",
+      "provider_update_age_days_at_retrieval": 13.89,
+      "api_usage": {
+        "requests_used": 1,
+        "requests_remaining_daily": 99,
+        "records_remaining_monthly": 4991
+      },
+      "limitations": [
+        "Provider category upcoming is not an official fixture lifecycle state",
+        "Provider last-updated timestamp is about 13.9 days older than retrieval",
+        "Keep quarantine-only pending current official-calendar reconciliation"
+      ]
+    }
+  },
+  "combined_run_diagnostics": {
+    "run_id": 45289548764,
+    "steps_succeeded": 3,
+    "evidence_files_available": 1,
+    "evidence_files_missing": 4,
+    "provider_request_counts": null,
+    "record_counts": null,
+    "current_season_coverage": {
+      "competitions_observed": 22,
+      "competition_dataset_cells": 352,
+      "present_unverified_cells": 94,
+      "missing_cells": 258,
+      "verified_cells": 0,
+      "normalized_rows": {
+        "fixtures": 0,
+        "results": 0,
+        "match_statistics": 0,
+        "standings": 0,
+        "team_performance": 0,
+        "teams": 0
+      }
+    },
+    "limitation": "The run manifest marks both OpenFootball and OpenLigaDB steps successful, but request/record counters are null and four expected evidence files are missing. The coverage matrix is not proof of verified or normalized coverage."
+  },
+  "governance": {
+    "all_collections_private_quarantine_or_source_observation_only": true,
+    "canonical_ingestion_performed": false,
+    "training_performed": false,
+    "prediction_performed": false,
+    "model_readiness_flags_enabled": false,
+    "redistribution_performed": false,
+    "policy_snapshot_note": "The Collect Football Data run used commit 7f6828d1ca1ebcf200b4bb3f23960f0461140c3c, before PR #573 was merged. Its embedded source-control table still shows the superseded operation lists and must not be treated as the current policy."
+  },
+  "follow_up": [
+    "Keep all five source datasets out of production training and prediction until their competition-level data-readiness checks pass.",
+    "Reconcile OpenLigaDB UCL coverage and lifecycle semantics; retain its other competition observations as unverified candidates.",
+    "Reconcile SPL future kickoff placeholder-like times and obtain a current manifest/status signal.",
+    "Reconcile the nine Saudi fixtures against the latest official SPL calendar because provider updated_at values are about 13.9 days old.",
+    "Improve Collect Football Data instrumentation so provider request counts, row counts and all expected evidence files are emitted.",
+    "Review possible duplicate OpenLigaDB retrieval between the combined Collect Football Data workflow and the dedicated OpenLigaDB quarantine workflow."
+  ]
+}
