@@ -22,6 +22,7 @@ concurrency:
 
 jobs:
   verify-release:
+    if: github.event_name != 'pull_request'
     name: Download and verify 11footy Premier League release
     runs-on: ubuntu-latest
     timeout-minutes: 20
