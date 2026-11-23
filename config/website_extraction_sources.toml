@@ -1,0 +1,26 @@
+# Extraction permissions are also gated by config/source_controls.json.
+# These policies allow raw-document capture only; they do not authorize promotion,
+# model training, or prediction use.
+[[sources]]
+source_id = "openfootball"
+allowed_hosts = ["raw.githubusercontent.com"]
+robots_url = "https://raw.githubusercontent.com/robots.txt"
+min_interval_seconds = 2
+max_response_bytes = 2000000
+timeout_seconds = 20
+max_attempts = 3
+cache_ttl_seconds = 300
+operation = "collection"
+output_subdir = "openfootball"
+
+[[sources]]
+source_id = "openligadb"
+allowed_hosts = ["api.openligadb.de"]
+robots_url = "https://api.openligadb.de/robots.txt"
+min_interval_seconds = 30
+max_response_bytes = 2000000
+timeout_seconds = 25
+max_attempts = 3
+cache_ttl_seconds = 300
+operation = "collection"
+output_subdir = "openligadb"
