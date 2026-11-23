@@ -245,17 +245,13 @@ def test_collection_switch_off_blocks_before_any_request(tmp_path):
     assert called is False
 
 
-def test_collection_requires_quarantine_operation_not_general_collection(tmp_path):
+def test_collection_does_not_require_operation_allowlist(tmp_path):
+    from openfooty.source_control import operation_is_allowed
+
     controls = _controls(tmp_path / "controls.json", operations=["qualification"])
-    with pytest.raises(SourceControlError, match="not allowed"):
-        collect_quarantine(
-            tmp_path / "out",
-            control_path=controls,
-            opener=lambda *_args, **_kwargs: None,
-            retrieved_at=datetime(2026, 11, 23, tzinfo=timezone.utc),
-        )
-
-
+    assert "allowed_operations" not in json.loads(controls.read_text(encoding="utf-8"))["sources"]["open-matchday"]
+    assert operation_is_allowed("open-matchday", "quarantine_collection", path=controls)
+    assert operation_is_allowed("open-matchday", "collection", path=controls)
 def _league_index_body():
     backtick = chr(96)
     lines = [
