@@ -480,14 +480,19 @@
             45191209209,
             45192774626
           ],
-          "competition_count": 3,
           "fixture_count_per_run": 741,
+          "competition_count_per_run": 3,
           "prior_allowlist": [
             "esp-segunda",
             "ita-serie-b",
             "fra-ligue-2"
           ],
-          "note": "These are the only live Open-matchday quarantine rows captured so far; the expanded 18-target allowlist has not yet run."
+          "run_outcomes": {
+            "45191209209": "collection_and_artifact_upload_succeeded",
+            "45192774626": "collection_and_artifact_upload_succeeded_but_snapshot_diff_failed"
+          },
+          "weekly_budget_blocked_run": 45193181932,
+          "note": "Both budgeted runs fetched 741 fixture rows from the same three allowlisted competitions. The third attempt was blocked by the two-run weekly cap. The expanded 18-target allowlist has not yet run."
         }
       },
       "implementation": {
