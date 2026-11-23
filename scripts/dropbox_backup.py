@@ -1,6 +1,14 @@
 """Rights-gated Dropbox backup of explicitly allowlisted project reports."""
 from __future__ import annotations
-import argparse, hashlib, json, os, sys, urllib.error, urllib.parse, urllib.request, zipfile
+import argparse
+import hashlib
+import json
+import os
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+import zipfile
 from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath
 from typing import Any
