@@ -68,3 +68,18 @@ The 22 November repository screen found no 2026/27 current-season files for Segu
 **Layer 4 remains IN PROGRESS.** This checkpoint improves rights controls but adds zero qualified fixture sources and zero verified competitions. The remaining Layer 4 gates are still: verified upcoming fixtures, complete provenance, independent identity/kickoff reconciliation, and conflict reporting across the target coverage required by the project tracker.
 
 Next source-qualification work must prioritise a source with an explicit reuse grant covering automated fixture collection and retention, identifiable upstream lineage, and current-season coverage. No permission request should be sent without explicit project-owner authorization.
+
+
+## Retained fixture-artifact audit — 22 November 2026
+
+The retained main collection artifact `openfooty-csv-45052786035` was independently re-opened in this review. ZIP SHA-256: `6a60f79fc185bfc8bd51014b6d205da1609997139c5a3a3bef1596dee2c106b6` (matches the previously recorded artifact digest).
+
+- 2,916 OpenFootball fixture rows across eight configured 2026/27 competitions; 441 completed-result rows.
+- 1,959 fixture rows have kickoff dates after 23 November 2026. They are **future-date observations**, not verified scheduled states.
+- All 1,959 future-date rows have blank timezone values; 1,462 also have no local kickoff time. No venue is populated in the fixture snapshot.
+- All 2,916 rows retain a source URL, UTC retrieval timestamp, parser version and record hash. The JSON feed supplies no source-native fixture ID in this adapter output, so `source_record_id` is blank; the engine's generated fixture key is not misrepresented as a provider ID.
+- Zero duplicate generated fixture IDs and zero duplicate competition/season/ordered-team/date keys were found in this snapshot.
+- All future-date rows carry `result_not_reported`; this is not a distinct `scheduled` status and does not distinguish postponed, cancelled or live fixtures.
+- The 441 result rows are stale for the configured 21-day threshold: every competition's latest reported result is 20 September 2026 (63 days old at retrieval on 22 November).
+
+This confirms useful fixture-catalogue extraction and substantial provenance, but it does not pass Layer 4's verified-upcoming-fixture gate. Timezone and kickoff-time gaps, status semantics, stale results and absence of independent full-coverage reconciliation remain open. No artifact rows were altered or promoted.
