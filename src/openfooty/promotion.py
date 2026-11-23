@@ -1,7 +1,9 @@
 """Explicit, fail-closed promotion boundary for quarantined observations."""
 from __future__ import annotations
 
+import hashlib
 from collections.abc import Mapping
+from pathlib import Path
 from typing import Any
 
 from .activity_gate import ActivityGateError, require_records_activity
@@ -21,21 +23,20 @@ def validate_promotion_batch(
     """Validate provenance, authorization and natural-key conflicts before any write."""
     authorization_records: list[dict[str, str]] = []
     total = 0
+    keys = {
+        "competitions": ("competition_id",),
+        "seasons": ("season_id",),
+        "teams": ("team_id",),
+        "fixtures": ("fixture_id",),
+        "results": ("fixture_id",),
+    }
     for dataset, records in records_by_dataset.items():
-        existing = existing_by_dataset.get(dataset, [])
-        keys = {
-            "competitions": ("competition_id",),
-            "seasons": ("season_id",),
-            "teams": ("team_id",),
-            "fixtures": ("fixture_id",),
-            "results": ("fixture_id",),
-        }
         if dataset not in keys:
             raise PromotionError(f"Unsupported canonical dataset: {dataset}")
         key_fields = keys[dataset]
         existing_by_key = {
             tuple(str(row.get(field, "") or "") for field in key_fields): row
-            for row in existing
+            for row in existing_by_dataset.get(dataset, [])
         }
         seen: dict[tuple[str, ...], Mapping[str, Any]] = {}
         for index, record in enumerate(records):
@@ -80,11 +81,23 @@ def promote_staged_observations(
     envelopes: list[Mapping[str, Any]],
     store: Any,
     *,
+    staging_root: str | Path,
     control_path: str | None = None,
 ) -> dict[str, Any]:
-    """Promote only after whole-batch authorization and conflict validation succeed."""
+    """Promote only after raw-evidence integrity, authorization and conflict checks."""
+    root = Path(staging_root).resolve()
     records_by_dataset: dict[str, list[Mapping[str, Any]]] = {}
     for envelope in envelopes:
+        raw_path = (root / str(envelope.get("raw_payload_path", ""))).resolve()
+        if not raw_path.is_relative_to(root):
+            raise PromotionError("Raw evidence path escapes the staging directory")
+        try:
+            raw_bytes = raw_path.read_bytes()
+        except OSError as error:
+            raise PromotionError(f"Raw evidence is unavailable: {raw_path}") from error
+        if hashlib.sha256(raw_bytes).hexdigest() != envelope.get("payload_sha256"):
+            raise PromotionError("Raw evidence SHA-256 does not match staged manifest")
+
         provider_id = envelope.get("provider_source_id")
         expected_registry_id = registry_source_id(provider_id) if isinstance(provider_id, str) else None
         if not expected_registry_id or envelope.get("registry_source_id") != expected_registry_id:
@@ -94,12 +107,12 @@ def promote_staged_observations(
         if envelope.get("canonical_ingestion") is not False:
             raise PromotionError("Staged observation must not claim prior canonical ingestion")
         for dataset, records in envelope.get("normalized_records", {}).items():
+            for record in records:
+                if record.get("source_id") != provider_id:
+                    raise PromotionError("Normalized record source_id does not match its staged envelope")
             records_by_dataset.setdefault(dataset, []).extend(records)
 
-    existing = {
-        dataset: store.read(dataset)
-        for dataset in records_by_dataset
-    }
+    existing = {dataset: store.read(dataset) for dataset in records_by_dataset}
     decision = validate_promotion_batch(
         records_by_dataset, existing, control_path=control_path
     )
@@ -110,7 +123,7 @@ def promote_staged_observations(
         "fixtures": ("fixture_id",),
         "results": ("fixture_id",),
     }
-    # The entire batch is preflighted before the first canonical write.
+    # Whole-batch authorization and conflict checks finish before the first write.
     for dataset, records in records_by_dataset.items():
         store.upsert(dataset, records, key_fields[dataset])
     return {**decision, "write_performed": True}
