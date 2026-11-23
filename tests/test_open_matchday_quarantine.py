@@ -41,8 +41,11 @@ class _FakeResponse:
     status = 200
     headers = {"Content-Type": "text/csv; charset=utf-8"}
 
-    def __init__(self, body):
+    def __init__(self, body, *, status=200, headers=None):
         self.body = body
+        self.status = status
+        if headers is not None:
+            self.headers = headers
 
     def read(self, size=-1):
         return self.body if size < 0 else self.body[:size]
@@ -159,6 +162,43 @@ def test_parser_rejects_wrong_schema_and_duplicate_fixture_identity():
         )
 
 
+
+
+def test_collection_records_partial_capture_without_overwriting_baseline(tmp_path):
+    controls = _controls(tmp_path / "controls.json")
+
+    def opener(request, timeout=25):
+        url = request.full_url
+        if url == LEAGUE_INDEX_URL:
+            return _FakeResponse(_league_index_body())
+        if url == DISCLAIMER_URL:
+            return _FakeResponse(b"# Publisher disclaimer snapshot\n")
+        if url == SOURCE_FILES[0]["url"]:
+            return _FakeResponse(
+                b"fixture file unavailable",
+                status=404,
+                headers={"Content-Type": "text/plain"},
+            )
+        index = next(i for i, item in enumerate(SOURCE_FILES) if item["url"] == url)
+        return _FakeResponse(_csv(home=f"Home {index}", away=f"Away {index}"))
+
+    result = collect_quarantine(
+        tmp_path / "out",
+        control_path=controls,
+        opener=opener,
+        retrieved_at=datetime(2026, 11, 23, 12, 0, tzinfo=timezone.utc),
+    )
+    report = json.loads(
+        (tmp_path / "out" / "fixtures.json").read_text(encoding="utf-8")
+    )
+    assert result["decision"] == "QUARANTINE_COLLECTION_PARTIAL"
+    assert result["fixture_count"] == 17
+    assert len(result["failed_competitions"]) == 1
+    assert report["collection_status"] == "partial"
+    assert report["failed_competitions"][0]["http_status"] == 404
+    assert len(report["raw_files"]) == 17
+    assert len(report["error_files"]) == 1
+    assert report["canonical_ingestion"] is False
 
 def test_collection_stops_if_publisher_upstream_registry_changes(tmp_path):
     controls = _controls(tmp_path / "controls.json")
@@ -277,6 +317,7 @@ def test_collects_only_eighteen_allowlisted_target_fixture_files_to_quarantine(
     assert len(SOURCE_FILES) == 18
     assert len(calls) == 20
     assert set(calls) == expected_urls
+    assert result["decision"] == "QUARANTINE_COLLECTION_CAPTURED"
     assert result["fixture_count"] == 18
     assert result["publisher_requests_attempted"] == 20
     assert result["upstream_provider_requests_attempted"] == 0
