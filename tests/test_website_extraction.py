@@ -145,6 +145,7 @@ def test_retries_only_transient_http_errors(tmp_path: Path):
 def test_loads_unique_configured_sources():
     config = Path(__file__).resolve().parents[1] / "config" / "website_extraction_sources.toml"
     policies = load_source_policies(config)
-    assert set(policies) == {"openfootball", "openligadb"}
+    assert set(policies) == {"openfootball", "openligadb", "statsbomb"}
     assert policies["openfootball"].allowed_hosts == ("raw.githubusercontent.com",)
     assert policies["openligadb"].allowed_hosts == ("api.openligadb.de",)
+    assert policies["statsbomb"].operation == "noncommercial_research"
