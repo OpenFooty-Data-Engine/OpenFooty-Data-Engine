@@ -1,12 +1,26 @@
 # OpenFooty Data Engine — Progress Tracker
 
+## Layer 2 completion — public website extraction (23 November 2026)
+
+**Layer 2 is COMPLETE for the exact objectives and acceptance criteria in the project specification.**
+
+- PR [#472](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/pull/472) merged to `main` as `305f22cd34fac0c44baab006b908491ab50fcd6a`.
+- The shared extractor supports JSON, JSON-LD and HTML tables; exact raw-byte preservation and SHA-256 manifests; robots.txt checks; HTTPS and exact-host allowlists; same-host redirect enforcement; request pacing; bounded transient retries; timeouts; response-size limits; and timestamped failure reports.
+- The runnable command is `openfooty-extract-public-source`. Source-specific operations are checked against `config/source_controls.json`.
+- PR validation workflow [#45125396428](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45125396428) passed **552 tests** and Ruff.
+- Post-merge Tests workflow [#45125481308](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45125481308) passed the full suite and its live source smoke. The smoke extracted two independent permitted source families, each with HTTP 200: OpenFootball 2026/27 Premier League JSON (55,359 bytes; SHA-256 `bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2`) and the StatsBomb Open Data competition catalogue (34,887 bytes; SHA-256 `e6cd42f5d8956d6aa30fb917ce8d4c3b3df1879a93f02f8feba820930a6971fa`). The StatsBomb extraction was catalogue metadata only; no historical match/event data was imported.
+- Retained evidence artifact: [openfooty-live-source-smoke-45125481308](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45125481308/artifacts/14794884906), artifact ID `14794884906`, ZIP SHA-256 `d59f09233e1cd1af935802e270b3ad05bf0506b8b715b80f0cac1bd36fa46887`. The archive was downloaded and inspected; both raw payloads and sidecar metadata are present. Both manifests preserve `UNVERIFIED` and explicitly deny canonical ingestion, training and prediction.
+- OpenLigaDB remains quarantine-only and is not counted as an independent source because its upstream lineage is unresolved. Rights-held competition targets were not reclassified or enabled. No SportsAPI Pro request was made.
+
+Layer 2 completion is limited to extraction capability. It does not establish data accuracy, current-season coverage beyond the sampled OpenFootball file, rights to downstream use, or prediction readiness.
+
 ## Layer 3 completion — target registry and observed coverage (23 November 2026)
 
 PR [#471](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/pull/471) implements the complete Layer 3 acceptance scope from `PROJECT_GUIDELINES.md`: all 20 target competitions are explicitly configured; each has a unique internal competition ID and season ID; each has a written source assessment and supporting evidence references; and the runnable `openfooty target-coverage-report` command separates configured targets from rows actually observed in a local current-season CSV snapshot. Matching uses explicit IDs only, never fuzzy names. The report distinguishes no observations, unverified observations, held/mixed observations, stale/mixed observations and cells explicitly marked verified.
 
 CI for PR #471 passed **542 tests** and `ruff check .` (`All checks passed`). Tests include the 20-entry registry, unique IDs, documented evidence, strict explicit-ID matching, configured-vs-observed separation, held/stale/verified states, missing-target behavior, and end-to-end CLI report generation against an empty snapshot. The empty-snapshot CLI test correctly emits all 20 configured targets with zero observed competitions.
 
-The source discovery baseline remains **15/20 candidate competitions**, not 20/20 qualified sources or verified coverage. Rights-held and manual-reference-only targets remain blocked from automated collection; stale and quarantined sources remain unpromoted. Layer 3 completion closes configuration, source-assessment documentation and coverage reporting only. Layers 2, 4 and later retain their independent acceptance gates. No provider API request or source-control change was made.
+The source discovery baseline remains **15/20 candidate competitions**, not 20/20 qualified sources or verified coverage. Rights-held and manual-reference-only targets remain blocked from automated collection; stale and quarantined sources remain unpromoted. Layer 3 completion closes configuration, source-assessment documentation and coverage reporting only. Layer 2 is now complete for its extraction-layer acceptance criteria; Layers 4 and later retain their independent acceptance gates. No provider API request or source-control change was made.
 
 
 Last reconciled: 2026-11-23 (UTC; PRs #456–#466 merged; 07:00 EAT schedule configured; no post-merge natural main collection run visible at 07:25 EAT)
