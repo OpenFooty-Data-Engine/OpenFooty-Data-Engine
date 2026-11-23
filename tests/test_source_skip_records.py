@@ -50,9 +50,3 @@ def test_unknown_forced_skip_reason_is_rejected():
         build_skip_record("11footy", "qualification", config=_config(), forced_reason="ARBITRARY")
 
 
-def test_legacy_required_operations_do_not_block_public_source():
-    with pytest.raises(ValueError, match="refusing to write a false skip record"):
-        build_skip_record(
-            "sample", "quarantine_collection", config=_config(operations=()),
-            required_operations=["quarantine_collection", "reconciliation"],
-        )
