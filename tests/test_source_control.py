@@ -146,3 +146,33 @@ def test_downstream_use_requires_status_and_explicit_operation_allowlist(tmp_pat
     assert not operation_is_allowed("example", "prediction", path=path)
     with pytest.raises(SourceControlError, match="not allowed"):
         require_source_operation("example", "prediction", path=path)
+
+
+@pytest.mark.parametrize(
+    ("source_id", "operation", "expected_allowed"),
+    [
+        ("rfef_segunda", "discovery", True),
+        ("rfef_segunda", "qualification", False),
+        ("rfef_segunda", "quarantine_collection", False),
+        ("rfef_segunda", "collection", False),
+        ("lega_b_serie_b", "discovery", False),
+        ("lega_b_serie_b", "collection", False),
+        ("lfp_ligue_2", "quarantine_collection", False),
+        ("lfp_ligue_2", "training", False),
+        ("saudi_pro_league", "qualification", False),
+        ("saudi_pro_league", "collection", False),
+        ("caf_afcon_2027", "discovery", True),
+        ("caf_afcon_2027", "qualification", False),
+        ("caf_afcon_2027", "prediction", False),
+    ],
+)
+def test_current_season_gap_sources_remain_fail_closed(source_id, operation, expected_allowed):
+    from pathlib import Path
+
+    controls = Path(__file__).resolve().parents[1] / "config" / "source_controls.json"
+    assert operation_is_allowed(source_id, operation, path=controls) is expected_allowed
+    if expected_allowed:
+        require_source_operation(source_id, operation, path=controls)
+    else:
+        with pytest.raises(SourceControlError):
+            require_source_operation(source_id, operation, path=controls)
