@@ -1,3 +1,11 @@
+## OpenFootball eight-competition official schedule audit (23 November 2026)
+
+A broader manual audit examined 90 future-date rows across eight competitions. Official schedules were available for 62 rows; 28 remain unverified (18 Championship rows not covered by the EFL selected-TV list and 10 Serie A Matchday 13 rows not independently reconciled). Of the 62 official comparisons, 54 ordered team pairings matched and 8 conflicted; 21 dates conflicted, 17 of 52 populated clock values conflicted, 10 source times were missing, and all 90 timezone identifiers were null.
+
+The most serious issues are competition-specific: **Primeira Liga 0/7 pairings** matched the official Matchday 12 schedule; **Serie A** has a stale Juventus–Venezia date and a Monza–Fiorentina time conflict; **Premier League** has eight kickoff conflicts in ten rows; **LaLiga** has six date conflicts and ten missing times. Bundesliga, Ligue 1 and Eredivisie each passed their small date/clock samples, but timezone identifiers were absent. EFL's six selected TV fixtures matched, while 18 other Championship rows remain unverified.
+
+OpenFootball remains CC0 and collection-enabled, but the eight competitions are not uniformly reliable. Primeira Liga and the checked Serie A sample are held from downstream use pending revalidation. Full evidence: `docs/OPENFOOTBALL_EIGHT_COMPETITION_RECONCILIATION_2026-11-23.md` and `diagnostics/openfootball_eight_competition_official_reconciliation_2026-11-23.json`.
+
 ## OpenFootball four-competition schedule reconciliation (23 November 2026)
 
 A second pass over the 23 November OpenFootball artifact compared **38** future fixtures across Premier League, Bundesliga, LaLiga and Ligue 1 with official league schedules. All **38/38 ordered team pairings** matched. Kickoff fields did not:
