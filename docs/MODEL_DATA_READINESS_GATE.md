@@ -16,7 +16,7 @@
 ## Operational rule
 
 - Publicly accessible data is permitted for private training, evaluation and prediction without a source-specific operation allowlist.
-- Global/per-source OFF switches and HELD/REJECTED source statuses block execution.
+- Global/per-source OFF switches block execution. HELD/REJECTED and other lifecycle labels do not block private use.
 - Quarantine is not a model-use prohibition. A quarantined dataset can be used in a controlled model run once its relevant data-readiness checks pass and its `model_readiness.training` or `model_readiness.prediction` flag is true.
 - A failed check excludes the affected source, competition or field from that model run. It does not erase the source or its raw evidence.
 - Do not promote data into canonical production storage merely because it was used in an experimental model run.
@@ -24,4 +24,4 @@
 
 ## Per-run record
 
-Every source starts with `model_readiness.training=false` and `model_readiness.prediction=false`. Set a flag true only after the relevant source/competition/field checks above pass. Every training or prediction run should record run ID and timestamp UTC; model and feature-code versions; source snapshot IDs and payload hashes; competitions, seasons and fixture cutoff; rows/features included and excluded, with reasons; leakage checks and validation split; evaluation metrics and calibration; prediction probabilities and eventual result linkage.
+Every source starts with `model_readiness.training=false` and `model_readiness.prediction=false`. Set a flag true after the relevant source/competition/field checks above pass. The flag is a technical data-quality gate, not a permission approval. Every training or prediction run should record run ID and timestamp UTC; model and feature-code versions; source snapshot IDs and payload hashes; competitions, seasons and fixture cutoff; rows/features included and excluded, with reasons; leakage checks and validation split; evaluation metrics and calibration; prediction probabilities and eventual result linkage.
