@@ -110,6 +110,12 @@ def promote_staged_observations(
             for record in records:
                 if record.get("source_id") != provider_id:
                     raise PromotionError("Normalized record source_id does not match its staged envelope")
+                if record.get("source_url") != envelope.get("source_url"):
+                    raise PromotionError("Normalized record source URL does not match its staged envelope")
+                if record.get("retrieved_at_utc") != envelope.get("retrieved_at_utc"):
+                    raise PromotionError("Normalized record retrieval time does not match its staged envelope")
+                if not str(record.get("parser_version", "")).strip():
+                    raise PromotionError("Normalized record is missing parser version provenance")
             records_by_dataset.setdefault(dataset, []).extend(records)
 
     existing = {dataset: store.read(dataset) for dataset in records_by_dataset}
