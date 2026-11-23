@@ -577,46 +577,105 @@ def collect_quarantine(
     index_entries = parse_league_index(index_path.read_text(encoding="utf-8-sig"))
     source_registry_snapshot = _validate_source_registry(SOURCE_FILES, index_entries)
 
+    failed_competitions: list[dict] = []
+    error_files: list[dict] = []
+
     for source_file in SOURCE_FILES:
         source_control.require_source_operation(
             SOURCE_ID, "quarantine_collection", path=control
         )
-        status, body, headers = _fetch(source_file["url"], opener=opener)
-        if status != 200:
-            raise RuntimeError(
-                f"{source_file['competition_id']} source returned HTTP {status}"
-            )
-        if not body:
-            raise ValueError(
-                f"{source_file['competition_id']} source returned an empty payload"
-            )
+        competition_id = source_file["competition_id"]
+        try:
+            status, body, headers = _fetch(source_file["url"], opener=opener)
+        except Exception as error:
+            failed_competitions.append({
+                "competition_id": competition_id,
+                "source_url": source_file["url"],
+                "failure_type": "transport_or_response_error",
+                "http_status": None,
+                "error": f"{type(error).__name__}: {error}",
+            })
+            continue
+
         payload_hash = hashlib.sha256(body).hexdigest()
-        fixtures, summary = parse_fixture_csv(
-            body,
-            source_file=source_file,
-            retrieved_at=retrieved_at,
-            payload_sha256=payload_hash,
-        )
+        if status != 200:
+            error_file = None
+            if body:
+                error_name = f"{competition_id}_http_{status}_{payload_hash[:12]}.body"
+                error_path = output / "errors" / error_name
+                error_path.parent.mkdir(parents=True, exist_ok=True)
+                error_path.write_bytes(body)
+                error_file = f"errors/{error_name}"
+                error_files.append({
+                    "competition_id": competition_id,
+                    "path": error_file,
+                    "bytes": len(body),
+                    "sha256": payload_hash,
+                })
+            failed_competitions.append({
+                "competition_id": competition_id,
+                "source_url": source_file["url"],
+                "failure_type": "http_error",
+                "http_status": status,
+                "body_bytes": len(body),
+                "body_sha256": payload_hash,
+                "raw_error_file": error_file,
+            })
+            continue
+        if not body:
+            failed_competitions.append({
+                "competition_id": competition_id,
+                "source_url": source_file["url"],
+                "failure_type": "empty_payload",
+                "http_status": status,
+            })
+            continue
+
         raw_name = (
-            f"{source_file['competition_id']}_fixtures_2627_{payload_hash[:12]}.csv"
+            f"{competition_id}_fixtures_2627_{payload_hash[:12]}.csv"
         )
         raw_path = raw_dir / raw_name
         raw_path.write_bytes(body)
+        raw_file_record = {
+            "competition_id": competition_id,
+            "path": f"raw/{raw_name}",
+            "bytes": len(body),
+            "sha256": payload_hash,
+        }
+        raw_files.append(raw_file_record)
+
+        try:
+            fixtures, summary = parse_fixture_csv(
+                body,
+                source_file=source_file,
+                retrieved_at=retrieved_at,
+                payload_sha256=payload_hash,
+            )
+        except Exception as error:
+            failed_competitions.append({
+                "competition_id": competition_id,
+                "source_url": source_file["url"],
+                "failure_type": "parse_error",
+                "http_status": status,
+                "body_bytes": len(body),
+                "body_sha256": payload_hash,
+                "raw_file": raw_file_record["path"],
+                "error": f"{type(error).__name__}: {error}",
+            })
+            continue
+
         summary["raw_file"] = f"raw/{raw_name}"
         summary["response_headers"] = headers
         summaries.append(summary)
-        raw_files.append(
-            {
-                "competition_id": source_file["competition_id"],
-                "path": f"raw/{raw_name}",
-                "bytes": len(body),
-                "sha256": payload_hash,
-            }
-        )
         all_fixtures.extend(fixtures)
 
     report = {
         "report_id": "open_matchday_quarantine_collection",
+        "collection_status": (
+            "complete"
+            if not failed_competitions and len(summaries) == len(SOURCE_FILES)
+            else "partial"
+        ),
         "generated_at_utc": retrieved_at.isoformat().replace("+00:00", "Z"),
         "source_id": SOURCE_ID,
         "season": SEASON,
@@ -641,6 +700,8 @@ def collect_quarantine(
         "publisher_metadata_files": metadata_files,
         "source_registry_snapshot": source_registry_snapshot,
         "raw_files": raw_files,
+        "error_files": error_files,
+        "failed_competitions": failed_competitions,
         "competitions": summaries,
         "fixture_count": len(all_fixtures),
         "fixtures": all_fixtures,
@@ -664,13 +725,19 @@ def collect_quarantine(
     )
     return {
         "source_id": SOURCE_ID,
-        "decision": "QUARANTINE_COLLECTION_CAPTURED",
+        "decision": (
+            "QUARANTINE_COLLECTION_CAPTURED"
+            if not failed_competitions and len(summaries) == len(SOURCE_FILES)
+            else "QUARANTINE_COLLECTION_PARTIAL"
+        ),
         "publisher_requests_attempted": len(SOURCE_FILES) + len(metadata_files),
         "upstream_provider_requests_attempted": 0,
         "fixture_count": len(all_fixtures),
         "publisher_metadata_files": metadata_files,
         "source_registry_snapshot": source_registry_snapshot,
         "raw_files": raw_files,
+        "error_files": error_files,
+        "failed_competitions": failed_competitions,
         "output_dir": str(output),
         "canonical_ingestion": False,
         "prediction_use_authorized": False,
@@ -679,14 +746,15 @@ def collect_quarantine(
     }
 
 
-def main() -> None:
+def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", default="data/quarantine/open-matchday")
     parser.add_argument("--control-path")
     args = parser.parse_args()
     result = collect_quarantine(args.output_dir, control_path=args.control_path)
     print(json.dumps(result, indent=2))
+    return 0 if result["decision"] == "QUARANTINE_COLLECTION_CAPTURED" else 1
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
