@@ -96,8 +96,8 @@
         "required": [
           "source_id",
           "enabled",
-          "allowed_operations",
-          "rights_status"
+          "rights_status",
+          "project_permission"
         ],
         "additionalProperties": false,
         "properties": {
@@ -107,14 +107,12 @@
           "enabled": {
             "type": "boolean"
           },
-          "allowed_operations": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
           "rights_status": {
             "type": "string"
+          },
+          "project_permission": {
+            "type": "string",
+            "const": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION"
           }
         }
       }
