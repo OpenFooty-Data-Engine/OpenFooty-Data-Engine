@@ -1368,6 +1368,26 @@
             "matchups_and_kickoff_times_matching": 11
           },
           "decision": "Flag all 51 kickoff differences and 55 status gaps for review; do not automatically overwrite OpenFootball with 11footy because 11footy remains technical-test-only and its upstream rights/lineage are unresolved."
+        },
+        "epl_matchday12_official_reconciliation_2026_11_23": {
+          "workflow_run_id": 45116552452,
+          "artifact_id": 14792225839,
+          "artifact_zip_sha256": "a1caf21d9d14b78405afe865c68b673220d7f34421c0bea2c9ff8fa6bee025e2",
+          "fixtures_csv_sha256": "fdee9ca316208afe168bc171b36c607c5a66cb8c9971594471e12eec8f66045d",
+          "teams_csv_sha256": "309b1d6b44946236d18a34dd2c34bb26e42007cd6d0547b0b7a86acaf42be4e5",
+          "retrieved_at_utc": "2026-11-23T05:15:17.538843Z",
+          "official_sources": [
+            "https://www.premierleague.com/en/news/4725574",
+            "https://www.premierleague.com/en/news/4675097/all-380-fixtures-for-season-2026-27"
+          ],
+          "matchday": "Matchday 12",
+          "sample_rows": 10,
+          "ordered_team_pairings_matched": 10,
+          "date_and_clock_exact_matches": 2,
+          "date_and_time_conflicts": 7,
+          "time_only_conflicts": 1,
+          "timezone_identifiers_present": 0,
+          "decision": "All ten ordered pairings matched official schedule, but 8/10 kickoff observations conflict; all timezone fields are null. Keep source fixture times unverified and do not auto-correct."
         }
       },
       "implementation": {
@@ -1381,7 +1401,9 @@
       ],
       "freshness": {
         "status": "LIVE_FIXTURE_CATALOGUE_PRESENT_RESULTS_STALE",
-        "evidence": "Latest live smoke run 45200027313 retrieved eight 2026/27 OpenFootball files and 2,916 fixture rows into quarantine. Latest completed result is 2026-09-20 (64 days old); 516 past-dated rows have no full-time score and 1,959 future-date candidates remain status unknown."
+        "evidence": "Latest live smoke run 45200027313 retrieved eight 2026/27 OpenFootball files and 2,916 fixture rows into quarantine. Latest completed result is 2026-09-20 (64 days old); 516 past-dated rows have no full-time score and 1,959 future-date candidates remain status unknown.",
+        "latest_completed_result_age_days": 64,
+        "epl_fixture_time_validation": "10-row Matchday 12 sample: only 2/10 source date/clock observations match official Premier League amendments; 8 conflicts; timezone missing on all ten."
       },
       "provenance": {
         "status": "PARTIAL",
