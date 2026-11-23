@@ -122,10 +122,10 @@ def test_artifact_reconciliation_keeps_missing_timezone_unverified(tmp_path):
     assert comparison["reconciliation"]["status_counts"]["AMBIGUOUS_DUPLICATE_PAIRING"] == 0
     assert comparison["openfootball_timezone_coverage"]["timezone_present_count"] == 0
     sample_case = comparison["reconciliation"]["cases"][0]
-    assert sample_case["left"]["status"] == "unknown"
-    assert sample_case["right"]["status"] == "unknown"
-    assert sample_case["right"]["status_basis"] == "match_finished_flag_false_status_unclassified"
-    assert sample_case["right"]["future_kickoff_candidate"] is True
+    assert sample_case["openfootball"]["status"] == "unknown"
+    assert sample_case["openligadb"]["status"] == "unknown"
+    assert sample_case["openligadb"]["status_basis"] == "match_finished_flag_false_status_unclassified"
+    assert sample_case["openligadb"]["future_kickoff_candidate"] is True
     assert sample_case["openfootball"]["source_record_id_kind"] == "normalized_fixture_id_not_provider_native_id"
     assert sample_case["openfootball"]["record_hash"] == "hash-0"
     assert report["comparisons"][1]["reconciliation"]["status_counts"]["KICKOFF_UNVERIFIABLE"] == 18
