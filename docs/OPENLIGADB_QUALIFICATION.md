@@ -7,9 +7,9 @@ On 2026-11-17 the project owner explicitly authorized expansion from website-onl
 ## Live catalogue evidence
 
 The corrected probe in GitHub Actions run `44053171617` parsed all four documented lower-camel-case catalogue fields for all 88 returned catalogue rows and found 88 distinct shortcuts. Of the seven configured target shortcuts, the 2026 catalogue contained:
-- Premier League (`pl`): 380 matches, 100 finished flags/result rows, 280 future fixtures with explicit UTC kickoffs.
-- La Liga (`la1`): 380 matches, 109 finished flags/result rows, 261 future fixtures with explicit UTC kickoffs.
-- Bundesliga (`bl1`): 306 matches, 81 finished flags/result rows, 225 future fixtures with explicit UTC kickoffs.
+- Premier League (`pl`): 380 matches, 100 finished flags/result rows, 280 future-kickoff candidates with explicit UTC kickoffs (not confirmed scheduled statuses).
+- La Liga (`la1`): 380 matches, 109 finished flags/result rows, 261 future-kickoff candidates with explicit UTC kickoffs (not confirmed scheduled statuses).
+- Bundesliga (`bl1`): 306 matches, 81 finished flags/result rows, 225 future-kickoff candidates with explicit UTC kickoffs (not confirmed scheduled statuses).
 - Serie A (`it1`), Ligue 1 (`fr1`), Eredivisie (`nl1`) and Primeira Liga (`pt1`) were absent from that catalogue response.
 
 These are provider-returned counts, not independently verified fixture or score counts.
@@ -198,3 +198,14 @@ The adapter's recurring collection target list now matches the 12 target shortcu
 The collector now reports configured, catalogue-present and catalogue-missing shortcuts separately. It retrieves full-season provider-native match payloads for every present target when the current-group change marker changes (or `--force` is used), preserving all result slots and source IDs in the quarantined observation dataset. This is an expansion of observation coverage, not a data-quality or rights promotion.
 
 Known holds remain active: La Liga roster contamination, UEFA duplicate/conflicting result rows, and World Cup `Unknown` result semantics. All rows remain unverified and outside canonical fixtures/results, standings, training and prediction. OpenLigaDB's documented API does not provide the detailed possession, shooting, passing, defensive or player datasets; those categories must be supplied by other eligible sources.
+
+
+## Fixture status semantics — corrected 2026-11-23
+
+The observed OpenLigaDB match payload exposes `matchIsFinished` as a boolean, but the inspected payload does not expose a separate status field that distinguishes scheduled, postponed, cancelled or live matches. The normalizer therefore now applies only these defensible states:
+
+- `matchIsFinished=true` → `status=completed`.
+- `matchIsFinished=false` → `status=unknown`; it is not inferred to mean scheduled.
+- `future_kickoff_candidate=true` is a separate observation only when the timezone-aware UTC kickoff is later than the collection timestamp and `matchIsFinished=false`. It is a candidate for upcoming review, not a confirmed scheduled status.
+
+The prior normalizer incorrectly labelled every unfinished match as `scheduled`. The 23 November retained artifacts therefore contain a derived status label, not a provider-supplied schedule status. The historical artifacts are preserved unchanged; future artifacts use the corrected semantics. This leaves postponed/cancelled/live identification unresolved and keeps the Layer 4 status acceptance gate open.
