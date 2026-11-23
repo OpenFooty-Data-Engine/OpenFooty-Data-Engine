@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "milestone": "P1",
-  "title": "Machine-readable source capability and operation matrix",
+  "title": "Machine-readable source capability and readiness matrix",
   "generated_at_utc": "2026-11-23",
   "baseline_ref": "main",
   "baseline_commit": "f827355d8daab426f98cd8896df654301beaed50",
-  "purpose": "Separate provider-advertised capabilities from observed evidence, implementation state, access restrictions, freshness, provenance, and permitted downstream use. This is an evidence register, not an activation list.",
+  "purpose": "Separate provider-advertised capabilities from observed evidence, implementation state, access restrictions, freshness, provenance, and model readiness. Public accessibility grants blanket private-use permission; this is an evidence and readiness register, not an activation list.",
   "interpretation": {
     "advertised": "Capability described by the source or its documentation; not independently proven.",
     "observed": "Capability or record counts actually inspected in retained project evidence.",
     "implementation_status": "Whether an OpenFooty adapter or bounded qualification workflow exists.",
-    "model_use": "Current project permission based on the recorded source and upstream restrictions; unknown means blocked.",
+    "model_use": "Public accessibility permits private model use under project policy; technical readiness determines which observations enter a model run.",
     "unknown_values": "Unknown, unverified, or not inspected values must remain explicit and must not be treated as zero or as permission."
   },
   "sources": [
@@ -124,10 +124,10 @@
         "evidence": "The signed archive hash and release metadata are preserved. VDF 1 uses dataset-owned match IDs and supplies no upstream provider names or row-level source URLs. The detached Ed25519 signature is mathematically valid but signer identity is not independently authenticated. The manifest omits track-record.csv.gz and track-record.db. No second release is available to establish cadence."
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate and the exact operation is enabled. This is an operational quality/readiness hold, not a separate source-by-source rights approval."
+        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate. This is an operational quality/readiness hold, not a separate permission requirement."
       },
       "next_evidence": [
         "Authenticate the publisher signing-key fingerprint through an independent channel.",
@@ -183,10 +183,10 @@
         ]
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate and the exact operation is enabled. This is an operational quality/readiness hold, not a separate source-by-source rights approval."
+        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate. This is an operational quality/readiness hold, not a separate permission requirement."
       },
       "next_evidence": [
         "Identify upstream providers per competition and data type",
@@ -280,10 +280,10 @@
         ]
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate and the exact operation is enabled. This is an operational quality/readiness hold, not a separate source-by-source rights approval."
+        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate. This is an operational quality/readiness hold, not a separate permission requirement."
       },
       "next_evidence": [
         "Implement a resumable, competition-aware research downloader for every eligible StatsBomb open-data file category.",
@@ -382,10 +382,10 @@
         ]
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate and the exact operation is enabled. This is an operational quality/readiness hold, not a separate source-by-source rights approval."
+        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate. This is an operational quality/readiness hold, not a separate permission requirement."
       },
       "next_evidence": [
         "Keep this source out of upcoming-fixture discovery; assess separately for historical results only",
@@ -660,10 +660,10 @@
         ]
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate and the exact operation is enabled. This is an operational quality/readiness hold, not a separate source-by-source rights approval."
+        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate. This is an operational quality/readiness hold, not a separate permission requirement."
       },
       "next_evidence": [
         "Run the integrated 17-target quarantine collector on the next scheduled window and retain raw payload SHA-256 hashes in its private artifact.",
@@ -736,10 +736,10 @@
         "status": "UNKNOWN"
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate and the exact operation is enabled. This is an operational quality/readiness hold, not a separate source-by-source rights approval."
+        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate. This is an operational quality/readiness hold, not a separate permission requirement."
       },
       "next_evidence": [
         "Obtain maintainer-provided endpoint snapshots and lineage documentation",
@@ -830,10 +830,10 @@
         "evidence": "UEFA-owned match API host; team IDs identify FAME namespace. FAME is an identifier/administration system, not yet proven to be the event-data origin for every field."
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate and the exact operation is enabled. This is an operational quality/readiness hold, not a separate source-by-source rights approval."
+        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate. This is an operational quality/readiness hold, not a separate permission requirement."
       },
       "next_evidence": [
         "Run live CI qualification with the source switch ON and OFF",
@@ -903,10 +903,10 @@
         "evidence": "Publisher states that volunteers manually maintain fixture/result data and that the site is not linked to football associations."
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate and the exact operation is enabled. This is an operational quality/readiness hold, not a separate source-by-source rights approval."
+        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate. This is an operational quality/readiness hold, not a separate permission requirement."
       },
       "next_evidence": [
         "Request the publisher's dedicated API access and written scope/quote at info@voetbalinbelgie.be.",
@@ -1041,10 +1041,10 @@
         "evidence": "Publisher states registered users manually enter match data and third-party database imports are not used."
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate and the exact operation is enabled. This is an operational quality/readiness hold, not a separate source-by-source rights approval."
+        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate. This is an operational quality/readiness hold, not a separate permission requirement."
       },
       "next_evidence": [
         "Run hourly quarantine collection and compare raw hashes/freshness",
@@ -1210,10 +1210,10 @@
         ]
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate and the exact operation is enabled. This is an operational quality/readiness hold, not a separate source-by-source rights approval."
+        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate. This is an operational quality/readiness hold, not a separate permission requirement."
       },
       "next_evidence": [
         "Clarify whether meta.total_count represents all season fixtures or the default current UTC window and validate pagination without exceeding public-demo limits.",
@@ -1633,10 +1633,10 @@
         "evidence": "Source URL, retrieval timestamp, parser version 2, payload SHA-256 and stable generated fixture IDs are retained. OpenFootball supplies no provider-native source_record_id, per-row record_hash, venue or timezone in this sample; cross-source identity, schedule status and completeness remain under review."
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate and the exact operation is enabled. This is an operational quality/readiness hold, not a separate source-by-source rights approval."
+        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate. This is an operational quality/readiness hold, not a separate permission requirement."
       },
       "next_evidence": [
         "Recheck all configured 2026-27 file timestamps and result freshness",
@@ -1785,10 +1785,10 @@
         "status": "PUBLISHER_IDENTIFIED; REUSE_RIGHTS_UNRESOLVED"
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate and the exact operation is enabled. This is an operational quality/readiness hold, not a separate source-by-source rights approval."
+        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate. This is an operational quality/readiness hold, not a separate permission requirement."
       },
       "next_evidence": [
         "Obtain express reuse rights covering automated collection and retention",
@@ -1834,10 +1834,10 @@
         "status": "PUBLISHER_IDENTIFIED; REUSE_PERMISSION_MISSING"
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate and the exact operation is enabled. This is an operational quality/readiness hold, not a separate source-by-source rights approval."
+        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate. This is an operational quality/readiness hold, not a separate permission requirement."
       },
       "next_evidence": [
         "Obtain written authorization from Lega B and resolve third-party rights",
@@ -1881,10 +1881,10 @@
         "status": "PUBLISHER_IDENTIFIED; REUSE_PERMISSION_MISSING"
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate and the exact operation is enabled. This is an operational quality/readiness hold, not a separate source-by-source rights approval."
+        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate. This is an operational quality/readiness hold, not a separate permission requirement."
       },
       "next_evidence": [
         "Obtain written permission covering automated access, collection, retention and intended downstream use",
@@ -1960,10 +1960,10 @@
         "evidence": "Official SPL schedule and revised PDF are identified. Five OpenFootAPI sample rows matched the official MW13 schedule, but the aggregator's underlying feed is labelled FotMob Unlicensed-Beta and the SPL terms require written permission for automated collection/reuse. No row-level provider permission evidence exists."
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate and the exact operation is enabled. This is an operational quality/readiness hold, not a separate source-by-source rights approval."
+        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate. This is an operational quality/readiness hold, not a separate permission requirement."
       },
       "next_evidence": [
         "Do not automate collection or retain/reuse SPL fixture records until explicit written permission is granted.",
@@ -2041,10 +2041,10 @@
         "status": "PUBLISHER_IDENTIFIED; FINALS_MATCH_SCHEDULE_NOT_YET_PUBLISHED; REUSE_RIGHTS_UNRESOLVED"
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate and the exact operation is enabled. This is an operational quality/readiness hold, not a separate source-by-source rights approval."
+        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate. This is an operational quality/readiness hold, not a separate permission requirement."
       },
       "next_evidence": [
         "Monitor CAF for final draw date/location in March 2027.",
@@ -2104,10 +2104,10 @@
         ]
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate and the exact operation is enabled. This is an operational quality/readiness hold, not a separate source-by-source rights approval."
+        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate. This is an operational quality/readiness hold, not a separate permission requirement."
       },
       "next_evidence": [
         "Obtain a user-authorized free API key without sharing it in chat",
@@ -2228,10 +2228,10 @@
         ]
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate and the exact operation is enabled. This is an operational quality/readiness hold, not a separate source-by-source rights approval."
+        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate. This is an operational quality/readiness hold, not a separate permission requirement."
       },
       "next_evidence": [
         "Establish record-level upstream source and rights",
@@ -2429,10 +2429,10 @@
         ]
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate and the exact operation is enabled. This is an operational quality/readiness hold, not a separate source-by-source rights approval."
+        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate. This is an operational quality/readiness hold, not a separate permission requirement."
       },
       "next_evidence": [
         "Run the daily Saudi quarantine workflow and preserve raw response SHA-256, usage counters and response headers.",
@@ -2524,10 +2524,10 @@
         "evidence": "Adapter preserves ESPN event ID, league slug, request URL, UTC kickoff, team IDs, venue, status type and retrieval timestamp."
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate and the exact operation is enabled. This is an operational quality/readiness hold, not a separate source-by-source rights approval."
+        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate. This is an operational quality/readiness hold, not a separate permission requirement."
       },
       "next_evidence": [
         "Inspect the first daily quarantine artifact and confirm it establishes the baseline.",
@@ -2614,10 +2614,10 @@
         "evidence": "README identifies official Fantasy SPL API as upstream. MIT covers code; data notice attributes underlying data to league/providers. Raw CSV and manifest hashes are retained."
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT",
-        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate and the exact operation is enabled. This is an operational quality/readiness hold, not a separate source-by-source rights approval."
+        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate. This is an operational quality/readiness hold, not a separate permission requirement."
       },
       "next_evidence": [
         "Inspect first scheduled artifact and verify both payload hashes.",
