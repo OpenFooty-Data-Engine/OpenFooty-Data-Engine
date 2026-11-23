@@ -66,7 +66,7 @@ Other ESPN competitions remain excluded or unverified: LaLiga timezone basis unr
 ## Required next evidence
 
 1. Inspect the next two daily OpenFootball runs: first run must establish a baseline; second run must produce a real comparison. Verify openfootball_fixture_change_report.json.
-2. Inspect the expanded 17-target Open-matchday quarantine run after 30 November 2026 05:17 UTC. Validate all per-file source metadata and hashes; do not promote the data.
+2. Inspect the expanded 17-target Open-matchday quarantine run after 29 November 2026 22:40 UTC (30 November 2026 01:40 EAT). Validate all per-file source metadata and hashes; do not promote the data.
 3. Recheck the official CAF AFCON 2027 finals schedule when published; do not substitute qualifier fixtures.
 4. Recheck DFL Matchday 24 exact scheduling after the week beginning 21 December 2026; adjudicate the nine differences only against the official schedule.
 5. Find a source with documented rights for Saudi Pro League fixtures, or retain the current held/manual-reference disposition. No permission requests have been sent.
@@ -119,7 +119,7 @@ The live OpenLigaDB 2026 catalogue showed that the Champions League shortcut is 
 
 ## Project-owner public-accessibility decision — 23 November 2026
 
-The project owner has directed that public accessibility is blanket permission for OpenFooty use. Open-matchday's public GitHub CSV collector has therefore been re-enabled for **quarantine collection** across its 17 allowlisted target competitions. The source-control state is `QUARANTINE_ONLY`, the individual switch is ON, and `quarantine_collection` is permitted. The existing twice-weekly schedule and two-runs-per-ISO-week budget remain in force; the next scheduled window is 26 November 2026 at 05:17 UTC.
+The project owner has directed that public accessibility is blanket permission for OpenFooty use. Open-matchday's public GitHub CSV collector has therefore been re-enabled for **quarantine collection** across its 17 allowlisted target competitions. The source-control state is `QUARANTINE_ONLY`, the individual switch is ON, and `quarantine_collection` is permitted. The existing twice-weekly schedule and two-runs-per-ISO-week budget remain in force; the next scheduled window is 25 November 2026 at 22:40 UTC (26 November 2026 01:40 EAT).
 
 This is a collection activation, not a data-quality acceptance. No direct upstream provider requests are made. No technical access controls are bypassed. All observations remain private quarantine evidence for 30 days. The source's upstream declarations are retained as provenance metadata.
 
