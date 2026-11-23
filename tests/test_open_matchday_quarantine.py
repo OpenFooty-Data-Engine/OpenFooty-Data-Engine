@@ -203,6 +203,7 @@ def test_collection_records_partial_capture_without_overwriting_baseline(tmp_pat
     assert len(report["error_files"]) == 1
     assert report["canonical_ingestion"] is False
 
+
 def test_collection_stops_if_publisher_upstream_registry_changes(tmp_path):
     controls = _controls(tmp_path / "controls.json")
     calls = []
@@ -321,12 +322,12 @@ def test_collects_only_seventeen_allowlisted_target_fixture_files_to_quarantine(
     assert len(calls) == 19
     assert set(calls) == expected_urls
     assert result["decision"] == "QUARANTINE_COLLECTION_CAPTURED"
-    assert result["fixture_count"] == 18
+    assert result["fixture_count"] == 17
     assert result["publisher_requests_attempted"] == 19
     assert result["upstream_provider_requests_attempted"] == 0
     assert payload["publisher_requests_attempted"] == 19
     assert payload["competition_files_expected"] == 17
-    assert payload["competition_files_collected"] == 16
+    assert payload["competition_files_collected"] == 17
     assert payload["competition_files_failed"] == 0
     assert len(payload["publisher_metadata_files"]) == 2
     assert len(payload["source_registry_snapshot"]) == 17
