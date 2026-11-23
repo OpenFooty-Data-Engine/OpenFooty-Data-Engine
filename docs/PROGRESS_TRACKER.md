@@ -1,5 +1,12 @@
 # OpenFooty Data Engine — Progress Tracker
 
+## Open-matchday restricted source activation (23 November 2026)
+
+The three second-division fixture feeds are now enabled in **QUARANTINE_ONLY** mode, rather than left as technical-test-only. The new collector is limited to the public GitHub fixture CSVs for Spanish Segunda, Italian Serie B and French Ligue 2. It is capped at two collection runs per ISO week, makes no direct calls to ESPN or fixturedownload, and stores raw/normalized evidence in private GitHub Actions artifacts for 30 days. The source is not connected to canonical ingestion, model evaluation, training, prediction or redistribution.
+
+The source publisher grants informational non-commercial use with attribution but states that upstream provider terms still apply. Therefore the source remains quarantine-only until row-level upstream lineage and provider-specific rights are resolved. Missing timezone/status fields remain unknown; `00:00` values remain unverified and are not treated as confirmed kickoff times. The first live run is triggered by the merge of the activation workflow; it must pass before any live-collection claim is made.
+
+
 ## Saudi Pro League and AFCON 2027 schedule refresh (23 November 2026)
 
 - **Saudi Pro League:** the official 2026/27 schedule announcement specifies 306 matches from 13 August 2026 to 29 May 2027. The revised official 10-page PDF includes matchweeks 13–21 and separate postponed-match sections. This is stronger discovery evidence than the earlier calendar announcement, but the SPL terms still prohibit automated systems without explicit written permission and restrict copying/reproduction/distribution without prior written consent. The source remains `HELD`, disabled, with no allowed operations. No automated request, collection or permission outreach occurred.
@@ -14,7 +21,7 @@ A bounded, read-only technical qualification inspected the publisher's 2026/27 f
 
 - Spanish Segunda División: 290 fixture rows, 22 distinct teams, dates 23 November 2026–30 May 2027, zero duplicate ordered (date, home, away) keys.
 - Italian Serie B: 260 fixture rows, 20 distinct teams, dates 24 November 2026–14 May 2027, zero duplicate ordered keys.
-- French Ligue 2: 191 fixture rows, 18 distinct teams, dates 23 November 2026–21 May 2027, zero duplicate ordered keys; 90 rows use 00:00 placeholder times.
+- French Ligue 2: 191 fixture rows, 18 distinct teams, dates 23 November 2026–21 May 2027, zero duplicate ordered keys; 90 rows contain 00:00 values whose kickoff validity is unverified.
 
 The CSV schema is only gw,date,time,home,away: it provides no provider-native fixture ID, timezone identifier or explicit fixture status. The publisher documents a fixed CET-1 time convention. Its own terms allow non-commercial use with attribution but explicitly state that upstream provider terms still apply; the league index attributes these samples to ESPN (Segunda and Serie B) and fixturedownload plus ESPN (Ligue 2). Row-level upstream lineage and source-specific reuse scope remain unresolved.
 

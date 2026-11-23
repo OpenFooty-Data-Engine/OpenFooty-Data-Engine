@@ -1,0 +1,198 @@
+import hashlib
+import json
+from datetime import datetime, timezone
+
+import pytest
+
+from openfooty.open_matchday_quarantine import (
+    SOURCE_FILES,
+    collect_quarantine,
+    parse_fixture_csv,
+)
+from openfooty.source_control import SourceControlError
+
+
+def _controls(path, *, enabled=True, operations=None):
+    payload = {
+        "schema_version": 1,
+        "global": {"enabled": True},
+        "sources": {
+            "open-matchday": {
+                "enabled": enabled,
+                "allowed_operations": operations or ["qualification", "quarantine_collection"],
+                "rights_status": "TEST",
+                "status": "QUARANTINE_ONLY",
+                "approved_use_scope": "quarantine collection only",
+            }
+        },
+    }
+    path.write_text(json.dumps(payload), encoding="utf-8")
+    return path
+
+
+class _FakeResponse:
+    status = 200
+    headers = {"Content-Type": "text/csv; charset=utf-8"}
+
+    def __init__(self, body):
+        self.body = body
+
+    def read(self, size=-1):
+        return self.body if size < 0 else self.body[:size]
+
+    def getcode(self):
+        return self.status
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_args):
+        return None
+
+
+def _csv(home="Home FC", away="Away FC", time="19:00", date="2026-11-29"):
+    return (
+        "gw,date,time,home,away\n"
+        f"17,{date},{time},{home},{away}\n"
+    ).encode("utf-8")
+
+
+def test_parser_preserves_missing_status_id_and_timezone_and_hashes_row():
+    retrieved = datetime(2026, 11, 23, 12, 0, tzinfo=timezone.utc)
+    source_file = SOURCE_FILES[0]
+    body = _csv(time="00:00")
+    payload_hash = hashlib.sha256(body).hexdigest()
+    fixtures, summary = parse_fixture_csv(
+        body,
+        source_file=source_file,
+        retrieved_at=retrieved,
+        payload_sha256=payload_hash,
+    )
+    row = fixtures[0]
+    assert row["source_record_id"] is None
+    assert row["source_record_id_status"] == "not_provided_by_source"
+    assert row["status"] == "unknown"
+    assert row["status_basis"] == "source_file_has_no_status_field"
+    assert row["kickoff_local_time"] is None
+    assert row["kickoff_timezone_id"] is None
+    assert row["kickoff_utc"] is None
+    assert row["kickoff_time_quality"] == "unverified_00_00"
+    assert row["future_date_candidate"] is True
+    assert row["fixture_id_basis"] == "generated_competition_season_home_away_hash"
+    assert len(row["record_hash"]) == 64
+    assert summary["unverified_00_00_count"] == 1
+    assert summary["unknown_status_count"] == 1
+
+
+def test_fixture_id_is_stable_when_kickoff_date_changes():
+    retrieved = datetime(2026, 11, 23, 12, 0, tzinfo=timezone.utc)
+    source_file = SOURCE_FILES[0]
+    first, _ = parse_fixture_csv(
+        _csv(date="2026-11-29"),
+        source_file=source_file,
+        retrieved_at=retrieved,
+        payload_sha256="a" * 64,
+    )
+    second, _ = parse_fixture_csv(
+        _csv(date="2026-12-06"),
+        source_file=source_file,
+        retrieved_at=retrieved,
+        payload_sha256="b" * 64,
+    )
+    assert first[0]["fixture_id"] == second[0]["fixture_id"]
+    assert first[0]["record_hash"] != second[0]["record_hash"]
+
+
+def test_parser_rejects_wrong_schema_and_duplicate_fixture_identity():
+    retrieved = datetime(2026, 11, 23, 12, 0, tzinfo=timezone.utc)
+    with pytest.raises(ValueError, match="header mismatch"):
+        parse_fixture_csv(
+            b"date,time,home,away\n",
+            source_file=SOURCE_FILES[0],
+            retrieved_at=retrieved,
+            payload_sha256="a" * 64,
+        )
+    duplicate = (
+        "gw,date,time,home,away\n"
+        "17,2026-11-29,19:00,Home FC,Away FC\n"
+        "18,2026-12-06,19:00,Home FC,Away FC\n"
+    ).encode()
+    with pytest.raises(ValueError, match="duplicate generated fixture identity"):
+        parse_fixture_csv(
+            duplicate,
+            source_file=SOURCE_FILES[0],
+            retrieved_at=retrieved,
+            payload_sha256="a" * 64,
+        )
+
+
+def test_collection_switch_off_blocks_before_any_request(tmp_path):
+    controls = _controls(tmp_path / "controls.json", enabled=False)
+    called = False
+
+    def opener(*_args, **_kwargs):
+        nonlocal called
+        called = True
+        raise AssertionError("network must not be called")
+
+    with pytest.raises(SourceControlError, match="source switch is OFF"):
+        collect_quarantine(
+            tmp_path / "out",
+            control_path=controls,
+            opener=opener,
+            retrieved_at=datetime(2026, 11, 23, tzinfo=timezone.utc),
+        )
+    assert called is False
+
+
+def test_collection_requires_quarantine_operation_not_general_collection(tmp_path):
+    controls = _controls(tmp_path / "controls.json", operations=["qualification"])
+    with pytest.raises(SourceControlError, match="not allowed"):
+        collect_quarantine(
+            tmp_path / "out",
+            control_path=controls,
+            opener=lambda *_args, **_kwargs: None,
+            retrieved_at=datetime(2026, 11, 23, tzinfo=timezone.utc),
+        )
+
+
+def test_collects_only_three_allowlisted_fixture_files_to_quarantine(tmp_path):
+    controls = _controls(tmp_path / "controls.json")
+    calls = []
+
+    def opener(request, timeout=25):
+        calls.append(request.full_url)
+        index = next(i for i, item in enumerate(SOURCE_FILES) if item["url"] == request.full_url)
+        return _FakeResponse(_csv(home=f"Home {index}", away=f"Away {index}"))
+
+    retrieved = datetime(2026, 11, 23, 12, 0, tzinfo=timezone.utc)
+    result = collect_quarantine(
+        tmp_path / "out",
+        control_path=controls,
+        opener=opener,
+        retrieved_at=retrieved,
+    )
+    payload = json.loads((tmp_path / "out" / "fixtures.json").read_text(encoding="utf-8"))
+    assert len(calls) == 3
+    assert set(calls) == {item["url"] for item in SOURCE_FILES}
+    assert result["fixture_count"] == 3
+    assert result["publisher_requests_attempted"] == 3
+    assert result["upstream_provider_requests_attempted"] == 0
+    assert payload["canonical_ingestion"] is False
+    assert payload["prediction_use_authorized"] is False
+    assert payload["training_use_authorized"] is False
+    assert payload["redistribution_authorized"] is False
+    assert payload["storage_boundary"] == "quarantine_only"
+    assert len(list((tmp_path / "out" / "raw").glob("*.csv"))) == 3
+    assert all(row["status"] == "unknown" for row in payload["fixtures"])
+
+
+def test_retrieval_time_must_be_timezone_aware(tmp_path):
+    controls = _controls(tmp_path / "controls.json")
+    with pytest.raises(ValueError, match="retrieved_at must be timezone-aware"):
+        collect_quarantine(
+            tmp_path / "out",
+            control_path=controls,
+            opener=lambda *_args, **_kwargs: None,
+            retrieved_at=datetime(2026, 11, 23, 12, 0),
+        )

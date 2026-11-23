@@ -1,0 +1,15 @@
+from pathlib import Path
+
+
+def test_open_matchday_workflow_is_twice_weekly_and_quarantine_only():
+    workflow = Path(".github/workflows/collect-open-matchday-quarantine.yml").read_text(
+        encoding="utf-8"
+    )
+    collector = Path("src/openfooty/open_matchday_quarantine.py").read_text(encoding="utf-8")
+    assert 'cron: "17 5 * * 1"' in workflow
+    assert 'cron: "17 5 * * 4"' in workflow
+    assert "--max-runs-per-week 2" in workflow
+    assert "openfooty.open_matchday_quarantine" in workflow
+    assert 'require_source_operation(SOURCE_ID, "quarantine_collection"' in collector
+    assert "workflow_dispatch:" in workflow
+    assert "retention-days: 30" in workflow
