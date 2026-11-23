@@ -1296,3 +1296,28 @@ OpenLigaDB and Voetbal in België collection entry points now request `quarantin
 - Authorized promotion uses the single multi-dataset transaction API after whole-batch rights and conflict checks.
 - This provides recoverable commit/rollback, not simultaneous multi-file visibility to concurrent readers. A transactional database remains preferable for concurrent production access.
 - No source permission changes, live provider collection, or record promotion occurred.
+
+
+## Layer 4 continuation checkpoint — 23 November 2026
+
+Layer 4 remains **IN PROGRESS**. The following evidence and safeguards were added on `main`:
+
+- [PR #541](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/pull/541) — OpenFootAPI qualification is manual-only, requires a fresh per-run eligibility input, and no longer publishes raw response/fixture-row artifacts.
+- [PR #544](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/pull/544) — TheSportsDB returned one Premier League next-event record (Brentford v Everton) matching the official 20:00 GMT schedule. Its timestamp has no timezone offset, and its record exposes an API-Football upstream ID; no source promotion.
+- [PR #545](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/pull/545) — restricted OpenFootAPI raw artifact 14830757537 was deleted; cleanup run [#45216439795](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45216439795) completed successfully and the artifact endpoint returned 404. Only sanitized aggregate qualification metadata remains in `diagnostics/openfootapi_bounded_qualification_sanitized_summary_2026-11-23.json`.
+- [PR #546](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/pull/546) — full OpenFootball 2026/27 EPL pairing check: 380/380 ordered pairings matched the Premier League's official schedule; among 379 unambiguous pairs, 46 dates differed and 333 matched; 67/67 same-date explicit kickoff comparisons matched. The official article itself duplicated Liverpool v Brighton on 24 and 25 October. No date was automatically corrected and no row-level official schedule payload was retained.
+- [PR #547](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/pull/547) — API-Sports/API-Football terms were added to TheSportsDB's upstream rights review. TheSportsDB remains `TECHNICAL_TEST_ONLY`; no upstream licence or rights-holder permission is documented.
+- [PR #548](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/pull/548) — no-cost source screen: API Ninjas Free is ineligible for persistent fixtures because caching/storing is prohibited; football-data.org remains discovery-only pending data-reuse rights; Sportmonks remains discovery-only pending account entitlement and per-competition upstream rights. No new API calls, accounts, secrets or paid trials were used.
+
+The relevant PR test/lint workflows passed, and post-merge Tests run [#45218396225](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45218396225) passed.
+
+### Remaining Layer 4 acceptance blockers
+
+1. **Competition coverage:** only eight current-season OpenFootball JSON competitions have an eligible CC0 source family. The 2026/27 `football.json` mirror contains the same eight, not an independent expansion. Required lower-division, Saudi and AFCON coverage remains incomplete.
+2. **Kickoff/date conflicts:** 46 EPL date differences remain unresolved; one official-page duplicate remains flagged. Other competition-specific date/time conflicts and missing times remain open. Do not infer reschedules.
+3. **Lifecycle status:** reliable source evidence for live, postponed and cancelled states is still missing across the required competitions. Unknown must remain unknown.
+4. **Change detection:** the next two naturally scheduled full OpenFootball runs must establish a baseline and then a genuine snapshot comparison. Do not dispatch or rerun workflows to simulate this.
+5. **Future publication:** CAF has not published the AFCON 2027 finals draw/match schedule; DFL has not yet published exact Bundesliga Matchday 24 dates/kickoffs (announced window: week beginning 21 December 2026).
+6. **Rights/provenance:** 11footy, OpenFootAPI, SportsEvents24, TheSportsDB, OpenLigaDB and other candidates remain held or qualification-only where upstream rights, lineage or intended use are unresolved. No source promotion or canonical ingestion is authorized.
+
+The consolidated acceptance checklist is `docs/LAYER4_COMPLETION_CHECKLIST.md`. The daily Layer 4 completion watch is scheduled to inspect new natural runs and official schedule publications. Do not mark Layer 4 complete until all 20-target coverage, provenance, lifecycle status, kickoff-conflict, duplicate-detection and live-change-detection criteria are evidenced.
