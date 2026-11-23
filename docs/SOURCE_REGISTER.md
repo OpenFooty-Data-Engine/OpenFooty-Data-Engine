@@ -2,7 +2,7 @@
 
 Last reviewed: 2026-11-18
 
-This register distinguishes data feeds that have a clear reuse grant from ordinary sports websites whose automated-access and reuse rules still need review. A public URL is not, by itself, permission to crawl or republish its contents.
+OpenFooty project-owner policy: public accessibility is blanket permission for source discovery and private collection/retention in the engine's research/quarantine datasets. This is an internal operating rule, not a legal opinion or an upstream licence. Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks or rate limits. Redistribution, commercial use, public release, model training and prediction use remain separate decisions. See [Public Accessibility Collection Policy](PUBLIC_ACCESSIBILITY_COLLECTION_POLICY.md).
 
 ## Candidate A — OpenFootball public-domain datasets
 
