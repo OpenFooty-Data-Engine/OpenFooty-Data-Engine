@@ -23,7 +23,10 @@ def _controls(path, *, enabled=True, operations=None):
         "sources": {
             "open-matchday": {
                 "enabled": enabled,
-                "allowed_operations": operations or ["qualification", "quarantine_collection"],
+                "allowed_operations": operations or [
+                    "qualification",
+                    "quarantine_collection",
+                ],
                 "rights_status": "TEST",
                 "status": "QUARANTINE_ONLY",
                 "approved_use_scope": "quarantine collection only",
@@ -110,7 +113,10 @@ def test_fixture_id_is_stable_when_kickoff_date_changes():
 
 def test_fixture_id_uses_round_for_uefa_pairings():
     retrieved = datetime(2026, 11, 23, 12, 0, tzinfo=timezone.utc)
-    source_file = next(item for item in SOURCE_FILES if item["competition_id"] == "uefa-champions-league")
+    source_file = next(
+        item for item in SOURCE_FILES
+        if item["competition_id"] == "uefa-champions-league"
+    )
     first, _ = parse_fixture_csv(
         _csv(date="2026-11-29"),
         source_file=source_file,
@@ -125,7 +131,10 @@ def test_fixture_id_uses_round_for_uefa_pairings():
         payload_sha256="b" * 64,
     )
     assert first[0]["fixture_id"] != second[0]["fixture_id"]
-    assert first[0]["fixture_id_basis"] == "generated_competition_season_round_home_away_hash"
+    assert (
+        first[0]["fixture_id_basis"]
+        == "generated_competition_season_round_home_away_hash"
+    )
 
 def test_parser_rejects_wrong_schema_and_duplicate_fixture_identity():
     retrieved = datetime(2026, 11, 23, 12, 0, tzinfo=timezone.utc)
@@ -235,7 +244,9 @@ def test_parse_league_index_preserves_upstream_source_and_fixture_spine():
     assert index["UEFA_1_champions-league"]["fixture_spine"] == "full season"
 
 
-def test_collects_only_eighteen_allowlisted_target_fixture_files_to_quarantine(tmp_path):
+def test_collects_only_eighteen_allowlisted_target_fixture_files_to_quarantine(
+    tmp_path,
+):
     controls = _controls(tmp_path / "controls.json")
     calls = []
 
@@ -245,7 +256,10 @@ def test_collects_only_eighteen_allowlisted_target_fixture_files_to_quarantine(t
         if url == LEAGUE_INDEX_URL:
             return _FakeResponse(_league_index_body())
         if url == DISCLAIMER_URL:
-            return _FakeResponse(b"# Publisher disclaimer snapshot\nUpstream provider terms remain applicable.\n")
+            return _FakeResponse(
+                b"# Publisher disclaimer snapshot\n"
+                b"Upstream provider terms remain applicable.\n"
+            )
         index = next(i for i, item in enumerate(SOURCE_FILES) if item["url"] == url)
         return _FakeResponse(_csv(home=f"Home {index}", away=f"Away {index}"))
 
@@ -256,8 +270,10 @@ def test_collects_only_eighteen_allowlisted_target_fixture_files_to_quarantine(t
         opener=opener,
         retrieved_at=retrieved,
     )
-    payload = json.loads((tmp_path / "out" / "fixtures.json").read_text(encoding="utf-8"))
-    expected_urls = {item["url"] for item in SOURCE_FILES} | {LEAGUE_INDEX_URL, DISCLAIMER_URL}
+    payload_path = tmp_path / "out" / "fixtures.json"
+    payload = json.loads(payload_path.read_text(encoding="utf-8"))
+    expected_urls = {item["url"] for item in SOURCE_FILES}
+    expected_urls.update({LEAGUE_INDEX_URL, DISCLAIMER_URL})
     assert len(SOURCE_FILES) == 18
     assert len(calls) == 20
     assert set(calls) == expected_urls
