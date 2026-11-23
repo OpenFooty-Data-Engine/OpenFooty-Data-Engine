@@ -63,12 +63,14 @@ jobs:
           git show "FETCH_HEAD:$report_path" > "$RUNNER_TEMP/openfooty-run-report.json"
           echo "path=$RUNNER_TEMP/openfooty-run-report.json" >> "$GITHUB_OUTPUT"
           echo "source_run_id=$source_run_id" >> "$GITHUB_OUTPUT"
+          echo "relative_path=$report_path" >> "$GITHUB_OUTPUT"
           echo "Found diagnostics report: $report_path"
       - name: Store collection summary and diagnostics in PostgreSQL
         env:
           OPENFOOTY_DATABASE_URL: ${{ secrets.OPENFOOTY_DATABASE_URL }}
           REPORT_PATH: ${{ steps.report.outputs.path }}
           SOURCE_RUN_ID: ${{ steps.report.outputs.source_run_id }}
+          REPORT_RELATIVE_PATH: ${{ steps.report.outputs.relative_path }}
         run: |
           set -euo pipefail
           if [ -z "$OPENFOOTY_DATABASE_URL" ]; then
@@ -77,4 +79,4 @@ jobs:
           fi
           python -m openfooty.metadata_sync \
             --report "$REPORT_PATH" \
-            --storage-uri "https://github.com/$GITHUB_REPOSITORY/blob/diagnostics-reports/$SOURCE_RUN_ID"
+            --storage-uri "https://github.com/$GITHUB_REPOSITORY/blob/diagnostics-reports/$REPORT_RELATIVE_PATH"
