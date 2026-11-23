@@ -57,7 +57,7 @@ Evidence references:
 - `docs/TARGET_SOURCE_COVERAGE_MATRIX_2026-11-18.md`
 - `docs/PROGRESS_TRACKER.md` (23 November 2026 source and fixture audits)
 - `docs/LAYER4_CURRENT_SEASON_SOURCE_RIGHTS_2026-11-23.md`
-- `docs/ESPN_FIXTURE_SOURCE_QUALIFICATION_2026-11-23.md`
+- `docs/ESPN_FIXTURE_SOURCE_QUALIFICATION_2026-11-24.md`
 - `docs/LAYER4_OPENLIGADB_UEFA_ENDPOINT_RECHECK_2026-11-23.md`
 - `config/source_controls.json`
 
