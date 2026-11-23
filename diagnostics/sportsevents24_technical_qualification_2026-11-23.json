@@ -4,7 +4,7 @@
   "review_date": "2026-11-23",
   "source": "SportsEvents24 anonymous beta API",
   "api_version": "1.2.0-beta",
-  "data_requests_attempted": 15,
+  "data_requests_attempted": 16,
   "catalogue_queries": [
     "GB limit50",
     "EN limit50",
@@ -84,7 +84,8 @@
     "Tournament catalogue pagination was not completed; first-page absence does not prove lack of coverage.",
     "Anonymous quota accounting was inconsistent between per-response usage objects and a later account endpoint read.",
     "Saudi catalogue returned both Roshn Saudi League and Saudi Pro League labels, so duplicate/alias tournament IDs require reconciliation.",
-    "Ligue 2 sample was 2/2 against official LFP schedule, but both timezone-confidence values were null and one event updatedAt was 22 days old."
+    "Ligue 2 sample was 2/2 against official LFP schedule, but both timezone-confidence values were null and one event updatedAt was 22 days old.",
+    "The updated_since test surfaced a recent reschedule but does not provide a deletion/cancellation feed."
   ],
   "decision": "TECHNICAL_TEST_ONLY; qualification-only; no raw fixture retention, recurring collection, canonical ingestion, redistribution, analytics, training or prediction approved",
   "raw_payload_retention": "No raw event payloads retained. Only aggregate counts and observed field-quality summaries are stored.",
@@ -112,5 +113,18 @@
       "https://ligue1.com/fr/articles/l1_article_5891-"
     ],
     "note": "Both fixtures match the LFP's official J13 programming; no raw payloads retained."
+  },
+  "incremental_update_test": {
+    "tournament_id": 101,
+    "updated_since": "2026-11-16T00:00:00Z",
+    "rows_returned": 1,
+    "returned_fixture": "FC Nantes–Grenoble Foot 38",
+    "returned_updated_at_utc": "2026-11-18T12:26:46.556632Z",
+    "official_reschedule_notice_date": "2026-11-16",
+    "official_rescheduled_local_kickoff": "20:45 Europe/Paris",
+    "older_sochaux_record_returned": false,
+    "deletion_or_cancellation_feed": false,
+    "raw_payload_retained": false,
+    "note": "The documented updated_since filter surfaced the recent reschedule; it does not detect removals/cancellations."
   }
 }
