@@ -477,7 +477,26 @@
           "upstream_source_registry_must_match_allowlist": true,
           "uefa_fixture_identity_includes_round": true,
           "storage_boundary": "quarantine_only",
-          "direct_upstream_provider_requests": 0
+          "direct_upstream_provider_requests": 0,
+          "target_competition_ids": [
+            "eng-premier-league",
+            "esp-la-liga",
+            "de-bundesliga",
+            "it-serie-a",
+            "fr-ligue-1",
+            "uefa-champions-league",
+            "uefa-europa-league",
+            "uefa-conference-league",
+            "eng-championship",
+            "sco-premiership",
+            "de-2-bundesliga",
+            "pt-primeira-liga",
+            "nl-eredivisie",
+            "esp-segunda-division",
+            "it-serie-b",
+            "fr-ligue-2",
+            "tr-super-lig"
+          ]
         },
         "prior_capture": {
           "workflow_runs": [
