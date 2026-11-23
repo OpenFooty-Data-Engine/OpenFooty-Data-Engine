@@ -15,7 +15,7 @@ _WEEKDAY_MONTH_DATE = re.compile(
 )
 _SCORE = re.compile(r"\s+(\d{1,2})-(\d{1,2})(?:\s+\((\d{1,2})-(\d{1,2})\))?\s*$")
 _SCORE_BETWEEN = re.compile(r"\s+(\d{1,2})-(\d{1,2})(?:\s+\((\d{1,2})-(\d{1,2})\))?\s+")
-_TIME = re.compile(r"^(\d{1,2}:\d{2})\s+(.+)$")
+_TIME = re.compile(r"^(\d{1,2}:\d{2})(?:\s+(UTC[+-]\d{1,2}(?::\d{2})?))?\s+(.+)$")
 
 
 def _stable_id(prefix: str, *parts: str) -> str:
@@ -70,14 +70,14 @@ class OpenFootballTextAdapter:
         current_round = ""
         seen_fixture_ids: set[str] = set()
 
-        def provenance(record_id: str = "") -> dict[str, str]:
+        def provenance(record_hash: str = "") -> dict[str, str]:
             return {
                 "source_id": self.source_id,
                 "source_url": source_url,
                 "retrieved_at_utc": retrieved_at_utc,
                 "parser_version": self.parser_version,
-                "source_record_id": record_id,
-                "record_hash": "",
+                "source_record_id": "",
+                "record_hash": record_hash,
             }
 
         for raw_line in text.splitlines():
@@ -95,6 +95,7 @@ class OpenFootballTextAdapter:
             if current_date is None:
                 continue
 
+            raw_record_hash = hashlib.sha256(raw_line.encode("utf-8")).hexdigest()
             venue = ""
             full_time: tuple[int, int] | None = None
             half_time: tuple[int, int] | None = None
@@ -131,7 +132,8 @@ class OpenFootballTextAdapter:
 
             time_match = _TIME.fullmatch(left.strip())
             kickoff_time = time_match.group(1) if time_match else ""
-            home_name = time_match.group(2).strip() if time_match else left.strip()
+            kickoff_timezone = (time_match.group(2) or "") if time_match else ""
+            home_name = time_match.group(3).strip() if time_match else left.strip()
 
             # A match line without two named teams is not a usable fixture.
             if not home_name or not away_name:
@@ -146,19 +148,23 @@ class OpenFootballTextAdapter:
                     "country": country,
                     "gender": "",
                     "age_group": "",
-                    **provenance(team_id),
+                    **provenance(
+                        hashlib.sha256(
+                            f"{raw_record_hash}|team|{team_name}".encode("utf-8")
+                        ).hexdigest()
+                    ),
                 }
 
-            fixture_id = _stable_id(
-                "openfootball:fixture",
+            fixture_parts = [
                 competition_id,
                 season_id,
                 current_date.isoformat(),
                 kickoff_time,
-                current_round,
-                home_name,
-                away_name,
-            )
+            ]
+            if kickoff_timezone:
+                fixture_parts.append(kickoff_timezone)
+            fixture_parts.extend([current_round, home_name, away_name])
+            fixture_id = _stable_id("openfootball:fixture", *fixture_parts)
             if fixture_id in seen_fixture_ids:
                 continue
             seen_fixture_ids.add(fixture_id)
@@ -170,11 +176,11 @@ class OpenFootballTextAdapter:
                 "away_team_id": away_id,
                 "kickoff_date": current_date.isoformat(),
                 "kickoff_time_local": kickoff_time,
-                "kickoff_timezone": "",
-                "status": "finished" if full_time is not None else "scheduled",
+                "kickoff_timezone": kickoff_timezone,
+                "status": "completed" if full_time is not None else "unknown",
                 "venue": venue,
                 "round": current_round,
-                **provenance(fixture_id),
+                **provenance(raw_record_hash),
             })
             if full_time is not None:
                 results.append({
@@ -184,7 +190,7 @@ class OpenFootballTextAdapter:
                     "half_time_home_score": str(half_time[0]) if half_time else "",
                     "half_time_away_score": str(half_time[1]) if half_time else "",
                     "result_status": "final",
-                    **provenance(fixture_id),
+                    **provenance(raw_record_hash),
                 })
 
         if not fixtures:
@@ -199,7 +205,7 @@ class OpenFootballTextAdapter:
                 "gender": "",
                 "age_group": "",
                 "is_active": "",
-                **provenance(competition_id),
+                **provenance(),
             }],
             "seasons": [{
                 "season_id": season_id,
@@ -208,7 +214,7 @@ class OpenFootballTextAdapter:
                 "start_date": min(date.fromisoformat(row["kickoff_date"]) for row in fixtures).isoformat(),
                 "end_date": max(date.fromisoformat(row["kickoff_date"]) for row in fixtures).isoformat(),
                 "is_current": "",
-                **provenance(season_id),
+                **provenance(),
             }],
             "teams": list(teams.values()),
             "fixtures": fixtures,
