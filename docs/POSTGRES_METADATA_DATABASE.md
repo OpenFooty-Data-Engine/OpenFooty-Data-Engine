@@ -4,64 +4,59 @@
 
 OpenFooty uses a separate PostgreSQL-compatible database for operational metadata. It is not shared with the football prediction application or its CockroachDB instance.
 
-The existing CSV repository remains the canonical, portable store for competitions, seasons, teams, fixtures, results, standings, statistics, and source observations. This first database milestone does not migrate, delete, rewrite, or promote any CSV data.
+The existing CSV repository remains the canonical, portable store for competitions, seasons, teams, fixtures, results, standings, statistics, and source observations. This database stores collection-run summaries, JSON diagnostic reports and backup archive metadata only. It does not store raw provider payloads, full CSV datasets, or backup archive bytes.
 
-The database stores:
-- collection-run summaries and source/metric counters;
-- JSON diagnostic and coverage reports, with deterministic SHA-256 hashes;
-- backup archive locations, sizes, manifests, and integrity hashes.
+A metadata row is not proof that a backup can be restored; restore verification remains a separate acceptance test.
 
-It does not store raw provider payloads, full CSV datasets, or backup archive bytes. Those remain in their existing file/artifact locations. A metadata row is not proof that a backup can be restored; restore verification remains a separate acceptance test.
+## Provider and credentials
 
-## Provider choice
+The implementation targets standard PostgreSQL and uses psycopg 3. The dedicated Neon project is `openfooty-data-engine`; the database is `openfooty`. Configure its pooled connection string only as the GitHub Actions repository secret `OPENFOOTY_DATABASE_URL`. Never commit or paste the URL into issues, pull requests, or source files. Do not reuse the prediction app's CockroachDB URL.
 
-The implementation targets standard PostgreSQL and uses psycopg 3. It is provider-neutral, so a separate free-tier PostgreSQL project can be selected later. No database account, paid plan, database, or secret is created by this code change.
+## Schema
 
-Do not reuse the prediction app's CockroachDB URL. Create a dedicated database/project for OpenFooty and store its connection string only as the GitHub Actions secret OPENFOOTY_DATABASE_URL (and as a local environment variable when running locally). Never commit or paste the URL into issues, pull requests, or source files.
+The versioned migration is `migrations/001_operational_metadata.sql` and creates:
 
-## Install and initialize
+- `collection_runs`: run status, timestamps, source controls and summary metrics;
+- `diagnostic_reports`: JSON report payloads, deterministic payload hashes and optional source URIs;
+- `backup_archives`: archive locations, sizes, manifests and integrity hashes.
+
+## Local use
 
 Install the optional database dependency:
 
     pip install -e ".[database]"
 
-Set OPENFOOTY_DATABASE_URL in the environment, then initialize the schema:
+Set `OPENFOOTY_DATABASE_URL` in the environment, then initialize/check the schema:
 
     python -c "from openfooty.metadata_db import initialize_database; initialize_database()"
-
-Check connectivity:
-
     python -c "from openfooty.metadata_db import check_database; print(check_database())"
 
-The migration is migrations/001_operational_metadata.sql. It is safe to run repeatedly because tables and indexes use IF NOT EXISTS.
+## Automated collection-report synchronisation
+
+The `Sync Operational Metadata` GitHub Actions workflow runs after `Collect Football Data` completes. It reads the already-published JSON report from the `diagnostics-reports` branch and writes:
+
+1. one collection-run summary to `collection_runs`;
+2. the full JSON diagnostics manifest and SHA-256 to `diagnostic_reports`.
+
+The run UUID is deterministic per GitHub run ID and attempt, so retrying the same workflow event upserts the same collection-run record. The report itself is append-only. The workflow can also be run manually with a completed collection run ID.
+
+This is metadata-only. It does not call football providers, change source switches, modify canonical CSV datasets, or promote observations.
 
 ## Python API
 
-- record_collection_run(...) upserts one run summary by UUID.
-- record_diagnostic_report(...) appends a JSON report and returns its report UUID.
-- record_backup_archive(...) appends an archive metadata row after validating the SHA-256 and byte size.
-- payload_sha256(...) calculates a stable hash of JSON report content.
+- `record_collection_run(...)` upserts one run summary by UUID.
+- `record_diagnostic_report(...)` appends a JSON report and returns its report UUID.
+- `record_backup_archive(...)` appends archive metadata after validating the SHA-256 and byte size.
+- `payload_sha256(...)` calculates a stable hash of JSON report content.
 
-These functions require the optional database extra and a configured connection URL. They do not silently fall back to a different database.
+These functions require the optional database extra and a configured connection URL. They do not silently fall back to another database.
 
 ## Dropbox retirement
 
-The Dropbox scheduled/manual workflows are removed in this change so they cannot keep attempting uploads. Existing Dropbox folders and credentials are not modified by GitHub code. After this pull request is merged, manually remove these repository Actions secrets if they still exist:
+The Dropbox scheduled/manual workflows were removed in PR #484. Existing Dropbox folders and credentials are not modified by GitHub code. Remove obsolete Dropbox Actions secrets manually only if they still exist; do not remove unrelated secrets.
 
-- DROPBOX_APP_KEY
-- DROPBOX_APP_SECRET
-- DROPBOX_AUTH_CODE
-- DROPBOX_REFRESH_TOKEN
+## Remaining acceptance work
 
-Do not remove any unrelated secrets.
-
-## Rollout sequence
-
-1. Merge the implementation after CI passes.
-2. Choose and create a separate PostgreSQL provider/project with a free plan, checking its current limits before creating it.
-3. Add OPENFOOTY_DATABASE_URL as a repository Actions secret.
-4. Initialize the schema and run a database connectivity check.
-5. Wire collection/report workflows to write operational metadata.
-6. Verify report retrieval and backup restore before relying on the database operationally.
-
-Current state: database adapter and schema are implemented in code; live database provisioning, connectivity, workflow integration, and restore testing are not yet complete.
+- Confirm the first post-merge metadata-sync workflow succeeds against Neon.
+- Verify collection-run and diagnostic-report rows exist for that run.
+- Verify backup archive registration and an actual backup restore separately before relying on the database operationally.
