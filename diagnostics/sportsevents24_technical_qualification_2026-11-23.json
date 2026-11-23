@@ -48,8 +48,11 @@
       "high": 9
     },
     "latest_updated_at_utc": "2026-11-10T02:04:52.095627Z",
-    "independent_official_reconciliation": false,
-    "note": "The nine event rows were not retained."
+    "independent_official_reconciliation": true,
+    "note": "All nine returned MW13 fixtures for 26-28 Nov matched the official revised SPL schedule for ordered teams, date, UTC kickoff and venue; sample rows were not retained.",
+    "official_schedule_pairing_date_time_venue_matches": 9,
+    "official_schedule_url": "https://www.spl.com.sa/en/news/rsl-schedule-2026-27",
+    "official_schedule_pdf_url": "https://images.spl.com.sa/image/private/fl_attachment/prd/m54jmnwpd2embhoz8bvb.pdf"
   },
   "api_capabilities": {
     "public_beta_no_signup_or_key": true,
@@ -75,7 +78,8 @@
     "Three of ten Premier League sample rows had null timezone confidence; one had medium confidence.",
     "Saudi sample updatedAt was 13 days old at review time.",
     "Tournament catalogue pagination was not completed; first-page absence does not prove lack of coverage.",
-    "Anonymous quota accounting was inconsistent between per-response usage objects and a later account endpoint read."
+    "Anonymous quota accounting was inconsistent between per-response usage objects and a later account endpoint read.",
+    "Saudi catalogue returned both Roshn Saudi League and Saudi Pro League labels, so duplicate/alias tournament IDs require reconciliation."
   ],
   "decision": "TECHNICAL_TEST_ONLY; qualification-only; no raw fixture retention, recurring collection, canonical ingestion, redistribution, analytics, training or prediction approved",
   "raw_payload_retention": "No raw event payloads retained. Only aggregate counts and observed field-quality summaries are stored."
