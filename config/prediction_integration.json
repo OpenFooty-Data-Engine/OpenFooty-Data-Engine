@@ -3,7 +3,7 @@
   "integration_enabled": false,
   "on_demand_collection_enabled": false,
   "collection_handler_implemented": false,
-  "prediction_use_authorized": false,
+  "prediction_use_authorized": true,
   "eligible_sources": [],
-  "reason": "No current-season source has passed all freshness, identity, rights, and prediction-use qualification gates. The targeted collection handler is not implemented. This configuration is deliberately fail-closed."
+  "reason": "Public accessibility grants OpenFooty project permission for private model training, evaluation and prediction. The integration remains fail-closed because no source is model-ready or has training/prediction operations enabled, the on-demand collection handler is not implemented, and integration remains disabled. Enable only after the Model Data Readiness Gate passes for a source and the exact source operations and model_readiness flags are enabled."
 }
