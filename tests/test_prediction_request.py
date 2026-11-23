@@ -74,7 +74,7 @@ def test_preflight_blocks_collection_approved_source_from_prediction(tmp_path):
     assert response["provider_requests_attempted"] == 0
 
 
-def test_preflight_requires_both_collection_and_prediction_allowlist_entries(tmp_path):
+def test_preflight_uses_blanket_permission_and_model_readiness(tmp_path):
     request = validate_request(valid_request())
     integration = tmp_path / "integration.json"
     integration.write_text(json.dumps({
@@ -93,7 +93,6 @@ def test_preflight_requires_both_collection_and_prediction_allowlist_entries(tmp
         "sources": {
             "example": {
                 "enabled": True,
-                "allowed_operations": ["prediction"],
                 "rights_status": "TEST",
                 "status": "DOWNSTREAM_USE_APPROVED",
                 "approved_use_scope": "prediction only",
@@ -104,15 +103,15 @@ def test_preflight_requires_both_collection_and_prediction_allowlist_entries(tmp
     response = build_preflight_response(
         request, integration_path=integration, source_controls_path=controls
     )
-    assert response["request_status"] == "BLOCKED_NOT_PREDICTION_READY"
+    assert response["request_status"] == "READY_FOR_QUALIFIED_COLLECTION"
     gate = response["integration_gates"]["source_gate_results"]["example"]
     assert gate["prediction_allowed"] is True
-    assert gate["collection_allowed"] is False
-    assert gate["eligible"] is False
+    assert gate["collection_allowed"] is True
+    assert gate["eligible"] is True
     assert response["provider_requests_attempted"] == 0
 
 
-def test_preflight_accepts_only_explicitly_collection_and_prediction_approved_source(tmp_path):
+def test_preflight_accepts_public_source_after_model_readiness_passes(tmp_path):
     request = validate_request(valid_request())
     integration = tmp_path / "integration.json"
     integration.write_text(json.dumps({
@@ -131,7 +130,6 @@ def test_preflight_accepts_only_explicitly_collection_and_prediction_approved_so
         "sources": {
             "example": {
                 "enabled": True,
-                "allowed_operations": ["collection", "prediction"],
                 "rights_status": "TEST",
                 "status": "DOWNSTREAM_USE_APPROVED",
                 "approved_use_scope": "explicit collection and prediction test scope",

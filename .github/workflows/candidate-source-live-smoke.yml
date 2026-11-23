@@ -52,7 +52,7 @@ jobs:
           source = config["sources"][os.environ["SOURCE_ID"]]
           enabled = bool(config.get("global", {}).get("enabled", True)
                          and source.get("enabled")
-                         and "qualification" in source.get("allowed_operations", []))
+                         )
           with open(os.environ["GITHUB_OUTPUT"], "a") as output:
               output.write("enabled=" + str(enabled).lower() + "\n")
           print("Candidate source qualification: " + ("ON" if enabled else "OFF"))
@@ -73,7 +73,7 @@ jobs:
           SOURCE_ID: ${{ matrix.source_id }}
         run: |
           python -m openfooty.source_skip_records --source-id "$SOURCE_ID" --operation qualification
-          echo "status=SKIPPED_SOURCE_SWITCH_OFF_OR_OPERATION_NOT_ALLOWED; source=$SOURCE_ID; provider_requests_sent=0" >> "$GITHUB_STEP_SUMMARY"
+          echo "status=SKIPPED_SOURCE_SWITCH_OFF_OR_SOURCE_HELD; source=$SOURCE_ID; provider_requests_sent=0" >> "$GITHUB_STEP_SUMMARY"
       - name: Upload machine-readable switch skip record
         if: always() && steps.source_gate.outputs.enabled != 'true'
         uses: actions/upload-artifact@v4

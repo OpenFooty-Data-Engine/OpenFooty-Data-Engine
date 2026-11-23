@@ -31,13 +31,11 @@ def _report(tmp_path, job_status="success", outcomes=None):
             "sources": {
                 "openfootball": {
                     "enabled": True,
-                    "allowed_operations": ["collection"],
-                    "rights_status": "approved_public_source",
+                                        "rights_status": "approved_public_source",
                 },
                 "openligadb": {
                     "enabled": False,
-                    "allowed_operations": [],
-                    "rights_status": "public_api",
+                                        "rights_status": "public_api",
                 },
             },
         },
@@ -65,6 +63,7 @@ def test_skipped_source_is_partial_not_successful_empty_collection(tmp_path):
     assert report["status"] == "PARTIAL"
     assert report["summary"]["steps_skipped"] == 1
     assert report["sources"][1]["enabled"] is False
+    assert report["sources"][0]["project_permission"] == "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION"
     assert "not a successful empty collection" in report["limitations"][0]
 
 
@@ -131,13 +130,11 @@ def test_cli_run_report_writes_workflow_artifacts(tmp_path, monkeypatch, capsys)
         "sources": {
             "openfootball": {
                 "enabled": False,
-                "allowed_operations": [],
-                "rights_status": "public_source",
+                                "rights_status": "public_source",
             },
             "openligadb": {
                 "enabled": True,
-                "allowed_operations": ["collection"],
-                "rights_status": "public_api",
+                                "rights_status": "public_api",
             },
         },
     }

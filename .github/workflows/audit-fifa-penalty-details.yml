@@ -32,7 +32,7 @@ jobs:
           from pathlib import Path
           config = json.loads(Path("config/source_controls.json").read_text())
           state = config["sources"]["openligadb"]
-          enabled = bool(config.get("global", {}).get("enabled", True) and state.get("enabled") and "reconciliation" in state.get("allowed_operations", []))
+          enabled = bool(config.get("global", {}).get("enabled", True) and state.get("enabled"))
           with open(os.environ["GITHUB_OUTPUT"], "a") as output:
               output.write("enabled=" + str(enabled).lower() + chr(10))
           print("OpenLigaDB FIFA audit switch: " + ("ON" if enabled else "OFF"))
@@ -54,7 +54,7 @@ jobs:
         if: steps.source_gate.outputs.enabled != 'true'
         run: |
           python -m openfooty.source_skip_records --source-id openligadb --operation reconciliation
-          echo "status=SKIPPED_SOURCE_SWITCH_OFF_OR_OPERATION_NOT_ALLOWED; OpenLigaDB FIFA audit skipped: switch OFF or reconciliation not allowed." >> "$GITHUB_STEP_SUMMARY"
+          echo "status=SKIPPED_SOURCE_SWITCH_OFF_OR_SOURCE_HELD; OpenLigaDB FIFA audit skipped: source switch OFF or source held." >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload machine-readable switch skip record
         if: always() && steps.source_gate.outputs.enabled != 'true'

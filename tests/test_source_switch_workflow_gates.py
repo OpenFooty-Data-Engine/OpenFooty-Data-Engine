@@ -39,6 +39,7 @@ def test_openfootapi_probe_is_manual_only_per_run_gated_and_does_not_retain_raw_
 def test_openligadb_probe_is_gated_before_network_probe() -> None:
     text = _workflow("qualify-openligadb.yml")
     assert '"openligadb"' in text
+    assert "if: github.event_name != 'pull_request'" in text
     assert "if: steps.source_gate.outputs.enabled == 'true'" in text
     assert text.index("Enforce OpenLigaDB manual switch") < text.index("Run read-only provider qualification probe")
 
@@ -77,7 +78,7 @@ def test_daily_collection_keeps_openfootball_independent_and_gates_openligadb() 
     text = _workflow("collect-football-data.yml")
     assert "Collect configured OpenFootball competitions\n        if: steps.openfootball_gate.outputs.enabled == 'true'\n        run:" in text
     assert "Poll and collect OpenLigaDB provider observations\n        if: steps.openligadb_gate.outputs.enabled == 'true'" in text
-    assert '"collection" in state.get("allowed_operations", [])' in text
+    assert "allowed_operations" not in text
     assert 'and "reconciliation" in state.get("allowed_operations", [])' not in text
     assert "Process collected OpenLigaDB observations" not in text
     assert "openfooty audit-openligadb" not in text
@@ -191,7 +192,7 @@ def test_candidate_live_smoke_is_not_duplicated_in_main_tests_workflow() -> None
 def test_openfootball_collection_checks_global_and_individual_switch_before_network() -> None:
     text = _workflow("collect-football-data.yml")
     assert 'state = config["sources"]["openfootball"]' in text
-    assert '"collection" in state.get("allowed_operations", [])' in text
+    assert "allowed_operations" not in text
     assert "config.get(\"global\", {}).get(\"enabled\", True)" in text
     assert text.index("Enforce OpenFootball source switch") < text.index(
         "Collect configured OpenFootball competitions"
@@ -211,11 +212,9 @@ def test_openfootball_source_is_registered_in_both_controls_and_capability_matri
     controls = json.loads((ROOT / "config" / "source_controls.json").read_text())
     matrix = json.loads((ROOT / "docs" / "source_capability_matrix.v1.json").read_text())
     assert controls["sources"]["openfootball"]["enabled"] is True
-    assert set(controls["sources"]["openfootball"]["allowed_operations"]) == {
-        "collection", "quarantine_collection"
-    }
+    assert "allowed_operations" not in controls["sources"]["openfootball"]
     row = next(item for item in matrix["sources"] if item["source_id"] == "openfootball")
-    assert row["control"]["allowed_operations"] == controls["sources"]["openfootball"]["allowed_operations"]
+    assert "allowed_operations" not in row["control"] and "allowed_operations" not in controls["sources"]["openfootball"]
 
 
 
@@ -315,7 +314,7 @@ def test_skip_record_helper_is_shared_by_source_workflows() -> None:
     assert '"provider_requests_attempted": 0' in helper
     assert "GLOBAL_SWITCH_OFF" in helper
     assert "SOURCE_SWITCH_OFF" in helper
-    assert "OPERATION_NOT_ALLOWED" in helper
+    assert "SOURCE_STATUS_HELD" in helper
     assert "refusing to write a false skip record" in helper
 
 
@@ -345,7 +344,7 @@ def test_voetbalinbelgie_collection_is_disabled_until_publisher_permission() -> 
     source = controls["sources"]["voetbalinbelgie"]
     assert source["enabled"] is False
     assert source["status"] == "ASSESSMENT_REQUIRED"
-    assert source["allowed_operations"] == ["qualification", "permission_followup"]
+    assert "allowed_operations" not in source
     assert "dedicated API key" in source["notes"]
 
 
@@ -354,7 +353,7 @@ def test_sportsapipro_freshness_workflow_is_manual_only_and_switch_gated() -> No
     assert "schedule:" not in text
     assert "workflow_dispatch:" in text
     assert 'config["sources"]["sportsapipro"]' in text
-    assert '"qualification" in source.get("allowed_operations", [])' in text
+    assert "allowed_operations" not in text
     assert text.index("Enforce global and SportsAPI Pro source switches") < text.index(
         "Capture full current schedule snapshot"
     )
@@ -384,10 +383,10 @@ def test_sportsapipro_is_disabled_in_controls_and_capability_matrix() -> None:
     source = controls["sources"]["sportsapipro"]
     row = next(item for item in matrix["sources"] if item["source_id"] == "sportsapipro")
     assert source["enabled"] is False
-    assert source["allowed_operations"] == []
+    assert "allowed_operations" not in source
     assert source["rights_status"] == "USER_REQUESTED_NO_CONTACT"
     assert row["control"]["enabled"] is False
-    assert row["control"]["allowed_operations"] == []
+    assert "allowed_operations" not in row["control"]
     assert row["control"]["rights_status"] == "USER_REQUESTED_NO_CONTACT"
 
 
@@ -440,3 +439,14 @@ def test_collection_diagnostics_publish_append_only_to_dedicated_branch():
     assert "test ! -e \"$report_dir/run_$report_id.json\"" in workflow
     assert "test ! -e \"$report_dir/run_$report_id.md\"" in workflow
     assert "retention-days: 90" in workflow
+
+def test_live_provider_workflows_do_not_call_sources_from_pull_request_ci():
+    for filename in (
+        "qualify-openligadb.yml",
+        "audit-openligadb-stale-status.yml",
+        "football_txt_qualification.yml",
+        "11footy-archive-qualification.yml",
+    ):
+        workflow = _workflow(filename)
+        assert "if: github.event_name != 'pull_request'" in workflow, filename
+

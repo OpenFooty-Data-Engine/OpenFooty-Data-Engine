@@ -16,7 +16,6 @@ def _controls(path, *, status="COLLECTION_APPROVED", operations=None):
             "openfootball": {
                 "enabled": True,
                 "status": status,
-                "allowed_operations": operations or ["qualification", "collection"],
                 "approved_use_scope": "test fixture",
             }
         },

@@ -54,7 +54,7 @@ jobs:
           state = config["sources"]["11footy"]
           # Pull-request verification is always a forced-OFF, zero-request run.
           # Manual dispatch defaults to OFF; ON requires explicit operator choice.
-          enabled = bool(os.environ["EVENT_NAME"] != "pull_request" and os.environ["RUN_MODE"] == "on" and config.get("global", {}).get("enabled", True) and state["enabled"] and "qualification" in state["allowed_operations"])
+          enabled = bool(os.environ["EVENT_NAME"] != "pull_request" and os.environ["RUN_MODE"] == "on" and config.get("global", {}).get("enabled", True) and state["enabled"])
           with open(os.environ["GITHUB_OUTPUT"], "a") as output:
               output.write("enabled=" + str(enabled).lower() + "\n")
           print("11footy qualification mode: " + ("ON" if enabled else "OFF"))
@@ -141,7 +141,7 @@ jobs:
             echo "- Original EPL CSV ZIP, SHA256SUMS and SHA256SUMS.sig downloaded by GitHub Actions."
             echo "- GitHub asset digest and SHA256SUMS EPL entry: checked by preceding step."
             echo "- OpenSSH signature status: ${SIGNATURE_STATUS:-NOT_REACHED}."
-            echo "- This workflow does not authorize ingestion, training, or prediction use."
+            echo "- No model-readiness decision is made by this qualification workflow; model use remains subject to data-quality checks."
           } >> "$GITHUB_STEP_SUMMARY"
           {
             echo "release_tag=$RELEASE_TAG"
@@ -161,7 +161,7 @@ jobs:
           else
             python -m openfooty.source_skip_records --source-id 11footy --operation qualification
           fi
-          echo "status=SKIPPED_SOURCE_SWITCH_OFF_OR_OPERATION_NOT_ALLOWED; 11footy qualification skipped because its manual switch is OFF or qualification is not permitted." >> "$GITHUB_STEP_SUMMARY"
+          echo "status=SKIPPED_SOURCE_SWITCH_OFF_OR_SOURCE_HELD; 11footy qualification skipped because its manual run mode or source switch is OFF." >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload machine-readable switch skip record
         if: always() && steps.source_gate.outputs.enabled != 'true'

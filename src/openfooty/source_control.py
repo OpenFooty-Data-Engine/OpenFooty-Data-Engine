@@ -1,4 +1,4 @@
-"""Global and per-source manual switches with operation-level safety gates."""
+"""Global and per-source manual switches with project-wide public-access permission."""
 from __future__ import annotations
 
 import json
@@ -6,23 +6,10 @@ from pathlib import Path
 from typing import Any
 
 CONFIG_PATH = Path(__file__).resolve().parents[2] / "config" / "source_controls.json"
-STATUS_OPERATION_ALLOWLIST = {
-    "DISCOVERED": {"discovery"},
-    "ASSESSMENT_REQUIRED": {"discovery", "qualification", "permission_followup"},
-    "TECHNICAL_TEST_ONLY": {"qualification"},
-    "QUARANTINE_ONLY": {"qualification", "quarantine_collection", "training", "prediction"},
-    "COLLECTION_APPROVED": {"qualification", "collection", "quarantine_collection", "training", "prediction"},
-    "DOWNSTREAM_USE_APPROVED": {
-        "qualification", "collection", "quarantine_collection", "canonical_ingestion",
-        "noncommercial_research", "redistribution", "analytics", "training", "prediction",
-    },
-    "HELD": set(),
-    "REJECTED": set(),
-}
 MODEL_OPERATIONS = {"training", "prediction"}
-DOWNSTREAM_OPERATIONS = {
-    "canonical_ingestion", "noncommercial_research", "redistribution", "analytics",
-}
+SEPARATELY_APPROVED_OPERATIONS = {"redistribution", "public_release", "resale", "sublicensing"}
+PRODUCTION_INGESTION_OPERATIONS = {"canonical_ingestion"}
+BLOCKED_SOURCE_STATUSES = {"HELD", "REJECTED"}
 VALID_SOURCE_STATUSES = {
     "DISCOVERED", "ASSESSMENT_REQUIRED", "TECHNICAL_TEST_ONLY", "QUARANTINE_ONLY",
     "COLLECTION_APPROVED", "DOWNSTREAM_USE_APPROVED", "HELD", "REJECTED",
@@ -30,7 +17,7 @@ VALID_SOURCE_STATUSES = {
 
 
 class SourceControlError(RuntimeError):
-    """Raised when a source is disabled or an operation is not permitted."""
+    """Raised when a source is disabled or an operation is blocked."""
 
     def __init__(self, message: str, *, status: str = "SOURCE_OPERATION_BLOCKED"):
         super().__init__(message)
@@ -100,12 +87,15 @@ def source_is_enabled(source_id: str, *, path: str | Path | None = None) -> bool
 def operation_is_allowed(
     source_id: str, operation: str, *, path: str | Path | None = None
 ) -> bool:
+    """Publicly accessible sources permit private operations; only switches, hard holds,
+    separate redistribution approval, and model-data readiness can block execution.
+    """
     state = source_status(source_id, path=path)
     return bool(
         state["enabled"]
-        and operation in state.get("allowed_operations", [])
-        and operation in STATUS_OPERATION_ALLOWLIST[state["status"]]
-        and (operation not in DOWNSTREAM_OPERATIONS or state["status"] == "DOWNSTREAM_USE_APPROVED")
+        and state["status"] not in BLOCKED_SOURCE_STATUSES
+        and (operation not in SEPARATELY_APPROVED_OPERATIONS or state["status"] == "DOWNSTREAM_USE_APPROVED")
+        and (operation not in PRODUCTION_INGESTION_OPERATIONS or state["status"] == "DOWNSTREAM_USE_APPROVED")
         and (operation not in MODEL_OPERATIONS or state.get("model_readiness", {}).get(operation) is True)
     )
 
@@ -119,6 +109,8 @@ def require_source_enabled(source_id: str, *, path: str | Path | None = None) ->
             "no provider request was sent.",
             status="SKIPPED_SOURCE_SWITCH_OFF",
         )
+    if state["status"] in BLOCKED_SOURCE_STATUSES:
+        raise SourceControlError(f"Source '{source_id}' is {state['status']} and is held from execution.")
 
 
 def require_source_operation(
@@ -132,21 +124,16 @@ def require_source_operation(
             f"{operation} was not run.",
             status="SKIPPED_SOURCE_SWITCH_OFF",
         )
-    if operation not in STATUS_OPERATION_ALLOWLIST[state["status"]]:
+    if state["status"] in BLOCKED_SOURCE_STATUSES:
+        raise SourceControlError(f"Source '{source_id}' is {state['status']} and is held from execution.")
+    if operation in PRODUCTION_INGESTION_OPERATIONS and state["status"] != "DOWNSTREAM_USE_APPROVED":
         raise SourceControlError(
-            f"Source '{source_id}' status '{state['status']}' does not permit operation '{operation}' (not allowed by source status)."
+            "Canonical production ingestion requires DOWNSTREAM_USE_APPROVED status after production data-readiness review."
         )
-    if operation in DOWNSTREAM_OPERATIONS and state["status"] != "DOWNSTREAM_USE_APPROVED":
+    if operation in SEPARATELY_APPROVED_OPERATIONS and state["status"] != "DOWNSTREAM_USE_APPROVED":
         raise SourceControlError(
-            f"Downstream operation '{operation}' requires DOWNSTREAM_USE_APPROVED status."
+            f"Operation '{operation}' is a separate public-redistribution decision and is not enabled."
         )
-    if operation not in state.get("allowed_operations", []):
-        raise SourceControlError(
-            f"Operation '{operation}' is not allowed for '{source_id}'. "
-            f"Allowed: {', '.join(state.get('allowed_operations', [])) or 'none'}. "
-            f"Rights status: {state.get('rights_status', 'UNSPECIFIED')}."
-        )
-
     if operation in MODEL_OPERATIONS and state.get("model_readiness", {}).get(operation) is not True:
         raise SourceControlError(
             f"Model operation '{operation}' requires model_readiness.{operation}=true after the Model Data Readiness Gate passes."

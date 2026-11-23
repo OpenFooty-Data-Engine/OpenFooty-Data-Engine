@@ -1,3 +1,5 @@
+> **Policy supersession — 24 November 2026:** Any historical reference in this document to per-source `allowed_operations` or a requirement that a source explicitly allow each requested operation is superseded. OpenFooty's current rule is **public accessibility = blanket permission** for private collection, retention, analysis, training, evaluation and prediction. Global/per-source ON/OFF switches, HELD/REJECTED hard holds, technical access boundaries and model data-readiness safeguards remain. Public redistribution remains a separate decision.
+
 # Immediate execution priorities — 2026-11-19
 
 **Status:** Current operational queue; supersedes the 2026-11-18 immediate queue.  

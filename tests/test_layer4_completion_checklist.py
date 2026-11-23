@@ -32,7 +32,7 @@ def test_thesportsdb_premier_league_sample_remains_qualification_only():
     )
     source = controls["sources"]["thesportsdb"]
     assert source["status"] == "TECHNICAL_TEST_ONLY"
-    assert source["allowed_operations"] == ["qualification"]
+    assert "allowed_operations" not in source
     assert "UPSTREAM_LINEAGE_UNRESOLVED" in source["rights_status"]
     assert "API_FOOTBALL_UPSTREAM_RIGHTS_UNRESOLVED" in source["rights_status"]
 

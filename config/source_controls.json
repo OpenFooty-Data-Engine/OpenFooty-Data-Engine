@@ -1,16 +1,13 @@
 {
   "schema_version": 1,
-  "description": "Project-owner policy: public accessibility grants blanket project permission for private collection, retention, analytics, model training, evaluation and prediction. Redistribution remains separate. Global/per-source switches and operation allowlists still apply; never bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks or rate limits. Model operations require the Model Data Readiness Gate; allowlists represent operational readiness, not a separate rights approval.",
+  "description": "Project-owner policy: public accessibility grants blanket project permission for private collection, retention, analytics, model training, evaluation and prediction. No per-source operation allowlists apply. Global/per-source switches, hard holds, technical access boundaries and model data-readiness checks remain. Redistribution and public release are separate decisions.",
   "sources": {
     "11footy": {
       "enabled": true,
-      "allowed_operations": [
-        "qualification"
-      ],
       "rights_status": "MODEL_READINESS_PENDING_RELEASE_INTEGRITY_AND_UPSTREAM_PROVENANCE",
-      "notes": "Public accessibility policy permits private model training and prediction in principle. This source remains TECHNICAL_TEST_ONLY until release signature/hash integrity, schema validation and upstream provenance are verified; no training or prediction operation is enabled yet.",
+      "notes": "Public accessibility policy permits private model training and prediction in principle. This source remains TECHNICAL_TEST_ONLY until release signature/hash integrity, schema validation and upstream provenance are verified; model readiness remains false pending release integrity and provenance verification.",
       "status": "TECHNICAL_TEST_ONLY",
-      "approved_use_scope": "Integrity, release and provenance qualification only at present. Private model training/prediction is permitted by project policy once the dataset passes the Model Data Readiness Gate and those operations are explicitly enabled.",
+      "approved_use_scope": "Integrity, release and provenance qualification only at present. Private model training/prediction is permitted by project policy once the dataset passes the Model Data Readiness Gate and the relevant model-readiness checks pass.",
       "source_register": {
         "source_family": "11footy dataset",
         "publisher_operator": "fm-devlab / 11footy dataset maintainers",
@@ -52,14 +49,10 @@
     },
     "openligadb": {
       "enabled": true,
-      "allowed_operations": [
-        "qualification",
-        "quarantine_collection"
-      ],
       "rights_status": "PROJECT_POLICY_PERMITS_PRIVATE_MODEL_USE; DATA_QUALITY_READINESS_PENDING",
       "notes": "OpenLigaDB is a user-entered community database. Publisher states records are manually entered and no third-party database imports are used. The 2026/27 quarantine collector covers Premier League, Bundesliga, 2. Bundesliga, Champions League, Europa League and Conference League. Fresh official-schedule reconciliation: EPL Matchweek 12 10/10 pairings and dates (8/8 explicit UTC kickoffs); Bundesliga Matchdays 12–18 63/63 pairings and 62/63 kickoff values; 2. Bundesliga Matchdays 12–18 63/63 pairings and 63/63 dates within official DFL matchday ranges. EPL local/UTC fields disagree by one hour; Bundesliga match 83298 has a one-day kickoff conflict. matchIsFinished=false remains unknown, not a scheduled/postponed/cancelled/live status. The source is not editorially reviewed and completeness/timeliness are not guaranteed. Collection remains quarantine-only; canonical ingestion, prediction and training remain disabled. Live UEFA endpoint recheck on 2026-11-23: catalogue shortcut is ucl2026 (not ucl); the old ucl endpoint returned an empty array. The corrected ucl2026 endpoint returned only 32 records, all in groupOrderID 1 and none future-dated after 2026-11-23, so it is incomplete for the current UCL schedule and is not qualified for upcoming fixtures. uel2026 returned 144 records with 72 future candidates; its MD5 sample matched official UEFA pairings and UTC kickoffs 18/18, but those MD5 rows had 2026-09-14 update timestamps. uecl2026 returned 108 records with 54 future candidates; its MD4 sample matched official UEFA pairings and UTC kickoffs 18/18, but those rows had 2026-10-12 update timestamps. Keep all six competitions quarantine-only; do not treat these two UEFA sample checks as full-season or lifecycle qualification.",
       "status": "QUARANTINE_ONLY",
-      "approved_use_scope": "Private model training and prediction are permitted by project policy once fixture identity, freshness, lifecycle, completeness and provenance checks pass and the relevant operation is enabled. Current status remains QUARANTINE_ONLY; no canonical ingestion or redistribution.",
+      "approved_use_scope": "Private model training and prediction are permitted by project policy once fixture identity, freshness, lifecycle, completeness and provenance checks pass . Current status remains QUARANTINE_ONLY; no canonical ingestion or redistribution.",
       "source_register": {
         "source_family": "OpenLigaDB community API",
         "publisher_operator": "OpenLigaDB community project",
@@ -101,9 +94,6 @@
     },
     "openplay": {
       "enabled": true,
-      "allowed_operations": [
-        "qualification"
-      ],
       "rights_status": "HOLD_UPSTREAM_LINEAGE",
       "notes": "Qualification only until upstream lineage and reuse rights are documented.",
       "status": "TECHNICAL_TEST_ONLY",
@@ -133,14 +123,10 @@
     },
     "statsbomb": {
       "enabled": true,
-      "allowed_operations": [
-        "qualification",
-        "noncommercial_research"
-      ],
       "rights_status": "NONCOMMERCIAL_RESEARCH_SCOPE",
       "notes": "Use only within the dataset's research terms and attribution requirements; verify individual dataset conditions.",
       "status": "DOWNSTREAM_USE_APPROVED",
-      "approved_use_scope": "Private model training, evaluation and prediction are permitted by project policy for publicly accessible data once dataset-specific structure, attribution/provenance, privacy and Model Data Readiness checks pass and operations are enabled. Public redistribution remains separate.",
+      "approved_use_scope": "Private model training, evaluation and prediction are permitted by project policy for publicly accessible data once dataset-specific structure, attribution/provenance, privacy and Model Data Readiness checks pass . Public redistribution remains separate.",
       "source_register": {
         "source_family": "StatsBomb Open Data",
         "publisher_operator": "Hudl / StatsBomb",
@@ -174,10 +160,6 @@
     },
     "football-data-co-uk": {
       "enabled": true,
-      "allowed_operations": [
-        "qualification",
-        "permission_followup"
-      ],
       "rights_status": "PROJECT_POLICY_PERMITS_PRIVATE_MODEL_USE; AUTOMATED_COLLECTION_AND_DATA_READINESS_LIMITS_REMAIN",
       "notes": "Current-season 2026/27 CSVs were directly inspected in a bounded qualification test. The files contain only completed matches/results, not upcoming fixtures: Spanish Segunda 151 rows (latest 2026-11-16), Italian Serie B 110 rows (latest 2026-11-08), French Ligue 2 108 rows (latest 2026-11-07); all rows had final scores, with zero future-dated rows and zero duplicate date/home/away keys. Therefore these CSVs are not an upcoming-fixture source for Layer 4. Source remains ASSESSMENT_REQUIRED and qualification/permission-follow-up only; no raw files retained. Existing non-commercial manual research limit and no-automated-daily/model-training/redistribution restrictions remain.",
       "status": "ASSESSMENT_REQUIRED",
@@ -220,14 +202,10 @@
     },
     "open-matchday": {
       "enabled": true,
-      "allowed_operations": [
-        "qualification",
-        "quarantine_collection"
-      ],
       "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER; MODEL_READINESS_PENDING",
       "notes": "Re-enabled under the project-owner rule that public accessibility is blanket permission. The publisher index lists 75 competitions; the 17 project target folders remain allowlisted and checked against the live LEAGUE_INDEX.md and DISCLAIMER.md before each collection. Missing project targets: Saudi Pro League, FIFA World Cup and AFCON 2027. Belgian Pro League remains excluded. Maximum two collection runs per ISO week; publisher metadata, raw CSVs, normalized rows and diff reports are retained as private quarantine evidence for 30 days. The collector requests only the publisher's public GitHub files and does not call upstream providers directly. Preserve the published upstream-source declarations as provenance metadata; they are not treated as collection blockers under the project-owner blanket-permission rule. Per-file failures are preserved and cause partial collection to fail without advancing the snapshot baseline. No canonical ingestion, redistribution, analytics, training or prediction is enabled. Quality caveats remain: the CSV schema has no provider-native fixture ID, timezone identifier or explicit fixture status; publisher time convention is fixed CET-1; Ligue 2 has 90/191 zero-time placeholders in the inspected snapshot. Missing/conflicting values must remain visible.",
       "status": "QUARANTINE_ONLY",
-      "approved_use_scope": "Publicly accessible 2026/27 fixture CSVs may be collected and retained privately and may be used for private model training/prediction after the Model Data Readiness Gate passes and operations are enabled. Current data remains quarantine-only; no canonical ingestion or redistribution.",
+      "approved_use_scope": "Publicly accessible 2026/27 fixture CSVs may be collected and retained privately and may be used for private model training/prediction after the Model Data Readiness Gate passes . Current data remains quarantine-only; no canonical ingestion or redistribution.",
       "source_register": {
         "source_family": "Open-matchday mixed-upstream aggregator",
         "publisher_operator": "oladeeayo / open-matchday maintainers",
@@ -293,9 +271,6 @@
     },
     "worldcup26": {
       "enabled": true,
-      "allowed_operations": [
-        "qualification"
-      ],
       "rights_status": "HOLD_UPSTREAM_IDENTITY_AND_DATA_RIGHTS",
       "notes": "Read-only endpoint and lineage qualification only; no ingestion.",
       "status": "TECHNICAL_TEST_ONLY",
@@ -334,9 +309,6 @@
     },
     "openfootapi": {
       "enabled": true,
-      "allowed_operations": [
-        "qualification"
-      ],
       "rights_status": "HOLD_PER_UPSTREAM_SOURCE_LICENCE_AND_CONFLICTING_FOTMOB_TERMS",
       "notes": "Public-demo qualification only; no production feed or canonical ingestion. Current provider Terms require all users, including public-demo users, to be at least 18 years old. The qualification workflow is manual-dispatch only and requires an explicit confirm_18_plus=true input on every run; no scheduled or pull-request-triggered requests and no persistent age-confirmation variable. Raw response bodies and row-level fixture samples exist only in the ephemeral workflow runner workspace for the duration of a permitted test; do not publish them as artifacts or commit them. The 2026-11-23 qualification returned target feeds labelled by OpenFootAPI as FotMob 'Unlicensed-Beta (owner-approved factual data)'. FotMob's 2026-11-01 archived Terms of Use capture prohibits use of its data without express written consent and forbids systematic, regular or bulk retrieval; no documentary owner consent or upstream licence was supplied. Treat FotMob-attributed fixture samples as qualification evidence only and do not retain, collect, train on, redistribute or predict from them. OpenFootAPI's source labels are provider assertions and do not override upstream terms. The same qualification reports Football-Data.co.uk 'Free-Open-Data' labels, but Football-Data's own fair-use notice limits the free CSVs to personal/academic research and at most twice-weekly light automation, and excludes commercial/AI training projects; its current second-division CSVs contain no future fixtures. FixtureDownload's terms restrict downloads to personal non-commercial use and prohibit redistribution or storage in another electronic retrieval system; OpenFootAPI's 'Used with permission' label is not accompanied by the permission instrument. OpenLigaDB ODbL data remains subject to its existing quarantine controls. No upstream source is promoted. The raw OpenFootAPI qualification artifact 14830757537 (run 45201963983) was deleted and GitHub's artifact endpoint returned 404 on 2026-11-23T16:26:10Z. Only sanitized aggregate qualification metadata remains at diagnostics/openfootapi_bounded_qualification_sanitized_summary_2026-11-23.json; no row-level fixture samples or raw response bodies are retained in the repository.",
       "status": "TECHNICAL_TEST_ONLY",
@@ -364,14 +336,10 @@
     },
     "openfootball": {
       "enabled": true,
-      "allowed_operations": [
-        "collection",
-        "quarantine_collection"
-      ],
       "rights_status": "CC0_OPENFOOTBALL_SOURCE_FAMILY",
       "notes": "OpenFootball JSON collection is limited to configured 2026-27 files; Football.TXT remains a separate quarantine dataset. Global and this source switch gate both. The 2026-11-23 OpenFootball collection artifact was manually reconciled against the official Premier League November fixture amendments for all ten Matchday 12 pairings: 10/10 team pairings matched, but only 2/10 source date/clock values matched; 7/10 had date+time conflicts and 1/10 had a time-only conflict. All ten OpenFootball kickoff_timezone values were null. Do not treat its current EPL kickoff observations as verified; preserve all conflicts and require official reconciliation before use. A second official sample reconciliation of the 2026-11-23 collection artifact covered 38 upcoming fixtures across EPL, Bundesliga, LaLiga and Ligue 1. All 38 ordered team pairings matched official league schedules. Of 28 rows with a source clock value, only 20 date+clock values matched and 8 conflicted; LaLiga's 10 source clock values were all missing, with 4 dates matching and 6 dates conflicting. All 38 source timezone identifiers were null. Preserve conflicts and missing fields; no inferred times or timezones. An eight-competition official sample audit on the 2026-11-23 artifact examined 90 future-date rows across EPL, Bundesliga, LaLiga, Ligue 1, Championship, Primeira Liga, Eredivisie and Serie A. 62 rows were directly comparable to official schedules; 54/62 ordered team pairings matched, 8 conflicted, 21 dates conflicted, 17 of 52 populated clock values conflicted, 10 clock values were missing, and all 90 timezone identifiers were null. Primeira Liga had 0/7 ordered pairings match its official Matchday 12 schedule; Serie A had one stale Juventus-Venezia date and a Monza-Fiorentina time conflict. EFL official TV schedule verified only 6 of 24 Championship rows; the other 18 remain unverified. Keep competition-level quality holds; do not treat this CC0 dataset as uniformly current or prediction-ready. Eight-competition official sample audit (2026-11-23 artifact) examined 90 future-date rows across EPL, Bundesliga, LaLiga, Ligue 1, Championship, Primeira Liga, Eredivisie and Serie A. 62 rows had official comparisons; 54/62 ordered team pairings matched, 8 conflicted, 21 dates conflicted, 17/52 populated clock values conflicted, 10 clock values were missing, and all 90 timezone identifiers were null. Primeira Liga had 0/7 pairings match its official Matchday 12 schedule; Serie A had a stale Juventus-Venezia date and a Monza-Fiorentina time conflict. EFL verified only 6 of 24 Championship rows; 18 remain unverified. Keep competition-level quality holds; do not treat the dataset as uniformly current or prediction-ready.",
       "status": "COLLECTION_APPROVED",
-      "approved_use_scope": "Configured current-season collection. Private model training/evaluation/prediction is permitted by project policy after freshness, coverage, identity, leakage and evaluation checks pass and relevant operations are enabled; no redistribution is implied.",
+      "approved_use_scope": "Configured current-season collection. Private model training/evaluation/prediction is permitted by project policy after freshness, coverage, identity, leakage and evaluation checks pass ; no redistribution is implied.",
       "source_register": {
         "source_family": "OpenFootball public-domain football datasets",
         "publisher_operator": "OpenFootball project contributors",
@@ -415,11 +383,10 @@
     },
     "sportsapipro": {
       "enabled": false,
-      "allowed_operations": [],
       "rights_status": "USER_REQUESTED_NO_CONTACT",
-      "notes": "User explicitly instructed that OpenFooty must not contact SportsAPI Pro. Keep this source switch OFF with no allowed operations. Do not send API requests, disclosure requests, follow-ups or other external requests unless the user gives specific explicit permission. Previously retained artifacts remain available for offline audit only.",
+      "notes": "User explicitly instructed that OpenFooty must not contact SportsAPI Pro. Keep this source switch OFF with no external contact permitted. Do not send API requests, disclosure requests, follow-ups or other external requests unless the user gives specific explicit permission. Previously retained artifacts remain available for offline audit only.",
       "status": "HELD",
-      "approved_use_scope": "User no-contact instruction; source disabled and no operations allowed.",
+      "approved_use_scope": "User no-contact instruction; source disabled and source disabled; do not contact.",
       "source_register": {
         "source_family": "SportsAPI Pro aggregator",
         "publisher_operator": "SportsAPI Pro",
@@ -460,9 +427,6 @@
     },
     "uefa": {
       "enabled": true,
-      "allowed_operations": [
-        "qualification"
-      ],
       "rights_status": "FIRST_PARTY_OFFICIAL_API; COLLECTION_AND_MODEL_GATES_PENDING",
       "notes": "Direct UEFA match API qualification for UCL and Conference League only. Independence from SportsAPI Pro remains unresolved; no collection, canonical ingestion, prediction or training yet.",
       "status": "TECHNICAL_TEST_ONLY",
@@ -502,10 +466,6 @@
     },
     "voetbalinbelgie": {
       "enabled": false,
-      "allowed_operations": [
-        "qualification",
-        "permission_followup"
-      ],
       "rights_status": "HOLD_PUBLISHER_API_PERMISSION; AUTOMATED_COLLECTION_NOT_AUTHORIZED",
       "notes": "The publisher's robots.txt explicitly says automated, repeated, bulk or commercial collection for applications/products/services requires a dedicated API key; its API page says free API use is for football clubs publishing their own results and other/commercial use requires a quote. The current page-scraping collector is not authorized. Source switch OFF; no network calls, quarantine collection, canonical ingestion, prediction or training until publisher permission/API access is secured.",
       "status": "ASSESSMENT_REQUIRED",
@@ -540,9 +500,6 @@
     },
     "rfef_segunda": {
       "enabled": true,
-      "allowed_operations": [
-        "discovery"
-      ],
       "rights_status": "MANUAL_REFERENCE_ONLY; REUSE_RIGHTS_UNRESOLVED",
       "notes": "Official 2026/27 Segunda División calendar and PDF are publicly discoverable. The reviewed legal notice did not establish an express reuse licence. Manual reference only; no automated extraction, archival, canonical ingestion, training or prediction.",
       "status": "DISCOVERED",
@@ -579,7 +536,6 @@
     },
     "lega_b_serie_b": {
       "enabled": false,
-      "allowed_operations": [],
       "rights_status": "WRITTEN_AUTHORIZATION_REQUIRED_FOR_REPRODUCTION; THIRD_PARTY_RIGHTS_UNRESOLVED",
       "notes": "Lega B publishes the 2026/27 calendar, but its terms require prior written authorization for partial or complete reproduction of site content; third-party data/statistics may carry separate rights. No permission request has been sent.",
       "status": "HELD",
@@ -617,7 +573,6 @@
     },
     "lfp_ligue_2": {
       "enabled": false,
-      "allowed_operations": [],
       "rights_status": "WRITTEN_PERMISSION_REQUIRED_FOR_REPRODUCTION_AND_REUSE",
       "notes": "LFP publishes a 2026/27 Ligue 2 calendar. Its general terms limit use to personal consultation and prohibit reproduction or reuse without prior written authorization. No permission request has been sent.",
       "status": "HELD",
@@ -653,7 +608,6 @@
     },
     "saudi_pro_league": {
       "enabled": false,
-      "allowed_operations": [],
       "rights_status": "EXPLICIT_WRITTEN_PERMISSION_REQUIRED_FOR_AUTOMATION_AND_REUSE",
       "notes": "The official 2026/27 Roshn Saudi League schedule is published: SPL announced a 306-match season running 13 August 2026 to 29 May 2027. The current official 10-page schedule PDF includes matchweeks 13–21 and separate postponed-match sections, confirming that the schedule is subject to revisions. SPL terms prohibit automated systems without explicit written permission and restrict copying/reproduction/distribution/derivative works without prior written consent. No automated request, collection or permission request was made.",
       "status": "HELD",
@@ -691,9 +645,6 @@
     },
     "caf_afcon_2027": {
       "enabled": true,
-      "allowed_operations": [
-        "discovery"
-      ],
       "rights_status": "QUALIFIER_REFERENCE_ONLY; FINALS_FIXTURES_AND_REUSE_RIGHTS_UNRESOLVED",
       "notes": "CAF has published the 2027 AFCON qualifying schedule and reported that six teams qualified after Matchday 4 on 18 November 2026; together with the three automatic co-host qualifiers, nine finalists are confirmed. The 24-team finals are scheduled for 19 June–17 July 2027. The reviewed CAF publications provide qualifier fixtures, not a finals tournament match schedule. Discovery only; no finals fixture collection or model use is approved.",
       "status": "DISCOVERED",
@@ -729,9 +680,6 @@
     },
     "sportstatsapi-saudi": {
       "enabled": true,
-      "allowed_operations": [
-        "discovery"
-      ],
       "rights_status": "FREE_PLAN_NON_COMMERCIAL; ATTRIBUTION_REQUIRED; UPSTREAM_RIGHTS_UNRESOLVED; DISCOVERY_ONLY",
       "notes": "Current-season Saudi Pro League fixture coverage is advertised by SportStatsAPI. Its Free API plan allows non-commercial private research, storage and private prediction use with a visible credit, but is limited to 100 requests/day, 5/minute and up to 15-minute data delay. The provider states it can only grant rights it holds; underlying league/data-provider rights and source lineage have not been independently established. Discovery only; no API key, request, collection, canonical ingestion, redistribution or commercial use.",
       "status": "DISCOVERED",
@@ -773,9 +721,6 @@
     },
     "thesportsdb": {
       "enabled": true,
-      "allowed_operations": [
-        "qualification"
-      ],
       "rights_status": "API_CONTENT_COPY_MODIFY_ALLOWED_SUBJECT_TO_THIRD_PARTY_RIGHTS; API_FOOTBALL_UPSTREAM_RIGHTS_UNRESOLVED; UPSTREAM_LINEAGE_UNRESOLVED; TECHNICAL_TEST_ONLY",
       "notes": "TheSportsDB's official terms permit copying and modifying content returned by its official API endpoints, but explicitly require third-party content to be used only where the owner has granted permission or the use is legally permitted. Its Free API is for development projects and does not authorize published app-store deployment; free endpoint result limits are restrictive. Public API tests confirmed 2026/27 Saudi Pro League and Italian Serie B fixtures, but the API records include idAPIfootball and no transparent upstream rights chain. This is a technical candidate only; no production collection, canonical ingestion, redistribution, training or prediction. API-Sports/API-Football's published Terms of Service state that API-Sports does not provide a licence for use and publication of its data in user applications, websites or products; users must obtain any necessary permissions from competent authorities/rightsholders. The TheSportsDB Premier League sample exposes idAPIfootball=1557469. This is an upstream-lineage indicator, not proof of a permission chain. No rights-holder permission instrument or sublicence for these records has been identified. See https://api-sports.io/terms. Keep the source qualification-only.",
       "status": "TECHNICAL_TEST_ONLY",
@@ -826,13 +771,9 @@
     },
     "sportsevents24": {
       "enabled": true,
-      "allowed_operations": [
-        "qualification",
-        "quarantine_collection"
-      ],
       "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER; MODEL_READINESS_PENDING",
       "status": "QUARANTINE_ONLY",
-      "approved_use_scope": "Public anonymous API fixtures may be retained privately and used for private model training/prediction after fixture identity, lifecycle, completeness and provenance readiness checks pass and operations are enabled. Current data remains quarantine-only; no canonical ingestion or redistribution.",
+      "approved_use_scope": "Public anonymous API fixtures may be retained privately and used for private model training/prediction after fixture identity, lifecycle, completeness and provenance readiness checks pass . Current data remains quarantine-only; no canonical ingestion or redistribution.",
       "notes": "Public anonymous beta API; API documentation expressly instructs automated clients to use the structured API and requires no signup, approval or Authorization header. Project-owner public-accessibility rule enables quarantine collection. Collector uses only Roshn Saudi League 2026/27 tournament ID 5473; duplicate catalogue ID 158003 is excluded because it duplicates the same fixtures with null timezone-confidence. Limits enforced: 100 requests/day/IP, 10/minute/IP, 100 rows/page, 5,000 returned rows/month/IP, future window max 30 days. Daily workflow requests the next 7 days, pages only when a cursor is returned, waits at least 6.1 seconds between pages, and stops without retry on HTTP 429 while preserving Retry-After. Official SPL revised calendar spot-check: 9/9 26–28 Nov fixtures matched ordered teams, local/UTC kickoff and venue. Provider category upcoming/result is not a fixture lifecycle status; collector stores lifecycle_status=unknown. Upstream row-level lineage is absent; all rows remain quarantine-only.",
       "source_register": {
         "source_family": "SportsEvents24 anonymous beta sports data API",
@@ -867,14 +808,10 @@
     },
     "espn": {
       "enabled": true,
-      "allowed_operations": [
-        "qualification",
-        "quarantine_collection"
-      ],
       "rights_status": "PROJECT_POLICY_PERMITS_PRIVATE_MODEL_USE; COMPETITION_SCOPED_DATA_QUALITY_PENDING",
       "notes": "Public scoreboard API; bounded official-schedule checks passed for 2026/27 Premier League (10/10 fixtures and kickoffs), Ligue 1 (5/5) and Primeira Liga (4/4). Only these three competition slugs are enabled in the adapter. Bundesliga is excluded after the sample did not reconcile to the official matchday window; LaLiga timestamps require timezone clarification; Serie A has a kickoff conflict; Eredivisie, Scottish Premiership and Saudi Pro League remain unverified. Explicit scheduled and full-time status values were observed; postponed/cancelled lifecycle coverage has not yet been independently validated. Quarantine report only; no canonical ingestion, training or prediction.",
       "status": "QUARANTINE_ONLY",
-      "approved_use_scope": "Private model training/prediction is permitted by project policy for the three configured competitions only after model-readiness checks pass and operations are enabled. Current status remains competition-scoped quarantine collection; no canonical ingestion or redistribution.",
+      "approved_use_scope": "Private model training/prediction is permitted by project policy for the three configured competitions only after model-readiness checks pass . Current status remains competition-scoped quarantine collection; no canonical ingestion or redistribution.",
       "source_register": {
         "source_family": "ESPN public soccer scoreboard API",
         "publisher_operator": "ESPN",
@@ -911,13 +848,9 @@
     },
     "spl-fantasy-mirror": {
       "enabled": true,
-      "allowed_operations": [
-        "qualification",
-        "quarantine_collection"
-      ],
       "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER; MODEL_READINESS_PENDING",
       "status": "QUARANTINE_ONLY",
-      "approved_use_scope": "Private quarantine collection of the public 2026/27 fixtures CSV and fetch manifest only. Private model training/prediction is permitted by project policy after identity, freshness, lifecycle and provenance readiness checks pass and operations are enabled. No player/manager data, canonical ingestion or redistribution.",
+      "approved_use_scope": "Private quarantine collection of the public 2026/27 fixtures CSV and fetch manifest only. Private model training/prediction is permitted by project policy after identity, freshness, lifecycle and provenance readiness checks pass . No player/manager data, canonical ingestion or redistribution.",
       "notes": "Public TopMarx/spl GitHub fixture mirror for Saudi Pro League 2026/27. Collect only data/2026/csv/fixtures.csv and latest/fetch-manifest.json. Do not collect player, manager, picks, mini-league or other personal/player-level files. The README says fixtures are fetched from the official Fantasy SPL API; MIT covers code only and the data notice says underlying data belongs to the league/data providers. The project-owner public-accessibility rule enables private quarantine collection. Audit: 306 rows, 201 future-dated candidates, 104 finished, zero missing kickoffs/team IDs and zero duplicate IDs/natural keys; next nine fixtures matched official revised SPL calendar 9/9 for pairings and kickoff instants. Fantasy fixture IDs are not official SPL match numbers. finished=false remains unknown, not scheduled/live/postponed/cancelled.",
       "source_register": {
         "source_family": "TopMarx/spl public Fantasy Saudi Pro League fixture mirror",

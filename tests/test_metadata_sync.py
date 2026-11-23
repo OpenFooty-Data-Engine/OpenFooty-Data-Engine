@@ -25,7 +25,6 @@ def sample_report():
             {
                 "source_id": "openfootball",
                 "enabled": True,
-                "allowed_operations": ["collection"],
                 "rights_status": "approved_public_source",
             }
         ],

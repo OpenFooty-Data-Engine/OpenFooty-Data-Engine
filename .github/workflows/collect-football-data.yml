@@ -28,7 +28,7 @@ jobs:
           from pathlib import Path
           config = json.loads(Path("config/source_controls.json").read_text())
           state = config["sources"]["openligadb"]
-          enabled = bool(config.get("global", {}).get("enabled", True) and state.get("enabled") and "quarantine_collection" in state.get("allowed_operations", []))
+          enabled = bool(config.get("global", {}).get("enabled", True) and state.get("enabled"))
           with open(os.environ["GITHUB_OUTPUT"], "a") as output:
               output.write("enabled=" + str(enabled).lower() + chr(10))
           print("OpenLigaDB collection switch: " + ("ON" if enabled else "OFF"))
@@ -64,7 +64,7 @@ jobs:
           from pathlib import Path
           config = json.loads(Path("config/source_controls.json").read_text())
           state = config["sources"]["openfootball"]
-          enabled = bool(config.get("global", {}).get("enabled", True) and state.get("enabled") and "collection" in state.get("allowed_operations", []))
+          enabled = bool(config.get("global", {}).get("enabled", True) and state.get("enabled"))
           with open(os.environ["GITHUB_OUTPUT"], "a") as output:
               output.write("enabled=" + str(enabled).lower() + chr(10))
           print("OpenFootball collection switch: " + ("ON" if enabled else "OFF"))
@@ -98,7 +98,7 @@ jobs:
         if: steps.openfootball_gate.outputs.enabled != 'true'
         run: |
           python -m openfooty.source_skip_records --source-id openfootball --operation collection
-          echo "status=SKIPPED_SOURCE_SWITCH_OFF_OR_OPERATION_NOT_ALLOWED; OpenFootball collection did not run." >> "$GITHUB_STEP_SUMMARY"
+          echo "status=SKIPPED_SOURCE_SWITCH_OFF_OR_SOURCE_HELD; OpenFootball collection did not run." >> "$GITHUB_STEP_SUMMARY"
       - name: Poll and collect OpenLigaDB provider observations
         if: steps.openligadb_gate.outputs.enabled == 'true'
         run: openfooty collect-openligadb
@@ -107,7 +107,7 @@ jobs:
         if: steps.openligadb_gate.outputs.enabled != 'true'
         run: |
           python -m openfooty.source_skip_records --source-id openligadb --operation quarantine_collection
-          echo "status=SKIPPED_SOURCE_SWITCH_OFF_OR_OPERATION_NOT_ALLOWED; OpenLigaDB collection skipped; OpenFootball collection ran independently." >> "$GITHUB_STEP_SUMMARY"
+          echo "status=SKIPPED_SOURCE_SWITCH_OFF_OR_SOURCE_HELD; OpenLigaDB collection skipped; OpenFootball collection ran independently." >> "$GITHUB_STEP_SUMMARY"
       - name: Build current-season provider coverage report
         id: coverage_report
         if: always()

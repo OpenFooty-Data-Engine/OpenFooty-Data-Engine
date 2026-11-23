@@ -35,9 +35,6 @@ def controls_file(tmp_path, *, enabled=True, operations=None):
     source = payload["sources"]["sportsevents24"]
     source["enabled"] = enabled
     source["status"] = "QUARANTINE_ONLY"
-    source["allowed_operations"] = (
-        operations if operations is not None else ["qualification", "quarantine_collection"]
-    )
     path = tmp_path / "source_controls.json"
     path.write_text(json.dumps(payload), encoding="utf-8")
     return path
@@ -85,20 +82,13 @@ def test_quarantine_collection_blocks_before_network_when_source_switch_off(tmp_
     assert calls == []
 
 
-def test_quarantine_collection_requires_quarantine_operation(tmp_path):
-    control = controls_file(tmp_path, operations=["qualification"])
-    calls = []
+def test_quarantine_collection_does_not_require_operation_allowlist(tmp_path):
+    from openfooty.source_control import operation_is_allowed
 
-    with pytest.raises(source_control.SourceControlError, match="not allowed"):
-        collect_quarantine(
-            tmp_path / "out",
-            control_path=control,
-            opener=lambda *_args, **_kwargs: calls.append("unexpected"),
-            retrieved_at=datetime(2026, 11, 23, 12, 0, tzinfo=timezone.utc),
-        )
-    assert calls == []
-
-
+    controls = controls_file(tmp_path, enabled=True, operations=["qualification"])
+    assert "allowed_operations" not in json.loads(controls.read_text(encoding="utf-8"))["sources"]["sportsevents24"]
+    assert operation_is_allowed("sportsevents24", "quarantine_collection", path=controls)
+    assert operation_is_allowed("sportsevents24", "collection", path=controls)
 def test_collects_and_normalizes_saudi_fixtures_to_quarantine(tmp_path):
     control = controls_file(tmp_path)
     calls = []

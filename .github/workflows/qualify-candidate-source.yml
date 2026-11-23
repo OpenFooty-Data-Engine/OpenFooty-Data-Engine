@@ -54,14 +54,11 @@ jobs:
           source = config["sources"][source_id]
           global_enabled = bool(config.get("global", {}).get("enabled", True))
           source_enabled = bool(source.get("enabled"))
-          operation_allowed = "qualification" in source.get("allowed_operations", [])
           quota_override = os.environ.get("ALLOW_QUOTA_OVERRIDE", "false").lower() == "true"
           if not global_enabled:
               enabled, reason = False, "GLOBAL_SWITCH_OFF"
           elif not source_enabled:
               enabled, reason = False, "SOURCE_SWITCH_OFF"
-          elif not operation_allowed:
-              enabled, reason = False, "OPERATION_NOT_ALLOWED"
           elif source_id == "sportsapipro" and not quota_override:
               enabled, reason = False, "MANUAL_DISPATCH_DEFAULT_OFF"
           else:
@@ -93,7 +90,7 @@ jobs:
           else
             python -m openfooty.source_skip_records --source-id "$SOURCE_ID" --operation qualification
           fi
-          echo "status=SKIPPED_SOURCE_SWITCH_OFF_OR_OPERATION_NOT_ALLOWED; source=$SOURCE_ID; reason=$SKIP_REASON; provider_requests_sent=0" >> "$GITHUB_STEP_SUMMARY"
+          echo "status=SKIPPED_SOURCE_SWITCH_OFF_OR_SOURCE_HELD; source=$SOURCE_ID; reason=$SKIP_REASON; provider_requests_sent=0" >> "$GITHUB_STEP_SUMMARY"
       - name: Upload qualification evidence
         if: always() && steps.source_gate.outputs.enabled == 'true'
         uses: actions/upload-artifact@v4

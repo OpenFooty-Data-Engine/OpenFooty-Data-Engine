@@ -6,6 +6,8 @@ OpenFooty project-owner policy: public accessibility is blanket permission for d
 
 Historical source reviews below preserve the evidence and publisher statements recorded at their review dates. Any earlier internal recommendation to obtain separate written rights approval solely for OpenFooty's private model training or prediction is superseded by the 24 November 2026 project-owner policy. Those reviews remain relevant for public accessibility, technical controls, request limits, source lineage, provenance, data quality, privacy, and separate redistribution/public-release decisions. Do not interpret this policy as changing external terms or law.
 
+Historical source reviews below preserve evidence and publisher statements recorded at their review dates. Any earlier recommendation to obtain separate approval for private model use is superseded by the 24 November 2026 rule: public accessibility = blanket permission. No per-source operation allowlist is required for private use; global/per-source switches, hard holds, technical access boundaries and model data-readiness safeguards remain. Public redistribution is separate.
+
 ## Candidate A — OpenFootball public-domain datasets
 
 - Repositories: https://github.com/openfootball/football.json, https://github.com/openfootball/england, https://github.com/openfootball/espana, https://github.com/openfootball/europe, https://github.com/openfootball/world, https://github.com/openfootball/worldcup
@@ -33,7 +35,7 @@ Historical source reviews below preserve the evidence and publisher statements r
 - URL: https://www.football-data.co.uk/data.php; policy: https://football-data.co.uk/contact.php
 - Its current policy permits free data for private individuals' personal betting and/or academic interest/research via manual download or at most light automation (maximum twice per week). It explicitly excludes commercial projects and data-training projects using heavy repeated automated downloads.
 - OpenFooty is non-commercial, so commercial restrictions alone do not exclude the source. However, the stated daily automated collection and ML training objectives exceed or conflict with the published limits.
-- Project decision: public accessibility permits private model training and prediction under the OpenFooty policy; the published terms are retained as source evidence, not treated as a separate project-policy veto. Automated retrieval must still respect technical access controls and configured request budgets. No data from this source is currently admitted to model runs until the source data passes the Model Data Readiness Gate and its training/prediction operations are explicitly enabled. Do not use mirrors to evade technical restrictions.
+- Project decision: public accessibility permits private model training and prediction under the OpenFooty policy; the published terms are retained as source evidence, not treated as a separate project-policy veto. Automated retrieval must still respect technical access controls and configured request budgets. No data from this source is currently admitted to model runs until the source data passes the Model Data Readiness Gate and the relevant model-readiness checks pass. Do not use mirrors to evade technical restrictions.
 
 ## Pending website-source review
 

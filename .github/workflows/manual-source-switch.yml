@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       source_id:
-        description: "Choose an individual source or the global master switch; source status and allowed_operations remain authoritative"
+        description: "Choose an individual source or the global master switch; public accessibility grants blanket private-use permission; global and individual switches remain authoritative"
         required: true
         type: choice
         options:
@@ -79,7 +79,6 @@ jobs:
               state = controls["sources"][row["source_id"]]
               row["control"] = {
                   "enabled": state["enabled"],
-                  "allowed_operations": state["allowed_operations"],
                   "rights_status": state["rights_status"],
               }
           matrix_path.write_text(
