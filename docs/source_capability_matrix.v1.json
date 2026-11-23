@@ -2254,10 +2254,11 @@
           },
           "bulk_access": "Unfiltered bulk downloads are not available; requests require country+sport_id or a single tournament_id.",
           "status_semantics": "Event schema category is upcoming/result and is based on elapsed time, not confirmation of completion. No official scheduled/live/postponed/cancelled status field is documented.",
-          "lineage": "API docs say external source and federation website links are excluded."
+          "lineage": "API docs say external source and federation website links are excluded.",
+          "updated_since_test": "One bounded Ligue 2 updated_since request returned the 18-Nov Nantes reschedule and did not return the 1-Nov Sochaux record. It is not a deletion feed."
         },
         "qualification_2026_11_23": {
-          "data_requests_attempted": 15,
+          "data_requests_attempted": 16,
           "catalogue_countries_queried": [
             "GB",
             "EN",
@@ -2342,6 +2343,18 @@
             ],
             "raw_payloads_retained": false,
             "note": "Both fixtures matched the LFP's official J13 schedule after the 16-Nov rescheduling notice. The second record's updatedAt is 22 days before review; no upstream source/federation link is present."
+          },
+          "ligue2_incremental_update": {
+            "updated_since": "2026-11-16T00:00:00Z",
+            "rows_returned": 1,
+            "returned_fixture": "FC Nantes–Grenoble Foot 38",
+            "returned_updated_at_utc": "2026-11-18T12:26:46.556632Z",
+            "expected_lfp_reschedule_date": "2026-11-16",
+            "expected_rescheduled_local_kickoff": "20:45 Europe/Paris",
+            "older_sochaux_fixture_returned": false,
+            "deletion_or_cancellation_feed": false,
+            "raw_payload_retained": false,
+            "note": "The API filter surfaced the recent LFP reschedule. This does not establish deletion/cancellation coverage or a complete change feed."
           }
         }
       },
@@ -2369,7 +2382,8 @@
           "API schema excludes external source/federation links and provides no row-level upstream lineage.",
           "No official postponed/cancelled/live status; category upcoming/result is elapsed-time based.",
           "Catalogue pagination not completed; first-page absence cannot be treated as no coverage.",
-          "Ligue 2 sample matched 2/2 official fixtures, but upstream row-level lineage and an explicit data reuse licence remain absent; timezone-confidence was null for both rows and one updatedAt was 22 days old."
+          "Ligue 2 sample matched 2/2 official fixtures, but upstream row-level lineage and an explicit data reuse licence remain absent; timezone-confidence was null for both rows and one updatedAt was 22 days old.",
+          "The updated_since filter surfaced one recent reschedule but is not a deletion/cancellation feed; official fixture status still cannot be inferred."
         ]
       },
       "model_use": {
