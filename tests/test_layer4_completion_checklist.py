@@ -34,6 +34,7 @@ def test_thesportsdb_premier_league_sample_remains_qualification_only():
     assert source["status"] == "TECHNICAL_TEST_ONLY"
     assert source["allowed_operations"] == ["qualification"]
     assert "UPSTREAM_LINEAGE_UNRESOLVED" in source["rights_status"]
+    assert "API_FOOTBALL_UPSTREAM_RIGHTS_UNRESOLVED" in source["rights_status"]
 
     matrix = json.loads(
         (root / "docs/source_capability_matrix.v1.json").read_text(encoding="utf-8")
@@ -46,6 +47,9 @@ def test_thesportsdb_premier_league_sample_remains_qualification_only():
     assert premier_league["event_id"] == "2494106"
     assert premier_league["timezone_offset_or_identifier"] is None
     assert evidence["provenance_warning"].find("upstream rights schedule") >= 0
+    assert "https://api-sports.io/terms" in next(
+        item for item in matrix["sources"] if item["source_id"] == "thesportsdb"
+    )["evidence_refs"]
 
 
 
