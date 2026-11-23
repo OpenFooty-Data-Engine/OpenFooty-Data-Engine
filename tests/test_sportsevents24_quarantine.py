@@ -35,9 +35,6 @@ def controls_file(tmp_path, *, enabled=True, operations=None):
     source = payload["sources"]["sportsevents24"]
     source["enabled"] = enabled
     source["status"] = "QUARANTINE_ONLY"
-    source["allowed_operations"] = (
-        operations if operations is not None else ["qualification", "quarantine_collection"]
-    )
     path = tmp_path / "source_controls.json"
     path.write_text(json.dumps(payload), encoding="utf-8")
     return path
