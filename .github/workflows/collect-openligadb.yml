@@ -26,10 +26,39 @@ jobs:
           python-version: "3.12"
       - name: Install OpenFooty
         run: python -m pip install -e .
+      - name: Restore previous OpenLigaDB fixture snapshot
+        uses: actions/cache/restore@v4
+        with:
+          path: data/cache/openligadb_previous_fixtures.json
+          key: openligadb-fixture-snapshot-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            openligadb-fixture-snapshot-
       - name: Collect 2026/27 competitions into quarantine
         run: |
           python -m openfooty.openligadb \
             --output-dir data/quarantine/openligadb
+      - name: Compare previous and current fixture snapshots
+        if: always()
+        run: |
+          set -euo pipefail
+          current="data/quarantine/openligadb/fixtures.json"
+          previous="data/cache/openligadb_previous_fixtures.json"
+          if [ ! -f "$current" ]; then
+            echo "No complete normalized snapshot was produced; no change report or cache update." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          python -m openfooty.openligadb_snapshot_diff \
+            --current "$current" \
+            --previous "$previous" \
+            --output data/quarantine/openligadb/fixture_change_report.json
+          mkdir -p data/cache
+          cp "$current" "$previous"
+      - name: Save current OpenLigaDB fixture snapshot
+        if: success() && hashFiles('data/cache/openligadb_previous_fixtures.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: data/cache/openligadb_previous_fixtures.json
+          key: openligadb-fixture-snapshot-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Upload raw and normalized quarantine snapshot
         if: always()
         uses: actions/upload-artifact@v4
