@@ -1,11 +1,15 @@
-"""Safe, deterministic CSV persistence with atomic replacement."""
+"""Safe, deterministic CSV persistence with recoverable multi-dataset transactions."""
 
 from __future__ import annotations
 
 import csv
 import hashlib
+import io
+import json
 import os
+import shutil
 import tempfile
+import uuid
 from collections.abc import Iterable, Mapping
 from pathlib import Path
 
@@ -16,6 +20,8 @@ class CsvStore:
     def __init__(self, root: str | Path):
         self.root = Path(root)
         self.root.mkdir(parents=True, exist_ok=True)
+        self.transaction_root = self.root / ".transactions"
+        self.recover_transactions()
 
     def path_for(self, dataset: str) -> Path:
         if dataset not in SCHEMAS:
@@ -27,7 +33,53 @@ class CsvStore:
         stable = "|".join(str(record.get(column, "") or "") for column in columns)
         return hashlib.sha256(stable.encode("utf-8")).hexdigest()
 
+    def recover_transactions(self) -> None:
+        """Roll back any interrupted, uncommitted multi-file replacement."""
+        if not self.transaction_root.exists():
+            return
+        for transaction in sorted(self.transaction_root.iterdir()):
+            if not transaction.is_dir():
+                continue
+            manifest_path = transaction / "manifest.json"
+            if not manifest_path.exists():
+                shutil.rmtree(transaction, ignore_errors=True)
+                continue
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            if manifest.get("state") == "committed":
+                shutil.rmtree(transaction, ignore_errors=True)
+                continue
+            for dataset, existed in manifest["datasets"].items():
+                target = self.path_for(dataset)
+                backup = transaction / "backup" / f"{dataset}.csv"
+                if existed:
+                    if not backup.exists():
+                        raise RuntimeError(
+                            f"Cannot recover transaction {transaction.name}: "
+                            f"backup missing for {dataset}"
+                        )
+                    self._replace_bytes(target, backup.read_bytes())
+                else:
+                    target.unlink(missing_ok=True)
+            shutil.rmtree(transaction, ignore_errors=True)
+
+    @staticmethod
+    def _replace_bytes(path: Path, content: bytes) -> None:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        fd, temporary_name = tempfile.mkstemp(
+            prefix=f".{path.name}.", suffix=".restore", dir=path.parent
+        )
+        try:
+            with os.fdopen(fd, "wb") as handle:
+                handle.write(content)
+                handle.flush()
+                os.fsync(handle.fileno())
+            os.replace(temporary_name, path)
+        except Exception:
+            Path(temporary_name).unlink(missing_ok=True)
+            raise
+
     def read(self, dataset: str) -> list[dict[str, str]]:
+        self.recover_transactions()
         path = self.path_for(dataset)
         if not path.exists():
             return []
@@ -40,9 +92,10 @@ class CsvStore:
                 )
             return list(reader)
 
-    def write(self, dataset: str, records: Iterable[Mapping[str, object]]) -> int:
-        """Atomically replace a dataset; duplicate record hashes are discarded."""
-        path = self.path_for(dataset)
+    @staticmethod
+    def _serialize_records(
+        dataset: str, records: Iterable[Mapping[str, object]]
+    ) -> bytes:
         columns = SCHEMAS[dataset]
         unique: dict[str, dict[str, str]] = {}
         for record in records:
@@ -51,28 +104,87 @@ class CsvStore:
                 for column in columns
             }
             if "record_hash" in columns and not row["record_hash"]:
-                row["record_hash"] = self.record_hash(row, columns[:-1])
-            key = row.get("record_hash") or self.record_hash(row, columns)
+                row["record_hash"] = CsvStore.record_hash(row, columns[:-1])
+            key = row.get("record_hash") or CsvStore.record_hash(row, columns)
             unique[key] = row
+        output = io.StringIO(newline="")
+        writer = csv.DictWriter(output, fieldnames=columns, extrasaction="ignore")
+        writer.writeheader()
+        writer.writerows(unique.values())
+        return output.getvalue().encode("utf-8")
 
-        fd, temporary_name = tempfile.mkstemp(
-            prefix=f".{path.name}.", suffix=".tmp", dir=self.root
-        )
+    def write(self, dataset: str, records: Iterable[Mapping[str, object]]) -> int:
+        """Atomically replace one dataset."""
+        path = self.path_for(dataset)
+        content = self._serialize_records(dataset, records)
+        self._replace_bytes(path, content)
+        return max(0, sum(1 for _ in content.decode("utf-8").splitlines()) - 1)
+
+    def write_many_atomic(
+        self, datasets: Mapping[str, Iterable[Mapping[str, object]]]
+    ) -> dict[str, int]:
+        """Replace several CSV datasets as one recoverable transaction.
+
+        An interrupted transaction is rolled back on the next store read/open.
+        The filesystem does not provide simultaneous visibility of several files
+        to concurrent readers; use a transactional database for that guarantee.
+        """
+        if not datasets:
+            raise ValueError("Cannot commit an empty dataset transaction")
+        self.recover_transactions()
+        serialized = {
+            dataset: self._serialize_records(dataset, records)
+            for dataset, records in datasets.items()
+        }
+        transaction_id = uuid.uuid4().hex
+        transaction = self.transaction_root / transaction_id
+        staged = transaction / "staged"
+        backup = transaction / "backup"
+        staged.mkdir(parents=True)
+        backup.mkdir(parents=True)
+        manifest = {
+            "transaction_id": transaction_id,
+            "state": "prepared",
+            "datasets": {},
+        }
+        counts: dict[str, int] = {}
         try:
-            with os.fdopen(fd, "w", encoding="utf-8", newline="") as handle:
-                writer = csv.DictWriter(handle, fieldnames=columns, extrasaction="ignore")
-                writer.writeheader()
-                writer.writerows(unique.values())
-                handle.flush()
-                os.fsync(handle.fileno())
-            os.replace(temporary_name, path)
+            for dataset, content in serialized.items():
+                target = self.path_for(dataset)
+                staged_path = staged / f"{dataset}.csv"
+                self._write_fsynced(staged_path, content)
+                existed = target.exists()
+                manifest["datasets"][dataset] = existed
+                if existed:
+                    self._write_fsynced(backup / f"{dataset}.csv", target.read_bytes())
+                counts[dataset] = max(
+                    0, sum(1 for _ in content.decode("utf-8").splitlines()) - 1
+                )
+            self._write_manifest(transaction, manifest)
+            for dataset in serialized:
+                os.replace(staged / f"{dataset}.csv", self.path_for(dataset))
+            manifest["state"] = "committed"
+            self._write_manifest(transaction, manifest)
         except Exception:
-            try:
-                os.unlink(temporary_name)
-            except FileNotFoundError:
-                pass
+            self.recover_transactions()
             raise
-        return len(unique)
+        shutil.rmtree(transaction, ignore_errors=True)
+        return counts
+
+    @staticmethod
+    def _write_fsynced(path: Path, content: bytes) -> None:
+        with path.open("wb") as handle:
+            handle.write(content)
+            handle.flush()
+            os.fsync(handle.fileno())
+
+    @classmethod
+    def _write_manifest(cls, transaction: Path, manifest: dict[str, object]) -> None:
+        temporary = transaction / "manifest.tmp"
+        cls._write_fsynced(
+            temporary, (json.dumps(manifest, sort_keys=True) + "\n").encode("utf-8")
+        )
+        os.replace(temporary, transaction / "manifest.json")
 
     def append(self, dataset: str, records: Iterable[Mapping[str, object]]) -> int:
         """Append observations without discarding prior rows; identical rows are deduplicated."""
