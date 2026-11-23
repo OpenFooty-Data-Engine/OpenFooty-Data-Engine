@@ -166,3 +166,27 @@ def test_identical_raw_payload_can_be_retained_again_at_a_later_time(tmp_path):
     assert first["raw_payload_path"] == second["raw_payload_path"]
     assert first["retrieved_at_utc"] != second["retrieved_at_utc"]
     assert len(list((tmp_path / "observations").glob("*.json"))) == 2
+
+
+def test_promotion_rejects_record_provenance_mismatch_with_envelope(tmp_path):
+    staging = QuarantineStore(tmp_path / "staging")
+    raw = b'{"matches":[]}'
+    bad_record = {**_record(), "source_url": "https://example.invalid/other.json"}
+    envelope = staging.retain(
+        provider_source_id="openfootball_football_json",
+        source_url="https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
+        retrieved_at_utc="2026-11-23T10:00:00Z",
+        competition_id="eng-pl",
+        season_id="eng-pl:2026-27",
+        raw_payload=raw,
+        normalized_records={"competitions": [bad_record]},
+    )
+    class EmptyStore:
+        def read(self, dataset):
+            return []
+        def upsert(self, dataset, records, key_fields):
+            raise AssertionError("must not write")
+    with pytest.raises(PromotionError, match="source URL"):
+        promote_staged_observations(
+            [envelope], EmptyStore(), staging_root=tmp_path / "staging"
+        )
