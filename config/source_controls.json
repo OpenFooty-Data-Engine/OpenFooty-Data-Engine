@@ -162,7 +162,7 @@
         "permission_followup"
       ],
       "rights_status": "MANUAL_RESEARCH_ONLY_MAX_2_PER_WEEK; NO_AUTOMATED_DAILY_COLLECTION; MODEL_TRAINING_AND_REDISTRIBUTION_NOT_APPROVED",
-      "notes": "Current 2026/27 CSV listings are visible for Spanish Segunda, Italian Serie B and French Ligue 2. The source's published research policy is limited to non-commercial use and manual download/light automation at most twice weekly; the project has not obtained written permission for automated daily collection, redistribution or model training. Upstream data lineage/rights remain assessment items. No current-season CSV was downloaded in this review.",
+      "notes": "Current-season 2026/27 CSVs were directly inspected in a bounded qualification test. The files contain only completed matches/results, not upcoming fixtures: Spanish Segunda 151 rows (latest 2026-11-16), Italian Serie B 110 rows (latest 2026-11-08), French Ligue 2 108 rows (latest 2026-11-07); all rows had final scores, with zero future-dated rows and zero duplicate date/home/away keys. Therefore these CSVs are not an upcoming-fixture source for Layer 4. Source remains ASSESSMENT_REQUIRED and qualification/permission-follow-up only; no raw files retained. Existing non-commercial manual research limit and no-automated-daily/model-training/redistribution restrictions remain.",
       "status": "ASSESSMENT_REQUIRED",
       "approved_use_scope": "Qualification and permission follow-up only. No automated daily collection, canonical ingestion, redistribution, training or prediction use. Manual research use remains unactivated pending a documented scope decision and source-rights review.",
       "source_register": {
@@ -665,6 +665,52 @@
         "reviewer": null,
         "review_date": "2026-11-23",
         "next_review_trigger": "After user-authorized free API access is available, test the documented fixture endpoint for Saudi Pro League 2026/27, preserve response headers and hashes, confirm actual fixture coverage/status/kickoff semantics, and establish upstream lineage and rights for the intended research use.",
+        "raw_evidence_location": null,
+        "retrieval_timestamp_utc": null,
+        "payload_sha256": null
+      }
+    },
+    "thesportsdb": {
+      "enabled": true,
+      "allowed_operations": [
+        "qualification"
+      ],
+      "rights_status": "API_CONTENT_COPY_MODIFY_ALLOWED_SUBJECT_TO_THIRD_PARTY_RIGHTS; UPSTREAM_LINEAGE_UNRESOLVED; TECHNICAL_TEST_ONLY",
+      "notes": "TheSportsDB's official terms permit copying and modifying content returned by its official API endpoints, but explicitly require third-party content to be used only where the owner has granted permission or the use is legally permitted. Its Free API is for development projects and does not authorize published app-store deployment; free endpoint result limits are restrictive. Public API tests confirmed 2026/27 Saudi Pro League and Italian Serie B fixtures, but the API records include idAPIfootball and no transparent upstream rights chain. This is a technical candidate only; no production collection, canonical ingestion, redistribution, training or prediction.",
+      "status": "TECHNICAL_TEST_ONLY",
+      "approved_use_scope": "Narrow technical qualification only via official API endpoints and shared public key 123. No scraping of TheSportsDB website. Do not retain beyond qualification, schedule automated collection, or use downstream until upstream rights and exact data scope are established.",
+      "source_register": {
+        "source_family": "TheSportsDB community sports data API",
+        "publisher_operator": "TheDataDB Ltd / TheSportsDB",
+        "canonical_source_url": "https://www.thesportsdb.com/docs/api",
+        "data_categories": [
+          "fixtures",
+          "results",
+          "team_ids",
+          "league_ids",
+          "event_status",
+          "kickoff_timestamps",
+          "venues"
+        ],
+        "competitions_covered": [
+          "2026/27 Saudi-Arabian Pro League (league ID 4668)",
+          "2026/27 Italian Serie B (league ID 4394)"
+        ],
+        "access_method": "Official read-only API v1 with documented shared free key 123; no website scraping. Tested eventsday.php, eventsnextleague.php and eventsseason.php endpoints. Free API documented 30 requests/minute; endpoint-specific free result limits apply.",
+        "public_access_evidence": [
+          "https://www.thesportsdb.com/docs_terms_of_use.php",
+          "https://www.thesportsdb.com/docs/api",
+          "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-11-26&s=Soccer&l=4668",
+          "https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d=2026-11-24&s=Soccer&l=4394",
+          "https://www.thesportsdb.com/api/v1/json/123/eventsnextleague.php?id=4668",
+          "https://www.thesportsdb.com/api/v1/json/123/eventsseason.php?id=4394&s=2026-2027",
+          "https://www.spl.com.sa/en/news/rsl-schedule-2026-27",
+          "https://www.thesportsdb.com/forum_topic.php?t=5871"
+        ],
+        "retrieval_date": "2026-11-23",
+        "reviewer": null,
+        "review_date": "2026-11-23",
+        "next_review_trigger": "Establish upstream lineage and rights for API-Football-linked records; inspect all required target competitions; test schedule completeness, free result caps, status semantics, UTC/local timezone accuracy, and official schedule reconciliation before any source promotion.",
         "raw_evidence_location": null,
         "retrieval_timestamp_utc": null,
         "payload_sha256": null

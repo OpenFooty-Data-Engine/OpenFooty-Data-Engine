@@ -1,3 +1,32 @@
+## Football-Data.co.uk CSV qualification correction (23 November 2026)
+
+A bounded test of the actual 2026/27 CSV files corrects the earlier page-only assumption: these files are completed-match result datasets, not upcoming-fixture schedules.
+
+| Competition | File | Rows | Latest match date | Future-dated rows | Missing full-time result rows |
+|---|---|---:|---|---:|---:|
+| Spanish Segunda | SP2.csv | 151 | 16 Nov 2026 | 0 | 0 |
+| Italian Serie B | I2.csv | 110 | 8 Nov 2026 | 0 | 0 |
+| French Ligue 2 | F2.csv | 108 | 7 Nov 2026 | 0 | 0 |
+
+Each file has 113 columns and zero duplicate date/home/away keys in the inspected sample. The rows contain full-time scores/results, statistics and extensive odds fields. None contains a future-dated fixture row. These datasets therefore do **not** qualify as Layer 4 upcoming-fixture sources. They may be assessed separately as completed-results research data, subject to their existing source restrictions.
+
+The CSVs were fetched only for this bounded qualification check; no raw file was retained in the repository and no payload hash is claimed. Football-Data.co.uk's Notes.txt attributes current results to XScores, match statistics to BBC, Flashscore, ESPN Soccer, Bundesliga.de, Gazzetta.it and Football.fr, and odds to Betbrain/individual bookmakers. The complete upstream rights chain remains unresolved.
+
+The source stays `ASSESSMENT_REQUIRED`, with `qualification` and `permission_followup` only. No collection switch changed. The separate Open-matchday fixture feed for these three competitions remains quarantine-only and does not count as approved automated coverage.
+
+## TheSportsDB fixture API — bounded technical qualification (23 November 2026)
+
+A narrow test of TheSportsDB's documented free API found current-season fixtures for two remaining Layer 4 target competitions: Saudi Pro League (league ID 4668) and Italian Serie B (league ID 4394). The official `eventsday.php` endpoint returned three Saudi fixtures for 26 November and three Serie B fixtures for 24 November. The free `eventsseason.php` endpoint returned only 15 earliest-season events; `eventsnextleague.php` returned one next fixture. The API documents 30 requests/minute, but endpoint result caps prevent treating this as full-season coverage without a separate rolling-window completeness test.
+
+The three Saudi 26 November pairings match the SPL's official revised Matchweek 13 schedule. API times 14:25, 15:05 and 17:30 align with UTC; the official SPL schedule PDF lists the same fixtures at 17:25, 18:05 and 20:30 Saudi local time. This is a three-row reconciliation sample only, not full source qualification. The three Serie B rows have not yet been independently reconciled.
+
+TheSportsDB terms permit copying/modifying content returned by its official API, but explicitly require third-party content to be used only where the owner has granted permission or the use is legally permitted. Event rows expose `idAPIfootball`, but no complete upstream rights/lineage schedule was established. Therefore the source is registered as `TECHNICAL_TEST_ONLY`, with qualification-only operations. No production adapter, recurring collector, canonical ingestion, redistribution, training or prediction use is enabled; no raw payload was retained in the repository and no payload hash is claimed.
+
+Evidence: [TheSportsDB API terms](https://www.thesportsdb.com/docs_terms_of_use.php), [API docs](https://www.thesportsdb.com/docs/api), [SPL revised 2026/27 schedule](https://www.spl.com.sa/en/news/rsl-schedule-2026-27), and the official [SPL fixtures page](https://www.spl.com.sa/en/fixtures-results).
+
+Layer 4 remains IN PROGRESS. This does not change the 19/20 discovery candidate count or the 15/20 automated/collection-approved count.
+
+
 # OpenFooty Data Engine — Progress Tracker
 
 ## Saudi Pro League alternative — SportStatsAPI discovery (23 November 2026)
@@ -44,7 +73,7 @@ Decision at initial qualification was `TECHNICAL_TEST_ONLY`; this was superseded
 # OpenFooty Data Engine — Progress Tracker
 
 ## Layer 4 source-rights checkpoint — five remaining current-season gaps (23 November 2026)
-- Rechecked Football-Data.co.uk's current 2026/27 pages: current-season CSV candidates are listed for Spanish Segunda (page last updated 16 Nov), Italian Serie B (9 Nov) and French Ligue 2 (26 Oct). Discovery-level coverage rises from 15/20 to 18/20, but these remain `ASSESSMENT_REQUIRED` and qualification/permission-follow-up only: the source is manual/low-frequency research scope (max twice weekly), not approved for automated daily collection, redistribution or model training. No CSVs were downloaded and no source switch changed. Saudi Pro League and AFCON finals remain without a current-season rights-cleared candidate.
+- Rechecked Football-Data.co.uk's current 2026/27 pages: current-season CSV listings were found for Spanish Segunda (page last updated 16 Nov), Italian Serie B (9 Nov) and French Ligue 2 (26 Oct), but a bounded test of the actual files found only completed results (151, 110 and 108 rows respectively), zero future-dated fixtures, and zero missing final results. These are not Layer 4 upcoming-fixture sources. They remain `ASSESSMENT_REQUIRED` and qualification/permission-follow-up only: the source is manual/low-frequency research scope (max twice weekly), not approved for automated daily collection, redistribution or model training. The three CSVs were fetched only for qualification; no raw files were retained and no source switch changed. Saudi Pro League and AFCON finals remain without a current-season rights-cleared candidate.
 - Added offline OpenLigaDB snapshot-diff reporting and changed its full-season quarantine workflow from hourly to once daily (04:37 UTC / 07:37 EAT). It compares provider-native match IDs, ordered team IDs, UTC kickoffs, matchday and finished-flag changes; missing events are not called cancelled and kickoff changes are not auto-classified as reschedules. First-run counters remain null without a baseline. The diff adds no provider requests and does not authorize canonical ingestion or model use.
 - Fixed a reconciliation contract mismatch: provider-native `source_record_id` is now optional only when a stable `record_hash` or `fixture_id` is preserved. Missing provider IDs remain explicitly null/`not_provided_by_source`; no synthetic ID is passed off as source-native. Timezone-naive kickoffs remain unverifiable. Regression tests cover both allowed and rejected cases.
 - Reopened the retained 22 November OpenFootball artifact (ZIP SHA-256 matches the recorded digest): 2,916 fixtures, 1,959 future-date observations, 0 duplicate fixture keys; however all 1,959 future-date rows lack timezone, 1,462 also lack local time, and every future row is only `result_not_reported`, not a verified scheduled status. Results are 63 days old. This is catalogue/provenance evidence, not acceptance evidence for verified upcoming fixtures.
