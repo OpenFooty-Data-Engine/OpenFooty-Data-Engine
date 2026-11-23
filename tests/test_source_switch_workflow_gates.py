@@ -39,6 +39,7 @@ def test_openfootapi_probe_is_manual_only_per_run_gated_and_does_not_retain_raw_
 def test_openligadb_probe_is_gated_before_network_probe() -> None:
     text = _workflow("qualify-openligadb.yml")
     assert '"openligadb"' in text
+    assert "if: github.event_name != 'pull_request'" in text
     assert "if: steps.source_gate.outputs.enabled == 'true'" in text
     assert text.index("Enforce OpenLigaDB manual switch") < text.index("Run read-only provider qualification probe")
 
@@ -438,3 +439,14 @@ def test_collection_diagnostics_publish_append_only_to_dedicated_branch():
     assert "test ! -e \"$report_dir/run_$report_id.json\"" in workflow
     assert "test ! -e \"$report_dir/run_$report_id.md\"" in workflow
     assert "retention-days: 90" in workflow
+
+def test_live_provider_workflows_do_not_call_sources_from_pull_request_ci():
+    for filename in (
+        "qualify-openligadb.yml",
+        "audit-openligadb-stale-status.yml",
+        "football_txt_qualification.yml",
+        "11footy-archive-qualification.yml",
+    ):
+        workflow = _workflow(filename)
+        assert "if: github.event_name != 'pull_request'" in workflow, filename
+
