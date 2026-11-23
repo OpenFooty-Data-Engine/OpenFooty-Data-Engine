@@ -37,8 +37,6 @@ def build_skip_record(
         reason = "GLOBAL_SWITCH_OFF"
     elif not source_enabled:
         reason = "SOURCE_SWITCH_OFF"
-    elif state.get("status") in {"HELD", "REJECTED"}:
-        reason = "SOURCE_STATUS_HELD"
     else:
         raise ValueError(
             f"{source_id}/{operation} is enabled; refusing to write a false skip record"
@@ -46,7 +44,7 @@ def build_skip_record(
     env = environment if environment is not None else os.environ
     return {
         "schema_version": 1,
-        "status": "SKIPPED_SOURCE_SWITCH_OFF_OR_SOURCE_HELD",
+        "status": "SKIPPED_SOURCE_SWITCH_OFF",
         "reason": reason,
         "source_id": source_id,
         "operation": operation,
