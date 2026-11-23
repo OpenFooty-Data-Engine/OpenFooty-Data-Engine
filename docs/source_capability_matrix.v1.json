@@ -44,7 +44,69 @@
         },
         "signature_math": "OpenSSH detached signature check passed; signer identity not authenticated",
         "integrity": "ZIP CRC, CSV structure, 25 tested foreign-key relationships, duplicate natural-key checks and basic played-score consistency checks passed",
-        "coverage_scope": "One EPL release asset structurally audited; not a broad verified coverage claim"
+        "coverage_scope": "One EPL release asset structurally audited; not a broad verified coverage claim",
+        "layer4_fixture_spotcheck_2026_11_23": {
+          "release_tag": "11footy-2026-11-10",
+          "release_published_at": "2026-11-11T00:13:37Z",
+          "artifact_run_id": 44360660655,
+          "artifact_id": 14453619765,
+          "artifact_retrieved_at": "2026-11-21T08:08:59.777398Z",
+          "archive": "england.premier-league.csv.zip",
+          "archive_bytes": 33832010,
+          "archive_sha256": "1611ac251fbb98f1abe4ea1a4e7b5f8dcd77906f7a6c1b57f62108d7b1c08d7f",
+          "checksum_manifest_match": true,
+          "zip_crc": "PASS",
+          "signature_status": "CRYPTOGRAPHICALLY_VALID_UNTRUSTED_SIGNER",
+          "signature_fingerprint": "SHA256:EVCaZvE/5gajykcbJc24NjdMRNi7N260ZDODL5549mA",
+          "upstream_rights_status": "UNRESOLVED",
+          "manifest_gaps": [
+            "track-record.csv.gz",
+            "track-record.db"
+          ],
+          "later_release_available": false,
+          "current_season": {
+            "season_id": 270,
+            "season_label": "2026-27",
+            "competition_id": 1,
+            "teams": 20,
+            "fixture_rows": 380,
+            "played": 100,
+            "scheduled": 280,
+            "future_kickoff_rows_after_2026_11_23": 271,
+            "past_dated_scheduled_rows_as_of_2026_11_23": 9,
+            "latest_played_kickoff_utc": "2026-11-08T16:30:00Z",
+            "first_future_fixture_kickoff_utc": "2026-11-23T20:00:00Z",
+            "last_fixture_kickoff_utc": "2027-05-30T15:00:00Z",
+            "kickoff_precision_minute_rows": 380,
+            "missing_kickoff_rows": 0,
+            "missing_venue_id_rows": 0,
+            "duplicate_match_ids": 0,
+            "duplicate_season_home_away_local_date_keys": 0,
+            "status_values": [
+              "played",
+              "scheduled"
+            ],
+            "source_native_ids": "match_id is dataset-owned; no upstream provider IDs in VDF 1"
+          },
+          "official_schedule_spotcheck": {
+            "official_source_url": "https://www.premierleague.com/en/news/4675097/all-380-fixtures-for-the-202627-premier-league-season",
+            "sample_window": "2026-11-23 to 2026-11-29",
+            "sample_rows": 11,
+            "matchup_matches": 11,
+            "kickoff_times_match": 11,
+            "result": "11/11 upcoming fixture matchups and GMT kick-off times matched the official Premier League published schedule."
+          },
+          "interpretation": "Strong technical fixture sample and archive integrity evidence for one EPL season. The 11footy release was built 10 November; nine rows dated 21–22 November still had status scheduled and latest played result was 8 November, so the full feed is stale as of 23 November. No postponed/cancelled/live enum is supplied.",
+          "decision": "TECHNICAL_TEST_ONLY; no canonical ingestion, retention for model training, redistribution or prediction"
+        },
+        "cross_source_epl_reconciliation_2026_11_23": {
+          "openfootball_pairings_matched": 380,
+          "kickoff_differences": 51,
+          "kickoff_exact_matches": 329,
+          "status_mismatches": 55,
+          "official_schedule_spotcheck_matchup_and_time_matches": "11/11",
+          "note": "Cross-source differences are diagnostic only; no data was promoted or merged."
+        }
       },
       "implementation": {
         "adapter": "No production collection adapter approved",
@@ -57,16 +119,12 @@
         "Personal-data-heavy tables excluded from initial qualification"
       ],
       "freshness": {
-        "status": "NOT_ESTABLISHED",
-        "evidence": "A subsequent independently inspected release and correction history have not been established"
+        "status": "TECHNICAL_FIXTURE_SAMPLE_MATCHES_OFFICIAL; RELEASE_STALE",
+        "evidence": "11/11 sampled upcoming fixtures for 23–29 November matched the official Premier League schedule, but the release was built 10 November and still labels nine 21–22 November rows scheduled as of 23 November. Latest played result is 8 November. No second release is available."
       },
       "provenance": {
-        "status": "INCOMPLETE",
-        "blockers": [
-          "Trusted signer identity",
-          "Table/layer-specific upstream lineage",
-          "Redistribution authority"
-        ]
+        "status": "PARTIAL; DATASET_OWNED_IDS_AND_UPSTREAM_LINEAGE_UNRESOLVED",
+        "evidence": "The signed archive hash and release metadata are preserved. VDF 1 uses dataset-owned match IDs and supplies no upstream provider names or row-level source URLs. The detached Ed25519 signature is mathematically valid but signer identity is not independently authenticated. The manifest omits track-record.csv.gz and track-record.db. No second release is available to establish cadence."
       },
       "model_use": {
         "training": "BLOCKED",
@@ -75,10 +133,11 @@
         "reason": "Upstream rights and intended-use permissions remain unresolved"
       },
       "next_evidence": [
-        "Authenticate signing-key fingerprint independently",
-        "Obtain layer-specific lineage and rights schedule",
-        "Complete stratified independent reconciliation",
-        "Inspect a subsequent release for freshness and corrections"
+        "Authenticate the publisher signing-key fingerprint through an independent channel.",
+        "Obtain table/layer-level upstream source and redistribution rights evidence.",
+        "Clarify why track-record.csv.gz and track-record.db are omitted from the signed SHA256SUMS manifest.",
+        "Obtain and compare a second public release to establish update cadence and current-season freshness.",
+        "Keep all 11footy data technical-test-only; do not promote or use for model training/prediction."
       ],
       "evidence_refs": [
         "docs/11FOOTY_QUALIFICATION_CONTROLS.md",
@@ -1280,6 +1339,33 @@
           "dfl_next_scheduling_window": "No later than week beginning 2026-12-21",
           "previously_unresolved_date_differences": 9,
           "decision": "Keep all nine reconciliation cases unverified; no automatic date/time correction."
+        },
+        "cross_source_epl_reconciliation_2026_11_23": {
+          "comparison_sources": [
+            "openfootball_football_json",
+            "11footy-2026-11-10"
+          ],
+          "competition": "English Premier League",
+          "season": "2026/27",
+          "fixtures_matched_by_ordered_home_away_pairing": 380,
+          "openfootball_fixture_rows": 380,
+          "elevenfooty_fixture_rows": 380,
+          "kickoff_local_date_time_exact_matches": 329,
+          "kickoff_differences": 51,
+          "kickoff_difference_breakdown": {
+            "date_and_time": 30,
+            "time_only": 19,
+            "date_only": 2
+          },
+          "status_mismatches": 55,
+          "status_mismatch_interpretation": "11footy marked 100 matches played; OpenFootball marked only 45 completed and 335 unknown. 55 matches played in 11footy remained unknown in OpenFootball.",
+          "official_spotcheck": {
+            "source_url": "https://www.premierleague.com/en/news/4675097/all-380-fixtures-for-the-202627-premier-league-season",
+            "window": "2026-11-23 to 2026-11-29",
+            "elevenfooty_rows_checked": 11,
+            "matchups_and_kickoff_times_matching": 11
+          },
+          "decision": "Flag all 51 kickoff differences and 55 status gaps for review; do not automatically overwrite OpenFootball with 11footy because 11footy remains technical-test-only and its upstream rights/lineage are unresolved."
         }
       },
       "implementation": {

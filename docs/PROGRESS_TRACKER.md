@@ -1,3 +1,21 @@
+## EPL OpenFootball–11footy cross-source reconciliation (23 November 2026)
+
+The 380 2026/27 EPL fixtures in OpenFootball JSON and the 11footy release were compared by ordered home/away team pairing. **All 380 pairings matched.** Local kickoff date/time matched exactly for 329; **51 differed** (30 date and time, 19 time only, 2 date only). There were **55 status gaps**: 11footy marks 100 matches played, while OpenFootball marks only 45 completed and leaves 55 of those matches unknown. A manual official Premier League comparison confirmed the 11 11footy fixtures dated 23–29 November match official matchups and GMT kick-off times 11/11.
+
+These are reconciliation findings, not an instruction to replace one source with another. OpenFootball is collection-approved CC0 but has stale/missing result and kickoff observations; 11footy remains technical-test-only with unresolved upstream lineage/rights, an unauthenticated signer identity, manifest omissions and no second release. Preserve all 51 kickoff differences and 55 status gaps as review candidates; no automatic correction or cross-source merge is allowed.
+
+Machine-readable aggregate report: diagnostics/football_fixture_cross_source_reconciliation_2026-11-23.json.
+
+## 11footy EPL fixture sample reconciliation (23 November 2026)
+
+The existing Actions evidence artifact from run #44360660655 was reopened and the EPL 2026/27 season audited. The 380-row season has 100 played and 280 scheduled rows; 271 kickoffs are after 23 November. All 380 rows have minute-precision UTC kickoffs and venue IDs, with zero duplicate match IDs and zero duplicate season/home/away/local-date keys. The latest played kickoff is 8 November; nine rows dated 21–22 November still carry status scheduled in the 10 November build, so the full feed is stale.
+
+A manual comparison of the 11 11footy fixtures dated 23–29 November against the official Premier League schedule found **11/11 matching matchups and GMT kick-off times**. This is a bounded technical accuracy check, not a rights or production approval.
+
+Integrity evidence: 33,832,010-byte archive; SHA-256 1611ac251fbb98f1abe4ea1a4e7b5f8dcd77906f7a6c1b57f62108d7b1c08d7f matches the publisher manifest; ZIP CRC passed. The detached Ed25519 signature is mathematically valid but signer identity is not independently authenticated. The signed manifest omits track-record.csv.gz and track-record.db; only one public release exists. Upstream table/layer rights and provenance remain unresolved. 11footy remains TECHNICAL_TEST_ONLY.
+
+Official comparison: [Premier League 2026/27 fixture list](https://www.premierleague.com/en/news/4675097/all-380-fixtures-for-the-202627-premier-league-season).
+
 ## AFCON 2027 finals schedule timing recheck (23 November 2026)
 
 CAF's official tournament guide states that the exact match schedule, venues and kick-off times will be announced later. CAF's one-year-to-kick-off update says the final draw is expected in March 2027, but its exact date and location are still being determined. The final two qualifying matchdays are scheduled for 22–30 March 2027, and CAF expects the full 24-team line-up after that window. After Matchday 4, nine finalists are confirmed (the three co-hosts plus six qualified teams).
