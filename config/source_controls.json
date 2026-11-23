@@ -629,6 +629,46 @@
         "retrieval_timestamp_utc": null,
         "payload_sha256": null
       }
+    },
+    "sportstatsapi-saudi": {
+      "enabled": true,
+      "allowed_operations": [
+        "discovery"
+      ],
+      "rights_status": "FREE_PLAN_NON_COMMERCIAL; ATTRIBUTION_REQUIRED; UPSTREAM_RIGHTS_UNRESOLVED; DISCOVERY_ONLY",
+      "notes": "Current-season Saudi Pro League fixture coverage is advertised by SportStatsAPI. Its Free API plan allows non-commercial private research, storage and private prediction use with a visible credit, but is limited to 100 requests/day, 5/minute and up to 15-minute data delay. The provider states it can only grant rights it holds; underlying league/data-provider rights and source lineage have not been independently established. Discovery only; no API key, request, collection, canonical ingestion, redistribution or commercial use.",
+      "status": "DISCOVERED",
+      "approved_use_scope": "Public documentation and coverage-page review only. Do not call the API or collect/retain fixture rows until a user-authorized free key is available and upstream data lineage and source-specific rights are assessed. No raw-data redistribution or commercial use.",
+      "source_register": {
+        "source_family": "SportStatsAPI football data API",
+        "publisher_operator": "Modulout LLC / SportStatsAPI",
+        "canonical_source_url": "https://sportstatsapi.com/coverage/soccer/saudi-arabia/saudi-professional-league/",
+        "data_categories": [
+          "fixtures",
+          "results",
+          "live_scores",
+          "standings",
+          "top_scorers",
+          "basic_match_details"
+        ],
+        "competitions_covered": [
+          "Saudi Professional League 2026/27 (provider advertises 18 clubs; current season)"
+        ],
+        "access_method": "Documented REST API; free account/API key required; 100 requests/day and 5 requests/minute; no key or endpoint called during this review.",
+        "public_access_evidence": [
+          "https://sportstatsapi.com/coverage/soccer/saudi-arabia/saudi-professional-league/",
+          "https://sportstatsapi.com/legal/terms/",
+          "https://sportstatsapi.com/faq/",
+          "https://sportstatsapi.com/docs/quickstart/"
+        ],
+        "retrieval_date": "2026-11-23",
+        "reviewer": null,
+        "review_date": "2026-11-23",
+        "next_review_trigger": "After user-authorized free API access is available, test the documented fixture endpoint for Saudi Pro League 2026/27, preserve response headers and hashes, confirm actual fixture coverage/status/kickoff semantics, and establish upstream lineage and rights for the intended research use.",
+        "raw_evidence_location": null,
+        "retrieval_timestamp_utc": null,
+        "payload_sha256": null
+      }
     }
   },
   "global": {
