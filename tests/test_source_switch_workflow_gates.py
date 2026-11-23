@@ -14,7 +14,7 @@ def test_openfootapi_probe_is_gated_before_network_probe() -> None:
     assert "config/source_controls.json" in text
     assert '"openfootapi"' in text
     assert "if: steps.source_gate.outputs.enabled == 'true'" in text
-    assert text.index("Enforce OpenFootAPI manual switch") < text.index("Run bounded read-only public-demo probe")
+    assert text.index("Enforce OpenFootAPI manual switch and age eligibility") < text.index("Run bounded read-only public-demo target fixture probe")
 
 
 def test_openligadb_probe_is_gated_before_network_probe() -> None:
@@ -212,14 +212,18 @@ def test_disabled_provider_workflows_write_machine_readable_skip_records() -> No
     cases = {
         "qualify-candidate-source.yml": "--source-id \"$SOURCE_ID\" --operation qualification",
         "qualify-openligadb.yml": "--source-id openligadb --operation qualification",
-        "qualify-openfootapi.yml": "--source-id openfootapi --operation qualification",
+        "qualify-openfootapi.yml": "data/source-switch-skips/openfootapi-qualification.json",
         "qualify-11footy-release.yml": "--source-id 11footy --operation qualification",
         "collect-football-data.yml": "--source-id openfootball --operation collection",
     }
     for filename, command in cases.items():
         text = _workflow(filename)
-        assert "openfooty.source_skip_records" in text, filename
-        assert command in text, filename
+        if filename == "qualify-openfootapi.yml":
+            assert command in text, filename
+            assert "SKIPPED_18_PLUS_ELIGIBILITY_NOT_CONFIRMED" in text
+        else:
+            assert "openfooty.source_skip_records" in text, filename
+            assert command in text, filename
         assert "provider_requests_attempted" not in text or "source-switch-skips" in text
 
 
