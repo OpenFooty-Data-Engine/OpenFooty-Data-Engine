@@ -34,7 +34,7 @@ def test_enabled_source_allows_only_listed_operation(tmp_path):
     assert operation_is_allowed("example", "qualification", path=path)
     assert not operation_is_allowed("example", "collection", path=path)
     require_source_operation("example", "qualification", path=path)
-    with pytest.raises(SourceControlError, match="not allowed"):
+    with pytest.raises(SourceControlError, match="does not permit operation"):
         require_source_operation("example", "collection", path=path)
 
 
@@ -74,14 +74,15 @@ def test_unknown_source_fails_closed(tmp_path):
         source_status("missing", path=path)
 
 
-def test_openligadb_collection_is_allowed_while_reconciliation_stays_blocked():
+def test_openligadb_quarantine_collection_is_allowed_while_reconciliation_stays_blocked():
     from pathlib import Path
 
     controls = Path(__file__).resolve().parents[1] / "config" / "source_controls.json"
 
-    assert operation_is_allowed("openligadb", "collection", path=controls)
+    assert operation_is_allowed("openligadb", "quarantine_collection", path=controls)
+    assert not operation_is_allowed("openligadb", "collection", path=controls)
     assert not operation_is_allowed("openligadb", "reconciliation", path=controls)
-    require_source_operation("openligadb", "collection", path=controls)
+    require_source_operation("openligadb", "quarantine_collection", path=controls)
     with pytest.raises(SourceControlError, match="not allowed"):
         require_source_operation("openligadb", "reconciliation", path=controls)
 
