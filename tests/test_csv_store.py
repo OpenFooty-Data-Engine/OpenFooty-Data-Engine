@@ -56,3 +56,80 @@ def test_upsert_recalculates_record_hash_after_update(tmp_path):
     after = store.read("teams")[0]["record_hash"]
     assert before != after
     assert store.read("teams")[0]["name"] == "Arsenal FC"
+
+
+
+def test_multi_dataset_transaction_commits_all_replacements(tmp_path):
+    store = CsvStore(tmp_path)
+    counts = store.write_many_atomic({
+        "competitions": [{"competition_id": "eng-pl", "name": "Premier League"}],
+        "seasons": [{"season_id": "eng-pl:2026-27", "competition_id": "eng-pl"}],
+    })
+    assert counts == {"competitions": 1, "seasons": 1}
+    assert store.read("competitions")[0]["name"] == "Premier League"
+    assert store.read("seasons")[0]["season_id"] == "eng-pl:2026-27"
+    assert not list((tmp_path / ".transactions").glob("*"))
+
+
+def test_multi_dataset_transaction_rolls_back_on_replacement_error(tmp_path, monkeypatch):
+    store = CsvStore(tmp_path)
+    store.write("competitions", [{"competition_id": "eng-pl", "name": "Old name"}])
+    store.write("seasons", [{"season_id": "eng-pl:2026-27", "competition_id": "eng-pl"}])
+    original_replace = __import__("os").replace
+    staged_replacements = 0
+
+    def fail_second_staged_replace(source, target):
+        nonlocal staged_replacements
+        if __import__("pathlib").Path(source).parent.name == "staged":
+            staged_replacements += 1
+            if staged_replacements == 2:
+                raise OSError("simulated disk failure")
+        return original_replace(source, target)
+
+    monkeypatch.setattr("openfooty.csv_store.os.replace", fail_second_staged_replace)
+    try:
+        store.write_many_atomic({
+            "competitions": [{"competition_id": "eng-pl", "name": "New name"}],
+            "seasons": [{"season_id": "eng-pl:2026-27", "competition_id": "eng-pl", "name": "new"}],
+        })
+    except OSError as error:
+        assert "simulated disk failure" in str(error)
+    else:
+        raise AssertionError("Injected replacement failure should abort transaction")
+
+    assert store.read("competitions")[0]["name"] == "Old name"
+    assert store.read("seasons")[0].get("name", "") == ""
+    assert not list((tmp_path / ".transactions").glob("*"))
+
+
+def test_store_open_recovers_interrupted_multi_dataset_transaction(tmp_path, monkeypatch):
+    store = CsvStore(tmp_path)
+    store.write("competitions", [{"competition_id": "eng-pl", "name": "Old name"}])
+    store.write("seasons", [{"season_id": "eng-pl:2026-27", "competition_id": "eng-pl"}])
+    original_replace = __import__("os").replace
+    staged_replacements = 0
+
+    def simulate_process_exit(source, target):
+        nonlocal staged_replacements
+        if __import__("pathlib").Path(source).parent.name == "staged":
+            staged_replacements += 1
+            if staged_replacements == 2:
+                raise SystemExit("simulated process termination")
+        return original_replace(source, target)
+
+    monkeypatch.setattr("openfooty.csv_store.os.replace", simulate_process_exit)
+    try:
+        store.write_many_atomic({
+            "competitions": [{"competition_id": "eng-pl", "name": "New name"}],
+            "seasons": [{"season_id": "eng-pl:2026-27", "competition_id": "eng-pl", "name": "new"}],
+        })
+    except SystemExit:
+        pass
+    else:
+        raise AssertionError("Injected process exit should interrupt transaction")
+
+    monkeypatch.setattr("openfooty.csv_store.os.replace", original_replace)
+    recovered = CsvStore(tmp_path)
+    assert recovered.read("competitions")[0]["name"] == "Old name"
+    assert recovered.read("seasons")[0].get("name", "") == ""
+    assert not list((tmp_path / ".transactions").glob("*"))
