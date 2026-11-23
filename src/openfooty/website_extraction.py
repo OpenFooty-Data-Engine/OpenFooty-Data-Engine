@@ -38,7 +38,6 @@ class SourcePolicy:
     max_response_bytes: int = 2_000_000
     timeout_seconds: float = 20.0
     max_attempts: int = 3
-    cache_ttl_seconds: int = 300
     operation: str = "collection"
     output_subdir: str = "raw"
 
@@ -307,7 +306,6 @@ def load_source_policies(path: str | Path) -> dict[str, SourcePolicy]:
             max_response_bytes=int(item.get("max_response_bytes", 2_000_000)),
             timeout_seconds=float(item.get("timeout_seconds", 20)),
             max_attempts=int(item.get("max_attempts", 3)),
-            cache_ttl_seconds=int(item.get("cache_ttl_seconds", 300)),
             operation=item.get("operation", "collection"),
             output_subdir=item.get("output_subdir", "raw"),
         )
