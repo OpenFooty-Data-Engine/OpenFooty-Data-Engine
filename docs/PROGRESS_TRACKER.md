@@ -978,3 +978,13 @@ The source registry now contains the complete field set from section 6 for all 1
 A central status-to-operation gate now supplements the global switch, per-source switch and exact operation allowlist. `HELD` and `REJECTED` block all operations; `TECHNICAL_TEST_ONLY` permits qualification only; `QUARANTINE_ONLY` permits only qualification and the explicit `quarantine_collection` operation; and collection/downstream statuses are further restricted by each source's operation allowlist. Downstream activities require `DOWNSTREAM_USE_APPROVED` and their own explicit allowlist entry.
 
 OpenLigaDB and Voetbal in België collection entry points now request `quarantine_collection`, preserving their raw/quarantine-only storage boundaries. The shared website extractor's OpenLigaDB policy uses the same operation. No source was promoted, no global/per-source switch was enabled, and no prediction/training permission was added.
+
+
+## OpenFootball collection / promotion separation — implementation in review
+
+- The OpenFootball JSON collector now retains exact checked-out payload bytes in a source-specific quarantine directory, with SHA-256-addressed raw evidence and a separate normalized-observation envelope.
+- Each envelope records both the adapter's provider-native source ID (`openfootball_football_json`) and the exact registry ID (`openfootball`). The bridge is an explicit one-entry mapping; unknown identifiers fail closed.
+- `collect-openfootball` no longer writes competitions, seasons, teams, fixtures, results, standings or team-performance rows to canonical CSVs. It stages only and emits explicit `canonical_ingestion=false` and `prediction_use_authorized=false` markers.
+- Added a separate `promote-staged-openfootball` path. It verifies raw evidence hashes and staging paths, checks record/envelope source consistency, preflights the entire batch through the shared `canonical_ingestion` activity gate, and rejects conflicting canonical natural keys rather than silently overwriting them.
+- OpenFootball's existing source status and permissions are unchanged: collection only, with no canonical-ingestion permission. The promotion command therefore remains blocked under the current registry and must perform zero canonical writes. No collection workflow was dispatched.
+- The CSV backend still writes multiple datasets individually; cross-dataset transactional atomicity is documented as a prerequisite before broad production promotion. This milestone is subject to PR CI and has not yet been merged.
