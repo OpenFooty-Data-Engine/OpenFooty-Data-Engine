@@ -1,0 +1,62 @@
+{
+  "report_id": "saudi_afcon_schedule_discovery",
+  "retrieved_date": "2026-11-23",
+  "saudi_pro_league": {
+    "source": "Saudi Pro League",
+    "schedule_announcement": "https://www.spl.com.sa/en/news/spl-announces-2026-27-rsl-fixture-schedule",
+    "revised_schedule_pdf": "https://images.spl.com.sa/image/private/fl_attachment/prd/m54jmnwpd2embhoz8bvb.pdf",
+    "announced_season_matches": 306,
+    "season_start": "2026-08-13",
+    "season_end": "2027-05-29",
+    "revised_pdf_observations": [
+      "10-page official 2026/27 schedule",
+      "matchweeks 13–21 listed",
+      "postponed-match sections 9 and 10 listed",
+      "fixture number, home/away teams, kickoff, stadium and city displayed"
+    ],
+    "terms_url": "https://www.spl.com.sa/en/terms-and-conditions",
+    "source_status": "HELD",
+    "enabled": false,
+    "allowed_operations": [],
+    "automated_access_performed": false,
+    "permission_request_sent": false,
+    "blockers": [
+      "SPL terms prohibit automated systems without explicit written permission",
+      "Prior written consent required for copying, reproduction, distribution or derivative works"
+    ]
+  },
+  "afcon_2027": {
+    "source": "Confédération Africaine de Football",
+    "six_teams_qualified_announcement": "https://www.cafonline.com/afcon/news/six-nations-book-totalenergies-caf-afcon-pamoja-2027-places-as-matchday-4-concludes/",
+    "tournament_overview": "https://www.cafonline.com/afcon2025/news/everything-you-need-to-know-about-totalenergies-caf-africa-cup-of-nations-pamoja-2027/",
+    "confirmed_finalists": 9,
+    "automatic_hosts": [
+      "Kenya",
+      "Tanzania",
+      "Uganda"
+    ],
+    "six_newly_qualified": [
+      "Benin",
+      "Burkina Faso",
+      "Cameroon",
+      "Mali",
+      "Morocco",
+      "Senegal"
+    ],
+    "finals_team_count": 24,
+    "finals_start": "2027-06-19",
+    "finals_end": "2027-07-17",
+    "finals_match_schedule": "NOT_FOUND_IN_REVIEWED_CAF_PUBLICATIONS",
+    "source_status": "DISCOVERED",
+    "enabled": true,
+    "allowed_operations": [
+      "discovery"
+    ],
+    "automated_access_performed": false,
+    "finals_fixture_collection_performed": false,
+    "blockers": [
+      "Finals match schedule has not been published in reviewed evidence",
+      "Collection, retention and downstream reuse scope remain unassessed"
+    ]
+  }
+}
