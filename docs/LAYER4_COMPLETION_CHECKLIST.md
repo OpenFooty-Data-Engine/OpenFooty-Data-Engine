@@ -122,3 +122,21 @@ This is a collection activation, not a data-quality acceptance. No direct upstre
 The three second-division datasets inspected on 23 November contain 290 Segunda rows, 260 Serie B rows and 191 Ligue 2 rows. Segunda and Serie B have no zero-time placeholders in that snapshot; Ligue 2 has 90/191 (47.1%) zero-time placeholders. The CSV schema lacks provider-native fixture IDs, timezone identifiers and explicit lifecycle states. These gaps keep canonical ingestion, training and prediction blocked until reconciliation and validation pass.
 
 **Updated Layer 4 collection-eligibility count: 17/20.** This counts only the 17 competition folders enabled for quarantine collection; it does not mean 17 competitions are prediction-ready. Saudi Pro League, completed FIFA World Cup 2026 and not-yet-scheduled AFCON 2027 finals remain outside this collector.
+
+
+### 23 November 2026 — full 17-file public snapshot screen
+
+All 17 allowlisted 2026/27 fixture CSVs were retrieved from the public Open-matchday GitHub repository and structurally parsed through the connected GitHub integration. This was an aggregate screening capture; raw CSV payloads were not retained.
+
+- Total rows: **3,417** across 17 competition files.
+- Date candidates after 23 November: **3,410**.
+- Duplicate ordered date/home/away keys: **0**.
+- Missing dates, home teams or away teams: **0**.
+- Zero-time placeholders: **215** (Ligue 1: 62; Primeira Liga: 63; Ligue 2: 90).
+- Blank time fields: **0**.
+- The five-column schema still has no timezone identifier or explicit fixture lifecycle state. No UTC conversion or inferred lifecycle status was applied.
+- The repository blob identifiers are Git SHA-1 object IDs, not SHA-256 payload hashes. The integrated collector must capture raw payload SHA-256 hashes in its private artifact on its next scheduled run.
+
+Evidence: `diagnostics/open_matchday_17_competition_public_snapshot_screen_2026-11-23.json`.
+
+Decision: the 17 competition files are present and structurally parseable, but remain quarantine-only. The 3,410 future-date candidates are not confirmed scheduled fixtures until official reconciliation; the 215 zero-time rows remain unresolved.
