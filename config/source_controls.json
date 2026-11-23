@@ -740,6 +740,51 @@
         "retrieval_timestamp_utc": null,
         "payload_sha256": null
       }
+    },
+    "sportsevents24": {
+      "enabled": false,
+      "allowed_operations": [
+        "qualification"
+      ],
+      "rights_status": "TECHNICAL_TEST_ONLY; DATA_REUSE_LICENCE_AND_UPSTREAM_LINEAGE_UNVERIFIED",
+      "status": "TECHNICAL_TEST_ONLY",
+      "approved_use_scope": "Bounded technical qualification only. The API documentation explicitly permits automated structured API access without signup or an API key, but no explicit data reuse licence or upstream source/row-level lineage was found. No fixture payload retention, recurring collection, redistribution, analytics, training or prediction until rights and provenance are established.",
+      "notes": "Public anonymous beta API. Documented limits: 100 data requests/day/IP, 10/minute/IP, 100 rows/page and 5,000 returned rows/month/IP; one country+sport or one tournament per data request; no unfiltered bulk download; event window up to 30 days ahead; updated_since is limited to the previous 7 days and is not a deletion feed. A bounded qualification on 2026-11-23 made 11 data requests: tournament catalogue pages for GB, EN, ES, DE, IT, FR, PT, NL and SA, plus 10-row Premier League and 10-row Saudi Pro League event samples. The PL sample matched the official PL fixture announcement 10/10 for teams, dates and kickoff times. The Saudi sample returned 9 rows with high timezone confidence but updatedAt 2026-11-10; no independent Saudi cross-check was performed. The first-page catalogue identified Premier League, EFL Championship, Bundesliga, 2. Bundesliga, Serie A, Ligue 1, Ligue 2, Eredivisie, Keuken Kampioen Divisie and Roshn Saudi League. Country pagination is incomplete; failure to see a target in the first 50 rows is not evidence of absence. Event records omit upstream source/federation URLs and the API schema exposes category upcoming/result rather than official scheduled/live/postponed/cancelled states. No raw event payloads were retained.",
+      "source_register": {
+        "source_family": "SportsEvents24 anonymous beta sports data API",
+        "publisher_operator": "SportsEvents24",
+        "canonical_source_url": "https://sportsevents24.com/api",
+        "data_categories": [
+          "tournament_catalogue",
+          "fixtures",
+          "results"
+        ],
+        "competitions_covered": [
+          "2026/27 Premier League",
+          "2026/27 EFL Championship",
+          "2026/27 Bundesliga",
+          "2026/27 2. Bundesliga",
+          "2026/27 Serie A",
+          "2026/27 Ligue 1",
+          "2026/27 Ligue 2",
+          "2026/27 Eredivisie",
+          "2026/27 Keuken Kampioen Divisie",
+          "2026/27 Roshn Saudi League"
+        ],
+        "access_method": "Anonymous public REST API; no signup or API key; scoped tournament/country requests only",
+        "public_access_evidence": [
+          "https://sportsevents24.com/api",
+          "https://sportsevents24.com/api/openapi.json",
+          "https://sportsevents24.com/about"
+        ],
+        "retrieval_date": "2026-11-23",
+        "reviewer": null,
+        "review_date": "2026-11-23",
+        "next_review_trigger": "Before any retention or collection: obtain explicit data reuse terms, upstream provider lineage and per-source rights; independently reconcile more competitions and all fixture states; verify pagination/completeness and freshness.",
+        "raw_evidence_location": "Aggregate-only report in diagnostics/sportsevents24_technical_qualification_2026-11-23.json; raw event responses not retained.",
+        "retrieval_timestamp_utc": null,
+        "payload_sha256": null
+      }
     }
   },
   "global": {
