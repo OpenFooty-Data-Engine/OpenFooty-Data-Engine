@@ -117,7 +117,7 @@ jobs:
           cat changed-files.txt
           # Only provider adapters/probe implementations and their source-scope controls
           # may launch live source jobs. Offline identity, audit, and test changes stay offline.
-          if grep -Eq '^(src/openfooty/(candidate_source_probes|openfootapi_probe|openligadb_probe|elevenfooty_release)\.py|src/openfooty/adapters/|config/(season_scope\.json|openfootball_competitions\.toml|openfootball_text_candidates\.toml))' changed-files.txt; then
+          if grep -Eq '^(src/openfooty/(candidate_source_probes|openfootapi_probe|openligadb_probe|elevenfooty_release|website_extraction)\.py|src/openfooty/adapters/|config/(season_scope\.json|openfootball_competitions\.toml|openfootball_text_candidates\.toml|website_extraction_sources\.toml))' changed-files.txt; then
             echo "sources_changed=true" >> "$GITHUB_OUTPUT"
             echo "Live source checks enabled: source code/configuration changed."
           else
@@ -142,6 +142,16 @@ jobs:
         run: git --version
       - name: Collect and audit configured source files
         run: openfooty collect-openfootball
+      - name: Exercise reusable extraction on OpenFootball 2026/27 JSON
+        run: |
+          openfooty-extract-public-source openfootball \
+            https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/en.1.json \
+            --evidence-dir data/quarantine/raw_website_evidence
+      - name: Exercise independent StatsBomb catalogue extraction (metadata only)
+        run: |
+          openfooty-extract-public-source statsbomb \
+            https://raw.githubusercontent.com/statsbomb/open-data/master/data/competitions.json \
+            --evidence-dir data/quarantine/raw_website_evidence
       - name: Generate current-season coverage report
         run: openfooty coverage-report --data-dir data/processed --output data/processed/current_season_coverage.json --season 2026-27
       - name: Upload live-source CSV, audit and coverage reports
@@ -149,7 +159,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: openfooty-live-source-smoke-${{ github.run_id }}
-          path: data/processed/*
+          path: |
+            data/processed/*
+            data/quarantine/raw_website_evidence/
           if-no-files-found: warn
           retention-days: 90
 
