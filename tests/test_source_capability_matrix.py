@@ -124,7 +124,7 @@ def test_matrix_is_descriptive_only_and_does_not_authorize_activation():
     assert matrix["p1_acceptance"]["live_provider_requests"] is False
     assert matrix["p1_acceptance"]["production_ingestion_or_model_use"] is False
     assert any(
-        "does not authorize an operation" in rule
+        "Public accessibility grants blanket private-use permission" in rule
         for rule in matrix["global_safety_rules"]
     )
 
@@ -173,7 +173,7 @@ def test_open_matchday_is_enabled_for_quarantine_collection_under_public_access_
     assert observed["observed_evidence"]["quarantine_allowlist"]["configured_target_competition_count"] == 17
     assert observed["implementation"]["canonical_ingestion"] is False
     assert observed["model_use"]["training"] == "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS"
-    assert observed["model_use"]["prediction"] == "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT"
+    assert observed["model_use"]["prediction"] == "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS"
 
 
 def test_saudi_and_afcon_sources_keep_their_current_operation_gates():
@@ -188,9 +188,9 @@ def test_saudi_and_afcon_sources_keep_their_current_operation_gates():
     assert saudi["status"] == "HELD"
     assert "allowed_operations" not in saudi
     assert saudi_matrix["implementation"]["canonical_ingestion"] is False
-    assert saudi_matrix["model_use"]["prediction"] == "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT"
+    assert saudi_matrix["model_use"]["prediction"] == "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS"
     assert caf["enabled"] is True
     assert caf["status"] == "DISCOVERED"
     assert "allowed_operations" not in caf
     assert caf_matrix["implementation"]["canonical_ingestion"] is False
-    assert caf_matrix["model_use"]["prediction"] == "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT"
+    assert caf_matrix["model_use"]["prediction"] == "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS"
