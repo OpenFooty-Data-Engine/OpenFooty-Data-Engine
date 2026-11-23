@@ -74,7 +74,7 @@ def test_preflight_blocks_collection_approved_source_from_prediction(tmp_path):
     assert response["provider_requests_attempted"] == 0
 
 
-def test_preflight_requires_both_collection_and_prediction_allowlist_entries(tmp_path):
+def test_preflight_uses_blanket_permission_and_model_readiness(tmp_path):
     request = validate_request(valid_request())
     integration = tmp_path / "integration.json"
     integration.write_text(json.dumps({
@@ -106,12 +106,12 @@ def test_preflight_requires_both_collection_and_prediction_allowlist_entries(tmp
     assert response["request_status"] == "BLOCKED_NOT_PREDICTION_READY"
     gate = response["integration_gates"]["source_gate_results"]["example"]
     assert gate["prediction_allowed"] is True
-    assert gate["collection_allowed"] is False
-    assert gate["eligible"] is False
+    assert gate["collection_allowed"] is True
+    assert gate["eligible"] is True
     assert response["provider_requests_attempted"] == 0
 
 
-def test_preflight_accepts_only_explicitly_collection_and_prediction_approved_source(tmp_path):
+def test_preflight_accepts_public_source_after_model_readiness_passes(tmp_path):
     request = validate_request(valid_request())
     integration = tmp_path / "integration.json"
     integration.write_text(json.dumps({
