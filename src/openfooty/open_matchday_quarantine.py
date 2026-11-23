@@ -18,6 +18,8 @@ SEASON = "2026/27"
 USER_AGENT = "OpenFooty-Data-Engine/0.1 (+https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine)"
 TIMEOUT_SECONDS = 25
 MAX_RESPONSE_BYTES = 2_000_000
+LEAGUE_INDEX_URL = "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/LEAGUE_INDEX.md"
+DISCLAIMER_URL = "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/DISCLAIMER.md"
 EXPECTED_FIELDS = ["gw", "date", "time", "home", "away"]
 TIME_CONVENTION_NOTE = (
     "Publisher documents a fixed CET-1 convention; daylight-saving changes may make "
@@ -26,38 +28,153 @@ TIME_CONVENTION_NOTE = (
 
 SOURCE_FILES = (
     {
-        "competition_id": "esp-segunda",
-        "competition_name": "Spanish Segunda División",
+        "competition_id": "esp-segunda", "competition_name": "Spanish Segunda División",
+        "folder": "ESP_2_segunda-division", "index_league_name": "Segunda División",
+        "country": "Spain", "fixture_spine": "current round",
         "path": "data/ESP_2_segunda-division/fixtures_2627.csv",
-        "url": (
-            "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/"
-            "data/ESP_2_segunda-division/fixtures_2627.csv"
-        ),
+        "url": "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/ESP_2_segunda-division/fixtures_2627.csv",
         "upstream_sources": ["ESPN"],
     },
     {
-        "competition_id": "ita-serie-b",
-        "competition_name": "Italian Serie B",
+        "competition_id": "ita-serie-b", "competition_name": "Italian Serie B",
+        "folder": "ITA_2_serie-b", "index_league_name": "Serie B",
+        "country": "Italy", "fixture_spine": "current round",
         "path": "data/ITA_2_serie-b/fixtures_2627.csv",
-        "url": (
-            "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/"
-            "data/ITA_2_serie-b/fixtures_2627.csv"
-        ),
+        "url": "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/ITA_2_serie-b/fixtures_2627.csv",
         "upstream_sources": ["ESPN"],
     },
     {
-        "competition_id": "fra-ligue-2",
-        "competition_name": "French Ligue 2",
+        "competition_id": "fra-ligue-2", "competition_name": "French Ligue 2",
+        "folder": "FRA_2_ligue-2", "index_league_name": "Ligue 2",
+        "country": "France", "fixture_spine": "full season",
         "path": "data/FRA_2_ligue-2/fixtures_2627.csv",
-        "url": (
-            "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/"
-            "data/FRA_2_ligue-2/fixtures_2627.csv"
-        ),
+        "url": "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/FRA_2_ligue-2/fixtures_2627.csv",
         "upstream_sources": ["fixturedownload", "ESPN"],
     },
+    {
+        "competition_id": "eng-premier-league", "competition_name": "Premier League",
+        "folder": "ENG_1_premier-league", "index_league_name": "Premier League",
+        "country": "England", "fixture_spine": "full season",
+        "path": "data/ENG_1_premier-league/fixtures_2627.csv",
+        "url": "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/ENG_1_premier-league/fixtures_2627.csv",
+        "upstream_sources": ["fixturedownload", "ESPN", "fd.co.uk"],
+    },
+    {
+        "competition_id": "esp-la-liga", "competition_name": "La Liga",
+        "folder": "ESP_1_la-liga", "index_league_name": "La Liga",
+        "country": "Spain", "fixture_spine": "full season",
+        "path": "data/ESP_1_la-liga/fixtures_2627.csv",
+        "url": "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/ESP_1_la-liga/fixtures_2627.csv",
+        "upstream_sources": ["fixturedownload", "ESPN", "fd.co.uk"],
+    },
+    {
+        "competition_id": "ger-bundesliga", "competition_name": "Bundesliga",
+        "folder": "GER_1_bundesliga", "index_league_name": "Bundesliga",
+        "country": "Germany", "fixture_spine": "full season",
+        "path": "data/GER_1_bundesliga/fixtures_2627.csv",
+        "url": "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/GER_1_bundesliga/fixtures_2627.csv",
+        "upstream_sources": ["OpenLigaDB", "fixturedownload", "ESPN", "fd.co.uk"],
+    },
+    {
+        "competition_id": "ita-serie-a", "competition_name": "Serie A",
+        "folder": "ITA_1_serie-a", "index_league_name": "Serie A",
+        "country": "Italy", "fixture_spine": "full season",
+        "path": "data/ITA_1_serie-a/fixtures_2627.csv",
+        "url": "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/ITA_1_serie-a/fixtures_2627.csv",
+        "upstream_sources": ["fixturedownload", "ESPN", "fd.co.uk"],
+    },
+    {
+        "competition_id": "fra-ligue-1", "competition_name": "Ligue 1",
+        "folder": "FRA_1_ligue-1", "index_league_name": "Ligue 1",
+        "country": "France", "fixture_spine": "full season",
+        "path": "data/FRA_1_ligue-1/fixtures_2627.csv",
+        "url": "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/FRA_1_ligue-1/fixtures_2627.csv",
+        "upstream_sources": ["fixturedownload", "ESPN", "fd.co.uk"],
+    },
+    {
+        "competition_id": "uefa-champions-league", "competition_name": "UEFA Champions League",
+        "folder": "UEFA_1_champions-league", "index_league_name": "UEFA Champions League",
+        "country": "UEFA", "fixture_spine": "full season",
+        "path": "data/UEFA_1_champions-league/fixtures_2627.csv",
+        "url": "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/UEFA_1_champions-league/fixtures_2627.csv",
+        "upstream_sources": ["fixturedownload", "ESPN", "Soccerway"],
+        "include_round_in_fixture_id": True,
+    },
+    {
+        "competition_id": "uefa-europa-league", "competition_name": "UEFA Europa League",
+        "folder": "UEFA_1_europa-league", "index_league_name": "UEFA Europa League",
+        "country": "UEFA", "fixture_spine": "full season",
+        "path": "data/UEFA_1_europa-league/fixtures_2627.csv",
+        "url": "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/UEFA_1_europa-league/fixtures_2627.csv",
+        "upstream_sources": ["fixturedownload", "ESPN", "Soccerway"],
+        "include_round_in_fixture_id": True,
+    },
+    {
+        "competition_id": "uefa-conference-league", "competition_name": "UEFA Conference League",
+        "folder": "UEFA_1_conference-league", "index_league_name": "UEFA Conference League",
+        "country": "UEFA", "fixture_spine": "full season",
+        "path": "data/UEFA_1_conference-league/fixtures_2627.csv",
+        "url": "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/UEFA_1_conference-league/fixtures_2627.csv",
+        "upstream_sources": ["fixturedownload", "ESPN", "Soccerway"],
+        "include_round_in_fixture_id": True,
+    },
+    {
+        "competition_id": "eng-championship", "competition_name": "EFL Championship",
+        "folder": "ENG_2_championship", "index_league_name": "EFL Championship",
+        "country": "England", "fixture_spine": "full season",
+        "path": "data/ENG_2_championship/fixtures_2627.csv",
+        "url": "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/ENG_2_championship/fixtures_2627.csv",
+        "upstream_sources": ["fixturedownload", "ESPN", "fd.co.uk"],
+    },
+    {
+        "competition_id": "sco-premiership", "competition_name": "Scottish Premiership",
+        "folder": "SCO_1_premiership", "index_league_name": "Scottish Premiership",
+        "country": "Scotland", "fixture_spine": "full season",
+        "path": "data/SCO_1_premiership/fixtures_2627.csv",
+        "url": "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/SCO_1_premiership/fixtures_2627.csv",
+        "upstream_sources": ["fixturedownload", "ESPN", "fd.co.uk"],
+    },
+    {
+        "competition_id": "ger-2-bundesliga", "competition_name": "2. Bundesliga",
+        "folder": "GER_2_2-bundesliga", "index_league_name": "2. Bundesliga",
+        "country": "Germany", "fixture_spine": "full season",
+        "path": "data/GER_2_2-bundesliga/fixtures_2627.csv",
+        "url": "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/GER_2_2-bundesliga/fixtures_2627.csv",
+        "upstream_sources": ["OpenLigaDB", "ESPN", "fd.co.uk"],
+    },
+    {
+        "competition_id": "pt-primeira-liga", "competition_name": "Primeira Liga",
+        "folder": "POR_1_primeira-liga", "index_league_name": "Primeira Liga",
+        "country": "Portugal", "fixture_spine": "full season",
+        "path": "data/POR_1_primeira-liga/fixtures_2627.csv",
+        "url": "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/POR_1_primeira-liga/fixtures_2627.csv",
+        "upstream_sources": ["fixturedownload", "ESPN", "fd.co.uk"],
+    },
+    {
+        "competition_id": "ned-eredivisie", "competition_name": "Eredivisie",
+        "folder": "NED_1_eredivisie", "index_league_name": "Eredivisie",
+        "country": "Netherlands", "fixture_spine": "full season",
+        "path": "data/NED_1_eredivisie/fixtures_2627.csv",
+        "url": "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/NED_1_eredivisie/fixtures_2627.csv",
+        "upstream_sources": ["fixturedownload", "ESPN", "fd.co.uk"],
+    },
+    {
+        "competition_id": "bel-pro-league", "competition_name": "Belgian Pro League",
+        "folder": "BEL_1_pro-league", "index_league_name": "Pro League",
+        "country": "Belgium", "fixture_spine": "current round",
+        "path": "data/BEL_1_pro-league/fixtures_2627.csv",
+        "url": "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/BEL_1_pro-league/fixtures_2627.csv",
+        "upstream_sources": ["ESPN", "fd.co.uk"],
+    },
+    {
+        "competition_id": "tur-super-lig", "competition_name": "Süper Lig",
+        "folder": "TUR_1_super-lig", "index_league_name": "Süper Lig",
+        "country": "Turkey", "fixture_spine": "full season",
+        "path": "data/TUR_1_super-lig/fixtures_2627.csv",
+        "url": "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/TUR_1_super-lig/fixtures_2627.csv",
+        "upstream_sources": ["fixturedownload", "ESPN", "fd.co.uk"],
+    },
 )
-
-
 def _parse_source_date(value: str) -> date:
     value = value.strip()
     try:
@@ -71,11 +188,19 @@ def _parse_source_date(value: str) -> date:
     raise ValueError(f"unsupported fixture date: {value!r}")
 
 
-def _fixture_id(competition_id: str, home: str, away: str) -> str:
-    identity = "|".join(
-        (competition_id, SEASON, " ".join(home.casefold().split()), " ".join(away.casefold().split()))
-    )
-    return hashlib.sha256(identity.encode("utf-8")).hexdigest()
+def _fixture_id(
+    competition_id: str,
+    home: str,
+    away: str,
+    *,
+    round_value: str | None = None,
+    include_round: bool = False,
+) -> str:
+    identity_fields = [competition_id, SEASON]
+    if include_round:
+        identity_fields.append(" ".join((round_value or "").casefold().split()))
+    identity_fields.extend((" ".join(home.casefold().split()), " ".join(away.casefold().split())))
+    return hashlib.sha256("|".join(identity_fields).encode("utf-8")).hexdigest()
 
 
 def parse_fixture_csv(
@@ -128,7 +253,14 @@ def parse_fixture_csv(
             kickoff_time_quality = "time_present_timezone_unverified"
             times_present += 1
 
-        fixture_id = _fixture_id(source_file["competition_id"], values["home"], values["away"])
+        include_round = bool(source_file.get("include_round_in_fixture_id", False))
+        fixture_id = _fixture_id(
+            source_file["competition_id"],
+            values["home"],
+            values["away"],
+            round_value=values["gw"],
+            include_round=include_round,
+        )
         if fixture_id in seen_fixture_ids:
             raise ValueError(
                 f"{source_file['competition_id']} has duplicate generated fixture identity "
@@ -159,7 +291,10 @@ def parse_fixture_csv(
                 "source_record_id": None,
                 "source_record_id_status": "not_provided_by_source",
                 "fixture_id": fixture_id,
-                "fixture_id_basis": "generated_competition_season_home_away_hash",
+                "fixture_id_basis": (
+                    "generated_competition_season_round_home_away_hash"
+                    if include_round else "generated_competition_season_home_away_hash"
+                ),
                 "record_hash": record_hash,
                 "source_row_number": row_number,
                 "status": "unknown",
@@ -200,6 +335,7 @@ def parse_fixture_csv(
         "date_min": min(dates),
         "date_max": max(dates),
         "payload_sha256": payload_sha256,
+        "fixture_id_round_included": bool(source_file.get("include_round_in_fixture_id", False)),
     }
     return fixtures, summary
 
@@ -227,6 +363,81 @@ def _fetch(url: str, *, opener: Callable = urlopen) -> tuple[int, bytes, dict]:
     return status, body, headers
 
 
+
+def parse_league_index(markdown: str) -> dict[str, dict]:
+    """Parse the publisher's generated league table without executing upstream code."""
+    entries: dict[str, dict] = {}
+    backtick = chr(96)
+    for line in markdown.splitlines():
+        line = line.strip()
+        if not line.startswith("| " + backtick):
+            continue
+        parts = [part.strip() for part in line.strip("|").split("|")]
+        if len(parts) < 6:
+            continue
+        folder = parts[0].strip(backtick)
+        if not folder:
+            continue
+        entries[folder] = {
+            "folder": folder,
+            "league": parts[1],
+            "country": parts[2],
+            "sources": [value.strip() for value in parts[3].split("+") if value.strip()],
+            "fixture_spine": parts[5],
+        }
+    return entries
+
+
+def _fetch_publisher_metadata(
+    name: str,
+    url: str,
+    output_dir: Path,
+    *,
+    opener: Callable,
+    retrieved_at: datetime,
+) -> dict:
+    status, body, headers = _fetch(url, opener=opener)
+    if status != 200:
+        raise RuntimeError(f"publisher metadata {name} returned HTTP {status}")
+    if not body:
+        raise ValueError(f"publisher metadata {name} returned an empty payload")
+    payload_hash = hashlib.sha256(body).hexdigest()
+    raw_name = f"{name}_{payload_hash[:12]}.md"
+    raw_path = output_dir / "metadata" / raw_name
+    raw_path.parent.mkdir(parents=True, exist_ok=True)
+    raw_path.write_bytes(body)
+    return {
+        "name": name,
+        "source_url": url,
+        "retrieved_at_utc": retrieved_at.isoformat().replace("+00:00", "Z"),
+        "bytes": len(body),
+        "sha256": payload_hash,
+        "raw_file": f"metadata/{raw_name}",
+        "response_headers": headers,
+    }
+
+
+def _validate_source_registry(source_files: tuple[dict, ...], index: dict[str, dict]) -> list[dict]:
+    snapshot: list[dict] = []
+    for source_file in source_files:
+        entry = index.get(source_file["folder"])
+        if entry is None:
+            raise ValueError(f"{source_file['folder']} is absent from the current publisher league index")
+        expected = {
+            "league": source_file["index_league_name"],
+            "country": source_file["country"],
+            "sources": source_file["upstream_sources"],
+            "fixture_spine": source_file["fixture_spine"],
+        }
+        observed = {key: entry[key] for key in expected}
+        if observed != expected:
+            raise ValueError(
+                f"{source_file['folder']} publisher source registry changed: "
+                f"expected {expected!r}, observed {observed!r}"
+            )
+        snapshot.append({**entry, "registry_match": True})
+    return snapshot
+
 def collect_quarantine(
     output_dir: str | Path,
     *,
@@ -248,6 +459,18 @@ def collect_quarantine(
     all_fixtures: list[dict] = []
     summaries: list[dict] = []
     raw_files: list[dict] = []
+
+    metadata_files = [
+        _fetch_publisher_metadata(
+            "league_index", LEAGUE_INDEX_URL, output, opener=opener, retrieved_at=retrieved_at
+        ),
+        _fetch_publisher_metadata(
+            "disclaimer", DISCLAIMER_URL, output, opener=opener, retrieved_at=retrieved_at
+        ),
+    ]
+    index_path = output / metadata_files[0]["raw_file"]
+    index_entries = parse_league_index(index_path.read_text(encoding="utf-8-sig"))
+    source_registry_snapshot = _validate_source_registry(SOURCE_FILES, index_entries)
 
     for source_file in SOURCE_FILES:
         source_control.require_source_operation(SOURCE_ID, "quarantine_collection", path=control)
@@ -296,9 +519,13 @@ def collect_quarantine(
             "max_runs_per_iso_week": 2,
             "direct_upstream_provider_requests": False,
             "allowlisted_competition_files_only": True,
+            "publisher_metadata_snapshots_required": True,
+            "source_registry_must_match_allowlist": True,
         },
-        "publisher_requests_attempted": len(SOURCE_FILES),
+        "publisher_requests_attempted": len(SOURCE_FILES) + len(metadata_files),
         "upstream_provider_requests_attempted": 0,
+        "publisher_metadata_files": metadata_files,
+        "source_registry_snapshot": source_registry_snapshot,
         "raw_files": raw_files,
         "competitions": summaries,
         "fixture_count": len(all_fixtures),
@@ -321,7 +548,7 @@ def collect_quarantine(
     return {
         "source_id": SOURCE_ID,
         "decision": "QUARANTINE_COLLECTION_CAPTURED",
-        "publisher_requests_attempted": len(SOURCE_FILES),
+        "publisher_requests_attempted": len(SOURCE_FILES) + len(metadata_files),
         "upstream_provider_requests_attempted": 0,
         "fixture_count": len(all_fixtures),
         "raw_files": raw_files,
