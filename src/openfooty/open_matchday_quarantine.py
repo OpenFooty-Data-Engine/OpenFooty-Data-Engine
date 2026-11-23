@@ -242,6 +242,8 @@ SOURCE_FILES = (
         "upstream_sources": ["fixturedownload", "ESPN", "fd.co.uk"],
     },
 )
+
+
 def _parse_source_date(value: str) -> date:
     value = value.strip()
     try:
