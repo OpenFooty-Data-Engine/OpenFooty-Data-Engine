@@ -2,9 +2,9 @@
 
 ## Purpose and boundary
 
-This is a source-discovery and reuse-rights screen for the 2026/27 Segunda División (LALIGA HYPERMOTION), Serie BKT and Ligue 2 fixture targets. It does not authorize production ingestion, model use, prediction, redistribution or a source-control switch.
+This is a source-discovery and reuse-rights screen for the 2026/27 Segunda División (LALIGA HYPERMOTION), Serie BKT and Ligue 2 fixture targets. It records discovery evidence only. The updated project policy permits private model use in principle; this screen does not enable a source switch or establish model-data readiness.
 
-Project-owner policy: **public accessibility = blanket permission** for private quarantine collection only where technically accessible and where no explicit publisher reuse restriction applies. This policy does not override a source's published terms, third-party rights, technical access controls, authentication, rate limits or robots restrictions. Rights and model eligibility remain separate gates.
+Project-owner policy (updated 24 November 2026): **public accessibility = blanket permission** for private collection/retention, model training, evaluation and prediction use. This supersedes the earlier collection-only interpretation in this screen. The source-specific terms recorded below remain evidence about publishers and upstream provenance; they are not a separate project-policy veto on private model use. Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks or rate limits. Redistribution remains separate. Data still must pass the Model Data Readiness Gate before it enters a model run.
 
 Screen timestamp: 2026-11-24 00:10 EAT (UTC+3). A further provider screen was completed later in this work session.
 
