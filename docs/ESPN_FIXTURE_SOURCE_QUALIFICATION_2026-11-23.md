@@ -52,12 +52,12 @@ This demonstrates observed scheduled and completed states. It does **not** yet v
 - It detects duplicate source IDs and duplicate natural fixture keys.
 - It writes a separate `espn_fixtures.json` quarantine report.
 - It does not update canonical fixture tables, predictions or training data.
-- Added regression tests and a manual GitHub Actions workflow.
+- Added regression tests and a GitHub Actions workflow scheduled daily at 05:30 UTC, with manual dispatch also available. Each run compares the current seven-day window with the latest successful quarantine artifact and reports added fixtures, missing-from-window fixtures, kickoff changes, status changes and team-identity changes. A missing row is never treated as a cancellation.
 
 ## Next checks
 
-1. Run the manual quarantine workflow and inspect the artifact.
-2. Run it again for the same date window and compare snapshots.
+1. Inspect the first daily quarantine artifact as the snapshot baseline.
+2. Inspect the next daily artifact and verify the snapshot diff detects genuine changes without treating missing rows as cancellations.
 3. Test real postponed/cancelled examples before claiming lifecycle-state coverage.
 4. Expand competition scope only after official fixture/time comparisons pass.
 5. Keep Layer 4 in progress until full target coverage, lifecycle states, duplicate handling and live change detection are verified.

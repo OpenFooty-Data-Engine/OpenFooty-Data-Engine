@@ -1,6 +1,8 @@
 name: Layer 4 ESPN fixture quarantine
 
 on:
+  schedule:
+    - cron: "30 5 * * *"
   workflow_dispatch:
     inputs:
       start_date:
@@ -15,6 +17,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   collect:
@@ -32,6 +35,16 @@ jobs:
       - name: Install project
         run: python -m pip install -e .
 
+      - name: Download previous successful quarantine snapshot
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p data/quarantine/espn/previous
+          PREVIOUS_RUN_ID="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/layer4-espn-fixture-quarantine.yml/runs?branch=main&status=success&per_page=10" --jq '.workflow_runs[0].id // empty')"
+          if [ -n "$PREVIOUS_RUN_ID" ]; then
+            gh run download "$PREVIOUS_RUN_ID" --name "espn-layer4-fixtures-$PREVIOUS_RUN_ID" --dir data/quarantine/espn/previous || true
+          fi
+
       - name: Collect qualified ESPN fixtures to quarantine
         env:
           START_DATE_INPUT: ${{ inputs.start_date }}
@@ -41,10 +54,15 @@ jobs:
           if [ -z "$START_DATE" ]; then
             START_DATE="$(date -u +%F)"
           fi
-          python -m openfooty.adapters.espn \
-            --output-dir data/quarantine/espn \
-            --start-date "$START_DATE" \
-            --days "$DAYS_INPUT"
+          DAYS="$DAYS_INPUT"
+          if [ -z "$DAYS" ]; then
+            DAYS="7"
+          fi
+          ARGS=(--output-dir data/quarantine/espn --start-date "$START_DATE" --days "$DAYS")
+          if [ -f data/quarantine/espn/previous/espn_fixtures.json ]; then
+            ARGS+=(--previous-file data/quarantine/espn/previous/espn_fixtures.json)
+          fi
+          python -m openfooty.adapters.espn "${ARGS[@]}"
 
       - name: Upload quarantine report
         uses: actions/upload-artifact@v4
