@@ -19,9 +19,6 @@
       "source_type": "published_dataset_release",
       "control": {
         "enabled": true,
-        "allowed_operations": [
-          "qualification"
-        ],
         "rights_status": "MODEL_READINESS_PENDING_RELEASE_INTEGRITY_AND_UPSTREAM_PROVENANCE"
       },
       "advertised_capabilities": [
@@ -150,9 +147,6 @@
       "source_type": "candidate_dataset_or_aggregator",
       "control": {
         "enabled": true,
-        "allowed_operations": [
-          "qualification"
-        ],
         "rights_status": "HOLD_UPSTREAM_LINEAGE"
       },
       "advertised_capabilities": [
@@ -209,10 +203,6 @@
       "source_type": "research_dataset",
       "control": {
         "enabled": true,
-        "allowed_operations": [
-          "qualification",
-          "noncommercial_research"
-        ],
         "rights_status": "NONCOMMERCIAL_RESEARCH_SCOPE"
       },
       "advertised_capabilities": [
@@ -314,10 +304,6 @@
       "source_type": "website_and_downloadable_data",
       "control": {
         "enabled": true,
-        "allowed_operations": [
-          "qualification",
-          "permission_followup"
-        ],
         "rights_status": "PROJECT_POLICY_PERMITS_PRIVATE_MODEL_USE; AUTOMATED_COLLECTION_AND_DATA_READINESS_LIMITS_REMAIN"
       },
       "advertised_capabilities": [
@@ -423,10 +409,6 @@
       "source_type": "aggregated_dataset",
       "control": {
         "enabled": true,
-        "allowed_operations": [
-          "qualification",
-          "quarantine_collection"
-        ],
         "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER; MODEL_READINESS_PENDING"
       },
       "advertised_capabilities": [
@@ -704,9 +686,6 @@
       "source_type": "documented_api_candidate",
       "control": {
         "enabled": true,
-        "allowed_operations": [
-          "qualification"
-        ],
         "rights_status": "HOLD_UPSTREAM_IDENTITY_AND_DATA_RIGHTS"
       },
       "advertised_capabilities": [
@@ -778,9 +757,6 @@
       "source_type": "first_party_competition_api",
       "control": {
         "enabled": true,
-        "allowed_operations": [
-          "qualification"
-        ],
         "rights_status": "FIRST_PARTY_OFFICIAL_API; COLLECTION_AND_MODEL_GATES_PENDING"
       },
       "advertised_capabilities": [
@@ -877,10 +853,6 @@
       "source_type": "independently_maintained_manual_reporting_publisher",
       "control": {
         "enabled": false,
-        "allowed_operations": [
-          "qualification",
-          "permission_followup"
-        ],
         "rights_status": "HOLD_PUBLISHER_API_PERMISSION; AUTOMATED_COLLECTION_NOT_AUTHORIZED"
       },
       "advertised_capabilities": [
@@ -955,10 +927,6 @@
       "source_type": "independently_maintained_community_match_database",
       "control": {
         "enabled": true,
-        "allowed_operations": [
-          "qualification",
-          "quarantine_collection"
-        ],
         "rights_status": "PROJECT_POLICY_PERMITS_PRIVATE_MODEL_USE; DATA_QUALITY_READINESS_PENDING"
       },
       "advertised_capabilities": [
@@ -1102,9 +1070,6 @@
       "source_type": "documented_aggregator_api",
       "control": {
         "enabled": true,
-        "allowed_operations": [
-          "qualification"
-        ],
         "rights_status": "HOLD_PER_UPSTREAM_SOURCE_LICENCE_AND_CONFLICTING_FOTMOB_TERMS"
       },
       "advertised_capabilities": [
@@ -1270,10 +1235,6 @@
       "source_type": "public_domain_repository",
       "control": {
         "enabled": true,
-        "allowed_operations": [
-          "collection",
-          "quarantine_collection"
-        ],
         "rights_status": "CC0_OPENFOOTBALL_SOURCE_FAMILY"
       },
       "advertised_capabilities": [
@@ -1699,7 +1660,6 @@
       "source_type": "aggregated_football_data_api",
       "control": {
         "enabled": false,
-        "allowed_operations": [],
         "rights_status": "USER_REQUESTED_NO_CONTACT"
       },
       "advertised_capabilities": [
@@ -1797,9 +1757,6 @@
       "source_type": "official_federation_schedule",
       "control": {
         "enabled": true,
-        "allowed_operations": [
-          "discovery"
-        ],
         "rights_status": "MANUAL_REFERENCE_ONLY; REUSE_RIGHTS_UNRESOLVED"
       },
       "advertised_capabilities": [
@@ -1849,7 +1806,6 @@
       "source_type": "official_league_schedule",
       "control": {
         "enabled": false,
-        "allowed_operations": [],
         "rights_status": "WRITTEN_AUTHORIZATION_REQUIRED_FOR_REPRODUCTION; THIRD_PARTY_RIGHTS_UNRESOLVED"
       },
       "advertised_capabilities": [
@@ -1898,7 +1854,6 @@
       "source_type": "official_league_schedule",
       "control": {
         "enabled": false,
-        "allowed_operations": [],
         "rights_status": "WRITTEN_PERMISSION_REQUIRED_FOR_REPRODUCTION_AND_REUSE"
       },
       "advertised_capabilities": [
@@ -1946,7 +1901,6 @@
       "source_type": "official_league_schedule",
       "control": {
         "enabled": false,
-        "allowed_operations": [],
         "rights_status": "EXPLICIT_WRITTEN_PERMISSION_REQUIRED_FOR_AUTOMATION_AND_REUSE"
       },
       "advertised_capabilities": [
@@ -2028,9 +1982,6 @@
       "source_type": "confederation_qualifier_schedule",
       "control": {
         "enabled": true,
-        "allowed_operations": [
-          "discovery"
-        ],
         "rights_status": "QUALIFIER_REFERENCE_ONLY; FINALS_FIXTURES_AND_REUSE_RIGHTS_UNRESOLVED"
       },
       "advertised_capabilities": [
@@ -2111,9 +2062,6 @@
       "source_type": "sports_data_api",
       "control": {
         "enabled": true,
-        "allowed_operations": [
-          "discovery"
-        ],
         "rights_status": "FREE_PLAN_NON_COMMERCIAL; ATTRIBUTION_REQUIRED; UPSTREAM_RIGHTS_UNRESOLVED; DISCOVERY_ONLY"
       },
       "advertised_capabilities": [
@@ -2180,9 +2128,6 @@
       "source_type": "community_sports_data_api",
       "control": {
         "enabled": true,
-        "allowed_operations": [
-          "qualification"
-        ],
         "rights_status": "API_CONTENT_COPY_MODIFY_ALLOWED_SUBJECT_TO_THIRD_PARTY_RIGHTS; API_FOOTBALL_UPSTREAM_RIGHTS_UNRESOLVED; UPSTREAM_LINEAGE_UNRESOLVED; TECHNICAL_TEST_ONLY"
       },
       "advertised_capabilities": [
@@ -2312,10 +2257,6 @@
       "source_type": "anonymous_public_beta_api",
       "control": {
         "enabled": true,
-        "allowed_operations": [
-          "qualification",
-          "quarantine_collection"
-        ],
         "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER; MODEL_READINESS_PENDING"
       },
       "advertised_capabilities": [
@@ -2512,10 +2453,6 @@
       "source_type": "public_scoreboard_api",
       "control": {
         "enabled": true,
-        "allowed_operations": [
-          "qualification",
-          "quarantine_collection"
-        ],
         "rights_status": "PROJECT_POLICY_PERMITS_PRIVATE_MODEL_USE; COMPETITION_SCOPED_DATA_QUALITY_PENDING"
       },
       "advertised_capabilities": [
@@ -2615,10 +2552,6 @@
       "source_type": "public_github_fixture_mirror",
       "control": {
         "enabled": true,
-        "allowed_operations": [
-          "qualification",
-          "quarantine_collection"
-        ],
         "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER; MODEL_READINESS_PENDING"
       },
       "advertised_capabilities": [
