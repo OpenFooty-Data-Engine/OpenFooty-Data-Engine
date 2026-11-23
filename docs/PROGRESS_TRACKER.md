@@ -1,3 +1,13 @@
+## Open-matchday quarantine expansion — 17 target competitions configured (23 November 2026)
+
+The publisher's generated `LEAGUE_INDEX.md` lists 75 competitions; **17 of the 20 project target competitions** have a corresponding 2026/27 fixture folder. The absent targets are Saudi Pro League, FIFA World Cup and AFCON 2027. Belgian Pro League appears in the publisher index but is not one of the project's 20 targets, so it is excluded from the allowlist.
+
+The collector now allowlists those 17 target folders, snapshots the publisher's `LEAGUE_INDEX.md` and `DISCLAIMER.md` on every run, and checks each folder, league name, country, upstream-source list and fixture-spine against the reviewed allowlist before downloading any fixture CSV. UEFA fixture IDs include the round so repeat pairings cannot collide; the existing three second-division fixture IDs remain stable. The collector makes no direct requests to upstream providers.
+
+The prior two budgeted runs, `45191209209` and `45192774626`, each collected 741 rows from the previous three-file allowlist; the second failed only at the snapshot-diff step. Run `45193181932` was blocked by the two-run weekly cap. Partial captures now preserve successful files and per-competition error evidence, write a partial report, fail the collection step, and skip diff/baseline advancement.
+
+**This is configured, not yet collected.** The two-run weekly request budget was consumed by the 23 November captures. The first eligible run of the expanded 17-target allowlist is scheduled for **30 November 2026 at 05:17 UTC (08:17 EAT)**. All captures remain `QUARANTINE_ONLY`; upstream rights, fixture accuracy, exact status and timezone are unresolved. No canonical ingestion, redistribution, training or prediction use is enabled.
+
 ## OpenFootAPI upstream-rights recheck (23 November 2026)
 
 The live qualification artifact's source metadata was checked against upstream terms. This reveals material restrictions behind the provider's source labels:
