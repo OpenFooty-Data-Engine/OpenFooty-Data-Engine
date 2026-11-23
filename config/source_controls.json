@@ -53,7 +53,7 @@
         "quarantine_collection"
       ],
       "rights_status": "COMMUNITY_MANUAL_SOURCE; QUARANTINE_COLLECTION_ONLY; MODEL_USE_BLOCKED",
-      "notes": "OpenLigaDB is a user-entered community database. Publisher states records are manually entered and no third-party database imports are used. Live scope: 2026/27 Premier League, Bundesliga, Champions League, Europa League and Conference League. Data is not editorially reviewed and completeness/timeliness are not guaranteed. Collection is quarantine-only; canonical ingestion, prediction and training remain disabled. Independence from SportsAPI Pro remains unresolved.",
+      "notes": "OpenLigaDB is a user-entered community database. Publisher states records are manually entered and no third-party database imports are used. The 2026/27 quarantine collector covers Premier League, Bundesliga, 2. Bundesliga, Champions League, Europa League and Conference League. Fresh official-schedule reconciliation: EPL Matchweek 12 10/10 pairings and dates (8/8 explicit UTC kickoffs); Bundesliga Matchdays 12–18 63/63 pairings and 62/63 kickoff values; 2. Bundesliga Matchdays 12–18 63/63 pairings and 63/63 dates within official DFL matchday ranges. EPL local/UTC fields disagree by one hour; Bundesliga match 83298 has a one-day kickoff conflict. matchIsFinished=false remains unknown, not a scheduled/postponed/cancelled/live status. The source is not editorially reviewed and completeness/timeliness are not guaranteed. Collection remains quarantine-only; canonical ingestion, prediction and training remain disabled.",
       "status": "QUARANTINE_ONLY",
       "approved_use_scope": "Quarantine collection only; canonical ingestion, training and prediction remain blocked.",
       "source_register": {
@@ -72,6 +72,7 @@
         "competitions_covered": [
           "2026/27 Premier League",
           "2026/27 Bundesliga",
+          "2026/27 2. Bundesliga",
           "2026/27 UEFA Champions League",
           "2026/27 UEFA Europa League",
           "2026/27 UEFA Conference League"
@@ -84,7 +85,7 @@
         "retrieval_date": "2026-11-23",
         "reviewer": null,
         "review_date": "2026-11-21",
-        "next_review_trigger": "After independent full-roster, fixture, kickoff, score, freshness and upstream-lineage reconciliation",
+        "next_review_trigger": "After additional official-schedule reconciliation for UEFA competitions, full kickoff verification for 2. Bundesliga, resolution of known EPL/Bundesliga time-field conflicts, and lifecycle-status testing.",
         "raw_evidence_location": "GitHub Actions artifact 14788105464 (openligadb-quarantine-45106498584)",
         "retrieval_timestamp_utc": null,
         "payload_sha256": null

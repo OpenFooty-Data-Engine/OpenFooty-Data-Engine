@@ -131,7 +131,7 @@ def test_quarantine_collection_requires_explicit_quarantine_permission(tmp_path)
         collect_seasons(tmp_path / "out", control_path=controls, opener=lambda *_a, **_k: None)
 
 
-def test_collection_writes_five_competitions_to_quarantine_only(tmp_path):
+def test_collection_writes_six_competitions_to_quarantine_only(tmp_path):
     controls = _controls(tmp_path / "controls.json")
     calls = []
 
@@ -146,14 +146,14 @@ def test_collection_writes_five_competitions_to_quarantine_only(tmp_path):
 
     result = collect_seasons(tmp_path / "out", control_path=controls, opener=opener)
     payload = json.loads((tmp_path / "out" / "fixtures.json").read_text(encoding="utf-8"))
-    assert len(calls) == 5
-    assert result["competition_count"] == 5
-    assert result["fixture_count"] == 5
+    assert len(calls) == 6
+    assert result["competition_count"] == 6
+    assert result["fixture_count"] == 6
     assert payload["canonical_ingestion"] is False
     assert payload["prediction_use_authorized"] is False
     assert payload["training_use_authorized"] is False
     assert payload["storage_boundary"] == "quarantine_only"
-    assert len(list((tmp_path / "out").glob("*.raw"))) == 5
+    assert len(list((tmp_path / "out").glob("*.raw"))) == 6
 
 
 def test_future_kickoff_candidate_is_not_a_scheduled_status(tmp_path):
@@ -206,3 +206,10 @@ def test_naive_retrieval_time_is_rejected(tmp_path):
             opener=lambda *_args, **_kwargs: None,
             retrieved_at=datetime(2026, 11, 23, 12, 0),
         )
+
+
+def test_source_endpoints_include_verified_second_division_schedule():
+    assert SOURCE_ENDPOINTS["bundesliga_2"] == (
+        "bl2",
+        "https://api.openligadb.de/getmatchdata/bl2/2026",
+    )
