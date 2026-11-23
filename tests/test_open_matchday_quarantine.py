@@ -178,6 +178,7 @@ def test_collects_only_three_allowlisted_fixture_files_to_quarantine(tmp_path):
     assert result["fixture_count"] == 3
     assert result["publisher_requests_attempted"] == 3
     assert result["upstream_provider_requests_attempted"] == 0
+    assert payload["season"] == "2026/27"
     assert payload["canonical_ingestion"] is False
     assert payload["prediction_use_authorized"] is False
     assert payload["training_use_authorized"] is False

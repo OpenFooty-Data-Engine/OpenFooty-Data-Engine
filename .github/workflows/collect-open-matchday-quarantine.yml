@@ -62,18 +62,19 @@ jobs:
           restore-keys: |
             openmatchday-snapshot-
       - name: Collect allowlisted 2026/27 fixture files to quarantine
+        id: collect
         if: steps.budget.outputs.allowed == 'true'
         run: python -m openfooty.open_matchday_quarantine --output-dir data/quarantine/open-matchday
       - name: Compare with previous fixture snapshot
         if: steps.budget.outputs.allowed == 'true'
         run: python -m openfooty.open_matchday_snapshot_diff --current data/quarantine/open-matchday/fixtures.json --previous .cache/openmatchday_snapshot.json --output data/quarantine/open-matchday/fixture_change_report.json
       - name: Save current fixture snapshot as next baseline
-        if: steps.budget.outputs.allowed == 'true'
+        if: always() && steps.budget.outputs.allowed == 'true' && steps.collect.outcome == 'success'
         run: |
           mkdir -p .cache
           cp data/quarantine/open-matchday/fixtures.json .cache/openmatchday_snapshot.json
       - name: Persist current fixture snapshot
-        if: steps.budget.outputs.allowed == 'true'
+        if: always() && steps.budget.outputs.allowed == 'true' && steps.collect.outcome == 'success'
         uses: actions/cache/save@v4
         with:
           path: .cache/openmatchday_snapshot.json
