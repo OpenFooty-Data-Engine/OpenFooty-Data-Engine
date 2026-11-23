@@ -1,3 +1,11 @@
+## FIFA World Cup 2026 Layer 4 lifecycle disposition (23 November 2026)
+
+FIFA's official schedule and tournament support page confirm the 2026 World Cup ran from 11 June to 19 July 2026 and has concluded. Therefore, **no upcoming fixtures are expected** for the 2026 tournament as of this review date. This target is not a missing future-fixture source gap for Layer 4; it is marked `COMPLETED_NO_UPCOMING_FIXTURES`.
+
+This does **not** resolve historical results coverage: the existing OpenLigaDB audit still found 95 of 104 finished matches without an `After90Minutes` result, and the source remains held for historical data-quality and rights review.
+
+Official evidence: [FIFA match schedule and results](https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/match-schedule-fixtures-results-teams) and [FIFA tournament completion notice](https://gpcustomersupportfwc2026.tickets.fifa.com/hc/en-gb/articles/28784380306717-7-When-and-where-will-the-opening-and-final-matches-of-the-FIFA-World-Cup-2026-be-held).
+
 ## Open-matchday 17-target quarantine expansion configured (23 November 2026)
 
 The publisher's generated index lists 75 competitions; **17 of the 20 project targets** have corresponding 2026/27 fixture folders. The missing target folders are Saudi Pro League, FIFA World Cup and AFCON 2027. Belgian Pro League is excluded because it is not a project target.
