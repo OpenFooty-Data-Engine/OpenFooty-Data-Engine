@@ -112,3 +112,21 @@ This change only relaxes the provenance requirement where the source itself supp
 ## Fixture status must not be inferred from result availability
 
 The OpenLigaDB response currently exposes `matchIsFinished`, not a full fixture-state enum. A true value supports `completed`; a false value supports only `unknown`, not `scheduled`. Both the collector and offline artifact reconciliation now preserve that mapping and separately mark `future_kickoff_candidate` when the timezone-aware UTC kickoff is after retrieval time and the match is not marked finished. This is not a confirmed scheduled state. Postponed, cancelled and live states remain unclassified unless a source explicitly supplies them. OpenFootball also uses `unknown` when no full-time score is present; its result availability is tracked separately as `result_not_reported`.
+
+
+## Full Premier League ordered-pairing and date cross-check — 23 November 2026
+
+The current OpenFootball CC0 file `openfootball/england:2026-27/1-premierleague.txt` was compared with the Premier League's official 2026/27 fixture article:
+
+- OpenFootball file: 380 fixture rows; repository commit `9ee7a0c351805c99cc334478a9bf04b7d0432fec`.
+- Official article extraction: 381 fixture rows and 380 distinct ordered home/away pairings.
+- Ordered home/away pairings: 380/380 matched.
+- The official article contains one duplicate ordered pairing, Liverpool vs Brighton, listed on both 24 and 25 October. This is flagged as an official-page inconsistency; no date was selected automatically.
+- Excluding that ambiguous duplicate pairing, 379 date comparisons remain: 333 match and 46 differ.
+- There were 67 comparisons where both sources explicitly published a kickoff time on the same date; all 67 times matched.
+- The official article does not publish a kickoff time for every fixture. No default kickoff time was inferred for untimed rows.
+- The 46 date differences remain unresolved observations, not automatically confirmed reschedules. The official page's duplicate pairing is separately held.
+
+Only aggregate counts and the duplicate-pair warning are retained. No raw official-page response, fixture-row payload or row-level mismatch list is stored. This is a manual quality-control comparison, not a production feed or a permission grant.
+
+The comparison verifies ordered fixture-pairing coverage for this EPL file, but does not complete Layer 4: date differences, the official duplicate, missing timezone identifiers and fixture-state coverage remain open.
