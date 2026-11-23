@@ -1,3 +1,16 @@
+## OpenFootAPI upstream-rights recheck (23 November 2026)
+
+The live qualification artifact's source metadata was checked against upstream terms. This reveals material restrictions behind the provider's source labels:
+
+- **FotMob (9 target feeds):** OpenFootAPI labels the data `Unlicensed-Beta (owner-approved factual data)`, but the latest archived FotMob Terms of Use capture (1 November 2026) says use of its data without express written consent is prohibited and forbids systematic, regular or bulk retrieval. No owner-consent instrument is included in the qualification artifact. Treat these nine feeds as qualification evidence only; no retention, automated collection, model training, redistribution or prediction.
+- **Football-Data.co.uk (9 target feeds):** the official fair-use notice limits free CSV use to private personal betting or academic research, manual downloads or at most twice-weekly light automation, and expressly excludes commercial or AI data-training projects. The three 2026/27 second-division CSVs were separately checked and contain no future fixtures.
+- **FixtureDownload (appears in Championship and Eredivisie metadata):** its terms limit extracts to personal non-commercial use and prohibit redistribution, commercial exploitation or storage in another electronic retrieval system without express written permission. OpenFootAPI's "Used with permission" label is not accompanied by the permission instrument.
+- **OpenLigaDB:** ODbL-1.0 is reported for one target; existing quarantine-only controls remain unchanged.
+
+This does not invalidate the technical fact that the OpenFootAPI public demo returned JSON samples. It means the aggregator's source labels do not establish downstream rights. OpenFootAPI remains `TECHNICAL_TEST_ONLY`, qualification-only. No upstream source is promoted and no restricted feed is activated.
+
+Sources reviewed: [FotMob Terms of Use](https://www.fotmob.com/tos.txt) (latest archived capture 1 Nov 2026: https://tostracker.app/document/fotmobcom-tos/version/1231042), [Football-Data.co.uk fair-use policy](https://football-data.co.uk/contact.php), and [FixtureDownload terms](https://fixturedownload.com/terms).
+
 ## OpenFootAPI 20-target fixture qualification (23 November 2026)
 
 After the operator confirmed 18+ eligibility, the bounded public-demo workflow ran successfully: **21/21 requests returned valid JSON**, covering health, the competition catalogue and 19 target fixture queries. **19 of 20 target competitions mapped** to provider catalogue entries. Twelve competitions returned five-row samples (60 rows); seven mapped competitions returned zero rows in the provider's default query window; AFCON was absent from the catalogue.
