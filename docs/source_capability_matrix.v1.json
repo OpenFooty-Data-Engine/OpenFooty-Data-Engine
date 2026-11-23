@@ -2462,8 +2462,8 @@
         "venues"
       ],
       "observed_evidence": {
-        "qualification_date": "2026-11-23",
-        "sample_window": "2026-11-27 to 2026-11-29",
+        "qualification_date": "2026-11-24",
+        "sample_window": "2026-11-24 to 2026-12-07",
         "independent_official_schedule_checks": {
           "premier_league": {
             "fixtures": 10,
@@ -2482,10 +2482,22 @@
             "ordered_pairings_matched": 4,
             "kickoff_date_time_matched": 4,
             "official_source": "https://ligaportugal.pt/backoffice/assets/Comunicado_Oficial_n_58_Marcacao_de_jogos_das_Jornadas_6_a_12_da_Liga_Portugal_Betclic_85394259b8.pdf"
+          },
+          "segunda_division": {
+            "fixtures": 11,
+            "ordered_pairings_matched": 11,
+            "kickoff_date_time_matched": 11,
+            "official_source": "https://rfef.es/es/resultados?competition=33836086&group=33836087&journey=16"
+          },
+          "serie_b": {
+            "fixtures": 10,
+            "ordered_pairings_matched": 10,
+            "kickoff_date_time_matched": 10,
+            "official_source": "https://www.legab.it/news/designazioni-cesena-ascoli-a-poli-a-pisa-ce-manganiello"
           }
         },
         "lifecycle_status_sample": {
-          "scheduled_events": 19,
+          "scheduled_events": 40,
           "completed_events": 7,
           "observed_status_values": [
             "STATUS_SCHEDULED",
@@ -2500,24 +2512,38 @@
           "serie_a": "One of three checked kickoff values conflicts with the official Lega Serie A time.",
           "eredivisie": "No independent official schedule comparison completed.",
           "scottish_premiership": "Only two checked fixtures matched SPFL; remaining sample rows unverified.",
-          "saudi_pro_league": "Official fixture/time comparison incomplete."
+          "saudi_pro_league": "Official fixture/time comparison incomplete.",
+          "ligue_2": "All 9 Matchday 14 ordered pairings matched the LFP list, but ESPN dates span 4, 5 and 7 December while the published LFP calendar lists 4 December; exact current date/time reconciliation is unresolved, so fra.2 remains disabled."
         },
         "raw_payloads_retained": false,
-        "note": "The adapter is restricted to the three competitions with exact bounded official schedule matches. This is not a whole-season completeness claim.",
-        "snapshot_diff_implementation": "Compares source event IDs across the current and previous successful artifact; reports additions, missing-from-current-window, kickoff changes, status changes and team identity changes. Missing rows are not cancellations and no automatic corrections occur."
+        "note": "Five competitions have bounded full-round or fixture-sample checks. This is not a whole-season completeness claim. Ligue 2 remains unqualified for collection.",
+        "snapshot_diff_implementation": "Compares source event IDs across the current and previous successful artifact; reports additions, missing-from-current-window, kickoff changes, status changes and team identity changes. Missing rows are not cancellations and no automatic corrections occur.",
+        "ligue_2_partial": {
+          "fixtures": 9,
+          "ordered_pairings_matched": 9,
+          "kickoff_date_time_matched": null,
+          "espn_dates": [
+            "2026-12-04",
+            "2026-12-05",
+            "2026-12-07"
+          ],
+          "official_calendar_date": "2026-12-04",
+          "decision": "not enabled; exact date/time conflict unresolved"
+        }
       },
       "implementation": {
-        "adapter": "src/openfooty/adapters/espn.py; daily/manual quarantine collector with cross-run snapshot comparison",
+        "adapter": "src/openfooty/adapters/espn.py; five-competition daily/manual quarantine collector with cross-run snapshot comparison",
         "qualification": "Public scoreboard samples independently compared with official league schedules",
         "canonical_ingestion": false
       },
       "access_restrictions": [
-        "Only the three checked competition slugs are configured; other competitions are rejected by the adapter.",
+        "Only the five checked competition slugs are configured; other competitions are rejected by the adapter.",
+        "The adapter enforces a maximum of 50 date-scoped requests per run.",
         "Postponed/cancelled status values have not yet been observed in a real event sample."
       ],
       "freshness": {
-        "status": "LIVE_SAMPLE_MATCHES_OFFICIAL_IN_THREE_COMPETITIONS",
-        "evidence": "19 upcoming fixtures checked across Premier League (10/10), Ligue 1 (5/5) and Primeira Liga (4/4); all ordered pairings and published kickoff times matched in the bounded official schedule checks."
+        "status": "LIVE_SAMPLE_MATCHES_OFFICIAL_IN_FIVE_COMPETITIONS",
+        "evidence": "40 upcoming fixtures checked across Premier League (10/10), Ligue 1 (5/5), Primeira Liga (4/4), Spanish Segunda (11/11) and Italian Serie B (10/10); all ordered pairings and kickoff instants matched."
       },
       "provenance": {
         "status": "SOURCE_EVENT_ID_AND_SCOREBOARD_URL_PRESERVED",
@@ -2530,10 +2556,10 @@
         "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate. This is an operational quality/readiness hold, not a separate permission requirement."
       },
       "next_evidence": [
-        "Inspect the first daily quarantine artifact and confirm it establishes the baseline.",
-        "Inspect the next daily artifact and verify added, missing-from-window, kickoff, status and team-identity changes without treating missing rows as cancellations.",
-        "Verify real postponed and cancelled event-state semantics before claiming lifecycle coverage.",
-        "Expand official schedule validation before adding any further competition slug."
+        "Inspect the first five-competition quarantine artifact and confirm 35 request results and unique natural keys.",
+        "Inspect the next daily artifact and verify snapshot diffs without treating missing rows as cancellations.",
+        "Verify real postponed/cancelled event-state semantics before claiming lifecycle coverage.",
+        "Resolve the official Ligue 2 date/time discrepancy before adding fra.2."
       ],
       "evidence_refs": [
         "config/source_controls.json",
@@ -2544,7 +2570,12 @@
         "https://site.api.espn.com/apis/site/v2/sports/soccer/por.1/scoreboard?dates=20261128",
         "https://www.premierleague.com/en/news/4725574",
         "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
-        "https://ligaportugal.pt/backoffice/assets/Comunicado_Oficial_n_58_Marcacao_de_jogos_das_Jornadas_6_a_12_da_Liga_Portugal_Betclic_85394259b8.pdf"
+        "https://ligaportugal.pt/backoffice/assets/Comunicado_Oficial_n_58_Marcacao_de_jogos_das_Jornadas_6_a_12_da_Liga_Portugal_Betclic_85394259b8.pdf",
+        "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.2/scoreboard?dates=20261128",
+        "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.2/scoreboard?dates=20261124",
+        "https://rfef.es/es/resultados?competition=33836086&group=33836087&journey=16",
+        "https://www.legab.it/news/designazioni-cesena-ascoli-a-poli-a-pisa-ce-manganiello",
+        "https://www.lfp.fr/assets/L2_BKT_2627_CALENDRIER_1_b72bdd1ad8.pdf"
       ]
     },
     {
