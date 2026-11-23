@@ -1,3 +1,13 @@
+## OpenFootball live fixture/status smoke run (23 November 2026)
+
+Main-branch run `45200027313` successfully retrieved the eight configured 2026/27 OpenFootball competition files into quarantine. The current sample contains **2,916 fixtures across 8 competitions and 156 teams**. Parser version 2 now maps valid full-time scores to `completed` and rows without a full-time score to `unknown`.
+
+The audit found 441 completed rows and 2,475 unknown rows. Of the unknown rows, 1,959 have dates after 23 November and are only **future-date candidates**, not confirmed scheduled fixtures; 497 have a local kickoff time, 1,462 have no time, and none has a timezone. Another 516 rows dated on or before retrieval have no full-time score. The latest completed result is 20 September 2026 (64 days old). Duplicate fixture IDs and duplicate competition/season/home/away/date keys were both zero.
+
+Provenance: source URLs, retrieval timestamps, parser version and payload SHA-256 values are preserved. OpenFootball supplies no provider-native source IDs, per-row record hashes, venue or timezone in these records. The source is CC0, but this dataset remains `UNVERIFIED_QUARANTINED`; no canonical ingestion or prediction use occurred. These results improve fixture catalogue evidence but do not satisfy Layer 4's confirmed-upcoming/status requirement.
+
+Machine-readable report: `diagnostics/openfootball_live_source_smoke_2026-11-23.json`.
+
 ## Fixture-status semantics aligned across OpenFootball and OpenLigaDB (23 November 2026)
 
 A code audit found that the offline Layer 4 artifact-reconciliation utility still mapped OpenLigaDB `matchIsFinished=false` to `scheduled`, even though the live collector had already been corrected to `unknown`. This is now corrected: the offline replay uses `completed` for true and `unknown` for false, and carries a separate `future_kickoff_candidate` flag based only on an explicit UTC kickoff later than retrieval time. It never infers `scheduled`.
