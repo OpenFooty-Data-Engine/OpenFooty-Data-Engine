@@ -76,12 +76,13 @@ independence.
 
 ## Result availability is not a fixture-state transition
 
-The retained-artifact replay keeps three separate observations: OpenFootball's
-result availability, OpenLigaDB's `match_finished_flag`, and whether OpenLigaDB
-contains an `After90Minutes` result. These fields are not interchangeable.
-An OpenFootball `result_not_reported` value means the normalized source row has
-no reported result; it does not mean the fixture is scheduled. An OpenLigaDB
-finished flag is not, by itself, independent score verification.
+The retained-artifact replay keeps three separate observations: fixture status,
+result availability, and the provider's completion flag. The OpenFootball adapter
+now emits `completed` only when a valid full-time score is present; otherwise its
+fixture status is `unknown`. The diagnostic separately records `result_not_reported`
+for rows with no score. That result-availability label is not a fixture status and
+does not mean the fixture is scheduled. An OpenLigaDB finished flag is not, by
+itself, independent score verification.
 
 The replay preserves the provider's result JSON and verification status. It
 reports a provider-internal inconsistency when `match_finished_flag=false` but
@@ -103,4 +104,4 @@ This change only relaxes the provenance requirement where the source itself supp
 
 ## Fixture status must not be inferred from result availability
 
-The OpenLigaDB response currently exposes `matchIsFinished`, not a full fixture-state enum. A true value supports `completed`; a false value supports only `unknown`, not `scheduled`. The collector separately marks `future_kickoff_candidate` when the UTC kickoff is after retrieval time and the match is not marked finished. This is not a confirmed scheduled state. Postponed, cancelled and live states remain unclassified unless a source explicitly supplies them. OpenFootball's `result_not_reported` likewise means only that no result is reported; it is not a scheduled status.
+The OpenLigaDB response currently exposes `matchIsFinished`, not a full fixture-state enum. A true value supports `completed`; a false value supports only `unknown`, not `scheduled`. Both the collector and offline artifact reconciliation now preserve that mapping and separately mark `future_kickoff_candidate` when the timezone-aware UTC kickoff is after retrieval time and the match is not marked finished. This is not a confirmed scheduled state. Postponed, cancelled and live states remain unclassified unless a source explicitly supplies them. OpenFootball also uses `unknown` when no full-time score is present; its result availability is tracked separately as `result_not_reported`.
