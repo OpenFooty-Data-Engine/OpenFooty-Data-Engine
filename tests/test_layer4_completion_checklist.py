@@ -16,6 +16,8 @@ def test_layer4_completion_checklist_records_open_requirements():
     assert "Football.TXT" in text
     assert "11footy" in text
     assert "11/11" in text
+    assert "51 kickoff differences" in text
+    assert "55 status gaps" in text
     assert "all five source files" in text
     assert "917 future-date candidates" in text
     assert "No permission requests or third-party outreach are sent." in text
