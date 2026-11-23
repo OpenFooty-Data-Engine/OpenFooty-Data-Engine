@@ -980,11 +980,13 @@ A central status-to-operation gate now supplements the global switch, per-source
 OpenLigaDB and Voetbal in België collection entry points now request `quarantine_collection`, preserving their raw/quarantine-only storage boundaries. The shared website extractor's OpenLigaDB policy uses the same operation. No source was promoted, no global/per-source switch was enabled, and no prediction/training permission was added.
 
 
-## OpenFootball collection / promotion separation — implementation in review
+## OpenFootball collection / promotion separation — COMPLETE (23 November 2026)
 
-- The OpenFootball JSON collector now retains exact checked-out payload bytes in a source-specific quarantine directory, with SHA-256-addressed raw evidence and a separate normalized-observation envelope.
-- Each envelope records both the adapter's provider-native source ID (`openfootball_football_json`) and the exact registry ID (`openfootball`). The bridge is an explicit one-entry mapping; unknown identifiers fail closed.
-- `collect-openfootball` no longer writes competitions, seasons, teams, fixtures, results, standings or team-performance rows to canonical CSVs. It stages only and emits explicit `canonical_ingestion=false` and `prediction_use_authorized=false` markers.
-- Added a separate `promote-staged-openfootball` path. It verifies raw evidence hashes and staging paths, checks record/envelope source consistency, preflights the entire batch through the shared `canonical_ingestion` activity gate, and rejects conflicting canonical natural keys rather than silently overwriting them.
-- OpenFootball's existing source status and permissions are unchanged: collection only, with no canonical-ingestion permission. The promotion command therefore remains blocked under the current registry and must perform zero canonical writes. No collection workflow was dispatched.
-- The CSV backend still writes multiple datasets individually; cross-dataset transactional atomicity is documented as a prerequisite before broad production promotion. This milestone is subject to PR CI and has not yet been merged.
+- PR [#477](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/pull/477) merged to main as `ca604677c93b85a493286f36098586bbfb0ed57e`.
+- OpenFootball retrieval now retains exact checked-out payload bytes in a source-specific quarantine directory, with SHA-256-addressed raw evidence and a separate normalized-observation envelope.
+- Each envelope records both the adapter's provider source ID (`openfootball_football_json`) and exact registry ID (`openfootball`). The bridge is an explicit mapping; unknown identifiers fail closed.
+- `collect-openfootball` stages only; it no longer writes competitions, seasons, teams, fixtures, results, standings or team-performance rows to canonical CSVs. Explicit `canonical_ingestion=false` and `prediction_use_authorized=false` markers are retained.
+- The separate `promote-staged-openfootball` path verifies raw evidence hashes and paths, checks record/envelope provenance consistency, preflights the whole batch through the shared `canonical_ingestion` activity gate, and refuses conflicting natural keys rather than silently overwriting them.
+- PR validation run [#45145452770](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45145452770) passed **581 tests** and Ruff. Live-source jobs were skipped on the PR validation path.
+- OpenFootball's source status and permissions are unchanged: collection only, with no canonical-ingestion permission. Promotion remains blocked under the current registry with zero canonical writes. No provider collection workflow was manually dispatched and no records were promoted.
+- The CSV backend still writes datasets individually; cross-dataset transactional atomicity remains a prerequisite before broad production promotion.
