@@ -8,7 +8,7 @@ from openfooty.promotion import PromotionError, promote_staged_observations, val
 from openfooty.quarantine import QuarantineStore, registry_source_id
 
 
-def _controls(path, *, status="COLLECTION_APPROVED", operations=None):
+def _controls(path, *, status="COLLECTION_APPROVED"):
     path.write_text(json.dumps({
         "schema_version": 1,
         "global": {"enabled": True},
@@ -78,8 +78,7 @@ def test_public_openfootball_source_can_promote_without_lifecycle_approval(tmp_p
 
 def test_mixed_or_unknown_sources_fail_whole_promotion_batch(tmp_path):
     controls = tmp_path / "controls.json"
-    _controls(controls, status="DOWNSTREAM_USE_APPROVED",
-              operations=["qualification", "collection", "canonical_ingestion"])
+    _controls(controls, status="DOWNSTREAM_USE_APPROVED")
     allowed = _record()
     unknown = {**_record(), "source_id": "unknown_provider"}
     with pytest.raises(PromotionError, match="Unmapped"):
@@ -201,7 +200,6 @@ def test_authorized_promotion_uses_multi_dataset_transaction(tmp_path):
     controls = _controls(
         tmp_path / "controls.json",
         status="DOWNSTREAM_USE_APPROVED",
-        operations=["qualification", "collection", "canonical_ingestion"],
     )
     staging = QuarantineStore(tmp_path / "staging")
     envelope = staging.retain(
