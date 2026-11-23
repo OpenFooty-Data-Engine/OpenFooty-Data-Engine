@@ -511,7 +511,6 @@ def _fetch_publisher_metadata(
 def _validate_source_registry(
     source_files: tuple[dict, ...], index: dict[str, dict]
 ) -> list[dict]:
-    """Require exact publisher registry agreement before any fixture CSV is fetched."""
     snapshot: list[dict] = []
     for source_file in source_files:
         entry = index.get(source_file["folder"])
