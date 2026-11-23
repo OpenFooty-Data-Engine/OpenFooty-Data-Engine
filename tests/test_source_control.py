@@ -31,7 +31,7 @@ def make_config(tmp_path):
 
 @pytest.mark.parametrize("operation", [
     "discovery", "qualification", "collection", "quarantine_collection",
-    "canonical_ingestion", "analytics", "evaluation",
+    "analytics", "evaluation",
 ])
 def test_public_source_does_not_need_per_operation_allowlist(tmp_path, operation):
     path = make_config(tmp_path)
@@ -114,3 +114,15 @@ def test_all_current_sources_start_with_model_operations_disabled():
     for source in payload["sources"].values():
         assert source["model_readiness"] == {"training": False, "prediction": False}
         assert "allowed_operations" not in source
+
+def test_canonical_production_ingestion_is_a_stage_gate_not_an_operation_allowlist(tmp_path):
+    path = make_config(tmp_path)
+    assert not operation_is_allowed("example", "canonical_ingestion", path=path)
+    with pytest.raises(SourceControlError, match="production data-readiness review"):
+        require_source_operation("example", "canonical_ingestion", path=path)
+
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    payload["sources"]["example"]["status"] = "DOWNSTREAM_USE_APPROVED"
+    path.write_text(json.dumps(payload), encoding="utf-8")
+    assert operation_is_allowed("example", "canonical_ingestion", path=path)
+    require_source_operation("example", "canonical_ingestion", path=path)
