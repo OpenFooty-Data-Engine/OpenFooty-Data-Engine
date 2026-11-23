@@ -160,7 +160,7 @@ def test_compare_detects_new_missing_and_kickoff_changes_without_classifying_res
     assert "missing_from_latest_snapshot" in kinds
     assert "new_in_latest_snapshot" in kinds
     assert all(item["review_required"] for item in report["changes"])
-    assert "not automatically classified as a reschedule" in report["interpretation"]
+    assert "kickoff changes are not called rescheduled" in report["interpretation"]
 
 
 def test_duplicate_natural_identity_is_held_as_ambiguous():
