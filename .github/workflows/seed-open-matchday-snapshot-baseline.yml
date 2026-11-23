@@ -33,7 +33,10 @@ jobs:
           repository: ${{ github.repository }}
           run-id: 45192774626
       - name: Validate and prepare the retained baseline
-        run: python -m openfooty.seed_open_matchday_snapshot --input .cache/openmatchday_seed/fixtures.json --output .cache/openmatchday_snapshot.json
+        run: |
+          snapshot_path=$(find .cache/openmatchday_seed -type f -name fixtures.json -print -quit)
+          test -n "$snapshot_path"
+          python -m openfooty.seed_open_matchday_snapshot --input "$snapshot_path" --output .cache/openmatchday_snapshot.json
       - name: Persist the baseline for the next scheduled collection
         uses: actions/cache/save@v4
         with:
