@@ -1001,7 +1001,7 @@
           "errors": 0,
           "warnings": 16
         },
-        "latest_live_smoke_run": "44780602638",
+        "latest_live_smoke_run": "45200027313",
         "latest_live_current_season_counts": {
           "competitions": 8,
           "seasons": 8,
@@ -1010,13 +1010,52 @@
           "completed_results": 441,
           "derived_standings": 156,
           "derived_team_performance": 156,
-          "shared_observations": 27427
+          "shared_observations": 27427,
+          "storage_boundary": "quarantine_only_for_run_45200027313"
         },
         "latest_result_freshness": {
           "latest_completed_result_date": "2026-09-20",
-          "age_days_at_retrieval": 61,
-          "past_dated_fixtures_without_results": 447,
-          "warning": "The 2026-11-20 smoke run confirms stale/missing result coverage despite successful fixture retrieval."
+          "age_days_at_retrieval": 64,
+          "past_dated_fixtures_without_results": 516,
+          "future_date_candidates": 1959,
+          "warning": "The 2026-11-23 quarantine smoke run confirms stale/missing result coverage despite successful fixture retrieval. Future-date candidates have unknown status; do not treat them as confirmed scheduled fixtures."
+        },
+        "latest_live_quarantine_observations": {
+          "storage_boundary": "quarantine_only",
+          "retrieved_at_utc": "2026-11-23T14:59:12Z/2026-11-23T14:59:13Z",
+          "competitions": 8,
+          "seasons": 8,
+          "teams": 156,
+          "fixtures": 2916,
+          "fixture_status_counts": {
+            "completed": 441,
+            "unknown": 2475
+          },
+          "future_date_candidates_after_2026_11_23": 1959,
+          "future_date_candidates_with_local_time": 497,
+          "future_date_candidates_without_local_time": 1462,
+          "future_date_candidates_with_timezone": 0,
+          "past_dated_unknown_without_result": 516,
+          "unique_fixture_ids": 2916,
+          "duplicate_fixture_ids": 0,
+          "duplicate_competition_season_home_away_date_keys": 0,
+          "provider_native_source_record_ids_present": 0,
+          "row_record_hashes_present": 0,
+          "venue_values_present": 0,
+          "parser_version": "2",
+          "latest_completed_result_date": "2026-09-20",
+          "age_days_at_retrieval": 64,
+          "payload_sha256_by_competition": {
+            "eng-championship": "869f91d6f0c3d48e50c3a7c05d5a220e309077c47ff48a15f3848b78bc346d45",
+            "es-laliga": "4b1a9906e3f2b279a1f25497a38f2f58e21ec19ea726b882fa646da7c07bc0e0",
+            "nl-eredivisie": "970507a228aa4ccd2968d52a9862b0d2844148bc548bc7ffe5e83d1c0d8f0517",
+            "pt-primeira-liga": "57cac2d6caab5a303d0b846ce523462b4571da10766a128ac0a5102bd0182e7e",
+            "it-serie-a": "721a6c220fecb8208287e41401fa2fce652cd23765ce58a39bf98cdaa3d528ad",
+            "fr-ligue-1": "f875275f835e378fc8c4e7d48c7a2f327e7d426237bd057fe652fd47f30b5a4f",
+            "de-bundesliga": "07fab65d4a1de8ce4c8472da9ccf4d1d2b145ecd5abdc5b6d4250a5c119d7681",
+            "eng-pl": "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2"
+          },
+          "status_semantics": "Valid full-time score -> completed; no full-time score -> unknown. Future-date candidates are based on kickoff_date after retrieval date, not a scheduled status."
         }
       },
       "implementation": {
@@ -1030,11 +1069,11 @@
       ],
       "freshness": {
         "status": "LIVE_FIXTURE_CATALOGUE_PRESENT_RESULTS_STALE",
-        "evidence": "Main run 44780602638 retrieved eight 2026/27 files and 2,916 fixtures; all eight competitions' latest completed result remains 2026-09-20 (61 days old), with 447 past-dated fixtures missing results."
+        "evidence": "Latest live smoke run 45200027313 retrieved eight 2026/27 OpenFootball files and 2,916 fixture rows into quarantine. Latest completed result is 2026-09-20 (64 days old); 516 past-dated rows have no full-time score and 1,959 future-date candidates remain status unknown."
       },
       "provenance": {
         "status": "PARTIAL",
-        "evidence": "Source URL, retrieval timestamp, parser version and stable record IDs are retained; cross-source identity and completeness remain under review."
+        "evidence": "Source URL, retrieval timestamp, parser version 2, payload SHA-256 and stable generated fixture IDs are retained. OpenFootball supplies no provider-native source_record_id, per-row record_hash, venue or timezone in this sample; cross-source identity, schedule status and completeness remain under review."
       },
       "model_use": {
         "training": "BLOCKED_PENDING_WARNING_REVIEW_AND_INDEPENDENT_VALIDATION",
@@ -1043,15 +1082,17 @@
       },
       "next_evidence": [
         "Recheck all configured 2026-27 file timestamps and result freshness",
-        "Run current-season-only integration tests",
-        "Verify all collection commands respect the global and OpenFootball switches",
-        "Reconcile fixture identities and results before any downstream use"
+        "Verify upcoming fixture status from an independent permitted source; future date alone is not scheduled",
+        "Qualify local kickoff timezone and missing kickoff times",
+        "Reconcile fixture identities and results before any downstream use",
+        "Keep all unverified observations quarantined"
       ],
       "evidence_refs": [
         "config/openfootball_competitions.toml",
         "config/openfootball_text_candidates.toml",
         "docs/OPENFOOTBALL_TEXT_QUALIFICATION.md",
-        "docs/OPENFOOTBALL_TARGET_COVERAGE_MATRIX_2026-11-18.md"
+        "docs/OPENFOOTBALL_TARGET_COVERAGE_MATRIX_2026-11-18.md",
+        "diagnostics/openfootball_live_source_smoke_2026-11-23.json"
       ]
     },
     {
