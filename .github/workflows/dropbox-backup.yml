@@ -1,0 +1,32 @@
+name: Dropbox Report Backup
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "35 5 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dropbox-report-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Prepare and upload eligible reports
+        env:
+          DROPBOX_APP_KEY: ${{ secrets.DROPBOX_APP_KEY }}
+          DROPBOX_APP_SECRET: ${{ secrets.DROPBOX_APP_SECRET }}
+          DROPBOX_REFRESH_TOKEN: ${{ secrets.DROPBOX_REFRESH_TOKEN }}
+          DROPBOX_BACKUP_FOLDER: /OpenFooty-Data-Engine/Backups
+        run: python scripts/dropbox_backup.py --upload
