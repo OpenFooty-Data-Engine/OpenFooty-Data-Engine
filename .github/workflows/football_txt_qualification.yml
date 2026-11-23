@@ -9,6 +9,7 @@ on:
       - main
     paths:
       - "src/openfooty/adapters/openfootball_text.py"
+      - "src/openfooty/cli.py"
       - "src/openfooty/adapters/openfootball_text_git.py"
       - "src/openfooty/football_txt_catalogue.py"
       - "config/openfootball_text_candidates.toml"
