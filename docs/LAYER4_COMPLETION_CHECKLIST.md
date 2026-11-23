@@ -6,6 +6,12 @@ Target inventory: 20 competitions (19 active/current or future targets; FIFA Wor
 
 This checklist follows the Layer 4 objectives and acceptance criteria in the original project guideline. A provider returning data, a configured switch, a quarantine snapshot, or a sample match does not by itself establish verified fixture coverage.
 
+## Updated project model-use policy — 24 November 2026
+
+The project owner has extended **public accessibility = blanket permission** to include private model feature use, training, evaluation, back-testing, calibration and prediction. This supersedes earlier internal statements in this checklist that treated a separate rights approval as a prerequisite for private model use. Redistribution and public release remain separate. The policy is recorded in [Public Accessibility and Model-Use Policy](PUBLIC_ACCESSIBILITY_COLLECTION_POLICY.md).
+
+This policy change does **not** make any current Layer 4 source automatically model-ready. Quarantine records remain excluded until the [Model Data Readiness Gate](MODEL_DATA_READINESS_GATE.md) passes for the relevant source, competition, fields and time window, and the training/prediction operation is explicitly enabled. Stale, incomplete, conflicting, timezone-unknown or lifecycle-unknown records must remain excluded from affected model runs. No model weights or prediction logic are changed by this policy update.
+
 ## Additional discovery — 24 November 2026
 
 The ESPN public scoreboard was queried for the three remaining second-tier targets. Current-season metadata and future observations were returned for Segunda División (`esp.2`), Serie B (`ita.2`) and Ligue 2 (`fra.2`). One sample each for Segunda and Serie B was reconciled against official schedules; Ligue 2 has five observed future rows but full-round reconciliation remains outstanding. This discovery is recorded in [ESPN second-tier fixture discovery](ESPN_SECOND_TIER_DISCOVERY_2026-11-24.md). These three competitions are **not enabled** in the ESPN adapter; the allowlist remains limited to Premier League, Ligue 1 and Primeira Liga. The evidence does not change the Layer 4 status.

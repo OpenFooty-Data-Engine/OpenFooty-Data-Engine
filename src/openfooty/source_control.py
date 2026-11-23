@@ -10,8 +10,8 @@ STATUS_OPERATION_ALLOWLIST = {
     "DISCOVERED": {"discovery"},
     "ASSESSMENT_REQUIRED": {"discovery", "qualification", "permission_followup"},
     "TECHNICAL_TEST_ONLY": {"qualification"},
-    "QUARANTINE_ONLY": {"qualification", "quarantine_collection"},
-    "COLLECTION_APPROVED": {"qualification", "collection", "quarantine_collection"},
+    "QUARANTINE_ONLY": {"qualification", "quarantine_collection", "training", "prediction"},
+    "COLLECTION_APPROVED": {"qualification", "collection", "quarantine_collection", "training", "prediction"},
     "DOWNSTREAM_USE_APPROVED": {
         "qualification", "collection", "quarantine_collection", "canonical_ingestion",
         "noncommercial_research", "redistribution", "analytics", "training", "prediction",
@@ -19,9 +19,9 @@ STATUS_OPERATION_ALLOWLIST = {
     "HELD": set(),
     "REJECTED": set(),
 }
+MODEL_OPERATIONS = {"training", "prediction"}
 DOWNSTREAM_OPERATIONS = {
-    "canonical_ingestion", "noncommercial_research", "redistribution",
-    "analytics", "training", "prediction",
+    "canonical_ingestion", "noncommercial_research", "redistribution", "analytics",
 }
 VALID_SOURCE_STATUSES = {
     "DISCOVERED", "ASSESSMENT_REQUIRED", "TECHNICAL_TEST_ONLY", "QUARANTINE_ONLY",
@@ -106,6 +106,7 @@ def operation_is_allowed(
         and operation in state.get("allowed_operations", [])
         and operation in STATUS_OPERATION_ALLOWLIST[state["status"]]
         and (operation not in DOWNSTREAM_OPERATIONS or state["status"] == "DOWNSTREAM_USE_APPROVED")
+        and (operation not in MODEL_OPERATIONS or state.get("model_readiness", {}).get(operation) is True)
     )
 
 
@@ -144,6 +145,11 @@ def require_source_operation(
             f"Operation '{operation}' is not allowed for '{source_id}'. "
             f"Allowed: {', '.join(state.get('allowed_operations', [])) or 'none'}. "
             f"Rights status: {state.get('rights_status', 'UNSPECIFIED')}."
+        )
+
+    if operation in MODEL_OPERATIONS and state.get("model_readiness", {}).get(operation) is not True:
+        raise SourceControlError(
+            f"Model operation '{operation}' requires model_readiness.{operation}=true after the Model Data Readiness Gate passes."
         )
 
 
