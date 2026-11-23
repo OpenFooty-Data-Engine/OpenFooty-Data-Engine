@@ -30,11 +30,7 @@ def build_skip_record(
     state = sources[source_id]
     global_enabled = bool(config.get("global", {}).get("enabled", True))
     source_enabled = bool(state.get("enabled", False))
-    required = required_operations or [operation]
-    operation_allowed = all(
-        item in state.get("allowed_operations", []) for item in required
-    )
-    if forced_reason is not None:
+    required = []  # Legacy CLI input is accepted but no longer gates operations.\n    if forced_reason is not None:
         if forced_reason not in FORCED_SKIP_REASONS:
             raise ValueError(f"Unsupported forced skip reason: {forced_reason}")
         reason = forced_reason
@@ -42,8 +38,8 @@ def build_skip_record(
         reason = "GLOBAL_SWITCH_OFF"
     elif not source_enabled:
         reason = "SOURCE_SWITCH_OFF"
-    elif not operation_allowed:
-        reason = "OPERATION_NOT_ALLOWED"
+    elif state.get("status") in {"HELD", "REJECTED"}:
+        reason = "SOURCE_STATUS_HELD"
     else:
         raise ValueError(
             f"{source_id}/{operation} is enabled; refusing to write a false skip record"
@@ -51,14 +47,14 @@ def build_skip_record(
     env = environment if environment is not None else os.environ
     return {
         "schema_version": 1,
-        "status": "SKIPPED_SOURCE_SWITCH_OFF_OR_OPERATION_NOT_ALLOWED",
+        "status": "SKIPPED_SOURCE_SWITCH_OFF_OR_SOURCE_HELD",
         "reason": reason,
         "source_id": source_id,
         "operation": operation,
         "required_operations": required,
         "global_switch_enabled": global_enabled,
         "source_switch_enabled": source_enabled,
-        "operation_allowed": operation_allowed,
+        "operation_allowed": state.get("status") not in {"HELD", "REJECTED"},
         "provider_requests_attempted": 0,
         "recorded_at_utc": recorded_at_utc or datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
         "workflow_run_id": env.get("GITHUB_RUN_ID", ""),
