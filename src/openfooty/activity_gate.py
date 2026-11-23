@@ -9,7 +9,7 @@ from __future__ import annotations
 from collections.abc import Iterable, Mapping
 from typing import Any
 
-from .source_control import require_source_operation
+from .source_control import SourceControlError, require_source_operation
 
 SUPPORTED_ACTIVITIES = {
     "canonical_ingestion",
@@ -76,7 +76,7 @@ def require_records_activity(
     for source_id in sorted(all_sources):
         try:
             require_source_operation(source_id, activity, path=control_path)
-        except (KeyError, ValueError) as error:
+        except (KeyError, SourceControlError, ValueError) as error:
             raise ActivityGateError(
                 f"Activity '{activity}' blocked for source '{source_id}': {error}"
             ) from error
