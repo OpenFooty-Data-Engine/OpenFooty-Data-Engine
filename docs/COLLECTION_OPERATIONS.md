@@ -4,7 +4,7 @@
 
 GitHub Actions workflow: `.github/workflows/collect-football-data.yml`
 
-- Runs daily at 20:30 UTC (23:30 East Africa Time, UTC+3). GitHub Actions cron is expressed in UTC.
+- Runs daily at 04:00 UTC (07:00 East Africa Time, UTC+3). GitHub Actions cron is expressed in UTC.
 - Uses the configured OpenFootball 2026/27 candidate catalogue.
 - Performs a shallow public Git clone; no sports API key or GitHub API token is required.
 - Retries transient Git transport/process failures up to three total attempts per Git command, with bounded 1- and 2-second delays; permanent validation/parser failures are not retried.
