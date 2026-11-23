@@ -65,11 +65,12 @@ def build_preflight_response(request: dict[str, Any], *, integration_path: Path 
         raise ValueError("Unsupported prediction integration configuration schema.")
     enabled = config.get("integration_enabled") is True
     collection = config.get("on_demand_collection_enabled") is True
+    handler = config.get("collection_handler_implemented") is True
     authorized = config.get("prediction_use_authorized") is True
     sources = config.get("eligible_sources", [])
     if not isinstance(sources, list) or any(not isinstance(x, str) for x in sources):
         raise ValueError("eligible_sources must be an array of source IDs.")
-    ready = enabled and collection and authorized and bool(sources)
+    ready = enabled and collection and handler and authorized and bool(sources)
     stamp = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
     return {
         "schema_version": 1,
@@ -80,6 +81,7 @@ def build_preflight_response(request: dict[str, Any], *, integration_path: Path 
         "integration_gates": {
             "integration_enabled": enabled,
             "on_demand_collection_enabled": collection,
+            "collection_handler_implemented": handler,
             "prediction_use_authorized": authorized,
             "eligible_sources": sources,
             "reason": config.get("reason", ""),
@@ -88,7 +90,7 @@ def build_preflight_response(request: dict[str, Any], *, integration_path: Path 
         "data_returned": False,
         "prediction_ready": False,
         "provider_requests_attempted": 0,
-        "next_action": "Complete source qualification before enabling this request path."
+        "next_action": "Complete source qualification and implement the targeted collector before enabling this request path."
     }
 
 
