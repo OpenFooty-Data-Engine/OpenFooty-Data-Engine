@@ -33,12 +33,12 @@ Set `OPENFOOTY_DATABASE_URL` in the environment, then initialize/check the schem
 
 ## Automated collection-report synchronisation
 
-The `Sync Operational Metadata` GitHub Actions workflow runs after `Collect Football Data` completes. It reads the already-published JSON report from the `diagnostics-reports` branch and writes:
+The `Sync Operational Metadata` GitHub Actions workflow runs after `Collect Football Data` completes. It downloads the source run's `openfooty-csv-<run_id>` Actions artifact, extracts and validates the machine-readable JSON run report, then writes:
 
 1. one collection-run summary to `collection_runs`;
 2. the full JSON diagnostics manifest and SHA-256 to `diagnostic_reports`.
 
-The run UUID is deterministic per GitHub run ID and attempt, so retrying the same workflow event upserts the same collection-run record. The report itself is append-only. The workflow can also be run manually with a completed collection run ID.
+The run UUID is deterministic per GitHub run ID and attempt, so retrying the same workflow event upserts the same collection-run record. The report itself is append-only. The workflow can also be run manually with a completed collection run ID. It uses the source run's Actions artifact rather than relying on a separate diagnostics branch.
 
 This is metadata-only. It does not call football providers, change source switches, modify canonical CSV datasets, or promote observations.
 
