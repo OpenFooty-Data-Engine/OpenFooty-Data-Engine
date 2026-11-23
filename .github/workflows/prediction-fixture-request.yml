@@ -1,8 +1,13 @@
 name: Prediction Model Fixture Request Preflight
+run-name: Prediction fixture request - ${{ inputs.request_id }}
 
 on:
   workflow_dispatch:
     inputs:
+      request_id:
+        description: "Unique request identifier used to correlate the response"
+        required: true
+        type: string
       request_json:
         description: "JSON fixture request matching the documented schema"
         required: true
@@ -12,7 +17,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: prediction-fixture-request-preflight
+  group: prediction-fixture-${{ inputs.request_id }}
   cancel-in-progress: false
 
 jobs:
@@ -32,7 +37,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: prediction-request-response
+          name: prediction-request-${{ github.run_id }}
           path: prediction_request_response.json
           if-no-files-found: error
           retention-days: 7
