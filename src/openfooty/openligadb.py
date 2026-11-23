@@ -20,7 +20,7 @@ SOURCE_ENDPOINTS = {
     "premier_league": ("pl", f"https://api.openligadb.de/getmatchdata/pl/{SEASON}"),
     "bundesliga": ("bl1", f"https://api.openligadb.de/getmatchdata/bl1/{SEASON}"),
     "bundesliga_2": ("bl2", f"https://api.openligadb.de/getmatchdata/bl2/{SEASON}"),
-    "champions_league": ("ucl", f"https://api.openligadb.de/getmatchdata/ucl/{SEASON}"),
+    "champions_league": ("ucl2026", f"https://api.openligadb.de/getmatchdata/ucl2026/{SEASON}"),
     "europa_league": ("uel2026", f"https://api.openligadb.de/getmatchdata/uel2026/{SEASON}"),
     "conference_league": ("uecl2026", f"https://api.openligadb.de/getmatchdata/uecl2026/{SEASON}"),
 }
