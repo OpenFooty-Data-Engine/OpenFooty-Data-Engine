@@ -1,3 +1,9 @@
+## Football.TXT candidate freshness recheck (23 November 2026)
+
+The merged Football.TXT candidate workflow parsed 1,422 2026/27 fixtures across five CC0 files: Ligue 1 (306), Eredivisie (306), Primeira Liga (306), Scottish Premiership (198) and Süper Lig (306). It found 248 completed rows, 1,174 unknown-status rows and 917 future-date candidates. However, **all five source files failed the 14-day freshness gate**: file ages were 48–63 days, and latest results were 64–77 days old. Scotland and Turkey add two target competitions not present in the eight-file OpenFootball JSON snapshot, but their candidate schedules are stale and cannot be promoted.
+
+The parser now maps unscored fixtures to unknown, preserves absent native source IDs as empty, hashes raw match lines, captures explicit UTC offsets where present, and retains raw CC0 text payloads plus payload hash, source URL, repository commit and file modification timestamp. The source remains candidate-quarantine; no collection approval or model use is implied.
+
 ## Layer 4 consolidated completion checklist (23 November 2026)
 
 Layer 4 remains **IN PROGRESS**. A consolidated checklist is now maintained at docs/LAYER4_COMPLETION_CHECKLIST.md. It distinguishes fixture discovery, provenance, kickoff conflict reconciliation, postponed/cancelled state coverage, snapshot-change detection and duplicate checks. The FIFA World Cup 2026 is completed and has no upcoming fixtures; Saudi Pro League remains held after a 5/5 manual sample match against the official SPL schedule; AFCON 2027 finals fixtures are not yet published; nine Bundesliga Matchday 24 differences remain unverified until DFL's exact schedule release in the week beginning 21 December 2026. The OpenFootball diff awaits two live runs, and the Open-matchday 17-target capture is pending 30 November 2026.
