@@ -1,0 +1,43 @@
+name: Prediction Model Fixture Request Preflight
+run-name: Prediction fixture request - ${{ inputs.request_id }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      request_id:
+        description: "Unique request identifier used to correlate the response"
+        required: true
+        type: string
+      request_json:
+        description: "JSON fixture request matching the documented schema"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: prediction-fixture-${{ inputs.request_id }}
+  cancel-in-progress: false
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out engine
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate request and evaluate readiness gates
+        run: python -m openfooty.prediction_request --output prediction_request_response.json
+      - name: Upload request response
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: prediction-request-${{ github.run_id }}
+          path: prediction_request_response.json
+          if-no-files-found: error
+          retention-days: 7
