@@ -37,7 +37,7 @@ OpenLigaDB also has Premier League and Bundesliga observations, but these overla
 - **ESPN:** the bounded accuracy sample passed 19/19 fixtures across Premier League, Ligue 1 and Primeira Liga, but this is not included in the eligibility count. The ESPN adapter remains quarantine-only and the source's applicable terms/automated-access rights have not been cleared for this project. Accuracy does not grant collection or downstream-use rights.
 - **Open-matchday:** held and disabled after the upstream ESPN/FixtureDownload terms audit; no fixture CSV collection is permitted.
 - **OpenFootAPI, TheSportsDB, SportsEvents24 and SportStatsAPI:** technical-test/discovery-only or rights/lineage unresolved; not counted.
-- **Spanish Segunda, Italian Serie B and French Ligue 2:** no currently eligible automated upcoming-fixture source. The inspected Football-Data.co.uk files contain completed results only; the Open-matchday CSVs are held; official federation/league sources remain discovery-only or held.
+- **Spanish Segunda, Italian Serie B and French Ligue 2:** no currently eligible automated upcoming-fixture source. The inspected Football-Data.co.uk files contain completed results only; the Open-matchday CSVs are available for quarantine collection; official federation/league schedules remain reconciliation references.
 - **Saudi Pro League:** official and third-party leads remain held or discovery-only because automated collection/reuse permission is not established.
 - **FIFA World Cup 2026:** completed; no upcoming fixtures expected.
 - **AFCON 2027:** finals schedule not yet published; qualifier fixtures are not finals fixtures.
