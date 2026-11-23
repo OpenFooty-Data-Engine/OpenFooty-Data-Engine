@@ -281,7 +281,7 @@
         "qualification"
       ],
       "rights_status": "HOLD_PER_UPSTREAM_SOURCE_LICENCE",
-      "notes": "Public-demo qualification only; no production feed or canonical ingestion.",
+      "notes": "Public-demo qualification only; no production feed or canonical ingestion. Current provider Terms require all users, including public-demo users, to be at least 18 years old. The qualification workflow is gated by the repository variable OPENFOOTAPI_18_PLUS_CONFIRMED=true; do not run further requests until eligibility is confirmed.",
       "status": "TECHNICAL_TEST_ONLY",
       "approved_use_scope": "Public-demo qualification only; no production feed or canonical ingestion.",
       "source_register": {

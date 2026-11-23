@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "report_type": "openfootapi_target_fixture_qualification_summary",
+  "review_date": "2026-11-23",
+  "workflow_run_id": 45198881200,
+  "commit_sha": "0d08addc2509e4fd92abde72e810efc62baae84e",
+  "qualification_probe": {
+    "decision": "TARGET_FIXTURE_SAMPLE_CAPTURED",
+    "requests_attempted": 21,
+    "successful_json_responses": 21,
+    "target_competitions_total": 20,
+    "target_competitions_matched": 19,
+    "target_fixture_queries_attempted": 19,
+    "target_fixture_queries_successful": 19,
+    "fixture_sample_records_returned": 60
+  },
+  "artifact_publication": {
+    "outcome": "FAILED",
+    "reason": "The workflow artifact name contained a literal backslash before the GitHub run-id expression, which GitHub Actions rejects.",
+    "raw_responses_archived": false,
+    "report_json_archived": false,
+    "evidence_available": "Aggregate counts in the workflow job log only"
+  },
+  "interpretation": {
+    "technical_endpoint_test": "Successful for 19 mapped target competitions",
+    "sample_completeness": "Not established; public demo is limited to five results per request",
+    "per_competition_results": "Not retained because artifact upload failed; do not infer which competitions returned fixtures",
+    "source_rights": "No source promotion or rights approval; source remains TECHNICAL_TEST_ONLY",
+    "canonical_ingestion": false,
+    "redistribution_authorized": false,
+    "training_authorized": false,
+    "prediction_authorized": false
+  },
+  "eligibility": {
+    "provider_terms_require_age_18_plus": true,
+    "user_confirmation_available_at_run_time": false,
+    "future_requests_gated_by_repository_variable": "OPENFOOTAPI_18_PLUS_CONFIRMED=true",
+    "further_requests_allowed_before_confirmation": false
+  },
+  "follow_up": [
+    "The artifact-name expression has been corrected.",
+    "The workflow now skips API requests unless OPENFOOTAPI_18_PLUS_CONFIRMED is explicitly true.",
+    "After eligibility is confirmed, run one fresh bounded qualification and inspect the archived per-competition responses before making any source decision."
+  ]
+}
