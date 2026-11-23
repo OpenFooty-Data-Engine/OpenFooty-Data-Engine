@@ -46,3 +46,5 @@ Preserve, where available, source family, publisher and exact source URL; source
 ## Supersession
 
 This policy records the project owner's 24 November 2026 decision and supersedes earlier internal source-operation allowlists and any earlier internal rule requiring a source to explicitly allow each requested private operation. Historical source assessments remain useful for provenance, access method, request limits, data quality, privacy and separate redistribution decisions; they must not be treated as a veto on private use of publicly accessible data.
+
+Canonical production ingestion remains a separate operational promotion stage. Public accessibility grants private-use permission, but it does not automatically promote quarantined observations into canonical production datasets. Promotion requires the production data-readiness review and the appropriate source lifecycle status.
