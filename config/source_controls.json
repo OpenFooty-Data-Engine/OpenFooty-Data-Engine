@@ -199,12 +199,15 @@
       }
     },
     "open-matchday": {
-      "enabled": false,
-      "allowed_operations": [],
-      "rights_status": "UPSTREAM_RIGHTS_UNRESOLVED; AUTOMATED_COLLECTION_HELD",
-      "notes": "Configured for 17 of 20 project target competitions in QUARANTINE_ONLY mode. The publisher's generated index lists 75 competitions; the 17 target folders are allowlisted and checked against live LEAGUE_INDEX.md and DISCLAIMER.md before each collection. Missing project targets: Saudi Pro League, FIFA World Cup and AFCON 2027. Belgian Pro League is not a project target and is excluded. Maximum two collection runs per ISO week; publisher metadata, raw CSVs, normalized rows and diff reports are retained as private quarantine evidence for 30 days. No direct requests are made to ESPN, FixtureDownload, Soccerway, OpenLigaDB or other upstream providers. Per-file failures are preserved and cause partial collection to fail without advancing the snapshot baseline. No canonical ingestion, redistribution, analytics, training or prediction use is enabled. The publisher disclaimer says upstream terms remain controlling. Disney's official Terms of Use (last updated 24 May 2024) expressly include ESPN and prohibit automated extraction, data mining or dataset/AI-tool creation without express written permission. FixtureDownload terms restrict local extracts to personal non-commercial use and prohibit redistribution/storage in another electronic retrieval system without express written permission. The 2026-11-23 source recheck preserves these upstream restrictions; all 17 folders remain quarantine-only. Following the 2026-11-23 upstream terms audit, the scheduled CSV collector is disabled. The publisher's dataset contains ESPN and FixtureDownload upstream inputs whose terms restrict automated extraction or downstream storage without express written permission; row-level upstream lineage is absent. Existing quarantine artifacts are retained under their original 30-day retention; no further CSV requests are made. Metadata-only discovery may be conducted separately after an explicit qualification workflow is implemented.",
-      "status": "HELD",
-      "approved_use_scope": "No fixture CSV collection or retention. Existing quarantined evidence only until its configured expiry. Qualification/discovery must not retrieve fixture CSV payloads. No canonical ingestion, redistribution, analytics, training or prediction.",
+      "enabled": true,
+      "allowed_operations": [
+        "qualification",
+        "quarantine_collection"
+      ],
+      "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER; QUARANTINE_COLLECTION_ONLY",
+      "notes": "Re-enabled under the project-owner rule that public accessibility is blanket permission. The publisher index lists 75 competitions; the 17 project target folders remain allowlisted and checked against the live LEAGUE_INDEX.md and DISCLAIMER.md before each collection. Missing project targets: Saudi Pro League, FIFA World Cup and AFCON 2027. Belgian Pro League remains excluded. Maximum two collection runs per ISO week; publisher metadata, raw CSVs, normalized rows and diff reports are retained as private quarantine evidence for 30 days. The collector requests only the publisher's public GitHub files and does not call upstream providers directly. Preserve the published upstream-source declarations as provenance metadata; they are not treated as collection blockers under the project-owner blanket-permission rule. Per-file failures are preserved and cause partial collection to fail without advancing the snapshot baseline. No canonical ingestion, redistribution, analytics, training or prediction is enabled. Quality caveats remain: the CSV schema has no provider-native fixture ID, timezone identifier or explicit fixture status; publisher time convention is fixed CET-1; Ligue 2 has 90/191 zero-time placeholders in the inspected snapshot. Missing/conflicting values must remain visible.",
+      "status": "QUARANTINE_ONLY",
+      "approved_use_scope": "Publicly accessible 2026/27 fixture CSVs may be collected and retained as private quarantine evidence under the project-owner blanket-permission rule. No canonical ingestion, redistribution, analytics, training or prediction until fixture identity, kickoff/timezone, lifecycle, completeness and provenance quality gates pass. No technical access-control bypass.",
       "source_register": {
         "source_family": "Open-matchday mixed-upstream aggregator",
         "publisher_operator": "oladeeayo / open-matchday maintainers",
@@ -231,7 +234,7 @@
           "2026/27 French Ligue 2",
           "2026/27 Turkish Süper Lig"
         ],
-        "access_method": "Metadata-only discovery of publisher index and disclaimer; fixture CSV retrieval held.",
+        "access_method": "Public GitHub repository raw CSV files; no account, API key or authentication required; bounded allowlisted quarantine collector.",
         "public_access_evidence": [
           "https://github.com/oladeeayo/open-matchday",
           "https://github.com/oladeeayo/open-matchday/blob/master/README.md",
@@ -258,8 +261,8 @@
         "retrieval_date": "2026-11-23",
         "reviewer": null,
         "review_date": "2026-11-23",
-        "next_review_trigger": "Before any promotion beyond quarantine: verify the live publisher index and disclaimer; map upstream lineage per row; assess ESPN, FixtureDownload and other upstream terms for each data category; reconcile fixtures against independent official schedules; resolve missing statuses, timezones and placeholders.",
-        "raw_evidence_location": "Private GitHub Actions artifacts produced by .github/workflows/collect-open-matchday-quarantine.yml; 30-day retention.",
+        "next_review_trigger": "After each collection: compare source index and file hashes, inspect per-file completeness, verify fixture identities and kickoffs against official schedules, assess duplicate and lifecycle changes, and retain upstream provenance metadata. Promote no fixture to canonical/model use until quality gates pass.",
+        "raw_evidence_location": "GitHub Actions artifact from .github/workflows/collect-open-matchday-quarantine.yml; 30-day retention.",
         "retrieval_timestamp_utc": null,
         "payload_sha256": null
       }
