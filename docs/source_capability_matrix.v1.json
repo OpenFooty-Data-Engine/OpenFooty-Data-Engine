@@ -1264,8 +1264,12 @@
         "venues"
       ],
       "observed_evidence": {
-        "status": "Official 2026/27 fixtures and revised calendar identified. SPL terms prohibit automated systems without explicit written permission and restrict copying/reproduction/distribution/derivative works without prior written consent.",
-        "retrieval_date": "2026-11-23"
+        "status": "Official 2026/27 schedule published; revised official PDF inspected manually. SPL announcement specifies 306 matches from 13 August 2026 to 29 May 2027. The 10-page PDF includes matchweeks 13–21 and postponed-match sections 9 and 10, with fixture number, teams, kickoff time, stadium and city.",
+        "retrieval_date": "2026-11-23",
+        "official_schedule_announcement": "https://www.spl.com.sa/en/news/spl-announces-2026-27-rsl-fixture-schedule",
+        "revised_schedule_pdf": "https://images.spl.com.sa/image/private/fl_attachment/prd/m54jmnwpd2embhoz8bvb.pdf",
+        "inspected_pdf_lines": "0-186 and 188-511",
+        "automated_access": "NOT_PERFORMED"
       },
       "implementation": {
         "adapter": "Not implemented",
@@ -1274,12 +1278,12 @@
         "status": "held"
       },
       "access_restrictions": [
-        "Explicit written permission required for automated systems under the terms",
+        "Explicit written permission required for automated systems under SPL website terms",
         "Prior written consent required for copying, reproduction, distribution or derivative works",
         "SPL disclaims accuracy/completeness warranties"
       ],
       "freshness": {
-        "status": "SCHEDULE_PUBLISHED; AUTOMATED_FRESHNESS_NOT_ESTABLISHED"
+        "status": "OFFICIAL_REVISED_SCHEDULE_PUBLISHED; AUTOMATED_FRESHNESS_NOT_ESTABLISHED"
       },
       "provenance": {
         "status": "PUBLISHER_IDENTIFIED; REUSE_PERMISSION_MISSING"
@@ -1292,12 +1296,13 @@
       },
       "next_evidence": [
         "Obtain written permission for the precise automation and reuse scope",
-        "If permission is granted, reconcile source-native IDs, timezone and fixture status against an independent source"
+        "If permission is granted, reconcile source-native fixture numbers, kickoff timezone and fixture status against an independent source"
       ],
       "evidence_refs": [
         "https://www.spl.com.sa/en/fixtures-results",
         "https://www.spl.com.sa/en/news/rsl-schedule-2026-27",
-        "https://www.spl.com.sa/en/terms-and-conditions"
+        "https://www.spl.com.sa/en/terms-and-conditions",
+        "https://images.spl.com.sa/image/private/fl_attachment/prd/m54jmnwpd2embhoz8bvb.pdf"
       ]
     },
     {
@@ -1315,8 +1320,11 @@
         "published qualifier matchday fixtures and venues"
       ],
       "observed_evidence": {
-        "status": "CAF qualifier schedule announcement inspected manually. It covers qualifying matches, not the finals tournament fixture list.",
-        "retrieval_date": "2026-11-23"
+        "status": "CAF reported six teams qualified after Matchday 4 concluded on 18 November 2026; with Kenya, Tanzania and Uganda as automatic co-host qualifiers, nine finalists are confirmed. CAF states the 24-team finals run 19 June–17 July 2027. Reviewed fixture publications cover qualifiers, not the finals tournament match schedule.",
+        "retrieval_date": "2026-11-23",
+        "six_teams_announcement": "https://www.cafonline.com/afcon/news/six-nations-book-totalenergies-caf-afcon-pamoja-2027-places-as-matchday-4-concludes/",
+        "tournament_overview": "https://www.cafonline.com/afcon2025/news/everything-you-need-to-know-about-totalenergies-caf-africa-cup-of-nations-pamoja-2027/",
+        "automated_access": "NOT_PERFORMED"
       },
       "implementation": {
         "adapter": "Not implemented",
@@ -1329,10 +1337,10 @@
         "Qualifiers must not be represented as finals fixtures"
       ],
       "freshness": {
-        "status": "QUALIFIER_SCHEDULE_PUBLISHED; FINALS_FIXTURE_RELEASE_NOT_ESTABLISHED"
+        "status": "QUALIFIER_UPDATES_PUBLISHED; FINALS_FIXTURE_RELEASE_NOT_ESTABLISHED"
       },
       "provenance": {
-        "status": "PUBLISHER_IDENTIFIED; FINALS_COVERAGE_AND_REUSE_RIGHTS_UNRESOLVED"
+        "status": "PUBLISHER_IDENTIFIED; FINALS_MATCH_SCHEDULE_NOT_YET_PUBLISHED; REUSE_RIGHTS_UNRESOLVED"
       },
       "model_use": {
         "training": "BLOCKED",
@@ -1341,11 +1349,13 @@
         "reason": "No source-specific collection/retention and downstream-use approval; current status is discovery-only or held."
       },
       "next_evidence": [
-        "Wait for CAF finals fixture release",
+        "Recheck CAF after the finals draw and official match schedule are published",
         "Review CAF terms/licence for collection, retention and downstream use before any technical test"
       ],
       "evidence_refs": [
-        "https://www.cafonline.com/afcon2025/news/road-to-afcon-2027-totalenergies-caf-afcon-pamoja-2027-qualifiers-take-centre-stage-as-matchdays-1-and-2-kick-off/"
+        "https://www.cafonline.com/afcon2025/news/road-to-afcon-2027-totalenergies-caf-afcon-pamoja-2027-qualifiers-take-centre-stage-as-matchdays-1-and-2-kick-off/",
+        "https://www.cafonline.com/afcon/news/six-nations-book-totalenergies-caf-afcon-pamoja-2027-places-as-matchday-4-concludes/",
+        "https://www.cafonline.com/afcon2025/news/everything-you-need-to-know-about-totalenergies-caf-africa-cup-of-nations-pamoja-2027/"
       ]
     }
   ],

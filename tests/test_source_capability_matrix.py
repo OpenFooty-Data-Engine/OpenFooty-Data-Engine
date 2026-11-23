@@ -165,3 +165,23 @@ def test_open_matchday_remains_qualification_only_after_fixture_probe():
     assert observed["implementation"]["canonical_ingestion"] is False
     assert observed["model_use"]["training"] == "BLOCKED_UNTIL_UPSTREAM_RIGHTS_RESOLVED"
     assert observed["model_use"]["prediction"] == "BLOCKED"
+
+
+def test_saudi_and_afcon_sources_keep_their_current_operation_gates():
+    controls = load_strict_json(CONTROLS_PATH)
+    matrix = load_strict_json(MATRIX_PATH)
+    saudi = controls["sources"]["saudi_pro_league"]
+    caf = controls["sources"]["caf_afcon_2027"]
+    saudi_matrix = next(item for item in matrix["sources"] if item["source_id"] == "saudi_pro_league")
+    caf_matrix = next(item for item in matrix["sources"] if item["source_id"] == "caf_afcon_2027")
+
+    assert saudi["enabled"] is False
+    assert saudi["status"] == "HELD"
+    assert saudi["allowed_operations"] == []
+    assert saudi_matrix["implementation"]["canonical_ingestion"] is False
+    assert saudi_matrix["model_use"]["prediction"] == "BLOCKED"
+    assert caf["enabled"] is True
+    assert caf["status"] == "DISCOVERED"
+    assert caf["allowed_operations"] == ["discovery"]
+    assert caf_matrix["implementation"]["canonical_ingestion"] is False
+    assert caf_matrix["model_use"]["prediction"] == "BLOCKED"
