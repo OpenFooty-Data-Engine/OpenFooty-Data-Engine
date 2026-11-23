@@ -57,17 +57,21 @@ This screen is discovery-only. No new API requests, account registrations, crede
 
 These candidates do not change source controls or approved coverage. No paid plan, trial, subscription, secret, or deployment was changed. The only currently collection-approved current-season feed remains the CC0 OpenFootball family, subject to the recorded freshness, date, timezone and lifecycle-status limitations.
 
-## ESPN public scoreboard — bounded fixture source qualification (23 November 2026)
+## ESPN public scoreboard — five-competition quarantine qualification (24 November 2026)
 
-A no-key public scoreboard endpoint was tested through an alternate browser path after Firecrawl retrieval credits were exhausted. The repository now has a switch-gated ESPN adapter and tests. Its source switch is ON with `QUARANTINE_ONLY` status and permits only qualification/quarantine collection. The adapter currently accepts five independently checked competitions:
+The no-key ESPN scoreboard adapter is enabled for private quarantine collection under the public-accessibility blanket-permission policy. Its source switch is ON with `QUARANTINE_ONLY` status. There is no per-source operation allowlist; the adapter itself accepts only the five competitions that passed bounded independent official-schedule checks:
 
-- **Premier League:** 10/10 ordered pairings and 10/10 published kickoff date/time values matched the official November fixture amendments.
-- **Ligue 1:** 5/5 ordered pairings and 5/5 kickoff date/time values matched the official Matchday 12 broadcast schedule after converting published local times to UTC.
-- **Primeira Liga:** 4/4 ordered pairings and 4/4 kickoff date/time values matched Liga Portugal's official Matchday 12 scheduling circular.
+- **Premier League:** 10/10 ordered pairings and kickoff date/time values matched the official November fixture amendments.
+- **Ligue 1:** 5/5 ordered pairings and kickoff date/time values matched the official Matchday 12 broadcast schedule.
+- **Primeira Liga:** 4/4 ordered pairings and kickoff date/time values matched Liga Portugal's official Matchday 12 scheduling circular.
+- **Spanish Segunda División:** full Matchday 16, 11/11 ordered pairings and kickoff instants matched the official RFEF schedule.
+- **Italian Serie B:** full Matchday 13, 10/10 ordered pairings and kickoff instants matched the official Lega B schedule after UTC-to-CET conversion.
 
-A separate seven-match Premier League completed sample returned `STATUS_FULL_TIME`; the 19 upcoming checked fixtures returned `STATUS_SCHEDULED`. This confirms scheduled and full-time states only. No real postponed/cancelled sample has yet been validated. The adapter preserves event IDs, UTC kickoffs, team IDs, venue, status type, request URL and retrieval time; it rejects all league slugs outside the three qualified competitions and writes to a separate quarantine report and compares each daily snapshot with the last successful artifact. It does not update canonical fixtures or prediction inputs.
+Across these five checks, 40/40 upcoming fixtures matched ordered pairings and kickoff instants. The adapter preserves event IDs, UTC kickoffs, team IDs, venue, `timeValid`, raw status type, request URL and retrieval time. A seven-day run makes 35 requests and the adapter enforces a 50-request ceiling. It writes only a separate quarantine report and compares each daily snapshot with the last successful artifact. It does not update canonical fixtures, training data or prediction inputs.
 
-Other ESPN competitions remain excluded or unverified: LaLiga timezone basis unresolved, Serie A has a kickoff conflict, Bundesliga matchday mapping needs further official reconciliation, and Eredivisie/Scottish/Saudi coverage is not yet validated. Evidence: `docs/ESPN_FIXTURE_SOURCE_QUALIFICATION_2026-11-23.md` and `diagnostics/espn_fixture_source_qualification_2026-11-23.json`.
+**Ligue 2 remains excluded:** ESPN `fra.2` returned nine Matchday 14 fixtures and all nine pairings match the official LFP list, but ESPN dates span 4, 5 and 7 December while the official LFP calendar PDF lists 4 December. Exact current date/time reconciliation remains open. LaLiga first division, Serie A, Bundesliga, Eredivisie, Scottish Premiership and Saudi Pro League also remain outside the ESPN adapter pending their separate competition-specific checks.
+
+Evidence: `docs/ESPN_FIXTURE_SOURCE_QUALIFICATION_2026-11-23.md`, `docs/ESPN_SECOND_TIER_DISCOVERY_2026-11-24.md` and `diagnostics/espn_second_tier_qualification_2026-11-24.json`.
 
 ## Required next evidence
 
