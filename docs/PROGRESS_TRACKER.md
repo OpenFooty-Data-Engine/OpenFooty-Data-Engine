@@ -1,5 +1,14 @@
 # OpenFooty Data Engine — Progress Tracker
 
+## Saudi Pro League alternative — SportStatsAPI discovery (23 November 2026)
+
+A new current-season candidate was identified: SportStatsAPI's Saudi Professional League coverage page advertises 2026/27 full-data coverage for 18 clubs, including fixtures, results, live scores, standings and top scorers. Its Free API plan permits non-commercial private research, storage and private prediction use with visible attribution, at 100 requests/day and 5/minute, with data up to 15 minutes old. Raw-data redistribution and commercial use are not included. The provider states it can grant only rights it holds, so underlying league/data-provider lineage remains unverified.
+
+The source is registered as `DISCOVERED`, discovery-only. No account was created, no API key was requested or supplied, no API call was made and no fixture data was collected. The Saudi target now has a documented current-season source candidate, raising discovery-level candidate coverage from 18/20 to **19/20**. Automated/collection-approved coverage remains **15/20**; this candidate does not yet count as an activated or approved feed. AFCON 2027 finals fixtures remain unavailable pending the official finals draw/schedule.
+
+Evidence: [SportStatsAPI Saudi coverage](https://sportstatsapi.com/coverage/soccer/saudi-arabia/saudi-professional-league/), [terms](https://sportstatsapi.com/legal/terms/), [FAQ](https://sportstatsapi.com/faq/), [quickstart](https://sportstatsapi.com/docs/quickstart/), and `docs/LAYER4_SPORTSTATSAPI_SAUDI_SOURCE_SCREEN_2026-11-23.md`.
+
+
 ## Open-matchday restricted source activation (23 November 2026)
 
 The three second-division fixture feeds are now enabled in **QUARANTINE_ONLY** mode, rather than left as technical-test-only. The new collector is limited to the public GitHub fixture CSVs for Spanish Segunda, Italian Serie B and French Ligue 2. It is capped at two collection runs per ISO week, makes no direct calls to ESPN or fixturedownload, and stores raw/normalized evidence in private GitHub Actions artifacts for 30 days. The source is not connected to canonical ingestion, model evaluation, training, prediction or redistribution.
