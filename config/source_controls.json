@@ -790,6 +790,46 @@
         "retrieval_timestamp_utc": null,
         "payload_sha256": null
       }
+    },
+    "espn": {
+      "enabled": true,
+      "allowed_operations": [
+        "qualification",
+        "quarantine_collection"
+      ],
+      "rights_status": "BOUNDED_FIXTURE_ACCURACY_CHECKED; COMPETITION_SCOPED_QUARANTINE_ONLY",
+      "notes": "Public scoreboard API; bounded official-schedule checks passed for 2026/27 Premier League (10/10 fixtures and kickoffs), Ligue 1 (5/5) and Primeira Liga (4/4). Only these three competition slugs are enabled in the adapter. Bundesliga is excluded after the sample did not reconcile to the official matchday window; LaLiga timestamps require timezone clarification; Serie A has a kickoff conflict; Eredivisie, Scottish Premiership and Saudi Pro League remain unverified. Explicit scheduled and full-time status values were observed; postponed/cancelled lifecycle coverage has not yet been independently validated. Quarantine report only; no canonical ingestion, training or prediction.",
+      "status": "QUARANTINE_ONLY",
+      "approved_use_scope": "Competition-scoped fixture quarantine collection for Premier League, Ligue 1 and Primeira Liga only; no canonical ingestion, training or prediction.",
+      "source_register": {
+        "source_family": "ESPN public soccer scoreboard API",
+        "publisher_operator": "ESPN",
+        "canonical_source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/",
+        "data_categories": [
+          "fixtures",
+          "kickoff_timestamps",
+          "match_status",
+          "venues"
+        ],
+        "competitions_covered": [
+          "2026/27 Premier League (eng.1)",
+          "2026/27 Ligue 1 (fra.1)",
+          "2026/27 Primeira Liga (por.1)"
+        ],
+        "access_method": "Public JSON scoreboard endpoint, one league and calendar date per request; no API key used in qualification.",
+        "public_access_evidence": [
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261127",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261128",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/por.1/scoreboard?dates=20261128"
+        ],
+        "retrieval_date": "2026-11-23",
+        "reviewer": null,
+        "review_date": "2026-11-23",
+        "next_review_trigger": "Expand independent official schedule checks, verify lifecycle states and duplicate behaviour, and inspect natural scheduled quarantine artifacts.",
+        "raw_evidence_location": null,
+        "retrieval_timestamp_utc": null,
+        "payload_sha256": null
+      }
     }
   },
   "global": {
