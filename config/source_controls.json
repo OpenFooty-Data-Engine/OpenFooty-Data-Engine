@@ -749,14 +749,15 @@
       }
     },
     "sportsevents24": {
-      "enabled": false,
+      "enabled": true,
       "allowed_operations": [
-        "qualification"
+        "qualification",
+        "quarantine_collection"
       ],
-      "rights_status": "TECHNICAL_TEST_ONLY; DATA_REUSE_LICENCE_AND_UPSTREAM_LINEAGE_UNVERIFIED",
-      "status": "TECHNICAL_TEST_ONLY",
-      "approved_use_scope": "Bounded technical qualification only. The API documentation explicitly permits automated structured API access without signup or an API key, but no explicit data reuse licence or upstream source/row-level lineage was found. No fixture payload retention, recurring collection, redistribution, analytics, training or prediction until rights and provenance are established.",
-      "notes": "Public anonymous beta API. Documented limits: 100 data requests/day/IP, 10/minute/IP, 100 rows/page and 5,000 returned rows/month/IP; one country+sport or one tournament per data request; no unfiltered bulk download; event window up to 30 days ahead; updated_since is limited to the previous 7 days and is not a deletion feed. A bounded qualification on 2026-11-23 made 11 data requests: tournament catalogue pages for GB, EN, ES, DE, IT, FR, PT, NL and SA, plus 10-row Premier League and 10-row Saudi Pro League event samples. The PL sample matched the official PL fixture announcement 10/10 for teams, dates and kickoff times. The Saudi sample returned 9 rows with high timezone confidence but updatedAt 2026-11-10; no independent Saudi cross-check was performed. The first-page catalogue identified Premier League, EFL Championship, Bundesliga, 2. Bundesliga, Serie A, Ligue 1, Ligue 2, Eredivisie, Keuken Kampioen Divisie and Roshn Saudi League. Country pagination is incomplete; failure to see a target in the first 50 rows is not evidence of absence. Event records omit upstream source/federation URLs and the API schema exposes category upcoming/result rather than official scheduled/live/postponed/cancelled states. No raw event payloads were retained. A further one-tournament Ligue 2 BKT sample returned two 23-Nov fixtures: FC Nantes–Grenoble and FC Sochaux–Dunkerque. Both matched the LFP's official J13 programming and 16-Nov schedule update at 20:45 local (19:45Z). Both rows carried Europe/Paris but had null timezone-confidence; updatedAt values were 18-Nov and 1-Nov respectively. Raw fixture payloads were not retained. The documented updated_since filter was tested once for Ligue 2 with updated_since=2026-11-16T00:00:00Z. It returned the FC Nantes–Grenoble event updated 18-Nov (the fixture rescheduled by the LFP on 16-Nov) and did not return the older Sochaux–Dunkerque record. This shows the filter can surface a recent event update, but it is not a deletion/cancellation feed. No response payload was retained.",
+      "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER; QUARANTINE_COLLECTION_ONLY",
+      "status": "QUARANTINE_ONLY",
+      "approved_use_scope": "Public anonymous API fixtures may be retrieved and retained as private quarantine evidence under the project-owner public-accessibility rule. Scope is Saudi Pro League 2026/27 tournament ID 5473 only, one 7-day window per daily run, with documented request limits enforced. No canonical ingestion, redistribution, analytics, training or prediction until data-quality gates pass.",
+      "notes": "Public anonymous beta API; API documentation expressly instructs automated clients to use the structured API and requires no signup, approval or Authorization header. Project-owner public-accessibility rule enables quarantine collection. Collector uses only Roshn Saudi League 2026/27 tournament ID 5473; duplicate catalogue ID 158003 is excluded because it duplicates the same fixtures with null timezone-confidence. Limits enforced: 100 requests/day/IP, 10/minute/IP, 100 rows/page, 5,000 returned rows/month/IP, future window max 30 days. Daily workflow requests the next 7 days, pages only when a cursor is returned, waits at least 6.1 seconds between pages, and stops without retry on HTTP 429 while preserving Retry-After. Official SPL revised calendar spot-check: 9/9 26–28 Nov fixtures matched ordered teams, local/UTC kickoff and venue. Provider category upcoming/result is not a fixture lifecycle status; collector stores lifecycle_status=unknown. Upstream row-level lineage is absent; all rows remain quarantine-only.",
       "source_register": {
         "source_family": "SportsEvents24 anonymous beta sports data API",
         "publisher_operator": "SportsEvents24",
@@ -767,17 +768,7 @@
           "results"
         ],
         "competitions_covered": [
-          "2026/27 Premier League",
-          "2026/27 EFL Championship",
-          "2026/27 Bundesliga",
-          "2026/27 2. Bundesliga",
-          "2026/27 Serie A",
-          "2026/27 Ligue 1",
-          "2026/27 Ligue 2",
-          "2026/27 Eredivisie",
-          "2026/27 Keuken Kampioen Divisie",
-          "2026/27 Roshn Saudi League",
-          "2026/27 Ligue 2 BKT"
+          "Roshn Saudi League 2026/27"
         ],
         "access_method": "Anonymous public REST API; no signup or API key; scoped tournament/country requests only",
         "public_access_evidence": [
@@ -788,8 +779,8 @@
         "retrieval_date": "2026-11-23",
         "reviewer": null,
         "review_date": "2026-11-23",
-        "next_review_trigger": "Before any retention or collection: obtain explicit data reuse terms, upstream provider lineage and per-source rights; independently reconcile more competitions and all fixture states; verify pagination/completeness and freshness.",
-        "raw_evidence_location": "Aggregate-only report in diagnostics/sportsevents24_technical_qualification_2026-11-23.json; raw event responses not retained.",
+        "next_review_trigger": "Daily capture: reconcile fixture identity and kickoff against official SPL revised schedule, monitor updatedAt freshness and changes, verify duplicates and status semantics, and enforce per-IP API quotas. Recheck if tournament ID, API schema or limits change.",
+        "raw_evidence_location": "data/quarantine/sportsevents24 (private GitHub Actions artifact, 30-day retention); diagnostics/sportsevents24_saudi_pro_league_qualification_2026-11-23.json",
         "retrieval_timestamp_utc": null,
         "payload_sha256": null
       }
