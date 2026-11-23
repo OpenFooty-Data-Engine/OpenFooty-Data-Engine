@@ -29,7 +29,8 @@
           "rights_status",
           "notes",
           "status",
-          "approved_use_scope"
+          "approved_use_scope",
+          "source_register"
         ],
         "additionalProperties": false,
         "properties": {
@@ -65,6 +66,117 @@
           },
           "approved_use_scope": {
             "type": "string"
+          },
+          "source_register": {
+            "type": "object",
+            "required": [
+              "source_family",
+              "publisher_operator",
+              "canonical_source_url",
+              "data_categories",
+              "competitions_covered",
+              "access_method",
+              "public_access_evidence",
+              "retrieval_date",
+              "reviewer",
+              "review_date",
+              "next_review_trigger",
+              "raw_evidence_location",
+              "retrieval_timestamp_utc",
+              "payload_sha256"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "source_family": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "publisher_operator": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "canonical_source_url": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uri"
+              },
+              "data_categories": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "competitions_covered": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "access_method": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "public_access_evidence": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "retrieval_date": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date"
+              },
+              "reviewer": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "review_date": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date"
+              },
+              "next_review_trigger": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "raw_evidence_location": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "retrieval_timestamp_utc": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "payload_sha256": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[a-fA-F0-9]{64}$"
+              }
+            }
           }
         }
       }
