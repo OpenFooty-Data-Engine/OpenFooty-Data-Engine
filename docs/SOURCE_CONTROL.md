@@ -48,7 +48,7 @@ openfooty source-check statsbomb noncommercial_research
 | openplay | ON | Qualification only |
 | StatsBomb | ON | Qualification and non-commercial research within its terms |
 | Football-Data.co.uk | ON | Qualification and permission follow-up only |
-| open-matchday | ON | Qualification only |
+| open-matchday | ON | Qualification and quarantine collection only |
 | worldcup26.ir | ON | Qualification only |
 | OpenFootAPI | ON | Public-demo qualification only |
 | SportsAPI Pro | OFF | No operations; user no-contact instruction |
@@ -67,7 +67,7 @@ ON means the source may perform only the listed operation. It does not mean the 
 - 11footy remains qualification-only until signer identity, layer provenance and permitted research/model scope are independently resolved.
 - OpenFootAPI remains public-demo qualification-only until live payloads and each underlying provider's terms are verified.
 - Football-Data.co.uk remains blocked from daily automated collection and model training without written permission.
-- open-matchday remains an aggregator qualification candidate, not an independent upstream source.
+- open-matchday remains an aggregator, not an independent upstream source; under the project-owner public-accessibility rule it is enabled for quarantine collection only.
 - openplay and worldcup26 remain qualification-only until their upstream lineage and reuse rights are documented.
 - StatsBomb research use must stay within its non-commercial research terms and attribution requirements.
 - OpenFootball's existing collection is separate and is not controlled by these eight candidate-source switches.
