@@ -138,10 +138,13 @@ def _read_robots(url: str, user_agent: str, opener: Callable = urllib.request.ur
     try:
         with opener(request, timeout=8) as response:
             status = getattr(response, "status", 200)
-            if status >= 500:
+            if status == 404:
+                parser.parse([])
+            elif status >= 400:
                 raise ExtractionError(f"Robots policy unavailable (HTTP {status}); request denied.")
-            body = response.read(256_000).decode("utf-8", errors="replace")
-            parser.parse(body.splitlines())
+            else:
+                body = response.read(256_000).decode("utf-8", errors="replace")
+                parser.parse(body.splitlines())
     except urllib.error.HTTPError as error:
         if error.code == 404:
             parser.parse([])
