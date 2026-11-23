@@ -1,0 +1,80 @@
+name: Sync Operational Metadata
+
+on:
+  workflow_run:
+    workflows: ["Collect Football Data"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: GitHub Actions run ID to synchronise from diagnostics-reports
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: openfooty-metadata-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.head_repository.full_name == github.repository &&
+       github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out engine code
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install database adapter
+        run: python -m pip install -e ".[database]"
+      - name: Retrieve published collection report
+        id: report
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_RUN_ID: ${{ github.event.workflow_run.id }}
+          MANUAL_RUN_ID: ${{ inputs.run_id }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            source_run_id="$MANUAL_RUN_ID"
+          else
+            source_run_id="$EVENT_RUN_ID"
+          fi
+          case "$source_run_id" in
+            ''|*[!0-9]*) echo "Invalid source run ID." >&2; exit 2 ;;
+          esac
+          git fetch --no-tags origin diagnostics-reports
+          report_path="$(git ls-tree -r --name-only FETCH_HEAD | grep -E "/run_${source_run_id}\\.json$" | head -n 1 || true)"
+          if [ -z "$report_path" ]; then
+            echo "No published JSON report found for workflow run $source_run_id." >&2
+            exit 1
+          fi
+          git show "FETCH_HEAD:$report_path" > "$RUNNER_TEMP/openfooty-run-report.json"
+          echo "path=$RUNNER_TEMP/openfooty-run-report.json" >> "$GITHUB_OUTPUT"
+          echo "source_run_id=$source_run_id" >> "$GITHUB_OUTPUT"
+          echo "Found diagnostics report: $report_path"
+      - name: Store collection summary and diagnostics in PostgreSQL
+        env:
+          OPENFOOTY_DATABASE_URL: ${{ secrets.OPENFOOTY_DATABASE_URL }}
+          REPORT_PATH: ${{ steps.report.outputs.path }}
+          SOURCE_RUN_ID: ${{ steps.report.outputs.source_run_id }}
+        run: |
+          set -euo pipefail
+          if [ -z "$OPENFOOTY_DATABASE_URL" ]; then
+            echo "OPENFOOTY_DATABASE_URL is missing from repository Actions secrets." >&2
+            exit 1
+          fi
+          python -m openfooty.metadata_sync \
+            --report "$REPORT_PATH" \
+            --storage-uri "https://github.com/$GITHUB_REPOSITORY/blob/diagnostics-reports/$SOURCE_RUN_ID"
