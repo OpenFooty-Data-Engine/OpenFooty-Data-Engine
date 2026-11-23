@@ -1,3 +1,13 @@
+## OpenFootball EPL Matchday 12 official kickoff reconciliation (23 November 2026)
+
+The 23 November scheduled collection artifact (#45116552452, artifact #14792225839) was re-opened and its ten OpenFootball EPL Matchday 12 fixture rows were compared against the Premier League's official November fixture amendments. All ten ordered team pairings matched the official schedule, but only **2/10** source date/clock values matched. **Seven** had both date and time conflicts, and **one** had a time-only conflict. All ten source rows had a null timezone identifier.
+
+The two date/clock matches were Leeds United–Coventry City and Manchester United–Brentford, both listed by the official Premier League at 15:00 GMT on 28 November. The remaining eight conflicts were retained as conflicts; no source rows were silently corrected. This is a ten-row Matchday 12 sample, not a full-season revalidation.
+
+The source remains CC0 and collection-enabled, but its EPL kickoff observations are not verified for this matchday. The 64-day-old result observations and missing timezone metadata remain separate quality gaps. Machine-readable comparison: `diagnostics/openfootball_epl_matchday12_official_reconciliation_2026-11-23.json`.
+
+Official references: [Premier League November fixture amendments](https://www.premierleague.com/en/news/4725574) and [2026/27 full fixture list](https://www.premierleague.com/en/news/4675097/all-380-fixtures-for-season-2026-27).
+
 ## SportsEvents24 — bounded technical qualification (23 November 2026)
 
 A public anonymous beta API was identified and tested within a bounded scope. The API documentation explicitly permits automated structured API access without signup or an API key, with limits of 100 requests/day/IP, 10/minute/IP, 100 rows/page and 5,000 rows/month/IP. It does not allow unfiltered bulk downloads.
