@@ -71,7 +71,7 @@ Across these five checks, 40/40 upcoming fixtures matched ordered pairings and k
 
 **Ligue 2 remains excluded:** ESPN `fra.2` returned nine Matchday 14 fixtures and all nine pairings match the official LFP list, but ESPN dates span 4, 5 and 7 December while the official LFP calendar PDF lists 4 December. Exact current date/time reconciliation remains open. LaLiga first division, Serie A, Bundesliga, Eredivisie, Scottish Premiership and Saudi Pro League also remain outside the ESPN adapter pending their separate competition-specific checks.
 
-Evidence: `docs/ESPN_FIXTURE_SOURCE_QUALIFICATION_2026-11-23.md`, `docs/ESPN_SECOND_TIER_DISCOVERY_2026-11-24.md` and `diagnostics/espn_second_tier_qualification_2026-11-24.json`.
+Evidence: `docs/ESPN_FIXTURE_SOURCE_QUALIFICATION_2026-11-24.md`, `docs/ESPN_SECOND_TIER_DISCOVERY_2026-11-24.md` and `diagnostics/espn_second_tier_qualification_2026-11-24.json`.
 
 ## Required next evidence
 
