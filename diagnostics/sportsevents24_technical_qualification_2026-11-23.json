@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "report_type": "sportsevents24_bounded_technical_qualification",
+  "review_date": "2026-11-23",
+  "source": "SportsEvents24 anonymous beta API",
+  "api_version": "1.2.0-beta",
+  "data_requests_attempted": 11,
+  "catalogue_queries": [
+    "GB",
+    "EN",
+    "ES",
+    "DE",
+    "IT",
+    "FR",
+    "PT",
+    "NL",
+    "SA"
+  ],
+  "catalogue_targets_observed": [
+    "Premier League 2026/2027",
+    "EFL Championship 2026/2027",
+    "Bundesliga 2026/2027",
+    "2. Bundesliga 2026/2027",
+    "Serie A 2026/2027",
+    "Ligue 1 2026/2027",
+    "Ligue 2 2026/2027",
+    "Eredivisie 2026/2027",
+    "Keuken Kampioen Divisie 2026/27",
+    "Roshn Saudi League 2026/27"
+  ],
+  "pagination_complete": false,
+  "premier_league": {
+    "tournament_catalogue_match": true,
+    "sample_rows": 10,
+    "official_fixture_pairing_date_time_matches": 10,
+    "timezone_confidence": {
+      "high": 6,
+      "medium": 1,
+      "null": 3
+    },
+    "official_comparison_url": "https://www.premierleague.com/en/news/4725574",
+    "note": "The ten event rows were not retained. Comparison is aggregate-only."
+  },
+  "saudi_pro_league": {
+    "tournament_catalogue_match": true,
+    "sample_rows": 9,
+    "timezone_confidence": {
+      "high": 9
+    },
+    "latest_updated_at_utc": "2026-11-10T02:04:52.095627Z",
+    "independent_official_reconciliation": false,
+    "note": "The nine event rows were not retained."
+  },
+  "api_capabilities": {
+    "public_beta_no_signup_or_key": true,
+    "automated_structured_access_documented": true,
+    "requests_per_day_per_ip": 100,
+    "requests_per_minute_per_ip": 10,
+    "rows_per_page": 100,
+    "rows_per_month_per_ip": 5000,
+    "future_window_days": 30,
+    "unfiltered_bulk_download": false,
+    "event_category_values": [
+      "upcoming",
+      "result"
+    ],
+    "category_is_elapsed_time_not_confirmed_completion": true,
+    "external_source_and_federation_links_in_api": false,
+    "updated_since_is_not_deletion_feed": true
+  },
+  "limitations": [
+    "No explicit data reuse licence was found in API docs or about page.",
+    "No row-level upstream provider/federation lineage is exposed in API event records.",
+    "No documented scheduled/live/postponed/cancelled status field.",
+    "Three of ten Premier League sample rows had null timezone confidence; one had medium confidence.",
+    "Saudi sample updatedAt was 13 days old at review time.",
+    "Tournament catalogue pagination was not completed; first-page absence does not prove lack of coverage.",
+    "Anonymous quota accounting was inconsistent between per-response usage objects and a later account endpoint read."
+  ],
+  "decision": "TECHNICAL_TEST_ONLY; qualification-only; no raw fixture retention, recurring collection, canonical ingestion, redistribution, analytics, training or prediction approved",
+  "raw_payload_retention": "No raw event payloads retained. Only aggregate counts and observed field-quality summaries are stored."
+}
