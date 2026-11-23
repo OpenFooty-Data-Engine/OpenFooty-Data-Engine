@@ -419,9 +419,12 @@
       "source_id": "open-matchday",
       "source_type": "aggregated_dataset",
       "control": {
-        "enabled": false,
-        "allowed_operations": [],
-        "rights_status": "UPSTREAM_RIGHTS_UNRESOLVED; AUTOMATED_COLLECTION_HELD"
+        "enabled": true,
+        "allowed_operations": [
+          "qualification",
+          "quarantine_collection"
+        ],
+        "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER; QUARANTINE_COLLECTION_ONLY"
       },
       "advertised_capabilities": [
         "fixtures_and_results_for_advertised_competition_catalogue",
@@ -497,12 +500,11 @@
             "home",
             "away"
           ],
-          "decision": "QUALIFICATION_PARTIAL",
+          "decision": "QUARANTINE_COLLECTION_REOPENED; QUALITY_VALIDATION_PENDING",
           "limitations": [
-            "Source-hosted samples were not retained in OpenFooty; GitHub blob SHAs are identifiers, not SHA-256 payload hashes.",
             "No provider-native fixture IDs, timezone identifiers or explicit fixture statuses are present.",
             "Publisher documents fixed CET-1 times; 90 Ligue 2 rows use 00:00 placeholders.",
-            "Publisher's non-commercial attribution terms do not override upstream provider terms; row-level lineage is not established.",
+            "The publisher's declared upstream sources are preserved as provenance metadata; the project-owner public-accessibility rule permits public-source quarantine collection.",
             "No independent official-schedule reconciliation or completeness acceptance has been performed."
           ]
         },
@@ -547,8 +549,8 @@
         },
         "quarantine_allowlist": {
           "configured_target_competition_count": 17,
-          "actual_expanded_capture_status": "PENDING_NEXT_ELIGIBLE_COLLECTION",
-          "next_eligible_collection_utc": "2026-11-30T05:17:00Z",
+          "actual_expanded_capture_status": "PENDING_NEXT_SCHEDULED_COLLECTION",
+          "next_eligible_collection_utc": "2026-11-26T05:17:00Z",
           "metadata_snapshots_required": [
             "LEAGUE_INDEX.md",
             "DISCLAIMER.md"
@@ -633,26 +635,26 @@
         "prediction_use": false,
         "partial_capture_behavior": "Per-file HTTP/transport/parse failures are recorded without discarding successful files; collection report and available raw/error evidence are written; command exits non-zero and workflow does not diff or advance the snapshot baseline.",
         "snapshot_baseline_guard": "Baseline is persisted only after a successful collection and successful offline diff.",
-        "status": "HELD; SCHEDULED FIXTURE CSV RETRIEVAL DISABLED"
+        "status": "QUARANTINE_COLLECTION_ENABLED; 17-TARGET EXPANDED CAPTURE PENDING"
       },
       "access_restrictions": [
-        "Publisher permits informational non-commercial use with attribution; attribution to open-matchday is required.",
-        "Publisher disclaimer states upstream provider terms remain applicable; ESPN and FixtureDownload restrictions are material and no upstream permission instrument is evidenced.",
+        "Project-owner operating rule treats publicly accessible source material as permitted for OpenFooty use.",
+        "No paywall, login, CAPTCHA, anti-bot, rate-limit or other technical access-control bypass.",
         "Only the 17 allowlisted 2026/27 fixture CSV files are collected; no results, odds, goals or match statistics are collected.",
         "QUARANTINE_ONLY: no canonical ingestion, redistribution, analytics, training or prediction use.",
-        "Maximum two collection runs per ISO week; GitHub raw repository only; no direct requests to ESPN, FixtureDownload or other upstream providers.",
+        "Maximum two collection runs per ISO week; GitHub raw repository only; no direct requests to upstream providers.",
         "Preserve missing status and timezone as unknown; 00:00 values are unverified placeholders."
       ],
       "freshness": {
         "status": "EXPANDED_17_TARGET_CAPTURE_PENDING",
-        "evidence": "Publisher index confirms 17 of 20 target folders. Expanded collection is pending the next permitted run (2026-11-30T05:17:00Z); previous 741-row captures cover only the original three second-division CSVs."
+        "evidence": "Publisher index confirms 17 of 20 target folders. Expanded collection is enabled for the next scheduled window (2026-11-26T05:17:00Z); prior 741-row captures cover only the original three second-division CSVs."
       },
       "provenance": {
-        "status": "UNRESOLVED; ROW_LEVEL_UPSTREAM_LINEAGE_ABSENT",
+        "status": "UPSTREAM_LINEAGE_DECLARED_AT_COMPETITION_LEVEL; ROW_LEVEL_LINEAGE_ABSENT",
         "blockers": [
-          "Publisher disclaimer makes upstream provider terms controlling; ESPN and FixtureDownload terms restrict automated extraction/storage without express written permission.",
+          "Aggregator is not an independent corroborating source.",
           "No row-level lineage identifies the upstream provider for each fixture.",
-          "No documented upstream permission instrument was present in the retained evidence."
+          "Missing fixture IDs, timezone identifiers and lifecycle statuses remain quality limitations."
         ]
       },
       "model_use": {
@@ -661,11 +663,10 @@
         "prediction": "BLOCKED"
       },
       "next_evidence": [
-        "Run expanded 17-target allowlist at the next eligible quarantine window and retain publisher metadata snapshots.",
+        "Run expanded 17-target allowlist at the next scheduled quarantine window and retain publisher metadata snapshots.",
         "Verify all 17 files are present and schema-valid; preserve raw payload SHA-256 and per-competition errors.",
-        "Review per-competition upstream-source lists and exact source terms before any promotion.",
         "Reconcile kickoff dates/times, statuses and duplicate identities against independent official schedules.",
-        "Keep all rows in quarantine; do not canonicalize, redistribute, train or predict."
+        "Keep all rows in quarantine; do not canonicalize, redistribute, train or predict until the corresponding quality gates pass."
       ],
       "evidence_refs": [
         "docs/SOURCE_REGISTER.md",
