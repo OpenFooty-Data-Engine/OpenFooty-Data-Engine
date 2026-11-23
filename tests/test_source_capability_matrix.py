@@ -152,7 +152,7 @@ def test_matrix_schema_metadata_and_nested_field_types():
         assert all(isinstance(value, str) for value in source["model_use"].values())
 
 
-def test_open_matchday_is_quarantine_only_after_fixture_probe():
+def test_open_matchday_is_enabled_for_quarantine_collection_under_public_access_rule():
     from openfooty.source_control import operation_is_allowed
 
     controls = load_strict_json(CONTROLS_PATH)
@@ -160,12 +160,12 @@ def test_open_matchday_is_quarantine_only_after_fixture_probe():
     configured = controls["sources"]["open-matchday"]
     observed = next(item for item in matrix["sources"] if item["source_id"] == "open-matchday")
 
-    assert configured["enabled"] is False
-    assert configured["status"] == "HELD"
-    assert configured["allowed_operations"] == []
-    assert not operation_is_allowed("open-matchday", "quarantine_collection", path=CONTROLS_PATH)
+    assert configured["enabled"] is True
+    assert configured["status"] == "QUARANTINE_ONLY"
+    assert configured["allowed_operations"] == ["qualification", "quarantine_collection"]
+    assert operation_is_allowed("open-matchday", "quarantine_collection", path=CONTROLS_PATH)
     assert not operation_is_allowed("open-matchday", "collection", path=CONTROLS_PATH)
-    assert configured["rights_status"] == "UPSTREAM_RIGHTS_UNRESOLVED; AUTOMATED_COLLECTION_HELD"
+    assert configured["rights_status"] == "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER; QUARANTINE_COLLECTION_ONLY"
     assert len(configured["source_register"]["competitions_covered"]) == 17
     assert len(observed["observed_evidence"]["quarantine_allowlist"]["allowlisted_fixture_paths"]) == 17
     assert "2026/27 Saudi Pro League" not in configured["source_register"]["competitions_covered"]
