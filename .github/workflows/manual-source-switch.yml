@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       source_id:
-        description: "Choose an individual source or the global master switch"
+        description: "Choose an individual source or the global master switch; source status and allowed_operations remain authoritative"
         required: true
         type: choice
         options:
@@ -20,7 +20,11 @@ on:
           - sportsapipro
           - uefa
           - voetbalinbelgie
-          - openligadb
+          - rfef_segunda
+          - lega_b_serie_b
+          - lfp_ligue_2
+          - saudi_pro_league
+          - caf_afcon_2027
           - all-sources
       state:
         description: "Turn the selected source or global master switch on or off"
