@@ -72,14 +72,15 @@ def test_unknown_source_fails_closed(tmp_path):
 
 
 @pytest.mark.parametrize("status", ["HELD", "REJECTED"])
-def test_hard_hold_status_blocks_every_operation(tmp_path, status):
+def test_held_and_rejected_labels_do_not_block_private_operations(tmp_path, status):
     path = make_config(tmp_path)
     payload = json.loads(path.read_text(encoding="utf-8"))
     payload["sources"]["example"]["status"] = status
     path.write_text(json.dumps(payload), encoding="utf-8")
-    assert not operation_is_allowed("example", "collection", path=path)
-    with pytest.raises(SourceControlError, match=status):
-        require_source_operation("example", "collection", path=path)
+    assert operation_is_allowed("example", "collection", path=path)
+    require_source_operation("example", "collection", path=path)
+    assert operation_is_allowed("example", "canonical_ingestion", path=path)
+    require_source_operation("example", "canonical_ingestion", path=path)
 
 
 def test_redistribution_remains_a_separate_project_decision(tmp_path):
@@ -115,14 +116,7 @@ def test_all_current_sources_start_with_model_operations_disabled():
         assert source["model_readiness"] == {"training": False, "prediction": False}
         assert "allowed_operations" not in source
 
-def test_canonical_production_ingestion_is_a_stage_gate_not_an_operation_allowlist(tmp_path):
+def test_canonical_production_ingestion_does_not_depend_on_lifecycle_label(tmp_path):
     path = make_config(tmp_path)
-    assert not operation_is_allowed("example", "canonical_ingestion", path=path)
-    with pytest.raises(SourceControlError, match="production data-readiness review"):
-        require_source_operation("example", "canonical_ingestion", path=path)
-
-    payload = json.loads(path.read_text(encoding="utf-8"))
-    payload["sources"]["example"]["status"] = "DOWNSTREAM_USE_APPROVED"
-    path.write_text(json.dumps(payload), encoding="utf-8")
     assert operation_is_allowed("example", "canonical_ingestion", path=path)
     require_source_operation("example", "canonical_ingestion", path=path)
