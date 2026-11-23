@@ -445,7 +445,12 @@ def test_openfootball_cli_on_reaches_mocked_git_source(tmp_path, monkeypatch):
     )
 
     cli.main()
-    assert calls == [("2026-27/example.json", "test")]\n    staged = list((tmp_path / "data" / "observations").glob("*.json"))\n    assert len(staged) == 1\n    envelope = json.loads(staged[0].read_text(encoding="utf-8"))\n    assert envelope["canonical_ingestion"] is False\n    assert envelope["registry_source_id"] == "openfootball"
+    assert calls == [("2026-27/example.json", "test")]
+    staged = list((tmp_path / "data" / "observations").glob("*.json"))
+    assert len(staged) == 1
+    envelope = json.loads(staged[0].read_text(encoding="utf-8"))
+    assert envelope["canonical_ingestion"] is False
+    assert envelope["registry_source_id"] == "openfootball"
 
 
 def test_openligadb_cli_uses_general_collection_operation():
