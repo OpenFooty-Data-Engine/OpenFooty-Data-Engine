@@ -1,3 +1,15 @@
+## OpenFootball four-competition schedule reconciliation (23 November 2026)
+
+A second pass over the 23 November OpenFootball artifact compared **38** future fixtures across Premier League, Bundesliga, LaLiga and Ligue 1 with official league schedules. All **38/38 ordered team pairings** matched. Kickoff fields did not:
+
+- Premier League: 3/10 dates matched; only 2/10 date-and-clock pairs matched; 8/10 clock values conflicted.
+- Bundesliga: 9/9 dates and local clock values matched.
+- LaLiga: 4/10 dates matched; all 10 source kickoff times were missing.
+- Ligue 1: 9/9 dates and local clock values matched.
+- Across all 38 rows, 13 dates conflicted, 8 clock values conflicted, 10 times were missing, and all 38 timezone identifiers were null.
+
+No source rows were corrected and no timezone was inferred. The source's `result_not_reported` label remains distinct from an authoritative scheduled status. This is a sample only, not a full-season validation. Full evidence: `docs/OPENFOOTBALL_FOUR_COMPETITION_RECONCILIATION_2026-11-23.md` and `diagnostics/openfootball_four_competition_official_reconciliation_2026-11-23.json`.
+
 ## OpenFootball EPL Matchday 12 official kickoff reconciliation (23 November 2026)
 
 The 23 November scheduled collection artifact (#45116552452, artifact #14792225839) was re-opened and its ten OpenFootball EPL Matchday 12 fixture rows were compared against the Premier League's official November fixture amendments. All ten ordered team pairings matched the official schedule, but only **2/10** source date/clock values matched. **Seven** had both date and time conflicts, and **one** had a time-only conflict. All ten source rows had a null timezone identifier.
