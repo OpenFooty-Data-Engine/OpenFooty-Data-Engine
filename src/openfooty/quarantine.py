@@ -66,7 +66,10 @@ class QuarantineStore:
             "raw_payload_path": str(raw_path.relative_to(self.root)),
             "normalized_records": normalized_records,
         }
-        observation_id = hashlib.sha256(\n            f"{digest}|{retrieved_at_utc}|{source_url}".encode("utf-8")\n        ).hexdigest()\n        observation_path = self.observation_dir / f"{observation_id}.json"
+        observation_id = hashlib.sha256(
+            f"{digest}|{retrieved_at_utc}|{source_url}".encode("utf-8")
+        ).hexdigest()
+        observation_path = self.observation_dir / f"{observation_id}.json"
         serialized = json.dumps(envelope, indent=2, sort_keys=True) + "\n"
         if observation_path.exists():
             existing = observation_path.read_text(encoding="utf-8")
