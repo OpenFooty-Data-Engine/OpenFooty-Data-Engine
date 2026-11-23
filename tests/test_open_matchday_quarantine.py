@@ -195,6 +195,9 @@ def test_collection_records_partial_capture_without_overwriting_baseline(tmp_pat
     assert result["fixture_count"] == 17
     assert len(result["failed_competitions"]) == 1
     assert report["collection_status"] == "partial"
+    assert report["competition_files_expected"] == 18
+    assert report["competition_files_collected"] == 17
+    assert report["competition_files_failed"] == 1
     assert report["failed_competitions"][0]["http_status"] == 404
     assert len(report["raw_files"]) == 17
     assert len(report["error_files"]) == 1
@@ -322,6 +325,9 @@ def test_collects_only_eighteen_allowlisted_target_fixture_files_to_quarantine(
     assert result["publisher_requests_attempted"] == 20
     assert result["upstream_provider_requests_attempted"] == 0
     assert payload["publisher_requests_attempted"] == 20
+    assert payload["competition_files_expected"] == 18
+    assert payload["competition_files_collected"] == 18
+    assert payload["competition_files_failed"] == 0
     assert len(payload["publisher_metadata_files"]) == 2
     assert len(payload["source_registry_snapshot"]) == 18
     assert len(payload["raw_files"]) == 18
