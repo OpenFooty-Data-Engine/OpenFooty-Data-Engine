@@ -1366,6 +1366,75 @@
         "https://www.cafonline.com/afcon/news/six-nations-book-totalenergies-caf-afcon-pamoja-2027-places-as-matchday-4-concludes/",
         "https://www.cafonline.com/afcon2025/news/everything-you-need-to-know-about-totalenergies-caf-africa-cup-of-nations-pamoja-2027/"
       ]
+    },
+    {
+      "source_id": "sportstatsapi-saudi",
+      "source_type": "sports_data_api",
+      "control": {
+        "enabled": true,
+        "allowed_operations": [
+          "discovery"
+        ],
+        "rights_status": "FREE_PLAN_NON_COMMERCIAL; ATTRIBUTION_REQUIRED; UPSTREAM_RIGHTS_UNRESOLVED; DISCOVERY_ONLY"
+      },
+      "advertised_capabilities": [
+        "fixtures",
+        "results",
+        "live_scores",
+        "standings",
+        "top_scorers",
+        "basic_match_details"
+      ],
+      "observed_evidence": {
+        "coverage_page": "SportStatsAPI Saudi Professional League page advertises full data and the 2026/27 season with 18 clubs; documentation only, not an API response",
+        "fixture_rows": null,
+        "api_payload": null,
+        "api_key_tested": false
+      },
+      "implementation": {
+        "adapter": "Not implemented",
+        "qualification": "Documentation and coverage-page discovery only; API test requires user-authorized free key",
+        "canonical_ingestion": false
+      },
+      "access_restrictions": [
+        "Free API plan is non-commercial only",
+        "Visible attribution link required where data is shown",
+        "100 requests/day and 5 requests/minute",
+        "Data may be delayed up to 15 minutes",
+        "Raw data redistribution and public data feeds prohibited",
+        "Provider says it can only grant rights it holds; underlying league/data-provider rights are not independently established"
+      ],
+      "freshness": {
+        "status": "NOT_ESTABLISHED",
+        "evidence": "Provider states up to 15-minute delay on Free plan; no response timestamp or payload inspected."
+      },
+      "provenance": {
+        "status": "INCOMPLETE",
+        "blockers": [
+          "Underlying source/provider lineage not independently established",
+          "No provider-native fixture ID or row-level provenance inspected",
+          "No API response or hash retained"
+        ]
+      },
+      "model_use": {
+        "training": "BLOCKED",
+        "evaluation": "BLOCKED",
+        "prediction": "BLOCKED",
+        "reason": "Documentation permits private non-commercial prediction, but upstream data rights and exact fixture semantics remain unverified; no source-specific promotion decision."
+      },
+      "next_evidence": [
+        "Obtain a user-authorized free API key without sharing it in chat",
+        "Test documented Saudi Pro League 2026/27 fixtures endpoint",
+        "Inspect response fields, source IDs, statuses, kickoff timezone and timestamps",
+        "Assess upstream lineage and rights for collection, retention and intended use",
+        "Independently reconcile a stratified sample against official SPL schedule"
+      ],
+      "evidence_refs": [
+        "https://sportstatsapi.com/coverage/soccer/saudi-arabia/saudi-professional-league/",
+        "https://sportstatsapi.com/legal/terms/",
+        "https://sportstatsapi.com/faq/",
+        "https://sportstatsapi.com/docs/quickstart/"
+      ]
     }
   ],
   "global_safety_rules": [
