@@ -71,7 +71,7 @@ jobs:
         if: steps.source_gate.outputs.enabled != 'true'
         run: |
           python -m openfooty.source_skip_records --source-id openligadb --operation qualification
-          echo "status=SKIPPED_SOURCE_SWITCH_OFF_OR_SOURCE_HELD; OpenLigaDB probe skipped: source switch OFF or source held." >> "$GITHUB_STEP_SUMMARY"
+          echo "status=SKIPPED_SOURCE_SWITCH_OFF; OpenLigaDB probe skipped: source switch OFF." >> "$GITHUB_STEP_SUMMARY"
       - name: Upload machine-readable switch skip record
         if: always() && steps.source_gate.outputs.enabled != 'true'
         uses: actions/upload-artifact@v4
