@@ -69,7 +69,6 @@ def write_skip_record(
     config_path: str | Path = DEFAULT_CONFIG,
     environment: dict[str, str] | None = None,
     forced_reason: str | None = None,
-    required_operations: list[str] | None = None,
 ) -> Path:
     config = json.loads(Path(config_path).read_text(encoding="utf-8"))
     record = build_skip_record(
