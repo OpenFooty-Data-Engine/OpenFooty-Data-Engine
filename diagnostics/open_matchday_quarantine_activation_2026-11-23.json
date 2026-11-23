@@ -2,7 +2,7 @@
   "report_id": "open_matchday_quarantine_activation",
   "date": "2026-11-23",
   "source_id": "open-matchday",
-  "decision": "QUARANTINE_ONLY_ACTIVATED",
+  "decision": "QUARANTINE_ONLY_ACTIVATED_AND_FIRST_LIVE_CAPTURE_SUCCEEDED",
   "permitted_operations": [
     "qualification",
     "quarantine_collection"
@@ -27,13 +27,12 @@
       "Thursday 05:17"
     ],
     "direct_upstream_provider_requests": false,
-    "allowed_urls_only": true
+    "allowlisted_urls_only": true
   },
   "storage": {
     "path": "data/quarantine/open-matchday",
     "delivery": "private GitHub Actions artifact",
-    "retention_days": 30,
-    "raw_payload_sha256": "computed_at_each_live_run"
+    "retention_days": 30
   },
   "publisher_terms": "Informational non-commercial use with attribution; publisher states upstream provider terms remain applicable.",
   "upstream_sources_by_competition": {
@@ -48,18 +47,73 @@
       "ESPN"
     ]
   },
+  "first_live_run": {
+    "workflow_run_id": 45191209209,
+    "workflow_url": "https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45191209209",
+    "conclusion": "success",
+    "artifact_id": 14824904619,
+    "artifact_name": "open-matchday-quarantine-45191209209-1",
+    "artifact_zip_sha256": "a1140e28d9fc4540b51f2bc90933cd65d6d6eadb3266c9b9f2831ef157f3bbbd",
+    "artifact_expires_at": "2026-12-23T14:09:56Z"
+  },
+  "collection": {
+    "publisher_requests": 3,
+    "upstream_provider_requests": 0,
+    "total_fixture_rows": 741,
+    "future_date_candidates": 738,
+    "same_day_date_candidates": 3,
+    "past_date_candidates": 0,
+    "unknown_status_rows": 741,
+    "source_native_ids_missing": 741,
+    "timezone_identifiers_missing": 741,
+    "verified_utc_kickoffs": 0,
+    "nonplaceholder_local_times": 651,
+    "unverified_00_00_times": 90,
+    "duplicate_fixture_identities": 0,
+    "duplicate_ordered_date_team_keys": 0
+  },
+  "raw_files": [
+    {
+      "competition_id": "esp-segunda",
+      "rows": 290,
+      "bytes": 12059,
+      "sha256": "52bab7b01861b026a3936ed293f7425b0ad9433cd5afd32f48b21ed5a80641c2",
+      "artifact_path": "raw/esp-segunda_fixtures_2627_52bab7b01861.csv",
+      "sha256_rechecked": true
+    },
+    {
+      "competition_id": "ita-serie-b",
+      "rows": 260,
+      "bytes": 10242,
+      "sha256": "83046fb8d5f34edf4c3a3f11749b16422a0c90ce0e6a34b8c987a3e73a612fdd",
+      "artifact_path": "raw/ita-serie-b_fixtures_2627_83046fb8d5f3.csv",
+      "sha256_rechecked": true
+    },
+    {
+      "competition_id": "fra-ligue-2",
+      "rows": 191,
+      "bytes": 9980,
+      "sha256": "8b166a94925cb4245cbe5d694afafa2ea252cdfaecf5a219d0be47a6faeb5ffc",
+      "artifact_path": "raw/fra-ligue-2_fixtures_2627_8b166a94925c.csv",
+      "sha256_rechecked": true
+    }
+  ],
   "limitations": [
     "No provider-native fixture IDs",
-    "No explicit fixture status",
-    "No timezone identifier; publisher documents fixed CET-1 convention",
-    "90 Ligue 2 rows contain 00:00 values whose kickoff validity is unverified",
-    "Upstream row-level rights unresolved",
-    "No canonical ingestion or model use"
+    "No explicit fixture status; all 741 statuses remain unknown",
+    "No timezone identifier or verified UTC kickoff; do not infer UTC from the publisher's fixed CET-1 convention",
+    "90 French Ligue 2 00:00 values remain unverified placeholders",
+    "Upstream row-level lineage and provider-specific reuse rights remain unresolved",
+    "No canonical ingestion or model use",
+    "Second weekly snapshot and change-detection validation are pending"
   ],
-  "technical_probe_rows": {
-    "spanish_segunda": 290,
-    "italian_serie_b": 260,
-    "french_ligue_2": 191
+  "integrity_checks": {
+    "csv_row_counts_match_report": true,
+    "raw_sha256_recomputed_from_artifact": true,
+    "duplicate_ordered_date_home_away_keys": 0,
+    "duplicate_generated_fixture_ids": 0
   },
-  "first_live_run": "Triggered on merge; pending CI/action result"
+  "canonical_ingestion": false,
+  "prediction_use_authorized": false,
+  "training_use_authorized": false
 }
