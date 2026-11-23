@@ -12,6 +12,7 @@ The source registry is `config/website_extraction_sources.toml`; each source mus
 
 ```bash
 openfooty-extract-public-source openfootball https://raw.githubusercontent.com/openfootball/football.json/master/2026-27/en.1.json
+openfooty-extract-public-source statsbomb https://raw.githubusercontent.com/statsbomb/open-data/master/data/competitions.json
 openfooty-extract-public-source openligadb https://api.openligadb.de/getmatchdata/pl/2026
 ```
 
@@ -20,7 +21,8 @@ Output defaults to `data/quarantine/raw_website_evidence/<source_id>/`. Use `--e
 ## Source and rights boundaries
 
 - OpenFootball JSON is a CC0 source-family candidate. This extractor captures the public raw document only; freshness, independent corroboration and prediction suitability remain separate gates.
-- OpenLigaDB is permitted for bounded quarantine collection under the existing source controls and its API access rules. It is a community-entered dataset; completeness, accuracy, upstream independence and downstream model use remain unresolved. Its observations stay quarantined.
+- StatsBomb Open Data is independently published and permitted for non-commercial research within its attribution/logo and no-raw-redistribution terms. The live smoke target is only its competition catalogue; the catalogue is metadata, not a 2026/27 match feed. Do not import historical match/event data under the project current-season-only rule.
+- OpenLigaDB is permitted for bounded quarantine collection under the existing source controls and its API access rules. It is a community-entered dataset; completeness, accuracy, upstream independence and downstream model use remain unresolved. Its observations stay quarantined and it is not counted as the second independent source.
 - OpenFootball JSON and Football.TXT are one source family and do not count as independent sources.
 - No SportsAPI Pro requests are made. No access controls, login walls, paywalls, CAPTCHAs or anti-bot controls are bypassed.
 
