@@ -1,0 +1,16 @@
+from pathlib import Path
+
+
+def test_layer4_completion_checklist_records_open_requirements():
+    path = (
+        Path(__file__).resolve().parents[1]
+        / "docs/LAYER4_COMPLETION_CHECKLIST.md"
+    )
+    text = path.read_text(encoding="utf-8")
+    assert "Status: IN PROGRESS" in text
+    assert "Upcoming fixtures collected from verified sources" in text
+    assert "Source provenance preserved" in text
+    assert "Conflicting kickoff information flagged" in text
+    assert "AFCON 2027" in text
+    assert "Matchday 24" in text
+    assert "No permission requests or third-party outreach are sent." in text

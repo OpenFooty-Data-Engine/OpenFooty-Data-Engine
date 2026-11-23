@@ -1,3 +1,7 @@
+## Layer 4 consolidated completion checklist (23 November 2026)
+
+Layer 4 remains **IN PROGRESS**. A consolidated checklist is now maintained at docs/LAYER4_COMPLETION_CHECKLIST.md. It distinguishes fixture discovery, provenance, kickoff conflict reconciliation, postponed/cancelled state coverage, snapshot-change detection and duplicate checks. The FIFA World Cup 2026 is completed and has no upcoming fixtures; Saudi Pro League remains held after a 5/5 manual sample match against the official SPL schedule; AFCON 2027 finals fixtures are not yet published; nine Bundesliga Matchday 24 differences remain unverified until DFL's exact schedule release in the week beginning 21 December 2026. The OpenFootball diff awaits two live runs, and the Open-matchday 17-target capture is pending 30 November 2026.
+
 ## Bundesliga Matchday 24 official scheduling recheck (23 November 2026)
 
 The official Bundesliga Matchday 24 page currently shows only a Tuesday–Thursday window of **2–4 March 2027** and explicitly states that the matchday has not yet been scheduled. DFL's 5 November scheduling announcement says the next exact-date/kickoff-time release will occur no later than the week beginning **21 December 2026**.
