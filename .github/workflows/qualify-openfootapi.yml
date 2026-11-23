@@ -61,7 +61,7 @@ jobs:
           report_path = Path("data/qualification/openfootapi/qualification_report.json")
           if not report_path.exists():
               with open(Path(__import__("os").environ["GITHUB_STEP_SUMMARY"]), "a") as summary:
-                  summary.write("## OpenFootAPI qualification (aggregate only)\\n\\nNo aggregate report was produced; inspect the probe step outcome.\\n")
+                  summary.write("## OpenFootAPI qualification (aggregate only)\n\nNo aggregate report was produced; inspect the probe step outcome.\n")
               raise SystemExit(0)
           report = json.loads(report_path.read_text())
           fields = (
