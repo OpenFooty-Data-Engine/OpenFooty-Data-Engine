@@ -176,3 +176,15 @@ def test_current_season_gap_sources_remain_fail_closed(source_id, operation, exp
     else:
         with pytest.raises(SourceControlError):
             require_source_operation(source_id, operation, path=controls)
+
+
+def test_football_data_second_division_candidate_remains_manual_research_only():
+    from pathlib import Path
+
+    controls = Path(__file__).resolve().parents[1] / "config" / "source_controls.json"
+    assert operation_is_allowed("football-data-co-uk", "qualification", path=controls)
+    assert operation_is_allowed("football-data-co-uk", "permission_followup", path=controls)
+    for operation in ("quarantine_collection", "collection", "training", "prediction"):
+        assert not operation_is_allowed("football-data-co-uk", operation, path=controls)
+        with pytest.raises(SourceControlError):
+            require_source_operation("football-data-co-uk", operation, path=controls)

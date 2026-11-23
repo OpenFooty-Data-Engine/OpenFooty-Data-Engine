@@ -257,7 +257,7 @@
           "qualification",
           "permission_followup"
         ],
-        "rights_status": "WRITTEN_PERMISSION_REQUIRED_FOR_AUTOMATION_AND_MODEL_TRAINING"
+        "rights_status": "MANUAL_RESEARCH_ONLY_MAX_2_PER_WEEK; NO_AUTOMATED_DAILY_COLLECTION; MODEL_TRAINING_AND_REDISTRIBUTION_NOT_APPROVED"
       },
       "advertised_capabilities": [
         "historical_fixtures",
@@ -265,7 +265,18 @@
         "selected_match_statistics_and_odds"
       ],
       "observed_evidence": {
-        "status": "Source policy reviewed; no OpenFooty automated collection adapter or approved data import"
+        "status": "Current 2026/27 CSV listings are visible for Spanish Segunda, Italian Serie B and French Ligue 2; no files were downloaded in this review.",
+        "retrieval_date": "2026-11-23",
+        "competitions_covered": [
+          "2026/27 Spanish Segunda División",
+          "2026/27 Italian Serie B",
+          "2026/27 French Ligue 2"
+        ],
+        "page_last_updated": {
+          "spain": "2026-11-16",
+          "italy": "2026-11-09",
+          "france": "2026-10-26"
+        }
       },
       "implementation": {
         "adapter": "Not implemented for this project",
@@ -273,14 +284,16 @@
         "canonical_ingestion": false
       },
       "access_restrictions": [
-        "Published policy permits private personal betting/academic research via manual download or light automation no more than twice weekly",
-        "Daily automated collection and AI/data-training use are not permitted absent written permission"
+        "Manual non-commercial research only under the existing source screen; maximum two downloads/light-automation updates per week.",
+        "No automated daily collection, redistribution, model training or prediction use without applicable written permission.",
+        "Upstream source lineage and rights remain assessment items."
       ],
       "freshness": {
-        "status": "NOT_MONITORED_BY_OPENFOOTY"
+        "status": "CURRENT_2026_27_LISTINGS_FOUND; SOURCE_UPDATES_TWICE_WEEKLY; NO_FILE_RETRIEVED",
+        "note": "Page-level discovery only; actual CSV contents, timestamp completeness and fixture status fields remain untested."
       },
       "provenance": {
-        "status": "SOURCE_IDENTITY_KNOWN; RECORD_LEVEL_AUDIT_NOT_PERFORMED"
+        "status": "PUBLISHER_IDENTIFIED; UPSTREAM_ACKNOWLEDGEMENTS_PRESENT; FULL_UPSTREAM_RIGHTS_CHAIN_UNRESOLVED"
       },
       "model_use": {
         "training": "BLOCKED_ABSENT_WRITTEN_PERMISSION",
@@ -288,13 +301,16 @@
         "prediction": "BLOCKED_FOR_AUTOMATED_APP_PIPELINE_ABSENT_PERMISSION"
       },
       "next_evidence": [
-        "Seek written permission for the intended automation and model-training scope",
-        "If permission is not granted, retain exclusion from automated pipeline"
+        "Only after a documented non-commercial manual research scope is approved, retrieve the current CSVs no more than twice weekly.",
+        "Inspect fixture fields and status semantics; exclude odds/statistics unless separately approved.",
+        "Obtain written permission before any automated daily collection, redistribution or model training."
       ],
       "evidence_refs": [
-        "docs/SOURCE_REGISTER.md",
-        "https://football-data.co.uk/contact.php",
-        "https://football-data.co.uk/data.php"
+        "https://www.football-data.co.uk/data.php",
+        "https://www.football-data.co.uk/spainm.php",
+        "https://www.football-data.co.uk/italym.php",
+        "https://www.football-data.co.uk/francem.php",
+        "https://football-data.co.uk/contact.php"
       ]
     },
     {
