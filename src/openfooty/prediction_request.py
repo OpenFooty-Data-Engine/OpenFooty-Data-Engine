@@ -10,6 +10,8 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from .source_control import CONFIG_PATH as SOURCE_CONTROLS_PATH, operation_is_allowed, source_status
+
 ROOT = Path(__file__).resolve().parents[2]
 CATALOGUE_PATH = ROOT / "config" / "openfootball_competitions.toml"
 SEASON_SCOPE_PATH = ROOT / "config" / "season_scope.json"
@@ -63,8 +65,13 @@ def validate_request(request: dict[str, Any], *, catalogue_path: Path = CATALOGU
     return normalized
 
 
-def build_preflight_response(request: dict[str, Any], *, integration_path: Path = INTEGRATION_PATH,
-                             now: datetime | None = None) -> dict[str, Any]:
+def build_preflight_response(
+    request: dict[str, Any],
+    *,
+    integration_path: Path = INTEGRATION_PATH,
+    source_controls_path: Path = SOURCE_CONTROLS_PATH,
+    now: datetime | None = None,
+) -> dict[str, Any]:
     config = _load_json(integration_path)
     if config.get("schema_version") != 1:
         raise ValueError("Unsupported prediction integration configuration schema.")
@@ -75,7 +82,34 @@ def build_preflight_response(request: dict[str, Any], *, integration_path: Path 
     sources = config.get("eligible_sources", [])
     if not isinstance(sources, list) or any(not isinstance(x, str) for x in sources):
         raise ValueError("eligible_sources must be an array of source IDs.")
-    ready = enabled and collection and handler and authorized and bool(sources)
+    source_gate_results = {}
+    eligible_sources = []
+    for source_id in sources:
+        try:
+            state = source_status(source_id, path=source_controls_path)
+            collection_allowed = operation_is_allowed(
+                source_id, "collection", path=source_controls_path
+            )
+            prediction_allowed = operation_is_allowed(
+                source_id, "prediction", path=source_controls_path
+            )
+            source_gate_results[source_id] = {
+                "status": state["status"],
+                "collection_allowed": collection_allowed,
+                "prediction_allowed": prediction_allowed,
+                "eligible": collection_allowed and prediction_allowed,
+            }
+            if collection_allowed and prediction_allowed:
+                eligible_sources.append(source_id)
+        except (KeyError, ValueError) as error:
+            source_gate_results[source_id] = {
+                "status": "UNKNOWN_OR_INVALID",
+                "collection_allowed": False,
+                "prediction_allowed": False,
+                "eligible": False,
+                "reason": str(error),
+            }
+    ready = enabled and collection and handler and authorized and bool(eligible_sources)
     stamp = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
     return {
         "schema_version": 1,
@@ -88,7 +122,7 @@ def build_preflight_response(request: dict[str, Any], *, integration_path: Path 
             "on_demand_collection_enabled": collection,
             "collection_handler_implemented": handler,
             "prediction_use_authorized": authorized,
-            "eligible_sources": sources,
+            "configured_sources": sources,\n            "eligible_sources": eligible_sources,\n            "source_gate_results": source_gate_results,
             "reason": config.get("reason", ""),
         },
         "collection_started": False,
