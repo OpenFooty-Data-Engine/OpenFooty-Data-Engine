@@ -52,7 +52,7 @@ jobs:
           source = config["sources"][os.environ["SOURCE_ID"]]
           enabled = bool(config.get("global", {}).get("enabled", True)
                          and source.get("enabled")
-                         and "qualification" in source.get("allowed_operations", []))
+                         )
           with open(os.environ["GITHUB_OUTPUT"], "a") as output:
               output.write("enabled=" + str(enabled).lower() + "\n")
           print("Candidate source qualification: " + ("ON" if enabled else "OFF"))
