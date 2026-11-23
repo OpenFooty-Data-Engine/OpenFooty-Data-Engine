@@ -365,7 +365,87 @@
           "qualification",
           "quarantine_collection"
         ],
-        "rights_status": "NON_COMMERCIAL_ATTRIBUTION; ESPN_AND_FIXTUREDOWNLOAD_UPSTREAM_TERMS_UNRESOLVED; QUARANTINE_ONLY"
+        "rights_status": "NON_COMMERCIAL_ATTRIBUTION; ESPN_AND_FIXTUREDOWNLOAD_UPSTREAM_TERMS_UNRESOLVED; QUARANTINE_ONLY",
+        "notes": "Configured for 17 of 20 project target competitions in QUARANTINE_ONLY mode. The publisher's generated index lists 75 competitions; the 17 target folders are allowlisted and checked against live LEAGUE_INDEX.md and DISCLAIMER.md before each collection. Missing project targets: Saudi Pro League, FIFA World Cup and AFCON 2027. Belgian Pro League is not a project target and is excluded. Maximum two collection runs per ISO week; publisher metadata, raw CSVs, normalized rows and diff reports are retained as private quarantine evidence for 30 days. No direct requests are made to ESPN, FixtureDownload, Soccerway, OpenLigaDB or other upstream providers. Per-file failures are preserved and cause partial collection to fail without advancing the snapshot baseline. No canonical ingestion, redistribution, analytics, training or prediction use is enabled. The publisher disclaimer says upstream terms remain controlling. Disney's official Terms of Use (last updated 24 May 2024) expressly include ESPN and prohibit automated extraction, data mining or dataset/AI-tool creation without express written permission. FixtureDownload terms restrict local extracts to personal non-commercial use and prohibit redistribution/storage in another electronic retrieval system without express written permission. The 2026-11-23 source recheck preserves these upstream restrictions; all 17 folders remain quarantine-only.",
+        "status": "QUARANTINE_ONLY",
+        "approved_use_scope": "Only the 17 allowlisted 2026/27 fixture CSV files corresponding to project target competitions. Quarantine collection only, maximum two collection runs per ISO week, informational non-commercial research with attribution, subject to upstream provider terms. No direct upstream-provider requests, canonical ingestion, redistribution, analytics, training or prediction. Preserve status as unknown; local time convention and all 00:00 values remain unverified until independently reconciled.",
+        "source_register": {
+          "source_family": "Open-matchday mixed-upstream aggregator",
+          "publisher_operator": "oladeeayo / open-matchday maintainers",
+          "canonical_source_url": "https://github.com/oladeeayo/open-matchday",
+          "data_categories": [
+            "fixtures"
+          ],
+          "competitions_covered": [
+            "2026/27 Premier League",
+            "2026/27 La Liga",
+            "2026/27 Bundesliga",
+            "2026/27 Serie A",
+            "2026/27 Ligue 1",
+            "2026/27 UEFA Champions League",
+            "2026/27 UEFA Europa League",
+            "2026/27 UEFA Conference League",
+            "2026/27 English Championship",
+            "2026/27 Scottish Premiership",
+            "2026/27 2. Bundesliga",
+            "2026/27 Primeira Liga",
+            "2026/27 Eredivisie",
+            "2026/27 Spanish Segunda División",
+            "2026/27 Italian Serie B",
+            "2026/27 French Ligue 2",
+            "2026/27 Turkish Süper Lig"
+          ],
+          "access_method": "Allowlisted raw GitHub fixture CSVs; quarantine-only; maximum two collection runs per ISO week; no direct upstream-provider requests",
+          "public_access_evidence": [
+            "https://github.com/oladeeayo/open-matchday",
+            "https://github.com/oladeeayo/open-matchday/blob/master/README.md",
+            "https://github.com/oladeeayo/open-matchday/blob/master/DISCLAIMER.md",
+            "https://github.com/oladeeayo/open-matchday/blob/master/LEAGUE_INDEX.md",
+            "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/ENG_1_premier-league/fixtures_2627.csv",
+            "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/ESP_1_la-liga/fixtures_2627.csv",
+            "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/GER_1_bundesliga/fixtures_2627.csv",
+            "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/ITA_1_serie-a/fixtures_2627.csv",
+            "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/FRA_1_ligue-1/fixtures_2627.csv",
+            "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/UEFA_1_champions-league/fixtures_2627.csv",
+            "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/UEFA_2_europa-league/fixtures_2627.csv",
+            "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/UEFA_3_conference-league/fixtures_2627.csv",
+            "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/ENG_2_championship/fixtures_2627.csv",
+            "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/SCO_1_premiership/fixtures_2627.csv",
+            "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/GER_2_2-bundesliga/fixtures_2627.csv",
+            "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/POR_1_primeira-liga/fixtures_2627.csv",
+            "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/NED_1_eredivisie/fixtures_2627.csv",
+            "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/ESP_2_segunda-division/fixtures_2627.csv",
+            "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/ITA_2_serie-b/fixtures_2627.csv",
+            "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/FRA_2_ligue-2/fixtures_2627.csv",
+            "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/TUR_1_super-lig/fixtures_2627.csv"
+          ],
+          "retrieval_date": "2026-11-23",
+          "reviewer": null,
+          "review_date": "2026-11-23",
+          "next_review_trigger": "Before any promotion beyond quarantine: verify the live publisher index and disclaimer; map upstream lineage per row; assess ESPN, FixtureDownload and other upstream terms for each data category; reconcile fixtures against independent official schedules; resolve missing statuses, timezones and placeholders.",
+          "raw_evidence_location": "Private GitHub Actions artifacts produced by .github/workflows/collect-open-matchday-quarantine.yml; 30-day retention.",
+          "retrieval_timestamp_utc": null,
+          "payload_sha256": null,
+          "allowlisted_fixture_paths": [
+            "data/ENG_1_premier-league/fixtures_2627.csv",
+            "data/ESP_1_la-liga/fixtures_2627.csv",
+            "data/GER_1_bundesliga/fixtures_2627.csv",
+            "data/ITA_1_serie-a/fixtures_2627.csv",
+            "data/FRA_1_ligue-1/fixtures_2627.csv",
+            "data/UEFA_1_champions-league/fixtures_2627.csv",
+            "data/UEFA_2_europa-league/fixtures_2627.csv",
+            "data/UEFA_3_conference-league/fixtures_2627.csv",
+            "data/ENG_2_championship/fixtures_2627.csv",
+            "data/SCO_1_premiership/fixtures_2627.csv",
+            "data/GER_2_2-bundesliga/fixtures_2627.csv",
+            "data/POR_1_primeira-liga/fixtures_2627.csv",
+            "data/NED_1_eredivisie/fixtures_2627.csv",
+            "data/ESP_2_segunda-division/fixtures_2627.csv",
+            "data/ITA_2_serie-b/fixtures_2627.csv",
+            "data/FRA_2_ligue-2/fixtures_2627.csv",
+            "data/TUR_1_super-lig/fixtures_2627.csv"
+          ]
+        }
       },
       "advertised_capabilities": [
         "fixtures_and_results_for_advertised_competition_catalogue",
@@ -490,16 +570,12 @@
         "Maximum two collection runs per ISO week; GitHub raw repository only; no direct requests to ESPN, fixturedownload or other upstream providers."
       ],
       "freshness": {
-        "status": "QUARANTINE_COLLECTION_ENABLED; FIRST_LIVE_RUN_PENDING",
-        "evidence": "The publisher advertises daily refresh; OpenFooty is capped at two quarantine snapshot runs per ISO week. Live freshness has not yet been validated."
+        "status": "EXPANDED_17_TARGET_CAPTURE_PENDING",
+        "evidence": "Publisher index confirms 17 of 20 target folders. Expanded collection is pending the next permitted run (2026-11-30T05:17:00Z); previous 741-row captures cover only the original three second-division CSVs."
       },
       "provenance": {
         "status": "PARTIAL; UPSTREAM_RIGHTS_UNRESOLVED",
-        "blockers": [
-          "Open-matchday publisher's own disclaimer says ESPN and FixtureDownload terms remain controlling; Disney Terms include ESPN and prohibit automated extraction/dataset building without express written permission.",
-          "FixtureDownload terms prohibit redistribution or storage in another electronic retrieval system without express written permission; the publisher's non-commercial disclaimer does not establish upstream permission.",
-          "No row-level provenance field identifies which upstream provider supplied each fixture row."
-        ]
+        "evidence": "The 17-target allowlist snapshots the publisher's league index and disclaimer, validates per-competition upstream-source lists before collection, and records the declared upstream sources. Per-row source attribution, provider-native fixture IDs, explicit status and timezone are absent. Disney/ESPN and FixtureDownload restrictions remain material; all observations stay quarantined."
       },
       "model_use": {
         "training": "BLOCKED",
@@ -507,11 +583,11 @@
         "prediction": "BLOCKED"
       },
       "next_evidence": [
-        "Verify first live quarantine workflow run and SHA-256 hashes for all three files",
-        "Run the second weekly snapshot and compare added/removed/changed fixture rows",
-        "Map row-level upstream provenance and review the exact upstream provider terms",
-        "Reconcile fixture identities and kickoff details against official competition schedules",
-        "Resolve missing status/timezone fields and French Ligue 2 00:00 values before any promotion"
+        "Run expanded 17-target allowlist at the next eligible quarantine window and retain publisher metadata snapshots.",
+        "Verify all 17 files are present and schema-valid; preserve raw payload SHA-256 and per-competition errors.",
+        "Review per-competition upstream-source lists and exact source terms before any promotion.",
+        "Reconcile kickoff dates/times, statuses and duplicate identities against independent official schedules.",
+        "Keep all rows in quarantine; do not canonicalize, redistribute, train or predict."
       ],
       "evidence_refs": [
         "docs/SOURCE_REGISTER.md",
