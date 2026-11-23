@@ -7,8 +7,9 @@ fixture. OpenFooty remains an independent collection and validation engine;
 the prediction application is a downstream, read-only consumer. Public accessibility grants project permission for private model training and prediction. A request from the model does not bypass technical access controls, identity, freshness, provenance or data-quality gates.
 
 The first milestone is a bounded preflight workflow. It validates the request
-and reports whether collection and prediction use are authorized. It does not
-yet collect or return football data.
+and reports whether collection and prediction use are operationally ready. The
+project policy permission flag is true, but this workflow does not yet collect
+or return football data.
 
 ## Trigger mechanism
 
@@ -45,10 +46,11 @@ UTC timestamp and integration gates, while explicitly setting
 collection_started=false, data_returned=false, prediction_ready=false and
 provider_requests_attempted=0.
 
-This is intentional. Current sources still have unresolved freshness, identity,
-rights, or model-use qualification. OpenLigaDB and Voetbal in België remain
-quarantine-only. SportsAPI Pro remains disabled and prohibited. No source is
-model-ready or enabled for prediction use by this integration.
+This is intentional. Public accessibility permits private model use under the
+project policy, but current sources still have unresolved freshness, identity,
+provenance and model-readiness checks. No source is model-ready or enabled for
+prediction use by this integration. SportsAPI Pro remains disabled under the
+user's explicit no-contact instruction.
 
 ## Activation gates
 
