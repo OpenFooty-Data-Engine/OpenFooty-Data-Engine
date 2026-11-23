@@ -2,7 +2,7 @@
   "schema_version": 1,
   "milestone": "P1",
   "title": "Machine-readable source capability and operation matrix",
-  "generated_at_utc": "2026-11-20",
+  "generated_at_utc": "2026-11-23",
   "baseline_ref": "main",
   "baseline_commit": "f827355d8daab426f98cd8896df654301beaed50",
   "purpose": "Separate provider-advertised capabilities from observed evidence, implementation state, access restrictions, freshness, provenance, and permitted downstream use. This is an evidence register, not an activation list.",
@@ -1015,6 +1015,254 @@
         "https://sportsapipro.com/terms",
         "https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44799888244",
         "https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44874851702"
+      ]
+    },
+    {
+      "source_id": "rfef_segunda",
+      "source_type": "official_federation_schedule",
+      "control": {
+        "enabled": true,
+        "allowed_operations": [
+          "discovery"
+        ],
+        "rights_status": "MANUAL_REFERENCE_ONLY; REUSE_RIGHTS_UNRESOLVED"
+      },
+      "advertised_capabilities": [
+        "2026/27 Segunda División fixture calendar",
+        "PDF schedule"
+      ],
+      "observed_evidence": {
+        "status": "Official 2026/27 calendar article and PDF inspected manually; no automated extraction or download performed.",
+        "retrieval_date": "2026-11-23",
+        "observed_competition": "Spanish Segunda División 2026/27"
+      },
+      "implementation": {
+        "adapter": "Not implemented",
+        "qualification": "Discovery/manual reference only; no technical extraction",
+        "canonical_ingestion": false,
+        "status": "discovery_only"
+      },
+      "access_restrictions": [
+        "Reviewed legal notice did not establish an express data-reuse licence",
+        "No automated collection or retention permission established"
+      ],
+      "freshness": {
+        "status": "SCHEDULE_PUBLISHED; AUTOMATED_FRESHNESS_NOT_ESTABLISHED"
+      },
+      "provenance": {
+        "status": "PUBLISHER_IDENTIFIED; REUSE_RIGHTS_UNRESOLVED"
+      },
+      "model_use": {
+        "training": "BLOCKED",
+        "evaluation": "BLOCKED",
+        "prediction": "BLOCKED",
+        "reason": "No source-specific collection/retention and downstream-use approval; current status is discovery-only or held."
+      },
+      "next_evidence": [
+        "Obtain express reuse rights covering automated collection and retention",
+        "Only then inspect structured data and validate current-season fixtures"
+      ],
+      "evidence_refs": [
+        "https://rfef.es/es/noticias/calendario-completo-segunda-division-temporada-202627",
+        "https://rfef.es/sites/default/files/2026-06/Campeonato_de_Segunda_Division.pdf",
+        "https://rfef.es/es/aviso-legal",
+        "https://rfef.es/robots.txt"
+      ]
+    },
+    {
+      "source_id": "lega_b_serie_b",
+      "source_type": "official_league_schedule",
+      "control": {
+        "enabled": false,
+        "allowed_operations": [],
+        "rights_status": "WRITTEN_AUTHORIZATION_REQUIRED_FOR_REPRODUCTION; THIRD_PARTY_RIGHTS_UNRESOLVED"
+      },
+      "advertised_capabilities": [
+        "2026/27 Serie B fixtures",
+        "results",
+        "standings"
+      ],
+      "observed_evidence": {
+        "status": "Official calendar and standings pages identified; current terms require prior written authorization for reproduction; third-party data rights may apply.",
+        "retrieval_date": "2026-11-23"
+      },
+      "implementation": {
+        "adapter": "Not implemented",
+        "qualification": "Held pending applicable written authorization",
+        "canonical_ingestion": false,
+        "status": "held"
+      },
+      "access_restrictions": [
+        "Prior written authorization required for partial or complete reproduction",
+        "Third-party data/statistics may be separately protected"
+      ],
+      "freshness": {
+        "status": "SCHEDULE_PUBLISHED; AUTOMATED_FRESHNESS_NOT_ESTABLISHED"
+      },
+      "provenance": {
+        "status": "PUBLISHER_IDENTIFIED; REUSE_PERMISSION_MISSING"
+      },
+      "model_use": {
+        "training": "BLOCKED",
+        "evaluation": "BLOCKED",
+        "prediction": "BLOCKED",
+        "reason": "No source-specific collection/retention and downstream-use approval; current status is discovery-only or held."
+      },
+      "next_evidence": [
+        "Obtain written authorization from Lega B and resolve third-party rights",
+        "No automated request or archive until permission is documented"
+      ],
+      "evidence_refs": [
+        "https://www.legab.it/seriebkt/calendario",
+        "https://www.legab.it/seriebkt/classifica",
+        "https://www.legab.it/termini-e-condizioni-duso"
+      ]
+    },
+    {
+      "source_id": "lfp_ligue_2",
+      "source_type": "official_league_schedule",
+      "control": {
+        "enabled": false,
+        "allowed_operations": [],
+        "rights_status": "WRITTEN_PERMISSION_REQUIRED_FOR_REPRODUCTION_AND_REUSE"
+      },
+      "advertised_capabilities": [
+        "2026/27 Ligue 2 fixture calendar",
+        "season dates"
+      ],
+      "observed_evidence": {
+        "status": "Official 2026/27 calendar index and season announcement identified; LFP terms limit use to personal consultation and prohibit reproduction/reuse without prior written authorization.",
+        "retrieval_date": "2026-11-23"
+      },
+      "implementation": {
+        "adapter": "Not implemented",
+        "qualification": "Held pending written permission",
+        "canonical_ingestion": false,
+        "status": "held"
+      },
+      "access_restrictions": [
+        "LFP site terms prohibit reproduction without prior written authorization",
+        "Personal consultation is not a data-reuse licence"
+      ],
+      "freshness": {
+        "status": "SCHEDULE_PUBLISHED; AUTOMATED_FRESHNESS_NOT_ESTABLISHED"
+      },
+      "provenance": {
+        "status": "PUBLISHER_IDENTIFIED; REUSE_PERMISSION_MISSING"
+      },
+      "model_use": {
+        "training": "BLOCKED",
+        "evaluation": "BLOCKED",
+        "prediction": "BLOCKED",
+        "reason": "No source-specific collection/retention and downstream-use approval; current status is discovery-only or held."
+      },
+      "next_evidence": [
+        "Obtain written permission covering automated access, collection, retention and intended downstream use",
+        "Do not scrape or archive before permission"
+      ],
+      "evidence_refs": [
+        "https://www.lfp.fr/calendriers/2011",
+        "https://www.lfp.fr/article/publication-du-calendrier-general-de-la-ligue-2-bkt-pour-la-saison-2026-2027",
+        "https://esportgaming.brandcenter.lfp.fr/cgu/"
+      ]
+    },
+    {
+      "source_id": "saudi_pro_league",
+      "source_type": "official_league_schedule",
+      "control": {
+        "enabled": false,
+        "allowed_operations": [],
+        "rights_status": "EXPLICIT_WRITTEN_PERMISSION_REQUIRED_FOR_AUTOMATION_AND_REUSE"
+      },
+      "advertised_capabilities": [
+        "2026/27 Saudi Pro League fixtures",
+        "results",
+        "matchweeks",
+        "venues"
+      ],
+      "observed_evidence": {
+        "status": "Official 2026/27 fixtures and revised calendar identified. SPL terms prohibit automated systems without explicit written permission and restrict copying/reproduction/distribution/derivative works without prior written consent.",
+        "retrieval_date": "2026-11-23"
+      },
+      "implementation": {
+        "adapter": "Not implemented",
+        "qualification": "Held pending explicit written permission",
+        "canonical_ingestion": false,
+        "status": "held"
+      },
+      "access_restrictions": [
+        "Explicit written permission required for automated systems under the terms",
+        "Prior written consent required for copying, reproduction, distribution or derivative works",
+        "SPL disclaims accuracy/completeness warranties"
+      ],
+      "freshness": {
+        "status": "SCHEDULE_PUBLISHED; AUTOMATED_FRESHNESS_NOT_ESTABLISHED"
+      },
+      "provenance": {
+        "status": "PUBLISHER_IDENTIFIED; REUSE_PERMISSION_MISSING"
+      },
+      "model_use": {
+        "training": "BLOCKED",
+        "evaluation": "BLOCKED",
+        "prediction": "BLOCKED",
+        "reason": "No source-specific collection/retention and downstream-use approval; current status is discovery-only or held."
+      },
+      "next_evidence": [
+        "Obtain written permission for the precise automation and reuse scope",
+        "If permission is granted, reconcile source-native IDs, timezone and fixture status against an independent source"
+      ],
+      "evidence_refs": [
+        "https://www.spl.com.sa/en/fixtures-results",
+        "https://www.spl.com.sa/en/news/rsl-schedule-2026-27",
+        "https://www.spl.com.sa/en/terms-and-conditions"
+      ]
+    },
+    {
+      "source_id": "caf_afcon_2027",
+      "source_type": "confederation_qualifier_schedule",
+      "control": {
+        "enabled": true,
+        "allowed_operations": [
+          "discovery"
+        ],
+        "rights_status": "QUALIFIER_REFERENCE_ONLY; FINALS_FIXTURES_AND_REUSE_RIGHTS_UNRESOLVED"
+      },
+      "advertised_capabilities": [
+        "AFCON 2027 qualifier groups",
+        "published qualifier matchday fixtures and venues"
+      ],
+      "observed_evidence": {
+        "status": "CAF qualifier schedule announcement inspected manually. It covers qualifying matches, not the finals tournament fixture list.",
+        "retrieval_date": "2026-11-23"
+      },
+      "implementation": {
+        "adapter": "Not implemented",
+        "qualification": "Discovery/manual reference only; qualifier rows excluded from finals coverage",
+        "canonical_ingestion": false,
+        "status": "discovery_only"
+      },
+      "access_restrictions": [
+        "No explicit permission for automated bulk retention or model use established",
+        "Qualifiers must not be represented as finals fixtures"
+      ],
+      "freshness": {
+        "status": "QUALIFIER_SCHEDULE_PUBLISHED; FINALS_FIXTURE_RELEASE_NOT_ESTABLISHED"
+      },
+      "provenance": {
+        "status": "PUBLISHER_IDENTIFIED; FINALS_COVERAGE_AND_REUSE_RIGHTS_UNRESOLVED"
+      },
+      "model_use": {
+        "training": "BLOCKED",
+        "evaluation": "BLOCKED",
+        "prediction": "BLOCKED",
+        "reason": "No source-specific collection/retention and downstream-use approval; current status is discovery-only or held."
+      },
+      "next_evidence": [
+        "Wait for CAF finals fixture release",
+        "Review CAF terms/licence for collection, retention and downstream use before any technical test"
+      ],
+      "evidence_refs": [
+        "https://www.cafonline.com/afcon2025/news/road-to-afcon-2027-totalenergies-caf-afcon-pamoja-2027-qualifiers-take-centre-stage-as-matchdays-1-and-2-kick-off/"
       ]
     }
   ],
