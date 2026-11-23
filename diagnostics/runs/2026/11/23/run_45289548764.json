@@ -1,0 +1,292 @@
+{
+  "evidence": [
+    {
+      "available": false,
+      "path": "collection_audit.json",
+      "sha256": null,
+      "size_bytes": null
+    },
+    {
+      "available": true,
+      "path": "current_season_coverage.json",
+      "sha256": "bed22a9593b4218ef75c80b1a8d2f47808b264bff532341d7bd38b2b9bd78c87",
+      "size_bytes": 144469
+    },
+    {
+      "available": false,
+      "path": "openligadb_collection_progress.json",
+      "sha256": null,
+      "size_bytes": null
+    },
+    {
+      "available": false,
+      "path": "openligadb_collection_report.json",
+      "sha256": null,
+      "size_bytes": null
+    },
+    {
+      "available": false,
+      "path": "openligadb_roster_audit.json",
+      "sha256": null,
+      "size_bytes": null
+    }
+  ],
+  "generated_at_utc": "2026-11-23T23:31:47.922710+00:00",
+  "limitations": [
+    "A step marked skipped is not a successful empty collection.",
+    "Request and record counts remain null when step-level instrumentation did not report them; missing counts are never converted to zero.",
+    "OpenLigaDB request counts represent logical endpoint calls; retries internal to its HTTP fetcher are not counted separately.",
+    "This manifest records workflow evidence; it does not authorize canonical ingestion, source promotion, training, or model use."
+  ],
+  "parser_version": "0.1.0",
+  "report_id": "45289548764",
+  "run": {
+    "commit_sha": "7f6828d1ca1ebcf200b4bb3f23960f0461140c3c",
+    "event": "schedule",
+    "finished_at_utc": "2026-11-23T23:31:47.922701+00:00",
+    "job_status": "SUCCESS",
+    "ref": "refs/heads/main",
+    "run_attempt": 1,
+    "run_id": "45289548764",
+    "started_at_utc": null,
+    "workflow": "Collect Football Data"
+  },
+  "schema_version": 1,
+  "sources": [
+    {
+      "allowed_operations": [
+        "qualification"
+      ],
+      "enabled": true,
+      "rights_status": "MODEL_READINESS_PENDING_RELEASE_INTEGRITY_AND_UPSTREAM_PROVENANCE",
+      "source_id": "11footy"
+    },
+    {
+      "allowed_operations": [
+        "discovery"
+      ],
+      "enabled": true,
+      "rights_status": "QUALIFIER_REFERENCE_ONLY; FINALS_FIXTURES_AND_REUSE_RIGHTS_UNRESOLVED",
+      "source_id": "caf_afcon_2027"
+    },
+    {
+      "allowed_operations": [
+        "qualification",
+        "quarantine_collection"
+      ],
+      "enabled": true,
+      "rights_status": "PROJECT_POLICY_PERMITS_PRIVATE_MODEL_USE; COMPETITION_SCOPED_DATA_QUALITY_PENDING",
+      "source_id": "espn"
+    },
+    {
+      "allowed_operations": [
+        "permission_followup",
+        "qualification"
+      ],
+      "enabled": true,
+      "rights_status": "PROJECT_POLICY_PERMITS_PRIVATE_MODEL_USE; AUTOMATED_COLLECTION_AND_DATA_READINESS_LIMITS_REMAIN",
+      "source_id": "football-data-co-uk"
+    },
+    {
+      "allowed_operations": [],
+      "enabled": false,
+      "rights_status": "WRITTEN_AUTHORIZATION_REQUIRED_FOR_REPRODUCTION; THIRD_PARTY_RIGHTS_UNRESOLVED",
+      "source_id": "lega_b_serie_b"
+    },
+    {
+      "allowed_operations": [],
+      "enabled": false,
+      "rights_status": "WRITTEN_PERMISSION_REQUIRED_FOR_REPRODUCTION_AND_REUSE",
+      "source_id": "lfp_ligue_2"
+    },
+    {
+      "allowed_operations": [
+        "qualification",
+        "quarantine_collection"
+      ],
+      "enabled": true,
+      "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER; MODEL_READINESS_PENDING",
+      "source_id": "open-matchday"
+    },
+    {
+      "allowed_operations": [
+        "qualification"
+      ],
+      "enabled": true,
+      "rights_status": "HOLD_PER_UPSTREAM_SOURCE_LICENCE_AND_CONFLICTING_FOTMOB_TERMS",
+      "source_id": "openfootapi"
+    },
+    {
+      "allowed_operations": [
+        "collection",
+        "quarantine_collection"
+      ],
+      "enabled": true,
+      "rights_status": "CC0_OPENFOOTBALL_SOURCE_FAMILY",
+      "source_id": "openfootball"
+    },
+    {
+      "allowed_operations": [
+        "qualification",
+        "quarantine_collection"
+      ],
+      "enabled": true,
+      "rights_status": "PROJECT_POLICY_PERMITS_PRIVATE_MODEL_USE; DATA_QUALITY_READINESS_PENDING",
+      "source_id": "openligadb"
+    },
+    {
+      "allowed_operations": [
+        "qualification"
+      ],
+      "enabled": true,
+      "rights_status": "HOLD_UPSTREAM_LINEAGE",
+      "source_id": "openplay"
+    },
+    {
+      "allowed_operations": [
+        "discovery"
+      ],
+      "enabled": true,
+      "rights_status": "MANUAL_REFERENCE_ONLY; REUSE_RIGHTS_UNRESOLVED",
+      "source_id": "rfef_segunda"
+    },
+    {
+      "allowed_operations": [],
+      "enabled": false,
+      "rights_status": "EXPLICIT_WRITTEN_PERMISSION_REQUIRED_FOR_AUTOMATION_AND_REUSE",
+      "source_id": "saudi_pro_league"
+    },
+    {
+      "allowed_operations": [
+        "qualification",
+        "quarantine_collection"
+      ],
+      "enabled": true,
+      "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER; MODEL_READINESS_PENDING",
+      "source_id": "spl-fantasy-mirror"
+    },
+    {
+      "allowed_operations": [],
+      "enabled": false,
+      "rights_status": "USER_REQUESTED_NO_CONTACT",
+      "source_id": "sportsapipro"
+    },
+    {
+      "allowed_operations": [
+        "qualification",
+        "quarantine_collection"
+      ],
+      "enabled": true,
+      "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER; MODEL_READINESS_PENDING",
+      "source_id": "sportsevents24"
+    },
+    {
+      "allowed_operations": [
+        "discovery"
+      ],
+      "enabled": true,
+      "rights_status": "FREE_PLAN_NON_COMMERCIAL; ATTRIBUTION_REQUIRED; UPSTREAM_RIGHTS_UNRESOLVED; DISCOVERY_ONLY",
+      "source_id": "sportstatsapi-saudi"
+    },
+    {
+      "allowed_operations": [
+        "noncommercial_research",
+        "qualification"
+      ],
+      "enabled": true,
+      "rights_status": "NONCOMMERCIAL_RESEARCH_SCOPE",
+      "source_id": "statsbomb"
+    },
+    {
+      "allowed_operations": [
+        "qualification"
+      ],
+      "enabled": true,
+      "rights_status": "API_CONTENT_COPY_MODIFY_ALLOWED_SUBJECT_TO_THIRD_PARTY_RIGHTS; API_FOOTBALL_UPSTREAM_RIGHTS_UNRESOLVED; UPSTREAM_LINEAGE_UNRESOLVED; TECHNICAL_TEST_ONLY",
+      "source_id": "thesportsdb"
+    },
+    {
+      "allowed_operations": [
+        "qualification"
+      ],
+      "enabled": true,
+      "rights_status": "FIRST_PARTY_OFFICIAL_API; COLLECTION_AND_MODEL_GATES_PENDING",
+      "source_id": "uefa"
+    },
+    {
+      "allowed_operations": [
+        "permission_followup",
+        "qualification"
+      ],
+      "enabled": false,
+      "rights_status": "HOLD_PUBLISHER_API_PERMISSION; AUTOMATED_COLLECTION_NOT_AUTHORIZED",
+      "source_id": "voetbalinbelgie"
+    },
+    {
+      "allowed_operations": [
+        "qualification"
+      ],
+      "enabled": true,
+      "rights_status": "HOLD_UPSTREAM_IDENTITY_AND_DATA_RIGHTS",
+      "source_id": "worldcup26"
+    }
+  ],
+  "status": "SUCCEEDED",
+  "steps": [
+    {
+      "operation": "reporting",
+      "records_held": null,
+      "records_observed": null,
+      "records_stale": null,
+      "records_verified": null,
+      "requests_attempted": null,
+      "requests_failed": null,
+      "requests_succeeded": null,
+      "source_id": null,
+      "status": "SUCCESS",
+      "step_id": "current_season_coverage"
+    },
+    {
+      "operation": "collection",
+      "records_held": null,
+      "records_observed": null,
+      "records_stale": null,
+      "records_verified": null,
+      "requests_attempted": null,
+      "requests_failed": null,
+      "requests_succeeded": null,
+      "source_id": "openfootball",
+      "status": "SUCCESS",
+      "step_id": "openfootball_collection"
+    },
+    {
+      "operation": "collection",
+      "records_held": null,
+      "records_observed": null,
+      "records_stale": null,
+      "records_verified": null,
+      "requests_attempted": null,
+      "requests_failed": null,
+      "requests_succeeded": null,
+      "source_id": "openligadb",
+      "status": "SUCCESS",
+      "step_id": "openligadb_collection"
+    }
+  ],
+  "summary": {
+    "evidence_files_available": 1,
+    "evidence_files_missing": 4,
+    "provider_requests_attempted": null,
+    "provider_requests_failed": null,
+    "provider_requests_succeeded": null,
+    "records_held": null,
+    "records_observed": null,
+    "records_stale": null,
+    "records_verified": null,
+    "steps_cancelled": 0,
+    "steps_failed": 0,
+    "steps_skipped": 0,
+    "steps_succeeded": 3,
+    "steps_total": 3
+  }
+}
