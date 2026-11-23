@@ -1,3 +1,16 @@
+## TheSportsDB fixture API — bounded technical qualification (23 November 2026)
+
+A narrow test of TheSportsDB's documented free API found current-season fixtures for two remaining Layer 4 target competitions: Saudi Pro League (league ID 4668) and Italian Serie B (league ID 4394). The official `eventsday.php` endpoint returned three Saudi fixtures for 26 November and three Serie B fixtures for 24 November. The free `eventsseason.php` endpoint returned only 15 earliest-season events; `eventsnextleague.php` returned one next fixture. The API documents 30 requests/minute, but endpoint result caps prevent treating this as full-season coverage without a separate rolling-window completeness test.
+
+The three Saudi 26 November pairings match the SPL's official revised Matchweek 13 schedule. API times 14:25, 15:05 and 17:30 align with UTC; the official SPL schedule PDF lists the same fixtures at 17:25, 18:05 and 20:30 Saudi local time. This is a three-row reconciliation sample only, not full source qualification. The three Serie B rows have not yet been independently reconciled.
+
+TheSportsDB terms permit copying/modifying content returned by its official API, but explicitly require third-party content to be used only where the owner has granted permission or the use is legally permitted. Event rows expose `idAPIfootball`, but no complete upstream rights/lineage schedule was established. Therefore the source is registered as `TECHNICAL_TEST_ONLY`, with qualification-only operations. No production adapter, recurring collector, canonical ingestion, redistribution, training or prediction use is enabled; no raw payload was retained in the repository and no payload hash is claimed.
+
+Evidence: [TheSportsDB API terms](https://www.thesportsdb.com/docs_terms_of_use.php), [API docs](https://www.thesportsdb.com/docs/api), [SPL revised 2026/27 schedule](https://www.spl.com.sa/en/news/rsl-schedule-2026-27), and the official [SPL fixtures page](https://www.spl.com.sa/en/fixtures-results).
+
+Layer 4 remains IN PROGRESS. This does not change the 19/20 discovery candidate count or the 15/20 automated/collection-approved count.
+
+
 # OpenFooty Data Engine — Progress Tracker
 
 ## Saudi Pro League alternative — SportStatsAPI discovery (23 November 2026)
