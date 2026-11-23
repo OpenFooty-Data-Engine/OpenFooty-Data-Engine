@@ -203,6 +203,30 @@ def test_collection_records_partial_capture_without_overwriting_baseline(tmp_pat
     assert len(report["error_files"]) == 1
     assert report["canonical_ingestion"] is False
 
+
+def test_cli_returns_nonzero_for_partial_collection(monkeypatch):
+    from openfooty import open_matchday_quarantine
+
+    monkeypatch.setattr("sys.argv", ["open-matchday"])
+    monkeypatch.setattr(
+        open_matchday_quarantine,
+        "collect_quarantine",
+        lambda *args, **kwargs: {"decision": "QUARANTINE_COLLECTION_PARTIAL"},
+    )
+    assert open_matchday_quarantine.main() == 1
+
+
+def test_cli_returns_zero_for_complete_collection(monkeypatch):
+    from openfooty import open_matchday_quarantine
+
+    monkeypatch.setattr("sys.argv", ["open-matchday"])
+    monkeypatch.setattr(
+        open_matchday_quarantine,
+        "collect_quarantine",
+        lambda *args, **kwargs: {"decision": "QUARANTINE_COLLECTION_CAPTURED"},
+    )
+    assert open_matchday_quarantine.main() == 0
+
 def test_collection_stops_if_publisher_upstream_registry_changes(tmp_path):
     controls = _controls(tmp_path / "controls.json")
     calls = []
