@@ -14,6 +14,8 @@ The first live main-branch capture succeeded in workflow [#45191209209](https://
 
 Neither update changes approved Layer 4 coverage or closes either target. Full evidence is in `diagnostics/saudi_afcon_schedule_discovery_2026-11-23.json`.
 
+A further alternative-source screen found [TopMarx/spl](https://github.com/TopMarx/spl), a community mirror of the public Fantasy Saudi Pro League API. Its MIT licence applies to code/tooling only; its data notice reserves all underlying Fantasy SPL data to the Saudi Pro League and its providers and subjects use to the league API terms. It is not an approved open-data substitute. CAF's latest reviewed material still publishes qualifying fixtures and tournament dates, not the AFCON 2027 finals draw or match schedule. See `docs/LAYER4_SAUDI_AFCON_ALTERNATIVE_SOURCE_SCREEN_2026-11-23.md`. No repository data was downloaded and no rights holder was contacted.
+
 
 ## Open-matchday second-division fixture qualification (23 November 2026)
 
