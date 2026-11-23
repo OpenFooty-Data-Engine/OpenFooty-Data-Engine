@@ -30,12 +30,8 @@ def build_snapshot(observations_dir: str | Path) -> dict[str, Any]:
     if not root.is_dir():
         raise ValueError(f"OpenFootball observations directory does not exist: {root}")
 
-    fixtures: list[dict[str, Any]] = []
-    payload_hashes: dict[str, str] = {}
-    retrieved_values: set[str] = set()
-    seen_fixture_ids: set[str] = set()
-    duplicate_fixture_ids: list[str] = []
-
+    grouped_envelopes: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    observation_count = 0
     for path in sorted(root.glob("*.json")):
         envelope = json.loads(path.read_text(encoding="utf-8"))
         if envelope.get("registry_source_id") != "openfootball":
@@ -56,43 +52,70 @@ def build_snapshot(observations_dir: str | Path) -> dict[str, Any]:
             competition_id, season_id, payload_hash, retrieved_at, source_url
         )):
             raise ValueError(f"{path} is missing envelope provenance")
-
-        previous_hash = payload_hashes.get(competition_id)
-        if previous_hash and previous_hash != payload_hash:
-            raise ValueError(
-                f"Multiple payload hashes for competition {competition_id} in one snapshot"
-            )
-        payload_hashes[competition_id] = payload_hash
-        retrieved_values.add(retrieved_at)
-
         records = envelope.get("normalized_records")
         if not isinstance(records, dict) or not isinstance(records.get("fixtures"), list):
             raise ValueError(f"{path} has no normalized fixture list")
+        envelope["_observation_path"] = path.name
+        grouped_envelopes[competition_id].append(envelope)
+        observation_count += 1
 
-        for index, row in enumerate(records["fixtures"]):
+    fixtures: list[dict[str, Any]] = []
+    payload_hashes: dict[str, str] = {}
+    latest_retrievals: dict[str, str] = {}
+    observation_history: dict[str, list[dict[str, str]]] = {}
+    seen_fixture_ids: set[str] = set()
+    duplicate_fixture_ids: list[str] = []
+
+    for competition_id, envelopes in sorted(grouped_envelopes.items()):
+        latest_retrieved_at = max(item["retrieved_at_utc"] for item in envelopes)
+        latest = [item for item in envelopes if item["retrieved_at_utc"] == latest_retrieved_at]
+        latest_hashes = {item["payload_sha256"] for item in latest}
+        if len(latest_hashes) != 1:
+            raise ValueError(
+                f"Conflicting latest OpenFootball payloads for competition {competition_id}"
+            )
+        envelope = sorted(latest, key=lambda item: item["_observation_path"])[-1]
+        season_ids = {item["season_id"] for item in envelopes}
+        if len(season_ids) != 1:
+            raise ValueError(f"Multiple season IDs found for competition {competition_id}")
+
+        payload_hash = envelope["payload_sha256"]
+        retrieved_at = envelope["retrieved_at_utc"]
+        source_url = envelope["source_url"]
+        payload_hashes[competition_id] = payload_hash
+        latest_retrievals[competition_id] = retrieved_at
+        observation_history[competition_id] = [
+            {
+                "retrieved_at_utc": item["retrieved_at_utc"],
+                "payload_sha256": item["payload_sha256"],
+            }
+            for item in sorted(envelopes, key=lambda item: item["retrieved_at_utc"])
+        ]
+
+        for index, row in enumerate(envelope["normalized_records"]["fixtures"]):
             if not isinstance(row, dict):
-                raise ValueError(f"{path} fixture {index} is not an object")
+                raise ValueError(f"{competition_id} fixture {index} is not an object")
             fixture_id = row.get("fixture_id")
             if not isinstance(fixture_id, str) or not fixture_id.strip():
-                raise ValueError(f"{path} fixture {index} has no stable fixture_id")
+                raise ValueError(f"{competition_id} fixture {index} has no stable fixture_id")
             if fixture_id in seen_fixture_ids:
                 duplicate_fixture_ids.append(fixture_id)
             seen_fixture_ids.add(fixture_id)
 
             for field in ("home_team_id", "away_team_id", "kickoff_date", "status"):
                 if not isinstance(row.get(field), str):
-                    raise ValueError(f"{path} fixture {fixture_id} is missing {field}")
+                    raise ValueError(f"{competition_id} fixture {fixture_id} is missing {field}")
 
             try:
                 kickoff_date = date.fromisoformat(row["kickoff_date"])
                 retrieved_date = date.fromisoformat(retrieved_at[:10])
             except ValueError as error:
-                raise ValueError(f"{path} fixture {fixture_id} has an invalid date") from error
+                raise ValueError(f"{competition_id} fixture {fixture_id} has an invalid date") from error
 
-            fixture = {
+            fixtures.append({
                 "fixture_id": fixture_id,
                 "competition_id": competition_id,
-                "season_id": season_id,
+                "season_id": envelope["season_id"],
                 "home_team_id": row["home_team_id"],
                 "away_team_id": row["away_team_id"],
                 "kickoff_date": row["kickoff_date"],
@@ -110,8 +133,7 @@ def build_snapshot(observations_dir: str | Path) -> dict[str, Any]:
                 "parser_version": row.get("parser_version") or "",
                 "payload_sha256": payload_hash,
                 "record_hash": row.get("record_hash") or "",
-            }
-            fixtures.append(fixture)
+            })
 
     if not fixtures:
         raise ValueError("OpenFootball snapshot is empty; refusing to replace the previous baseline")
@@ -121,17 +143,20 @@ def build_snapshot(observations_dir: str | Path) -> dict[str, Any]:
         "source_id": "openfootball",
         "provider_source_id": "openfootball_football_json",
         "season_scope": "configured 2026/27 source files",
-        "generated_at_utc": max(retrieved_values) if retrieved_values else None,
+        "generated_at_utc": max(latest_retrievals.values()) if latest_retrievals else None,
         "competition_count": len(payload_hashes),
         "fixture_count": len(fixtures),
         "unique_fixture_ids": len(seen_fixture_ids),
         "duplicate_fixture_ids": sorted(duplicate_fixture_ids),
+        "source_observation_count": observation_count,
+        "superseded_observation_count": observation_count - len(grouped_envelopes),
+        "latest_retrieval_by_competition": latest_retrievals,
+        "observation_history": observation_history,
         "competition_payload_sha256": dict(sorted(payload_hashes.items())),
         "fixtures": fixtures,
         "canonical_ingestion": False,
         "prediction_use_authorized": False,
     }
-
 
 def _identity(row: dict[str, Any]) -> tuple[str, ...]:
     return tuple(str(row.get(field) or "") for field in IDENTITY_FIELDS)
