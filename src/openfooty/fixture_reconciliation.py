@@ -76,10 +76,16 @@ def _validate_rows(rows: object, label: str) -> list[dict[str, Any]]:
                 )
             row = dict(row)
             row["source_record_id"] = None
-            if not isinstance(row.get("source_record_id_kind"), str) or not row["source_record_id_kind"].strip():
+            if (
+                not isinstance(row.get("source_record_id_kind"), str)
+                or not row["source_record_id_kind"].strip()
+            ):
                 row["source_record_id_kind"] = "not_provided_by_source"
         else:
-            if not isinstance(row.get("source_record_id_kind"), str) or not row["source_record_id_kind"].strip():
+            if (
+                not isinstance(row.get("source_record_id_kind"), str)
+                or not row["source_record_id_kind"].strip()
+            ):
                 row["source_record_id_kind"] = "provided_by_source"
         if row["home_team_key"] == row["away_team_key"]:
             raise ValueError(f"{label} fixture {index} has identical home and away keys")
