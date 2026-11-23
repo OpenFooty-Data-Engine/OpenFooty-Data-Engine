@@ -36,7 +36,7 @@ def _controls(path, *, enabled=True, global_enabled=True, operations=None):
         "sources": {
             "openligadb": {
                 "enabled": enabled,
-                "allowed_operations": operations or ["qualification", "collection"],
+                "allowed_operations": operations or ["qualification", "quarantine_collection"],
                 "rights_status": "TEST",
                 "status": "QUARANTINE_ONLY",
                 "approved_use_scope": "quarantine collection only",
@@ -116,7 +116,7 @@ def test_collection_switch_off_blocks_before_any_network_request(tmp_path):
     assert called is False
 
 
-def test_collection_requires_explicit_collection_permission(tmp_path):
+def test_quarantine_collection_requires_explicit_quarantine_permission(tmp_path):
     controls = _controls(tmp_path / "controls.json", operations=["qualification"])
     with pytest.raises(SourceControlError, match="not allowed"):
         collect_seasons(tmp_path / "out", control_path=controls, opener=lambda *_a, **_k: None)
