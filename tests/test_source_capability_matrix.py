@@ -152,18 +152,18 @@ def test_matrix_schema_metadata_and_nested_field_types():
         assert all(isinstance(value, str) for value in source["model_use"].values())
 
 
-def test_open_matchday_remains_qualification_only_after_fixture_probe():
+def test_open_matchday_is_quarantine_only_after_fixture_probe():
     controls = load_strict_json(CONTROLS_PATH)
     matrix = load_strict_json(MATRIX_PATH)
     configured = controls["sources"]["open-matchday"]
     observed = next(item for item in matrix["sources"] if item["source_id"] == "open-matchday")
 
     assert configured["enabled"] is True
-    assert configured["status"] == "TECHNICAL_TEST_ONLY"
-    assert configured["allowed_operations"] == ["qualification"]
-    assert configured["rights_status"] == "HOLD_UPSTREAM_PROVIDER_RIGHTS"
+    assert configured["status"] == "QUARANTINE_ONLY"
+    assert configured["allowed_operations"] == ["qualification", "quarantine_collection"]
+    assert configured["rights_status"] == "NON_COMMERCIAL_ATTRIBUTION; UPSTREAM_RIGHTS_UNRESOLVED; QUARANTINE_ONLY"
     assert observed["implementation"]["canonical_ingestion"] is False
-    assert observed["model_use"]["training"] == "BLOCKED_UNTIL_UPSTREAM_RIGHTS_RESOLVED"
+    assert observed["model_use"]["training"] == "BLOCKED"
     assert observed["model_use"]["prediction"] == "BLOCKED"
 
 
