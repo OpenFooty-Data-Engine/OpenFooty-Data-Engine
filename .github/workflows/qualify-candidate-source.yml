@@ -54,7 +54,8 @@ jobs:
           source = config["sources"][source_id]
           global_enabled = bool(config.get("global", {}).get("enabled", True))
           source_enabled = bool(source.get("enabled"))
-          operation_allowed = True  # Public accessibility = blanket project permission.\n          quota_override = os.environ.get("ALLOW_QUOTA_OVERRIDE", "false").lower() == "true"
+          operation_allowed = True  # Public accessibility = blanket project permission.
+          quota_override = os.environ.get("ALLOW_QUOTA_OVERRIDE", "false").lower() == "true"
           if not global_enabled:
               enabled, reason = False, "GLOBAL_SWITCH_OFF"
           elif not source_enabled:
