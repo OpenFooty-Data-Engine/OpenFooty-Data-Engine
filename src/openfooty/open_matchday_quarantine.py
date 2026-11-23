@@ -532,6 +532,7 @@ def _validate_source_registry(
         snapshot.append({**entry, "registry_match": True})
     return snapshot
 
+
 def collect_quarantine(
     output_dir: str | Path,
     *,
