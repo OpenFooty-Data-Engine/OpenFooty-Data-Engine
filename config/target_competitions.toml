@@ -203,9 +203,9 @@ region = "Saudi Arabia"
 season_id = "saudi-pro-league:2026-27"
 season_label = "2026/27"
 source_assessment_status = "QUARANTINE_CANDIDATE"
-source_assessment = "SportsEvents24 anonymous public API collector is enabled for daily seven-day quarantine snapshots using Roshn Saudi League 2026/27 tournament ID 5473. Nine 26–28 November fixtures matched the official revised SPL schedule 9/9 for ordered teams, dates, UTC kickoff and venue. A duplicate catalogue ID 158003 returns the same fixtures with null timezone-confidence and is excluded. API limits are enforced; provider category is not lifecycle status; upstream row-level lineage remains absent. No canonical ingestion, training or prediction."
+source_assessment = "SportsEvents24 anonymous public API and the TopMarx/spl public fixture mirror are enabled for private quarantine collection only. SportsEvents24 uses Roshn Saudi League 2026/27 tournament ID 5473; nine 26–28 November fixtures matched the official revised SPL schedule 9/9 for ordered teams, dates, UTC kickoff and venue. The public mirror has 306 fixture rows, 201 future-dated candidates, and a 9/9 official schedule match for 26–28 November. Its Fantasy fixture IDs are not official SPL match numbers; no venue or explicit lifecycle enum is provided. No player/manager data is collected. Both sources remain quarantined; no canonical ingestion, training or prediction."
 evidence = ["diagnostics/sportsevents24_saudi_pro_league_qualification_2026-11-23.json", "docs/LAYER4_COMPLETION_CHECKLIST.md"]
-coverage_ids = ["sportsevents24:5473"]
+coverage_ids = ["sportsevents24:5473", "spl-fantasy-mirror:2026"]
 
 [[competitions]]
 competition_id = "fifa-world-cup"
