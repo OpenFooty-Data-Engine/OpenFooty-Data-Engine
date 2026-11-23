@@ -30,7 +30,8 @@
           "notes",
           "status",
           "approved_use_scope",
-          "source_register"
+          "source_register",
+          "model_readiness"
         ],
         "additionalProperties": false,
         "properties": {
@@ -175,6 +176,22 @@
                   "null"
                 ],
                 "pattern": "^[a-fA-F0-9]{64}$"
+              }
+            }
+          },
+          "model_readiness": {
+            "type": "object",
+            "required": [
+              "training",
+              "prediction"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "training": {
+                "type": "boolean"
+              },
+              "prediction": {
+                "type": "boolean"
               }
             }
           }
