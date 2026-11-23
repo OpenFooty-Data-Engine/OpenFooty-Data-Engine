@@ -138,6 +138,7 @@ def compare_snapshots(previous_report: dict, current_fixtures: list[dict]) -> di
     missing = sorted(previous_ids - current_ids)
     kickoff_changed = []
     status_changed = []
+    time_valid_changed = []
     identity_changed = []
     for event_id in sorted(previous_ids & current_ids):
         before = previous[event_id]
@@ -147,6 +148,12 @@ def compare_snapshots(previous_report: dict, current_fixtures: list[dict]) -> di
                 "source_event_id": event_id,
                 "previous_kickoff_utc": before.get("kickoff_utc"),
                 "current_kickoff_utc": after.get("kickoff_utc"),
+            })
+        if before.get("time_valid") != after.get("time_valid"):
+            time_valid_changed.append({
+                "source_event_id": event_id,
+                "previous_time_valid": before.get("time_valid"),
+                "current_time_valid": after.get("time_valid"),
             })
         if before.get("status_type") != after.get("status_type"):
             status_changed.append({
@@ -175,12 +182,14 @@ def compare_snapshots(previous_report: dict, current_fixtures: list[dict]) -> di
         "missing_event_ids_not_cancellation": missing,
         "kickoff_changed": kickoff_changed,
         "status_changed": status_changed,
+        "time_valid_changed": time_valid_changed,
         "identity_changed": identity_changed,
         "counts": {
             "added": len(added),
             "missing_from_current_window": len(missing),
             "kickoff_changed": len(kickoff_changed),
             "status_changed": len(status_changed),
+            "time_valid_changed": len(time_valid_changed),
             "identity_changed": len(identity_changed),
         },
         "automatic_corrections": 0,
