@@ -148,3 +148,21 @@ def test_promotion_rejects_tampered_raw_evidence_before_authorization(tmp_path):
         promote_staged_observations(
             [envelope], EmptyStore(), staging_root=tmp_path / "staging"
         )
+
+
+def test_identical_raw_payload_can_be_retained_again_at_a_later_time(tmp_path):
+    store = QuarantineStore(tmp_path)
+    args = {
+        "provider_source_id": "openfootball_football_json",
+        "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
+        "competition_id": "eng-pl",
+        "season_id": "eng-pl:2026-27",
+        "raw_payload": b'{"matches":[]}',
+        "normalized_records": {"competitions": [_record()]},
+    }
+    first = store.retain(**args, retrieved_at_utc="2026-11-23T10:00:00Z")
+    second = store.retain(**args, retrieved_at_utc="2026-11-24T10:00:00Z")
+    assert first["payload_sha256"] == second["payload_sha256"]
+    assert first["raw_payload_path"] == second["raw_payload_path"]
+    assert first["retrieved_at_utc"] != second["retrieved_at_utc"]
+    assert len(list((tmp_path / "observations").glob("*.json"))) == 2
