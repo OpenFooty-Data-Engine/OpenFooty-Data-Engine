@@ -342,7 +342,7 @@ def test_voetbalinbelgie_collection_is_disabled_until_publisher_permission() -> 
 
     controls = json.loads((ROOT / "config" / "source_controls.json").read_text())
     source = controls["sources"]["voetbalinbelgie"]
-    assert source["enabled"] is True
+    assert source["enabled"] is False
     assert source["status"] == "ASSESSMENT_REQUIRED"
     assert "allowed_operations" not in source
     assert "dedicated API key" in source["notes"]
@@ -382,7 +382,7 @@ def test_sportsapipro_is_enabled_under_blanket_public_access_permission() -> Non
     matrix = json.loads((ROOT / "docs" / "source_capability_matrix.v1.json").read_text())
     source = controls["sources"]["sportsapipro"]
     row = next(item for item in matrix["sources"] if item["source_id"] == "sportsapipro")
-    assert source["enabled"] is False
+    assert source["enabled"] is True
     assert "allowed_operations" not in source
     assert source["rights_status"] == "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER"
     assert row["control"]["enabled"] is True
