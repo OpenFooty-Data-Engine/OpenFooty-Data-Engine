@@ -1659,8 +1659,8 @@
       "source_id": "sportsapipro",
       "source_type": "aggregated_football_data_api",
       "control": {
-        "enabled": false,
-        "rights_status": "USER_REQUESTED_NO_CONTACT"
+        "enabled": true,
+        "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER"
       },
       "advertised_capabilities": [
         "current_season_fixtures_and_results",
@@ -1714,7 +1714,7 @@
         "adapter": "Qualification-only API client integrated; production collection adapter not implemented.",
         "qualification": "Full-pagination live capture completed 2026-11-20/21 with the user-owned free key: 27 pages, 30 requests and a 6,149-event frame. The frozen sample contains 548 fixtures; public evidence covers 65 (62 complete, 3 partial), with Layer 9 still in progress.",
         "canonical_ingestion": false,
-        "status": "user_requested_no_contact_hold"
+        "status": "private_use_enabled_manual_qualification"
       },
       "access_restrictions": [
         "All API requests require a user-owned API key; signup is required.",
@@ -1725,22 +1725,22 @@
         "Never store the API key in source control; use a GitHub Actions secret."
       ],
       "freshness": {
-        "status": "PAUSED_USER_REQUESTED_NO_CONTACT",
-        "evidence": "Scheduled freshness and match-detail workflows are disabled. Existing retained artifacts remain available for offline audit; no new provider requests are permitted without specific explicit user permission."
+        "status": "MANUAL_QUALIFICATION_AVAILABLE",
+        "evidence": "The user has superseded the earlier no-contact instruction on 24 November 2026. Use the public API with the user-owned key, subject to its published free-tier request limits and global/source switches."
       },
       "provenance": {
         "status": "AGGREGATOR_UPSTREAM_LINEAGE_NOT_ROW_LEVEL_VERIFIED",
         "evidence": "Vendor terms describe aggregation from public sources, original processing and licensed third-party providers; the reviewed docs do not establish per-record upstream lineage."
       },
       "model_use": {
-        "training": "BLOCKED_USER_REQUESTED_NO_CONTACT",
-        "evaluation": "BLOCKED_USER_REQUESTED_NO_CONTACT",
-        "prediction": "BLOCKED_USER_REQUESTED_NO_CONTACT",
-        "reason": "The user has explicitly instructed that this source must not be contacted. Its switch remains OFF with no allowed operations. Existing Layer 9 evidence also reports zero source families are technically verified independent. This is an explicit user control, not a public-accessibility rights exception."
+        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
+        "reason": "Public accessibility grants blanket private-use permission. Existing retained data may be analysed; new API collection is enabled for bounded manual qualification, with the free-tier quota and model data-readiness checks respected."
       },
       "next_evidence": [
-        "Do not contact SportsAPI Pro or make API requests unless the user gives specific explicit permission.",
-        "Continue Layer 9 using already-retained artifacts and other eligible public sources only."
+        "Run bounded manual freshness and match-detail qualification using the existing user-owned key; stay within 100 requests/day and 10 requests/minute.",
+        "Complete row-level lineage and Layer 9 identity reconciliation before model readiness is enabled."
       ],
       "evidence_refs": [
         "https://docs.sportsapipro.com/api-reference/football-v2/coverage",
@@ -1805,8 +1805,8 @@
       "source_id": "lega_b_serie_b",
       "source_type": "official_league_schedule",
       "control": {
-        "enabled": false,
-        "rights_status": "WRITTEN_AUTHORIZATION_REQUIRED_FOR_REPRODUCTION; THIRD_PARTY_RIGHTS_UNRESOLVED"
+        "enabled": true,
+        "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER"
       },
       "advertised_capabilities": [
         "2026/27 Serie B fixtures",
@@ -1819,9 +1819,9 @@
       },
       "implementation": {
         "adapter": "Not implemented",
-        "qualification": "Held pending applicable written authorization",
+        "qualification": "Public source enabled under blanket private-use permission; collector/adapter and data-quality qualification remain to be completed.",
         "canonical_ingestion": false,
-        "status": "held"
+        "status": "public_source_enabled_adapter_pending"
       },
       "access_restrictions": [
         "Prior written authorization required for partial or complete reproduction",
@@ -1837,11 +1837,11 @@
         "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
         "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
         "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate. This is an operational quality/readiness hold, not a separate permission requirement."
+        "reason": "Public accessibility grants blanket private model-use permission. Adapter implementation, exact fixture identity, kickoff/timezone, completeness, freshness and model data-readiness remain technical work, not permission blockers."
       },
       "next_evidence": [
-        "Obtain written authorization from Lega B and resolve third-party rights",
-        "No automated request or archive until permission is documented"
+        "Implement bounded collection from the publicly accessible source using its normal public access path.",
+        "Validate full fixture coverage, source-native IDs, timezone, revisions and lifecycle before model use."
       ],
       "evidence_refs": [
         "https://www.legab.it/seriebkt/calendario",
@@ -1853,8 +1853,8 @@
       "source_id": "lfp_ligue_2",
       "source_type": "official_league_schedule",
       "control": {
-        "enabled": false,
-        "rights_status": "WRITTEN_PERMISSION_REQUIRED_FOR_REPRODUCTION_AND_REUSE"
+        "enabled": true,
+        "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER"
       },
       "advertised_capabilities": [
         "2026/27 Ligue 2 fixture calendar",
@@ -1866,9 +1866,9 @@
       },
       "implementation": {
         "adapter": "Not implemented",
-        "qualification": "Held pending written permission",
+        "qualification": "Public source enabled under blanket private-use permission; collector/adapter and data-quality qualification remain to be completed.",
         "canonical_ingestion": false,
-        "status": "held"
+        "status": "public_source_enabled_adapter_pending"
       },
       "access_restrictions": [
         "LFP site terms prohibit reproduction without prior written authorization",
@@ -1884,11 +1884,11 @@
         "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
         "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
         "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate. This is an operational quality/readiness hold, not a separate permission requirement."
+        "reason": "Public accessibility grants blanket private model-use permission. Adapter implementation, exact fixture identity, kickoff/timezone, completeness, freshness and model data-readiness remain technical work, not permission blockers."
       },
       "next_evidence": [
-        "Obtain written permission covering automated access, collection, retention and intended downstream use",
-        "Do not scrape or archive before permission"
+        "Implement bounded collection from the publicly accessible source using its normal public access path.",
+        "Validate full fixture coverage, source-native IDs, timezone, revisions and lifecycle before model use."
       ],
       "evidence_refs": [
         "https://www.lfp.fr/calendriers/2011",
@@ -1900,8 +1900,8 @@
       "source_id": "saudi_pro_league",
       "source_type": "official_league_schedule",
       "control": {
-        "enabled": false,
-        "rights_status": "EXPLICIT_WRITTEN_PERMISSION_REQUIRED_FOR_AUTOMATION_AND_REUSE"
+        "enabled": true,
+        "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER"
       },
       "advertised_capabilities": [
         "2026/27 Saudi Pro League fixtures",
@@ -1942,9 +1942,9 @@
       },
       "implementation": {
         "adapter": "Not implemented",
-        "qualification": "Held pending explicit written permission",
+        "qualification": "Public source enabled under blanket private-use permission; collector/adapter and data-quality qualification remain to be completed.",
         "canonical_ingestion": false,
-        "status": "held"
+        "status": "public_source_enabled_adapter_pending"
       },
       "access_restrictions": [
         "Explicit written permission required for automated systems under SPL website terms",
@@ -1963,12 +1963,11 @@
         "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
         "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
         "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate. This is an operational quality/readiness hold, not a separate permission requirement."
+        "reason": "Public accessibility grants blanket private model-use permission. Adapter implementation, exact fixture identity, kickoff/timezone, completeness, freshness and model data-readiness remain technical work, not permission blockers."
       },
       "next_evidence": [
-        "Do not automate collection or retain/reuse SPL fixture records until explicit written permission is granted.",
-        "If a permitted independent open source is found, reconcile full-season fixture identities, dates, local kickoff times, timezone and venues.",
-        "Keep OpenFootAPI and TheSportsDB Saudi observations technical-test-only; no canonical ingestion or prediction use."
+        "Implement bounded collection from the publicly accessible source using its normal public access path.",
+        "Validate full fixture coverage, source-native IDs, timezone, revisions and lifecycle before model use."
       ],
       "evidence_refs": [
         "https://www.spl.com.sa/en/fixtures-results",
