@@ -1,3 +1,15 @@
+## SportsEvents24 — bounded technical qualification (23 November 2026)
+
+A public anonymous beta API was identified and tested within a bounded scope. The API documentation explicitly permits automated structured API access without signup or an API key, with limits of 100 requests/day/IP, 10/minute/IP, 100 rows/page and 5,000 rows/month/IP. It does not allow unfiltered bulk downloads.
+
+Nine catalogue queries identified current-season target competition entries for Premier League, EFL Championship, Bundesliga, 2. Bundesliga, Serie A, Ligue 1, Ligue 2, Eredivisie, Keuken Kampioen Divisie and Roshn Saudi League. Catalogue pagination was not completed; first-page absence is not proof of missing coverage.
+
+A 10-row Premier League sample matched the official Premier League November fixture amendments 10/10 for teams, dates and kickoff times; timezone confidence was high for six, medium for one and null for three. A nine-row Saudi sample had high timezone confidence on all rows, but its latest `updatedAt` was 10 November (13 days before review) and it was not independently reconciled. The API's `category` field is only upcoming/result based on elapsed time, not an official scheduled/live/postponed/cancelled state.
+
+The API excludes external source/federation links, and no explicit data reuse licence was found in its API documentation or About page. Automated access permission is not downstream reuse permission. The source is registered as `TECHNICAL_TEST_ONLY`, qualification-only, switch OFF. No raw event payloads were retained; no recurring collection, canonical ingestion, redistribution, analytics, training or prediction is approved. The inconsistent anonymous quota counters also need clarification before any quota-managed workflow.
+
+This adds no change to the project's **19/20 discovery candidate count** or **15/20 automated/collection-approved coverage**. Full evidence: `docs/SPORTSEVENTS24_TECHNICAL_QUALIFICATION_2026-11-23.md` and `diagnostics/sportsevents24_technical_qualification_2026-11-23.json`.
+
 ## Open-matchday collection hold applied (23 November 2026)
 
 The current collector implementation was rechecked and found to be requesting all 18 configured fixture CSVs, despite the source register describing upstream restrictions and unresolved row-level lineage. The collector's scheduled workflow had no pre-request source-control gate. To prevent further automated retrieval, the source switch is now **OFF**, its status is **HELD**, and its allowed operations are empty. The workflow will check this gate before reserving request budget or making any network call.
