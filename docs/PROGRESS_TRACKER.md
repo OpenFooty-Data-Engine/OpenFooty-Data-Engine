@@ -1,3 +1,13 @@
+## Open-matchday target registry expanded — 17 of 20 folders, three collection-approved (23 November 2026)
+
+The publisher's generated `LEAGUE_INDEX.md` lists 75 competitions and contains folders for **17 of the project's 20 target competitions**. Saudi Pro League, FIFA World Cup and AFCON 2027 are absent. Belgian Pro League is in the publisher catalogue but is not a project target, so it has been excluded.
+
+The collector now validates the publisher's folder, league, country, upstream-source list and fixture-spine for all 17 target folders, snapshots `LEAGUE_INDEX.md` and `DISCLAIMER.md`, and maps each feed to the canonical target competition ID. **Only the three competitions already covered by the current approved scope—Spanish Segunda, Italian Serie B and French Ligue 2—are fetched.** The other 14 folders are registered for discovery but remain held because the publisher's disclaimer leaves upstream provider terms controlling and the rights audit found material ESPN/FixtureDownload restrictions. Their CSVs are not requested or retained.
+
+The collector preserves partial captures and per-file errors; incomplete captures fail the workflow and do not advance the comparison baseline. UEFA fixture IDs include the round. No direct upstream-provider requests are made, and all collected data remains `QUARANTINE_ONLY`.
+
+The two budgeted runs, `45191209209` and `45192774626`, each collected 741 rows from the previous three-file approved scope; the second failed only at the snapshot-diff step. Run `45193181932` was blocked by the two-run weekly cap. The next eligible scheduled run is **30 November 2026 at 05:17 UTC (08:17 EAT)**; it will collect only the three approved CSVs plus the two publisher metadata files.
+
 ## Open-matchday upstream terms audit (23 November 2026)
 
 The publisher's own `DISCLAIMER.md` grants informational non-commercial use with attribution but explicitly says upstream provider terms still apply. Its source pipeline lists ESPN and FixtureDownload among the inputs. Two upstream restrictions are material:
