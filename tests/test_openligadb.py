@@ -1,4 +1,5 @@
 import json
+from datetime import datetime, timezone
 
 import pytest
 
@@ -6,7 +7,13 @@ from openfooty.openligadb import SOURCE_ENDPOINTS, collect_seasons, normalize_ma
 from openfooty.source_control import SourceControlError
 
 
-def _match(shortcut="bl1", match_id=83156, *, finished=True):
+def _match(
+    shortcut="bl1",
+    match_id=83156,
+    *,
+    finished=True,
+    kickoff_utc="2026-11-21T14:00:00Z",
+):
     return {
         "matchID": match_id,
         "matchDateTime": "2026-11-21T15:00:00",
@@ -15,7 +22,7 @@ def _match(shortcut="bl1", match_id=83156, *, finished=True):
         "leagueName": f"League {shortcut}",
         "leagueSeason": 2026,
         "leagueShortcut": shortcut,
-        "matchDateTimeUTC": "2026-11-21T14:00:00Z",
+        "matchDateTimeUTC": kickoff_utc,
         "group": {"groupName": "12. Spieltag", "groupOrderID": 12, "groupID": 50633},
         "team1": {"teamId": 40, "teamName": "Home FC"},
         "team2": {"teamId": 16, "teamName": "Away FC"},
@@ -83,9 +90,11 @@ def test_normalizes_fixture_and_selects_full_time_not_half_time_score():
     assert len(row["goals"]) == 1
 
 
-def test_preserves_scheduled_fixture_without_inventing_result():
+def test_unfinished_fixture_has_unknown_status_not_inferred_scheduled():
     row = normalize_match(_match(finished=False), expected_shortcut="bl1")
-    assert row["status"] == "scheduled"
+    assert row["status"] == "unknown"
+    assert row["status_basis"] == "match_is_finished_false_status_unclassified"
+    assert row["match_is_finished"] is False
     assert row["full_time_score"] is None
     assert row["match_results"] == []
 
@@ -145,3 +154,55 @@ def test_collection_writes_five_competitions_to_quarantine_only(tmp_path):
     assert payload["training_use_authorized"] is False
     assert payload["storage_boundary"] == "quarantine_only"
     assert len(list((tmp_path / "out").glob("*.raw"))) == 5
+
+
+def test_future_kickoff_candidate_is_not_a_scheduled_status(tmp_path):
+    controls = _controls(tmp_path / "controls.json")
+    retrieved_at = datetime(2026, 11, 23, 12, 0, tzinfo=timezone.utc)
+
+    def opener(request, timeout=25):
+        shortcut = request.full_url.split("/getmatchdata/", 1)[1].split("/", 1)[0]
+        index = list(SOURCE_ENDPOINTS).index(next(
+            name for name, (candidate, _url) in SOURCE_ENDPOINTS.items()
+            if candidate == shortcut
+        ))
+        return _FakeResponse(json.dumps([
+            _match(
+                shortcut,
+                match_id=90000 + index,
+                finished=False,
+                kickoff_utc="2027-01-01T14:00:00Z",
+            )
+        ]).encode())
+
+    collect_seasons(
+        tmp_path / "out",
+        control_path=controls,
+        opener=opener,
+        retrieved_at=retrieved_at,
+    )
+    payload = json.loads((tmp_path / "out" / "fixtures.json").read_text(encoding="utf-8"))
+    assert payload["fixture_status_semantics"]["unknown"].startswith("matchIsFinished=false")
+    assert all(row["status"] == "unknown" for row in payload["fixtures"])
+    assert all(row["future_kickoff_candidate"] is True for row in payload["fixtures"])
+    assert all(
+        row["future_kickoff_candidate_basis"]
+        == "kickoff_utc_after_retrieval_and_match_is_finished_false"
+        for row in payload["fixtures"]
+    )
+    for summary in payload["competitions"]:
+        assert summary["not_finished_count"] == 1
+        assert summary["unknown_status_count"] == 1
+        assert summary["future_kickoff_candidate_count"] == 1
+        assert "scheduled_count" not in summary
+
+
+def test_naive_retrieval_time_is_rejected(tmp_path):
+    controls = _controls(tmp_path / "controls.json")
+    with pytest.raises(ValueError, match="retrieved_at must be timezone-aware"):
+        collect_seasons(
+            tmp_path / "out",
+            control_path=controls,
+            opener=lambda *_args, **_kwargs: None,
+            retrieved_at=datetime(2026, 11, 23, 12, 0),
+        )
