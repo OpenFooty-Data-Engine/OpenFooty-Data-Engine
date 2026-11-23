@@ -28,7 +28,7 @@ jobs:
           from pathlib import Path
           config = json.loads(Path("config/source_controls.json").read_text())
           state = config["sources"]["openligadb"]
-          enabled = bool(config.get("global", {}).get("enabled", True) and state.get("enabled") and "collection" in state.get("allowed_operations", []))
+          enabled = bool(config.get("global", {}).get("enabled", True) and state.get("enabled") and "quarantine_collection" in state.get("allowed_operations", []))
           with open(os.environ["GITHUB_OUTPUT"], "a") as output:
               output.write("enabled=" + str(enabled).lower() + chr(10))
           print("OpenLigaDB collection switch: " + ("ON" if enabled else "OFF"))
@@ -71,7 +71,7 @@ jobs:
       - name: Record OpenFootball collection skip
         if: steps.openfootball_gate.outputs.enabled != 'true'
         run: |
-          python -m openfooty.source_skip_records --source-id openfootball --operation quarantine_collection
+          python -m openfooty.source_skip_records --source-id openfootball --operation collection
           echo "status=SKIPPED_SOURCE_SWITCH_OFF_OR_OPERATION_NOT_ALLOWED; OpenFootball collection did not run." >> "$GITHUB_STEP_SUMMARY"
       - name: Poll and collect OpenLigaDB provider observations
         if: steps.openligadb_gate.outputs.enabled == 'true'
