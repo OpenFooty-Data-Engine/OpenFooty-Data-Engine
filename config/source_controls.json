@@ -198,15 +198,12 @@
       }
     },
     "open-matchday": {
-      "enabled": true,
-      "allowed_operations": [
-        "qualification",
-        "quarantine_collection"
-      ],
-      "rights_status": "NON_COMMERCIAL_ATTRIBUTION; ESPN_AND_FIXTUREDOWNLOAD_UPSTREAM_TERMS_UNRESOLVED; QUARANTINE_ONLY",
-      "notes": "Configured for 17 of 20 project target competitions in QUARANTINE_ONLY mode. The publisher's generated index lists 75 competitions; the 17 target folders are allowlisted and checked against live LEAGUE_INDEX.md and DISCLAIMER.md before each collection. Missing project targets: Saudi Pro League, FIFA World Cup and AFCON 2027. Belgian Pro League is not a project target and is excluded. Maximum two collection runs per ISO week; publisher metadata, raw CSVs, normalized rows and diff reports are retained as private quarantine evidence for 30 days. No direct requests are made to ESPN, FixtureDownload, Soccerway, OpenLigaDB or other upstream providers. Per-file failures are preserved and cause partial collection to fail without advancing the snapshot baseline. No canonical ingestion, redistribution, analytics, training or prediction use is enabled. The publisher disclaimer says upstream terms remain controlling. Disney's official Terms of Use (last updated 24 May 2024) expressly include ESPN and prohibit automated extraction, data mining or dataset/AI-tool creation without express written permission. FixtureDownload terms restrict local extracts to personal non-commercial use and prohibit redistribution/storage in another electronic retrieval system without express written permission. The 2026-11-23 source recheck preserves these upstream restrictions; all 17 folders remain quarantine-only.",
-      "status": "QUARANTINE_ONLY",
-      "approved_use_scope": "Only the 17 allowlisted 2026/27 fixture CSV files corresponding to project target competitions. Quarantine collection only, maximum two collection runs per ISO week, informational non-commercial research with attribution, subject to upstream provider terms. No direct upstream-provider requests, canonical ingestion, redistribution, analytics, training or prediction. Preserve status as unknown; local time convention and all 00:00 values remain unverified until independently reconciled.",
+      "enabled": false,
+      "allowed_operations": [],
+      "rights_status": "UPSTREAM_RIGHTS_UNRESOLVED; AUTOMATED_COLLECTION_HELD",
+      "notes": "Configured for 17 of 20 project target competitions in QUARANTINE_ONLY mode. The publisher's generated index lists 75 competitions; the 17 target folders are allowlisted and checked against live LEAGUE_INDEX.md and DISCLAIMER.md before each collection. Missing project targets: Saudi Pro League, FIFA World Cup and AFCON 2027. Belgian Pro League is not a project target and is excluded. Maximum two collection runs per ISO week; publisher metadata, raw CSVs, normalized rows and diff reports are retained as private quarantine evidence for 30 days. No direct requests are made to ESPN, FixtureDownload, Soccerway, OpenLigaDB or other upstream providers. Per-file failures are preserved and cause partial collection to fail without advancing the snapshot baseline. No canonical ingestion, redistribution, analytics, training or prediction use is enabled. The publisher disclaimer says upstream terms remain controlling. Disney's official Terms of Use (last updated 24 May 2024) expressly include ESPN and prohibit automated extraction, data mining or dataset/AI-tool creation without express written permission. FixtureDownload terms restrict local extracts to personal non-commercial use and prohibit redistribution/storage in another electronic retrieval system without express written permission. The 2026-11-23 source recheck preserves these upstream restrictions; all 17 folders remain quarantine-only. Following the 2026-11-23 upstream terms audit, the scheduled CSV collector is disabled. The publisher's dataset contains ESPN and FixtureDownload upstream inputs whose terms restrict automated extraction or downstream storage without express written permission; row-level upstream lineage is absent. Existing quarantine artifacts are retained under their original 30-day retention; no further CSV requests are made. Metadata-only discovery may be conducted separately after an explicit qualification workflow is implemented.",
+      "status": "HELD",
+      "approved_use_scope": "No fixture CSV collection or retention. Existing quarantined evidence only until its configured expiry. Qualification/discovery must not retrieve fixture CSV payloads. No canonical ingestion, redistribution, analytics, training or prediction.",
       "source_register": {
         "source_family": "Open-matchday mixed-upstream aggregator",
         "publisher_operator": "oladeeayo / open-matchday maintainers",
@@ -233,7 +230,7 @@
           "2026/27 French Ligue 2",
           "2026/27 Turkish Süper Lig"
         ],
-        "access_method": "Allowlisted raw GitHub fixture CSVs; quarantine-only; maximum two collection runs per ISO week; no direct upstream-provider requests",
+        "access_method": "Metadata-only discovery of publisher index and disclaimer; fixture CSV retrieval held.",
         "public_access_evidence": [
           "https://github.com/oladeeayo/open-matchday",
           "https://github.com/oladeeayo/open-matchday/blob/master/README.md",
