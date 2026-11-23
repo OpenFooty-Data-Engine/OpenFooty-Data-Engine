@@ -2,6 +2,12 @@ name: Qualify OpenFootAPI Public Demo
 
 on:
   workflow_dispatch:
+    inputs:
+      confirm_18_plus:
+        description: Confirm the operator is at least 18 years old, as required by OpenFootAPI terms
+        required: true
+        type: boolean
+        default: false
   schedule:
     - cron: "41 6 * * 0"
   pull_request:
@@ -28,7 +34,7 @@ jobs:
       - name: Enforce OpenFootAPI manual switch and age eligibility
         id: source_gate
         env:
-          OPENFOOTAPI_18_PLUS_CONFIRMED: ${{ vars.OPENFOOTAPI_18_PLUS_CONFIRMED }}
+          OPENFOOTAPI_18_PLUS_CONFIRMED: ${{ inputs.confirm_18_plus || vars.OPENFOOTAPI_18_PLUS_CONFIRMED }}
         run: |
           python - <<'PY'
           import json, os
