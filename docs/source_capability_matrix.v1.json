@@ -2517,7 +2517,7 @@
         },
         "raw_payloads_retained": false,
         "note": "Five competitions have bounded full-round or fixture-sample checks. This is not a whole-season completeness claim. Ligue 2 remains unqualified for collection.",
-        "snapshot_diff_implementation": "Compares source event IDs across the current and previous successful artifact; reports additions, missing-from-current-window, kickoff changes, status changes and team identity changes. Missing rows are not cancellations and no automatic corrections occur.",
+        "snapshot_diff_implementation": "Compares source event IDs across the current and previous successful artifact; reports additions, missing-from-current-window, kickoff changes, status changes, timeValid changes and team identity changes. Missing rows are not cancellations and no automatic corrections occur.",
         "ligue_2_partial": {
           "fixtures": 9,
           "ordered_pairings_matched": 9,
