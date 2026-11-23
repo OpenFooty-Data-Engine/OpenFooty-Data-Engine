@@ -426,6 +426,7 @@ def run_probe(
             "Football-Data.co.uk-derived records remain blocked for automated model training absent written permission.",
             "FotMob Unlicensed-Beta owner-approval scope must be independently documented before use.",
             "OpenLigaDB-derived records remain subject to the existing quarantine and data-quality holds.",
+            "OpenFootAPI terms require users to be at least 18 years old, including public-demo users; the workflow must be explicitly eligibility-gated.",
             "No response from this probe authorizes canonical ingestion, redistribution, training or prediction.",
         ],
     }
