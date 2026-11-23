@@ -1359,3 +1359,8 @@ Machine-readable evidence: diagnostics/layer4_openligadb_2bundesliga_recheck_202
 - Added `src/openfooty/adapters/espn.py`, regression tests, a source-control entry and a capability-matrix entry. The ESPN source switch is ON for qualification and quarantine collection only; its adapter allowlists only those three checked leagues.
 - The collector runs daily at 05:30 UTC (and can also be manually dispatched), writes a separate quarantine JSON report, and compares successive snapshots. Canonical ingestion, prediction and training remain disabled. No production deployment, secrets, paid plans or trial APIs were changed.
 - Next: run the manual quarantine collector, inspect its artifact, verify a second snapshot comparison, and validate postponed/cancelled statuses before expanding coverage. Layer 4 remains IN PROGRESS.
+
+
+## OpenLigaDB UEFA endpoint recheck — 23 November 2026
+
+Fixed the Champions League 2026/27 endpoint shortcut from `ucl` (empty response) to the live catalogue's `ucl2026`. The corrected feed is still incomplete for current upcoming fixtures (32 rows, one group, zero future candidates; last updated 27 August). Europa League Matchday 5 and Conference League Matchday 4 each matched UEFA's official pairings and UTC kickoff times 18/18, but the sample rows have older update timestamps (14 September and 12 October respectively). The collector remains quarantine-only; no source promotion or canonical ingestion. Layer 4 remains IN PROGRESS. See `docs/LAYER4_OPENLIGADB_UEFA_ENDPOINT_RECHECK_2026-11-23.md`.
