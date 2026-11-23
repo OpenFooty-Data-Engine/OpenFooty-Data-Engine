@@ -123,6 +123,8 @@ def _provenance(row: dict[str, Any]) -> dict[str, Any]:
         "away_team_name": row.get("away_team_name"),
         "kickoff_utc": row.get("kickoff_utc"),
         "status": row.get("status"),
+        "status_basis": row.get("status_basis"),
+        "future_kickoff_candidate": row.get("future_kickoff_candidate"),
         **{
             field: row[field]
             for field in (
