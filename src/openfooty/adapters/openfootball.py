@@ -9,7 +9,7 @@ from datetime import date
 
 
 SOURCE_ID = "openfootball_football_json"
-PARSER_VERSION = "1"
+PARSER_VERSION = "2"
 
 
 def _stable_id(prefix: str, *parts: str) -> str:
@@ -112,7 +112,7 @@ class OpenFootballAdapter:
                 "kickoff_date": match_date,
                 "kickoff_time_local": local_time,
                 "kickoff_timezone": "",
-                "status": "finished" if full_time else "result_not_reported",
+                "status": "completed" if full_time else "unknown",
                 "venue": "",
                 "round": round_name,
                 **provenance(),
