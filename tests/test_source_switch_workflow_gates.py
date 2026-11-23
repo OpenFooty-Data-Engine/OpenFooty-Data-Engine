@@ -307,14 +307,23 @@ def test_openligadb_quarantine_collector_does_not_run_on_pull_request_updates() 
     assert 'source_control.require_source_operation(SOURCE_ID, "quarantine_collection"' in collector
 
 
-def test_voetbalinbelgie_collection_does_not_run_on_pull_request_updates() -> None:
+def test_voetbalinbelgie_collection_is_disabled_until_publisher_permission() -> None:
+    import json
+
     text = _workflow("collect-voetbalinbelgie.yml")
-    assert "schedule:" in text
+    assert "schedule:" not in text
     assert "workflow_dispatch:" in text
     assert "pull_request:" not in text
     collector = (ROOT / "src" / "openfooty" / "voetbalinbelgie.py").read_text(encoding="utf-8")
     assert "source_control.require_source_operation(" in collector
     assert 'SOURCE_ID, "quarantine_collection"' in collector
+
+    controls = json.loads((ROOT / "config" / "source_controls.json").read_text())
+    source = controls["sources"]["voetbalinbelgie"]
+    assert source["enabled"] is False
+    assert source["status"] == "ASSESSMENT_REQUIRED"
+    assert source["allowed_operations"] == ["qualification", "permission_followup"]
+    assert "dedicated API key" in source["notes"]
 
 
 def test_sportsapipro_freshness_workflow_is_manual_only_and_switch_gated() -> None:
