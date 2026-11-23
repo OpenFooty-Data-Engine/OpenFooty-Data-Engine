@@ -343,20 +343,83 @@
           ],
           "decision": "QUALIFICATION_SAMPLES_CAPTURED",
           "limitations": "Aggregator; upstream provider lineage and source-specific reuse permissions remain unresolved."
+        },
+        "latest_probe_2026_11_23": {
+          "retrieved_date": "2026-11-23",
+          "repository": "https://github.com/oladeeayo/open-matchday",
+          "branch": "master",
+          "build_summary": {
+            "generated_utc": "2026-11-23T06:42:12Z",
+            "github_blob_sha": "e9a767537d2936288bf9efca09f5cff774105f65"
+          },
+          "fixture_samples": [
+            {
+              "competition": "Spanish Segunda División",
+              "path": "data/ESP_2_segunda-division/fixtures_2627.csv",
+              "github_blob_sha": "3522486e8bf4469eacc8a111195bad094c1181ca",
+              "rows": 290,
+              "unique_teams": 22,
+              "first_date": "2026-11-23",
+              "last_date": "2027-05-30",
+              "blank_time_rows": 0,
+              "zero_time_rows": 0,
+              "duplicate_ordered_date_home_away_keys": 0
+            },
+            {
+              "competition": "Italian Serie B",
+              "path": "data/ITA_2_serie-b/fixtures_2627.csv",
+              "github_blob_sha": "5311af27bd69a9217503bce342c0aaa2dbd7e3be",
+              "rows": 260,
+              "unique_teams": 20,
+              "first_date": "2026-11-24",
+              "last_date": "2027-05-14",
+              "blank_time_rows": 0,
+              "zero_time_rows": 0,
+              "duplicate_ordered_date_home_away_keys": 0
+            },
+            {
+              "competition": "French Ligue 2",
+              "path": "data/FRA_2_ligue-2/fixtures_2627.csv",
+              "github_blob_sha": "f92082e81ccea09309a96febfc8fb45d355329c8",
+              "rows": 191,
+              "unique_teams": 18,
+              "first_date": "2026-11-23",
+              "last_date": "2027-05-21",
+              "blank_time_rows": 0,
+              "zero_time_rows": 90,
+              "duplicate_ordered_date_home_away_keys": 0
+            }
+          ],
+          "schema": [
+            "gw",
+            "date",
+            "time",
+            "home",
+            "away"
+          ],
+          "decision": "QUALIFICATION_PARTIAL",
+          "limitations": [
+            "Source-hosted samples were not retained in OpenFooty; GitHub blob SHAs are identifiers, not SHA-256 payload hashes.",
+            "No provider-native fixture IDs, timezone identifiers or explicit fixture statuses are present.",
+            "Publisher documents fixed CET-1 times; 90 Ligue 2 rows use 00:00 placeholders.",
+            "Publisher's non-commercial attribution terms do not override upstream provider terms; row-level lineage is not established.",
+            "No independent official-schedule reconciliation or completeness acceptance has been performed."
+          ]
         }
       },
       "implementation": {
         "adapter": "No production adapter approved",
-        "qualification": "Candidate screening only",
+        "qualification": "Read-only fixture CSV qualification for three target second divisions; no production adapter and no OpenFooty raw copy.",
         "canonical_ingestion": false
       },
       "access_restrictions": [
         "Non-commercial use with attribution stated by publisher",
         "Publisher explicitly leaves upstream provider terms applicable",
-        "Football-Data.co.uk-derived content remains restricted for automated AI/data training absent permission"
+        "Spanish Segunda and Italian Serie B samples are attributed to ESPN; French Ligue 2 to fixturedownload plus ESPN",
+        "No source-specific row lineage or reuse permission has been established for these samples"
       ],
       "freshness": {
-        "status": "PUBLISHER_CLAIM_NOT_INDEPENDENTLY_VERIFIED"
+        "status": "PUBLISHER_BUILD_TIMESTAMP_OBSERVED; SOURCE_LEVEL_FRESHNESS_NOT_INDEPENDENTLY_VERIFIED"
       },
       "provenance": {
         "status": "MIXED_UPSTREAMS; PER_COMPETITION_AND_DATA_TYPE_LINEAGE_REQUIRED"
@@ -367,14 +430,17 @@
         "prediction": "BLOCKED"
       },
       "next_evidence": [
-        "Inspect raw files and row-level provenance",
-        "Map upstream per competition and data category",
-        "Apply upstream restrictions before any use"
+        "Map provider lineage at row level for each target competition and data category",
+        "Assess ESPN and fixturedownload terms for exact non-commercial research and retention activities",
+        "Reconcile all observed fixtures against official competition schedules",
+        "Resolve missing timezone, 00:00 placeholder and fixture-status limitations",
+        "Retain a payload with SHA-256 only after collection/retention is approved"
       ],
       "evidence_refs": [
         "docs/SOURCE_REGISTER.md",
         "diagnostics/openfooty_cycle5_source_screen_2026-11-18.json",
-        "Issue #11"
+        "Issue #11",
+        "diagnostics/open_matchday_second_division_fixture_qualification_2026-11-23.json"
       ]
     },
     {
