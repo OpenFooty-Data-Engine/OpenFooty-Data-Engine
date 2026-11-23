@@ -17,12 +17,14 @@ def _controls(tmp_path, *, status="COLLECTION_APPROVED", operations=None):
                 "status": status,
                 "allowed_operations": operations if operations is not None else ["qualification", "collection"],
                 "approved_use_scope": "test",
+                "model_readiness": {"training": "training" in (operations if operations is not None else []), "prediction": "prediction" in (operations if operations is not None else [])},
             },
             "source-b": {
                 "enabled": True,
                 "status": "DOWNSTREAM_USE_APPROVED",
                 "allowed_operations": ["canonical_ingestion", "training"],
                 "approved_use_scope": "explicit test scope",
+                "model_readiness": {"training": True, "prediction": False},
             },
         },
     }), encoding="utf-8")
