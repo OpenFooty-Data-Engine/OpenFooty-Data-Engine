@@ -49,7 +49,7 @@ region = "Spain"
 season_id = "esp-segunda-division:2026-27"
 season_label = "2026/27"
 source_assessment_status = "MANUAL_REFERENCE_ONLY_RIGHTS_UNRESOLVED"
-source_assessment = "RFEF publishes a current-season calendar; reuse rights are not established for automated extraction, archival or model use."
+source_assessment = "RFEF publishes a current-season calendar; reuse rights are not established for automated extraction, archival or model use. Football-Data.co.uk 2026/27 SP2.csv was inspected and contains completed results only (151 rows through 2026-11-16; zero future rows), not upcoming fixtures. Open-matchday remains quarantine-only for fixtures; no canonical feed approved."
 evidence = ["docs/CURRENT_SEASON_GAP_RIGHTS_AND_OPEN_DATA_RECHECK_2026-11-22.md"]
 coverage_ids = []
 
@@ -93,7 +93,7 @@ region = "Italy"
 season_id = "it-serie-b:2026-27"
 season_label = "2026/27"
 source_assessment_status = "HELD_REUSE_PERMISSION_REQUIRED"
-source_assessment = "Lega B official calendar/standings are discoverable, but published terms require prior written authorisation for reproduction; no collection or reuse is approved. TheSportsDB API provides a technical-test-only 2026/27 candidate (league ID 4394; 3 fixtures/day endpoint cap observed); upstream rights and full coverage remain unverified."
+source_assessment = "Lega B official calendar/standings are discoverable, but published terms require prior written authorisation for reproduction; no collection or reuse is approved. Football-Data.co.uk 2026/27 I2.csv contains completed results only (110 rows through 2026-11-08; zero future rows), not upcoming fixtures. TheSportsDB API provides a technical-test-only candidate (league ID 4394; 3 fixtures/day cap); upstream rights and full coverage remain unverified. Open-matchday remains quarantine-only."
 evidence = ["docs/CURRENT_SEASON_GAP_RIGHTS_AND_OPEN_DATA_RECHECK_2026-11-22.md"]
 coverage_ids = []
 
@@ -115,7 +115,7 @@ region = "France"
 season_id = "fr-ligue-2:2026-27"
 season_label = "2026/27"
 source_assessment_status = "HELD_REUSE_PERMISSION_REQUIRED"
-source_assessment = "LFP publishes the current-season calendar, but terms restrict reproduction without prior written authorisation; no automated collection or model reuse is approved."
+source_assessment = "LFP publishes the current-season calendar, but terms restrict reproduction without prior written authorisation; no automated collection or model reuse is approved. Football-Data.co.uk 2026/27 F2.csv contains completed results only (108 rows through 2026-11-07; zero future rows), not upcoming fixtures. Open-matchday remains quarantine-only for fixtures; no canonical feed approved."
 evidence = ["docs/CURRENT_SEASON_GAP_RIGHTS_AND_OPEN_DATA_RECHECK_2026-11-22.md"]
 coverage_ids = []
 
