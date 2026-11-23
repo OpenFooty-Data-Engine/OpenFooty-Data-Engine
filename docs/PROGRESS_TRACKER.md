@@ -3,6 +3,7 @@
 # OpenFooty Data Engine — Progress Tracker
 
 ## Layer 4 source-rights checkpoint — five remaining current-season gaps (23 November 2026)
+- Added offline OpenLigaDB snapshot-diff reporting and changed its full-season quarantine workflow from hourly to once daily (04:37 UTC / 07:37 EAT). It compares provider-native match IDs, ordered team IDs, UTC kickoffs, matchday and finished-flag changes; missing events are not called cancelled and kickoff changes are not auto-classified as reschedules. First-run counters remain null without a baseline. The diff adds no provider requests and does not authorize canonical ingestion or model use.
 - Fixed a reconciliation contract mismatch: provider-native `source_record_id` is now optional only when a stable `record_hash` or `fixture_id` is preserved. Missing provider IDs remain explicitly null/`not_provided_by_source`; no synthetic ID is passed off as source-native. Timezone-naive kickoffs remain unverifiable. Regression tests cover both allowed and rejected cases.
 - Reopened the retained 22 November OpenFootball artifact (ZIP SHA-256 matches the recorded digest): 2,916 fixtures, 1,959 future-date observations, 0 duplicate fixture keys; however all 1,959 future-date rows lack timezone, 1,462 also lack local time, and every future row is only `result_not_reported`, not a verified scheduled status. Results are 63 days old. This is catalogue/provenance evidence, not acceptance evidence for verified upcoming fixtures.
 
