@@ -119,6 +119,7 @@ def test_compare_snapshots_flags_added_missing_kickoff_status_and_identity_chang
                 "status": "scheduled",
                 "home_team_id": "357",
                 "away_team_id": "371",
+                "time_valid": True,
             },
             {
                 "source_event_id": "missing",
@@ -138,6 +139,7 @@ def test_compare_snapshots_flags_added_missing_kickoff_status_and_identity_chang
             "status": "completed",
             "home_team_id": "357",
             "away_team_id": "999",
+            "time_valid": False,
         },
         {
             "source_event_id": "added",
@@ -155,6 +157,7 @@ def test_compare_snapshots_flags_added_missing_kickoff_status_and_identity_chang
         "missing_from_current_window": 1,
         "kickoff_changed": 1,
         "status_changed": 1,
+        "time_valid_changed": 1,
         "identity_changed": 1,
     }
     assert diff["missing_event_ids_not_cancellation"] == ["missing"]
