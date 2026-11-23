@@ -48,6 +48,7 @@ def _validate_rows(rows: object, label: str) -> list[dict[str, Any]]:
     for index, row in enumerate(rows):
         if not isinstance(row, dict):
             raise ValueError(f"{label} fixture {index} must be an object")
+        row = dict(row)
         missing = [
             field for field in REQUIRED_FIELDS
             if not isinstance(row.get(field), str) or not row[field].strip()
@@ -74,7 +75,6 @@ def _validate_rows(rows: object, label: str) -> list[dict[str, Any]]:
                     f"{label} fixture {index} requires source_record_id or "
                     "a stable record_hash/fixture_id reference"
                 )
-            row = dict(row)
             row["source_record_id"] = None
             if (
                 not isinstance(row.get("source_record_id_kind"), str)
