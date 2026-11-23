@@ -33,7 +33,14 @@ arbitrarily joined.
 The retained 2026/27 OpenLigaDB/OpenFootball comparison found 686/686 ordered
 pairings across Premier League and Bundesliga, with 66 calendar-date differences.
 The subsequent official schedule review confirmed 57 and left nine Bundesliga
-Matchday 24 dates unresolved. The La Liga official-calendar review confirmed
+Matchday 24 dates unresolved. A fresh official DFL check on 23 November 2026
+confirms Matchday 24 is currently shown only as Tuesday–Thursday, 2–4 March 2027,
+and the official matchday page explicitly says it has not yet been scheduled.
+The DFL's 5 November announcement says the next exact scheduling round will be
+published no later than the week beginning 21 December 2026. Therefore the nine
+date differences remain unverified, not confirmed conflicts, and must not be
+automatically resolved before that official scheduling update. The La Liga
+official-calendar review confirmed
 240/380 ordered pairings and held 140 provider pairings containing out-of-roster
 clubs. These historical findings remain evidence snapshots; this utility does
 not rewrite or retroactively promote them.
