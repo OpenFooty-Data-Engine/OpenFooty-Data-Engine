@@ -1,6 +1,9 @@
 # OpenFooty Data Engine — Progress Tracker
 
+# OpenFooty Data Engine — Progress Tracker
+
 ## Layer 4 source-rights checkpoint — five remaining current-season gaps (23 November 2026)
+- Reopened the retained 22 November OpenFootball artifact (ZIP SHA-256 matches the recorded digest): 2,916 fixtures, 1,959 future-date observations, 0 duplicate fixture keys; however all 1,959 future-date rows lack timezone, 1,462 also lack local time, and every future row is only `result_not_reported`, not a verified scheduled status. Results are 63 days old. This is catalogue/provenance evidence, not acceptance evidence for verified upcoming fixtures.
 
 - Added central source-control entries for RFEF Segunda, Lega B Serie B, LFP Ligue 2, Saudi Pro League and CAF AFCON 2027 qualifier schedules.
 - RFEF and CAF remain `DISCOVERED` with discovery-only permissions. CAF qualifier schedules are not AFCON finals fixtures.
