@@ -285,6 +285,7 @@ def collect_quarantine(
         "report_id": "open_matchday_quarantine_collection",
         "generated_at_utc": retrieved_at.isoformat().replace("+00:00", "Z"),
         "source_id": SOURCE_ID,
+        "season": SEASON,
         "source_status": "QUARANTINE_ONLY",
         "operation": "quarantine_collection",
         "publisher": "oladeeayo/open-matchday",
