@@ -1,0 +1,213 @@
+name: One-time 11footy public release qualification
+
+on:
+  push:
+    branches:
+      - qualification/11footy-release-verification-2026-11-24
+
+permissions:
+  contents: read
+
+jobs:
+  verify-public-release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Download the three required public release assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p qualification
+          base="https://github.com/fm-devlab/11footy-dataset/releases/download/11footy-2026-11-10"
+          curl -fL --retry 2 --retry-delay 3 --connect-timeout 20 --max-time 300 "$base/england.premier-league.csv.zip" -o qualification/england.premier-league.csv.zip
+          curl -fL --retry 2 --retry-delay 3 --connect-timeout 20 --max-time 90 "$base/SHA256SUMS" -o qualification/SHA256SUMS
+          curl -fL --retry 2 --retry-delay 3 --connect-timeout 20 --max-time 90 "$base/SHA256SUMS.sig" -o qualification/SHA256SUMS.sig
+          curl -fL --retry 2 --retry-delay 3 --connect-timeout 20 --max-time 90 "https://raw.githubusercontent.com/fm-devlab/11footy-dataset/11footy-2026-11-10/SHA256SUMS" -o qualification/SHA256SUMS.from_tag
+          test "$(stat -c%s qualification/england.premier-league.csv.zip)" -eq 33832010
+          test "$(stat -c%s qualification/SHA256SUMS)" -eq 4809
+          test "$(stat -c%s qualification/SHA256SUMS.sig)" -eq 310
+          cmp qualification/SHA256SUMS qualification/SHA256SUMS.from_tag
+
+      - name: Verify GitHub asset digests, publisher checksum and ZIP integrity
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd qualification
+          test "$(sha256sum england.premier-league.csv.zip | awk '{print $1}')" = "1611ac251fbb98f1abe4ea1a4e7b5f8dcd77906f7a6c1b57f62108d7b1c08d7f"
+          test "$(sha256sum SHA256SUMS | awk '{print $1}')" = "ff739474c97fbe334826049ad8a0ca71e9f2f7ccbd5c5386fcff0460f933aac6"
+          test "$(sha256sum SHA256SUMS.sig | awk '{print $1}')" = "36a1085585bc1ed5154e0dc131f2a088d2dd06394aaea6d25ec94f43dbed1548"
+          grep -E '^1611ac251fbb98f1abe4ea1a4e7b5f8dcd77906f7a6c1b57f62108d7b1c08d7f  england\.premier-league\.csv\.zip$' SHA256SUMS
+          sha256sum -c --ignore-missing SHA256SUMS
+          unzip -t england.premier-league.csv.zip
+
+      - name: Attempt detached OpenSSH signature verification
+        shell: bash
+        run: |
+          set -u
+          cd qualification
+          status="not_verified_public_key_unavailable"
+          if curl -fsSL --connect-timeout 15 --max-time 45 https://github.com/fm-devlab.keys -o github_profile_keys && test -s github_profile_keys; then
+            awk 'NF >= 2 && $1 ~ /^ssh-/ {print "fm-devlab namespaces=\"11footy-dataset\" " $1 " " $2}' github_profile_keys > allowed_signers
+            if test -s allowed_signers; then
+              if ssh-keygen -Y verify -f allowed_signers -I fm-devlab -n 11footy-dataset -s SHA256SUMS.sig < SHA256SUMS > signature_verify.stdout 2> signature_verify.stderr; then
+                status="verified_with_public_github_profile_key"
+              else
+                status="not_verified_signature_key_not_matched_or_invalid"
+              fi
+            fi
+          fi
+          printf '{"signature_status":"%s","tag_commit_signature_status":"unsigned","public_key_source":"https://github.com/fm-devlab.keys","namespace":"11footy-dataset"}\n' "$status" > signature_verification.json
+          cat signature_verification.json
+          if test -f signature_verify.stderr; then cat signature_verify.stderr; fi
+
+      - name: Inspect CSV tables, schema, duplicate keys and referential integrity
+        shell: bash
+        run: |
+          python - <<'PY'
+          import csv
+          import datetime as dt
+          import json
+          import re
+          import zipfile
+          from collections import Counter
+          from pathlib import Path
+
+          root = Path("qualification")
+          archive = root / "england.premier-league.csv.zip"
+          report = {
+              "release_tag": "11footy-2026-11-10",
+              "asset": archive.name,
+              "zip_integrity_checked": True,
+              "tables": {},
+              "quality": {},
+              "foreign_key_checks": {},
+          }
+
+          def rows_for(zf, name):
+              member = next((n for n in zf.namelist() if n.rsplit("/", 1)[-1].lower() == name.lower()), None)
+              if member is None:
+                  return None, None
+              stream = zf.open(member)
+              reader = csv.DictReader((line.decode("utf-8-sig") for line in stream))
+              return member, reader
+
+          with zipfile.ZipFile(archive) as zf:
+              bad = zf.testzip()
+              if bad:
+                  raise SystemExit(f"ZIP CRC failure in {bad}")
+              names = zf.namelist()
+              csv_names = [n for n in names if n.lower().endswith(".csv")]
+              report["archive_members"] = len(names)
+              report["csv_file_count"] = len(csv_names)
+              for member in csv_names:
+                  with zf.open(member) as stream:
+                      reader = csv.reader(line.decode("utf-8-sig") for line in stream)
+                      header = next(reader, [])
+                      count = sum(1 for _ in reader)
+                  report["tables"][member] = {"rows": count, "columns": header}
+
+              match_member, match_reader = rows_for(zf, "matches.csv")
+              if match_reader is None:
+                  raise SystemExit("Required matches.csv table is missing")
+              required = {"match_id", "season_id", "competition_code", "kickoff_utc", "home_team_id", "away_team_id", "status"}
+              columns = set(match_reader.fieldnames or [])
+              missing_columns = sorted(required - columns)
+              if missing_columns:
+                  raise SystemExit(f"matches.csv missing required columns: {missing_columns}")
+
+              match_ids = set()
+              natural_keys = set()
+              duplicate_ids = 0
+              duplicate_natural = 0
+              missing = Counter()
+              statuses = Counter()
+              competitions = Counter()
+              seasons = Counter()
+              dates = []
+              invalid_utc = 0
+              match_count = 0
+              for row in match_reader:
+                  match_count += 1
+                  mid = row.get("match_id", "")
+                  if not mid:
+                      missing["match_id"] += 1
+                  elif mid in match_ids:
+                      duplicate_ids += 1
+                  else:
+                      match_ids.add(mid)
+                  for field in ("season_id", "competition_code", "kickoff_utc", "home_team_id", "away_team_id", "status"):
+                      if not row.get(field):
+                          missing[field] += 1
+                  key = tuple(row.get(k, "") for k in ("season_id", "competition_code", "kickoff_utc", "home_team_id", "away_team_id"))
+                  if all(key):
+                      if key in natural_keys:
+                          duplicate_natural += 1
+                      natural_keys.add(key)
+                  statuses[row.get("status") or "UNKNOWN"] += 1
+                  competitions[row.get("competition_code") or "UNKNOWN"] += 1
+                  seasons[row.get("season_id") or "UNKNOWN"] += 1
+                  kickoff = row.get("kickoff_utc", "")
+                  if kickoff:
+                      try:
+                          parsed = dt.datetime.fromisoformat(kickoff.replace("Z", "+00:00"))
+                          if parsed.tzinfo is None or parsed.utcoffset() != dt.timedelta(0):
+                              invalid_utc += 1
+                          dates.append(parsed.date().isoformat())
+                      except ValueError:
+                          invalid_utc += 1
+
+              report["matches_table"] = {
+                  "member": match_member,
+                  "rows": match_count,
+                  "unique_match_ids": len(match_ids),
+                  "duplicate_match_ids": duplicate_ids,
+                  "duplicate_natural_keys": duplicate_natural,
+                  "missing_critical_fields": dict(missing),
+                  "invalid_or_non_utc_kickoff_values": invalid_utc,
+                  "kickoff_date_min": min(dates) if dates else None,
+                  "kickoff_date_max": max(dates) if dates else None,
+                  "status_counts": dict(statuses),
+                  "competition_counts": dict(competitions),
+                  "season_counts": dict(seasons),
+              }
+
+              for table, id_field in (
+                  ("match_events.csv", "match_id"),
+                  ("shots.csv", "match_id"),
+                  ("match_players.csv", "match_id"),
+                  ("match_team_statistics.csv", "match_id"),
+                  ("match_team_sheets.csv", "match_id"),
+                  ("match_officials.csv", "match_id"),
+                  ("penalty_shootouts.csv", "match_id"),
+              ):
+                  member, reader = rows_for(zf, table)
+                  if reader is None:
+                      continue
+                  total = orphan = 0
+                  for row in reader:
+                      total += 1
+                      if row.get(id_field) and row[id_field] not in match_ids:
+                          orphan += 1
+                  report["foreign_key_checks"][table] = {"rows": total, "orphan_match_ids": orphan}
+
+              version_member, version_reader = rows_for(zf, "format_version.csv")
+              if version_reader:
+                  report["format_version"] = list(version_reader)
+
+          sig = json.loads((root / "signature_verification.json").read_text())
+          report["signature_verification"] = sig
+          report["quality"]["duplicate_match_ids_zero"] = report["matches_table"]["duplicate_match_ids"] == 0
+          report["quality"]["duplicate_natural_keys_zero"] = report["matches_table"]["duplicate_natural_keys"] == 0
+          report["quality"]["invalid_utc_zero"] = report["matches_table"]["invalid_or_non_utc_kickoff_values"] == 0
+          report["quality"]["foreign_key_orphans_zero"] = all(v["orphan_match_ids"] == 0 for v in report["foreign_key_checks"].values())
+          (root / "csv_integrity_report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+          print(json.dumps(report, indent=2))
+          PY
+
+      - name: Upload qualification evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: 11footy-release-qualification-2026-11-24
+          path: qualification/
+          if-no-files-found: error
+          retention-days: 30
