@@ -131,7 +131,18 @@ def promote_staged_observations(
         "fixtures": ("fixture_id",),
         "results": ("fixture_id",),
     }
-    # Whole-batch authorization and conflict checks finish before the first write.
+    # Build complete replacement snapshots before opening the storage transaction.
+    replacement_sets: dict[str, list[Mapping[str, Any]]] = {}
     for dataset, records in records_by_dataset.items():
-        store.upsert(dataset, records, key_fields[dataset])
-    return {**decision, "write_performed": True}
+        merged = {
+            tuple(str(row.get(field, "") or "") for field in key_fields[dataset]): row
+            for row in existing[dataset]
+        }
+        for record in records:
+            key = tuple(str(record.get(field, "") or "") for field in key_fields[dataset])
+            merged[key] = {**merged.get(key, {}), **record}
+        replacement_sets[dataset] = list(merged.values())
+
+    # The store stages all files and can recover an interrupted multi-file commit.
+    store.write_many_atomic(replacement_sets)
+    return {**decision, "write_performed": True, "transactional_write": True}
