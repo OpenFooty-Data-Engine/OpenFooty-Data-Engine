@@ -200,41 +200,40 @@
     "open-matchday": {
       "enabled": true,
       "allowed_operations": [
-        "qualification"
+        "qualification",
+        "quarantine_collection"
       ],
-      "rights_status": "HOLD_UPSTREAM_PROVIDER_RIGHTS",
-      "notes": "Technical qualification includes current-season fixture CSV samples for Spanish Segunda, Italian Serie B and French Ligue 2. Files expose future fixture rows but omit timezone, fixture status and provider-native IDs; 90 Ligue 2 rows use 00:00 placeholder times. The aggregator's own terms permit non-commercial use with attribution but explicitly leave upstream provider terms controlling. Qualification only; no collection, retention, canonical ingestion, training or prediction.",
-      "status": "TECHNICAL_TEST_ONLY",
-      "approved_use_scope": "Aggregator qualification only; upstream provider terms and lineage remain unresolved.",
+      "rights_status": "NON_COMMERCIAL_ATTRIBUTION; UPSTREAM_RIGHTS_UNRESOLVED; QUARANTINE_ONLY",
+      "notes": "Activated in QUARANTINE_ONLY mode after bounded fixture qualification. The publisher permits informational non-commercial use with attribution but explicitly leaves upstream provider terms controlling. The collector reads only the three allowlisted fixture CSVs from the publisher's public GitHub repository, at most two collection runs per ISO week, and stores raw/normalized evidence in private GitHub Actions artifacts for 30 days. It does not call ESPN, fixturedownload or other upstream providers directly. No canonical ingestion, redistribution, training or prediction use is enabled.",
+      "status": "QUARANTINE_ONLY",
+      "approved_use_scope": "Only the 2026/27 fixture CSV files for Spanish Segunda División, Italian Serie B and French Ligue 2. Quarantine collection only, maximum two collection runs per ISO week, non-commercial research with attribution. No direct upstream-provider requests, canonical ingestion, redistribution, training or prediction use. Preserve missing status/timezone fields as unknown; 00:00 is a placeholder, not a kickoff.",
       "source_register": {
         "source_family": "Open-matchday mixed-upstream aggregator",
         "publisher_operator": "oladeeayo / open-matchday maintainers",
         "canonical_source_url": "https://github.com/oladeeayo/open-matchday",
         "data_categories": [
-          "fixtures",
-          "results",
-          "corners"
+          "fixtures"
         ],
         "competitions_covered": [
-          "Publisher advertises 75 competitions",
-          "2026/27 Spanish Segunda División fixture sample: 290 rows",
-          "2026/27 Italian Serie B fixture sample: 260 rows",
-          "2026/27 French Ligue 2 fixture sample: 191 rows"
+          "2026/27 Spanish Segunda División",
+          "2026/27 Italian Serie B",
+          "2026/27 French Ligue 2"
         ],
-        "access_method": "Public GitHub repository CSV files; bounded read-only fixture qualification",
+        "access_method": "Allowlisted raw GitHub fixture CSVs; quarantine-only; maximum two collection runs per ISO week; no direct upstream-provider requests",
         "public_access_evidence": [
           "https://github.com/oladeeayo/open-matchday",
+          "https://github.com/oladeeayo/open-matchday/blob/master/README.md",
           "https://github.com/oladeeayo/open-matchday/blob/master/DISCLAIMER.md",
           "https://github.com/oladeeayo/open-matchday/blob/master/LEAGUE_INDEX.md",
-          "https://github.com/oladeeayo/open-matchday/blob/master/data/ESP_2_segunda-division/fixtures_2627.csv",
-          "https://github.com/oladeeayo/open-matchday/blob/master/data/ITA_2_serie-b/fixtures_2627.csv",
-          "https://github.com/oladeeayo/open-matchday/blob/master/data/FRA_2_ligue-2/fixtures_2627.csv"
+          "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/ESP_2_segunda-division/fixtures_2627.csv",
+          "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/ITA_2_serie-b/fixtures_2627.csv",
+          "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/FRA_2_ligue-2/fixtures_2627.csv"
         ],
         "retrieval_date": "2026-11-23",
         "reviewer": null,
         "review_date": "2026-11-23",
-        "next_review_trigger": "After per-row upstream provenance is mapped, each contributing provider's terms are assessed for this non-commercial research use, fixture completeness is checked against official schedules, and timezone/status/native-ID limitations are addressed.",
-        "raw_evidence_location": "Source-hosted GitHub CSV paths listed in public_access_evidence; no raw payload was retained in OpenFooty.",
+        "next_review_trigger": "Before any promotion beyond quarantine: map upstream lineage per row, assess ESPN/fixturedownload rights for collection and retention, reconcile fixture identities and kickoff details against official schedules, and resolve missing status/timezone/placeholder values.",
+        "raw_evidence_location": "Private GitHub Actions artifacts produced by .github/workflows/collect-open-matchday-quarantine.yml; 30-day retention.",
         "retrieval_timestamp_utc": null,
         "payload_sha256": null
       }
