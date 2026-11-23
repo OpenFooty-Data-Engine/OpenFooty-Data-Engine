@@ -1,3 +1,14 @@
+## Open-matchday upstream terms audit (23 November 2026)
+
+The publisher's own `DISCLAIMER.md` grants informational non-commercial use with attribution but explicitly says upstream provider terms still apply. Its source pipeline lists ESPN and FixtureDownload among the inputs. Two upstream restrictions are material:
+
+- **ESPN:** Disney's official Terms of Use (last updated 24 May 2024) expressly include ESPN. The consumer licence is personal/non-commercial, and the terms prohibit automated robot/script access, copying/extraction, data mining, or building/contributing to datasets and AI tools without express written permission.
+- **FixtureDownload:** its terms permit local extracts only for personal non-commercial use and prohibit redistribution, commercial exploitation or storage in another electronic retrieval system without express written permission.
+
+The OpenFooty collector reads only the publisher's three public GitHub fixture CSVs; it makes no direct requests to ESPN or FixtureDownload. This does not clear upstream rights or provide row-level lineage. The existing 741-row snapshot therefore remains quarantine-only. No canonical ingestion, training, prediction, redistribution or promotion is permitted by this recheck; the source switch and two-runs-per-week cap are unchanged.
+
+Sources: [Open-matchday disclaimer](https://github.com/oladeeayo/open-matchday/blob/master/DISCLAIMER.md), [Disney/ESPN Terms of Use](https://disneytermsofuse.com/english/), and [FixtureDownload terms](https://fixturedownload.com/terms).
+
 ## OpenFootAPI upstream-rights recheck (23 November 2026)
 
 The live qualification artifact's source metadata was checked against upstream terms. This reveals material restrictions behind the provider's source labels:
