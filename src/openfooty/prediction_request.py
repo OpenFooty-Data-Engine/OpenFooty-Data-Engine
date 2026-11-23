@@ -104,13 +104,18 @@ def main() -> int:
     parser.add_argument("--output", default="prediction_request_response.json")
     args = parser.parse_args()
     raw = os.environ.get("OPENFOOTY_REQUEST_JSON", "")
+    dispatch_request_id = ""
     if not raw and os.environ.get("GITHUB_EVENT_PATH"):
         event = _load_json(Path(os.environ["GITHUB_EVENT_PATH"]))
-        raw = (event.get("inputs") or {}).get("request_json", "")
+        inputs = event.get("inputs") or {}
+        raw = inputs.get("request_json", "")
+        dispatch_request_id = inputs.get("request_id", "")
     try:
         if not raw:
             raise PredictionRequestError("workflow_dispatch request_json input is required.")
         request = validate_request(json.loads(raw))
+        if dispatch_request_id and request["request_id"] != dispatch_request_id:
+            raise PredictionRequestError("request_id does not match the workflow dispatch correlation ID.")
         response = build_preflight_response(request)
     except (json.JSONDecodeError, PredictionRequestError, OSError, ValueError) as error:
         response = {"schema_version": 1, "request_status": "REJECTED_INVALID_REQUEST",
