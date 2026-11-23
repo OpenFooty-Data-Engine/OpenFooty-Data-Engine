@@ -34,19 +34,19 @@ OpenLigaDB also has Premier League and Bundesliga observations, but these overla
 ## Explicit exclusions
 
 - **UEFA Champions League / OpenLigaDB:** the corrected `ucl2026` endpoint returned only 32 records, all in group 1, with no future-date candidates after 23 November. It is not counted as a current upcoming-fixture feed.
-- **ESPN:** the bounded accuracy sample passed 19/19 fixtures across Premier League, Ligue 1 and Primeira Liga, but this is not included in the eligibility count. The ESPN adapter remains quarantine-only and the source's applicable terms/automated-access rights have not been cleared for this project. Accuracy does not grant collection or downstream-use rights.
-- **Open-matchday:** held and disabled after the upstream ESPN/FixtureDownload terms audit; no fixture CSV collection is permitted.
-- **OpenFootAPI, TheSportsDB, SportsEvents24 and SportStatsAPI:** technical-test/discovery-only or rights/lineage unresolved; not counted.
-- **Spanish Segunda, Italian Serie B and French Ligue 2:** no currently eligible automated upcoming-fixture source. The inspected Football-Data.co.uk files contain completed results only; the Open-matchday CSVs are available for quarantine collection; official federation/league schedules remain reconciliation references.
-- **Saudi Pro League:** official and third-party leads remain held or discovery-only because automated collection/reuse permission is not established.
+- **ESPN:** the 24 November qualification expanded the adapter to five competitions. Its 40-fixture sample passed 40/40 ordered pairings and kickoff instants across Premier League, Ligue 1, Primeira Liga, Spanish Segunda and Italian Serie B. The source remains QUARANTINE_ONLY. Segunda and Serie B were already within the 17 Open-matchday targets, so this adds an independent source but does not change the unique target count. Ligue 2 remains excluded because exact dates/times conflict with the official LFP calendar.
+- **Open-matchday:** re-enabled for private quarantine collection under the public-accessibility blanket-permission policy; it remains an aggregator and its upstream declarations are provenance metadata, not independent corroboration.
+- **OpenFootAPI, TheSportsDB and SportStatsAPI:** technical-test/discovery-only because source lineage, lifecycle semantics or fixture completeness remain unresolved. SportsEvents24 and the TopMarx SPL mirror are enabled for Saudi quarantine collection, but their data remains quality/provenance limited.
+- **Spanish Segunda and Italian Serie B:** ESPN `esp.2` and `ita.2` now pass full-round official schedule reconciliation and are enabled for private quarantine collection. Open-matchday also provides quarantine fixtures. **French Ligue 2:** ESPN `fra.2` has 9/9 ordered pairings but exact dates/times remain unresolved against the official LFP calendar; do not enable it yet. The inspected Football-Data.co.uk files contain completed results only.
+- **Saudi Pro League:** SportsEvents24's public API and the TopMarx/spl public mirror are enabled for private quarantine collection; freshness, lifecycle semantics and row-level lineage remain unresolved.
 - **FIFA World Cup 2026:** completed; no upcoming fixtures expected.
 - **AFCON 2027:** finals schedule not yet published; qualifier fixtures are not finals fixtures.
 
 ## Operational boundaries
 
 - OpenFootball's CC0 status permits collection, but does not cure missing/stale results, missing timezone metadata, wrong dates/times or incorrect pairings. Preserve the source observations and their conflicts; do not silently correct or promote them.
-- OpenLigaDB is enabled only for `quarantine_collection`. Preserve attribution and comply with ODbL 1.0 share-alike requirements if a modified database is redistributed. Canonical ingestion, model training and prediction remain blocked.
-- No ESPN, Open-matchday, OpenFootAPI, TheSportsDB, SportsEvents24, SportStatsAPI, football-data.org or paid/key-based feed is activated by this count.
+- OpenLigaDB remains `QUARANTINE_ONLY`. Preserve attribution and comply with ODbL 1.0 share-alike requirements if a modified database is redistributed. Canonical production ingestion, model training and prediction remain blocked pending separate production/model readiness gates.
+- ESPN, Open-matchday and the Saudi public feeds are active for private quarantine collection only. OpenFootAPI, TheSportsDB, SportStatsAPI and token-gated feeds remain technical-test/discovery-only or inactive; no production model source is enabled by this count.
 - No API keys, paid trials, subscriptions, secrets, provider contacts or deployments were used or changed for this count.
 
 ## Conclusion
@@ -91,3 +91,12 @@ The source is `QUARANTINE_ONLY`; it is not prediction-ready. Nine 26–28 Novemb
 **Updated Layer 4 collection-eligibility count: 18/20.** This adds Saudi Pro League to the 17 competition targets enabled for quarantine collection. FIFA World Cup 2026 is complete; AFCON 2027 finals fixtures remain unpublished. This 18/20 figure is collection eligibility only, not canonical or prediction readiness.
 
 Evidence: `diagnostics/sportsevents24_saudi_pro_league_qualification_2026-11-23.json`, `src/openfooty/sportsevents24_quarantine.py`, and `.github/workflows/collect-sportsevents24-saudi-quarantine.yml`.
+
+
+## 24 November 2026 — independent ESPN second-tier source added
+
+The ESPN public scoreboard now has five qualified competition slugs for quarantine collection: `eng.1`, `fra.1`, `por.1`, `esp.2` and `ita.2`. The 24 November full-round checks matched 11/11 Segunda Matchday 16 fixtures against RFEF and 10/10 Serie B Matchday 13 fixtures against Lega B, including kickoff instants after timezone conversion. This provides an independent public source for two competitions already counted through Open-matchday; **the unique collection-eligible target count remains 18/20**.
+
+Ligue 2 `fra.2` returned 9/9 official round pairings, but ESPN dates span 4, 5 and 7 December while the LFP calendar PDF lists 4 December. It remains excluded until exact date/time reconciliation is completed.
+
+Evidence: `docs/ESPN_SECOND_TIER_DISCOVERY_2026-11-24.md`, `diagnostics/espn_second_tier_qualification_2026-11-24.json`.
