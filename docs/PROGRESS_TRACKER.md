@@ -1,3 +1,11 @@
+## Bundesliga Matchday 24 official scheduling recheck (23 November 2026)
+
+The official Bundesliga Matchday 24 page currently shows only a Tuesday–Thursday window of **2–4 March 2027** and explicitly states that the matchday has not yet been scheduled. DFL's 5 November scheduling announcement says the next exact-date/kickoff-time release will occur no later than the week beginning **21 December 2026**.
+
+Accordingly, the nine Bundesliga Matchday 24 date differences in the retained OpenLigaDB/OpenFootball comparison remain **unverified, not confirmed conflicts**. Do not label them rescheduled or alter fixture dates until the DFL publishes exact scheduling. The weekly Layer 4 monitor will recheck after the announced window.
+
+Official evidence: [DFL Matchday 24 page](https://www.bundesliga.com/en/bundesliga/matchday/cn/24) and [DFL scheduling announcement](https://www.bundesliga.com/en/bundesliga/news/confirmed-kick-off-times-dates-2026-27-fixtures-23955).
+
 ## Saudi Pro League manual fixture spot-check (23 November 2026)
 
 The official SPL revised 2026/27 calendar, published 9 November, lists 81 fixtures across Matchweeks 13–21 from 26 November 2026 through 30 January 2027, plus postponed Matchweek 9 fixtures. A manual comparison of the five Saudi Pro League rows in the OpenFootAPI public-demo preview against the official SPL Matchweek 13 schedule found **5/5 matchup and local kickoff-time matches** for 26–27 November.

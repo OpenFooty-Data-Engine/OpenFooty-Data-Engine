@@ -1271,6 +1271,15 @@
             "eng-pl": "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2"
           },
           "status_semantics": "Valid full-time score -> completed; no full-time score -> unknown. Future-date candidates are based on kickoff_date after retrieval date, not a scheduled status."
+        },
+        "bundesliga_matchday24_official_recheck_2026_11_23": {
+          "official_matchday_page": "https://www.bundesliga.com/en/bundesliga/matchday/cn/24",
+          "official_scheduling_announcement": "https://www.bundesliga.com/en/bundesliga/news/confirmed-kick-off-times-dates-2026-27-fixtures-23955",
+          "matchday_window": "2027-03-02 to 2027-03-04",
+          "exact_schedule_status": "NOT_YET_SCHEDULED",
+          "dfl_next_scheduling_window": "No later than week beginning 2026-12-21",
+          "previously_unresolved_date_differences": 9,
+          "decision": "Keep all nine reconciliation cases unverified; no automatic date/time correction."
         }
       },
       "implementation": {
@@ -1300,7 +1309,8 @@
         "Verify upcoming fixture status from an independent permitted source; future date alone is not scheduled",
         "Qualify local kickoff timezone and missing kickoff times",
         "Reconcile fixture identities and results before any downstream use",
-        "Keep all unverified observations quarantined"
+        "Keep all unverified observations quarantined",
+        "Recheck DFL's official Matchday 24 schedule after the announced scheduling window beginning 21 December 2026; only then adjudicate the nine unresolved date differences."
       ],
       "evidence_refs": [
         "config/openfootball_competitions.toml",
