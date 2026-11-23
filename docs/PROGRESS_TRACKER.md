@@ -1,3 +1,17 @@
+## OpenFootAPI 20-target fixture qualification (23 November 2026)
+
+After the operator confirmed 18+ eligibility, the bounded public-demo workflow ran successfully: **21/21 requests returned valid JSON**, covering health, the competition catalogue and 19 target fixture queries. **19 of 20 target competitions mapped** to provider catalogue entries. Twelve competitions returned five-row samples (60 rows); seven mapped competitions returned zero rows in the provider's default query window; AFCON was absent from the catalogue.
+
+All 60 sample rows were labelled `scheduled` by the provider. The API applies a five-row preview cap and advertises cursor pagination. Provider-reported `total_count` values sum to 2,353 across the 12 populated competitions, but the provider's qualification note says the query uses a default current UTC window of today ±3 days; the counts appear season-sized. Until the API clarifies this mismatch, do not treat these totals as a complete schedule or as a verified current-window count.
+
+Provider source metadata labels nine target feeds FotMob (`Unlicensed-Beta (owner-approved factual data)`), nine Football-Data.co.uk (`Free-Open-Data`), and one OpenLigaDB (ODbL-1.0); one target had no source because it was not in the catalogue. Championship and Eredivisie metadata also list FixtureDownload as "Used with permission". These are provider assertions, not independently verified upstream permissions. All 60 sample rows have team-level `sourceRefs`, but **zero fixture rows have row-level source/licence fields**.
+
+The seven zero-row queries were Segunda, Serie B, Ligue 2, Primeira Liga, Scotland Premiership, Süper Lig and FIFA World Cup. A zero result in the provider's default window is not proof that the competition has no season fixtures. AFCON was not mapped at all. The three second-division feeds still point to Football-Data.co.uk, whose current CSVs were separately verified to contain completed results only and no future fixtures. FotMob-backed feeds remain upstream-rights unresolved.
+
+**Decision: technical qualification only.** OpenFootAPI remains `TECHNICAL_TEST_ONLY`, with no recurring collection, canonical ingestion, redistribution, training or prediction approval. The original raw response bundle is retained as a 90-day GitHub Actions artifact; the durable repository report contains aggregate findings only.
+
+Machine-readable report: `diagnostics/openfootapi_target_fixture_qualification_2026-11-23.json`. Artifact: [run #45201963983](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45201963983).
+
 ## OpenFootball live fixture/status smoke run (23 November 2026)
 
 Main-branch run `45200027313` successfully retrieved the eight configured 2026/27 OpenFootball competition files into quarantine. The current sample contains **2,916 fixtures across 8 competitions and 156 teams**. Parser version 2 now maps valid full-time scores to `completed` and rows without a full-time score to `unknown`.
