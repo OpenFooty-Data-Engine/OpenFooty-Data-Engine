@@ -1458,6 +1458,138 @@
             }
           },
           "decision": "All team pairings matched in the sample. Preserve 13 date conflicts, 8 clock conflicts and 10 missing source clock values. No timezone identifiers were supplied. Do not auto-correct or infer scheduled status."
+        },
+        "eight_competition_official_audit_2026_11_23": {
+          "workflow_run_id": 45116552452,
+          "artifact_id": 14792225839,
+          "artifact_zip_sha256": "a1caf21d9d14b78405afe865c68b673220d7f34421c0bea2c9ff8fa6bee025e2",
+          "fixtures_csv_sha256": "fdee9ca316208afe168bc171b36c607c5a66cb8c9971594471e12eec8f66045d",
+          "retrieved_at_utc": "2026-11-23T05:15:17.538843Z",
+          "totals": {
+            "source_rows_examined": 90,
+            "officially_compared_rows": 62,
+            "officially_unverified_rows": 28,
+            "ordered_team_pairings_matched": 54,
+            "ordered_team_pairing_conflicts": 8,
+            "date_matches": 41,
+            "date_conflicts": 21,
+            "populated_clock_values": 52,
+            "clock_matches": 35,
+            "clock_conflicts": 17,
+            "clock_values_missing": 10,
+            "timezone_identifiers_present": 0
+          },
+          "by_competition": {
+            "eng-pl": {
+              "source_rows": 10,
+              "official": 10,
+              "pairings_matched": 10,
+              "date_matches": 3,
+              "date_conflicts": 7,
+              "clock_matches": 2,
+              "clock_conflicts": 8,
+              "clock_missing": 0,
+              "timezone_present": 0,
+              "quality": "RECONCILIATION_REQUIRED"
+            },
+            "de-bundesliga": {
+              "source_rows": 9,
+              "official": 9,
+              "pairings_matched": 9,
+              "date_matches": 9,
+              "date_conflicts": 0,
+              "clock_matches": 9,
+              "clock_conflicts": 0,
+              "clock_missing": 0,
+              "timezone_present": 0,
+              "quality": "SAMPLE_PASS_TIMEZONE_MISSING"
+            },
+            "es-laliga": {
+              "source_rows": 10,
+              "official": 10,
+              "pairings_matched": 10,
+              "date_matches": 4,
+              "date_conflicts": 6,
+              "clock_matches": 0,
+              "clock_conflicts": 0,
+              "clock_missing": 10,
+              "timezone_present": 0,
+              "quality": "DATE_RECONCILIATION_AND_TIME_FIELDS_REQUIRED"
+            },
+            "fr-ligue-1": {
+              "source_rows": 9,
+              "official": 9,
+              "pairings_matched": 9,
+              "date_matches": 9,
+              "date_conflicts": 0,
+              "clock_matches": 9,
+              "clock_conflicts": 0,
+              "clock_missing": 0,
+              "timezone_present": 0,
+              "quality": "SAMPLE_PASS_TIMEZONE_MISSING"
+            },
+            "eng-championship": {
+              "source_rows": 24,
+              "official": 6,
+              "pairings_matched": 6,
+              "date_matches": 6,
+              "date_conflicts": 0,
+              "clock_matches": 6,
+              "clock_conflicts": 0,
+              "clock_missing": 0,
+              "timezone_present": 0,
+              "unverified": 18,
+              "quality": "PARTIAL_TV_SAMPLE_ONLY"
+            },
+            "pt-primeira-liga": {
+              "source_rows": 7,
+              "official": 7,
+              "pairings_matched": 0,
+              "date_matches": 0,
+              "date_conflicts": 7,
+              "clock_matches": 0,
+              "clock_conflicts": 7,
+              "clock_missing": 0,
+              "timezone_present": 0,
+              "quality": "QUALITY_HOLD_ALL_SEVEN_PAIRINGS_CONFLICT"
+            },
+            "nl-eredivisie": {
+              "source_rows": 9,
+              "official": 9,
+              "pairings_matched": 9,
+              "date_matches": 9,
+              "date_conflicts": 0,
+              "clock_matches": 9,
+              "clock_conflicts": 0,
+              "clock_missing": 0,
+              "timezone_present": 0,
+              "quality": "SAMPLE_PASS_TIMEZONE_MISSING"
+            },
+            "it-serie-a": {
+              "source_rows": 12,
+              "official": 2,
+              "pairings_matched": 1,
+              "date_matches": 1,
+              "date_conflicts": 1,
+              "clock_matches": 0,
+              "clock_conflicts": 2,
+              "clock_missing": 0,
+              "timezone_present": 0,
+              "unverified": 10,
+              "quality": "QUALITY_HOLD_SAMPLE_CONFLICTS"
+            }
+          },
+          "official_sources": [
+            "https://www.premierleague.com/en/news/4725574",
+            "https://products.bundesliga.com/fixtures/export/pdf?league%5B0%5D=1d570dd9-b10b-44de-9f64-8c91e56bf168&matchday%5B0%5D=11&season=b2f90c16-d6ef-40b1-a974-e6b1bf102c2a",
+            "https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-14",
+            "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+            "https://www.efl.com/how-to-watch/upcoming-tv-games/",
+            "https://www.ligaportugal.pt/noticias/25288/horarios-definidos-ate-a-13.a-jornada",
+            "https://www.knvb.nl/competities/eredivisie/programma",
+            "https://en.legaseriea.it/serie-a/fixtures-results"
+          ],
+          "decision": "Manual sample reconciliation only. Keep conflicts and missing data explicit; no timezone/status inference or automatic correction."
         }
       },
       "implementation": {
