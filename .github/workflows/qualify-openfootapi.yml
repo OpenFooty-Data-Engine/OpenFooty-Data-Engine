@@ -58,7 +58,12 @@ jobs:
           python - <<'PY'
           import json
           from pathlib import Path
-          report = json.loads(Path("data/qualification/openfootapi/qualification_report.json").read_text())
+          report_path = Path("data/qualification/openfootapi/qualification_report.json")
+          if not report_path.exists():
+              with open(Path(__import__("os").environ["GITHUB_STEP_SUMMARY"]), "a") as summary:
+                  summary.write("## OpenFootAPI qualification (aggregate only)\\n\\nNo aggregate report was produced; inspect the probe step outcome.\\n")
+              raise SystemExit(0)
+          report = json.loads(report_path.read_text())
           fields = (
               "decision", "requests_attempted", "successful_json_responses",
               "target_competitions_total", "target_competitions_matched",
@@ -66,11 +71,11 @@ jobs:
               "target_competitions_with_sample_fixtures", "fixture_sample_records_returned",
           )
           with open(Path(__import__("os").environ["GITHUB_STEP_SUMMARY"]), "a") as summary:
-              summary.write("## OpenFootAPI qualification (aggregate only)\\n\\n")
-              summary.write("| Metric | Value |\\n|---|---:|\\n")
+              summary.write("## OpenFootAPI qualification (aggregate only)\n\n")
+              summary.write("| Metric | Value |\n|---|---:|\n")
               for field in fields:
-                  summary.write(f"| {field} | {report.get(field, 'not reported')} |\\n")
-              summary.write("\\nRaw response bodies and row-level fixture samples are not published or retained as workflow artifacts.\\n")
+                  summary.write(f"| {field} | {report.get(field, 'not reported')} |\n")
+              summary.write("\nRaw response bodies and row-level fixture samples are not published or retained as workflow artifacts.\n")
           PY
       - name: Record skipped source state or eligibility gate
         if: steps.source_gate.outputs.enabled != 'true'
