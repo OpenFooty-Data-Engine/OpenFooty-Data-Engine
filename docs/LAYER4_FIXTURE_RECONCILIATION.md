@@ -99,3 +99,8 @@ records a 4–0 final. This is a held score conflict, not a corrected record.
 OpenFootball's current JSON fixture feed does not expose a provider-native fixture identifier. The normalized artifact preserves a generated fixture key and record hash, but these are not represented as source-native IDs. The reconciliation utility therefore accepts a missing `source_record_id` only when a stable `record_hash` or `fixture_id` is retained. It reports `source_record_id: null` and `source_record_id_kind: not_provided_by_source`; it never fabricates a provider identifier. A row without either a provider ID or a stable record reference is rejected.
 
 This change only relaxes the provenance requirement where the source itself supplies no identifier. It does not relax the exact-UTC kickoff rule: a local wall-clock time without a timezone remains `KICKOFF_UNVERIFIABLE`.
+
+
+## Fixture status must not be inferred from result availability
+
+The OpenLigaDB response currently exposes `matchIsFinished`, not a full fixture-state enum. A true value supports `completed`; a false value supports only `unknown`, not `scheduled`. The collector separately marks `future_kickoff_candidate` when the UTC kickoff is after retrieval time and the match is not marked finished. This is not a confirmed scheduled state. Postponed, cancelled and live states remain unclassified unless a source explicitly supplies them. OpenFootball's `result_not_reported` likewise means only that no result is reported; it is not a scheduled status.
