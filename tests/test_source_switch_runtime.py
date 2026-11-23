@@ -429,8 +429,10 @@ def test_openfootball_cli_on_reaches_mocked_git_source(tmp_path, monkeypatch):
     })
     calls = []
     monkeypatch.setattr(
-        OpenFootballGitSource, "fetch_json_file",
-        lambda self, path, ref="master": (calls.append((path, ref)) or {"name": "Example", "matches": []})
+        OpenFootballGitSource, "fetch_raw_file",
+        lambda self, path, ref="master": (
+            calls.append((path, ref)) or b'{"name":"Example","matches":[]}'
+        )
     )
     monkeypatch.setattr(OpenFootballGitSource, "source_url", staticmethod(lambda path, ref="master": "https://example.invalid/current.json"))
     monkeypatch.setattr(OpenFootballGitSource, "retrieved_at_utc", staticmethod(lambda: "2026-11-20T00:00:00Z"))
@@ -443,7 +445,7 @@ def test_openfootball_cli_on_reaches_mocked_git_source(tmp_path, monkeypatch):
     )
 
     cli.main()
-    assert calls == [("2026-27/example.json", "test")]
+    assert calls == [("2026-27/example.json", "test")]\n    staged = list((tmp_path / "data" / "observations").glob("*.json"))\n    assert len(staged) == 1\n    envelope = json.loads(staged[0].read_text(encoding="utf-8"))\n    assert envelope["canonical_ingestion"] is False\n    assert envelope["registry_source_id"] == "openfootball"
 
 
 def test_openligadb_cli_uses_general_collection_operation():
