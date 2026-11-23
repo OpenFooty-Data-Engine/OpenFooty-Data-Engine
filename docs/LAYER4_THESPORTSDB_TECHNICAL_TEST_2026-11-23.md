@@ -22,7 +22,7 @@ Saudi sample:
 - Event 2573411 — Al-Fateh vs Al-Riyadh, 26 November, API timestamp 14:25
 - Event 2573416 — Abha vs Al-Shabab, 26 November, API timestamp 15:05
 
-All three pairings and dates match the SPL's official revised Matchweek 13 schedule. The SPL PDF lists local Saudi times 20:30, 17:25 and 18:05 respectively, three hours ahead of the API times; this is consistent with the API's UTC timestamp convention. The official API time-zone documentation was not independently established in a first-party API specification, so the conversion remains a sample-level reconciliation, not a general assumption for every competition.
+All three pairings and dates match the SPL's official revised Matchweek 13 schedule. The SPL PDF lists local Saudi times 20:30, 17:25 and 18:05 respectively, three hours ahead of the API times; this is consistent with the API's UTC timestamp convention. TheSportsDB forum guidance from its staff states that strTime is UTC; the sample is also consistent with the official SPL local schedule at UTC+3. Because strTimezone is not populated and the formal API field contract does not clearly define every region/DST case, the conversion remains a sample-level reconciliation, not a general assumption for every competition.
 
 Serie B sample:
 - Event 2547796 — Benevento vs Empoli, 24 November, API timestamp 19:00
@@ -44,6 +44,7 @@ The service can provide useful rolling daily samples, but the tested free endpoi
 
 - API terms: https://www.thesportsdb.com/docs_terms_of_use.php
 - API documentation: https://www.thesportsdb.com/docs/api
+- TheSportsDB staff timezone guidance: https://www.thesportsdb.com/forum_topic.php?t=5871
 - Saudi official revised schedule: https://www.spl.com.sa/en/news/rsl-schedule-2026-27
 - Saudi official fixtures: https://www.spl.com.sa/en/fixtures-results
 - API endpoints are listed in `config/source_controls.json` and `docs/source_capability_matrix.v1.json`.
