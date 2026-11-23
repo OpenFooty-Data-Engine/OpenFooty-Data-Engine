@@ -76,11 +76,11 @@ def test_parser_preserves_missing_status_id_and_timezone_and_hashes_row():
     assert row["kickoff_local_time"] is None
     assert row["kickoff_timezone_id"] is None
     assert row["kickoff_utc"] is None
-    assert row["kickoff_time_quality"] == "placeholder_00_00"
+    assert row["kickoff_time_quality"] == "unverified_00_00"
     assert row["future_date_candidate"] is True
     assert row["fixture_id_basis"] == "generated_competition_season_home_away_hash"
     assert len(row["record_hash"]) == 64
-    assert summary["placeholder_00_00_count"] == 1
+    assert summary["unverified_00_00_count"] == 1
     assert summary["unknown_status_count"] == 1
 
 
