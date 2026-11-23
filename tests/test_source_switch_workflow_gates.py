@@ -24,7 +24,9 @@ def test_openfootapi_probe_is_gated_before_network_probe() -> None:
     assert "config/source_controls.json" in text
     assert '"openfootapi"' in text
     assert "if: steps.source_gate.outputs.enabled == 'true'" in text
-    assert text.index("Enforce OpenFootAPI manual switch and age eligibility") < text.index("Run bounded read-only public-demo target fixture probe")
+    assert text.index("Enforce OpenFootAPI manual switch and age eligibility") < text.index(
+        "Run bounded read-only public-demo target fixture probe"
+    )
 
 
 def test_openligadb_probe_is_gated_before_network_probe() -> None:
