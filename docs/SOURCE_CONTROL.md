@@ -54,3 +54,5 @@ Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks o
 ## Extending the controls
 
 Every adapter and workflow must check the global and individual source switches before network requests or writes. OFF must result in zero provider requests and no data writes. Training and prediction paths must also enforce model readiness. Do not add source-specific operation allowlists as a permission prerequisite.
+
+Canonical production ingestion is a production-promotion stage, not a source permission allowlist. It remains blocked until the source reaches `DOWNSTREAM_USE_APPROVED` after production data-readiness review. This does not restrict private collection, analysis, training or prediction when the relevant data-readiness checks pass.
