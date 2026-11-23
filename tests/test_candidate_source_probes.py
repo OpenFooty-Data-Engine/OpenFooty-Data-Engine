@@ -76,16 +76,6 @@ def test_candidate_source_probe_switch_off_sends_no_requests(
 def test_candidate_source_probe_on_reaches_mocked_transport(tmp_path, source_id, monkeypatch):
     config = config_for(tmp_path)
     calls = []
-    if source_id == "open-matchday":
-        with pytest.raises(source_control.SourceControlError, match="does not permit operation"):
-            candidate_source_probes.probe_source(
-                source_id,
-                tmp_path / "out",
-                opener=lambda *_args, **_kwargs: calls.append("unexpected request"),
-                control_path=config,
-            )
-        assert calls == []
-        return
     if source_id == "sportsapipro":
         monkeypatch.setenv("SPORTSAPI_PRO_API_KEY", "mock-key")
         monkeypatch.setattr(candidate_source_probes.time, "sleep", lambda _: None)

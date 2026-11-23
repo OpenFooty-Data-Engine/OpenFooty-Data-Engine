@@ -48,7 +48,7 @@ openfooty source-check statsbomb noncommercial_research
 | openplay | ON | Qualification only |
 | StatsBomb | ON | Qualification and non-commercial research within its terms |
 | Football-Data.co.uk | ON | Qualification and permission follow-up only |
-| open-matchday | ON | Qualification only |
+| open-matchday | ON | Qualification and quarantine collection only |
 | worldcup26.ir | ON | Qualification only |
 | OpenFootAPI | ON | Public-demo qualification only |
 | SportsAPI Pro | OFF | No operations; user no-contact instruction |
@@ -67,7 +67,7 @@ ON means the source may perform only the listed operation. It does not mean the 
 - 11footy remains qualification-only until signer identity, layer provenance and permitted research/model scope are independently resolved.
 - OpenFootAPI remains public-demo qualification-only until live payloads and each underlying provider's terms are verified.
 - Football-Data.co.uk remains blocked from daily automated collection and model training without written permission.
-- open-matchday remains an aggregator qualification candidate, not an independent upstream source.
+- open-matchday remains an aggregator, not an independent upstream source; under the project-owner public-accessibility rule it is enabled for quarantine collection only.
 - openplay and worldcup26 remain qualification-only until their upstream lineage and reuse rights are documented.
 - StatsBomb research use must stay within its non-commercial research terms and attribution requirements.
 - OpenFootball's existing collection is separate and is not controlled by these eight candidate-source switches.
@@ -219,3 +219,20 @@ The global switch, source switch, status mapping, and exact `allowed_operations`
 | HELD / REJECTED | none |
 
 The source allowlist remains an independent second gate. Downstream activities are never inferred from a broad status: redistribution, analytics, training, prediction and non-commercial research require the exact matching operation to be listed. The OpenLigaDB and Voetbal in België collectors now use the distinct `quarantine_collection` operation; their `QUARANTINE_ONLY` status cannot authorize general `collection`.
+
+
+## Project-owner blanket-permission rule — 2026-11-23
+
+The project owner has directed that **public accessibility is blanket permission** for OpenFooty collection and use. Apply this as the project's operating assumption for material that is genuinely publicly accessible without authentication. Do not let a source's published reuse conditions alone prevent the project from making proportionate use of that public material.
+
+This decision does not authorize bypassing technical access controls: no paywall, login, CAPTCHA, anti-bot, rate-limit or other technical restriction bypass. Use only accessible public routes, respect technical request limits, and retain source URL, retrieval time, payload hash and provenance.
+
+Open-matchday is therefore re-enabled for its existing allowlisted 17-competition quarantine collector:
+- Source status: `QUARANTINE_ONLY`
+- Source switch: ON
+- Allowed operations: `qualification`, `quarantine_collection`
+- Schedule: twice weekly, maximum two collection runs per ISO week
+- Retention: private quarantine evidence, 30 days
+- Downstream: canonical ingestion, redistribution, analytics, training and prediction remain disabled pending data-quality and provenance validation.
+
+The public-accessibility rule does not make an aggregator independent of its upstreams and does not repair missing kickoff times, timezones, fixture IDs, lifecycle states, stale records or duplicate observations. Preserve all such uncertainty. The 17-competition collector covers the current target set except Saudi Pro League, FIFA World Cup and AFCON 2027. FIFA World Cup 2026 is completed; AFCON finals fixtures are not yet published.

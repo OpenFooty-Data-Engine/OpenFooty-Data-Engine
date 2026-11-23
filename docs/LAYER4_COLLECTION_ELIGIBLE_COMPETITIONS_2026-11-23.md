@@ -37,7 +37,7 @@ OpenLigaDB also has Premier League and Bundesliga observations, but these overla
 - **ESPN:** the bounded accuracy sample passed 19/19 fixtures across Premier League, Ligue 1 and Primeira Liga, but this is not included in the eligibility count. The ESPN adapter remains quarantine-only and the source's applicable terms/automated-access rights have not been cleared for this project. Accuracy does not grant collection or downstream-use rights.
 - **Open-matchday:** held and disabled after the upstream ESPN/FixtureDownload terms audit; no fixture CSV collection is permitted.
 - **OpenFootAPI, TheSportsDB, SportsEvents24 and SportStatsAPI:** technical-test/discovery-only or rights/lineage unresolved; not counted.
-- **Spanish Segunda, Italian Serie B and French Ligue 2:** no currently eligible automated upcoming-fixture source. The inspected Football-Data.co.uk files contain completed results only; the Open-matchday CSVs are held; official federation/league sources remain discovery-only or held.
+- **Spanish Segunda, Italian Serie B and French Ligue 2:** no currently eligible automated upcoming-fixture source. The inspected Football-Data.co.uk files contain completed results only; the Open-matchday CSVs are available for quarantine collection; official federation/league schedules remain reconciliation references.
 - **Saudi Pro League:** official and third-party leads remain held or discovery-only because automated collection/reuse permission is not established.
 - **FIFA World Cup 2026:** completed; no upcoming fixtures expected.
 - **AFCON 2027:** finals schedule not yet published; qualifier fixtures are not finals fixtures.
@@ -60,3 +60,23 @@ Evidence references:
 - `docs/ESPN_FIXTURE_SOURCE_QUALIFICATION_2026-11-23.md`
 - `docs/LAYER4_OPENLIGADB_UEFA_ENDPOINT_RECHECK_2026-11-23.md`
 - `config/source_controls.json`
+
+
+## Superseding project-owner decision — public accessibility blanket permission (23 November 2026)
+
+The project owner has directed that public accessibility is blanket permission for OpenFooty use. This supersedes the earlier exclusion of Open-matchday based solely on its upstream published terms. The source is re-enabled for quarantine collection only; the existing technical no-bypass rule remains in force.
+
+**Updated collection-eligible target count: 17/20.** Open-matchday's existing allowlisted collector covers 17 target competitions: Premier League, Championship, La Liga, Segunda División, Bundesliga, 2. Bundesliga, Serie A, Serie B, Ligue 1, Ligue 2, UEFA Champions League, UEFA Europa League, UEFA Conference League, Eredivisie, Primeira Liga, Scottish Premiership and Turkish Süper Lig. These are collection-eligible in the narrow sense that the source-control gate permits `quarantine_collection`; this is not a claim of complete, accurate, fresh or independently corroborated fixture data.
+
+The three targets outside the collector are Saudi Pro League, FIFA World Cup and AFCON 2027. The 2026 World Cup is complete and has no upcoming fixtures; AFCON finals fixtures are awaiting publication. Saudi remains the next active coverage gap.
+
+### Quarantine and quality boundaries
+
+- No Open-matchday row is promoted to canonical ingestion or prediction by this decision.
+- The 23 November snapshot contained 290 Segunda fixtures, 260 Serie B fixtures and 191 Ligue 2 fixtures. The first two had no zero-time placeholders in that snapshot; Ligue 2 had 90/191 zero-time placeholders (47.1%).
+- The five-column CSV schema (`gw,date,time,home,away`) has no provider-native fixture ID, timezone identifier or explicit scheduled/postponed/cancelled status.
+- The publisher's upstream-source declarations must be retained as provenance metadata. Open-matchday remains an aggregator, not an independent corroborating source.
+- Official league calendars remain reconciliation references. Preserve conflicting or missing observations; do not silently infer kickoff times or lifecycle states.
+- Collector remains capped at two runs per ISO week and 30-day private quarantine retention. No direct upstream provider requests or technical access-control bypass is permitted.
+
+This 17/20 count replaces the earlier 11/20 count for collection eligibility only. Prediction readiness remains separately unapproved and requires field-level quality checks.

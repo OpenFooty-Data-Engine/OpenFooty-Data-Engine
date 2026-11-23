@@ -419,9 +419,12 @@
       "source_id": "open-matchday",
       "source_type": "aggregated_dataset",
       "control": {
-        "enabled": false,
-        "allowed_operations": [],
-        "rights_status": "UPSTREAM_RIGHTS_UNRESOLVED; AUTOMATED_COLLECTION_HELD"
+        "enabled": true,
+        "allowed_operations": [
+          "qualification",
+          "quarantine_collection"
+        ],
+        "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER; QUARANTINE_COLLECTION_ONLY"
       },
       "advertised_capabilities": [
         "fixtures_and_results_for_advertised_competition_catalogue",
@@ -497,14 +500,30 @@
             "home",
             "away"
           ],
-          "decision": "QUALIFICATION_PARTIAL",
+          "decision": "17_FILES_READ; 3417_ROWS_STRUCTURALLY_PARSED; QUARANTINE_QUALITY_REVIEW_PENDING",
           "limitations": [
-            "Source-hosted samples were not retained in OpenFooty; GitHub blob SHAs are identifiers, not SHA-256 payload hashes.",
             "No provider-native fixture IDs, timezone identifiers or explicit fixture statuses are present.",
             "Publisher documents fixed CET-1 times; 90 Ligue 2 rows use 00:00 placeholders.",
-            "Publisher's non-commercial attribution terms do not override upstream provider terms; row-level lineage is not established.",
+            "The publisher's declared upstream sources are preserved as provenance metadata; the project-owner public-accessibility rule permits public-source quarantine collection.",
             "No independent official-schedule reconciliation or completeness acceptance has been performed."
-          ]
+          ],
+          "full_17_competition_snapshot": {
+            "diagnostic": "diagnostics/open_matchday_17_competition_public_snapshot_screen_2026-11-23.json",
+            "fixture_rows": 3417,
+            "future_date_candidates_after_2026_11_23": 3410,
+            "zero_time_placeholders": 215,
+            "zero_time_breakdown": {
+              "ligue_1": 62,
+              "primeira_liga": 63,
+              "ligue_2": 90
+            },
+            "blank_time_rows": 0,
+            "duplicate_ordered_date_home_away_keys": 0,
+            "missing_date_rows": 0,
+            "missing_team_rows": 0,
+            "raw_payloads_retained": false,
+            "hash_note": "GitHub file blob IDs retained in diagnostic are SHA-1 object identifiers, not payload SHA-256 digests."
+          }
         },
         "upstream_terms_recheck_2026_11_23": {
           "publisher_disclaimer_url": "https://github.com/oladeeayo/open-matchday/blob/master/DISCLAIMER.md",
@@ -547,8 +566,8 @@
         },
         "quarantine_allowlist": {
           "configured_target_competition_count": 17,
-          "actual_expanded_capture_status": "PENDING_NEXT_ELIGIBLE_COLLECTION",
-          "next_eligible_collection_utc": "2026-11-30T05:17:00Z",
+          "actual_expanded_capture_status": "PENDING_NEXT_SCHEDULED_COLLECTION",
+          "next_eligible_collection_utc": "2026-11-26T05:17:00Z",
           "metadata_snapshots_required": [
             "LEAGUE_INDEX.md",
             "DISCLAIMER.md"
@@ -633,26 +652,26 @@
         "prediction_use": false,
         "partial_capture_behavior": "Per-file HTTP/transport/parse failures are recorded without discarding successful files; collection report and available raw/error evidence are written; command exits non-zero and workflow does not diff or advance the snapshot baseline.",
         "snapshot_baseline_guard": "Baseline is persisted only after a successful collection and successful offline diff.",
-        "status": "HELD; SCHEDULED FIXTURE CSV RETRIEVAL DISABLED"
+        "status": "QUARANTINE_COLLECTION_ENABLED; 17-TARGET EXPANDED CAPTURE PENDING"
       },
       "access_restrictions": [
-        "Publisher permits informational non-commercial use with attribution; attribution to open-matchday is required.",
-        "Publisher disclaimer states upstream provider terms remain applicable; ESPN and FixtureDownload restrictions are material and no upstream permission instrument is evidenced.",
+        "Project-owner operating rule treats publicly accessible source material as permitted for OpenFooty use.",
+        "No paywall, login, CAPTCHA, anti-bot, rate-limit or other technical access-control bypass.",
         "Only the 17 allowlisted 2026/27 fixture CSV files are collected; no results, odds, goals or match statistics are collected.",
         "QUARANTINE_ONLY: no canonical ingestion, redistribution, analytics, training or prediction use.",
-        "Maximum two collection runs per ISO week; GitHub raw repository only; no direct requests to ESPN, FixtureDownload or other upstream providers.",
+        "Maximum two collection runs per ISO week; GitHub raw repository only; no direct requests to upstream providers.",
         "Preserve missing status and timezone as unknown; 00:00 values are unverified placeholders."
       ],
       "freshness": {
-        "status": "EXPANDED_17_TARGET_CAPTURE_PENDING",
-        "evidence": "Publisher index confirms 17 of 20 target folders. Expanded collection is pending the next permitted run (2026-11-30T05:17:00Z); previous 741-row captures cover only the original three second-division CSVs."
+        "status": "17_COMPETITION_FILES_PRESENT; CURRENT_SNAPSHOT_SCREENED",
+        "evidence": "All 17 allowlisted 2026/27 CSVs were retrieved from the public repository on 23 November 2026. 3,417 rows parsed; 3,410 date candidates are later than 23 November; zero duplicate ordered date/home/away keys; 215 zero-time placeholders remain unresolved. This is a direct repository snapshot screen, not the scheduled private artifact run."
       },
       "provenance": {
-        "status": "UNRESOLVED; ROW_LEVEL_UPSTREAM_LINEAGE_ABSENT",
+        "status": "UPSTREAM_LINEAGE_DECLARED_AT_COMPETITION_LEVEL; ROW_LEVEL_LINEAGE_ABSENT",
         "blockers": [
-          "Publisher disclaimer makes upstream provider terms controlling; ESPN and FixtureDownload terms restrict automated extraction/storage without express written permission.",
+          "Aggregator is not an independent corroborating source.",
           "No row-level lineage identifies the upstream provider for each fixture.",
-          "No documented upstream permission instrument was present in the retained evidence."
+          "Missing fixture IDs, timezone identifiers and lifecycle statuses remain quality limitations."
         ]
       },
       "model_use": {
@@ -661,11 +680,10 @@
         "prediction": "BLOCKED"
       },
       "next_evidence": [
-        "Run expanded 17-target allowlist at the next eligible quarantine window and retain publisher metadata snapshots.",
-        "Verify all 17 files are present and schema-valid; preserve raw payload SHA-256 and per-competition errors.",
-        "Review per-competition upstream-source lists and exact source terms before any promotion.",
-        "Reconcile kickoff dates/times, statuses and duplicate identities against independent official schedules.",
-        "Keep all rows in quarantine; do not canonicalize, redistribute, train or predict."
+        "Run the integrated 17-target quarantine collector on the next scheduled window and retain raw payload SHA-256 hashes in its private artifact.",
+        "Reconcile all 17 competition files against official fixture schedules and verify kickoff/timezone semantics.",
+        "Test reschedule, postponement, cancellation, abandonment and duplicate-change detection.",
+        "Keep zero-time placeholder rows unresolved and keep all observations quarantined until quality gates pass."
       ],
       "evidence_refs": [
         "docs/SOURCE_REGISTER.md",
