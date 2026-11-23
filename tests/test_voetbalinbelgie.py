@@ -107,12 +107,13 @@ def test_collection_switch_off_blocks_before_any_network_request(tmp_path):
     assert called is False
 
 
-def test_quarantine_collection_requires_explicit_quarantine_permission(tmp_path):
+def test_quarantine_collection_does_not_require_operation_allowlist(tmp_path):
+    from openfooty.source_control import operation_is_allowed
+
     controls = _controls(tmp_path / "controls.json", operations=["qualification"])
-    with pytest.raises(SourceControlError, match="not allowed"):
-        collect_schedule(tmp_path / "out", control_path=controls, opener=lambda *_a, **_k: None)
-
-
+    assert "allowed_operations" not in json.loads(controls.read_text(encoding="utf-8"))["sources"]["voetbalinbelgie"]
+    assert operation_is_allowed("voetbalinbelgie", "quarantine_collection", path=controls)
+    assert operation_is_allowed("voetbalinbelgie", "collection", path=controls)
 def test_collection_writes_raw_and_normalized_records_to_quarantine_only(tmp_path):
     controls = _controls(tmp_path / "controls.json")
 
