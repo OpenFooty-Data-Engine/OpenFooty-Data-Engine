@@ -42,7 +42,7 @@ openfooty source-check statsbomb noncommercial_research
 | Source | Initial switch | Permitted operation |
 |---|---:|---|
 | 11footy | ON | Qualification only |
-| OpenLigaDB | ON | Qualification, quarantined collection, reconciliation |
+| OpenLigaDB | ON | Qualification and quarantine collection only |
 | OpenFootball | ON | Current-season collection and separate quarantine collection |
 | openplay | ON | Qualification only |
 | StatsBomb | ON | Qualification and non-commercial research within its terms |
@@ -50,10 +50,10 @@ openfooty source-check statsbomb noncommercial_research
 | open-matchday | ON | Qualification only |
 | worldcup26.ir | ON | Qualification only |
 | OpenFootAPI | ON | Public-demo qualification only |
-| SportsAPI Pro | ON | Bounded qualification only |
+| SportsAPI Pro | OFF | No operations; user no-contact instruction |
 | UEFA | ON | First-party UCL/UECL qualification only |
 | Voetbal in België | ON | Quarantine fixture collection only |
-| OpenLigaDB | ON | Quarantine fixture/result collection only |
+
 
 ON means the source may perform only the listed operation. It does not mean the source is approved for production, canonical ingestion, prediction, or training.
 
