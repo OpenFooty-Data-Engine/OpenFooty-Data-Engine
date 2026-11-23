@@ -67,3 +67,12 @@ The service can provide useful rolling daily samples, but the tested free endpoi
 Register as `TECHNICAL_TEST_ONLY` with qualification-only operations. Do not enable recurring collection, canonical ingestion, redistribution, analytics, training or prediction until the upstream lineage and rights for the exact data are established, fixture completeness is measured, and time/status semantics are independently verified.
 
 This test does not increase the project's discovery candidate or automated/collection-approved coverage counts. Layer 4 remains in progress.
+
+
+## Upstream rights review — API-Football-linked records
+
+The Premier League sample includes `idAPIfootball=1557469`. This is an upstream-lineage indicator, not evidence that TheSportsDB owns the underlying fixture data or has sublicensing authority.
+
+The current API-Sports/API-Football Terms of Service (`https://api-sports.io/terms`) state that API-Sports does not provide a licence for use and publication of its data in user applications, websites or products, and that users must request necessary licences or permissions from the competent authorities/rightsholders. The terms also state that sports data may be subject to rights or commercial restrictions imposed by leagues, federations and event organizers.
+
+TheSportsDB's permission to copy/modify API content is expressly subject to third-party rights. No sublicence or rights-holder permission instrument covering API-Football-linked records has been identified. Therefore this source remains `TECHNICAL_TEST_ONLY`, with qualification as its only allowed operation. No recurring collection, canonical ingestion, retention for model use, training, prediction or redistribution is authorized.
