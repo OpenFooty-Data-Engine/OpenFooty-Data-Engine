@@ -10,7 +10,11 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from .source_control import CONFIG_PATH as SOURCE_CONTROLS_PATH, operation_is_allowed, source_status
+from .source_control import (
+    CONFIG_PATH as SOURCE_CONTROLS_PATH,
+    operation_is_allowed,
+    source_status,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 CATALOGUE_PATH = ROOT / "config" / "openfootball_competitions.toml"
