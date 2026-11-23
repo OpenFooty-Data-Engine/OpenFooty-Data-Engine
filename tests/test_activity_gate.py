@@ -3,7 +3,7 @@ import json
 import pytest
 
 from openfooty.activity_gate import ActivityGateError, require_records_activity
-from openfooty.source_control import SourceControlError, operation_is_allowed
+from openfooty.source_control import operation_is_allowed
 
 
 def _controls(tmp_path, *, status="COLLECTION_APPROVED", operations=None):
