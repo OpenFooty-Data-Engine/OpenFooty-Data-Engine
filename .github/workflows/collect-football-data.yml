@@ -133,22 +133,23 @@ jobs:
           GITHUB_REF: ${{ github.ref }}
         run: |
           set -euo pipefail
-          IFS=$'\t' read -r report_dir report_id < <(python - <<'PY'
+          python - <<'PY'
           import json
           import os
           from openfooty.run_report_publication import prepare_durable_run_report
 
           report_json = "data/processed/run_" + os.environ["GITHUB_RUN_ID"] + ".json"
           report_markdown = "data/processed/run_" + os.environ["GITHUB_RUN_ID"] + ".md"
-          json_path, _ = prepare_durable_run_report(
+          prepare_durable_run_report(
               report_json, report_markdown, "publication", ref=os.environ["GITHUB_REF"]
           )
           report = json.loads(open(report_json, encoding="utf-8").read())
-          report_id = str(report["report_id"])
-          report_dir = json_path.parent.relative_to("publication").as_posix()
-          print(report_dir + chr(9) + report_id)
+          if str(report["report_id"]) != os.environ["GITHUB_RUN_ID"]:
+              raise ValueError("run report ID does not match GitHub run ID")
           PY
-          )
+          report_id="$GITHUB_RUN_ID"
+          report_date="$(python -c 'import json, datetime, os; value=json.load(open("data/processed/run_" + os.environ["GITHUB_RUN_ID"] + ".json", encoding="utf-8"))["generated_at_utc"]; print(datetime.datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(datetime.timezone.utc).strftime("%Y/%m/%d"))')"
+          report_dir="diagnostics/runs/$report_date"
           echo "Staged durable report: publication/$report_dir/run_$report_id.json"
           temp_dir="$(mktemp -d)"
           cp "publication/$report_dir/run_$report_id.json" "$temp_dir/"
