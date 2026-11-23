@@ -23,10 +23,6 @@ def _controls(path, *, enabled=True, operations=None):
         "sources": {
             "open-matchday": {
                 "enabled": enabled,
-                "allowed_operations": operations or [
-                    "qualification",
-                    "quarantine_collection",
-                ],
                 "rights_status": "TEST",
                 "status": "QUARANTINE_ONLY",
                 "approved_use_scope": "quarantine collection only",
