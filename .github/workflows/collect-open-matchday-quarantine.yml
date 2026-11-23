@@ -1,0 +1,68 @@
+name: Collect Open-matchday fixtures to quarantine
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "config/source_controls.json"
+      - "src/openfooty/open_matchday_quarantine.py"
+      - "src/openfooty/source_request_budget.py"
+      - ".github/workflows/collect-open-matchday-quarantine.yml"
+  schedule:
+    - cron: "17 5 * * 1"
+    - cron: "17 5 * * 4"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: open-matchday-quarantine-collection
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install OpenFooty
+        run: python -m pip install -e .
+      - name: Determine ISO week
+        id: week
+        run: echo "iso_week=$(date -u +%G-W%V)" >> "$GITHUB_OUTPUT"
+      - name: Restore weekly source request budget
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/openmatchday_request_budget.json
+          key: openmatchday-budget-${{ steps.week.outputs.iso_week }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            openmatchday-budget-${{ steps.week.outputs.iso_week }}-
+      - name: Reserve one of two weekly collection runs
+        id: budget
+        run: python -m openfooty.source_request_budget --source-id open-matchday --iso-week "${{ steps.week.outputs.iso_week }}" --max-runs-per-week 2 --state-file .cache/openmatchday_request_budget.json --github-output "$GITHUB_OUTPUT"
+      - name: Save weekly source request budget before network requests
+        if: steps.budget.outputs.allowed == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/openmatchday_request_budget.json
+          key: openmatchday-budget-${{ steps.week.outputs.iso_week }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Collect allowlisted 2026/27 fixture files to quarantine
+        if: steps.budget.outputs.allowed == 'true'
+        run: python -m openfooty.open_matchday_quarantine --output-dir data/quarantine/open-matchday
+      - name: Record exhausted weekly budget
+        if: steps.budget.outputs.allowed != 'true'
+        run: echo "Open-matchday collection skipped: the two-run ISO-week budget is exhausted. No source request was sent." >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload raw and normalized quarantine evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: open-matchday-quarantine-${{ github.run_id }}-${{ github.run_attempt }}
+          path: data/quarantine/open-matchday/
+          if-no-files-found: warn
+          retention-days: 30
