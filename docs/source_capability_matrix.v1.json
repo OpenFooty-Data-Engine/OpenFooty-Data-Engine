@@ -528,7 +528,7 @@
         "enabled": true,
         "allowed_operations": [
           "qualification",
-          "collection"
+          "quarantine_collection"
         ],
         "rights_status": "QUARANTINE_COLLECTION_ONLY; CANONICAL_INGESTION_AND_MODEL_USE_BLOCKED"
       },
@@ -606,7 +606,7 @@
         "enabled": true,
         "allowed_operations": [
           "qualification",
-          "collection"
+          "quarantine_collection"
         ],
         "rights_status": "COMMUNITY_MANUAL_SOURCE; QUARANTINE_COLLECTION_ONLY; MODEL_USE_BLOCKED"
       },
