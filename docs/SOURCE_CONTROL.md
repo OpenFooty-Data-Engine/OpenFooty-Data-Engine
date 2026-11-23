@@ -1,8 +1,8 @@
-# Manual source switches and rights gates
+# Manual source switches and model-readiness gates
 
 OpenFooty has one central control file: `config/source_controls.json`.
 
-The registry has a repository-wide `global.enabled` master switch plus an independent `enabled` switch for every candidate source. The global switch blocks every configured source when OFF; when ON, each individual switch and operation allowlist still applies. A switch controls whether collection/qualification work may run; it does **not** grant a licence, resolve upstream provenance, remove privacy restrictions, or promote quarantined records.
+The registry has a repository-wide `global.enabled` master switch plus an independent `enabled` switch for every candidate source. The global switch blocks every configured source when OFF; when ON, each individual switch and operation allowlist still applies. Under the project-owner policy, publicly accessible data may be used for private model training and prediction. These switches and allowlists are operational controls; they do not establish data quality, provenance completeness or model readiness.
 
 ## Commands
 
@@ -43,11 +43,11 @@ openfooty source-check statsbomb noncommercial_research
 |---|---:|---|
 | 11footy | ON | Qualification only |
 | OpenLigaDB | ON | Qualification and quarantine collection only |
-| ESPN | ON | Qualification and competition-scoped quarantine collection only (Premier League, Ligue 1, Primeira Liga) |
+| ESPN | ON | Qualification and competition-scoped quarantine collection; private model use after readiness checks and explicit operation enablement |
 | OpenFootball | ON | Current-season collection and separate quarantine collection |
 | openplay | ON | Qualification only |
 | StatsBomb | ON | Qualification and non-commercial research within its terms |
-| Football-Data.co.uk | ON | Qualification and permission follow-up only |
+| Football-Data.co.uk | ON | Qualification and permission follow-up; private model use after readiness checks |
 | open-matchday | ON | Qualification and quarantine collection only |
 | worldcup26.ir | ON | Qualification only |
 | OpenFootAPI | ON | Public-demo qualification only |
@@ -56,7 +56,7 @@ openfooty source-check statsbomb noncommercial_research
 | Voetbal in België | ON | Quarantine fixture collection only |
 
 
-ON means the source may perform only the listed operation. It does not mean the source is approved for production, canonical ingestion, prediction, or training.
+ON means the source may perform only the listed operation. Private training/prediction is permitted by the project policy, but it remains disabled until the relevant operation is explicitly allowlisted and the Model Data Readiness Gate passes.
 
 ## Safety behaviour
 
@@ -64,12 +64,12 @@ ON means the source may perform only the listed operation. It does not mean the 
 - ON does not bypass the `allowed_operations` list.
 - Rights/provenance status is displayed with each switch.
 - OpenLigaDB records remain provider-native and quarantined; existing competition and match-level holds remain in force.
-- 11footy remains qualification-only until signer identity, layer provenance and permitted research/model scope are independently resolved.
+- 11footy remains qualification-only until release integrity, signer identity and layer provenance are verified; the project policy permits model use, but the dataset is not yet model-ready.
 - OpenFootAPI remains public-demo qualification-only until live payloads and each underlying provider's terms are verified.
-- Football-Data.co.uk remains blocked from daily automated collection and model training without written permission.
+- Football-Data.co.uk remains subject to conservative public-access request limits; private model use is permitted by project policy once data quality passes and training/prediction operations are enabled.
 - open-matchday remains an aggregator, not an independent upstream source; under the project-owner public-accessibility rule it is enabled for quarantine collection only.
 - openplay and worldcup26 remain qualification-only until their upstream lineage and reuse rights are documented.
-- StatsBomb research use must stay within its non-commercial research terms and attribution requirements.
+- StatsBomb observations retain their dataset-specific provenance and attribution metadata; private model training/prediction is permitted by project policy after model-readiness checks.
 - OpenFootball's existing collection is separate and is not controlled by these eight candidate-source switches.
 
 ## Candidate source qualification
@@ -107,7 +107,7 @@ The central switch registry is implemented, but an ON/OFF setting is not the sam
 |---|---|---|
 | 11footy | Runtime-gated Python release downloader/metadata fetcher used by the workflow | Qualification only; every HTTP request checks global/source/operation gates |
 | OpenLigaDB | Collection/reconciliation CLI and read-only qualification probe | Quarantined observations and reconciliation only |
-| ESPN | `src/openfooty/adapters/espn.py` and manual quarantine workflow | Three independently checked competition feeds; no canonical ingestion or model use |
+| ESPN | `src/openfooty/adapters/espn.py` and manual quarantine workflow | Three independently checked competition feeds; model use is permitted by policy but remains disabled pending model-readiness checks |
 | OpenFootAPI | Public-demo qualification probe | Public-demo qualification only |
 | openplay | Bounded read-only README/data-dictionary qualification probe | Qualification metadata only; not a complete data adapter |
 | StatsBomb | Bounded read-only competitions catalogue probe | Qualification metadata only; event/lineup data adapter not yet implemented |
@@ -119,7 +119,7 @@ The scheduled Collect Football Data workflow continues to run the separate OpenF
 
 A source OFF must prevent new network retrieval through every applicable adapter/workflow. Offline audits of already archived evidence may remain available. As each adapter is added, its first network call and every write path must be guarded by require_source_operation or operation_is_allowed, with tests proving that OFF causes zero requests and no data writes.
 
-The manual GitHub Actions workflow updates only the selected source's enabled field. It does not modify allowed_operations, rights status, source provenance or verification state.
+The manual GitHub Actions workflow updates only the selected source's enabled field. It does not modify allowed_operations, source provenance or verification state.
 
 
 The P0 runtime boundaries have been tested at the request-gating/qualification layer. The latest bounded run (2026-11-20, Actions run 44732005430) returned HTTP 200 for StatsBomb (80 catalogue records) and open-matchday (280 fixture rows); openplay returned HTTP 404 on both attempted raw URLs; worldcup26 returned HTTP 500 on both fixtures and standings endpoints. These are endpoint observations, not rights or model-use approvals. OFF/no-call and ON/mock-call tests cover all four new remote probes and 11footy's release downloader/metadata requests. The Football-Data.co.uk local audit sends zero network requests. Full source-specific collection, normalization, lineage, freshness and prediction-readiness remain subsequent milestones and are not claimed complete.
