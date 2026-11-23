@@ -30,7 +30,8 @@ def build_skip_record(
     state = sources[source_id]
     global_enabled = bool(config.get("global", {}).get("enabled", True))
     source_enabled = bool(state.get("enabled", False))
-    required = []  # Legacy CLI input is accepted but no longer gates operations.\n    if forced_reason is not None:
+    required = []  # Legacy CLI input is accepted but no longer gates operations.
+    if forced_reason is not None:
         if forced_reason not in FORCED_SKIP_REASONS:
             raise ValueError(f"Unsupported forced skip reason: {forced_reason}")
         reason = forced_reason
