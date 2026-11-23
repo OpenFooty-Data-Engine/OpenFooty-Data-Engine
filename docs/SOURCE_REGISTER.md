@@ -6,6 +6,8 @@ OpenFooty project-owner policy: public accessibility is blanket permission for d
 
 Historical source reviews below preserve the evidence and publisher statements recorded at their review dates. Any earlier internal recommendation to obtain separate written rights approval solely for OpenFooty's private model training or prediction is superseded by the 24 November 2026 project-owner policy. Those reviews remain relevant for public accessibility, technical controls, request limits, source lineage, provenance, data quality, privacy, and separate redistribution/public-release decisions. Do not interpret this policy as changing external terms or law.
 
+Historical source reviews below preserve evidence and publisher statements recorded at their review dates. Any earlier recommendation to obtain separate approval for private model use is superseded by the 24 November 2026 rule: public accessibility = blanket permission. No per-source operation allowlist is required for private use; global/per-source switches, hard holds, technical access boundaries and model data-readiness safeguards remain. Public redistribution is separate.
+
 ## Candidate A — OpenFootball public-domain datasets
 
 - Repositories: https://github.com/openfootball/football.json, https://github.com/openfootball/england, https://github.com/openfootball/espana, https://github.com/openfootball/europe, https://github.com/openfootball/world, https://github.com/openfootball/worldcup
