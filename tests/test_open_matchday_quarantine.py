@@ -10,6 +10,7 @@ from openfooty.open_matchday_quarantine import (
     parse_fixture_csv,
 )
 from openfooty.source_control import SourceControlError
+from openfooty.open_matchday_snapshot_diff import compare_snapshots
 
 
 def _controls(path, *, enabled=True, operations=None):
@@ -184,6 +185,11 @@ def test_collects_only_three_allowlisted_fixture_files_to_quarantine(tmp_path):
     assert payload["training_use_authorized"] is False
     assert payload["redistribution_authorized"] is False
     assert payload["storage_boundary"] == "quarantine_only"
+    diff = compare_snapshots(payload, payload)
+    assert diff["baseline_available"] is True
+    assert diff["change_counts"]["unchanged_fixture_count"] == 3
+    assert diff["change_counts"]["changed_fixture_count"] == 0
+    assert diff["review_required"] is False
     assert len(list((tmp_path / "out" / "raw").glob("*.csv"))) == 3
     assert all(row["status"] == "unknown" for row in payload["fixtures"])
 
