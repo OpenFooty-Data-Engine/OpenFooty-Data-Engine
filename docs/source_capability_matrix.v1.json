@@ -871,12 +871,12 @@
       "source_id": "voetbalinbelgie",
       "source_type": "independently_maintained_manual_reporting_publisher",
       "control": {
-        "enabled": true,
+        "enabled": false,
         "allowed_operations": [
           "qualification",
-          "quarantine_collection"
+          "permission_followup"
         ],
-        "rights_status": "QUARANTINE_COLLECTION_ONLY; CANONICAL_INGESTION_AND_MODEL_USE_BLOCKED"
+        "rights_status": "HOLD_PUBLISHER_API_PERMISSION; AUTOMATED_COLLECTION_NOT_AUTHORIZED"
       },
       "advertised_capabilities": [
         "Belgian amateur first_team_fixtures",
@@ -908,16 +908,18 @@
       "implementation": {
         "adapter": "HTML match-row parser and quarantined collection adapter",
         "qualification": "Live probes for publisher provenance, API description, both club pages, and the full competition schedule page",
-        "collection": "Public competition page parsed to stable event IDs, team names, local kickoff and UTC kickoff; raw HTML and normalized records stored in quarantine",
+        "collection": "Disabled. The prior 2026-11-23 snapshot remains historical quarantine evidence only; no further automated retrieval or storage until a dedicated publisher API key and appropriate permission are obtained.",
         "canonical_ingestion": false,
-        "status": "quarantine_collection_enabled_canonical_and_model_gates_blocked"
+        "status": "source_switch_off_permission_required"
       },
       "access_restrictions": [
-        "Public club and methodology pages; REST API advertised but no endpoint contract published."
+        "Publisher robots.txt explicitly prohibits automated, repeated, bulk or commercial collection for applications/products/services without a dedicated API key.",
+        "Publisher API page says free API access is for football clubs publishing their own results; other/commercial use must request a quote.",
+        "No public API endpoint contract was supplied or independently qualified."
       ],
       "freshness": {
-        "status": "LIVE_FETCH_AND_QUARANTINE_COLLECTOR_TESTED",
-        "evidence": "Live competition page returned current fixtures; hourly refresh workflow will capture snapshots and raw hashes."
+        "status": "PRIOR_SNAPSHOT_ONLY_AUTOMATED_COLLECTION_BLOCKED",
+        "evidence": "One historical page snapshot was captured on 2026-11-23 before the robots.txt/API requirements were reviewed; no further scheduled collection is authorized."
       },
       "provenance": {
         "status": "INDEPENDENT_MANUAL_REPORTING_PROCESS_VERIFIED_PROVIDER_LINEAGE_UNKNOWN",
@@ -930,11 +932,9 @@
         "reason": "One fixture sample is corroborated, but the API contract, coverage, freshness, stable IDs and provider-specific independence are not yet established."
       },
       "next_evidence": [
-        "Run hourly quarantine collection and measure changes/freshness",
-        "Expand competition discovery beyond First division Voetbal Vlaanderen, Men 2026/27",
-        "Validate match results, forfeits, postponed fixtures and event status across a larger sample",
-        "Reconcile source event IDs and same-event values against SportsAPI Pro before asserting provider independence",
-        "Keep canonical ingestion and model use disabled until independent-source lineage is established"
+        "Request the publisher's dedicated API access and written scope/quote at info@voetbalinbelgie.be.",
+        "Review the API contract, permitted storage/use, request limits and data lineage before any credentialed integration.",
+        "Keep source switch OFF until access and rights conditions are documented; then run bounded qualification only."
       ],
       "evidence_refs": [
         "https://www.voetbalinbelgie.be/en/competities/",
