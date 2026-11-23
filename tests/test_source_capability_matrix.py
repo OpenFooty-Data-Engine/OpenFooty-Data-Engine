@@ -171,8 +171,8 @@ def test_open_matchday_is_enabled_for_quarantine_collection_under_public_access_
     assert "2026/27 Saudi Pro League" not in configured["source_register"]["competitions_covered"]
     assert observed["observed_evidence"]["quarantine_allowlist"]["configured_target_competition_count"] == 17
     assert observed["implementation"]["canonical_ingestion"] is False
-    assert observed["model_use"]["training"] == "BLOCKED"
-    assert observed["model_use"]["prediction"] == "BLOCKED"
+    assert observed["model_use"]["training"] == "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT"
+    assert observed["model_use"]["prediction"] == "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT"
 
 
 def test_saudi_and_afcon_sources_keep_their_current_operation_gates():
