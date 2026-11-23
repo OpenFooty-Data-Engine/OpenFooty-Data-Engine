@@ -53,8 +53,5 @@ def test_unknown_forced_skip_reason_is_rejected():
 @pytest.mark.parametrize("status", ["HELD", "REJECTED"])
 def test_lifecycle_label_never_creates_a_skip_record(tmp_path, status):
     config = _config(status=status)
-    record = build_skip_record("sample", "collection", config=config)
-    assert record["reason"] == "SOURCE_SWITCH_OFF" if not config["sources"]["sample"]["enabled"] else record["provider_requests_attempted"] == 0
-    if config["sources"]["sample"]["enabled"]:
-        with pytest.raises(ValueError, match="refusing to write a false skip record"):
-            build_skip_record("sample", "collection", config=config)
+    with pytest.raises(ValueError, match="refusing to write a false skip record"):
+        build_skip_record("sample", "collection", config=config)
