@@ -1364,3 +1364,10 @@ Machine-readable evidence: diagnostics/layer4_openligadb_2bundesliga_recheck_202
 ## OpenLigaDB UEFA endpoint recheck — 23 November 2026
 
 Fixed the Champions League 2026/27 endpoint shortcut from `ucl` (empty response) to the live catalogue's `ucl2026`. The corrected feed is still incomplete for current upcoming fixtures (32 rows, one group, zero future candidates; last updated 27 August). Europa League Matchday 5 and Conference League Matchday 4 each matched UEFA's official pairings and UTC kickoff times 18/18, but the sample rows have older update timestamps (14 September and 12 October respectively). The collector remains quarantine-only; no source promotion or canonical ingestion. Layer 4 remains IN PROGRESS. See `docs/LAYER4_OPENLIGADB_UEFA_ENDPOINT_RECHECK_2026-11-23.md`.
+
+
+## Layer 4 collection-eligible competition count — 23 November 2026
+
+A strict source-control audit now records **11/20 collection-eligible target competitions** in `docs/LAYER4_COLLECTION_ELIGIBLE_COMPETITIONS_2026-11-23.md`: eight current-season OpenFootball targets under its CC0 collection approval, plus three unique targets added by OpenLigaDB's ODbL quarantine collector (2. Bundesliga, Europa League and Conference League). OpenLigaDB Premier League/Bundesliga observations overlap existing targets and do not add to the count. The corrected UCL endpoint is incomplete and is excluded.
+
+This is collection eligibility only, not verified or prediction-ready coverage. Competition-specific OpenFootball kickoff/pairing conflicts remain held; OpenLigaDB remains quarantine-only with model use blocked. ESPN's 19/19 fixture accuracy sample is excluded from the count because automated-access/reuse rights are not cleared. Other technical-test, discovery-only, held and disabled feeds are excluded. **Layer 4 remains IN PROGRESS.**
