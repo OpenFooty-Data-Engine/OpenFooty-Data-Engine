@@ -36,6 +36,7 @@ jobs:
           config = json.loads(Path("config/source_controls.json").read_text())
           state = config["sources"]["openfootapi"]
           eligible = os.environ.get("OPENFOOTAPI_18_PLUS_CONFIRMED", "").lower() == "true"
+          source_allowed = bool(config.get("global", {}).get("enabled", True) and state.get("enabled") and "qualification" in state.get("allowed_operations", []))
           enabled = bool(source_allowed and eligible)
           with open(os.environ["GITHUB_OUTPUT"], "a") as output:
               output.write("enabled=" + str(enabled).lower() + chr(10))
@@ -73,7 +74,7 @@ jobs:
           state = config["sources"]["openfootapi"]
           eligible = os.environ.get("OPENFOOTAPI_18_PLUS_CONFIRMED", "").lower() == "true"
           source_allowed = bool(config.get("global", {}).get("enabled", True) and state.get("enabled") and "qualification" in state.get("allowed_operations", []))
-          reason = "SKIPPED_18_PLUS_ELIGIBILITY_NOT_CONFIRMED" if source_enabled and not eligible else "SKIPPED_SOURCE_SWITCH_OFF_OR_OPERATION_NOT_ALLOWED"
+          reason = "SKIPPED_18_PLUS_ELIGIBILITY_NOT_CONFIRMED" if source_allowed and not eligible else "SKIPPED_SOURCE_SWITCH_OFF_OR_OPERATION_NOT_ALLOWED"
           record = {
               "source_id": "openfootapi",
               "operation": "qualification",
