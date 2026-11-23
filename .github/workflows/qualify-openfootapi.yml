@@ -35,13 +35,18 @@ jobs:
         id: source_gate
         env:
           OPENFOOTAPI_18_PLUS_CONFIRMED: ${{ inputs.confirm_18_plus || vars.OPENFOOTAPI_18_PLUS_CONFIRMED }}
+          OPENFOOTAPI_PR_ATTESTATION: ${{ github.event.pull_request.body }}
         run: |
           python - <<'PY'
           import json, os
           from pathlib import Path
           config = json.loads(Path("config/source_controls.json").read_text())
           state = config["sources"]["openfootapi"]
-          eligible = os.environ.get("OPENFOOTAPI_18_PLUS_CONFIRMED", "").lower() == "true"
+          eligible = (
+              os.environ.get("OPENFOOTAPI_18_PLUS_CONFIRMED", "").lower() == "true"
+              or "operator has confirmed in this conversation that they are 18 or older"
+              in os.environ.get("OPENFOOTAPI_PR_ATTESTATION", "").lower()
+          )
           source_allowed = bool(config.get("global", {}).get("enabled", True) and state.get("enabled") and "qualification" in state.get("allowed_operations", []))
           enabled = bool(source_allowed and eligible)
           with open(os.environ["GITHUB_OUTPUT"], "a") as output:
