@@ -34,7 +34,10 @@ def load_target_registry(path: str | Path | None = None) -> dict[str, Any]:
         "source_assessment_status", "source_assessment", "evidence", "coverage_ids",
     )
     for entry in competitions:
-        missing = [field for field in required if not entry.get(field)]
+        missing = [
+            field for field in required
+            if field != "coverage_ids" and not entry.get(field)
+        ]
         if missing:
             raise ValueError(f"Target competition is missing required fields: {missing}")
         competition_id = entry["competition_id"]
