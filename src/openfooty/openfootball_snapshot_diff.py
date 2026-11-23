@@ -74,6 +74,21 @@ def build_snapshot(observations_dir: str | Path) -> dict[str, Any]:
             raise ValueError(
                 f"Conflicting latest OpenFootball payloads for competition {competition_id}"
             )
+        latest_signatures = {
+            json.dumps(
+                {
+                    "source_url": item["source_url"],
+                    "season_id": item["season_id"],
+                    "normalized_records": item["normalized_records"],
+                },
+                sort_keys=True,
+            )
+            for item in latest
+        }
+        if len(latest_signatures) != 1:
+            raise ValueError(
+                f"Conflicting same-time OpenFootball observations for competition {competition_id}"
+            )
         envelope = sorted(latest, key=lambda item: item["_observation_path"])[-1]
         season_ids = {item["season_id"] for item in envelopes}
         if len(season_ids) != 1:
@@ -88,6 +103,8 @@ def build_snapshot(observations_dir: str | Path) -> dict[str, Any]:
             {
                 "retrieved_at_utc": item["retrieved_at_utc"],
                 "payload_sha256": item["payload_sha256"],
+                "source_url": item["source_url"],
+                "observation_path": item["_observation_path"],
             }
             for item in sorted(envelopes, key=lambda item: item["retrieved_at_utc"])
         ]
