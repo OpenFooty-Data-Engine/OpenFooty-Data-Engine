@@ -6,8 +6,7 @@ def test_baseline_seed_workflow_uses_retained_artifact_without_provider_requests
         ".github/workflows/seed-open-matchday-snapshot-baseline.yml"
     ).read_text(encoding="utf-8")
     assert "workflow_dispatch:" in workflow
-    assert "  push:" in workflow
-    assert ".github/workflows/seed-open-matchday-snapshot-baseline.yml" in workflow
+    assert "  push:" not in workflow
     assert "artifact-ids: 14826163565" in workflow
     assert "run-id: 45192774626" in workflow
     assert "actions: read" in workflow
