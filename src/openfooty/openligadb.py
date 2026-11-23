@@ -91,7 +91,12 @@ def normalize_match(match: dict, *, expected_shortcut: str) -> dict:
         "kickoff_local": match.get("matchDateTime"),
         "timezone_id": match.get("timeZoneID"),
         "kickoff_utc": kickoff_utc,
-        "status": "completed" if match["matchIsFinished"] else "scheduled",
+        "status": "completed" if match["matchIsFinished"] else "unknown",
+        "status_basis": (
+            "match_is_finished_true"
+            if match["matchIsFinished"]
+            else "match_is_finished_false_status_unclassified"
+        ),
         "match_is_finished": match["matchIsFinished"],
         "full_time_score": _final_score(results) if match["matchIsFinished"] else None,
         "match_results": results,
@@ -121,13 +126,18 @@ def collect_seasons(
     *,
     control_path: str | Path | None = None,
     opener: Callable = urlopen,
+    retrieved_at: datetime | None = None,
 ) -> dict:
     """Collect supported 2026/27 competitions to quarantine, never canonical storage."""
     control = control_path or source_control.CONFIG_PATH
     source_control.require_source_operation(SOURCE_ID, "quarantine_collection", path=control)
     output = Path(output_dir)
     output.mkdir(parents=True, exist_ok=True)
-    now = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+    retrieved_at = retrieved_at or datetime.now(timezone.utc)
+    if retrieved_at.tzinfo is None or retrieved_at.utcoffset() is None:
+        raise ValueError("retrieved_at must be timezone-aware")
+    retrieved_at = retrieved_at.astimezone(timezone.utc)
+    now = retrieved_at.isoformat().replace("+00:00", "Z")
     normalized: list[dict] = []
     summaries: list[dict] = []
 
@@ -146,7 +156,17 @@ def collect_seasons(
         ids = [item["source_event_id"] for item in rows]
         if len(ids) != len(set(ids)):
             raise ValueError(f"OpenLigaDB {name} contains duplicate match IDs")
-        finished = sum(item["match_is_finished"] for item in rows)
+        completed = sum(item["match_is_finished"] for item in rows)
+        for row in rows:
+            kickoff = datetime.fromisoformat(row["kickoff_utc"].replace("Z", "+00:00"))
+            row["future_kickoff_candidate"] = (
+                not row["match_is_finished"] and kickoff > retrieved_at
+            )
+            row["future_kickoff_candidate_basis"] = (
+                "kickoff_utc_after_retrieval_and_match_is_finished_false"
+            )
+        not_finished = len(rows) - completed
+        future_candidates = sum(row["future_kickoff_candidate"] for row in rows)
         summaries.append(
             {
                 "competition": name,
@@ -154,8 +174,11 @@ def collect_seasons(
                 "record_count": len(rows),
                 "unique_match_ids": len(set(ids)),
                 "duplicate_match_ids": len(ids) - len(set(ids)),
-                "finished_count": finished,
-                "scheduled_count": len(rows) - finished,
+                "completed_count": completed,
+                "not_finished_count": not_finished,
+                "unknown_status_count": not_finished,
+                "future_kickoff_candidate_count": future_candidates,
+                "past_or_current_not_finished_count": not_finished - future_candidates,
                 "score_record_count": sum(item["full_time_score"] is not None for item in rows),
                 "goal_record_count": sum(bool(item["goals"]) for item in rows),
                 "raw_file": raw_path.name,
@@ -187,6 +210,11 @@ def collect_seasons(
         "competition_count": len(summaries),
         "fixture_count": len(normalized),
         "unique_source_event_ids": len(set(all_event_ids)),
+        "fixture_status_semantics": {
+            "completed": "matchIsFinished=true",
+            "unknown": "matchIsFinished=false; scheduled/postponed/cancelled/live are not distinguished by the observed API fields",
+            "future_kickoff_candidate": "kickoff_utc is after retrieved_at_utc and matchIsFinished=false; this is not a confirmed scheduled status",
+        },
         "competitions": summaries,
         "fixtures": normalized,
         "canonical_ingestion": False,
@@ -204,6 +232,10 @@ def collect_seasons(
         "competition_count": len(summaries),
         "fixture_count": len(normalized),
         "unique_source_event_ids": report["unique_source_event_ids"],
+        "completed_count": sum(item["completed_count"] for item in summaries),
+        "not_finished_count": sum(item["not_finished_count"] for item in summaries),
+        "future_kickoff_candidate_count": sum(item["future_kickoff_candidate_count"] for item in summaries),
+        "unknown_status_count": sum(item["unknown_status_count"] for item in summaries),
         "canonical_ingestion": False,
         "prediction_use_authorized": False,
         "training_use_authorized": False,
