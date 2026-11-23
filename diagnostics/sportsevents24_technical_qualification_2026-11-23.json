@@ -4,17 +4,20 @@
   "review_date": "2026-11-23",
   "source": "SportsEvents24 anonymous beta API",
   "api_version": "1.2.0-beta",
-  "data_requests_attempted": 11,
+  "data_requests_attempted": 16,
   "catalogue_queries": [
-    "GB",
-    "EN",
-    "ES",
-    "DE",
-    "IT",
-    "FR",
-    "PT",
-    "NL",
-    "SA"
+    "GB limit50",
+    "EN limit50",
+    "ES limit50",
+    "DE limit50",
+    "IT limit50",
+    "FR limit50",
+    "PT limit50",
+    "NL limit50",
+    "SA limit50",
+    "ES limit100",
+    "IT limit100",
+    "FR limit100"
   ],
   "catalogue_targets_observed": [
     "Premier League 2026/2027",
@@ -26,7 +29,8 @@
     "Ligue 2 2026/2027",
     "Eredivisie 2026/2027",
     "Keuken Kampioen Divisie 2026/27",
-    "Roshn Saudi League 2026/27"
+    "Roshn Saudi League 2026/27",
+    "Ligue 2 BKT 2026/2027"
   ],
   "pagination_complete": false,
   "premier_league": {
@@ -79,8 +83,48 @@
     "Saudi sample updatedAt was 13 days old at review time.",
     "Tournament catalogue pagination was not completed; first-page absence does not prove lack of coverage.",
     "Anonymous quota accounting was inconsistent between per-response usage objects and a later account endpoint read.",
-    "Saudi catalogue returned both Roshn Saudi League and Saudi Pro League labels, so duplicate/alias tournament IDs require reconciliation."
+    "Saudi catalogue returned both Roshn Saudi League and Saudi Pro League labels, so duplicate/alias tournament IDs require reconciliation.",
+    "Ligue 2 sample was 2/2 against official LFP schedule, but both timezone-confidence values were null and one event updatedAt was 22 days old.",
+    "The updated_since test surfaced a recent reschedule but does not provide a deletion/cancellation feed."
   ],
   "decision": "TECHNICAL_TEST_ONLY; qualification-only; no raw fixture retention, recurring collection, canonical ingestion, redistribution, analytics, training or prediction approved",
-  "raw_payload_retention": "No raw event payloads retained. Only aggregate counts and observed field-quality summaries are stored."
+  "raw_payload_retention": "No raw event payloads retained. Only aggregate counts and observed field-quality summaries are stored.",
+  "ligue2": {
+    "tournament_id": 101,
+    "tournament": "Ligue 2 BKT 2026/2027",
+    "sample_rows": 2,
+    "fixture_pairings": [
+      "FC Nantes–Grenoble Foot 38",
+      "FC Sochaux-Montbéliard–USL Dunkerque"
+    ],
+    "official_schedule_pairing_date_time_matches": 2,
+    "official_local_kickoff": "20:45 Europe/Paris",
+    "api_utc_kickoff": "19:45Z",
+    "timezone_identifier": "Europe/Paris",
+    "timezone_confidence": {
+      "null": 2
+    },
+    "updated_at_utc": [
+      "2026-11-18T12:26:46.556632Z",
+      "2026-11-01T15:46:15.283421Z"
+    ],
+    "official_sources": [
+      "https://ligue1.com/fr/articles/l1_article_6073-j13-nantes-grenoble-decale-l2-2627",
+      "https://ligue1.com/fr/articles/l1_article_5891-"
+    ],
+    "note": "Both fixtures match the LFP's official J13 programming; no raw payloads retained."
+  },
+  "incremental_update_test": {
+    "tournament_id": 101,
+    "updated_since": "2026-11-16T00:00:00Z",
+    "rows_returned": 1,
+    "returned_fixture": "FC Nantes–Grenoble Foot 38",
+    "returned_updated_at_utc": "2026-11-18T12:26:46.556632Z",
+    "official_reschedule_notice_date": "2026-11-16",
+    "official_rescheduled_local_kickoff": "20:45 Europe/Paris",
+    "older_sochaux_record_returned": false,
+    "deletion_or_cancellation_feed": false,
+    "raw_payload_retained": false,
+    "note": "The documented updated_since filter surfaced the recent reschedule; it does not detect removals/cancellations."
+  }
 }
