@@ -21,6 +21,8 @@ def make_config(tmp_path):
                 "enabled": True,
                 "allowed_operations": ["qualification"],
                 "rights_status": "HOLD",
+                "status": "TECHNICAL_TEST_ONLY",
+                "approved_use_scope": "qualification only",
             }
         },
     }))
@@ -82,3 +84,21 @@ def test_openligadb_collection_is_allowed_while_reconciliation_stays_blocked():
     require_source_operation("openligadb", "collection", path=controls)
     with pytest.raises(SourceControlError, match="not allowed"):
         require_source_operation("openligadb", "reconciliation", path=controls)
+
+
+def test_invalid_source_status_fails_closed(tmp_path):
+    path = make_config(tmp_path)
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    payload["sources"]["example"]["status"] = "UNRESTRICTED"
+    path.write_text(json.dumps(payload), encoding="utf-8")
+    with pytest.raises(ValueError, match="Invalid or missing source status"):
+        source_status("example", path=path)
+
+
+def test_missing_source_status_fails_closed(tmp_path):
+    path = make_config(tmp_path)
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    del payload["sources"]["example"]["status"]
+    path.write_text(json.dumps(payload), encoding="utf-8")
+    with pytest.raises(ValueError, match="Invalid or missing source status"):
+        source_status("example", path=path)
