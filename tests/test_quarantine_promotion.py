@@ -67,13 +67,13 @@ def test_quarantine_retains_exact_raw_bytes_and_provenance(tmp_path):
     assert envelope["prediction_use_authorized"] is False
 
 
-def test_current_openfootball_permissions_block_canonical_promotion(tmp_path):
+def test_public_openfootball_source_can_promote_without_lifecycle_approval(tmp_path):
     controls = _controls(tmp_path / "controls.json")
     record = _record()
-    with pytest.raises(PromotionError, match="blocked"):
-        validate_promotion_batch(
-            {"competitions": [record]}, {"competitions": []}, control_path=str(controls)
-        )
+    decision = validate_promotion_batch(
+        {"competitions": [record]}, {"competitions": []}, control_path=str(controls)
+    )
+    assert decision["authorized"] is True
 
 
 def test_mixed_or_unknown_sources_fail_whole_promotion_batch(tmp_path):
@@ -102,9 +102,13 @@ def test_conflicting_canonical_key_is_never_silently_overwritten(tmp_path):
         )
 
 
-def test_promotion_verifies_raw_hash_and_writes_nothing_when_denied(tmp_path):
+def test_promotion_verifies_raw_hash_before_writing_when_source_switch_is_off(tmp_path):
     staging = QuarantineStore(tmp_path / "staging")
     raw = b'{"matches":[]}'
+    controls = _controls(tmp_path / "controls.json")
+    payload = json.loads(controls.read_text(encoding="utf-8"))
+    payload["sources"]["openfootball"]["enabled"] = False
+    controls.write_text(json.dumps(payload), encoding="utf-8")
     envelope = staging.retain(
         provider_source_id="openfootball_football_json",
         source_url="https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
@@ -121,7 +125,7 @@ def test_promotion_verifies_raw_hash_and_writes_nothing_when_denied(tmp_path):
             raise AssertionError("unauthorized promotion must not write")
     with pytest.raises(PromotionError, match="blocked"):
         promote_staged_observations(
-            [envelope], EmptyStore(), staging_root=tmp_path / "staging"
+            [envelope], EmptyStore(), staging_root=tmp_path / "staging", control_path=str(controls)
         )
     assert (tmp_path / "staging" / envelope["raw_payload_path"]).read_bytes() == raw
 
