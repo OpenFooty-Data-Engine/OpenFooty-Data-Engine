@@ -80,7 +80,8 @@ def build_run_report(
         sources.append({
             "source_id": source_id,
             "enabled": enabled,
-            "project_permission": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION",\n            "rights_status": str(config.get("rights_status", "UNSPECIFIED")),
+            "project_permission": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION",
+            "rights_status": str(config.get("rights_status", "UNSPECIFIED")),
         })
 
     steps = []
