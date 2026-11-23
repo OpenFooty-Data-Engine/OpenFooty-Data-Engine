@@ -159,3 +159,12 @@ def test_missing_source_record_id_without_stable_reference_is_rejected():
 
     with pytest.raises(ValueError, match="source_record_id or a stable record_hash/fixture_id"):
         reconcile_fixture_sets([row], [fixture("openligadb", "86528")])
+
+
+def test_non_string_source_record_id_is_rejected():
+    row = fixture("openfootball", "unused")
+    row["source_record_id"] = 123
+    row["fixture_id"] = "openfootball:fixture:stable-generated-key"
+
+    with pytest.raises(ValueError, match="source_record_id must be a string or null"):
+        reconcile_fixture_sets([row], [fixture("openligadb", "86528")])
