@@ -25,18 +25,21 @@ jobs:
     steps:
       - name: Check out engine
         uses: actions/checkout@v4
-      - name: Enforce OpenFootAPI manual switch
+      - name: Enforce OpenFootAPI manual switch and age eligibility
         id: source_gate
+        env:
+          OPENFOOTAPI_18_PLUS_CONFIRMED: ${{ vars.OPENFOOTAPI_18_PLUS_CONFIRMED }}
         run: |
           python - <<'PY'
           import json, os
           from pathlib import Path
           config = json.loads(Path("config/source_controls.json").read_text())
           state = config["sources"]["openfootapi"]
-          enabled = bool(config.get("global", {}).get("enabled", True) and state.get("enabled") and "qualification" in state.get("allowed_operations", []))
+          eligible = os.environ.get("OPENFOOTAPI_18_PLUS_CONFIRMED", "").lower() == "true"
+          enabled = bool(config.get("global", {}).get("enabled", True) and state.get("enabled") and "qualification" in state.get("allowed_operations", []) and eligible)
           with open(os.environ["GITHUB_OUTPUT"], "a") as output:
               output.write("enabled=" + str(enabled).lower() + chr(10))
-          print("OpenFootAPI switch: " + ("ON" if enabled else "OFF"))
+          print("OpenFootAPI switch: " + ("ON" if enabled else "OFF or 18+ eligibility not confirmed"))
           PY
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -54,7 +57,7 @@ jobs:
         if: always() && steps.source_gate.outputs.enabled == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: openfootapi-target-fixture-qualification-\${{ github.run_id }}
+          name: openfootapi-target-fixture-qualification-${{ github.run_id }}
           path: data/qualification/openfootapi/
           if-no-files-found: error
           retention-days: 90
@@ -67,7 +70,7 @@ jobs:
         if: always() && steps.source_gate.outputs.enabled != 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: openfootapi-switch-skip-\${{ github.run_id }}
+          name: openfootapi-switch-skip-${{ github.run_id }}
           path: data/source-switch-skips/*.json
           if-no-files-found: error
           retention-days: 90
