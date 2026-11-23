@@ -1,6 +1,11 @@
 """Fail-closed preflight contract for prediction-model fixture requests."""
 from __future__ import annotations
-import argparse, json, os, re, sys, tomllib
+import argparse
+import json
+import os
+import re
+import sys
+import tomllib
 from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any
