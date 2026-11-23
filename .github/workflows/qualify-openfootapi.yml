@@ -4,12 +4,12 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "41 6 * * 0"
-  push:
-    branches: [main]
+  pull_request:
     paths:
       - "src/openfooty/openfootapi_probe.py"
       - "tests/test_openfootapi_probe.py"
       - ".github/workflows/qualify-openfootapi.yml"
+      - "config/target_competitions.toml"
 
 permissions:
   contents: read
@@ -21,7 +21,7 @@ concurrency:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: Check out engine
         uses: actions/checkout@v4
@@ -44,7 +44,7 @@ jobs:
           python-version: "3.12"
       - name: Install OpenFooty package
         run: python -m pip install -e .
-      - name: Run bounded read-only public-demo probe
+      - name: Run bounded read-only public-demo target fixture probe
         if: steps.source_gate.outputs.enabled == 'true'
         id: probe
         continue-on-error: true
@@ -54,7 +54,7 @@ jobs:
         if: always() && steps.source_gate.outputs.enabled == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: openfootapi-public-demo-${{ github.run_id }}
+          name: openfootapi-target-fixture-qualification-\${{ github.run_id }}
           path: data/qualification/openfootapi/
           if-no-files-found: error
           retention-days: 90
@@ -67,10 +67,10 @@ jobs:
         if: always() && steps.source_gate.outputs.enabled != 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: openfootapi-switch-skip-${{ github.run_id }}
+          name: openfootapi-switch-skip-\${{ github.run_id }}
           path: data/source-switch-skips/*.json
           if-no-files-found: error
           retention-days: 90
-      - name: Fail if required API endpoints were not captured
+      - name: Fail if required or target fixture probes were not captured
         if: steps.probe.outcome == 'failure'
         run: exit 1
