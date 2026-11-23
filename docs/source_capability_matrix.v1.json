@@ -365,7 +365,7 @@
           "qualification",
           "quarantine_collection"
         ],
-        "rights_status": "NON_COMMERCIAL_ATTRIBUTION; UPSTREAM_RIGHTS_UNRESOLVED; QUARANTINE_ONLY"
+        "rights_status": "NON_COMMERCIAL_ATTRIBUTION; ESPN_AND_FIXTUREDOWNLOAD_UPSTREAM_TERMS_UNRESOLVED; QUARANTINE_ONLY"
       },
       "advertised_capabilities": [
         "fixtures_and_results_for_advertised_competition_catalogue",
@@ -449,6 +449,29 @@
             "Publisher's non-commercial attribution terms do not override upstream provider terms; row-level lineage is not established.",
             "No independent official-schedule reconciliation or completeness acceptance has been performed."
           ]
+        },
+        "upstream_terms_recheck_2026_11_23": {
+          "publisher_disclaimer_url": "https://github.com/oladeeayo/open-matchday/blob/master/DISCLAIMER.md",
+          "publisher_terms_summary": "Informational non-commercial use only; each upstream provider's own terms apply; no blanket licence to override upstream rights.",
+          "identified_upstreams": [
+            "ESPN",
+            "FixtureDownload",
+            "OpenLigaDB",
+            "Football-Data.co.uk",
+            "FotMob",
+            "Soccerway"
+          ],
+          "espn": {
+            "terms_url": "https://disneytermsofuse.com/english/",
+            "last_updated": "2024-05-24",
+            "restrictions": "ESPN is expressly included as a Disney Product; consumer use is personal/non-commercial; automated robot/script extraction, dataset building and AI-tool/model use are prohibited without express written permission."
+          },
+          "fixturedownload": {
+            "terms_url": "https://fixturedownload.com/terms",
+            "restrictions": "Personal non-commercial local extracts only; redistribution, commercial exploitation and storage in another electronic retrieval system require express written permission."
+          },
+          "collection_boundary": "OpenFooty collector reads only the three publisher GitHub fixture CSVs; it makes no direct requests to ESPN or FixtureDownload.",
+          "decision": "Keep QUARANTINE_ONLY; no canonical ingestion, downstream analytics, training, prediction or redistribution."
         }
       },
       "implementation": {
@@ -471,8 +494,12 @@
         "evidence": "The publisher advertises daily refresh; OpenFooty is capped at two quarantine snapshot runs per ISO week. Live freshness has not yet been validated."
       },
       "provenance": {
-        "status": "PARTIAL; UPSTREAM_LINEAGE_UNRESOLVED",
-        "evidence": "League index maps Segunda and Serie B to ESPN, and Ligue 2 to fixturedownload plus ESPN. Fixture files have no provider-native event ID, timezone ID or status field."
+        "status": "PARTIAL; UPSTREAM_RIGHTS_UNRESOLVED",
+        "blockers": [
+          "Open-matchday publisher's own disclaimer says ESPN and FixtureDownload terms remain controlling; Disney Terms include ESPN and prohibit automated extraction/dataset building without express written permission.",
+          "FixtureDownload terms prohibit redistribution or storage in another electronic retrieval system without express written permission; the publisher's non-commercial disclaimer does not establish upstream permission.",
+          "No row-level provenance field identifies which upstream provider supplied each fixture row."
+        ]
       },
       "model_use": {
         "training": "BLOCKED",
