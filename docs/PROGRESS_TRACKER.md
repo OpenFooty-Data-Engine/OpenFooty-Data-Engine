@@ -1,3 +1,11 @@
+## Open-matchday collection hold applied (23 November 2026)
+
+The current collector implementation was rechecked and found to be requesting all 18 configured fixture CSVs, despite the source register describing upstream restrictions and unresolved row-level lineage. The collector's scheduled workflow had no pre-request source-control gate. To prevent further automated retrieval, the source switch is now **OFF**, its status is **HELD**, and its allowed operations are empty. The workflow will check this gate before reserving request budget or making any network call.
+
+The existing 741-row quarantine artifact and prior evidence remain subject to their original 30-day retention. This change does not delete or promote historical artifacts. The 17-target publisher index remains useful as discovery metadata, but the fixture CSVs are no longer collected. A separate metadata-only discovery workflow can be added without fetching match payloads.
+
+Reason: upstream terms identified for ESPN and FixtureDownload do not establish permission for automated collection/storage, and fixture-level upstream lineage is absent. No permission requests were sent. No direct upstream-provider requests are made.
+
 ## EPL OpenFootball–11footy cross-source reconciliation (23 November 2026)
 
 The 380 2026/27 EPL fixtures in OpenFootball JSON and the 11footy release were compared by ordered home/away team pairing. **All 380 pairings matched.** Local kickoff date/time matched exactly for 329; **51 differed** (30 date and time, 19 time only, 2 date only). There were **55 status gaps**: 11footy marks 100 matches played, while OpenFootball marks only 45 completed and leaves 55 of those matches unknown. A manual official Premier League comparison confirmed the 11 11footy fixtures dated 23–29 November match official matchups and GMT kick-off times 11/11.

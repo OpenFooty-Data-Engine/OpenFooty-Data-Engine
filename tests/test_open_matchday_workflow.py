@@ -17,4 +17,8 @@ def test_open_matchday_workflow_is_twice_weekly_and_quarantine_only():
     assert "retention-days: 30" in workflow
     assert "openfooty.open_matchday_snapshot_diff" in workflow
     assert "openmatchday-snapshot-" in workflow
+    assert "Check source-control gate before any collection request" in workflow
+    assert "steps.source_gate.outputs.enabled == 'true'" in workflow
+    assert 'operation_is_allowed("open-matchday", "quarantine_collection")' in workflow
+    assert 'Open-matchday is HELD; no fixture CSV requests were sent.' in workflow
     assert "fixture_change_report.json" in workflow
