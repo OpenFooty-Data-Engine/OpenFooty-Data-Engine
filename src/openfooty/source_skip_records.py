@@ -22,7 +22,6 @@ def build_skip_record(
     recorded_at_utc: str | None = None,
     environment: dict[str, str] | None = None,
     forced_reason: str | None = None,
-    required_operations: list[str] | None = None,
 ) -> dict[str, Any]:
     sources = config.get("sources", {})
     if source_id not in sources:
@@ -30,7 +29,6 @@ def build_skip_record(
     state = sources[source_id]
     global_enabled = bool(config.get("global", {}).get("enabled", True))
     source_enabled = bool(state.get("enabled", False))
-    required = []  # Legacy CLI input is accepted but no longer gates operations.
     if forced_reason is not None:
         if forced_reason not in FORCED_SKIP_REASONS:
             raise ValueError(f"Unsupported forced skip reason: {forced_reason}")
@@ -52,10 +50,8 @@ def build_skip_record(
         "reason": reason,
         "source_id": source_id,
         "operation": operation,
-        "required_operations": required,
         "global_switch_enabled": global_enabled,
         "source_switch_enabled": source_enabled,
-        "operation_allowed": state.get("status") not in {"HELD", "REJECTED"},
         "provider_requests_attempted": 0,
         "recorded_at_utc": recorded_at_utc or datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
         "workflow_run_id": env.get("GITHUB_RUN_ID", ""),
@@ -78,7 +74,7 @@ def write_skip_record(
     config = json.loads(Path(config_path).read_text(encoding="utf-8"))
     record = build_skip_record(
         source_id, operation, config=config, environment=environment,
-        forced_reason=forced_reason, required_operations=required_operations,
+        forced_reason=forced_reason,
     )
     destination = Path(output_dir)
     destination.mkdir(parents=True, exist_ok=True)
@@ -95,11 +91,10 @@ def main() -> None:
     parser.add_argument("--output-dir", default="data/source-switch-skips")
     parser.add_argument("--config", default=str(DEFAULT_CONFIG))
     parser.add_argument("--forced-reason", choices=sorted(FORCED_SKIP_REASONS))
-    parser.add_argument("--require-operation", action="append", dest="required_operations")
     args = parser.parse_args()
     write_skip_record(
         args.source_id, args.operation, args.output_dir, config_path=args.config,
-        forced_reason=args.forced_reason, required_operations=args.required_operations,
+        forced_reason=args.forced_reason,
     )
 
 
