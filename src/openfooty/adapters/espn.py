@@ -121,6 +121,69 @@ def fetch_scoreboard(league_slug: str, match_date: date, *, opener=urlopen) -> d
     return {"url": url, "payload": payload}
 
 
+
+def compare_snapshots(previous_report: dict, current_fixtures: list[dict]) -> dict:
+    previous_fixtures = previous_report.get("fixtures")
+    if not isinstance(previous_fixtures, list):
+        raise ValueError("Previous ESPN snapshot must contain a fixtures list")
+    previous = {str(item["source_event_id"]): item for item in previous_fixtures}
+    current = {str(item["source_event_id"]): item for item in current_fixtures}
+    previous_ids = set(previous)
+    current_ids = set(current)
+    added = sorted(current_ids - previous_ids)
+    missing = sorted(previous_ids - current_ids)
+    kickoff_changed = []
+    status_changed = []
+    identity_changed = []
+    for event_id in sorted(previous_ids & current_ids):
+        before = previous[event_id]
+        after = current[event_id]
+        if before.get("kickoff_utc") != after.get("kickoff_utc"):
+            kickoff_changed.append({
+                "source_event_id": event_id,
+                "previous_kickoff_utc": before.get("kickoff_utc"),
+                "current_kickoff_utc": after.get("kickoff_utc"),
+            })
+        if before.get("status_type") != after.get("status_type"):
+            status_changed.append({
+                "source_event_id": event_id,
+                "previous_status_type": before.get("status_type"),
+                "current_status_type": after.get("status_type"),
+                "previous_status": before.get("status"),
+                "current_status": after.get("status"),
+            })
+        if (
+            before.get("home_team_id") != after.get("home_team_id")
+            or before.get("away_team_id") != after.get("away_team_id")
+        ):
+            identity_changed.append({
+                "source_event_id": event_id,
+                "previous_home_team_id": before.get("home_team_id"),
+                "current_home_team_id": after.get("home_team_id"),
+                "previous_away_team_id": before.get("away_team_id"),
+                "current_away_team_id": after.get("away_team_id"),
+            })
+    return {
+        "baseline": False,
+        "previous_fixture_count": len(previous),
+        "current_fixture_count": len(current),
+        "added_event_ids": added,
+        "missing_event_ids_not_cancellation": missing,
+        "kickoff_changed": kickoff_changed,
+        "status_changed": status_changed,
+        "identity_changed": identity_changed,
+        "counts": {
+            "added": len(added),
+            "missing_from_current_window": len(missing),
+            "kickoff_changed": len(kickoff_changed),
+            "status_changed": len(status_changed),
+            "identity_changed": len(identity_changed),
+        },
+        "automatic_corrections": 0,
+        "missing_means_cancelled": False,
+    }
+
+
 def collect_window(
     output_dir: str | Path,
     *,
@@ -128,6 +191,7 @@ def collect_window(
     days: int = 7,
     fetcher=fetch_scoreboard,
     retrieved_at: datetime | None = None,
+    previous_file: str | Path | None = None,
 ) -> dict:
     require_source_operation(SOURCE_ID, "quarantine_collection")
     if days < 1 or days > 14:
@@ -199,6 +263,17 @@ def collect_window(
         "prediction_use": False,
         "training_use": False,
     }
+    if previous_file and Path(previous_file).is_file():
+        previous_report = json.loads(Path(previous_file).read_text(encoding="utf-8"))
+        report["snapshot_diff"] = compare_snapshots(previous_report, fixtures)
+    else:
+        report["snapshot_diff"] = {
+            "baseline": True,
+            "current_fixture_count": len(fixtures),
+            "reason": "No previous successful ESPN quarantine snapshot was available.",
+            "automatic_corrections": 0,
+            "missing_means_cancelled": False,
+        }
     output = Path(output_dir)
     output.mkdir(parents=True, exist_ok=True)
     path = output / "espn_fixtures.json"
@@ -214,6 +289,8 @@ def collect_window(
         "canonical_ingestion": False,
         "prediction_use": False,
         "training_use": False,
+        "snapshot_diff_counts": report["snapshot_diff"].get("counts", {}),
+        "snapshot_baseline": report["snapshot_diff"].get("baseline", False),
     }
 
 
@@ -222,8 +299,14 @@ def main() -> int:
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--start-date", type=date.fromisoformat, default=date.today())
     parser.add_argument("--days", type=int, default=7)
+    parser.add_argument("--previous-file", type=Path)
     args = parser.parse_args()
-    print(json.dumps(collect_window(args.output_dir, start_date=args.start_date, days=args.days), sort_keys=True))
+    print(json.dumps(collect_window(
+        args.output_dir,
+        start_date=args.start_date,
+        days=args.days,
+        previous_file=args.previous_file,
+    ), sort_keys=True))
     return 0
 
 
