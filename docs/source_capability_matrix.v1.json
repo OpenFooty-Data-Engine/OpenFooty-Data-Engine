@@ -2257,7 +2257,7 @@
           "lineage": "API docs say external source and federation website links are excluded."
         },
         "qualification_2026_11_23": {
-          "data_requests_attempted": 11,
+          "data_requests_attempted": 15,
           "catalogue_countries_queried": [
             "GB",
             "EN",
@@ -2279,7 +2279,8 @@
             "Ligue 2 BKT 2026/2027",
             "VriendenLoterij Eredivisie 2026/2027",
             "Keuken Kampioen Divisie 2026/27",
-            "Roshn Saudi League 2026/27"
+            "Roshn Saudi League 2026/27",
+            "Ligue 2 BKT 2026/2027"
           ],
           "pagination_complete": false,
           "premier_league_sample": {
@@ -2305,7 +2306,44 @@
             "note": "All nine returned MW13 fixtures for 26-28 Nov matched the official revised SPL schedule for ordered teams, date, UTC kickoff and venue; sample rows not retained."
           },
           "raw_event_payloads_retained": false,
-          "quota_accounting": "Per-response usage counters reported one request each; the anonymous account endpoint later returned zero usage despite prior calls. Per-IP quota accounting could not be independently reconciled."
+          "quota_accounting": "Per-response usage counters reported one request each; the anonymous account endpoint later returned zero usage despite prior calls. Per-IP quota accounting could not be independently reconciled.",
+          "catalogue_queries": [
+            "GB limit50",
+            "EN limit50",
+            "ES limit50",
+            "DE limit50",
+            "IT limit50",
+            "FR limit50",
+            "PT limit50",
+            "NL limit50",
+            "SA limit50",
+            "ES limit100",
+            "IT limit100",
+            "FR limit100"
+          ],
+          "ligue2_sample": {
+            "tournament_id": 101,
+            "tournament": "Ligue 2 BKT 2026/2027",
+            "sample_rows": 2,
+            "fixtures": "FC Nantes–Grenoble Foot 38; FC Sochaux-Montbéliard–USL Dunkerque",
+            "official_schedule_pairing_date_time_matches": 2,
+            "official_local_kickoff": "20:45 Europe/Paris for both fixtures",
+            "api_utc_kickoff": "19:45Z for both fixtures",
+            "timezone_identifier": "Europe/Paris",
+            "timezone_confidence": {
+              "null": 2
+            },
+            "updated_at_utc": [
+              "2026-11-18T12:26:46.556632Z",
+              "2026-11-01T15:46:15.283421Z"
+            ],
+            "official_sources": [
+              "https://ligue1.com/fr/articles/l1_article_6073-j13-nantes-grenoble-decale-l2-2627",
+              "https://ligue1.com/fr/articles/l1_article_5891-"
+            ],
+            "raw_payloads_retained": false,
+            "note": "Both fixtures matched the LFP's official J13 schedule after the 16-Nov rescheduling notice. The second record's updatedAt is 22 days before review; no upstream source/federation link is present."
+          }
         }
       },
       "implementation": {
@@ -2323,7 +2361,7 @@
       ],
       "freshness": {
         "status": "MIXED_SAMPLE_FRESHNESS; FULL_FEED_FRESHNESS_UNVERIFIED",
-        "evidence": "Premier League sample updatedAt 2026-11-22; Saudi sample updatedAt 2026-11-10 (13 days before qualification). No recurring freshness SLA or deletion/change feed was verified."
+        "evidence": "Premier League sample updatedAt 2026-11-22; Saudi sample updatedAt 2026-11-10 (13 days before qualification). No recurring freshness SLA or deletion/change feed was verified. Ligue 2 sample updatedAt values were 2026-11-18 and 2026-11-01; one is 22 days old. Both timezone-confidence values were null."
       },
       "provenance": {
         "status": "INSUFFICIENT; UPSTREAM_LINEAGE_AND_DATA_REUSE_RIGHTS_UNVERIFIED",
@@ -2332,7 +2370,7 @@
           "API schema excludes external source/federation links and provides no row-level upstream lineage.",
           "No official postponed/cancelled/live status; category upcoming/result is elapsed-time based.",
           "Catalogue pagination not completed; first-page absence cannot be treated as no coverage.",
-          "Saudi sample has not been independently reconciled; duplicate/alias Saudi tournament entries are present."
+          "Ligue 2 sample matched 2/2 official fixtures, but upstream row-level lineage and an explicit data reuse licence remain absent; timezone-confidence was null for both rows and one updatedAt was 22 days old."
         ]
       },
       "model_use": {
@@ -2346,7 +2384,8 @@
         "Independently reconcile Saudi sample and additional target competitions.",
         "Verify pagination and season completeness within published quotas.",
         "Determine whether a reliable postponed/cancelled/live state exists; do not infer from upcoming/result category.",
-        "Do not enable collection or downstream use while rights and lineage remain unresolved."
+        "Do not enable collection or downstream use while rights and lineage remain unresolved.",
+        "Ligue 2 sample matched 2/2 official LFP fixtures; verify source rights and lineage before any use."
       ],
       "evidence_refs": [
         "https://sportsevents24.com/api",
