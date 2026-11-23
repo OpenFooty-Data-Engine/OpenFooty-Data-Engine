@@ -514,7 +514,8 @@ def _validate_source_registry(
         entry = index.get(source_file["folder"])
         if entry is None:
             raise ValueError(
-                f"{source_file['folder']} is absent from the current publisher league index"
+                f"{source_file['folder']} is absent from the current publisher "
+                "league index"
             )
         expected = {
             "league": source_file["index_league_name"],
@@ -576,7 +577,9 @@ def collect_quarantine(
     source_registry_snapshot = _validate_source_registry(SOURCE_FILES, index_entries)
 
     for source_file in SOURCE_FILES:
-        source_control.require_source_operation(SOURCE_ID, "quarantine_collection", path=control)
+        source_control.require_source_operation(
+            SOURCE_ID, "quarantine_collection", path=control
+        )
         status, body, headers = _fetch(source_file["url"], opener=opener)
         if status != 200:
             raise RuntimeError(
