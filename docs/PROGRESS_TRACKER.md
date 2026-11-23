@@ -1,3 +1,11 @@
+## AFCON 2027 finals schedule timing recheck (23 November 2026)
+
+CAF's official tournament guide states that the exact match schedule, venues and kick-off times will be announced later. CAF's one-year-to-kick-off update says the final draw is expected in March 2027, but its exact date and location are still being determined. The final two qualifying matchdays are scheduled for 22–30 March 2027, and CAF expects the full 24-team line-up after that window. After Matchday 4, nine finalists are confirmed (the three co-hosts plus six qualified teams).
+
+Therefore AFCON 2027 remains a genuine Layer 4 schedule blocker: qualifier fixtures are not finals fixtures, and no final-tournament fixture rows can be collected until CAF publishes the finals draw and match schedule.
+
+Official CAF evidence: [tournament guide](https://www.cafonline.com/afcon2025/news/everything-you-need-to-know-about-totalenergies-caf-africa-cup-of-nations-pamoja-2027), [one-year-to-kick-off update](https://www.cafonline.com/afcon2025/news/one-year-to-kick-off-countdown-to-totalenergies-caf-africa-cup-of-nations-ke-tz-ug-27/), and [Matchday 4 qualification update](https://www.cafonline.com/afcon2025/news/six-nations-book-totalenergies-caf-afcon-pamoja-2027-places-as-matchday-4-concludes/).
+
 ## Football.TXT candidate freshness recheck (23 November 2026)
 
 The merged Football.TXT candidate workflow parsed 1,422 2026/27 fixtures across five CC0 files: Ligue 1 (306), Eredivisie (306), Primeira Liga (306), Scottish Premiership (198) and Süper Lig (306). It found 248 completed rows, 1,174 unknown-status rows and 917 future-date candidates. However, **all five source files failed the 14-day freshness gate**: file ages were 48–63 days, and latest results were 64–77 days old. Scotland and Turkey add two target competitions not present in the eight-file OpenFootball JSON snapshot, but their candidate schedules are stale and cannot be promoted.
