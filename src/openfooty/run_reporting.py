@@ -80,8 +80,7 @@ def build_run_report(
         sources.append({
             "source_id": source_id,
             "enabled": enabled,
-            "allowed_operations": sorted(config.get("allowed_operations", [])),
-            "rights_status": str(config.get("rights_status", "UNSPECIFIED")),
+            "project_permission": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION",\n            "rights_status": str(config.get("rights_status", "UNSPECIFIED")),
         })
 
     steps = []
@@ -197,13 +196,13 @@ def render_run_markdown(report: dict[str, Any]) -> str:
         "",
         "## Source controls",
         "",
-        "| Source | Enabled | Allowed operations | Rights status |",
+        "| Source | Enabled | Project permission | Rights status |",
         "|---|---:|---|---|",
     ])
     for source in report["sources"]:
         lines.append(
             f"| {source['source_id']} | {'yes' if source['enabled'] else 'no'} | "
-            f"{', '.join(source['allowed_operations']) or 'none'} | {source['rights_status']} |"
+            f"{source['project_permission']} | {source['rights_status']} |"
         )
     lines.extend(["", "## Evidence files", ""])
     if report["evidence"]:
