@@ -8,6 +8,7 @@ from typing import Any
 CONFIG_PATH = Path(__file__).resolve().parents[2] / "config" / "source_controls.json"
 MODEL_OPERATIONS = {"training", "prediction"}
 SEPARATELY_APPROVED_OPERATIONS = {"redistribution", "public_release", "resale", "sublicensing"}
+PRODUCTION_INGESTION_OPERATIONS = {"canonical_ingestion"}
 BLOCKED_SOURCE_STATUSES = {"HELD", "REJECTED"}
 VALID_SOURCE_STATUSES = {
     "DISCOVERED", "ASSESSMENT_REQUIRED", "TECHNICAL_TEST_ONLY", "QUARANTINE_ONLY",
@@ -94,6 +95,7 @@ def operation_is_allowed(
         state["enabled"]
         and state["status"] not in BLOCKED_SOURCE_STATUSES
         and (operation not in SEPARATELY_APPROVED_OPERATIONS or state["status"] == "DOWNSTREAM_USE_APPROVED")
+        and (operation not in PRODUCTION_INGESTION_OPERATIONS or state["status"] == "DOWNSTREAM_USE_APPROVED")
         and (operation not in MODEL_OPERATIONS or state.get("model_readiness", {}).get(operation) is True)
     )
 
@@ -124,6 +126,10 @@ def require_source_operation(
         )
     if state["status"] in BLOCKED_SOURCE_STATUSES:
         raise SourceControlError(f"Source '{source_id}' is {state['status']} and is held from execution.")
+    if operation in PRODUCTION_INGESTION_OPERATIONS and state["status"] != "DOWNSTREAM_USE_APPROVED":
+        raise SourceControlError(
+            "Canonical production ingestion requires DOWNSTREAM_USE_APPROVED status after production data-readiness review."
+        )
     if operation in SEPARATELY_APPROVED_OPERATIONS and state["status"] != "DOWNSTREAM_USE_APPROVED":
         raise SourceControlError(
             f"Operation '{operation}' is a separate public-redistribution decision and is not enabled."
