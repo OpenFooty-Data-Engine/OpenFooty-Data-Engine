@@ -77,7 +77,7 @@ def test_daily_collection_keeps_openfootball_independent_and_gates_openligadb() 
     text = _workflow("collect-football-data.yml")
     assert "Collect configured OpenFootball competitions\n        if: steps.openfootball_gate.outputs.enabled == 'true'\n        run:" in text
     assert "Poll and collect OpenLigaDB provider observations\n        if: steps.openligadb_gate.outputs.enabled == 'true'" in text
-    assert '"collection" in state.get("allowed_operations", [])' in text
+    assert '"allowed_operations" not in state' in text
     assert 'and "reconciliation" in state.get("allowed_operations", [])' not in text
     assert "Process collected OpenLigaDB observations" not in text
     assert "openfooty audit-openligadb" not in text
@@ -191,7 +191,7 @@ def test_candidate_live_smoke_is_not_duplicated_in_main_tests_workflow() -> None
 def test_openfootball_collection_checks_global_and_individual_switch_before_network() -> None:
     text = _workflow("collect-football-data.yml")
     assert 'state = config["sources"]["openfootball"]' in text
-    assert '"collection" in state.get("allowed_operations", [])' in text
+    assert '"allowed_operations" not in state' in text
     assert "config.get(\"global\", {}).get(\"enabled\", True)" in text
     assert text.index("Enforce OpenFootball source switch") < text.index(
         "Collect configured OpenFootball competitions"
@@ -215,7 +215,7 @@ def test_openfootball_source_is_registered_in_both_controls_and_capability_matri
         "collection", "quarantine_collection"
     }
     row = next(item for item in matrix["sources"] if item["source_id"] == "openfootball")
-    assert row["control"]["allowed_operations"] == controls["sources"]["openfootball"]["allowed_operations"]
+    assert "allowed_operations" not in row["control"] and "allowed_operations" not in controls["sources"]["openfootball"]
 
 
 
