@@ -3,7 +3,8 @@ import json
 
 import pytest
 
-from openfooty.csv_store import CsvStore\nfrom openfooty.promotion import PromotionError, promote_staged_observations, validate_promotion_batch
+from openfooty.csv_store import CsvStore
+from openfooty.promotion import PromotionError, promote_staged_observations, validate_promotion_batch
 from openfooty.quarantine import QuarantineStore, registry_source_id
 
 
