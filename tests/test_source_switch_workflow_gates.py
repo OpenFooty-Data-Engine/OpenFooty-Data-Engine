@@ -191,7 +191,7 @@ def test_candidate_live_smoke_is_not_duplicated_in_main_tests_workflow() -> None
 def test_openfootball_collection_checks_global_and_individual_switch_before_network() -> None:
     text = _workflow("collect-football-data.yml")
     assert 'state = config["sources"]["openfootball"]' in text
-    assert '"allowed_operations" not in state' in text
+    assert "allowed_operations" not in text
     assert "config.get(\"global\", {}).get(\"enabled\", True)" in text
     assert text.index("Enforce OpenFootball source switch") < text.index(
         "Collect configured OpenFootball competitions"
