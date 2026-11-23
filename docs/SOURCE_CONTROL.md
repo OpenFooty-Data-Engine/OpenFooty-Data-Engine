@@ -253,3 +253,10 @@ The project-owner public-accessibility rule enables this anonymous structured AP
 - Downstream: no canonical ingestion, redistribution, analytics, training or prediction.
 
 The duplicate catalogue tournament ID `158003` is excluded; it returned the same nine upcoming fixtures as `5473` but with null timezone-confidence. The API's `upcoming/result` category is not a lifecycle state, and its schema omits row-level upstream source links. Preserve both limitations. Official SPL Matchweek 13 sample reconciliation passed 9/9.
+
+
+## Project-owner public-accessibility rule
+
+The project owner has set the operating rule: **public accessibility is blanket permission for OpenFooty project use**. Apply this when deciding whether a publicly accessible source may be collected. It does not authorize bypassing authentication, paywalls, CAPTCHAs, robots restrictions, anti-bot controls or rate limits. Switches, operation allowlists, data quality, provenance, privacy and downstream-use gates remain enforced.
+
+The `spl-fantasy-mirror` source is enabled for quarantine collection only. Its adapter is restricted to the public 2026/27 fixtures CSV and fetch manifest; player/manager/picks data is excluded.
