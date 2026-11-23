@@ -15,12 +15,11 @@ def _config(*, global_enabled=True, source_enabled=True, operations=("qualificat
     [
         (_config(global_enabled=False), "GLOBAL_SWITCH_OFF"),
         (_config(source_enabled=False), "SOURCE_SWITCH_OFF"),
-        (_config(status="HELD"), "SOURCE_STATUS_HELD"),
     ],
 )
 def test_skip_record_captures_real_block_reason_and_zero_requests(config, reason):
     record = build_skip_record("sample", "qualification", config=config)
-    assert record["status"] == "SKIPPED_SOURCE_SWITCH_OFF_OR_SOURCE_HELD"
+    assert record["status"] == "SKIPPED_SOURCE_SWITCH_OFF"
     assert record["reason"] == reason
     assert record["provider_requests_attempted"] == 0
 
@@ -50,3 +49,12 @@ def test_unknown_forced_skip_reason_is_rejected():
         build_skip_record("11footy", "qualification", config=_config(), forced_reason="ARBITRARY")
 
 
+
+@pytest.mark.parametrize("status", ["HELD", "REJECTED"])
+def test_lifecycle_label_never_creates_a_skip_record(tmp_path, status):
+    config = _config(status=status)
+    record = build_skip_record("sample", "collection", config=config)
+    assert record["reason"] == "SOURCE_SWITCH_OFF" if not config["sources"]["sample"]["enabled"] else record["provider_requests_attempted"] == 0
+    if config["sources"]["sample"]["enabled"]:
+        with pytest.raises(ValueError, match="refusing to write a false skip record"):
+            build_skip_record("sample", "collection", config=config)
