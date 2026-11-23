@@ -113,6 +113,9 @@ def build_snapshot(observations_dir: str | Path) -> dict[str, Any]:
             }
             fixtures.append(fixture)
 
+    if not fixtures:
+        raise ValueError("OpenFootball snapshot is empty; refusing to replace the previous baseline")
+
     return {
         "schema_version": 1,
         "source_id": "openfootball",
@@ -196,8 +199,6 @@ def compare_snapshots(
                 change_types = [
                     field for field in COMPARE_FIELDS if old.get(field) != new.get(field)
                 ]
-                if not change_types and old.get("payload_sha256") != new.get("payload_sha256"):
-                    change_types = ["source_payload_changed"]
                 if not change_types:
                     unchanged_count += 1
                     continue
@@ -244,6 +245,21 @@ def compare_snapshots(
             "previous": len(duplicate_previous) if previous_snapshot is not None else None,
             "current": len(duplicate_current),
         },
+        "payload_hash_changes": (
+            [
+                {
+                    "competition_id": competition_id,
+                    "previous_sha256": previous_snapshot.get("competition_payload_sha256", {}).get(competition_id),
+                    "current_sha256": current_snapshot.get("competition_payload_sha256", {}).get(competition_id),
+                }
+                for competition_id in sorted(
+                    set(previous_snapshot.get("competition_payload_sha256", {}))
+                    | set(current_snapshot.get("competition_payload_sha256", {}))
+                )
+                if previous_snapshot.get("competition_payload_sha256", {}).get(competition_id)
+                != current_snapshot.get("competition_payload_sha256", {}).get(competition_id)
+            ] if previous_snapshot is not None else None
+        ),
         "change_counts": (
             {
                 **dict(counts),
