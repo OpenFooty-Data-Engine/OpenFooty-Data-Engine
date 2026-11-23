@@ -464,7 +464,7 @@
       ],
       "rights_status": "HOLD_PUBLISHER_API_PERMISSION; AUTOMATED_COLLECTION_NOT_AUTHORIZED",
       "notes": "The publisher's robots.txt explicitly says automated, repeated, bulk or commercial collection for applications/products/services requires a dedicated API key; its API page says free API use is for football clubs publishing their own results and other/commercial use requires a quote. The current page-scraping collector is not authorized. Source switch OFF; no network calls, quarantine collection, canonical ingestion, prediction or training until publisher permission/API access is secured.",
-      "status": "DISCOVERED_PERMISSION_REQUIRED",
+      "status": "ASSESSMENT_REQUIRED",
       "approved_use_scope": "Manual discovery and permission follow-up only. Do not automate, collect or store match data until a dedicated API key and appropriate use permission are obtained.",
       "source_register": {
         "source_family": "Voetbal in België manually maintained competition website",
