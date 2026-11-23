@@ -1,9 +1,17 @@
 # OpenFooty Data Engine — Progress Tracker
 
-Last reconciled: 2026-11-23 (UTC; PRs #456–#462 merged; 07:00 EAT schedule configured; first post-change natural run not yet observed)
+Last reconciled: 2026-11-23 (UTC; PRs #456–#463 merged; 07:00 EAT schedule configured; no post-merge natural main collection run visible at 07:21 EAT)
 Repository: [jacksonader003-ship-it/OpenFooty-Data-Engine](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine)
 
 This tracker records implementation separately from verification. Statuses are evidence-based and must not be upgraded merely because code has been committed.
+
+## Layer 7 checkpoint — SportScore API contract refresh (23 November 2026)
+
+A read-only review of SportScore's first-party developer portal, API reference and API-specific terms was completed. The API-specific terms explicitly permit caching and derived analytics, and allow monetised applications when a visible, crawlable, dofollow attribution link appears on every surface using the data. They prohibit raw-response mirroring as a competing feed and bulk-dataset redistribution. The terms still do not expressly settle private long-term match-level CSV retention/model training, and upstream provider lineage is undisclosed. The current public match-detail API reference does not establish a field-level contract for the possession/shots/corners/fouls/cards dataset required by Layer 7.
+
+**Layer 7 remains BLOCKED.** No provider contact or API request was made; no adapter, source switch, canonical data, training input or prediction input was changed. The candidate remains held pending the user's explicit authorization for any provider contact/API probe and resolution of storage/model-use, upstream-rights and statistics-schema gates. See the dated SportScore refresh in `docs/SOURCE_REGISTER.md`.
+
+
 
 ## Layer 11 — consolidated run diagnostics and durable publication (23 November 2026)
 

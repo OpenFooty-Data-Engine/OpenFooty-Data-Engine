@@ -934,3 +934,21 @@ No candidate in this section is activated by being listed here. Research rights,
 - openplay artifact: https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44780602638/artifacts/14652246647. Both bounded raw README/data-dictionary URLs returned HTTP 404; qualification remains incomplete.
 - WorldCup26 artifact: https://github.com/CyGhJa002/OpenFooty-Data-Engine/actions/runs/44780602638/artifacts/14652096858. Premier League fixtures and standings endpoints both returned HTTP 500; qualification remains incomplete.
 - These are bounded qualification outcomes, not production ingestion or model-use approvals. A workflow job can complete successfully while its report correctly records QUALIFICATION_INCOMPLETE.
+
+
+### SportScore official API-contract refresh — 2026-11-23
+
+A read-only review of the current first-party developer portal, API reference and API-specific terms was completed. No provider API endpoint was called, no email/contact was sent, and no source switch or adapter was changed.
+
+- The developer portal describes the public API as key-free for eligible projects, with an approximate 10,000-request/24-hour/IP allowance and a visible, crawlable, dofollow **Powered by SportScore** attribution link required on every surface that renders its data.
+- The API-specific terms (updated 2026-04-23) explicitly permit caching API responses, combining SportScore data into derived analytics/products, and monetising applications when the attribution requirement is met. They prohibit mirroring/rehosting raw responses as a competing feed, bulk-dataset redistribution, and rate-limit evasion.
+- The API-specific terms state that SportScore normalises data from multiple upstream providers and provides no accuracy warranty. They do not identify record-level upstream lineage.
+- The current API reference documents `GET /api/v1/match/` as an alias of the widget match-detail endpoint and describes its response as a “match detail envelope”. The publicly rendered reference reviewed here does not establish a field-level contract for possession, shots, shots on target, corners, fouls, cards or other match-level team statistics. The separate tracker endpoint is documented as a position/animation proxy, not a substitute for a statistics schema.
+- The API terms permit caching and derived analytics, but do not expressly resolve the project's specific requirement for private, long-lived match-level CSV retention and model-training use after the edge-cache window. They also do not disclose upstream rights by competition/data category.
+
+**Decision: HOLD / written_scope_clarification_pending; no status upgrade.** The current terms improve the documented case for attributed derived applications, but they do not close the project's long-term retention/model-training question or prove the exact match-statistics response schema and upstream rights. Do not contact SportScore, call its API, implement an adapter, store data, or count Layer 7 coverage without the user's explicit permission for provider contact/API access and the remaining qualification gates.
+
+First-party references reviewed:
+- https://sportscore.com/developers/
+- https://sportscore.com/developers/api/
+- https://sportscore.com/developers/terms/
