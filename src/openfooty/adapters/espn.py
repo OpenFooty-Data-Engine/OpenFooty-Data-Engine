@@ -108,8 +108,11 @@ def fetch_scoreboard(league_slug: str, match_date: date, *, opener=urlopen) -> d
     request = Request(url, headers={"Accept": "application/json", "User-Agent": USER_AGENT})
     try:
         with opener(request, timeout=TIMEOUT_SECONDS) as response:
-            if getattr(response, "status", response.getcode()) != 200:
-                raise RuntimeError(f"ESPN returned HTTP {response.status} for {url}")
+            status_code = getattr(response, "status", None)
+            if status_code is None:
+                status_code = response.getcode()
+            if status_code != 200:
+                raise RuntimeError(f"ESPN returned HTTP {status_code} for {url}")
             payload = json.loads(response.read().decode("utf-8"))
     except HTTPError:
         raise
@@ -141,7 +144,6 @@ def collect_window(
             response = fetcher(league_slug, match_date)
             requests.append(response["url"])
             payload = response["payload"]
-            league = (payload.get("leagues") or [{}])[0]
             for event in payload.get("events") or []:
                 fixture = normalize_event(
                     event, league_slug=league_slug, retrieved_at_utc=retrieved_at_utc
