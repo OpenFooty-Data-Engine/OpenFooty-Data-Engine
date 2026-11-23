@@ -889,7 +889,7 @@
         "allowed_operations": [
           "qualification"
         ],
-        "rights_status": "HOLD_PER_UPSTREAM_SOURCE_LICENCE"
+        "rights_status": "HOLD_PER_UPSTREAM_SOURCE_LICENCE_AND_CONFLICTING_FOTMOB_TERMS"
       },
       "advertised_capabilities": [
         "fixtures",
@@ -963,6 +963,37 @@
             "AFCON is absent from the provider catalogue."
           ],
           "decision": "TECHNICAL_TEST_ONLY; no source promotion or canonical ingestion"
+        },
+        "upstream_rights_recheck_2026_11_23": {
+          "fotmob": {
+            "provider_label": "Unlicensed-Beta (owner-approved factual data)",
+            "targets": 9,
+            "upstream_terms_capture_date": "2026-11-01",
+            "terms_url": "https://www.fotmob.com/tos.txt",
+            "archived_capture_url": "https://tostracker.app/document/fotmobcom-tos/version/1231042",
+            "observed_restrictions": "Data use, scraping, reproduction and redistribution without express written consent prohibited; systematic, regular and bulk retrieval forbidden.",
+            "documentary_owner_consent_in_openfootapi_artifact": false,
+            "decision": "HOLD; qualification evidence only"
+          },
+          "football_data": {
+            "provider_label": "Free-Open-Data",
+            "targets": 9,
+            "official_fair_use_url": "https://football-data.co.uk/contact.php",
+            "observed_restrictions": "Free CSVs intended for private individuals' personal betting or academic research; manual or at most twice-weekly light automation; not intended for commercial or AI data-training projects.",
+            "decision": "No automated collection or model training; second-division CSVs had zero future rows"
+          },
+          "fixture_download": {
+            "provider_label": "Used with permission (appears in Championship and Eredivisie metadata)",
+            "terms_url": "https://fixturedownload.com/terms",
+            "observed_restrictions": "Personal non-commercial extracts only; redistribution, commercial exploitation and storage in another website/electronic retrieval system prohibited absent express written permission.",
+            "permission_instrument_in_openfootapi_artifact": false,
+            "decision": "HOLD; provider label alone is not permission evidence"
+          },
+          "openligadb": {
+            "provider_label": "ODbL-1.0",
+            "targets": 1,
+            "decision": "Existing quarantine-only controls remain unchanged"
+          }
         }
       },
       "implementation": {
@@ -983,7 +1014,7 @@
         "evidence": "All 60 returned sample rows were provider-labelled scheduled. Sample timestamps and full feed update cadence require independent schedule reconciliation; no production freshness SLA established."
       },
       "provenance": {
-        "status": "PARTIAL; UPSTREAM_RIGHTS_AND_FIXTURE_LEVEL_LINEAGE_UNVERIFIED",
+        "status": "PARTIAL; UPSTREAM_RIGHTS_CONFLICTS_IDENTIFIED",
         "blockers": [
           "No row-level fixture source/license fields in the 60 samples.",
           "Team sourceRefs exist for all 60 sample rows, but do not establish fixture-level lineage.",
@@ -991,7 +1022,10 @@
           "Football-Data.co.uk and FixtureDownload source labels need reconciliation with their own terms and permission evidence.",
           "OpenLigaDB ODbL obligations must be evaluated for any retained or redistributed derived database.",
           "Provider's current-window note and competition total_count semantics need clarification.",
-          "AFCON is not present in the provider catalogue."
+          "AFCON is not present in the provider catalogue.",
+          "FotMob-attributed OpenFootAPI records: provider claims owner-approved factual data, but the archived 2026-11-01 FotMob terms prohibit systematic/regular/bulk retrieval and data use without express written consent; no consent instrument is evidenced.",
+          "Football-Data.co.uk's official fair-use notice excludes commercial or AI training projects and restricts free CSV use to manual or at most twice-weekly light automation for personal/academic research.",
+          "FixtureDownload's terms restrict content to personal non-commercial use and prohibit redistribution/storage in another electronic retrieval system absent express written permission; no permission instrument is evidenced."
         ]
       },
       "model_use": {
