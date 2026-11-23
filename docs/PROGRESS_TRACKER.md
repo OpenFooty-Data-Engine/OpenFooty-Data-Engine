@@ -1,5 +1,18 @@
 # OpenFooty Data Engine — Progress Tracker
 
+## Open-matchday second-division fixture qualification (23 November 2026)
+
+A bounded, read-only technical qualification inspected the publisher's 2026/27 fixture CSVs for three existing Layer 4 target gaps:
+
+- Spanish Segunda División: 290 fixture rows, 22 distinct teams, dates 23 November 2026–30 May 2027, zero duplicate ordered (date, home, away) keys.
+- Italian Serie B: 260 fixture rows, 20 distinct teams, dates 24 November 2026–14 May 2027, zero duplicate ordered keys.
+- French Ligue 2: 191 fixture rows, 18 distinct teams, dates 23 November 2026–21 May 2027, zero duplicate ordered keys; 90 rows use 00:00 placeholder times.
+
+The CSV schema is only gw,date,time,home,away: it provides no provider-native fixture ID, timezone identifier or explicit fixture status. The publisher documents a fixed CET-1 time convention. Its own terms allow non-commercial use with attribution but explicitly state that upstream provider terms still apply; the league index attributes these samples to ESPN (Segunda and Serie B) and fixturedownload plus ESPN (Ligue 2). Row-level upstream lineage and source-specific reuse scope remain unresolved.
+
+Decision: open-matchday remains TECHNICAL_TEST_ONLY, with qualification as its sole allowed operation. No raw snapshot was retained in OpenFooty; no collection, canonical ingestion, training or prediction was enabled. GitHub blob SHAs are recorded as source-file identifiers, not misrepresented as SHA-256 payload hashes. This adds qualification evidence for the same three competitions; it does not increase approved coverage or change the 18/20 discovery and 15/20 automated/collection-approved figures. Detailed evidence: diagnostics/open_matchday_second_division_fixture_qualification_2026-11-23.json.
+
+
 # OpenFooty Data Engine — Progress Tracker
 
 ## Layer 4 source-rights checkpoint — five remaining current-season gaps (23 November 2026)
