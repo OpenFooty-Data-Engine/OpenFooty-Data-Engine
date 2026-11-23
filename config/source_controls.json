@@ -700,8 +700,8 @@
       "allowed_operations": [
         "qualification"
       ],
-      "rights_status": "API_CONTENT_COPY_MODIFY_ALLOWED_SUBJECT_TO_THIRD_PARTY_RIGHTS; UPSTREAM_LINEAGE_UNRESOLVED; TECHNICAL_TEST_ONLY",
-      "notes": "TheSportsDB's official terms permit copying and modifying content returned by its official API endpoints, but explicitly require third-party content to be used only where the owner has granted permission or the use is legally permitted. Its Free API is for development projects and does not authorize published app-store deployment; free endpoint result limits are restrictive. Public API tests confirmed 2026/27 Saudi Pro League and Italian Serie B fixtures, but the API records include idAPIfootball and no transparent upstream rights chain. This is a technical candidate only; no production collection, canonical ingestion, redistribution, training or prediction.",
+      "rights_status": "API_CONTENT_COPY_MODIFY_ALLOWED_SUBJECT_TO_THIRD_PARTY_RIGHTS; API_FOOTBALL_UPSTREAM_RIGHTS_UNRESOLVED; UPSTREAM_LINEAGE_UNRESOLVED; TECHNICAL_TEST_ONLY",
+      "notes": "TheSportsDB's official terms permit copying and modifying content returned by its official API endpoints, but explicitly require third-party content to be used only where the owner has granted permission or the use is legally permitted. Its Free API is for development projects and does not authorize published app-store deployment; free endpoint result limits are restrictive. Public API tests confirmed 2026/27 Saudi Pro League and Italian Serie B fixtures, but the API records include idAPIfootball and no transparent upstream rights chain. This is a technical candidate only; no production collection, canonical ingestion, redistribution, training or prediction. API-Sports/API-Football's published Terms of Service state that API-Sports does not provide a licence for use and publication of its data in user applications, websites or products; users must obtain any necessary permissions from competent authorities/rightsholders. The TheSportsDB Premier League sample exposes idAPIfootball=1557469. This is an upstream-lineage indicator, not proof of a permission chain. No rights-holder permission instrument or sublicence for these records has been identified. See https://api-sports.io/terms. Keep the source qualification-only.",
       "status": "TECHNICAL_TEST_ONLY",
       "approved_use_scope": "Narrow technical qualification only via official API endpoints and shared public key 123. No scraping of TheSportsDB website. Do not retain beyond qualification, schedule automated collection, or use downstream until upstream rights and exact data scope are established.",
       "source_register": {
@@ -738,7 +738,7 @@
         "retrieval_date": "2026-11-23",
         "reviewer": null,
         "review_date": "2026-11-23",
-        "next_review_trigger": "Establish record-level upstream source and rights for API-Football-linked records; inspect all required target competitions; test schedule completeness, free result caps, status semantics, UTC/local timezone accuracy and official schedule reconciliation before any source promotion.",
+        "next_review_trigger": "Obtain documentary rights-holder permission or a valid sublicence covering API-Football-linked fixture data and intended storage/use; establish record-level upstream lineage; inspect all required target competitions; verify timezone semantics and official schedule reconciliation before any source promotion.",
         "raw_evidence_location": null,
         "retrieval_timestamp_utc": null,
         "payload_sha256": null
