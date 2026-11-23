@@ -151,3 +151,8 @@ The 26–28 November Matchweek 13 sample matched the official SPL revised schedu
 The API exposes `category=upcoming/result`, not official scheduled/live/postponed/cancelled states. Row-level upstream lineage is absent. All records preserve provider fields and retain `lifecycle_status=unknown`; canonical ingestion, training and prediction remain disabled.
 
 **Updated collection eligibility: 18/20.** Saudi Pro League is added to the 17 Open-matchday quarantine targets. FIFA World Cup 2026 is complete and AFCON 2027 finals fixtures are not yet published.
+
+
+## Saudi SPL public fixture mirror — 23 November 2026
+
+The public TopMarx/spl GitHub mirror was measured as a fixtures-only candidate. Its 2026/27 CSV contains 306 rows, 201 future-dated candidates, 104 finished rows, zero missing kickoff/team IDs and zero duplicate fixture IDs/natural keys. The next nine fixtures (26–28 November) matched the official revised SPL calendar 9/9 for ordered pairings and kickoff instants. Fantasy fixture IDs are not official SPL match numbers; the CSV has no venue or explicit lifecycle enum. Under the project-owner public-accessibility rule, only the fixtures CSV and fetch manifest are enabled for private quarantine collection. Player/manager/picks data is excluded. Raw payloads and SHA-256 hashes are retained in private 30-day artifacts. Canonical ingestion, training and prediction remain blocked. Saudi remains one competition in the 18/20 collection-eligibility count; this is an additional source, not an additional competition.
