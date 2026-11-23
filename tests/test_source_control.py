@@ -201,3 +201,41 @@ def test_espn_switch_allows_only_qualification_and_quarantine_collection():
     assert not operation_is_allowed("espn", "canonical_ingestion", path=controls)
     assert not operation_is_allowed("espn", "prediction", path=controls)
     require_source_operation("espn", "quarantine_collection", path=controls)
+
+
+
+@pytest.mark.parametrize("operation", ["training", "prediction"])
+def test_public_quarantine_source_can_use_model_operations_when_explicitly_enabled(tmp_path, operation):
+    path = make_config(tmp_path)
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    payload["sources"]["example"]["status"] = "QUARANTINE_ONLY"
+    payload["sources"]["example"]["allowed_operations"] = ["qualification", "quarantine_collection", operation]
+    payload["sources"]["example"]["approved_use_scope"] = (
+        "Private model use permitted after the Model Data Readiness Gate; no canonical ingestion or redistribution."
+    )
+    path.write_text(json.dumps(payload), encoding="utf-8")
+
+    assert operation_is_allowed("example", operation, path=path)
+    require_source_operation("example", operation, path=path)
+
+
+@pytest.mark.parametrize("operation", ["training", "prediction"])
+def test_quarantine_model_operations_still_require_explicit_allowlist(tmp_path, operation):
+    path = make_config(tmp_path)
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    payload["sources"]["example"]["status"] = "QUARANTINE_ONLY"
+    payload["sources"]["example"]["allowed_operations"] = ["qualification", "quarantine_collection"]
+    path.write_text(json.dumps(payload), encoding="utf-8")
+
+    assert not operation_is_allowed("example", operation, path=path)
+    with pytest.raises(SourceControlError, match="not allowed"):
+        require_source_operation("example", operation, path=path)
+
+
+def test_current_quarantine_sources_are_not_model_enabled_until_readiness_passes():
+    from pathlib import Path
+
+    controls = Path(__file__).resolve().parents[1] / "config" / "source_controls.json"
+    for source_id in ("openligadb", "open-matchday", "sportsevents24", "spl-fantasy-mirror", "espn"):
+        assert not operation_is_allowed(source_id, "training", path=controls)
+        assert not operation_is_allowed(source_id, "prediction", path=controls)
