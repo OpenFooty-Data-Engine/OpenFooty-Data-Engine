@@ -214,8 +214,11 @@ region = "International"
 season_id = "fifa-world-cup:2026"
 season_label = "2026 tournament"
 source_assessment_status = "HISTORICAL_TOURNAMENT_CANDIDATE_HELD"
-source_assessment = "OpenLigaDB has 2026 tournament observations, but 95/104 finished matches lack an After90Minutes result and result semantics remain unresolved; this tournament is not the 2026/27 league season."
-evidence = ["docs/TARGET_SOURCE_COVERAGE_MATRIX_2026-11-18.md"]
+layer4_fixture_status = "COMPLETED_NO_UPCOMING_FIXTURES"
+tournament_start_date = "2026-06-11"
+tournament_end_date = "2026-07-19"
+source_assessment = "FIFA confirms the 2026 tournament concluded on 19 July 2026. No upcoming fixtures are expected for this tournament as of 23 November 2026; this is not an outstanding Layer 4 future-fixture source gap. Historical result coverage remains held: OpenLigaDB has 2026 tournament observations, but 95/104 finished matches lack an After90Minutes result and result semantics remain unresolved."
+evidence = ["docs/TARGET_SOURCE_COVERAGE_MATRIX_2026-11-18.md", "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/match-schedule-fixtures-results-teams-stadiums", "https://gpcustomersupportfwc2026.tickets.fifa.com/hc/en-gb/articles/28784380306717-7-When-and-where-will-the-opening-and-final-matches-of-the-FIFA-World-Cup-2026-be-held"]
 coverage_ids = ["wm26"]
 
 [[competitions]]
