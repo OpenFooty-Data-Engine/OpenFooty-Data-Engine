@@ -1,8 +1,7 @@
 name: Collect Voetbal in België quarantine fixtures
 
 on:
-  schedule:
-    - cron: "17 * * * *"
+  # Manual only; source switch remains OFF pending publisher API permission.
   workflow_dispatch:
 
 permissions:
