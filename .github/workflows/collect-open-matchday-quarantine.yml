@@ -1,14 +1,6 @@
 name: Collect Open-matchday fixtures to quarantine
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "config/source_controls.json"
-      - "src/openfooty/open_matchday_quarantine.py"
-      - "src/openfooty/source_request_budget.py"
-      - "src/openfooty/open_matchday_snapshot_diff.py"
-      - ".github/workflows/collect-open-matchday-quarantine.yml"
   schedule:
     - cron: "17 5 * * 1"
     - cron: "17 5 * * 4"
