@@ -61,11 +61,33 @@ jobs:
           path: data/qualification/openfootapi/
           if-no-files-found: error
           retention-days: 90
-      - name: Record disabled source state
+      - name: Record skipped source state or eligibility gate
         if: steps.source_gate.outputs.enabled != 'true'
+        env:
+          OPENFOOTAPI_18_PLUS_CONFIRMED: ${{ vars.OPENFOOTAPI_18_PLUS_CONFIRMED }}
         run: |
-          python -m openfooty.source_skip_records --source-id openfootapi --operation qualification
-          echo "status=SKIPPED_SOURCE_SWITCH_OFF_OR_OPERATION_NOT_ALLOWED; OpenFootAPI probe skipped: switch OFF or qualification not allowed." >> "$GITHUB_STEP_SUMMARY"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          config = json.loads(Path("config/source_controls.json").read_text())
+          state = config["sources"]["openfootapi"]
+          eligible = os.environ.get("OPENFOOTAPI_18_PLUS_CONFIRMED", "").lower() == "true"
+          source_enabled = bool(config.get("global", {}).get("enabled", True) and state.get("enabled") and "qualification" in state.get("allowed_operations", []))
+          reason = "SKIPPED_18_PLUS_ELIGIBILITY_NOT_CONFIRMED" if source_enabled and not eligible else "SKIPPED_SOURCE_SWITCH_OFF_OR_OPERATION_NOT_ALLOWED"
+          record = {
+              "source_id": "openfootapi",
+              "operation": "qualification",
+              "status": reason,
+              "recorded_at_utc": __import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(),
+              "provider_requests_made": 0,
+              "canonical_ingestion": False,
+          }
+          output = Path("data/source-switch-skips/openfootapi-qualification.json")
+          output.parent.mkdir(parents=True, exist_ok=True)
+          output.write_text(json.dumps(record, indent=2) + chr(10), encoding="utf-8")
+          print(json.dumps(record, indent=2))
+          PY
+          echo "status=SKIPPED; OpenFootAPI probe was not run because the source switch or 18+ eligibility gate is off." >> "$GITHUB_STEP_SUMMARY"
       - name: Upload machine-readable switch skip record
         if: always() && steps.source_gate.outputs.enabled != 'true'
         uses: actions/upload-artifact@v4
