@@ -3,7 +3,8 @@ name: Qualify OpenFootball Football.TXT Candidates
 on:
   workflow_dispatch:
   schedule:
-    - cron: "17 5 * * 1"
+    # Monday EAT; UTC day is Sunday.
+    - cron: "40 22 * * 0"
   push:
     branches:
       - main

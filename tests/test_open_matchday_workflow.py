@@ -6,8 +6,8 @@ def test_open_matchday_workflow_is_twice_weekly_and_quarantine_only():
         encoding="utf-8"
     )
     collector = Path("src/openfooty/open_matchday_quarantine.py").read_text(encoding="utf-8")
-    assert 'cron: "17 5 * * 1"' in workflow
-    assert 'cron: "17 5 * * 4"' in workflow
+    assert 'cron: "40 22 * * 0"' in workflow
+    assert 'cron: "40 22 * * 3"' in workflow
     assert "--max-runs-per-week 2" in workflow
     assert "openfooty.open_matchday_quarantine" in workflow
     assert "source_control.require_source_operation(" in collector
