@@ -8,7 +8,6 @@ from typing import Any
 CONFIG_PATH = Path(__file__).resolve().parents[2] / "config" / "source_controls.json"
 MODEL_OPERATIONS = {"training", "prediction"}
 SEPARATELY_APPROVED_OPERATIONS = {"redistribution", "public_release", "resale", "sublicensing"}
-PRODUCTION_INGESTION_OPERATIONS = {"canonical_ingestion"}
 VALID_SOURCE_STATUSES = {
     "DISCOVERED", "ASSESSMENT_REQUIRED", "TECHNICAL_TEST_ONLY", "QUARANTINE_ONLY",
     "COLLECTION_APPROVED", "DOWNSTREAM_USE_APPROVED", "HELD", "REJECTED",
