@@ -1,0 +1,57 @@
+# TheSportsDB — Layer 4 fixture API technical qualification
+
+**Review date:** 23 November 2026  
+**Status:** `TECHNICAL_TEST_ONLY`  
+**Allowed operation:** `qualification` only
+
+## API terms and access
+
+TheSportsDB's official Terms of Service (last updated 17 September 2026) state that content returned from official API endpoints may be copied and modified, subject to image licensing and third-party rights requirements. The same terms state that third-party content may only be used where the owner has granted permission or the use is legally permitted. Website scraping is not allowed. The free API is for development projects; publishing an app-store application requires a paid subscription. The API documentation provides the shared public key `123`, a 30 requests/minute free-tier rate limit, and endpoint-specific result caps.
+
+This is not blanket approval for all underlying football fixture records. The sample payloads expose `idAPIfootball`, but no record-level upstream source/rights schedule was established. The source therefore remains technical-test-only.
+
+## Bounded test observations
+
+| Competition | Provider league ID | Endpoint | Observed sample |
+|---|---:|---|---|
+| Saudi Pro League 2026/27 | 4668 | `eventsday.php?d=2026-11-26&s=Soccer&l=4668` | 3 fixtures |
+| Italian Serie B 2026/27 | 4394 | `eventsday.php?d=2026-11-24&s=Soccer&l=4394` | 3 fixtures |
+
+Saudi sample:
+- Event 2573410 — Al-Faisaly vs Al-Diriyah, 26 November, API timestamp 17:30
+- Event 2573411 — Al-Fateh vs Al-Riyadh, 26 November, API timestamp 14:25
+- Event 2573416 — Abha vs Al-Shabab, 26 November, API timestamp 15:05
+
+All three pairings and dates match the SPL's official revised Matchweek 13 schedule. The SPL PDF lists local Saudi times 20:30, 17:25 and 18:05 respectively, three hours ahead of the API times; this is consistent with the API's UTC timestamp convention. The official API time-zone documentation was not independently established in a first-party API specification, so the conversion remains a sample-level reconciliation, not a general assumption for every competition.
+
+Serie B sample:
+- Event 2547796 — Benevento vs Empoli, 24 November, API timestamp 19:00
+- Event 2547797 — Cesena vs Ascoli, 24 November, API timestamp 19:00
+- Event 2547799 — Palermo vs Südtirol, 24 November, API timestamp 19:00
+
+No official independent Serie B reconciliation was performed in this bounded test.
+
+## Free-tier limits observed
+
+- `eventsday.php`: maximum 3 events returned in the test.
+- `eventsseason.php`: maximum 15 events returned; the sample contained the earliest two rounds only, not the full season.
+- `eventsnextleague.php`: one next event returned in the test.
+- API documentation states 30 requests/minute for free users.
+
+The service can provide useful rolling daily samples, but the tested free endpoint limits do not establish full-season completeness. A complete rolling-window collector would need explicit missing-event detection and comparison against an independent schedule.
+
+## Evidence and provenance limits
+
+- API terms: https://www.thesportsdb.com/docs_terms_of_use.php
+- API documentation: https://www.thesportsdb.com/docs/api
+- Saudi official revised schedule: https://www.spl.com.sa/en/news/rsl-schedule-2026-27
+- Saudi official fixtures: https://www.spl.com.sa/en/fixtures-results
+- API endpoints are listed in `config/source_controls.json` and `docs/source_capability_matrix.v1.json`.
+- No raw response bytes were retained in the repository; no payload SHA-256 is claimed.
+- No TheSportsDB website scraping occurred.
+
+## Decision
+
+Register as `TECHNICAL_TEST_ONLY` with qualification-only operations. Do not enable recurring collection, canonical ingestion, redistribution, analytics, training or prediction until the upstream lineage and rights for the exact data are established, fixture completeness is measured, and time/status semantics are independently verified.
+
+This test does not increase the project's discovery candidate or automated/collection-approved coverage counts. Layer 4 remains in progress.
