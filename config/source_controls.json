@@ -10,18 +10,85 @@
       "rights_status": "HOLD_UPSTREAM_PROVENANCE_AND_MODEL_USE",
       "notes": "Integrity and provenance qualification only; no ingestion, training, or prediction.",
       "status": "TECHNICAL_TEST_ONLY",
-      "approved_use_scope": "Integrity and provenance qualification only; no ingestion, training, or prediction."
+      "approved_use_scope": "Integrity and provenance qualification only; no ingestion, training, or prediction.",
+      "source_register": {
+        "source_family": "11footy dataset",
+        "publisher_operator": "fm-devlab / 11footy dataset maintainers",
+        "canonical_source_url": "https://github.com/fm-devlab/11footy-dataset",
+        "data_categories": [
+          "fixtures",
+          "results",
+          "events",
+          "shots",
+          "xG",
+          "lineups",
+          "team_statistics",
+          "standings",
+          "player_totals",
+          "absences"
+        ],
+        "competitions_covered": [
+          "Five top European leagues",
+          "Second divisions",
+          "UEFA competitions",
+          "National teams"
+        ],
+        "access_method": "Public GitHub release assets; release integrity verification not yet completed",
+        "public_access_evidence": [
+          "https://github.com/fm-devlab/11footy-dataset"
+        ],
+        "retrieval_date": null,
+        "reviewer": null,
+        "review_date": "2026-11-18",
+        "next_review_trigger": "After independent release signature/hash verification and table-by-table upstream provenance review",
+        "raw_evidence_location": null,
+        "retrieval_timestamp_utc": null,
+        "payload_sha256": null
+      }
     },
     "openligadb": {
       "enabled": true,
       "allowed_operations": [
         "qualification",
-        "collection"
+        "quarantine_collection"
       ],
       "rights_status": "COMMUNITY_MANUAL_SOURCE; QUARANTINE_COLLECTION_ONLY; MODEL_USE_BLOCKED",
       "notes": "OpenLigaDB is a user-entered community database. Publisher states records are manually entered and no third-party database imports are used. Live scope: 2026/27 Premier League, Bundesliga, Champions League, Europa League and Conference League. Data is not editorially reviewed and completeness/timeliness are not guaranteed. Collection is quarantine-only; canonical ingestion, prediction and training remain disabled. Independence from SportsAPI Pro remains unresolved.",
       "status": "QUARANTINE_ONLY",
-      "approved_use_scope": "Quarantine collection only; canonical ingestion, training and prediction remain blocked."
+      "approved_use_scope": "Quarantine collection only; canonical ingestion, training and prediction remain blocked.",
+      "source_register": {
+        "source_family": "OpenLigaDB community API",
+        "publisher_operator": "OpenLigaDB community project",
+        "canonical_source_url": "https://api.openligadb.de/index.html",
+        "data_categories": [
+          "fixtures",
+          "results",
+          "goals",
+          "teams",
+          "standings",
+          "goal_scorers",
+          "matchdays"
+        ],
+        "competitions_covered": [
+          "2026/27 Premier League",
+          "2026/27 Bundesliga",
+          "2026/27 UEFA Champions League",
+          "2026/27 UEFA Europa League",
+          "2026/27 UEFA Conference League"
+        ],
+        "access_method": "Documented public REST/JSON API without account or API key; quarantine collector only",
+        "public_access_evidence": [
+          "https://api.openligadb.de/index.html",
+          "https://www.openligadb.de/en/terms-of-use"
+        ],
+        "retrieval_date": "2026-11-23",
+        "reviewer": null,
+        "review_date": "2026-11-21",
+        "next_review_trigger": "After independent full-roster, fixture, kickoff, score, freshness and upstream-lineage reconciliation",
+        "raw_evidence_location": "GitHub Actions artifact 14788105464 (openligadb-quarantine-45106498584)",
+        "retrieval_timestamp_utc": null,
+        "payload_sha256": null
+      }
     },
     "openplay": {
       "enabled": true,
@@ -31,7 +98,25 @@
       "rights_status": "HOLD_UPSTREAM_LINEAGE",
       "notes": "Qualification only until upstream lineage and reuse rights are documented.",
       "status": "TECHNICAL_TEST_ONLY",
-      "approved_use_scope": "Qualification only until upstream lineage and reuse scope are assessed."
+      "approved_use_scope": "Qualification only until upstream lineage and reuse scope are assessed.",
+      "source_register": {
+        "source_family": "OpenPlay candidate source",
+        "publisher_operator": null,
+        "canonical_source_url": null,
+        "data_categories": [],
+        "competitions_covered": [],
+        "access_method": "Bounded public README/data-dictionary URL qualification; previous checks returned HTTP 404",
+        "public_access_evidence": [
+          "GitHub Actions artifact 14652246647"
+        ],
+        "retrieval_date": "2026-11-18",
+        "reviewer": null,
+        "review_date": "2026-11-18",
+        "next_review_trigger": "When a canonical publisher repository, working public data dictionary and upstream provenance are identified",
+        "raw_evidence_location": "GitHub Actions artifact 14652246647",
+        "retrieval_timestamp_utc": null,
+        "payload_sha256": null
+      }
     },
     "statsbomb": {
       "enabled": true,
@@ -42,7 +127,33 @@
       "rights_status": "NONCOMMERCIAL_RESEARCH_SCOPE",
       "notes": "Use only within the dataset's research terms and attribution requirements; verify individual dataset conditions.",
       "status": "DOWNSTREAM_USE_APPROVED",
-      "approved_use_scope": "Non-commercial research only within applicable dataset terms and attribution; no automatic approval for redistribution, training or prediction."
+      "approved_use_scope": "Non-commercial research only within applicable dataset terms and attribution; no automatic approval for redistribution, training or prediction.",
+      "source_register": {
+        "source_family": "StatsBomb Open Data",
+        "publisher_operator": "Hudl / StatsBomb",
+        "canonical_source_url": "https://github.com/hudl/open-data",
+        "data_categories": [
+          "competition_season_metadata",
+          "matches",
+          "events",
+          "lineups",
+          "selected_360_data"
+        ],
+        "competitions_covered": [
+          "Selected historical competitions and seasons; current-season fixture feed not established"
+        ],
+        "access_method": "Public Git repository JSON; bounded competition-catalogue extraction in this engine",
+        "public_access_evidence": [
+          "https://github.com/hudl/open-data"
+        ],
+        "retrieval_date": "2026-11-23",
+        "reviewer": null,
+        "review_date": "2026-11-18",
+        "next_review_trigger": "Before each dataset/competition/season is used; verify applicable terms, attribution/logo requirements and exact research scope",
+        "raw_evidence_location": "GitHub Actions artifact 14794884906 (catalogue metadata only)",
+        "retrieval_timestamp_utc": null,
+        "payload_sha256": null
+      }
     },
     "football-data-co-uk": {
       "enabled": true,
@@ -53,7 +164,31 @@
       "rights_status": "WRITTEN_PERMISSION_REQUIRED_FOR_AUTOMATION_AND_MODEL_TRAINING",
       "notes": "No daily automated collection or model-training use without written permission.",
       "status": "ASSESSMENT_REQUIRED",
-      "approved_use_scope": "Qualification and permission follow-up only; automated collection and model training require written permission."
+      "approved_use_scope": "Qualification and permission follow-up only; automated collection and model training require written permission.",
+      "source_register": {
+        "source_family": "Football-Data.co.uk",
+        "publisher_operator": "Football-Data.co.uk",
+        "canonical_source_url": "https://www.football-data.co.uk/data.php",
+        "data_categories": [
+          "fixtures",
+          "results",
+          "odds",
+          "match_statistics"
+        ],
+        "competitions_covered": [],
+        "access_method": "Manual local CSV qualification; no automated download",
+        "public_access_evidence": [
+          "https://www.football-data.co.uk/data.php",
+          "https://football-data.co.uk/contact.php"
+        ],
+        "retrieval_date": null,
+        "reviewer": null,
+        "review_date": "2026-11-18",
+        "next_review_trigger": "Only after written permission or a manual low-frequency use case is confirmed within the published policy",
+        "raw_evidence_location": null,
+        "retrieval_timestamp_utc": null,
+        "payload_sha256": null
+      }
     },
     "open-matchday": {
       "enabled": true,
@@ -63,7 +198,33 @@
       "rights_status": "HOLD_UPSTREAM_PROVIDER_RIGHTS",
       "notes": "Aggregator qualification only; upstream provider terms remain controlling.",
       "status": "TECHNICAL_TEST_ONLY",
-      "approved_use_scope": "Aggregator qualification only; upstream provider terms and lineage remain unresolved."
+      "approved_use_scope": "Aggregator qualification only; upstream provider terms and lineage remain unresolved.",
+      "source_register": {
+        "source_family": "Open-matchday mixed-upstream aggregator",
+        "publisher_operator": "oladeeayo / open-matchday maintainers",
+        "canonical_source_url": "https://github.com/oladeeayo/open-matchday",
+        "data_categories": [
+          "fixtures",
+          "results",
+          "corners"
+        ],
+        "competitions_covered": [
+          "Publisher advertises 75 competitions; current-season sample checked for Premier League"
+        ],
+        "access_method": "Public GitHub repository files; bounded league-index and fixture-sample qualification",
+        "public_access_evidence": [
+          "https://github.com/oladeeayo/open-matchday",
+          "https://github.com/oladeeayo/open-matchday/blob/main/DISCLAIMER.md",
+          "https://github.com/oladeeayo/open-matchday/blob/main/LEAGUE_INDEX.md"
+        ],
+        "retrieval_date": "2026-11-18",
+        "reviewer": null,
+        "review_date": "2026-11-18",
+        "next_review_trigger": "After row-level upstream lineage, source-specific reuse scope and current-season completeness are verified",
+        "raw_evidence_location": "GitHub Actions artifact 14651472366",
+        "retrieval_timestamp_utc": null,
+        "payload_sha256": null
+      }
     },
     "worldcup26": {
       "enabled": true,
@@ -73,7 +234,34 @@
       "rights_status": "HOLD_UPSTREAM_IDENTITY_AND_DATA_RIGHTS",
       "notes": "Read-only endpoint and lineage qualification only; no ingestion.",
       "status": "TECHNICAL_TEST_ONLY",
-      "approved_use_scope": "Read-only endpoint and lineage qualification only; no ingestion."
+      "approved_use_scope": "Read-only endpoint and lineage qualification only; no ingestion.",
+      "source_register": {
+        "source_family": "LiveScoreFootball / worldcup26 API",
+        "publisher_operator": "LiveScoreFootball API maintainers; identity and upstream lineage not established",
+        "canonical_source_url": "https://worldcup26.ir/football-api",
+        "data_categories": [
+          "fixtures",
+          "results",
+          "standings",
+          "events",
+          "teams"
+        ],
+        "competitions_covered": [
+          "Publisher guide advertises 33 competitions; repository currently claims England and Spain focus; not reconciled"
+        ],
+        "access_method": "Public read API claimed by guide; authentication and endpoint behavior remain unverified",
+        "public_access_evidence": [
+          "https://worldcup26.ir/football-api",
+          "https://github.com/rezarahiminia/livescoreFootball"
+        ],
+        "retrieval_date": "2026-11-18",
+        "reviewer": null,
+        "review_date": "2026-11-18",
+        "next_review_trigger": "After endpoint authentication, robots/access policy, upstream lineage, data terms and current-season coverage are independently verified",
+        "raw_evidence_location": "GitHub Actions artifact 14652096858",
+        "retrieval_timestamp_utc": null,
+        "payload_sha256": null
+      }
     },
     "openfootapi": {
       "enabled": true,
@@ -83,7 +271,23 @@
       "rights_status": "HOLD_PER_UPSTREAM_SOURCE_LICENCE",
       "notes": "Public-demo qualification only; no production feed or canonical ingestion.",
       "status": "TECHNICAL_TEST_ONLY",
-      "approved_use_scope": "Public-demo qualification only; no production feed or canonical ingestion."
+      "approved_use_scope": "Public-demo qualification only; no production feed or canonical ingestion.",
+      "source_register": {
+        "source_family": "OpenFootAPI public demo",
+        "publisher_operator": null,
+        "canonical_source_url": null,
+        "data_categories": [],
+        "competitions_covered": [],
+        "access_method": "Bounded public-demo API qualification only",
+        "public_access_evidence": [],
+        "retrieval_date": null,
+        "reviewer": null,
+        "review_date": null,
+        "next_review_trigger": "When canonical operator identity, API documentation, terms and upstream data provenance are documented",
+        "raw_evidence_location": null,
+        "retrieval_timestamp_utc": null,
+        "payload_sha256": null
+      }
     },
     "openfootball": {
       "enabled": true,
@@ -94,7 +298,43 @@
       "rights_status": "CC0_OPENFOOTBALL_SOURCE_FAMILY",
       "notes": "OpenFootball JSON collection is limited to configured 2026-27 files; Football.TXT remains a separate quarantine dataset. Global and this source switch gate both.",
       "status": "COLLECTION_APPROVED",
-      "approved_use_scope": "Configured current-season collection only; no downstream model-use approval is implied."
+      "approved_use_scope": "Configured current-season collection only; no downstream model-use approval is implied.",
+      "source_register": {
+        "source_family": "OpenFootball public-domain football datasets",
+        "publisher_operator": "OpenFootball project contributors",
+        "canonical_source_url": "https://github.com/openfootball/football.json",
+        "data_categories": [
+          "fixtures",
+          "results"
+        ],
+        "competitions_covered": [
+          "2026/27 Premier League",
+          "2026/27 Bundesliga",
+          "2026/27 La Liga",
+          "2026/27 Serie A",
+          "2026/27 Ligue 1",
+          "2026/27 Championship",
+          "2026/27 Eredivisie",
+          "2026/27 Primeira Liga",
+          "Regional Football.TXT candidates"
+        ],
+        "access_method": "Public GitHub/raw.githubusercontent.com static JSON and Football.TXT; configured JSON current-season collection",
+        "public_access_evidence": [
+          "https://github.com/openfootball/football.json",
+          "https://github.com/openfootball/england",
+          "https://github.com/openfootball/espana",
+          "https://github.com/openfootball/europe",
+          "https://github.com/openfootball/world",
+          "https://github.com/openfootball/worldcup"
+        ],
+        "retrieval_date": "2026-11-23",
+        "reviewer": null,
+        "review_date": "2026-11-18",
+        "next_review_trigger": "On each scheduled retrieval and when upstream file freshness, repository structure, license or source-family lineage changes",
+        "raw_evidence_location": "GitHub Actions artifact 14794884906 (2026/27 Premier League JSON raw payload)",
+        "retrieval_timestamp_utc": null,
+        "payload_sha256": "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2"
+      }
     },
     "sportsapipro": {
       "enabled": false,
@@ -102,7 +342,40 @@
       "rights_status": "USER_REQUESTED_NO_CONTACT",
       "notes": "User explicitly instructed that OpenFooty must not contact SportsAPI Pro. Keep this source switch OFF with no allowed operations. Do not send API requests, disclosure requests, follow-ups or other external requests unless the user gives specific explicit permission. Previously retained artifacts remain available for offline audit only.",
       "status": "HELD",
-      "approved_use_scope": "User no-contact instruction; source disabled and no operations allowed."
+      "approved_use_scope": "User no-contact instruction; source disabled and no operations allowed.",
+      "source_register": {
+        "source_family": "SportsAPI Pro aggregator",
+        "publisher_operator": "SportsAPI Pro",
+        "canonical_source_url": "https://docs.sportsapipro.com/api-reference/football-v2/coverage",
+        "data_categories": [
+          "fixtures",
+          "results",
+          "standings",
+          "team_metrics",
+          "incidents",
+          "lineups",
+          "player_match_statistics",
+          "player_season_statistics",
+          "shotmaps",
+          "xG"
+        ],
+        "competitions_covered": [
+          "Vendor documentation claims broad current-season coverage; no OpenFooty live qualification"
+        ],
+        "access_method": "Account/API-key REST API; no-contact instruction; disabled",
+        "public_access_evidence": [
+          "https://docs.sportsapipro.com/api-reference/football-v2/coverage",
+          "https://docs.sportsapipro.com/api-reference/football-v2/what-you-get",
+          "https://sportsapipro.com/terms"
+        ],
+        "retrieval_date": null,
+        "reviewer": null,
+        "review_date": "2026-11-21",
+        "next_review_trigger": "Only after the user gives specific explicit permission for contact or API requests; keep all operations disabled until then",
+        "raw_evidence_location": null,
+        "retrieval_timestamp_utc": null,
+        "payload_sha256": null
+      }
     },
     "uefa": {
       "enabled": true,
@@ -112,18 +385,69 @@
       "rights_status": "FIRST_PARTY_OFFICIAL_API; COLLECTION_AND_MODEL_GATES_PENDING",
       "notes": "Direct UEFA match API qualification for UCL and Conference League only. Independence from SportsAPI Pro remains unresolved; no collection, canonical ingestion, prediction or training yet.",
       "status": "TECHNICAL_TEST_ONLY",
-      "approved_use_scope": "First-party UCL/UECL qualification only; collection and model gates remain pending."
+      "approved_use_scope": "First-party UCL/UECL qualification only; collection and model gates remain pending.",
+      "source_register": {
+        "source_family": "UEFA first-party match data",
+        "publisher_operator": "UEFA",
+        "canonical_source_url": "https://www.uefa.com/",
+        "data_categories": [
+          "fixtures",
+          "results",
+          "competition_ids",
+          "team_ids",
+          "kickoff_times",
+          "match_status"
+        ],
+        "competitions_covered": [
+          "2026/27 UEFA Champions League",
+          "2026/27 UEFA Conference League"
+        ],
+        "access_method": "First-party public match API qualification; read-only qualification only",
+        "public_access_evidence": [
+          "https://www.uefa.com/"
+        ],
+        "retrieval_date": "2026-11-21",
+        "reviewer": null,
+        "review_date": "2026-11-21",
+        "next_review_trigger": "After repeated freshness checks, full pagination, event-level reconciliation and upstream-independence review",
+        "raw_evidence_location": null,
+        "retrieval_timestamp_utc": null,
+        "payload_sha256": null
+      }
     },
     "voetbalinbelgie": {
       "enabled": true,
       "allowed_operations": [
         "qualification",
-        "collection"
+        "quarantine_collection"
       ],
       "rights_status": "QUARANTINE_COLLECTION_ONLY; CANONICAL_INGESTION_AND_MODEL_USE_BLOCKED",
       "notes": "Belgian amateur first-team fixture source. Publisher states records are manually maintained by volunteer reporters and the site is not linked to football associations. Live qualification covers methodology, API description, both participant club pages, and the full competition fixture page. Automated collection is permitted only into quarantine; canonical ingestion, prediction and training remain disabled. SportsAPI Pro lineage remains unresolved.",
       "status": "QUARANTINE_ONLY",
-      "approved_use_scope": "Quarantine fixture collection only; canonical ingestion, training and prediction remain blocked."
+      "approved_use_scope": "Quarantine fixture collection only; canonical ingestion, training and prediction remain blocked.",
+      "source_register": {
+        "source_family": "Voetbal in België manually maintained competition website",
+        "publisher_operator": "Voetbal in België / volunteer reporters",
+        "canonical_source_url": "https://www.voetbalinbelgie.be/en/competities/2026-2027/nationaal/mannen/eerste-nationale-vv/",
+        "data_categories": [
+          "fixtures",
+          "results"
+        ],
+        "competitions_covered": [
+          "First division Voetbal Vlaanderen, Men 2026/27"
+        ],
+        "access_method": "Public competition HTML page; structured match-row extraction; quarantine only",
+        "public_access_evidence": [
+          "https://www.voetbalinbelgie.be/en/competities/2026-2027/nationaal/mannen/eerste-nationale-vv/"
+        ],
+        "retrieval_date": "2026-11-23",
+        "reviewer": null,
+        "review_date": "2026-11-21",
+        "next_review_trigger": "After repeat freshness checks, full competition validation and upstream-lineage review",
+        "raw_evidence_location": "GitHub Actions artifact 14789528133 (voetbalinbelgie-quarantine-45111393202)",
+        "retrieval_timestamp_utc": null,
+        "payload_sha256": null
+      }
     }
   },
   "global": {

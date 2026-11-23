@@ -34,7 +34,7 @@ def test_enabled_source_allows_only_listed_operation(tmp_path):
     assert operation_is_allowed("example", "qualification", path=path)
     assert not operation_is_allowed("example", "collection", path=path)
     require_source_operation("example", "qualification", path=path)
-    with pytest.raises(SourceControlError, match="not allowed"):
+    with pytest.raises(SourceControlError, match="does not permit operation"):
         require_source_operation("example", "collection", path=path)
 
 
@@ -74,14 +74,15 @@ def test_unknown_source_fails_closed(tmp_path):
         source_status("missing", path=path)
 
 
-def test_openligadb_collection_is_allowed_while_reconciliation_stays_blocked():
+def test_openligadb_quarantine_collection_is_allowed_while_reconciliation_stays_blocked():
     from pathlib import Path
 
     controls = Path(__file__).resolve().parents[1] / "config" / "source_controls.json"
 
-    assert operation_is_allowed("openligadb", "collection", path=controls)
+    assert operation_is_allowed("openligadb", "quarantine_collection", path=controls)
+    assert not operation_is_allowed("openligadb", "collection", path=controls)
     assert not operation_is_allowed("openligadb", "reconciliation", path=controls)
-    require_source_operation("openligadb", "collection", path=controls)
+    require_source_operation("openligadb", "quarantine_collection", path=controls)
     with pytest.raises(SourceControlError, match="not allowed"):
         require_source_operation("openligadb", "reconciliation", path=controls)
 
@@ -102,3 +103,46 @@ def test_missing_source_status_fails_closed(tmp_path):
     path.write_text(json.dumps(payload), encoding="utf-8")
     with pytest.raises(ValueError, match="Invalid or missing source status"):
         source_status("example", path=path)
+
+
+def test_quarantine_status_blocks_general_collection_even_if_listed(tmp_path):
+    path = make_config(tmp_path)
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    payload["sources"]["example"]["status"] = "QUARANTINE_ONLY"
+    payload["sources"]["example"]["allowed_operations"] = ["qualification", "collection", "quarantine_collection"]
+    path.write_text(json.dumps(payload), encoding="utf-8")
+    assert operation_is_allowed("example", "quarantine_collection", path=path)
+    assert not operation_is_allowed("example", "collection", path=path)
+    with pytest.raises(SourceControlError, match="status 'QUARANTINE_ONLY'"):
+        require_source_operation("example", "collection", path=path)
+
+
+def test_technical_test_status_blocks_collection_even_if_listed(tmp_path):
+    path = make_config(tmp_path)
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    payload["sources"]["example"]["allowed_operations"] = ["qualification", "collection"]
+    path.write_text(json.dumps(payload), encoding="utf-8")
+    assert not operation_is_allowed("example", "collection", path=path)
+
+
+@pytest.mark.parametrize("status", ["HELD", "REJECTED"])
+def test_held_and_rejected_sources_block_every_operation(tmp_path, status):
+    path = make_config(tmp_path)
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    payload["sources"]["example"]["status"] = status
+    payload["sources"]["example"]["allowed_operations"] = ["qualification", "collection", "prediction"]
+    path.write_text(json.dumps(payload), encoding="utf-8")
+    assert not operation_is_allowed("example", "qualification", path=path)
+    assert not operation_is_allowed("example", "prediction", path=path)
+
+
+def test_downstream_use_requires_status_and_explicit_operation_allowlist(tmp_path):
+    path = make_config(tmp_path)
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    payload["sources"]["example"]["status"] = "DOWNSTREAM_USE_APPROVED"
+    payload["sources"]["example"]["allowed_operations"] = ["qualification", "analytics"]
+    path.write_text(json.dumps(payload), encoding="utf-8")
+    assert operation_is_allowed("example", "analytics", path=path)
+    assert not operation_is_allowed("example", "prediction", path=path)
+    with pytest.raises(SourceControlError, match="not allowed"):
+        require_source_operation("example", "prediction", path=path)

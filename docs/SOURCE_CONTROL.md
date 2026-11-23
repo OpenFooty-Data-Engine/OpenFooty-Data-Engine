@@ -42,7 +42,7 @@ openfooty source-check statsbomb noncommercial_research
 | Source | Initial switch | Permitted operation |
 |---|---:|---|
 | 11footy | ON | Qualification only |
-| OpenLigaDB | ON | Qualification, quarantined collection, reconciliation |
+| OpenLigaDB | ON | Qualification and quarantine collection only |
 | OpenFootball | ON | Current-season collection and separate quarantine collection |
 | openplay | ON | Qualification only |
 | StatsBomb | ON | Qualification and non-commercial research within its terms |
@@ -50,10 +50,10 @@ openfooty source-check statsbomb noncommercial_research
 | open-matchday | ON | Qualification only |
 | worldcup26.ir | ON | Qualification only |
 | OpenFootAPI | ON | Public-demo qualification only |
-| SportsAPI Pro | ON | Bounded qualification only |
+| SportsAPI Pro | OFF | No operations; user no-contact instruction |
 | UEFA | ON | First-party UCL/UECL qualification only |
 | Voetbal in België | ON | Quarantine fixture collection only |
-| OpenLigaDB | ON | Quarantine fixture/result collection only |
+
 
 ON means the source may perform only the listed operation. It does not mean the source is approved for production, canonical ingestion, prediction, or training.
 
@@ -188,3 +188,32 @@ Each source entry in `config/source_controls.json` now carries a required `statu
 - `REJECTED`
 
 The registry validates the status value and fails closed when it is missing or invalid. The status is descriptive governance metadata; the global switch, per-source switch and operation allowlist remain independently enforced. Adding a status does not broaden an operation allowlist or authorize an activity outside the recorded scope. Existing source-specific controls are unchanged.
+
+
+## Revised guideline source register and activity gates
+
+Each entry in `config/source_controls.json` includes a `source_register` object with the fields in section 6 of the revised guideline:
+
+- source family, publisher/operator, and canonical source URL
+- data categories and competitions covered
+- access method and public-access evidence
+- retrieval date, reviewer, review date, and next review trigger
+- raw evidence location, retrieval timestamp in UTC, and SHA-256
+
+Where the existing project evidence does not establish a value, the field is null or an empty list. A date-only record is not presented as an exact UTC timestamp, and an artifact ZIP hash is not presented as a raw payload hash.
+
+### Status-to-operation gate
+
+The global switch, source switch, status mapping, and exact `allowed_operations` entry must all permit an operation.
+
+| Status | Operations permitted by status |
+|---|---|
+| DISCOVERED | discovery |
+| ASSESSMENT_REQUIRED | discovery, qualification, permission follow-up |
+| TECHNICAL_TEST_ONLY | qualification |
+| QUARANTINE_ONLY | qualification and quarantine collection only |
+| COLLECTION_APPROVED | qualification and collection |
+| DOWNSTREAM_USE_APPROVED | collection stages plus only explicitly allowlisted downstream activities |
+| HELD / REJECTED | none |
+
+The source allowlist remains an independent second gate. Downstream activities are never inferred from a broad status: redistribution, analytics, training, prediction and non-commercial research require the exact matching operation to be listed. The OpenLigaDB and Voetbal in België collectors now use the distinct `quarantine_collection` operation; their `QUARANTINE_ONLY` status cannot authorize general `collection`.

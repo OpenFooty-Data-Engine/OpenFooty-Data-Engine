@@ -179,7 +179,7 @@ def collect_schedule(
 ) -> dict:
     """Collect one Belgian first-team competition into quarantine, never canonical storage."""
     source_control.require_source_operation(
-        SOURCE_ID, "collection", path=control_path or source_control.CONFIG_PATH
+        SOURCE_ID, "quarantine_collection", path=control_path or source_control.CONFIG_PATH
     )
     request = Request(SOURCE_URL, headers={"User-Agent": USER_AGENT, "Accept": "text/html"})
     with opener(request, timeout=TIMEOUT_SECONDS) as response:

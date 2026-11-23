@@ -20,7 +20,7 @@ min_interval_seconds = 30
 max_response_bytes = 2000000
 timeout_seconds = 25
 max_attempts = 3
-operation = "collection"
+operation = "quarantine_collection"
 output_subdir = "openligadb"
 
 [[sources]]
