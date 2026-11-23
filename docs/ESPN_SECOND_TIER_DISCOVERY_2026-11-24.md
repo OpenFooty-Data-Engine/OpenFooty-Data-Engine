@@ -81,7 +81,7 @@ However, ESPN's dates are split across 4, 5 and 7 December (five, three and one 
 
 Official references:
 - LFP 2026/27 season calendar: https://www.lfp.fr/article/ligue-2-bkt-le-calendrier-de-la-saison-2026-2027
-- LFP official calendar PDF: https://www.lfp.fr/-/media/Project/LFP/shared/Images/Articles/2026/06/Calendrier_Ligue2_2026_2027.pdf
+- LFP official calendar PDF: https://www.lfp.fr/assets/L2_BKT_2627_CALENDRIER_1_b72bdd1ad8.pdf
 
 **Disposition:** do not add `fra.2` to the adapter yet. Obtain the current official exact-date/time schedule or a current official amendment and reconcile all nine fixtures first. The existing Open-matchday Ligue 2 CSV also has zero-time placeholders, so it does not resolve the kickoff issue.
 
