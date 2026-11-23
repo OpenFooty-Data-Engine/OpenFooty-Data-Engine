@@ -12,6 +12,7 @@ def test_baseline_seed_workflow_uses_retained_artifact_without_provider_requests
     assert "run-id: 45192774626" in workflow
     assert "actions: read" in workflow
     assert "openfooty.seed_open_matchday_snapshot" in workflow
+    assert "find .cache/openmatchday_seed -type f -name fixtures.json" in workflow
     assert "openmatchday-snapshot-seed-2026-11-23" in workflow
     assert "football-data.co.uk" not in workflow
     assert "open-matchday/master/data/" not in workflow
