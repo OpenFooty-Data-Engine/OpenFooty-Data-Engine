@@ -8,7 +8,9 @@
         "qualification"
       ],
       "rights_status": "HOLD_UPSTREAM_PROVENANCE_AND_MODEL_USE",
-      "notes": "Integrity and provenance qualification only; no ingestion, training, or prediction."
+      "notes": "Integrity and provenance qualification only; no ingestion, training, or prediction.",
+      "status": "TECHNICAL_TEST_ONLY",
+      "approved_use_scope": "Integrity and provenance qualification only; no ingestion, training, or prediction."
     },
     "openligadb": {
       "enabled": true,
@@ -17,7 +19,9 @@
         "collection"
       ],
       "rights_status": "COMMUNITY_MANUAL_SOURCE; QUARANTINE_COLLECTION_ONLY; MODEL_USE_BLOCKED",
-      "notes": "OpenLigaDB is a user-entered community database. Publisher states records are manually entered and no third-party database imports are used. Live scope: 2026/27 Premier League, Bundesliga, Champions League, Europa League and Conference League. Data is not editorially reviewed and completeness/timeliness are not guaranteed. Collection is quarantine-only; canonical ingestion, prediction and training remain disabled. Independence from SportsAPI Pro remains unresolved."
+      "notes": "OpenLigaDB is a user-entered community database. Publisher states records are manually entered and no third-party database imports are used. Live scope: 2026/27 Premier League, Bundesliga, Champions League, Europa League and Conference League. Data is not editorially reviewed and completeness/timeliness are not guaranteed. Collection is quarantine-only; canonical ingestion, prediction and training remain disabled. Independence from SportsAPI Pro remains unresolved.",
+      "status": "QUARANTINE_ONLY",
+      "approved_use_scope": "Quarantine collection only; canonical ingestion, training and prediction remain blocked."
     },
     "openplay": {
       "enabled": true,
@@ -25,7 +29,9 @@
         "qualification"
       ],
       "rights_status": "HOLD_UPSTREAM_LINEAGE",
-      "notes": "Qualification only until upstream lineage and reuse rights are documented."
+      "notes": "Qualification only until upstream lineage and reuse rights are documented.",
+      "status": "TECHNICAL_TEST_ONLY",
+      "approved_use_scope": "Qualification only until upstream lineage and reuse scope are assessed."
     },
     "statsbomb": {
       "enabled": true,
@@ -34,7 +40,9 @@
         "noncommercial_research"
       ],
       "rights_status": "NONCOMMERCIAL_RESEARCH_SCOPE",
-      "notes": "Use only within the dataset's research terms and attribution requirements; verify individual dataset conditions."
+      "notes": "Use only within the dataset's research terms and attribution requirements; verify individual dataset conditions.",
+      "status": "DOWNSTREAM_USE_APPROVED",
+      "approved_use_scope": "Non-commercial research only within applicable dataset terms and attribution; no automatic approval for redistribution, training or prediction."
     },
     "football-data-co-uk": {
       "enabled": true,
@@ -43,7 +51,9 @@
         "permission_followup"
       ],
       "rights_status": "WRITTEN_PERMISSION_REQUIRED_FOR_AUTOMATION_AND_MODEL_TRAINING",
-      "notes": "No daily automated collection or model-training use without written permission."
+      "notes": "No daily automated collection or model-training use without written permission.",
+      "status": "ASSESSMENT_REQUIRED",
+      "approved_use_scope": "Qualification and permission follow-up only; automated collection and model training require written permission."
     },
     "open-matchday": {
       "enabled": true,
@@ -51,7 +61,9 @@
         "qualification"
       ],
       "rights_status": "HOLD_UPSTREAM_PROVIDER_RIGHTS",
-      "notes": "Aggregator qualification only; upstream provider terms remain controlling."
+      "notes": "Aggregator qualification only; upstream provider terms remain controlling.",
+      "status": "TECHNICAL_TEST_ONLY",
+      "approved_use_scope": "Aggregator qualification only; upstream provider terms and lineage remain unresolved."
     },
     "worldcup26": {
       "enabled": true,
@@ -59,7 +71,9 @@
         "qualification"
       ],
       "rights_status": "HOLD_UPSTREAM_IDENTITY_AND_DATA_RIGHTS",
-      "notes": "Read-only endpoint and lineage qualification only; no ingestion."
+      "notes": "Read-only endpoint and lineage qualification only; no ingestion.",
+      "status": "TECHNICAL_TEST_ONLY",
+      "approved_use_scope": "Read-only endpoint and lineage qualification only; no ingestion."
     },
     "openfootapi": {
       "enabled": true,
@@ -67,7 +81,9 @@
         "qualification"
       ],
       "rights_status": "HOLD_PER_UPSTREAM_SOURCE_LICENCE",
-      "notes": "Public-demo qualification only; no production feed or canonical ingestion."
+      "notes": "Public-demo qualification only; no production feed or canonical ingestion.",
+      "status": "TECHNICAL_TEST_ONLY",
+      "approved_use_scope": "Public-demo qualification only; no production feed or canonical ingestion."
     },
     "openfootball": {
       "enabled": true,
@@ -76,13 +92,17 @@
         "quarantine_collection"
       ],
       "rights_status": "CC0_OPENFOOTBALL_SOURCE_FAMILY",
-      "notes": "OpenFootball JSON collection is limited to configured 2026-27 files; Football.TXT remains a separate quarantine dataset. Global and this source switch gate both."
+      "notes": "OpenFootball JSON collection is limited to configured 2026-27 files; Football.TXT remains a separate quarantine dataset. Global and this source switch gate both.",
+      "status": "COLLECTION_APPROVED",
+      "approved_use_scope": "Configured current-season collection only; no downstream model-use approval is implied."
     },
     "sportsapipro": {
       "enabled": false,
       "allowed_operations": [],
       "rights_status": "USER_REQUESTED_NO_CONTACT",
-      "notes": "User explicitly instructed that OpenFooty must not contact SportsAPI Pro. Keep this source switch OFF with no allowed operations. Do not send API requests, disclosure requests, follow-ups or other external requests unless the user gives specific explicit permission. Previously retained artifacts remain available for offline audit only."
+      "notes": "User explicitly instructed that OpenFooty must not contact SportsAPI Pro. Keep this source switch OFF with no allowed operations. Do not send API requests, disclosure requests, follow-ups or other external requests unless the user gives specific explicit permission. Previously retained artifacts remain available for offline audit only.",
+      "status": "HELD",
+      "approved_use_scope": "User no-contact instruction; source disabled and no operations allowed."
     },
     "uefa": {
       "enabled": true,
@@ -90,7 +110,9 @@
         "qualification"
       ],
       "rights_status": "FIRST_PARTY_OFFICIAL_API; COLLECTION_AND_MODEL_GATES_PENDING",
-      "notes": "Direct UEFA match API qualification for UCL and Conference League only. Independence from SportsAPI Pro remains unresolved; no collection, canonical ingestion, prediction or training yet."
+      "notes": "Direct UEFA match API qualification for UCL and Conference League only. Independence from SportsAPI Pro remains unresolved; no collection, canonical ingestion, prediction or training yet.",
+      "status": "TECHNICAL_TEST_ONLY",
+      "approved_use_scope": "First-party UCL/UECL qualification only; collection and model gates remain pending."
     },
     "voetbalinbelgie": {
       "enabled": true,
@@ -99,7 +121,9 @@
         "collection"
       ],
       "rights_status": "QUARANTINE_COLLECTION_ONLY; CANONICAL_INGESTION_AND_MODEL_USE_BLOCKED",
-      "notes": "Belgian amateur first-team fixture source. Publisher states records are manually maintained by volunteer reporters and the site is not linked to football associations. Live qualification covers methodology, API description, both participant club pages, and the full competition fixture page. Automated collection is permitted only into quarantine; canonical ingestion, prediction and training remain disabled. SportsAPI Pro lineage remains unresolved."
+      "notes": "Belgian amateur first-team fixture source. Publisher states records are manually maintained by volunteer reporters and the site is not linked to football associations. Live qualification covers methodology, API description, both participant club pages, and the full competition fixture page. Automated collection is permitted only into quarantine; canonical ingestion, prediction and training remain disabled. SportsAPI Pro lineage remains unresolved.",
+      "status": "QUARANTINE_ONLY",
+      "approved_use_scope": "Quarantine fixture collection only; canonical ingestion, training and prediction remain blocked."
     }
   },
   "global": {
