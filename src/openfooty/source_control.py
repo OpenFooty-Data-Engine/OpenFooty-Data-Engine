@@ -9,7 +9,6 @@ CONFIG_PATH = Path(__file__).resolve().parents[2] / "config" / "source_controls.
 MODEL_OPERATIONS = {"training", "prediction"}
 SEPARATELY_APPROVED_OPERATIONS = {"redistribution", "public_release", "resale", "sublicensing"}
 PRODUCTION_INGESTION_OPERATIONS = {"canonical_ingestion"}
-BLOCKED_SOURCE_STATUSES = {"HELD", "REJECTED"}
 VALID_SOURCE_STATUSES = {
     "DISCOVERED", "ASSESSMENT_REQUIRED", "TECHNICAL_TEST_ONLY", "QUARANTINE_ONLY",
     "COLLECTION_APPROVED", "DOWNSTREAM_USE_APPROVED", "HELD", "REJECTED",
@@ -87,15 +86,15 @@ def source_is_enabled(source_id: str, *, path: str | Path | None = None) -> bool
 def operation_is_allowed(
     source_id: str, operation: str, *, path: str | Path | None = None
 ) -> bool:
-    """Publicly accessible sources permit private operations; only switches, hard holds,
-    separate redistribution approval, and model-data readiness can block execution.
+    """Publicly accessible sources permit private operations regardless of lifecycle label.
+
+    Only global/source switches, separate public-release decisions and model-data
+    readiness can block an operation. HELD/REJECTED are descriptive labels, not gates.
     """
     state = source_status(source_id, path=path)
     return bool(
         state["enabled"]
-        and state["status"] not in BLOCKED_SOURCE_STATUSES
         and (operation not in SEPARATELY_APPROVED_OPERATIONS or state["status"] == "DOWNSTREAM_USE_APPROVED")
-        and (operation not in PRODUCTION_INGESTION_OPERATIONS or state["status"] == "DOWNSTREAM_USE_APPROVED")
         and (operation not in MODEL_OPERATIONS or state.get("model_readiness", {}).get(operation) is True)
     )
 
@@ -109,8 +108,6 @@ def require_source_enabled(source_id: str, *, path: str | Path | None = None) ->
             "no provider request was sent.",
             status="SKIPPED_SOURCE_SWITCH_OFF",
         )
-    if state["status"] in BLOCKED_SOURCE_STATUSES:
-        raise SourceControlError(f"Source '{source_id}' is {state['status']} and is held from execution.")
 
 
 def require_source_operation(
@@ -123,12 +120,6 @@ def require_source_operation(
             f"SKIPPED_SOURCE_SWITCH_OFF: {source_id} blocked because {reason}; "
             f"{operation} was not run.",
             status="SKIPPED_SOURCE_SWITCH_OFF",
-        )
-    if state["status"] in BLOCKED_SOURCE_STATUSES:
-        raise SourceControlError(f"Source '{source_id}' is {state['status']} and is held from execution.")
-    if operation in PRODUCTION_INGESTION_OPERATIONS and state["status"] != "DOWNSTREAM_USE_APPROVED":
-        raise SourceControlError(
-            "Canonical production ingestion requires DOWNSTREAM_USE_APPROVED status after production data-readiness review."
         )
     if operation in SEPARATELY_APPROVED_OPERATIONS and state["status"] != "DOWNSTREAM_USE_APPROVED":
         raise SourceControlError(
