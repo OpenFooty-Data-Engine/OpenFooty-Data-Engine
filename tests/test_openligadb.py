@@ -208,8 +208,20 @@ def test_naive_retrieval_time_is_rejected(tmp_path):
         )
 
 
-def test_source_endpoints_include_verified_second_division_schedule():
+def test_source_endpoints_use_live_2026_catalogue_shortcuts():
     assert SOURCE_ENDPOINTS["bundesliga_2"] == (
         "bl2",
         "https://api.openligadb.de/getmatchdata/bl2/2026",
+    )
+    assert SOURCE_ENDPOINTS["champions_league"] == (
+        "ucl2026",
+        "https://api.openligadb.de/getmatchdata/ucl2026/2026",
+    )
+    assert SOURCE_ENDPOINTS["europa_league"] == (
+        "uel2026",
+        "https://api.openligadb.de/getmatchdata/uel2026/2026",
+    )
+    assert SOURCE_ENDPOINTS["conference_league"] == (
+        "uecl2026",
+        "https://api.openligadb.de/getmatchdata/uecl2026/2026",
     )
