@@ -58,9 +58,11 @@ def _validate_rows(rows: object, label: str) -> list[dict[str, Any]]:
                 + ", ".join(missing)
             )
         source_record_id = row.get("source_record_id")
-        if source_record_id is not None and (
-            not isinstance(source_record_id, str) or not source_record_id.strip()
-        ):
+        if source_record_id is not None and not isinstance(source_record_id, str):
+            raise ValueError(
+                f"{label} fixture {index} source_record_id must be a string or null"
+            )
+        if isinstance(source_record_id, str) and not source_record_id.strip():
             source_record_id = None
         if source_record_id is None:
             stable_reference = any(
@@ -74,10 +76,11 @@ def _validate_rows(rows: object, label: str) -> list[dict[str, Any]]:
                 )
             row = dict(row)
             row["source_record_id"] = None
-            row.setdefault("source_record_id_kind", "not_provided_by_source")
+            if not isinstance(row.get("source_record_id_kind"), str) or not row["source_record_id_kind"].strip():
+                row["source_record_id_kind"] = "not_provided_by_source"
         else:
-            row = dict(row)
-            row.setdefault("source_record_id_kind", "provided_by_source")
+            if not isinstance(row.get("source_record_id_kind"), str) or not row["source_record_id_kind"].strip():
+                row["source_record_id_kind"] = "provided_by_source"
         if row["home_team_key"] == row["away_team_key"]:
             raise ValueError(f"{label} fixture {index} has identical home and away keys")
         if not row["source_url"].startswith(("https://", "http://")):
