@@ -17,11 +17,11 @@ Public accessibility grants project permission to use the data for private model
 
 - The project policy permits private training, evaluation and prediction from publicly accessible data.
 - TECHNICAL_TEST_ONLY, HELD, REJECTED, disabled sources and disabled operations remain blocked by source controls.
-- QUARANTINE_ONLY does not itself mean model use is prohibited. It may be used in a controlled model run only after the checks above pass and the source's training or prediction operation is explicitly enabled.
+- QUARANTINE_ONLY does not itself mean model use is prohibited. It may be used in a controlled model run only after the checks above pass, the source's training or prediction operation is explicitly allowlisted, and the matching model_readiness flag is true.
 - A failed check excludes the affected source, competition or field from that model run. It does not erase the source or its raw evidence.
 - Do not promote data into canonical production storage merely because it was used in an experimental model run.
 - Do not change the model's agreed weights merely because a new source becomes available. Evaluate impact with out-of-sample metrics first.
 
 ## Per-run record
 
-Every training or prediction run should record run ID and timestamp UTC; model and feature-code versions; source snapshot IDs and payload hashes; competitions, seasons and fixture cutoff; rows/features included and excluded, with reasons; leakage checks and validation split; evaluation metrics and calibration; prediction probabilities and eventual result linkage.
+Every source starts with model_readiness.training=false and model_readiness.prediction=false. Set a flag true only after the relevant source/competition/field checks above pass. Every training or prediction run should record run ID and timestamp UTC; model and feature-code versions; source snapshot IDs and payload hashes; competitions, seasons and fixture cutoff; rows/features included and excluded, with reasons; leakage checks and validation split; evaluation metrics and calibration; prediction probabilities and eventual result linkage.
