@@ -11,7 +11,11 @@ def _workflow(name: str) -> str:
 
 
 def test_open_matchday_snapshot_baseline_requires_successful_diff():
-    text = (Path(__file__).resolve().parents[1] / ".github/workflows/collect-open-matchday-quarantine.yml").read_text()
+    workflow_path = (
+        Path(__file__).resolve().parents[1]
+        / ".github/workflows/collect-open-matchday-quarantine.yml"
+    )
+    text = workflow_path.read_text()
     assert "id: diff" in text
     assert text.count("steps.diff.outcome == 'success'") == 2
 
