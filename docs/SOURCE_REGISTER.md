@@ -4,6 +4,8 @@ Last reviewed: 2026-11-18
 
 OpenFooty project-owner policy: public accessibility is blanket permission for discovery, private collection/retention, analytics, model training, evaluation and prediction use. This is an internal operating rule, not a legal opinion or an upstream licence. Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks or rate limits. Public redistribution, resale, sublicensing and public release remain separate decisions. Model use is subject to the [Model Data Readiness Gate](MODEL_DATA_READINESS_GATE.md), not a separate source-by-source rights memo. See [Public Accessibility and Model-Use Policy](PUBLIC_ACCESSIBILITY_COLLECTION_POLICY.md).
 
+Historical source reviews below preserve the evidence and publisher statements recorded at their review dates. Any earlier internal recommendation to obtain separate written rights approval solely for OpenFooty's private model training or prediction is superseded by the 24 November 2026 project-owner policy. Those reviews remain relevant for public accessibility, technical controls, request limits, source lineage, provenance, data quality, privacy, and separate redistribution/public-release decisions. Do not interpret this policy as changing external terms or law.
+
 ## Candidate A — OpenFootball public-domain datasets
 
 - Repositories: https://github.com/openfootball/football.json, https://github.com/openfootball/england, https://github.com/openfootball/espana, https://github.com/openfootball/europe, https://github.com/openfootball/world, https://github.com/openfootball/worldcup
