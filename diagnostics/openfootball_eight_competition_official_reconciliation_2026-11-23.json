@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "report_type": "openfootball_eight_competition_official_reconciliation",
+  "review_date": "2026-11-23",
+  "source_id": "openfootball_football_json",
+  "season": "2026-27",
+  "source_artifact": {
+    "workflow_run_id": 45116552452,
+    "artifact_id": 14792225839,
+    "artifact_name": "openfooty-csv-45116552452",
+    "retrieved_at_utc": "2026-11-23T05:15:17.538843Z",
+    "zip_sha256": "a1caf21d9d14b78405afe865c68b673220d7f34421c0bea2c9ff8fa6bee025e2",
+    "fixtures_csv_sha256": "fdee9ca316208afe168bc171b36c607c5a66cb8c9971594471e12eec8f66045d"
+  },
+  "totals": {
+    "source_rows_examined": 90,
+    "officially_compared_rows": 62,
+    "officially_unverified_rows": 28,
+    "ordered_team_pairings_matched": 54,
+    "ordered_team_pairing_conflicts": 8,
+    "date_matches": 41,
+    "date_conflicts": 21,
+    "populated_clock_values": 52,
+    "clock_matches": 35,
+    "clock_conflicts": 17,
+    "clock_values_missing": 10,
+    "timezone_identifiers_present": 0
+  },
+  "by_competition": {
+    "eng-pl": {
+      "source_rows": 10,
+      "officially_compared": 10,
+      "pairings_matched": 10,
+      "date_matches": 3,
+      "date_conflicts": 7,
+      "clock_matches": 2,
+      "clock_conflicts": 8,
+      "clock_missing": 0,
+      "timezone_present": 0,
+      "reference": "https://www.premierleague.com/en/news/4725574"
+    },
+    "de-bundesliga": {
+      "source_rows": 9,
+      "officially_compared": 9,
+      "pairings_matched": 9,
+      "date_matches": 9,
+      "date_conflicts": 0,
+      "clock_matches": 9,
+      "clock_conflicts": 0,
+      "clock_missing": 0,
+      "timezone_present": 0,
+      "reference": "https://products.bundesliga.com/fixtures/export/pdf?league%5B0%5D=1d570dd9-b10b-44de-9f64-8c91e56bf168&matchday%5B0%5D=11&season=b2f90c16-d6ef-40b1-a974-e6b1bf102c2a"
+    },
+    "es-laliga": {
+      "source_rows": 10,
+      "officially_compared": 10,
+      "pairings_matched": 10,
+      "date_matches": 4,
+      "date_conflicts": 6,
+      "clock_matches": 0,
+      "clock_conflicts": 0,
+      "clock_missing": 10,
+      "timezone_present": 0,
+      "reference": "https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-14"
+    },
+    "fr-ligue-1": {
+      "source_rows": 9,
+      "officially_compared": 9,
+      "pairings_matched": 9,
+      "date_matches": 9,
+      "date_conflicts": 0,
+      "clock_matches": 9,
+      "clock_conflicts": 0,
+      "clock_missing": 0,
+      "timezone_present": 0,
+      "reference": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027"
+    },
+    "eng-championship": {
+      "source_rows": 24,
+      "officially_compared": 6,
+      "pairings_matched": 6,
+      "date_matches": 6,
+      "date_conflicts": 0,
+      "clock_matches": 6,
+      "clock_conflicts": 0,
+      "clock_missing": 0,
+      "timezone_present": 0,
+      "unverified": 18,
+      "reference": "https://www.efl.com/how-to-watch/upcoming-tv-games/"
+    },
+    "pt-primeira-liga": {
+      "source_rows": 7,
+      "officially_compared": 7,
+      "pairings_matched": 0,
+      "pairing_conflicts": 7,
+      "date_matches": 0,
+      "date_conflicts": 7,
+      "clock_matches": 0,
+      "clock_conflicts": 7,
+      "clock_missing": 0,
+      "timezone_present": 0,
+      "reference": "https://www.ligaportugal.pt/noticias/25288/horarios-definidos-ate-a-13.a-jornada"
+    },
+    "nl-eredivisie": {
+      "source_rows": 9,
+      "officially_compared": 9,
+      "pairings_matched": 9,
+      "date_matches": 9,
+      "date_conflicts": 0,
+      "clock_matches": 9,
+      "clock_conflicts": 0,
+      "clock_missing": 0,
+      "timezone_present": 0,
+      "reference": "https://www.knvb.nl/competities/eredivisie/programma"
+    },
+    "it-serie-a": {
+      "source_rows": 12,
+      "officially_compared": 2,
+      "pairings_matched": 1,
+      "pairing_conflicts": 1,
+      "date_matches": 1,
+      "date_conflicts": 1,
+      "clock_matches": 0,
+      "clock_conflicts": 2,
+      "clock_missing": 0,
+      "timezone_present": 0,
+      "unverified": 10,
+      "reference": "https://en.legaseriea.it/serie-a/fixtures-results"
+    }
+  },
+  "key_conflicts": [
+    {
+      "competition": "Primeira Liga",
+      "source_fixture_ids": [
+        "openfootball:fixture:1e98d22f9ed87dbf5be7",
+        "openfootball:fixture:f7201491f62e97e8893a",
+        "openfootball:fixture:1440d5f644d44ba1a16c",
+        "openfootball:fixture:0604a903ff3e5aba3bb5",
+        "openfootball:fixture:f8bf239b114af4cdc8c8",
+        "openfootball:fixture:580abe0a27096aa9a45e",
+        "openfootball:fixture:b44fb041420d8a5b3acc"
+      ],
+      "source_pairings": "Maritimo–Nacional; Moreirense–Santa Clara; Arouca–Rio Ave; Academico–Alverca; Vitoria Guimaraes–Estrela; Gil Vicente–Estoril; Porto–Sporting",
+      "official_matchday12": "Vitoria SC–AFS; Casa Pia–Alverca; Moreirense–Famalicao; Nacional–Benfica; Gil Vicente–Tondela; Rio Ave–Santa Clara; Sporting–Estrela; Porto–Estoril; Arouca–Braga",
+      "officially_matched_pairings": 0,
+      "officially_conflicting_pairings": 7
+    },
+    {
+      "competition": "Serie A",
+      "source_fixture_ids": [
+        "openfootball:fixture:0ace1477b695773eab20",
+        "openfootball:fixture:7ddd7bc4c5ef26c45139"
+      ],
+      "source_pairings": "Monza–Fiorentina (23 Nov 18:30); Juventus–Venezia (23 Nov 20:45)",
+      "official_schedule": "Monza–Fiorentina (23 Nov 19:45); Juventus–Venezia (22 Nov 11:30, completed)",
+      "officially_matched_pairings": 1,
+      "officially_conflicting_pairings": 1
+    }
+  ],
+  "efl_verified_selected_fixtures": [
+    {
+      "fixture": "Wolverhampton Wanderers–Derby County",
+      "date": "2026-11-24",
+      "time": "20:00",
+      "source_fixture_id": "openfootball:fixture:d497cfc14e7beb33c15a"
+    },
+    {
+      "fixture": "Stoke City–Millwall",
+      "date": "2026-11-25",
+      "time": "20:00",
+      "source_fixture_id": "openfootball:fixture:6409d41946de78b04b45"
+    },
+    {
+      "fixture": "Southampton–Middlesbrough",
+      "date": "2026-11-27",
+      "time": "20:00",
+      "source_fixture_id": "openfootball:fixture:7632de7a4a10a8a762f0"
+    },
+    {
+      "fixture": "Blackburn Rovers–Charlton Athletic",
+      "date": "2026-11-28",
+      "time": "12:30",
+      "source_fixture_id": "openfootball:fixture:53966fc65999b9decd05"
+    },
+    {
+      "fixture": "Preston North End–Norwich City",
+      "date": "2026-11-28",
+      "time": "12:30",
+      "source_fixture_id": "openfootball:fixture:138f1ad4225a0ede8410"
+    },
+    {
+      "fixture": "Swansea City–Cardiff City",
+      "date": "2026-11-29",
+      "time": "12:00",
+      "source_fixture_id": "openfootball:fixture:1a383637c90265fef2fa"
+    }
+  ],
+  "decision": "Manual sample reconciliation only. Keep competition-level conflicts and missing fields explicit; no automatic correction, timezone inference or status inference."
+}
