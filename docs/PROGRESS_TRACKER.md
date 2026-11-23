@@ -1321,3 +1321,15 @@ The relevant PR test/lint workflows passed, and post-merge Tests run [#452183962
 6. **Rights/provenance:** 11footy, OpenFootAPI, SportsEvents24, TheSportsDB, OpenLigaDB and other candidates remain held or qualification-only where upstream rights, lineage or intended use are unresolved. No source promotion or canonical ingestion is authorized.
 
 The consolidated acceptance checklist is `docs/LAYER4_COMPLETION_CHECKLIST.md`. The daily Layer 4 completion watch is scheduled to inspect new natural runs and official schedule publications. Do not mark Layer 4 complete until all 20-target coverage, provenance, lifecycle status, kickoff-conflict, duplicate-detection and live-change-detection criteria are evidenced.
+
+
+## Live source recheck — 23 November 2026
+
+The Firecrawl retrieval path was unavailable, so fresh public API checks were completed through an alternative browser/research connector.
+
+- **OpenLigaDB Premier League Matchweek 12:** 10/10 ordered team pairings and fixture dates matched the official Premier League schedule. The official article explicitly published eight kickoff times; OpenLigaDB's UTC kickoff matched all 8/8. The other two times remain unverified because the official article does not publish them. All ten rows had a one-hour discrepancy between `matchDateTime` and `matchDateTimeUTC` despite the `GMT Standard Time` label; use `matchDateTimeUTC` and flag the local-time inconsistency.
+- **OpenLigaDB Bundesliga Matchdays 12–18:** 63/63 ordered team pairings matched the official DFL schedule; 62/63 kickoff date/time values matched. Match 83298, FC Schalke 04–SV Werder Bremen, differs by one day (OpenLigaDB 13 January 2027, DFL 14 January 2027). Keep it flagged; do not auto-correct.
+- **WorldCup26:** rejected for Premier League fixture scheduling. Its 28 November scoreboard query returned ten Matchweek 12 fixtures all on 28 November at 15:00 UTC, while the official schedule distributes those matches across 27–29 November with different kickoff times; seven date/time assignments conflict.
+- **OpenLigaDB status limitation:** `matchIsFinished=false` does not distinguish scheduled, postponed, cancelled or live. Lifecycle-state coverage remains incomplete.
+
+The existing switch-gated OpenLigaDB collection/snapshot-diff path remains the retained source path for the tested EPL and Bundesliga fixture observations. This is competition-specific technical evidence, not whole-provider validation. Other OpenLigaDB competitions remain unqualified pending their own checks. Full evidence: `docs/LAYER4_LIVE_FIXTURE_SOURCE_RECHECK_2026-11-23.md` and `diagnostics/layer4_live_fixture_source_recheck_2026-11-23.json`.
