@@ -5,9 +5,12 @@ from datetime import datetime, timezone
 import pytest
 
 from openfooty.open_matchday_quarantine import (
+    DISCLAIMER_URL,
+    LEAGUE_INDEX_URL,
     SOURCE_FILES,
     collect_quarantine,
     parse_fixture_csv,
+    parse_league_index,
 )
 from openfooty.source_control import SourceControlError
 from openfooty.open_matchday_snapshot_diff import compare_snapshots
@@ -104,6 +107,26 @@ def test_fixture_id_is_stable_when_kickoff_date_changes():
     assert first[0]["record_hash"] != second[0]["record_hash"]
 
 
+
+def test_fixture_id_uses_round_for_uefa_pairings():
+    retrieved = datetime(2026, 11, 23, 12, 0, tzinfo=timezone.utc)
+    source_file = next(item for item in SOURCE_FILES if item["competition_id"] == "uefa-champions-league")
+    first, _ = parse_fixture_csv(
+        _csv(date="2026-11-29"),
+        source_file=source_file,
+        retrieved_at=retrieved,
+        payload_sha256="a" * 64,
+    )
+    second_body = b"gw,date,time,home,away\n18,2026-12-06,19:00,Home FC,Away FC\n"
+    second, _ = parse_fixture_csv(
+        second_body,
+        source_file=source_file,
+        retrieved_at=retrieved,
+        payload_sha256="b" * 64,
+    )
+    assert first[0]["fixture_id"] != second[0]["fixture_id"]
+    assert first[0]["fixture_id_basis"] == "generated_competition_season_round_home_away_hash"
+
 def test_parser_rejects_wrong_schema_and_duplicate_fixture_identity():
     retrieved = datetime(2026, 11, 23, 12, 0, tzinfo=timezone.utc)
     with pytest.raises(ValueError, match="header mismatch"):
@@ -157,13 +180,46 @@ def test_collection_requires_quarantine_operation_not_general_collection(tmp_pat
         )
 
 
-def test_collects_only_three_allowlisted_fixture_files_to_quarantine(tmp_path):
+def _league_index_body():
+    backtick = chr(96)
+    lines = [
+        "# League index",
+        "| Folder | League | Country | Sources | Goal minutes | Fixture spine |",
+        "|---|---|---|---|---|---|",
+    ]
+    for item in SOURCE_FILES:
+        lines.append(
+            "| "
+            + backtick + item["folder"] + backtick
+            + " | " + item["index_league_name"]
+            + " | " + item["country"]
+            + " | " + " + ".join(item["upstream_sources"])
+            + " | ❌ | " + item["fixture_spine"] + " |"
+        )
+    return ("\n".join(lines) + "\n").encode("utf-8")
+
+
+def test_parse_league_index_preserves_upstream_source_and_fixture_spine():
+    index = parse_league_index(_league_index_body().decode("utf-8"))
+    assert len(index) == 18
+    assert index["GER_1_bundesliga"]["sources"] == [
+        "OpenLigaDB", "fixturedownload", "ESPN", "fd.co.uk"
+    ]
+    assert index["UEFA_1_champions-league"]["fixture_spine"] == "full season"
+
+
+def test_collects_only_eighteen_allowlisted_target_fixture_files_to_quarantine(tmp_path):
     controls = _controls(tmp_path / "controls.json")
     calls = []
 
     def opener(request, timeout=25):
-        calls.append(request.full_url)
-        index = next(i for i, item in enumerate(SOURCE_FILES) if item["url"] == request.full_url)
+        url = request.full_url
+        calls.append(url)
+        if url == LEAGUE_INDEX_URL:
+            return _FakeResponse(_league_index_body())
+        if url == DISCLAIMER_URL:
+            return _FakeResponse(b"# Publisher disclaimer snapshot\nUpstream provider terms remain applicable.\n")
+        index = next(i for i, item in enumerate(SOURCE_FILES) if item["url"] == url)
         return _FakeResponse(_csv(home=f"Home {index}", away=f"Away {index}"))
 
     retrieved = datetime(2026, 11, 23, 12, 0, tzinfo=timezone.utc)
@@ -174,11 +230,17 @@ def test_collects_only_three_allowlisted_fixture_files_to_quarantine(tmp_path):
         retrieved_at=retrieved,
     )
     payload = json.loads((tmp_path / "out" / "fixtures.json").read_text(encoding="utf-8"))
-    assert len(calls) == 3
-    assert set(calls) == {item["url"] for item in SOURCE_FILES}
-    assert result["fixture_count"] == 3
-    assert result["publisher_requests_attempted"] == 3
+    expected_urls = {item["url"] for item in SOURCE_FILES} | {LEAGUE_INDEX_URL, DISCLAIMER_URL}
+    assert len(SOURCE_FILES) == 18
+    assert len(calls) == 20
+    assert set(calls) == expected_urls
+    assert result["fixture_count"] == 18
+    assert result["publisher_requests_attempted"] == 20
     assert result["upstream_provider_requests_attempted"] == 0
+    assert payload["publisher_requests_attempted"] == 20
+    assert len(payload["publisher_metadata_files"]) == 2
+    assert len(payload["source_registry_snapshot"]) == 18
+    assert len(payload["raw_files"]) == 18
     assert payload["season"] == "2026/27"
     assert payload["canonical_ingestion"] is False
     assert payload["prediction_use_authorized"] is False
@@ -187,10 +249,11 @@ def test_collects_only_three_allowlisted_fixture_files_to_quarantine(tmp_path):
     assert payload["storage_boundary"] == "quarantine_only"
     diff = compare_snapshots(payload, payload)
     assert diff["baseline_available"] is True
-    assert diff["change_counts"]["unchanged_fixture_count"] == 3
+    assert diff["change_counts"]["unchanged_fixture_count"] == 18
     assert diff["change_counts"]["changed_fixture_count"] == 0
     assert diff["review_required"] is False
-    assert len(list((tmp_path / "out" / "raw").glob("*.csv"))) == 3
+    assert len(list((tmp_path / "out" / "raw").glob("*.csv"))) == 18
+    assert len(list((tmp_path / "out" / "metadata").glob("*.md"))) == 2
     assert all(row["status"] == "unknown" for row in payload["fixtures"])
 
 
