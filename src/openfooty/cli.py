@@ -317,6 +317,7 @@ def main() -> None:
             print(json.dumps({"source_id": "openfootball", "status": getattr(error, "status", "SOURCE_OPERATION_BLOCKED"), "provider_requests_attempted": 0, "decision": "SKIPPED_OR_BLOCKED"}))
             raise SystemExit(2) from error
 
+        import hashlib
         from datetime import date, datetime, timezone
 
         from .adapters.openfootball_text import OpenFootballTextAdapter
@@ -340,6 +341,15 @@ def main() -> None:
             text_payload = source.fetch_text_file(
                 item["repository"], item["path"], ref=catalogue["ref"]
             )
+            payload_sha256 = hashlib.sha256(text_payload.encode("utf-8")).hexdigest()
+            raw_dir = Path(args.data_dir) / "raw"
+            raw_dir.mkdir(parents=True, exist_ok=True)
+            raw_name = (
+                f"{item['competition_id']}_{item['season_id'].replace(':', '_')}_"
+                f"{payload_sha256[:12]}.txt"
+            )
+            raw_path = raw_dir / raw_name
+            raw_path.write_text(text_payload, encoding="utf-8")
             rows = adapter.parse_season(
                 text_payload,
                 competition_id=item["competition_id"],
@@ -382,11 +392,21 @@ def main() -> None:
                 (datetime.now(timezone.utc).date() - date.fromisoformat(latest_result_date)).days
                 if latest_result_date else None
             )
-            freshness_status = (
+            fixture_schedule_freshness_status = (
                 "fresh"
                 if source_age_days <= catalogue["freshness_max_age_days"]
-                and latest_result_age_days is not None
+                else "stale"
+            )
+            results_freshness_status = (
+                "fresh"
+                if latest_result_age_days is not None
                 and latest_result_age_days <= catalogue["freshness_max_age_days"]
+                else "stale" if latest_result_age_days is not None else "no_results"
+            )
+            freshness_status = (
+                "fresh"
+                if fixture_schedule_freshness_status == "fresh"
+                and results_freshness_status == "fresh"
                 else "stale"
             )
             report["competitions"].append({
@@ -400,9 +420,13 @@ def main() -> None:
                 "source_age_days": source_age_days,
                 "freshness_max_age_days": catalogue["freshness_max_age_days"],
                 "freshness_status": freshness_status,
+                "fixture_schedule_freshness_status": fixture_schedule_freshness_status,
+                "results_freshness_status": results_freshness_status,
                 "source_url": source.source_url(
                     item["repository"], item["path"], ref=catalogue["ref"]
                 ),
+                "payload_sha256": payload_sha256,
+                "raw_file": raw_path.relative_to(Path(args.data_dir)).as_posix(),
                 "retrieved_at_utc": retrieved_at,
                 "rows_written": written,
                 "expected_fixture_count": item["expected_match_count"],
@@ -416,8 +440,16 @@ def main() -> None:
                 "result_date_start": min(result_dates) if result_dates else "",
                 "result_date_end": latest_result_date,
                 "latest_result_age_days": latest_result_age_days,
-                "scheduled_fixtures": sum(
-                    row["status"] == "scheduled" for row in rows["fixtures"]
+                "completed_fixtures": sum(
+                    row["status"] == "completed" for row in rows["fixtures"]
+                ),
+                "unknown_status_fixtures": sum(
+                    row["status"] == "unknown" for row in rows["fixtures"]
+                ),
+                "future_kickoff_candidates": sum(
+                    row["status"] == "unknown"
+                    and row["kickoff_date"] > datetime.now(timezone.utc).date().isoformat()
+                    for row in rows["fixtures"]
                 ),
                 "qualification_status": "candidate_quarantine",
             })
