@@ -39,7 +39,7 @@ def test_daily_collection_keeps_openfootball_independent_and_gates_openligadb() 
     assert 'and "reconciliation" in state.get("allowed_operations", [])' not in text
     assert "Process collected OpenLigaDB observations" not in text
     assert "openfooty audit-openligadb" not in text
-    assert "--source-id openligadb --operation collection" in text
+    assert "--source-id openligadb --operation quarantine_collection" in text
 
 
 def test_all_openligadb_live_audit_workflows_are_gated() -> None:
@@ -226,7 +226,7 @@ def test_disabled_provider_workflows_write_machine_readable_skip_records() -> No
 def test_daily_collection_uploads_machine_readable_skip_records_for_both_sources() -> None:
     text = _workflow("collect-football-data.yml")
     assert "--source-id openfootball --operation collection" in text
-    assert "--source-id openligadb --operation collection" in text
+    assert "--source-id openligadb --operation quarantine_collection" in text
     assert "Upload machine-readable source-switch skip records" in text
     assert "data/source-switch-skips/*.json" in text
 
@@ -281,7 +281,7 @@ def test_openligadb_quarantine_collector_does_not_run_on_pull_request_updates() 
     collector = (ROOT / "src" / "openfooty" / "openligadb.py").read_text(encoding="utf-8")
     assert "require_source_operation" in collector
     assert 'SOURCE_ID = "openligadb"' in collector
-    assert 'source_control.require_source_operation(SOURCE_ID, "collection"' in collector
+    assert 'source_control.require_source_operation(SOURCE_ID, "quarantine_collection"' in collector
 
 
 def test_voetbalinbelgie_collection_does_not_run_on_pull_request_updates() -> None:
@@ -291,7 +291,7 @@ def test_voetbalinbelgie_collection_does_not_run_on_pull_request_updates() -> No
     assert "pull_request:" not in text
     collector = (ROOT / "src" / "openfooty" / "voetbalinbelgie.py").read_text(encoding="utf-8")
     assert "source_control.require_source_operation(" in collector
-    assert 'SOURCE_ID, "collection"' in collector
+    assert 'SOURCE_ID, "quarantine_collection"' in collector
 
 
 def test_sportsapipro_freshness_workflow_is_manual_only_and_switch_gated() -> None:
