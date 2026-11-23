@@ -1,5 +1,13 @@
 # OpenFooty Data Engine — Progress Tracker
 
+## Saudi Pro League and AFCON 2027 schedule refresh (23 November 2026)
+
+- **Saudi Pro League:** the official 2026/27 schedule announcement specifies 306 matches from 13 August 2026 to 29 May 2027. The revised official 10-page PDF includes matchweeks 13–21 and separate postponed-match sections. This is stronger discovery evidence than the earlier calendar announcement, but the SPL terms still prohibit automated systems without explicit written permission and restrict copying/reproduction/distribution without prior written consent. The source remains `HELD`, disabled, with no allowed operations. No automated request, collection or permission outreach occurred.
+- **AFCON 2027:** CAF reported six teams qualified after Matchday 4 on 18 November; together with Kenya, Tanzania and Uganda as automatic co-host qualifiers, nine of the 24 finalists are confirmed. The finals are scheduled for 19 June–17 July 2027, but the reviewed CAF material still contains qualifier fixtures rather than the finals match schedule. The source remains `DISCOVERED` with discovery-only access; no finals fixture rows were collected or inferred.
+
+Neither update changes approved Layer 4 coverage or closes either target. Full evidence is in `diagnostics/saudi_afcon_schedule_discovery_2026-11-23.json`.
+
+
 ## Open-matchday second-division fixture qualification (23 November 2026)
 
 A bounded, read-only technical qualification inspected the publisher's 2026/27 fixture CSVs for three existing Layer 4 target gaps:
