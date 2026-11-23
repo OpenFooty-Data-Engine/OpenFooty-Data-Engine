@@ -10,8 +10,8 @@ STATUS_OPERATION_ALLOWLIST = {
     "DISCOVERED": {"discovery"},
     "ASSESSMENT_REQUIRED": {"discovery", "qualification", "permission_followup"},
     "TECHNICAL_TEST_ONLY": {"qualification"},
-    "QUARANTINE_ONLY": {"qualification", "quarantine_collection"},
-    "COLLECTION_APPROVED": {"qualification", "collection", "quarantine_collection"},
+    "QUARANTINE_ONLY": {"qualification", "quarantine_collection", "training", "prediction"},
+    "COLLECTION_APPROVED": {"qualification", "collection", "quarantine_collection", "training", "prediction"},
     "DOWNSTREAM_USE_APPROVED": {
         "qualification", "collection", "quarantine_collection", "canonical_ingestion",
         "noncommercial_research", "redistribution", "analytics", "training", "prediction",
@@ -20,8 +20,7 @@ STATUS_OPERATION_ALLOWLIST = {
     "REJECTED": set(),
 }
 DOWNSTREAM_OPERATIONS = {
-    "canonical_ingestion", "noncommercial_research", "redistribution",
-    "analytics", "training", "prediction",
+    "canonical_ingestion", "noncommercial_research", "redistribution", "analytics",
 }
 VALID_SOURCE_STATUSES = {
     "DISCOVERED", "ASSESSMENT_REQUIRED", "TECHNICAL_TEST_ONLY", "QUARANTINE_ONLY",
