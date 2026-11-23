@@ -106,6 +106,8 @@ def promote_staged_observations(
             raise PromotionError("Staged observation has an unexpected qualification status")
         if envelope.get("canonical_ingestion") is not False:
             raise PromotionError("Staged observation must not claim prior canonical ingestion")
+        if envelope.get("prediction_use_authorized") is not False:
+            raise PromotionError("Staged observation must not claim prediction-use authorization")
         for dataset, records in envelope.get("normalized_records", {}).items():
             for record in records:
                 if record.get("source_id") != provider_id:
