@@ -6,7 +6,7 @@ import csv
 import hashlib
 import json
 from collections import Counter
-from datetime import date
+from datetime import date, datetime, timezone
 import zipfile
 from pathlib import Path
 from typing import Any
@@ -115,7 +115,7 @@ def _openfootball_rows(
             "kickoff_timezone": fixture.get("kickoff_timezone"),
             "status": fixture.get("status"),
             "result_observation_status": (
-                "result_present" if fixture.get("status") == "finished" else "result_not_reported"
+                "result_present" if fixture.get("status") == "completed" else "result_not_reported"
             ),
             "source_id": fixture.get("source_id", "openfootball_football_json"),
             "source_record_id": fixture.get("fixture_id", ""),
@@ -128,6 +128,26 @@ def _openfootball_rows(
         })
     return rows
 
+
+
+def _future_kickoff_candidate(
+    kickoff_utc: str | None,
+    retrieved_at_utc: str | None,
+    match_finished_flag: str | None,
+) -> bool | None:
+    """Return a future-date candidate without treating an unfinished flag as scheduled."""
+    if match_finished_flag != "false":
+        return False if match_finished_flag == "true" else None
+    if not kickoff_utc or not retrieved_at_utc:
+        return None
+    try:
+        kickoff = datetime.fromisoformat(kickoff_utc.replace("Z", "+00:00"))
+        retrieved = datetime.fromisoformat(retrieved_at_utc.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if kickoff.tzinfo is None or retrieved.tzinfo is None:
+        return None
+    return kickoff.astimezone(timezone.utc) > retrieved.astimezone(timezone.utc)
 
 def _openligadb_rows(
     observations: list[dict[str, str]], config: dict[str, Any]
@@ -155,7 +175,17 @@ def _openligadb_rows(
             "home_team_name": observation.get("team1_name"),
             "away_team_name": observation.get("team2_name"),
             "kickoff_utc": observation.get("kickoff_utc"),
-            "status": "finished" if observation.get("match_finished_flag") == "true" else "scheduled",
+            "status": "completed" if observation.get("match_finished_flag") == "true" else "unknown",
+            "status_basis": (
+                "match_finished_flag_true"
+                if observation.get("match_finished_flag") == "true"
+                else "match_finished_flag_false_status_unclassified"
+            ),
+            "future_kickoff_candidate": _future_kickoff_candidate(
+                observation.get("kickoff_utc"),
+                observation.get("retrieved_at_utc"),
+                observation.get("match_finished_flag"),
+            ),
             "result_observation_status": "result_present" if after_90 else "result_missing",
             "match_finished_flag": observation.get("match_finished_flag"),
             "match_results_json": observation.get("match_results_json"),

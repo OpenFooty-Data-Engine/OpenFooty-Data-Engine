@@ -1,3 +1,9 @@
+## Fixture-status semantics aligned across OpenFootball and OpenLigaDB (23 November 2026)
+
+A code audit found that the offline Layer 4 artifact-reconciliation utility still mapped OpenLigaDB `matchIsFinished=false` to `scheduled`, even though the live collector had already been corrected to `unknown`. This is now corrected: the offline replay uses `completed` for true and `unknown` for false, and carries a separate `future_kickoff_candidate` flag based only on an explicit UTC kickoff later than retrieval time. It never infers `scheduled`.
+
+The OpenFootball adapter is also aligned: a valid full-time score yields fixture status `completed`; no valid full-time score yields `unknown`. Result availability remains a separate diagnostic (`result_present` / `result_not_reported`). The parser version is incremented to 2. Regression tests cover both mappings and the future-candidate distinction. No source status is promoted, no canonical fixture is changed, and no new provider requests are made.
+
 ## Bundesliga Matchday 24 official-window reconciliation (23 November 2026)
 
 A fresh comparison of the retained 22 November OpenFootball/OpenLigaDB artifact against the official DFB/Bundesliga schedule clarifies the nine Matchday 24 differences:

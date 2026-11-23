@@ -45,7 +45,7 @@ def _artifact(tmp_path, *, unknown_team=False, flag_result_inconsistency=False):
             "fixture_id": f"normalized-{index}", "competition_id": "eng-pl",
             "season_id": "eng-pl:2026-27", "home_team_id": f"team-{index}",
             "away_team_id": f"team-{next_index}", "kickoff_date": "2026-11-22",
-            "kickoff_time_local": "15:00", "kickoff_timezone": "", "status": "scheduled",
+            "kickoff_time_local": "15:00", "kickoff_timezone": "", "status": "unknown",
             "source_id": "openfootball_football_json", "source_url": "https://example.test/openfootball",
             "retrieved_at_utc": "2026-11-22T12:00:00Z", "parser_version": "1",
             "source_record_id": "", "record_hash": f"hash-{index}",
@@ -89,7 +89,7 @@ def _artifact(tmp_path, *, unknown_team=False, flag_result_inconsistency=False):
             "fixture_id": f"bl-normalized-{index}", "competition_id": "de-bundesliga",
             "season_id": "de-bundesliga:2026-27", "home_team_id": f"bl-team-{index}",
             "away_team_id": f"bl-team-{next_index}", "kickoff_date": "2026-11-22",
-            "kickoff_time_local": "", "kickoff_timezone": "", "status": "scheduled",
+            "kickoff_time_local": "", "kickoff_timezone": "", "status": "unknown",
             "source_id": "openfootball_football_json", "source_url": "https://example.test/openfootball/bl1",
             "retrieved_at_utc": "2026-11-22T12:00:00Z", "parser_version": "1",
             "source_record_id": "", "record_hash": f"bl-hash-{index}",
@@ -122,6 +122,10 @@ def test_artifact_reconciliation_keeps_missing_timezone_unverified(tmp_path):
     assert comparison["reconciliation"]["status_counts"]["AMBIGUOUS_DUPLICATE_PAIRING"] == 0
     assert comparison["openfootball_timezone_coverage"]["timezone_present_count"] == 0
     sample_case = comparison["reconciliation"]["cases"][0]
+    assert sample_case["openfootball"]["status"] == "unknown"
+    assert sample_case["openligadb"]["status"] == "unknown"
+    assert sample_case["openligadb"]["status_basis"] == "match_finished_flag_false_status_unclassified"
+    assert sample_case["openligadb"]["future_kickoff_candidate"] is True
     assert sample_case["openfootball"]["source_record_id_kind"] == "normalized_fixture_id_not_provider_native_id"
     assert sample_case["openfootball"]["record_hash"] == "hash-0"
     assert report["comparisons"][1]["reconciliation"]["status_counts"]["KICKOFF_UNVERIFIABLE"] == 18
