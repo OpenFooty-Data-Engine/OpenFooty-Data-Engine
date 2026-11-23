@@ -30,4 +30,14 @@ Output defaults to `data/quarantine/raw_website_evidence/<source_id>/`. Use `--e
 
 Unit tests cover JSON parsing, JSON-LD and table extraction, exact-byte preservation and hashing, HTTPS/host restrictions, robots denial, redirect restrictions, response limits, and transient retry behavior.
 
-Layer 2 is not marked COMPLETE until two independent permitted source families have been extracted end-to-end and the remaining source-specific acceptance evidence is recorded. OpenLigaDB is not counted as independent while its upstream lineage question remains unresolved.
+## Live verification — 23 November 2026
+
+Layer 2's extraction acceptance criteria passed in main workflow run [#45125481308](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45125481308). The live source smoke job completed successfully after the PR merge and uploaded artifact [openfooty-live-source-smoke-45125481308](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45125481308/artifacts/14794884906), SHA-256 `d59f09233e1cd1af935802e270b3ad05bf0506b8b715b80f0cac1bd36fa46887`.
+
+Two independent permitted source families returned HTTP 200 and were archived with exact bytes and metadata:
+- OpenFootball 2026/27 Premier League JSON: 55,359 bytes; payload SHA-256 `bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2`.
+- StatsBomb Open Data competition catalogue: 34,887 bytes; payload SHA-256 `e6cd42f5d8956d6aa30fb917ce8d4c3b3df1879a93f02f8feba820930a6971fa`. This was catalogue metadata only; no historical match/event data was imported.
+
+Both sidecar manifests explicitly retain `UNVERIFIED`, `canonical_ingestion=false`, `prediction_use_authorized=false` and `training_use_authorized=false`. The separate HTML-table/JSON-LD tests passed, and extraction-failure persistence is covered by a regression test. OpenLigaDB is not counted as independent while its upstream lineage question remains unresolved.
+
+**Layer 2 — COMPLETE for the specified extraction-layer acceptance criteria.** This does not certify any target competition's source rights, freshness, completeness, fixture accuracy, canonical ingestion, model training or prediction readiness. Those remain separate gates.
