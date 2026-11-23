@@ -37,6 +37,7 @@ SOURCE_FILES = (
     {
         "competition_id": "esp-segunda",
         "target_competition_id": "esp-segunda-division",
+        "collection_approved": True,
         "competition_name": "Spanish Segunda División",
         "folder": "ESP_2_segunda-division", "index_league_name": "Segunda División",
         "country": "Spain", "fixture_spine": "current round",
@@ -50,6 +51,7 @@ SOURCE_FILES = (
     {
         "competition_id": "ita-serie-b",
         "target_competition_id": "it-serie-b",
+        "collection_approved": True,
         "competition_name": "Italian Serie B",
         "folder": "ITA_2_serie-b", "index_league_name": "Serie B",
         "country": "Italy", "fixture_spine": "current round",
@@ -63,6 +65,7 @@ SOURCE_FILES = (
     {
         "competition_id": "fra-ligue-2",
         "target_competition_id": "fr-ligue-2",
+        "collection_approved": True,
         "competition_name": "French Ligue 2",
         "folder": "FRA_2_ligue-2", "index_league_name": "Ligue 2",
         "country": "France", "fixture_spine": "full season",
@@ -76,6 +79,7 @@ SOURCE_FILES = (
     {
         "competition_id": "eng-premier-league",
         "target_competition_id": "eng-premier-league",
+        "collection_approved": False,
         "competition_name": "Premier League",
         "folder": "ENG_1_premier-league", "index_league_name": "Premier League",
         "country": "England", "fixture_spine": "full season",
@@ -89,6 +93,7 @@ SOURCE_FILES = (
     {
         "competition_id": "esp-la-liga",
         "target_competition_id": "esp-la-liga",
+        "collection_approved": False,
         "competition_name": "La Liga",
         "folder": "ESP_1_la-liga", "index_league_name": "La Liga",
         "country": "Spain", "fixture_spine": "full season",
@@ -102,6 +107,7 @@ SOURCE_FILES = (
     {
         "competition_id": "ger-bundesliga",
         "target_competition_id": "de-bundesliga",
+        "collection_approved": False,
         "competition_name": "Bundesliga",
         "folder": "GER_1_bundesliga", "index_league_name": "Bundesliga",
         "country": "Germany", "fixture_spine": "full season",
@@ -115,6 +121,7 @@ SOURCE_FILES = (
     {
         "competition_id": "ita-serie-a",
         "target_competition_id": "it-serie-a",
+        "collection_approved": False,
         "competition_name": "Serie A",
         "folder": "ITA_1_serie-a", "index_league_name": "Serie A",
         "country": "Italy", "fixture_spine": "full season",
@@ -128,6 +135,7 @@ SOURCE_FILES = (
     {
         "competition_id": "fra-ligue-1",
         "target_competition_id": "fr-ligue-1",
+        "collection_approved": False,
         "competition_name": "Ligue 1",
         "folder": "FRA_1_ligue-1", "index_league_name": "Ligue 1",
         "country": "France", "fixture_spine": "full season",
@@ -141,6 +149,7 @@ SOURCE_FILES = (
     {
         "competition_id": "uefa-champions-league",
         "target_competition_id": "uefa-champions-league",
+        "collection_approved": False,
         "competition_name": "UEFA Champions League",
         "folder": "UEFA_1_champions-league",
         "index_league_name": "UEFA Champions League",
@@ -156,6 +165,7 @@ SOURCE_FILES = (
     {
         "competition_id": "uefa-europa-league",
         "target_competition_id": "uefa-europa-league",
+        "collection_approved": False,
         "competition_name": "UEFA Europa League",
         "folder": "UEFA_1_europa-league",
         "index_league_name": "UEFA Europa League",
@@ -171,6 +181,7 @@ SOURCE_FILES = (
     {
         "competition_id": "uefa-conference-league",
         "target_competition_id": "uefa-conference-league",
+        "collection_approved": False,
         "competition_name": "UEFA Conference League",
         "folder": "UEFA_1_conference-league",
         "index_league_name": "UEFA Conference League",
@@ -186,6 +197,7 @@ SOURCE_FILES = (
     {
         "competition_id": "eng-championship",
         "target_competition_id": "eng-championship",
+        "collection_approved": False,
         "competition_name": "EFL Championship",
         "folder": "ENG_2_championship", "index_league_name": "EFL Championship",
         "country": "England", "fixture_spine": "full season",
@@ -199,6 +211,7 @@ SOURCE_FILES = (
     {
         "competition_id": "sco-premiership",
         "target_competition_id": "sco-premiership",
+        "collection_approved": False,
         "competition_name": "Scottish Premiership",
         "folder": "SCO_1_premiership", "index_league_name": "Scottish Premiership",
         "country": "Scotland", "fixture_spine": "full season",
@@ -212,6 +225,7 @@ SOURCE_FILES = (
     {
         "competition_id": "ger-2-bundesliga",
         "target_competition_id": "de-2-bundesliga",
+        "collection_approved": False,
         "competition_name": "2. Bundesliga",
         "folder": "GER_2_2-bundesliga", "index_league_name": "2. Bundesliga",
         "country": "Germany", "fixture_spine": "full season",
@@ -225,6 +239,7 @@ SOURCE_FILES = (
     {
         "competition_id": "pt-primeira-liga",
         "target_competition_id": "pt-primeira-liga",
+        "collection_approved": False,
         "competition_name": "Primeira Liga",
         "folder": "POR_1_primeira-liga", "index_league_name": "Primeira Liga",
         "country": "Portugal", "fixture_spine": "full season",
@@ -238,6 +253,7 @@ SOURCE_FILES = (
     {
         "competition_id": "ned-eredivisie",
         "target_competition_id": "nl-eredivisie",
+        "collection_approved": False,
         "competition_name": "Eredivisie",
         "folder": "NED_1_eredivisie", "index_league_name": "Eredivisie",
         "country": "Netherlands", "fixture_spine": "full season",
@@ -251,6 +267,7 @@ SOURCE_FILES = (
     {
         "competition_id": "tur-super-lig",
         "target_competition_id": "tr-super-lig",
+        "collection_approved": False,
         "competition_name": "Süper Lig",
         "folder": "TUR_1_super-lig", "index_league_name": "Süper Lig",
         "country": "Turkey", "fixture_spine": "full season",
@@ -374,6 +391,7 @@ def parse_fixture_csv(
                 "source_id": SOURCE_ID,
                 "competition_id": source_file["competition_id"],
                 "target_competition_id": source_file["target_competition_id"],
+                "collection_approved": True,
                 "competition": source_file["competition_name"],
                 "season": SEASON,
                 "round": values["gw"] or None,
@@ -420,6 +438,7 @@ def parse_fixture_csv(
     summary = {
         "competition_id": source_file["competition_id"],
         "target_competition_id": source_file["target_competition_id"],
+        "collection_approved": True,
         "competition": source_file["competition_name"],
         "source_file_path": source_file["path"],
         "source_url": source_file["url"],
@@ -557,6 +576,7 @@ def _validate_source_registry(
             **entry,
             "source_competition_id": source_file["competition_id"],
             "target_competition_id": source_file["target_competition_id"],
+            "collection_approved": source_file["collection_approved"],
             "registry_match": True,
         })
     return snapshot
@@ -605,11 +625,24 @@ def collect_quarantine(
     index_path = output / metadata_files[0]["raw_file"]
     index_entries = parse_league_index(index_path.read_text(encoding="utf-8-sig"))
     source_registry_snapshot = _validate_source_registry(SOURCE_FILES, index_entries)
+    collection_files = tuple(
+        item for item in SOURCE_FILES if item["collection_approved"]
+    )
+    not_collected_competitions = [
+        {
+            "source_competition_id": item["competition_id"],
+            "target_competition_id": item["target_competition_id"],
+            "competition": item["competition_name"],
+            "reason": "UPSTREAM_RIGHTS_REVIEW_REQUIRED",
+        }
+        for item in SOURCE_FILES
+        if not item["collection_approved"]
+    ]
 
     failed_competitions: list[dict] = []
     error_files: list[dict] = []
 
-    for source_file in SOURCE_FILES:
+    for source_file in collection_files:
         source_control.require_source_operation(
             SOURCE_ID, "quarantine_collection", path=control
         )
@@ -701,9 +734,9 @@ def collect_quarantine(
     report = {
         "report_id": "open_matchday_quarantine_collection",
         "collection_status": (
-            "complete"
-            if not failed_competitions and len(summaries) == len(SOURCE_FILES)
-            else "partial"
+            "complete_for_approved_scope"
+            if not failed_competitions and len(summaries) == len(collection_files)
+            else "partial_for_approved_scope"
         ),
         "generated_at_utc": retrieved_at.isoformat().replace("+00:00", "Z"),
         "source_id": SOURCE_ID,
@@ -723,10 +756,12 @@ def collect_quarantine(
             "allowlisted_competition_files_only": True,
             "publisher_metadata_snapshots_required": True,
             "source_registry_must_match_allowlist": True,
+            "collection_approved_scope_only": True,
+            "unapproved_target_competitions_skipped": True,
         },
-        "publisher_requests_attempted": len(SOURCE_FILES) + len(metadata_files),
+        "publisher_requests_attempted": len(collection_files) + len(metadata_files),
         "upstream_provider_requests_attempted": 0,
-        "competition_files_expected": len(SOURCE_FILES),
+        "competition_files_expected": len(collection_files),
         "competition_files_collected": len(summaries),
         "competition_files_failed": len(failed_competitions),
         "publisher_metadata_files": metadata_files,
@@ -734,6 +769,10 @@ def collect_quarantine(
         "target_competition_ids": [
             item["target_competition_id"] for item in SOURCE_FILES
         ],
+        "collection_approved_target_competition_ids": [
+            item["target_competition_id"] for item in collection_files
+        ],
+        "not_collected_competitions": not_collected_competitions,
         "raw_files": raw_files,
         "error_files": error_files,
         "failed_competitions": failed_competitions,
@@ -762,12 +801,12 @@ def collect_quarantine(
         "source_id": SOURCE_ID,
         "decision": (
             "QUARANTINE_COLLECTION_CAPTURED"
-            if not failed_competitions and len(summaries) == len(SOURCE_FILES)
+            if not failed_competitions and len(summaries) == len(collection_files)
             else "QUARANTINE_COLLECTION_PARTIAL"
         ),
-        "publisher_requests_attempted": len(SOURCE_FILES) + len(metadata_files),
+        "publisher_requests_attempted": len(collection_files) + len(metadata_files),
         "upstream_provider_requests_attempted": 0,
-        "competition_files_expected": len(SOURCE_FILES),
+        "competition_files_expected": len(collection_files),
         "competition_files_collected": len(summaries),
         "competition_files_failed": len(failed_competitions),
         "fixture_count": len(all_fixtures),
