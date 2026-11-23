@@ -168,3 +168,15 @@ def test_non_string_source_record_id_is_rejected():
 
     with pytest.raises(ValueError, match="source_record_id must be a string or null"):
         reconcile_fixture_sets([row], [fixture("openligadb", "86528")])
+
+
+def test_reconciliation_does_not_mutate_input_rows_when_defaulting_id_kind():
+    left = fixture("source-a", "1")
+    right = fixture("source-b", "9")
+    original_left = dict(left)
+    original_right = dict(right)
+
+    reconcile_fixture_sets([left], [right])
+
+    assert left == original_left
+    assert right == original_right
