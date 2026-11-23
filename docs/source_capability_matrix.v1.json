@@ -1668,7 +1668,35 @@
         "retrieval_date": "2026-11-23",
         "six_teams_announcement": "https://www.cafonline.com/afcon/news/six-nations-book-totalenergies-caf-afcon-pamoja-2027-places-as-matchday-4-concludes/",
         "tournament_overview": "https://www.cafonline.com/afcon2025/news/everything-you-need-to-know-about-totalenergies-caf-africa-cup-of-nations-pamoja-2027/",
-        "automated_access": "NOT_PERFORMED"
+        "automated_access": "NOT_PERFORMED",
+        "official_finals_schedule_status_2026_11_23": {
+          "tournament_window": {
+            "start": "2027-06-19",
+            "end": "2027-07-17"
+          },
+          "final_qualifier_matchdays": {
+            "start": "2027-03-22",
+            "end": "2027-03-30"
+          },
+          "full_24_team_lineup_expected_after": "2027-03-30",
+          "final_draw": {
+            "expected_month": "2027-03",
+            "exact_date_announced": false,
+            "location_announced": false,
+            "source_url": "https://www.cafonline.com/afcon2025/news/one-year-to-kick-off-countdown-to-totalenergies-caf-africa-cup-of-nations-ke-tz-ug-27/"
+          },
+          "final_fixture_schedule": {
+            "published": false,
+            "exact_match_schedule_venues_kickoff_times": "CAF says these will be announced later",
+            "source_url": "https://www.cafonline.com/afcon2025/news/everything-you-need-to-know-about-totalenergies-caf-africa-cup-of-nations-pamoja-2027"
+          },
+          "qualifier_progress": {
+            "confirmed_finalists_after_matchday4": 9,
+            "qualifier_article": "https://www.cafonline.com/afcon2025/news/six-nations-book-totalenergies-caf-afcon-pamoja-2027-places-as-matchday-4-concludes/"
+          },
+          "layer4_disposition": "WAITING_FOR_FINALS_DRAW_AND_MATCH_SCHEDULE",
+          "decision": "Do not substitute qualifier fixtures for finals fixtures; no final-tournament fixture rows can be collected until CAF publishes the finals schedule."
+        }
       },
       "implementation": {
         "adapter": "Not implemented",
@@ -1681,7 +1709,8 @@
         "Qualifiers must not be represented as finals fixtures"
       ],
       "freshness": {
-        "status": "QUALIFIER_UPDATES_PUBLISHED; FINALS_FIXTURE_RELEASE_NOT_ESTABLISHED"
+        "status": "FINALS_FIXTURE_SCHEDULE_NOT_YET_PUBLISHED",
+        "evidence": "CAF's official guide says exact match schedule, venues and kick-off times will be announced later. Final qualifier matchdays are scheduled 22–30 March 2027; the full line-up is expected after that window and the final draw is expected in March 2027."
       },
       "provenance": {
         "status": "PUBLISHER_IDENTIFIED; FINALS_MATCH_SCHEDULE_NOT_YET_PUBLISHED; REUSE_RIGHTS_UNRESOLVED"
@@ -1693,8 +1722,9 @@
         "reason": "No source-specific collection/retention and downstream-use approval; current status is discovery-only or held."
       },
       "next_evidence": [
-        "Recheck CAF after the finals draw and official match schedule are published",
-        "Review CAF terms/licence for collection, retention and downstream use before any technical test"
+        "Monitor CAF for final draw date/location in March 2027.",
+        "Monitor CAF for official finals match-by-match schedule, venues and kick-off times after the final draw.",
+        "Do not treat qualifying matchdays as final-tournament fixtures."
       ],
       "evidence_refs": [
         "https://www.cafonline.com/afcon2025/news/road-to-afcon-2027-totalenergies-caf-afcon-pamoja-2027-qualifiers-take-centre-stage-as-matchdays-1-and-2-kick-off/",
