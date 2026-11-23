@@ -13,24 +13,19 @@ STATUS_OPERATION_ALLOWLIST = {
     "QUARANTINE_ONLY": {"qualification", "quarantine_collection"},
     "COLLECTION_APPROVED": {"qualification", "collection", "quarantine_collection"},
     "DOWNSTREAM_USE_APPROVED": {
-        "qualification", "collection", "quarantine_collection",
+        "qualification", "collection", "quarantine_collection", "canonical_ingestion",
         "noncommercial_research", "redistribution", "analytics", "training", "prediction",
     },
     "HELD": set(),
     "REJECTED": set(),
 }
 DOWNSTREAM_OPERATIONS = {
-    "noncommercial_research", "redistribution", "analytics", "training", "prediction",
+    "canonical_ingestion", "noncommercial_research", "redistribution",
+    "analytics", "training", "prediction",
 }
 VALID_SOURCE_STATUSES = {
-    "DISCOVERED",
-    "ASSESSMENT_REQUIRED",
-    "TECHNICAL_TEST_ONLY",
-    "QUARANTINE_ONLY",
-    "COLLECTION_APPROVED",
-    "DOWNSTREAM_USE_APPROVED",
-    "HELD",
-    "REJECTED",
+    "DISCOVERED", "ASSESSMENT_REQUIRED", "TECHNICAL_TEST_ONLY", "QUARANTINE_ONLY",
+    "COLLECTION_APPROVED", "DOWNSTREAM_USE_APPROVED", "HELD", "REJECTED",
 }
 
 
@@ -110,6 +105,7 @@ def operation_is_allowed(
         state["enabled"]
         and operation in state.get("allowed_operations", [])
         and operation in STATUS_OPERATION_ALLOWLIST[state["status"]]
+        and (operation not in DOWNSTREAM_OPERATIONS or state["status"] == "DOWNSTREAM_USE_APPROVED")
     )
 
 
