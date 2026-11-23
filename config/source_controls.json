@@ -161,10 +161,10 @@
         "qualification",
         "permission_followup"
       ],
-      "rights_status": "WRITTEN_PERMISSION_REQUIRED_FOR_AUTOMATION_AND_MODEL_TRAINING",
-      "notes": "No daily automated collection or model-training use without written permission.",
+      "rights_status": "MANUAL_RESEARCH_ONLY_MAX_2_PER_WEEK; NO_AUTOMATED_DAILY_COLLECTION; MODEL_TRAINING_AND_REDISTRIBUTION_NOT_APPROVED",
+      "notes": "Current 2026/27 CSV listings are visible for Spanish Segunda, Italian Serie B and French Ligue 2. The source's published research policy is limited to non-commercial use and manual download/light automation at most twice weekly; the project has not obtained written permission for automated daily collection, redistribution or model training. Upstream data lineage/rights remain assessment items. No current-season CSV was downloaded in this review.",
       "status": "ASSESSMENT_REQUIRED",
-      "approved_use_scope": "Qualification and permission follow-up only; automated collection and model training require written permission.",
+      "approved_use_scope": "Qualification and permission follow-up only. No automated daily collection, canonical ingestion, redistribution, training or prediction use. Manual research use remains unactivated pending a documented scope decision and source-rights review.",
       "source_register": {
         "source_family": "Football-Data.co.uk",
         "publisher_operator": "Football-Data.co.uk",
@@ -175,16 +175,23 @@
           "odds",
           "match_statistics"
         ],
-        "competitions_covered": [],
+        "competitions_covered": [
+          "2026/27 Spanish Segunda División (La Liga Segunda Division)",
+          "2026/27 Italian Serie B",
+          "2026/27 French Ligue 2 (Division 2)"
+        ],
         "access_method": "Manual local CSV qualification; no automated download",
         "public_access_evidence": [
           "https://www.football-data.co.uk/data.php",
+          "https://www.football-data.co.uk/spainm.php",
+          "https://www.football-data.co.uk/italym.php",
+          "https://www.football-data.co.uk/francem.php",
           "https://football-data.co.uk/contact.php"
         ],
-        "retrieval_date": null,
+        "retrieval_date": "2026-11-23",
         "reviewer": null,
-        "review_date": "2026-11-18",
-        "next_review_trigger": "Only after written permission or a manual low-frequency use case is confirmed within the published policy",
+        "review_date": "2026-11-23",
+        "next_review_trigger": "After a documented decision on permitted manual research use or written permission covering automated collection, retention, redistribution and any downstream model use.",
         "raw_evidence_location": null,
         "retrieval_timestamp_utc": null,
         "payload_sha256": null
