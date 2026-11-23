@@ -1350,3 +1350,12 @@ Machine-readable evidence: diagnostics/layer4_openligadb_2bundesliga_recheck_202
 - PR #551 (add OpenLigaDB 2. Bundesliga endpoint to the daily quarantine collector) merged to main as d40f6b9bf0282e2cd6fb0609a8f1a43311e08c09. Tests workflow #45233786344 passed.
 - The OpenLigaDB source switch remains ON and the exact allowed operation remains quarantine_collection. The daily collector now requests six competitions, including 2. Bundesliga. The next naturally scheduled run will verify the full-season 2. Bundesliga response and snapshot diff; no manual dispatch was used.
 - Layer 4 remains IN PROGRESS; fixture accuracy evidence does not yet establish scheduled/live/postponed/cancelled lifecycle coverage or full 20-competition coverage.
+
+## ESPN fixture source added to Layer 4 — 23 November 2026
+
+- Firecrawl credits were bypassed using an alternate browser/research connector and direct read-only public JSON endpoint retrieval.
+- ESPN's scoreboard returned source-native event IDs, UTC kickoff timestamps, team IDs, venues and explicit status objects. Independent official schedule checks passed for Premier League (10/10), Ligue 1 (5/5) and Primeira Liga (4/4), including published kickoff times.
+- A bounded seven-match EPL result sample returned `STATUS_FULL_TIME`; 19 upcoming sample events returned `STATUS_SCHEDULED`. Postponed/cancelled semantics are not yet validated.
+- Added `src/openfooty/adapters/espn.py`, regression tests, a source-control entry and a capability-matrix entry. The ESPN source switch is ON for qualification and quarantine collection only; its adapter allowlists only those three checked leagues.
+- The collector writes a separate quarantine JSON report. Canonical ingestion, prediction and training remain disabled. No production deployment, secrets, paid plans or trial APIs were changed.
+- Next: run the manual quarantine collector, inspect its artifact, verify a second snapshot comparison, and validate postponed/cancelled statuses before expanding coverage. Layer 4 remains IN PROGRESS.

@@ -2470,6 +2470,107 @@
         "https://www.premierleague.com/en/news/4725574",
         "diagnostics/sportsevents24_technical_qualification_2026-11-23.json"
       ]
+    },
+    {
+      "source_id": "espn",
+      "source_type": "public_scoreboard_api",
+      "control": {
+        "enabled": true,
+        "allowed_operations": [
+          "qualification",
+          "quarantine_collection"
+        ],
+        "rights_status": "BOUNDED_FIXTURE_ACCURACY_CHECKED; COMPETITION_SCOPED_QUARANTINE_ONLY"
+      },
+      "advertised_capabilities": [
+        "fixtures",
+        "kickoff_timestamps",
+        "match_status",
+        "venues"
+      ],
+      "observed_evidence": {
+        "qualification_date": "2026-11-23",
+        "sample_window": "2026-11-27 to 2026-11-29",
+        "independent_official_schedule_checks": {
+          "premier_league": {
+            "fixtures": 10,
+            "ordered_pairings_matched": 10,
+            "kickoff_date_time_matched": 10,
+            "official_source": "https://www.premierleague.com/en/news/4725574"
+          },
+          "ligue_1": {
+            "fixtures": 5,
+            "ordered_pairings_matched": 5,
+            "kickoff_date_time_matched": 5,
+            "official_source": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027"
+          },
+          "primeira_liga": {
+            "fixtures": 4,
+            "ordered_pairings_matched": 4,
+            "kickoff_date_time_matched": 4,
+            "official_source": "https://ligaportugal.pt/backoffice/assets/Comunicado_Oficial_n_58_Marcacao_de_jogos_das_Jornadas_6_a_12_da_Liga_Portugal_Betclic_85394259b8.pdf"
+          }
+        },
+        "lifecycle_status_sample": {
+          "scheduled_events": 19,
+          "completed_events": 7,
+          "observed_status_values": [
+            "STATUS_SCHEDULED",
+            "STATUS_FULL_TIME"
+          ],
+          "postponed_observed": false,
+          "cancelled_observed": false
+        },
+        "excluded_or_unverified_competitions": {
+          "bundesliga": "Sample requires further DFL matchday-specific reconciliation; not enabled in the adapter.",
+          "laliga": "Official page timezone basis is not explicit; kickoff UTC comparison remains unresolved.",
+          "serie_a": "One of three checked kickoff values conflicts with the official Lega Serie A time.",
+          "eredivisie": "No independent official schedule comparison completed.",
+          "scottish_premiership": "Only two checked fixtures matched SPFL; remaining sample rows unverified.",
+          "saudi_pro_league": "Official fixture/time comparison incomplete."
+        },
+        "raw_payloads_retained": false,
+        "note": "The adapter is restricted to the three competitions with exact bounded official schedule matches. This is not a whole-season completeness claim."
+      },
+      "implementation": {
+        "adapter": "src/openfooty/adapters/espn.py; bounded quarantine collector",
+        "qualification": "Public scoreboard samples independently compared with official league schedules",
+        "canonical_ingestion": false
+      },
+      "access_restrictions": [
+        "Only the three checked competition slugs are configured; other competitions are rejected by the adapter.",
+        "Postponed/cancelled status values have not yet been observed in a real event sample."
+      ],
+      "freshness": {
+        "status": "LIVE_SAMPLE_MATCHES_OFFICIAL_IN_THREE_COMPETITIONS",
+        "evidence": "19 upcoming fixtures checked across Premier League (10/10), Ligue 1 (5/5) and Primeira Liga (4/4); all ordered pairings and published kickoff times matched in the bounded official schedule checks."
+      },
+      "provenance": {
+        "status": "SOURCE_EVENT_ID_AND_SCOREBOARD_URL_PRESERVED",
+        "evidence": "Adapter preserves ESPN event ID, league slug, request URL, UTC kickoff, team IDs, venue, status type and retrieval timestamp."
+      },
+      "model_use": {
+        "training": "BLOCKED",
+        "evaluation": "BLOCKED",
+        "prediction": "BLOCKED"
+      },
+      "next_evidence": [
+        "Run the manual quarantine collector and inspect its first artifact.",
+        "Compare a second collection against the first and verify new, missing, changed-kickoff and status changes without treating missing rows as cancellations.",
+        "Verify real postponed and cancelled event-state semantics before claiming lifecycle coverage.",
+        "Expand official schedule validation before adding any further competition slug."
+      ],
+      "evidence_refs": [
+        "config/source_controls.json",
+        "src/openfooty/adapters/espn.py",
+        "tests/test_espn_adapter.py",
+        "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261128",
+        "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261128",
+        "https://site.api.espn.com/apis/site/v2/sports/soccer/por.1/scoreboard?dates=20261128",
+        "https://www.premierleague.com/en/news/4725574",
+        "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+        "https://ligaportugal.pt/backoffice/assets/Comunicado_Oficial_n_58_Marcacao_de_jogos_das_Jornadas_6_a_12_da_Liga_Portugal_Betclic_85394259b8.pdf"
+      ]
     }
   ],
   "global_safety_rules": [
