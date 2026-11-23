@@ -6,6 +6,22 @@ from pathlib import Path
 from typing import Any
 
 CONFIG_PATH = Path(__file__).resolve().parents[2] / "config" / "source_controls.json"
+STATUS_OPERATION_ALLOWLIST = {
+    "DISCOVERED": {"discovery"},
+    "ASSESSMENT_REQUIRED": {"discovery", "qualification", "permission_followup"},
+    "TECHNICAL_TEST_ONLY": {"qualification"},
+    "QUARANTINE_ONLY": {"qualification", "quarantine_collection"},
+    "COLLECTION_APPROVED": {"qualification", "collection", "quarantine_collection"},
+    "DOWNSTREAM_USE_APPROVED": {
+        "qualification", "collection", "quarantine_collection",
+        "noncommercial_research", "redistribution", "analytics", "training", "prediction",
+    },
+    "HELD": set(),
+    "REJECTED": set(),
+}
+DOWNSTREAM_OPERATIONS = {
+    "noncommercial_research", "redistribution", "analytics", "training", "prediction",
+}
 VALID_SOURCE_STATUSES = {
     "DISCOVERED",
     "ASSESSMENT_REQUIRED",
@@ -90,7 +106,11 @@ def operation_is_allowed(
     source_id: str, operation: str, *, path: str | Path | None = None
 ) -> bool:
     state = source_status(source_id, path=path)
-    return bool(state["enabled"] and operation in state.get("allowed_operations", []))
+    return bool(
+        state["enabled"]
+        and operation in state.get("allowed_operations", [])
+        and operation in STATUS_OPERATION_ALLOWLIST[state["status"]]
+    )
 
 
 def require_source_enabled(source_id: str, *, path: str | Path | None = None) -> None:
@@ -114,6 +134,14 @@ def require_source_operation(
             f"SKIPPED_SOURCE_SWITCH_OFF: {source_id} blocked because {reason}; "
             f"{operation} was not run.",
             status="SKIPPED_SOURCE_SWITCH_OFF",
+        )
+    if operation not in STATUS_OPERATION_ALLOWLIST[state["status"]]:
+        raise SourceControlError(
+            f"Source '{source_id}' status '{state['status']}' does not permit operation '{operation}'."
+        )
+    if operation in DOWNSTREAM_OPERATIONS and state["status"] != "DOWNSTREAM_USE_APPROVED":
+        raise SourceControlError(
+            f"Downstream operation '{operation}' requires DOWNSTREAM_USE_APPROVED status."
         )
     if operation not in state.get("allowed_operations", []):
         raise SourceControlError(
