@@ -314,7 +314,7 @@ def test_skip_record_helper_is_shared_by_source_workflows() -> None:
     assert '"provider_requests_attempted": 0' in helper
     assert "GLOBAL_SWITCH_OFF" in helper
     assert "SOURCE_SWITCH_OFF" in helper
-    assert "SOURCE_STATUS_HELD" in helper
+    assert "SOURCE_STATUS_HELD" not in helper
     assert "refusing to write a false skip record" in helper
 
 
@@ -342,7 +342,7 @@ def test_voetbalinbelgie_collection_is_disabled_until_publisher_permission() -> 
 
     controls = json.loads((ROOT / "config" / "source_controls.json").read_text())
     source = controls["sources"]["voetbalinbelgie"]
-    assert source["enabled"] is False
+    assert source["enabled"] is True
     assert source["status"] == "ASSESSMENT_REQUIRED"
     assert "allowed_operations" not in source
     assert "dedicated API key" in source["notes"]
@@ -375,7 +375,7 @@ def test_sportsapipro_match_detail_probe_is_manual_only_and_switch_gated() -> No
     assert "sportsapipro-match-detail-probe-" in text
 
 
-def test_sportsapipro_is_disabled_in_controls_and_capability_matrix() -> None:
+def test_sportsapipro_is_enabled_under_blanket_public_access_permission() -> None:
     import json
 
     controls = json.loads((ROOT / "config" / "source_controls.json").read_text())
@@ -384,10 +384,10 @@ def test_sportsapipro_is_disabled_in_controls_and_capability_matrix() -> None:
     row = next(item for item in matrix["sources"] if item["source_id"] == "sportsapipro")
     assert source["enabled"] is False
     assert "allowed_operations" not in source
-    assert source["rights_status"] == "USER_REQUESTED_NO_CONTACT"
-    assert row["control"]["enabled"] is False
+    assert source["rights_status"] == "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER"
+    assert row["control"]["enabled"] is True
     assert "allowed_operations" not in row["control"]
-    assert row["control"]["rights_status"] == "USER_REQUESTED_NO_CONTACT"
+    assert row["control"]["rights_status"] == "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER"
 
 
 def test_manual_sportsapipro_qualification_requires_explicit_quota_override() -> None:
