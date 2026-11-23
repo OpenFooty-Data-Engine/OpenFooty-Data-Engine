@@ -113,6 +113,7 @@ def test_sportsapipro_matrix_reflects_user_requested_no_contact_hold():
     assert source["implementation"]["status"] == "user_requested_no_contact_hold"
     assert source["freshness"]["status"] == "PAUSED_USER_REQUESTED_NO_CONTACT"
     assert "zero source families are technically verified independent" in source["model_use"]["reason"]
+    assert "must not be contacted" in source["model_use"]["reason"]
     assert "Do not contact SportsAPI Pro" in source["next_evidence"][0]
 
 
@@ -165,7 +166,7 @@ def test_open_matchday_is_enabled_for_quarantine_collection_under_public_access_
     assert configured["allowed_operations"] == ["qualification", "quarantine_collection"]
     assert operation_is_allowed("open-matchday", "quarantine_collection", path=CONTROLS_PATH)
     assert not operation_is_allowed("open-matchday", "collection", path=CONTROLS_PATH)
-    assert configured["rights_status"] == "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER; QUARANTINE_COLLECTION_ONLY"
+    assert configured["rights_status"] == "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER; MODEL_READINESS_PENDING"
     assert len(configured["source_register"]["competitions_covered"]) == 17
     assert len(observed["observed_evidence"]["quarantine_allowlist"]["allowlisted_fixture_paths"]) == 17
     assert "2026/27 Saudi Pro League" not in configured["source_register"]["competitions_covered"]
@@ -187,9 +188,9 @@ def test_saudi_and_afcon_sources_keep_their_current_operation_gates():
     assert saudi["status"] == "HELD"
     assert saudi["allowed_operations"] == []
     assert saudi_matrix["implementation"]["canonical_ingestion"] is False
-    assert saudi_matrix["model_use"]["prediction"] == "BLOCKED"
+    assert saudi_matrix["model_use"]["prediction"] == "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT"
     assert caf["enabled"] is True
     assert caf["status"] == "DISCOVERED"
     assert caf["allowed_operations"] == ["discovery"]
     assert caf_matrix["implementation"]["canonical_ingestion"] is False
-    assert caf_matrix["model_use"]["prediction"] == "BLOCKED"
+    assert caf_matrix["model_use"]["prediction"] == "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS_AND_OPERATION_ENABLEMENT"
