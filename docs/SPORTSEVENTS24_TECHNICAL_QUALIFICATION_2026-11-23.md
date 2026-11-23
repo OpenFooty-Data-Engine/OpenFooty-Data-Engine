@@ -14,7 +14,7 @@ A bounded review made 11 API data requests: tournament-catalogue pages for GB, E
 ## Technical sample findings
 
 - **Premier League:** 10 returned sample fixtures matched the official Premier League November schedule 10/10 for ordered teams, date and kickoff time. The sample's timezone-confidence distribution was 6 high, 1 medium and 3 null.
-- **Saudi Pro League:** 9 sample fixtures were returned, all with high timezone confidence. Their latest `updatedAt` value was 10 November 2026, 13 days before review. No independent official cross-check was completed.
+- **Saudi Pro League:** 9 sample fixtures were returned, all with high timezone confidence. All nine MW13 fixtures for 26–28 November matched the official revised SPL schedule for ordered teams, date, UTC kickoff and venue. Their latest `updatedAt` value was 10 November 2026, 13 days before review.
 - The event schema provides `startsAt`, `localStartsAt`, `timeZone`, `timeZoneConfidence`, venue and `updatedAt`. It does **not** provide a documented official scheduled/live/postponed/cancelled status. Its `category` values are `upcoming` and `result`, and the schema says this is based on elapsed time rather than confirmation of completion.
 - The API documentation says external source and federation links are excluded. The publisher's About page says it collects and organizes public data from many sources, but does not provide row-level upstream lineage.
 - No explicit data reuse licence was found in the API documentation or About page. The documentation's permission to access the API for automated structured requests does not establish rights to retain, redistribute, train on or use the records for predictions.
