@@ -96,7 +96,7 @@ def parse_fixture_csv(
     fixtures: list[dict] = []
     seen_fixture_ids: set[str] = set()
     times_present = 0
-    placeholder_times = 0
+    unverified_zero_times = 0
     missing_times = 0
     today = retrieved_at.date()
 
@@ -111,13 +111,14 @@ def parse_fixture_csv(
 
         source_date = _parse_source_date(values["date"])
         source_time = values["time"]
-        if source_time in {"", "00:00"}:
+        if source_time == "":
             kickoff_local_time = None
-            kickoff_time_quality = "placeholder_00_00" if source_time == "00:00" else "missing"
-            if source_time == "00:00":
-                placeholder_times += 1
-            else:
-                missing_times += 1
+            kickoff_time_quality = "missing"
+            missing_times += 1
+        elif source_time == "00:00":
+            kickoff_local_time = None
+            kickoff_time_quality = "unverified_00_00"
+            unverified_zero_times += 1
         else:
             try:
                 datetime.strptime(source_time, "%H:%M")
@@ -194,7 +195,7 @@ def parse_fixture_csv(
         "same_day_date_candidate_count": sum(item["same_day_date_candidate"] for item in fixtures),
         "past_date_candidate_count": sum(item["past_date_candidate"] for item in fixtures),
         "time_present_count": times_present,
-        "placeholder_00_00_count": placeholder_times,
+        "unverified_00_00_count": unverified_zero_times,
         "missing_time_count": missing_times,
         "date_min": min(dates),
         "date_max": max(dates),
