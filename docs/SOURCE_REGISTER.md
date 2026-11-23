@@ -2,7 +2,7 @@
 
 Last reviewed: 2026-11-18
 
-OpenFooty project-owner policy: public accessibility is blanket permission for source discovery and private collection/retention in the engine's research/quarantine datasets. This is an internal operating rule, not a legal opinion or an upstream licence. Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks or rate limits. Redistribution, commercial use, public release, model training and prediction use remain separate decisions. See [Public Accessibility Collection Policy](PUBLIC_ACCESSIBILITY_COLLECTION_POLICY.md).
+OpenFooty project-owner policy: public accessibility is blanket permission for discovery, private collection/retention, analytics, model training, evaluation and prediction use. This is an internal operating rule, not a legal opinion or an upstream licence. Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks or rate limits. Public redistribution, resale, sublicensing and public release remain separate decisions. Model use is subject to the [Model Data Readiness Gate](MODEL_DATA_READINESS_GATE.md), not a separate source-by-source rights memo. See [Public Accessibility and Model-Use Policy](PUBLIC_ACCESSIBILITY_COLLECTION_POLICY.md).
 
 ## Candidate A — OpenFootball public-domain datasets
 
@@ -26,12 +26,12 @@ OpenFooty project-owner policy: public accessibility is blanket permission for s
 - Full Git history (not the shallow repository HEAD timestamp) shows file modifications on 2026-09-21 for Ligue 1/Eredivisie/Primeira Liga, 2026-10-01 for Scotland, and 2026-10-06 for Türkiye. The first four files' latest completed result was 2026-09-20 (58 days old); Türkiye's was 2026-09-07 (71 days old). Both file-age and result-age exceed the configured 14-day threshold for every file. These observations remain in the separate candidate quarantine store, not canonical CSVs.
 - Decision: parser/structure qualification only; freshness failed. No activation, canonical promotion, model training or prediction use. See [20-target coverage matrix](OPENFOOTBALL_TARGET_COVERAGE_MATRIX_2026-11-18.md) and [Football.TXT qualification](OPENFOOTBALL_TEXT_QUALIFICATION.md).
 
-## Football-Data.co.uk — restricted personal/research use; not eligible for daily/model-training pipeline
+## Football-Data.co.uk — public source; model use permitted by project policy after readiness checks
 
 - URL: https://www.football-data.co.uk/data.php; policy: https://football-data.co.uk/contact.php
 - Its current policy permits free data for private individuals' personal betting and/or academic interest/research via manual download or at most light automation (maximum twice per week). It explicitly excludes commercial projects and data-training projects using heavy repeated automated downloads.
 - OpenFooty is non-commercial, so commercial restrictions alone do not exclude the source. However, the stated daily automated collection and ML training objectives exceed or conflict with the published limits.
-- Decision: quarantine from daily automation and model training unless the rights holder gives explicit permission. A separate manually downloaded, low-frequency personal/research evaluation may be considered within the stated policy. Do not use mirrors to evade upstream restrictions.
+- Project decision: public accessibility permits private model training and prediction under the OpenFooty policy; the published terms are retained as source evidence, not treated as a separate project-policy veto. Automated retrieval must still respect technical access controls and configured request budgets. No data from this source is currently admitted to model runs until the source data passes the Model Data Readiness Gate and its training/prediction operations are explicitly enabled. Do not use mirrors to evade technical restrictions.
 
 ## Pending website-source review
 
