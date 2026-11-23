@@ -6,7 +6,8 @@ assessment_basis = [
   "docs/OPENFOOTBALL_TARGET_COVERAGE_MATRIX_2026-11-18.md",
   "docs/TARGET_SOURCE_COVERAGE_MATRIX_2026-11-18.md",
   "docs/CURRENT_SEASON_TARGET_GAP_SCREEN_2026-11-22.md",
-  "docs/CURRENT_SEASON_GAP_RIGHTS_AND_OPEN_DATA_RECHECK_2026-11-22.md"
+  "docs/CURRENT_SEASON_GAP_RIGHTS_AND_OPEN_DATA_RECHECK_2026-11-22.md",
+  "docs/ESPN_SECOND_TIER_DISCOVERY_2026-11-24.md"
 ]
 
 [[competitions]]
@@ -48,10 +49,10 @@ name = "Segunda División"
 region = "Spain"
 season_id = "esp-segunda-division:2026-27"
 season_label = "2026/27"
-source_assessment_status = "MANUAL_REFERENCE_ONLY_RIGHTS_UNRESOLVED"
-source_assessment = "RFEF publishes a current-season calendar; reuse rights are not established for automated extraction, archival or model use. Football-Data.co.uk 2026/27 SP2.csv was inspected and contains completed results only (151 rows through 2026-11-16; zero future rows), not upcoming fixtures. Open-matchday remains quarantine-only for fixtures; no canonical feed approved."
-evidence = ["docs/CURRENT_SEASON_GAP_RIGHTS_AND_OPEN_DATA_RECHECK_2026-11-22.md"]
-coverage_ids = []
+source_assessment_status = "QUARANTINE_CANDIDATE"
+source_assessment = "ESPN public scoreboard slug esp.2 returned the complete 2026/27 LALIGA 2 Matchday 16: 11/11 ordered pairings and exact kickoff instants matched the official RFEF schedule. The adapter now includes esp.2 for quarantine collection only. Open-matchday also supplies quarantine fixture rows; no canonical feed approved."
+evidence = ["docs/ESPN_SECOND_TIER_DISCOVERY_2026-11-24.md", "docs/CURRENT_SEASON_GAP_RIGHTS_AND_OPEN_DATA_RECHECK_2026-11-22.md"]
+coverage_ids = ["esp.2"]
 
 [[competitions]]
 competition_id = "de-bundesliga"
@@ -92,10 +93,10 @@ name = "Serie B"
 region = "Italy"
 season_id = "it-serie-b:2026-27"
 season_label = "2026/27"
-source_assessment_status = "HELD_REUSE_PERMISSION_REQUIRED"
-source_assessment = "Lega B official calendar/standings are discoverable, but published terms require prior written authorisation for reproduction; no collection or reuse is approved. Football-Data.co.uk 2026/27 I2.csv contains completed results only (110 rows through 2026-11-08; zero future rows), not upcoming fixtures. TheSportsDB API provides a technical-test-only candidate (league ID 4394; 3 fixtures/day cap); upstream rights and full coverage remain unverified. Open-matchday remains quarantine-only."
-evidence = ["docs/CURRENT_SEASON_GAP_RIGHTS_AND_OPEN_DATA_RECHECK_2026-11-22.md"]
-coverage_ids = []
+source_assessment_status = "QUARANTINE_CANDIDATE"
+source_assessment = "ESPN public scoreboard slug ita.2 returned the complete 2026/27 Serie B Matchday 13: 10/10 ordered pairings and kickoff instants matched the official Lega B schedule after converting UTC values to Italy local time. The adapter now includes ita.2 for quarantine collection only. Football-Data.co.uk 2026/27 I2.csv contains completed results only (110 rows through 2026-11-08; zero future rows), not upcoming fixtures. Open-matchday also supplies quarantine fixture rows; no canonical feed approved."
+evidence = ["docs/ESPN_SECOND_TIER_DISCOVERY_2026-11-24.md", "docs/CURRENT_SEASON_GAP_RIGHTS_AND_OPEN_DATA_RECHECK_2026-11-22.md"]
+coverage_ids = ["ita.2"]
 
 [[competitions]]
 competition_id = "fr-ligue-1"
@@ -114,9 +115,9 @@ name = "Ligue 2"
 region = "France"
 season_id = "fr-ligue-2:2026-27"
 season_label = "2026/27"
-source_assessment_status = "HELD_REUSE_PERMISSION_REQUIRED"
-source_assessment = "LFP publishes the current-season calendar, but terms restrict reproduction without prior written authorisation; no automated collection or model reuse is approved. Football-Data.co.uk 2026/27 F2.csv contains completed results only (108 rows through 2026-11-07; zero future rows), not upcoming fixtures. Open-matchday remains quarantine-only for fixtures; no canonical feed approved."
-evidence = ["docs/CURRENT_SEASON_GAP_RIGHTS_AND_OPEN_DATA_RECHECK_2026-11-22.md"]
+source_assessment_status = "PARTIAL_SCHEDULE_RECONCILIATION"
+source_assessment = "ESPN public scoreboard slug fra.2 returned nine Matchday 14 fixtures and all nine ordered pairings match the official LFP round list. However, ESPN dates span 4, 5 and 7 December while the published LFP season PDF lists the round on 4 December and the official article provides only a weekend window/selected fixtures. Exact date and kickoff reconciliation remains incomplete; fra.2 is not enabled in the adapter. Open-matchday remains quarantine-only and contains 90/191 zero-time placeholders in its inspected snapshot."
+evidence = ["docs/ESPN_SECOND_TIER_DISCOVERY_2026-11-24.md", "docs/CURRENT_SEASON_GAP_RIGHTS_AND_OPEN_DATA_RECHECK_2026-11-22.md"]
 coverage_ids = []
 
 [[competitions]]

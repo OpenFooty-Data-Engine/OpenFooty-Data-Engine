@@ -13,6 +13,7 @@ def _event(status="STATUS_SCHEDULED", state="pre", completed=False):
         "season": {"year": 2026},
         "competitions": [{
             "venue": {"fullName": "Elland Road"},
+            "timeValid": True,
             "status": {"type": {
                 "name": status, "state": state, "completed": completed,
                 "detail": "Sat, November 28th at 10:00 AM EST",
@@ -35,6 +36,7 @@ def test_normalize_preserves_source_identity_utc_venue_and_scheduled_state():
     assert row["away_team"] == "Coventry City"
     assert row["kickoff_utc"] == "2026-11-28T15:00:00Z"
     assert row["venue"] == "Elland Road"
+    assert row["time_valid"] is True
     assert row["status"] == "scheduled"
     assert row["status_type"] == "STATUS_SCHEDULED"
 
@@ -81,8 +83,10 @@ def test_collect_window_deduplicates_and_writes_quarantine_report(tmp_path):
         retrieved_at=datetime(2026, 11, 23, 20, 0, tzinfo=timezone.utc),
     )
     assert result["fixture_count"] == 1
+    assert result["request_count"] == 5
     report = json.loads((tmp_path / "espn_fixtures.json").read_text())
     assert report["storage_boundary"] == "quarantine_only"
+    assert report["competition_count"] == 5
     assert report["canonical_ingestion"] is False
     assert report["prediction_use"] is False
     assert report["fixtures"][0]["source_event_id"] == "401879227"
@@ -115,6 +119,7 @@ def test_compare_snapshots_flags_added_missing_kickoff_status_and_identity_chang
                 "status": "scheduled",
                 "home_team_id": "357",
                 "away_team_id": "371",
+                "time_valid": True,
             },
             {
                 "source_event_id": "missing",
@@ -134,6 +139,7 @@ def test_compare_snapshots_flags_added_missing_kickoff_status_and_identity_chang
             "status": "completed",
             "home_team_id": "357",
             "away_team_id": "999",
+            "time_valid": False,
         },
         {
             "source_event_id": "added",
@@ -151,6 +157,7 @@ def test_compare_snapshots_flags_added_missing_kickoff_status_and_identity_chang
         "missing_from_current_window": 1,
         "kickoff_changed": 1,
         "status_changed": 1,
+        "time_valid_changed": 1,
         "identity_changed": 1,
     }
     assert diff["missing_event_ids_not_cancellation"] == ["missing"]
@@ -164,3 +171,32 @@ def test_compare_snapshots_requires_previous_fixture_list():
     with pytest.raises(ValueError, match="fixtures list"):
         compare_snapshots({}, [])
 
+
+@pytest.mark.parametrize(
+    ("slug", "name"),
+    [("esp.2", "Spanish Segunda División"), ("ita.2", "Italian Serie B")],
+)
+def test_second_tier_competitions_are_qualified_for_quarantine(slug, name):
+    row = normalize_event(
+        _event(), league_slug=slug, retrieved_at_utc="2026-11-24T00:00:00Z"
+    )
+    assert row["competition_name"] == name
+    assert row["time_valid"] is True
+
+
+def test_ligue_2_remains_unqualified_until_exact_schedule_reconciliation():
+    with pytest.raises(ValueError, match="Unqualified"):
+        normalize_event(
+            _event(), league_slug="fra.2", retrieved_at_utc="2026-11-24T00:00:00Z"
+        )
+
+
+def test_collect_window_enforces_total_request_budget(tmp_path):
+    with pytest.raises(ValueError, match="maximum is 50"):
+        collect_window(
+            tmp_path,
+            start_date=date(2026, 11, 28),
+            days=11,
+            fetcher=lambda slug, match_date: {"url": "https://example.invalid", "payload": {"events": []}},
+            retrieved_at=datetime(2026, 11, 23, 20, 0, tzinfo=timezone.utc),
+        )

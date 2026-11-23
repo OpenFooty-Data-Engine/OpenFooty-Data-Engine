@@ -1,0 +1,142 @@
+{
+  "report_id": "espn_second_tier_qualification_2026_11_24",
+  "generated_at_utc": "2026-11-24",
+  "source_id": "espn",
+  "method": "Date-scoped public ESPN scoreboard API requests; ordered home/away pairing and UTC kickoff comparison against official competition schedules.",
+  "qualified_for_quarantine": [
+    {
+      "competition": "Spanish Segunda División",
+      "slug": "esp.2",
+      "matchday": 16,
+      "dates_local": [
+        "2026-11-27",
+        "2026-11-28",
+        "2026-11-29",
+        "2026-11-30"
+      ],
+      "fixtures": 11,
+      "unique_event_ids": 11,
+      "ordered_pairings_matched": 11,
+      "kickoff_date_time_matched": 11,
+      "time_valid": true,
+      "status_scheduled": 11,
+      "official_timezone": "Europe/Madrid",
+      "official_source": "https://rfef.es/es/resultados?competition=33836086&group=33836087&journey=16",
+      "event_ids": [
+        "401883102",
+        "401883101",
+        "401882297",
+        "401882296",
+        "401883104",
+        "401883100",
+        "401883103",
+        "401882295",
+        "401883105",
+        "401883106",
+        "401883303"
+      ],
+      "decision": "PASS_QUARANTINE_ONLY"
+    },
+    {
+      "competition": "Italian Serie B",
+      "slug": "ita.2",
+      "matchday": 13,
+      "dates_local": [
+        "2026-11-24",
+        "2026-11-25"
+      ],
+      "fixtures": 10,
+      "unique_event_ids": 10,
+      "ordered_pairings_matched": 10,
+      "kickoff_date_time_matched": 10,
+      "time_valid": true,
+      "status_scheduled": 10,
+      "official_timezone": "Europe/Rome",
+      "official_source": "https://www.legab.it/news/designazioni-cesena-ascoli-a-poli-a-pisa-ce-manganiello",
+      "event_ids": [
+        "401899536",
+        "401899539",
+        "401899538",
+        "401899535",
+        "401899532",
+        "401899530",
+        "401899537",
+        "401899534",
+        "401899533",
+        "401899531"
+      ],
+      "decision": "PASS_QUARANTINE_ONLY"
+    }
+  ],
+  "partial_not_enabled": [
+    {
+      "competition": "French Ligue 2",
+      "slug": "fra.2",
+      "matchday": 14,
+      "dates_local": [
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-07"
+      ],
+      "fixtures": 9,
+      "unique_event_ids": 9,
+      "ordered_pairings_matched": 9,
+      "kickoff_date_time_matched": null,
+      "time_valid": true,
+      "official_calendar_date": "2026-12-04",
+      "official_source": "https://www.lfp.fr/assets/L2_BKT_2627_CALENDRIER_1_b72bdd1ad8.pdf",
+      "event_ids": [
+        "401876682",
+        "401876681",
+        "401876680",
+        "401876679",
+        "401876677",
+        "401876678",
+        "401876676",
+        "401876674",
+        "401876675"
+      ],
+      "decision": "HOLD_EXACT_DATE_TIME_RECONCILIATION"
+    }
+  ],
+  "aggregate": {
+    "qualified_fixtures": 21,
+    "ordered_pairings_matched": 21,
+    "kickoff_date_time_matched": 21,
+    "fixture_pairing_accuracy": 1,
+    "kickoff_accuracy": 1,
+    "unique_event_ids": 21,
+    "duplicate_event_ids": 0,
+    "duplicate_natural_keys": 0
+  },
+  "adapter": {
+    "path": "src/openfooty/adapters/espn.py",
+    "configured_slugs": [
+      "eng.1",
+      "fra.1",
+      "por.1",
+      "esp.2",
+      "ita.2"
+    ],
+    "request_budget_max": 50,
+    "seven_day_requests": 35,
+    "time_valid_preserved": true
+  },
+  "source_switch": {
+    "enabled": true,
+    "status": "QUARANTINE_ONLY"
+  },
+  "storage_boundary": "separate private quarantine artifact",
+  "canonical_ingestion": false,
+  "training_use": false,
+  "prediction_use": false,
+  "official_references": [
+    "https://rfef.es/es/resultados?competition=33836086&group=33836087&journey=16",
+    "https://www.laliga.com/en-GB/laliga-hypermotion/calendar/2026-27/regular-season/matchday-16",
+    "https://www.legab.it/news/designazioni-cesena-ascoli-a-poli-a-pisa-ce-manganiello",
+    "https://www.legab.it/seriebkt/calendario/2026-2027/stagione-regolare",
+    "https://www.lfp.fr/article/ligue-2-bkt-le-calendrier-de-la-saison-2026-2027",
+    "https://www.lfp.fr/assets/L2_BKT_2627_CALENDRIER_1_b72bdd1ad8.pdf"
+  ],
+  "layer4_status": "IN_PROGRESS"
+}

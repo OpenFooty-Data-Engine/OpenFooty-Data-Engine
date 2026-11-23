@@ -1,7 +1,7 @@
 """ESPN public scoreboard adapter for bounded Layer 4 fixture collection.
 
-Only the independently checked Premier League, Ligue 1 and Primeira Liga feeds
-are configured. Provider-native event IDs and raw status fields are preserved.
+Only competitions that pass independent full-round schedule reconciliation are configured.
+Provider-native event IDs, time-valid flags and raw status fields are preserved.
 This collector writes a separate quarantine report and never updates canonical
 fixtures or prediction inputs.
 """
@@ -18,14 +18,17 @@ from ..source_control import require_source_operation
 
 SOURCE_ID = "espn"
 API_ROOT = "https://site.api.espn.com/apis/site/v2/sports/soccer"
-PARSER_VERSION = "1"
+PARSER_VERSION = "2"
+MAX_REQUESTS_PER_RUN = 50
 TIMEOUT_SECONDS = 25
 USER_AGENT = "OpenFooty-Data-Engine/0.1 (+https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine)"
-# These three competitions passed bounded, independent official-schedule checks.
+# These five competitions passed bounded, independent official-schedule checks.
 QUALIFIED_LEAGUES = {
     "eng.1": "Premier League",
     "fra.1": "Ligue 1",
     "por.1": "Primeira Liga",
+    "esp.2": "Spanish Segunda División",
+    "ita.2": "Italian Serie B",
 }
 
 
@@ -93,6 +96,7 @@ def normalize_event(event: dict, *, league_slug: str, retrieved_at_utc: str) -> 
         "away_team": away_team["displayName"],
         "kickoff_utc": _utc_timestamp(str(kickoff)),
         "venue": (competition.get("venue") or {}).get("fullName"),
+        "time_valid": competition.get("timeValid"),
         **_status(event),
         "source_url": f"{API_ROOT}/{league_slug}/scoreboard?dates={kickoff[:10].replace('-', '')}",
         "retrieved_at_utc": retrieved_at_utc,
@@ -134,6 +138,7 @@ def compare_snapshots(previous_report: dict, current_fixtures: list[dict]) -> di
     missing = sorted(previous_ids - current_ids)
     kickoff_changed = []
     status_changed = []
+    time_valid_changed = []
     identity_changed = []
     for event_id in sorted(previous_ids & current_ids):
         before = previous[event_id]
@@ -143,6 +148,12 @@ def compare_snapshots(previous_report: dict, current_fixtures: list[dict]) -> di
                 "source_event_id": event_id,
                 "previous_kickoff_utc": before.get("kickoff_utc"),
                 "current_kickoff_utc": after.get("kickoff_utc"),
+            })
+        if before.get("time_valid") != after.get("time_valid"):
+            time_valid_changed.append({
+                "source_event_id": event_id,
+                "previous_time_valid": before.get("time_valid"),
+                "current_time_valid": after.get("time_valid"),
             })
         if before.get("status_type") != after.get("status_type"):
             status_changed.append({
@@ -171,12 +182,14 @@ def compare_snapshots(previous_report: dict, current_fixtures: list[dict]) -> di
         "missing_event_ids_not_cancellation": missing,
         "kickoff_changed": kickoff_changed,
         "status_changed": status_changed,
+        "time_valid_changed": time_valid_changed,
         "identity_changed": identity_changed,
         "counts": {
             "added": len(added),
             "missing_from_current_window": len(missing),
             "kickoff_changed": len(kickoff_changed),
             "status_changed": len(status_changed),
+            "time_valid_changed": len(time_valid_changed),
             "identity_changed": len(identity_changed),
         },
         "automatic_corrections": 0,
@@ -196,6 +209,12 @@ def collect_window(
     require_source_operation(SOURCE_ID, "quarantine_collection")
     if days < 1 or days > 14:
         raise ValueError("days must be between 1 and 14")
+    request_budget = days * len(QUALIFIED_LEAGUES)
+    if request_budget > MAX_REQUESTS_PER_RUN:
+        raise ValueError(
+            f"Requested window requires {request_budget} ESPN calls; "
+            f"maximum is {MAX_REQUESTS_PER_RUN} per run."
+        )
     retrieved_at = retrieved_at or datetime.now(timezone.utc)
     if retrieved_at.tzinfo is None or retrieved_at.utcoffset() is None:
         raise ValueError("retrieved_at must be timezone-aware")
