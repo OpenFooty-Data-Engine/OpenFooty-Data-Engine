@@ -78,3 +78,13 @@ The Firecrawl retrieval path was unavailable, so fresh public API checks were co
 - **OpenLigaDB status limitation:** `matchIsFinished=false` does not distinguish scheduled, postponed, cancelled or live. Lifecycle-state coverage remains incomplete.
 
 The existing switch-gated OpenLigaDB collection/snapshot-diff path remains the retained source path for the tested EPL and Bundesliga fixture observations. This is competition-specific technical evidence, not whole-provider validation. Other OpenLigaDB competitions remain unqualified pending their own checks. Full evidence: `docs/LAYER4_LIVE_FIXTURE_SOURCE_RECHECK_2026-11-23.md` and `diagnostics/layer4_live_fixture_source_recheck_2026-11-23.json`.
+
+
+## OpenLigaDB 2. Bundesliga added to fixture collection — 23 November 2026
+
+A fresh sample of OpenLigaDB 2. Bundesliga Matchdays 12–18 returned 63 fixture records. All 63 ordered home/away pairings matched the official DFL 2. Bundesliga season schedule, and all 63 kickoff dates fell within the official DFL matchday date ranges. The DFL schedule used for this check publishes date windows, not exact kickoffs, so exact kickoff times are not claimed as verified.
+
+The existing daily OpenLigaDB quarantine collector is being extended to include the bl2 endpoint. The source remains under its existing quarantine collection switch; no canonical ingestion or prediction path is changed. This increases OpenLigaDB's collection scope from five to six competitions. Status remains limited: matchIsFinished=false is unknown, not a scheduled/postponed/cancelled/live state.
+
+Official DFL reference: https://media.dfl.de/sites/2/2026/07/DE_mgKX2qjj_2.-Bundesliga_Spielplan_2026_27.pdf
+Machine-readable evidence: diagnostics/layer4_openligadb_2bundesliga_recheck_2026-11-23.json.
