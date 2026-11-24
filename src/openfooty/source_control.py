@@ -38,6 +38,9 @@ QUARANTINE_STATUSES = {
     "QUARANTINE_ONLY", "COLLECTION_APPROVED", "DOWNSTREAM_USE_APPROVED",
 }
 DOWNSTREAM_STATUSES = {"DOWNSTREAM_USE_APPROVED"}
+TECHNICAL_STATUSES = {
+    "TECHNICAL_TEST_ONLY", "QUARANTINE_ONLY", "COLLECTION_APPROVED", "DOWNSTREAM_USE_APPROVED",
+}
 VALID_SOURCE_STATUSES = {
     "DISCOVERED", "ASSESSMENT_REQUIRED", "TECHNICAL_TEST_ONLY", "QUARANTINE_ONLY",
     "COLLECTION_APPROVED", "DOWNSTREAM_USE_APPROVED", "HELD", "REJECTED",
@@ -147,6 +150,11 @@ def _operation_block(state: dict[str, Any], operation: str) -> tuple[str, str] |
             f"The source-specific '{permission_key}' permission is false.",
         )
     status = state["status"]
+    if operation in {"qualification", "technical_evaluation", "live_probe", "reconciliation"} and status not in TECHNICAL_STATUSES:
+        return (
+            "SOURCE_STATUS_NOT_APPROVED",
+            f"{state['source_id']} status {status} does not permit technical evaluation.",
+        )
     if operation in {"collection", "refresh", "download"} and status not in COLLECTION_STATUSES:
         return (
             "SOURCE_STATUS_NOT_APPROVED",
