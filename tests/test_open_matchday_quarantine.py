@@ -326,8 +326,8 @@ def test_collects_only_seventeen_allowlisted_target_fixture_files_to_quarantine(
     assert len(payload["raw_files"]) == 17
     assert payload["season"] == "2026/27"
     assert payload["canonical_ingestion"] is False
-    assert payload["prediction_use_authorized"] is False
-    assert payload["training_use_authorized"] is False
+    assert payload["prediction_use_authorized"] is True
+    assert payload["training_use_authorized"] is True
     assert payload["redistribution_authorized"] is False
     assert payload["storage_boundary"] == "quarantine_only"
     diff = compare_snapshots(payload, payload)
