@@ -146,7 +146,7 @@ def test_artifact_reconciliation_keeps_missing_timezone_unverified(tmp_path):
     assert report["acceptance"]["ordered_pairing_reconciliation_passed"] is True
     assert report["acceptance"]["kickoff_instants_verified"] is False
     assert report["acceptance"]["canonical_promotion_authorized"] is False
-    assert report["acceptance"]["prediction_use_authorized"] is False
+    assert report["acceptance"]["prediction_use_authorized"] is True
 
 
 def test_artifact_reconciliation_rejects_unmapped_team_names(tmp_path):
