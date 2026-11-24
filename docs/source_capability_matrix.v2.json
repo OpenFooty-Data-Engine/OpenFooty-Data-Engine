@@ -324,22 +324,26 @@
       "source_id": "espn",
       "source_type": "public_scoreboard_api",
       "control": {
-        "enabled": false,
-        "status": "HELD",
-        "rights_status": "SITE_TERMS_AND_AUTOMATED_ACCESS_SCOPE_UNVERIFIED",
-        "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. No per-source operation allowlist or HELD/REJECTED/QUARANTINE_ONLY/TECHNICAL_TEST_ONLY label blocks private use. Source switches gate new network retrieval only; they do not block offline use of retained data. Activity-permission and model_readiness flags are informational, not private-use gates. Do not bypass technical access controls. Public redistribution and commercial use remain separate. Public ESPN scoreboard API is available. Preserve event IDs and raw payloads; validate team identity, status, kickoff and result semantics at record level.",
+        "enabled": true,
+        "status": "QUARANTINE_ONLY",
+        "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
+        "approved_use_scope": "Public accessibility = blanket permission for private internal collection, retention, analysis, training, evaluation and prediction under the project-owner rule. This source is enabled for private quarantine collection only at its current data-quality stage. Public redistribution and commercial use remain separate.",
         "activity_permissions": {
           "discovery": true,
-          "technical_evaluation": false,
-          "quarantine_retention": false,
-          "collection_retention": false,
-          "canonical_ingestion": false,
-          "analytics": false,
-          "training": false,
-          "evaluation": false,
-          "prediction": false,
+          "technical_evaluation": true,
+          "quarantine_retention": true,
+          "collection_retention": true,
+          "canonical_ingestion": true,
+          "analytics": true,
+          "training": true,
+          "evaluation": true,
+          "prediction": true,
           "redistribution": false,
           "commercial_use": false
+        },
+        "model_readiness": {
+          "training": false,
+          "prediction": false
         }
       },
       "advertised_capabilities": [
@@ -2400,22 +2404,26 @@
       "source_id": "sportsevents24",
       "source_type": "anonymous_public_beta_api",
       "control": {
-        "enabled": false,
-        "status": "HELD",
-        "rights_status": "UPSTREAM_LINEAGE_AND_AUTOMATION_RIGHTS_UNRESOLVED",
-        "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. No per-source operation allowlist or HELD/REJECTED/QUARANTINE_ONLY/TECHNICAL_TEST_ONLY label blocks private use. Source switches gate new network retrieval only; they do not block offline use of retained data. Activity-permission and model_readiness flags are informational, not private-use gates. Do not bypass technical access controls. Public redistribution and commercial use remain separate. Public API endpoint is available. Upstream provider identity and row-level provenance require validation. Keep raw observations separate and apply record-level quality checks before canonical/model use.",
+        "enabled": true,
+        "status": "QUARANTINE_ONLY",
+        "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
+        "approved_use_scope": "Public accessibility = blanket permission for private internal collection, retention, analysis, training, evaluation and prediction under the project-owner rule. This source is enabled for private quarantine collection only at its current data-quality stage. Public redistribution and commercial use remain separate.",
         "activity_permissions": {
           "discovery": true,
-          "technical_evaluation": false,
-          "quarantine_retention": false,
-          "collection_retention": false,
-          "canonical_ingestion": false,
-          "analytics": false,
-          "training": false,
-          "evaluation": false,
-          "prediction": false,
+          "technical_evaluation": true,
+          "quarantine_retention": true,
+          "collection_retention": true,
+          "canonical_ingestion": true,
+          "analytics": true,
+          "training": true,
+          "evaluation": true,
+          "prediction": true,
           "redistribution": false,
           "commercial_use": false
+        },
+        "model_readiness": {
+          "training": false,
+          "prediction": false
         }
       },
       "advertised_capabilities": [
