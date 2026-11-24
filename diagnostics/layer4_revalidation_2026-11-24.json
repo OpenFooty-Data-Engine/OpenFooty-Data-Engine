@@ -1,0 +1,122 @@
+{
+  "generated_at_utc": "2026-11-24",
+  "layer": "Layer 4",
+  "status": "IN_PROGRESS",
+  "official_schedule_checks": {
+    "afcon_2027": {
+      "final_draw_status": "NOT_PUBLISHED",
+      "final_draw_date_or_location": "NOT_PUBLISHED",
+      "finals_schedule_status": "NOT_PUBLISHED",
+      "tournament_dates": "2027-06-19/2027-07-17",
+      "confirmed_finalists_after_2026_11_18": "9",
+      "remaining_qualifier_matchdays": "2027-03-22/2027-03-30",
+      "qualifier_fixtures_are_finals_fixtures": false,
+      "official_sources": [
+        "https://www.cafonline.com/afcon2025/news/six-nations-book-totalenergies-caf-afcon-pamoja-2027-places-as-matchday-4-concludes/",
+        "https://www.cafonline.com/afcon2025/news/everything-you-need-to-know-about-totalenergies-caf-africa-cup-of-nations-pamoja-2027/"
+      ]
+    },
+    "bundesliga_matchday_24": {
+      "unresolved_differences": 9,
+      "official_exact_schedule_confirmed_through_matchday": 18,
+      "next_exact_schedule_no_later_than": "2026-12-21",
+      "matchday_24_status": "UNVERIFIED_PENDING_DFL_EXACT_DATES_AND_TIMES",
+      "official_source": "https://www.bundesliga.com/en/bundesliga/news/confirmed-kick-off-times-dates-2026-27-fixtures-23955/"
+    }
+  },
+  "snapshot_runs": {
+    "openfootball": {
+      "run_id": 45289548764,
+      "job_id": 138094494814,
+      "artifact_id": 14873716382,
+      "conclusion": "success",
+      "fixture_observations": 2916,
+      "competition_count": 8,
+      "duplicate_fixture_ids": 0,
+      "baseline_available_in_first_diff": false,
+      "first_run_baseline_expected": true,
+      "baseline_cache_saved": true,
+      "cache_key": "openfootball-fixture-state-45289548764",
+      "next_natural_run_comparison_verified": false
+    },
+    "openligadb": {
+      "run_id": 45288984305,
+      "job_id": 138092569005,
+      "artifact_id": 14871689885,
+      "conclusion": "success",
+      "fixture_observations": 1276,
+      "competition_count": 6,
+      "unique_source_event_ids": 1276,
+      "future_kickoff_candidates": 810,
+      "unknown_lifecycle_statuses": 852,
+      "missing_timezone_identifiers": 371,
+      "baseline_available_in_first_diff": false,
+      "first_run_baseline_expected": true,
+      "baseline_cache_saved": true,
+      "cache_key": "openligadb-fixture-snapshot-45288984305-1",
+      "missing_from_latest_means_cancelled": false,
+      "kickoff_change_means_rescheduled": false,
+      "next_natural_run_comparison_verified": false
+    }
+  },
+  "restricted_source_observation": {
+    "source": "sportsevents24",
+    "run_id": 45288760322,
+    "artifact_id": 14871809028,
+    "artifact_retained": true,
+    "artifact_expiry_utc": "2026-12-23T23:26:10Z",
+    "recurring_schedule_removed_in_branch": true,
+    "artifact_upload_gated_in_branch": true,
+    "deletion_available_through_connected_github_actions": false,
+    "cleanup_status": "BLOCKED_PENDING_MANUAL_DELETE_OR_EXPIRY"
+  },
+  "source_discovery": {
+    "openfootball_license": "PUBLIC_DOMAIN_CC0",
+    "current_season_second_division_files": {
+      "spanish_segunda": false,
+      "italian_serie_b": false,
+      "french_ligue_2": false
+    },
+    "checked_repositories": [
+      "https://github.com/openfootball/football.json/tree/master/2026-27",
+      "https://github.com/openfootball/espana/tree/master/2026-27",
+      "https://github.com/openfootball/italy/tree/master/2026-27",
+      "https://github.com/openfootball/europe/tree/master/france"
+    ],
+    "saudi_pro_league_free_openly_licensed_source": "NOT_QUALIFIED_IN_THIS_SCAN",
+    "sportsevents24_reuse_rights": "UNRESOLVED",
+    "api_ninjas_free_persisted_fixture_use": false,
+    "football_data_org_api_calls_made": false,
+    "sportmonks_api_calls_or_token_access": false
+  },
+  "source_controls": {
+    "open_matchday": "HELD_SWITCH_OFF_NO_ENDPOINT_CALLS",
+    "sportsevents24": "TECHNICAL_TEST_ONLY_QUALIFICATION_ONLY_NO_RETENTION_OR_RECURRING_COLLECTION",
+    "openfootapi": "MANUAL_PER_RUN_18_PLUS_QUALIFICATION_ONLY_NO_RAW_RETENTION",
+    "thesportsdb": "QUALIFICATION_ONLY_API_FOOTBALL_UPSTREAM_RIGHTS_UNRESOLVED",
+    "elevenfooty": "TECHNICAL_QUALIFICATION_ONLY_SIGNER_IDENTITY_AND_UPSTREAM_LINEAGE_UNRESOLVED",
+    "openfootball": "COLLECTION_ONLY_COMPETITION_QUALITY_HOLDS_REMAIN",
+    "openligadb": "QUARANTINE_COLLECTION_ONLY_NO_MODEL_USE"
+  },
+  "acceptance": {
+    "twenty_target_verified_fixture_coverage": "NOT_MET",
+    "provenance": "PARTIAL",
+    "lifecycle_status": "PARTIAL",
+    "timezone_and_kickoff_conflicts": "PARTIAL",
+    "duplicate_detection": "PARTIAL",
+    "live_change_detection": "PENDING_NEXT_NATURAL_SNAPSHOT_COMPARISONS",
+    "canonical_ingestion": "NOT_APPROVED",
+    "training": "NOT_APPROVED",
+    "prediction": "NOT_APPROVED",
+    "redistribution": "NOT_APPROVED"
+  },
+  "blockers": [
+    "CAF final draw and finals match schedule not published.",
+    "Nine Bundesliga Matchday 24 differences await DFL exact dates and kick-off times.",
+    "OpenFootball and OpenLigaDB first-run baselines are saved, but subsequent snapshot comparisons are not yet verified.",
+    "SportsEvents24 artifact 14871809028 remains retained until manual deletion or expiry on 2026-12-23.",
+    "No qualified free openly licensed current-season Saudi Pro League fixture source identified.",
+    "No current-season OpenFootball fixture files found for Spanish Segunda, Italian Serie B or French Ligue 2 in the checked repositories.",
+    "The 20-target verified fixture coverage, provenance, status, kickoff-conflict, duplicate-detection and live-change-detection acceptance criteria are not all evidenced."
+  ]
+}
