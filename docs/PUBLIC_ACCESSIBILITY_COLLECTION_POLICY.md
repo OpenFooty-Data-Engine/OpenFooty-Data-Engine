@@ -32,12 +32,12 @@ Public accessibility supplies the project's blanket private-use permission. It d
 | State | Meaning |
 |---|---|
 | DISCOVERED | Public source identified; technical evaluation remains |
-| TECHNICAL_TEST_ONLY | Bounded public-route technical evaluation; no production collector enabled |
-| QUARANTINE_ONLY | Raw observations may be retained in quarantine; canonical promotion waits for quality review |
+| TECHNICAL_TEST_ONLY | Historical technical-review label; does not block private use |
+| QUARANTINE_ONLY | Historical quarantine label; does not block private use or canonical/model workflows |
 | COLLECTION_APPROVED | Collection/retention is technically approved for the documented scope |
 | DOWNSTREAM_USE_APPROVED | The source is operationally approved for downstream use; record-level quality still applies |
-| HELD | Specific source, endpoint, competition or records are held for a technical, identity, freshness or data-quality issue |
-| REJECTED | Source fails a project constraint (for example, a paid-key requirement) or has no usable public access route |
+| HELD | Descriptive hold label; does not block private use; record-level quality determines eligible observations |
+| REJECTED | Descriptive source-fit label; does not block offline private use of already-accessible/retained data |
 
 Lifecycle labels are descriptive metadata and do not block private use of publicly accessible material. HELD, REJECTED, QUARANTINE_ONLY and TECHNICAL_TEST_ONLY labels are not private-use permission gates. Technical access restrictions still block retrieval where they prevent access; record-level quality determines which observations/features are usable.
 
