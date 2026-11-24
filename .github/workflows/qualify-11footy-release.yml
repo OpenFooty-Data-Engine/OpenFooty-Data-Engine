@@ -23,6 +23,8 @@ on:
       - config/source_controls.json
       - src/openfooty/elevenfooty_release.py
       - tests/test_source_switch_workflow_gates.py
+      - src/openfooty/elevenfooty_archive.py
+      - tests/test_elevenfooty_archive.py
 
 permissions:
   contents: read
@@ -98,34 +100,58 @@ jobs:
           test -s evidence/epl-checksum-entry.txt
           (cd evidence && sha256sum -c --ignore-missing SHA256SUMS)
 
-      - name: Verify OpenSSH signature when trusted signer key is configured
+      - name: Verify OpenSSH signature against trusted or publisher-declared key
         if: steps.source_gate.outputs.enabled == 'true'
         id: signature
         env:
-          SIGNER_PUBLIC_KEY: ${{ vars.FOOTY_11FOOTY_SIGNER_PUBLIC_KEY }}
-          SIGNER_IDENTITY: ${{ vars.FOOTY_11FOOTY_SIGNER_IDENTITY }}
+          SIGNER_PUBLIC_KEY: \${{ vars.FOOTY_11FOOTY_SIGNER_PUBLIC_KEY }}
+          SIGNER_IDENTITY: \${{ vars.FOOTY_11FOOTY_SIGNER_IDENTITY }}
         run: |
           set -euo pipefail
-          if [ -z "$SIGNER_PUBLIC_KEY" ] || [ -z "$SIGNER_IDENTITY" ]; then
-            echo "No independently trusted 11footy signing public key/identity is configured."
-            echo "Checking signature mathematics only; this does not authenticate the publisher."
-            if ssh-keygen -Y check-novalidate -n 11footy-dataset \
-              -s evidence/SHA256SUMS.sig < evidence/SHA256SUMS; then
-              echo "status=CRYPTOGRAPHICALLY_VALID_UNTRUSTED_SIGNER" >> "$GITHUB_OUTPUT"
-              echo "Signature is mathematically valid, but signer identity remains untrusted."
-            else
-              echo "status=INVALID_SIGNATURE" >> "$GITHUB_OUTPUT"
-              exit 1
-            fi
+          if [ -n "$SIGNER_PUBLIC_KEY" ] && [ -n "$SIGNER_IDENTITY" ]; then
+            printf '%s\n' "$SIGNER_PUBLIC_KEY" > evidence/trusted_signer.pub
+            ssh-keygen -lf evidence/trusted_signer.pub
+            printf '%s %s\n' "$SIGNER_IDENTITY" "$SIGNER_PUBLIC_KEY" > evidence/allowed_signers
+            ssh-keygen -Y verify -f evidence/allowed_signers \
+              -I "$SIGNER_IDENTITY" -n 11footy-dataset \
+              -s evidence/SHA256SUMS.sig < evidence/SHA256SUMS
+            echo "status=VERIFIED_INDEPENDENT_TRUSTED_KEY" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          printf '%s\n' "$SIGNER_PUBLIC_KEY" > evidence/trusted_signer.pub
-          ssh-keygen -lf evidence/trusted_signer.pub
-          printf '%s %s\n' "$SIGNER_IDENTITY" "$SIGNER_PUBLIC_KEY" > evidence/allowed_signers
-          ssh-keygen -Y verify -f evidence/allowed_signers \
-            -I "$SIGNER_IDENTITY" -n 11footy-dataset \
-            -s evidence/SHA256SUMS.sig < evidence/SHA256SUMS
-          echo "status=VERIFIED" >> "$GITHUB_OUTPUT"
+
+          echo "No independently authenticated signer key is configured; checking the publisher-declared key."
+          key_commit="ec2ef14b0d74258d786266e26231bbcbca6d5efb"
+          key_url="https://raw.githubusercontent.com/fm-devlab/11footy/$key_commit/config/vesta/dataset-signers"
+          if curl -fsSL --connect-timeout 15 --max-time 45 "$key_url" -o evidence/publisher-dataset-signers \
+            && grep -q '^11footy-dataset namespaces="11footy-dataset" ssh-ed25519 ' evidence/publisher-dataset-signers; then
+            awk '$1 == "11footy-dataset" && $2 ~ /namespaces=/ {print $3 " " $4}' \
+              evidence/publisher-dataset-signers > evidence/publisher_signer.pub
+            fingerprint="$(ssh-keygen -lf evidence/publisher_signer.pub | awk '{print $2}')"
+            echo "Publisher-declared key fingerprint: $fingerprint"
+            test "$fingerprint" = "SHA256:EVCaZvE/5gajykcbJc24NjdMRNi7N260ZDODL5549mA"
+            if ssh-keygen -Y verify -f evidence/publisher-dataset-signers \
+              -I 11footy-dataset -n 11footy-dataset \
+              -s evidence/SHA256SUMS.sig < evidence/SHA256SUMS; then
+              echo "status=VALID_AGAINST_PUBLISHER_DECLARED_KEY_UNTRUSTED_IDENTITY" >> "$GITHUB_OUTPUT"
+              echo "The signature matches the publisher-pinned key. The key identity is not independently authenticated."
+            else
+              echo "status=INVALID_SIGNATURE_AGAINST_PUBLISHER_DECLARED_KEY" >> "$GITHUB_OUTPUT"
+              exit 1
+            fi
+          else
+            echo "Publisher-declared key unavailable; checking signature mathematics only."
+            ssh-keygen -Y check-novalidate -n 11footy-dataset \
+              -s evidence/SHA256SUMS.sig < evidence/SHA256SUMS
+            echo "status=CRYPTOGRAPHICALLY_VALID_UNTRUSTED_SIGNER" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Parse EPL archive into provenance-preserving private snapshot
+        if: steps.source_gate.outputs.enabled == 'true' && (inputs.release_tag == '' || inputs.release_tag == '11footy-2026-11-10')
+        run: |
+          set -euo pipefail
+          python -m openfooty.elevenfooty_archive evidence/england.premier-league.csv.zip \
+            --output-dir evidence \
+            --retrieved-at-utc "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 
       - name: Write verification summary
         if: always() && steps.source_gate.outputs.enabled == 'true'
