@@ -38,7 +38,7 @@ def make_config(tmp_path, *, status="TECHNICAL_TEST_ONLY", enabled=True,
                 "enabled": enabled,
                 "rights_status": "SOURCE_TERMS_REVIEWED",
                 "status": status,
-                "approved_use_scope": "Explicit test scope; no permission inferred from public accessibility.",
+                "approved_use_scope": "Explicit test scope; public-access evidence grants private-use permission.",
                 "activity_permissions": activity_permissions or permissions(
                     discovery=True, technical_evaluation=True
                 ),
@@ -106,7 +106,7 @@ def test_permission_snapshot_reports_effective_private_use_for_public_source(tmp
     assert snapshot["activity_permissions"]["commercial_use"] is False
 
 
-def test_public_access_overrides_lifecycle_and_model_readiness_for_private_use(tmp_path):
+def test_public_access_grants_permission_but_not_lifecycle_or_model_readiness(tmp_path):
     path = make_config(
         tmp_path,
         status="TECHNICAL_TEST_ONLY",
@@ -115,10 +115,28 @@ def test_public_access_overrides_lifecycle_and_model_readiness_for_private_use(t
         public_access_evidence=["https://public.example/fixtures"],
     )
     assert operation_is_allowed("example", "technical_evaluation", path=path)
-    assert operation_is_allowed("example", "collection", path=path)
+    assert not operation_is_allowed("example", "quarantine_collection", path=path)
+    assert not operation_is_allowed("example", "collection", path=path)
+    assert not operation_is_allowed("example", "canonical_ingestion", path=path)
+    assert not operation_is_allowed("example", "training", path=path)
+    assert not operation_is_allowed("example", "prediction", path=path)
+
+
+def test_public_access_does_not_bypass_model_readiness(tmp_path):
+    path = make_config(
+        tmp_path,
+        status="DOWNSTREAM_USE_APPROVED",
+        activity_permissions=permissions(discovery=True),
+        readiness={"training": False, "prediction": False},
+        public_access_evidence=["https://public.example/fixtures"],
+    )
     assert operation_is_allowed("example", "canonical_ingestion", path=path)
-    assert operation_is_allowed("example", "training", path=path)
-    assert operation_is_allowed("example", "prediction", path=path)
+    assert operation_is_allowed("example", "analytics", path=path)
+    assert operation_is_allowed("example", "evaluation", path=path)
+    assert not operation_is_allowed("example", "training", path=path)
+    assert not operation_is_allowed("example", "prediction", path=path)
+    with pytest.raises(SourceControlError, match="SOURCE_MODEL_NOT_READY"):
+        require_source_operation("example", "prediction", path=path)
 
 
 def test_collection_approval_is_separate_from_downstream_model_use(tmp_path):
@@ -149,7 +167,7 @@ def test_quarantine_only_allows_raw_quarantine_retention_not_canonical_or_model_
     assert not operation_is_allowed("example", "prediction", path=path)
 
 
-def test_model_readiness_is_informational_for_explicit_private_use(tmp_path):
+def test_model_readiness_is_a_separate_gate_from_private_use_permission(tmp_path):
     path = make_config(
         tmp_path,
         status="DOWNSTREAM_USE_APPROVED",
@@ -164,7 +182,7 @@ def test_model_readiness_is_informational_for_explicit_private_use(tmp_path):
     assert operation_is_allowed("example", "analytics", path=path)
     assert operation_is_allowed("example", "training", path=path)
     assert operation_is_allowed("example", "evaluation", path=path)
-    assert operation_is_allowed("example", "prediction", path=path)
+    assert not operation_is_allowed("example", "prediction", path=path)
 
 
 def test_network_switch_off_blocks_retrieval_but_not_separately_authorized_offline_use(tmp_path):
