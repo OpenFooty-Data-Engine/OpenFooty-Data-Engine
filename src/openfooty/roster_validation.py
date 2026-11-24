@@ -234,7 +234,6 @@ def audit_competition_roster(
     audit_rows: list[dict[str, str]] = []
     affected_ids: list[str] = []
     unexpected_appearance_counts: Counter[str] = Counter()
-    held_count = 0
 
     for row in observations:
         participants = []
@@ -245,19 +244,21 @@ def audit_competition_roster(
                 participants.append(raw_name)
                 unexpected_appearance_counts[raw_name] += 1
 
+        missing_participants = [
+            field
+            for field in ("team1_name", "team2_name")
+            if not str(row.get(field) or "").strip()
+        ]
         if participants:
-            status = "HELD_OUT_OF_ROSTER_TEAM"
+            status = "OUT_OF_ROSTER_TEAM"
             affected_ids.append(str(row.get("match_id", "")))
             issues = [f"out_of_roster_team:{name}" for name in participants]
-        elif not roster_matches:
-            status = "HELD_COMPETITION_ROSTER_MISMATCH"
-            issues = ["competition_roster_mismatch"]
+        elif missing_participants:
+            status = "IDENTITY_INCOMPLETE"
+            issues = [f"missing_participant:{field}" for field in missing_participants]
         else:
             status = "ROSTER_MATCH"
             issues = []
-
-        if status.startswith("HELD_"):
-            held_count += 1
 
         audit_record = {
             "source_id": row.get("source_id", "openligadb"),
@@ -288,16 +289,24 @@ def audit_competition_roster(
         "league_season": first.get("league_season", "2026"),
         "reference_id": reference_id,
         "reference_url": reference_url,
-        "status": "PASS" if roster_matches and observations else "HELD" if observations else "NOT_AUDITED",
+        "status": "PASS" if roster_matches and observations else "ROSTER_MISMATCH" if observations else "NOT_AUDITED",
         "fixture_count": len(observations),
         "expected_team_count": len(expected_names),
         "observed_team_count": len(observed_names),
         "missing_expected_teams": missing,
         "unexpected_teams": unexpected,
         "unexpected_team_appearance_counts": dict(sorted(unexpected_appearance_counts.items())),
+        "roster_match_fixture_count": sum(
+            row["roster_status"] == "ROSTER_MATCH" for row in audit_rows
+        ),
         "out_of_roster_fixture_count": len(affected_ids),
+        "identity_incomplete_fixture_count": sum(
+            row["roster_status"] == "IDENTITY_INCOMPLETE" for row in audit_rows
+        ),
+        "fixture_count_with_identity_issues": sum(
+            row["roster_status"] != "ROSTER_MATCH" for row in audit_rows
+        ),
         "out_of_roster_fixture_ids": affected_ids,
-        "held_fixture_count": held_count,
         "roster_matches": roster_matches,
     }
     return summary, audit_rows
