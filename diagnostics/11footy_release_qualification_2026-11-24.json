@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "report_type": "11footy_private_model_use_qualification",
+  "report_type": "11footy_technical_qualification",
   "generated_at_utc": "2026-11-24T00:50:00Z",
   "source": {
     "repository": "https://github.com/fm-devlab/11footy-dataset",
@@ -125,18 +125,24 @@
     ],
     "interpretation": "The selected EPL ZIP is hash-verified and structurally sound. Signer identity and upstream lineage remain unknown; the two omitted track-record assets do not affect the selected EPL ZIP's own manifest hash.",
     "signature_verification_method": "OpenSSH SSHSIG verification against the Ed25519 key pinned in the publisher Vesta repository at commit ec2ef14b0d74258d786266e26231bbcbca6d5efb; the key's identity is not independently authenticated.",
-    "publisher_key_source": "https://github.com/fm-devlab/11footy/blob/ec2ef14b0d74258d786266e26231bbcbca6d5efb/config/vesta/dataset-signers"
+    "publisher_key_source": "https://github.com/fm-devlab/11footy/blob/ec2ef14b0d74258d786266e26231bbcbca6d5efb/config/vesta/dataset-signers",
+    "signer_identity_authenticated": false,
+    "upstream_lineage": "UNRESOLVED",
+    "downstream_use_authorized": false
   },
   "private_use_policy": {
-    "public_accessibility_blanket_permission": true,
-    "private_training_permitted": true,
-    "private_evaluation_permitted": true,
-    "private_prediction_permitted": true,
-    "lifecycle_status_blocks_private_use": false,
-    "per_source_operation_allowlist_required": false,
-    "source_status": "QUARANTINE_ONLY",
-    "model_readiness_training": true,
-    "model_readiness_prediction": true,
+    "public_accessibility_blanket_permission": false,
+    "private_training_permitted": false,
+    "private_evaluation_permitted": false,
+    "private_prediction_permitted": false,
+    "lifecycle_status_blocks_private_use": true,
+    "per_source_operation_allowlist_required": true,
+    "source_status": "TECHNICAL_TEST_ONLY",
+    "allowed_operations": [
+      "qualification"
+    ],
+    "model_readiness_training": false,
+    "model_readiness_prediction": false,
     "commercial_use_permitted": false,
     "public_redistribution_permitted": false
   },
@@ -184,7 +190,7 @@
       "normalized_output_excludes_player_absences": true
     }
   },
-  "decision": "PRIVATE_MODEL_USE_ENABLED_BY_PROJECT_POLICY; RELEASE_HASH_STRUCTURE_SIGNATURE_AND_PARSER_VERIFIED; FUTURE_FIXTURE_ROW_QUALITY_REVIEW_REMAINS",
+  "decision": "TECHNICAL_TEST_ONLY; RELEASE_INTEGRITY_AND_PARSER_QUALIFIED; SIGNER_IDENTITY_AND_UPSTREAM_LINEAGE_UNRESOLVED; NO_MODEL_USE",
   "parser": {
     "module": "src/openfooty/elevenfooty_archive.py",
     "parser_version": "1",
