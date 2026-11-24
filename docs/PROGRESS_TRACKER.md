@@ -1478,3 +1478,11 @@ The separate `nlbair/openplay` historical event dataset must not be confused wit
 - Quality flags: 69 rows across 58 unique matches (43 incomplete lineups, 12 score/event score mismatches, 14 low-event matches). Exclude affected rows from the specific features they invalidate.
 - The release/README/dictionary count discrepancy remains 26,536 versus 26,547 event matches. Parquet files and checksum manifests remain unverified.
 - Source is historical 2025/26 data, not a 2026/27 live fixture feed. It remains disabled for automated ingestion and `TECHNICAL_TEST_ONLY` until Parquet integrity and record-level filters pass.
+
+## 24 November 2026 — OpenPlay score-flag reconciliation
+
+All 12 `score_differs_from_events` rows in OpenPlay v0.1.0 `data_issues.csv` were compared with public match reports. Eleven reported event-score discrepancies are corroborated by the external result; one flag is a false positive: Union Berlin–Bochum was officially 1-1, matching the event score, while the metadata file reports `official 0-2`.
+
+The 11 confirmed mismatches remain excluded from event-derived goal features until the Parquet event payloads can be inspected and a separate overlay applied. For Union Berlin–Bochum, quarantine the metadata-reported match score and inspect the Parquet match row; do not rewrite the raw record. The machine-readable report is `diagnostics/openplay_event_score_reconciliation_2026-11-24.json`.
+
+No Parquet data file was downloaded, no raw observation was changed, and no model training or prediction was run.
