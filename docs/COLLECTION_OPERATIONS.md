@@ -14,7 +14,7 @@ GitHub Actions workflow: `.github/workflows/collect-football-data.yml`
 
 - All scheduled collection and source-retrieval jobs are aligned to **01:40 East Africa Time (EAT, UTC+3)**. GitHub Actions cron is expressed in UTC, so the daily schedule is `40 22 * * *` (22:40 UTC on the previous calendar day).
 - The two weekly Open-matchday captures remain Monday and Thursday EAT; their UTC cron days are Sunday and Wednesday.
-- The Football.TXT candidate capture and Wyscout metadata audit remain Monday EAT; the OpenLigaDB qualification probe remains Sunday EAT.
+- The Football.TXT candidate capture and Wyscout metadata audit remain Monday EAT; the OpenLigaDB collector and qualification probe are now manual-only and source-switch gated (switch OFF).
 - GitHub may delay scheduled workflow delivery; the configured cron time is not proof that a run started or completed.
 - Uses the configured OpenFootball 2026/27 candidate catalogue.
 - Performs a shallow public Git clone; no sports API key or GitHub API token is required.
