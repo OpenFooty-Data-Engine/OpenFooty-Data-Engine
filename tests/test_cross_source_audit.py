@@ -79,6 +79,9 @@ def test_detects_score_conflict_without_promotion(tmp_path):
     assert details[0]["score_comparison"] == "conflict"
     assert summary["source_status"] == "probe_only"
     assert summary["prediction_ready"] is False
+    assert summary["training_use_authorized"] is True
+    assert summary["prediction_use_authorized"] is True
+    assert summary["private_use_permission_basis"] == "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION"
 
 
 def test_duplicate_fixture_keys_are_excluded_as_ambiguous(tmp_path):
