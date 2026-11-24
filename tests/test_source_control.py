@@ -81,11 +81,13 @@ def test_quarantine_only_allows_raw_quarantine_retention_not_canonical_or_model_
     path = make_config(
         tmp_path,
         status="QUARANTINE_ONLY",
+        enabled=False,
         activity_permissions=permissions(
             discovery=True, technical_evaluation=True, quarantine_retention=True
         ),
     )
-    assert operation_is_allowed("example", "quarantine_collection", path=path)
+    assert not operation_is_allowed("example", "quarantine_collection", path=path)
+    assert operation_is_allowed("example", "quarantine_retention", path=path)
     assert not operation_is_allowed("example", "collection", path=path)
     assert not operation_is_allowed("example", "canonical_ingestion", path=path)
     assert not operation_is_allowed("example", "training", path=path)
