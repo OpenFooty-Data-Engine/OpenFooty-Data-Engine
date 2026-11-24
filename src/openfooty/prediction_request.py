@@ -82,8 +82,6 @@ def build_preflight_response(
     enabled = config.get("integration_enabled") is True
     collection = config.get("on_demand_collection_enabled") is True
     handler = config.get("collection_handler_implemented") is True
-    # Public accessibility grants blanket private-use permission; legacy config flags are informational.
-    authorized = True
     sources = config.get("eligible_sources", [])
     if not isinstance(sources, list) or any(not isinstance(x, str) for x in sources):
         raise ValueError("eligible_sources must be an array of source IDs.")
