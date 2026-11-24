@@ -30,8 +30,8 @@ class Response:
 def config_for(tmp_path, *, global_enabled=True, source_enabled=True):
     payload = json.loads((ROOT / "config/source_controls.json").read_text())
     payload["global"]["enabled"] = global_enabled
-    # These tests exercise mocked, bounded technical probes only. They grant no
-    # collection, retention, canonical-ingestion or model-use permission.
+    # These tests exercise mocked, bounded technical probes. Public access grants
+    # private-use permission; switches still gate new network requests.
     for source_id, state in payload["sources"].items():
         state["enabled"] = source_enabled
         state["status"] = "TECHNICAL_TEST_ONLY"
@@ -229,13 +229,14 @@ def test_11footy_data_download_is_allowed_for_public_source_when_switch_is_on(tm
         calls.append(request.full_url)
         return Response(b"test-bytes")
 
-    with pytest.raises(source_control.SourceControlError) as error:
-        download_release_assets(
-            "test-release", tmp_path / "evidence", opener=opener, control_path=config
-        )
-    assert error.value.status == "SOURCE_ACTIVITY_NOT_APPROVED"
-    assert calls == []
-    assert not (tmp_path / "evidence").exists()
+    evidence = download_release_assets(
+        "test-release", tmp_path / "evidence", opener=opener, control_path=config
+    )
+    assert len(evidence) == 3
+    assert len(calls) == 3
+    assert {item["name"] for item in evidence} == {
+        "england.premier-league.csv.zip", "SHA256SUMS", "SHA256SUMS.sig"
+    }
 
 
 def test_candidate_probe_reports_zero_attempts_when_switch_is_off(tmp_path):
