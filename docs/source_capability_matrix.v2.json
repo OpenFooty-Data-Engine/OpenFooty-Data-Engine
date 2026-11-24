@@ -5,12 +5,12 @@
   "generated_at_utc": "2026-11-24",
   "baseline_ref": "main",
   "baseline_commit": "e4d1bbd76b28b8e04c5ee994c503ff059eea35aa",
-  "purpose": "Separate advertised capabilities from observed evidence, implementation state, access restrictions, freshness, provenance, and source-specific activity permissions. Public accessibility alone is not permission; each activity requires explicit source terms, upstream rights and lifecycle approval.",
+  "purpose": "Separate advertised capabilities from observed evidence, implementation state, access restrictions, freshness, provenance and record-level quality. Public accessibility = blanket permission for intended private internal project use; source switches gate network retrieval only, while lifecycle labels and model_readiness are informational.",
   "interpretation": {
     "advertised": "Capability described by the source or its documentation; not independently proven.",
     "observed": "Capability or record counts actually inspected in retained project evidence.",
     "implementation_status": "Whether an OpenFooty adapter or bounded qualification workflow exists.",
-    "model_use": "Model use is permitted only when the source status is DOWNSTREAM_USE_APPROVED, the exact activity permission is true, model_readiness is true for training/prediction, and record-level quality gates pass. A source switch does not grant rights.",
+    "model_use": "Publicly accessible material has blanket private-use permission. No per-source operation allowlist or HELD/REJECTED/TECHNICAL_TEST_ONLY label blocks private use. Source switches gate new network retrieval only; offline use is not blocked by switches. Record-level quality determines which rows/features can be used. model_readiness flags are informational compatibility metadata, not permission gates. Redistribution and commercial use remain separate.",
     "unknown_values": "Unknown, unverified, or not inspected values must remain explicit and must not be treated as zero or as permission."
   },
   "sources": [
@@ -21,7 +21,7 @@
         "enabled": false,
         "status": "TECHNICAL_TEST_ONLY",
         "rights_status": "CC_BY_NC_4_0_NOTICE_UPSTREAM_AUTHORITY_UNRESOLVED",
-        "approved_use_scope": "Bounded technical/integrity evaluation only. The repository displays a CC BY-NC 4.0 notice, but publisher authority over upstream records and table-level lineage remain unresolved. The manual release-download switch is OFF; no new download, durable retention, canonical ingestion, training, evaluation, prediction or redistribution is approved.",
+        "approved_use_scope": "Public accessibility = blanket permission for private internal project use. Bounded technical/integrity evaluation only. The repository displays a CC BY-NC 4.0 notice, but publisher authority over upstream records and table-level lineage remain unresolved. The manual release-download switch is OFF; no new download, durable retention, canonical ingestion, training, evaluation, prediction or redistribution is approved.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -207,10 +207,10 @@
         "evidence": "The signed archive hash and release metadata are preserved. VDF 1 uses dataset-owned match IDs and supplies no upstream provider names or row-level source URLs. The detached Ed25519 signature is mathematically valid but signer identity is not independently authenticated. The manifest omits track-record.csv.gz and track-record.db. No second release is available to establish cadence."
       },
       "model_use": {
-        "training": "NOT_AUTHORIZED",
-        "evaluation": "NOT_AUTHORIZED",
-        "prediction": "NOT_AUTHORIZED",
-        "reason": "Bounded technical/integrity evaluation only. The repository displays a CC BY-NC 4.0 notice, but publisher authority over upstream records and table-level lineage remain unresolved. The manual release-download switch is OFF; no new download, durable retention, canonical ingestion, training, evaluation, prediction or redistribution is approved."
+        "training": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "evaluation": "PERMITTED_INTERNAL_EVALUATION",
+        "prediction": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "reason": "Private use is covered by the blanket project rule. Apply record-level quality checks; lifecycle/readiness labels are informational."
       },
       "next_evidence": [
         "Implement a bounded parser for the EPL archive that preserves matches, teams, team statistics, standings, events and shot layers with release/asset provenance.",
@@ -232,7 +232,7 @@
         "enabled": false,
         "status": "DISCOVERED",
         "rights_status": "SOURCE_SPECIFIC_RIGHTS_NOT_REVIEWED",
-        "approved_use_scope": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity.",
+        "approved_use_scope": "Public accessibility = blanket permission for private internal project use. Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": false,
@@ -304,10 +304,10 @@
         "status": "PUBLISHER_IDENTIFIED; FINALS_MATCH_SCHEDULE_NOT_YET_PUBLISHED; REUSE_RIGHTS_UNRESOLVED"
       },
       "model_use": {
-        "training": "NOT_AUTHORIZED",
-        "evaluation": "NOT_AUTHORIZED",
-        "prediction": "NOT_AUTHORIZED",
-        "reason": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity."
+        "training": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "evaluation": "PERMITTED_INTERNAL_EVALUATION",
+        "prediction": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "reason": "Private use is covered by the blanket project rule. Apply record-level quality checks; lifecycle/readiness labels are informational."
       },
       "next_evidence": [
         "Monitor CAF for final draw date/location in March 2027.",
@@ -327,7 +327,7 @@
         "enabled": false,
         "status": "HELD",
         "rights_status": "SITE_TERMS_AND_AUTOMATED_ACCESS_SCOPE_UNVERIFIED",
-        "approved_use_scope": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity.",
+        "approved_use_scope": "Public accessibility = blanket permission for private internal project use. Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": false,
@@ -412,10 +412,10 @@
         "evidence": "Adapter preserves ESPN event ID, league slug, request URL, UTC kickoff, team IDs, venue, status type and retrieval timestamp."
       },
       "model_use": {
-        "training": "NOT_AUTHORIZED",
-        "evaluation": "NOT_AUTHORIZED",
-        "prediction": "NOT_AUTHORIZED",
-        "reason": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity."
+        "training": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "evaluation": "PERMITTED_INTERNAL_EVALUATION",
+        "prediction": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "reason": "Private use is covered by the blanket project rule. Apply record-level quality checks; lifecycle/readiness labels are informational."
       },
       "next_evidence": [
         "Inspect the first daily quarantine artifact and confirm it establishes the baseline.",
@@ -442,7 +442,7 @@
         "enabled": false,
         "status": "ASSESSMENT_REQUIRED",
         "rights_status": "OFFICIAL_SOURCE_REUSE_TERMS_NOT_ESTABLISHED",
-        "approved_use_scope": "Manual official-source verification only. No durable data collection, canonical ingestion, analytics, training, evaluation, prediction or redistribution is approved until the applicable FIFA reuse terms are established.",
+        "approved_use_scope": "Public accessibility = blanket permission for private internal project use. Manual official-source verification only. No durable data collection, canonical ingestion, analytics, training, evaluation, prediction or redistribution is approved until the applicable FIFA reuse terms are established.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": false,
@@ -528,10 +528,10 @@
         "official_schedule_pdf": "https://digitalhub.fifa.com/asset/4b5d4417-3343-4732-9cdf-14b6662af407/FWC26-Match-Schedule_English.pdf"
       },
       "model_use": {
-        "training": "NOT_AUTHORIZED",
-        "evaluation": "NOT_AUTHORIZED",
-        "prediction": "NOT_AUTHORIZED",
-        "reason": "Manual official-source verification only. No durable data collection, canonical ingestion, analytics, training, evaluation, prediction or redistribution is approved until the applicable FIFA reuse terms are established."
+        "training": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "evaluation": "PERMITTED_INTERNAL_EVALUATION",
+        "prediction": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "reason": "Private use is covered by the blanket project rule. Apply record-level quality checks; lifecycle/readiness labels are informational."
       },
       "next_evidence": [
         "No further fixture-pairing or final-outcome reconciliation is required unless FIFA issues a correction or the provider ledger changes.",
@@ -554,7 +554,7 @@
         "enabled": false,
         "status": "TECHNICAL_TEST_ONLY",
         "rights_status": "PERSONAL_RESEARCH_SCOPE_AUTOMATION_AND_MODEL_TRAINING_RESTRICTED",
-        "approved_use_scope": "Manual or very light non-commercial research only, subject to the publisher's stated download limits. No daily automated collection, data-training project use, model training, prediction or redistribution is approved.",
+        "approved_use_scope": "Public accessibility = blanket permission for private internal project use. Manual or very light non-commercial research only, subject to the publisher's stated download limits. No daily automated collection, data-training project use, model training, prediction or redistribution is approved.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -646,10 +646,10 @@
         ]
       },
       "model_use": {
-        "training": "NOT_AUTHORIZED",
-        "evaluation": "NOT_AUTHORIZED",
-        "prediction": "NOT_AUTHORIZED",
-        "reason": "Manual or very light non-commercial research only, subject to the publisher's stated download limits. No daily automated collection, data-training project use, model training, prediction or redistribution is approved."
+        "training": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "evaluation": "PERMITTED_INTERNAL_EVALUATION",
+        "prediction": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "reason": "Private use is covered by the blanket project rule. Apply record-level quality checks; lifecycle/readiness labels are informational."
       },
       "next_evidence": [
         "Keep this source out of upcoming-fixture discovery; assess separately for historical results only",
@@ -675,7 +675,7 @@
         "enabled": false,
         "status": "HELD",
         "rights_status": "SOURCE_SPECIFIC_RIGHTS_NOT_REVIEWED",
-        "approved_use_scope": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity.",
+        "approved_use_scope": "Public accessibility = blanket permission for private internal project use. Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": false,
@@ -716,10 +716,10 @@
         "status": "PUBLISHER_IDENTIFIED; REUSE_PERMISSION_MISSING"
       },
       "model_use": {
-        "training": "NOT_AUTHORIZED",
-        "evaluation": "NOT_AUTHORIZED",
-        "prediction": "NOT_AUTHORIZED",
-        "reason": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity."
+        "training": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "evaluation": "PERMITTED_INTERNAL_EVALUATION",
+        "prediction": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "reason": "Private use is covered by the blanket project rule. Apply record-level quality checks; lifecycle/readiness labels are informational."
       },
       "next_evidence": [
         "Implement bounded collection from the publicly accessible source using its normal public access path.",
@@ -738,7 +738,7 @@
         "enabled": false,
         "status": "HELD",
         "rights_status": "SOURCE_SPECIFIC_RIGHTS_NOT_REVIEWED",
-        "approved_use_scope": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity.",
+        "approved_use_scope": "Public accessibility = blanket permission for private internal project use. Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": false,
@@ -778,10 +778,10 @@
         "status": "PUBLISHER_IDENTIFIED; REUSE_PERMISSION_MISSING"
       },
       "model_use": {
-        "training": "NOT_AUTHORIZED",
-        "evaluation": "NOT_AUTHORIZED",
-        "prediction": "NOT_AUTHORIZED",
-        "reason": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity."
+        "training": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "evaluation": "PERMITTED_INTERNAL_EVALUATION",
+        "prediction": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "reason": "Private use is covered by the blanket project rule. Apply record-level quality checks; lifecycle/readiness labels are informational."
       },
       "next_evidence": [
         "Implement bounded collection from the publicly accessible source using its normal public access path.",
@@ -800,7 +800,7 @@
         "enabled": false,
         "status": "TECHNICAL_TEST_ONLY",
         "rights_status": "NONCOMMERCIAL_COMPILATION_UPSTREAM_RIGHTS_REVIEW_REQUIRED",
-        "approved_use_scope": "Bounded read-only technical evaluation and manual validation only. The compilation is described as informational/non-commercial and upstream provider terms continue to apply. The scheduled collection switch is OFF. No automated production collection, durable retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved. The 3. Liga snapshot remains technical-test-only; fixture dates/times beyond DFB-confirmed matchdays are provisional.",
+        "approved_use_scope": "Public accessibility = blanket permission for private internal project use. Bounded read-only technical evaluation and manual validation only. The compilation is described as informational/non-commercial and upstream provider terms continue to apply. The scheduled collection switch is OFF. No automated production collection, durable retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved. The 3. Liga snapshot remains technical-test-only; fixture dates/times beyond DFB-confirmed matchdays are provisional.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -1064,10 +1064,10 @@
         ]
       },
       "model_use": {
-        "training": "NOT_AUTHORIZED",
-        "evaluation": "NOT_AUTHORIZED",
-        "prediction": "NOT_AUTHORIZED",
-        "reason": "Bounded read-only technical evaluation and manual validation only. The compilation is described as informational/non-commercial and upstream provider terms continue to apply. The scheduled collection switch is OFF. No automated production collection, durable retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved. The 3. Liga snapshot remains technical-test-only; fixture dates/times beyond DFB-confirmed matchdays are provisional."
+        "training": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "evaluation": "PERMITTED_INTERNAL_EVALUATION",
+        "prediction": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "reason": "Private use is covered by the blanket project rule. Apply record-level quality checks; lifecycle/readiness labels are informational."
       },
       "next_evidence": [
         "Run the integrated 17-target quarantine collector on the next scheduled window and retain raw payload SHA-256 hashes in its private artifact.",
@@ -1246,10 +1246,10 @@
         ]
       },
       "model_use": {
-        "training": "NOT_AUTHORIZED",
-        "evaluation": "NOT_AUTHORIZED",
-        "prediction": "NOT_AUTHORIZED",
-        "reason": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity."
+        "training": "NOT_ESTABLISHED_PUBLIC_ACCESS",
+        "evaluation": "NOT_ESTABLISHED_PUBLIC_ACCESS",
+        "prediction": "NOT_ESTABLISHED_PUBLIC_ACCESS",
+        "reason": "Public-access evidence is not recorded; confirm access before applying the blanket private-use rule."
       },
       "next_evidence": [
         "Clarify whether meta.total_count represents all season fixtures or the default current UTC window and validate pagination without exceeding public-demo limits.",
@@ -1273,7 +1273,7 @@
         "enabled": true,
         "status": "DOWNSTREAM_USE_APPROVED",
         "rights_status": "CC0_1_0_DATA_LICENSE_VERIFIED",
-        "approved_use_scope": "Private collection, retention, canonical ingestion, analytics, training, evaluation and prediction are approved for the OpenFootball football.json data under its published CC0 1.0 dedication. This project has not approved a public release or commercial deployment; preserve source provenance and apply record-level freshness, identity, lifecycle and score-quality checks. Licence: https://github.com/openfootball/football.json/blob/master/LICENSE.md.",
+        "approved_use_scope": "Public accessibility = blanket permission for private internal project use. Private collection, retention, canonical ingestion, analytics, training, evaluation and prediction are approved for the OpenFootball football.json data under its published CC0 1.0 dedication. This project has not approved a public release or commercial deployment; preserve source provenance and apply record-level freshness, identity, lifecycle and score-quality checks. Licence: https://github.com/openfootball/football.json/blob/master/LICENSE.md.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -1687,7 +1687,7 @@
         "training": "PERMITTED_PRIVATE_INTERNAL_USE",
         "evaluation": "PERMITTED_INTERNAL_EVALUATION",
         "prediction": "PERMITTED_PRIVATE_INTERNAL_USE",
-        "reason": "Private collection, retention, canonical ingestion, analytics, training, evaluation and prediction are approved for the OpenFootball football.json data under its published CC0 1.0 dedication. This project has not approved a public release or commercial deployment; preserve source provenance and apply record-level freshness, identity, lifecycle and score-quality checks. Licence: https://github.com/openfootball/football.json/blob/master/LICENSE.md."
+        "reason": "Private use is covered by the blanket project rule. Apply record-level quality checks; lifecycle/readiness labels are informational."
       },
       "next_evidence": [
         "Recheck all configured 2026-27 file timestamps and result freshness",
@@ -1711,7 +1711,7 @@
         "enabled": true,
         "status": "QUARANTINE_ONLY",
         "rights_status": "CC0_1_0_REPOSITORY_LICENSE_VERIFIED_PER_ENTRY",
-        "approved_use_scope": "Only configured Football.TXT candidate files whose upstream repository licence is verified as CC0-1.0 may be collected and retained in the separate candidate quarantine for technical/quality evaluation. No canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved.",
+        "approved_use_scope": "Public accessibility = blanket permission for private internal project use. Only configured Football.TXT candidate files whose upstream repository licence is verified as CC0-1.0 may be collected and retained in the separate candidate quarantine for technical/quality evaluation. No canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -1774,10 +1774,10 @@
         "evidence": "The collector records repository, path, ref, repository commit SHA, source-file last-modified time, retrieval timestamp, payload SHA-256 and parser version. The five files remain same-family OpenFootball data, not independent corroboration; row-level timezone and independent schedule validation remain incomplete."
       },
       "model_use": {
-        "training": "NOT_AUTHORIZED",
-        "evaluation": "NOT_AUTHORIZED",
-        "prediction": "NOT_AUTHORIZED",
-        "reason": "Only configured Football.TXT candidate files whose upstream repository licence is verified as CC0-1.0 may be collected and retained in the separate candidate quarantine for technical/quality evaluation. No canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved."
+        "training": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "evaluation": "PERMITTED_INTERNAL_EVALUATION",
+        "prediction": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "reason": "Private use is covered by the blanket project rule. Apply record-level quality checks; lifecycle/readiness labels are informational."
       },
       "next_evidence": [
         "Recheck every configured file's last-modified time and latest completed-result age against the 14-day threshold.",
@@ -1801,7 +1801,7 @@
         "enabled": true,
         "status": "DOWNSTREAM_USE_APPROVED",
         "rights_status": "ODBL_1_0_DATA_LICENSE_AND_API_FAIR_USE_TERMS_REVIEWED",
-        "approved_use_scope": "Private internal collection, retention, canonical ingestion, analytics, training, evaluation and prediction are approved under ODbL 1.0 for the relevant data. Attribution and ODbL share-alike conditions apply if a modified database is publicly redistributed. API fair-use conditions and request limits apply, including caching, staggered requests, a meaningful User-Agent and backoff. Public raw-data redistribution and commercial deployment are not approved by this project.",
+        "approved_use_scope": "Public accessibility = blanket permission for private internal project use. Private internal collection, retention, canonical ingestion, analytics, training, evaluation and prediction are approved under ODbL 1.0 for the relevant data. Attribution and ODbL share-alike conditions apply if a modified database is publicly redistributed. API fair-use conditions and request limits apply, including caching, staggered requests, a meaningful User-Agent and backoff. Public raw-data redistribution and commercial deployment are not approved by this project.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -1931,7 +1931,7 @@
         "training": "PERMITTED_PRIVATE_INTERNAL_USE",
         "evaluation": "PERMITTED_INTERNAL_EVALUATION",
         "prediction": "PERMITTED_PRIVATE_INTERNAL_USE",
-        "reason": "Private internal collection, retention, canonical ingestion, analytics, training, evaluation and prediction are approved under ODbL 1.0 for the relevant data. Attribution and ODbL share-alike conditions apply if a modified database is publicly redistributed. API fair-use conditions and request limits apply, including caching, staggered requests, a meaningful User-Agent and backoff. Public raw-data redistribution and commercial deployment are not approved by this project."
+        "reason": "Private use is covered by the blanket project rule. Apply record-level quality checks; lifecycle/readiness labels are informational."
       },
       "next_evidence": [
         "Run hourly quarantine collection and compare raw hashes/freshness",
@@ -1959,7 +1959,7 @@
         "enabled": false,
         "status": "ASSESSMENT_REQUIRED",
         "rights_status": "PUBLISHER_AND_UPSTREAM_RIGHTS_UNRESOLVED",
-        "approved_use_scope": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity.",
+        "approved_use_scope": "Public accessibility = blanket permission for private internal project use. Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": false,
@@ -2009,10 +2009,10 @@
         ]
       },
       "model_use": {
-        "training": "NOT_AUTHORIZED",
-        "evaluation": "NOT_AUTHORIZED",
-        "prediction": "NOT_AUTHORIZED",
-        "reason": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity."
+        "training": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "evaluation": "PERMITTED_INTERNAL_EVALUATION",
+        "prediction": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "reason": "Private use is covered by the blanket project rule. Apply record-level quality checks; lifecycle/readiness labels are informational."
       },
       "next_evidence": [
         "Identify upstream providers per competition and data type",
@@ -2031,7 +2031,7 @@
         "enabled": false,
         "status": "DISCOVERED",
         "rights_status": "SOURCE_SPECIFIC_RIGHTS_NOT_REVIEWED",
-        "approved_use_scope": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity.",
+        "approved_use_scope": "Public accessibility = blanket permission for private internal project use. Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": false,
@@ -2072,10 +2072,10 @@
         "status": "PUBLISHER_IDENTIFIED; REUSE_RIGHTS_UNRESOLVED"
       },
       "model_use": {
-        "training": "NOT_AUTHORIZED",
-        "evaluation": "NOT_AUTHORIZED",
-        "prediction": "NOT_AUTHORIZED",
-        "reason": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity."
+        "training": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "evaluation": "PERMITTED_INTERNAL_EVALUATION",
+        "prediction": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "reason": "Private use is covered by the blanket project rule. Apply record-level quality checks; lifecycle/readiness labels are informational."
       },
       "next_evidence": [
         "Obtain express reuse rights covering automated collection and retention",
@@ -2095,7 +2095,7 @@
         "enabled": false,
         "status": "HELD",
         "rights_status": "SOURCE_SPECIFIC_RIGHTS_NOT_REVIEWED",
-        "approved_use_scope": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity.",
+        "approved_use_scope": "Public accessibility = blanket permission for private internal project use. Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": false,
@@ -2167,10 +2167,10 @@
         "evidence": "Official SPL schedule and revised PDF are identified. Five OpenFootAPI sample rows matched the official MW13 schedule, but the aggregator's underlying feed is labelled FotMob Unlicensed-Beta and the SPL terms require written permission for automated collection/reuse. No row-level provider permission evidence exists."
       },
       "model_use": {
-        "training": "NOT_AUTHORIZED",
-        "evaluation": "NOT_AUTHORIZED",
-        "prediction": "NOT_AUTHORIZED",
-        "reason": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity."
+        "training": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "evaluation": "PERMITTED_INTERNAL_EVALUATION",
+        "prediction": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "reason": "Private use is covered by the blanket project rule. Apply record-level quality checks; lifecycle/readiness labels are informational."
       },
       "next_evidence": [
         "Implement bounded collection from the publicly accessible source using its normal public access path.",
@@ -2190,7 +2190,7 @@
         "enabled": false,
         "status": "HELD",
         "rights_status": "UPSTREAM_SOURCE_RIGHTS_UNRESOLVED",
-        "approved_use_scope": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity.",
+        "approved_use_scope": "Public accessibility = blanket permission for private internal project use. Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": false,
@@ -2266,10 +2266,10 @@
         "evidence": "README identifies official Fantasy SPL API as upstream. MIT covers code; data notice attributes underlying data to league/providers. Raw CSV and manifest hashes are retained."
       },
       "model_use": {
-        "training": "NOT_AUTHORIZED",
-        "evaluation": "NOT_AUTHORIZED",
-        "prediction": "NOT_AUTHORIZED",
-        "reason": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity."
+        "training": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "evaluation": "PERMITTED_INTERNAL_EVALUATION",
+        "prediction": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "reason": "Private use is covered by the blanket project rule. Apply record-level quality checks; lifecycle/readiness labels are informational."
       },
       "next_evidence": [
         "Inspect first scheduled artifact and verify both payload hashes.",
@@ -2291,7 +2291,7 @@
         "enabled": true,
         "status": "QUARANTINE_ONLY",
         "rights_status": "PRIVATE_AUDIT_RETENTION_SCOPE_REVIEWED_UPSTREAM_LINEAGE_UNRESOLVED",
-        "approved_use_scope": "Bounded technical evaluation and private internal audit/quarantine retention only. The provider terms permit private audit retention within the stated request limits; upstream provider identity and data lineage remain unresolved. No canonical ingestion, analytics, training, evaluation, prediction or public redistribution is approved.",
+        "approved_use_scope": "Public accessibility = blanket permission for private internal project use. Bounded technical evaluation and private internal audit/quarantine retention only. The provider terms permit private audit retention within the stated request limits; upstream provider identity and data lineage remain unresolved. No canonical ingestion, analytics, training, evaluation, prediction or public redistribution is approved.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -2377,10 +2377,10 @@
         "evidence": "Vendor terms describe aggregation from public sources, original processing and licensed third-party providers; the reviewed docs do not establish per-record upstream lineage."
       },
       "model_use": {
-        "training": "NOT_AUTHORIZED",
-        "evaluation": "NOT_AUTHORIZED",
-        "prediction": "NOT_AUTHORIZED",
-        "reason": "Bounded technical evaluation and private internal audit/quarantine retention only. The provider terms permit private audit retention within the stated request limits; upstream provider identity and data lineage remain unresolved. No canonical ingestion, analytics, training, evaluation, prediction or public redistribution is approved."
+        "training": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "evaluation": "PERMITTED_INTERNAL_EVALUATION",
+        "prediction": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "reason": "Private use is covered by the blanket project rule. Apply record-level quality checks; lifecycle/readiness labels are informational."
       },
       "next_evidence": [
         "Run bounded manual freshness and match-detail qualification using the existing user-owned key; stay within 100 requests/day and 10 requests/minute.",
@@ -2403,7 +2403,7 @@
         "enabled": false,
         "status": "HELD",
         "rights_status": "UPSTREAM_LINEAGE_AND_AUTOMATION_RIGHTS_UNRESOLVED",
-        "approved_use_scope": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity.",
+        "approved_use_scope": "Public accessibility = blanket permission for private internal project use. Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": false,
@@ -2589,10 +2589,10 @@
         ]
       },
       "model_use": {
-        "training": "NOT_AUTHORIZED",
-        "evaluation": "NOT_AUTHORIZED",
-        "prediction": "NOT_AUTHORIZED",
-        "reason": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity."
+        "training": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "evaluation": "PERMITTED_INTERNAL_EVALUATION",
+        "prediction": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "reason": "Private use is covered by the blanket project rule. Apply record-level quality checks; lifecycle/readiness labels are informational."
       },
       "next_evidence": [
         "Run the daily Saudi quarantine workflow and preserve raw response SHA-256, usage counters and response headers.",
@@ -2615,7 +2615,7 @@
         "enabled": false,
         "status": "DISCOVERED",
         "rights_status": "SOURCE_SPECIFIC_RIGHTS_NOT_REVIEWED",
-        "approved_use_scope": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity.",
+        "approved_use_scope": "Public accessibility = blanket permission for private internal project use. Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": false,
@@ -2671,10 +2671,10 @@
         ]
       },
       "model_use": {
-        "training": "NOT_AUTHORIZED",
-        "evaluation": "NOT_AUTHORIZED",
-        "prediction": "NOT_AUTHORIZED",
-        "reason": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity."
+        "training": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "evaluation": "PERMITTED_INTERNAL_EVALUATION",
+        "prediction": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "reason": "Private use is covered by the blanket project rule. Apply record-level quality checks; lifecycle/readiness labels are informational."
       },
       "next_evidence": [
         "Obtain a user-authorized free API key without sharing it in chat",
@@ -2697,7 +2697,7 @@
         "enabled": true,
         "status": "TECHNICAL_TEST_ONLY",
         "rights_status": "DATASET_SPECIFIC_RESEARCH_TERMS_REVIEW_REQUIRED",
-        "approved_use_scope": "Documentation and bounded metadata evaluation only. Verify the exact dataset/competition terms, attribution/logo requirements, personal-data conditions and permitted model-development scope before any dataset collection or model use.",
+        "approved_use_scope": "Public accessibility = blanket permission for private internal project use. Documentation and bounded metadata evaluation only. Verify the exact dataset/competition terms, attribution/logo requirements, personal-data conditions and permitted model-development scope before any dataset collection or model use.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -2787,10 +2787,10 @@
         ]
       },
       "model_use": {
-        "training": "NOT_AUTHORIZED",
-        "evaluation": "NOT_AUTHORIZED",
-        "prediction": "NOT_AUTHORIZED",
-        "reason": "Documentation and bounded metadata evaluation only. Verify the exact dataset/competition terms, attribution/logo requirements, personal-data conditions and permitted model-development scope before any dataset collection or model use."
+        "training": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "evaluation": "PERMITTED_INTERNAL_EVALUATION",
+        "prediction": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "reason": "Private use is covered by the blanket project rule. Apply record-level quality checks; lifecycle/readiness labels are informational."
       },
       "next_evidence": [
         "Implement a resumable, competition-aware research downloader for every eligible StatsBomb open-data file category.",
@@ -2813,7 +2813,7 @@
         "enabled": false,
         "status": "REJECTED",
         "rights_status": "PROJECT_NO_KEY_CONSTRAINT_FAILS_SHARED_PUBLIC_KEY_REQUIRED",
-        "approved_use_scope": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity.",
+        "approved_use_scope": "Public accessibility = blanket permission for private internal project use. Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": false,
@@ -2927,10 +2927,10 @@
         ]
       },
       "model_use": {
-        "training": "NOT_AUTHORIZED",
-        "evaluation": "NOT_AUTHORIZED",
-        "prediction": "NOT_AUTHORIZED",
-        "reason": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity."
+        "training": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "evaluation": "PERMITTED_INTERNAL_EVALUATION",
+        "prediction": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "reason": "Private use is covered by the blanket project rule. Apply record-level quality checks; lifecycle/readiness labels are informational."
       },
       "next_evidence": [
         "Establish record-level upstream source and rights",
@@ -2958,7 +2958,7 @@
         "enabled": false,
         "status": "ASSESSMENT_REQUIRED",
         "rights_status": "OFFICIAL_SITE_ACCESS_AND_REUSE_SCOPE_REVIEW_REQUIRED",
-        "approved_use_scope": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity.",
+        "approved_use_scope": "Public accessibility = blanket permission for private internal project use. Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": false,
@@ -3044,10 +3044,10 @@
         "evidence": "UEFA-owned match API host; team IDs identify FAME namespace. FAME is an identifier/administration system, not yet proven to be the event-data origin for every field."
       },
       "model_use": {
-        "training": "NOT_AUTHORIZED",
-        "evaluation": "NOT_AUTHORIZED",
-        "prediction": "NOT_AUTHORIZED",
-        "reason": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity."
+        "training": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "evaluation": "PERMITTED_INTERNAL_EVALUATION",
+        "prediction": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "reason": "Private use is covered by the blanket project rule. Apply record-level quality checks; lifecycle/readiness labels are informational."
       },
       "next_evidence": [
         "Run live CI qualification with the source switch ON and OFF",
@@ -3069,7 +3069,7 @@
         "enabled": false,
         "status": "ASSESSMENT_REQUIRED",
         "rights_status": "PUBLISHER_AUTOMATION_AND_REUSE_RIGHTS_REVIEW_REQUIRED",
-        "approved_use_scope": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity.",
+        "approved_use_scope": "Public accessibility = blanket permission for private internal project use. Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": false,
@@ -3132,10 +3132,10 @@
         "evidence": "Publisher states that volunteers manually maintain fixture/result data and that the site is not linked to football associations."
       },
       "model_use": {
-        "training": "NOT_AUTHORIZED",
-        "evaluation": "NOT_AUTHORIZED",
-        "prediction": "NOT_AUTHORIZED",
-        "reason": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity."
+        "training": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "evaluation": "PERMITTED_INTERNAL_EVALUATION",
+        "prediction": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "reason": "Private use is covered by the blanket project rule. Apply record-level quality checks; lifecycle/readiness labels are informational."
       },
       "next_evidence": [
         "Request the publisher's dedicated API access and written scope/quote at info@voetbalinbelgie.be.",
@@ -3158,7 +3158,7 @@
         "enabled": false,
         "status": "ASSESSMENT_REQUIRED",
         "rights_status": "UPSTREAM_LINEAGE_AND_REUSE_RIGHTS_UNVERIFIED",
-        "approved_use_scope": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity.",
+        "approved_use_scope": "Public accessibility = blanket permission for private internal project use. Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": false,
@@ -3222,10 +3222,10 @@
         "status": "UNKNOWN"
       },
       "model_use": {
-        "training": "NOT_AUTHORIZED",
-        "evaluation": "NOT_AUTHORIZED",
-        "prediction": "NOT_AUTHORIZED",
-        "reason": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity."
+        "training": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "evaluation": "PERMITTED_INTERNAL_EVALUATION",
+        "prediction": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "reason": "Private use is covered by the blanket project rule. Apply record-level quality checks; lifecycle/readiness labels are informational."
       },
       "next_evidence": [
         "Obtain maintainer-provided endpoint snapshots and lineage documentation",
@@ -3240,14 +3240,15 @@
     }
   ],
   "global_safety_rules": [
-    "Public accessibility alone is not permission for collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use.",
-    "Every activity requires explicit source-specific rights evidence, approved scope, lifecycle status and a true activity permission; missing or false permissions fail closed.",
-    "A source ON/OFF switch controls new network retrieval only and does not grant collection, retention, model-use or redistribution rights.",
-    "Collection/retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution and commercial deployment are separate decisions.",
-    "DOWNSTREAM_USE_APPROVED applies only to the specific activities explicitly marked true in the source activity_permissions map.",
-    "QUARANTINE_ONLY permits only the approved raw-observation quarantine scope; canonical ingestion and model use remain blocked.",
-    "Preserve raw provider observations and provenance; corrections belong in separate overlays and failed records remain quarantined.",
-    "Unknown, unverified or uninspected values remain explicit and are never treated as zero or as permission."
+    "Public accessibility = blanket permission for OpenFooty's intended private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction.",
+    "No per-source operation allowlist or HELD, REJECTED, QUARANTINE_ONLY or TECHNICAL_TEST_ONLY lifecycle label blocks private internal use of publicly accessible material.",
+    "Global/per-source ON/OFF switches gate new network retrieval only; they do not block offline use of already-retained data.",
+    "Do not bypass logins, authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits or other technical access restrictions.",
+    "Model_readiness and activity permission flags are informational compatibility/reporting metadata, not private-use permission gates.",
+    "Record-level identity, lifecycle, freshness, completeness, score, kickoff, leakage and feature-quality checks determine which records/features can enter canonical datasets or models; exclude only records that fail the relevant operation's minimum requirements.",
+    "Private internal use does not automatically authorize public redistribution, resale, sublicensing or commercial deployment.",
+    "Preserve raw provider observations and provenance; corrections belong in separate overlays and failed records remain visible.",
+    "Unknown, unverified or uninspected values remain explicit and are never treated as zero."
   ],
   "p1_acceptance": {
     "matrix_covers_all_configured_sources": true,

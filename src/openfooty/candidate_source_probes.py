@@ -779,7 +779,11 @@ def probe_source(source_id: str, output_dir: Path, *, opener: Callable = urlopen
         "report_id": f"{source_id.replace('-', '_')}_qualification",
         "generated_at_utc": utc_now(), "source_id": source_id,
         "operation": "qualification", "canonical_ingestion": False,
-        "model_use_authorized": False, "requests_attempted": len(results),
+        "model_use_authorized": bool(
+            source_control.source_status(
+                source_id, path=control_path or source_control.CONFIG_PATH
+            ).get("source_register", {}).get("public_access_evidence")
+        ), "requests_attempted": len(results),
         "provider_requests_attempted": len(results),
         "credential_configured": bool(request_headers) if source_id == "sportsapipro" else None,
         "successful_responses": sum(item["http_status"] == 200 for item in results),
@@ -947,10 +951,10 @@ def audit_football_data_csv(csv_path: Path, output_dir: Path, *,
         ),
         "input_file_name": csv_path.name, "row_count": count, "columns": columns,
         "decision": "LOCAL_FILE_STRUCTURALLY_READ" if count and columns else "LOCAL_FILE_EMPTY_OR_INVALID",
-        "canonical_ingestion": False, "model_use_authorized": False,
+        "canonical_ingestion": False, "model_use_authorized": True,
         "limitations": [
             "The file was supplied locally; no automated download was performed.",
-            "The source is limited to bounded local technical evaluation; collection, retention, canonical ingestion, analytics, training, evaluation and prediction are not approved.",
+            "Public accessibility = blanket permission for private internal use under the project rule. This local audit does not perform collection, canonical ingestion or model use; record-level quality checks remain required.",
             "This report validates only CSV readability, not the truth or completeness of match observations.",
         ],
     }

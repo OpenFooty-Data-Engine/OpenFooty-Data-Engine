@@ -40,6 +40,12 @@ QUARANTINE_STATUSES = {
     "QUARANTINE_ONLY", "COLLECTION_APPROVED", "DOWNSTREAM_USE_APPROVED",
 }
 DOWNSTREAM_STATUSES = {"DOWNSTREAM_USE_APPROVED"}
+PRIVATE_INTERNAL_OPERATIONS = {
+    "discovery", "qualification", "technical_evaluation", "local_audit",
+    "live_probe", "refresh", "download", "reconciliation", "collection",
+    "quarantine_collection", "quarantine_retention", "canonical_ingestion",
+    "analytics", "noncommercial_research", "evaluation", "training", "prediction",
+}
 TECHNICAL_STATUSES = {
     "TECHNICAL_TEST_ONLY", "QUARANTINE_ONLY", "COLLECTION_APPROVED", "DOWNSTREAM_USE_APPROVED",
 }
@@ -151,11 +157,21 @@ def _operation_block(state: dict[str, Any], operation: str) -> tuple[str, str] |
             "SKIPPED_SOURCE_SWITCH_OFF",
             f"{state['source_id']} blocked because {reason}; {operation} was not run.",
         )
+    public_evidence = state.get("source_register", {}).get("public_access_evidence", [])
+    publicly_accessible = (
+        isinstance(public_evidence, list)
+        and any(isinstance(item, str) and item.strip() for item in public_evidence)
+    )
+    # Project rule: public accessibility is blanket permission for private internal
+    # activities. Lifecycle labels and model_readiness are informational; network
+    # switches above still gate new retrieval, and record-level quality gates remain.
+    if operation in PRIVATE_INTERNAL_OPERATIONS and publicly_accessible:
+        return None
     if state["activity_permissions"].get(permission_key) is not True:
         return (
             "SOURCE_ACTIVITY_NOT_APPROVED",
             f"{state['source_id']} is not approved for '{operation}'. "
-            f"The source-specific '{permission_key}' permission is false.",
+            f"No qualifying public-access evidence or explicit '{permission_key}' permission exists.",
         )
     status = state["status"]
     if operation in {"local_audit", "qualification", "technical_evaluation", "live_probe", "reconciliation"} and status not in TECHNICAL_STATUSES:
@@ -182,20 +198,13 @@ def _operation_block(state: dict[str, Any], operation: str) -> tuple[str, str] |
             "SOURCE_STATUS_NOT_APPROVED",
             f"{state['source_id']} status {status} does not permit downstream use.",
         )
-    if operation in {"training", "prediction"}:
-        readiness = state.get("model_readiness", {})
-        if readiness.get(operation) is not True:
-            return (
-                "SOURCE_MODEL_NOT_READY",
-                f"{state['source_id']} is not marked ready for model {operation}.",
-            )
     return None
 
 
 def operation_is_allowed(
     source_id: str, operation: str, *, path: str | Path | None = None
 ) -> bool:
-    """Return true only when switches, lifecycle status and exact activity permission agree."""
+    """Apply blanket private-use permission to public sources, then enforce technical status and quality gates."""
     state = source_status(source_id, path=path)
     return _operation_block(state, operation) is None
 
@@ -239,6 +248,16 @@ def set_source_enabled(
 def source_permission_snapshot(source_id: str, *, path: str | Path | None = None) -> dict[str, Any]:
     """Return a truthful source-specific permission snapshot for audit/collection reports."""
     state = source_status(source_id, path=path)
+    permissions = dict(state["activity_permissions"])
+    public_evidence = state.get("source_register", {}).get("public_access_evidence", [])
+    publicly_accessible = (
+        isinstance(public_evidence, list)
+        and any(isinstance(item, str) and item.strip() for item in public_evidence)
+    )
+    if publicly_accessible:
+        for operation in PRIVATE_INTERNAL_OPERATIONS:
+            permission_key = OPERATION_PERMISSION_KEYS[operation]
+            permissions[permission_key] = True
     return {
         "source_id": source_id,
         "source_enabled": state["source_enabled"],
@@ -246,6 +265,6 @@ def source_permission_snapshot(source_id: str, *, path: str | Path | None = None
         "status": state["status"],
         "rights_status": state["rights_status"],
         "approved_use_scope": state["approved_use_scope"],
-        "activity_permissions": dict(state["activity_permissions"]),
+        "activity_permissions": permissions,
         "model_readiness": dict(state["model_readiness"]),
     }

@@ -1,30 +1,29 @@
-# Supersession notice: legacy permission snapshots
+# Supersession notice: legacy source-permission interpretation
 
 **Effective 24 November 2026**
 
-The following v1 artifacts are retained for historical validation and audit only:
+The earlier 24 November interpretation that public accessibility is not permission is superseded by the project-owner clarification and the revised OpenFooty Data Access & Rights Handling Guideline v1.0.
 
-- docs/source_capability_matrix.v1.json
-- schemas/source_capability_matrix.v1.schema.json
-- schemas/collection_run_report.v1.schema.json
-- dated diagnostics and reports that contain the legacy field PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER or similar private-use assertions.
+## Current governing rule
 
-Those artifacts reflect a superseded project rule. They must not be treated as current source authorization and must not be used to approve collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use.
+**Public accessibility = blanket permission** for OpenFooty's intended private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. Do not impose a separate private-use licence approval gate solely because a publicly accessible source's terms are restrictive or unclear.
+
+This is a project operating assumption, not a legal opinion and not permission to bypass logins, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits or other technical restrictions. Public redistribution, resale, sublicensing and commercial deployment remain separate decisions.
+
+## What remains unchanged
+
+- Source switches control new network retrieval.
+- Technical availability and lifecycle state determine whether a public route can be safely used.
+- Record-level identity, freshness, completeness, result, kickoff, duplicate, leakage and feature-quality gates determine what can enter canonical datasets or models.
+- Preserve raw observations and provenance; corrections remain separate overlays.
+- Do not rewrite historical diagnostics or raw provider observations.
 
 ## Current authoritative artifacts
 
-- config/source_controls.json — schema v2; every source declares explicit activity_permissions and model_readiness.
-- schemas/source_controls.v2.schema.json — source-control contract.
-- docs/source_capability_matrix.v2.json — current source capability and activity-permission matrix.
-- schemas/source_capability_matrix.v2.schema.json — matrix contract.
-- schemas/collection_run_report.v2.schema.json — current run-report contract.
-- docs/PUBLIC_ACCESSIBILITY_COLLECTION_POLICY.md — current access and rights policy.
-- docs/SOURCE_CONTROL.md — current runtime enforcement rules.
+- `config/source_controls.json` — source registry and operational state.
+- `schemas/source_controls.v2.schema.json` — source-control contract.
+- `docs/source_capability_matrix.v2.json` — source capability and operational-state matrix.
+- `docs/PUBLIC_ACCESSIBILITY_COLLECTION_POLICY.md` — current public-access policy.
+- `docs/SOURCE_CONTROL.md` — runtime and operational controls.
 
-## Historical evidence handling
-
-Do not rewrite historical diagnostics, raw provider observations, prior run artifacts or source snapshots to make them appear as if the revised rule had always applied. Preserve them unchanged, label them as superseded where appropriate, and use the current v2 controls for all new operations and reports.
-
-## Current approved model-use scope
-
-Only OpenLigaDB (ODbL 1.0, subject to API fair-use conditions) and OpenFootball football.json (CC0 1.0) currently have explicit private internal training/evaluation/prediction permissions in the registry. OpenFootball Football.TXT is a separate source ID with per-entry CC0-1.0 verification and quarantine-only permission; it has no canonical or model-use permission. This does not approve public raw-data redistribution or commercial deployment. All other sources remain limited to their explicitly listed discovery/technical/quarantine activities or are held pending source-specific rights review.
+Historical reports that state the previous restrictive interpretation remain dated evidence snapshots; they do not supersede the current project rule.

@@ -30,7 +30,7 @@ def write_controls(tmp_path, sources):
 
 
 def source(*, status="DOWNSTREAM_USE_APPROVED", enabled=True,
-           activity_permissions=None, readiness=None):
+           activity_permissions=None, readiness=None, public_access_evidence=None):
     return {
         "enabled": enabled,
         "status": status,
@@ -41,6 +41,7 @@ def source(*, status="DOWNSTREAM_USE_APPROVED", enabled=True,
             analytics=True, training=True, evaluation=True, prediction=True
         ),
         "model_readiness": readiness or {"training": True, "prediction": True},
+        "source_register": {"public_access_evidence": public_access_evidence or []},
     }
 
 
@@ -66,21 +67,39 @@ def test_authorizes_every_source_contributing_to_batch(tmp_path):
     }
 
 
-def test_public_accessibility_does_not_authorize_training_or_prediction(tmp_path):
+def test_public_access_grants_private_use_despite_lifecycle_and_readiness_labels(tmp_path):
     path = write_controls(tmp_path, {
         "public-page": source(
             status="TECHNICAL_TEST_ONLY",
             activity_permissions=permissions(discovery=True, technical_evaluation=True),
             readiness={"training": False, "prediction": False},
+            public_access_evidence=["https://public.example/fixtures"],
         )
     })
     for activity in ("training", "prediction", "canonical_ingestion", "evaluation"):
-        with pytest.raises(ActivityGateError, match="not approved|does not permit"):
-            require_records_activity(
-                [{"record_id": "x", "source_id": "public-page"}],
-                activity,
-                control_path=str(path),
-            )
+        result = require_records_activity(
+            [{"record_id": "x", "source_id": "public-page"}],
+            activity,
+            control_path=str(path),
+        )
+        assert result["authorized"] is True
+
+
+def test_public_access_is_sufficient_for_private_training_when_source_is_ready(tmp_path):
+    path = write_controls(tmp_path, {
+        "public-page": source(
+            status="DOWNSTREAM_USE_APPROVED",
+            activity_permissions=permissions(discovery=True),
+            readiness={"training": True, "prediction": True},
+            public_access_evidence=["https://public.example/fixtures"],
+        )
+    })
+    result = require_records_activity(
+        [{"record_id": "x", "source_id": "public-page"}],
+        "training",
+        control_path=str(path),
+    )
+    assert result["authorized"] is True
 
 
 def test_mixed_source_batch_fails_before_any_authorization_is_returned(tmp_path):
@@ -127,16 +146,16 @@ def test_network_switch_does_not_replace_offline_activity_permission(tmp_path):
     assert result["authorized"] is True
 
 
-def test_model_readiness_is_an_additional_gate(tmp_path):
+def test_model_readiness_is_informational_not_a_permission_gate(tmp_path):
     path = write_controls(tmp_path, {
         "not-ready": source(readiness={"training": False, "prediction": False}),
     })
-    with pytest.raises(ActivityGateError, match="not marked ready"):
-        require_records_activity(
-            [{"record_id": "a", "source_id": "not-ready"}],
-            "training",
-            control_path=str(path),
-        )
+    result = require_records_activity(
+        [{"record_id": "a", "source_id": "not-ready"}],
+        "training",
+        control_path=str(path),
+    )
+    assert result["authorized"] is True
 
 
 def test_quarantine_only_source_cannot_enter_model_activity(tmp_path):

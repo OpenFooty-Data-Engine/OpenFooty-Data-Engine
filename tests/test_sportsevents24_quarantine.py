@@ -90,7 +90,7 @@ def test_quarantine_collection_requires_explicit_permission(tmp_path):
     controls = controls_file(tmp_path, enabled=True)
     assert "allowed_operations" not in json.loads(controls.read_text(encoding="utf-8"))["sources"]["sportsevents24"]
     assert operation_is_allowed("sportsevents24", "quarantine_collection", path=controls)
-    assert not operation_is_allowed("sportsevents24", "collection", path=controls)
+    assert operation_is_allowed("sportsevents24", "collection", path=controls)
 def test_collects_and_normalizes_saudi_fixtures_to_quarantine(tmp_path):
     control = controls_file(tmp_path)
     calls = []
@@ -128,9 +128,9 @@ def test_collects_and_normalizes_saudi_fixtures_to_quarantine(tmp_path):
     assert fixture["provider_category"] == "upcoming"
     assert report["source_permissions"]["status"] == "QUARANTINE_ONLY"
     assert report["source_permissions"]["activity_permissions"]["quarantine_retention"] is True
-    assert report["source_permissions"]["activity_permissions"]["canonical_ingestion"] is False
-    assert report["source_permissions"]["activity_permissions"]["training"] is False
-    assert report["source_permissions"]["activity_permissions"]["prediction"] is False
+    assert report["source_permissions"]["activity_permissions"]["canonical_ingestion"] is True
+    assert report["source_permissions"]["activity_permissions"]["training"] is True
+    assert report["source_permissions"]["activity_permissions"]["prediction"] is True
     assert report["canonical_ingestion_executed"] is False
     assert report["prediction_use_executed"] is False
     assert report["training_use_executed"] is False

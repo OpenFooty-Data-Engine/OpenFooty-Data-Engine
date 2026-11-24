@@ -159,7 +159,7 @@ def test_public_accessibility_does_not_authorize_prediction(tmp_path):
     assert response["provider_requests_attempted"] == 0
 
 
-def test_model_readiness_is_enforced_even_when_prediction_permission_is_true(tmp_path):
+def test_model_readiness_is_informational_when_private_prediction_permission_exists(tmp_path):
     request = validate_request(valid_request())
     integration = integration_file(tmp_path, sources=["example"])
     controls = write_controls(
@@ -169,9 +169,9 @@ def test_model_readiness_is_enforced_even_when_prediction_permission_is_true(tmp
     response = build_preflight_response(
         request, integration_path=integration, source_controls_path=controls
     )
-    assert response["request_status"] == "BLOCKED_NOT_PREDICTION_READY"
-    assert response["integration_gates"]["eligible_sources"] == []
-    assert response["integration_gates"]["source_gate_results"]["example"]["prediction_allowed"] is False
+    assert response["request_status"] == "READY_FOR_STORED_DATA_PREDICTION"
+    assert response["integration_gates"]["eligible_sources"] == ["example"]
+    assert response["integration_gates"]["source_gate_results"]["example"]["prediction_allowed"] is True
 
 
 def test_held_source_cannot_become_eligible_even_if_permission_flags_are_true(tmp_path):

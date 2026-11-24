@@ -2,19 +2,19 @@
 
 ## Purpose
 
-This document defines record/feature-level quality checks for training, evaluation and prediction. It does **not** grant source rights. Rights approval and data quality are independent gates; both must pass.
+This document defines record/feature-level quality checks for training, evaluation and prediction. Under the project rule, public accessibility = blanket permission for private internal use. Technical access controls and data quality remain independent operational gates.
 
-## Source permission gate
+## Public-access and operational readiness gate
 
-A record can enter canonical/model workflows only when all applicable conditions are met:
+Publicly accessible material may be used for OpenFooty's intended private internal collection, retention, canonical ingestion, analytics, training, evaluation and prediction under the blanket project rule. Do not bypass logins, paywalls, CAPTCHAs, anti-bot controls, IP blocks or rate limits. Public redistribution and commercial deployment remain separate.
 
-1. Its source status is DOWNSTREAM_USE_APPROVED.
-2. The exact activity permission (canonical ingestion, analytics, training, evaluation or prediction) is true in `config/source_controls.json`.
-3. For training/prediction, the corresponding `model_readiness` flag is true.
-4. The applicable upstream licence/terms, access conditions and provenance support that activity and scope.
-5. Every source contributing to the record/batch passes the activity gate.
+Before a record enters a model workflow:
+1. Its source has a genuinely accessible public route and collection did not bypass technical controls.
+2. Every contributing record has explicit source provenance and passes the record/feature checks below.
+3. Source switches apply only to new network retrieval; an OFF switch does not block offline use of retained public data.
+4. HELD/REJECTED/QUARANTINE_ONLY/TECHNICAL_TEST_ONLY lifecycle labels and `model_readiness` flags are informational, not private-use permission gates.
 
-Public accessibility, a source switch being ON, a source's advertised capability or a previous technical test does not establish permission.
+Public access grants private-use permission; record-level identity, freshness, completeness, lifecycle and leakage checks determine which individual rows/features can be used. Exclude only records that fail the specific operation's minimum data requirements.
 
 ## Per-record eligibility for training
 
@@ -27,7 +27,7 @@ A played-match row can contribute to a feature only when:
 5. The feature's source layer is identified. Keep report/feed, summary/play-by-play/correction and tracked/commentary layers separate.
 6. The row does not violate chronological training boundaries or introduce target leakage.
 
-Rows that fail one feature may remain observations and may still support other features only if their separate rights and quality checks pass. Do not silently promote held or conflicting rows.
+Rows that fail one feature may remain observations and may still support other features if their record-level quality checks pass. Do not silently promote held or conflicting rows.
 
 ## Per-record eligibility for prediction
 

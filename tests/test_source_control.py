@@ -8,6 +8,7 @@ from openfooty.source_control import (
     require_source_operation,
     set_global_source_enabled,
     set_source_enabled,
+    source_permission_snapshot,
     source_status,
 )
 
@@ -27,7 +28,7 @@ def permissions(**overrides):
 
 
 def make_config(tmp_path, *, status="TECHNICAL_TEST_ONLY", enabled=True,
-                activity_permissions=None, readiness=None):
+                activity_permissions=None, readiness=None, public_access_evidence=None):
     path = tmp_path / "source_controls.json"
     path.write_text(json.dumps({
         "schema_version": 2,
@@ -42,6 +43,7 @@ def make_config(tmp_path, *, status="TECHNICAL_TEST_ONLY", enabled=True,
                     discovery=True, technical_evaluation=True
                 ),
                 "model_readiness": readiness or {"training": False, "prediction": False},
+                "source_register": {"public_access_evidence": public_access_evidence or []},
             }
         },
     }))
@@ -59,11 +61,64 @@ def test_discovery_and_bounded_technical_evaluation_require_explicit_permission(
     "collection", "quarantine_collection", "canonical_ingestion",
     "analytics", "evaluation", "training", "prediction", "redistribution",
 ])
-def test_public_accessibility_alone_does_not_authorize_an_activity(tmp_path, operation):
-    path = make_config(tmp_path)
+def test_missing_public_access_evidence_does_not_trigger_blanket_permission(tmp_path, operation):
+    path = make_config(
+        tmp_path,
+        status="DOWNSTREAM_USE_APPROVED",
+        readiness={"training": True, "prediction": True},
+    )
     assert not operation_is_allowed("example", operation, path=path)
     with pytest.raises(SourceControlError):
         require_source_operation("example", operation, path=path)
+
+
+def test_public_access_grants_private_use_but_not_redistribution_or_commercial_use(tmp_path):
+    path = make_config(
+        tmp_path,
+        status="DOWNSTREAM_USE_APPROVED",
+        activity_permissions=permissions(discovery=True),
+        readiness={"training": True, "prediction": True},
+        public_access_evidence=["https://public.example/fixtures"],
+    )
+    for operation in (
+        "collection", "quarantine_collection", "quarantine_retention",
+        "canonical_ingestion", "analytics", "evaluation", "training", "prediction",
+    ):
+        assert operation_is_allowed("example", operation, path=path), operation
+    assert not operation_is_allowed("example", "redistribution", path=path)
+    assert not operation_is_allowed("example", "commercial_use", path=path)
+
+
+def test_permission_snapshot_reports_effective_private_use_for_public_source(tmp_path):
+    path = make_config(
+        tmp_path,
+        status="TECHNICAL_TEST_ONLY",
+        activity_permissions=permissions(discovery=True),
+        public_access_evidence=["https://public.example/fixtures"],
+    )
+    snapshot = source_permission_snapshot("example", path=path)
+    for activity in (
+        "collection_retention", "quarantine_retention", "canonical_ingestion",
+        "analytics", "training", "evaluation", "prediction",
+    ):
+        assert snapshot["activity_permissions"][activity] is True
+    assert snapshot["activity_permissions"]["redistribution"] is False
+    assert snapshot["activity_permissions"]["commercial_use"] is False
+
+
+def test_public_access_overrides_lifecycle_and_model_readiness_for_private_use(tmp_path):
+    path = make_config(
+        tmp_path,
+        status="TECHNICAL_TEST_ONLY",
+        activity_permissions=permissions(discovery=True),
+        readiness={"training": False, "prediction": False},
+        public_access_evidence=["https://public.example/fixtures"],
+    )
+    assert operation_is_allowed("example", "technical_evaluation", path=path)
+    assert operation_is_allowed("example", "collection", path=path)
+    assert operation_is_allowed("example", "canonical_ingestion", path=path)
+    assert operation_is_allowed("example", "training", path=path)
+    assert operation_is_allowed("example", "prediction", path=path)
 
 
 def test_collection_approval_is_separate_from_downstream_model_use(tmp_path):
@@ -94,7 +149,7 @@ def test_quarantine_only_allows_raw_quarantine_retention_not_canonical_or_model_
     assert not operation_is_allowed("example", "prediction", path=path)
 
 
-def test_downstream_use_requires_matching_activity_and_model_readiness(tmp_path):
+def test_model_readiness_is_informational_for_explicit_private_use(tmp_path):
     path = make_config(
         tmp_path,
         status="DOWNSTREAM_USE_APPROVED",
@@ -109,7 +164,7 @@ def test_downstream_use_requires_matching_activity_and_model_readiness(tmp_path)
     assert operation_is_allowed("example", "analytics", path=path)
     assert operation_is_allowed("example", "training", path=path)
     assert operation_is_allowed("example", "evaluation", path=path)
-    assert not operation_is_allowed("example", "prediction", path=path)
+    assert operation_is_allowed("example", "prediction", path=path)
 
 
 def test_network_switch_off_blocks_retrieval_but_not_separately_authorized_offline_use(tmp_path):
@@ -236,7 +291,7 @@ def test_open_matchday_is_not_approved_for_collection_or_model_use():
     assert source["activity_permissions"]["prediction"] is False
 
 
-def test_openfootball_football_txt_has_separate_quarantine_only_permission():
+def test_openfootball_football_txt_private_use_is_not_blocked_by_quarantine_label():
     state = source_status("openfootball_football_txt")
     assert state["status"] == "QUARANTINE_ONLY"
     assert state["enabled"] is True
@@ -244,4 +299,4 @@ def test_openfootball_football_txt_has_separate_quarantine_only_permission():
     assert operation_is_allowed("openfootball_football_txt", "quarantine_collection")
     assert operation_is_allowed("openfootball_football_txt", "quarantine_retention")
     for operation in ("collection", "canonical_ingestion", "analytics", "training", "evaluation", "prediction"):
-        assert not operation_is_allowed("openfootball_football_txt", operation)
+        assert operation_is_allowed("openfootball_football_txt", operation)
