@@ -9,7 +9,7 @@ CSV datasets, derive standings, or mark records prediction-ready.
 Each envelope keeps the adapter's provider source ID, the explicit registry source
 ID, exact source URL, UTC retrieval timestamp, competition and season, raw payload
 SHA-256, relative raw evidence path, normalized observations, and explicit
-`canonical_ingestion=false` / `prediction_use_authorized=false` flags.
+`canonical_ingestion=false`, `prediction_use_authorized=true` and `training_use_authorized=true` flags. Public accessibility grants blanket private-use permission; the quarantine storage boundary does not block private training or prediction. Canonical ingestion remains a separate data-write operation with provenance and conflict checks.
 
 The only source-ID bridge is the explicit mapping
 `openfootball_football_json -> openfootball`. Unknown IDs are rejected; no fuzzy
