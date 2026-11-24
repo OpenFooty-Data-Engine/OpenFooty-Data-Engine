@@ -19,7 +19,7 @@ Current OpenFooty policy: public accessibility alone is not permission. Source-s
 ## Current OpenFootball source boundaries — 24 November 2026
 
 - `openfootball` refers only to the `openfootball/football.json` dataset. It is CC0 1.0 and has the explicitly approved private internal model-use scope recorded in the source controls.
-- `openfootball_football_txt` refers only to the configured Football.TXT candidates from `openfootball/europe` and `openfootball/world`. Their repository licences are verified as CC0-1.0 and each catalogue entry is checked. Permission is limited to collection/retention in candidate quarantine; no canonical ingestion, analytics, training, evaluation or prediction is approved.
+- `openfootball_football_txt` refers only to the configured Football.TXT candidates from `openfootball/europe`. Its repository licence is verified as CC0-1.0 and each catalogue entry is checked; `openfootball/world` is not currently configured and would require a separate licence review. Permission is limited to collection/retention in candidate quarantine; no canonical ingestion, analytics, training, evaluation or prediction is approved.
 - These are separate source IDs and permission records, despite sharing the OpenFootball project family. They are not independent corroborating providers. Do not inherit JSON model permissions for Football.TXT or treat the candidate rows as model-ready.
 - The latest Football.TXT candidate run (24 November 2026, Actions run [#45456692774](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45456692774)) collected five candidates: 1,422 fixtures and 248 results. The files remain stale against the 14-day threshold and require independent quality/schedule validation.
 
