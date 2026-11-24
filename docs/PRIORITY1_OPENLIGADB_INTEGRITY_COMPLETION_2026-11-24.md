@@ -49,13 +49,13 @@ The row-level comparison against the [OpenFootball España 2026/27 CC0 reference
 
 OpenFootball is a secondary comparison source, not ground truth for La Liga fixture identity. The 140 OpenFootball reference-only pairings are not automatically treated as the 140 official fixtures missing from OpenLigaDB.
 
-The official [LALIGA website terms](https://www.laliga.com/informacion-legal/legal-web) describe content as personal/noncommercial and restrict copying/public redistribution. The official calendar was used for internal identity verification only; this repository does not reproduce its 380-row fixture list or treat it as a commercial data feed.
+The official [LALIGA website terms](https://www.laliga.com/en-GB/legal/legal-web) describe content as personal/noncommercial and restrict copying/public redistribution. The official calendar was used for internal identity verification only; this repository does not reproduce its 380-row fixture list or treat it as a commercial data feed.
 
 ## 4. 2. Bundesliga kickoff coverage
 
 The current OpenLigaDB `bl2` snapshot contains 306 fixtures. **144 exact kickoff instants remain absent** from the current snapshot and must remain unknown until supplied by a suitable source.
 
-The [DFL legal notice](https://www.dfl.de/en/legal-notice/) prohibits automated access and AI training on DFL site content. The project will not scrape or train on that site. The 144 missing times must come from OpenLigaDB updates or another source whose terms permit the intended use. This is an external publisher-term constraint, not a project-level permission gate.
+The [DFL legal notice](https://www.bundesliga.com/en/bundesliga/info/legal-notices) prohibits automated access and AI training on DFL site content. The project will not scrape or train on that site. The 144 missing times must come from OpenLigaDB updates or another source whose terms permit the intended use. This is an external publisher-term constraint, not a project-level permission gate.
 
 ## 5. Data-use policy and integrity safeguards
 
