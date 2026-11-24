@@ -234,6 +234,7 @@ jobs:
         run: |
           python - <<'PY'
           import json
+          import os
           from pathlib import Path
           result = json.loads(Path("diagnostics/openligadb_laliga_openfootball_reconciliation_2026-11-24.json").read_text())
           keys = [
@@ -245,7 +246,7 @@ jobs:
           ]
           lines = ["## OpenLigaDB / OpenFootball La Liga reconciliation"]
           lines.extend(f"- {key}: {result[key]}" for key in keys)
-          with open(Path("$GITHUB_STEP_SUMMARY"), "a") as output:
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as output:
               output.write("\\n".join(lines) + "\\n")
           PY
       - name: Upload row-level reconciliation
