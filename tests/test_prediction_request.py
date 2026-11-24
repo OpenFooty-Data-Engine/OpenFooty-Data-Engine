@@ -1,29 +1,99 @@
 import json
 from datetime import datetime, timezone
+
 import pytest
-from openfooty.prediction_request import PredictionRequestError, build_preflight_response, validate_request
+
+from openfooty.prediction_request import (
+    PredictionRequestError,
+    build_preflight_response,
+    validate_request,
+)
+
+
+PERMISSION_KEYS = (
+    "discovery", "technical_evaluation", "quarantine_retention",
+    "collection_retention", "canonical_ingestion", "analytics",
+    "training", "evaluation", "prediction", "redistribution",
+    "commercial_use",
+)
+
+
+def permissions(**overrides):
+    result = {key: False for key in PERMISSION_KEYS}
+    result.update(overrides)
+    return result
 
 
 def valid_request():
-    return {"request_id": "prediction-req-0001", "competition_id": "eng-pl",
-            "season_id": "eng-pl:2026-27", "home_team": "Arsenal",
-            "away_team": "Chelsea", "kickoff_date": "2026-12-01"}
+    return {
+        "request_id": "prediction-req-0001",
+        "competition_id": "eng-pl",
+        "season_id": "eng-pl:2026-27",
+        "home_team": "Arsenal",
+        "away_team": "Chelsea",
+        "kickoff_date": "2026-12-01",
+    }
 
 
-def test_valid_current_season_request_is_blocked_without_collection_handler():
+def write_controls(tmp_path, source, *, enabled=True):
+    path = tmp_path / "source_controls.json"
+    path.write_text(json.dumps({
+        "schema_version": 2,
+        "global": {"enabled": enabled},
+        "sources": {"example": source},
+    }), encoding="utf-8")
+    return path
+
+
+def source(*, status="DOWNSTREAM_USE_APPROVED", enabled=True,
+           activity_permissions=None, readiness=None):
+    return {
+        "enabled": enabled,
+        "rights_status": "SOURCE_SPECIFIC_TERMS_REVIEWED",
+        "status": status,
+        "approved_use_scope": "Explicit test scope; public access alone is not permission.",
+        "activity_permissions": activity_permissions or permissions(
+            discovery=True, collection_retention=True, canonical_ingestion=True,
+            analytics=True, training=True, evaluation=True, prediction=True
+        ),
+        "model_readiness": readiness or {"training": True, "prediction": True},
+    }
+
+
+def integration_file(tmp_path, *, enabled=True, collection=True, handler=True,
+                     authorized=True, sources=None):
+    path = tmp_path / "integration.json"
+    path.write_text(json.dumps({
+        "schema_version": 1,
+        "integration_enabled": enabled,
+        "on_demand_collection_enabled": collection,
+        "collection_handler_implemented": handler,
+        "prediction_use_authorized": authorized,
+        "eligible_sources": sources or ["example"],
+        "reason": "test",
+    }), encoding="utf-8")
+    return path
+
+
+def test_valid_current_season_request_is_blocked_while_integration_is_unimplemented():
     request = validate_request(valid_request())
-    response = build_preflight_response(request, now=datetime(2026, 11, 23, tzinfo=timezone.utc))
+    response = build_preflight_response(
+        request, now=datetime(2026, 11, 23, tzinfo=timezone.utc)
+    )
     assert response["request_status"] == "BLOCKED_NOT_PREDICTION_READY"
     assert response["collection_started"] is False
     assert response["data_returned"] is False
     assert response["prediction_ready"] is False
     assert response["provider_requests_attempted"] == 0
-    assert "11footy" in response["integration_gates"]["eligible_sources"]
+    assert response["integration_gates"]["eligible_sources"] == ["openligadb", "openfootball"]
 
 
 @pytest.mark.parametrize("changes", [
-    {"competition_id": "unknown-league"}, {"season_id": "eng-pl:2025-26"},
-    {"kickoff_date": "01-12-2026"}, {"home_team": "Chelsea"}, {"request_id": "bad"},
+    {"competition_id": "unknown-league"},
+    {"season_id": "eng-pl:2025-26"},
+    {"kickoff_date": "01-12-2026"},
+    {"home_team": "Chelsea"},
+    {"request_id": "bad"},
 ])
 def test_invalid_or_out_of_scope_request_is_rejected(changes):
     request = valid_request()
@@ -41,144 +111,96 @@ def test_extra_fields_are_rejected():
 
 def test_integration_gate_remains_closed_even_if_collection_flag_is_set(tmp_path):
     request = validate_request(valid_request())
-    config = tmp_path / "integration.json"
-    config.write_text(json.dumps({"schema_version": 1, "integration_enabled": True,
-        "on_demand_collection_enabled": True, "prediction_use_authorized": False,
-        "eligible_sources": ["openfootball_football_json"], "reason": "rights pending"}))
-    response = build_preflight_response(request, integration_path=config)
+    integration = integration_file(
+        tmp_path, enabled=True, collection=True, handler=True, authorized=False
+    )
+    response = build_preflight_response(request, integration_path=integration)
     assert response["request_status"] == "BLOCKED_NOT_PREDICTION_READY"
     assert response["provider_requests_attempted"] == 0
 
 
-def test_preflight_allows_private_prediction_for_public_source_status(tmp_path):
+def test_preflight_allows_only_explicitly_approved_private_prediction_source(tmp_path):
     request = validate_request(valid_request())
-    integration = tmp_path / "integration.json"
-    integration.write_text(json.dumps({
-        "schema_version": 1,
-        "integration_enabled": True,
-        "on_demand_collection_enabled": True,
-        "collection_handler_implemented": True,
-        "prediction_use_authorized": True,
-        "eligible_sources": ["openfootball"],
-        "reason": "test",
-    }))
-    response = build_preflight_response(request, integration_path=integration)
-    assert response["request_status"] == "READY_FOR_STORED_DATA_PREDICTION"
-    assert response["integration_gates"]["eligible_sources"] == ["openfootball"]
-    assert response["integration_gates"]["source_gate_results"]["openfootball"] == {
-        "status": "COLLECTION_APPROVED",
-        "collection_allowed": True,
-        "prediction_allowed": True,
-        "eligible": True,
-    }
-    assert response["provider_requests_attempted"] == 0
-
-
-def test_preflight_uses_blanket_permission_even_when_readiness_flags_are_false(tmp_path):
-    request = validate_request(valid_request())
-    integration = tmp_path / "integration.json"
-    integration.write_text(json.dumps({
-        "schema_version": 1,
-        "integration_enabled": True,
-        "on_demand_collection_enabled": True,
-        "collection_handler_implemented": True,
-        "prediction_use_authorized": True,
-        "eligible_sources": ["example"],
-        "reason": "test",
-    }))
-    controls = tmp_path / "source_controls.json"
-    controls.write_text(json.dumps({
-        "schema_version": 1,
-        "global": {"enabled": True},
-        "sources": {
-            "example": {
-                "enabled": True,
-                "rights_status": "TEST",
-                "status": "DOWNSTREAM_USE_APPROVED",
-                "approved_use_scope": "prediction only",
-                "model_readiness": {"training": False, "prediction": False},
-            }
-        },
-    }))
-    response = build_preflight_response(
-        request, integration_path=integration, source_controls_path=controls
-    )
-    assert response["request_status"] == "READY_FOR_STORED_DATA_PREDICTION"
-    gate = response["integration_gates"]["source_gate_results"]["example"]
-    assert gate["prediction_allowed"] is True
-    assert gate["collection_allowed"] is True
-    assert gate["eligible"] is True
-    assert response["provider_requests_attempted"] == 0
-
-
-def test_preflight_accepts_public_source_even_when_model_readiness_flag_is_false(tmp_path):
-    request = validate_request(valid_request())
-    integration = tmp_path / "integration.json"
-    integration.write_text(json.dumps({
-        "schema_version": 1,
-        "integration_enabled": True,
-        "on_demand_collection_enabled": True,
-        "collection_handler_implemented": True,
-        "prediction_use_authorized": True,
-        "eligible_sources": ["example"],
-        "reason": "test",
-    }))
-    controls = tmp_path / "source_controls.json"
-    controls.write_text(json.dumps({
-        "schema_version": 1,
-        "global": {"enabled": True},
-        "sources": {
-            "example": {
-                "enabled": True,
-                "rights_status": "TEST",
-                "status": "DOWNSTREAM_USE_APPROVED",
-                "approved_use_scope": "explicit collection and prediction test scope",
-                "model_readiness": {"training": False, "prediction": True},
-            }
-        },
-    }))
+    integration = integration_file(tmp_path, sources=["example"])
+    controls = write_controls(tmp_path, source())
     response = build_preflight_response(
         request, integration_path=integration, source_controls_path=controls
     )
     assert response["request_status"] == "READY_FOR_STORED_DATA_PREDICTION"
     assert response["integration_gates"]["eligible_sources"] == ["example"]
-    assert response["integration_gates"]["source_gate_results"]["example"]["eligible"] is True
-    assert response["collection_started"] is False
+    assert response["integration_gates"]["source_gate_results"]["example"] == {
+        "status": "DOWNSTREAM_USE_APPROVED",
+        "collection_allowed": True,
+        "prediction_allowed": True,
+        "eligible": True,
+    }
+    assert response["provider_requests_attempted"] == 0
     assert response["prediction_ready"] is False
+
+
+def test_public_accessibility_does_not_authorize_prediction(tmp_path):
+    request = validate_request(valid_request())
+    integration = integration_file(tmp_path, sources=["example"])
+    controls = write_controls(
+        tmp_path,
+        source(
+            activity_permissions=permissions(discovery=True, technical_evaluation=True),
+            readiness={"training": True, "prediction": True},
+        ),
+    )
+    response = build_preflight_response(
+        request, integration_path=integration, source_controls_path=controls
+    )
+    assert response["request_status"] == "BLOCKED_NOT_PREDICTION_READY"
+    assert response["integration_gates"]["eligible_sources"] == []
+    gate = response["integration_gates"]["source_gate_results"]["example"]
+    assert gate["prediction_allowed"] is False
+    assert gate["eligible"] is False
     assert response["provider_requests_attempted"] == 0
 
-def test_stored_data_prediction_does_not_require_on_demand_collection(tmp_path):
+
+def test_model_readiness_is_enforced_even_when_prediction_permission_is_true(tmp_path):
     request = validate_request(valid_request())
-    integration = tmp_path / "integration.json"
-    integration.write_text(json.dumps({
-        "schema_version": 1,
-        "integration_enabled": True,
-        "on_demand_collection_enabled": False,
-        "collection_handler_implemented": False,
-        "prediction_use_authorized": True,
-        "eligible_sources": ["example"],
-        "reason": "stored fixture data is already available",
-    }))
-    controls = tmp_path / "source_controls.json"
-    controls.write_text(json.dumps({
-        "schema_version": 1,
-        "global": {"enabled": False},
-        "sources": {
-            "example": {
-                "enabled": False,
-                "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER",
-                "status": "HELD",
-                "approved_use_scope": "private use",
-                "model_readiness": {"training": False, "prediction": False},
-            }
-        },
-    }))
+    integration = integration_file(tmp_path, sources=["example"])
+    controls = write_controls(
+        tmp_path,
+        source(readiness={"training": True, "prediction": False}),
+    )
+    response = build_preflight_response(
+        request, integration_path=integration, source_controls_path=controls
+    )
+    assert response["request_status"] == "BLOCKED_NOT_PREDICTION_READY"
+    assert response["integration_gates"]["eligible_sources"] == []
+    assert response["integration_gates"]["source_gate_results"]["example"]["prediction_allowed"] is False
+
+
+def test_held_source_cannot_become_eligible_even_if_permission_flags_are_true(tmp_path):
+    request = validate_request(valid_request())
+    integration = integration_file(tmp_path, sources=["example"])
+    controls = write_controls(
+        tmp_path,
+        source(status="HELD", readiness={"training": True, "prediction": True}),
+    )
+    response = build_preflight_response(
+        request, integration_path=integration, source_controls_path=controls
+    )
+    assert response["request_status"] == "BLOCKED_NOT_PREDICTION_READY"
+    assert response["integration_gates"]["eligible_sources"] == []
+
+
+def test_stored_data_prediction_does_not_require_on_demand_collection_or_network_switch(tmp_path):
+    request = validate_request(valid_request())
+    integration = integration_file(
+        tmp_path, enabled=True, collection=False, handler=False,
+        authorized=True, sources=["example"]
+    )
+    controls = write_controls(tmp_path, source(enabled=False), enabled=False)
     response = build_preflight_response(
         request, integration_path=integration, source_controls_path=controls
     )
     assert response["request_status"] == "READY_FOR_STORED_DATA_PREDICTION"
     assert response["integration_gates"]["source_gate_results"]["example"] == {
-        "status": "HELD",
+        "status": "DOWNSTREAM_USE_APPROVED",
         "collection_allowed": False,
         "prediction_allowed": True,
         "eligible": True,
