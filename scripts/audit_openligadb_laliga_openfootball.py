@@ -160,7 +160,6 @@ def reconcile(provider_rows: list[dict], reference_rows: list[dict]) -> dict:
         })
 
     provider_pairs = set(provider_by_pair)
-    reference_pairs = set(ref_by_pair)
     reference_only = [
         {"home_team": rows[0]["home_team"], "away_team": rows[0]["away_team"],
          "date": rows[0]["date"], "kickoff_local": rows[0].get("kickoff_local")}
