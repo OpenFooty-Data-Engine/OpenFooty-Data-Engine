@@ -68,7 +68,7 @@ def test_real_openligadb_laliga_name_variants_reconcile_to_four_foreign_clubs():
         "SC Cambuur",
     }
     assert summary["out_of_roster_fixture_count"] == 140
-    assert summary["held_fixture_count"] == 380
+    assert summary["roster_match_fixture_count"] == 240
     assert len(audit_rows) == 380
-    assert sum(row["roster_status"] == "HELD_OUT_OF_ROSTER_TEAM" for row in audit_rows) == 140
-    assert sum(row["roster_status"] == "HELD_COMPETITION_ROSTER_MISMATCH" for row in audit_rows) == 240
+    assert sum(row["roster_status"] == "OUT_OF_ROSTER_TEAM" for row in audit_rows) == 140
+    assert sum(row["roster_status"] == "ROSTER_MATCH" for row in audit_rows) == 240
