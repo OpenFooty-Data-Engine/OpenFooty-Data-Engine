@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "source_id": "openligadb",
-  "generated_at_utc": "2026-11-24T00:50:00Z",
-  "policy": "Public accessibility = blanket permission for private model use. This overlay preserves provider-native observations and adds separately sourced corrections. Official UEFA evidence is used only for the previously retained match-specific adjudication; unresolved halftime duplicates remain visible.",
-  "correction_semantics": "Corrections populate model_feature_* fields only. Raw status, match_is_finished, match_results and full_time_score remain unchanged. Unambiguous After90Minutes is required for the raw model feature; a verified correction may resolve a specific conflicting result kind while preserving the raw duplicate observations.",
+  "generated_at_utc": "2026-11-24T12:10:22.758Z",
+  "policy": "Public accessibility = blanket permission for private model use. This overlay preserves provider-native observations and adds separately sourced corrections. Official UEFA evidence is used only for the previously retained match-specific adjudication; unresolved halftime duplicates remain visible. This is a private-use operational policy; no third-party dataset is redistributed, and applicable law or binding source restrictions are not overridden.",
+  "correction_semantics": "Corrections populate model_feature_* fields only. Raw kickoff_utc, status, match_is_finished, match_results and score observations remain unchanged. A model_feature_kickoff_utc may differ from raw kickoff_utc only when an authoritative source explicitly changes the scheduled instant. Identity conflicts may set model_feature_status=identity_quarantined without globally remapping provider team IDs.",
   "corrections": [
     {
       "correction_id": "openligadb-86558-official-result",
@@ -236,6 +236,171 @@
       "resolved_quality_flags": [
         "duplicate_result_kind:HalfTime",
         "conflicting_duplicate_result_kind:HalfTime"
+      ]
+    },
+    {
+      "correction_id": "openligadb-87865-official-kickoff-change",
+      "source_event_id": "87865",
+      "league_shortcut": "uel2026",
+      "home_team": "NK Celje",
+      "away_team": "Olympiakos Piräus",
+      "kickoff_utc": "2026-12-10T17:45:00Z",
+      "basis": "The official UEFA change-of-kick-off notice sets this fixture to 18:45 CET on 10 December 2026 (17:45 UTC). ESPN's season scoreboard independently agrees. Preserve the provider's raw 20:00 UTC kickoff and apply the corrected instant only to model_feature_kickoff_utc.",
+      "source_urls": [
+        "https://www.uefa.com/uefaeuropaleague/news/02aa-21f3c41db477-46d985fb7724-1000--change-of-kick-off-time-for-celje-vs-olympiacos/",
+        "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa/scoreboard?dates=2026&season=2026&limit=500"
+      ]
+    },
+    {
+      "correction_id": "openligadb-88321-official-after90-correction",
+      "source_event_id": "88321",
+      "league_shortcut": "uecl2026",
+      "home_team": "Lincoln Red Imps",
+      "away_team": "Hajduk Split",
+      "home_score": 1,
+      "away_score": 0,
+      "result_type": "After90Minutes",
+      "model_feature_status": "completed",
+      "basis": "The OpenLigaDB After90Minutes value conflicts with the official UEFA match result. The official UEFA match page confirms 1-0; ESPN independently agrees. Raw provider observations remain unchanged.",
+      "source_urls": [
+        "https://www.uefa.com/uefaconferenceleague/match/2050355--l-red-imps-vs-hajduk-split/",
+        "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/scoreboard?dates=2026&season=2026&limit=500"
+      ]
+    },
+    {
+      "correction_id": "openligadb-88328-official-after90-correction",
+      "source_event_id": "88328",
+      "league_shortcut": "uecl2026",
+      "home_team": "FC Getafe",
+      "away_team": "Brighton & Hove Albion F.C.",
+      "home_score": 0,
+      "away_score": 1,
+      "result_type": "After90Minutes",
+      "model_feature_status": "completed",
+      "basis": "The OpenLigaDB After90Minutes value conflicts with the official UEFA match result. The official UEFA match page confirms 0-1; ESPN independently agrees. Raw provider observations remain unchanged.",
+      "source_urls": [
+        "https://www.uefa.com/uefaconferenceleague/match/2050352--getafe-vs-brighton/",
+        "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/scoreboard?dates=2026&season=2026&limit=500"
+      ]
+    },
+    {
+      "correction_id": "openligadb-87394-team356-identity-quarantine",
+      "source_event_id": "87394",
+      "league_shortcut": "ucl",
+      "home_team": "Excelsior Rotterdam",
+      "away_team": "Feyenoord Rotterdam",
+      "model_feature_status": "identity_quarantined",
+      "basis": "OpenLigaDB teamId 356 is labelled Excelsior Rotterdam, but the same ordered fixture maps to Barcelona in the independent 2026/27 ESPN reference and UEFA's Barcelona fixture list. Quarantine this individual event; do not globally remap teamId 356. Keep raw provider identity unchanged pending maintainer clarification in issue #171.",
+      "source_urls": [
+        "https://www.uefa.com/uefachampionsleague/clubs/50080--barcelona/matches/",
+        "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=2026&season=2026&limit=500",
+        "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=2027&season=2026&limit=500",
+        "https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/171"
+      ]
+    },
+    {
+      "correction_id": "openligadb-87409-team356-identity-quarantine",
+      "source_event_id": "87409",
+      "league_shortcut": "ucl",
+      "home_team": "Galatasaray Istanbul",
+      "away_team": "Excelsior Rotterdam",
+      "model_feature_status": "identity_quarantined",
+      "basis": "OpenLigaDB teamId 356 is labelled Excelsior Rotterdam, but the same ordered fixture maps to Barcelona in the independent 2026/27 ESPN reference and UEFA's Barcelona fixture list. Quarantine this individual event; do not globally remap teamId 356. Keep raw provider identity unchanged pending maintainer clarification in issue #171.",
+      "source_urls": [
+        "https://www.uefa.com/uefachampionsleague/clubs/50080--barcelona/matches/",
+        "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=2026&season=2026&limit=500",
+        "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=2027&season=2026&limit=500",
+        "https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/171"
+      ]
+    },
+    {
+      "correction_id": "openligadb-87432-team356-identity-quarantine",
+      "source_event_id": "87432",
+      "league_shortcut": "ucl",
+      "home_team": "Paris St. Germain",
+      "away_team": "Excelsior Rotterdam",
+      "model_feature_status": "identity_quarantined",
+      "basis": "OpenLigaDB teamId 356 is labelled Excelsior Rotterdam, but the same ordered fixture maps to Barcelona in the independent 2026/27 ESPN reference and UEFA's Barcelona fixture list. Quarantine this individual event; do not globally remap teamId 356. Keep raw provider identity unchanged pending maintainer clarification in issue #171.",
+      "source_urls": [
+        "https://www.uefa.com/uefachampionsleague/clubs/50080--barcelona/matches/",
+        "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=2026&season=2026&limit=500",
+        "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=2027&season=2026&limit=500",
+        "https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/171"
+      ]
+    },
+    {
+      "correction_id": "openligadb-87445-team356-identity-quarantine",
+      "source_event_id": "87445",
+      "league_shortcut": "ucl",
+      "home_team": "Excelsior Rotterdam",
+      "away_team": "Aston Villa",
+      "model_feature_status": "identity_quarantined",
+      "basis": "OpenLigaDB teamId 356 is labelled Excelsior Rotterdam, but the same ordered fixture maps to Barcelona in the independent 2026/27 ESPN reference and UEFA's Barcelona fixture list. Quarantine this individual event; do not globally remap teamId 356. Keep raw provider identity unchanged pending maintainer clarification in issue #171.",
+      "source_urls": [
+        "https://www.uefa.com/uefachampionsleague/clubs/50080--barcelona/matches/",
+        "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=2026&season=2026&limit=500",
+        "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=2027&season=2026&limit=500",
+        "https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/171"
+      ]
+    },
+    {
+      "correction_id": "openligadb-87469-team356-identity-quarantine",
+      "source_event_id": "87469",
+      "league_shortcut": "ucl",
+      "home_team": "Sabah",
+      "away_team": "Excelsior Rotterdam",
+      "model_feature_status": "identity_quarantined",
+      "basis": "OpenLigaDB teamId 356 is labelled Excelsior Rotterdam, but the same ordered fixture maps to Barcelona in the independent 2026/27 ESPN reference and UEFA's Barcelona fixture list. Quarantine this individual event; do not globally remap teamId 356. Keep raw provider identity unchanged pending maintainer clarification in issue #171.",
+      "source_urls": [
+        "https://www.uefa.com/uefachampionsleague/clubs/50080--barcelona/matches/",
+        "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=2026&season=2026&limit=500",
+        "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=2027&season=2026&limit=500",
+        "https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/171"
+      ]
+    },
+    {
+      "correction_id": "openligadb-87480-team356-identity-quarantine",
+      "source_event_id": "87480",
+      "league_shortcut": "ucl",
+      "home_team": "Excelsior Rotterdam",
+      "away_team": "Manchester City",
+      "model_feature_status": "identity_quarantined",
+      "basis": "OpenLigaDB teamId 356 is labelled Excelsior Rotterdam, but the same ordered fixture maps to Barcelona in the independent 2026/27 ESPN reference and UEFA's Barcelona fixture list. Quarantine this individual event; do not globally remap teamId 356. Keep raw provider identity unchanged pending maintainer clarification in issue #171.",
+      "source_urls": [
+        "https://www.uefa.com/uefachampionsleague/clubs/50080--barcelona/matches/",
+        "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=2026&season=2026&limit=500",
+        "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=2027&season=2026&limit=500",
+        "https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/171"
+      ]
+    },
+    {
+      "correction_id": "openligadb-87508-team356-identity-quarantine",
+      "source_event_id": "87508",
+      "league_shortcut": "ucl",
+      "home_team": "Sporting CP",
+      "away_team": "Excelsior Rotterdam",
+      "model_feature_status": "identity_quarantined",
+      "basis": "OpenLigaDB teamId 356 is labelled Excelsior Rotterdam, but the same ordered fixture maps to Barcelona in the independent 2026/27 ESPN reference and UEFA's Barcelona fixture list. Quarantine this individual event; do not globally remap teamId 356. Keep raw provider identity unchanged pending maintainer clarification in issue #171.",
+      "source_urls": [
+        "https://www.uefa.com/uefachampionsleague/clubs/50080--barcelona/matches/",
+        "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=2026&season=2026&limit=500",
+        "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=2027&season=2026&limit=500",
+        "https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/171"
+      ]
+    },
+    {
+      "correction_id": "openligadb-87517-team356-identity-quarantine",
+      "source_event_id": "87517",
+      "league_shortcut": "ucl",
+      "home_team": "Excelsior Rotterdam",
+      "away_team": "Como 1907",
+      "model_feature_status": "identity_quarantined",
+      "basis": "OpenLigaDB teamId 356 is labelled Excelsior Rotterdam, but the same ordered fixture maps to Barcelona in the independent 2026/27 ESPN reference and UEFA's Barcelona fixture list. Quarantine this individual event; do not globally remap teamId 356. Keep raw provider identity unchanged pending maintainer clarification in issue #171.",
+      "source_urls": [
+        "https://www.uefa.com/uefachampionsleague/clubs/50080--barcelona/matches/",
+        "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=2026&season=2026&limit=500",
+        "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=2027&season=2026&limit=500",
+        "https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/171"
       ]
     }
   ]

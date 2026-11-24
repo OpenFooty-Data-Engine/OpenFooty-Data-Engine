@@ -1407,3 +1407,13 @@ Fixed the Champions League 2026/27 endpoint shortcut from `ucl` (empty response)
 A strict source-control audit now records **11/20 collection-eligible target competitions** in `docs/LAYER4_COLLECTION_ELIGIBLE_COMPETITIONS_2026-11-23.md`: eight current-season OpenFootball targets under its CC0 collection approval, plus three unique targets added by OpenLigaDB's ODbL quarantine collector (2. Bundesliga, Europa League and Conference League). OpenLigaDB Premier League/Bundesliga observations overlap existing targets and do not add to the count. The corrected UCL endpoint is incomplete and is excluded.
 
 This is collection eligibility only, not verified or prediction-ready coverage. Competition-specific OpenFootball kickoff/pairing conflicts remain held; OpenLigaDB remains quarantine-only with model use blocked. ESPN's 19/19 fixture accuracy sample is excluded from the count because automated-access/reuse rights are not cleared. Other technical-test, discovery-only, held and disabled feeds are excluded. **Layer 4 remains IN PROGRESS.**
+
+## 24 November 2026 — UEFA 396-fixture reconciliation
+
+- OpenLigaDB's 2026/27 UCL, UEL and UECL snapshots were reconciled against ESPN's season-year 2026 scoreboard: 396/396 ordered pairings matched.
+- Raw kickoff timestamps matched for 395/396. UEL event 87865 was officially changed; the model-feature kickoff is corrected from the stale provider value to the UEFA-published instant. Raw provider kickoff remains unchanged.
+- 198 completed matches were score-checked. Two UECL provider score discrepancies (88321, 88328) now have official UEFA model-feature corrections. The three previously known duplicate-result anomalies (87412, 87778, 88290) remain preserved and separately adjudicated.
+- Eight UCL events carrying provider teamId 356 are identity-quarantined against the Barcelona reference pairing. No global provider-ID remap is applied; issue #171 remains open.
+- Row-level redacted manifest and source payload hashes: `diagnostics/openligadb_uefa_396_fixture_reconciliation_2026-11-24.csv` and `diagnostics/openligadb_uefa_396_fixture_reconciliation_summary_2026-11-24.json`.
+- This closes the UEFA reconciliation work tracked by issue #174 after this PR passes CI and is merged. Priority 1 remains active for La Liga kickoff audit #88 and the 2. Bundesliga unpublished kickoff set.
+

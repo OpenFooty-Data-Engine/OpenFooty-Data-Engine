@@ -118,7 +118,7 @@ def test_model_feature_rows_keep_laliga_identity_separate_from_score_quality():
     assert row["raw_full_time_score_json"] == row["model_feature_score_json"]
 
 
-def test_all_fourteen_corrections_match_provider_native_ordered_team_identity():
+def test_all_twenty_five_corrections_match_provider_native_ordered_team_identity():
     fixtures = [
         (86558, "pl", "AFC Bournemouth", "Brentford F.C.", True),
         (86628, "pl", "AFC Bournemouth", "Nottingham Forest", False),
@@ -134,13 +134,24 @@ def test_all_fourteen_corrections_match_provider_native_ordered_team_identity():
         (87412, "ucl", "Viking", "FC Bayern München", True),
         (87778, "uel2026", "AZ Alkmaar", "Hapoel Beer Scheva", True),
         (88290, "uecl2026", "Brighton & Hove Albion F.C.", "FK Kauno Žalgiris", True),
+        (87865, "uel2026", "NK Celje", "Olympiakos Piräus", False),
+        (88321, "uecl2026", "Lincoln Red Imps", "Hajduk Split", True),
+        (88328, "uecl2026", "FC Getafe", "Brighton & Hove Albion F.C.", True),
+        (87394, "ucl", "Excelsior Rotterdam", "Feyenoord Rotterdam", True),
+        (87409, "ucl", "Galatasaray Istanbul", "Excelsior Rotterdam", True),
+        (87432, "ucl", "Paris St. Germain", "Excelsior Rotterdam", True),
+        (87445, "ucl", "Excelsior Rotterdam", "Aston Villa", True),
+        (87469, "ucl", "Sabah", "Excelsior Rotterdam", False),
+        (87480, "ucl", "Excelsior Rotterdam", "Manchester City", False),
+        (87508, "ucl", "Sporting CP", "Excelsior Rotterdam", False),
+        (87517, "ucl", "Excelsior Rotterdam", "Como 1907", False),
     ]
     rows = [
         _provider_row(event_id, league, home, away, [], finished=finished)
         for event_id, league, home, away, finished in fixtures
     ]
     features = build_openligadb_model_feature_rows(rows)
-    assert len(features) == 14
+    assert len(features) == 25
     assert all(
         json.loads(row["model_feature_correction_json"]) is not None
         for row in features
@@ -378,3 +389,59 @@ def test_worldcup_overlay_reconciles_all_104_reference_pairings_and_regulation_s
         json.loads(row["model_feature_score_json"])["result_type"] == "After90Minutes"
         for row in features
     )
+
+def test_uefa_kickoff_score_and_team_identity_corrections_preserve_raw_observations():
+    rows = [
+        _provider_row(
+            87865, "uel2026", "NK Celje", "Olympiakos Piräus", [],
+            finished=False, kickoff_utc="2026-12-10T20:00:00Z",
+        ),
+        _provider_row(
+            88321, "uecl2026", "Lincoln Red Imps", "Hajduk Split",
+            [{"resultTypeKind": "After90Minutes", "resultOrderID": 2, "pointsTeam1": 0, "pointsTeam2": 0}],
+        ),
+        _provider_row(
+            88328, "uecl2026", "FC Getafe", "Brighton & Hove Albion F.C.",
+            [{"resultTypeKind": "After90Minutes", "resultOrderID": 2, "pointsTeam1": 0, "pointsTeam2": 0}],
+        ),
+        _provider_row(87394, "ucl", "Excelsior Rotterdam", "Feyenoord Rotterdam", []),
+        _provider_row(87409, "ucl", "Galatasaray Istanbul", "Excelsior Rotterdam", []),
+        _provider_row(87432, "ucl", "Paris St. Germain", "Excelsior Rotterdam", []),
+        _provider_row(87445, "ucl", "Excelsior Rotterdam", "Aston Villa", []),
+        _provider_row(87469, "ucl", "Sabah", "Excelsior Rotterdam", [], finished=False),
+        _provider_row(87480, "ucl", "Excelsior Rotterdam", "Manchester City", [], finished=False),
+        _provider_row(87508, "ucl", "Sporting CP", "Excelsior Rotterdam", [], finished=False),
+        _provider_row(87517, "ucl", "Excelsior Rotterdam", "Como 1907", [], finished=False),
+    ]
+    home_356 = {"87394", "87445", "87480", "87517"}
+    away_356 = {"87409", "87432", "87469", "87508"}
+    for row in rows:
+        if row["match_id"] in home_356:
+            row["team1_id"] = "356"
+        if row["match_id"] in away_356:
+            row["team2_id"] = "356"
+
+    original = json.dumps(rows, sort_keys=True)
+    features = build_openligadb_model_feature_rows(rows)
+    by_id = {row["match_id"]: row for row in features}
+
+    assert json.dumps(rows, sort_keys=True) == original
+    kickoff = by_id["87865"]
+    assert kickoff["kickoff_utc"] == "2026-12-10T20:00:00Z"
+    assert kickoff["model_feature_kickoff_utc"] == "2026-12-10T17:45:00Z"
+
+    for event_id, expected in {"88321": (1, 0), "88328": (0, 1)}.items():
+        row = by_id[event_id]
+        raw = json.loads(row["raw_full_time_score_json"])
+        model = json.loads(row["model_feature_score_json"])
+        assert (raw["home"], raw["away"]) == (0, 0)
+        assert (model["home"], model["away"]) == expected
+
+    for event_id in home_356 | away_356:
+        row = by_id[event_id]
+        assert row["model_feature_status"] == "identity_quarantined"
+        assert "Excelsior Rotterdam" in (row["home_team"], row["away_team"])
+        assert json.loads(row["model_feature_correction_json"])["correction_id"].endswith(
+            "team356-identity-quarantine"
+        )
+
