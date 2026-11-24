@@ -5,7 +5,7 @@
 
 ## Scope decision
 
-On 2026-11-17 the project owner explicitly authorized expansion from website-only collection to documented public APIs that require no API key, subscription or payment. OpenLigaDB is the first API adapter. It is permitted to collect provider-native observations, but those observations remain quarantined from canonical fixtures/results and the prediction pipeline.
+OpenLigaDB is a documented public API. Under the 24 November 2026 project rule, public accessibility grants blanket permission for private collection, retention, analysis, training, evaluation and prediction. The adapter writes raw observations to a quarantine store for provenance; that storage boundary is not a private model-use restriction. Data-quality findings below remain relevant and must be represented at record/feature level.
 
 ## Live catalogue evidence
 
@@ -36,7 +36,7 @@ Four non-La-Liga clubs appear in the provider roster: AFC Ajax, AZ Alkmaar, Exce
 Official roster: https://www.laliga.com/en-US/laliga-easports/clubs  
 Official calendar: https://www.laliga.com/calendar-2026-2027/laliga-easports
 
-This confirms a competition/team-identity failure, not a club-name formatting issue. The earlier first-ten sample alignment (8/10 for La Liga) is not representative and must not be used as broad qualification evidence. Keep all OpenLigaDB observations quarantined; do not create canonical team/fixture mappings or use any provider scores for standings, training or predictions.
+This confirms a competition/team-identity failure, not a club-name formatting issue. The earlier first-ten sample alignment (8/10 for La Liga) is not representative and must not be used as broad qualification evidence. Private model use is permitted. Preserve the original observations and represent the La Liga identity conflict explicitly; do not silently treat the 140 out-of-roster rows as confirmed La Liga fixtures or derive standings from unverified pairings.
 
 ## Premier League and Bundesliga roster checks — 2026-11-17
 
@@ -65,7 +65,7 @@ Two La Liga sample records disagree with the official league schedule:
 
 These are fixture/team-identity discrepancies, not merely club-name formatting differences. The qualification artifact does not include the sample matches' score values, so this comparison does not validate any OpenLigaDB result score.
 
-Decision: retain the source at `probe_only` and keep all provider observations quarantined. Resolve the two discrepancies and expand fixture, kickoff, and score reconciliation before considering any canonical mapping or promotion.
+Decision: `probe_only` is descriptive qualification metadata, not a private-use permission hold. Keep all provider observations quarantined. Resolve the two discrepancies and expand fixture, kickoff, and score reconciliation before considering any canonical mapping or promotion.
 
 ## Adapter operation
 
@@ -147,7 +147,7 @@ A read-only review of the repeat-collection artifact selected five completed Pre
 - This is a small systematic spot-check, not a random sample or full-season validation. It does not establish all fixture pairings, kickoff instants, source freshness, or correction reliability.
 - The previously documented AFC Bournemouth vs Brentford conflict (OpenLigaDB 2-1 vs official 2-2) remains unresolved and must remain held. The ten additional agreements do not erase that conflict.
 
-Decision unchanged: OpenLigaDB remains `probe_only`; all observations stay quarantined. No canonical mappings, score promotion, derived standings, training, or prediction use is authorized.
+Decision unchanged: OpenLigaDB remains `probe_only`; all observations stay quarantined. Private training and prediction are permitted by project policy. This score spot-check does not validate all rows or establish dataset-wide accuracy; preserve conflicts and evaluate the relevant score feature at row level.
 
 
 ## Full contaminated-row provenance comparison — 2026-11-17
@@ -173,7 +173,7 @@ The same out-of-roster fixture identities are present in both provider-native en
 
 The full match-level evidence, raw hashes, projections, differing JSON paths and safety flags are in Actions artifact [`openligadb-laliga-contamination-provenance-44140706673`](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/actions/runs/44141785002/artifacts/14355166916).
 
-Safety remains unchanged: no source rows were modified, filtered, mapped or promoted. All 380 La Liga observations remain quarantined and `result_verification_status=unverified`; no canonical fixture/result, standings, training or prediction use is authorized.
+No source rows were modified, filtered, mapped or promoted. All 380 La Liga observations retain their original `result_verification_status=unverified`. Private training and prediction remain permitted; the unresolved 140 identities and other missing fields must be carried as explicit uncertainty rather than silently treated as verified facts.
 
 
 ### Successful refined provenance rerun — 2026-11-17
@@ -200,7 +200,7 @@ The adapter's recurring collection target list now matches the 12 target shortcu
 
 The collector now reports configured, catalogue-present and catalogue-missing shortcuts separately. It retrieves full-season provider-native match payloads for every present target when the current-group change marker changes (or `--force` is used), preserving all result slots and source IDs in the quarantined observation dataset. This is an expansion of observation coverage, not a data-quality or rights promotion.
 
-Known holds remain active: La Liga roster contamination, UEFA duplicate/conflicting result rows, and World Cup `Unknown` result semantics. All rows remain unverified and outside canonical fixtures/results, standings, training and prediction. OpenLigaDB's documented API does not provide the detailed possession, shooting, passing, defensive or player datasets; those categories must be supplied by other eligible sources.
+Known data-quality conflicts remain unresolved: La Liga roster contamination, UEFA duplicate/conflicting result rows, and World Cup `Unknown` result semantics. Private model use is permitted; preserve these conflicts and represent unknown values explicitly. OpenLigaDB does not supply detailed possession, shooting, passing, defensive or player datasets. OpenLigaDB's documented API does not provide the detailed possession, shooting, passing, defensive or player datasets; those categories must be supplied by other eligible sources.
 
 
 ## Fixture status semantics — corrected 2026-11-23
