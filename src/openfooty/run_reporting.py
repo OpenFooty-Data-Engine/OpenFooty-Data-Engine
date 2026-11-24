@@ -168,7 +168,7 @@ def build_run_report(
             "A step marked skipped is not a successful empty collection.",
             "Request and record counts remain null when step-level instrumentation did not report them; missing counts are never converted to zero.",
             "OpenLigaDB request counts represent logical endpoint calls; retries internal to its HTTP fetcher are not counted separately.",
-            "This manifest records workflow evidence; it does not authorize canonical ingestion, source promotion, training, or model use.",
+            "This manifest records workflow evidence; public accessibility grants blanket private-use permission, while row/feature suitability and provenance must be assessed from the recorded evidence.",
         ],
     }
 
