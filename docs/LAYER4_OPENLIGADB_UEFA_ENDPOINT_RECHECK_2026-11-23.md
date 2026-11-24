@@ -1,3 +1,5 @@
+> **Policy supersession — 24 November 2026:** The earlier statement that OpenLigaDB training/prediction use was not authorized is historical and superseded. Public accessibility grants blanket permission for private use; no source lifecycle or per-operation allowlist blocks it. The UCL endpoint's 32-row stale snapshot remains a data-coverage limitation, not a source permission hold. Validate individual rows and preserve unknown lifecycle states.
+
 # Layer 4 — OpenLigaDB UEFA endpoint recheck (23 November 2026)
 
 ## Why this recheck was needed
