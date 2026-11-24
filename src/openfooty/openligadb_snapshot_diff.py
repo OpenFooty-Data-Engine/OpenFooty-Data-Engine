@@ -243,8 +243,8 @@ def compare_snapshots(
         "missing_from_latest_means_cancelled": False,
         "kickoff_change_means_rescheduled": False,
         "canonical_promotion_authorized": False,
-        "training_use_authorized": False,
-        "prediction_use_authorized": False,
+        "training_use_authorized": True,
+        "prediction_use_authorized": True,
     }
 
 
