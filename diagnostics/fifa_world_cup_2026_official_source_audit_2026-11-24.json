@@ -1,0 +1,74 @@
+{
+  "report_id": "fifa_world_cup_2026_official_source_audit",
+  "audit_date": "2026-11-24",
+  "source": "FIFA official",
+  "schedule_pdf": {
+    "title": "FWC26 Match Schedule_v31_16072026_EN",
+    "url": "https://digitalhub.fifa.com/asset/4b5d4417-3343-4732-9cdf-14b6662af407/FWC26-Match-Schedule_English.pdf",
+    "page_count": 1,
+    "version_date": "2026-07-16",
+    "match_slots": 104,
+    "fields_visible": [
+      "match_number",
+      "home_team_code",
+      "away_team_code",
+      "group_or_round",
+      "kickoff_time",
+      "venue"
+    ],
+    "time_basis": "All times Eastern Time (ET), as stated in the PDF.",
+    "extraction_status": "Official PDF retrieved and visually/textually inspected. Text extraction is layout-ordered rather than row-normalized; the 104 rows have not yet been transcribed into a structured file."
+  },
+  "results_page": {
+    "url": "https://www.fifa.com/en/articles/match-schedule-fixtures-results-teams-stadiums",
+    "publication_date": "2026-07-17",
+    "matches": 104,
+    "tournament_start": "2026-06-11",
+    "tournament_end": "2026-07-19",
+    "final": {
+      "date": "2026-07-19",
+      "home": "Spain",
+      "away": "Argentina",
+      "score": "1-0",
+      "extra_time": true
+    },
+    "status": "completed"
+  },
+  "knockout_results_reference": {
+    "url": "https://www.fifa.com/en/tournaments/mens/worldcup/2026/articles/knockout-stage-match-schedule-bracket",
+    "publication_date": "2026-07-17",
+    "confirms": "Spain won the 2026 final 1-0 against Argentina on 19 July; tournament comprised 104 matches."
+  },
+  "existing_openfooty_evidence": {
+    "repository_issue": 115,
+    "openligadb_rows": 104,
+    "openfootball_reference_rows": 104,
+    "ordered_fixture_and_kickoff_match": "104/104 against OpenFootball CC0 reference, as documented in Issue #115",
+    "regulation_time_features": "104/104 present in the model-feature overlay according to Issue #115",
+    "direct_fifa_row_level_reconciliation": false
+  },
+  "decision": "OFFICIAL_REFERENCE_DISCOVERED_NOT_YET_ROW_LEVEL_RECONCILED",
+  "private_use_permission": "PERMITTED_BY_PROJECT_OWNER_POLICY",
+  "canonical_ingestion_authorized": true,
+  "training_use_authorized": true,
+  "prediction_use_authorized": true,
+  "redistribution_authorized": false,
+  "canonical_ingestion_executed": false,
+  "training_use_executed": false,
+  "prediction_use_executed": false,
+  "record_level_quality_gate_required": true,
+  "limitations": [
+    "The official FIFA schedule PDF expresses all kickoffs in Eastern Time (ET), not each venue's local time. Preserve the source time basis and use America/New_York only when a verified UTC conversion is needed.",
+    "The PDF was inspected, but the 104 schedule rows have not yet been normalized into a structured file.",
+    "The FIFA results page is dynamic; direct page extraction returned only the page shell. Official search-indexed content and the PDF establish the 104-match count and final result, but full score-by-score extraction is still pending.",
+    "The OpenLigaDB/OpenFootball 104/104 cross-check is not a direct FIFA comparison.",
+    "Do not count FIFA's official source as independently reconciled at row level until every match number, ordered team pairing, date, kickoff, venue and final result has been compared."
+  ],
+  "next_steps": [
+    "Normalize all 104 PDF schedule slots to structured records while retaining the original ET time and source match number.",
+    "Extract official results from FIFA's match pages and attach only to matching schedule rows.",
+    "Reconcile all 104 ordered pairings, dates, ET kickoffs, venues and final scores against the existing OpenLigaDB/OpenFootball records.",
+    "Preserve extra-time and penalty shootout results separately from regulation-time scores.",
+    "Store PDF/source hashes when the original binary is retained; do not substitute GitHub blob IDs or search-result snippets for payload hashes."
+  ]
+}
