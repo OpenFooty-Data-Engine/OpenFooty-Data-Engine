@@ -169,6 +169,7 @@ def test_parse_archive_rejects_non_utc_kickoff(tmp_path: Path) -> None:
             retrieved_at_utc="2026-11-24T00:00:00Z",
             expected_sha256=digest,
             expected_size=archive.stat().st_size,
+            control_path=controls,
         )
 
 
@@ -183,4 +184,5 @@ def test_parse_archive_rejects_wrong_archive_hash(tmp_path: Path) -> None:
             retrieved_at_utc="2026-11-24T00:00:00Z",
             expected_sha256="0" * 64,
             expected_size=archive.stat().st_size,
+            control_path=controls,
         )
