@@ -286,3 +286,86 @@ def test_worldcup_row_level_audit_maps_all_104_provider_events():
         "AFTER_PENALTIES": 4,
     }
     assert all(row["kickoff_utc"] for row in rows)
+
+
+def test_worldcup_overlay_reconciles_all_104_reference_pairings_and_regulation_scores():
+    import csv
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    reference = json.loads(
+        (root / "data" / "reference" / "openfootball_worldcup_2026_cc0.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    with (
+        root
+        / "diagnostics"
+        / "openligadb_worldcup_2026_match_reference_map_2026-11-24.csv"
+    ).open(encoding="utf-8", newline="") as handle:
+        mapping = list(csv.DictReader(handle, delimiter="|"))
+
+    reference_by_number = {
+        int(item["source_match_number"]): item for item in reference["matches"]
+    }
+    provider_rows = []
+    for item in mapping:
+        source = reference_by_number[int(item["openfootball_match_number"])]
+        score = source["score"]
+        ft = score["ft"]
+        ht = score["ht"]
+        et = score["et"]
+        penalties = score["p"]
+        semantics = item["unknown_result_semantics"]
+        if semantics == "REGULATION_TIME":
+            unknown = ft
+        elif semantics == "AFTER_EXTRA_TIME":
+            unknown = et
+        else:
+            unknown = [et[0] + penalties[0], et[1] + penalties[1]]
+        results = [
+            {"resultTypeKind": "HalfTime", "resultOrderID": 1, "pointsTeam1": ht[0], "pointsTeam2": ht[1]},
+            {"resultTypeKind": "Unknown", "resultOrderID": 5, "pointsTeam1": unknown[0], "pointsTeam2": unknown[1]},
+        ]
+        if semantics == "AFTER_EXTRA_TIME":
+            results.append(
+                {"resultTypeKind": "AfterExtraTime", "resultOrderID": 3, "pointsTeam1": et[0], "pointsTeam2": et[1]}
+            )
+        elif semantics == "AFTER_PENALTIES":
+            results.append(
+                {"resultTypeKind": "AfterPenalties", "resultOrderID": 4, "pointsTeam1": unknown[0], "pointsTeam2": unknown[1]}
+            )
+        provider_rows.append(
+            _provider_row(
+                int(item["openligadb_match_id"]),
+                "wm26",
+                item["home_team_provider"],
+                item["away_team_provider"],
+                results,
+                kickoff_utc=item["kickoff_utc"],
+            )
+        )
+
+    original = json.dumps(provider_rows, sort_keys=True)
+    features = build_openligadb_model_feature_rows(provider_rows)
+    summary = summarize_worldcup_model_features(features)
+
+    assert json.dumps(provider_rows, sort_keys=True) == original
+    assert len(features) == 104
+    assert summary["reference_rows"] == 104
+    assert summary["provider_worldcup_rows"] == 104
+    assert summary["reference_reconciled_rows"] == 104
+    assert summary["not_reference_reconciled_rows"] == 0
+    assert summary["unknown_result_semantics_counts"] == {
+        "AFTER_EXTRA_TIME": 5,
+        "AFTER_PENALTIES": 4,
+        "REGULATION_TIME": 95,
+    }
+    assert all(
+        json.loads(row["model_feature_correction_json"])["source_id"] == "openfootball"
+        for row in features
+    )
+    assert all(
+        json.loads(row["model_feature_score_json"])["result_type"] == "After90Minutes"
+        for row in features
+    )
