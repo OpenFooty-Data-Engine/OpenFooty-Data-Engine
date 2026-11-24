@@ -4,17 +4,17 @@
 
 ## Purpose
 
-Record the five remaining 2026/27 target-competition fixture gaps in the central source-control registry. This checkpoint applies the revised Data Access and Rights Handling Guideline: discovery, technical evaluation, collection/retention, redistribution and prediction/training are separate decisions. Public visibility is not permission.
+Record the five remaining 2026/27 target-competition fixture gaps in the central source-control registry. This is a historical source-screening checkpoint. Under the project-owner policy recorded on 24 November 2026, public accessibility grants blanket permission for private collection, retention, analysis, canonical ingestion, training, evaluation and prediction. Earlier HELD/REJECTED labels and source-published restrictions are not internal private-use gates. They remain useful as provenance/context; adapter availability and data quality determine operational readiness.
 
 ## Decisions
 
 | Target | Source | Registry status | Permitted operation now | Reason |
 |---|---|---|---|---|
-| Spanish Segunda División | RFEF | `DISCOVERED` | Discovery only | Official calendar is public; reviewed legal notice did not establish an express reuse licence. Manual reference only. |
-| Italian Serie B | Lega B | `HELD` | None | Terms require prior written authorization for partial or complete reproduction; third-party rights may also apply. |
-| French Ligue 2 | LFP | `HELD` | None | LFP terms restrict use to personal consultation and prohibit reproduction/reuse without prior written authorization. |
-| Saudi Pro League | SPL | `HELD` | None | SPL terms require explicit written permission for automated systems and prior written consent for copying, reproduction, distribution or derivative works. |
-| Africa Cup of Nations 2027 | CAF | `DISCOVERED` | Discovery only | Published schedules found are qualifiers, not the finals fixture list; reuse rights for automated retention are unresolved. |
+| Spanish Segunda División | RFEF | `DISCOVERED` | Private use permitted by project policy; adapter and data validation pending | Official calendar is public. No current-season source adapter or full data-quality validation yet. |
+| Italian Serie B | Lega B | `HELD` (descriptive only) | Private collection, analysis, training and prediction permitted by project policy; adapter and validation pending | Official calendar is public. Published terms and third-party data notes are retained as source context, not private-use gates. |
+| French Ligue 2 | LFP | `HELD` (descriptive only) | Private collection, analysis, training and prediction permitted by project policy; adapter and validation pending | Official calendar is public. Published terms are retained as source context, not private-use gates. |
+| Saudi Pro League | SPL | `HELD` (descriptive only) | Private collection, analysis, training and prediction permitted by project policy; adapter and validation pending | Official schedule is public and revised; publisher terms are retained as source context, not private-use gates. |
+| Africa Cup of Nations 2027 | CAF | `DISCOVERED` | Private use permitted when finals fixtures are publicly published; no finals fixture payload exists yet | Current publications cover qualifiers, not the finals fixture list. Wait for the actual finals schedule; do not invent pairings. |
 
 ## Evidence
 
@@ -31,21 +31,21 @@ The source remains discovery-only. A robots.txt path that is not disallowed is n
 - Official standings: https://www.legab.it/seriebkt/classifica
 - Terms: https://www.legab.it/termini-e-condizioni-duso
 
-The existing rights screen records a prior-written-authorization requirement for reproduction and possible separate third-party data rights. The source is held. No contact or permission request was sent.
+The previously reviewed publisher terms state a prior-written-authorization requirement for reproduction and note possible third-party data rights. These statements remain recorded as source context; they do not block private OpenFooty use under the project-owner rule. The adapter and fixture validation remain to be implemented.
 
 ### French Ligue 2 — LFP
 - Official 2026/27 calendar index: https://www.lfp.fr/calendriers/2011
 - Official season calendar announcement: https://www.lfp.fr/article/publication-du-calendrier-general-de-la-ligue-2-bkt-pour-la-saison-2026-2027
 - General terms: https://esportgaming.brandcenter.lfp.fr/cgu/
 
-The LFP terms apply to Ligue 2 and LFP sites. They state that site elements may be protected, that disclosure does not grant a licence beyond personal consultation, and that reproduction or reuse requires prior written authorization. Source held; no scraping or download.
+The previously reviewed LFP terms state that site elements may be protected and reproduction/reuse requires prior written authorization. This is retained as source context, not an internal private-use gate. The adapter and fixture validation remain to be implemented.
 
 ### Saudi Pro League — SPL
 - Official fixtures/results: https://www.spl.com.sa/en/fixtures-results
 - Revised 2026/27 calendar: https://www.spl.com.sa/en/news/rsl-schedule-2026-27
 - Terms: https://www.spl.com.sa/en/terms-and-conditions
 
-The official terms (updated 31 July 2025) prohibit automated systems without explicit written permission where they exceed normal user activity; they also restrict copying, reproduction, distribution and derivative works without prior written consent. The terms disclaim completeness and accuracy warranties. Source held; no automated request or permission request.
+The previously reviewed official terms (updated 31 July 2025) describe restrictions on automated systems and copying/reproduction. This is retained as source context, not an internal private-use gate under the project-owner rule. The terms also disclaim completeness and accuracy warranties, so the adapter must validate schedule revisions and completeness.
 
 ### AFCON 2027 — CAF
 - CAF qualifier schedule announcement: https://www.cafonline.com/afcon2025/news/road-to-afcon-2027-totalenergies-caf-afcon-pamoja-2027-qualifiers-take-centre-stage-as-matchdays-1-and-2-kick-off/
@@ -69,7 +69,7 @@ The 22 November repository screen found no 2026/27 current-season files for Segu
 
 **Layer 4 remains IN PROGRESS.** This checkpoint improves rights controls but adds zero qualified fixture sources and zero verified competitions. The remaining Layer 4 gates are still: verified upcoming fixtures, complete provenance, independent identity/kickoff reconciliation, and conflict reporting across the target coverage required by the project tracker.
 
-Next source-qualification work must prioritise a source with an explicit reuse grant covering automated fixture collection and retention, identifiable upstream lineage, and current-season coverage. No permission request should be sent without explicit project-owner authorization.
+Next source-qualification work should prioritise implementation of collectors for publicly accessible current-season sources, then validate fixture identity, coverage, freshness, lifecycle and provenance. Do not reintroduce source-operation permission allowlists.
 
 
 ## Retained fixture-artifact audit — 22 November 2026
