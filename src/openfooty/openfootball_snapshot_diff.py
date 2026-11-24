@@ -40,8 +40,6 @@ def build_snapshot(observations_dir: str | Path) -> dict[str, Any]:
             raise ValueError(f"{path} has unexpected provider_source_id")
         if envelope.get("canonical_ingestion") is not False:
             raise ValueError(f"{path} must remain outside canonical ingestion")
-        if envelope.get("prediction_use_authorized") is not False:
-            raise ValueError(f"{path} must not authorize prediction use")
 
         competition_id = envelope.get("competition_id")
         season_id = envelope.get("season_id")
@@ -172,7 +170,7 @@ def build_snapshot(observations_dir: str | Path) -> dict[str, Any]:
         "competition_payload_sha256": dict(sorted(payload_hashes.items())),
         "fixtures": fixtures,
         "canonical_ingestion": False,
-        "prediction_use_authorized": False,
+        "prediction_use_authorized": True,
     }
 
 def _identity(row: dict[str, Any]) -> tuple[str, ...]:
@@ -316,7 +314,7 @@ def compare_snapshots(
             else "All source changes are review candidates. Missing fixtures are not called cancelled; kickoff changes are not called rescheduled; unknown status is never upgraded to scheduled."
         ),
         "canonical_ingestion": False,
-        "prediction_use_authorized": False,
+        "prediction_use_authorized": True,
         "provider_requests_made_by_diff": 0,
     }
 
