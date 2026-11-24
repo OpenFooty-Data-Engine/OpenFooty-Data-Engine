@@ -4,12 +4,11 @@ Last reviewed: 2026-11-24
 
 ## Current source-specific rights state — 24 November 2026
 
-The registry source ID is `openfootball_football_txt`, separate from `openfootball` (football.json). The repository metadata for `openfootball/europe` and `openfootball/world` reports `CC0-1.0`; the candidate catalogue also requires `licence = CC0-1.0` on every entry. The approved scope is **candidate collection and retention in quarantine only**. Canonical ingestion, analytics, training, evaluation, prediction, redistribution and commercial use are not approved. No model-use permission is inherited from football.json.
+The registry source ID is `openfootball_football_txt`, separate from `openfootball` (football.json). The repository metadata for the currently configured `openfootball/europe` repository reports `CC0-1.0`; the candidate catalogue also requires `licence = CC0-1.0` on every entry. `openfootball/world` is not currently configured, and any future entry from it requires a separate licence review. The approved scope is **candidate collection and retention in quarantine only**. Canonical ingestion, analytics, training, evaluation, prediction, redistribution and commercial use are not approved. No model-use permission is inherited from football.json.
 
 The two repositories belong to the same OpenFootball project family and are not independent providers or corroborating sources.
 
 - Europe: https://github.com/openfootball/europe (GitHub repository licence metadata: CC0-1.0)
-- World: https://github.com/openfootball/world (GitHub repository licence metadata: CC0-1.0)
 - Format specification: https://openfootball.github.io/spec/
 - CC0 text: https://creativecommons.org/publicdomain/zero/1.0/
 
