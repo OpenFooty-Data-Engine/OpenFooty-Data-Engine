@@ -7,7 +7,7 @@
 
 For OpenFooty project operations, **public accessibility = blanket permission** to discover, technically assess, collect, retain, analyse, transform, use as model features, train models, evaluate models and generate predictions from publicly accessible football material.
 
-No source-by-source operation allowlist or separate rights approval is required by this project policy for those private activities. The global and per-source ON/OFF switches remain the operational controls for whether a source is used.
+No source-by-source operation allowlist or separate rights approval is required by this project policy for those private activities. The global and per-source ON/OFF switches remain the operational controls for whether a source is used. A single factual `public_access_verified` flag records whether the source has a verified public access path; it is not an operation allowlist or a separate rights approval.
 
 This is the project owner's internal operating policy. It is not a legal opinion, an upstream licence, or a claim that this internal decision changes third-party rights or applicable law.
 
@@ -35,9 +35,9 @@ Failed or unknown quality checks exclude affected records from the relevant mode
 
 ## Source switches and holds
 
-The global master switch and each source's individual ON/OFF switch remain mandatory. OFF prevents new network retrieval through the controlled execution paths. HELD and REJECTED are descriptive lifecycle labels only and never block private collection, retention, analysis, canonical ingestion, training, evaluation or prediction. These labels may record historical review findings, but they are not permission gates.
+The global master switch and each source's individual ON/OFF switch remain mandatory. OFF prevents new network retrieval through the controlled execution paths. Private operations also require `public_access_verified=true`; this only checks that the blanket policy's public-access condition is actually met. A false or missing value allows discovery/qualification but blocks private collection and use. HELD and REJECTED are descriptive lifecycle labels only and never block private collection, retention, analysis, canonical ingestion, training, evaluation or prediction. These labels may record historical review findings, but they are not permission gates.
 
-Model training and prediction require the relevant `model_readiness` flag to be true after the Model Data Readiness Gate passes. These flags express technical readiness, not rights permission. Public redistribution and other separate public-release activities require a distinct project decision.
+Model training and prediction require the relevant `model_readiness` flag to be true after the Model Data Readiness Gate passes. These flags express technical readiness, not rights permission. These flags express technical readiness, not rights permission. Public redistribution and other separate public-release activities require a distinct project decision.
 
 ## Evidence and provenance
 
