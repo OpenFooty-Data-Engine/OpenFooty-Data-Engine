@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "Public-source observations for sampled temporal-status anomalies and targeted broad schedule/publisher checks. Expanded on 21 November 2026 with twenty-two additional fixtures from official club, association and competition schedules and corroborating local reporting; updated on 24 November 2026 with the official FPF match record for AD Camacha vs CD Cinfães. No provider-independence claim is made.",
+  "description": "Public-source observations for sampled temporal-status anomalies and targeted broad schedule/publisher checks. Expanded on 21 November 2026 with twenty-two additional fixtures from official club, association and competition schedules and corroborating local reporting; updated on 24 November 2026 with the official FPF match record for AD Camacha vs CD Cinfães. No provider-independence claim is made. Added the official FPF/club evidence for SC Covilhã vs Lusitano Ginásio Clube on 24 November 2026.",
   "cases": [
     {
       "fixture": {
@@ -7223,6 +7223,155 @@
                 "away_team": "Cd Cinfães",
                 "kickoff_utc": "2026-11-21T15:00:00Z",
                 "event_identity_basis": "The official FPF match record identifies the same home and away teams, Campeonato de Portugal competition and exact 21-Nov-2026 15:00 kickoff."
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "SC Covilhã",
+        "away_team_name": "Lusitano Ginásio Clube",
+        "tournament_name": "Liga 3, Group B",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "fpf-official",
+              "source_family_id": "unresolved:fpf",
+              "independence_status": "unknown",
+              "url": "https://www.fpf.pt/pt/News/Todas-as-not%C3%ADcias/Not%C3%ADcia/news/58853",
+              "retrieved_at_utc": "2026-11-24T20:38:45.815Z",
+              "observed_value": "SC COVILHÃ",
+              "observation_note": "FPF's official match report lists SC Covilhã as the home team.",
+              "event_context": {
+                "competition": "Liga 3 Placard",
+                "competition_alias_basis": "The FPF brands the competition Liga 3 Placard; the provider labels the unique competition Liga 3 and the tournament Liga 3, Group B.",
+                "home_team": "SC Covilhã",
+                "away_team": "Lusitano GC",
+                "away_team_alias_basis": "The FPF and club preview use the abbreviated official club label Lusitano GC; the provider uses the full club name Lusitano Ginásio Clube.",
+                "kickoff_utc": "2026-11-21T16:00:00Z",
+                "event_identity_basis": "The FPF report dated 21 November identifies SC Covilhã vs Lusitano GC in round 14 of Liga 3 Placard at Estádio José Santos Pinto; the club preview published 15 November lists the same opponent, date, venue and 16:00 kickoff."
+              }
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "fpf-official",
+              "source_family_id": "unresolved:fpf",
+              "independence_status": "unknown",
+              "url": "https://www.fpf.pt/pt/News/Todas-as-not%C3%ADcias/Not%C3%ADcia/news/58853",
+              "retrieved_at_utc": "2026-11-24T20:38:45.815Z",
+              "observed_value": "LUSITANO GC",
+              "observation_note": "FPF's official match report uses Lusitano GC, the abbreviated official label for the provider's Lusitano Ginásio Clube.",
+              "event_context": {
+                "competition": "Liga 3 Placard",
+                "competition_alias_basis": "The FPF brands the competition Liga 3 Placard; the provider labels the unique competition Liga 3 and the tournament Liga 3, Group B.",
+                "home_team": "SC Covilhã",
+                "away_team": "Lusitano GC",
+                "away_team_alias_basis": "The FPF and club preview use the abbreviated official club label Lusitano GC; the provider uses the full club name Lusitano Ginásio Clube.",
+                "kickoff_utc": "2026-11-21T16:00:00Z",
+                "event_identity_basis": "The FPF report dated 21 November identifies SC Covilhã vs Lusitano GC in round 14 of Liga 3 Placard at Estádio José Santos Pinto; the club preview published 15 November lists the same opponent, date, venue and 16:00 kickoff."
+              }
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "fpf-official",
+              "source_family_id": "unresolved:fpf",
+              "independence_status": "unknown",
+              "url": "https://www.fpf.pt/pt/News/Todas-as-not%C3%ADcias/Not%C3%ADcia/news/58853",
+              "retrieved_at_utc": "2026-11-24T20:38:45.815Z",
+              "observed_value": "Liga 3 PLACARD, 14ª jornada – Série B",
+              "observation_note": "The official sponsor-branded competition and group label correspond to provider unique tournament Liga 3 / tournament Liga 3, Group B.",
+              "event_context": {
+                "competition": "Liga 3 Placard",
+                "competition_alias_basis": "The FPF brands the competition Liga 3 Placard; the provider labels the unique competition Liga 3 and the tournament Liga 3, Group B.",
+                "home_team": "SC Covilhã",
+                "away_team": "Lusitano GC",
+                "away_team_alias_basis": "The FPF and club preview use the abbreviated official club label Lusitano GC; the provider uses the full club name Lusitano Ginásio Clube.",
+                "kickoff_utc": "2026-11-21T16:00:00Z",
+                "event_identity_basis": "The FPF report dated 21 November identifies SC Covilhã vs Lusitano GC in round 14 of Liga 3 Placard at Estádio José Santos Pinto; the club preview published 15 November lists the same opponent, date, venue and 16:00 kickoff."
+              }
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "fpf-official",
+              "source_family_id": "unresolved:fpf",
+              "independence_status": "unknown",
+              "url": "https://www.fpf.pt/pt/News/Todas-as-not%C3%ADcias/Not%C3%ADcia/news/58853",
+              "retrieved_at_utc": "2026-11-24T20:38:45.815Z",
+              "observed_value": "Portuguese FPF Liga 3 Placard competition record",
+              "observation_note": "The Portuguese Football Federation's official domestic competition report identifies the match within Liga 3 Placard.",
+              "event_context": {
+                "competition": "Liga 3 Placard",
+                "competition_alias_basis": "The FPF brands the competition Liga 3 Placard; the provider labels the unique competition Liga 3 and the tournament Liga 3, Group B.",
+                "home_team": "SC Covilhã",
+                "away_team": "Lusitano GC",
+                "away_team_alias_basis": "The FPF and club preview use the abbreviated official club label Lusitano GC; the provider uses the full club name Lusitano Ginásio Clube.",
+                "kickoff_utc": "2026-11-21T16:00:00Z",
+                "event_identity_basis": "The FPF report dated 21 November identifies SC Covilhã vs Lusitano GC in round 14 of Liga 3 Placard at Estádio José Santos Pinto; the club preview published 15 November lists the same opponent, date, venue and 16:00 kickoff."
+              }
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "sportingdacovilha",
+              "source_family_id": "unresolved:sportingdacovilha",
+              "independence_status": "unknown",
+              "url": "https://sportingdacovilha.com/pt/noticias/proximo-encontro-3/",
+              "retrieved_at_utc": "2026-11-24T20:38:45.815Z",
+              "observed_value": "Sábado, 21 Novembro, 16h00, Estádio Municipal José Santos Pinto",
+              "observation_note": "The official Sporting da Covilhã preview published 15-Nov-2026 gives the fixture at 16:00. Covilhã is in mainland Portugal (UTC+00:00 on 21-Nov), so this equals 16:00 UTC and matches the provider timestamp exactly.",
+              "event_context": {
+                "competition": "Liga 3 Placard",
+                "competition_alias_basis": "The FPF brands the competition Liga 3 Placard; the provider labels the unique competition Liga 3 and the tournament Liga 3, Group B.",
+                "home_team": "SC Covilhã",
+                "away_team": "Lusitano GC",
+                "away_team_alias_basis": "The FPF and club preview use the abbreviated official club label Lusitano GC; the provider uses the full club name Lusitano Ginásio Clube.",
+                "kickoff_utc": "2026-11-21T16:00:00Z",
+                "event_identity_basis": "The FPF report dated 21 November identifies SC Covilhã vs Lusitano GC in round 14 of Liga 3 Placard at Estádio José Santos Pinto; the club preview published 15 November lists the same opponent, date, venue and 16:00 kickoff."
+              }
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "adjudication": "scheduled",
+          "evidence": [
+            {
+              "source_id": "fpf-official",
+              "source_family_id": "unresolved:fpf",
+              "independence_status": "unknown",
+              "url": "https://www.fpf.pt/pt/News/Todas-as-not%C3%ADcias/Not%C3%ADcia/news/58853",
+              "retrieved_at_utc": "2026-11-24T20:38:45.815Z",
+              "observed_value": "Completed: SC Covilhã 1–2 Lusitano GC; 21-Nov-2026, round 14, Série B",
+              "observation_note": "The provider snapshot was captured on 20-Nov-2026 at 19:15:07Z, before the scheduled 21-Nov 16:00 UTC kickoff. The provider's notstarted status is therefore consistent with the official match later being completed 1–2.",
+              "event_context": {
+                "competition": "Liga 3 Placard",
+                "competition_alias_basis": "The FPF brands the competition Liga 3 Placard; the provider labels the unique competition Liga 3 and the tournament Liga 3, Group B.",
+                "home_team": "SC Covilhã",
+                "away_team": "Lusitano GC",
+                "away_team_alias_basis": "The FPF and club preview use the abbreviated official club label Lusitano GC; the provider uses the full club name Lusitano Ginásio Clube.",
+                "kickoff_utc": "2026-11-21T16:00:00Z",
+                "event_identity_basis": "The FPF report dated 21 November identifies SC Covilhã vs Lusitano GC in round 14 of Liga 3 Placard at Estádio José Santos Pinto; the club preview published 15 November lists the same opponent, date, venue and 16:00 kickoff."
               }
             }
           ]
