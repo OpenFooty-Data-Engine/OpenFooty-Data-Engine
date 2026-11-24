@@ -74,7 +74,7 @@ def test_preflight_allows_private_prediction_for_public_source_status(tmp_path):
     assert response["provider_requests_attempted"] == 0
 
 
-def test_preflight_uses_blanket_permission_and_model_readiness(tmp_path):
+def test_preflight_uses_blanket_permission_even_when_readiness_flags_are_false(tmp_path):
     request = validate_request(valid_request())
     integration = tmp_path / "integration.json"
     integration.write_text(json.dumps({
