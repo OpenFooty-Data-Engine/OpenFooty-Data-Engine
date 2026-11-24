@@ -219,6 +219,10 @@ def test_openfootball_football_txt_is_separate_quarantine_only_matrix_entry():
     assert source["activity_permissions"]["quarantine_retention"] is True
     assert source["activity_permissions"]["canonical_ingestion"] is False
     assert source["model_readiness"] == {"training": False, "prediction": False}
+    assert source["source_register"]["public_access_evidence"] == [
+        "https://github.com/openfootball/europe",
+        "https://api.github.com/repos/openfootball/europe",
+    ]
     assert row["control"]["rights_status"] == "CC0_1_0_REPOSITORY_LICENSE_VERIFIED_PER_ENTRY"
     assert row["model_use"]["training"] == "NOT_AUTHORIZED"
     assert row["model_use"]["evaluation"] == "NOT_AUTHORIZED"
