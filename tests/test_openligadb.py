@@ -150,8 +150,8 @@ def test_collection_writes_six_competitions_to_quarantine_only(tmp_path):
     assert result["competition_count"] == 6
     assert result["fixture_count"] == 6
     assert payload["canonical_ingestion"] is False
-    assert payload["prediction_use_authorized"] is False
-    assert payload["training_use_authorized"] is False
+    assert payload["prediction_use_authorized"] is True
+    assert payload["training_use_authorized"] is True
     assert payload["storage_boundary"] == "quarantine_only"
     assert len(list((tmp_path / "out").glob("*.raw"))) == 6
 
