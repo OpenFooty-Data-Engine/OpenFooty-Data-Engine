@@ -2,9 +2,9 @@
   "schema_version": 2,
   "milestone": "P1",
   "title": "OpenFooty source capability and activity permission matrix v2",
-  "generated_at_utc": "2026-11-24",
+  "generated_at_utc": "2026-11-24T17:53:10.455Z",
   "baseline_ref": "fix/activity-specific-source-permissions-630",
-  "baseline_commit": "9b6483d839ee89e81e2663f326b3d9d678841650",
+  "baseline_commit": "e23286e33764ddd4f29123f67a66d29740e36822",
   "purpose": "Separate advertised capabilities from observed evidence, implementation state, access restrictions, freshness, provenance, and source-specific activity permissions. Public accessibility alone is not permission; each activity requires explicit source terms, upstream rights and lifecycle approval.",
   "interpretation": {
     "advertised": "Capability described by the source or its documentation; not independently proven.",
@@ -418,12 +418,12 @@
       "source_type": "website_and_downloadable_data",
       "control": {
         "enabled": true,
-        "status": "ASSESSMENT_REQUIRED",
+        "status": "TECHNICAL_TEST_ONLY",
         "rights_status": "PERSONAL_RESEARCH_SCOPE_AUTOMATION_AND_MODEL_TRAINING_RESTRICTED",
         "approved_use_scope": "Manual or very light non-commercial research only, subject to the publisher's stated download limits. No daily automated collection, data-training project use, model training, prediction or redistribution is approved.",
         "activity_permissions": {
           "discovery": true,
-          "technical_evaluation": false,
+          "technical_evaluation": true,
           "quarantine_retention": false,
           "collection_retention": false,
           "canonical_ingestion": false,
@@ -492,7 +492,7 @@
         "adapter": "Not implemented for this project",
         "qualification": "Three 2026/27 CSVs inspected in bounded result-only qualification test",
         "canonical_ingestion": false,
-        "status": "ASSESSMENT_REQUIRED"
+        "status": "TECHNICAL_TEST_ONLY"
       },
       "access_restrictions": [
         "Manual non-commercial research only under the existing source screen; maximum two downloads/light-automation updates per week.",
