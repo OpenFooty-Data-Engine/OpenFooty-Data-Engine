@@ -1,8 +1,9 @@
-"""Competition-roster validation for quarantined provider observations.
+"""Competition-roster validation for publicly accessible provider observations.
 
 References are season-scoped and independently maintained. A roster match is
-only an identity-membership check; it does not validate fixtures, kickoffs,
-scores, or grant prediction readiness.
+only an identity-membership check; it does not validate fixtures, kickoffs or
+scores. Public accessibility grants private-use permission; this audit records
+field-level identity uncertainty and does not block source or fixture use.
 """
 
 from __future__ import annotations
