@@ -15,15 +15,17 @@
       "2026-09-08"
     ],
     "correct_shortcut": "ucl",
-    "live_rows": 72,
-    "unique_match_ids": 72,
+    "live_rows": 144,
+    "unique_match_ids": 144,
+    "duplicate_match_ids": 0,
+    "completed_rows": 72,
+    "upcoming_rows": 72,
     "observed_shortcut": "ucl",
-    "min_kickoff_utc": "2026-09-08T16:45:00Z",
-    "max_kickoff_utc": "2026-11-04T20:00:00Z",
-    "future_rows": 0,
+    "min_kickoff_date": "2026-09-08",
+    "max_kickoff_date": "2027-01-27",
     "expected_league_phase_matches": 144,
-    "missing_coverage": 72,
-    "interpretation": "Partial historical results only; missing records are not cancellations."
+    "missing_coverage": 0,
+    "interpretation": "Correcting the collector shortcut from ucl2026 to ucl restores all 144 unique league-phase fixtures, including 72 upcoming fixtures. No fixture is inferred or fabricated."
   },
   "matches": [
     {
@@ -150,8 +152,10 @@
     "laliga_actual_kickoffs_unverified": 163,
     "bl2_exact_kickoffs_verified": 162,
     "bl2_pending_exact_kickoffs": 144,
-    "ucl_future_fixtures_present": 0,
-    "laliga_rows_without_any_kickoff_evidence": 157
+    "ucl_future_fixtures_present": 72,
+    "laliga_rows_without_any_kickoff_evidence": 157,
+    "ucl_expected_fixtures": 144,
+    "ucl_missing_fixtures": 0
   },
   "handling": "Separate model_feature_* adjudications only; raw OpenLigaDB observations remain unchanged."
 }
