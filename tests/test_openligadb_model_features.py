@@ -3,7 +3,7 @@ import json
 from openfooty.openligadb_model_features import build_openligadb_model_feature_rows
 
 
-def _provider_row(event_id, shortcut, home, away, results, *, finished=True):
+def _provider_row(event_id, shortcut, home, away, results, *, finished=True, kickoff_utc="2026-11-20T18:00:00Z"):
     return {
         "source_id": "openligadb",
         "league_id": "8",
@@ -11,7 +11,7 @@ def _provider_row(event_id, shortcut, home, away, results, *, finished=True):
         "league_shortcut": shortcut,
         "league_season": "2026",
         "match_id": str(event_id),
-        "kickoff_utc": "2026-11-20T18:00:00Z",
+        "kickoff_utc": kickoff_utc,
         "match_finished_flag": "true" if finished else "false",
         "team1_id": "1",
         "team1_name": home,
@@ -145,3 +145,75 @@ def test_all_fourteen_corrections_match_provider_native_ordered_team_identity():
     }
     for event_id in range(86628, 86638):
         assert corrected_status[str(event_id)] == "completed"
+
+
+def test_worldcup_unknown_results_use_cc0_regulation_scores_not_final_penalty_scores():
+    rows = [
+        _provider_row(
+            80099,
+            "wm26",
+            "Mexiko",
+            "Südafrika",
+            [
+                {"resultTypeKind": "HalfTime", "resultOrderID": 1, "pointsTeam1": 1, "pointsTeam2": 0},
+                {"resultTypeKind": "Unknown", "resultOrderID": 5, "pointsTeam1": 2, "pointsTeam2": 0},
+            ],
+            kickoff_utc="2026-06-11T19:00:00Z",
+        ),
+        _provider_row(
+            82101,
+            "wm26",
+            "Deutschland",
+            "Paraguay",
+            [
+                {"resultTypeKind": "HalfTime", "resultOrderID": 1, "pointsTeam1": 0, "pointsTeam2": 1},
+                {"resultTypeKind": "After90Minutes", "resultOrderID": 2, "pointsTeam1": 1, "pointsTeam2": 1},
+                {"resultTypeKind": "AfterExtraTime", "resultOrderID": 3, "pointsTeam1": 1, "pointsTeam2": 1},
+                {"resultTypeKind": "AfterPenalties", "resultOrderID": 4, "pointsTeam1": 4, "pointsTeam2": 5},
+                {"resultTypeKind": "Unknown", "resultOrderID": 5, "pointsTeam1": 4, "pointsTeam2": 5},
+            ],
+            kickoff_utc="2026-06-29T20:30:00Z",
+        ),
+        _provider_row(
+            82107,
+            "wm26",
+            "Belgien",
+            "Senegal",
+            [
+                {"resultTypeKind": "HalfTime", "resultOrderID": 1, "pointsTeam1": 0, "pointsTeam2": 1},
+                {"resultTypeKind": "After90Minutes", "resultOrderID": 2, "pointsTeam1": 2, "pointsTeam2": 2},
+                {"resultTypeKind": "AfterExtraTime", "resultOrderID": 3, "pointsTeam1": 3, "pointsTeam2": 2},
+                {"resultTypeKind": "Unknown", "resultOrderID": 5, "pointsTeam1": 3, "pointsTeam2": 2},
+            ],
+            kickoff_utc="2026-07-01T20:00:00Z",
+        ),
+    ]
+    original = json.dumps(rows, sort_keys=True)
+    features = build_openligadb_model_feature_rows(rows)
+    by_id = {row["match_id"]: row for row in features}
+
+    assert json.dumps(rows, sort_keys=True) == original
+    assert len(features) == 3
+
+    regulation_only = by_id["80099"]
+    assert json.loads(regulation_only["raw_full_time_score_json"]) is None
+    assert json.loads(regulation_only["model_feature_score_json"])["home"] == 2
+    assert json.loads(regulation_only["model_feature_score_json"])["away"] == 0
+    assert json.loads(regulation_only["model_feature_correction_json"])[
+        "openligadb_unknown_result_semantics"
+    ] == "REGULATION_TIME"
+
+    penalties = by_id["82101"]
+    assert json.loads(penalties["model_feature_score_json"])["home"] == 1
+    assert json.loads(penalties["model_feature_score_json"])["away"] == 1
+    correction = json.loads(penalties["model_feature_correction_json"])
+    assert correction["extra_time_score"] == [1, 1]
+    assert correction["penalty_shootout_score"] == [3, 4]
+    assert correction["openligadb_unknown_result_semantics"] == "AFTER_PENALTIES"
+
+    extra_time = by_id["82107"]
+    assert json.loads(extra_time["model_feature_score_json"])["home"] == 2
+    assert json.loads(extra_time["model_feature_score_json"])["away"] == 2
+    assert json.loads(extra_time["model_feature_correction_json"])[
+        "openligadb_unknown_result_semantics"
+    ] == "AFTER_EXTRA_TIME"
