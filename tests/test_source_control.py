@@ -234,3 +234,14 @@ def test_open_matchday_is_not_approved_for_collection_or_model_use():
     assert source["activity_permissions"]["collection_retention"] is False
     assert source["activity_permissions"]["training"] is False
     assert source["activity_permissions"]["prediction"] is False
+
+
+def test_openfootball_football_txt_has_separate_quarantine_only_permission():
+    state = source_status("openfootball_football_txt")
+    assert state["status"] == "QUARANTINE_ONLY"
+    assert state["enabled"] is True
+    assert state["rights_status"] == "CC0_1_0_REPOSITORY_LICENSE_VERIFIED_PER_ENTRY"
+    assert operation_is_allowed("openfootball_football_txt", "quarantine_collection")
+    assert operation_is_allowed("openfootball_football_txt", "quarantine_retention")
+    for operation in ("collection", "canonical_ingestion", "analytics", "training", "evaluation", "prediction"):
+        assert not operation_is_allowed("openfootball_football_txt", operation)
