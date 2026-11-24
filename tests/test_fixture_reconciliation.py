@@ -122,6 +122,7 @@ def test_report_never_authorizes_canonical_or_prediction_use():
 
     assert report["canonical_promotion_authorized"] is False
     assert report["prediction_use_authorized"] is True
+    assert report["training_use_authorized"] is True
 
 
 def test_source_labels_must_be_distinct():
