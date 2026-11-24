@@ -182,6 +182,9 @@ def run_probe(fetcher=fetch_json, sleeper=time.sleep, delay_seconds: float = 1.1
             "canonical_mappings_created": False,
             "source_qualification_changed": False,
             "prediction_ready": False,
+            "training_use_authorized": True,
+            "prediction_use_authorized": True,
+            "private_use_permission_basis": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION",
         },
         "interpretation": (
             "This is a live provider-state recheck of the ten retained IDs. "
