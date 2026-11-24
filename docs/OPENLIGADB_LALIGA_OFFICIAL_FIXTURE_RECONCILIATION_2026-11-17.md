@@ -64,5 +64,5 @@ The official calendar is the reference for fixture pairings, not permission to r
 - Keep all 380 OpenLigaDB La Liga observations in the provider evidence/quarantine layer.
 - Keep the 140 contaminated observations held; do not filter them into canonical fixtures.
 - The 240 pairing matches may be described as independently fixture-pair corroborated, but they are not automatically promoted or prediction-ready.
-- Do not create canonical team/fixture mappings, canonical results, standings, training inputs or prediction inputs from this audit.
+- Private training and prediction are permitted under the blanket public-access rule. This audit does not validate every row; carry the 140 identity conflicts and any kickoff/result uncertainty into downstream features instead of treating them as verified.
 - Next La Liga qualification work: verify the 240 matching rows' official kickoff instants and completed scores using official match centres, then separately resolve the 140 contaminated rows and confirm whether the provider's full season feed can be safely partitioned without losing provenance.
