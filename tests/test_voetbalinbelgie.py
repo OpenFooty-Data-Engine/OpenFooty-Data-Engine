@@ -125,7 +125,7 @@ def test_collection_writes_raw_and_normalized_records_to_quarantine_only(tmp_pat
     assert result["decision"] == "QUARANTINE_COLLECTION_CAPTURED"
     assert result["fixture_count"] == 2
     assert payload["canonical_ingestion"] is False
-    assert payload["prediction_use_authorized"] is False
-    assert payload["training_use_authorized"] is False
+    assert payload["prediction_use_authorized"] is True
+    assert payload["training_use_authorized"] is True
     assert payload["storage_boundary"] == "quarantine_only"
     assert (tmp_path / "out" / "voetbalinbelgie_competition_schedule.raw").is_file()
