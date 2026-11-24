@@ -57,9 +57,10 @@ See the [24 November live multi-competition report](OPENLIGADB_COMPETITION_INTEG
 ### Issue #88 — La Liga kickoff verification: OPEN
 
 For the 240 ordered-pairing-matched La Liga rows:
-- 77/240 kickoff instants verified against explicit official evidence;
+- 77/240 provider kickoff instants exactly match explicit official evidence;
 - six additional rows have schedule-only evidence;
-- 157 rows have no kickoff evidence in the reviewed batch.
+- ten further clean-pairing rows now have explicit official kickoff evidence but OpenLigaDB date/time mismatches (six Matchday 14 and four Matchday 15; evidence recorded in issue #88);
+- 147 rows remain without kickoff evidence in the reviewed batch.
 
 Thus 163/240 still lack actual-kickoff verification. Keep unknown values null; do not infer timezone or UTC from date-only/local-time strings. The live `la1` endpoint was empty in the 24 November recheck, so no fresh provider rows were returned.
 
