@@ -22,7 +22,18 @@ The 140 out-of-roster provider event IDs are retained in `data/corrections/openl
 | `OUT_OF_ROSTER_TEAM` | At least one participant is outside the official La Liga roster | 140 |
 | `IDENTITY_INCOMPLETE` | One or both participant names are missing | 0 |
 
-The aggregate summary remains `ROSTER_MISMATCH` because four official clubs are missing and four foreign clubs appear. That aggregate status is descriptive data-quality metadata; it is **not** a permission, access, training or prediction authorization gate. The 240 fixture-level identity matches remain available for private analysis and model features subject to field-level validation. The 140 Dutch-team rows must not be classified as La Liga fixtures; preserve them as raw provider observations and do not silently reassign them to another competition.
+The aggregate summary remains `ROSTER_MISMATCH` because four official clubs are missing and four foreign clubs appear. That aggregate status is descriptive data-quality metadata; it is **not** a permission, access, training or prediction authorization gate. The 240 fixture-level identity matches remain available for private analysis and model features subject to field-level validation.
+
+The 140 out-of-roster rows now have disjoint fixture-specific outcomes:
+
+| Fixture identity outcome | Count |
+|---|---:|
+| `WRONG_LALIGA_FIXTURE_IDENTITY` | 1 (event 85382) |
+| `UNRESOLVED_OTHER_COMPETITION` | 127 |
+| `SCHEDULE_PAIRING_MISMATCH` | 11 |
+| `PROVISIONAL_EREDIVISIE_CANDIDATE` | 1 (event 85670) |
+
+These classifications are separate from the broad `OUT_OF_ROSTER_TEAM` roster status. The 140 event-level outcomes are in `data/corrections/openligadb_laliga_fixture_identity_overlay_2026-11-24.json`; the adapter writes them to `provider_fixture_identity_audits`. It also writes 140 OpenFootball CC0 `REFERENCE_ONLY_CANDIDATE` additions to `model_feature_fixture_additions`: 32 explicit local-time strings with timezone unverified and 108 date-only rows. No UTC time is inferred, and these candidates are not merged into raw provider observations.
 
 The adapter writes the separate `provider_roster_audits.csv` dataset and `openligadb_roster_audit.json` report. The audit retains provider-native IDs, team IDs, source URLs and retrieval metadata.
 
