@@ -78,6 +78,8 @@ def test_quarantine_retains_exact_raw_bytes_and_provenance(tmp_path):
     assert raw_path.read_bytes() == raw
     assert envelope["payload_sha256"] == hashlib.sha256(raw).hexdigest()
     assert envelope["registry_source_id"] == "openfootball"
+    assert envelope["source_permissions"]["status"] == "DOWNSTREAM_USE_APPROVED"
+    assert envelope["source_permissions"]["activity_permissions"]["quarantine_retention"] is True
     assert envelope["canonical_ingestion"] is False
     assert envelope["prediction_use_authorized"] is False
 
@@ -234,6 +236,8 @@ def test_quarantine_retention_is_offline_and_not_blocked_by_network_switch(tmp_p
         control_path=str(controls),
     )
     assert envelope["registry_source_id"] == "openfootball"
+    assert envelope["source_permissions"]["source_enabled"] is False
+    assert envelope["source_permissions"]["activity_permissions"]["quarantine_retention"] is True
 
 
 def test_quarantine_retention_fails_when_lifecycle_is_not_approved(tmp_path):
