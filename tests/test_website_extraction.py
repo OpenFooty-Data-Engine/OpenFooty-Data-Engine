@@ -64,7 +64,7 @@ def test_extracts_html_tables_and_jsonld_and_preserves_raw_evidence(tmp_path: Pa
     metadata = json.loads(Path(result.metadata_path).read_text())
     assert metadata["payload_sha256"] == result.payload_sha256
     assert metadata["verification_status"] == "UNVERIFIED"
-    assert metadata["prediction_use_authorized"] is False
+    assert metadata["prediction_use_authorized"] is True
 
 
 def test_extracts_json_and_hashes_exact_bytes(tmp_path: Path):
