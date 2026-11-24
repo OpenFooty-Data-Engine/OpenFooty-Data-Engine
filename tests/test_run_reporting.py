@@ -114,7 +114,7 @@ def test_report_has_v2_schema_and_preserves_null_counts(tmp_path):
     assert report["status"] == "PARTIAL"
     assert report["summary"]["provider_requests_attempted"] == 12
     assert report["summary"]["records_observed"] == 90
-    assert report["steps"][1]["requests_attempted"] == 0
+    assert next(step for step in report["steps"] if step["step_id"] == "openfootball_collection")["requests_attempted"] == 0
     assert report["evidence"][0]["sha256"]
 
 
