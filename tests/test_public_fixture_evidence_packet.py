@@ -21,7 +21,7 @@ PACKET = (
 def test_public_evidence_packet_has_unique_fixture_keys_and_valid_fields():
     packet = json.loads(PACKET.read_text(encoding="utf-8"))
     cases = packet["cases"]
-    assert len(cases) == 73
+    assert len(cases) == 74
 
     keys = []
     source_families = {}
@@ -81,7 +81,7 @@ def test_packet_has_expected_publisher_family_count_after_alias_grouping():
         for result in case["field_results"].values()
         for evidence in result.get("evidence", [])
     }
-    assert len(families) == 81
+    assert len(families) == 82
 
 
 
@@ -503,3 +503,43 @@ def test_v14_lineage_registry_keeps_afsetubal_upstream_unknown():
     assert registry["scope"]["full_packet_case_count"] == 75
     assert registry["scope"]["full_packet_evidence_observation_count"] == 532
     assert registry["scope"]["sample_metrics_status"] == "baseline_before_v14_update_pending_offline_rebuild"
+
+
+def test_fferj_botafogo_vasco_fixture_has_exact_brt_to_utc_conversion():
+    packet = json.loads(PACKET.read_text(encoding="utf-8"))
+    case = next(
+        item for item in packet["cases"]
+        if item["fixture"]["home_team_name"] == "Botafogo U20"
+    )
+    assert case["fixture"]["away_team_name"] == "Vasco da Gama U20"
+    fields = case["field_results"]
+    assert fields["home_team"]["outcome"] == "alias_only"
+    assert fields["away_team"]["outcome"] == "alias_only"
+    assert fields["competition"]["outcome"] == "alias_only"
+    assert fields["country"]["outcome"] == "match"
+    assert fields["kickoff_utc"]["outcome"] == "match"
+    assert fields["status"]["outcome"] == "match"
+    assert fields["status"]["adjudication"] == "scheduled"
+    assert fields["kickoff_utc"]["evidence"][0]["event_context"]["kickoff_utc"] == "2026-11-21T18:00:00Z"
+    assert all(e["source_family_id"] == "unresolved:fferj" for f in fields.values() for e in f["evidence"])
+
+
+def test_v15_lineage_registry_keeps_fferj_upstream_unknown():
+    registry_path = (
+        Path(__file__).resolve().parents[1]
+        / "data" / "public_evidence" / "source_lineage_registry_2026-11-24_v15.json"
+    )
+    registry = json.loads(registry_path.read_text(encoding="utf-8"))
+    status = {
+        item["source_family_id"]: item["status"]
+        for item in registry["provider_independence"]
+    }
+    assert status["unresolved:fferj"] == "unknown"
+    inventory = {
+        item["source_family_id"]: item
+        for item in registry["source_family_inventory"]
+    }
+    assert inventory["unresolved:fferj"]["observation_count"] == 7
+    assert registry["scope"]["full_packet_case_count"] == 76
+    assert registry["scope"]["full_packet_evidence_observation_count"] == 539
+    assert registry["scope"]["sample_metrics_status"] == "baseline_before_v15_update_pending_offline_rebuild"
