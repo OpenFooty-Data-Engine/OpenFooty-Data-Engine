@@ -127,3 +127,9 @@ def test_adapter_preserves_all_observations_and_writes_roster_quality_flags(tmp_
     event_85670 = next(row for row in identity_audits if row["match_id"] == "85670")
     assert event_85670["fixture_identity_status"] == "PROVISIONAL_EREDIVISIE_CANDIDATE"
     assert len(store.read("provider_match_observations")) == 380
+    model_features = store.read("model_feature_match_observations")
+    assert len(model_features) == 380
+    model_85382 = next(row for row in model_features if row["match_id"] == "85382")
+    assert model_85382["fixture_identity_status"] == "WRONG_LALIGA_FIXTURE_IDENTITY"
+    assert model_85382["raw_full_time_score_json"] == model_85382["model_feature_score_json"]
+    assert report["model_feature_match_observations_written_or_updated"] == 380
