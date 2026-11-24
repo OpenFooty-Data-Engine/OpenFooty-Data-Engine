@@ -1,4 +1,9 @@
+import hashlib
 import json
+
+import pytest
+
+import openfooty.adapters.openligadb as openligadb_module
 
 from openfooty.adapters.openligadb import (
     OpenLigaDBAdapter,
@@ -7,6 +12,7 @@ from openfooty.adapters.openligadb import (
     parse_match_observations,
     parse_shared_observations,
     parse_supplemental_observations,
+    load_retained_laliga_snapshot,
 )
 from openfooty.csv_store import CsvStore
 
@@ -572,3 +578,45 @@ def test_parser_version_migration_rebuilds_shared_observations_without_refetch(t
     assert {json.loads(row["observed_value"])["pointsTeam1"] for row in result_rows} == {0, 2}
     assert report["records_seen"] == 0
     assert json.loads(state_path.read_text(encoding="utf-8"))["parser_version"] == "2"
+
+def test_load_retained_laliga_snapshot_verifies_hash_and_filters_la1(tmp_path, monkeypatch):
+    payload = (
+        "source_id,league_shortcut,league_season,match_id,record_hash\\n"
+        "openligadb,la1,2026,85335,la-hash\\n"
+        "openligadb,bl1,2026,90001,bl-hash\\n"
+    ).encode("utf-8")
+    snapshot = tmp_path / "provider_match_observations.csv"
+    snapshot.write_bytes(payload)
+    monkeypatch.setattr(
+        openligadb_module,
+        "RETAINED_LALIGA_SNAPSHOT_CSV_SHA256",
+        hashlib.sha256(payload).hexdigest(),
+    )
+    monkeypatch.setattr(openligadb_module, "RETAINED_LALIGA_SNAPSHOT_TOTAL_ROWS", 2)
+    monkeypatch.setattr(openligadb_module, "RETAINED_LALIGA_SNAPSHOT_LALIGA_ROWS", 1)
+
+    rows, digest = load_retained_laliga_snapshot(snapshot, required=True)
+
+    assert len(rows) == 1
+    assert rows[0]["match_id"] == "85335"
+    assert rows[0]["league_shortcut"] == "la1"
+    assert digest == hashlib.sha256(payload).hexdigest()
+
+
+def test_load_retained_laliga_snapshot_fails_closed_on_hash_mismatch(tmp_path, monkeypatch):
+    snapshot = tmp_path / "provider_match_observations.csv"
+    snapshot.write_text(
+        "source_id,league_shortcut,league_season,match_id,record_hash\\n"
+        "openligadb,la1,2026,85335,la-hash\\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(openligadb_module, "RETAINED_LALIGA_SNAPSHOT_CSV_SHA256", "0" * 64)
+
+    with pytest.raises(RuntimeError, match="SHA-256 mismatch"):
+        load_retained_laliga_snapshot(snapshot, required=True)
+
+
+def test_load_retained_laliga_snapshot_requires_file_when_requested(tmp_path):
+    with pytest.raises(RuntimeError, match="is missing"):
+        load_retained_laliga_snapshot(tmp_path / "missing.csv", required=True)
+
