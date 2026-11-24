@@ -23,6 +23,7 @@ from urllib.request import Request, urlopen
 from ..csv_store import CsvStore
 from ..roster_validation import COMPETITION_ROSTERS, audit_competition_roster
 from ..laliga_identity_overlay import build_laliga_fixture_identity_outputs
+from ..openligadb_model_features import build_openligadb_model_feature_rows
 
 SOURCE_ID = "openligadb"
 PARSER_VERSION = "2"
@@ -542,6 +543,24 @@ class OpenLigaDBAdapter:
                 ("source_id", "competition_id", "season_id", "source_record_id"),
             )
 
+        # Independently materialize model features from all retained provider rows.
+        # Corrections are validated by event ID, competition and ordered teams;
+        # raw provider observations and result arrays remain untouched.
+        model_feature_rows = build_openligadb_model_feature_rows(
+            persisted_observations,
+            fixture_identity_rows,
+        )
+        if model_feature_rows:
+            store.upsert(
+                "model_feature_match_observations",
+                model_feature_rows,
+                ("source_id", "league_shortcut", "league_season", "match_id"),
+            )
+        corrected_feature_count = sum(
+            json.loads(row["model_feature_correction_json"]) is not None
+            for row in model_feature_rows
+        )
+
         state_file.write_text(
             json.dumps(
                 {
@@ -593,6 +612,8 @@ class OpenLigaDBAdapter:
             "model_feature_fixture_additions_retained": len(
                 store.read("model_feature_fixture_additions")
             ),
+            "model_feature_match_observations_written_or_updated": len(model_feature_rows),
+            "model_feature_corrections_applied": corrected_feature_count,
             "prediction_ready": False,
             "result_verification_status": "unverified",
             "attribution": (
