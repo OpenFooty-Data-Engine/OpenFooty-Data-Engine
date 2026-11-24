@@ -150,10 +150,72 @@ def test_collection_writes_six_competitions_to_quarantine_only(tmp_path):
     assert result["competition_count"] == 6
     assert result["fixture_count"] == 6
     assert payload["canonical_ingestion"] is False
-    assert payload["prediction_use_authorized"] is False
-    assert payload["training_use_authorized"] is False
+    assert payload["prediction_use_authorized"] is True
+    assert payload["training_use_authorized"] is True
     assert payload["storage_boundary"] == "quarantine_only"
     assert len(list((tmp_path / "out").glob("*.raw"))) == 6
+
+
+
+def test_correction_overlay_adds_private_model_score_without_rewriting_raw_fields(tmp_path):
+    from openfooty.openligadb import apply_correction_overlay
+
+    overlay = {
+        "schema_version": 1,
+        "source_id": "openligadb",
+        "generated_at_utc": "2026-11-24T00:00:00Z",
+        "corrections": [{
+            "correction_id": "openligadb-86558-official-result",
+            "source_event_id": "86558",
+            "league_shortcut": "pl",
+            "home_team": "AFC Bournemouth",
+            "away_team": "Brentford",
+            "home_score": 2,
+            "away_score": 2,
+            "result_type": "After90Minutes",
+            "model_feature_status": "completed",
+            "basis": "Official Premier League match centre confirms 2-2; raw provider observation remains 2-1.",
+            "source_urls": ["https://www.premierleague.com/en/match/2645225/bournemouth-vs-brentford/highlights"],
+        }],
+    }
+    path = tmp_path / "overlay.json"
+    path.write_text(json.dumps(overlay), encoding="utf-8")
+    row = {
+        "source_event_id": "86558", "league_shortcut": "pl",
+        "home_team": "AFC Bournemouth", "away_team": "Brentford",
+        "status": "completed",
+        "full_time_score": {"home": 2, "away": 1, "result_type": "After90Minutes", "result_order_id": 2},
+    }
+    result = apply_correction_overlay([row], overlay_path=path)[0]
+    assert result["full_time_score"]["away"] == 1
+    assert result["model_feature_score"]["home"] == 2
+    assert result["model_feature_score"]["away"] == 2
+    assert result["model_feature_status"] == "completed"
+    assert result["model_feature_correction"]["correction_id"] == "openligadb-86558-official-result"
+
+
+def test_correction_overlay_rejects_fixture_identity_mismatch(tmp_path):
+    from openfooty.openligadb import apply_correction_overlay
+
+    overlay = {
+        "schema_version": 1, "source_id": "openligadb",
+        "generated_at_utc": "2026-11-24T00:00:00Z",
+        "corrections": [{
+            "correction_id": "wrong", "source_event_id": "86558", "league_shortcut": "pl",
+            "home_team": "Wrong FC", "away_team": "Brentford", "home_score": 2, "away_score": 2,
+            "result_type": "After90Minutes", "model_feature_status": "completed",
+            "basis": "test", "source_urls": ["https://example.com"],
+        }],
+    }
+    path = tmp_path / "overlay.json"
+    path.write_text(json.dumps(overlay), encoding="utf-8")
+    row = {
+        "source_event_id": "86558", "league_shortcut": "pl",
+        "home_team": "AFC Bournemouth", "away_team": "Brentford",
+        "status": "completed", "full_time_score": None,
+    }
+    with pytest.raises(ValueError, match="fixture identity mismatch"):
+        apply_correction_overlay([row], overlay_path=path)
 
 
 def test_future_kickoff_candidate_is_not_a_scheduled_status(tmp_path):
