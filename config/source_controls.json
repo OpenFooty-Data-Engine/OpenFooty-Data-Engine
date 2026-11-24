@@ -887,10 +887,10 @@
     },
     "fifa-world-cup-2026": {
       "enabled": true,
-      "status": "DISCOVERED",
+      "status": "DOWNSTREAM_USE_APPROVED",
       "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER",
-      "notes": "FIFA's official 16 July 2026 match-schedule PDF (version 31) lists all 104 match numbers, teams, venues and kickoff times; all kickoff times are Eastern Time (ET). FIFA's official tournament results page states that 48 teams played 104 matches from 11 June to 19 July 2026 and records Spain's 1–0 AET final win over Argentina. The existing OpenLigaDB 104-match feed has been reconciled against the OpenFootball CC0 reference, but a direct 104-row comparison against FIFA's official schedule/results has not yet been completed. This source is an official historical schedule/results reference, not a future-fixture feed. 24 November 2026 project-owner rule: public accessibility = blanket permission for private use; lifecycle labels do not block private use. Use ordinary public access paths and preserve row-level uncertainty.",
-      "approved_use_scope": "Private collection, retention, analysis, internal canonical ingestion, model training, evaluation and prediction are permitted for publicly accessible data under the project-owner blanket-permission rule. Lifecycle labels and per-source operation allowlists do not block private use. Preserve source-native evidence and apply row/feature-level quality checks; public redistribution and commercial use remain separate.",
+      "notes": "FIFA's official 2026 World Cup schedule/results source has been reconciled row by row against the OpenLigaDB 104-match ledger. The retained FIFA reconciliation CSV maps all 104 FIFA match numbers (1–104) uniquely to 104 unique provider match IDs; all 104 ordered fixture pairings match and all 104 final outcomes agree after cumulative post-penalty score normalization. 100 rows are direct final-score matches and four are cumulative_after_penalties_match; all 9 after-extra-time scores and all 4 penalty tallies agree after normalization. FIFA result types are 95 REGULATION, 5 AET and 4 PSO. Important limitation: OpenLigaDB's Unknown numeric field matches FIFA's cumulative final outcome, but must not be relabelled as regulation-time; 95 rows lack explicit After90Minutes semantics. Preserve result type, extra-time and penalty shootout values separately. The official schedule PDF expresses all kickoffs in Eastern Time (ET). Source-level private use is approved under the project-owner rule; global project acceptance gates remain separate.",
+      "approved_use_scope": "Private collection, retention, analysis, internal canonical ingestion, model training, evaluation and prediction are permitted for publicly accessible data under the project-owner blanket-permission rule. FIFA's official final outcome can be used as a ground-truth result after row-level checks. Preserve REGULATION/AET/PSO distinctions; never treat OpenLigaDB Unknown as a regulation-time score. Public redistribution remains separate.",
       "source_register": {
         "source_family": "FIFA official World Cup schedule and results",
         "publisher_operator": "Fédération Internationale de Football Association (FIFA)",
@@ -915,10 +915,11 @@
         "retrieval_date": "2026-11-24",
         "reviewer": null,
         "review_date": "2026-11-24",
-        "next_review_trigger": "After a reproducible extraction of the 104 official fixtures/results and a row-level reconciliation against the existing OpenLigaDB and OpenFootball 104-match records; preserve ET as the source time basis and convert only with exact venue-local timezone evidence.",
-        "raw_evidence_location": "diagnostics/fifa_world_cup_2026_official_source_audit_2026-11-24.json",
+        "next_review_trigger": "Re-run the 104-row reconciliation if FIFA publishes a correction or the retained provider ledger changes. Keep 95 provider Unknown values untyped for regulation-time unless explicit After90Minutes evidence is added.",
+        "raw_evidence_location": "diagnostics/FIFA_WORLD_CUP_2026_104_RESULT_RECONCILIATION.csv; diagnostics/FIFA_WORLD_CUP_2026_104_RESULT_RECONCILIATION_SUMMARY.json; diagnostics/openligadb_worldcup_2026_match_reference_map_2026-11-24.csv",
         "retrieval_timestamp_utc": null,
-        "payload_sha256": null
+        "payload_sha256": null,
+        "comparison_artifact_sha256": "d82369ce81d9d781d5875a64bb9be753505424bf58666492ae54d1d7bd28c895"
       },
       "model_readiness": {
         "training": true,
