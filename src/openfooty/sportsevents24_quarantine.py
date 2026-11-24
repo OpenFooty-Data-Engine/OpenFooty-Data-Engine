@@ -258,8 +258,8 @@ def collect_quarantine(
         "fixtures": events,
         "canonical_ingestion": False,
         "redistribution_authorized": False,
-        "training_use_authorized": False,
-        "prediction_use_authorized": False,
+        "training_use_authorized": True,
+        "prediction_use_authorized": True,
         "storage_boundary": "quarantine_only",
         "status_semantics": "provider_category is retained as reported; lifecycle_status remains unknown",
     }
@@ -281,8 +281,8 @@ def collect_quarantine(
         "failures": failures,
         "output_dir": str(output),
         "canonical_ingestion": False,
-        "prediction_use_authorized": False,
-        "training_use_authorized": False,
+        "prediction_use_authorized": True,
+        "training_use_authorized": True,
         "storage_boundary": "quarantine_only",
     }
 
