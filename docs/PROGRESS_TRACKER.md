@@ -22,7 +22,7 @@
 ## Remaining Priority 1 publication-dependent checks
 
 - La Liga: 163 exact kickoff instants remain unverified; retain unknowns without imputation.
-- 2. Bundesliga: 144 exact kickoff times remain pending DFL publication. This is an upstream schedule-publication dependency, not a permission gate.
+- 2. Bundesliga: 144 exact kickoff times are absent from the current OpenLigaDB snapshot. The DFL legal notice prohibits automated access and AI training on DFL site content; do not scrape it or use it as a model-training feed. Keep times unknown until they arrive from OpenLigaDB or another source whose terms permit the intended use. This is an external publisher-term constraint, not a project-level permission gate.
 
 ## OpenFootball eight-competition official schedule audit (23 November 2026)
 
