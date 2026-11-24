@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Any
 
 CONFIG_PATH = Path(__file__).resolve().parents[2] / "config" / "source_controls.json"
-MODEL_OPERATIONS = {"training", "prediction"}
+NETWORK_OPERATIONS = {"discovery", "qualification", "collection", "quarantine_collection", "live_probe", "refresh", "download", "reconciliation"}
 SEPARATELY_APPROVED_OPERATIONS = {"redistribution", "public_release", "resale", "sublicensing"}
 VALID_SOURCE_STATUSES = {
     "DISCOVERED", "ASSESSMENT_REQUIRED", "TECHNICAL_TEST_ONLY", "QUARANTINE_ONLY",
@@ -85,18 +85,21 @@ def source_is_enabled(source_id: str, *, path: str | Path | None = None) -> bool
 def operation_is_allowed(
     source_id: str, operation: str, *, path: str | Path | None = None
 ) -> bool:
-    """Publicly accessible sources permit private operations regardless of lifecycle label.
+    """Public accessibility grants blanket private-use permission.
 
-    Only global/source switches, separate public-release decisions and model-data
-    readiness can block an operation. HELD/REJECTED are descriptive labels, not gates.
+    Global/source switches gate new network retrieval only. They do not block
+    offline analytics, training, evaluation, prediction or internal ingestion.
+    HELD/REJECTED labels and model_readiness flags are descriptive, not gates.
+    Public redistribution remains a separate decision.
     """
     state = source_status(source_id, path=path)
     return bool(
-        state["enabled"]
-        and (operation not in SEPARATELY_APPROVED_OPERATIONS or state["status"] == "DOWNSTREAM_USE_APPROVED")
-        and (operation not in MODEL_OPERATIONS or state.get("model_readiness", {}).get(operation) is True)
+        (operation not in NETWORK_OPERATIONS or state["enabled"])
+        and (
+            operation not in SEPARATELY_APPROVED_OPERATIONS
+            or state["status"] == "DOWNSTREAM_USE_APPROVED"
+        )
     )
-
 
 def require_source_enabled(source_id: str, *, path: str | Path | None = None) -> None:
     state = source_status(source_id, path=path)
@@ -113,7 +116,7 @@ def require_source_operation(
     source_id: str, operation: str, *, path: str | Path | None = None
 ) -> None:
     state = source_status(source_id, path=path)
-    if not state["enabled"]:
+    if operation in NETWORK_OPERATIONS and not state["enabled"]:
         reason = "global master switch is OFF" if not state["global_enabled"] else "source switch is OFF"
         raise SourceControlError(
             f"SKIPPED_SOURCE_SWITCH_OFF: {source_id} blocked because {reason}; "
@@ -124,11 +127,6 @@ def require_source_operation(
         raise SourceControlError(
             f"Operation '{operation}' is a separate public-redistribution decision and is not enabled."
         )
-    if operation in MODEL_OPERATIONS and state.get("model_readiness", {}).get(operation) is not True:
-        raise SourceControlError(
-            f"Model operation '{operation}' requires model_readiness.{operation}=true after the Model Data Readiness Gate passes."
-        )
-
 
 def set_source_enabled(
     source_id: str, enabled: bool, *, path: str | Path | None = None
