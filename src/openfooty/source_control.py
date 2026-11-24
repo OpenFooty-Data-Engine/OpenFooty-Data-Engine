@@ -210,7 +210,14 @@ def set_source_enabled(
     payload = load_source_controls(config_path)
     if source_id not in payload["sources"]:
         raise KeyError(f"Unknown source '{source_id}'. Known sources: {', '.join(sorted(payload['sources']))}")
-    payload["sources"][source_id]["enabled"] = bool(enabled)
+    source = payload["sources"][source_id]
+    if enabled and source.get("status") in {"DISCOVERED", "ASSESSMENT_REQUIRED", "HELD", "REJECTED"}:
+        raise SourceControlError(
+            f"Cannot enable source '{source_id}' while status is {source.get('status')}; "
+            "complete source-specific rights, lineage and qualification review first.",
+            status="SOURCE_OPERATION_BLOCKED",
+        )
+    source["enabled"] = bool(enabled)
     config_path.write_text(
         json.dumps(payload, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
