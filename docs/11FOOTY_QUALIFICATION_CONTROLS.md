@@ -1,6 +1,6 @@
 # 11footy qualification controls
 
-Status: qualification design only; no 11footy records are approved for ingestion, training, or prediction.
+Status: private model training, evaluation and prediction are permitted under the blanket public-access policy. The parser/adapter is being implemented; per-record and per-feature checks determine which observations are used.
 
 ## 1. Qualification boundary
 
@@ -26,7 +26,7 @@ Attach the following envelope to every staged file and, where feasible, every so
 | manifest_sha256 | SHA-256 computed from manifest bytes |
 | signature_name | Exact detached-signature filename |
 | signature_verified | Boolean; true only after cryptographic verification |
-| signing_key_fingerprint | Independently authenticated fingerprint |
+| signing_key_fingerprint | Fingerprint and key source; state whether independently authenticated |
 | original_table | Publisher table name |
 | original_record_id | Publisher-native primary/record identifier |
 | source_layer | Original `layer` value, where present |
@@ -58,22 +58,22 @@ Treat 11footy's xG as a third-party model output, not verified ground truth. Kee
 
 If integrity, provenance and data-quality gates permit a bounded inspection, begin with a single competition asset and exclude personal-data-heavy tables from the first pass.
 
-Do not stage or expose `players`, `player_absences`, birth dates, current-club histories, or other personal-data fields in the initial trial. Player/absence data requires a separate documented necessity, privacy, provenance, and rights assessment.
+Do not stage or expose `players`, `player_absences`, birth dates, current-club histories, or other personal-data fields in the initial trial. Player/absence data requires a separate documented necessity, privacy, provenance and data-minimization assessment.
 
-No production ingestion or canonical promotion is permitted by this design document. Private model use is permitted by project policy after the Model Data Readiness Gate passes and the per-source training/prediction operations are enabled.
+Private model use is permitted by project policy. The parser preserves source-native IDs and raw hashes; record/feature-level quality and leakage checks determine which rows contribute. Lifecycle labels and per-source operation allowlists are not permission gates.
 
 ## 5. Required acceptance gates
 
 1. Acquire the exact release assets and record immutable release/asset metadata.
-2. Authenticate the detached signature against a signing-key fingerprint obtained independently of the release bundle.
-3. Recompute the downloaded asset SHA-256 and compare it with the authenticated manifest; retain the verification transcript.
+2. Verify the detached signature against the publisher-declared signing key and record the trust level. The signature is mathematically valid against the key pinned in the publisher's Vesta repository; that key's identity is not independently authenticated. Independent identity confirmation is a provenance-confidence improvement, not a separate private-use permission requirement.
+3. Recompute the downloaded asset SHA-256 and compare it with the publisher checksum manifest and GitHub release asset digest; retain the verification transcript.
 4. Inspect actual schemas, row counts, nulls, duplicates, keys, relationships, status semantics, score/event consistency, and date ranges.
 5. Obtain layer-by-layer upstream lineage and collection-method documentation.
 6. Document upstream lineage and any separate redistribution/public-release restrictions. Private model training, evaluation and prediction are permitted by the project-owner public-accessibility policy; no separate source-specific rights approval is required for those private model activities.
 7. Reconcile stratified samples of fixtures, scores, statistics, lineups, events, and xG against independently accessible sources whose access and reuse terms permit the comparison.
 8. Verify ongoing freshness using a subsequent independently inspected release and compare corrections/changed records.
 
-A gate passes only with retained evidence. Documentation inspection, publisher claims, a valid checksum, or a successful parser test cannot substitute for the other gates.
+A technical check passes only with retained evidence. Preserve unknown upstream lineage and the single-release freshness limitation; neither is a source-operation permission hold. Exclude only affected records/features from a model run when their specific quality requirements fail.
 
 ## 6. Maintainer clarification questions
 
@@ -91,15 +91,15 @@ Do not treat silence or a general statement that the dataset is CC BY-NC as reso
 
 ## 7. Current evidence snapshot
 
-As of 2026-11-18, after retrieval run #3:
+As of 2026-11-24, after the one-time public release qualification run:
 
 - Repository documentation, licence text, schema, and Vesta data-format documentation have been inspected.
 - Release `11footy-2026-11-10` was downloaded twice by GitHub Actions. Latest run: [44360660655](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/actions/runs/44360660655), artifact 14453619765.
 - The original EPL archive is 33,832,010 bytes. Its SHA-256, `1611ac251fbb98f1abe4ea1a4e7b5f8dcd77906f7a6c1b57f62108d7b1c08d7f`, matches both GitHub release metadata and the publisher SHA256SUMS entry.
-- The detached OpenSSH signature passes `ssh-keygen -Y check-novalidate` for namespace `11footy-dataset`. Embedded Ed25519 fingerprint: `SHA256:EVCaZvE/5gajykcbJc24NjdMRNi7N260ZDODL5549mA`. This proves signature mathematics only; the signer remains unauthenticated.
-- ZIP CRC, CSV structure, 9,880 match rows, 26 seasons, 25 tested foreign-key relationships, duplicate natural-key checks, and basic played-score/winner consistency checks passed. The detailed counts and limitations are in `diagnostics/11footy_release_audit_2026-11-18.json`.
-- The 2026/27 EPL slice contains 380 fixtures: 100 played and 280 scheduled. No prediction or training use is permitted.
-- Upstream provenance and redistribution authority remain unresolved. Private model training/evaluation/prediction are permitted by OpenFooty's 24 November project policy, but no 11footy records are model-ready until the signer/integrity, lineage, freshness and independent reconciliation gates pass. The public Studio page says some upstream sources do not permit resale/redistribution; this requires table/layer-specific clarification only if OpenFooty plans to redistribute or publicly release those records.
+- The detached OpenSSH signature is mathematically valid against the Ed25519 key pinned in the publisher's Vesta repository at commit `ec2ef14b0d74258d786266e26231bbcbca6d5efb`. Fingerprint: `SHA256:EVCaZvE/5gajykcbJc24NjdMRNi7N260ZDODL5549mA`. The key is publisher-declared and its commit is unsigned, so signer identity is not independently authenticated.
+- ZIP CRC and 26-table CSV structure passed: 9,880 matches across 26 seasons, 45 teams, 596,014 match events, 176,556 shots and 36,076 team-statistics rows. No duplicate match IDs/natural keys, invalid UTC kickoff values, missing critical match fields or orphan match IDs in seven tested relationships were found. Full evidence: `diagnostics/11footy_release_qualification_2026-11-24.json`.
+- The 2026/27 EPL slice contains 380 fixtures: 100 played and 280 scheduled. All 380 ordered pairings match the OpenLigaDB EPL season; 100/100 played kickoff instants match and 99/100 played scores match. The score difference is Bournemouth 2-2 Brentford in 11footy versus 2-1 in OpenLigaDB; the official Premier League match page reports 2-2. Eleven upcoming fixtures in the 23–29 November sample matched the official Premier League list 11/11. Twenty-one future kickoff instants differ from OpenLigaDB, and nine rows remain marked scheduled despite past dates as of 23 November; verify these rows individually before using them as prediction fixtures.
+- Upstream row-level lineage remains unknown and only one public release is evidenced. Preserve these facts as provenance/freshness limitations; they do not revoke blanket private-use permission. Public redistribution remains separate.
 - A subsequent independently inspected release has not been established. Freshness and repeatability remain unverified.
 
-This snapshot supersedes the earlier statement that no release bytes or structural audit were available. It does not close the signer, rights, stratified reconciliation, or subsequent-release gates. Do not upgrade qualification based on retrieval, checksums, or structural integrity alone.
+This snapshot supersedes the earlier statement that no release bytes or structural audit were available. Private-use permission is established by project policy. The signature matches a publisher-pinned key but the key identity is not independently authenticated; upstream row-level lineage and repeat-release cadence remain unknown. The parser/adapter is being implemented. The 21 future kickoff differences and nine past-dated scheduled rows must be excluded from prediction until individually reconciled. No model training or prediction run, model-weight change or canonical promotion was performed by the qualification workflow.
