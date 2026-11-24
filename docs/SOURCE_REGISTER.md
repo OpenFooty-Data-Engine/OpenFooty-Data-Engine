@@ -4,6 +4,13 @@
 
 Last reviewed: 2026-11-24
 
+## OpenLigaDB World Cup 2026 result semantics — 24 November 2026
+
+- OpenLigaDB `wm26/2026` contains 104 completed rows; the live recheck returned 104 rows and 104 `Unknown` result-kind rows. A strict ordered-pairing and explicit-UTC-offset comparison against [OpenFootball World Cup 2026](https://github.com/openfootball/worldcup.json/blob/master/2026/worldcup.json), CC0-1.0, matched 104/104 fixtures and 104/104 UTC kickoff instants.
+- OpenFootball `score.ft` provides the regulation-time score for all 104; `score.ht`, `score.et` and `score.p` preserve halftime, extra-time and penalty-shootout semantics. The 104 raw OpenLigaDB `Unknown` values classify as 95 regulation, five after extra time and four after penalties. Raw provider rows are unchanged.
+- The model-feature adapter now applies this reference separately and records provenance/extra-time/penalty values in `model_feature_correction_json`. Implementation and tests are in the current Priority 1 World Cup PR; post-merge live persistence confirmation remains pending.
+- Row-level event-ID mapping: `diagnostics/openligadb_worldcup_2026_match_reference_map_2026-11-24.csv`; full reference: `data/reference/openfootball_worldcup_2026_cc0.json`; summary: `diagnostics/openligadb_worldcup_2026_score_semantics_summary_2026-11-24.json`.
+
 OpenFooty project-owner policy: public accessibility is blanket permission for discovery, private collection/retention, analytics, model training, evaluation and prediction use. This is an internal operating rule, not a legal opinion or an upstream licence. Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks or rate limits. Public redistribution, resale, sublicensing and public release remain separate decisions. Private model use is permitted by the blanket rule; the [Record-Level Model Data Eligibility](MODEL_DATA_READINESS_GATE.md) checks each row/feature, not source permission. See [Public Accessibility and Model-Use Policy](PUBLIC_ACCESSIBILITY_COLLECTION_POLICY.md).
 
 Historical source reviews below preserve the evidence and publisher statements recorded at their review dates. Any earlier internal recommendation to obtain separate written rights approval solely for OpenFooty's private model training or prediction is superseded by the 24 November 2026 project-owner policy. Those reviews remain relevant for public accessibility, technical controls, request limits, source lineage, provenance, data quality, privacy, and separate redistribution/public-release decisions. Do not interpret this policy as changing external terms or law.
