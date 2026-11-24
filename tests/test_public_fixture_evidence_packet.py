@@ -21,7 +21,7 @@ PACKET = (
 def test_public_evidence_packet_has_unique_fixture_keys_and_valid_fields():
     packet = json.loads(PACKET.read_text(encoding="utf-8"))
     cases = packet["cases"]
-    assert len(cases) == 71
+    assert len(cases) == 72
 
     keys = []
     source_families = {}
@@ -81,7 +81,7 @@ def test_packet_has_expected_publisher_family_count_after_alias_grouping():
         for result in case["field_results"].values()
         for evidence in result.get("evidence", [])
     }
-    assert len(families) == 79
+    assert len(families) == 80
 
 
 
@@ -419,3 +419,47 @@ def test_v12_lineage_registry_keeps_afbraga_upstream_unknown():
     assert registry["scope"]["full_packet_case_count"] == 73
     assert registry["scope"]["full_packet_evidence_observation_count"] == 516
     assert registry["scope"]["sample_metrics_status"] == "baseline_before_v12_update_pending_offline_rebuild"
+
+
+def test_afalgarve_fixture_preserves_updated_and_superseded_schedule_dates():
+    packet = json.loads(PACKET.read_text(encoding="utf-8"))
+    case = next(
+        item for item in packet["cases"]
+        if item["fixture"]["home_team_name"] == "Lusitano FC VRSA"
+    )
+    assert case["fixture"]["away_team_name"] == "GD Lagoa"
+    fields = case["field_results"]
+    assert fields["home_team"]["outcome"] == "alias_only"
+    assert fields["away_team"]["outcome"] == "match"
+    assert fields["competition"]["outcome"] == "alias_only"
+    assert fields["country"]["outcome"] == "match"
+    assert fields["kickoff_utc"]["outcome"] == "match"
+    assert fields["status"]["outcome"] == "match"
+    assert fields["status"]["adjudication"] == "scheduled"
+    kickoff_evidence = fields["kickoff_utc"]["evidence"]
+    assert len(kickoff_evidence) == 3
+    assert kickoff_evidence[0]["event_context"]["kickoff_utc"] == "2026-11-21T15:00:00Z"
+    assert kickoff_evidence[2]["event_context"]["rescheduled_from_kickoff_utc"] == "2026-11-22T15:00:00Z"
+    assert kickoff_evidence[2]["event_context"]["rescheduled_to_kickoff_utc"] == "2026-11-21T15:00:00Z"
+    assert all(item["source_family_id"] == "unresolved:afalgarve" for item in kickoff_evidence)
+
+
+def test_v13_lineage_registry_keeps_afalgarve_upstream_unknown():
+    registry_path = (
+        Path(__file__).resolve().parents[1]
+        / "data" / "public_evidence" / "source_lineage_registry_2026-11-24_v13.json"
+    )
+    registry = json.loads(registry_path.read_text(encoding="utf-8"))
+    status = {
+        item["source_family_id"]: item["status"]
+        for item in registry["provider_independence"]
+    }
+    assert status["unresolved:afalgarve"] == "unknown"
+    inventory = {
+        item["source_family_id"]: item
+        for item in registry["source_family_inventory"]
+    }
+    assert inventory["unresolved:afalgarve"]["observation_count"] == 9
+    assert registry["scope"]["full_packet_case_count"] == 74
+    assert registry["scope"]["full_packet_evidence_observation_count"] == 525
+    assert registry["scope"]["sample_metrics_status"] == "baseline_before_v13_update_pending_offline_rebuild"
