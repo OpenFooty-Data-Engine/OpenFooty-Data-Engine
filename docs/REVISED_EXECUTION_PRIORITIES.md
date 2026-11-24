@@ -8,7 +8,7 @@
 
 ## Current project rule
 
-**Public accessibility = blanket permission** for private collection, retention, analysis, canonical ingestion, model training, evaluation and prediction. No per-source operation allowlist is required, and HELD/REJECTED/TECHNICAL_TEST_ONLY lifecycle labels do not block private use. Global/per-source ON/OFF switches remain operational controls; normal technical access boundaries and request limits must be respected. Data quality is handled at record/feature level: preserve missing values and uncertainty, and exclude only records that fail the specific operation's minimum data requirements. Public redistribution and commercial use remain separate from this private-use rule.
+**Public accessibility = blanket permission** for private collection, retention, analysis, canonical ingestion, model training, evaluation and prediction. No per-source operation allowlist is required, and HELD/REJECTED/TECHNICAL_TEST_ONLY lifecycle labels do not block private use. Global/per-source ON/OFF switches gate new network retrieval only; they do not block offline use of retained data. Normal technical access boundaries and request limits must be respected. Data quality is handled at record/feature level: preserve missing values and uncertainty, and exclude only records that fail the specific operation's minimum data requirements. Public redistribution and commercial use remain separate from this private-use rule.
 
 ## Execution principles
 
@@ -32,7 +32,7 @@ Evidence is recorded in [the 24 November qualification report](../diagnostics/11
 - No duplicate match IDs/natural keys, malformed CSV rows, invalid UTC kickoffs or missing critical match fields. Seven tested match-ID foreign-key relationships had zero orphans.
 - Current 2026/27 EPL slice: 380 matches (100 played, 280 scheduled). All 380 pairings match OpenLigaDB; all 100 played kickoffs match; 99/100 scores match. The one OpenLigaDB score conflict (Bournemouth 2-2 Brentford versus 2-1) is resolved by the official Premier League page in favour of 2-2.
 - Eleven upcoming fixtures for 23–29 November matched the official Premier League pairings and GMT kickoffs 11/11.
-- `model_readiness.training=true` and `model_readiness.prediction=true` for 11footy. The source is available for private model use; lifecycle labels are not permission holds.
+- All configured publicly accessible sources are enabled for private model use; source switches gate network retrieval only, and model-readiness fields are informational compatibility metadata rather than permission gates. 11footy's validated EPL slice is available for private model use; lifecycle labels are not permission holds.
 
 **Recorded limitations, not private-use holds:** the signing key identity is not independently authenticated; two release assets (`track-record.csv.gz`, `track-record.db`) are absent from the checksum manifest; upstream table/layer lineage is unknown; only one release is available; nine scheduled rows are past-dated and 21 future kickoff instants differ from OpenLigaDB. The publisher's CC BY-NC 4.0 licence remains non-commercial. Exclude `player_absences` and personal-data-heavy tables from the initial model feature set. A bounded archive parser is still an implementation task; no model weights were changed and no training/prediction run was performed by the qualification workflow.
 
