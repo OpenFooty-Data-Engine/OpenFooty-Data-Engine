@@ -38,14 +38,35 @@ Evidence is recorded in [the 24 November qualification report](../diagnostics/11
 
 ## Priority 1 — Resolve OpenLigaDB integrity defects
 
-**Tracking issues:** [#77](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/77), [#88](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/88), [#115](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/115)
+**Status: IN PROGRESS.** Do not advance to Priority 2 until issues #88 and #115 meet their acceptance criteria.  
+**Tracking:** [#77](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/77) (closed), [#88](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/88) (open), [#115](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/115) (open).
 
-1. **#77 — La Liga contamination and match 85382 event discrepancy.** Preserve all observations and conflicts; investigate the 140 out-of-roster records and the goal-event mismatch. Use publicly accessible observations for private analysis; no source-level status hold applies.
-2. **#88 — Official kickoff reconciliation.** Resolve all 240 clean ordered-pairing kickoff instants with explicit locale/time-zone evidence. Do not infer UTC from a displayed clock time.
-3. **#115 — Expanded competition reconciliation.** Audit roster, fixtures, kickoff, score and lifecycle evidence competition by competition. Add the newly observed Premier League score conflict for match 58120 (OpenLigaDB 2-1 versus 11footy 2-2; official Premier League confirms 2-2), the 32 past-dated not-finished UCL rows, and 10 past/current not-finished Premier League rows.
-4. **Current OpenLigaDB snapshot:** 1,276 rows across six competitions; 424 completed and 852 lifecycle-unknown; 810 future-kickoff candidates; zero duplicate source IDs or natural keys. The UCL endpoint has zero future candidates. Do not treat `matchIsFinished=false` as proof of scheduled status.
+### Live snapshot — 24 November 2026
 
-**Acceptance:** preserve conflicting source observations, correct or annotate confirmed errors, and make each row's identity, score, kickoff and lifecycle uncertainty explicit. A source is not held because of a lifecycle label; individual uncertain rows must not be represented as confirmed facts.
+The documented 2026 endpoints returned 1,492 rows across seven non-empty feeds (PL 380, Bundesliga 306, 2. Bundesliga 306, UCL 144, UEL 144, UECL 108, World Cup 104); the La Liga `la1` endpoint returned an empty array. Across the non-empty feeds: 600 finished, 892 not finished, 882 future timestamp candidates, ten past/current PL fixtures still flagged unfinished, zero duplicate source IDs/natural keys, zero missing UTC kickoff values, and 542 missing local `timeZoneID` identifiers. Missing `timeZoneID` does not mean missing UTC. Future candidates are not confirmed lifecycle states.
+
+See [live multi-competition audit](OPENLIGADB_COMPETITION_INTEGRITY_AUDIT_2026-11-24.md) and [machine-readable evidence](../diagnostics/openligadb_competition_reconciliation_2026-11-24.json).
+
+### Issue #77 — La Liga fixture identity: COMPLETE
+
+- All 380 retained provider observations have disjoint fixture-level outcomes: 240 verified La Liga pairings; one wrong La Liga identity (event 85382); 127 unresolved other-competition rows; 11 schedule-pairing mismatches; one provisional Eredivisie candidate (event 85670).
+- The 140 OpenFootball CC0 reference-only additions remain separate model-feature candidates: 32 explicit local-time strings with timezone unverified and 108 date-only rows. No UTC/timezone is inferred.
+- The adapter writes separate `provider_fixture_identity_audits` and `model_feature_fixture_additions`; raw provider observations are unchanged. PR #591 integrated the output; issue #77 is closed.
+
+### Issue #88 — La Liga kickoff verification: OPEN
+
+For the 240 verified ordered pairings: 77 actual kickoff instants verified, six schedule-only records and 157 with no kickoff evidence. Therefore 163/240 lack actual-kickoff verification. The live `la1/2026` endpoint returned an empty array on 24 November. Do not infer UTC or timezone for missing values.
+
+### Issue #115 — Expanded competition reconciliation: OPEN
+
+- **Premier League:** ten past/current fixtures still have `matchIsFinished=false`; the model-feature overlay carries their evidenced completed status/scores. A separate Bournemouth–Brentford 2–2 score correction is retained.
+- **UCL catalogue:** corrected shortcut `ucl` returns 144 unique IDs (72 completed, 72 future candidates), replacing the incomplete 32-row `ucl2026` response.
+- **UEFA result anomalies:** UCL event 87412, UEL event 87778 and UECL event 88290 have separate model-feature adjudications; raw duplicate/result rows remain unchanged.
+- **World Cup 2026:** 104/104 ordered fixtures and kickoff UTC instants cross-checked against OpenFootball CC0. Its `score.ft` supplies regulation-time features for all 104; raw `Unknown` rows remain unchanged and classify as 95 regulation, five after extra time and four after penalties. The overlay and tests are implemented; post-merge live persistence confirmation remains pending. See [World Cup reconciliation](OPENLIGADB_WORLDCUP_2026_RESULT_SEMANTICS_RECONCILIATION_2026-11-24.md).
+- **2. Bundesliga:** 162/306 exact kickoff instants verified; 144 remain unscheduled to exact times. DFL says the next exact scheduling round will be no later than calendar week 52, beginning 21 December 2026. Wait for publication; do not impute.
+- **Full UEFA audit:** the 396-match UCL/UEL/UECL fixture and kickoff reconciliation remains incomplete. The 11footy release assets could not be retrieved with the available download path during this run; this is a tooling/data-acquisition limitation, not a project permission hold. Continue with accessible public evidence and preserve source provenance.
+
+**Acceptance:** preserve raw observations; correct/annotate only evidence-backed values; keep identity, score, kickoff and lifecycle uncertainty explicit. No model weights changed and no prediction was run.
 
 ## Priority 2 — Qualify the next independent no-key source
 
