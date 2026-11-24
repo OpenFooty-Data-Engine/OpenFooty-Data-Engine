@@ -1,5 +1,8 @@
 # OpenLigaDB La Liga official fixture-pairing reconciliation — 2026-11-17
 
+> **Superseding project policy — 24 November 2026:** Public accessibility = blanket permission for private collection, analysis, training, evaluation and prediction. Historical instructions below not to use these observations for private training or prediction are superseded. The 140-row identity conflicts remain unresolved and must be represented as uncertain features/observations, not silently treated as confirmed La Liga fixtures.
+
+
 ## Scope
 
 This is a read-only comparison of the retained OpenLigaDB 2026-season `la1` observations against the official LALIGA EA SPORTS 2026/27 full-season calendar.
