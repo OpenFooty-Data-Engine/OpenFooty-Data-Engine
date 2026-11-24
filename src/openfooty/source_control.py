@@ -18,6 +18,7 @@ OPERATION_PERMISSION_KEYS = {
     "technical_evaluation": "technical_evaluation",
     "collection": "collection_retention",
     "quarantine_collection": "quarantine_retention",
+    "quarantine_retention": "quarantine_retention",
     "live_probe": "technical_evaluation",
     "refresh": "collection_retention",
     "download": "collection_retention",
@@ -167,7 +168,7 @@ def _operation_block(state: dict[str, Any], operation: str) -> tuple[str, str] |
             "SOURCE_STATUS_NOT_APPROVED",
             f"{state['source_id']} status {status} does not permit production collection/retention.",
         )
-    if operation == "quarantine_collection" and status not in QUARANTINE_STATUSES:
+    if operation in {"quarantine_collection", "quarantine_retention"} and status not in QUARANTINE_STATUSES:
         return (
             "SOURCE_STATUS_NOT_APPROVED",
             f"{state['source_id']} status {status} does not permit quarantine retention.",
