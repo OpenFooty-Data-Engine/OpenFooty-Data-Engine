@@ -19,7 +19,7 @@
       "source_type": "published_dataset_release",
       "control": {
         "enabled": true,
-        "rights_status": "MODEL_READINESS_PENDING_RELEASE_INTEGRITY_AND_UPSTREAM_PROVENANCE"
+        "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER"
       },
       "advertised_capabilities": [
         "fixtures",
@@ -103,11 +103,78 @@
           "status_mismatches": 55,
           "official_schedule_spotcheck_matchup_and_time_matches": "11/11",
           "note": "Cross-source differences are diagnostic only; no data was promoted or merged."
+        },
+        "latest_qualification_2026_11_24": {
+          "workflow_run_id": 45293405114,
+          "artifact_id": 14875825581,
+          "release_tag": "11footy-2026-11-10",
+          "asset": "england.premier-league.csv.zip",
+          "asset_bytes": 33832010,
+          "asset_sha256": "1611ac251fbb98f1abe4ea1a4e7b5f8dcd77906f7a6c1b57f62108d7b1c08d7f",
+          "publisher_manifest_match": true,
+          "github_release_digest_match": true,
+          "zip_crc": "PASS",
+          "csv_tables": 26,
+          "matches": 9880,
+          "seasons": 26,
+          "teams": 45,
+          "duplicate_match_ids": 0,
+          "duplicate_natural_keys": 0,
+          "invalid_utc_kickoffs": 0,
+          "missing_critical_match_fields": 0,
+          "tested_match_id_foreign_key_relationships": 7,
+          "orphan_match_ids": 0,
+          "current_season": {
+            "season": "2026/27",
+            "matches": 380,
+            "played": 100,
+            "scheduled": 280,
+            "scheduled_future_rows_after_2026_11_23": 271,
+            "past_dated_scheduled_rows": 9,
+            "missing_kickoffs": 0,
+            "missing_venues": 0
+          },
+          "openligadb_reconciliation": {
+            "pairings_matched": 380,
+            "kickoff_instants_exact": 359,
+            "kickoff_instants_different": 21,
+            "played_pairings_matched": 100,
+            "played_kickoffs_exact": 100,
+            "played_scores_matched": 99,
+            "score_conflict": {
+              "match_id": 58120,
+              "match": "AFC Bournemouth 2-2 Brentford",
+              "openligadb_score": "2-1",
+              "official_score": "2-2",
+              "official_source": "https://www.premierleague.com/en/match/2645225/bournemouth-vs-brentford/highlights"
+            }
+          },
+          "official_schedule_spotcheck": {
+            "fixtures": 11,
+            "pairings_matched": 11,
+            "kickoff_times_matched": 11,
+            "source_url": "https://www.premierleague.com/en/news/4675097/all-380-fixtures-for-the-202627-premier-league-season"
+          },
+          "signature": {
+            "latest_status": "not_verified_public_key_unavailable",
+            "prior_mathematical_check": "CRYPTOGRAPHICALLY_VALID_UNTRUSTED_SIGNER",
+            "fingerprint": "SHA256:EVCaZvE/5gajykcbJc24NjdMRNi7N260ZDODL5549mA",
+            "github_public_keys_endpoint_empty": true,
+            "tag_commit_signature_status": "unsigned"
+          },
+          "manifest_gaps": [
+            "track-record.csv.gz",
+            "track-record.db"
+          ],
+          "release_assets": 41,
+          "manifest_entries": 54,
+          "public_release_count": 1,
+          "upstream_lineage": "unknown at table/layer level"
         }
       },
       "implementation": {
-        "adapter": "No production collection adapter approved",
-        "qualification": "Release retrieval and structural audit workflow exists",
+        "adapter": "Bounded EPL archive parser not yet implemented; raw release and validation evidence retained.",
+        "qualification": "Private model-use enabled for the validated EPL slice; preserve source-native layers and exclude personal-data-heavy tables from initial features.",
         "canonical_ingestion": false
       },
       "access_restrictions": [
@@ -116,25 +183,25 @@
         "Personal-data-heavy tables excluded from initial qualification"
       ],
       "freshness": {
-        "status": "TECHNICAL_FIXTURE_SAMPLE_MATCHES_OFFICIAL; RELEASE_STALE",
-        "evidence": "11/11 sampled upcoming fixtures for 23–29 November matched the official Premier League schedule, but the release was built 10 November and still labels nine 21–22 November rows scheduled as of 23 November. Latest played result is 8 November. No second release is available."
+        "status": "HISTORICAL_DATA_USABLE; FUTURE_FIXTURE_ROWS_REQUIRE_ROW_LEVEL_REFRESH",
+        "evidence": "Release built 2026-11-10; one public release only. 271 current-season scheduled rows are future-dated after 23 Nov, but nine scheduled rows are already past-dated and 21 future kickoff instants differ from OpenLigaDB. Eleven 23–29 Nov upcoming fixtures matched the official Premier League schedule 11/11."
       },
       "provenance": {
-        "status": "PARTIAL; DATASET_OWNED_IDS_AND_UPSTREAM_LINEAGE_UNRESOLVED",
+        "status": "PARTIAL; SIGNATURE_IDENTITY_AND_UPSTREAM_LINEAGE_UNRESOLVED",
         "evidence": "The signed archive hash and release metadata are preserved. VDF 1 uses dataset-owned match IDs and supplies no upstream provider names or row-level source URLs. The detached Ed25519 signature is mathematically valid but signer identity is not independently authenticated. The manifest omits track-record.csv.gz and track-record.db. No second release is available to establish cadence."
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate. This is an operational quality/readiness hold, not a separate permission requirement."
+        "training": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "prediction": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "reason": "Public accessibility grants blanket permission for private collection, retention, analysis, training, evaluation and prediction. No lifecycle label or per-source operation allowlist blocks private use. Data quality, identity, freshness and missingness are evaluated per record/feature; preserve unknowns and conflicts. Public redistribution and commercial use remain separate and must respect the source's published licence."
       },
       "next_evidence": [
-        "Authenticate the publisher signing-key fingerprint through an independent channel.",
-        "Obtain table/layer-level upstream source and redistribution rights evidence.",
-        "Clarify why track-record.csv.gz and track-record.db are omitted from the signed SHA256SUMS manifest.",
-        "Obtain and compare a second public release to establish update cadence and current-season freshness.",
-        "Keep all 11footy data technical-test-only; do not promote or use for model training/prediction."
+        "Implement a bounded parser for the EPL archive that preserves matches, teams, team statistics, standings, events and shot layers with release/asset provenance.",
+        "Use only validated played matches and team-level features for initial private training; preserve nulls and keep publisher layers separate.",
+        "Use future fixtures only after row-level reconciliation with a current fixture source; do not use the nine past-dated scheduled rows or unresolved kickoff conflicts as confirmed future fixtures.",
+        "Exclude player_absences and personal-data-heavy tables from the initial model feature set.",
+        "Monitor for a later release; maintain the CC BY-NC non-commercial attribution boundary."
       ],
       "evidence_refs": [
         "docs/11FOOTY_QUALIFICATION_CONTROLS.md",
@@ -147,7 +214,7 @@
       "source_type": "candidate_dataset_or_aggregator",
       "control": {
         "enabled": true,
-        "rights_status": "HOLD_UPSTREAM_LINEAGE"
+        "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER"
       },
       "advertised_capabilities": [
         "football_data_compilation; exact competition and data-type scope requires source-specific verification"
@@ -183,10 +250,10 @@
         ]
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate. This is an operational quality/readiness hold, not a separate permission requirement."
+        "training": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "prediction": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "reason": "Public accessibility grants blanket permission for private collection, retention, analysis, training, evaluation and prediction. No lifecycle label or per-source operation allowlist blocks private use. Data quality, identity, freshness and missingness are evaluated per record/feature; preserve unknowns and conflicts. Public redistribution and commercial use remain separate and must respect the source's published licence."
       },
       "next_evidence": [
         "Identify upstream providers per competition and data type",
@@ -203,7 +270,7 @@
       "source_type": "research_dataset",
       "control": {
         "enabled": true,
-        "rights_status": "NONCOMMERCIAL_RESEARCH_SCOPE"
+        "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER"
       },
       "advertised_capabilities": [
         "competition_and_season_catalogue",
@@ -280,10 +347,10 @@
         ]
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate. This is an operational quality/readiness hold, not a separate permission requirement."
+        "training": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "prediction": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "reason": "Public accessibility grants blanket permission for private collection, retention, analysis, training, evaluation and prediction. No lifecycle label or per-source operation allowlist blocks private use. Data quality, identity, freshness and missingness are evaluated per record/feature; preserve unknowns and conflicts. Public redistribution and commercial use remain separate and must respect the source's published licence."
       },
       "next_evidence": [
         "Implement a resumable, competition-aware research downloader for every eligible StatsBomb open-data file category.",
@@ -304,7 +371,7 @@
       "source_type": "website_and_downloadable_data",
       "control": {
         "enabled": true,
-        "rights_status": "PROJECT_POLICY_PERMITS_PRIVATE_MODEL_USE; AUTOMATED_COLLECTION_AND_DATA_READINESS_LIMITS_REMAIN"
+        "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER"
       },
       "advertised_capabilities": [
         "completed_match_results",
@@ -382,10 +449,10 @@
         ]
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate. This is an operational quality/readiness hold, not a separate permission requirement."
+        "training": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "prediction": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "reason": "Public accessibility grants blanket permission for private collection, retention, analysis, training, evaluation and prediction. No lifecycle label or per-source operation allowlist blocks private use. Data quality, identity, freshness and missingness are evaluated per record/feature; preserve unknowns and conflicts. Public redistribution and commercial use remain separate and must respect the source's published licence."
       },
       "next_evidence": [
         "Keep this source out of upcoming-fixture discovery; assess separately for historical results only",
@@ -409,7 +476,7 @@
       "source_type": "aggregated_dataset",
       "control": {
         "enabled": true,
-        "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER; MODEL_READINESS_PENDING"
+        "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER"
       },
       "advertised_capabilities": [
         "fixtures_and_results_for_advertised_competition_catalogue",
@@ -660,10 +727,10 @@
         ]
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate. This is an operational quality/readiness hold, not a separate permission requirement."
+        "training": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "prediction": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "reason": "Public accessibility grants blanket permission for private collection, retention, analysis, training, evaluation and prediction. No lifecycle label or per-source operation allowlist blocks private use. Data quality, identity, freshness and missingness are evaluated per record/feature; preserve unknowns and conflicts. Public redistribution and commercial use remain separate and must respect the source's published licence."
       },
       "next_evidence": [
         "Run the integrated 17-target quarantine collector on the next scheduled window and retain raw payload SHA-256 hashes in its private artifact.",
@@ -686,7 +753,7 @@
       "source_type": "documented_api_candidate",
       "control": {
         "enabled": true,
-        "rights_status": "HOLD_UPSTREAM_IDENTITY_AND_DATA_RIGHTS"
+        "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER"
       },
       "advertised_capabilities": [
         "fixtures",
@@ -736,10 +803,10 @@
         "status": "UNKNOWN"
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate. This is an operational quality/readiness hold, not a separate permission requirement."
+        "training": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "prediction": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "reason": "Public accessibility grants blanket permission for private collection, retention, analysis, training, evaluation and prediction. No lifecycle label or per-source operation allowlist blocks private use. Data quality, identity, freshness and missingness are evaluated per record/feature; preserve unknowns and conflicts. Public redistribution and commercial use remain separate and must respect the source's published licence."
       },
       "next_evidence": [
         "Obtain maintainer-provided endpoint snapshots and lineage documentation",
@@ -757,7 +824,7 @@
       "source_type": "first_party_competition_api",
       "control": {
         "enabled": true,
-        "rights_status": "FIRST_PARTY_OFFICIAL_API; COLLECTION_AND_MODEL_GATES_PENDING"
+        "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER"
       },
       "advertised_capabilities": [
         "fixtures",
@@ -830,10 +897,10 @@
         "evidence": "UEFA-owned match API host; team IDs identify FAME namespace. FAME is an identifier/administration system, not yet proven to be the event-data origin for every field."
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate. This is an operational quality/readiness hold, not a separate permission requirement."
+        "training": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "prediction": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "reason": "Public accessibility grants blanket permission for private collection, retention, analysis, training, evaluation and prediction. No lifecycle label or per-source operation allowlist blocks private use. Data quality, identity, freshness and missingness are evaluated per record/feature; preserve unknowns and conflicts. Public redistribution and commercial use remain separate and must respect the source's published licence."
       },
       "next_evidence": [
         "Run live CI qualification with the source switch ON and OFF",
@@ -852,8 +919,8 @@
       "source_id": "voetbalinbelgie",
       "source_type": "independently_maintained_manual_reporting_publisher",
       "control": {
-        "enabled": false,
-        "rights_status": "HOLD_PUBLISHER_API_PERMISSION; AUTOMATED_COLLECTION_NOT_AUTHORIZED"
+        "enabled": true,
+        "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER"
       },
       "advertised_capabilities": [
         "Belgian amateur first_team_fixtures",
@@ -903,10 +970,10 @@
         "evidence": "Publisher states that volunteers manually maintain fixture/result data and that the site is not linked to football associations."
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate. This is an operational quality/readiness hold, not a separate permission requirement."
+        "training": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "prediction": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "reason": "Public accessibility grants blanket permission for private collection, retention, analysis, training, evaluation and prediction. No lifecycle label or per-source operation allowlist blocks private use. Data quality, identity, freshness and missingness are evaluated per record/feature; preserve unknowns and conflicts. Public redistribution and commercial use remain separate and must respect the source's published licence."
       },
       "next_evidence": [
         "Request the publisher's dedicated API access and written scope/quote at info@voetbalinbelgie.be.",
@@ -927,7 +994,7 @@
       "source_type": "independently_maintained_community_match_database",
       "control": {
         "enabled": true,
-        "rights_status": "PROJECT_POLICY_PERMITS_PRIVATE_MODEL_USE; DATA_QUALITY_READINESS_PENDING"
+        "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER"
       },
       "advertised_capabilities": [
         "fixtures",
@@ -1041,10 +1108,10 @@
         "evidence": "Publisher states registered users manually enter match data and third-party database imports are not used."
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate. This is an operational quality/readiness hold, not a separate permission requirement."
+        "training": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "prediction": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "reason": "Public accessibility grants blanket permission for private collection, retention, analysis, training, evaluation and prediction. No lifecycle label or per-source operation allowlist blocks private use. Data quality, identity, freshness and missingness are evaluated per record/feature; preserve unknowns and conflicts. Public redistribution and commercial use remain separate and must respect the source's published licence."
       },
       "next_evidence": [
         "Run hourly quarantine collection and compare raw hashes/freshness",
@@ -1070,7 +1137,7 @@
       "source_type": "documented_aggregator_api",
       "control": {
         "enabled": true,
-        "rights_status": "HOLD_PER_UPSTREAM_SOURCE_LICENCE_AND_CONFLICTING_FOTMOB_TERMS"
+        "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER"
       },
       "advertised_capabilities": [
         "fixtures",
@@ -1210,10 +1277,10 @@
         ]
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate. This is an operational quality/readiness hold, not a separate permission requirement."
+        "training": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "prediction": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "reason": "Public accessibility grants blanket permission for private collection, retention, analysis, training, evaluation and prediction. No lifecycle label or per-source operation allowlist blocks private use. Data quality, identity, freshness and missingness are evaluated per record/feature; preserve unknowns and conflicts. Public redistribution and commercial use remain separate and must respect the source's published licence."
       },
       "next_evidence": [
         "Clarify whether meta.total_count represents all season fixtures or the default current UTC window and validate pagination without exceeding public-demo limits.",
@@ -1235,7 +1302,7 @@
       "source_type": "public_domain_repository",
       "control": {
         "enabled": true,
-        "rights_status": "CC0_OPENFOOTBALL_SOURCE_FAMILY"
+        "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER"
       },
       "advertised_capabilities": [
         "current_season_fixtures",
@@ -1633,10 +1700,10 @@
         "evidence": "Source URL, retrieval timestamp, parser version 2, payload SHA-256 and stable generated fixture IDs are retained. OpenFootball supplies no provider-native source_record_id, per-row record_hash, venue or timezone in this sample; cross-source identity, schedule status and completeness remain under review."
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate. This is an operational quality/readiness hold, not a separate permission requirement."
+        "training": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "prediction": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "reason": "Public accessibility grants blanket permission for private collection, retention, analysis, training, evaluation and prediction. No lifecycle label or per-source operation allowlist blocks private use. Data quality, identity, freshness and missingness are evaluated per record/feature; preserve unknowns and conflicts. Public redistribution and commercial use remain separate and must respect the source's published licence."
       },
       "next_evidence": [
         "Recheck all configured 2026-27 file timestamps and result freshness",
@@ -1733,10 +1800,10 @@
         "evidence": "Vendor terms describe aggregation from public sources, original processing and licensed third-party providers; the reviewed docs do not establish per-record upstream lineage."
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "reason": "Public accessibility grants blanket private-use permission. Existing retained data may be analysed; new API collection is enabled for bounded manual qualification, with the free-tier quota and model data-readiness checks respected."
+        "training": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "prediction": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "reason": "Public accessibility grants blanket permission for private collection, retention, analysis, training, evaluation and prediction. No lifecycle label or per-source operation allowlist blocks private use. Data quality, identity, freshness and missingness are evaluated per record/feature; preserve unknowns and conflicts. Public redistribution and commercial use remain separate and must respect the source's published licence."
       },
       "next_evidence": [
         "Run bounded manual freshness and match-detail qualification using the existing user-owned key; stay within 100 requests/day and 10 requests/minute.",
@@ -1757,7 +1824,7 @@
       "source_type": "official_federation_schedule",
       "control": {
         "enabled": true,
-        "rights_status": "MANUAL_REFERENCE_ONLY; REUSE_RIGHTS_UNRESOLVED"
+        "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER"
       },
       "advertised_capabilities": [
         "2026/27 Segunda División fixture calendar",
@@ -1785,10 +1852,10 @@
         "status": "PUBLISHER_IDENTIFIED; REUSE_RIGHTS_UNRESOLVED"
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate. This is an operational quality/readiness hold, not a separate permission requirement."
+        "training": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "prediction": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "reason": "Public accessibility grants blanket permission for private collection, retention, analysis, training, evaluation and prediction. No lifecycle label or per-source operation allowlist blocks private use. Data quality, identity, freshness and missingness are evaluated per record/feature; preserve unknowns and conflicts. Public redistribution and commercial use remain separate and must respect the source's published licence."
       },
       "next_evidence": [
         "Obtain express reuse rights covering automated collection and retention",
@@ -1824,21 +1891,20 @@
         "status": "public_source_enabled_adapter_pending"
       },
       "access_restrictions": [
-        "Prior written authorization required for partial or complete reproduction These are source-published terms; they are not internal private-use blockers under the project-owner blanket public-accessibility policy.",
-        "Third-party data/statistics may be separately protected These are source-published terms; they are not internal private-use blockers under the project-owner blanket public-accessibility policy."
+        "Prior written authorization required for partial or complete reproduction",
+        "Third-party data/statistics may be separately protected"
       ],
       "freshness": {
         "status": "SCHEDULE_PUBLISHED; AUTOMATED_FRESHNESS_NOT_ESTABLISHED"
       },
       "provenance": {
-        "status": "PUBLISHER_IDENTIFIED; PRIVATE_USE_PERMITTED_BY_PROJECT_POLICY; ROW_LEVEL_LINEAGE_UNVERIFIED",
-        "evidence": " Public accessibility grants blanket private-use permission under the project-owner policy; source-published reuse restrictions are not treated as internal private-use blockers. Technical lineage and fixture-quality validation remain outstanding."
+        "status": "PUBLISHER_IDENTIFIED; REUSE_PERMISSION_MISSING"
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "reason": "Private collection, analysis, training, evaluation and prediction are permitted by the project-owner blanket public-accessibility policy. Adapter implementation and data-quality readiness determine when observations are technically usable; no separate source-operation permission is required."
+        "training": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "prediction": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "reason": "Public accessibility grants blanket permission for private collection, retention, analysis, training, evaluation and prediction. No lifecycle label or per-source operation allowlist blocks private use. Data quality, identity, freshness and missingness are evaluated per record/feature; preserve unknowns and conflicts. Public redistribution and commercial use remain separate and must respect the source's published licence."
       },
       "next_evidence": [
         "Implement bounded collection from the publicly accessible source using its normal public access path.",
@@ -1872,21 +1938,20 @@
         "status": "public_source_enabled_adapter_pending"
       },
       "access_restrictions": [
-        "LFP site terms prohibit reproduction without prior written authorization These are source-published terms; they are not internal private-use blockers under the project-owner blanket public-accessibility policy.",
-        "Personal consultation is not a data-reuse licence These are source-published terms; they are not internal private-use blockers under the project-owner blanket public-accessibility policy."
+        "LFP site terms prohibit reproduction without prior written authorization",
+        "Personal consultation is not a data-reuse licence"
       ],
       "freshness": {
         "status": "SCHEDULE_PUBLISHED; AUTOMATED_FRESHNESS_NOT_ESTABLISHED"
       },
       "provenance": {
-        "status": "PUBLISHER_IDENTIFIED; PRIVATE_USE_PERMITTED_BY_PROJECT_POLICY; ROW_LEVEL_LINEAGE_UNVERIFIED",
-        "evidence": " Public accessibility grants blanket private-use permission under the project-owner policy; source-published reuse restrictions are not treated as internal private-use blockers. Technical lineage and fixture-quality validation remain outstanding."
+        "status": "PUBLISHER_IDENTIFIED; REUSE_PERMISSION_MISSING"
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "reason": "Private collection, analysis, training, evaluation and prediction are permitted by the project-owner blanket public-accessibility policy. Adapter implementation and data-quality readiness determine when observations are technically usable; no separate source-operation permission is required."
+        "training": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "prediction": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "reason": "Public accessibility grants blanket permission for private collection, retention, analysis, training, evaluation and prediction. No lifecycle label or per-source operation allowlist blocks private use. Data quality, identity, freshness and missingness are evaluated per record/feature; preserve unknowns and conflicts. Public redistribution and commercial use remain separate and must respect the source's published licence."
       },
       "next_evidence": [
         "Implement bounded collection from the publicly accessible source using its normal public access path.",
@@ -1933,13 +1998,12 @@
             "venue_comparison": "Not assessed for all five in this bounded spot-check"
           },
           "observed_difference": "OpenFootAPI timestamps are UTC; the official SPL schedule presents local Saudi times. All five converted local times matched the official schedule.",
-          "decision": "SAMPLE_FIXTURES_RECONCILED; LIMITED_SAMPLE_ONLY",
+          "decision": "SAMPLE_FIXTURES_RECONCILED; NOT A SOURCE RIGHTS APPROVAL",
           "limits": [
             "Five rows are a preview sample, not a complete schedule.",
             "The OpenFootAPI provider labels the underlying feed FotMob Unlicensed-Beta; no upstream consent instrument was supplied.",
             "SPL terms still require explicit written permission for automated collection and reuse.",
-            "No official fixture rows were copied into canonical storage; no automated requests were made to SPL.",
-            "Five rows are a preview sample, not a complete schedule; this is not full-season data-quality qualification."
+            "No official fixture rows were copied into canonical storage; no automated requests were made to SPL."
           ]
         }
       },
@@ -1950,23 +2014,23 @@
         "status": "public_source_enabled_adapter_pending"
       },
       "access_restrictions": [
-        "Explicit written permission required for automated systems under SPL website terms These are source-published terms; they are not internal private-use blockers under the project-owner blanket public-accessibility policy.",
-        "Prior written consent required for copying, reproduction, distribution or derivative works These are source-published terms; they are not internal private-use blockers under the project-owner blanket public-accessibility policy.",
-        "SPL disclaims accuracy/completeness warranties These are source-published terms; they are not internal private-use blockers under the project-owner blanket public-accessibility policy."
+        "Explicit written permission required for automated systems under SPL website terms",
+        "Prior written consent required for copying, reproduction, distribution or derivative works",
+        "SPL disclaims accuracy/completeness warranties"
       ],
       "freshness": {
         "status": "OFFICIAL_REVISED_SCHEDULE_PUBLISHED; FIVE_FIXTURE_SPOT_CHECK_MATCHED",
         "evidence": "The official SPL revised calendar covers MW13–21 from 26 Nov 2026 to 30 Jan 2027. A manual comparison of five OpenFootAPI MW13 sample rows matched all five matchups and local kickoff times; this does not establish full-season completeness or reuse rights."
       },
       "provenance": {
-        "status": "PUBLISHER_IDENTIFIED; PRIVATE_USE_PERMITTED_BY_PROJECT_POLICY; ROW_LEVEL_LINEAGE_UNVERIFIED",
-        "evidence": "Official SPL schedule and revised PDF are identified. Five OpenFootAPI sample rows matched the official MW13 schedule, but the aggregator's underlying feed is labelled FotMob Unlicensed-Beta and the SPL terms require written permission for automated collection/reuse. No row-level provider permission evidence exists. Public accessibility grants blanket private-use permission under the project-owner policy; source-published reuse restrictions are not treated as internal private-use blockers. Technical lineage and fixture-quality validation remain outstanding."
+        "status": "OFFICIAL_PUBLISHER_IDENTIFIED; ROW_LEVEL_REUSE_PERMISSION_MISSING",
+        "evidence": "Official SPL schedule and revised PDF are identified. Five OpenFootAPI sample rows matched the official MW13 schedule, but the aggregator's underlying feed is labelled FotMob Unlicensed-Beta and the SPL terms require written permission for automated collection/reuse. No row-level provider permission evidence exists."
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "reason": "Private collection, analysis, training, evaluation and prediction are permitted by the project-owner blanket public-accessibility policy. Adapter implementation and data-quality readiness determine when observations are technically usable; no separate source-operation permission is required."
+        "training": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "prediction": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "reason": "Public accessibility grants blanket permission for private collection, retention, analysis, training, evaluation and prediction. No lifecycle label or per-source operation allowlist blocks private use. Data quality, identity, freshness and missingness are evaluated per record/feature; preserve unknowns and conflicts. Public redistribution and commercial use remain separate and must respect the source's published licence."
       },
       "next_evidence": [
         "Implement bounded collection from the publicly accessible source using its normal public access path.",
@@ -1984,7 +2048,7 @@
       "source_type": "confederation_qualifier_schedule",
       "control": {
         "enabled": true,
-        "rights_status": "QUALIFIER_REFERENCE_ONLY; FINALS_FIXTURES_AND_REUSE_RIGHTS_UNRESOLVED"
+        "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER"
       },
       "advertised_capabilities": [
         "AFCON 2027 qualifier groups",
@@ -2043,10 +2107,10 @@
         "status": "PUBLISHER_IDENTIFIED; FINALS_MATCH_SCHEDULE_NOT_YET_PUBLISHED; REUSE_RIGHTS_UNRESOLVED"
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate. This is an operational quality/readiness hold, not a separate permission requirement."
+        "training": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "prediction": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "reason": "Public accessibility grants blanket permission for private collection, retention, analysis, training, evaluation and prediction. No lifecycle label or per-source operation allowlist blocks private use. Data quality, identity, freshness and missingness are evaluated per record/feature; preserve unknowns and conflicts. Public redistribution and commercial use remain separate and must respect the source's published licence."
       },
       "next_evidence": [
         "Monitor CAF for final draw date/location in March 2027.",
@@ -2064,7 +2128,7 @@
       "source_type": "sports_data_api",
       "control": {
         "enabled": true,
-        "rights_status": "FREE_PLAN_NON_COMMERCIAL; ATTRIBUTION_REQUIRED; UPSTREAM_RIGHTS_UNRESOLVED; DISCOVERY_ONLY"
+        "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER"
       },
       "advertised_capabilities": [
         "fixtures",
@@ -2106,10 +2170,10 @@
         ]
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate. This is an operational quality/readiness hold, not a separate permission requirement."
+        "training": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "prediction": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "reason": "Public accessibility grants blanket permission for private collection, retention, analysis, training, evaluation and prediction. No lifecycle label or per-source operation allowlist blocks private use. Data quality, identity, freshness and missingness are evaluated per record/feature; preserve unknowns and conflicts. Public redistribution and commercial use remain separate and must respect the source's published licence."
       },
       "next_evidence": [
         "Obtain a user-authorized free API key without sharing it in chat",
@@ -2130,7 +2194,7 @@
       "source_type": "community_sports_data_api",
       "control": {
         "enabled": true,
-        "rights_status": "API_CONTENT_COPY_MODIFY_ALLOWED_SUBJECT_TO_THIRD_PARTY_RIGHTS; API_FOOTBALL_UPSTREAM_RIGHTS_UNRESOLVED; UPSTREAM_LINEAGE_UNRESOLVED; TECHNICAL_TEST_ONLY"
+        "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER"
       },
       "advertised_capabilities": [
         "fixtures",
@@ -2230,10 +2294,10 @@
         ]
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate. This is an operational quality/readiness hold, not a separate permission requirement."
+        "training": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "prediction": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "reason": "Public accessibility grants blanket permission for private collection, retention, analysis, training, evaluation and prediction. No lifecycle label or per-source operation allowlist blocks private use. Data quality, identity, freshness and missingness are evaluated per record/feature; preserve unknowns and conflicts. Public redistribution and commercial use remain separate and must respect the source's published licence."
       },
       "next_evidence": [
         "Establish record-level upstream source and rights",
@@ -2259,7 +2323,7 @@
       "source_type": "anonymous_public_beta_api",
       "control": {
         "enabled": true,
-        "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER; MODEL_READINESS_PENDING"
+        "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER"
       },
       "advertised_capabilities": [
         "fixtures",
@@ -2431,10 +2495,10 @@
         ]
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate. This is an operational quality/readiness hold, not a separate permission requirement."
+        "training": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "prediction": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "reason": "Public accessibility grants blanket permission for private collection, retention, analysis, training, evaluation and prediction. No lifecycle label or per-source operation allowlist blocks private use. Data quality, identity, freshness and missingness are evaluated per record/feature; preserve unknowns and conflicts. Public redistribution and commercial use remain separate and must respect the source's published licence."
       },
       "next_evidence": [
         "Run the daily Saudi quarantine workflow and preserve raw response SHA-256, usage counters and response headers.",
@@ -2455,7 +2519,7 @@
       "source_type": "public_scoreboard_api",
       "control": {
         "enabled": true,
-        "rights_status": "PROJECT_POLICY_PERMITS_PRIVATE_MODEL_USE; COMPETITION_SCOPED_DATA_QUALITY_PENDING"
+        "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER"
       },
       "advertised_capabilities": [
         "fixtures",
@@ -2526,10 +2590,10 @@
         "evidence": "Adapter preserves ESPN event ID, league slug, request URL, UTC kickoff, team IDs, venue, status type and retrieval timestamp."
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate. This is an operational quality/readiness hold, not a separate permission requirement."
+        "training": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "prediction": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "reason": "Public accessibility grants blanket permission for private collection, retention, analysis, training, evaluation and prediction. No lifecycle label or per-source operation allowlist blocks private use. Data quality, identity, freshness and missingness are evaluated per record/feature; preserve unknowns and conflicts. Public redistribution and commercial use remain separate and must respect the source's published licence."
       },
       "next_evidence": [
         "Inspect the first daily quarantine artifact and confirm it establishes the baseline.",
@@ -2554,7 +2618,7 @@
       "source_type": "public_github_fixture_mirror",
       "control": {
         "enabled": true,
-        "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER; MODEL_READINESS_PENDING"
+        "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER"
       },
       "advertised_capabilities": [
         "fixtures",
@@ -2616,10 +2680,10 @@
         "evidence": "README identifies official Fantasy SPL API as upstream. MIT covers code; data notice attributes underlying data to league/providers. Raw CSV and manifest hashes are retained."
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate. This is an operational quality/readiness hold, not a separate permission requirement."
+        "training": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "prediction": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "reason": "Public accessibility grants blanket permission for private collection, retention, analysis, training, evaluation and prediction. No lifecycle label or per-source operation allowlist blocks private use. Data quality, identity, freshness and missingness are evaluated per record/feature; preserve unknowns and conflicts. Public redistribution and commercial use remain separate and must respect the source's published licence."
       },
       "next_evidence": [
         "Inspect first scheduled artifact and verify both payload hashes.",
@@ -2637,13 +2701,13 @@
   ],
   "global_safety_rules": [
     "Public accessibility is blanket project permission for private collection, retention, analytics, feature engineering, model training, evaluation and prediction.",
-    "Private model use requires data-quality readiness and leakage prevention; no source-specific operation allowlist is required.",
-    "Public redistribution, resale, sublicensing and public release remain separate activities requiring separate approval.",
+    "No per-source operation allowlist, HELD/REJECTED lifecycle label or model_readiness flag blocks private use.",
+    "Global/per-source ON/OFF switches gate new network retrieval only; they do not block offline use of retained data.",
+    "Public redistribution, resale, sublicensing, public release and commercial use remain separate decisions subject to applicable publisher terms.",
     "Never bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks or rate limits.",
-    "Public accessibility grants blanket private-use permission. Global/per-source switches, hard holds, technical access boundaries and applicable data-readiness gates still apply.",
     "Advertised capability is never counted as observed or validated coverage.",
     "A source-family mirror or aggregator is not independent corroboration of its upstream source.",
-    "Unknown, held, stale, conflicting or unverified observations do not enter model runs or canonical prediction inputs.",
+    "Unknown, stale, conflicting or unverified observations remain available as evidence; validate each record/feature and exclude only rows that fail that specific calculation's requirements. Never represent an unknown value as confirmed.",
     "No model weights are changed and no production prediction behavior is changed by this matrix."
   ],
   "p1_acceptance": {
