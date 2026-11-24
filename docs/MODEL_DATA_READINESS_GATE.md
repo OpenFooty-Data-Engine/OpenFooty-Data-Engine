@@ -49,7 +49,7 @@ A selected future fixture can be predicted only when its ordered home/away pairi
 
 ## Player availability and personal data
 
-Do not include player_absences or other personal-data-heavy tables in the initial 11footy feature set. Add player-level availability only after a separate necessity/privacy and rights review, and only with appropriately public, relevant information.
+Do not include player_absences or other personal-data-heavy tables in the initial 11footy feature set. Add player-level availability only after a separate necessity/privacy review, and only with appropriately public, relevant information.
 
 ## Required model-run report
 
@@ -63,4 +63,4 @@ Every training/evaluation/prediction run should record:
 - feature-level coverage denominators and source conflicts;
 - model version, unchanged/changed weight configuration, calibration metrics and evaluation window.
 
-**Decision rule:** source-specific rights and lifecycle permission must pass first; record/feature quality is then decided per record. Neither gate substitutes for the other.
+**Decision rule:** public accessibility grants blanket permission for private internal use under the project-owner rule. Do not apply a separate source-specific permission or lifecycle-label gate to those private activities. Technical access controls and applicable law remain in force; record/feature quality, provenance, freshness, identity and leakage checks independently determine which rows/features may be used. Public redistribution and commercial use remain separate.
