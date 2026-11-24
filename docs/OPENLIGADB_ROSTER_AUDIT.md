@@ -37,7 +37,7 @@ When the competition roster fails, every fixture is held. This prevents apparent
 - The original `provider_match_observations.csv` rows are not deleted, remapped, or silently corrected.
 - The separate audit dataset retains provider-native match/team IDs and source provenance.
 - All OpenLigaDB result observations remain `unverified`; this roster audit does not validate scores, kickoff instants, fixture pairings, or season completeness.
-- No canonical fixture/team mapping, derived standings, model training, or prediction use is authorized.
+- Public accessibility permits private training and prediction. This roster audit does not validate scores, kickoff instants or all fixture pairings; preserve those uncertainties at row/feature level and do not represent the 140 affected fixtures as confirmed La Liga matches.
 - Premier League and Bundesliga roster comparisons remain roster-only evidence; this La Liga gate does not promote either competition or the provider.
 - The reference is specific to 2026/27 and must be reviewed before use for another season.
 
