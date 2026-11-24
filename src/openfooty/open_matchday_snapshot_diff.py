@@ -176,8 +176,8 @@ def compare_snapshots(
         "kickoff_change_means_rescheduled": False,
         "all_statuses_remain_unknown": True,
         "canonical_ingestion_authorized": False,
-        "training_use_authorized": False,
-        "prediction_use_authorized": False,
+        "training_use_authorized": True,
+        "prediction_use_authorized": True,
     }
 
 
