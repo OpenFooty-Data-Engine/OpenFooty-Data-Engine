@@ -146,16 +146,16 @@ def test_network_switch_does_not_replace_offline_activity_permission(tmp_path):
     assert result["authorized"] is True
 
 
-def test_model_readiness_is_an_additional_gate(tmp_path):
+def test_model_readiness_is_informational_not_a_permission_gate(tmp_path):
     path = write_controls(tmp_path, {
         "not-ready": source(readiness={"training": False, "prediction": False}),
     })
-    with pytest.raises(ActivityGateError, match="not marked ready"):
-        require_records_activity(
-            [{"record_id": "a", "source_id": "not-ready"}],
-            "training",
-            control_path=str(path),
-        )
+    result = require_records_activity(
+        [{"record_id": "a", "source_id": "not-ready"}],
+        "training",
+        control_path=str(path),
+    )
+    assert result["authorized"] is True
 
 
 def test_quarantine_only_source_cannot_enter_model_activity(tmp_path):
