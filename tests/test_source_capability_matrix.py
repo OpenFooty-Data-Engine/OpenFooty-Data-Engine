@@ -172,6 +172,10 @@ def test_held_and_discovered_sources_are_not_model_use_eligible():
 
     controls = load_strict_json(CONTROLS_PATH)
     for source_id in ("saudi_pro_league", "caf_afcon_2027", "sportstatsapi-saudi"):
+        source = controls["sources"][source_id]
+        assert source["status"] in {"HELD", "DISCOVERED"}
+        assert source["activity_permissions"]["training"] is False
+        assert source["activity_permissions"]["prediction"] is False
         assert not operation_is_allowed(source_id, "training", path=CONTROLS_PATH)
         assert not operation_is_allowed(source_id, "prediction", path=CONTROLS_PATH)
 
