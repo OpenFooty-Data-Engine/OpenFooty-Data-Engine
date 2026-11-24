@@ -8,5 +8,5 @@
     "openligadb",
     "openfootball"
   ],
-  "reason": "Only OpenLigaDB (ODbL 1.0) and OpenFootball (CC0 1.0) have explicit source-specific private model-use permission in the current registry. Prediction integration remains disabled until stored-fixture lookup, model execution and record/feature quality gates are implemented. Other sources are excluded until their exact upstream terms authorize the intended activity. Public accessibility alone is not permission."
+  "reason": "Public accessibility = blanket permission for private internal use under the project rule. Only OpenLigaDB and OpenFootball football.json are currently listed as operationally model-ready because their lifecycle and model_readiness gates pass. Other public sources remain excluded from prediction until technical access, fixture identity, freshness, provenance and record/feature quality gates pass. Integration remains disabled until stored-fixture lookup, collection handling and model execution are implemented."
 }
