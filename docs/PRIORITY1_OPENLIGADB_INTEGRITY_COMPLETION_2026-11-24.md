@@ -28,7 +28,9 @@ The 2026/27 `la1` provider snapshot contains 380 rows.
 
 The four unexpected provider clubs are AFC Ajax, AZ Alkmaar, Excelsior Rotterdam and SC Cambuur. The four official La Liga clubs absent from the provider roster are Athletic Club, Atlético de Madrid, CA Osasuna and FC Barcelona. The official calendar contains 140 La Liga fixture pairings absent from this provider snapshot.
 
-The 140 provider-native event IDs are recorded in [the fixture identity overlay](../data/corrections/openligadb_laliga_fixture_identity_overlay_2026-11-24.json). All raw provider observations are retained. The 240 fixture-level identity matches remain available for private analysis and model features subject to field-level kickoff/result validation; the 140 Dutch-team rows are not classified as La Liga fixtures and are not silently reassigned to another competition.
+The 140 provider-native event IDs are recorded in [the fixture identity overlay](../data/corrections/openligadb_laliga_fixture_identity_overlay_2026-11-24.json). Their disjoint outcomes are: one wrong La Liga fixture identity (event 85382), 127 unresolved other-competition rows, 11 schedule-pairing mismatches and one provisional Eredivisie candidate (event 85670). All raw provider observations are retained. The 240 verified La Liga pairings remain available for private analysis and model features subject to field-level kickoff/result validation; no out-of-roster row is silently reassigned.
+
+The OpenLigaDB adapter now writes 380 separate `provider_fixture_identity_audits` and 140 separate `model_feature_fixture_additions` from the OpenFootball España CC0 reference. Of those 140 candidate additions, 32 have explicit local-time strings with timezone unverified and 108 are date-only. No UTC conversion is performed, and the reference-only candidates are not merged into raw OpenLigaDB observations. See the [detailed 140-row identity report](OPENLIGADB_LALIGA_140_IDENTITY_RECONCILIATION_2026-11-24.md).
 
 ### Kickoff audit
 
