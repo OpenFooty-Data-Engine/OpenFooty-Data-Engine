@@ -927,8 +927,9 @@ def probe_source(source_id: str, output_dir: Path, *, opener: Callable = urlopen
 def audit_football_data_csv(csv_path: Path, output_dir: Path, *,
                             control_path: str | Path | None = None) -> dict:
     """Qualify a user-supplied local CSV without making any provider request."""
+    control = control_path or source_control.CONFIG_PATH
     source_control.require_source_operation(
-        "football-data-co-uk", "qualification", path=control_path or source_control.CONFIG_PATH
+        "football-data-co-uk", "local_audit", path=control
     )
     if not csv_path.is_file():
         raise FileNotFoundError(csv_path)
@@ -941,12 +942,15 @@ def audit_football_data_csv(csv_path: Path, output_dir: Path, *,
         "report_id": "football_data_local_csv_qualification",
         "generated_at_utc": utc_now(), "source_id": "football-data-co-uk",
         "operation": "local_file_qualification", "provider_requests_attempted": 0,
+        "source_permissions": source_control.source_permission_snapshot(
+            "football-data-co-uk", path=control
+        ),
         "input_file_name": csv_path.name, "row_count": count, "columns": columns,
         "decision": "LOCAL_FILE_STRUCTURALLY_READ" if count and columns else "LOCAL_FILE_EMPTY_OR_INVALID",
         "canonical_ingestion": False, "model_use_authorized": False,
         "limitations": [
             "The file was supplied locally; no automated download was performed.",
-            "Written permission is still required for automated collection and model-training use under the configured source policy.",
+            "The source is limited to bounded local technical evaluation; collection, retention, canonical ingestion, analytics, training, evaluation and prediction are not approved.",
             "This report validates only CSV readability, not the truth or completeness of match observations.",
         ],
     }
