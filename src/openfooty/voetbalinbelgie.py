@@ -210,6 +210,9 @@ def collect_schedule(
         "scheduled_count": sum(item["status"] == "scheduled" for item in fixtures),
         "completed_count": sum(item["status"] == "completed" for item in fixtures),
         "fixtures": fixtures,
+        "source_permissions": source_control.source_permission_snapshot(
+            SOURCE_ID, path=control_path
+        ),
         "canonical_ingestion": False,
         "prediction_use_authorized": False,
         "training_use_authorized": False,
@@ -224,6 +227,9 @@ def collect_schedule(
         "fixture_count": len(fixtures),
         "raw_sha256": raw_hash,
         "output": str(output / "fixtures.json"),
+        "source_permissions": source_control.source_permission_snapshot(
+            SOURCE_ID, path=control_path
+        ),
         "canonical_ingestion": False,
         "prediction_use_authorized": False,
         "training_use_authorized": False,
