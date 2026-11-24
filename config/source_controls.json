@@ -412,8 +412,8 @@
     },
     "sportsapipro": {
       "enabled": false,
-      "rights_status": "USER_REQUESTED_NO_CONTACT_OR_API_CALLS",
-      "notes": "Layer 4 scope: preserve source-native values, unknowns and conflicts. No source promotion on a green test alone; source rights, upstream lineage, freshness, timezone, lifecycle and independent reconciliation must be evidenced before expanding operations.",
+      "rights_status": "USER_REQUESTED_NO_CONTACT",
+      "notes": "Do not contact SportsAPI Pro. Zero source families are technically verified independent; no account, token, API call or outreach is permitted.",
       "status": "HELD",
       "approved_use_scope": "Held. No contact, API call, account creation or credential access.",
       "source_register": {
@@ -500,7 +500,7 @@
     "voetbalinbelgie": {
       "enabled": false,
       "rights_status": "PUBLISHER_API_PERMISSION_UNRESOLVED; AUTOMATED_COLLECTION_NOT_AUTHORIZED",
-      "notes": "Layer 4 scope: preserve source-native values, unknowns and conflicts. No source promotion on a green test alone; source rights, upstream lineage, freshness, timezone, lifecycle and independent reconciliation must be evidenced before expanding operations.",
+      "notes": "Publisher API permission and the dedicated API key remain unresolved; no automated collection or persistent fixture storage.",
       "status": "ASSESSMENT_REQUIRED",
       "approved_use_scope": "Qualification/permission follow-up only; publisher permission is required before any collection.",
       "source_register": {
@@ -770,7 +770,7 @@
     },
     "thesportsdb": {
       "enabled": true,
-      "rights_status": "API_FOOTBALL_UPSTREAM_RIGHTS_UNRESOLVED; TIMEZONE_OFFSET_MISSING; QUALIFICATION_ONLY",
+      "rights_status": "UPSTREAM_LINEAGE_UNRESOLVED; API_FOOTBALL_UPSTREAM_RIGHTS_UNRESOLVED; TIMEZONE_OFFSET_MISSING; QUALIFICATION_ONLY",
       "notes": "Qualification-only. The observed Brentford v Everton next-event record matched the official schedule but exposed idAPIfootball and no timezone offset; upstream rights remain unresolved.",
       "status": "TECHNICAL_TEST_ONLY",
       "approved_use_scope": "Qualification only. Its free next-event endpoint is limited; API-Football upstream rights and timezone semantics remain unresolved. No production ingestion, canonical promotion, training, prediction or redistribution.",
