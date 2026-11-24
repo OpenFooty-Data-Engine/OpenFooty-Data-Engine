@@ -1,5 +1,13 @@
 # Collection Operations
 
+## Current source and schedule decision — 25 November 2026
+
+- OpenLigaDB is **retired for new collection**. The source switch is OFF. Both the combined collector and the dedicated OpenLigaDB workflow must skip all new OpenLigaDB requests. Preserve the existing provider observations, hashes and correction overlays unchanged.
+- ESPN's separate daily quarantine workflow is scheduled at `40 22 * * *` UTC (01:40 EAT). Its adapter now covers five qualified competitions. Inspect the natural artifact; do not manually dispatch or use an empty/partial run as proof of coverage.
+- The combined daily workflow still collects OpenFootball and builds the coverage/run reports. Other narrow Saudi quarantine collectors retain their individual source gates and must be assessed on freshness and status quality.
+- On 24 November, GitHub delivered the five scheduled collection workflows 46–52 minutes after the intended 01:40 EAT time. On 25 November, the scheduled start has passed but the expected delivery window has not yet elapsed at the time of this checkpoint. Do not declare a missed run until the delay window has passed and the actual run history is inspected.
+- Daily collection and the authoritative test/lint gate are being migrated to CircleCI to reduce GitHub-hosted Actions minute consumption. Do not disable the GitHub schedules until CircleCI's real scheduled run, source artifacts and report publication have been verified. See [Issue #654](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/654).
+
 ## Scheduled collection
 
 GitHub Actions workflow: `.github/workflows/collect-football-data.yml`
@@ -11,7 +19,7 @@ GitHub Actions workflow: `.github/workflows/collect-football-data.yml`
 - Uses the configured OpenFootball 2026/27 candidate catalogue.
 - Performs a shallow public Git clone; no sports API key or GitHub API token is required.
 - Retries transient Git transport/process failures up to three total attempts per Git command, with bounded 1- and 2-second delays; permanent validation/parser failures are not retried.
-- Uses a shared concurrency group so scheduled and manually triggered runs do not overlap; OpenLigaDB's persisted change-marker state and observation CSV are restored from the Actions cache to avoid full-season refetches when markers are unchanged.
+- Uses a shared concurrency group so scheduled and manually triggered runs do not overlap. OpenLigaDB retrieval is currently disabled by the source-control switch; its historical cache and observations remain available but no new requests should be made.
 - Writes normalized CSV files under `data/processed/`.
 - Derives provisional standings and team-performance snapshots from completed results.
 - Uploads the normalized CSV files and `collection_audit.json` as a workflow artifact retained for 90 days.
@@ -109,11 +117,11 @@ The eight configured 2026/27 domestic league files are the Premier League, Champ
 
 ## OpenLigaDB public API observations
 
-The scheduled **Collect Football Data** workflow now runs the OpenLigaDB no-key API adapter after the OpenFootball collection. It polls one documented current-group change marker per available league each daily run and retrieves the full season payload only when that marker changes. The weekly qualification probe separately inspects the full candidate season payloads. This keeps routine API polling conservative. The workflow caches both `data/cache/openligadb_state.json` and `data/processed/provider_match_observations.csv` across runs, then uploads the provider-native observations with the other CSV artifacts for 90 days.
+Historical note (superseded 25 November 2026): the scheduled **Collect Football Data** workflow previously ran the OpenLigaDB no-key API adapter after OpenFootball. OpenLigaDB is now retired for new collection and its source switch is OFF. Historical provider observations and cache files remain preserved; do not request new OpenLigaDB records.
 
 The OpenLigaDB output is deliberately separate from canonical `fixtures.csv` and `results.csv`. Its raw result payloads, provider-native team IDs and match IDs, result-type catalogue, source URL, retrieval time and hash are retained in `provider_match_observations.csv`. All rows are marked `result_verification_status=unverified`; they do not feed derived standings/team performance or predictions.
 
-After the OpenLigaDB collection step, the scheduled and manual workflow runs `openfooty audit-openligadb`. This creates `openligadb_cross_source_audit.json` and `openligadb_cross_source_audit.csv` beside the provider observations, and both files are included in the same 90-day workflow artifact. The audit matches only the three configured OpenLigaDB competitions to OpenFootball by exact competition, calendar date and ordered home/away identity using explicit season-specific aliases. It compares only an unambiguous `After90Minutes` score when both sources have a final score. Unknown team identities and duplicate fixture keys are held rather than fuzzy-matched. Because the OpenFootball timezone is blank in the inspected artifact, exact kickoff instants are not compared. The report includes its UTC generation timestamp and a stable CSV header even when there are no matches. It is diagnostic only: `source_status=probe_only`, `prediction_ready=false`; it does not update canonical fixtures/results or alter provider observations.
+Historical note (superseded 25 November 2026): after the OpenLigaDB collection step, the scheduled and manual workflow previously ran `openfooty audit-openligadb`. This creates `openligadb_cross_source_audit.json` and `openligadb_cross_source_audit.csv` beside the provider observations, and both files are included in the same 90-day workflow artifact. The audit matches only the three configured OpenLigaDB competitions to OpenFootball by exact competition, calendar date and ordered home/away identity using explicit season-specific aliases. It compares only an unambiguous `After90Minutes` score when both sources have a final score. Unknown team identities and duplicate fixture keys are held rather than fuzzy-matched. Because the OpenFootball timezone is blank in the inspected artifact, exact kickoff instants are not compared. The report includes its UTC generation timestamp and a stable CSV header even when there are no matches. It is diagnostic only: `source_status=probe_only`, `prediction_ready=false`; it does not update canonical fixtures/results or alter provider observations.
 
 Manual collection:
 
