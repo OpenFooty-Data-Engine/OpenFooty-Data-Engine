@@ -280,7 +280,7 @@ def main() -> None:
 
         def persist_progress():
             progress_path.write_text(
-                json.dumps(progress, indent=2, sort_keys=True) + "\\n",
+                json.dumps(progress, indent=2, sort_keys=True) + "\n",
                 encoding="utf-8",
             )
 
