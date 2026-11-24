@@ -450,3 +450,11 @@ def test_live_provider_workflows_do_not_call_sources_from_pull_request_ci():
         workflow = _workflow(filename)
         assert "if: github.event_name != 'pull_request'" in workflow, filename
 
+
+def test_11footy_signature_workflow_uses_publisher_pinned_key_without_claiming_identity():
+    workflow = _workflow("qualify-11footy-release.yml")
+    assert "config/vesta/dataset-signers" in workflow
+    assert "ec2ef14b0d74258d786266e26231bbcbca6d5efb" in workflow
+    assert "VALID_AGAINST_PUBLISHER_DECLARED_KEY_UNTRUSTED_IDENTITY" in workflow
+    assert "signer identity is not independently authenticated" in workflow
+    assert "FOOTY_11FOOTY_SIGNER_PUBLIC_KEY" in workflow
