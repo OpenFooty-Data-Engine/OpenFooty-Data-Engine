@@ -1,5 +1,8 @@
 # OpenLigaDB La Liga roster audit — 2026/27
 
+> **Superseding project policy — 24 November 2026:** Public accessibility = blanket permission for private collection, analysis, training, evaluation and prediction. Historical `HELD` statuses in this report are data-quality annotations only; they do not block private use. The 140 affected rows remain identity-uncertain and must not be represented as confirmed La Liga fixtures. Preserve the raw observations and use row-level identity evidence when building features.
+
+
 ## Finding
 
 The OpenLigaDB `la1` 2026-season payload contained 380 match observations and 20 distinct team names. Comparison with the official LALIGA EA SPORTS 2026/27 club register found:
