@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "report_type": "openfootball_eight_competition_official_reconciliation",
-  "review_date": "2026-11-23",
+  "review_date": "2026-11-24",
   "source_id": "openfootball_football_json",
   "season": "2026-27",
   "source_artifact": {
@@ -14,17 +14,18 @@
   },
   "totals": {
     "source_rows_examined": 90,
-    "officially_compared_rows": 62,
-    "officially_unverified_rows": 28,
-    "ordered_team_pairings_matched": 54,
+    "officially_compared_rows": 72,
+    "officially_unverified_rows": 18,
+    "ordered_team_pairings_matched": 64,
     "ordered_team_pairing_conflicts": 8,
-    "date_matches": 41,
-    "date_conflicts": 21,
+    "date_matches": 45,
+    "date_conflicts": 27,
     "populated_clock_values": 52,
     "clock_matches": 35,
     "clock_conflicts": 17,
-    "clock_values_missing": 10,
-    "timezone_identifiers_present": 0
+    "clock_values_missing": 20,
+    "timezone_identifiers_present": 0,
+    "official_timezone_overlays": 10
   },
   "by_competition": {
     "eng-pl": {
@@ -115,17 +116,18 @@
     },
     "it-serie-a": {
       "source_rows": 12,
-      "officially_compared": 2,
-      "pairings_matched": 1,
+      "officially_compared": 12,
+      "pairings_matched": 11,
       "pairing_conflicts": 1,
-      "date_matches": 1,
-      "date_conflicts": 1,
+      "date_matches": 5,
+      "date_conflicts": 7,
       "clock_matches": 0,
       "clock_conflicts": 2,
-      "clock_missing": 0,
+      "clock_missing": 10,
       "timezone_present": 0,
-      "unverified": 10,
-      "reference": "https://en.legaseriea.it/serie-a/fixtures-results"
+      "unverified": 0,
+      "reference": "https://en.legaseriea.it/serie-a/fixtures-results",
+      "matchday13_overlay": "data/corrections/openfootball_serie_a_matchday13_2026-11-24.json"
     }
   },
   "key_conflicts": [
@@ -195,5 +197,17 @@
       "source_fixture_id": "openfootball:fixture:1a383637c90265fef2fa"
     }
   ],
-  "decision": "Manual sample reconciliation only. Keep competition-level conflicts and missing fields explicit; no automatic correction, timezone inference or status inference."
+  "decision": "Manual sample reconciliation only. The ten Serie A Matchday 13 rows now have a separate official Lega Serie A date/time overlay with Europe/Rome timezone conversion; the raw OpenFootball file remains unchanged. Eighteen Championship rows remain unverified because the EFL TV list is not the complete fixture list. Keep Primeira Liga pairing conflicts and the two earlier Serie A date/clock conflicts excluded from affected features until revalidated. Do not infer times for remaining rows or treat result_not_reported as an authoritative scheduled state.",
+  "serie_a_matchday13_official_overlay": {
+    "report_path": "data/corrections/openfootball_serie_a_matchday13_2026-11-24.json",
+    "source_repository": "openfootball/football.json",
+    "source_path": "2026-27/it.1.json",
+    "source_commit": "e6744429ee395bc86f247348c6184bb08d4eb361",
+    "source_blob": "6b8e10596db7df51f98cd81bb4ea03304e784a1f",
+    "official_pairings_verified": 10,
+    "official_dates_verified": 10,
+    "official_times_verified": 10,
+    "venue_timezone": "Europe/Rome",
+    "raw_source_rows_changed": 0
+  }
 }
