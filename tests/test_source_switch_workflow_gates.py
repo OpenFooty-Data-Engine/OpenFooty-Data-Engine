@@ -55,7 +55,6 @@ def test_all_scheduled_collection_and_quarantine_jobs_use_0140_eat() -> None:
     daily = (
         "collect-football-data.yml",
         "collect-openligadb.yml",
-        "collect-sportsevents24-saudi-quarantine.yml",
         "layer4-spl-fantasy-mirror-quarantine.yml",
         "layer4-espn-fixture-quarantine.yml",
     )
@@ -192,9 +191,7 @@ def test_candidate_live_smoke_is_not_duplicated_in_main_tests_workflow() -> None
 
 def test_openfootball_collection_checks_global_and_individual_switch_before_network() -> None:
     text = _workflow("collect-football-data.yml")
-    assert 'state = config["sources"]["openfootball"]' in text
-    assert "allowed_operations" not in text
-    assert "config.get(\"global\", {}).get(\"enabled\", True)" in text
+    assert 'operation_is_allowed("openfootball", "collection")' in text
     assert text.index("Enforce OpenFootball source switch") < text.index(
         "Collect configured OpenFootball competitions"
     )
@@ -213,9 +210,9 @@ def test_openfootball_source_is_registered_in_both_controls_and_capability_matri
     controls = json.loads((ROOT / "config" / "source_controls.json").read_text())
     matrix = json.loads((ROOT / "docs" / "source_capability_matrix.v1.json").read_text())
     assert controls["sources"]["openfootball"]["enabled"] is True
-    assert "allowed_operations" not in controls["sources"]["openfootball"]
+    assert controls["sources"]["openfootball"]["allowed_operations"] == ["collection", "quarantine_collection"]
     row = next(item for item in matrix["sources"] if item["source_id"] == "openfootball")
-    assert "allowed_operations" not in row["control"] and "allowed_operations" not in controls["sources"]["openfootball"]
+    assert row["control"]["allowed_operations"] == controls["sources"]["openfootball"]["allowed_operations"]
 
 
 
@@ -343,9 +340,9 @@ def test_voetbalinbelgie_collection_is_disabled_until_publisher_permission() -> 
 
     controls = json.loads((ROOT / "config" / "source_controls.json").read_text())
     source = controls["sources"]["voetbalinbelgie"]
-    assert source["enabled"] is True
+    assert source["enabled"] is False
     assert source["status"] == "ASSESSMENT_REQUIRED"
-    assert "allowed_operations" not in source
+    assert source["allowed_operations"] == ["qualification", "permission_followup"]
     assert "dedicated API key" in source["notes"]
 
 
@@ -376,19 +373,20 @@ def test_sportsapipro_match_detail_probe_is_manual_only_and_switch_gated() -> No
     assert "sportsapipro-match-detail-probe-" in text
 
 
-def test_sportsapipro_is_enabled_under_blanket_public_access_permission() -> None:
+def test_sportsapipro_remains_held_without_contact_or_api_calls() -> None:
     import json
 
     controls = json.loads((ROOT / "config" / "source_controls.json").read_text())
     matrix = json.loads((ROOT / "docs" / "source_capability_matrix.v1.json").read_text())
     source = controls["sources"]["sportsapipro"]
     row = next(item for item in matrix["sources"] if item["source_id"] == "sportsapipro")
-    assert source["enabled"] is True
-    assert "allowed_operations" not in source
-    assert source["rights_status"] == "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER"
-    assert row["control"]["enabled"] is True
-    assert "allowed_operations" not in row["control"]
-    assert row["control"]["rights_status"] == "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER"
+    assert source["enabled"] is False
+    assert source["status"] == "HELD"
+    assert source["allowed_operations"] == []
+    assert source["rights_status"] == "USER_REQUESTED_NO_CONTACT"
+    assert row["control"]["enabled"] is False
+    assert row["control"]["allowed_operations"] == []
+    assert row["control"]["rights_status"] == source["rights_status"]
 
 
 def test_manual_sportsapipro_qualification_requires_explicit_quota_override() -> None:
@@ -477,3 +475,26 @@ def test_11footy_workflow_writes_machine_readable_signature_evidence():
     assert "signature_verification.json" in workflow
     assert "signer_identity_independently_authenticated" in workflow
     assert "VALID_AGAINST_PUBLISHER_DECLARED_KEY_UNTRUSTED_IDENTITY" in workflow
+
+ 
+def test_sportsevents24_is_manual_technical_test_only_without_recurring_collection_or_artifact_retention():
+    text = _workflow("collect-sportsevents24-saudi-quarantine.yml")
+    assert "schedule:" not in text
+    assert "workflow_dispatch:" in text
+    assert 'operation_is_allowed("sportsevents24", "quarantine_collection")' in text
+    assert "if: always() && steps.source_gate.outputs.enabled == 'true'" in text
+
+
+def test_openfootball_full_collection_persists_first_snapshot_baseline():
+    text = _workflow("collect-football-data.yml")
+    assert "Restore OpenFootball fixture snapshot baseline cache" in text
+    assert "actions/cache@v4" in text
+    assert "openfootball-fixture-state-" in text
+    assert "Compare retained OpenFootball fixture snapshot" in text
+
+
+def test_openligadb_full_collection_persists_first_snapshot_baseline_and_gates_collection():
+    text = _workflow("collect-openligadb.yml")
+    assert "Enforce OpenLigaDB quarantine operation gate" in text
+    assert "actions/cache/save@v4" in text
+    assert "if: steps.source_gate.outputs.enabled == 'true'" in text
