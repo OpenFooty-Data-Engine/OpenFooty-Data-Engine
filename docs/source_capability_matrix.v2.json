@@ -4,7 +4,7 @@
   "title": "OpenFooty source capability and activity permission matrix v2",
   "generated_at_utc": "2026-11-24",
   "baseline_ref": "fix/footballtxt-source-scope-632",
-  "baseline_commit": "60d23c90cf51256145a28681fe05501bba13a15b",
+  "baseline_commit": "6e4a06f00bc5d6924bd2ce538da63872d5cb276e",
   "purpose": "Separate advertised capabilities from observed evidence, implementation state, access restrictions, freshness, provenance, and source-specific activity permissions. Public accessibility alone is not permission; each activity requires explicit source terms, upstream rights and lifecycle approval.",
   "interpretation": {
     "advertised": "Capability described by the source or its documentation; not independently proven.",
@@ -1751,7 +1751,8 @@
         "training_use_performed": false,
         "evaluation_use_performed": false,
         "prediction_use_performed": false,
-        "decision": "Keep all five files in candidate quarantine. Their row counts are not a quality pass; freshness is stale against the 14-day threshold and independent fixture/time validation remains outstanding."
+        "decision": "Keep all five files in candidate quarantine. Their row counts are not a quality pass; freshness is stale against the 14-day threshold and independent fixture/time validation remains outstanding.",
+        "permission_snapshot_on_latest_run": "NOT_CAPTURED: the 24 November 2026 run used the prior generic OpenFootball gate; the dedicated openfootball_football_txt gate and source_permissions snapshot apply to subsequent runs."
       },
       "implementation": {
         "adapter": "OpenFootballTextAdapter and OpenFootballTextGitSource",
