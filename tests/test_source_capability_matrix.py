@@ -162,7 +162,7 @@ def test_open_matchday_is_enabled_for_quarantine_collection_under_public_access_
     assert observed["model_use"]["prediction"] == "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS"
 
 
-def test_saudi_and_afcon_sources_keep_their_current_operation_gates():
+def test_held_saudi_source_remains_enabled_under_blanket_public_access_policy():
     controls = load_strict_json(CONTROLS_PATH)
     matrix = load_strict_json(MATRIX_PATH)
     saudi = controls["sources"]["saudi_pro_league"]
@@ -171,7 +171,8 @@ def test_saudi_and_afcon_sources_keep_their_current_operation_gates():
     caf_matrix = next(item for item in matrix["sources"] if item["source_id"] == "caf_afcon_2027")
 
     assert saudi["enabled"] is True
-    assert saudi["status"] == "HELD"
+    assert saudi["status"] == "HELD"  # Descriptive label; not a private-use blocker.
+    assert saudi["enabled"] is True
     assert "allowed_operations" not in saudi
     assert saudi_matrix["implementation"]["canonical_ingestion"] is False
     assert saudi_matrix["model_use"]["prediction"] == "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS"
