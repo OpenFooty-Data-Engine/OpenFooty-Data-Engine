@@ -140,10 +140,11 @@ def test_snapshot_source_and_season_must_match():
 def test_private_use_permission_is_separate_from_quality_promotion_and_execution():
     report = compare_snapshots(None, snapshot([fixture()]))
 
-    assert report["private_use_permission"] == "PERMITTED_BY_PROJECT_OWNER_POLICY"
-    assert report["internal_canonical_ingestion_permitted_by_project_policy"] is True
-    assert report["training_use_permitted_by_project_policy"] is True
-    assert report["prediction_use_permitted_by_project_policy"] is True
+    assert report["source_permissions"]["status"] == "DOWNSTREAM_USE_APPROVED"
+    assert report["source_permissions"]["rights_status"].startswith("ODBL_1_0")
+    assert report["source_permissions"]["activity_permissions"]["canonical_ingestion"] is True
+    assert report["source_permissions"]["activity_permissions"]["training"] is True
+    assert report["source_permissions"]["activity_permissions"]["prediction"] is True
     assert report["redistribution_authorized"] is False
     assert report["canonical_promotion_authorized"] is False
     assert report["canonical_ingestion_executed"] is False
