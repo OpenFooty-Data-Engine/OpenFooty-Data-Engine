@@ -83,6 +83,7 @@ class CsvStore:
         path = self.path_for(dataset)
         if not path.exists():
             return []
+        migration_rows = None
         with path.open("r", encoding="utf-8-sig", newline="") as handle:
             reader = csv.DictReader(handle)
             expected = list(SCHEMAS[dataset])
@@ -99,16 +100,21 @@ class CsvStore:
                     # Schema v5 did not persist model_feature_kickoff_utc.
                     # Migrate only this derived dataset; the adapter rebuilds
                     # feature values from retained provider observations.
-                    legacy_rows = list(reader)
-                    for row in legacy_rows:
-                        row["model_feature_kickoff_utc"] = ""
-                        row["record_hash"] = ""
-                    self.write(dataset, legacy_rows)
-                    return self.read(dataset)
-                raise ValueError(
-                    f"Invalid header in {path}: expected {expected}, got {reader.fieldnames}"
-                )
-            return list(reader)
+                    migration_rows = list(reader)
+                else:
+                    raise ValueError(
+                        f"Invalid header in {path}: expected {expected}, got {reader.fieldnames}"
+                    )
+            else:
+                return list(reader)
+
+        # Close the old file before atomically replacing it. This also works
+        # on platforms that do not permit replacing an open file.
+        for row in migration_rows:
+            row["model_feature_kickoff_utc"] = ""
+            row["record_hash"] = ""
+        self.write(dataset, migration_rows)
+        return self.read(dataset)
 
     @staticmethod
     def _serialize_records(
