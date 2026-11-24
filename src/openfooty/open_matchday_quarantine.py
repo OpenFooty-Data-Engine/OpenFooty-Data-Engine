@@ -569,7 +569,7 @@ def collect_quarantine(
     opener: Callable = urlopen,
     retrieved_at: datetime | None = None,
 ) -> dict:
-    """Collect 18 allowlisted fixture CSVs and publisher metadata to quarantine."""
+    """Collect 17 allowlisted fixture CSVs and publisher metadata to quarantine."""
     control = control_path or source_control.CONFIG_PATH
     source_control.require_source_operation(
         SOURCE_ID, "quarantine_collection", path=control
@@ -740,10 +740,15 @@ def collect_quarantine(
         "competitions": summaries,
         "fixture_count": len(all_fixtures),
         "fixtures": all_fixtures,
-        "canonical_ingestion": False,
+        "private_use_permission": "PERMITTED_BY_PROJECT_OWNER_POLICY",
+        "canonical_ingestion_authorized": True,
+        "training_use_authorized": True,
+        "prediction_use_authorized": True,
         "redistribution_authorized": False,
-        "training_use_authorized": False,
-        "prediction_use_authorized": False,
+        "canonical_ingestion_executed": False,
+        "training_use_executed": False,
+        "prediction_use_executed": False,
+        "record_level_quality_gate_required": True,
         "storage_boundary": "quarantine_only",
     }
     (output / "fixtures.json").write_text(
@@ -777,9 +782,14 @@ def collect_quarantine(
         "error_files": error_files,
         "failed_competitions": failed_competitions,
         "output_dir": str(output),
-        "canonical_ingestion": False,
-        "prediction_use_authorized": False,
-        "training_use_authorized": False,
+        "private_use_permission": "PERMITTED_BY_PROJECT_OWNER_POLICY",
+        "canonical_ingestion_authorized": True,
+        "prediction_use_authorized": True,
+        "training_use_authorized": True,
+        "canonical_ingestion_executed": False,
+        "prediction_use_executed": False,
+        "training_use_executed": False,
+        "record_level_quality_gate_required": True,
         "storage_boundary": "quarantine_only",
     }
 

@@ -175,9 +175,15 @@ def compare_snapshots(
         "missing_fixture_means_cancelled": False,
         "kickoff_change_means_rescheduled": False,
         "all_statuses_remain_unknown": True,
-        "canonical_ingestion_authorized": False,
-        "training_use_authorized": False,
-        "prediction_use_authorized": False,
+        "private_use_permission": "PERMITTED_BY_PROJECT_OWNER_POLICY",
+        "canonical_ingestion_authorized": True,
+        "training_use_authorized": True,
+        "prediction_use_authorized": True,
+        "redistribution_authorized": False,
+        "canonical_ingestion_executed": False,
+        "training_use_executed": False,
+        "prediction_use_executed": False,
+        "record_level_quality_gate_required": True,
     }
 
 
