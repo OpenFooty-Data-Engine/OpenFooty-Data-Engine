@@ -19,7 +19,7 @@ openfooty-extract-public-source statsbomb https://raw.githubusercontent.com/stat
 openfooty-extract-public-source openligadb https://api.openligadb.de/getmatchdata/pl/2026
 ```
 
-Output defaults to `data/quarantine/raw_website_evidence/<source_id>/`. Use `--evidence-dir` to select a different evidence directory. A successful fetch is an unverified observation only; the CLI explicitly records that canonical ingestion, training and prediction are not authorized.
+Output defaults to `data/quarantine/raw_website_evidence/<source_id>/`. Use `--evidence-dir` to select a different evidence directory. A successful fetch is an unverified observation. Public accessibility permits private analysis, training and prediction; the CLI records `canonical_ingestion=false` because the raw observation is not written into canonical tables.
 
 ## Source and rights boundaries
 
@@ -41,6 +41,6 @@ Two independent permitted source families returned HTTP 200 and were archived wi
 - OpenFootball 2026/27 Premier League JSON: 55,359 bytes; payload SHA-256 `bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2`.
 - StatsBomb Open Data competition catalogue: 34,887 bytes; payload SHA-256 `e6cd42f5d8956d6aa30fb917ce8d4c3b3df1879a93f02f8feba820930a6971fa`. This was catalogue metadata only; no historical match/event data was imported.
 
-Both sidecar manifests explicitly retain `UNVERIFIED`, `canonical_ingestion=false`, `prediction_use_authorized=false` and `training_use_authorized=false`. HTML-table/JSON-LD parsing and failure-report writing are implemented and tested. OpenLigaDB is not counted as independent while its upstream lineage question remains unresolved.
+Both sidecar manifests retain `UNVERIFIED`, `canonical_ingestion=false`, `prediction_use_authorized=true` and `training_use_authorized=true`. HTML-table/JSON-LD parsing and failure-report writing are implemented and tested. OpenLigaDB is not counted as independent while its upstream lineage question remains unresolved.
 
-**Layer 2 — COMPLETE for the specified extraction-layer acceptance criteria.** This does not certify any target competition's source rights, freshness, completeness, fixture accuracy, canonical ingestion, model training or prediction readiness. Those remain separate gates.
+**Layer 2 — COMPLETE for the specified extraction-layer acceptance criteria.** This does not certify any target competition's freshness, completeness or fixture accuracy. Private use is permitted; preserve field-level uncertainty and do not treat `UNVERIFIED` as a permission hold.
