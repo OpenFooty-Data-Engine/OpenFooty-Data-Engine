@@ -1,3 +1,5 @@
+> **Superseded 24 November 2026:** This activation record is historical. Under the revised rights guideline, public accessibility and a compilation's non-commercial notice do not authorize collection or retention of every upstream row. The open-matchday source switch is now OFF, status is TECHNICAL_TEST_ONLY, and quarantine/collection/canonical/model permissions are false. The 3. Liga work remains bounded technical qualification only; no production ingestion is enabled.
+
 # Open-matchday quarantine activation — 23 November 2026
 
 ## Decision
