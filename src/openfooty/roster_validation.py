@@ -206,9 +206,10 @@ def audit_competition_roster(
 ) -> tuple[dict[str, Any], list[dict[str, str]]]:
     """Compare one provider competition-season roster to its independent register.
 
-    All source observations are retained. Every fixture is held when the
-    competition-level roster does not reconcile; fixtures with an unexpected
-    participant receive the more specific out-of-roster status.
+    All source observations are retained. Each fixture is classified by its
+    own participants: in-roster fixtures remain ROSTER_MATCH even when the
+    competition-wide roster is incomplete. The aggregate mismatch is reported
+    separately as data-quality metadata, not as a permission gate.
     """
     aliases = aliases if aliases is not None else LALIGA_2026_ALIASES
     expected_by_name = {
