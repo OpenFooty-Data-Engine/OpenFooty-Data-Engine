@@ -239,5 +239,5 @@ def reconcile_fixture_sets(
         "status_counts": counts,
         "cases": cases,
         "canonical_promotion_authorized": False,
-        "prediction_use_authorized": False,
+        "prediction_use_authorized": True,
     }
