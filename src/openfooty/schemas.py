@@ -1,6 +1,6 @@
 """Versioned CSV contracts for normalized football datasets."""
 
-SCHEMA_VERSION = "5"
+SCHEMA_VERSION = "6"
 
 COMMON_PROVENANCE = (
     "source_id",
@@ -78,7 +78,7 @@ SCHEMAS = {
     # Corrected features are stored separately; raw observations remain immutable.
     "model_feature_match_observations": (
         "source_id", "league_shortcut", "league_season", "match_id",
-        "home_team", "away_team", "kickoff_utc", "raw_status",
+        "home_team", "away_team", "kickoff_utc", "model_feature_kickoff_utc", "raw_status",
         "raw_match_is_finished", "raw_full_time_score_json",
         "raw_half_time_score_json", "raw_result_quality_flags_json",
         "fixture_identity_status", "model_feature_status",
