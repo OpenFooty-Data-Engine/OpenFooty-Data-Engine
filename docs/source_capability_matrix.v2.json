@@ -2,9 +2,9 @@
   "schema_version": 2,
   "milestone": "P1",
   "title": "OpenFooty source capability and activity permission matrix v2",
-  "generated_at_utc": "2026-11-24T17:57:07.618Z",
+  "generated_at_utc": "2026-11-24",
   "baseline_ref": "fix/activity-specific-source-permissions-630",
-  "baseline_commit": "58d44182303c6bd060664a402a804a8d0d7d748f",
+  "baseline_commit": "e7022ae966335b1d49e6d86270e62a08a88f27fc",
   "purpose": "Separate advertised capabilities from observed evidence, implementation state, access restrictions, freshness, provenance, and source-specific activity permissions. Public accessibility alone is not permission; each activity requires explicit source terms, upstream rights and lifecycle approval.",
   "interpretation": {
     "advertised": "Capability described by the source or its documentation; not independently proven.",
@@ -1120,7 +1120,7 @@
         "enabled": true,
         "status": "DOWNSTREAM_USE_APPROVED",
         "rights_status": "ODBL_1_0_DATA_LICENSE_AND_API_FAIR_USE_TERMS_REVIEWED",
-        "approved_use_scope": "Private internal collection, retention, canonical ingestion, analytics, training, evaluation and prediction are approved under OpenLigaDB ODbL 1.0 for the data. Public use requires OpenLigaDB attribution; share-alike applies if a modified database is publicly distributed. The API terms separately require change-marker polling, few requests per day outside live matches, caching, staggered requests, a meaningful User-Agent and exponential backoff. Public raw-database redistribution and commercial deployment are not approved by this project. Preserve provider-native observations and apply record-level identity, lifecycle, score and kickoff quality gates. Official terms: https://openligadb.de/en/license and https://openleaguedb.net/en/terms-of-use.",
+        "approved_use_scope": "Private internal collection, retention, canonical ingestion, analytics, training, evaluation and prediction are approved under ODbL 1.0 for the relevant data. Attribution and ODbL share-alike conditions apply if a modified database is publicly redistributed. API fair-use conditions and request limits apply, including caching, staggered requests, a meaningful User-Agent and backoff. Public raw-data redistribution and commercial deployment are not approved by this project.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -1250,7 +1250,7 @@
         "training": "PERMITTED_PRIVATE_INTERNAL_USE",
         "evaluation": "PERMITTED_INTERNAL_EVALUATION",
         "prediction": "PERMITTED_PRIVATE_INTERNAL_USE",
-        "reason": "Private internal collection, retention, canonical ingestion, analytics, training, evaluation and prediction are approved under OpenLigaDB ODbL 1.0 for the data. Public use requires OpenLigaDB attribution; share-alike applies if a modified database is publicly distributed. The API terms separately require change-marker polling, few requests per day outside live matches, caching, staggered requests, a meaningful User-Agent and exponential backoff. Public raw-database redistribution and commercial deployment are not approved by this project. Preserve provider-native observations and apply record-level identity, lifecycle, score and kickoff quality gates. Official terms: https://openligadb.de/en/license and https://openleaguedb.net/en/terms-of-use."
+        "reason": "Private internal collection, retention, canonical ingestion, analytics, training, evaluation and prediction are approved under ODbL 1.0 for the relevant data. Attribution and ODbL share-alike conditions apply if a modified database is publicly redistributed. API fair-use conditions and request limits apply, including caching, staggered requests, a meaningful User-Agent and backoff. Public raw-data redistribution and commercial deployment are not approved by this project."
       },
       "next_evidence": [
         "Run hourly quarantine collection and compare raw hashes/freshness",
