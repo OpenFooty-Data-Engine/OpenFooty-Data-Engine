@@ -26,7 +26,7 @@ Missing permissions, false permissions, unsupported operations and invalid lifec
 - DOWNSTREAM_USE_APPROVED: only the exact activities whose permission flags are true.
 - HELD / REJECTED: blocked for collection and downstream use unless a documented review changes the status and scope.
 
-Collection, quarantine collection, canonical ingestion, analytics, evaluation, training, prediction, redistribution and commercial use are distinct operations. Training and prediction also require the corresponding `model_readiness` flag.
+Network `quarantine_collection` requires the source switch and quarantine-retention permission. Offline `quarantine_retention` (writing already-retrieved bytes into the immutable evidence store) requires the same rights/status permission but does not require the network switch. Collection, canonical ingestion, analytics, evaluation, training, prediction, redistribution and commercial use are distinct operations. Training and prediction also require the corresponding `model_readiness` flag.
 
 ## Runtime enforcement
 
