@@ -1,3 +1,5 @@
+import csv
+
 from openfooty.csv_store import CsvStore
 from openfooty.schemas import SCHEMAS
 
@@ -133,3 +135,38 @@ def test_store_open_recovers_interrupted_multi_dataset_transaction(tmp_path, mon
     assert recovered.read("competitions")[0]["name"] == "Old name"
     assert recovered.read("seasons")[0].get("name", "") == ""
     assert not list((tmp_path / ".transactions").glob("*"))
+
+def test_read_migrates_legacy_model_feature_schema_v5_to_v6(tmp_path):
+    store = CsvStore(tmp_path)
+    dataset = "model_feature_match_observations"
+    legacy_columns = [
+        column for column in SCHEMAS[dataset]
+        if column != "model_feature_kickoff_utc"
+    ]
+    legacy_row = {column: "" for column in legacy_columns}
+    legacy_row.update({
+        "source_id": "openligadb",
+        "league_shortcut": "la1",
+        "league_season": "2026/2027",
+        "match_id": "85470",
+        "kickoff_utc": "2026-11-29T14:30:00Z",
+    })
+    old_hash = CsvStore.record_hash(
+        legacy_row,
+        tuple(column for column in legacy_columns if column != "record_hash"),
+    )
+    legacy_row["record_hash"] = old_hash
+    with store.path_for(dataset).open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=legacy_columns)
+        writer.writeheader()
+        writer.writerow(legacy_row)
+
+    migrated = store.read(dataset)
+
+    assert len(migrated) == 1
+    assert migrated[0]["source_id"] == "openligadb"
+    assert migrated[0]["match_id"] == "85470"
+    assert migrated[0]["kickoff_utc"] == "2026-11-29T14:30:00Z"
+    assert migrated[0]["model_feature_kickoff_utc"] == ""
+    assert migrated[0]["record_hash"] != old_hash
+    assert list(migrated[0]) == list(SCHEMAS[dataset])
