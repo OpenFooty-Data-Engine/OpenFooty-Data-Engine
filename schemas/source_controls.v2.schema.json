@@ -1,0 +1,264 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openfooty.local/schemas/source_controls.v2.schema.json",
+  "title": "OpenFooty source controls v2",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "description",
+    "sources",
+    "global"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 2
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sources": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "enabled",
+          "rights_status",
+          "notes",
+          "status",
+          "approved_use_scope",
+          "source_register",
+          "model_readiness",
+          "activity_permissions"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "rights_status": {
+            "type": "string",
+            "minLength": 1
+          },
+          "notes": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "DISCOVERED",
+              "ASSESSMENT_REQUIRED",
+              "TECHNICAL_TEST_ONLY",
+              "QUARANTINE_ONLY",
+              "COLLECTION_APPROVED",
+              "DOWNSTREAM_USE_APPROVED",
+              "HELD",
+              "REJECTED"
+            ]
+          },
+          "approved_use_scope": {
+            "type": "string"
+          },
+          "source_register": {
+            "type": "object",
+            "required": [
+              "source_family",
+              "publisher_operator",
+              "canonical_source_url",
+              "data_categories",
+              "competitions_covered",
+              "access_method",
+              "public_access_evidence",
+              "retrieval_date",
+              "reviewer",
+              "review_date",
+              "next_review_trigger",
+              "raw_evidence_location",
+              "retrieval_timestamp_utc",
+              "payload_sha256"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "source_family": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "publisher_operator": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "canonical_source_url": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uri"
+              },
+              "data_categories": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "competitions_covered": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "access_method": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "public_access_evidence": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "retrieval_date": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date"
+              },
+              "reviewer": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "review_date": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date"
+              },
+              "next_review_trigger": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "raw_evidence_location": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "retrieval_timestamp_utc": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time"
+              },
+              "payload_sha256": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[a-fA-F0-9]{64}$"
+              }
+            }
+          },
+          "model_readiness": {
+            "type": "object",
+            "required": [
+              "training",
+              "prediction"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "training": {
+                "type": "boolean"
+              },
+              "prediction": {
+                "type": "boolean"
+              }
+            }
+          },
+          "activity_permissions": {
+            "type": "object",
+            "required": [
+              "discovery",
+              "technical_evaluation",
+              "quarantine_retention",
+              "collection_retention",
+              "canonical_ingestion",
+              "analytics",
+              "training",
+              "evaluation",
+              "prediction",
+              "redistribution",
+              "commercial_use"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "discovery": {
+                "type": "boolean"
+              },
+              "technical_evaluation": {
+                "type": "boolean"
+              },
+              "quarantine_retention": {
+                "type": "boolean"
+              },
+              "collection_retention": {
+                "type": "boolean"
+              },
+              "canonical_ingestion": {
+                "type": "boolean"
+              },
+              "analytics": {
+                "type": "boolean"
+              },
+              "training": {
+                "type": "boolean"
+              },
+              "evaluation": {
+                "type": "boolean"
+              },
+              "prediction": {
+                "type": "boolean"
+              },
+              "redistribution": {
+                "type": "boolean"
+              },
+              "commercial_use": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    },
+    "global": {
+      "type": "object",
+      "required": [
+        "enabled",
+        "description"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

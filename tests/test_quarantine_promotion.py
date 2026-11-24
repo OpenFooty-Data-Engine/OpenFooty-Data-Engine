@@ -6,17 +6,33 @@ import pytest
 from openfooty.csv_store import CsvStore
 from openfooty.promotion import PromotionError, promote_staged_observations, validate_promotion_batch
 from openfooty.quarantine import QuarantineStore, registry_source_id
+from openfooty.source_control import SourceControlError
 
 
-def _controls(path, *, status="COLLECTION_APPROVED"):
+def _controls(path, *, status="DOWNSTREAM_USE_APPROVED"):
     path.write_text(json.dumps({
-        "schema_version": 1,
+        "schema_version": 2,
         "global": {"enabled": True},
         "sources": {
             "openfootball": {
                 "enabled": True,
                 "status": status,
-                "approved_use_scope": "test fixture",
+                "rights_status": "CC0_1_0_LICENSE_VERIFIED",
+                "approved_use_scope": "Synthetic unit test scope with explicit canonical-ingestion permission.",
+                "activity_permissions": {
+                    "discovery": True,
+                    "technical_evaluation": True,
+                    "quarantine_retention": True,
+                    "collection_retention": True,
+                    "canonical_ingestion": True,
+                    "analytics": True,
+                    "training": False,
+                    "evaluation": False,
+                    "prediction": False,
+                    "redistribution": False,
+                    "commercial_use": False,
+                },
+                "model_readiness": {"training": False, "prediction": False},
             }
         },
     }), encoding="utf-8")
@@ -63,11 +79,13 @@ def test_quarantine_retains_exact_raw_bytes_and_provenance(tmp_path):
     assert raw_path.read_bytes() == raw
     assert envelope["payload_sha256"] == hashlib.sha256(raw).hexdigest()
     assert envelope["registry_source_id"] == "openfootball"
+    assert envelope["source_permissions"]["status"] == "DOWNSTREAM_USE_APPROVED"
+    assert envelope["source_permissions"]["activity_permissions"]["quarantine_retention"] is True
     assert envelope["canonical_ingestion"] is False
     assert envelope["prediction_use_authorized"] is False
 
 
-def test_public_openfootball_source_can_promote_without_lifecycle_approval(tmp_path):
+def test_openfootball_promotion_requires_explicit_canonical_ingestion_permission(tmp_path):
     controls = _controls(tmp_path / "controls.json")
     record = _record()
     decision = validate_promotion_batch(
@@ -115,6 +133,7 @@ def test_internal_promotion_is_not_blocked_by_source_switch_off(tmp_path):
         season_id="eng-pl:2026-27",
         raw_payload=raw,
         normalized_records={"competitions": [_record()]},
+        control_path=str(controls),
     )
     class MemoryStore:
         def __init__(self):
@@ -200,6 +219,45 @@ def test_promotion_rejects_record_provenance_mismatch_with_envelope(tmp_path):
 
 
 
+
+def test_quarantine_retention_is_offline_and_not_blocked_by_network_switch(tmp_path):
+    controls = _controls(tmp_path / "controls.json")
+    payload = json.loads(controls.read_text(encoding="utf-8"))
+    payload["sources"]["openfootball"]["enabled"] = False
+    controls.write_text(json.dumps(payload), encoding="utf-8")
+    store = QuarantineStore(tmp_path / "staging")
+    envelope = store.retain(
+        provider_source_id="openfootball_football_json",
+        source_url="https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
+        retrieved_at_utc="2026-11-23T10:00:00Z",
+        competition_id="eng-pl",
+        season_id="eng-pl:2026-27",
+        raw_payload=b'{"matches":[]}',
+        normalized_records={"competitions": [_record()]},
+        control_path=str(controls),
+    )
+    assert envelope["registry_source_id"] == "openfootball"
+    assert envelope["source_permissions"]["source_enabled"] is False
+    assert envelope["source_permissions"]["activity_permissions"]["quarantine_retention"] is True
+
+
+def test_quarantine_retention_fails_when_lifecycle_is_not_approved(tmp_path):
+    controls = _controls(tmp_path / "controls.json", status="TECHNICAL_TEST_ONLY")
+    store = QuarantineStore(tmp_path / "staging")
+    with pytest.raises(SourceControlError) as error:
+        store.retain(
+            provider_source_id="openfootball_football_json",
+            source_url="https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
+            retrieved_at_utc="2026-11-23T10:00:00Z",
+            competition_id="eng-pl",
+            season_id="eng-pl:2026-27",
+            raw_payload=b'{"matches":[]}',
+            normalized_records={"competitions": [_record()]},
+            control_path=str(controls),
+        )
+    assert error.value.status == "SOURCE_STATUS_NOT_APPROVED"
+
+
 def test_authorized_promotion_uses_multi_dataset_transaction(tmp_path):
     controls = _controls(
         tmp_path / "controls.json",
@@ -214,6 +272,7 @@ def test_authorized_promotion_uses_multi_dataset_transaction(tmp_path):
         season_id="eng-pl:2026-27",
         raw_payload=b'{"matches":[]}',
         normalized_records={"competitions": [_record()]},
+        control_path=str(controls),
     )
     canonical = CsvStore(tmp_path / "canonical")
     decision = promote_staged_observations(

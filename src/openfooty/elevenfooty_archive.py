@@ -12,6 +12,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from .source_control import require_source_operation, source_permission_snapshot
+
 SOURCE_ID = "11footy"
 RELEASE_TAG = "11footy-2026-11-10"
 ASSET_NAME = "england.premier-league.csv.zip"
@@ -69,12 +71,11 @@ def parse_archive(
     retrieved_at_utc: str,
     expected_sha256: str | None = EXPECTED_SHA256,
     expected_size: int | None = EXPECTED_SIZE,
+    control_path: str | Path | None = None,
 ) -> dict[str, Any]:
-    """Parse source-native matches/teams while retaining the archive and unknowns.
-
-    This is offline parsing: source ON/OFF switches gate new network retrieval,
-    not analysis of bytes already retrieved under the blanket public-access policy.
-    """
+    """Parse source-native matches/teams only within an approved technical-retention scope."""
+    require_source_operation(SOURCE_ID, "local_audit", path=control_path)
+    require_source_operation(SOURCE_ID, "quarantine_retention", path=control_path)
     retrieved = datetime.fromisoformat(retrieved_at_utc.replace("Z", "+00:00"))
     if retrieved.tzinfo is None or retrieved.utcoffset() is None:
         raise ValueError("retrieved_at_utc must be timezone-aware")
@@ -273,15 +274,15 @@ def parse_archive(
             "past_dated_scheduled_rows": past_dated_scheduled,
             "prediction_ready_rows": 0,
         },
-        "private_use_permission": "PERMITTED_BY_PROJECT_POLICY",
-        "private_model_training_permitted": True,
-        "private_prediction_permitted": True,
+        "source_permissions": source_permission_snapshot(SOURCE_ID, path=control_path),
         "historical_training_candidate_rows": historical_training_candidates,
         "historical_training_feature_review_required": True,
-        "model_permission_gate_enforced": False,
+        "model_permission_gate_enforced": True,
         "model_use_note": (
-            "Permission is granted. Candidate labels are not model-readiness gates; "
-            "record/feature quality and leakage checks determine which rows contribute."
+            "Public release does not grant blanket model-use permission. This parser "
+            "requires explicit technical-evaluation and quarantine-retention approval; "
+            "training and prediction remain blocked unless the source permission map "
+            "and lifecycle status explicitly authorize them."
         ),
         "matches_output": str(matches_path),
         "retained_archive": str(retained_archive),

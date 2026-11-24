@@ -5,28 +5,8 @@
   "collection_handler_implemented": false,
   "prediction_use_authorized": true,
   "eligible_sources": [
-    "11footy",
     "openligadb",
-    "openplay",
-    "statsbomb",
-    "football-data-co-uk",
-    "open-matchday",
-    "worldcup26",
-    "openfootapi",
-    "openfootball",
-    "sportsapipro",
-    "uefa",
-    "voetbalinbelgie",
-    "rfef_segunda",
-    "lega_b_serie_b",
-    "lfp_ligue_2",
-    "saudi_pro_league",
-    "caf_afcon_2027",
-    "sportstatsapi-saudi",
-    "thesportsdb",
-    "sportsevents24",
-    "espn",
-    "spl-fantasy-mirror"
+    "openfootball"
   ],
-  "reason": "Public accessibility grants blanket private-use permission across all configured public sources, including private model training, evaluation and prediction. Lifecycle labels and per-source operation allowlists are not blockers; global/per-source switches gate new network retrieval only. All configured public sources are eligible private-use inputs. The prediction integration remains disabled solely because the on-demand collection handler and model execution path are not implemented in this engine. This is an implementation task, not a source permission hold. Validate records/features individually and preserve missing values and conflicts."
+  "reason": "Only OpenLigaDB (ODbL 1.0) and OpenFootball (CC0 1.0) have explicit source-specific private model-use permission in the current registry. Prediction integration remains disabled until stored-fixture lookup, model execution and record/feature quality gates are implemented. Other sources are excluded until their exact upstream terms authorize the intended activity. Public accessibility alone is not permission."
 }

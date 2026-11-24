@@ -6,6 +6,37 @@ import pytest
 from openfooty.adapters.espn import collect_window, normalize_event
 
 
+def _controls(path):
+    permissions = {
+        "discovery": True,
+        "technical_evaluation": True,
+        "quarantine_retention": True,
+        "collection_retention": False,
+        "canonical_ingestion": False,
+        "analytics": False,
+        "training": False,
+        "evaluation": False,
+        "prediction": False,
+        "redistribution": False,
+        "commercial_use": False,
+    }
+    path.write_text(json.dumps({
+        "schema_version": 2,
+        "global": {"enabled": True},
+        "sources": {
+            "espn": {
+                "enabled": True,
+                "status": "QUARANTINE_ONLY",
+                "rights_status": "SYNTHETIC_TEST_SCOPE",
+                "approved_use_scope": "Synthetic unit test quarantine scope only.",
+                "activity_permissions": permissions,
+                "model_readiness": {"training": False, "prediction": False},
+            }
+        },
+    }), encoding="utf-8")
+    return path
+
+
 def _event(status="STATUS_SCHEDULED", state="pre", completed=False):
     return {
         "id": "401879227",
@@ -75,12 +106,14 @@ def test_collect_window_deduplicates_and_writes_quarantine_report(tmp_path):
             "payload": {"leagues": [{"name": "Test"}], "events": events},
         }
 
+    controls = _controls(tmp_path / "controls.json")
     result = collect_window(
         tmp_path,
         start_date=date(2026, 11, 28),
         days=1,
         fetcher=fake_fetcher,
         retrieved_at=datetime(2026, 11, 23, 20, 0, tzinfo=timezone.utc),
+        control_path=controls,
     )
     assert result["fixture_count"] == 1
     assert result["request_count"] == 5
@@ -89,6 +122,8 @@ def test_collect_window_deduplicates_and_writes_quarantine_report(tmp_path):
     assert report["competition_count"] == 5
     assert report["canonical_ingestion"] is False
     assert report["prediction_use"] is False
+    assert report["source_permissions"]["activity_permissions"]["quarantine_retention"] is True
+    assert report["source_permissions"]["activity_permissions"]["prediction"] is False
     assert report["fixtures"][0]["source_event_id"] == "401879227"
 
 
@@ -97,6 +132,7 @@ def test_collect_window_rejects_duplicate_event_ids(tmp_path):
         events = [_event(), _event()] if slug == "eng.1" else []
         return {"url": "https://example.invalid", "payload": {"events": events}}
 
+    controls = _controls(tmp_path / "controls.json")
     with pytest.raises(ValueError, match="duplicate fixtures"):
         collect_window(
             tmp_path,
@@ -104,6 +140,7 @@ def test_collect_window_rejects_duplicate_event_ids(tmp_path):
             days=1,
             fetcher=fake_fetcher,
             retrieved_at=datetime(2026, 11, 23, 20, 0, tzinfo=timezone.utc),
+            control_path=controls,
         )
 
 
@@ -192,6 +229,7 @@ def test_ligue_2_remains_unqualified_until_exact_schedule_reconciliation():
 
 
 def test_collect_window_enforces_total_request_budget(tmp_path):
+    controls = _controls(tmp_path / "controls.json")
     with pytest.raises(ValueError, match="maximum is 50"):
         collect_window(
             tmp_path,
@@ -199,4 +237,5 @@ def test_collect_window_enforces_total_request_budget(tmp_path):
             days=11,
             fetcher=lambda slug, match_date: {"url": "https://example.invalid", "payload": {"events": []}},
             retrieved_at=datetime(2026, 11, 23, 20, 0, tzinfo=timezone.utc),
+            control_path=controls,
         )

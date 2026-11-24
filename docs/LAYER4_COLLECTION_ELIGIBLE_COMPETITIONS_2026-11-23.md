@@ -1,3 +1,5 @@
+> **Superseded 24 November 2026:** This competition list is a discovery/technical-evaluation snapshot, not an authorization to collect. Public accessibility does not grant rights; the open-matchday source switch is OFF and collection/retention/model permissions are false. Only source-specific activities supported by upstream terms may proceed; see `docs/PUBLIC_ACCESSIBILITY_COLLECTION_POLICY.md` and `docs/source_capability_matrix.v2.json`.
+
 # Layer 4 — collection-eligible target competition count (23 November 2026)
 
 ## Decision and counting rule

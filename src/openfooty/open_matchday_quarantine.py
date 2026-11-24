@@ -742,11 +742,12 @@ def collect_quarantine(
         "competitions": summaries,
         "fixture_count": len(all_fixtures),
         "fixtures": all_fixtures,
-        "private_use_permission": "PERMITTED_BY_PROJECT_OWNER_POLICY",
-        "canonical_ingestion_authorized": True,
-        "training_use_authorized": True,
-        "prediction_use_authorized": True,
-        "redistribution_authorized": False,
+        "source_permissions": source_control.source_permission_snapshot(
+            SOURCE_ID, path=control
+        ),
+        "redistribution_authorized": source_control.operation_is_allowed(
+            SOURCE_ID, "redistribution", path=control
+        ),
         "canonical_ingestion_executed": False,
         "training_use_executed": False,
         "prediction_use_executed": False,
@@ -784,7 +785,9 @@ def collect_quarantine(
         "error_files": error_files,
         "failed_competitions": failed_competitions,
         "output_dir": str(output),
-        "private_use_permission": "PERMITTED_BY_PROJECT_OWNER_POLICY",
+        "source_permissions": source_control.source_permission_snapshot(
+            SOURCE_ID, path=control
+        ),
         "canonical_ingestion_authorized": True,
         "prediction_use_authorized": True,
         "training_use_authorized": True,

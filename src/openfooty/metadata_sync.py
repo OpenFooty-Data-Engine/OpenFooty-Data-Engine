@@ -43,8 +43,11 @@ def sync_run_report(report: dict[str, Any], *, storage_uri: str | None = None) -
     sources = {
         str(item.get("source_id")): {
             "enabled": bool(item.get("enabled")),
+            "status": str(item.get("status", "UNSPECIFIED")),
             "rights_status": str(item.get("rights_status", "UNSPECIFIED")),
-            "project_permission": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION",
+            "approved_use_scope": str(item.get("approved_use_scope", "")),
+            "activity_permissions": dict(item.get("activity_permissions", {})),
+            "model_readiness": dict(item.get("model_readiness", {})),
         }
         for item in report.get("sources", [])
         if isinstance(item, dict) and item.get("source_id")

@@ -35,6 +35,8 @@ def controls_file(tmp_path, *, enabled=True, operations=None):
     source = payload["sources"]["sportsevents24"]
     source["enabled"] = enabled
     source["status"] = "QUARANTINE_ONLY"
+    source["activity_permissions"]["technical_evaluation"] = True
+    source["activity_permissions"]["quarantine_retention"] = True
     path = tmp_path / "source_controls.json"
     path.write_text(json.dumps(payload), encoding="utf-8")
     return path
@@ -82,13 +84,13 @@ def test_quarantine_collection_blocks_before_network_when_source_switch_off(tmp_
     assert calls == []
 
 
-def test_quarantine_collection_does_not_require_operation_allowlist(tmp_path):
+def test_quarantine_collection_requires_explicit_permission(tmp_path):
     from openfooty.source_control import operation_is_allowed
 
-    controls = controls_file(tmp_path, enabled=True, operations=["qualification"])
+    controls = controls_file(tmp_path, enabled=True)
     assert "allowed_operations" not in json.loads(controls.read_text(encoding="utf-8"))["sources"]["sportsevents24"]
     assert operation_is_allowed("sportsevents24", "quarantine_collection", path=controls)
-    assert operation_is_allowed("sportsevents24", "collection", path=controls)
+    assert not operation_is_allowed("sportsevents24", "collection", path=controls)
 def test_collects_and_normalizes_saudi_fixtures_to_quarantine(tmp_path):
     control = controls_file(tmp_path)
     calls = []
@@ -124,10 +126,11 @@ def test_collects_and_normalizes_saudi_fixtures_to_quarantine(tmp_path):
     assert fixture["timezone_confidence"] == "high"
     assert fixture["lifecycle_status"] == "unknown"
     assert fixture["provider_category"] == "upcoming"
-    assert report["private_use_permission"] == "PERMITTED_BY_PROJECT_OWNER_POLICY"
-    assert report["internal_canonical_ingestion_permitted_by_project_policy"] is True
-    assert report["prediction_use_permitted_by_project_policy"] is True
-    assert report["training_use_permitted_by_project_policy"] is True
+    assert report["source_permissions"]["status"] == "QUARANTINE_ONLY"
+    assert report["source_permissions"]["activity_permissions"]["quarantine_retention"] is True
+    assert report["source_permissions"]["activity_permissions"]["canonical_ingestion"] is False
+    assert report["source_permissions"]["activity_permissions"]["training"] is False
+    assert report["source_permissions"]["activity_permissions"]["prediction"] is False
     assert report["canonical_ingestion_executed"] is False
     assert report["prediction_use_executed"] is False
     assert report["training_use_executed"] is False

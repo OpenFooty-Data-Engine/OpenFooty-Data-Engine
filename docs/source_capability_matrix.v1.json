@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "milestone": "P1",
-  "title": "Machine-readable source capability and readiness matrix",
+  "title": "Legacy source capability matrix v1 — superseded 24 November 2026",
   "generated_at_utc": "2026-11-24",
   "baseline_ref": "main",
   "baseline_commit": "f827355d8daab426f98cd8896df654301beaed50",
-  "purpose": "Separate provider-advertised capabilities from observed evidence, implementation state, access restrictions, freshness, provenance, and model readiness. Public accessibility grants blanket private-use permission; this is an evidence and readiness register, not an activation list.",
+  "purpose": "Historical evidence snapshot only. This v1 matrix contains the superseded blanket-private-use rule; it is not current authorization. Use docs/source_capability_matrix.v2.json and config/source_controls.json for current activity permissions.",
   "interpretation": {
     "advertised": "Capability described by the source or its documentation; not independently proven.",
     "observed": "Capability or record counts actually inspected in retained project evidence.",

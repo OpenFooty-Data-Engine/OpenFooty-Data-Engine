@@ -6,7 +6,7 @@ credential; it is not a private user key and must not be used for production.
 """
 from __future__ import annotations
 
-from .source_control import require_source_operation
+from .source_control import require_source_operation, source_permission_snapshot
 
 import hashlib
 import json
@@ -237,8 +237,8 @@ def summarize_fixture_response(payload: Any) -> dict[str, Any]:
     }
 
 
-def request_json(path: str, output_dir: Path) -> dict[str, Any]:
-    require_source_operation("openfootapi", "qualification")
+def request_json(path: str, output_dir: Path, *, control_path: str | Path | None = None) -> dict[str, Any]:
+    require_source_operation("openfootapi", "qualification", path=control_path)
     url = f"{BASE_URL}{path}"
     request = urllib.request.Request(
         url,
@@ -294,6 +294,7 @@ def request_json(path: str, output_dir: Path) -> dict[str, Any]:
     return {
         "path": path,
         "url": url,
+        "source_permissions": source_permission_snapshot("openfootapi", path=control_path),
         "retrieved_at_utc": retrieved_at,
         "http_status": status,
         "response_headers": headers,
@@ -310,6 +311,8 @@ def request_json(path: str, output_dir: Path) -> dict[str, Any]:
 def run_probe(
     output_dir: Path,
     target_config_path: Path | None = None,
+    *,
+    control_path: str | Path | None = None,
 ) -> dict[str, Any]:
     output_dir.mkdir(parents=True, exist_ok=True)
     results: list[dict[str, Any]] = []
@@ -317,7 +320,7 @@ def run_probe(
     def call(path: str) -> tuple[dict[str, Any], Any]:
         if results:
             time.sleep(MIN_REQUEST_INTERVAL_SECONDS)
-        result = request_json(path, output_dir)
+        result = request_json(path, output_dir, control_path=control_path)
         payload = result.pop("_parsed_payload", None)
         results.append(result)
         return result, payload
@@ -390,6 +393,7 @@ def run_probe(
         "report_id": "openfootapi_target_fixture_qualification",
         "generated_at_utc": utc_now(),
         "provider": "OpenFootAPI",
+        "source_permissions": source_permission_snapshot("openfootapi", path=control_path),
         "probe_type": "read_only_public_demo_per_target_competition",
         "credential_type": "public_documentation_demo_token",
         "credential_value_recorded": False,

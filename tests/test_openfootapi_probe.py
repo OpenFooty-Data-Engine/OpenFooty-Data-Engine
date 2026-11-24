@@ -17,6 +17,37 @@ from openfooty.openfootapi_probe import (
 )
 
 
+def _controls(path: Path) -> Path:
+    permissions = {
+        "discovery": True,
+        "technical_evaluation": True,
+        "quarantine_retention": False,
+        "collection_retention": False,
+        "canonical_ingestion": False,
+        "analytics": False,
+        "training": False,
+        "evaluation": False,
+        "prediction": False,
+        "redistribution": False,
+        "commercial_use": False,
+    }
+    path.write_text(json.dumps({
+        "schema_version": 2,
+        "global": {"enabled": True},
+        "sources": {
+            "openfootapi": {
+                "enabled": True,
+                "status": "TECHNICAL_TEST_ONLY",
+                "rights_status": "SYNTHETIC_TEST_SCOPE",
+                "approved_use_scope": "Synthetic unit test technical evaluation only.",
+                "activity_permissions": permissions,
+                "model_readiness": {"training": False, "prediction": False},
+            }
+        },
+    }), encoding="utf-8")
+    return path
+
+
 def test_summarize_payload_preserves_available_provenance_fields() -> None:
     payload = {
         "data": [{
@@ -124,10 +155,17 @@ def test_request_json_archives_http_error_body_without_losing_status(
         )
 
     monkeypatch.setattr("urllib.request.urlopen", fake_urlopen)
-    result = request_json("/v1/matches?competition=comp_example&status=scheduled", tmp_path)
+    controls = _controls(tmp_path / "controls.json")
+    result = request_json(
+        "/v1/matches?competition=comp_example&status=scheduled",
+        tmp_path,
+        control_path=controls,
+    )
     raw = tmp_path / result["raw_body_file"]
     assert result["http_status"] == 429
     assert result["json_valid"] is True
+    assert result["source_permissions"]["activity_permissions"]["technical_evaluation"] is True
+    assert result["source_permissions"]["activity_permissions"]["training"] is False
     assert hashlib.sha256(raw.read_bytes()).hexdigest() == result["body_sha256"]
     assert json.loads(raw.read_text())["error"]["code"] == "quota_exceeded"
     assert result["_parsed_payload"]["error"]["code"] == "quota_exceeded"

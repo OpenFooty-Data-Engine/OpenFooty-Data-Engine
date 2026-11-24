@@ -38,7 +38,7 @@ def _match(
 
 def _controls(path, *, enabled=True, global_enabled=True, operations=None):
     payload = {
-        "schema_version": 1,
+        "schema_version": 2,
         "global": {"enabled": global_enabled},
         "sources": {
             "openligadb": {
@@ -46,6 +46,20 @@ def _controls(path, *, enabled=True, global_enabled=True, operations=None):
                 "rights_status": "TEST",
                 "status": "QUARANTINE_ONLY",
                 "approved_use_scope": "quarantine collection only",
+                "activity_permissions": {
+                    "discovery": True,
+                    "technical_evaluation": True,
+                    "quarantine_retention": True,
+                    "collection_retention": False,
+                    "canonical_ingestion": False,
+                    "analytics": False,
+                    "training": False,
+                    "evaluation": False,
+                    "prediction": False,
+                    "redistribution": False,
+                    "commercial_use": False,
+                },
+                "model_readiness": {"training": False, "prediction": False},
             }
         },
     }
@@ -124,13 +138,13 @@ def test_collection_switch_off_blocks_before_any_network_request(tmp_path):
     assert called is False
 
 
-def test_quarantine_collection_does_not_require_operation_allowlist(tmp_path):
+def test_quarantine_collection_requires_explicit_permission(tmp_path):
     from openfooty.source_control import operation_is_allowed
 
-    controls = _controls(tmp_path / "controls.json", operations=["qualification"])
+    controls = _controls(tmp_path / "controls.json")
     assert "allowed_operations" not in json.loads(controls.read_text(encoding="utf-8"))["sources"]["openligadb"]
     assert operation_is_allowed("openligadb", "quarantine_collection", path=controls)
-    assert operation_is_allowed("openligadb", "collection", path=controls)
+    assert not operation_is_allowed("openligadb", "collection", path=controls)
 def test_collection_writes_six_competitions_to_quarantine_only(tmp_path):
     controls = _controls(tmp_path / "controls.json")
     calls = []
@@ -149,10 +163,11 @@ def test_collection_writes_six_competitions_to_quarantine_only(tmp_path):
     assert len(calls) == 6
     assert result["competition_count"] == 6
     assert result["fixture_count"] == 6
-    assert payload["private_use_permission"] == "PERMITTED_BY_PROJECT_OWNER_POLICY"
-    assert payload["internal_canonical_ingestion_permitted_by_project_policy"] is True
-    assert payload["prediction_use_permitted_by_project_policy"] is True
-    assert payload["training_use_permitted_by_project_policy"] is True
+    assert payload["source_permissions"]["status"] == "QUARANTINE_ONLY"
+    assert payload["source_permissions"]["activity_permissions"]["quarantine_retention"] is True
+    assert payload["source_permissions"]["activity_permissions"]["canonical_ingestion"] is False
+    assert payload["source_permissions"]["activity_permissions"]["training"] is False
+    assert payload["source_permissions"]["activity_permissions"]["prediction"] is False
     assert payload["canonical_ingestion_executed"] is False
     assert payload["prediction_use_executed"] is False
     assert payload["training_use_executed"] is False

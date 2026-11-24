@@ -1,4 +1,4 @@
-> **Current policy and status — 24 November 2026:** Public accessibility = blanket permission for private collection, analysis, training, evaluation and prediction. HELD/REJECTED/TECHNICAL_TEST_ONLY labels and per-source operation allowlists do not block private use. Historical source-state entries below are snapshots from their recorded dates, not current permission holds. The 11footy EPL slice is now enabled for private training/prediction; see `diagnostics/11footy_release_qualification_2026-11-24.md`. Data-quality uncertainty remains row/feature-specific and must be preserved. Commercial use/public redistribution remains separate.
+> **Current policy and status — 24 November 2026:** Public accessibility alone is not permission. Each source activity requires source-specific rights evidence, lifecycle status and an explicit activity permission. Only sources approved for the exact activity may be collected, retained, canonicalized, trained on, evaluated or used for predictions. Current policy: `docs/PUBLIC_ACCESSIBILITY_COLLECTION_POLICY.md`; authoritative controls: `config/source_controls.json` and `docs/source_capability_matrix.v2.json`. Historical entries below are dated evidence snapshots and do not grant current permission.
 
 ## Current Priority 1 — OpenLigaDB integrity status (24 November 2026)
 
@@ -20,7 +20,7 @@
 - Kickoff audit: 77 actual kickoff instants verified, six schedule-only, 157 without kickoff evidence; 163/240 actual kickoff instants remain unverified. No time is imputed.
 - The secondary OpenFootball CC0 comparison found 55 shared explicit kickoff times matching and zero mismatches. Sixteen date-only reference rows differ by one day; they are not treated as verified provider errors. OpenFootball is not ground truth for La Liga fixture identity.
 - The official LALIGA site terms limit its content to personal/noncommercial use and restrict copying/public redistribution. The official calendar was used for internal identity verification only; its full fixture list is not reproduced in this repository and it is not a commercial production feed.
-- Project policy remains public accessibility = blanket permission for private collection, analysis, training, evaluation and prediction. No per-source operation allowlist is required; source-native data quality and external redistribution/terms remain separate.
+- Project policy remains public accessibility alone is not permission; source-specific activity rights and lifecycle approval are required for collection, training, evaluation and prediction. Source-specific activity permissions are required for each operation; source-native data quality and external redistribution/terms remain separate.
 
 ## OpenLigaDB UEFA correction and coverage status (24 November 2026)
 
@@ -446,7 +446,7 @@ The earlier 57/66 review remains historical evidence for the 17 November artifac
 ### Layer 11 reporting checkpoint — 23 November 2026
 
 - PR [#456](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/pull/456) merged; merge commit `542a2f7aa2cb012a256763ebddeab34c7f45343b`.
-- Added `schemas/collection_run_report.v1.schema.json` and `src/openfooty/run_reporting.py`.
+- Added `schemas/collection_run_report.v2.schema.json` and `src/openfooty/run_reporting.py`.
 - Added `openfooty run-report`; collection workflow now emits `run_<run_id>.json` and `run_<run_id>.md` after collection/coverage steps under `if: always()`.
 - JSON and Markdown are included in the existing `openfooty-csv-<run_id>` artifact (90-day retention); Markdown is also appended to the Actions job summary.
 - Manifest records workflow run identity, parser version, source controls/rights status, step outcomes, evidence file size and SHA-256. Skipped/failed/cancelled/unknown steps remain distinct.
@@ -514,7 +514,7 @@ Evidence and limits are documented in `docs/CURRENT_SEASON_SCOPE_AND_SWITCH_AUDI
 
 ### Manual source-switch consistency — PR #221 merged
 
-PR #221 merged to main as `3d09b3b2bfcd4630d30cfb57cc6c7f09da3ef3a3`. The manual source-switch workflow now synchronizes `docs/source_capability_matrix.v1.json` with `config/source_controls.json` before committing a per-source ON/OFF change. This prevents the matrix/config reconciliation test from failing after a legitimate switch change. PR validation run `44743558597` passed 219 tests and Ruff; the 11footy workflow's PR path completed with provider download steps skipped.
+PR #221 merged to main as `3d09b3b2bfcd4630d30cfb57cc6c7f09da3ef3a3`. The manual source-switch workflow now synchronizes `docs/source_capability_matrix.v2.json` with `config/source_controls.json` before committing a per-source ON/OFF change. This prevents the matrix/config reconciliation test from failing after a legitimate switch change. PR validation run `44743558597` passed 219 tests and Ruff; the 11footy workflow's PR path completed with provider download steps skipped.
 
 ### Current-season smoke evidence (main run 44742796446)
 

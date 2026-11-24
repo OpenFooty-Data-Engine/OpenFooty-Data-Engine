@@ -173,10 +173,14 @@ def main() -> None:
         print(f"GLOBAL SOURCE SWITCH: {global_switch}")
         for source_id, state in sorted(controls["sources"].items()):
             switch = "ON" if state["enabled"] and controls.get("global", {}).get("enabled", True) else "OFF"
+            permissions = state.get("activity_permissions", {})
+            allowed = ",".join(
+                key for key, value in permissions.items() if value is True
+            ) or "none"
             print(
                 f"{source_id}: {switch} | status={state.get('status', 'UNSPECIFIED')} | "
-                f"private_use=PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION | "
-                f"rights={state.get('rights_status', 'UNSPECIFIED')}"
+                f"rights={state.get('rights_status', 'UNSPECIFIED')} | "
+                f"approved_activities={allowed}"
             )
     elif args.command == "source-switch":
         from .source_control import set_global_source_enabled, set_source_enabled

@@ -8,6 +8,8 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
+from .source_control import operation_is_allowed, source_permission_snapshot
+
 CHANGE_TYPES = (
     "new_in_latest_snapshot",
     "missing_from_latest_snapshot",
@@ -242,11 +244,8 @@ def compare_snapshots(
         "review_required": bool(changes or hash_changes),
         "missing_from_latest_means_cancelled": False,
         "kickoff_change_means_rescheduled": False,
-        "private_use_permission": "PERMITTED_BY_PROJECT_OWNER_POLICY",
-        "internal_canonical_ingestion_permitted_by_project_policy": True,
-        "training_use_permitted_by_project_policy": True,
-        "prediction_use_permitted_by_project_policy": True,
-        "redistribution_authorized": False,
+        "source_permissions": source_permission_snapshot("openligadb"),
+        "redistribution_authorized": operation_is_allowed("openligadb", "redistribution"),
         "canonical_promotion_authorized": False,
         "canonical_ingestion_executed": False,
         "training_use_executed": False,

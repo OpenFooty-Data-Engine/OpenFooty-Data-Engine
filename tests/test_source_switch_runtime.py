@@ -12,6 +12,9 @@ def _config(tmp_path: Path, *, disabled: str) -> Path:
     )
     for source_id, state in payload["sources"].items():
         state["enabled"] = source_id != disabled
+        state["status"] = "QUARANTINE_ONLY"
+        state["activity_permissions"]["technical_evaluation"] = True
+        state["activity_permissions"]["quarantine_retention"] = True
     path = tmp_path / "source_controls.json"
     path.write_text(json.dumps(payload), encoding="utf-8")
     return path
@@ -225,7 +228,7 @@ def test_global_switch_can_be_reenabled_without_changing_individual_switches(tmp
     after = source_control.load_source_controls(path)
     assert after["global"]["enabled"] is True
     assert after["sources"]["openplay"]["enabled"] is False
-    assert source_control.source_is_enabled("openfootapi", path=path) is True
+    assert source_control.source_is_enabled("statsbomb", path=path) is True
     assert source_control.source_is_enabled("openplay", path=path) is False
 
 
@@ -253,12 +256,14 @@ def test_cli_all_sources_switch_is_exposed():
     assert "set_global_source_enabled" in cli
 
 
-def test_public_source_operations_do_not_require_allowlists():
+def test_technical_evaluation_and_collection_require_distinct_permissions():
     from openfooty.source_control import operation_is_allowed
 
     controls = Path(__file__).resolve().parents[1] / "config" / "source_controls.json"
-    assert operation_is_allowed("openfootapi", "qualification", path=controls)
-    assert operation_is_allowed("openfootapi", "collection", path=controls)
+    assert not operation_is_allowed("openfootapi", "qualification", path=controls)
+    assert not operation_is_allowed("openfootapi", "collection", path=controls)
+    assert operation_is_allowed("statsbomb", "qualification", path=controls)
+    assert not operation_is_allowed("statsbomb", "collection", path=controls)
     assert "allowed_operations" not in json.loads(controls.read_text())["sources"]["openfootapi"]
 
 

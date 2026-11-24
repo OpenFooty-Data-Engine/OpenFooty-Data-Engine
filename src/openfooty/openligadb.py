@@ -313,11 +313,10 @@ def collect_seasons(
         },
         "competitions": summaries,
         "fixtures": normalized,
-        "private_use_permission": "PERMITTED_BY_PROJECT_OWNER_POLICY",
-        "internal_canonical_ingestion_permitted_by_project_policy": True,
-        "training_use_permitted_by_project_policy": True,
-        "prediction_use_permitted_by_project_policy": True,
-        "redistribution_authorized": False,
+        "source_permissions": source_control.source_permission_snapshot(SOURCE_ID, path=control),
+        "redistribution_authorized": source_control.operation_is_allowed(
+            SOURCE_ID, "redistribution", path=control
+        ),
         "canonical_ingestion_executed": False,
         "training_use_executed": False,
         "prediction_use_executed": False,
@@ -338,11 +337,12 @@ def collect_seasons(
         "not_finished_count": sum(item["not_finished_count"] for item in summaries),
         "future_kickoff_candidate_count": sum(item["future_kickoff_candidate_count"] for item in summaries),
         "unknown_status_count": sum(item["unknown_status_count"] for item in summaries),
-        "private_use_permission": "PERMITTED_BY_PROJECT_OWNER_POLICY",
-        "internal_canonical_ingestion_permitted_by_project_policy": True,
-        "training_use_permitted_by_project_policy": True,
-        "prediction_use_permitted_by_project_policy": True,
-        "redistribution_authorized": False,
+        "source_permissions": source_control.source_permission_snapshot(
+            SOURCE_ID, path=control
+        ),
+        "redistribution_authorized": source_control.operation_is_allowed(
+            SOURCE_ID, "redistribution", path=control
+        ),
         "canonical_ingestion_executed": False,
         "training_use_executed": False,
         "prediction_use_executed": False,

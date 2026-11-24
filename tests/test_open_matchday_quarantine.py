@@ -18,7 +18,7 @@ from openfooty.open_matchday_snapshot_diff import compare_snapshots
 
 def _controls(path, *, enabled=True, operations=None):
     payload = {
-        "schema_version": 1,
+        "schema_version": 2,
         "global": {"enabled": True},
         "sources": {
             "open-matchday": {
@@ -26,6 +26,20 @@ def _controls(path, *, enabled=True, operations=None):
                 "rights_status": "TEST",
                 "status": "QUARANTINE_ONLY",
                 "approved_use_scope": "quarantine collection only",
+                "activity_permissions": {
+                    "discovery": True,
+                    "technical_evaluation": True,
+                    "quarantine_retention": True,
+                    "collection_retention": False,
+                    "canonical_ingestion": False,
+                    "analytics": False,
+                    "training": False,
+                    "evaluation": False,
+                    "prediction": False,
+                    "redistribution": False,
+                    "commercial_use": False,
+                },
+                "model_readiness": {"training": False, "prediction": False},
             }
         },
     }
@@ -216,10 +230,11 @@ def test_collection_records_partial_capture_without_overwriting_baseline(tmp_pat
     assert report["failed_competitions"][0]["http_status"] == 404
     assert len(report["raw_files"]) == 16
     assert len(report["error_files"]) == 1
-    assert report["private_use_permission"] == "PERMITTED_BY_PROJECT_OWNER_POLICY"
-    assert report["canonical_ingestion_authorized"] is True
-    assert report["training_use_authorized"] is True
-    assert report["prediction_use_authorized"] is True
+    assert report["source_permissions"]["status"] == "QUARANTINE_ONLY"
+    assert report["source_permissions"]["activity_permissions"]["quarantine_retention"] is True
+    assert report["source_permissions"]["activity_permissions"]["canonical_ingestion"] is False
+    assert report["source_permissions"]["activity_permissions"]["training"] is False
+    assert report["source_permissions"]["activity_permissions"]["prediction"] is False
     assert report["canonical_ingestion_executed"] is False
     assert report["training_use_executed"] is False
     assert report["prediction_use_executed"] is False
@@ -271,13 +286,13 @@ def test_collection_switch_off_blocks_before_any_request(tmp_path):
     assert called is False
 
 
-def test_collection_does_not_require_operation_allowlist(tmp_path):
+def test_quarantine_collection_requires_permission_and_does_not_grant_collection(tmp_path):
     from openfooty.source_control import operation_is_allowed
 
     controls = _controls(tmp_path / "controls.json", operations=["qualification"])
     assert "allowed_operations" not in json.loads(controls.read_text(encoding="utf-8"))["sources"]["open-matchday"]
     assert operation_is_allowed("open-matchday", "quarantine_collection", path=controls)
-    assert operation_is_allowed("open-matchday", "collection", path=controls)
+    assert not operation_is_allowed("open-matchday", "collection", path=controls)
 def _league_index_body():
     backtick = chr(96)
     lines = [
@@ -351,10 +366,11 @@ def test_collects_only_seventeen_allowlisted_target_fixture_files_to_quarantine(
     assert len(payload["source_registry_snapshot"]) == 17
     assert len(payload["raw_files"]) == 17
     assert payload["season"] == "2026/27"
-    assert payload["private_use_permission"] == "PERMITTED_BY_PROJECT_OWNER_POLICY"
-    assert payload["canonical_ingestion_authorized"] is True
-    assert payload["prediction_use_authorized"] is True
-    assert payload["training_use_authorized"] is True
+    assert payload["source_permissions"]["status"] == "QUARANTINE_ONLY"
+    assert payload["source_permissions"]["activity_permissions"]["quarantine_retention"] is True
+    assert payload["source_permissions"]["activity_permissions"]["canonical_ingestion"] is False
+    assert payload["source_permissions"]["activity_permissions"]["training"] is False
+    assert payload["source_permissions"]["activity_permissions"]["prediction"] is False
     assert payload["canonical_ingestion_executed"] is False
     assert payload["prediction_use_executed"] is False
     assert payload["training_use_executed"] is False

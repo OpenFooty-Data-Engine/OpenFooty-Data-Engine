@@ -30,18 +30,12 @@ class Response:
 def config_for(tmp_path, *, global_enabled=True, source_enabled=True):
     payload = json.loads((ROOT / "config/source_controls.json").read_text())
     payload["global"]["enabled"] = global_enabled
-    payload["sources"]["statsbomb"]["enabled"] = source_enabled
-    payload["sources"]["openplay"]["enabled"] = source_enabled
-    payload["sources"]["open-matchday"]["enabled"] = source_enabled
-    payload["sources"]["worldcup26"]["enabled"] = source_enabled
-    payload["sources"]["sportsapipro"]["enabled"] = source_enabled
-    # Mock-only tests use the manual source switch; no operation allowlist exists.
-    payload["sources"]["sportsapipro"]["status"] = "TECHNICAL_TEST_ONLY"  # mock transport only
-    payload["sources"]["uefa"]["enabled"] = source_enabled
-    payload["sources"]["voetbalinbelgie"]["enabled"] = source_enabled
-    payload["sources"]["openligadb"]["enabled"] = source_enabled
-    payload["sources"]["football-data-co-uk"]["enabled"] = source_enabled
-    payload["sources"]["11footy"]["enabled"] = source_enabled
+    # These tests exercise mocked, bounded technical probes only. They grant no
+    # collection, retention, canonical-ingestion or model-use permission.
+    for source_id, state in payload["sources"].items():
+        state["enabled"] = source_enabled
+        state["status"] = "TECHNICAL_TEST_ONLY"
+        state["activity_permissions"]["technical_evaluation"] = True
     path = tmp_path / "source_controls.json"
     path.write_text(json.dumps(payload), encoding="utf-8")
     return path
@@ -175,14 +169,16 @@ def test_football_data_local_csv_audit_never_calls_provider(tmp_path):
     assert report["model_use_authorized"] is False
 
 
-def test_football_data_local_csv_is_blocked_by_switch(tmp_path):
-    config = config_for(tmp_path, global_enabled=False)
+def test_football_data_local_csv_audit_is_offline_and_not_blocked_by_network_switch(tmp_path):
+    config = config_for(tmp_path, global_enabled=False, source_enabled=False)
     source_file = tmp_path / "E0.csv"
     source_file.write_text("Date,HomeTeam,AwayTeam\n")
-    with pytest.raises(source_control.SourceControlError):
-        candidate_source_probes.audit_football_data_csv(
-            source_file, tmp_path / "audit", control_path=config
-        )
+    report = candidate_source_probes.audit_football_data_csv(
+        source_file, tmp_path / "audit", control_path=config
+    )
+    assert report["provider_requests_attempted"] == 0
+    assert report["source_permissions"]["activity_permissions"]["training"] is False
+    assert report["source_permissions"]["activity_permissions"]["prediction"] is False
 
 
 @pytest.mark.parametrize("global_enabled,source_enabled", [(False, True), (True, False)])
@@ -225,7 +221,7 @@ def test_11footy_runtime_gate_on_reaches_mocked_transport(tmp_path):
     ]
 
 
-def test_11footy_download_helper_gates_each_asset_and_writes_evidence(tmp_path):
+def test_11footy_data_download_is_blocked_without_collection_permission(tmp_path):
     config = config_for(tmp_path)
     calls = []
 
@@ -233,13 +229,13 @@ def test_11footy_download_helper_gates_each_asset_and_writes_evidence(tmp_path):
         calls.append(request.full_url)
         return Response(b"test-bytes")
 
-    evidence = download_release_assets(
-        "test-release", tmp_path / "evidence", opener=opener, control_path=config
-    )
-    assert len(evidence) == 3
-    assert len(calls) == 3
-    assert all((tmp_path / "evidence" / name).is_file()
-               for name in ("england.premier-league.csv.zip", "SHA256SUMS", "SHA256SUMS.sig"))
+    with pytest.raises(source_control.SourceControlError) as error:
+        download_release_assets(
+            "test-release", tmp_path / "evidence", opener=opener, control_path=config
+        )
+    assert error.value.status == "SOURCE_ACTIVITY_NOT_APPROVED"
+    assert calls == []
+    assert not (tmp_path / "evidence").exists()
 
 
 def test_candidate_probe_reports_zero_attempts_when_switch_is_off(tmp_path):

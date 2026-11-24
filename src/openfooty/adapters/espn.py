@@ -14,7 +14,7 @@ from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
-from ..source_control import require_source_operation
+from ..source_control import require_source_operation, source_permission_snapshot
 
 SOURCE_ID = "espn"
 API_ROOT = "https://site.api.espn.com/apis/site/v2/sports/soccer"
@@ -205,8 +205,9 @@ def collect_window(
     fetcher=fetch_scoreboard,
     retrieved_at: datetime | None = None,
     previous_file: str | Path | None = None,
+    control_path: str | Path | None = None,
 ) -> dict:
-    require_source_operation(SOURCE_ID, "quarantine_collection")
+    require_source_operation(SOURCE_ID, "quarantine_collection", path=control_path)
     if days < 1 or days > 14:
         raise ValueError("days must be between 1 and 14")
     request_budget = days * len(QUALIFIED_LEAGUES)
@@ -278,6 +279,7 @@ def collect_window(
         "requests": requests,
         "fixtures": fixtures,
         "storage_boundary": "quarantine_only",
+        "source_permissions": source_permission_snapshot(SOURCE_ID, path=control_path),
         "canonical_ingestion": False,
         "prediction_use": False,
         "training_use": False,
