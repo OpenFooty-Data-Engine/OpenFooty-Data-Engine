@@ -242,9 +242,16 @@ def compare_snapshots(
         "review_required": bool(changes or hash_changes),
         "missing_from_latest_means_cancelled": False,
         "kickoff_change_means_rescheduled": False,
+        "private_use_permission": "PERMITTED_BY_PROJECT_OWNER_POLICY",
+        "internal_canonical_ingestion_permitted_by_project_policy": True,
+        "training_use_permitted_by_project_policy": True,
+        "prediction_use_permitted_by_project_policy": True,
+        "redistribution_authorized": False,
         "canonical_promotion_authorized": False,
-        "training_use_authorized": False,
-        "prediction_use_authorized": False,
+        "canonical_ingestion_executed": False,
+        "training_use_executed": False,
+        "prediction_use_executed": False,
+        "record_level_quality_gate_required": True,
     }
 
 
