@@ -26,7 +26,7 @@ Attach the following envelope to every staged file and, where feasible, every so
 | manifest_sha256 | SHA-256 computed from manifest bytes |
 | signature_name | Exact detached-signature filename |
 | signature_verified | Boolean; true only after cryptographic verification |
-| signing_key_fingerprint | Independently authenticated fingerprint |
+| signing_key_fingerprint | Fingerprint and key source; state whether independently authenticated |
 | original_table | Publisher table name |
 | original_record_id | Publisher-native primary/record identifier |
 | source_layer | Original `layer` value, where present |
@@ -58,7 +58,7 @@ Treat 11footy's xG as a third-party model output, not verified ground truth. Kee
 
 If integrity, provenance and data-quality gates permit a bounded inspection, begin with a single competition asset and exclude personal-data-heavy tables from the first pass.
 
-Do not stage or expose `players`, `player_absences`, birth dates, current-club histories, or other personal-data fields in the initial trial. Player/absence data requires a separate documented necessity, privacy, provenance, and rights assessment.
+Do not stage or expose `players`, `player_absences`, birth dates, current-club histories, or other personal-data fields in the initial trial. Player/absence data requires a separate documented necessity, privacy, provenance and data-minimization assessment.
 
 Private model use is permitted by project policy. A parser/adapter must preserve the original tables and provenance, and the relevant historical-training or future-prediction slice must pass the Model Data Readiness Gate before a model run. Lifecycle labels and per-source operation allowlists are not permission gates.
 
@@ -77,13 +77,15 @@ A technical check passes only with retained evidence. Preserve unknown upstream 
 
 ## 6. Maintainer clarification questions
 
-Request a table-by-table rights and provenance schedule identifying:
+If the project later needs additional publisher provenance detail, the following questions can be documented; no permission request is required for private use under the project policy:
+
+- Table-by-table provenance schedule identifying:
 
 - Original provider/publisher and endpoint or collection method for each data layer.
 - Whether each layer is first-party, licensed, compiled, derived, corrected, or manually curated.
 - The legal basis on which 11footy may redistribute each upstream layer under CC BY-NC 4.0.
 - Whether match reports, live feeds, player/lineup records, player absences, shot coordinates, xG, and corrections have different terms or restrictions.
-- Any restrictions that apply specifically to raw/derived redistribution, public release, or commercial republication. Private model training, feature extraction, evaluation and prediction are permitted by the OpenFooty project-owner policy once the Model Data Readiness Gate passes.
+- Any restrictions that apply specifically to raw/derived redistribution, public release, or commercial republication. These are separate from the blanket private-use permission.
 - Any takedown, retention, privacy, territorial, or downstream redistribution restrictions.
 - The actual release cadence and evidence of at least one later release, including correction/update history.
 
@@ -94,7 +96,7 @@ Do not treat silence or a general statement that the dataset is CC BY-NC as reso
 As of 2026-11-24, after the one-time public release qualification run:
 
 - Repository documentation, licence text, schema, and Vesta data-format documentation have been inspected.
-- Release `11footy-2026-11-10` was downloaded twice by GitHub Actions. Latest run: [44360660655](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/actions/runs/44360660655), artifact 14453619765.
+- Release `11footy-2026-11-10` was retrieved in [workflow run 45293405114](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45293405114), artifact 14875825581. The run downloaded the EPL ZIP, SHA256SUMS and SHA256SUMS.sig.
 - The original EPL archive is 33,832,010 bytes. Its SHA-256, `1611ac251fbb98f1abe4ea1a4e7b5f8dcd77906f7a6c1b57f62108d7b1c08d7f`, matches both GitHub release metadata and the publisher SHA256SUMS entry.
 - The detached OpenSSH signature is mathematically valid against the Ed25519 key pinned in the publisher's Vesta repository at commit `ec2ef14b0d74258d786266e26231bbcbca6d5efb`. Fingerprint: `SHA256:EVCaZvE/5gajykcbJc24NjdMRNi7N260ZDODL5549mA`. The key is publisher-declared and its commit is unsigned, so signer identity is not independently authenticated.
 - ZIP CRC and 26-table CSV structure passed: 9,880 matches across 26 seasons, 45 teams, 596,014 match events, 176,556 shots and 36,076 team-statistics rows. No duplicate match IDs/natural keys, invalid UTC kickoff values, missing critical match fields or orphan match IDs in seven tested relationships were found. Full evidence: `diagnostics/11footy_release_qualification_2026-11-24.json`.
