@@ -335,7 +335,7 @@ def parse_fixture_csv(
             kickoff_time_quality = "missing"
             missing_times += 1
         elif source_time == "00:00":
-            kickoff_local_time = None
+            kickoff_source_time = None
             kickoff_time_quality = "unverified_00_00"
             unverified_zero_times += 1
         else:
@@ -345,7 +345,7 @@ def parse_fixture_csv(
                 raise ValueError(
                     f"row {row_number} has invalid kickoff time {source_time!r}"
                 ) from error
-            kickoff_local_time = source_time
+            kickoff_source_time = source_time
             kickoff_time_quality = "time_present_timezone_unverified"
             times_present += 1
 
@@ -381,7 +381,7 @@ def parse_fixture_csv(
                 "round": values["gw"] or None,
                 "source_date": source_date.isoformat(),
                 "source_time": source_time or None,
-                "kickoff_local_time": kickoff_local_time,
+                "kickoff_source_time": kickoff_source_time,
                 "kickoff_timezone_id": None,
                 "kickoff_utc": None,
                 "kickoff_time_quality": kickoff_time_quality,
