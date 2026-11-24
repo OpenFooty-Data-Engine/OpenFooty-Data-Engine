@@ -29,12 +29,11 @@ jobs:
           OPENFOOTAPI_18_PLUS_CONFIRMED: ${{ inputs.confirm_18_plus }}
         run: |
           python - <<'PY'
-          import json, os
-          from pathlib import Path
-          config = json.loads(Path("config/source_controls.json").read_text())
-          state = config["sources"]["openfootapi"]
+          import os, sys
+          sys.path.insert(0, "src")
+          from openfooty.source_control import operation_is_allowed
           eligible = os.environ.get("OPENFOOTAPI_18_PLUS_CONFIRMED", "").lower() == "true"
-          source_allowed = bool(config.get("global", {}).get("enabled", True) and state.get("enabled"))
+          source_allowed = operation_is_allowed("openfootapi", "qualification")
           enabled = bool(source_allowed and eligible)
           with open(os.environ["GITHUB_OUTPUT"], "a") as output:
               output.write("enabled=" + str(enabled).lower() + chr(10))
