@@ -402,3 +402,10 @@ Football-Data.co.uk publishes a weekly upcoming-fixture CSV, but its current fai
 **Decision:** do not use Football-Data.co.uk as an automated collection or model-training source without written permission explicitly covering automated access, retention, model training/evaluation and derived outputs. Because open-matchday lists Football-Data.co.uk as an upstream, its own non-commercial compilation terms cannot override that restriction. Tracking remains in Issue #11.
 
 This screen is based on the publisher's current pages: https://football-data.co.uk/matches/fixtures.csv, https://football-data.co.uk/contact.php, and https://football-data.co.uk/data.php.
+
+## 24 November 2026 — Priority 1 evidence update
+
+The 396-row UEFA league-phase reconciliation is documented in `docs/OPENLIGADB_UEFA_396_FIXTURE_RECONCILIATION_2026-11-24.md`. Pairings are 396/396 matched; 395 raw kickoffs match and one officially rescheduled UEL kickoff is corrected only in model features; 198 completed results are checked, with two additional model-feature score corrections and three retained duplicate-result anomalies. Eight UCL teamId 356 rows remain quarantined, not globally remapped.
+
+Priority 1 is **not complete** yet. Continue with La Liga kickoff audit #88 and classify the 2. Bundesliga's 144 unpublished kickoff times without inventing values. Issue #171 remains open for provider clarification.
+
