@@ -1,10 +1,13 @@
 # Layer 2 — Public website extraction
 
+> **Policy supersession — 24 November 2026:** Public accessibility = blanket permission for private collection, analysis, training, evaluation and prediction. Historical sidecar flags or statements below saying private model use was unauthorized are superseded. `UNVERIFIED` remains a data-quality description, not a permission hold; preserve field-level uncertainty.
+
+
 ## Implementation
 
 `src/openfooty/website_extraction.py` provides a shared extractor for allowlisted HTTPS sources. It enforces source-control operation gates, exact host allowlists, robots.txt permission, same-host/same-scheme redirects, request pacing, bounded retries for transient failures, timeouts and response-size limits. It extracts JSON documents, JSON-LD script blocks and HTML tables.
 
-Every successful extraction writes the exact response bytes to a source-specific raw-evidence directory and a sidecar manifest containing the requested/final URL, retrieval time, HTTP status, content type, SHA-256, byte count, parser version and explicit non-promotion flags. Failures are written as timestamped failure reports by the CLI. The extractor never normalizes records or writes canonical CSVs.
+Every successful extraction writes the exact response bytes to a source-specific raw-evidence directory and a sidecar manifest containing the requested/final URL, retrieval time, HTTP status, content type, SHA-256, byte count, parser version and `canonical_ingestion=false` plus `prediction_use_authorized=true` and `training_use_authorized=true` private-use flags. Failures are written as timestamped failure reports by the CLI. The extractor never normalizes records or writes canonical CSVs.
 
 ## Run
 
