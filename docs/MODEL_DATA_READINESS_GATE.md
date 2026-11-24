@@ -10,12 +10,11 @@ Publicly accessible material may be used for OpenFooty's intended private intern
 
 Before a record enters a model workflow:
 1. Its source has a genuinely accessible public route and collection did not bypass technical controls.
-2. The source's operational lifecycle status permits the requested operation.
-3. For training/prediction, the corresponding `model_readiness` flag is true.
-4. Every contributing record has explicit source provenance and passes the record/feature checks below.
-5. Every contributing source is available for the requested technical operation; source switches apply only to new network retrieval.
+2. Every contributing record has explicit source provenance and passes the record/feature checks below.
+3. Source switches apply only to new network retrieval; an OFF switch does not block offline use of retained public data.
+4. HELD/REJECTED/QUARANTINE_ONLY/TECHNICAL_TEST_ONLY lifecycle labels and `model_readiness` flags are informational, not private-use permission gates.
 
-A source may be publicly usable under the blanket project rule while its current records remain held, stale, incomplete, ambiguous or not prediction-ready.
+Public access grants private-use permission; record-level identity, freshness, completeness, lifecycle and leakage checks determine which individual rows/features can be used. Exclude only records that fail the specific operation's minimum data requirements.
 
 ## Per-record eligibility for training
 
