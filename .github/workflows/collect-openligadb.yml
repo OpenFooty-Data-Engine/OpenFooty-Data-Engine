@@ -1,9 +1,8 @@
 name: Collect OpenLigaDB quarantine fixtures and results
 
 on:
-  schedule:
-    # One daily full-season request per competition; avoid hourly polling.
-    - cron: "40 22 * * *"
+  # Retired for new collection on 2026-11-25. Manual dispatch is retained
+  # only to produce an explicit source-switch skip record while OFF.
   workflow_dispatch:
 
 permissions:
@@ -20,13 +19,28 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+      - name: Check OpenLigaDB source switch before any request
+        id: source_gate
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          config = json.loads(Path("config/source_controls.json").read_text())
+          enabled = bool(config.get("global", {}).get("enabled", True) and config["sources"]["openligadb"].get("enabled"))
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              output.write("enabled=" + str(enabled).lower() + chr(10))
+          print("OpenLigaDB source switch: " + ("ON" if enabled else "OFF"))
+          PY
       - name: Set up Python
+        if: steps.source_gate.outputs.enabled == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Install OpenFooty
+        if: steps.source_gate.outputs.enabled == 'true'
         run: python -m pip install -e .
       - name: Restore previous OpenLigaDB fixture snapshot
+        if: steps.source_gate.outputs.enabled == 'true'
         uses: actions/cache/restore@v4
         with:
           path: data/cache/openligadb_previous_fixtures.json
@@ -34,11 +48,12 @@ jobs:
           restore-keys: |
             openligadb-fixture-snapshot-
       - name: Collect 2026/27 competitions into quarantine
+        if: steps.source_gate.outputs.enabled == 'true'
         run: |
           python -m openfooty.openligadb \
             --output-dir data/quarantine/openligadb
       - name: Compare previous and current fixture snapshots
-        if: always()
+        if: always() && steps.source_gate.outputs.enabled == 'true'
         run: |
           set -euo pipefail
           current="data/quarantine/openligadb/fixtures.json"
@@ -54,16 +69,30 @@ jobs:
           mkdir -p data/cache
           cp "$current" "$previous"
       - name: Save current OpenLigaDB fixture snapshot
-        if: success() && hashFiles('data/cache/openligadb_previous_fixtures.json') != ''
+        if: success() && steps.source_gate.outputs.enabled == 'true' && hashFiles('data/cache/openligadb_previous_fixtures.json') != ''
         uses: actions/cache/save@v4
         with:
           path: data/cache/openligadb_previous_fixtures.json
           key: openligadb-fixture-snapshot-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Record retired source skip
+        if: steps.source_gate.outputs.enabled != 'true'
+        run: |
+          python -m pip install -e .
+          python -m openfooty.source_skip_records --source-id openligadb --operation quarantine_collection
+          echo "status=SKIPPED_SOURCE_SWITCH_OFF; OpenLigaDB is retired for new collection." >> "$GITHUB_STEP_SUMMARY"
       - name: Upload raw and normalized quarantine snapshot
-        if: always()
+        if: always() && steps.source_gate.outputs.enabled == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: openligadb-quarantine-${{ github.run_id }}
           path: data/quarantine/openligadb/
           if-no-files-found: warn
           retention-days: 30
+      - name: Upload machine-readable switch skip record
+        if: always() && steps.source_gate.outputs.enabled != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: openligadb-switch-skip-${{ github.run_id }}
+          path: data/source-switch-skips/*.json
+          if-no-files-found: error
+          retention-days: 90
