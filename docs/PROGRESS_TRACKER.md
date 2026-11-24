@@ -7,7 +7,7 @@
 - The corrected UCL shortcut is `ucl`: 144 unique fixtures (72 completed, 72 future candidates), replacing the incomplete 32-row `ucl2026` response.
 - The 14-row correction overlay is integrated into `model_feature_match_observations`; raw provider observations and duplicate results remain unchanged. PRs [#591](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/pull/591) and [#592](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/pull/592) are merged; CI run [#45379438402](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45379438402) passed.
 - World Cup `wm26`: 104/104 ordered fixtures and kickoff UTC instants cross-checked against OpenFootball CC0. The model-feature overlay uses `score.ft` for regulation scores; raw `Unknown` rows remain unchanged (95 regulation, five after extra time, four after penalties). Post-merge live persistence confirmation remains pending.
-- 2. Bundesliga: 162/306 exact kickoff instants verified; 144 await DFL's next exact-scheduling round, no later than calendar week 52 beginning 21 December 2026.
+- 2. Bundesliga: 162/306 exact kickoff instants verified; 135 Matchday 19–33 fixtures still lack exact kickoff instants. DFB now lists Matchday 19's 29–31 January date window and all nine pairings, but no match-specific times. The next DFL exact-scheduling round is expected no later than calendar week 52 beginning 21 December 2026.
 - La Liga identity issue #77 is complete; kickoff issue #88 and expanded competition issue #115 remain open. See [live integrity report](OPENLIGADB_COMPETITION_INTEGRITY_AUDIT_2026-11-24.md) and [machine-readable evidence](../diagnostics/openligadb_competition_reconciliation_2026-11-24.json).
 
 ## OpenLigaDB LaLiga 2026/27 — current fixture identity status (24 November 2026)
@@ -45,7 +45,7 @@
 
 ## Correction manifest preflight — 24 November 2026
 
-`data/corrections/openligadb_corrections_2026-11-24.json` contains 43 entries with 43 unique correction IDs and 43 unique event IDs, no duplicate IDs, and no missing basis/source URLs. It contains 14 score correction rows, 17 LaLiga kickoff overlays, one Bundesliga kickoff overlay (event 83298), one UEL kickoff overlay (Celje–Olympiacos), three halftime adjudications and eight UCL team-356 identity quarantines. This is a manifest integrity check only; it does not prove durable persistence. The next natural scheduled run remains the acceptance evidence; do not manually dispatch.
+`data/corrections/openligadb_corrections_2026-11-24.json` contains 43 entries with 43 unique correction IDs and 43 unique event IDs, no duplicate IDs, and no missing basis/source URLs. It contains 14 score correction rows, 17 LaLiga kickoff overlays, one Bundesliga kickoff overlay (event 83298), one UEL kickoff overlay (Celje–Olympiacos), three halftime adjudications and eight UCL team-356 identity quarantines. This is a manifest integrity check only; it does not prove durable persistence. The next natural `Collect Football Data` run is scheduled for 24 November 2026 22:40 UTC (25 November 2026 01:40 EAT). It remains the persistence acceptance evidence; do not manually dispatch.
 
 ## OpenLigaDB team ID 356 — latest live state (24 November 2026)
 
