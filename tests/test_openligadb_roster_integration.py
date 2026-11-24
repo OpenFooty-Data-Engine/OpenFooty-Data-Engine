@@ -29,7 +29,8 @@ def _provider_matches():
             "out_of_roster_provider_event_ids"
         ]
     ]
-    matches = []
+    matches = [(85382, "Real Sociedad", "AZ Alkmaar")]
+    out_of_roster_ids = [value for value in out_of_roster_ids if value != 85382]
     out_index = 0
 
     for index, home in enumerate(FOREIGN):
@@ -94,6 +95,9 @@ def test_adapter_preserves_all_observations_and_writes_roster_quality_flags(tmp_
 
     assert len(observations) == 380
     assert len(audits) == 380
+    raw_85382 = next(row for row in observations if row["match_id"] == "85382")
+    assert raw_85382["team1_name"] == "Real Sociedad"
+    assert raw_85382["team2_name"] == "AZ Alkmaar"
     assert all(row["result_verification_status"] == "unverified" for row in observations)
     assert report["prediction_ready"] is False
     assert report["roster_audits"][0]["status"] == "ROSTER_MISMATCH"
