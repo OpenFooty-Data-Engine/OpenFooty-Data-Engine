@@ -105,12 +105,19 @@
             "type": "object",
             "required": [
               "enabled",
+              "allowed_operations",
               "rights_status"
             ],
             "additionalProperties": false,
             "properties": {
               "enabled": {
                 "type": "boolean"
+              },
+              "allowed_operations": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
               },
               "rights_status": {
                 "type": "string",
