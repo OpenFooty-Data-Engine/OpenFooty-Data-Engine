@@ -1,6 +1,6 @@
 # Scheduled collection audit — 24 November 2026
 
-**Result:** all five daily scheduled workflows completed successfully. This is a collection-success result, **not** a data-readiness or production-use approval.
+**Result:** all five daily scheduled workflows completed successfully. Under the current project rule, publicly accessible sources are available for private collection, analysis, training and prediction regardless of HELD/REJECTED labels. Collection success does not make every individual row accurate or complete; missing and ambiguous fields remain unknown.
 
 ## Schedule delivery
 
@@ -47,27 +47,31 @@ All five artifacts were present, unexpired, downloaded and SHA-256 hashed. Exact
 - No duplicate fixture IDs/natural keys and no missing kickoff fields.
 - 99 future rows use 23:00 UTC and 18 use 00:00 UTC. These concentrated times look placeholder-like and require independent reconciliation.
 - The manifest was last run about 2.87 days before this retrieval; event-status data was unavailable.
+- Its nine fixtures for 26–28 November match all nine Sportsevents24 ordered pairings and UTC kickoffs after normalizing three team-name aliases.
 
 ### Sportsevents24 — nine Saudi fixtures, stale source update timestamp
 
 - Nine fixtures collected in one request; zero duplicate IDs/natural keys and no missing kickoff timestamps.
 - All use Asia/Riyadh with high timezone confidence, but lifecycle status remains unknown.
-- The provider's `updated_at` timestamp is about 13.89 days older than retrieval. Reconcile the nine fixtures against the latest official calendar before relying on them.
+- The provider's `updated_at` timestamp is about 13.89 days older than retrieval. The nine pairings and UTC kickoffs agree with the SPL fantasy mirror, but official-calendar reconciliation should still be refreshed.
 
 ## Combined diagnostics limitation
 
 The combined run reports three successful steps, but only one of five expected evidence files was available. Provider request counts and record counts were null. Its current-season matrix shows 22 competitions, 352 dataset cells, 94 present-but-unverified cells, 258 missing cells, zero verified cells and zero normalized rows.
 
-The combined run also used commit `7f6828d1ca1ebcf200b4bb3f23960f0461140c3c`, before PR #573 merged. Its embedded source-control table still contains the superseded operation allowlists; it is historical run metadata, not the current policy.
+The combined run used commit `7f6828d1ca1ebcf200b4bb3f23960f0461140c3c`, before PR #573 and PR #577. Its embedded source-control table contains superseded operation allowlists and status labels; it is historical run metadata, not the current policy. PR #577 (merged at 2026-11-24 00:03:30 UTC) removes HELD/REJECTED as private-use blockers and enables the four previously held public sources.
 
 ## Decision
 
-**Collection succeeded; model readiness did not.** Keep these datasets quarantined or in source-observation storage. No canonical production ingestion, training, prediction or redistribution occurred, and no model-readiness flags were enabled.
+**The five collection runs succeeded.** Publicly accessible observations are available for private analysis, model training and prediction under the blanket permission policy; HELD/REJECTED lifecycle labels do not block their use. No canonical ingestion, training or prediction occurred during these collection runs.
+
+Use data-quality checks at record/field level rather than a source-level permission hold. Missing kickoff times, unresolved timezones and ambiguous lifecycle states must remain explicitly unknown and must not be promoted as confirmed facts. A source can be used while individual incomplete records are excluded from a particular model feature or prediction.
 
 ## Next checks
 
-1. Reconcile OpenLigaDB UCL coverage and lifecycle semantics.
-2. Verify SPL placeholder-like kickoff times and obtain a current status signal.
-3. Reconcile Sportsevents24's nine fixtures against the latest official Saudi Pro League calendar.
-4. Improve the combined collector's request/row counters and missing evidence outputs.
-5. Review possible duplicate OpenLigaDB retrieval between the combined collector and its dedicated quarantine workflow.
+1. Use the publicly accessible observations in private analysis/training/prediction, preserving unknown fields and excluding only records that fail the specific feature's minimum data requirements.
+2. Reconcile OpenLigaDB UCL coverage and lifecycle semantics.
+3. Verify SPL placeholder-like kickoff times and obtain a current status signal.
+4. Refresh Sportsevents24's nine fixtures against the latest official Saudi Pro League calendar.
+5. Improve the combined collector's request/row counters and missing evidence outputs.
+6. Review possible duplicate OpenLigaDB retrieval between the combined collector and its dedicated quarantine workflow.
