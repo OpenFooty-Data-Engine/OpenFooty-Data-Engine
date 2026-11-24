@@ -62,7 +62,7 @@ def build_laliga_fixture_identity_outputs(
     for provider in provider_rows:
         if (
             provider.get("league_shortcut") != "la1"
-            or str(provider.get("league_season")) != str(overlay["season"].split("/")[-1])
+            or str(provider.get("league_season")) != str(overlay["provider"]["season_key"])
         ):
             continue
         match_id = str(provider.get("match_id") or "")
@@ -71,7 +71,7 @@ def build_laliga_fixture_identity_outputs(
         if outcome:
             status = outcome["classification"]
             reason = outcome["reason"]
-            references = [outcome.get("evidence_url") or outcome.get("evidence_url")]
+            references = [outcome.get("evidence_url")]
             if outcome.get("evidence_issue"):
                 references.append(issue_url)
             if not any(references):
