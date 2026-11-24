@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "report_type": "11footy_private_model_use_qualification",
+  "generated_at_utc": "2026-11-24T00:20:00Z",
+  "source": {
+    "repository": "https://github.com/fm-devlab/11footy-dataset",
+    "release_tag": "11footy-2026-11-10",
+    "release_published_at_utc": "2026-11-11T00:13:37Z",
+    "license": "CC BY-NC 4.0",
+    "attribution": "11footy",
+    "commercial_use_permitted": false
+  },
+  "retrieval": {
+    "workflow_run_id": 45293405114,
+    "workflow_run_url": "https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45293405114",
+    "artifact_id": 14875825581,
+    "artifact_name": "11footy-release-qualification-2026-11-24",
+    "artifact_size_bytes": 33848158,
+    "artifact_sha256": "721ad4b51c60e96fca5e9ffc481963c1a31102f87003f353c1b050db6f213ab5",
+    "asset_name": "england.premier-league.csv.zip",
+    "asset_size_bytes": 33832010,
+    "asset_sha256": "1611ac251fbb98f1abe4ea1a4e7b5f8dcd77906f7a6c1b57f62108d7b1c08d7f",
+    "publisher_manifest_match": true,
+    "github_release_digest_match": true,
+    "zip_crc": "PASS"
+  },
+  "integrity": {
+    "csv_table_count": 26,
+    "match_rows": 9880,
+    "seasons": 26,
+    "teams": 45,
+    "venues": 61,
+    "referees": 189,
+    "match_events": 596014,
+    "shots": 176556,
+    "match_team_statistics": 36076,
+    "match_team_sheets": 19200,
+    "match_players": 344270,
+    "player_absences": 323,
+    "match_date_range_utc": [
+      "2001-08-18",
+      "2027-05-30"
+    ],
+    "duplicate_match_ids": 0,
+    "duplicate_natural_keys": 0,
+    "malformed_csv_rows": 0,
+    "invalid_utc_kickoff_values": 0,
+    "missing_critical_match_fields": 0,
+    "tested_match_id_foreign_key_relationships": 7,
+    "orphan_match_ids": 0,
+    "played_score_winner_inconsistencies": 0
+  },
+  "current_season": {
+    "season_id": 270,
+    "season": "2026/27",
+    "competition": "Premier League",
+    "teams": 20,
+    "fixtures": 380,
+    "played": 100,
+    "scheduled": 280,
+    "future_kickoff_rows_after_2026_11_23": 271,
+    "past_dated_scheduled_rows_as_of_2026_11_23": 9,
+    "missing_kickoffs": 0,
+    "missing_venue_ids": 0,
+    "kickoff_precision": "minute",
+    "status_values": [
+      "played",
+      "scheduled"
+    ]
+  },
+  "reconciliation": {
+    "openligadb": {
+      "ordered_pairings_matched": 380,
+      "ordered_pairings_total": 380,
+      "kickoff_instants_exact": 359,
+      "kickoff_instants_different": 21,
+      "played_pairings_matched": 100,
+      "played_kickoffs_exact": 100,
+      "played_scores_matched": 99,
+      "played_scores_total": 100,
+      "score_conflict": {
+        "match_id": 58120,
+        "fixture": "AFC Bournemouth vs Brentford",
+        "kickoff_utc": "2026-09-12T14:00:00Z",
+        "elevenfooty": "2-2",
+        "openligadb": "2-1",
+        "official_score": "2-2",
+        "official_source": "https://www.premierleague.com/en/match/2645225/bournemouth-vs-brentford/highlights"
+      }
+    },
+    "official_premier_league": {
+      "sample_window": [
+        "2026-11-23",
+        "2026-11-29"
+      ],
+      "sample_fixtures": 11,
+      "pairings_matched": 11,
+      "kickoff_times_matched": 11,
+      "source": "https://www.premierleague.com/en/news/4675097/all-380-fixtures-for-the-202627-premier-league-season"
+    },
+    "openfootball": {
+      "ordered_pairings_matched": 380,
+      "kickoff_exact_matches": 329,
+      "kickoff_differences": 51,
+      "status_mismatches": 55,
+      "interpretation": "Cross-source consistency only; upstream lineage is not independently established."
+    }
+  },
+  "provenance_and_signature": {
+    "signature_status_latest_run": "not_verified_public_key_unavailable",
+    "prior_signature_math": "CRYPTOGRAPHICALLY_VALID_UNTRUSTED_SIGNER",
+    "signing_key_fingerprint": "SHA256:EVCaZvE/5gajykcbJc24NjdMRNi7N260ZDODL5549mA",
+    "github_profile_public_keys_endpoint_empty": true,
+    "tag_commit_signature_status": "unsigned",
+    "upstream_table_layer_lineage": "unresolved",
+    "release_count": 1,
+    "second_release_available": false,
+    "manifest_entries": 54,
+    "release_assets": 41,
+    "manifest_omissions": [
+      "track-record.csv.gz",
+      "track-record.db"
+    ],
+    "interpretation": "The selected EPL ZIP is hash-verified and structurally sound. Signer identity and upstream lineage remain unknown; the two omitted track-record assets do not affect the selected EPL ZIP's own manifest hash."
+  },
+  "private_use_policy": {
+    "public_accessibility_blanket_permission": true,
+    "private_training_permitted": true,
+    "private_evaluation_permitted": true,
+    "private_prediction_permitted": true,
+    "lifecycle_status_blocks_private_use": false,
+    "per_source_operation_allowlist_required": false,
+    "source_status": "QUARANTINE_ONLY",
+    "model_readiness_training": true,
+    "model_readiness_prediction": true,
+    "commercial_use_permitted": false,
+    "public_redistribution_permitted": false
+  },
+  "feature_scope": {
+    "include": [
+      "played match results",
+      "team-level match statistics with report/feed layers kept separate",
+      "standings",
+      "team-season totals",
+      "match events with summary/play_by_play layers preserved separately",
+      "shots with tracked/commentary layers preserved separately and xG isolated as third-party model output"
+    ],
+    "exclude_initially": [
+      "player_absences.csv",
+      "personal-data-heavy player tables"
+    ],
+    "future_fixture_rule": "Use future fixtures only after row-level kickoff and lifecycle reconciliation. Do not use the nine past-dated scheduled rows or the 21 unresolved kickoff-conflict rows as confirmed prediction fixtures."
+  },
+  "implementation": {
+    "bounded_archive_parser": "not yet implemented",
+    "canonical_ingestion_performed": false,
+    "model_training_performed": false,
+    "prediction_performed": false,
+    "model_weights_changed": false
+  },
+  "decision": "PRIVATE_MODEL_USE_ENABLED_FOR_VALIDATED_EPL_DATA_SLICE; SIGNATURE_IDENTITY_AND_UPSTREAM_LINEAGE_REMAIN_DOCUMENTED_LIMITATIONS"
+}
