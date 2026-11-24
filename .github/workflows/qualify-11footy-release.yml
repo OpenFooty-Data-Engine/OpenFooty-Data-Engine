@@ -19,7 +19,6 @@ on:
   push:
     branches: [feature/11footy-epl-parser]
     paths:
-      - .github/workflows/qualify-11footy-release.yml
       - src/openfooty/elevenfooty_archive.py
   pull_request:
     branches: [main]
@@ -178,6 +177,34 @@ jobs:
             echo "release_tag=$RELEASE_TAG"
             echo "signature_status=${SIGNATURE_STATUS:-NOT_REACHED}"
           } > evidence/verification-status.txt
+          python - <<'PY'
+          import json, os
+          status = os.environ.get("SIGNATURE_STATUS") or "NOT_REACHED"
+          publisher_key_used = status == "VALID_AGAINST_PUBLISHER_DECLARED_KEY_UNTRUSTED_IDENTITY"
+          trusted_key_used = status == "VERIFIED_INDEPENDENT_TRUSTED_KEY"
+          payload = {
+              "signature_status": status,
+              "namespace": "11footy-dataset",
+              "publisher_key_source": (
+                  "https://github.com/fm-devlab/11footy/blob/"
+                  "ec2ef14b0d74258d786266e26231bbcbca6d5efb/config/vesta/dataset-signers"
+                  if publisher_key_used else None
+              ),
+              "key_fingerprint": (
+                  "SHA256:EVCaZvE/5gajykcbJc24NjdMRNi7N260ZDODL5549mA"
+                  if publisher_key_used else None
+              ),
+              "signer_identity_independently_authenticated": trusted_key_used,
+              "note": (
+                  "Publisher-declared key; cryptographic signature valid, identity not independently authenticated."
+                  if publisher_key_used else
+                  "Signature result reflects the selected trusted-key or mathematical-only verification path."
+              ),
+          }
+          with open("evidence/signature_verification.json", "w", encoding="utf-8") as handle:
+              json.dump(payload, handle, indent=2)
+              handle.write("\n")
+          PY
 
       - name: Record disabled source state
         if: steps.source_gate.outputs.enabled != 'true'
