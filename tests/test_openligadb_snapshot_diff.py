@@ -57,6 +57,8 @@ def test_first_snapshot_reports_no_baseline_not_zero_changes():
     assert report["raw_endpoint_hash_changes"] is None
     assert report["changes"] == []
     assert report["review_required"] is False
+    assert report["training_use_authorized"] is True
+    assert report["prediction_use_authorized"] is True
 
 
 def test_unchanged_snapshots_report_stability():
