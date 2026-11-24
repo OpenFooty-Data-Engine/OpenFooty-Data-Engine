@@ -49,7 +49,7 @@ def main() -> int:
         RESULTS / "pytest.log",
     )
     if not junit.exists():
-        junit.write_text("<testsuites />\\n", encoding="utf-8")
+        junit.write_text("<testsuites />\n", encoding="utf-8")
 
     ruff_exit = run(
         [sys.executable, "-m", "ruff", "check", ".", "--output-format=json"],
@@ -105,7 +105,7 @@ def main() -> int:
         },
     }
     (RESULTS / "ci-parity.json").write_text(
-        json.dumps(report, indent=2, sort_keys=True) + "\\n", encoding="utf-8"
+        json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
     print(json.dumps(report, indent=2, sort_keys=True))
     return 0 if report["parity"]["passed"] else 1
