@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "Project-owner policy: public accessibility grants blanket permission for private collection, retention, analytics, model training, evaluation, prediction and internal canonical ingestion, regardless of HELD/REJECTED lifecycle labels. No per-source operation allowlists or status-based private-use holds apply. Global/per-source ON/OFF switches and model data-readiness checks remain. Public redistribution is separate.",
+  "description": "Project-owner policy: public accessibility grants blanket permission for private collection, retention, analytics, model training, evaluation and prediction. No per-source operation allowlists apply. A factual public_access_verified flag records whether the source has a verified public access path; global/per-source switches and model data-readiness flags remain. Public redistribution is a separate decision. Never bypass authentication, paywalls, CAPTCHAs, anti-bot controls, rate limits or IP blocks.",
   "sources": {
     "11footy": {
       "enabled": true,
@@ -45,7 +45,8 @@
       "model_readiness": {
         "training": false,
         "prediction": false
-      }
+      },
+      "public_access_verified": true
     },
     "openligadb": {
       "enabled": true,
@@ -90,7 +91,8 @@
       "model_readiness": {
         "training": false,
         "prediction": false
-      }
+      },
+      "public_access_verified": true
     },
     "openplay": {
       "enabled": true,
@@ -119,7 +121,8 @@
       "model_readiness": {
         "training": false,
         "prediction": false
-      }
+      },
+      "public_access_verified": false
     },
     "statsbomb": {
       "enabled": true,
@@ -156,7 +159,8 @@
       "model_readiness": {
         "training": false,
         "prediction": false
-      }
+      },
+      "public_access_verified": true
     },
     "football-data-co-uk": {
       "enabled": true,
@@ -198,7 +202,8 @@
       "model_readiness": {
         "training": false,
         "prediction": false
-      }
+      },
+      "public_access_verified": true
     },
     "open-matchday": {
       "enabled": true,
@@ -267,7 +272,8 @@
       "model_readiness": {
         "training": false,
         "prediction": false
-      }
+      },
+      "public_access_verified": true
     },
     "worldcup26": {
       "enabled": true,
@@ -305,7 +311,8 @@
       "model_readiness": {
         "training": false,
         "prediction": false
-      }
+      },
+      "public_access_verified": false
     },
     "openfootapi": {
       "enabled": true,
@@ -332,7 +339,8 @@
       "model_readiness": {
         "training": false,
         "prediction": false
-      }
+      },
+      "public_access_verified": false
     },
     "openfootball": {
       "enabled": true,
@@ -379,7 +387,8 @@
       "model_readiness": {
         "training": false,
         "prediction": false
-      }
+      },
+      "public_access_verified": true
     },
     "sportsapipro": {
       "enabled": true,
@@ -423,7 +432,8 @@
       "model_readiness": {
         "training": false,
         "prediction": false
-      }
+      },
+      "public_access_verified": false
     },
     "uefa": {
       "enabled": true,
@@ -462,7 +472,8 @@
       "model_readiness": {
         "training": false,
         "prediction": false
-      }
+      },
+      "public_access_verified": true
     },
     "voetbalinbelgie": {
       "enabled": false,
@@ -496,7 +507,8 @@
       "model_readiness": {
         "training": false,
         "prediction": false
-      }
+      },
+      "public_access_verified": true
     },
     "rfef_segunda": {
       "enabled": true,
@@ -532,7 +544,8 @@
       "model_readiness": {
         "training": false,
         "prediction": false
-      }
+      },
+      "public_access_verified": true
     },
     "lega_b_serie_b": {
       "enabled": true,
@@ -569,7 +582,8 @@
       "model_readiness": {
         "training": false,
         "prediction": false
-      }
+      },
+      "public_access_verified": true
     },
     "lfp_ligue_2": {
       "enabled": true,
@@ -604,7 +618,8 @@
       "model_readiness": {
         "training": false,
         "prediction": false
-      }
+      },
+      "public_access_verified": true
     },
     "saudi_pro_league": {
       "enabled": true,
@@ -641,7 +656,8 @@
       "model_readiness": {
         "training": false,
         "prediction": false
-      }
+      },
+      "public_access_verified": true
     },
     "caf_afcon_2027": {
       "enabled": true,
@@ -676,7 +692,8 @@
       "model_readiness": {
         "training": false,
         "prediction": false
-      }
+      },
+      "public_access_verified": true
     },
     "sportstatsapi-saudi": {
       "enabled": true,
@@ -717,7 +734,8 @@
       "model_readiness": {
         "training": false,
         "prediction": false
-      }
+      },
+      "public_access_verified": false
     },
     "thesportsdb": {
       "enabled": true,
@@ -767,7 +785,8 @@
       "model_readiness": {
         "training": false,
         "prediction": false
-      }
+      },
+      "public_access_verified": true
     },
     "sportsevents24": {
       "enabled": true,
@@ -804,7 +823,8 @@
       "model_readiness": {
         "training": false,
         "prediction": false
-      }
+      },
+      "public_access_verified": true
     },
     "espn": {
       "enabled": true,
@@ -844,7 +864,8 @@
       "model_readiness": {
         "training": false,
         "prediction": false
-      }
+      },
+      "public_access_verified": true
     },
     "spl-fantasy-mirror": {
       "enabled": true,
@@ -882,7 +903,8 @@
       "model_readiness": {
         "training": false,
         "prediction": false
-      }
+      },
+      "public_access_verified": true
     }
   },
   "global": {
