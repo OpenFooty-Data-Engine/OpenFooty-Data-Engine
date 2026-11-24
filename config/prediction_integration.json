@@ -8,5 +8,5 @@
     "openligadb",
     "openfootball"
   ],
-  "reason": "Public accessibility = blanket permission for private internal use under the project rule. Only OpenLigaDB and OpenFootball football.json are currently listed as operationally model-ready because their lifecycle and model_readiness gates pass. Other public sources remain excluded from prediction until technical access, fixture identity, freshness, provenance and record/feature quality gates pass. Integration remains disabled until stored-fixture lookup, collection handling and model execution are implemented."
+  "reason": "Public accessibility = blanket permission for private internal use under the project rule; no source is excluded for lack of a separate private-use licence. This integration currently lists OpenLigaDB and OpenFootball football.json because they are the two source adapters wired into the stored-fixture prediction preflight. Other public sources may be used privately, but require adapter integration and record-level fixture identity, freshness, provenance and feature-quality validation before being added here. Lifecycle and model_readiness labels are informational, not permission gates. Integration remains disabled until stored-fixture lookup, collection handling and model execution are implemented."
 }
