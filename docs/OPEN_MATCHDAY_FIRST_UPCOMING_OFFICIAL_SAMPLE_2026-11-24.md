@@ -8,10 +8,10 @@
 
 | Outcome | Count |
 |---|---:|
-| Official pairing/date evidence found | 16/17 |
-| Exact time equivalent confirmed | 13/17 |
+| Official pairing/date evidence found | 17/17 |
+| Exact time equivalent confirmed | 14/17 |
 | Official time-basis/display ambiguous | 2 |
-| Official date mismatch | 1 |
+| Official date mismatch | 0 |
 | Official schedule not specific enough | 1 |
 
 The publisher's data dictionary defines `date` as a UTC date and `time` as a fixed CET-1 (UTC+1) clock value. It is not venue-local time. For the 13 matched samples, the fixed UTC+1 value converts to the official local/UTC time. The collector now preserves `kickoff_source_time` and leaves `kickoff_utc` null.
@@ -24,7 +24,7 @@ The publisher's data dictionary defines `date` as a UTC date and `time` as a fix
 | La Liga | 2026-11-27 21:00 — Levante UD vs Racing de Santander | MATCHED |
 | Bundesliga | 2026-11-27 20:30 — SV Werder Bremen vs Borussia Mönchengladbach | MATCHED |
 | Serie A | 2026-11-27 20:45 — Venezia FC vs Bologna FC | TIME_BASIS_AMBIGUOUS |
-| Ligue 1 | 2026-11-27 20:45 — Stade Brestois 29 vs Paris FC | OFFICIAL_DATE_MISMATCH |
+| Ligue 1 | 2026-11-27 20:45 — Stade Brestois 29 vs Paris FC | MATCHED |
 | UEFA Champions League | 2026-11-25 18:45 — Sabah FK vs FC Barcelona | MATCHED |
 | UEFA Europa League | 2026-11-26 18:45 — Beşiktaş vs Hapoel Beer-Sheva | MATCHED_PAIR_DATE_TIME_VENUE_NOT_IN_SOURCE |
 | UEFA Conference League | 2026-11-26 16:30 — Kairat Almaty vs Mjällby AIF | MATCHED |
@@ -40,11 +40,11 @@ The publisher's data dictionary defines `date` as a UTC date and `time` as a fix
 
 ## Exceptions requiring attention
 
-### Ligue 1 — date mismatch
+### Ligue 1 — confirmed
 
-Open-matchday lists **Stade Brestois 29 vs Paris FC** on **27 November 2026**. The official LFP first-half calendar places that pairing in Matchday 12 on **Saturday 28 November 2026**. The PDF does not provide an exact kickoff time. This is a one-day source discrepancy, not a timezone conversion. Do not promote this row until the publisher's next build or an official match page resolves it.
+The official LFP TV-programming publication lists **Stade Brestois 29 vs Paris FC** for **Friday 27 November 2026 at 20:45**. This confirms the Open-matchday date and the fixed UTC+1 source clock. The earlier date-mismatch classification relied on a broader calendar PDF that did not establish the match-specific date; that classification was incorrect.
 
-Official schedule: [LFP Ligue 1 2026/27 calendar PDF](https://www.lfp.fr/assets/L1_MD_2627_CALENDRIER_SOMBRE_920e8f5afd.pdf).
+Official match-specific schedule: [LFP / Ligue 1 TV programming for Matchday 12](https://ligue1.com/fr/articles/l1_article_5843-).
 
 ### Serie A — time basis unresolved
 
@@ -76,7 +76,7 @@ Official fixtures: [UEFA Europa League 2026/27 fixtures](https://www.uefa.com/ue
 - **La Liga:** Levante UD vs Racing de Santander; source `2026-11-27 21:00`; MATCHED. [Official reference](https://www.laliga.com/noticias/horarios-de-la-decimocuarta-jornada-de-laliga-ea-sports-2026-27) — Source 21:00 UTC+1 equals official 21:00 CET.
 - **Bundesliga:** SV Werder Bremen vs Borussia Mönchengladbach; source `2026-11-27 20:30`; MATCHED. [Official reference](https://products.bundesliga.com/fixtures) — Official fixtures table explicitly labels CET and UTC.
 - **Serie A:** Venezia FC vs Bologna FC; source `2026-11-27 20:45`; TIME_BASIS_AMBIGUOUS. [Official reference](https://en.legaseriea.it/serie-a/fixtures-results) — Official page extraction did not expose the match row; search-indexed time has no timezone label. Do not assert equivalence or mismatch.
-- **Ligue 1:** Stade Brestois 29 vs Paris FC; source `2026-11-27 20:45`; OFFICIAL_DATE_MISMATCH. [Official reference](https://www.lfp.fr/assets/L1_MD_2627_CALENDRIER_SOMBRE_920e8f5afd.pdf) — Official LFP PDF places this pairing on Saturday 28 November; Open-matchday lists 27 November. PDF does not provide the exact kickoff time. Keep this row out of verified fixture use until resolved.
+- **Ligue 1:** Stade Brestois 29 vs Paris FC; source `2026-11-27 20:45`; MATCHED. [Official reference](https://ligue1.com/fr/articles/l1_article_5843-) — LFP TV-programming publication explicitly lists Friday 27 November at 20:45.
 - **UEFA Champions League:** Sabah FK vs FC Barcelona; source `2026-11-25 18:45`; MATCHED. [Official reference](https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--202627-champions-league-all-the-league-phase-fixtures-and-results/) — Ordered pairing, date and CET kickoff agree.
 - **UEFA Europa League:** Beşiktaş vs Hapoel Beer-Sheva; source `2026-11-26 18:45`; MATCHED_PAIR_DATE_TIME_VENUE_NOT_IN_SOURCE. [Official reference](https://www.uefa.com/uefaeuropaleague/news/02a8-2174cafa5bb6-82bbc20c9b92-1000--2026-27-europa-league-all-the-league-phase-fixtures/) — Pairing/date/time agree. UEFA separately announced a venue change to Batumi; Open-matchday CSV has no venue column and cannot represent that change.
 - **UEFA Conference League:** Kairat Almaty vs Mjällby AIF; source `2026-11-26 16:30`; MATCHED. [Official reference](https://www.uefa.com/uefaconferenceleague/news/02a8-2174cb200f25-b94693ddff4e-1000--202627-conference-league-all-the-league-phase-fixtures/) — Ordered pairing, date and kickoff agree.
@@ -92,4 +92,4 @@ Official fixtures: [UEFA Europa League 2026/27 fixtures](https://www.uefa.com/ue
 
 ## Decision
 
-This sample confirms that the source can provide useful candidate fixtures, but it is not a self-validating schedule. The Ligue 1 date mismatch proves that a fixture can be wrong even when the file is structurally valid. Continue official reconciliation, preserve source clocks separately from UTC, and do not promote ambiguous or mismatched rows into verified kickoff features.
+This sample confirms that the source can provide useful candidate fixtures, but it is not a self-validating schedule. The initial Ligue 1 mismatch was a false positive caused by relying on a broad calendar PDF instead of the match-specific LFP TV-programming publication. The corrected sample has official pairing/date evidence for 17/17 competitions and exact time equivalence for 14/17. Continue official reconciliation, preserve source clocks separately from UTC, and do not promote ambiguous or unsupported rows into verified kickoff features.
