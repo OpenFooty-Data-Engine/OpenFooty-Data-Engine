@@ -23,6 +23,8 @@ on:
       - config/source_controls.json
       - src/openfooty/elevenfooty_release.py
       - tests/test_source_switch_workflow_gates.py
+      - src/openfooty/elevenfooty_archive.py
+      - tests/test_elevenfooty_archive.py
 
 permissions:
   contents: read
@@ -142,6 +144,14 @@ jobs:
               -s evidence/SHA256SUMS.sig < evidence/SHA256SUMS
             echo "status=CRYPTOGRAPHICALLY_VALID_UNTRUSTED_SIGNER" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Parse EPL archive into provenance-preserving private snapshot
+        if: steps.source_gate.outputs.enabled == 'true'
+        run: |
+          set -euo pipefail
+          python -m openfooty.elevenfooty_archive evidence/england.premier-league.csv.zip \
+            --output-dir evidence \
+            --retrieved-at-utc "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 
       - name: Write verification summary
         if: always() && steps.source_gate.outputs.enabled == 'true'
