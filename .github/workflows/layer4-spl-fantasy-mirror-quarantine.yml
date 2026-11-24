@@ -1,8 +1,6 @@
-name: Layer 4 Saudi SPL public fixture mirror quarantine
+name: Layer 4 Saudi SPL mirror quarantine (manual and source-gated)
 
 on:
-  schedule:
-    - cron: "40 22 * * *"
   workflow_dispatch:
 
 permissions:
@@ -19,9 +17,22 @@ jobs:
           python-version: "3.12"
       - name: Install project
         run: python -m pip install -e .
-      - name: Capture fixtures-only public snapshot
+      - name: Check source-control gate before any provider request
+        id: source_gate
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          from openfooty.source_control import operation_is_allowed
+          allowed = operation_is_allowed("spl-fantasy-mirror", "quarantine_collection")
+          print(f"enabled={'true' if allowed else 'false'}")
+          PY
+      - name: Record held source
+        if: steps.source_gate.outputs.enabled != 'true'
+        run: echo "Saudi SPL mirror is disabled because the data is not openly licensed; no provider request or artifact was produced." >> "$GITHUB_STEP_SUMMARY"
+      - name: Collect fixtures to quarantine
+        if: steps.source_gate.outputs.enabled == 'true'
         run: python -m openfooty.adapters.spl_fantasy_mirror --output-dir data/quarantine/spl-fantasy-mirror
-      - name: Upload private quarantine evidence
+      - name: Upload quarantine evidence only when enabled
+        if: always() && steps.source_gate.outputs.enabled == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: spl-fantasy-mirror-${{ github.run_id }}
@@ -30,4 +41,4 @@ jobs:
             data/quarantine/spl-fantasy-mirror/spl_fixtures_raw.csv
             data/quarantine/spl-fantasy-mirror/spl_fetch_manifest_raw.json
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 1
