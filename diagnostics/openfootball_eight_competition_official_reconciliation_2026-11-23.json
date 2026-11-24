@@ -14,19 +14,20 @@
   },
   "totals": {
     "source_rows_examined": 90,
-    "officially_compared_rows": 79,
-    "officially_unverified_rows": 11,
-    "ordered_team_pairings_matched": 71,
+    "officially_compared_rows": 81,
+    "officially_unverified_rows": 9,
+    "ordered_team_pairings_matched": 73,
     "ordered_team_pairing_conflicts": 8,
-    "date_matches": 52,
+    "date_matches": 54,
     "date_conflicts": 27,
-    "populated_clock_values": 59,
-    "clock_matches": 42,
+    "populated_clock_values": 61,
+    "clock_matches": 44,
     "clock_conflicts": 17,
     "clock_values_missing": 20,
     "timezone_identifiers_present": 0,
     "official_timezone_overlays": 10,
-    "official_efl_match_centre_verified_rows": 8
+    "official_efl_match_centre_verified_rows": 8,
+    "official_efl_club_page_verified_rows": 2
   },
   "by_competition": {
     "eng-pl": {
@@ -79,18 +80,19 @@
     },
     "eng-championship": {
       "source_rows": 24,
-      "officially_compared": 13,
-      "pairings_matched": 13,
+      "officially_compared": 15,
+      "pairings_matched": 15,
       "pairing_conflicts": 0,
-      "date_matches": 13,
+      "date_matches": 15,
       "date_conflicts": 0,
-      "clock_matches": 13,
+      "clock_matches": 15,
       "clock_conflicts": 0,
       "clock_missing": 0,
       "timezone_present": 0,
-      "unverified": 11,
+      "unverified": 9,
       "official_schedule_reference": "https://www.efl.com/match-centre/g2647351",
-      "latest_matchday17_tuesday_verified": 8
+      "latest_matchday17_tuesday_verified": 8,
+      "latest_matchday17_wednesday_club_verified": 2
     },
     "pt-primeira-liga": {
       "source_rows": 7,
@@ -200,7 +202,7 @@
       "source_fixture_id": "openfootball:fixture:1a383637c90265fef2fa"
     }
   ],
-  "decision": "Manual sample reconciliation only. Ten Serie A Matchday 13 rows have a separate official Lega Serie A date/time overlay with Europe/Rome timezone conversion; raw OpenFootball rows remain unchanged. Eight EFL Championship Matchday 17 Tuesday fixtures now match the official EFL Match Centre; seven previously unverified rows are newly verified without requiring corrections. Eleven Championship rows remain unverified (three Matchday 17 Wednesday fixtures and eight Matchday 18 Saturday fixtures). Keep Primeira Liga pairing conflicts and the two earlier Serie A date/clock conflicts excluded from affected features until revalidated. Do not infer times for remaining rows or treat result_not_reported as an authoritative scheduled state.",
+  "decision": "Manual sample reconciliation only. Ten Serie A Matchday 13 rows have a separate official Lega Serie A date/time overlay with Europe/Rome timezone conversion; raw OpenFootball rows remain unchanged. Eight EFL Championship Matchday 17 Tuesday fixtures match the official EFL Match Centre, and two Wednesday fixtures match official club fixture pages. Nine Championship rows remain unverified: Watford–Blackburn on 25 November and eight Matchday 18 fixtures on 28 November. Keep Primeira Liga pairing conflicts and the two earlier Serie A date/clock conflicts excluded from affected features until revalidated. Do not infer times for remaining rows or treat result_not_reported as an authoritative scheduled state.",
   "serie_a_matchday13_official_overlay": {
     "report_path": "data/corrections/openfootball_serie_a_matchday13_2026-11-24.json",
     "source_repository": "openfootball/football.json",
@@ -225,5 +227,18 @@
     "correction_required": 0,
     "raw_source_rows_changed": 0,
     "remaining_championship_rows": 11
+  },
+  "efl_matchday17_wednesday_club_verification": {
+    "report_path": "diagnostics/openfootball_efl_matchday17_wednesday_club_verification_2026-11-24.json",
+    "official_club_pages": 4,
+    "source_repository": "openfootball/football.json",
+    "source_path": "2026-27/en.2.json",
+    "source_commit": "e6744429ee395bc86f247348c6184bb08d4eb361",
+    "source_blob": "c2b14f2a80b9cd9dc63af271ff1bf941a1324581",
+    "fixtures_verified": 2,
+    "previously_unverified_rows_verified": 2,
+    "correction_required": 0,
+    "raw_source_rows_changed": 0,
+    "remaining_championship_rows": 9
   }
 }
