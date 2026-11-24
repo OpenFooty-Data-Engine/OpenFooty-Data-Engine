@@ -64,7 +64,8 @@ def test_quarantine_retains_exact_raw_bytes_and_provenance(tmp_path):
     assert envelope["payload_sha256"] == hashlib.sha256(raw).hexdigest()
     assert envelope["registry_source_id"] == "openfootball"
     assert envelope["canonical_ingestion"] is False
-    assert envelope["prediction_use_authorized"] is False
+    assert envelope["prediction_use_authorized"] is True
+    assert envelope["training_use_authorized"] is True
 
 
 def test_public_openfootball_source_can_promote_without_lifecycle_approval(tmp_path):
@@ -225,3 +226,28 @@ def test_authorized_promotion_uses_multi_dataset_transaction(tmp_path):
     assert decision["transactional_write"] is True
     assert decision["write_performed"] is True
     assert canonical.read("competitions")[0]["competition_id"] == "eng-pl"
+
+def test_legacy_false_prediction_flag_does_not_block_public_private_use(tmp_path):
+    staging = QuarantineStore(tmp_path / "staging")
+    envelope = staging.retain(
+        provider_source_id="openfootball_football_json",
+        source_url="https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
+        retrieved_at_utc="2026-11-23T10:00:00Z",
+        competition_id="eng-pl",
+        season_id="eng-pl:2026-27",
+        raw_payload=b'{"matches":[]}',
+        normalized_records={"competitions": [_record()]},
+    )
+    envelope["prediction_use_authorized"] = False
+    class MemoryStore:
+        def read(self, dataset):
+            return []
+        def write_many_atomic(self, replacement_sets):
+            self.writes = replacement_sets
+
+    store = MemoryStore()
+    result = promote_staged_observations(
+        [envelope], store, staging_root=tmp_path / "staging"
+    )
+    assert result["promotion_authorized"] is True
+    assert result["write_performed"] is True
