@@ -166,7 +166,9 @@ def test_collection_polls_change_markers_and_skips_unchanged(tmp_path):
     assert first["model_feature_match_observations_retained"] == 1
     assert first["model_feature_rows_read_back_verified"] == 1
     assert first["model_feature_persistence_verified"] is True
-    assert len(store.read("model_feature_match_observations")) == 1
+    persisted_features = store.read("model_feature_match_observations")
+    assert len(persisted_features) == 1
+    assert persisted_features[0]["model_feature_kickoff_utc"] == "2026-11-20T18:00:00Z"
     assert first["shared_observations_seen"] == 24
     assert first["shared_observations_retained"] == 24
     assert len(store.read("source_observations")) == 24
