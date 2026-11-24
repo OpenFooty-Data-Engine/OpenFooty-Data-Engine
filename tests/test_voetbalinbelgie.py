@@ -26,7 +26,7 @@ SCHEDULE_HTML = """
 
 def _controls(path, *, enabled=True, global_enabled=True, operations=None):
     payload = {
-        "schema_version": 1,
+        "schema_version": 2,
         "global": {"enabled": global_enabled},
         "sources": {
             "voetbalinbelgie": {
@@ -34,6 +34,20 @@ def _controls(path, *, enabled=True, global_enabled=True, operations=None):
                 "rights_status": "TEST",
                 "status": "QUARANTINE_ONLY",
                 "approved_use_scope": "quarantine collection only",
+                "activity_permissions": {
+                    "discovery": True,
+                    "technical_evaluation": True,
+                    "quarantine_retention": True,
+                    "collection_retention": False,
+                    "canonical_ingestion": False,
+                    "analytics": False,
+                    "training": False,
+                    "evaluation": False,
+                    "prediction": False,
+                    "redistribution": False,
+                    "commercial_use": False,
+                },
+                "model_readiness": {"training": False, "prediction": False},
             }
         },
     }
@@ -107,13 +121,13 @@ def test_collection_switch_off_blocks_before_any_network_request(tmp_path):
     assert called is False
 
 
-def test_quarantine_collection_does_not_require_operation_allowlist(tmp_path):
+def test_quarantine_collection_requires_explicit_permission(tmp_path):
     from openfooty.source_control import operation_is_allowed
 
-    controls = _controls(tmp_path / "controls.json", operations=["qualification"])
+    controls = _controls(tmp_path / "controls.json")
     assert "allowed_operations" not in json.loads(controls.read_text(encoding="utf-8"))["sources"]["voetbalinbelgie"]
     assert operation_is_allowed("voetbalinbelgie", "quarantine_collection", path=controls)
-    assert operation_is_allowed("voetbalinbelgie", "collection", path=controls)
+    assert not operation_is_allowed("voetbalinbelgie", "collection", path=controls)
 def test_collection_writes_raw_and_normalized_records_to_quarantine_only(tmp_path):
     controls = _controls(tmp_path / "controls.json")
 
@@ -124,6 +138,10 @@ def test_collection_writes_raw_and_normalized_records_to_quarantine_only(tmp_pat
     payload = json.loads((tmp_path / "out" / "fixtures.json").read_text(encoding="utf-8"))
     assert result["decision"] == "QUARANTINE_COLLECTION_CAPTURED"
     assert result["fixture_count"] == 2
+    assert payload["source_permissions"]["status"] == "QUARANTINE_ONLY"
+    assert payload["source_permissions"]["activity_permissions"]["quarantine_retention"] is True
+    assert payload["source_permissions"]["activity_permissions"]["canonical_ingestion"] is False
+    assert payload["source_permissions"]["activity_permissions"]["prediction"] is False
     assert payload["canonical_ingestion"] is False
     assert payload["prediction_use_authorized"] is False
     assert payload["training_use_authorized"] is False
