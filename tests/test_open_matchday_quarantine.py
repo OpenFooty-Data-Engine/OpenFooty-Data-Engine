@@ -197,7 +197,14 @@ def test_collection_records_partial_capture_without_overwriting_baseline(tmp_pat
     assert report["failed_competitions"][0]["http_status"] == 404
     assert len(report["raw_files"]) == 16
     assert len(report["error_files"]) == 1
-    assert report["canonical_ingestion"] is False
+    assert report["private_use_permission"] == "PERMITTED_BY_PROJECT_OWNER_POLICY"
+    assert report["canonical_ingestion_authorized"] is True
+    assert report["training_use_authorized"] is True
+    assert report["prediction_use_authorized"] is True
+    assert report["canonical_ingestion_executed"] is False
+    assert report["training_use_executed"] is False
+    assert report["prediction_use_executed"] is False
+    assert report["record_level_quality_gate_required"] is True
 
 
 def test_collection_stops_if_publisher_upstream_registry_changes(tmp_path):
