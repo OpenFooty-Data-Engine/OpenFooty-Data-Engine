@@ -1467,3 +1467,14 @@ The public Hudl/StatsBomb Open Data repository was audited as a distinct, free h
 A bounded match-level sample (Union Berlin 0–1 Bayer Leverkusen, 6 April 2024; match ID 3895292) contained 3,843 events, 29 shots with xG, and 3,195 360 frames. Event IDs and indexes were unique, event timestamps were monotonic, and sampled locations remained within the 120×80 coordinate bounds. The sample is technically rich for tactical research, but the recent league samples are selective by team, not complete league seasons.
 
 **Decision:** qualify StatsBomb Open Data for historical tactical research only. It is not a 2026/27 fixture source and is not approved as complete current-season model coverage. No bulk download, checksum verification, canonical ingestion, training or prediction was performed. Full release-file integrity and stratified official-match validation remain follow-up gates.
+
+## 24 November 2026 — OpenPlay historical event dataset metadata audit
+
+The separate `nlbair/openplay` historical event dataset must not be confused with the existing `openplay` source-control entry for the open-matchday compilation. It is now registered separately as `openplay_event_dataset`.
+
+- Release metadata covers 165 competition-season rows across 22 competitions; 119 rows are in v1 scope.
+- In-scope coverage: 26,575 matches, 26,536 with event data, 39 event gaps; weighted coverage 99.853%.
+- 2025/26 event coverage is 100% for Premier League (380), La Liga (380), Bundesliga (306), Serie A (380) and Ligue 1 (306). 2025 AFCON (52), 2025 Club World Cup (63) and 2026 World Cup (104) are also listed at 100%.
+- Quality flags: 69 rows across 58 unique matches (43 incomplete lineups, 12 score/event score mismatches, 14 low-event matches). Exclude affected rows from the specific features they invalidate.
+- The release/README/dictionary count discrepancy remains 26,536 versus 26,547 event matches. Parquet files and checksum manifests remain unverified.
+- Source is historical 2025/26 data, not a 2026/27 live fixture feed. It remains disabled for automated ingestion and `TECHNICAL_TEST_ONLY` until Parquet integrity and record-level filters pass.
