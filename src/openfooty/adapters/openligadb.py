@@ -599,9 +599,15 @@ class OpenLigaDBAdapter:
             read_back_verified == len(expected_feature_by_key)
         )
         if not model_feature_persistence_verified:
+            expected_key_sample = next(iter(expected_feature_by_key), None)
+            persisted_key_sample = next(iter(persisted_feature_by_key), None)
             raise RuntimeError(
                 "OpenLigaDB model-feature persistence read-back failed: "
-                f"{read_back_verified}/{len(expected_feature_by_key)} rows verified"
+                f"{read_back_verified}/{len(expected_feature_by_key)} rows verified; "
+                f"persisted_rows={len(persisted_model_feature_rows)}; "
+                f"expected_key_sample={expected_key_sample}; "
+                f"persisted_key_sample={persisted_key_sample}; "
+                f"file_exists={store.path_for('model_feature_match_observations').exists()}"
             )
 
         corrected_feature_count = sum(
