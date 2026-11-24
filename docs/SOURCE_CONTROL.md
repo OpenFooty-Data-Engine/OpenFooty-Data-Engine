@@ -1,28 +1,50 @@
 # Source controls
 
-## Current project rule
+## Current rule
 
-**Public accessibility = blanket permission** for private collection, retention, analysis, internal canonical ingestion, model training, evaluation and prediction. No per-source `allowed_operations` list is required. `HELD`, `REJECTED`, `QUARANTINE_ONLY`, `TECHNICAL_TEST_ONLY` and other lifecycle labels are descriptive metadata; they do not block private use.
+Public accessibility alone does not grant permission. Source retrieval switches and source rights permissions are separate controls. Every source must have a source-specific activity permission map in `config/source_controls.json` (schema v2).
 
 ## What the switches do
 
-- The global master switch and each source's ON/OFF switch gate **new network retrieval** (discovery, qualification, collection, refresh and live probes).
-- Turning a source OFF does not erase or block private analysis/training/prediction from data already retained.
-- The source lifecycle `status` is not an execution gate for private operations or internal canonical ingestion.
-- Public redistribution, resale, sublicensing and public release remain separate decisions; the project owner must decide those independently.
+- The global master switch and each source's ON/OFF switch gate **new network retrieval**.
+- Turning a source OFF does not erase retained data or automatically revoke a separately approved offline activity.
+- Turning a source ON does not grant collection, retention, canonical-ingestion, model-use or redistribution rights.
+- A source operation must pass both the retrieval switch (when it makes network requests) and the matching activity permission/status gate.
 
-## Runtime behaviour
+## Activity permission map
 
-`src/openfooty/source_control.py` applies the global/source switches only to network-retrieval operations. Private analytics, evaluation, training, prediction and internal canonical ingestion are permitted for publicly accessible source data regardless of lifecycle status or switch state. The `model_readiness` fields in `config/source_controls.json` are retained as informational compatibility metadata; they are not permission gates.
+Each source must declare booleans for discovery, technical evaluation, quarantine retention, collection/retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution and commercial use.
+
+Missing permissions, false permissions, unsupported operations and invalid lifecycle states fail closed.
+
+## Lifecycle enforcement
+
+- DISCOVERED: discovery only.
+- TECHNICAL_TEST_ONLY: bounded technical evaluation only.
+- QUARANTINE_ONLY: approved raw-observation quarantine retention only; no canonical ingestion or model use.
+- COLLECTION_APPROVED: collection/retention only for the documented scope; no downstream model use unless separately approved.
+- DOWNSTREAM_USE_APPROVED: only the exact activities whose permission flags are true.
+- HELD / REJECTED: blocked for collection and downstream use unless a documented review changes the status and scope.
+
+Collection, quarantine collection, canonical ingestion, analytics, evaluation, training, prediction, redistribution and commercial use are distinct operations. Training and prediction also require the corresponding `model_readiness` flag.
+
+## Runtime enforcement
+
+`src/openfooty/source_control.py` provides:
+
+- `operation_is_allowed`: non-throwing permission preflight;
+- `require_source_operation`: fail-closed gate for a source and exact operation;
+- `source_permission_snapshot`: truthful source-specific permission evidence for reports; and
+- `source_status`: current lifecycle, rights, permission and switch state.
+
+`src/openfooty/activity_gate.py` authorizes every source contributing to a record batch before a caller writes, exports, trains or consumes it. Unknown source provenance blocks the whole batch.
+
+The CLI source-status command reports the approved activities; it does not display a blanket private-use permission.
 
 ## Data quality
 
-Data quality is assessed at record/feature level, not by holding an entire source. Keep raw observations and source-native provenance. A model run must:
-- retain conflicting source observations rather than silently overwrite them;
-- exclude a row from a specific feature or prediction when its identity, result, kickoff or lifecycle cannot be established;
-- preserve missing values as NULL/unknown and never impute them as zero;
-- distinguish completed results from unknown/not-finished states;
-- verify future fixture kickoff and lifecycle before using a fixture for prediction;
-- report included/excluded row counts and reasons.
+Rights and data quality are separate. Preserve raw provider observations and source-native provenance. Keep corrections in separate overlays. Exclude a record or feature when identity, result, kickoff, lifecycle, freshness or completeness cannot be established. Preserve NULL/unknown; do not impute missing values as zero. Do not globally remap a provider entity to fix an isolated conflict.
 
-Normal technical access boundaries still apply. Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks or request limits. Published licence terms remain relevant to commercial use and public redistribution.
+## Operational safeguards
+
+Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks, robots rules or rate limits. Follow documented request budgets, caching, jitter, backoff and attribution conditions. Historical reports that use the superseded blanket-permission rule are not current authorization.
