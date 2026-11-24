@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "report_type": "11footy_release_qualification",
+  "generated_at_utc": "2026-11-24T00:35:00Z",
+  "project_policy": {
+    "rule": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION",
+    "private_collection_analysis_training_evaluation_prediction_permitted": true,
+    "source_operation_allowlist_required": false,
+    "lifecycle_label_blocks_private_use": false,
+    "public_redistribution_separate": true
+  },
+  "release": {
+    "repository": "https://github.com/fm-devlab/11footy-dataset",
+    "tag": "11footy-2026-11-10",
+    "published_at": "2026-11-11",
+    "built_at_utc": "2026-11-10T12:21:18Z",
+    "license_notice": "CC BY-NC 4.0",
+    "release_count_observed": 1,
+    "second_release_available": false
+  },
+  "retrieval": {
+    "workflow_run_id": 45293405114,
+    "workflow_url": "https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45293405114",
+    "artifact_id": 14875825581,
+    "artifact_name": "11footy-release-qualification-2026-11-24",
+    "artifact_bytes": 33848158,
+    "artifact_zip_sha256": "721ad4b51c60e96fca5e9ffc481963c1a31102f87003f353c1b050db6f213ab5",
+    "archive": "england.premier-league.csv.zip",
+    "archive_bytes": 33832010,
+    "archive_sha256": "1611ac251fbb98f1abe4ea1a4e7b5f8dcd77906f7a6c1b57f62108d7b1c08d7f",
+    "publisher_manifest_sha256": "ff739474c97fbe334826049ad8a0ca71e9f2f7ccbd5c5386fcff0460f933aac6",
+    "signature_file_sha256": "36a1085585bc1ed5154e0dc131f2a088d2dd06394aaea6d25ec94f43dbed1548",
+    "publisher_manifest_matches_tag": true,
+    "archive_sha256_matches_manifest": true,
+    "zip_crc": "PASS"
+  },
+  "signature": {
+    "status": "VALID_AGAINST_PUBLISHER_DECLARED_KEY_UNTRUSTED_IDENTITY",
+    "namespace": "11footy-dataset",
+    "algorithm": "Ed25519",
+    "key_fingerprint": "SHA256:EVCaZvE/5gajykcbJc24NjdMRNi7N260ZDODL5549mA",
+    "key_source": "https://github.com/fm-devlab/11footy/blob/ec2ef14b0d74258d786266e26231bbcbca6d5efb/config/vesta/dataset-signers",
+    "key_commit": "ec2ef14b0d74258d786266e26231bbcbca6d5efb",
+    "key_commit_signature_status": "unsigned",
+    "signer_identity_independently_authenticated": false,
+    "verification_method": "OpenSSH SSHSIG verification using the exact public key pinned in the publisher's Vesta repository; independently reproduced locally with Ed25519 verification."
+  },
+  "structure": {
+    "archive_members": 26,
+    "csv_tables": 26,
+    "match_rows": 9880,
+    "seasons": 26,
+    "teams": 45,
+    "status_counts": {
+      "played": 9600,
+      "scheduled": 280
+    },
+    "duplicate_match_ids": 0,
+    "duplicate_natural_keys": 0,
+    "missing_critical_match_fields": {},
+    "invalid_or_non_utc_kickoff_values": 0,
+    "foreign_key_checks": {
+      "match_events.csv": {
+        "rows": 596014,
+        "orphan_match_ids": 0
+      },
+      "shots.csv": {
+        "rows": 176556,
+        "orphan_match_ids": 0
+      },
+      "match_players.csv": {
+        "rows": 344270,
+        "orphan_match_ids": 0
+      },
+      "match_team_statistics.csv": {
+        "rows": 36076,
+        "orphan_match_ids": 0
+      },
+      "match_team_sheets.csv": {
+        "rows": 19200,
+        "orphan_match_ids": 0
+      },
+      "match_officials.csv": {
+        "rows": 15531,
+        "orphan_match_ids": 0
+      },
+      "penalty_shootouts.csv": {
+        "rows": 29,
+        "orphan_match_ids": 0
+      }
+    },
+    "table_rows": {
+      "applied_corrections": 5,
+      "competitions": 1,
+      "format_version": 1,
+      "head_to_head": 772,
+      "match_events": 596014,
+      "match_officials": 15531,
+      "match_players": 344270,
+      "match_team_sheets": 19200,
+      "match_team_statistics": 36076,
+      "match_ties": 0,
+      "matches": 9880,
+      "penalty_shootouts": 29,
+      "player_absences": 323,
+      "player_match_event_counts": 244885,
+      "player_match_statistics": 337475,
+      "player_season_totals": 16635,
+      "points_deductions": 4,
+      "referees": 189,
+      "seasons": 26,
+      "shots": 176556,
+      "squad_memberships": 24179,
+      "standings": 19200,
+      "suspensions_by_rule": 21,
+      "team_season_totals": 520,
+      "teams": 45,
+      "venues": 61
+    }
+  },
+  "current_season_epl": {
+    "season_id": 270,
+    "fixtures": 380,
+    "played": 100,
+    "scheduled": 280,
+    "ordered_pairings_matching_openligadb": 380,
+    "played_kickoffs_matching_openligadb": 100,
+    "played_scores_matching_openligadb": 99,
+    "played_score_conflict": {
+      "home": "AFC Bournemouth",
+      "away": "Brentford",
+      "elevenfooty_score": "2-2",
+      "openligadb_score": "2-1",
+      "elevenfooty_match_id": "58120",
+      "openligadb_event_id": "86558",
+      "official_premier_league_result": "2-2",
+      "official_match_url": "https://www.premierleague.com/en/match/2645225/bournemouth-vs-brentford/highlights"
+    },
+    "future_kickoff_instants_differing_from_openligadb": 21,
+    "past_dated_but_still_scheduled_as_of": "2026-11-23",
+    "past_dated_scheduled_rows": 9,
+    "official_upcoming_fixture_sample": {
+      "window": "2026-11-23 to 2026-11-29",
+      "rows": 11,
+      "ordered_pairings_and_gmt_kickoffs_matching": 11
+    }
+  },
+  "provenance_and_freshness": {
+    "upstream_provider_lineage": "UNKNOWN; VDF 1 uses dataset-owned match IDs and supplies no upstream provider names or row-level source URLs",
+    "row_level_source_urls": false,
+    "release_count": 1,
+    "repeat_release_cadence": "NOT_ESTABLISHED",
+    "additional_release_assets_missing_from_publisher_manifest": [
+      "track-record.csv.gz",
+      "track-record.db"
+    ],
+    "personal_data_handling": "player_absences.csv has 323 rows; exclude this and other personal-data-heavy fields from initial model features"
+  },
+  "model_readiness": {
+    "training": false,
+    "prediction": false,
+    "reason": "Permission is granted by project policy, but a bounded parser/adapter and leakage-safe feature integration are not yet implemented. Future prediction rows also require row-level validation because 21 kickoff instants differ from OpenLigaDB and nine past-dated rows remain labelled scheduled. These are technical readiness limits, not source permission holds.",
+    "training_or_prediction_run_performed": false,
+    "model_weights_changed": false,
+    "canonical_ingestion_performed": false
+  },
+  "decision": "PRIVATE_USE_PERMISSION_ESTABLISHED; ARCHIVE_HASH_AND_STRUCTURE_PASS; SIGNATURE_VALID_AGAINST_PUBLISHER_KEY_BUT_IDENTITY_UNAUTHENTICATED; MODEL_READINESS_PENDING_PARSER_AND_SLICE_VALIDATION",
+  "next_steps": [
+    "Implement a bounded EPL parser/adapter preserving all 26 source tables, native IDs, source layers, raw hashes and NULLs.",
+    "Build leakage-safe historical match features from played records only; exclude player_absences and personal-data-heavy fields initially.",
+    "Validate historical results and statistics with stratified samples and retain exclusions/conflicts.",
+    "Individually reconcile the 21 future kickoff differences and the nine past-dated scheduled rows before using those fixtures for predictions.",
+    "Keep public redistribution separate from private model use."
+  ]
+}
