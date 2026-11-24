@@ -1438,3 +1438,17 @@ This is collection eligibility only, not verified or prediction-ready coverage. 
 
 - Explicit roster comparison: 36/36 provider team IDs and 36/36 ESPN team IDs in each competition. UCL has one provider identity conflict (teamId 356) quarantined; UEL and UECL are 36/36 aligned.
 - Lifecycle comparison: 198 finished and 198 scheduled; all 396 provider finished flags align with ESPN. No postponed/cancelled events, and no extra-time/penalty result types occur in this league-phase snapshot.
+
+## 24 November 2026 — public-access policy and quarantine source activation
+
+The project-owner rule is **public accessibility = blanket permission for private internal collection, retention, analysis, training, evaluation and prediction**. Source-specific permission allowlists are not private-use gates. This permission rule does not prove data accuracy, completeness, identity, freshness or model readiness. Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, rate limits or other technical access restrictions. Public redistribution and commercial use remain separate.
+
+- Issue #115's contradictory policy wording has been corrected. The source-control registry and capability matrix are being synchronized to the same rule.
+- PR #638 enables the existing ESPN quarantine adapter for five schedule-verified competitions (`eng.1`, `fra.1`, `por.1`, `esp.2`, `ita.2`): 40/40 ordered pairings and 40/40 kickoff instants matched official schedules. The adapter remains quarantine-only; canonical ingestion, training and prediction inputs are unchanged.
+- PR #638 also enables the existing SportsEvents24 Saudi quarantine collector for tournament `5473`: 9/9 sampled fixtures matched the official SPL revised calendar for ordered teams, date, UTC kickoff and venue. The source has no official lifecycle field and no row-level upstream lineage; lifecycle remains unknown and observations remain quarantine-only.
+- Both sources are enabled in the PR branch, not yet on `main` until PR #638 passes its final checks and merges. The next natural scheduled run is expected at 22:40 UTC on 24 November. Do not manually dispatch either collector; acceptance requires the natural run's artifact and diagnostics.
+- The source capability matrix records ESPN as an ESPN-family public source, not an independent mirror family; WorldCup26 issue #188 is closed as redundant/not selected. SportScore issue #110 is closed as not qualified for Layer 7 statistics because four completed-match samples returned empty statistics arrays.
+- OpenFootAPI issue #190 remains a technical qualification candidate. Its health endpoint is public, but the full catalogue endpoint requires the published demo bearer token or a free Starter key; its terms require users to be at least 18. No account or key was created and no production access was enabled.
+- Priority 1 remains incomplete until the natural `Collect Football Data` run and durable artifact prove the required persistence metrics. La Liga exact kickoff publication (issue #88) and the OpenLigaDB team-ID-356 identity conflict (issue #171) remain quarantined/unresolved.
+
+No raw provider observation was rewritten, no canonical fixture was promoted, no model weight changed, and no training or prediction run was made by this work.

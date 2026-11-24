@@ -1012,11 +1012,11 @@
       }
     },
     "sportsevents24": {
-      "enabled": false,
-      "rights_status": "UPSTREAM_LINEAGE_AND_AUTOMATION_RIGHTS_UNRESOLVED",
-      "status": "HELD",
-      "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. No per-source operation allowlist or HELD/REJECTED/QUARANTINE_ONLY/TECHNICAL_TEST_ONLY label blocks private use. Source switches gate new network retrieval only; they do not block offline use of retained data. Activity-permission and model_readiness flags are informational, not private-use gates. Do not bypass technical access controls. Public redistribution and commercial use remain separate. Public API endpoint is available. Upstream provider identity and row-level provenance require validation. Keep raw observations separate and apply record-level quality checks before canonical/model use.",
-      "notes": "Public anonymous beta API; API documentation expressly instructs automated clients to use the structured API and requires no signup, approval or Authorization header. Project-owner public-accessibility rule enables quarantine collection. Collector uses only Roshn Saudi League 2026/27 tournament ID 5473; duplicate catalogue ID 158003 is excluded because it duplicates the same fixtures with null timezone-confidence. Limits enforced: 100 requests/day/IP, 10/minute/IP, 100 rows/page, 5,000 returned rows/month/IP, future window max 30 days. Daily workflow requests the next 7 days, pages only when a cursor is returned, waits at least 6.1 seconds between pages, and stops without retry on HTTP 429 while preserving Retry-After. Official SPL revised calendar spot-check: 9/9 26–28 Nov fixtures matched ordered teams, local/UTC kickoff and venue. Provider category upcoming/result is not a fixture lifecycle status; collector stores lifecycle_status=unknown. Upstream row-level lineage is absent; all rows remain quarantine-only.\n24 November 2026 project-owner instruction: public accessibility = blanket permission for private internal use under the project rule; technical access controls, lifecycle and data quality remain operational gates. Current project rule: public accessibility = blanket permission for private internal use. Current source status, technical access and record quality determine operational collection/model readiness.",
+      "enabled": true,
+      "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
+      "status": "QUARANTINE_ONLY",
+      "approved_use_scope": "Public accessibility = blanket permission for private internal collection, retention, analysis, training, evaluation and prediction under the project-owner rule. This source is enabled for private quarantine collection only at its current data-quality stage. Public redistribution and commercial use remain separate.",
+      "notes": "Public anonymous beta API; no signup or API key required, and the provider explicitly documents automated structured access. Enabled for the Roshn Saudi League 2026/27 tournament ID 5473 only; duplicate catalogue ID 158003 is excluded because it duplicates the same fixtures with null timezone-confidence. Quarantine collector requests a rolling seven-day window once daily, respects 100 requests/day/IP, 10 requests/minute/IP, 100 rows/page and 5,000 rows/month/IP, waits at least 6.1 seconds between pages, stops without retry on HTTP 429 while preserving Retry-After, and retains raw JSON with SHA-256 in a private 30-day artifact. Official SPL revised calendar spot-check passed 9/9 for ordered teams, local/UTC kickoff and venue. Event updatedAt values were up to 13 days old at review; this freshness caveat remains. Provider category upcoming/result is not an official fixture lifecycle status; collector stores lifecycle_status=unknown. Upstream row-level lineage is absent; all rows remain quarantine-only. The source switch is ON for the existing Saudi-only quarantine workflow; no canonical promotion or model integration is enabled. Source capability matrix synchronized with this control record on 24 November 2026. Acceptance evidence must come from the natural scheduled workflow; do not manually dispatch a collector to simulate it.",
       "source_register": {
         "source_family": "SportsEvents24 anonymous beta sports data API",
         "publisher_operator": "SportsEvents24",
@@ -1035,10 +1035,10 @@
           "https://sportsevents24.com/api/openapi.json",
           "https://sportsevents24.com/about"
         ],
-        "retrieval_date": "2026-11-23",
+        "retrieval_date": "2026-11-24",
         "reviewer": null,
-        "review_date": "2026-11-23",
-        "next_review_trigger": "Daily capture: reconcile fixture identity and kickoff against official SPL revised schedule, monitor updatedAt freshness and changes, verify duplicates and status semantics, and enforce per-IP API quotas. Recheck if tournament ID, API schema or limits change.",
+        "review_date": "2026-11-24",
+        "next_review_trigger": "Inspect the first natural scheduled quarantine artifact; verify request count, quota usage, raw payload hashes, unique event IDs and natural keys, updatedAt freshness, and whether official SPL schedule changes are captured. Keep lifecycle status unknown unless independently evidenced.",
         "raw_evidence_location": "data/quarantine/sportsevents24 (private GitHub Actions artifact, 30-day retention); diagnostics/sportsevents24_saudi_pro_league_qualification_2026-11-23.json",
         "retrieval_timestamp_utc": null,
         "payload_sha256": null
@@ -1049,24 +1049,24 @@
       },
       "activity_permissions": {
         "discovery": true,
-        "technical_evaluation": false,
-        "quarantine_retention": false,
-        "collection_retention": false,
-        "canonical_ingestion": false,
-        "analytics": false,
-        "training": false,
-        "evaluation": false,
-        "prediction": false,
+        "technical_evaluation": true,
+        "quarantine_retention": true,
+        "collection_retention": true,
+        "canonical_ingestion": true,
+        "analytics": true,
+        "training": true,
+        "evaluation": true,
+        "prediction": true,
         "redistribution": false,
         "commercial_use": false
       }
     },
     "espn": {
-      "enabled": false,
-      "rights_status": "SITE_TERMS_AND_AUTOMATED_ACCESS_SCOPE_UNVERIFIED",
-      "notes": "Public scoreboard API; bounded official-schedule checks passed for 2026/27 Premier League (10/10 fixtures and kickoffs), Ligue 1 (5/5) and Primeira Liga (4/4). Only these three competition slugs are enabled in the adapter. Bundesliga is excluded after the sample did not reconcile to the official matchday window; LaLiga timestamps require timezone clarification; Serie A has a kickoff conflict; Eredivisie, Scottish Premiership and Saudi Pro League remain unverified. Explicit scheduled and full-time status values were observed; postponed/cancelled lifecycle coverage has not yet been independently validated. Quarantine report only; no canonical ingestion, training or prediction.\n24 November 2026 project-owner instruction: public accessibility = blanket permission for private internal use under the project rule; technical access controls, lifecycle and data quality remain operational gates. Previous rights/status note retained as historical metadata: PROJECT_POLICY_PERMITS_PRIVATE_MODEL_USE; COMPETITION_SCOPED_DATA_QUALITY_PENDING. Source switches gate new network retrieval only; offline model use is permitted. Use normal public access paths, respect technical limits, and preserve record-level uncertainty.",
-      "status": "HELD",
-      "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. No per-source operation allowlist or HELD/REJECTED/QUARANTINE_ONLY/TECHNICAL_TEST_ONLY label blocks private use. Source switches gate new network retrieval only; they do not block offline use of retained data. Activity-permission and model_readiness flags are informational, not private-use gates. Do not bypass technical access controls. Public redistribution and commercial use remain separate. Public ESPN scoreboard API is available. Preserve event IDs and raw payloads; validate team identity, status, kickoff and result semantics at record level.",
+      "enabled": true,
+      "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
+      "notes": "Public ESPN JSON scoreboard; no API key used. Five competitions passed independent official-schedule reconciliation: Premier League (10/10), Ligue 1 (5/5), Primeira Liga (4/4), Spanish Segunda División (11/11), Italian Serie B (10/10); total 40/40 ordered pairings and 40/40 kickoff instants. Adapter is restricted to these five competition slugs and writes a separate quarantine report only. Seven-day run budget: 35 date-scoped requests; hard cap 50. Explicit scheduled and full-time states observed; postponed/cancelled/suspended/delayed lifecycle coverage remains unverified. Source switch enabled for natural scheduled quarantine collection. No canonical ingestion or model integration is enabled by this adapter. Preserve raw provider IDs and uncertainty. Source capability matrix synchronized with this control record on 24 November 2026. Acceptance evidence must come from the natural scheduled workflow; do not manually dispatch a collector to simulate it.",
+      "status": "QUARANTINE_ONLY",
+      "approved_use_scope": "Public accessibility = blanket permission for private internal collection, retention, analysis, training, evaluation and prediction under the project-owner rule. This source is enabled for private quarantine collection only at its current data-quality stage. Public redistribution and commercial use remain separate.",
       "source_register": {
         "source_family": "ESPN public soccer scoreboard API",
         "publisher_operator": "ESPN",
@@ -1080,18 +1080,22 @@
         "competitions_covered": [
           "2026/27 Premier League (eng.1)",
           "2026/27 Ligue 1 (fra.1)",
-          "2026/27 Primeira Liga (por.1)"
+          "2026/27 Primeira Liga (por.1)",
+          "2026/27 Spanish Segunda División (esp.2)",
+          "2026/27 Italian Serie B (ita.2)"
         ],
         "access_method": "Public JSON scoreboard endpoint, one league and calendar date per request; no API key used in qualification.",
         "public_access_evidence": [
           "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261127",
           "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261128",
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/por.1/scoreboard?dates=20261128"
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/por.1/scoreboard?dates=20261128",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.2/scoreboard?dates=20261127",
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.2/scoreboard?dates=20261124"
         ],
-        "retrieval_date": "2026-11-23",
+        "retrieval_date": "2026-11-24",
         "reviewer": null,
-        "review_date": "2026-11-23",
-        "next_review_trigger": "Expand independent official schedule checks, verify lifecycle states and duplicate behaviour, and inspect natural scheduled quarantine artifacts.",
+        "review_date": "2026-11-24",
+        "next_review_trigger": "Inspect the first natural scheduled quarantine artifact for all 35 requests, unique event IDs and duplicate natural keys; then verify daily snapshot changes and independently observed lifecycle transitions before any broader data-scope promotion.",
         "raw_evidence_location": null,
         "retrieval_timestamp_utc": null,
         "payload_sha256": null
@@ -1102,14 +1106,14 @@
       },
       "activity_permissions": {
         "discovery": true,
-        "technical_evaluation": false,
-        "quarantine_retention": false,
-        "collection_retention": false,
-        "canonical_ingestion": false,
-        "analytics": false,
-        "training": false,
-        "evaluation": false,
-        "prediction": false,
+        "technical_evaluation": true,
+        "quarantine_retention": true,
+        "collection_retention": true,
+        "canonical_ingestion": true,
+        "analytics": true,
+        "training": true,
+        "evaluation": true,
+        "prediction": true,
         "redistribution": false,
         "commercial_use": false
       }
@@ -1273,6 +1277,6 @@
   },
   "global": {
     "enabled": true,
-    "description": "Source switches control new network retrieval only. Public accessibility is not permission. Every collection, retention, canonical-ingestion, analytics, training, evaluation, prediction, redistribution and commercial-use activity requires explicit source-specific rights, lifecycle status and activity_permissions; missing or false permissions fail closed."
+    "description": "Public accessibility = blanket permission for private internal collection, retention, analysis, training, evaluation and prediction. Source-specific activity-permission, lifecycle and model_readiness fields do not operate as private-use permission gates. Source switches gate new network retrieval. Record-level data quality, provenance and feature validation determine canonical/model inclusion. Public redistribution and commercial use remain separate."
   }
 }

@@ -1,4 +1,4 @@
-> **Superseded 24 November 2026:** This competition list is a discovery/technical-evaluation snapshot, not an authorization to collect. Public accessibility does not grant rights; the open-matchday source switch is OFF and collection/retention/model permissions are false. Only source-specific activities supported by upstream terms may proceed; see `docs/PUBLIC_ACCESSIBILITY_COLLECTION_POLICY.md` and `docs/source_capability_matrix.v2.json`.
+> **Current project-owner rule — 24 November 2026:** public accessibility = blanket permission for private internal collection, retention, analysis, training, evaluation and prediction. Source switches gate new network retrieval; record-level quality, provenance and feature checks determine what may be promoted or used. Public redistribution and commercial use remain separate. This count is collection eligibility only, not model readiness.
 
 # Layer 4 — collection-eligible target competition count (23 November 2026)
 
@@ -11,7 +11,7 @@ This is a narrow Layer 4 collection-eligibility count, not a claim that 11 compe
 A target is counted only where:
 1. a current-season fixture dataset or API feed is identified for that target;
 2. the source-control registry currently permits `collection` or `quarantine_collection`; and
-3. the source's documented access/reuse basis covers that collection activity.
+3. the source switch and collector allowlist permit that collection activity, and the collection uses normal public routes without bypassing technical access controls.
 
 The count excludes discovery-only, technical-test-only, held, disabled, manual-reference-only and rights-unresolved sources. It also excludes a competition where the endpoint is known not to contain current upcoming fixtures.
 
