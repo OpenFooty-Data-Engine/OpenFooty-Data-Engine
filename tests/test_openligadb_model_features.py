@@ -361,6 +361,15 @@ def test_worldcup_overlay_reconciles_all_104_reference_pairings_and_regulation_s
         "AFTER_PENALTIES": 4,
         "REGULATION_TIME": 95,
     }
+    features_by_id = {row["match_id"]: row for row in features}
+    for item in mapping:
+        reference_match = reference_by_number[int(item["openfootball_match_number"])]
+        expected = reference_match["score"]["ft"]
+        actual = json.loads(
+            features_by_id[item["openligadb_match_id"]]["model_feature_score_json"]
+        )
+        assert [actual["home"], actual["away"]] == expected
+
     assert all(
         json.loads(row["model_feature_correction_json"])["source_id"] == "openfootball"
         for row in features
