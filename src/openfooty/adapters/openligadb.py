@@ -10,8 +10,11 @@ from __future__ import annotations
 from ..source_control import require_source_operation
 
 from collections import Counter
+import csv
 import hashlib
+import io
 import json
+import os
 import random
 import time
 from datetime import datetime, timezone
@@ -41,6 +44,18 @@ USER_AGENT = (
     "OpenFootyDataEngine/0.2 "
     "(+https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine; contact: repository maintainer)"
 )
+
+RETAINED_LALIGA_SNAPSHOT_ARTIFACT_RUN_ID = 44079406971
+RETAINED_LALIGA_SNAPSHOT_ARTIFACT_ID = 14327160033
+RETAINED_LALIGA_SNAPSHOT_ARTIFACT_NAME = "openfooty-csv-44079406971"
+RETAINED_LALIGA_SNAPSHOT_PATH = Path(
+    "data/reference/openligadb-laliga-snapshot/provider_match_observations.csv"
+)
+RETAINED_LALIGA_SNAPSHOT_CSV_SHA256 = (
+    "5dc0a07e40d4eda6af019ab2145a83ba874aaf3ab10b877369d5acf0675363d6"
+)
+RETAINED_LALIGA_SNAPSHOT_TOTAL_ROWS = 1066
+RETAINED_LALIGA_SNAPSHOT_LALIGA_ROWS = 380
 
 
 def fetch_json(path: str, *, timeout: int = 25, opener=urlopen):
@@ -77,6 +92,85 @@ def fetch_json(path: str, *, timeout: int = 25, opener=urlopen):
 
 def _utc_now() -> str:
     return datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+
+
+def load_retained_laliga_snapshot(
+    path: str | Path | None = None,
+    *,
+    required: bool = False,
+) -> tuple[list[dict[str, str]], str | None]:
+    """Load the retained La Liga provider snapshot without adding it to the live raw store."""
+    snapshot_path = Path(path) if path is not None else RETAINED_LALIGA_SNAPSHOT_PATH
+    if not snapshot_path.exists():
+        if required:
+            raise RuntimeError(
+                "Required retained La Liga provider snapshot is missing: "
+                f"{snapshot_path}"
+            )
+        return [], None
+
+    payload = snapshot_path.read_bytes()
+    digest = hashlib.sha256(payload).hexdigest()
+    if digest != RETAINED_LALIGA_SNAPSHOT_CSV_SHA256:
+        raise RuntimeError(
+            "Retained La Liga provider snapshot SHA-256 mismatch: "
+            f"expected={RETAINED_LALIGA_SNAPSHOT_CSV_SHA256}; actual={digest}"
+        )
+
+    rows = list(
+        csv.DictReader(io.StringIO(payload.decode("utf-8-sig")))
+    )
+    if len(rows) != RETAINED_LALIGA_SNAPSHOT_TOTAL_ROWS:
+        raise RuntimeError(
+            "Retained La Liga provider snapshot row-count mismatch: "
+            f"expected={RETAINED_LALIGA_SNAPSHOT_TOTAL_ROWS}; actual={len(rows)}"
+        )
+
+    laliga_rows = [
+        row for row in rows
+        if row.get("source_id") == SOURCE_ID
+        and row.get("league_shortcut") == "la1"
+        and row.get("league_season") == str(SEASON)
+    ]
+    if len(laliga_rows) != RETAINED_LALIGA_SNAPSHOT_LALIGA_ROWS:
+        raise RuntimeError(
+            "Retained La Liga provider snapshot competition-row mismatch: "
+            f"expected={RETAINED_LALIGA_SNAPSHOT_LALIGA_ROWS}; "
+            f"actual={len(laliga_rows)}"
+        )
+
+    keys = {
+        (
+            row.get("source_id"),
+            row.get("league_shortcut"),
+            row.get("league_season"),
+            row.get("match_id"),
+        )
+        for row in laliga_rows
+    }
+    if len(keys) != RETAINED_LALIGA_SNAPSHOT_LALIGA_ROWS:
+        raise RuntimeError("Retained La Liga provider snapshot contains duplicate fixture keys")
+    if any(not row.get("record_hash") for row in laliga_rows):
+        raise RuntimeError("Retained La Liga provider snapshot contains rows without record hashes")
+
+    return laliga_rows, digest
+
+
+def _merge_provider_observations(
+    primary_rows: list[dict[str, str]],
+    additional_rows: list[dict[str, str]],
+) -> list[dict[str, str]]:
+    """Merge by provider-native key, preferring the current persisted raw observation."""
+    merged = {}
+    for row in [*primary_rows, *additional_rows]:
+        key = (
+            row.get("source_id"),
+            row.get("league_shortcut"),
+            row.get("league_season"),
+            row.get("match_id"),
+        )
+        merged.setdefault(key, row)
+    return list(merged.values())
 
 
 def _hash(value: object) -> str:
@@ -253,6 +347,10 @@ class OpenLigaDBAdapter:
         require_source_operation(SOURCE_ID, "quarantine_collection")
         state_file = Path(state_path)
         state_file.parent.mkdir(parents=True, exist_ok=True)
+        retained_laliga_rows, retained_laliga_snapshot_sha256 = load_retained_laliga_snapshot(
+            required=os.getenv("OPENLIGADB_REQUIRE_RETAINED_LALIGA_SNAPSHOT", "").casefold()
+            in {"1", "true", "yes"}
+        )
         # A change-marker cache without its matching observation CSV cannot
         # reconstruct the full dataset, so force a complete refresh in that case.
         force = force or not store.path_for("provider_match_observations").exists()
@@ -485,7 +583,12 @@ class OpenLigaDBAdapter:
             else all_rows
         )
         shared_rows = (
-            parse_shared_observations(match_rows_for_shared)
+            parse_shared_observations(
+                _merge_provider_observations(
+                    match_rows_for_shared,
+                    retained_laliga_rows,
+                )
+            )
             + all_supplemental_rows
             + all_goal_rows
             + all_match_detail_rows
@@ -499,11 +602,15 @@ class OpenLigaDBAdapter:
         # references are manually maintained season registers; no league-site
         # crawling is performed. Raw provider observations remain untouched.
         persisted_observations = store.read("provider_match_observations")
+        feature_source_observations = _merge_provider_observations(
+            persisted_observations,
+            retained_laliga_rows,
+        )
         roster_summaries = []
         roster_rows = []
         for shortcut, roster_config in COMPETITION_ROSTERS.items():
             competition_observations = [
-                row for row in persisted_observations
+                row for row in feature_source_observations
                 if row.get("league_shortcut") == shortcut
                 and row.get("league_season") == str(SEASON)
             ]
@@ -530,7 +637,7 @@ class OpenLigaDBAdapter:
             reference_fixture_additions,
             fixture_identity_summary,
         ) = build_laliga_fixture_identity_outputs(
-            persisted_observations,
+            feature_source_observations,
             roster_rows,
         )
         if fixture_identity_rows:
@@ -550,7 +657,7 @@ class OpenLigaDBAdapter:
         # Corrections are validated by event ID, competition and ordered teams;
         # raw provider observations and result arrays remain untouched.
         model_feature_rows = build_openligadb_model_feature_rows(
-            persisted_observations,
+            feature_source_observations,
             fixture_identity_rows,
         )
         if model_feature_rows:
@@ -681,6 +788,13 @@ class OpenLigaDBAdapter:
             "request_count_scope": "logical_endpoint_calls; internal HTTP retries are not counted separately",
             "records_written_or_updated": records_written_or_updated,
             "records_retained": records_retained,
+            "retained_laliga_snapshot_rows_loaded": len(retained_laliga_rows),
+            "retained_laliga_snapshot_sha256": retained_laliga_snapshot_sha256,
+            "retained_laliga_snapshot_artifact_run_id": (
+                RETAINED_LALIGA_SNAPSHOT_ARTIFACT_RUN_ID
+                if retained_laliga_rows else None
+            ),
+            "model_feature_source_observations": len(feature_source_observations),
             "shared_observations_seen": len(shared_rows),
             "shared_observations_retained": shared_observations_retained,
             "supplemental_dataset_counts": supplemental_dataset_counts,
