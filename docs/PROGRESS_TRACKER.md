@@ -6,7 +6,7 @@
 - No duplicate source IDs/natural keys and no missing UTC kickoff values. 542 rows lack `timeZoneID`; this is missing local-zone metadata, not missing UTC.
 - The corrected UCL shortcut is `ucl`: 144 unique fixtures (72 completed, 72 future candidates), replacing the incomplete 32-row `ucl2026` response.
 - The 14-row correction overlay is integrated into `model_feature_match_observations`; raw provider observations and duplicate results remain unchanged. PRs [#591](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/pull/591) and [#592](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/pull/592) are merged; CI run [#45379438402](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45379438402) passed.
-- World Cup `wm26`: 104 completed matches, 104 `Unknown` result-kind rows; 95 lack `After90Minutes`. Unknown is not a regulation-time score.
+- World Cup `wm26`: 104/104 ordered fixtures and kickoff UTC instants cross-checked against OpenFootball CC0. The model-feature overlay uses `score.ft` for regulation scores; raw `Unknown` rows remain unchanged (95 regulation, five after extra time, four after penalties). Post-merge live persistence confirmation remains pending.
 - 2. Bundesliga: 162/306 exact kickoff instants verified; 144 await DFL's next exact-scheduling round, no later than calendar week 52 beginning 21 December 2026.
 - La Liga identity issue #77 is complete; kickoff issue #88 and expanded competition issue #115 remain open. See [live integrity report](OPENLIGADB_COMPETITION_INTEGRITY_AUDIT_2026-11-24.md) and [machine-readable evidence](../diagnostics/openligadb_competition_reconciliation_2026-11-24.json).
 
