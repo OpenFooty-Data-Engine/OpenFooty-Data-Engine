@@ -1,0 +1,356 @@
+{
+  "schema_version": 1,
+  "overlay_type": "openligadb_private_result_corrections",
+  "created_at_utc": "2026-11-24T00:35:00Z",
+  "source_snapshot": {
+    "workflow_run_id": 45288984305,
+    "artifact_id": 14871689885,
+    "artifact_sha256": "a78cb12fbcfeda59a106f8115be0ece1ca7cf4a36e5574f76cb1654017bec9a2"
+  },
+  "policy": "public accessibility = blanket permission for private use",
+  "raw_source_mutated": false,
+  "correction_count": 11,
+  "corrections": [
+    {
+      "correction_id": "openligadb-epl-86635-result-2026-11-24",
+      "source_id": "openligadb",
+      "source_event_id": "86635",
+      "kickoff_utc": "2026-11-21T12:30:00Z",
+      "home_team": "Manchester City",
+      "away_team": "Fulham FC",
+      "observed": {
+        "status": "unknown",
+        "match_is_finished": false,
+        "full_time_score": null
+      },
+      "corrected": {
+        "status": "completed",
+        "match_is_finished": true,
+        "full_time_score": {
+          "home": 1,
+          "away": 1,
+          "result_type": "After90Minutes"
+        }
+      },
+      "evidence": {
+        "primary_url": "https://www.theguardian.com/football/premierleague/results",
+        "corroborating_url": "https://www.rte.ie/sport/results/soccer/premier-league/36781/results/?page=1",
+        "retrieved_on": "2026-11-24",
+        "note": "The Guardian confirms all ten results; RTE independently confirms the nine matches played on 21–22 November."
+      },
+      "correction_method": "private_source_linked_overlay; raw OpenLigaDB observation is preserved unchanged",
+      "confidence": "high"
+    },
+    {
+      "correction_id": "openligadb-epl-86628-result-2026-11-24",
+      "source_id": "openligadb",
+      "source_event_id": "86628",
+      "kickoff_utc": "2026-11-21T15:00:00Z",
+      "home_team": "AFC Bournemouth",
+      "away_team": "Nottingham Forest",
+      "observed": {
+        "status": "unknown",
+        "match_is_finished": false,
+        "full_time_score": null
+      },
+      "corrected": {
+        "status": "completed",
+        "match_is_finished": true,
+        "full_time_score": {
+          "home": 2,
+          "away": 0,
+          "result_type": "After90Minutes"
+        }
+      },
+      "evidence": {
+        "primary_url": "https://www.theguardian.com/football/premierleague/results",
+        "corroborating_url": "https://www.rte.ie/sport/results/soccer/premier-league/36781/results/?page=1",
+        "retrieved_on": "2026-11-24",
+        "note": "The Guardian confirms all ten results; RTE independently confirms the nine matches played on 21–22 November."
+      },
+      "correction_method": "private_source_linked_overlay; raw OpenLigaDB observation is preserved unchanged",
+      "confidence": "high"
+    },
+    {
+      "correction_id": "openligadb-epl-86629-result-2026-11-24",
+      "source_id": "openligadb",
+      "source_event_id": "86629",
+      "kickoff_utc": "2026-11-21T15:00:00Z",
+      "home_team": "Aston Villa",
+      "away_team": "Sunderland",
+      "observed": {
+        "status": "unknown",
+        "match_is_finished": false,
+        "full_time_score": null
+      },
+      "corrected": {
+        "status": "completed",
+        "match_is_finished": true,
+        "full_time_score": {
+          "home": 0,
+          "away": 0,
+          "result_type": "After90Minutes"
+        }
+      },
+      "evidence": {
+        "primary_url": "https://www.theguardian.com/football/premierleague/results",
+        "corroborating_url": "https://www.rte.ie/sport/results/soccer/premier-league/36781/results/?page=1",
+        "retrieved_on": "2026-11-24",
+        "note": "The Guardian confirms all ten results; RTE independently confirms the nine matches played on 21–22 November."
+      },
+      "correction_method": "private_source_linked_overlay; raw OpenLigaDB observation is preserved unchanged",
+      "confidence": "high"
+    },
+    {
+      "correction_id": "openligadb-epl-86631-result-2026-11-24",
+      "source_id": "openligadb",
+      "source_event_id": "86631",
+      "kickoff_utc": "2026-11-21T15:00:00Z",
+      "home_team": "Chelsea FC",
+      "away_team": "Leeds United",
+      "observed": {
+        "status": "unknown",
+        "match_is_finished": false,
+        "full_time_score": null
+      },
+      "corrected": {
+        "status": "completed",
+        "match_is_finished": true,
+        "full_time_score": {
+          "home": 1,
+          "away": 4,
+          "result_type": "After90Minutes"
+        }
+      },
+      "evidence": {
+        "primary_url": "https://www.theguardian.com/football/premierleague/results",
+        "corroborating_url": "https://www.rte.ie/sport/results/soccer/premier-league/36781/results/?page=1",
+        "retrieved_on": "2026-11-24",
+        "note": "The Guardian confirms all ten results; RTE independently confirms the nine matches played on 21–22 November."
+      },
+      "correction_method": "private_source_linked_overlay; raw OpenLigaDB observation is preserved unchanged",
+      "confidence": "high"
+    },
+    {
+      "correction_id": "openligadb-epl-86632-result-2026-11-24",
+      "source_id": "openligadb",
+      "source_event_id": "86632",
+      "kickoff_utc": "2026-11-21T15:00:00Z",
+      "home_team": "Coventry City",
+      "away_team": "Crystal Palace FC",
+      "observed": {
+        "status": "unknown",
+        "match_is_finished": false,
+        "full_time_score": null
+      },
+      "corrected": {
+        "status": "completed",
+        "match_is_finished": true,
+        "full_time_score": {
+          "home": 3,
+          "away": 2,
+          "result_type": "After90Minutes"
+        }
+      },
+      "evidence": {
+        "primary_url": "https://www.theguardian.com/football/premierleague/results",
+        "corroborating_url": "https://www.rte.ie/sport/results/soccer/premier-league/36781/results/?page=1",
+        "retrieved_on": "2026-11-24",
+        "note": "The Guardian confirms all ten results; RTE independently confirms the nine matches played on 21–22 November."
+      },
+      "correction_method": "private_source_linked_overlay; raw OpenLigaDB observation is preserved unchanged",
+      "confidence": "high"
+    },
+    {
+      "correction_id": "openligadb-epl-86637-result-2026-11-24",
+      "source_id": "openligadb",
+      "source_event_id": "86637",
+      "kickoff_utc": "2026-11-21T15:00:00Z",
+      "home_team": "Tottenham Hotspur FC",
+      "away_team": "Ipswich Town",
+      "observed": {
+        "status": "unknown",
+        "match_is_finished": false,
+        "full_time_score": null
+      },
+      "corrected": {
+        "status": "completed",
+        "match_is_finished": true,
+        "full_time_score": {
+          "home": 2,
+          "away": 0,
+          "result_type": "After90Minutes"
+        }
+      },
+      "evidence": {
+        "primary_url": "https://www.theguardian.com/football/premierleague/results",
+        "corroborating_url": "https://www.rte.ie/sport/results/soccer/premier-league/36781/results/?page=1",
+        "retrieved_on": "2026-11-24",
+        "note": "The Guardian confirms all ten results; RTE independently confirms the nine matches played on 21–22 November."
+      },
+      "correction_method": "private_source_linked_overlay; raw OpenLigaDB observation is preserved unchanged",
+      "confidence": "high"
+    },
+    {
+      "correction_id": "openligadb-epl-86636-result-2026-11-24",
+      "source_id": "openligadb",
+      "source_event_id": "86636",
+      "kickoff_utc": "2026-11-21T17:30:00Z",
+      "home_team": "Newcastle United FC",
+      "away_team": "FC Arsenal",
+      "observed": {
+        "status": "unknown",
+        "match_is_finished": false,
+        "full_time_score": null
+      },
+      "corrected": {
+        "status": "completed",
+        "match_is_finished": true,
+        "full_time_score": {
+          "home": 2,
+          "away": 2,
+          "result_type": "After90Minutes"
+        }
+      },
+      "evidence": {
+        "primary_url": "https://www.theguardian.com/football/premierleague/results",
+        "corroborating_url": "https://www.rte.ie/sport/results/soccer/premier-league/36781/results/?page=1",
+        "retrieved_on": "2026-11-24",
+        "note": "The Guardian confirms all ten results; RTE independently confirms the nine matches played on 21–22 November."
+      },
+      "correction_method": "private_source_linked_overlay; raw OpenLigaDB observation is preserved unchanged",
+      "confidence": "high"
+    },
+    {
+      "correction_id": "openligadb-epl-86633-result-2026-11-24",
+      "source_id": "openligadb",
+      "source_event_id": "86633",
+      "kickoff_utc": "2026-11-22T14:00:00Z",
+      "home_team": "Hull City",
+      "away_team": "Brighton & Hove Albion",
+      "observed": {
+        "status": "unknown",
+        "match_is_finished": false,
+        "full_time_score": null
+      },
+      "corrected": {
+        "status": "completed",
+        "match_is_finished": true,
+        "full_time_score": {
+          "home": 2,
+          "away": 0,
+          "result_type": "After90Minutes"
+        }
+      },
+      "evidence": {
+        "primary_url": "https://www.theguardian.com/football/premierleague/results",
+        "corroborating_url": "https://www.rte.ie/sport/results/soccer/premier-league/36781/results/?page=1",
+        "retrieved_on": "2026-11-24",
+        "note": "The Guardian confirms all ten results; RTE independently confirms the nine matches played on 21–22 November."
+      },
+      "correction_method": "private_source_linked_overlay; raw OpenLigaDB observation is preserved unchanged",
+      "confidence": "high"
+    },
+    {
+      "correction_id": "openligadb-epl-86634-result-2026-11-24",
+      "source_id": "openligadb",
+      "source_event_id": "86634",
+      "kickoff_utc": "2026-11-22T16:30:00Z",
+      "home_team": "FC Liverpool",
+      "away_team": "Manchester United FC",
+      "observed": {
+        "status": "unknown",
+        "match_is_finished": false,
+        "full_time_score": null
+      },
+      "corrected": {
+        "status": "completed",
+        "match_is_finished": true,
+        "full_time_score": {
+          "home": 4,
+          "away": 0,
+          "result_type": "After90Minutes"
+        }
+      },
+      "evidence": {
+        "primary_url": "https://www.theguardian.com/football/premierleague/results",
+        "corroborating_url": "https://www.rte.ie/sport/results/soccer/premier-league/36781/results/?page=1",
+        "retrieved_on": "2026-11-24",
+        "note": "The Guardian confirms all ten results; RTE independently confirms the nine matches played on 21–22 November."
+      },
+      "correction_method": "private_source_linked_overlay; raw OpenLigaDB observation is preserved unchanged",
+      "confidence": "high"
+    },
+    {
+      "correction_id": "openligadb-epl-86630-result-2026-11-24",
+      "source_id": "openligadb",
+      "source_event_id": "86630",
+      "kickoff_utc": "2026-11-23T20:00:00Z",
+      "home_team": "Brentford F.C.",
+      "away_team": "Everton FC",
+      "observed": {
+        "status": "unknown",
+        "match_is_finished": false,
+        "full_time_score": null
+      },
+      "corrected": {
+        "status": "completed",
+        "match_is_finished": true,
+        "full_time_score": {
+          "home": 4,
+          "away": 0,
+          "result_type": "After90Minutes"
+        }
+      },
+      "evidence": {
+        "primary_url": "https://www.theguardian.com/football/premierleague/results",
+        "corroborating_url": "https://www.rte.ie/sport/results/soccer/premier-league/36781/results/?page=1",
+        "retrieved_on": "2026-11-24",
+        "note": "The Guardian confirms all ten results; RTE independently confirms the nine matches played on 21–22 November."
+      },
+      "correction_method": "private_source_linked_overlay; raw OpenLigaDB observation is preserved unchanged",
+      "confidence": "high"
+    },
+    {
+      "correction_id": "openligadb-epl-86558-score-2026-11-24",
+      "source_id": "openligadb",
+      "source_event_id": "86558",
+      "kickoff_utc": "2026-09-12T14:00:00Z",
+      "home_team": "AFC Bournemouth",
+      "away_team": "Brentford F.C.",
+      "observed": {
+        "status": "completed",
+        "match_is_finished": true,
+        "full_time_score": {
+          "home": 2,
+          "away": 1,
+          "result_type": "After90Minutes"
+        }
+      },
+      "corrected": {
+        "status": "completed",
+        "match_is_finished": true,
+        "full_time_score": {
+          "home": 2,
+          "away": 2,
+          "result_type": "After90Minutes"
+        }
+      },
+      "evidence": {
+        "primary_url": "https://www.premierleague.com/en/match/2645225/bournemouth-vs-brentford/highlights",
+        "corroborating_11footy_match_id": "58120",
+        "retrieved_on": "2026-11-24",
+        "note": "The official Premier League match page confirms 2-2; 11footy also reports 2-2."
+      },
+      "correction_method": "private_source_linked_overlay; raw OpenLigaDB observation is preserved unchanged",
+      "confidence": "high"
+    }
+  ],
+  "usage_notes": [
+    "Apply only as a private correction overlay; never overwrite raw OpenLigaDB payloads.",
+    "Keep evidence URLs and correction IDs with every derived training/evaluation row.",
+    "The ten matchweek-11 rows were status-unknown with no score in the retrieved snapshot; the official results establish completed status and score.",
+    "The Bournemouth-Brentford event was marked completed but had an incorrect 2-1 score; official Premier League evidence establishes 2-2.",
+    "Public redistribution/commercial use remains separate and subject to applicable publisher terms."
+  ]
+}
