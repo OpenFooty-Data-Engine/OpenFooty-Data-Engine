@@ -332,10 +332,15 @@ def test_collects_only_seventeen_allowlisted_target_fixture_files_to_quarantine(
     assert len(payload["source_registry_snapshot"]) == 17
     assert len(payload["raw_files"]) == 17
     assert payload["season"] == "2026/27"
-    assert payload["canonical_ingestion"] is False
-    assert payload["prediction_use_authorized"] is False
-    assert payload["training_use_authorized"] is False
+    assert payload["private_use_permission"] == "PERMITTED_BY_PROJECT_OWNER_POLICY"
+    assert payload["canonical_ingestion_authorized"] is True
+    assert payload["prediction_use_authorized"] is True
+    assert payload["training_use_authorized"] is True
+    assert payload["canonical_ingestion_executed"] is False
+    assert payload["prediction_use_executed"] is False
+    assert payload["training_use_executed"] is False
     assert payload["redistribution_authorized"] is False
+    assert payload["record_level_quality_gate_required"] is True
     assert payload["storage_boundary"] == "quarantine_only"
     diff = compare_snapshots(payload, payload)
     assert diff["baseline_available"] is True
