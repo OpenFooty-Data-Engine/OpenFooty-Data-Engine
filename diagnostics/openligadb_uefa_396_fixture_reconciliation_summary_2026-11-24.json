@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "audit_id": "openligadb-uefa-2026-27-396-reconciliation",
+  "retrieved_at_utc": "2026-11-24T12:10:22.758Z",
+  "scope": "OpenLigaDB 2026/27 league-phase fixtures for UCL, UEL and UECL compared with ESPN's season-year 2026 public scoreboard; official UEFA evidence applied to the single published kickoff change and two result corrections.",
+  "totals": {
+    "rows": 396,
+    "pairings_matched": 396,
+    "kickoff_exact_raw": 395,
+    "kickoff_officially_corrected": 1,
+    "completed": 198,
+    "score_model_feature_corrections": 2,
+    "identity_quarantined_team356_rows": 8
+  },
+  "competitions": {
+    "ucl": {
+      "provider_rows": 144,
+      "reference_rows": 144,
+      "pairings_matched": 144,
+      "kickoff_exact_raw": 144,
+      "kickoff_officially_corrected": 0,
+      "completed": 72,
+      "score_rows_matching_raw_or_duplicate_reference": 72,
+      "score_model_feature_corrections": 0,
+      "duplicate_result_rows": 1,
+      "identity_quarantined_team356_rows": 8
+    },
+    "uel": {
+      "provider_rows": 144,
+      "reference_rows": 144,
+      "pairings_matched": 144,
+      "kickoff_exact_raw": 143,
+      "kickoff_officially_corrected": 1,
+      "completed": 72,
+      "score_rows_matching_raw_or_duplicate_reference": 72,
+      "score_model_feature_corrections": 0,
+      "duplicate_result_rows": 1,
+      "identity_quarantined_team356_rows": 0
+    },
+    "uecl": {
+      "provider_rows": 108,
+      "reference_rows": 108,
+      "pairings_matched": 108,
+      "kickoff_exact_raw": 108,
+      "kickoff_officially_corrected": 0,
+      "completed": 54,
+      "score_rows_matching_raw_or_duplicate_reference": 52,
+      "score_model_feature_corrections": 2,
+      "duplicate_result_rows": 1,
+      "identity_quarantined_team356_rows": 0
+    }
+  },
+  "openligadb_sources": {
+    "ucl": {
+      "url": "https://api.openligadb.de/getmatchdata/ucl/2026",
+      "sha256": "ecbaaca23def84fff2bdad255f98ad019858f984e43c69b13df2e1d7c1a5a763",
+      "rows": 144
+    },
+    "uel": {
+      "url": "https://api.openligadb.de/getmatchdata/uel2026/2026",
+      "sha256": "a50703d7598a88497a5cb828fdb7d73c7efe82e1d51cb69e968fa94e2aa23bc2",
+      "rows": 144
+    },
+    "uecl": {
+      "url": "https://api.openligadb.de/getmatchdata/uecl2026/2026",
+      "sha256": "5984421fbfcbf3855f18f6283df24b21f492c8caea39154a8f54363a52ddf2bd",
+      "rows": 108
+    }
+  },
+  "espn_sources": {
+    "ucl_2026": {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=2026&season=2026&limit=500",
+      "sha256": "96677fde3f290d19a907d2f2e5d9e90df8e727e559a834c4917a92f89f5e34db",
+      "rows": 108
+    },
+    "ucl_2027": {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=2027&season=2026&limit=500",
+      "sha256": "f52ee8970135daf0e20eb0dec2637b970e2eab5129f1860d218a171aab0628a2",
+      "rows": 36
+    },
+    "uel_2026": {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa/scoreboard?dates=2026&season=2026&limit=500",
+      "sha256": "79e055f1b5079576bcf05835f7a472810bcbc4e4a65f3ede9df7b3d7b2e2ffd9",
+      "rows": 108
+    },
+    "uel_2027": {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa/scoreboard?dates=2027&season=2026&limit=500",
+      "sha256": "29ca403f99275a8c14c0413e7f8da7012a42e7030bd5314b04785d190910aa94",
+      "rows": 36
+    },
+    "uecl_2026": {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/scoreboard?dates=2026&season=2026&limit=500",
+      "sha256": "2997b22d9e5d2d082423cc937b0c339c38a29bb9c44620098ec66ecff35e9747",
+      "rows": 108
+    },
+    "uecl_2027": {
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/scoreboard?dates=2027&season=2026&limit=500",
+      "sha256": "61e144775705ced8ef5ce065f82783433d940d4559beff06a6e5b09e32dadaa9",
+      "rows": 0
+    }
+  },
+  "openmatchday_private_crosscheck": {
+    "ucl_fixtures": {
+      "path": "data/UEFA_1_champions-league/fixtures_2627.csv",
+      "url": "https://github.com/oladeeayo/open-matchday/blob/96677da89111985ef0b445ba45012b00d60d0490/data/UEFA_1_champions-league/fixtures_2627.csv",
+      "blob_sha": "63d5e9e35513f7e95ed6b2290a33a000fc4b3109",
+      "sha256": "a999e3bdeaa03b221dbcc978ebc02f7eb0600a001dbffcd2dfe6de7bcd8a71c7",
+      "rows": 72,
+      "source_counts": {}
+    },
+    "ucl_results": {
+      "path": "data/UEFA_1_champions-league/results_2627.csv",
+      "url": "https://github.com/oladeeayo/open-matchday/blob/96677da89111985ef0b445ba45012b00d60d0490/data/UEFA_1_champions-league/results_2627.csv",
+      "blob_sha": "43fcd33415f52bf53d915ce2bef17d59be5312ab",
+      "sha256": "fdbf95c07d401a3a328c9a2f621c7bed193abb002470b468c264147919fb1e1a",
+      "rows": 72,
+      "source_counts": {
+        "fixturedl": 72
+      }
+    },
+    "uel_fixtures": {
+      "path": "data/UEFA_1_europa-league/fixtures_2627.csv",
+      "url": "https://github.com/oladeeayo/open-matchday/blob/96677da89111985ef0b445ba45012b00d60d0490/data/UEFA_1_europa-league/fixtures_2627.csv",
+      "blob_sha": "2d9f5d6b949a735f5f3483357d68966b279b92ee",
+      "sha256": "e113410a655e8e335292cc7d365e7b509340d888d5e0acad4d568e8f90757d92",
+      "rows": 72,
+      "source_counts": {}
+    },
+    "uel_results": {
+      "path": "data/UEFA_1_europa-league/results_2627.csv",
+      "url": "https://github.com/oladeeayo/open-matchday/blob/96677da89111985ef0b445ba45012b00d60d0490/data/UEFA_1_europa-league/results_2627.csv",
+      "blob_sha": "5212e53ea00a03cd19820b32a23ceec7e6272e36",
+      "sha256": "0da0d6aeefe5001743e886e75eaf284cd06c67f87b6aeae5d69cc2e7395f0398",
+      "rows": 72,
+      "source_counts": {
+        "fixturedl": 72
+      }
+    },
+    "uecl_fixtures": {
+      "path": "data/UEFA_1_conference-league/fixtures_2627.csv",
+      "url": "https://github.com/oladeeayo/open-matchday/blob/96677da89111985ef0b445ba45012b00d60d0490/data/UEFA_1_conference-league/fixtures_2627.csv",
+      "blob_sha": "639a17e92e1fcb0f47fa87ea5fcffa63d4f89d61",
+      "sha256": "84e264f7e5e34db26711be50be3d35a11eb948d9a0380cfb4cc68cafc7ce14ec",
+      "rows": 54,
+      "source_counts": {}
+    },
+    "uecl_results": {
+      "path": "data/UEFA_1_conference-league/results_2627.csv",
+      "url": "https://github.com/oladeeayo/open-matchday/blob/96677da89111985ef0b445ba45012b00d60d0490/data/UEFA_1_conference-league/results_2627.csv",
+      "blob_sha": "0e889b0b16d261be9782dfd0b12a8add7229c692",
+      "sha256": "16d52212d5baa0de0d7e310a98efb8e8f6e1b51f23a3f5fb99f9e7c39698f132",
+      "rows": 54,
+      "source_counts": {
+        "fixturedl": 54
+      }
+    }
+  },
+  "official_evidence_urls": {
+    "kickoff": "https://www.uefa.com/uefaeuropaleague/news/02aa-21f3c41db477-46d985fb7724-1000--change-of-kick-off-time-for-celje-vs-olympiacos/",
+    "score88321": "https://www.uefa.com/uefaconferenceleague/match/2050355--l-red-imps-vs-hajduk-split/",
+    "score88328": "https://www.uefa.com/uefaconferenceleague/match/2050352--getafe-vs-brighton/",
+    "barcelona": "https://www.uefa.com/uefachampionsleague/clubs/50080--barcelona/matches/",
+    "dfb87412": "https://datencenter.dfb.de/en/data-center/champions-league/2026-2027/2/2429676",
+    "uel87778": "https://www.uefa.com/uefaeuropaleague/news/02aa-21d5fae639b5-76054eaabd62-1000--europa-league-matchday-2-highlights-and-round-up-benfica/",
+    "uecl88290": "https://www.uefa.com/uefaconferenceleague/news/02a8-2174cb200f25-b94693ddff4e-1000--2026-27-conference-league-league-phase-fixtures/"
+  },
+  "quality_findings": {
+    "team356_quarantined_events": [
+      "87394",
+      "87409",
+      "87432",
+      "87445",
+      "87469",
+      "87480",
+      "87508",
+      "87517"
+    ],
+    "official_kickoff_correction_event": "87865",
+    "official_score_correction_events": [
+      "88321",
+      "88328"
+    ],
+    "duplicate_result_anomaly_events": [
+      "87412",
+      "87778",
+      "88290"
+    ],
+    "raw_provider_observations_modified": false
+  },
+  "publication_note": "The row-level manifest contains identifiers, outcomes, source URLs and payload hashes only. It does not reproduce the underlying third-party fixture or result datasets. OpenMatchday was consulted only as a private non-commercial corroborating source; no dataset rows are redistributed."
+}
