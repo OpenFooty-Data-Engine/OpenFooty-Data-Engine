@@ -38,13 +38,14 @@ For the 240 clean ordered-pairing observations:
 - **83/240** raw provider kickoff instants exactly match explicit official evidence (77 previously verified plus six Matchday 13 rows rechecked after completion);
 - **10** Matchday 14–15 rows have official scheduled kickoff instants that differ from the raw provider placeholder timestamps (six MD14, four MD15); corrections are represented separately in model features;
 - **6** Matchday 16 rows have official LALIGA match-centre scheduled kickoff instants represented separately in model features;
+- **1** advanced Matchday 23 clean-pairing row (event 85563, Real Sociedad–Real Madrid) has an official advanced kickoff represented separately in model features;
 - **141** rows remain without exact official kickoff evidence as of 24 November.
 
-The evidence split is 83 exact raw provider matches + 10 MD14–15 model-feature scheduled-time corrections + six MD16 model-feature scheduled-time corrections + 141 rows without exact kickoff evidence = 240. The six MD13 schedule-only rows are now completed and rechecked as exact provider matches. The ten MD14–15 raw timestamps and six MD16 raw timestamps remain unchanged.
+The evidence split is 83 exact raw provider matches + 10 MD14–15 model-feature scheduled-time corrections + six MD16 model-feature scheduled-time corrections + one advanced MD23 model-feature scheduled-time correction + 140 rows without exact kickoff evidence = 240. The six MD13 schedule-only rows are now completed and rechecked as exact provider matches. The ten MD14–15 raw timestamps and six MD16 raw timestamps remain unchanged.
 
-PR [#606](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/pull/606) fixed a persistence defect: the model-feature builder emitted `model_feature_kickoff_utc`, but the CSV schema did not declare it, so the CSV writer silently dropped the field. Schema version 6 now includes the column. The adapter reads the feature dataset back after upsert and fails collection if any expected feature field is missing or differs. PR [#611](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/pull/611) adds a safe v5→v6 migration for any existing derived model-feature CSV, preserving existing fields and recomputing its record hash; raw provider datasets are untouched. Tests confirm both kickoff-field persistence and legacy-file migration. **The 16 scheduled-time corrections are not counted as persisted until the next natural scheduled artifact verifies them.**
+PR [#606](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/pull/606) fixed a persistence defect: the model-feature builder emitted `model_feature_kickoff_utc`, but the CSV schema did not declare it, so the CSV writer silently dropped the field. Schema version 6 now includes the column. The adapter reads the feature dataset back after upsert and fails collection if any expected feature field is missing or differs. PR [#611](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/pull/611) adds a safe v5→v6 migration for any existing derived model-feature CSV, preserving existing fields and recomputing its record hash; raw provider datasets are untouched. Tests confirm both kickoff-field persistence and legacy-file migration. **The 17 scheduled-time corrections are not counted as persisted until the next natural scheduled artifact verifies them.**
 
-The latest official LALIGA EA SPORTS scheduling release found is Matchday 16, published 23 November. The official news index does not show a Matchday 17 EA SPORTS scheduling announcement as of 24 November. Date-only calendar entries are not exact kickoff evidence. Keep unknown values null; do not infer timezone or UTC from date-only/local-time strings. See the [Matchday 13 evidence](OPENLIGADB_LALIGA_KICKOFF_AUDIT_MATCHDAY_13_2026-11-24.md), [Matchdays 14–15 corrections](OPENLIGADB_LALIGA_KICKOFF_CORRECTIONS_MATCHDAYS_14_15_2026-11-24.md) and [Matchday 16 evidence](OPENLIGADB_LALIGA_KICKOFF_MATCHDAY_16_2026-11-24.md).
+The latest full LALIGA EA SPORTS matchday scheduling release found is Matchday 16, published 23 November. A separate official notice advances two Matchday 23 fixtures to 2 December: Real Sociedad–Real Madrid at 19:00 and Barcelona–Atlético de Madrid at 21:30. The official news index does not show a full Matchday 17 EA SPORTS scheduling announcement as of 24 November. Date-only calendar entries are not exact kickoff evidence. Keep unknown values null; do not infer timezone or UTC from date-only/local-time strings. See the [Matchday 13 evidence](OPENLIGADB_LALIGA_KICKOFF_AUDIT_MATCHDAY_13_2026-11-24.md), [Matchdays 14–15 corrections](OPENLIGADB_LALIGA_KICKOFF_CORRECTIONS_MATCHDAYS_14_15_2026-11-24.md) and [Matchday 16 evidence](OPENLIGADB_LALIGA_KICKOFF_MATCHDAY_16_2026-11-24.md) and [advanced Matchday 23 evidence](OPENLIGADB_LALIGA_KICKOFF_ADVANCED_MATCHDAY_23_2026-11-24.md).
 
 ### Secondary CC0 cross-source audit
 
@@ -95,7 +96,7 @@ Verify the scheduled event, checked-out SHA, successful conclusion, artifact, an
 - `model_feature_persistence_verified=true`;
 - all 14 provider correction rows persisted;
 - all 104 World Cup regulation-time feature rows persisted;
-- all 16 La Liga scheduled kickoff feature corrections persisted in `model_feature_kickoff_utc`;
+- all 17 La Liga scheduled kickoff feature corrections persisted in `model_feature_kickoff_utc`;
 - raw provider observations remain unchanged.
 
 ## 9. Priority 1 status decision
@@ -103,7 +104,7 @@ Verify the scheduled event, checked-out SHA, successful conclusion, artifact, an
 **Priority 1 is not complete.**
 
 - **#77 — COMPLETE:** 380 retained La Liga rows have explicit fixture-level identity outcomes; 240 verified La Liga pairings are distinct from 140 out-of-roster records.
-- **#88 — OPEN:** 83 exact raw provider kickoff matches, 16 official scheduled-time corrections represented in model features, and 141 rows without exact official kickoff evidence. The 16 corrections still need natural-run persistence confirmation; the 141 rows require official publication before exact kickoff verification.
+- **#88 — OPEN:** 83 exact raw provider kickoff matches, 17 official scheduled-time corrections represented in model features, and 140 rows without exact official kickoff evidence. The 17 corrections still need natural-run persistence confirmation; the 140 rows require official publication before exact kickoff verification.
 - **#115 — OPEN:** 14 provider correction rows and 104 World Cup regulation-time features require post-merge natural persistence verification; 144 2. Bundesliga exact kickoff times await DFL publication; the 396-match UEFA fixture/kickoff/lifecycle audit is complete.
 - **#171 — OPEN:** six La Liga and eight UCL team-ID 356 records remain identity-quarantined pending maintainer clarification or independently reproducible provider-side history.
 
