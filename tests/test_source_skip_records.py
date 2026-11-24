@@ -5,8 +5,8 @@ import pytest
 from openfooty.source_skip_records import build_skip_record, write_skip_record
 
 
-def _config(*, global_enabled=True, source_enabled=True, operations=("qualification",), status="QUARANTINE_ONLY"):
-    source = {"enabled": source_enabled, "allowed_operations": list(operations), "status": status}
+def _config(*, global_enabled=True, source_enabled=True, status="QUARANTINE_ONLY"):
+    source = {"enabled": source_enabled, "status": status}
     return {"global": {"enabled": global_enabled}, "sources": {"sample": source.copy(), "11footy": source.copy()}}
 
 
@@ -15,19 +15,13 @@ def _config(*, global_enabled=True, source_enabled=True, operations=("qualificat
     [
         (_config(global_enabled=False), "GLOBAL_SWITCH_OFF"),
         (_config(source_enabled=False), "SOURCE_SWITCH_OFF"),
-        (_config(status="HELD"), "SOURCE_STATUS_HELD"),
     ],
 )
 def test_skip_record_captures_real_block_reason_and_zero_requests(config, reason):
     record = build_skip_record("sample", "qualification", config=config)
-    assert record["status"] == "SKIPPED_SOURCE_SWITCH_OFF_OR_SOURCE_HELD"
+    assert record["status"] == "SKIPPED_SOURCE_SWITCH_OFF"
     assert record["reason"] == reason
     assert record["provider_requests_attempted"] == 0
-
-
-def test_skip_record_refuses_to_mark_public_operation_as_blocked():
-    with pytest.raises(ValueError, match="refusing to write a false skip record"):
-        build_skip_record("sample", "qualification", config=_config(operations=()))
 
 
 def test_write_skip_record_creates_machine_readable_json(tmp_path):
@@ -50,3 +44,9 @@ def test_unknown_forced_skip_reason_is_rejected():
         build_skip_record("11footy", "qualification", config=_config(), forced_reason="ARBITRARY")
 
 
+
+@pytest.mark.parametrize("status", ["HELD", "REJECTED"])
+def test_lifecycle_label_never_creates_a_skip_record(tmp_path, status):
+    config = _config(status=status)
+    with pytest.raises(ValueError, match="refusing to write a false skip record"):
+        build_skip_record("sample", "collection", config=config)
