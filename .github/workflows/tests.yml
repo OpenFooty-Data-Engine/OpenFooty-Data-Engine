@@ -216,11 +216,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ARTIFACT_ID: "14327160033"
         run: |
-          curl --fail --location --retry 3 \\
-            --header "Authorization: Bearer $GITHUB_TOKEN" \\
-            --header "Accept: application/vnd.github+json" \\
-            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" \\
-            --output openligadb-baseline.zip
+          curl --fail --location --retry 3 --header "Authorization: Bearer $GITHUB_TOKEN" --header "Accept: application/vnd.github+json" "https://api.github.com/repos/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/artifacts/$ARTIFACT_ID/zip" --output openligadb-baseline.zip
           mkdir -p baseline
           unzip -q openligadb-baseline.zip -d baseline
           test -s "$(find baseline -name provider_match_observations.csv -print -quit)"
