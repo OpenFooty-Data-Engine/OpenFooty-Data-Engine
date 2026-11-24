@@ -41,7 +41,7 @@ A 10-row Premier League sample matched the official Premier League November fixt
 
 The API excludes external source/federation links, and no explicit data reuse licence was found in its API documentation or About page. Automated access permission is not downstream reuse permission. The source is registered as `TECHNICAL_TEST_ONLY`, qualification-only, switch OFF. No raw event payloads were retained; no recurring collection, canonical ingestion, redistribution, analytics, training or prediction is approved. The inconsistent anonymous quota counters also need clarification before any quota-managed workflow.
 
-This adds no change to the project's **19/20 discovery candidate count** or **15/20 automated/collection-approved coverage**. Full evidence: `docs/SPORTSEVENTS24_TECHNICAL_QUALIFICATION_2026-11-23.md` and `diagnostics/sportsevents24_technical_qualification_2026-11-23.json`.
+This is discovery evidence only. The historical **19/20 discovery-candidate** and **15/20 collection-eligibility** counts are not verified fixture coverage and do not satisfy the 20-target acceptance gate. Full evidence: `docs/SPORTSEVENTS24_TECHNICAL_QUALIFICATION_2026-11-23.md` and `diagnostics/sportsevents24_technical_qualification_2026-11-23.json`.
 
 ## Open-matchday collection hold applied (23 November 2026)
 
@@ -85,7 +85,7 @@ The parser now maps unscored fixtures to unknown, preserves absent native source
 
 ## Layer 4 consolidated completion checklist (23 November 2026)
 
-Layer 4 remains **IN PROGRESS**. A consolidated checklist is now maintained at docs/LAYER4_COMPLETION_CHECKLIST.md. It distinguishes fixture discovery, provenance, kickoff conflict reconciliation, postponed/cancelled state coverage, snapshot-change detection and duplicate checks. The FIFA World Cup 2026 is completed and has no upcoming fixtures; Saudi Pro League remains held after a 5/5 manual sample match against the official SPL schedule; AFCON 2027 finals fixtures are not yet published; nine Bundesliga Matchday 24 differences remain unverified until DFL's exact schedule release in the week beginning 21 December 2026. The OpenFootball diff awaits two live runs, and the Open-matchday 17-target capture is pending 30 November 2026.
+Layer 4 remains **IN PROGRESS**. A consolidated checklist is now maintained at docs/LAYER4_COMPLETION_CHECKLIST.md. It distinguishes fixture discovery, provenance, kickoff conflict reconciliation, postponed/cancelled state coverage, snapshot-change detection and duplicate checks. The FIFA World Cup 2026 is completed and has no upcoming fixtures; Saudi Pro League remains held after a 5/5 manual sample match against the official SPL schedule; AFCON 2027 finals fixtures are not yet published; nine Bundesliga Matchday 24 differences remain unverified until DFL's exact schedule release in the week beginning 21 December 2026. OpenFootball run 45289548764 saved the first snapshot baseline; the next natural run must compare against it. Open-matchday is HELD/OFF and no further capture is permitted.
 
 ## Bundesliga Matchday 24 official scheduling recheck (23 November 2026)
 
@@ -153,9 +153,9 @@ Provider source metadata labels nine target feeds FotMob (`Unlicensed-Beta (owne
 
 The seven zero-row queries were Segunda, Serie B, Ligue 2, Primeira Liga, Scotland Premiership, Süper Lig and FIFA World Cup. A zero result in the provider's default window is not proof that the competition has no season fixtures. AFCON was not mapped at all. The three second-division feeds still point to Football-Data.co.uk, whose current CSVs were separately verified to contain completed results only and no future fixtures. FotMob-backed feeds remain upstream-rights unresolved.
 
-**Decision: technical qualification only.** OpenFootAPI remains `TECHNICAL_TEST_ONLY`, with no recurring collection, canonical ingestion, redistribution, training or prediction approval. The original raw response bundle is retained as a 90-day GitHub Actions artifact; the durable repository report contains aggregate findings only.
+**Decision: technical qualification only.** OpenFootAPI remains `TECHNICAL_TEST_ONLY`, manual-only and per-run 18+ gated, with no recurring collection, canonical ingestion, redistribution, training or prediction approval. PR #545 deleted restricted raw artifact 14830757537 and GitHub's artifact endpoint returned 404; only sanitized aggregate metadata remains.
 
-Machine-readable report: `diagnostics/openfootapi_target_fixture_qualification_2026-11-23.json`. Artifact: [run #45201963983](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45201963983).
+Machine-readable sanitized summary: `diagnostics/openfootapi_bounded_qualification_sanitized_summary_2026-11-23.json`. Restricted raw artifact 14830757537 was deleted and verified absent (HTTP 404); no raw response artifact remains.
 
 ## OpenFootball live fixture/status smoke run (23 November 2026)
 
@@ -211,7 +211,7 @@ Each file has 113 columns and zero duplicate date/home/away keys in the inspecte
 
 The CSVs were fetched only for this bounded qualification check; no raw file was retained in the repository and no payload hash is claimed. Football-Data.co.uk's Notes.txt attributes current results to XScores, match statistics to BBC, Flashscore, ESPN Soccer, Bundesliga.de, Gazzetta.it and Football.fr, and odds to Betbrain/individual bookmakers. The complete upstream rights chain remains unresolved.
 
-The source stays `ASSESSMENT_REQUIRED`, with `qualification` and `permission_followup` only. No collection switch changed. The separate Open-matchday fixture feed for these three competitions remains quarantine-only and does not count as approved automated coverage.
+Open-matchday is now `HELD`, its individual switch is OFF, and no fixture CSV endpoint calls are permitted. Historical observations remain quarantined evidence only and do not count as approved automated coverage.
 
 ## TheSportsDB fixture API — bounded technical qualification (23 November 2026)
 
@@ -266,7 +266,7 @@ A bounded, read-only technical qualification inspected the publisher's 2026/27 f
 
 The CSV schema is only gw,date,time,home,away: it provides no provider-native fixture ID, timezone identifier or explicit fixture status. The publisher documents a fixed CET-1 time convention. Its own terms allow non-commercial use with attribution but explicitly state that upstream provider terms still apply; the league index attributes these samples to ESPN (Segunda and Serie B) and fixturedownload plus ESPN (Ligue 2). Row-level upstream lineage and source-specific reuse scope remain unresolved.
 
-Decision at initial qualification was `TECHNICAL_TEST_ONLY`; this was superseded by PR #495, which activated a capped `QUARANTINE_ONLY` collector, and PR #496, which corrected a YAML parse error in the workflow. The first live capture is now verified as described above. The three competitions are not counted as approved automated/collection coverage because the source remains quarantine-only and upstream lineage/reuse scope, status, timezone and official-schedule reconciliation remain incomplete. The 18/20 discovery and 15/20 automated/collection-approved figures are unchanged. Detailed evidence: `diagnostics/open_matchday_second_division_fixture_qualification_2026-11-23.json` and `diagnostics/open_matchday_quarantine_activation_2026-11-23.json`.
+Historical note: PR #495 enabled a capped `QUARANTINE_ONLY` collector and PR #496 corrected the workflow. The 24 November instruction supersedes that activation: Open-matchday is now HELD/OFF and no further fixture CSV requests are permitted. The three competitions are not counted as approved automated/collection coverage because the source remains quarantine-only and upstream lineage/reuse scope, status, timezone and official-schedule reconciliation remain incomplete. The 18/20 discovery and 15/20 automated/collection-approved figures are unchanged. Detailed evidence: `diagnostics/open_matchday_second_division_fixture_qualification_2026-11-23.json` and `diagnostics/open_matchday_quarantine_activation_2026-11-23.json`.
 
 
 # OpenFooty Data Engine — Progress Tracker
