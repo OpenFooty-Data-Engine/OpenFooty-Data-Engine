@@ -57,7 +57,7 @@
       "artifact_id": 14873910333,
       "artifact_name": "spl-fantasy-mirror-45289160486",
       "artifact_size_bytes": 13815,
-      "artifact_sha256": "eece9f6651d65a23fbaa917779c6b0b38816b50000fbf2dc1e036e51b69c5639",
+      "artifact_sha256": "a5eea307d492e9765ecf0fc6cf96b348b47a60b641b0a724a7c8efc95e125288",
       "url": "https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45289160486"
     },
     {
@@ -68,7 +68,7 @@
       "artifact_id": 14873716382,
       "artifact_name": "openfooty-csv-45289548764",
       "artifact_size_bytes": 8675217,
-      "artifact_sha256": "a5eea307d492e9765ecf0fc6cf96b348b47a60b641b0a724a7c8efc95e125288",
+      "artifact_sha256": "eece9f6651d65a23fbaa917779c6b0b38816b50000fbf2dc1e036e51b69c5639",
       "url": "https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45289548764",
       "head_sha": "7f6828d1ca1ebcf200b4bb3f23960f0461140c3c"
     }
@@ -117,7 +117,8 @@
         {
           "competition": "Champions League",
           "rows": 32,
-          "future_candidates": 0
+          "future_candidates": 0,
+          "past_or_current_unknown_rows": 32
         },
         {
           "competition": "Europa League",
@@ -135,7 +136,9 @@
         "matchIsFinished=false does not distinguish scheduled, postponed, cancelled or live",
         "UCL response contains only 32 rows and no future candidates; not qualified for upcoming UCL discovery",
         "future_kickoff_candidate is a date/time heuristic, not a confirmed lifecycle status"
-      ]
+      ],
+      "not_finished_past_or_current_rows": 42,
+      "timezone_id_missing": 371
     },
     "espn": {
       "retrieval_at_utc": "2026-11-23T23:28:49Z",
@@ -187,7 +190,23 @@
         "Manifest reports event-status unavailable",
         "finished=false remains unknown, not scheduled",
         "117 future rows use concentrated 23:00Z or 00:00Z times; treat these as unresolved placeholder-like times until independently reconciled"
-      ]
+      ],
+      "cross_source_reconciliation": {
+        "comparison_source": "sportsevents24",
+        "fixture_count": 9,
+        "ordered_pairings_matched": 9,
+        "utc_kickoff_matched": 9,
+        "team_name_aliases": {
+          "Al Diraiyah": "Diriyah Club",
+          "Al Qadisiyah": "Al Qadsiah",
+          "NEOM": "NEOM SC"
+        },
+        "dates": [
+          "2026-11-26",
+          "2026-11-27",
+          "2026-11-28"
+        ]
+      }
     },
     "sportsevents24": {
       "retrieval_at_utc": "2026-11-23T23:26:09Z",
@@ -245,14 +264,20 @@
     "prediction_performed": false,
     "model_readiness_flags_enabled": false,
     "redistribution_performed": false,
-    "policy_snapshot_note": "The Collect Football Data run used commit 7f6828d1ca1ebcf200b4bb3f23960f0461140c3c, before PR #573 was merged. Its embedded source-control table still shows the superseded operation lists and must not be treated as the current policy."
+    "policy_snapshot_note": "The Collect Football Data run used commit 7f6828d1ca1ebcf200b4bb3f23960f0461140c3c, before PR #573 was merged. Its embedded source-control table still shows the superseded operation lists and must not be treated as the current policy.",
+    "current_policy_as_of_utc": "2026-11-24T00:03:30Z",
+    "private_use_permission": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION",
+    "lifecycle_status_blocks_private_use": false,
+    "per_source_operation_allowlist_required": false,
+    "note": "The five scheduled runs predate PR #577. Their historical artifacts contain older source-control flags; these flags are not current permission controls. PR #577 now grants blanket private-use permission for publicly accessible sources regardless of HELD/REJECTED labels. No training or prediction was performed by these collection workflows."
   },
   "follow_up": [
-    "Keep all five source datasets out of production training and prediction until their competition-level data-readiness checks pass.",
-    "Reconcile OpenLigaDB UCL coverage and lifecycle semantics; retain its other competition observations as unverified candidates.",
-    "Reconcile SPL future kickoff placeholder-like times and obtain a current manifest/status signal.",
-    "Reconcile the nine Saudi fixtures against the latest official SPL calendar because provider updated_at values are about 13.9 days old.",
-    "Improve Collect Football Data instrumentation so provider request counts, row counts and all expected evidence files are emitted.",
-    "Review possible duplicate OpenLigaDB retrieval between the combined Collect Football Data workflow and the dedicated OpenLigaDB quarantine workflow."
+    "Use publicly accessible source observations for private analysis, model training and prediction under the blanket permission policy; lifecycle labels do not block use.",
+    "Apply field-level checks to each record: keep missing kickoff times, ambiguous lifecycle states and unresolved timezone values explicitly unknown; do not invent or impute them.",
+    "Reconcile OpenLigaDB UCL coverage and lifecycle semantics; its current 32-row response has no future candidates.",
+    "Verify SPL's concentrated 23:00Z/00:00Z future kickoff times and obtain a current manifest/status signal.",
+    "Reconcile Sportsevents24's nine Saudi fixtures against the latest official SPL calendar; its provider update timestamp is about 13.89 days old.",
+    "Improve the combined collector's request/row counters and missing evidence outputs.",
+    "Review possible duplicate OpenLigaDB retrieval between the combined collector and its dedicated quarantine workflow."
   ]
 }
