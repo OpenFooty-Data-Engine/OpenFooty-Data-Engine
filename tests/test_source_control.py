@@ -149,7 +149,7 @@ def test_quarantine_only_allows_raw_quarantine_retention_not_canonical_or_model_
     assert operation_is_allowed("example", "prediction", path=path)
 
 
-def test_downstream_use_requires_matching_activity_and_model_readiness(tmp_path):
+def test_model_readiness_is_informational_for_explicit_private_use(tmp_path):
     path = make_config(
         tmp_path,
         status="DOWNSTREAM_USE_APPROVED",
@@ -164,7 +164,7 @@ def test_downstream_use_requires_matching_activity_and_model_readiness(tmp_path)
     assert operation_is_allowed("example", "analytics", path=path)
     assert operation_is_allowed("example", "training", path=path)
     assert operation_is_allowed("example", "evaluation", path=path)
-    assert not operation_is_allowed("example", "prediction", path=path)
+    assert operation_is_allowed("example", "prediction", path=path)
 
 
 def test_network_switch_off_blocks_retrieval_but_not_separately_authorized_offline_use(tmp_path):
@@ -291,7 +291,7 @@ def test_open_matchday_is_not_approved_for_collection_or_model_use():
     assert source["activity_permissions"]["prediction"] is False
 
 
-def test_openfootball_football_txt_has_separate_quarantine_only_permission():
+def test_openfootball_football_txt_private_use_is_not_blocked_by_quarantine_label():
     state = source_status("openfootball_football_txt")
     assert state["status"] == "QUARANTINE_ONLY"
     assert state["enabled"] is True
