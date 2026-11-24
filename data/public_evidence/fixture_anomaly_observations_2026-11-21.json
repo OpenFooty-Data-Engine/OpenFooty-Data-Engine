@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "Public-source observations for sampled temporal-status anomalies and targeted broad schedule/publisher checks. Expanded on 21 November 2026 with twenty-two additional fixtures from official club, association and competition schedules and corroborating local reporting; updated on 24 November 2026 with the official FPF match record for AD Camacha vs CD Cinfães. No provider-independence claim is made. Added the official FPF/club evidence for SC Covilhã vs Lusitano Ginásio Clube on 24 November 2026.",
+  "description": "Public-source observations for sampled temporal-status anomalies and targeted broad schedule/publisher checks. Expanded on 21 November 2026 with twenty-two additional fixtures from official club, association and competition schedules and corroborating local reporting; updated on 24 November 2026 with the official FPF match record for AD Camacha vs CD Cinfães. No provider-independence claim is made. Added the official FPF/club evidence for SC Covilhã vs Lusitano Ginásio Clube on 24 November 2026. Added official AF Braga evidence for Santiago Mascotelos vs FC Marinhas on 24 November 2026.",
   "cases": [
     {
       "fixture": {
@@ -7372,6 +7372,155 @@
                 "away_team_alias_basis": "The FPF and club preview use the abbreviated official club label Lusitano GC; the provider uses the full club name Lusitano Ginásio Clube.",
                 "kickoff_utc": "2026-11-21T16:00:00Z",
                 "event_identity_basis": "The FPF report dated 21 November identifies SC Covilhã vs Lusitano GC in round 14 of Liga 3 Placard at Estádio José Santos Pinto; the club preview published 15 November lists the same opponent, date, venue and 16:00 kickoff."
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "Santiago Mascotelos",
+        "away_team_name": "FC Marinhas",
+        "tournament_name": "A.F. Braga Pro-nacional",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "afbraga",
+              "source_family_id": "unresolved:afbraga",
+              "independence_status": "unknown",
+              "url": "https://afbraga.fpf.pt/DesktopModules/InstitutionalDocuments/DownloadFiles.ashx?IdDoc=195482",
+              "retrieved_at_utc": "2026-11-24T20:40:51.997Z",
+              "observed_value": "Santiago Mascotelos FC",
+              "observation_note": "AF Braga's official fixture list uses the full club name; provider omits the FC suffix.",
+              "event_context": {
+                "competition": "Pró-Nacional Seniores",
+                "competition_alias_basis": "The official AF Braga schedule uses the competition label Pró-Nacional Seniores; the provider's canonical tournament label is A.F. Braga Pro-nacional.",
+                "home_team": "Santiago Mascotelos FC",
+                "home_team_alias_basis": "The official AF Braga schedule uses the full registered club label Santiago Mascotelos FC; the provider omits the FC suffix.",
+                "away_team": "FC Marinhas",
+                "kickoff_utc": "2026-11-21T15:00:00Z",
+                "event_identity_basis": "AF Braga's Nota Informativa Nº 11, updated 20-Nov-2026 at 18:00, lists fixture 111.01.085.0 as Santiago Mascotelos FC vs FC Marinhas in Pró-Nacional Seniores at 15:00 on 21 November."
+              }
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "afbraga",
+              "source_family_id": "unresolved:afbraga",
+              "independence_status": "unknown",
+              "url": "https://afbraga.fpf.pt/DesktopModules/InstitutionalDocuments/DownloadFiles.ashx?IdDoc=195482",
+              "retrieved_at_utc": "2026-11-24T20:40:51.997Z",
+              "observed_value": "FC Marinhas",
+              "observation_note": "AF Braga lists FC Marinhas as the away club.",
+              "event_context": {
+                "competition": "Pró-Nacional Seniores",
+                "competition_alias_basis": "The official AF Braga schedule uses the competition label Pró-Nacional Seniores; the provider's canonical tournament label is A.F. Braga Pro-nacional.",
+                "home_team": "Santiago Mascotelos FC",
+                "home_team_alias_basis": "The official AF Braga schedule uses the full registered club label Santiago Mascotelos FC; the provider omits the FC suffix.",
+                "away_team": "FC Marinhas",
+                "kickoff_utc": "2026-11-21T15:00:00Z",
+                "event_identity_basis": "AF Braga's Nota Informativa Nº 11, updated 20-Nov-2026 at 18:00, lists fixture 111.01.085.0 as Santiago Mascotelos FC vs FC Marinhas in Pró-Nacional Seniores at 15:00 on 21 November."
+              }
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "afbraga",
+              "source_family_id": "unresolved:afbraga",
+              "independence_status": "unknown",
+              "url": "https://afbraga.fpf.pt/DesktopModules/InstitutionalDocuments/DownloadFiles.ashx?IdDoc=195482",
+              "retrieved_at_utc": "2026-11-24T20:40:51.997Z",
+              "observed_value": "Pró-Nacional Seniores, Fase Única, Série Única",
+              "observation_note": "Official AF Braga competition label corresponds to the provider's A.F. Braga Pro-nacional tournament.",
+              "event_context": {
+                "competition": "Pró-Nacional Seniores",
+                "competition_alias_basis": "The official AF Braga schedule uses the competition label Pró-Nacional Seniores; the provider's canonical tournament label is A.F. Braga Pro-nacional.",
+                "home_team": "Santiago Mascotelos FC",
+                "home_team_alias_basis": "The official AF Braga schedule uses the full registered club label Santiago Mascotelos FC; the provider omits the FC suffix.",
+                "away_team": "FC Marinhas",
+                "kickoff_utc": "2026-11-21T15:00:00Z",
+                "event_identity_basis": "AF Braga's Nota Informativa Nº 11, updated 20-Nov-2026 at 18:00, lists fixture 111.01.085.0 as Santiago Mascotelos FC vs FC Marinhas in Pró-Nacional Seniores at 15:00 on 21 November."
+              }
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "afbraga",
+              "source_family_id": "unresolved:afbraga",
+              "independence_status": "unknown",
+              "url": "https://afbraga.fpf.pt/DesktopModules/InstitutionalDocuments/DownloadFiles.ashx?IdDoc=195482",
+              "retrieved_at_utc": "2026-11-24T20:40:51.997Z",
+              "observed_value": "Associação de Futebol de Braga; address in Braga, Portugal",
+              "observation_note": "The official association document identifies AF Braga and its Braga, Portugal address.",
+              "event_context": {
+                "competition": "Pró-Nacional Seniores",
+                "competition_alias_basis": "The official AF Braga schedule uses the competition label Pró-Nacional Seniores; the provider's canonical tournament label is A.F. Braga Pro-nacional.",
+                "home_team": "Santiago Mascotelos FC",
+                "home_team_alias_basis": "The official AF Braga schedule uses the full registered club label Santiago Mascotelos FC; the provider omits the FC suffix.",
+                "away_team": "FC Marinhas",
+                "kickoff_utc": "2026-11-21T15:00:00Z",
+                "event_identity_basis": "AF Braga's Nota Informativa Nº 11, updated 20-Nov-2026 at 18:00, lists fixture 111.01.085.0 as Santiago Mascotelos FC vs FC Marinhas in Pró-Nacional Seniores at 15:00 on 21 November."
+              }
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "afbraga",
+              "source_family_id": "unresolved:afbraga",
+              "independence_status": "unknown",
+              "url": "https://afbraga.fpf.pt/DesktopModules/InstitutionalDocuments/DownloadFiles.ashx?IdDoc=195482",
+              "retrieved_at_utc": "2026-11-24T20:40:51.997Z",
+              "observed_value": "21/11/2026 15:00, Campo Candoso Santiago–Candoso Santiago",
+              "observation_note": "The AF Braga note is updated at 18:00 on 20-Nov and lists the fixture for 15:00 on 21-Nov. Candoso Santiago is in mainland Portugal (UTC+00:00), so this is 15:00 UTC and matches the provider timestamp exactly.",
+              "event_context": {
+                "competition": "Pró-Nacional Seniores",
+                "competition_alias_basis": "The official AF Braga schedule uses the competition label Pró-Nacional Seniores; the provider's canonical tournament label is A.F. Braga Pro-nacional.",
+                "home_team": "Santiago Mascotelos FC",
+                "home_team_alias_basis": "The official AF Braga schedule uses the full registered club label Santiago Mascotelos FC; the provider omits the FC suffix.",
+                "away_team": "FC Marinhas",
+                "kickoff_utc": "2026-11-21T15:00:00Z",
+                "event_identity_basis": "AF Braga's Nota Informativa Nº 11, updated 20-Nov-2026 at 18:00, lists fixture 111.01.085.0 as Santiago Mascotelos FC vs FC Marinhas in Pró-Nacional Seniores at 15:00 on 21 November."
+              }
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "adjudication": "scheduled",
+          "evidence": [
+            {
+              "source_id": "afbraga",
+              "source_family_id": "unresolved:afbraga",
+              "independence_status": "unknown",
+              "url": "https://afbraga.fpf.pt/DesktopModules/InstitutionalDocuments/DownloadFiles.ashx?IdDoc=195482",
+              "retrieved_at_utc": "2026-11-24T20:40:51.997Z",
+              "observed_value": "Fixture 111.01.085.0 appears in the official list of scheduled games, updated 20-Nov-2026 at 18:00",
+              "observation_note": "The official schedule was published before the provider snapshot at 19:15:07Z on 20-Nov and lists the 21-Nov fixture as scheduled; this supports the provider's notstarted state at snapshot time.",
+              "event_context": {
+                "competition": "Pró-Nacional Seniores",
+                "competition_alias_basis": "The official AF Braga schedule uses the competition label Pró-Nacional Seniores; the provider's canonical tournament label is A.F. Braga Pro-nacional.",
+                "home_team": "Santiago Mascotelos FC",
+                "home_team_alias_basis": "The official AF Braga schedule uses the full registered club label Santiago Mascotelos FC; the provider omits the FC suffix.",
+                "away_team": "FC Marinhas",
+                "kickoff_utc": "2026-11-21T15:00:00Z",
+                "event_identity_basis": "AF Braga's Nota Informativa Nº 11, updated 20-Nov-2026 at 18:00, lists fixture 111.01.085.0 as Santiago Mascotelos FC vs FC Marinhas in Pró-Nacional Seniores at 15:00 on 21 November."
               }
             }
           ]
