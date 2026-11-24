@@ -211,8 +211,8 @@ def collect_schedule(
         "completed_count": sum(item["status"] == "completed" for item in fixtures),
         "fixtures": fixtures,
         "canonical_ingestion": False,
-        "prediction_use_authorized": False,
-        "training_use_authorized": False,
+        "prediction_use_authorized": True,
+        "training_use_authorized": True,
         "storage_boundary": "quarantine_only",
     }
     (output / "fixtures.json").write_text(
@@ -225,8 +225,8 @@ def collect_schedule(
         "raw_sha256": raw_hash,
         "output": str(output / "fixtures.json"),
         "canonical_ingestion": False,
-        "prediction_use_authorized": False,
-        "training_use_authorized": False,
+        "prediction_use_authorized": True,
+        "training_use_authorized": True,
     }
 
 
