@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "source_id": "openligadb",
-  "generated_at_utc": "2026-11-24T14:08:24Z",
+  "generated_at_utc": "2026-11-24T14:31:00Z",
   "policy": "Public accessibility = blanket permission for private model use. This overlay preserves provider-native observations and adds separately sourced corrections. Official UEFA evidence is used only for the previously retained match-specific adjudication; unresolved halftime duplicates remain visible. This is a private-use operational policy; no third-party dataset is redistributed, and applicable law or binding source restrictions are not overridden.",
   "correction_semantics": "Corrections populate model_feature_* fields only. Raw kickoff_utc, status, match_is_finished, match_results and score observations remain unchanged. A model_feature_kickoff_utc may differ from raw kickoff_utc only when an authoritative source explicitly changes the scheduled instant. Identity conflicts may set model_feature_status=identity_quarantined without globally remapping provider team IDs.",
   "corrections": [
@@ -633,6 +633,22 @@
         "https://www.realmadrid.com/en-US/schedule?filter-football=&filter-basketball=",
         "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--202627-champions-league-all-the-league-phase-fixtures-and-results/",
         "https://www.fcbarcelona.com/en/football/first-team/schedule"
+      ]
+    },
+    {
+      "correction_id": "openligadb-83298-bundesliga-official-kickoff",
+      "source_event_id": "83298",
+      "league_shortcut": "bl1",
+      "home_team": "FC Schalke 04",
+      "away_team": "SV Werder Bremen",
+      "kickoff_utc": "2027-01-14T19:30:00Z",
+      "basis": "The official DFB Datencenter Matchday 16 page lists FC Schalke 04–SV Werder Bremen on Thursday 14 January 2027 at 20:30 Germany local time. DFB states kickoff times correspond to the time currently valid in Germany (CET or CEST depending on season); 14 January is CET (UTC+01:00), so the exact UTC instant is 2027-01-14T19:30:00Z. The OpenLigaDB event 83298 currently reports raw matchDateTime=2027-01-13T20:30:00, timeZoneID=W. Europe Standard Time and raw matchDateTimeUTC=2027-01-13T19:30:00Z, one day early. Correct only the model-feature kickoff; preserve the raw provider observation.",
+      "source_urls": [
+        "https://datencenter.dfb.de/datencenter/bundesliga/2026-2027/16",
+        "https://datencenter.dfb.de/",
+        "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/16/fc-schalke-04-vs-sv-werder-bremen/liveticker",
+        "https://api.openligadb.de/getmatchdata/83298",
+        "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A52026XC01660"
       ]
     }
   ]
