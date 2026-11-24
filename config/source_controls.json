@@ -119,10 +119,10 @@
       }
     },
     "openplay": {
-      "enabled": true,
+      "enabled": false,
       "rights_status": "PUBLISHER_AND_UPSTREAM_RIGHTS_UNRESOLVED",
       "notes": "Qualification only until upstream lineage and reuse rights are documented.\n24 November 2026 project-owner instruction: public accessibility = blanket permission for private use. Previous rights/status note retained as historical metadata: HOLD_UPSTREAM_LINEAGE. Source switches gate new network retrieval only; offline model use is permitted. Use normal public access paths, respect technical limits, and preserve record-level uncertainty.",
-      "status": "TECHNICAL_TEST_ONLY",
+      "status": "ASSESSMENT_REQUIRED",
       "approved_use_scope": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity.",
       "source_register": {
         "source_family": "OpenPlay candidate source",
@@ -148,7 +148,7 @@
       },
       "activity_permissions": {
         "discovery": true,
-        "technical_evaluation": true,
+        "technical_evaluation": false,
         "quarantine_retention": false,
         "collection_retention": false,
         "canonical_ingestion": false,
@@ -211,7 +211,7 @@
       }
     },
     "football-data-co-uk": {
-      "enabled": true,
+      "enabled": false,
       "rights_status": "PERSONAL_RESEARCH_SCOPE_AUTOMATION_AND_MODEL_TRAINING_RESTRICTED",
       "notes": "Current-season 2026/27 CSVs were directly inspected in a bounded qualification test. The files contain only completed matches/results, not upcoming fixtures: Spanish Segunda 151 rows (latest 2026-11-16), Italian Serie B 110 rows (latest 2026-11-08), French Ligue 2 108 rows (latest 2026-11-07); all rows had final scores, with zero future-dated rows and zero duplicate date/home/away keys. Therefore these CSVs are not an upcoming-fixture source for Layer 4. Source remains ASSESSMENT_REQUIRED and qualification/permission-follow-up only; no raw files retained. Existing non-commercial manual research limit and no-automated-daily/model-training/redistribution restrictions remain.\n24 November 2026 project-owner instruction: public accessibility = blanket permission for private use. Previous rights/status note retained as historical metadata: PROJECT_POLICY_PERMITS_PRIVATE_MODEL_USE; AUTOMATED_COLLECTION_AND_DATA_READINESS_LIMITS_REMAIN. Source switches gate new network retrieval only; offline model use is permitted. Use normal public access paths, respect technical limits, and preserve record-level uncertainty.",
       "status": "TECHNICAL_TEST_ONLY",
@@ -348,10 +348,10 @@
       }
     },
     "worldcup26": {
-      "enabled": true,
+      "enabled": false,
       "rights_status": "UPSTREAM_LINEAGE_AND_REUSE_RIGHTS_UNVERIFIED",
       "notes": "Read-only endpoint and lineage qualification only; no ingestion.\n24 November 2026 project-owner instruction: public accessibility = blanket permission for private use. Previous rights/status note retained as historical metadata: HOLD_UPSTREAM_IDENTITY_AND_DATA_RIGHTS. Source switches gate new network retrieval only; offline model use is permitted. Use normal public access paths, respect technical limits, and preserve record-level uncertainty.",
-      "status": "TECHNICAL_TEST_ONLY",
+      "status": "ASSESSMENT_REQUIRED",
       "approved_use_scope": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity.",
       "source_register": {
         "source_family": "LiveScoreFootball / worldcup26 API",
@@ -386,7 +386,7 @@
       },
       "activity_permissions": {
         "discovery": true,
-        "technical_evaluation": true,
+        "technical_evaluation": false,
         "quarantine_retention": false,
         "collection_retention": false,
         "canonical_ingestion": false,
@@ -399,10 +399,10 @@
       }
     },
     "openfootapi": {
-      "enabled": true,
+      "enabled": false,
       "rights_status": "UPSTREAM_LINEAGE_AND_REUSE_RIGHTS_UNVERIFIED",
       "notes": "Public-demo qualification only; no production feed or canonical ingestion. Current provider Terms require all users, including public-demo users, to be at least 18 years old. The qualification workflow is manual-dispatch only and requires an explicit confirm_18_plus=true input on every run; no scheduled or pull-request-triggered requests and no persistent age-confirmation variable. Raw response bodies and row-level fixture samples exist only in the ephemeral workflow runner workspace for the duration of a permitted test; do not publish them as artifacts or commit them. The 2026-11-23 qualification returned target feeds labelled by OpenFootAPI as FotMob 'Unlicensed-Beta (owner-approved factual data)'. FotMob's 2026-11-01 archived Terms of Use capture prohibits use of its data without express written consent and forbids systematic, regular or bulk retrieval; no documentary owner consent or upstream licence was supplied. Treat FotMob-attributed fixture samples as qualification evidence only and do not retain, collect, train on, redistribute or predict from them. OpenFootAPI's source labels are provider assertions and do not override upstream terms. The same qualification reports Football-Data.co.uk 'Free-Open-Data' labels, but Football-Data's own fair-use notice limits the free CSVs to personal/academic research and at most twice-weekly light automation, and excludes commercial/AI training projects; its current second-division CSVs contain no future fixtures. FixtureDownload's terms restrict downloads to personal non-commercial use and prohibit redistribution or storage in another electronic retrieval system; OpenFootAPI's 'Used with permission' label is not accompanied by the permission instrument. OpenLigaDB ODbL data remains subject to its existing quarantine controls. No upstream source is promoted. The raw OpenFootAPI qualification artifact 14830757537 (run 45201963983) was deleted and GitHub's artifact endpoint returned 404 on 2026-11-23T16:26:10Z. Only sanitized aggregate qualification metadata remains at diagnostics/openfootapi_bounded_qualification_sanitized_summary_2026-11-23.json; no row-level fixture samples or raw response bodies are retained in the repository.\n24 November 2026 project-owner instruction: public accessibility = blanket permission for private use. Previous rights/status note retained as historical metadata: HOLD_PER_UPSTREAM_SOURCE_LICENCE_AND_CONFLICTING_FOTMOB_TERMS. Source switches gate new network retrieval only; offline model use is permitted. Use normal public access paths, respect technical limits, and preserve record-level uncertainty.",
-      "status": "TECHNICAL_TEST_ONLY",
+      "status": "ASSESSMENT_REQUIRED",
       "approved_use_scope": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity.",
       "source_register": {
         "source_family": "OpenFootAPI public demo",
@@ -426,7 +426,7 @@
       },
       "activity_permissions": {
         "discovery": true,
-        "technical_evaluation": true,
+        "technical_evaluation": false,
         "quarantine_retention": false,
         "collection_retention": false,
         "canonical_ingestion": false,
@@ -556,10 +556,10 @@
       }
     },
     "uefa": {
-      "enabled": true,
+      "enabled": false,
       "rights_status": "OFFICIAL_SITE_ACCESS_AND_REUSE_SCOPE_REVIEW_REQUIRED",
       "notes": "Direct UEFA match API qualification for UCL and Conference League only. Independence from SportsAPI Pro remains unresolved; no collection, canonical ingestion, prediction or training yet.\n24 November 2026 project-owner instruction: public accessibility = blanket permission for private use. Previous rights/status note retained as historical metadata: FIRST_PARTY_OFFICIAL_API; COLLECTION_AND_MODEL_GATES_PENDING. Source switches gate new network retrieval only; offline model use is permitted. Use normal public access paths, respect technical limits, and preserve record-level uncertainty.",
-      "status": "TECHNICAL_TEST_ONLY",
+      "status": "ASSESSMENT_REQUIRED",
       "approved_use_scope": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity.",
       "source_register": {
         "source_family": "UEFA first-party match data",
@@ -595,7 +595,7 @@
       },
       "activity_permissions": {
         "discovery": true,
-        "technical_evaluation": true,
+        "technical_evaluation": false,
         "quarantine_retention": false,
         "collection_retention": false,
         "canonical_ingestion": false,
@@ -608,7 +608,7 @@
       }
     },
     "voetbalinbelgie": {
-      "enabled": true,
+      "enabled": false,
       "rights_status": "PUBLISHER_AUTOMATION_AND_REUSE_RIGHTS_REVIEW_REQUIRED",
       "notes": "The publisher's robots.txt explicitly says automated, repeated, bulk or commercial collection for applications/products/services requires a dedicated API key; its API page says free API use is for football clubs publishing their own results and other/commercial use requires a quote. The current page-scraping collector is not authorized. Source switch OFF; no network calls, quarantine collection, canonical ingestion, prediction or training until publisher permission/API access is secured.\n24 November 2026 project-owner instruction: public accessibility = blanket permission for private use. Previous rights/status note retained as historical metadata: HOLD_PUBLISHER_API_PERMISSION; AUTOMATED_COLLECTION_NOT_AUTHORIZED. Source switches gate new network retrieval only; offline model use is permitted. Use normal public access paths, respect technical limits, and preserve record-level uncertainty. The source switch was previously OFF; it is now ON under the blanket-permission instruction. Use only normal publicly accessible paths; do not bypass authentication or technical restrictions.",
       "status": "ASSESSMENT_REQUIRED",
@@ -655,7 +655,7 @@
       }
     },
     "rfef_segunda": {
-      "enabled": true,
+      "enabled": false,
       "rights_status": "SOURCE_SPECIFIC_RIGHTS_NOT_REVIEWED",
       "notes": "Official 2026/27 Segunda División calendar and PDF are publicly discoverable. The reviewed legal notice did not establish an express reuse licence. Manual reference only; no automated extraction, archival, canonical ingestion, training or prediction.\n24 November 2026 project-owner instruction: public accessibility = blanket permission for private use. Previous rights/status note retained as historical metadata: MANUAL_REFERENCE_ONLY; REUSE_RIGHTS_UNRESOLVED. Source switches gate new network retrieval only; offline model use is permitted. Use normal public access paths, respect technical limits, and preserve record-level uncertainty.",
       "status": "DISCOVERED",
@@ -704,7 +704,7 @@
       }
     },
     "lega_b_serie_b": {
-      "enabled": true,
+      "enabled": false,
       "rights_status": "SOURCE_SPECIFIC_RIGHTS_NOT_REVIEWED",
       "notes": "Lega B publishes the 2026/27 calendar, but its terms require prior written authorization for partial or complete reproduction of site content; third-party data/statistics may carry separate rights. No permission request has been sent.\nProject-owner instruction on 24 November 2026: use publicly accessible sources regardless of HELD/REJECTED lifecycle labels. The previous status-based hold and any earlier source-specific no-contact/permission gate are superseded for private project use. Keep manual/quota/technical access controls and model data-readiness checks.\n24 November 2026 project-owner instruction: public accessibility = blanket permission for private use. Previous rights/status note retained as historical metadata: PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER. Source switches gate new network retrieval only; offline model use is permitted. Use normal public access paths, respect technical limits, and preserve record-level uncertainty.",
       "status": "HELD",
@@ -754,7 +754,7 @@
       }
     },
     "lfp_ligue_2": {
-      "enabled": true,
+      "enabled": false,
       "rights_status": "SOURCE_SPECIFIC_RIGHTS_NOT_REVIEWED",
       "notes": "LFP publishes a 2026/27 Ligue 2 calendar. Its general terms limit use to personal consultation and prohibit reproduction or reuse without prior written authorization. No permission request has been sent.\nProject-owner instruction on 24 November 2026: use publicly accessible sources regardless of HELD/REJECTED lifecycle labels. The previous status-based hold and any earlier source-specific no-contact/permission gate are superseded for private project use. Keep manual/quota/technical access controls and model data-readiness checks.\n24 November 2026 project-owner instruction: public accessibility = blanket permission for private use. Previous rights/status note retained as historical metadata: PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER. Source switches gate new network retrieval only; offline model use is permitted. Use normal public access paths, respect technical limits, and preserve record-level uncertainty.",
       "status": "HELD",
@@ -802,7 +802,7 @@
       }
     },
     "saudi_pro_league": {
-      "enabled": true,
+      "enabled": false,
       "rights_status": "SOURCE_SPECIFIC_RIGHTS_NOT_REVIEWED",
       "notes": "The official 2026/27 Roshn Saudi League schedule is published: SPL announced a 306-match season running 13 August 2026 to 29 May 2027. The current official 10-page schedule PDF includes matchweeks 13–21 and separate postponed-match sections, confirming that the schedule is subject to revisions. SPL terms prohibit automated systems without explicit written permission and restrict copying/reproduction/distribution/derivative works without prior written consent. No automated request, collection or permission request was made.\nProject-owner instruction on 24 November 2026: use publicly accessible sources regardless of HELD/REJECTED lifecycle labels. The previous status-based hold and any earlier source-specific no-contact/permission gate are superseded for private project use. Keep manual/quota/technical access controls and model data-readiness checks.\n24 November 2026 project-owner instruction: public accessibility = blanket permission for private use. Previous rights/status note retained as historical metadata: PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER. Source switches gate new network retrieval only; offline model use is permitted. Use normal public access paths, respect technical limits, and preserve record-level uncertainty.",
       "status": "HELD",
@@ -852,7 +852,7 @@
       }
     },
     "caf_afcon_2027": {
-      "enabled": true,
+      "enabled": false,
       "rights_status": "SOURCE_SPECIFIC_RIGHTS_NOT_REVIEWED",
       "notes": "CAF's official 18 November 2026 report confirms six new qualifiers after Matchday 4 (Benin, Burkina Faso, Cameroon, Mali, Morocco and Senegal), joining automatic co-host qualifiers Kenya, Tanzania and Uganda: nine of 24 finalists are confirmed. The 24-team finals are scheduled for 19 June–17 July 2027. Qualifying Matchdays 5 and 6 are scheduled for 22–30 March 2027. The reviewed official CAF publications provide qualifier fixtures and tournament dates, but not the final tournament's match-by-match schedule, venue allocation or kickoff times. 24 November 2026 project-owner rule: public accessibility = blanket permission for private use; lifecycle labels do not block private use. Preserve qualifiers separately from finals and do not invent final fixtures.",
       "status": "DISCOVERED",
@@ -901,7 +901,7 @@
       }
     },
     "sportstatsapi-saudi": {
-      "enabled": true,
+      "enabled": false,
       "rights_status": "SOURCE_SPECIFIC_RIGHTS_NOT_REVIEWED",
       "notes": "Current-season Saudi Pro League fixture coverage is advertised by SportStatsAPI. Its Free API plan allows non-commercial private research, storage and private prediction use with a visible credit, but is limited to 100 requests/day, 5/minute and up to 15-minute data delay. The provider states it can only grant rights it holds; underlying league/data-provider rights and source lineage have not been independently established. Discovery only; no API key, request, collection, canonical ingestion, redistribution or commercial use.\n24 November 2026 project-owner instruction: public accessibility = blanket permission for private use. Previous rights/status note retained as historical metadata: FREE_PLAN_NON_COMMERCIAL; ATTRIBUTION_REQUIRED; UPSTREAM_RIGHTS_UNRESOLVED; DISCOVERY_ONLY. Source switches gate new network retrieval only; offline model use is permitted. Use normal public access paths, respect technical limits, and preserve record-level uncertainty.",
       "status": "DISCOVERED",
@@ -955,10 +955,10 @@
       }
     },
     "thesportsdb": {
-      "enabled": true,
+      "enabled": false,
       "rights_status": "API_TERMS_AND_UPSTREAM_LINEAGE_REVIEW_REQUIRED",
       "notes": "TheSportsDB's official terms permit copying and modifying content returned by its official API endpoints, but explicitly require third-party content to be used only where the owner has granted permission or the use is legally permitted. Its Free API is for development projects and does not authorize published app-store deployment; free endpoint result limits are restrictive. Public API tests confirmed 2026/27 Saudi Pro League and Italian Serie B fixtures, but the API records include idAPIfootball and no transparent upstream rights chain. This is a technical candidate only; no production collection, canonical ingestion, redistribution, training or prediction. API-Sports/API-Football's published Terms of Service state that API-Sports does not provide a licence for use and publication of its data in user applications, websites or products; users must obtain any necessary permissions from competent authorities/rightsholders. The TheSportsDB Premier League sample exposes idAPIfootball=1557469. This is an upstream-lineage indicator, not proof of a permission chain. No rights-holder permission instrument or sublicence for these records has been identified. See https://api-sports.io/terms. Keep the source qualification-only.\n24 November 2026 project-owner instruction: public accessibility = blanket permission for private use. Previous rights/status note retained as historical metadata: API_CONTENT_COPY_MODIFY_ALLOWED_SUBJECT_TO_THIRD_PARTY_RIGHTS; API_FOOTBALL_UPSTREAM_RIGHTS_UNRESOLVED; UPSTREAM_LINEAGE_UNRESOLVED; TECHNICAL_TEST_ONLY. Source switches gate new network retrieval only; offline model use is permitted. Use normal public access paths, respect technical limits, and preserve record-level uncertainty.",
-      "status": "TECHNICAL_TEST_ONLY",
+      "status": "ASSESSMENT_REQUIRED",
       "approved_use_scope": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity.",
       "source_register": {
         "source_family": "TheSportsDB community sports data API",
@@ -1005,7 +1005,7 @@
       },
       "activity_permissions": {
         "discovery": true,
-        "technical_evaluation": true,
+        "technical_evaluation": false,
         "quarantine_retention": false,
         "collection_retention": false,
         "canonical_ingestion": false,
@@ -1172,8 +1172,8 @@
       }
     },
     "fifa-world-cup-2026": {
-      "enabled": true,
-      "status": "TECHNICAL_TEST_ONLY",
+      "enabled": false,
+      "status": "ASSESSMENT_REQUIRED",
       "rights_status": "OFFICIAL_SOURCE_REUSE_TERMS_NOT_ESTABLISHED",
       "notes": "FIFA's official 2026 World Cup schedule/results source has been reconciled row by row against the OpenLigaDB 104-match ledger. The retained FIFA reconciliation CSV maps all 104 FIFA match numbers (1–104) uniquely to 104 unique provider match IDs; all 104 ordered fixture pairings match and all 104 final outcomes agree after cumulative post-penalty score normalization. 100 rows are direct final-score matches and four are cumulative_after_penalties_match; all 9 after-extra-time scores and all 4 penalty tallies agree after normalization. FIFA result types are 95 REGULATION, 5 AET and 4 PSO. Important limitation: OpenLigaDB's Unknown numeric field matches FIFA's cumulative final outcome, but must not be relabelled as regulation-time; 95 rows lack explicit After90Minutes semantics. Preserve result type, extra-time and penalty shootout values separately. The official schedule PDF expresses all kickoffs in Eastern Time (ET). Source-level private use is approved under the project-owner rule; global project acceptance gates remain separate.",
       "approved_use_scope": "Manual official-source verification only. No durable data collection, canonical ingestion, analytics, training, evaluation, prediction or redistribution is approved until the applicable FIFA reuse terms are established.",
