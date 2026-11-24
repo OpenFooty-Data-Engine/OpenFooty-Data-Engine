@@ -69,7 +69,7 @@ def test_efl_report_validates_and_reduces_unverified_championship_rows():
     Draft202012Validator.check_schema(schema)
     Draft202012Validator(schema).validate(report)
     audit = load_json(AUDIT_PATH)
-    assert audit["totals"]["officially_compared_rows"] == 79
-    assert audit["totals"]["officially_unverified_rows"] == 11
-    assert audit["by_competition"]["eng-championship"]["officially_compared"] == 13
-    assert audit["by_competition"]["eng-championship"]["unverified"] == 11
+    assert audit["totals"]["officially_compared_rows"] == 81
+    assert audit["totals"]["officially_unverified_rows"] == 9
+    assert audit["by_competition"]["eng-championship"]["officially_compared"] == 15
+    assert audit["by_competition"]["eng-championship"]["unverified"] == 9
