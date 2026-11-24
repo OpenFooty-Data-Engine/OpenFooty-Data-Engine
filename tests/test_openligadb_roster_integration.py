@@ -1,3 +1,6 @@
+import json
+from pathlib import Path
+
 from openfooty.adapters.openligadb import OpenLigaDBAdapter
 from openfooty.csv_store import CsvStore
 from openfooty.roster_validation import LALIGA_2026_TEAMS
@@ -14,25 +17,37 @@ FOREIGN = ("AFC Ajax", "AZ Alkmaar", "Excelsior Rotterdam", "SC Cambuur")
 
 def _provider_matches():
     present_official = sorted(set(LALIGA_2026_TEAMS) - MISSING_OFFICIAL)
+    overlay_path = (
+        Path(__file__).resolve().parents[1]
+        / "data"
+        / "corrections"
+        / "openligadb_laliga_fixture_identity_overlay_2026-11-24.json"
+    )
+    out_of_roster_ids = [
+        int(value)
+        for value in json.loads(overlay_path.read_text(encoding="utf-8"))[
+            "out_of_roster_provider_event_ids"
+        ]
+    ]
     matches = []
-    match_id = 1
+    out_index = 0
 
     for index, home in enumerate(FOREIGN):
         for away in FOREIGN[index + 1:]:
             for _ in range(2):
-                matches.append((match_id, home, away))
-                match_id += 1
+                matches.append((out_of_roster_ids[out_index], home, away))
+                out_index += 1
 
     for foreign in FOREIGN:
         for _ in range(32):
-            matches.append((match_id, foreign, present_official[0]))
-            match_id += 1
+            matches.append((out_of_roster_ids[out_index], foreign, present_official[0]))
+            out_index += 1
 
     for index in range(240):
         home = present_official[index % len(present_official)]
         away = present_official[(index + 1) % len(present_official)]
-        matches.append((match_id, home, away))
-        match_id += 1
+        matches.append((100000 + index, home, away))
+    assert out_index == 140
 
     return [
         {
@@ -86,3 +101,25 @@ def test_adapter_preserves_all_observations_and_writes_roster_quality_flags(tmp_
     assert report["roster_audits"][0]["roster_match_fixture_count"] == 240
     assert sum(row["roster_status"] == "OUT_OF_ROSTER_TEAM" for row in audits) == 140
     assert sum(row["roster_status"] == "ROSTER_MATCH" for row in audits) == 240
+
+    identity_audits = store.read("provider_fixture_identity_audits")
+    reference_additions = store.read("model_feature_fixture_additions")
+    identity_counts = report["fixture_identity_overlay"]["fixture_identity_status_counts"]
+    assert len(identity_audits) == 380
+    assert identity_counts == {
+        "PROVISIONAL_EREDIVISIE_CANDIDATE": 1,
+        "SCHEDULE_PAIRING_MISMATCH": 11,
+        "UNRESOLVED_OTHER_COMPETITION": 127,
+        "VERIFIED_LALIGA_PAIRING": 240,
+        "WRONG_LALIGA_FIXTURE_IDENTITY": 1,
+    }
+    assert len(reference_additions) == 140
+    assert report["model_feature_fixture_additions_seen"] == 140
+    assert sum(row["kickoff_precision"] == "explicit_local_time_timezone_unverified" for row in reference_additions) == 32
+    assert sum(row["kickoff_precision"] == "date_only" for row in reference_additions) == 108
+    assert all(not row["kickoff_utc"] and not row["kickoff_timezone"] for row in reference_additions)
+    event_85382 = next(row for row in identity_audits if row["match_id"] == "85382")
+    assert event_85382["fixture_identity_status"] == "WRONG_LALIGA_FIXTURE_IDENTITY"
+    event_85670 = next(row for row in identity_audits if row["match_id"] == "85670")
+    assert event_85670["fixture_identity_status"] == "PROVISIONAL_EREDIVISIE_CANDIDATE"
+    assert len(store.read("provider_match_observations")) == 380
