@@ -112,6 +112,8 @@ def test_probe_detects_matching_provider_endpoints(tmp_path):
         "RAW_AND_PROJECTION_MATCH": 1
     }
     assert report["all_single_and_season_endpoints_agree_on_compared_fields"] is True
+    assert report["safety"]["training_use_authorized"] is True
+    assert report["safety"]["prediction_use_authorized"] is True
 
 
 def test_probe_detects_season_single_disagreement(tmp_path):
