@@ -214,7 +214,7 @@
       "enabled": true,
       "rights_status": "PERSONAL_RESEARCH_SCOPE_AUTOMATION_AND_MODEL_TRAINING_RESTRICTED",
       "notes": "Current-season 2026/27 CSVs were directly inspected in a bounded qualification test. The files contain only completed matches/results, not upcoming fixtures: Spanish Segunda 151 rows (latest 2026-11-16), Italian Serie B 110 rows (latest 2026-11-08), French Ligue 2 108 rows (latest 2026-11-07); all rows had final scores, with zero future-dated rows and zero duplicate date/home/away keys. Therefore these CSVs are not an upcoming-fixture source for Layer 4. Source remains ASSESSMENT_REQUIRED and qualification/permission-follow-up only; no raw files retained. Existing non-commercial manual research limit and no-automated-daily/model-training/redistribution restrictions remain.\n24 November 2026 project-owner instruction: public accessibility = blanket permission for private use. Previous rights/status note retained as historical metadata: PROJECT_POLICY_PERMITS_PRIVATE_MODEL_USE; AUTOMATED_COLLECTION_AND_DATA_READINESS_LIMITS_REMAIN. Source switches gate new network retrieval only; offline model use is permitted. Use normal public access paths, respect technical limits, and preserve record-level uncertainty.",
-      "status": "ASSESSMENT_REQUIRED",
+      "status": "TECHNICAL_TEST_ONLY",
       "approved_use_scope": "Manual or very light non-commercial research only, subject to the publisher's stated download limits. No daily automated collection, data-training project use, model training, prediction or redistribution is approved.",
       "source_register": {
         "source_family": "Football-Data.co.uk",
@@ -253,7 +253,7 @@
       },
       "activity_permissions": {
         "discovery": true,
-        "technical_evaluation": false,
+        "technical_evaluation": true,
         "quarantine_retention": false,
         "collection_retention": false,
         "canonical_ingestion": false,
