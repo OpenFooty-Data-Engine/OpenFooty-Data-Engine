@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from .source_control import require_source_operation
+from .source_control import require_source_operation, source_permission_snapshot
 
 
 SOURCE_REGISTRY_IDS = {"openfootball_football_json": "openfootball"}
@@ -61,6 +61,7 @@ class QuarantineStore:
             "registry_source_id": registry_id,
             "source_url": source_url,
             "retrieved_at_utc": retrieved_at_utc,
+            "source_permissions": source_permission_snapshot(registry_id, path=control_path),
             "payload_sha256": digest,
             "competition_id": competition_id,
             "season_id": season_id,
