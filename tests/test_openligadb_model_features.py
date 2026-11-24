@@ -140,9 +140,9 @@ def test_all_twenty_five_corrections_match_provider_native_ordered_team_identity
         (87394, "ucl", "Excelsior Rotterdam", "Feyenoord Rotterdam", True),
         (87409, "ucl", "Galatasaray Istanbul", "Excelsior Rotterdam", True),
         (87432, "ucl", "Paris St. Germain", "Excelsior Rotterdam", True),
-        (87445, "ucl", "Excelsior Rotterdam", "Aston Villa", True),
+        (87445, "ucl", "FC Barcelona", "Aston Villa", True),
         (87469, "ucl", "Sabah", "Excelsior Rotterdam", False),
-        (87480, "ucl", "Excelsior Rotterdam", "Manchester City", False),
+        (87480, "ucl", "FC Barcelona", "Manchester City", False),
         (87508, "ucl", "Sporting CP", "Excelsior Rotterdam", False),
         (87517, "ucl", "Excelsior Rotterdam", "Como 1907", False),
     ]
@@ -407,9 +407,9 @@ def test_uefa_kickoff_score_and_team_identity_corrections_preserve_raw_observati
         _provider_row(87394, "ucl", "Excelsior Rotterdam", "Feyenoord Rotterdam", []),
         _provider_row(87409, "ucl", "Galatasaray Istanbul", "Excelsior Rotterdam", []),
         _provider_row(87432, "ucl", "Paris St. Germain", "Excelsior Rotterdam", []),
-        _provider_row(87445, "ucl", "Excelsior Rotterdam", "Aston Villa", []),
+        _provider_row(87445, "ucl", "FC Barcelona", "Aston Villa", []),
         _provider_row(87469, "ucl", "Sabah", "Excelsior Rotterdam", [], finished=False),
-        _provider_row(87480, "ucl", "Excelsior Rotterdam", "Manchester City", [], finished=False),
+        _provider_row(87480, "ucl", "FC Barcelona", "Manchester City", [], finished=False),
         _provider_row(87508, "ucl", "Sporting CP", "Excelsior Rotterdam", [], finished=False),
         _provider_row(87517, "ucl", "Excelsior Rotterdam", "Como 1907", [], finished=False),
     ]
@@ -437,10 +437,20 @@ def test_uefa_kickoff_score_and_team_identity_corrections_preserve_raw_observati
         assert (raw["home"], raw["away"]) == (0, 0)
         assert (model["home"], model["away"]) == expected
 
+    expected_names = {
+        "87394": "Excelsior Rotterdam",
+        "87409": "Excelsior Rotterdam",
+        "87432": "Excelsior Rotterdam",
+        "87445": "FC Barcelona",
+        "87469": "Excelsior Rotterdam",
+        "87480": "FC Barcelona",
+        "87508": "Excelsior Rotterdam",
+        "87517": "Excelsior Rotterdam",
+    }
     for event_id in home_356 | away_356:
         row = by_id[event_id]
         assert row["model_feature_status"] == "identity_quarantined"
-        assert "Excelsior Rotterdam" in (row["home_team"], row["away_team"])
+        assert expected_names[event_id] in (row["home_team"], row["away_team"])
         assert json.loads(row["model_feature_correction_json"])["correction_id"].endswith(
             "team356-identity-quarantine"
         )
