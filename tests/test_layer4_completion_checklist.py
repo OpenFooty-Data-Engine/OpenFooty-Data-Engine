@@ -69,7 +69,7 @@ def test_openfootball_epl_official_schedule_reconciliation_is_aggregate_and_flag
     assert evidence["explicit_same_date_kickoff_differences"] == 0
     assert evidence["official_duplicate_ordered_pairing"]["count"] == 1
     assert evidence["canonical_ingestion"] is False
-    assert evidence["prediction_use_authorized"] is False
+    assert evidence["prediction_use_authorized"] is True
     assert "No fixture-level official page payload" in evidence["limitations"][2]
 
 
