@@ -1,0 +1,27 @@
+{
+  "report": "OpenLigaDB La Liga Matchday 13 kickoff verification",
+  "date": "2026-11-24",
+  "source_artifact_run_id": 44079406971,
+  "source_artifact_id": 14327160033,
+  "provider_observations_sha256": "5dc0a07e40d4eda6af019ab2145a83ba874aaf3ab10b877369d5acf0675363d6",
+  "evidence_csv": "OPENLIGADB_LALIGA_KICKOFF_AUDIT_MATCHDAY_13_2026-11-24.csv",
+  "evidence_csv_sha256": "bb317af24a8cf0e5d0f69e026e1222922811ac25957b49d55e1cbea35712a999",
+  "records": 6,
+  "all_exact": true,
+  "match_ids": [85455, 85462, 85464, 85463, 85461, 85459],
+  "official_sources": [
+    "https://www.laliga.com/en-GB/laliga-easports/results",
+    "https://www.laliga.com/en-ES/laliga-easports/results"
+  ],
+  "updated_counts": {
+    "exact_provider_kickoff_matches": 83,
+    "official_kickoff_known_provider_mismatch": 10,
+    "no_kickoff_evidence": 147,
+    "schedule_only_remaining": 0
+  },
+  "limitations": [
+    "Official results pages provide published kickoff time and completed result, not a second-level stadium whistle timestamp.",
+    "The ten Matchday 14/15 provider timestamp mismatches remain uncorrected in raw observations.",
+    "147 rows still lack explicit kickoff evidence."
+  ]
+}
