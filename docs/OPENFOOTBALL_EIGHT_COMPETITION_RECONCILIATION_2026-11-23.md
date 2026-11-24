@@ -6,11 +6,11 @@
 
 ## Aggregate result
 
-The audit examined 90 future-date rows across eight competitions. Official schedules are now available for 79 rows; 11 remain unverified (three Championship Matchday 17 Wednesday fixtures and eight Matchday 18 Saturday fixtures). The ten Serie A Matchday 13 rows have now been reconciled against first-party Lega Serie A match-preview pages and a separate Europe/Rome kickoff overlay.
+The audit examined 90 future-date rows across eight competitions. Official schedules are now available for 81 rows; nine remain unverified (Watford–Blackburn on Matchday 17 Wednesday and eight Matchday 18 Saturday fixtures). The ten Serie A Matchday 13 rows have now been reconciled against first-party Lega Serie A match-preview pages and a separate Europe/Rome kickoff overlay.
 
-Among the 79 official comparisons:
-- 71/79 ordered team pairings matched; 8 conflicted.
-- 52 dates matched; 27 dates conflicted.
+Among the 81 official comparisons:
+- 73/81 ordered team pairings matched; 8 conflicted.
+- 54 dates matched; 27 dates conflicted.
 - 52 rows had a source clock value: 35 matched and 17 conflicted.
 - 20 source clock values were missing (10 LaLiga and 10 Serie A Matchday 13 rows).
 - All 90 raw source rows lacked a timezone identifier. The ten Serie A Matchday 13 overlay rows now carry `Europe/Rome` and explicit UTC conversions.
@@ -53,6 +53,10 @@ The official EFL Match Centre page [g2647351](https://www.efl.com/match-centre/g
 
 Machine-readable verification: `diagnostics/openfootball_efl_matchday17_tuesday_verification_2026-11-24.json`.
 
+### EFL Championship Matchday 17 Wednesday — official club schedule verification
+
+Two additional Wednesday 25 November fixtures now match official club pages: [Bolton Wanderers–West Bromwich Albion](https://www.bwfc.co.uk/fixture/view/12454) and [Burnley–Birmingham City](https://www.burnleyfootballclub.com/upcoming-events). Both publish 19:45 local time; Burnley explicitly labels 19:45 GMT. These match OpenFootball rows 201 and 202 exactly. No correction overlay is required. Machine-readable verification: `diagnostics/openfootball_efl_matchday17_wednesday_club_verification_2026-11-24.json`.
+
 ### Serie A Matchday 13 first-party schedule evidence
 
 - [Sassuolo–Napoli](https://www.legaseriea.it/serie-a/news/il-sassuolo-di-d-aversa-debutta-contro-il-genoa) — 29 November, 15:00 Europe/Rome
@@ -70,6 +74,6 @@ Machine-readable overlay: `data/corrections/openfootball_serie_a_matchday13_2026
 
 ## Handling
 
-OpenFootball football.json is CC0 and publicly accessible; private internal use is covered by the project rule. Schedule quality remains competition-specific. Exclude the seven Primeira Liga rows from affected features because their ordered pairings conflict with the official Matchday 12 schedule. Keep the two earlier Serie A date/clock conflict rows out of affected features until revalidated; the ten Matchday 13 rows now have a separate official schedule overlay. Eleven Championship rows remain unverified: three Matchday 17 Wednesday fixtures and eight Matchday 18 Saturday fixtures. The EFL selected-TV page is not the complete fixture list; the EFL Match Centre has now independently verified the eight Tuesday fixtures. Do not alter raw source values, infer timezones for other rows, or convert `result_not_reported` into an authoritative scheduled status. This is a manual sample audit, not a full-season validation.
+OpenFootball football.json is CC0 and publicly accessible; private internal use is covered by the project rule. Schedule quality remains competition-specific. Exclude the seven Primeira Liga rows from affected features because their ordered pairings conflict with the official Matchday 12 schedule. Keep the two earlier Serie A date/clock conflict rows out of affected features until revalidated; the ten Matchday 13 rows now have a separate official schedule overlay. Nine Championship rows remain unverified: Watford–Blackburn on 25 November and eight Matchday 18 Saturday fixtures. The EFL Match Centre verifies the eight Tuesday fixtures; official Bolton and Burnley club pages verify two Wednesday fixtures. Do not alter raw source values, infer timezones for other rows, or convert `result_not_reported` into an authoritative scheduled status. This is a manual sample audit, not a full-season validation.
 
 Machine-readable report: `diagnostics/openfootball_eight_competition_official_reconciliation_2026-11-23.json`.
