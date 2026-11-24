@@ -785,7 +785,9 @@ def collect_quarantine(
         "error_files": error_files,
         "failed_competitions": failed_competitions,
         "output_dir": str(output),
-        "private_use_permission": "PERMITTED_BY_PROJECT_OWNER_POLICY",
+        "source_permissions": source_control.source_permission_snapshot(
+            SOURCE_ID, path=control
+        ),
         "canonical_ingestion_authorized": True,
         "prediction_use_authorized": True,
         "training_use_authorized": True,
