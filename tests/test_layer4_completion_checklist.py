@@ -25,13 +25,17 @@ def test_layer4_completion_checklist_records_open_requirements():
 
 
 
-def test_thesportsdb_premier_league_sample_remains_qualification_only():
+def test_thesportsdb_sample_is_held_pending_api_terms_and_upstream_rights():
     root = Path(__file__).resolve().parents[1]
     controls = json.loads(
         (root / "config/source_controls.json").read_text(encoding="utf-8")
     )
     source = controls["sources"]["thesportsdb"]
-    assert source["status"] == "TECHNICAL_TEST_ONLY"
+    assert source["status"] == "ASSESSMENT_REQUIRED"
+    assert source["enabled"] is False
+    assert source["activity_permissions"]["technical_evaluation"] is False
+    assert source["activity_permissions"]["training"] is False
+    assert source["activity_permissions"]["prediction"] is False
     assert "allowed_operations" not in source
     assert "UPSTREAM_LINEAGE_UNRESOLVED" in source["notes"]
     assert "API_FOOTBALL_UPSTREAM_RIGHTS_UNRESOLVED" in source["notes"]
@@ -68,8 +72,8 @@ def test_openfootball_epl_official_schedule_reconciliation_is_aggregate_and_flag
     assert evidence["explicit_same_date_kickoff_matches"] == 67
     assert evidence["explicit_same_date_kickoff_differences"] == 0
     assert evidence["official_duplicate_ordered_pairing"]["count"] == 1
-    assert evidence["canonical_ingestion"] is False
-    assert evidence["prediction_use_authorized"] is False
+    assert evidence["canonical_ingestion_performed"] is False
+    assert evidence["prediction_use_performed"] is False
     assert "No fixture-level official page payload" in evidence["limitations"][2]
 
 
