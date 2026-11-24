@@ -27,7 +27,7 @@ A played-match row can contribute to a feature only when:
 5. The feature's source layer is identified. Keep report/feed, summary/play-by-play/correction and tracked/commentary layers separate.
 6. The row does not violate chronological training boundaries or introduce target leakage.
 
-Rows that fail one feature may remain observations and may still support other features only if their separate rights and quality checks pass. Do not silently promote held or conflicting rows.
+Rows that fail one feature may remain observations and may still support other features if their record-level quality checks pass. Do not silently promote held or conflicting rows.
 
 ## Per-record eligibility for prediction
 
