@@ -16,16 +16,28 @@ jobs:
     runs-on: ${{ fromJSON((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && '["ubuntu-latest"]' || vars.OPENFOOTY_RUNNER_LABELS || '["ubuntu-latest"]') }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Compare the source commit on PRs, not GitHub's synthetic merge commit.
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
       - name: Install project and test tools
         run: python -m pip install -e ".[dev]"
-      - name: Run tests
-        run: pytest -q
-      - name: Check formatting and lint
-        run: ruff check .
+      - name: Run shared cross-platform test and lint gate
+        env:
+          CI_PLATFORM: github-actions
+          OPENFOOTY_COMMIT_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: python scripts/run_ci_parity.py
+      - name: Upload machine-readable CI parity evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: openfooty-ci-parity-${{ github.run_id }}
+          path: test-results/
+          if-no-files-found: warn
+          retention-days: 90
 
   offline-fixture-summary:
     if: github.event_name == 'pull_request' && github.head_ref == 'ci/layer9-offline-summary-backfill-2026-11-21'
@@ -80,7 +92,7 @@ jobs:
                   f"not_checked={result['not_checked_count']}"
               )
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as output:
-              output.write("\n".join(lines) + "\n")
+              output.write("\\n".join(lines) + "\\n")
           PY
       - name: Upload private per-stratum summary artifact
         uses: actions/upload-artifact@v4
@@ -91,8 +103,6 @@ jobs:
           retention-days: 90
 
   source-change-gate:
-    # Live source probes should run only when source code/configuration changes on main.
-    # Documentation, evidence-packet and test-only merges must not call providers.
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     name: Detect source-related changes
     runs-on: ubuntu-latest
@@ -115,8 +125,6 @@ jobs:
           git diff --name-only "$BEFORE_SHA" "$AFTER_SHA" > changed-files.txt
           echo "Changed files:"
           cat changed-files.txt
-          # Only provider adapters/probe implementations and their source-scope controls
-          # may launch live source jobs. Offline identity, audit, and test changes stay offline.
           if grep -Eq '^(src/openfooty/(candidate_source_probes|openfootapi_probe|openligadb_probe|elevenfooty_release|website_extraction)\.py|src/openfooty/adapters/|config/(season_scope\.json|openfootball_competitions\.toml|openfootball_text_candidates\.toml|website_extraction_sources\.toml))' changed-files.txt; then
             echo "sources_changed=true" >> "$GITHUB_OUTPUT"
             echo "Live source checks enabled: source code/configuration changed."
@@ -240,7 +248,7 @@ jobs:
           lines = ["## OpenLigaDB / OpenFootball La Liga reconciliation"]
           lines.extend(f"- {key}: {result[key]}" for key in keys)
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as output:
-              output.write("\\n".join(lines) + "\\n")
+              output.write("\\\\n".join(lines) + "\\\\n")
           PY
       - name: Upload row-level reconciliation
         uses: actions/upload-artifact@v4

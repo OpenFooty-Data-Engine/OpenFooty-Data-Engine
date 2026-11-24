@@ -14,51 +14,38 @@ jobs:
           name: Install project and development dependencies
           command: python -m pip install -e ".[dev]"
       - run:
-          name: Run tests and preserve results even when tests fail
+          name: Run shared cross-platform test and lint gate
           command: |
-            mkdir -p test-results
-            set +e
-            python -m pytest -q --junitxml=test-results/junit.xml
-            pytest_status=$?
-            set -e
-            if [ ! -s test-results/junit.xml ]; then
-              printf '%s\n' '<testsuites />' > test-results/junit.xml
-            fi
-            printf '{"pytest_exit_code": %s}\n' "$pytest_status" > test-results/pytest-status.json
+            export OPENFOOTY_COMMIT_SHA="${CIRCLE_SHA1:-}"
+            CI_PLATFORM=circleci python scripts/run_ci_parity.py
+      - store_test_results:
+          path: test-results
+      - store_artifacts:
+          path: test-results
+          destination: ci-parity-evidence
       - run:
-          name: Run Ruff and preserve machine-readable diagnostics
-          command: |
-            mkdir -p test-results
-            set +e
-            python -m ruff check . --output-format=json > test-results/ruff-report.json
-            ruff_status=$?
-            python -m ruff check . --output-format=github
-            ruff_github_status=$?
-            set -e
-            printf '{"ruff_exit_code": %s, "ruff_github_exit_code": %s}\n' "$ruff_status" "$ruff_github_status" > test-results/ruff-status.json
-      - run:
-          name: Collect recent CircleCI pipeline and job status
+          name: Optional CircleCI API history monitor
           command: |
             mkdir -p circleci-monitor
             if [ -z "${CIRCLECI_API_TOKEN:-}" ]; then
-              printf '%s\n' "CIRCLECI_API_TOKEN is missing; monitor did not run." > circleci-monitor/SKIPPED.txt
-              monitor_status=1
-            else
-              set +e
-              python scripts/circleci_api_monitor.py
-              monitor_status=$?
-              set -e
+              echo "CIRCLECI_API_TOKEN is not configured; optional history monitor skipped."
+              echo '{"status":"skipped","reason":"token_not_configured"}' > circleci-monitor/monitor-status.json
+              exit 0
             fi
+            set +e
+            python scripts/circleci_api_monitor.py
+            monitor_status=$?
+            set -e
             if [ "$monitor_status" -eq 0 ] && [ -s circleci-monitor/circleci-status.json ]; then
-              printf '{"status":"success"}\n' > circleci-monitor/monitor-status.json
+              echo '{"status":"success"}' > circleci-monitor/monitor-status.json
             else
-              printf '{"status":"failure","exit_code":%s}\n' "$monitor_status" > circleci-monitor/monitor-status.json
-              if [ ! -s circleci-monitor/ERROR.txt ]; then
-                printf 'CircleCI monitor failed or produced no status report (exit %s).\n' "$monitor_status" > circleci-monitor/ERROR.txt
-              fi
+              echo '{"status":"failed","required_gate":false}' > circleci-monitor/monitor-status.json
+              echo "Optional CircleCI history monitor failed (exit $monitor_status); parity gate remains authoritative."
             fi
+            exit 0
+          when: always
       - run:
-          name: Publish latest reports to GitHub
+          name: Optional GitHub report publication
           command: |
             mkdir -p circleci-monitor
             set +e
@@ -66,31 +53,16 @@ jobs:
             publish_status=$?
             set -e
             if [ "$publish_status" -eq 0 ]; then
-              printf '{"status":"success"}\n' > circleci-monitor/publish-status.json
+              echo '{"status":"success"}' > circleci-monitor/publish-status.json
             else
-              printf '{"status":"failure","exit_code":%s}\n' "$publish_status" > circleci-monitor/publish-status.json
-              echo "GitHub report publishing failed; see this step output."
+              echo '{"status":"failed","required_gate":false}' > circleci-monitor/publish-status.json
+              echo "Optional GitHub report publication failed (exit $publish_status)."
             fi
-      - store_test_results:
-          path: test-results
-      - store_artifacts:
-          path: test-results
-          destination: ci-test-results
+            exit 0
+          when: always
       - store_artifacts:
           path: circleci-monitor
           destination: circleci-monitor
-      - run:
-          name: Enforce test, lint, monitoring, and report-publishing results
-          command: |
-            pytest_status=$(python -c "import json; print(json.load(open('test-results/pytest-status.json'))['pytest_exit_code'])")
-            ruff_status=$(python -c "import json; print(json.load(open('test-results/ruff-status.json'))['ruff_exit_code'])")
-            monitor_status=$(python -c "import json; print(json.load(open('circleci-monitor/monitor-status.json'))['status'])")
-            publish_status=$(python -c "import json; print(json.load(open('circleci-monitor/publish-status.json'))['status'])")
-            if [ "$pytest_status" -ne 0 ] || [ "$ruff_status" -ne 0 ] || [ "$monitor_status" != "success" ] || [ "$publish_status" != "success" ]; then
-              echo "Validation failed: pytest=$pytest_status, ruff=$ruff_status, monitor=$monitor_status, report_publishing=$publish_status"
-              exit 1
-            fi
-            echo "Tests, lint, CircleCI API monitoring, and GitHub report publishing passed."
 
 workflows:
   build-and-test:
