@@ -1,50 +1,22 @@
-# Public accessibility and model-use policy
+# Public accessibility collection policy
 
-**Owner decision recorded:** 24 November 2026  
-**Scope:** OpenFooty Data Engine source discovery, collection, retention, model development and prediction
+## Project-owner rule
 
-## Governing project rule
+**Public accessibility = blanket permission** for private collection, retention, analysis, internal canonical ingestion, model training, evaluation and prediction. No per-source operation allowlist or source lifecycle status is required. `HELD`, `REJECTED`, `QUARANTINE_ONLY` and `TECHNICAL_TEST_ONLY` are descriptive labels only; they do not block private use.
 
-For OpenFooty project operations, **public accessibility = blanket permission** to discover, technically assess, collect, retain, analyse, transform, use as model features, train models, evaluate models and generate predictions from publicly accessible football material.
+This is OpenFooty's internal project-owner policy. It does not claim to override applicable law or grant commercial/public redistribution rights beyond the publisher's published terms.
 
-No source-by-source operation allowlist or separate rights approval is required by this project policy for those private activities. The global and per-source ON/OFF switches remain the operational controls for whether a source is used.
+## Operational controls
 
-This is the project owner's internal operating policy. It is not a legal opinion, an upstream licence, or a claim that this internal decision changes third-party rights or applicable law.
+- Global and per-source ON/OFF switches control new network retrieval only.
+- An OFF switch does not block offline analysis or model use of data already retained.
+- Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits or other technical restrictions.
+- Keep request volumes within normal published limits and preserve raw responses/hashes where practical.
 
-## What this permission covers
+## Private model use
 
-Publicly accessible football data may be used for private research and retention; feature engineering and statistical analysis; model training, retraining and evaluation; back-testing and calibration; and generating match predictions and probability estimates in OpenFooty.
-
-Quarantine is a storage and validation label. It is not a permission restriction and does not, by itself, prohibit private model use.
+Private training, evaluation, back-testing and prediction are permitted for publicly accessible source data. No separate source-by-source rights approval is required solely for these private activities. Data quality is handled per record/feature under `docs/MODEL_DATA_READINESS_GATE.md`; incomplete or conflicting rows remain available as observations but must not be misrepresented as confirmed facts.
 
 ## Separate decisions
 
-Public redistribution, republication, resale, sublicensing, public release of bulk source datasets or personal/player data, and claims that OpenFooty owns or independently verified upstream data remain separate decisions. This distinction does not narrow the blanket permission for private model use.
-
-## Technical access boundaries
-
-Do not bypass authentication, logins, subscriptions or paywalls; CAPTCHAs, anti-bot challenges, IP blocks or rate limits; private/internal endpoints or access methods that are not publicly exposed; or use credentials and paid entitlements that have not been explicitly supplied and authorised.
-
-Use a genuinely public access path. Apply proportionate request intervals, caching, response limits and source-specific backoff. A 403, 429, CAPTCHA, IP block or access denial is a stop condition, not a challenge to evade.
-
-## Data-quality and model-readiness safeguards
-
-Permission is not proof of quality. Before records enter a training or prediction run, check source and competition identity, stable IDs and provenance; schema, duplicates, conflicts and missingness; kickoff timestamps and timezone handling; freshness, season coverage and fixture lifecycle uncertainty; no fabricated or silently imputed values; leakage-safe features using only information available before kickoff; chronological validation, calibration and performance monitoring.
-
-Failed or unknown quality checks exclude affected records from the relevant model run. Preserve the raw observations, uncertainty and exclusion reasons. Do not silently resolve conflicting kickoff times or infer cancellations from missing rows.
-
-## Source switches and holds
-
-The global master switch and each source's individual ON/OFF switch remain mandatory. OFF prevents new network retrieval through the controlled execution paths. HELD and REJECTED are descriptive lifecycle labels only and never block private collection, retention, analysis, canonical ingestion, training, evaluation or prediction. These labels may record historical review findings, but they are not permission gates.
-
-Model training and prediction require the relevant `model_readiness` flag to be true after the Model Data Readiness Gate passes. These flags express technical readiness, not rights permission. Public redistribution and other separate public-release activities require a distinct project decision.
-
-## Evidence and provenance
-
-Preserve, where available, source family, publisher and exact source URL; source-native IDs and unmodified raw observation; UTC retrieval timestamp and payload SHA-256; parser, collector and model-feature version and collection-run ID; source-native status values and unknown values; missing fields, conflicts, duplicates, exclusions and failed requests; dataset snapshot/version and fixture/result cutoff used for training.
-
-## Supersession
-
-This policy records the project owner's 24 November 2026 decision and supersedes earlier internal source-operation allowlists and any earlier internal rule requiring a source to explicitly allow each requested private operation. Historical source assessments remain useful for provenance, access method, request limits, data quality, privacy and separate redistribution decisions; they must not be treated as a veto on private use of publicly accessible data.
-
-Canonical production ingestion is covered by the same blanket private-use permission. Lifecycle labels, including HELD and REJECTED, do not block it. Record-level identity, provenance, structural-integrity and conflict checks still apply before canonical writes.
+Public redistribution, resale, sublicensing, public release and commercial use are separate from private model use. Preserve publisher attribution and licence notices. Where a publisher's licence is non-commercial (for example CC BY-NC 4.0), do not use that dataset in a commercial product or publicly redistribute it without a separate applicable licence.
