@@ -56,20 +56,20 @@ The EPL ZIP contains 26 CSV tables and 9,880 match rows across 26 seasons (2001/
 
 Twelve matches, two from each of six seasons, were compared with independent public result records. Home/away pairings, dates and final scores matched 12/12. This is a bounded sample, not a full-season reconciliation.
 
-| Season | Date | Home | Away | Score | 11footy match ID | Independent reference |
+| Season | Date | Home | Away | Score | Independent reference |
 |---|---|---|---|---:|---:|---|
-| 2001/02 | 18 Aug 2001 | Charlton Athletic | Everton | 1–2 | 48586 | [11v11 season results](https://www.11v11.com/competitions/premier-league/2002/matches/) |
-| 2001/02 | 29 Dec 2001 | Blackburn Rovers | Derby County | 0–1 | 48776 | [FBref match date](https://fbref.com/en/matches/2001-12-29) |
-| 2007/08 | 11 Aug 2007 | Sunderland | Tottenham Hotspur | 1–0 | 50866 | [Premier League match page](https://www.premierleague.com/en/match/128444) |
-| 2007/08 | 29 Dec 2007 | Chelsea | Newcastle United | 2–1 | 51056 | [Sky Sports report](https://www.skysports.com/football/chelsea-vs-newcastle-united/report/94439) |
-| 2013/14 | 17 Aug 2013 | Liverpool | Stoke City | 1–0 | 53146 | [FBref season schedule](https://fbref.com/en/comps/9/2013-2014/schedule/2013-2014-Premier-League-Scores-and-Fixtures) |
-| 2013/14 | 1 Jan 2014 | Swansea City | Manchester City | 2–3 | 53336 | [Manchester City report](https://www.mancity.com/news/first-team/match-report/2014/january/swansea-v-city-match-report-1-january-2014) |
-| 2019/20 | 9 Aug 2019 | Liverpool | Norwich City | 4–1 | 55426 | [Premier League report](https://www.premierleague.com/en/news/1304599) |
-| 2019/20 | 28 Dec 2019 | Watford | Aston Villa | 3–0 | 55616 | [Premier League report](https://www.premierleague.com/en/news/1549282) |
-| 2025/26 | 15 Aug 2025 | Liverpool | AFC Bournemouth | 4–2 | 57706 | [FBref season schedule](https://fbref.com/en/comps/9/2025-2026/schedule/2025-2026-Premier-League-Scores-and-Fixtures) |
-| 2025/26 | 3 Jan 2026 | Aston Villa | Nottingham Forest | 3–1 | 57896 | [Premier League report](https://www.premierleague.com/en/news/4516483/astonvilla-3-nottinghamforest-1-match-report-3-january-2026) |
-| 2026/27 | 21 Aug 2026 | Arsenal | Coventry City | 3–0 | 58086 | [11v11 Arsenal results](https://www.11v11.com/teams/arsenal/tab/matches/comp/1/) |
-| 2026/27 | 10 Oct 2026 | Arsenal | Leeds United | 2–1 | 58136 | [Sky Sports Premier League match data](https://www.footballwebpages.co.uk/match/2026-2027/premier-league/arsenal/leeds-united/566591) |
+| 2001/02 | 18 Aug 2001 | Charlton Athletic | Everton | 1–2 | [11v11 season results](https://www.11v11.com/competitions/premier-league/2002/matches/) |
+| 2001/02 | 29 Dec 2001 | Blackburn Rovers | Derby County | 0–1 | [11v11 season results](https://www.11v11.com/competitions/premier-league/2002/matches/) |
+| 2007/08 | 11 Aug 2007 | Sunderland | Tottenham Hotspur | 1–0 | [Premier League match page](https://www.premierleague.com/en/match/128444) |
+| 2007/08 | 29 Dec 2007 | Chelsea | Newcastle United | 2–1 | [Sky Sports report](https://www.skysports.com/football/chelsea-vs-newcastle-united/report/94439) |
+| 2013/14 | 17 Aug 2013 | Liverpool | Stoke City | 1–0 | [FBref season schedule](https://fbref.com/en/comps/9/2013-2014/schedule/2013-2014-Premier-League-Scores-and-Fixtures) |
+| 2013/14 | 1 Jan 2014 | Swansea City | Manchester City | 2–3 | [Manchester City report](https://www.mancity.com/news/first-team/match-report/2014/january/swansea-v-city-match-report-1-january-2014) |
+| 2019/20 | 9 Aug 2019 | Liverpool | Norwich City | 4–1 | [Premier League report](https://www.premierleague.com/en/news/1304599) |
+| 2019/20 | 28 Dec 2019 | Watford | Aston Villa | 3–0 | [Premier League report](https://www.premierleague.com/en/news/1549282) |
+| 2025/26 | 15 Aug 2025 | Liverpool | AFC Bournemouth | 4–2 | [FBref season schedule](https://fbref.com/en/comps/9/2025-2026/schedule/2025-2026-Premier-League-Scores-and-Fixtures) |
+| 2025/26 | 3 Jan 2026 | Aston Villa | Nottingham Forest | 3–1 | [Premier League report](https://www.premierleague.com/en/news/4516483/astonvilla-3-nottinghamforest-1-match-report-3-january-2026) |
+| 2026/27 | 21 Aug 2026 | Arsenal | Coventry City | 3–0 | [11v11 Arsenal results](https://www.11v11.com/teams/arsenal/tab/matches/comp/1/) |
+| 2026/27 | 10 Oct 2026 | Arsenal | Leeds United | 2–1 | [Sky Sports Premier League match data](https://www.footballwebpages.co.uk/match/2026-2027/premier-league/arsenal/leeds-united/566591) |
 
 ## Team-statistics, lineup and xG spot check
 
