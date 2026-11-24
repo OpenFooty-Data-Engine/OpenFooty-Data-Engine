@@ -68,7 +68,14 @@
     "recurring_schedule_removed_in_branch": true,
     "artifact_upload_gated_in_branch": true,
     "deletion_available_through_connected_github_actions": false,
-    "cleanup_status": "BLOCKED_PENDING_MANUAL_DELETE_OR_EXPIRY"
+    "cleanup_status": "BLOCKED_PENDING_MANUAL_DELETE_OR_EXPIRY",
+    "openfootapi_raw_artifact": {
+      "artifact_id": 14830757537,
+      "deleted": true,
+      "verification_http_status": 404,
+      "sanitized_aggregate_only": true
+    },
+    "effective_after_pr_merge": true
   },
   "source_discovery": {
     "openfootball_license": "PUBLIC_DOMAIN_CC0",
@@ -96,7 +103,9 @@
     "thesportsdb": "QUALIFICATION_ONLY_API_FOOTBALL_UPSTREAM_RIGHTS_UNRESOLVED",
     "elevenfooty": "TECHNICAL_QUALIFICATION_ONLY_SIGNER_IDENTITY_AND_UPSTREAM_LINEAGE_UNRESOLVED",
     "openfootball": "COLLECTION_ONLY_COMPETITION_QUALITY_HOLDS_REMAIN",
-    "openligadb": "QUARANTINE_COLLECTION_ONLY_NO_MODEL_USE"
+    "openligadb": "QUARANTINE_COLLECTION_ONLY_NO_MODEL_USE",
+    "branch_proposed": true,
+    "effective_after_pr_merge": true
   },
   "acceptance": {
     "twenty_target_verified_fixture_coverage": "NOT_MET",
