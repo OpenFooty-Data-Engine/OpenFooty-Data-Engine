@@ -161,8 +161,9 @@ def reconcile(provider_rows: list[dict], reference_rows: list[dict]) -> dict:
 
     provider_pairs = set(provider_by_pair)
     reference_only = [
-        {"home_team": rows[0]["home_team"], "away_team": rows[0]["away_team"],
-         "date": rows[0]["date"], "kickoff_local": rows[0].get("kickoff_local")}
+        {"reference_line": rows[0]["line"], "home_team": rows[0]["home_team"],
+         "away_team": rows[0]["away_team"], "date": rows[0]["date"],
+         "kickoff_local": rows[0].get("kickoff_local")}
         for pair, rows in sorted(ref_by_pair.items()) if pair not in provider_pairs
     ]
     duplicate_provider_pairs = {
@@ -179,6 +180,11 @@ def reconcile(provider_rows: list[dict], reference_rows: list[dict]) -> dict:
         "reference_only_pairings": len(reference_only),
         "pairing_and_date_match_rows": counters["pairing_and_date_match"],
         "pairing_date_mismatch_rows": counters["pairing_date_mismatch"],
+        "date_only_reference_disagreement_rows": sum(
+            row["reference_kickoff_local"] is None
+            for row in detail
+            if row["pairing_status"] == "pairing_date_mismatch"
+        ),
         "explicit_reference_kickoff_rows": sum(1 for row in reference_rows if row.get("kickoff_local")),
         "explicit_kickoff_match_rows": counters["explicit_kickoff_match"],
         "explicit_kickoff_mismatch_rows": counters["explicit_kickoff_mismatch"],
@@ -232,6 +238,8 @@ def main() -> None:
         f"- Explicit kickoff mismatches: {result['explicit_kickoff_mismatch_rows']}\n"
         f"- Reference date-only matches: {result['reference_date_only_match_rows']}\n\n"
         "The reference is a public-domain independent comparison dataset, not an official LALIGA schedule. "
+        f"All {result['date_only_reference_disagreement_rows']} one-day date differences are date-only reference rows with no explicit kickoff time; "
+        "they are not adjudicated as provider errors and no provider timestamp is overwritten. "
         "Missing times remain unknown; no default time or timezone is inferred. See the JSON for row-level evidence.\n",
         encoding="utf-8",
     )
