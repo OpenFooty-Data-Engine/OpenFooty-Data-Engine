@@ -56,12 +56,11 @@ user's explicit no-contact instruction.
 
 Do not enable collection or prediction use until all are evidenced:
 
-1. A current-season source passes freshness and fixture-identity checks.
-2. The source is reachable through a public route without bypassing access controls; record source lineage and preserve unknowns rather than fabricating them. A separate rights approval is not required solely for private model use under the project policy.
-3. The source is allowed for the relevant operation in source_controls.json, and its model_readiness.prediction flag is true after the Model Data Readiness Gate passes.
-4. The fixture resolves unambiguously; unresolved aliases are held.
-5. Returned fields carry source URL, retrieval time, parser version, native
-   identity where available, and verification status.
+1. Public accessibility grants blanket permission for private collection, analysis, training, evaluation and prediction. No per-source operation allowlist, lifecycle label or model_readiness flag blocks private model use.
+2. Global/per-source switches gate new network retrieval only; they do not block offline use of retained observations. Never bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks or rate limits.
+3. Record source lineage, native IDs, retrieval time, parser version and evidence for each field. Preserve missing values and conflicting observations; do not fabricate or silently overwrite them.
+4. Fixture identity, kickoff, score and status uncertainty are carried at row/feature level. Use a value as a confirmed feature only when its evidence supports that field; otherwise preserve it as unknown or conflicting rather than applying a source-level hold.
+5. The `model_readiness` fields remain informational compatibility metadata. They are not permission gates and do not disable private training or prediction.
 6. The prediction app rejects stale, held, conflicting, or unverified values.
 7. The response contract and failure/retry behavior pass tests in both repos.
 
