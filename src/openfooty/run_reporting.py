@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-REPORT_SCHEMA_VERSION = 1
+REPORT_SCHEMA_VERSION = 2
 STEP_STATES = {"success", "failure", "cancelled", "skipped", "unknown"}
 
 
@@ -81,12 +81,33 @@ def build_run_report(
     sources_config = source_controls.get("sources", {})
     sources = []
     for source_id, config in sorted(sources_config.items()):
+        permissions = config.get("activity_permissions")
+        readiness = config.get("model_readiness")
+        if not isinstance(permissions, dict) or not isinstance(readiness, dict):
+            raise ValueError(
+                f"Source '{source_id}' lacks activity_permissions or model_readiness; "
+                "refusing to publish an incomplete permission manifest."
+            )
         enabled = bool(source_controls.get("global", {}).get("enabled", True) and config.get("enabled"))
         sources.append({
             "source_id": source_id,
             "enabled": enabled,
-            "project_permission": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION",
+            "status": str(config.get("status", "UNSPECIFIED")),
             "rights_status": str(config.get("rights_status", "UNSPECIFIED")),
+            "approved_use_scope": str(config.get("approved_use_scope", "")),
+            "activity_permissions": {
+                key: permissions.get(key) is True
+                for key in (
+                    "discovery", "technical_evaluation", "quarantine_retention",
+                    "collection_retention", "canonical_ingestion", "analytics",
+                    "training", "evaluation", "prediction", "redistribution",
+                    "commercial_use",
+                )
+            },
+            "model_readiness": {
+                "training": readiness.get("training") is True,
+                "prediction": readiness.get("prediction") is True,
+            },
         })
 
     steps = []
@@ -168,7 +189,9 @@ def build_run_report(
             "A step marked skipped is not a successful empty collection.",
             "Request and record counts remain null when step-level instrumentation did not report them; missing counts are never converted to zero.",
             "OpenLigaDB request counts represent logical endpoint calls; retries internal to its HTTP fetcher are not counted separately.",
-            "This manifest records workflow evidence; public accessibility grants blanket private-use permission, while row/feature suitability and provenance must be assessed from the recorded evidence.",
+            "Public accessibility alone is not permission. Each activity requires an explicit source-specific permission, applicable lifecycle status and upstream rights evidence.",
+            "A source switch controls new network retrieval; it does not grant collection, retention, canonical-ingestion, model-use or redistribution permission.",
+            "Historical v1 reports may contain a superseded blanket-permission field and must not be treated as current authorization.",
         ],
     }
 
@@ -221,15 +244,22 @@ def render_run_markdown(report: dict[str, Any]) -> str:
         f"- Evidence files: {summary['evidence_files_available']} available, "
         f"{summary['evidence_files_missing']} missing",
         "",
-        "## Source controls",
+        "## Source permissions",
         "",
-        "| Source | Enabled | Project permission | Rights status |",
-        "|---|---:|---|---|",
+        "| Source | Enabled | Status | Collect | Canonical | Analytics | Training | Evaluation | Prediction | Redistribution | Rights status |",
+        "|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---|",
     ])
     for source in report["sources"]:
+        permissions = source["activity_permissions"]
         lines.append(
             f"| {source['source_id']} | {'yes' if source['enabled'] else 'no'} | "
-            f"{source['project_permission']} | {source['rights_status']} |"
+            f"{source['status']} | {'yes' if permissions['collection_retention'] else 'no'} | "
+            f"{'yes' if permissions['canonical_ingestion'] else 'no'} | "
+            f"{'yes' if permissions['analytics'] else 'no'} | "
+            f"{'yes' if permissions['training'] and source['model_readiness']['training'] else 'no'} | "
+            f"{'yes' if permissions['evaluation'] else 'no'} | "
+            f"{'yes' if permissions['prediction'] and source['model_readiness']['prediction'] else 'no'} | "
+            f"{'yes' if permissions['redistribution'] else 'no'} | {source['rights_status']} |"
         )
     lines.extend(["", "## Evidence files", ""])
     if report["evidence"]:
