@@ -17,12 +17,12 @@ The source registry records discovery, technical evaluation, quarantine retentio
 
 Lifecycle states are descriptive labels, not private-use blockers. Public accessibility supplies blanket private-use permission regardless of HELD, REJECTED, QUARANTINE_ONLY or TECHNICAL_TEST_ONLY labels. The labels may describe operational status and quality, but do not deny offline use. Source switches alone gate new network retrieval. The lifecycle labels describe:
 - DISCOVERED: source identified; test its public route.
-- TECHNICAL_TEST_ONLY: bounded public-route test; no production collector enabled.
-- QUARANTINE_ONLY: preserve raw observations in quarantine; canonical promotion awaits quality review.
+- TECHNICAL_TEST_ONLY: historical technical-review label; does not block private use.
+- QUARANTINE_ONLY: historical quarantine label; does not block private use or canonical/model workflows.
 - COLLECTION_APPROVED: technically suitable for scoped collection.
 - DOWNSTREAM_USE_APPROVED: operationally suitable for downstream processing, subject to record-level checks.
-- HELD: specific source/competition/records held for a technical, identity, freshness or completeness defect.
-- REJECTED: no usable public route or a project constraint is failed.
+- HELD: descriptive hold label; does not block private use; record-level checks determine eligibility.
+- REJECTED: descriptive source-fit label; does not block offline private use of already-retained data.
 
 A lifecycle state is not a private-use permission gate. Keep technical controls: do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks or rate limits. The source switch blocks new network retrieval only; it does not block offline analysis of retained public data.
 
