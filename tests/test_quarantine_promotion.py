@@ -67,13 +67,13 @@ def test_quarantine_retains_exact_raw_bytes_and_provenance(tmp_path):
     assert envelope["prediction_use_authorized"] is False
 
 
-def test_public_openfootball_source_can_promote_without_lifecycle_approval(tmp_path):
-    controls = _controls(tmp_path / "controls.json")
+def test_collection_approved_openfootball_source_cannot_promote_without_downstream_approval(tmp_path):
+    controls = _controls(tmp_path / "controls.json", status="COLLECTION_APPROVED")
     record = _record()
-    decision = validate_promotion_batch(
-        {"competitions": [record]}, {"competitions": []}, control_path=str(controls)
-    )
-    assert decision["promotion_authorized"] is True
+    with pytest.raises(PromotionError, match="DOWNSTREAM_USE_APPROVED"):
+        validate_promotion_batch(
+            {"competitions": [record]}, {"competitions": []}, control_path=str(controls)
+        )
 
 
 def test_mixed_or_unknown_sources_fail_whole_promotion_batch(tmp_path):
@@ -103,7 +103,7 @@ def test_conflicting_canonical_key_is_never_silently_overwritten(tmp_path):
 def test_internal_promotion_is_not_blocked_by_source_switch_off(tmp_path):
     staging = QuarantineStore(tmp_path / "staging")
     raw = b'{"matches":[]}'
-    controls = _controls(tmp_path / "controls.json")
+    controls = _controls(tmp_path / "controls.json", status="DOWNSTREAM_USE_APPROVED")
     payload = json.loads(controls.read_text(encoding="utf-8"))
     payload["sources"]["openfootball"]["enabled"] = False
     controls.write_text(json.dumps(payload), encoding="utf-8")
