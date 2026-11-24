@@ -39,14 +39,21 @@ def test_extra_fields_are_rejected():
         validate_request(request)
 
 
-def test_integration_gate_remains_closed_even_if_collection_flag_is_set(tmp_path):
+def test_implementation_switch_remains_a_technical_gate_not_a_permission_gate(tmp_path):
     request = validate_request(valid_request())
     config = tmp_path / "integration.json"
-    config.write_text(json.dumps({"schema_version": 1, "integration_enabled": True,
-        "on_demand_collection_enabled": True, "prediction_use_authorized": False,
-        "eligible_sources": ["openfootball_football_json"], "reason": "rights pending"}))
+    config.write_text(json.dumps({
+        "schema_version": 1,
+        "integration_enabled": False,
+        "on_demand_collection_enabled": True,
+        "collection_handler_implemented": False,
+        "prediction_use_authorized": False,
+        "eligible_sources": ["openfootball"],
+        "reason": "prediction execution path is not implemented",
+    }))
     response = build_preflight_response(request, integration_path=config)
     assert response["request_status"] == "BLOCKED_NOT_PREDICTION_READY"
+    assert response["integration_gates"]["prediction_use_authorized"] is True
     assert response["provider_requests_attempted"] == 0
 
 
@@ -147,7 +154,8 @@ def test_preflight_accepts_public_source_even_when_model_readiness_flag_is_false
     assert response["prediction_ready"] is False
     assert response["provider_requests_attempted"] == 0
 
-def test_stored_data_prediction_does_not_require_on_demand_collection(tmp_path):
+@pytest.mark.parametrize("status", ["HELD", "REJECTED"])
+def test_stored_data_prediction_ignores_legacy_permission_flag_and_lifecycle_label(tmp_path, status):
     request = validate_request(valid_request())
     integration = tmp_path / "integration.json"
     integration.write_text(json.dumps({
@@ -155,7 +163,7 @@ def test_stored_data_prediction_does_not_require_on_demand_collection(tmp_path):
         "integration_enabled": True,
         "on_demand_collection_enabled": False,
         "collection_handler_implemented": False,
-        "prediction_use_authorized": True,
+        "prediction_use_authorized": False,
         "eligible_sources": ["example"],
         "reason": "stored fixture data is already available",
     }))
@@ -167,7 +175,7 @@ def test_stored_data_prediction_does_not_require_on_demand_collection(tmp_path):
             "example": {
                 "enabled": False,
                 "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER",
-                "status": "HELD",
+                "status": status,
                 "approved_use_scope": "private use",
                 "model_readiness": {"training": False, "prediction": False},
             }
@@ -177,11 +185,12 @@ def test_stored_data_prediction_does_not_require_on_demand_collection(tmp_path):
         request, integration_path=integration, source_controls_path=controls
     )
     assert response["request_status"] == "READY_FOR_STORED_DATA_PREDICTION"
-    assert response["integration_gates"]["source_gate_results"]["example"] == {
-        "status": "HELD",
-        "collection_allowed": False,
-        "prediction_allowed": True,
-        "eligible": True,
-    }
+    gate = response["integration_gates"]["source_gate_results"]["example"]
+    assert gate["status"] == status
+    assert gate["collection_allowed"] is False
+    assert gate["prediction_allowed"] is True
+    assert gate["eligible"] is True
+    assert response["integration_gates"]["prediction_use_authorized"] is True
+    assert response["integration_gates"]["private_use_permission_basis"] == "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION"
     assert response["provider_requests_attempted"] == 0
     assert response["collection_started"] is False
