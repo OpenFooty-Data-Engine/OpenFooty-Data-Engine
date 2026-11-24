@@ -33,3 +33,9 @@ The same overlay retains ten stale-status completed-match results and the offici
 - **UCL future fixtures:** resolved by correcting the shortcut to `ucl`; the endpoint returns 144 unique IDs (72 completed, 72 upcoming), with zero missing league-phase fixtures.
 
 No raw provider payload is rewritten. No source-wide promotion, model-weight change, or prediction run is made by this reconciliation.
+
+
+## World Cup 2026 result semantics — separate completed subtask
+
+The `wm26` endpoint returned 104 completed matches and 104 raw `Unknown` result-kind rows. The [OpenFootball CC0 World Cup reference](https://github.com/openfootball/worldcup.json/blob/master/2026/worldcup.json) provides distinct `score.ft`, `score.ht`, `score.et` and `score.p` fields plus explicit UTC offsets. Strict ordered-pairing and UTC comparison matched 104/104 fixtures and kickoff instants. The raw Unknown values classify as 95 regulation, five after extra time and four after penalties. The model-feature overlay uses `score.ft` as the regulation score for all 104 and preserves extra-time/penalty values in provenance; raw OpenLigaDB observations remain unchanged. The implementation is tested; post-merge persistence confirmation remains pending. See [the detailed reconciliation report](OPENLIGADB_WORLDCUP_2026_RESULT_SEMANTICS_RECONCILIATION_2026-11-24.md).
+
