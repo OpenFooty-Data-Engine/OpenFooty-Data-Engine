@@ -6,11 +6,11 @@
 
 ## Aggregate result
 
-The audit examined 90 future-date rows across eight competitions. Official schedules are now available for 72 rows; 18 remain unverified (the 18 Championship rows not covered by the EFL selected-TV list). The ten Serie A Matchday 13 rows have now been reconciled against first-party Lega Serie A match-preview pages and a separate Europe/Rome kickoff overlay.
+The audit examined 90 future-date rows across eight competitions. Official schedules are now available for 79 rows; 11 remain unverified (three Championship Matchday 17 Wednesday fixtures and eight Matchday 18 Saturday fixtures). The ten Serie A Matchday 13 rows have now been reconciled against first-party Lega Serie A match-preview pages and a separate Europe/Rome kickoff overlay.
 
-Among the 72 official comparisons:
-- 64/72 ordered team pairings matched; 8 conflicted.
-- 45 dates matched; 27 dates conflicted.
+Among the 79 official comparisons:
+- 71/79 ordered team pairings matched; 8 conflicted.
+- 52 dates matched; 27 dates conflicted.
 - 52 rows had a source clock value: 35 matched and 17 conflicted.
 - 20 source clock values were missing (10 LaLiga and 10 Serie A Matchday 13 rows).
 - All 90 raw source rows lacked a timezone identifier. The ten Serie A Matchday 13 overlay rows now carry `Europe/Rome` and explicit UTC conversions.
@@ -47,6 +47,12 @@ Among the 72 official comparisons:
 - [KNVB official Eredivisie programme](https://www.knvb.nl/competities/eredivisie/programma)
 - [Lega Serie A official calendar](https://en.legaseriea.it/serie-a/fixtures-results)
 
+### EFL Championship Matchday 17 Tuesday — first-party match-centre verification
+
+The official EFL Match Centre page [g2647351](https://www.efl.com/match-centre/g2647351) lists all eight Tuesday 24 November fixtures and exact times. All eight pairings, dates and clock values match OpenFootball rows 192–199; seven were previously outside the selected-TV evidence set. Kickoff times are 19:45 for Bristol City–Wrexham, Cardiff City–Preston, Charlton–Lincoln, Middlesbrough–Swansea, Norwich–QPR, Portsmouth–West Ham and Sheffield United–Southampton; Wolves–Derby is 20:00 (already verified in the selected-TV check). Europe/London is GMT/UTC+00:00 on 24 November 2026. No correction overlay is required because source values already match.
+
+Machine-readable verification: `diagnostics/openfootball_efl_matchday17_tuesday_verification_2026-11-24.json`.
+
 ### Serie A Matchday 13 first-party schedule evidence
 
 - [Sassuolo–Napoli](https://www.legaseriea.it/serie-a/news/il-sassuolo-di-d-aversa-debutta-contro-il-genoa) — 29 November, 15:00 Europe/Rome
@@ -64,6 +70,6 @@ Machine-readable overlay: `data/corrections/openfootball_serie_a_matchday13_2026
 
 ## Handling
 
-OpenFootball football.json is CC0 and publicly accessible; private internal use is covered by the project rule. Schedule quality remains competition-specific. Exclude the seven Primeira Liga rows from affected features because their ordered pairings conflict with the official Matchday 12 schedule. Keep the two earlier Serie A date/clock conflict rows out of affected features until revalidated; the ten Matchday 13 rows now have a separate official schedule overlay. Eighteen Championship rows remain unverified because the EFL selected-TV page is not the complete fixture list. Do not alter raw source values, infer timezones for other rows, or convert `result_not_reported` into an authoritative scheduled status. This is a manual sample audit, not a full-season validation.
+OpenFootball football.json is CC0 and publicly accessible; private internal use is covered by the project rule. Schedule quality remains competition-specific. Exclude the seven Primeira Liga rows from affected features because their ordered pairings conflict with the official Matchday 12 schedule. Keep the two earlier Serie A date/clock conflict rows out of affected features until revalidated; the ten Matchday 13 rows now have a separate official schedule overlay. Eleven Championship rows remain unverified: three Matchday 17 Wednesday fixtures and eight Matchday 18 Saturday fixtures. The EFL selected-TV page is not the complete fixture list; the EFL Match Centre has now independently verified the eight Tuesday fixtures. Do not alter raw source values, infer timezones for other rows, or convert `result_not_reported` into an authoritative scheduled status. This is a manual sample audit, not a full-season validation.
 
 Machine-readable report: `diagnostics/openfootball_eight_competition_official_reconciliation_2026-11-23.json`.

@@ -14,18 +14,19 @@
   },
   "totals": {
     "source_rows_examined": 90,
-    "officially_compared_rows": 72,
-    "officially_unverified_rows": 18,
-    "ordered_team_pairings_matched": 64,
+    "officially_compared_rows": 79,
+    "officially_unverified_rows": 11,
+    "ordered_team_pairings_matched": 71,
     "ordered_team_pairing_conflicts": 8,
-    "date_matches": 45,
+    "date_matches": 52,
     "date_conflicts": 27,
-    "populated_clock_values": 52,
-    "clock_matches": 35,
+    "populated_clock_values": 59,
+    "clock_matches": 42,
     "clock_conflicts": 17,
     "clock_values_missing": 20,
     "timezone_identifiers_present": 0,
-    "official_timezone_overlays": 10
+    "official_timezone_overlays": 10,
+    "official_efl_match_centre_verified_rows": 8
   },
   "by_competition": {
     "eng-pl": {
@@ -78,16 +79,18 @@
     },
     "eng-championship": {
       "source_rows": 24,
-      "officially_compared": 6,
-      "pairings_matched": 6,
-      "date_matches": 6,
+      "officially_compared": 13,
+      "pairings_matched": 13,
+      "pairing_conflicts": 0,
+      "date_matches": 13,
       "date_conflicts": 0,
-      "clock_matches": 6,
+      "clock_matches": 13,
       "clock_conflicts": 0,
       "clock_missing": 0,
       "timezone_present": 0,
-      "unverified": 18,
-      "reference": "https://www.efl.com/how-to-watch/upcoming-tv-games/"
+      "unverified": 11,
+      "official_schedule_reference": "https://www.efl.com/match-centre/g2647351",
+      "latest_matchday17_tuesday_verified": 8
     },
     "pt-primeira-liga": {
       "source_rows": 7,
@@ -197,7 +200,7 @@
       "source_fixture_id": "openfootball:fixture:1a383637c90265fef2fa"
     }
   ],
-  "decision": "Manual sample reconciliation only. The ten Serie A Matchday 13 rows now have a separate official Lega Serie A date/time overlay with Europe/Rome timezone conversion; the raw OpenFootball file remains unchanged. Eighteen Championship rows remain unverified because the EFL TV list is not the complete fixture list. Keep Primeira Liga pairing conflicts and the two earlier Serie A date/clock conflicts excluded from affected features until revalidated. Do not infer times for remaining rows or treat result_not_reported as an authoritative scheduled state.",
+  "decision": "Manual sample reconciliation only. Ten Serie A Matchday 13 rows have a separate official Lega Serie A date/time overlay with Europe/Rome timezone conversion; raw OpenFootball rows remain unchanged. Eight EFL Championship Matchday 17 Tuesday fixtures now match the official EFL Match Centre; seven previously unverified rows are newly verified without requiring corrections. Eleven Championship rows remain unverified (three Matchday 17 Wednesday fixtures and eight Matchday 18 Saturday fixtures). Keep Primeira Liga pairing conflicts and the two earlier Serie A date/clock conflicts excluded from affected features until revalidated. Do not infer times for remaining rows or treat result_not_reported as an authoritative scheduled state.",
   "serie_a_matchday13_official_overlay": {
     "report_path": "data/corrections/openfootball_serie_a_matchday13_2026-11-24.json",
     "source_repository": "openfootball/football.json",
@@ -209,5 +212,18 @@
     "official_times_verified": 10,
     "venue_timezone": "Europe/Rome",
     "raw_source_rows_changed": 0
+  },
+  "efl_matchday17_tuesday_verification": {
+    "report_path": "diagnostics/openfootball_efl_matchday17_tuesday_verification_2026-11-24.json",
+    "official_url": "https://www.efl.com/match-centre/g2647351",
+    "source_repository": "openfootball/football.json",
+    "source_path": "2026-27/en.2.json",
+    "source_commit": "e6744429ee395bc86f247348c6184bb08d4eb361",
+    "source_blob": "c2b14f2a80b9cd9dc63af271ff1bf941a1324581",
+    "fixtures_verified": 8,
+    "previously_unverified_rows_verified": 7,
+    "correction_required": 0,
+    "raw_source_rows_changed": 0,
+    "remaining_championship_rows": 11
   }
 }
