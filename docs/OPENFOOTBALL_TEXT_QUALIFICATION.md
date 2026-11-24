@@ -103,7 +103,7 @@ The candidate-only qualification workflow is configured to run on:
 
 Each run retrieves the current candidate files from the OpenFootball repositories, records commit and per-file modification evidence, parses into the separate candidate store, and uploads the collection report and candidate CSVs as a GitHub Actions artifact. The workflow is a freshness/structure monitor, not a promotion mechanism.
 
-The last retained full live audit (17 November) found all five candidate files structurally parseable (1,422/1,422 expected fixtures) but stale against the configured 14-day thresholds; only 248 completed result rows were present. The first post-merge run is required to establish the next observation. Until repeated runs demonstrate timely updates and permitted independent reconciliation is complete, all Football.TXT candidates remain quarantined and must not be counted as prediction-ready coverage.
+The latest post-merge live run was 24 November 2026 (Actions run [#45456692774](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45456692774), artifact [#14950861603](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45456692774/artifacts/14950861603), artifact SHA-256 `dfa2ab60ecf2559bb9181dbf7516a559f246e64c0dbd4eec90e82a6d153f358c`). It collected all five candidate files (1,422 fixture rows and 248 result rows). This confirms retrieval and parser operation only; the previously measured 14-day file-age and result-age thresholds remain failed, and the run does not establish independent schedule accuracy. Until repeated runs demonstrate timely updates and permitted independent reconciliation is complete, all Football.TXT candidates remain in quarantine and must not be counted as prediction-ready coverage.
 
 
 ## Automated candidate recheck — 18 November 2026
@@ -113,7 +113,7 @@ The first run of the recurring-workflow change completed successfully on the PR 
 - Workflow run: [44364260199](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/actions/runs/44364260199)
 - Artifact: [14455238524](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/actions/runs/44364260199/artifacts/14455238524)
 - Artifact SHA-256: `45a68880184c355219bacaac3700b4cd539d239194b036a7e08c0198c178e0f8`
-- Collection window: `2026-11-18T17:57:02Z` to `2026-11-18T17:57:07Z`
+- Latest collection window: `2026-11-24T18:11:05Z` to `2026-11-24T18:11:08Z` (Actions run `45456692774`)
 - All five files parsed successfully; 1,422/1,422 expected fixtures and 248 results were retained.
 - All five candidates still fail the 14-day freshness threshold.
 
@@ -128,4 +128,4 @@ The first run of the recurring-workflow change completed successfully on the PR 
 
 The same OpenFootball Europe commit (`63df627f3c87ce71708f016522ea236cf74332c3`) supplied all five candidate files. This is one source family and one repository snapshot, not five independent providers. Fixture-count agreement and successful parsing establish structural coverage only. The long gap between the latest results and the observation date makes the candidate files unsuitable as a live or current-results feed.
 
-**Decision unchanged:** all five remain `candidate_quarantine`; no source activation, canonical promotion, training, prediction use, or independent-corroboration credit. Repeated weekly runs will measure whether the source resumes timely updates, but cannot substitute for independent score/fixture reconciliation.
+**Decision:** the source is enabled only for the separately registered `openfootball_football_txt` quarantine collection scope. All five remain `candidate_quarantine`; no canonical promotion, analytics, training, evaluation, prediction use, or independent-corroboration credit is authorized. Repeated weekly runs will measure whether the source resumes timely updates, but cannot substitute for independent score/fixture reconciliation.
