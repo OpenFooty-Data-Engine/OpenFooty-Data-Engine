@@ -81,6 +81,9 @@ def test_adapter_preserves_all_observations_and_writes_roster_quarantine(tmp_pat
     assert len(audits) == 380
     assert all(row["result_verification_status"] == "unverified" for row in observations)
     assert report["prediction_ready"] is False
+    assert report["private_use_permission"] is True
+    assert report["training_use_authorized"] is True
+    assert report["prediction_use_authorized"] is True
     assert report["roster_audits"][0]["status"] == "ROSTER_MISMATCH"
     assert report["roster_audits"][0]["out_of_roster_fixture_count"] == 140
     assert report["roster_audits"][0]["held_fixture_count"] == 0
