@@ -6,6 +6,7 @@ import pytest
 from openfooty.csv_store import CsvStore
 from openfooty.promotion import PromotionError, promote_staged_observations, validate_promotion_batch
 from openfooty.quarantine import QuarantineStore, registry_source_id
+from openfooty.source_control import SourceControlError
 
 
 def _controls(path, *, status="DOWNSTREAM_USE_APPROVED"):
@@ -243,7 +244,7 @@ def test_quarantine_retention_is_offline_and_not_blocked_by_network_switch(tmp_p
 def test_quarantine_retention_fails_when_lifecycle_is_not_approved(tmp_path):
     controls = _controls(tmp_path / "controls.json", status="TECHNICAL_TEST_ONLY")
     store = QuarantineStore(tmp_path / "staging")
-    with pytest.raises(Exception):
+    with pytest.raises(SourceControlError) as error:
         store.retain(
             provider_source_id="openfootball_football_json",
             source_url="https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
@@ -254,6 +255,7 @@ def test_quarantine_retention_fails_when_lifecycle_is_not_approved(tmp_path):
             normalized_records={"competitions": [_record()]},
             control_path=str(controls),
         )
+    assert error.value.status == "SOURCE_STATUS_NOT_APPROVED"
 
 
 def test_authorized_promotion_uses_multi_dataset_transaction(tmp_path):
