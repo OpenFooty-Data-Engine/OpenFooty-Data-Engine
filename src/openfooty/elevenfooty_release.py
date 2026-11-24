@@ -17,10 +17,11 @@ USER_AGENT = "OpenFooty-Data-Engine/0.1 (11footy release qualification)"
 
 
 def request_bytes(url: str, *, opener: Callable = urlopen, timeout: int = 30,
-                  control_path: str | Path | None = None) -> tuple[int, dict[str, str], bytes]:
+                  control_path: str | Path | None = None,
+                  operation: str = "qualification") -> tuple[int, dict[str, str], bytes]:
     """Gate immediately before transport; return status, headers and body."""
     source_control.require_source_operation(
-        "11footy", "qualification", path=control_path or source_control.CONFIG_PATH
+        "11footy", operation, path=control_path or source_control.CONFIG_PATH
     )
     request = Request(url, headers={"Accept": "*/*", "User-Agent": USER_AGENT}, method="GET")
     with opener(request, timeout=timeout) as response:
@@ -29,12 +30,15 @@ def request_bytes(url: str, *, opener: Callable = urlopen, timeout: int = 30,
 
 def download_release_assets(tag: str, output_dir: Path, *, opener: Callable = urlopen,
                             control_path: str | Path | None = None) -> list[dict]:
+    source_control.require_source_operation(
+        "11footy", "download", path=control_path or source_control.CONFIG_PATH
+    )
     output_dir.mkdir(parents=True, exist_ok=True)
     evidence = []
     for filename in ASSETS:
         url = f"{ASSET_ROOT}/{tag}/{filename}"
         status, _headers, body = request_bytes(
-            url, opener=opener, control_path=control_path
+            url, opener=opener, control_path=control_path, operation="download"
         )
         if status != 200 or not body:
             raise RuntimeError(f"11footy asset retrieval failed for {filename}: HTTP {status}")
