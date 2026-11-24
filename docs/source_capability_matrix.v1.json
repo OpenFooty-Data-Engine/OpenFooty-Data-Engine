@@ -2,7 +2,7 @@
   "schema_version": 1,
   "milestone": "P1",
   "title": "Machine-readable source capability and readiness matrix",
-  "generated_at_utc": "2026-11-23",
+  "generated_at_utc": "2026-11-24T15:48:24Z",
   "baseline_ref": "main",
   "baseline_commit": "f827355d8daab426f98cd8896df654301beaed50",
   "purpose": "Separate provider-advertised capabilities from observed evidence, implementation state, access restrictions, freshness, provenance, and model readiness. Public accessibility grants blanket private-use permission; this is an evidence and readiness register, not an activation list.",
@@ -2696,6 +2696,84 @@
         "https://raw.githubusercontent.com/TopMarx/spl/main/data/2026/csv/fixtures.csv",
         "https://raw.githubusercontent.com/TopMarx/spl/main/latest/fetch-manifest.json",
         "https://images.spl.com.sa/image/private/fl_attachment/prd/m54jmnwpd2embhoz8bvb.pdf"
+      ]
+    },
+    {
+      "source_id": "fifa-world-cup-2026",
+      "source_type": "official_competition_schedule",
+      "control": {
+        "enabled": true,
+        "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER"
+      },
+      "advertised_capabilities": [
+        "official World Cup fixtures",
+        "match numbers",
+        "teams",
+        "venues",
+        "kickoff times",
+        "final results"
+      ],
+      "observed_evidence": {
+        "status": "FIFA official schedule PDF and results page identified; 104-match direct row-level reconciliation is pending.",
+        "schedule_pdf": {
+          "title": "FWC26 Match Schedule_v31_16072026_EN",
+          "url": "https://digitalhub.fifa.com/asset/4b5d4417-3343-4732-9cdf-14b6662af407/FWC26-Match-Schedule_English.pdf",
+          "match_slots": 104,
+          "all_times": "Eastern Time (ET)",
+          "version_date": "2026-07-16"
+        },
+        "results_page": {
+          "url": "https://www.fifa.com/en/articles/match-schedule-fixtures-results-teams-stadiums",
+          "match_count": 104,
+          "tournament_start": "2026-06-11",
+          "tournament_end": "2026-07-19",
+          "final": "Spain 1-0 Argentina after extra time"
+        },
+        "existing_project_evidence": {
+          "openligadb_rows": 104,
+          "openfootball_reference_rows": 104,
+          "openfootball_pairing_kickoff_match": "104/104 per Issue #115",
+          "direct_fifa_row_level_reconciliation": false
+        },
+        "retrieval_date": "2026-11-24"
+      },
+      "implementation": {
+        "adapter": "Not implemented; official FIFA source registered for reconciliation",
+        "qualification": "Official schedule and results references identified; row-level extraction and reconciliation pending",
+        "canonical_ingestion": false
+      },
+      "access_restrictions": [
+        "Preserve the PDF's Eastern Time (ET) time basis; do not treat ET as venue-local time",
+        "No duplicate canonical import; compare against existing 104 World Cup records",
+        "No public redistribution approval is implied by this source entry"
+      ],
+      "freshness": {
+        "status": "COMPLETED_TOURNAMENT_HISTORICAL_REFERENCE",
+        "evidence": "FIFA confirms the tournament ran 11 June–19 July 2026 and comprised 104 matches; no future fixtures are expected."
+      },
+      "provenance": {
+        "status": "OFFICIAL_FIFA_SOURCE_IDENTIFIED",
+        "publisher": "FIFA",
+        "official_schedule_pdf": "https://digitalhub.fifa.com/asset/4b5d4417-3343-4732-9cdf-14b6662af407/FWC26-Match-Schedule_English.pdf"
+      },
+      "model_use": {
+        "training": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "prediction": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "reason": "Private use is permitted under the project-owner public-accessibility rule; use existing records only after direct FIFA row-level reconciliation and record-level score/time/identity checks. Public redistribution remains separate."
+      },
+      "next_evidence": [
+        "Normalize all 104 official FIFA schedule rows with match number, ordered teams, date, ET kickoff and venue",
+        "Extract official results and reconcile 104/104 records against existing OpenLigaDB/OpenFootball data",
+        "Preserve regulation-time, extra-time and penalty shootout results separately"
+      ],
+      "evidence_refs": [
+        "config/source_controls.json",
+        "diagnostics/fifa_world_cup_2026_official_source_audit_2026-11-24.json",
+        "docs/FIFA_WORLD_CUP_2026_AND_AFCON_2027_OFFICIAL_SOURCE_STATUS_2026-11-24.md",
+        "https://www.fifa.com/en/articles/match-schedule-fixtures-results-teams-stadiums",
+        "https://digitalhub.fifa.com/asset/4b5d4417-3343-4732-9cdf-14b6662af407/FWC26-Match-Schedule_English.pdf",
+        "Issue #115"
       ]
     }
   ],
