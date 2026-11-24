@@ -127,6 +127,7 @@ def parse_archive(
     current_season_rows = 0
     current_season_status = Counter()
     missing_played_scores = 0
+    historical_training_candidates = 0
     unknown_team_ids = 0
     unmapped_season_ids = 0
 
@@ -176,6 +177,8 @@ def parse_archive(
         score_present = bool(row.get("home_goals")) and bool(row.get("away_goals"))
         if status == "played" and not score_present:
             missing_played_scores += 1
+        if status == "played" and score_present:
+            historical_training_candidates += 1
 
         normalized = {
             "source_id": SOURCE_ID,
@@ -270,11 +273,15 @@ def parse_archive(
             "past_dated_scheduled_rows": past_dated_scheduled,
             "prediction_ready_rows": 0,
         },
-        "private_use_permission": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION",
-        "model_readiness": {"training": False, "prediction": False},
-        "model_readiness_reason": (
-            "Parser output is a source-preserving candidate snapshot. Feature construction, "
-            "leakage checks and row-level future-fixture reconciliation are separate steps."
+        "private_use_permission": "PERMITTED_BY_PROJECT_POLICY",
+        "private_model_training_permitted": True,
+        "private_prediction_permitted": True,
+        "historical_training_candidate_rows": historical_training_candidates,
+        "historical_training_feature_review_required": True,
+        "model_permission_gate_enforced": False,
+        "model_use_note": (
+            "Permission is granted. Candidate labels are not model-readiness gates; "
+            "record/feature quality and leakage checks determine which rows contribute."
         ),
         "matches_output": str(matches_path),
         "retained_archive": str(retained_archive),
