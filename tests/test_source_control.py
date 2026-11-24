@@ -130,3 +130,15 @@ def test_11footy_private_training_and_prediction_are_enabled():
     assert operation_is_allowed("11footy", "prediction", path=controls)
     require_source_operation("11footy", "training", path=controls)
     require_source_operation("11footy", "prediction", path=controls)
+
+def test_openligadb_source_notes_separate_quality_quarantine_from_private_use():
+    from pathlib import Path
+
+    controls = Path(__file__).resolve().parents[1] / "config" / "source_controls.json"
+    payload = json.loads(controls.read_text(encoding="utf-8"))
+    source = payload["sources"]["openligadb"]
+    assert source["status"] == "QUARANTINE_ONLY"
+    assert "data-quality lifecycle label, not a rights" in source["notes"]
+    assert "correct `ucl` endpoint returned 144 unique fixtures" in source["notes"]
+    assert "canonical ingestion, prediction and training remain disabled" not in source["notes"]
+    assert source["model_readiness"] == {"training": True, "prediction": True}
