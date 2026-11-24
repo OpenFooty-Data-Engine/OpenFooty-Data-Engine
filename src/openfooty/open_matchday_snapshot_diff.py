@@ -7,6 +7,8 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
+from .source_control import operation_is_allowed, source_permission_snapshot
+
 CHANGE_TYPES = (
     "new_in_latest_snapshot",
     "missing_from_latest_snapshot",
@@ -175,11 +177,8 @@ def compare_snapshots(
         "missing_fixture_means_cancelled": False,
         "kickoff_change_means_rescheduled": False,
         "all_statuses_remain_unknown": True,
-        "private_use_permission": "PERMITTED_BY_PROJECT_OWNER_POLICY",
-        "canonical_ingestion_authorized": True,
-        "training_use_authorized": True,
-        "prediction_use_authorized": True,
-        "redistribution_authorized": False,
+        "source_permissions": source_permission_snapshot("open-matchday"),
+        "redistribution_authorized": operation_is_allowed("open-matchday", "redistribution"),
         "canonical_ingestion_executed": False,
         "training_use_executed": False,
         "prediction_use_executed": False,
