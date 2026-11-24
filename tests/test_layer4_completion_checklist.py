@@ -25,14 +25,15 @@ def test_layer4_completion_checklist_records_open_requirements():
 
 
 
-def test_thesportsdb_sample_is_held_pending_api_terms_and_upstream_rights():
+def test_thesportsdb_is_rejected_by_strict_no_key_constraint():
     root = Path(__file__).resolve().parents[1]
     controls = json.loads(
         (root / "config/source_controls.json").read_text(encoding="utf-8")
     )
     source = controls["sources"]["thesportsdb"]
-    assert source["status"] == "ASSESSMENT_REQUIRED"
+    assert source["status"] == "REJECTED"
     assert source["enabled"] is False
+    assert source["rights_status"] == "PROJECT_NO_KEY_CONSTRAINT_FAILS_SHARED_PUBLIC_KEY_REQUIRED"
     assert source["activity_permissions"]["technical_evaluation"] is False
     assert source["activity_permissions"]["training"] is False
     assert source["activity_permissions"]["prediction"] is False
