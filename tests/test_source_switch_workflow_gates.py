@@ -55,8 +55,6 @@ def test_all_scheduled_collection_and_quarantine_jobs_use_0140_eat() -> None:
     daily = (
         "collect-football-data.yml",
         "collect-openligadb.yml",
-        "collect-sportsevents24-saudi-quarantine.yml",
-        "layer4-spl-fantasy-mirror-quarantine.yml",
         "layer4-espn-fixture-quarantine.yml",
     )
     for filename in daily:
@@ -343,7 +341,7 @@ def test_voetbalinbelgie_collection_is_disabled_until_publisher_permission() -> 
 
     controls = json.loads((ROOT / "config" / "source_controls.json").read_text())
     source = controls["sources"]["voetbalinbelgie"]
-    assert source["enabled"] is True
+    assert source["enabled"] is False
     assert source["status"] == "ASSESSMENT_REQUIRED"
     assert "allowed_operations" not in source
     assert "dedicated API key" in source["notes"]
@@ -376,19 +374,18 @@ def test_sportsapipro_match_detail_probe_is_manual_only_and_switch_gated() -> No
     assert "sportsapipro-match-detail-probe-" in text
 
 
-def test_sportsapipro_is_enabled_under_blanket_public_access_permission() -> None:
+def test_sportsapipro_is_held_and_off() -> None:
     import json
 
     controls = json.loads((ROOT / "config" / "source_controls.json").read_text())
     matrix = json.loads((ROOT / "docs" / "source_capability_matrix.v1.json").read_text())
     source = controls["sources"]["sportsapipro"]
     row = next(item for item in matrix["sources"] if item["source_id"] == "sportsapipro")
-    assert source["enabled"] is True
+    assert source["enabled"] is False
+    assert source["status"] == "HELD"
     assert "allowed_operations" not in source
-    assert source["rights_status"] == "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER"
-    assert row["control"]["enabled"] is True
+    assert row["control"]["enabled"] is False
     assert "allowed_operations" not in row["control"]
-    assert row["control"]["rights_status"] == "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER"
 
 
 def test_manual_sportsapipro_qualification_requires_explicit_quota_override() -> None:
@@ -477,3 +474,21 @@ def test_11footy_workflow_writes_machine_readable_signature_evidence():
     assert "signature_verification.json" in workflow
     assert "signer_identity_independently_authenticated" in workflow
     assert "VALID_AGAINST_PUBLISHER_DECLARED_KEY_UNTRUSTED_IDENTITY" in workflow
+
+
+def test_sportsevents24_collector_is_manual_only_and_source_gated():
+    text = _workflow("collect-sportsevents24-saudi-quarantine.yml")
+    assert "schedule:" not in text
+    assert "workflow_dispatch:" in text
+    assert 'operation_is_allowed("sportsevents24", "quarantine_collection")' in text
+    assert "if: steps.source_gate.outputs.enabled == 'true'" in text
+    assert "if: always() && steps.source_gate.outputs.enabled == 'true'" in text
+
+
+def test_spl_fantasy_mirror_is_manual_only_and_off_before_any_request():
+    text = _workflow("layer4-spl-fantasy-mirror-quarantine.yml")
+    assert "schedule:" not in text
+    assert "workflow_dispatch:" in text
+    assert 'operation_is_allowed("spl-fantasy-mirror", "quarantine_collection")' in text
+    assert "if: steps.source_gate.outputs.enabled == 'true'" in text
+    assert "if: always() && steps.source_gate.outputs.enabled == 'true'" in text
