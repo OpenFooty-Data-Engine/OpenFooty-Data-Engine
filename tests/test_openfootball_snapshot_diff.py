@@ -80,6 +80,7 @@ def test_build_snapshot_preserves_provenance_and_unknown_future_candidate(tmp_pa
     assert snapshot["fixtures"][0]["payload_sha256"] == "a" * 64
     assert snapshot["canonical_ingestion"] is False
     assert snapshot["prediction_use_authorized"] is True
+    assert snapshot["training_use_authorized"] is True
 
 
 def test_first_snapshot_has_null_change_counts():
