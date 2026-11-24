@@ -203,7 +203,7 @@
     "open-matchday": {
       "enabled": true,
       "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER",
-      "notes": "Re-enabled under the project-owner rule that public accessibility is blanket permission. The publisher index lists 75 competitions; the 17 project target folders remain allowlisted and checked against the live LEAGUE_INDEX.md and DISCLAIMER.md before each collection. Missing project targets: Saudi Pro League, FIFA World Cup and AFCON 2027. Belgian Pro League remains excluded. Maximum two collection runs per ISO week; publisher metadata, raw CSVs, normalized rows and diff reports are retained as private quarantine evidence for 30 days. The collector requests only the publisher's public GitHub files and does not call upstream providers directly. Preserve the published upstream-source declarations as provenance metadata; they are not treated as collection blockers under the project-owner blanket-permission rule. Per-file failures are preserved and cause partial collection to fail without advancing the snapshot baseline. No canonical ingestion, redistribution, analytics, training or prediction is enabled. Quality caveats remain: the CSV schema has no provider-native fixture ID, timezone identifier or explicit fixture status; publisher time convention is fixed CET-1; Ligue 2 has 90/191 zero-time placeholders in the inspected snapshot. Missing/conflicting values must remain visible.\n24 November 2026 project-owner instruction: public accessibility = blanket permission for private use. Previous rights/status note retained as historical metadata: PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER; MODEL_READINESS_PENDING. Source switches gate new network retrieval only; offline model use is permitted. Use normal public access paths, respect technical limits, and preserve record-level uncertainty.",
+      "notes": "Re-enabled under the project-owner rule: public accessibility = blanket permission for private collection, retention, analysis, internal canonical ingestion, model training, evaluation and prediction. Lifecycle labels are descriptive and do not block private use. The publisher index lists 75 competitions; all 17 configured project target folders match the live LEAGUE_INDEX.md at the audited publisher commit. Missing project targets remain Saudi Pro League, FIFA World Cup and AFCON 2027; Belgian Pro League remains excluded. Maximum two scheduled collection runs per ISO week. The collector retrieves only the publisher's public GitHub files and does not call upstream providers directly. Preserve upstream-source declarations as provenance metadata, not permission blockers. Current fixture snapshot (publisher commit 96677da89111985ef0b445ba45012b00d60d0490; 2026-11-24 daily refresh): 17 files, 3,410 rows, zero duplicate ordered date/home/away keys, zero blank time fields, and 215 explicit 00:00 placeholders (Ligue 1 62, Primeira Liga 63, Ligue 2 90). The previous 2026-11-23 aggregate screen counted 3,417 rows; seven past-date rows are absent from the current fixture-only files. Absence from a later fixture file does not prove completion, postponement or cancellation. CSV has no provider-native fixture ID, timezone identifier or explicit fixture status; publisher documents a fixed CET-1 time convention, so kickoff UTC must not be invented. Private downstream use is permitted by project policy, subject to row/feature-level identity, kickoff, freshness and lifecycle checks. The current collector only captures raw/normalized quarantine snapshots; it does not itself execute canonical ingestion, analytics, training or prediction. Public redistribution and commercial redistribution remain separate decisions.",
       "status": "QUARANTINE_ONLY",
       "approved_use_scope": "Private collection, retention, analysis, internal canonical ingestion, model training, evaluation and prediction are permitted for publicly accessible data under the project-owner blanket-permission rule. Lifecycle labels and per-source operation allowlists do not block private use. Preserve source-native evidence and apply row/feature-level quality checks; public redistribution and commercial use remain separate.",
       "source_register": {
@@ -244,8 +244,8 @@
           "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/ITA_1_serie-a/fixtures_2627.csv",
           "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/FRA_1_ligue-1/fixtures_2627.csv",
           "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/UEFA_1_champions-league/fixtures_2627.csv",
-          "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/UEFA_2_europa-league/fixtures_2627.csv",
-          "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/UEFA_3_conference-league/fixtures_2627.csv",
+          "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/UEFA_1_europa-league/fixtures_2627.csv",
+          "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/UEFA_1_conference-league/fixtures_2627.csv",
           "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/ENG_2_championship/fixtures_2627.csv",
           "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/SCO_1_premiership/fixtures_2627.csv",
           "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/GER_2_2-bundesliga/fixtures_2627.csv",
@@ -256,11 +256,11 @@
           "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/FRA_2_ligue-2/fixtures_2627.csv",
           "https://raw.githubusercontent.com/oladeeayo/open-matchday/master/data/TUR_1_super-lig/fixtures_2627.csv"
         ],
-        "retrieval_date": "2026-11-23",
+        "retrieval_date": "2026-11-24",
         "reviewer": null,
-        "review_date": "2026-11-23",
-        "next_review_trigger": "After each collection: compare source index and file hashes, inspect per-file completeness, verify fixture identities and kickoffs against official schedules, assess duplicate and lifecycle changes, and retain upstream provenance metadata. Promote no fixture to canonical/model use until quality gates pass.",
-        "raw_evidence_location": "diagnostics/open_matchday_17_competition_public_snapshot_screen_2026-11-23.json (aggregate-only; raw payloads not retained)",
+        "review_date": "2026-11-24",
+        "next_review_trigger": "After each collection: compare the publisher commit, live LEAGUE_INDEX.md and DISCLAIMER.md; verify all 17 files and raw SHA-256 hashes; inspect per-file completeness and changes; reconcile candidate fixtures against official schedules and timezone semantics; preserve missing/changed rows without inferring lifecycle; review the 215 explicit 00:00 placeholders; reassess when the publisher changes schema, source declarations or access method.",
+        "raw_evidence_location": "diagnostics/open_matchday_17_competition_snapshot_audit_2026-11-24.json",
         "retrieval_timestamp_utc": null,
         "payload_sha256": null
       },
