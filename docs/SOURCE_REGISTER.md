@@ -1,3 +1,16 @@
+## Current Layer 4 governing decision — 24 November 2026
+
+Public accessibility alone is not a reuse licence. Source-native licences/terms and upstream lineage govern every operation; non-commercial research is allowed only where the applicable terms permit it. Per-source status and `allowed_operations` are enforced, and model use additionally requires explicit model-readiness approval. A green technical test does not authorize source promotion.
+
+- Open-matchday: HELD/OFF; do not call fixture CSV endpoints.
+- SportsEvents24 and OpenFootAPI: technical-test-only; no retention, recurring collection, canonical ingestion, redistribution, training or prediction. OpenFootAPI remains manual-only and per-run 18+ gated.
+- TheSportsDB: qualification-only; API-Football upstream rights unresolved.
+- 11footy: technical qualification only; integrity checks passed, but signer identity and upstream lineage/reuse rights remain unresolved.
+- OpenFootball: CC0 collection scope only, with competition-specific quality holds. OpenLigaDB: quarantine collection only. Neither is approved for canonical promotion or model use by this Layer 4 checkpoint.
+- API Ninjas Free: no persistent fixture storage. football-data.org: discovery-only until explicit data-reuse/storage rights are established. Sportmonks: no API calls or token access until non-paid entitlement and per-competition upstream rights are verified.
+
+Historical source reviews below are retained as dated evidence. Where an older section describes a source as enabled for collection or private model use, this 24 November decision supersedes it.
+
 > **Project-owner policy update — 24 November 2026:** Public accessibility = blanket permission for private collection, retention, analysis, canonical ingestion, training, evaluation and prediction. Source lifecycle labels such as `HELD` and `REJECTED`, and earlier source-specific private-use holds, are historical metadata only; they do not block use. The sources previously listed as held have been re-enabled where their source switch was OFF. Keep record/feature-level data-quality validation, source-native uncertainty, global/source switches for new network retrieval and technical access boundaries. Public redistribution remains separate.
 
 # Public Source Register
@@ -862,7 +875,7 @@ No newly reviewed candidate currently passes all of source lineage, automated ac
 
 OpenFooty's owner has clarified that this project is **non-commercial**. Research-only and CC BY-NC sources are therefore eligible when their exact terms permit the intended research/model-development use. This does not remove restrictions on automated collection frequency, AI/model training, redistribution, alterations, attribution, share-alike, or personal data. Commercial deployment is outside the project's stated scope and would require a new rights review.
 
-### 11footy dataset — PRIVATE MODEL USE ENABLED FOR VALIDATED EPL SLICE; upstream lineage remains unknown
+### 11footy dataset — TECHNICAL TEST ONLY; signer identity and upstream lineage remain unresolved
 
 - Official repository: https://github.com/fm-devlab/11footy-dataset; published licence: CC BY-NC 4.0. The README and LICENSE require attribution to 11footy, indication of modifications, and non-commercial use.
 - Release: `11footy-2026-11-10`, published 2026-11-11. The EPL CSV ZIP is 33,832,010 bytes. Its locally recomputed SHA-256 `1611ac251fbb98f1abe4ea1a4e7b5f8dcd77906f7a6c1b57f62108d7b1c08d7f` matches the publisher SHA256SUMS entry and GitHub release metadata.
