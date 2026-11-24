@@ -232,7 +232,7 @@ jobs:
           result = json.loads(Path("diagnostics/openligadb_laliga_openfootball_reconciliation_2026-11-24.json").read_text())
           keys = [
               "provider_rows", "reference_rows", "pairing_and_date_match_rows",
-              "pairing_date_mismatch_rows", "provider_only_pairing_rows",
+              "pairing_date_mismatch_rows", "date_only_reference_disagreement_rows", "provider_only_pairing_rows",
               "reference_only_pairings", "explicit_reference_kickoff_rows",
               "explicit_kickoff_match_rows", "explicit_kickoff_mismatch_rows",
               "reference_date_only_match_rows",
