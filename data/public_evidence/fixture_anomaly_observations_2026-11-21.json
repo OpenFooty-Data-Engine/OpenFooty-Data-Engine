@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "Public-source observations for sampled temporal-status anomalies and targeted broad schedule/publisher checks. Expanded on 21 November 2026 with twenty-two additional fixtures from official club, association and competition schedules and corroborating local reporting; updated on 24 November 2026 with the official FPF match record for AD Camacha vs CD Cinfães. No provider-independence claim is made. Added the official FPF/club evidence for SC Covilhã vs Lusitano Ginásio Clube on 24 November 2026. Added official AF Braga evidence for Santiago Mascotelos vs FC Marinhas on 24 November 2026. Added official AF Algarve evidence for Lusitano FC VRSA vs GD Lagoa on 24 November 2026. Added official AF Setúbal withdrawal evidence for Paio Pires FC U16 vs Charneca U16 on 24 November 2026.",
+  "description": "Public-source observations for sampled temporal-status anomalies and targeted broad schedule/publisher checks. Expanded on 21 November 2026 with twenty-two additional fixtures from official club, association and competition schedules and corroborating local reporting; updated on 24 November 2026 with the official FPF match record for AD Camacha vs CD Cinfães. No provider-independence claim is made. Added the official FPF/club evidence for SC Covilhã vs Lusitano Ginásio Clube on 24 November 2026. Added official AF Braga evidence for Santiago Mascotelos vs FC Marinhas on 24 November 2026. Added official AF Algarve evidence for Lusitano FC VRSA vs GD Lagoa on 24 November 2026. Added official AF Setúbal withdrawal evidence for Paio Pires FC U16 vs Charneca U16 on 24 November 2026. Added official FFERJ match-centre evidence for Botafogo U20 vs Vasco da Gama U20 on 24 November 2026.",
   "cases": [
     {
       "fixture": {
@@ -7894,6 +7894,180 @@
               "event_context": {
                 "status": "not_assessed",
                 "reason": "The AFS withdrawal notice applies to the club's participation in the competition but does not itself identify the 21-Nov fixture; the separate official schedule supplies the event identity."
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "Botafogo U20",
+        "away_team_name": "Vasco da Gama U20",
+        "tournament_name": "U20 Carioca, Série A, Playoffs",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "fferj-official",
+              "source_family_id": "unresolved:fferj",
+              "independence_status": "unknown",
+              "url": "https://www.fferj.com.br/partidas/6537",
+              "retrieved_at_utc": "2026-11-24T20:48:40.687Z",
+              "observed_value": "S.A.F Botafogo",
+              "observation_note": "Official FFERJ match centre uses the SAF club label; the provider uses Botafogo U20.",
+              "event_context": {
+                "competition": "Estadual · Série A · Sub-20 · 2026",
+                "competition_alias_basis": "FFERJ labels the event Estadual, Série A, Sub-20, 2026; the provider uses U20 Carioca, Série A, Playoffs.",
+                "home_team": "S.A.F Botafogo",
+                "home_team_alias_basis": "The FFERJ match centre uses the SAF legal club label S.A.F Botafogo; the provider uses Botafogo U20.",
+                "away_team": "Vasco da Gama S.A.F",
+                "away_team_alias_basis": "The FFERJ match centre uses Vasco da Gama S.A.F; the provider uses Vasco da Gama U20.",
+                "kickoff_utc": "2026-11-21T18:00:00Z",
+                "event_identity_basis": "FFERJ official match ID 6537 identifies S.A.F Botafogo vs Vasco da Gama S.A.F at Nilton Santos on 21-Nov-2026 at 15:00 local time; the official report confirms the Carioca Sub-20 final first leg."
+              }
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "fferj-official",
+              "source_family_id": "unresolved:fferj",
+              "independence_status": "unknown",
+              "url": "https://www.fferj.com.br/partidas/6537",
+              "retrieved_at_utc": "2026-11-24T20:48:40.687Z",
+              "observed_value": "Vasco da Gama S.A.F",
+              "observation_note": "Official FFERJ match centre uses the SAF club label; the provider uses Vasco da Gama U20.",
+              "event_context": {
+                "competition": "Estadual · Série A · Sub-20 · 2026",
+                "competition_alias_basis": "FFERJ labels the event Estadual, Série A, Sub-20, 2026; the provider uses U20 Carioca, Série A, Playoffs.",
+                "home_team": "S.A.F Botafogo",
+                "home_team_alias_basis": "The FFERJ match centre uses the SAF legal club label S.A.F Botafogo; the provider uses Botafogo U20.",
+                "away_team": "Vasco da Gama S.A.F",
+                "away_team_alias_basis": "The FFERJ match centre uses Vasco da Gama S.A.F; the provider uses Vasco da Gama U20.",
+                "kickoff_utc": "2026-11-21T18:00:00Z",
+                "event_identity_basis": "FFERJ official match ID 6537 identifies S.A.F Botafogo vs Vasco da Gama S.A.F at Nilton Santos on 21-Nov-2026 at 15:00 local time; the official report confirms the Carioca Sub-20 final first leg."
+              }
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "fferj-official",
+              "source_family_id": "unresolved:fferj",
+              "independence_status": "unknown",
+              "url": "https://www.fferj.com.br/partidas/6537",
+              "retrieved_at_utc": "2026-11-24T20:48:40.687Z",
+              "observed_value": "Estadual · Série A · Sub-20 · 2026",
+              "observation_note": "The official FFERJ competition label corresponds to the provider's U20 Carioca Série A playoff fixture.",
+              "event_context": {
+                "competition": "Estadual · Série A · Sub-20 · 2026",
+                "competition_alias_basis": "FFERJ labels the event Estadual, Série A, Sub-20, 2026; the provider uses U20 Carioca, Série A, Playoffs.",
+                "home_team": "S.A.F Botafogo",
+                "home_team_alias_basis": "The FFERJ match centre uses the SAF legal club label S.A.F Botafogo; the provider uses Botafogo U20.",
+                "away_team": "Vasco da Gama S.A.F",
+                "away_team_alias_basis": "The FFERJ match centre uses Vasco da Gama S.A.F; the provider uses Vasco da Gama U20.",
+                "kickoff_utc": "2026-11-21T18:00:00Z",
+                "event_identity_basis": "FFERJ official match ID 6537 identifies S.A.F Botafogo vs Vasco da Gama S.A.F at Nilton Santos on 21-Nov-2026 at 15:00 local time; the official report confirms the Carioca Sub-20 final first leg."
+              }
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "fferj-official",
+              "source_family_id": "unresolved:fferj",
+              "independence_status": "unknown",
+              "url": "https://www.fferj.com.br/partidas/6537",
+              "retrieved_at_utc": "2026-11-24T20:48:40.687Z",
+              "observed_value": "Federação de Futebol do Estado do Rio de Janeiro official match centre; Nilton Santos, Rio de Janeiro, Brazil",
+              "observation_note": "The official state federation match centre identifies the fixture in Rio de Janeiro, Brazil.",
+              "event_context": {
+                "competition": "Estadual · Série A · Sub-20 · 2026",
+                "competition_alias_basis": "FFERJ labels the event Estadual, Série A, Sub-20, 2026; the provider uses U20 Carioca, Série A, Playoffs.",
+                "home_team": "S.A.F Botafogo",
+                "home_team_alias_basis": "The FFERJ match centre uses the SAF legal club label S.A.F Botafogo; the provider uses Botafogo U20.",
+                "away_team": "Vasco da Gama S.A.F",
+                "away_team_alias_basis": "The FFERJ match centre uses Vasco da Gama S.A.F; the provider uses Vasco da Gama U20.",
+                "kickoff_utc": "2026-11-21T18:00:00Z",
+                "event_identity_basis": "FFERJ official match ID 6537 identifies S.A.F Botafogo vs Vasco da Gama S.A.F at Nilton Santos on 21-Nov-2026 at 15:00 local time; the official report confirms the Carioca Sub-20 final first leg."
+              }
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "fferj-official",
+              "source_family_id": "unresolved:fferj",
+              "independence_status": "unknown",
+              "url": "https://www.fferj.com.br/partidas/6537",
+              "retrieved_at_utc": "2026-11-24T20:48:40.687Z",
+              "observed_value": "Saturday 21/11/2026, 15:00, Nilton Santos",
+              "observation_note": "Rio de Janeiro used BRT (UTC−03:00) on 21-Nov-2026; 15:00 local equals 18:00 UTC, exactly matching the provider timestamp.",
+              "event_context": {
+                "competition": "Estadual · Série A · Sub-20 · 2026",
+                "competition_alias_basis": "FFERJ labels the event Estadual, Série A, Sub-20, 2026; the provider uses U20 Carioca, Série A, Playoffs.",
+                "home_team": "S.A.F Botafogo",
+                "home_team_alias_basis": "The FFERJ match centre uses the SAF legal club label S.A.F Botafogo; the provider uses Botafogo U20.",
+                "away_team": "Vasco da Gama S.A.F",
+                "away_team_alias_basis": "The FFERJ match centre uses Vasco da Gama S.A.F; the provider uses Vasco da Gama U20.",
+                "kickoff_utc": "2026-11-21T18:00:00Z",
+                "event_identity_basis": "FFERJ official match ID 6537 identifies S.A.F Botafogo vs Vasco da Gama S.A.F at Nilton Santos on 21-Nov-2026 at 15:00 local time; the official report confirms the Carioca Sub-20 final first leg."
+              }
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "adjudication": "scheduled",
+          "evidence": [
+            {
+              "source_id": "fferj-official",
+              "source_family_id": "unresolved:fferj",
+              "independence_status": "unknown",
+              "url": "https://www.fferj.com.br/partidas/6537",
+              "retrieved_at_utc": "2026-11-24T20:48:40.687Z",
+              "observed_value": "Final: S.A.F Botafogo 0–1 Vasco da Gama S.A.F; 21-Nov-2026 at 15:00 local.",
+              "observation_note": "The provider snapshot was captured on 20-Nov-2026 at 19:15:07Z, before the 21-Nov 18:00 UTC kickoff. Its notstarted status was correct at snapshot time; the official match centre later records completion.",
+              "event_context": {
+                "competition": "Estadual · Série A · Sub-20 · 2026",
+                "competition_alias_basis": "FFERJ labels the event Estadual, Série A, Sub-20, 2026; the provider uses U20 Carioca, Série A, Playoffs.",
+                "home_team": "S.A.F Botafogo",
+                "home_team_alias_basis": "The FFERJ match centre uses the SAF legal club label S.A.F Botafogo; the provider uses Botafogo U20.",
+                "away_team": "Vasco da Gama S.A.F",
+                "away_team_alias_basis": "The FFERJ match centre uses Vasco da Gama S.A.F; the provider uses Vasco da Gama U20.",
+                "kickoff_utc": "2026-11-21T18:00:00Z",
+                "event_identity_basis": "FFERJ official match ID 6537 identifies S.A.F Botafogo vs Vasco da Gama S.A.F at Nilton Santos on 21-Nov-2026 at 15:00 local time; the official report confirms the Carioca Sub-20 final first leg."
+              }
+            },
+            {
+              "source_id": "fferj-official",
+              "source_family_id": "unresolved:fferj",
+              "independence_status": "unknown",
+              "url": "https://www.fferj.com.br/noticias/meninos-da-colina-saem-na-frente-na-decisao-do-carioca-sub-20",
+              "retrieved_at_utc": "2026-11-24T20:48:40.687Z",
+              "observed_value": "FFERJ report published 21-Nov-2026 at 18:17: Vasco beat Botafogo 1–0 in the first leg of the Carioca Sub-20 final.",
+              "observation_note": "The federation's match report independently within the same FFERJ publisher family confirms the fixture and completed result.",
+              "event_context": {
+                "competition": "Estadual · Série A · Sub-20 · 2026",
+                "competition_alias_basis": "FFERJ labels the event Estadual, Série A, Sub-20, 2026; the provider uses U20 Carioca, Série A, Playoffs.",
+                "home_team": "S.A.F Botafogo",
+                "home_team_alias_basis": "The FFERJ match centre uses the SAF legal club label S.A.F Botafogo; the provider uses Botafogo U20.",
+                "away_team": "Vasco da Gama S.A.F",
+                "away_team_alias_basis": "The FFERJ match centre uses Vasco da Gama S.A.F; the provider uses Vasco da Gama U20.",
+                "kickoff_utc": "2026-11-21T18:00:00Z",
+                "event_identity_basis": "FFERJ official match ID 6537 identifies S.A.F Botafogo vs Vasco da Gama S.A.F at Nilton Santos on 21-Nov-2026 at 15:00 local time; the official report confirms the Carioca Sub-20 final first leg."
               }
             }
           ]
