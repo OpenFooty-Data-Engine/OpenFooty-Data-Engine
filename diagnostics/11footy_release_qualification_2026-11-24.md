@@ -39,7 +39,7 @@ These are blocking rights/provenance gates; integrity verification does not auth
 - Preserve NULL/unknown values; do not impute missing values as zero.
 - Exclude `player_absences.csv` and other personal-data-heavy player tables from the initial feature set.
 - Use upcoming fixtures only after row-level kickoff/status validation against a current fixture source. The parser marks every scheduled row for review and none as prediction-ready. The parser currently marks all scheduled rows for review and zero future rows prediction-ready.
-- The publisher's CC BY-NC 4.0 licence is non-commercial. The blanket project policy does not create commercial-use or public-redistribution rights.
+- The publisher's CC BY-NC 4.0 licence is non-commercial. No blanket permission is inferred; upstream lineage and signer identity remain unresolved, and commercial use or public redistribution is not authorized.
 
 ## Implementation status
 
