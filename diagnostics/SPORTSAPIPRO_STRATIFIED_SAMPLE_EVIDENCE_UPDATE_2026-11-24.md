@@ -34,3 +34,16 @@ The FPF match page and news report are from the **same publisher family**. They 
 - The existing 68-case private artifact is not retroactively changed. The push-triggered offline audit must produce a new artifact before updated aggregate counts are claimed.
 - No provider/API requests were made.
 - `canonical_ingestion=false`; `model_use_authorized=false`; no training, predictions or model-weight changes.
+
+ 
+## Second official-source case — SC Covilhã vs Lusitano Ginásio Clube
+
+The public evidence packet now also includes sample event `16560232`:
+
+- Provider row: SC Covilhã vs Lusitano Ginásio Clube; Liga 3, Group B; `2026-11-21T16:00:00Z`; status `notstarted` at the frozen 20-Nov snapshot.
+- Official FPF match report: https://www.fpf.pt/pt/News/Todas-as-not%C3%ADcias/Not%C3%ADcia/news/58853
+- Official Sporting da Covilhã preview: https://sportingdacovilha.com/pt/noticias/proximo-encontro-3/
+
+The FPF report confirms SC Covilhã 1–2 Lusitano GC in round 14 of Liga 3 Placard, Série B, at Estádio José Santos Pinto. The club preview published 15 November gives the same opponent, date and venue at 16:00. Covilhã is on mainland Portugal time (UTC+00:00), so the kickoff is exactly 16:00 UTC.
+
+Field outcomes: home `match`; away `alias_only` (Lusitano GC vs Lusitano Ginásio Clube); competition `alias_only` (Liga 3 Placard / Série B vs Liga 3 / Group B); country `match`; kickoff UTC `match`; status `match` with `scheduled` adjudication at the 20-Nov snapshot. FPF and the club are distinct publishers, but technical upstream independence remains unknown for both. No independent-source credit is awarded.
