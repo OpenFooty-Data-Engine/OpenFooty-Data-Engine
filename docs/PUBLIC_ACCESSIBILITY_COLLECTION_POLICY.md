@@ -52,7 +52,9 @@ The global and per-source ON/OFF switches control new network retrieval only. Th
 
 - **OpenLigaDB:** private internal collection, retention, canonical ingestion, analytics, training, evaluation and prediction are approved under ODbL 1.0 for the data, subject to attribution and share-alike conditions if a modified database is publicly distributed. API access is separately subject to fair-use polling, caching, staggered requests, a meaningful User-Agent and backoff. Public raw-database redistribution and commercial deployment are not approved by this project. See [ODbL licence](https://openligadb.de/en/license) and [API terms](https://openleaguedb.net/en/terms-of-use).
 - **OpenFootball football.json:** private collection, retention, canonical ingestion, analytics, training, evaluation and prediction are approved under its published CC0 1.0 dedication. Public release and commercial deployment remain separate project decisions. See [licence](https://github.com/openfootball/football.json/blob/master/LICENSE.md).
-- **Other sources:** no collection, retention, canonical ingestion or model use is approved unless their exact source terms and upstream lineage support the relevant activity. A public release notice or source switch is not enough.
+- **SportsAPI Pro:** bounded private audit/quarantine retention is approved within the documented request limits; upstream provider identity and row-level lineage remain unresolved. Canonical ingestion, analytics, training, evaluation, prediction, redistribution and commercial use are not approved.
+- **Open-matchday and 11footy:** bounded technical evaluation only; their source switches are OFF and no new collection or durable retention is approved while upstream rights/lineage remain unresolved.
+- **Other sources:** no collection, retention, canonical ingestion or model use is approved unless their exact source terms and upstream lineage support the relevant activity. TheSportsDB is rejected under the strict no-key project constraint. A public release notice or source switch is not enough.
 
 ## Data quality remains a separate gate
 
