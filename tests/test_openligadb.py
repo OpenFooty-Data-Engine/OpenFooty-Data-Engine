@@ -388,6 +388,6 @@ def test_correction_overlay_can_adjudicate_halftime_without_rewriting_full_time(
     assert result["model_feature_quality_flags"] == []
     assert result["half_time_score"] is None
     assert result["result_quality_flags"] == [
-        "conflicting_duplicate_result_kind:HalfTime",
         "duplicate_result_kind:HalfTime",
+        "conflicting_duplicate_result_kind:HalfTime",
     ]
