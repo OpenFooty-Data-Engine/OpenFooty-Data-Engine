@@ -10,7 +10,13 @@
     "kickoff_officially_corrected": 1,
     "completed": 198,
     "score_model_feature_corrections": 2,
-    "identity_quarantined_team356_rows": 8
+    "identity_quarantined_team356_rows": 8,
+    "lifecycle_flags_aligned": 396,
+    "lifecycle_mismatches": 0,
+    "postponed": 0,
+    "cancelled": 0,
+    "extra_time_result_rows": 0,
+    "penalty_result_rows": 0
   },
   "competitions": {
     "ucl": {
@@ -187,5 +193,64 @@
     ],
     "raw_provider_observations_modified": false
   },
-  "publication_note": "The row-level manifest contains identifiers, outcomes, source URLs and payload hashes only. It does not reproduce the underlying third-party fixture or result datasets. OpenMatchday was consulted only as a private non-commercial corroborating source; no dataset rows are redistributed."
+  "publication_note": "The row-level manifest contains identifiers, outcomes, source URLs and payload hashes only. It does not reproduce the underlying third-party fixture or result datasets. OpenMatchday was consulted only as a private non-commercial corroborating source; no dataset rows are redistributed.",
+  "roster_and_lifecycle": {
+    "ucl": {
+      "provider_rows": 144,
+      "provider_unique_team_ids": 36,
+      "provider_unique_team_names": 36,
+      "provider_unique_ordered_pairs": 144,
+      "provider_finished_counts": {
+        "true": 72,
+        "false": 72
+      },
+      "reference_rows": 144,
+      "reference_unique_team_ids": 36,
+      "reference_unique_team_names": 36,
+      "identities_aligned": 35,
+      "identity_mismatches": 1,
+      "reference_lifecycle_status_counts": {
+        "STATUS_FULL_TIME": 72,
+        "STATUS_SCHEDULED": 72
+      }
+    },
+    "uel": {
+      "provider_rows": 144,
+      "provider_unique_team_ids": 36,
+      "provider_unique_team_names": 36,
+      "provider_unique_ordered_pairs": 144,
+      "provider_finished_counts": {
+        "true": 72,
+        "false": 72
+      },
+      "reference_rows": 144,
+      "reference_unique_team_ids": 36,
+      "reference_unique_team_names": 36,
+      "identities_aligned": 36,
+      "identity_mismatches": 0,
+      "reference_lifecycle_status_counts": {
+        "STATUS_FULL_TIME": 72,
+        "STATUS_SCHEDULED": 72
+      }
+    },
+    "uecl": {
+      "provider_rows": 108,
+      "provider_unique_team_ids": 36,
+      "provider_unique_team_names": 36,
+      "provider_unique_ordered_pairs": 108,
+      "provider_finished_counts": {
+        "true": 54,
+        "false": 54
+      },
+      "reference_rows": 108,
+      "reference_unique_team_ids": 36,
+      "reference_unique_team_names": 36,
+      "identities_aligned": 36,
+      "identity_mismatches": 0,
+      "reference_lifecycle_status_counts": {
+        "STATUS_FULL_TIME": 54,
+        "STATUS_SCHEDULED": 54
+      }
+    }
+  }
 }
