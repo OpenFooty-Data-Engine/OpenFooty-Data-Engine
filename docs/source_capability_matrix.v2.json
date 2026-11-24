@@ -1821,7 +1821,7 @@
       "source_id": "openligadb",
       "source_type": "independently_maintained_community_match_database",
       "control": {
-        "enabled": true,
+        "enabled": false,
         "status": "DOWNSTREAM_USE_APPROVED",
         "rights_status": "ODBL_1_0_DATA_LICENSE_AND_API_FAIR_USE_TERMS_REVIEWED",
         "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. No per-source operation allowlist or HELD/REJECTED/QUARANTINE_ONLY/TECHNICAL_TEST_ONLY label blocks private use. Source switches gate new network retrieval only; they do not block offline use of retained data. Activity-permission and model_readiness flags are informational, not private-use gates. Do not bypass technical access controls. Public redistribution and commercial use remain separate. ODbL 1.0; preserve attribution and share-alike if a modified database is publicly redistributed. API fair-use conditions include caching, staggered requests, a meaningful User-Agent and backoff.",
@@ -1935,7 +1935,7 @@
       "implementation": {
         "adapter": "Multi-competition JSON collector with raw SHA-256 preservation and normalized fixture/result/goal records",
         "qualification": "Five live endpoints validated; one event reconciled against UEFA",
-        "collection": "Quarantine only",
+        "collection": "RETIRED_FOR_NEW_NETWORK_COLLECTION_2026-11-25; historical observations and correction overlays retained for audit only.",
         "canonical_ingestion": false,
         "status": "DOWNSTREAM_USE_APPROVED"
       },
@@ -1957,12 +1957,9 @@
         "reason": "Private use is covered by the blanket project rule; source switches gate retrieval only and record-level quality determines usable rows."
       },
       "next_evidence": [
-        "Run hourly quarantine collection and compare raw hashes/freshness",
-        "Reconcile 100 completed matches and 100 future fixtures against official league/UEFA sources",
-        "Investigate Bundesliga 82 finished vs 87 non-empty result arrays",
-        "Track result/goal completeness by competition",
-        "Resolve whether SportsAPI Pro consumes OpenLigaDB before counting provider independence",
-        "Do not promote to canonical/model use before acceptance gates pass"
+        "Do not schedule or run new OpenLigaDB collection.",
+        "Retain all existing provider observations, IDs, hashes and model-feature corrections unchanged.",
+        "Only reconsider if a future independent quality audit establishes sustained identity, kickoff, score and lifecycle reliability across target competitions."
       ],
       "evidence_refs": [
         "https://openligadb.de/en/license",
