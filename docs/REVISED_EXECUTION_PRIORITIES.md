@@ -1,6 +1,6 @@
 # Revised execution priorities
 
-> **Current queue as of 24 November 2026:** Priority 0 (11footy private-use qualification) is complete for the validated EPL slice. **Priority 1 — OpenLigaDB integrity defects** is now active. Historical checkpoints below remain for audit history; this top-level queue governs current work.
+> **Current queue as of 24 November 2026:** Layer 4 remains IN PROGRESS. The 11footy EPL release remains QUARANTINE_ONLY; its signer identity/upstream rights are unresolved and model-readiness flags are false. **Priority 1 — OpenLigaDB integrity defects** remains active. Historical policy notes below are audit history and do not override the current no-quarantine-promotion gate.
 
 **Status:** Approved current execution order.  
 **Baseline:** `PROJECT_GUIDELINES.md` and the 12-layer roadmap.  
@@ -8,7 +8,7 @@
 
 ## Current project rule
 
-**Public accessibility = blanket permission** for private collection, retention, analysis, canonical ingestion, model training, evaluation and prediction. No per-source operation allowlist is required, and HELD/REJECTED/TECHNICAL_TEST_ONLY lifecycle labels do not block private use. Global/per-source ON/OFF switches gate new network retrieval only; they do not block offline use of retained data. Normal technical access boundaries and request limits must be respected. Data quality is handled at record/feature level: preserve missing values and uncertainty, and exclude only records that fail the specific operation's minimum data requirements. Public redistribution and commercial use remain separate from this private-use rule.
+**Current Layer 4 override (24 November 2026):** public accessibility alone is not a licence or data-readiness approval. Source lifecycle gates are enforced; TECHNICAL_TEST_ONLY is qualification-only, QUARANTINE_ONLY cannot enter canonical ingestion/training/prediction, and COLLECTION_APPROVED is collection-only. Training/evaluation/prediction require DOWNSTREAM_USE_APPROVED plus the corresponding model_readiness flag. Canonical ingestion and redistribution require separate explicit authorization.
 
 ## Execution principles
 
@@ -20,7 +20,7 @@
 6. Retain hashes, timestamps, parser versions, denominators, exceptions and GitHub-accessible reports.
 7. Preserve the model's agreed weights; evaluate calibration before changing them.
 
-## Priority 0 — 11footy EPL private-use qualification
+## Priority 0 — 11footy remains quarantined pending rights and readiness
 
 **Tracking issue:** [#139](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/139)  
 **Status: COMPLETE for private model use**
@@ -32,7 +32,7 @@ Evidence is recorded in [the 24 November qualification report](../diagnostics/11
 - No duplicate match IDs/natural keys, malformed CSV rows, invalid UTC kickoffs or missing critical match fields. Seven tested match-ID foreign-key relationships had zero orphans.
 - Current 2026/27 EPL slice: 380 matches (100 played, 280 scheduled). All 380 pairings match OpenLigaDB; all 100 played kickoffs match; 99/100 scores match. The one OpenLigaDB score conflict (Bournemouth 2-2 Brentford versus 2-1) is resolved by the official Premier League page in favour of 2-2.
 - Eleven upcoming fixtures for 23–29 November matched the official Premier League pairings and GMT kickoffs 11/11.
-- All configured publicly accessible sources are enabled for private model use; source switches gate network retrieval only, and model-readiness fields are informational compatibility metadata rather than permission gates. 11footy's validated EPL slice is available for private model use; lifecycle labels are not permission holds.
+- 11footy remains QUARANTINE_ONLY. Its release archive integrity is documented, but signer identity, upstream lineage and layer-level rights remain unresolved. model_readiness.training=false and model_readiness.prediction=false; no canonical ingestion, training or prediction is permitted.
 
 **Recorded limitations, not private-use holds:** the signing key identity is not independently authenticated; two release assets (`track-record.csv.gz`, `track-record.db`) are absent from the checksum manifest; upstream table/layer lineage is unknown; only one release is available; nine scheduled rows are past-dated and 21 future kickoff instants differ from OpenLigaDB. The publisher's CC BY-NC 4.0 licence remains non-commercial. Exclude `player_absences` and personal-data-heavy tables from the initial model feature set. A bounded archive parser is still an implementation task; no model weights were changed and no training/prediction run was performed by the qualification workflow.
 
@@ -51,7 +51,7 @@ Evidence is recorded in [the 24 November qualification report](../diagnostics/11
 
 **Tracking issue:** [#11](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/11)
 
-Inspect real endpoint/data coverage, source identity, freshness, rate limits and row-level lineage; run bounded collection through normal public access paths and reconcile a sample. Public accessibility already grants private-use permission; no separate source-by-source permission approval is required solely for private model use. Distinguish a genuinely independent provider from another mirror or repository in an existing source family.
+Inspect source-native licence/terms, upstream lineage, freshness, timezone/status fields, rate limits and row-level provenance before any request. Public accessibility alone does not grant reuse or retention rights. Distinguish a genuinely independent provider from another mirror or repository in an existing source family.
 
 **Gate:** Do not claim independent corroboration or award coverage credit until stable identity, useful coverage, freshness and data quality are evidenced. This is an evidence-quality distinction, not a private-use permission hold.
 
