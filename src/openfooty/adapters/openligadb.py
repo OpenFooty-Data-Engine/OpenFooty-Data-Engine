@@ -639,6 +639,12 @@ class OpenLigaDBAdapter:
             and row["model_feature_kickoff_utc"] != row["kickoff_utc"]
             for row in persisted_model_feature_rows
         )
+        bundesliga_kickoff_correction_count = sum(
+            row["league_shortcut"] == "bl1"
+            and bool(row["model_feature_kickoff_utc"])
+            and row["model_feature_kickoff_utc"] != row["kickoff_utc"]
+            for row in persisted_model_feature_rows
+        )
         worldcup_feature_summary = summarize_worldcup_model_features(
             persisted_model_feature_rows
         )
@@ -701,6 +707,7 @@ class OpenLigaDBAdapter:
             "model_feature_corrections_applied": corrected_feature_count,
             "provider_correction_rows_persisted": provider_correction_count,
             "laliga_scheduled_kickoff_corrections_persisted": laliga_kickoff_correction_count,
+            "bundesliga_kickoff_corrections_persisted": bundesliga_kickoff_correction_count,
             "worldcup_model_feature_summary": worldcup_feature_summary,
             "prediction_ready": False,
             "result_verification_status": "unverified",
