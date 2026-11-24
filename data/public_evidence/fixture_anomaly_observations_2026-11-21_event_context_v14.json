@@ -9887,14 +9887,8 @@
               "observed_value": "AF Setúbal Nota Informativa n.º 091, dated 12-Nov-2026: Paio Pires Futebol Clube withdrew from Campeonato Elite Sub-16 for 2026/27.",
               "observation_note": "The withdrawal notice predates the provider snapshot on 20-Nov and supersedes the earlier season schedule for participation status. This supports the provider's canceled status; it does not claim the match was played.",
               "event_context": {
-                "competition": "Campeonato Elite Sub-16",
-                "competition_alias_basis": "AF Setúbal's official competition title Campeonato Elite Sub-16 corresponds to the provider's U16 AFS Divisão Elite Setúbal.",
-                "home_team": "Paio Pires FC",
-                "home_team_alias_basis": "The official schedule lists Paio Pires FC; the provider adds the U16 age-group suffix.",
-                "away_team": "Charneca Caparica FC",
-                "away_team_alias_basis": "The official schedule lists Charneca Caparica FC; the provider shortens this to Charneca U16.",
-                "kickoff_utc": "2026-11-21T15:00:00Z",
-                "event_identity_basis": "AF Setúbal's season schedule lists fixture 125.00.062.0 as Paio Pires FC vs Charneca Caparica FC on 21-Nov-2026 at 15:00 at Estádio Vale d'Abelha."
+                "status": "not_assessed",
+                "reason": "The AFS withdrawal notice applies to the club's participation in the competition but does not itself identify the 21-Nov fixture; the separate official schedule supplies the event identity."
               }
             }
           ]
