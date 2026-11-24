@@ -145,7 +145,7 @@ A read-only review of the repeat-collection artifact selected five completed Pre
 - Bundesliga: 5/5 additional scores agreed.
 - Detailed provider-native match IDs, kickoff timestamps, scores, official references, and methodology: [OPENLIGADB_OFFICIAL_SCORE_SPOTCHECK_2026-11-17.md](OPENLIGADB_OFFICIAL_SCORE_SPOTCHECK_2026-11-17.md).
 - This is a small systematic spot-check, not a random sample or full-season validation. It does not establish all fixture pairings, kickoff instants, source freshness, or correction reliability.
-- The previously documented AFC Bournemouth vs Brentford conflict (OpenLigaDB 2-1 vs official 2-2) remains unresolved and must remain held. The ten additional agreements do not erase that conflict.
+- The previously documented AFC Bournemouth vs Brentford conflict (OpenLigaDB 2-1 vs official 2-2) remains unresolved and must retain its source-specific conflict annotation. The ten additional agreements do not erase that conflict.
 
 Decision unchanged: OpenLigaDB remains `probe_only`; all observations stay quarantined. Private training and prediction are permitted by project policy. This score spot-check does not validate all rows or establish dataset-wide accuracy; preserve conflicts and evaluate the relevant score feature at row level.
 
