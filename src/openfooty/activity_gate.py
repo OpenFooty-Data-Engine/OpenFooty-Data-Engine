@@ -17,6 +17,7 @@ SUPPORTED_ACTIVITIES = {
     "redistribution",
     "analytics",
     "prediction",
+    "evaluation",
     "noncommercial_research",
 }
 
