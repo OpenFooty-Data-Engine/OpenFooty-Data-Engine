@@ -1,7 +1,7 @@
 # Priority 1 — OpenLigaDB integrity completion report
 
 **Report date:** 24 November 2026  
-**Status:** Internally actionable integrity and reconciliation work completed. Remaining data-availability gaps are explicitly recorded as external dependencies; no missing values have been fabricated.
+**Status: IN PROGRESS.** Issue #77 (La Liga fixture identity) is complete and closed. Issues #88 (La Liga kickoff verification) and #115 (expanded competition reconciliation) remain open. This report records completed sub-work; it does not declare Priority 1 complete.
 
 ## 1. Premier League result corrections
 
