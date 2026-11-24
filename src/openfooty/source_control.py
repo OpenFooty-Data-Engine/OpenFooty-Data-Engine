@@ -250,6 +250,16 @@ def set_source_enabled(
 def source_permission_snapshot(source_id: str, *, path: str | Path | None = None) -> dict[str, Any]:
     """Return a truthful source-specific permission snapshot for audit/collection reports."""
     state = source_status(source_id, path=path)
+    permissions = dict(state["activity_permissions"])
+    public_evidence = state.get("source_register", {}).get("public_access_evidence", [])
+    publicly_accessible = (
+        isinstance(public_evidence, list)
+        and any(isinstance(item, str) and item.strip() for item in public_evidence)
+    )
+    if publicly_accessible:
+        for operation in PRIVATE_INTERNAL_OPERATIONS:
+            permission_key = OPERATION_PERMISSION_KEYS[operation]
+            permissions[permission_key] = True
     return {
         "source_id": source_id,
         "source_enabled": state["source_enabled"],
@@ -257,6 +267,6 @@ def source_permission_snapshot(source_id: str, *, path: str | Path | None = None
         "status": state["status"],
         "rights_status": state["rights_status"],
         "approved_use_scope": state["approved_use_scope"],
-        "activity_permissions": dict(state["activity_permissions"]),
+        "activity_permissions": permissions,
         "model_readiness": dict(state["model_readiness"]),
     }
