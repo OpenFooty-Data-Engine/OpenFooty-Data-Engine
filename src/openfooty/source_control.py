@@ -13,6 +13,7 @@ NETWORK_OPERATIONS = {
 }
 OPERATION_PERMISSION_KEYS = {
     "discovery": "discovery",
+    "local_audit": "technical_evaluation",
     "qualification": "technical_evaluation",
     "technical_evaluation": "technical_evaluation",
     "collection": "collection_retention",
@@ -156,7 +157,7 @@ def _operation_block(state: dict[str, Any], operation: str) -> tuple[str, str] |
             f"The source-specific '{permission_key}' permission is false.",
         )
     status = state["status"]
-    if operation in {"qualification", "technical_evaluation", "live_probe", "reconciliation"} and status not in TECHNICAL_STATUSES:
+    if operation in {"local_audit", "qualification", "technical_evaluation", "live_probe", "reconciliation"} and status not in TECHNICAL_STATUSES:
         return (
             "SOURCE_STATUS_NOT_APPROVED",
             f"{state['source_id']} status {status} does not permit technical evaluation.",
