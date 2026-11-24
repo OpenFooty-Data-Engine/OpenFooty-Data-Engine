@@ -2,18 +2,23 @@
 
 ## Purpose
 
-This document defines **record/feature-level data quality checks** for training and prediction. It is not a source permission gate. Under OpenFooty's current project rule, public accessibility grants blanket permission for private collection, analysis, training, evaluation and prediction. No source lifecycle label, source-level `model_readiness` flag or per-source operation allowlist blocks private use.
+This gate combines **source-level permission** with **record/feature-level data quality**. Public accessibility alone is not model permission and does not make a quarantine source prediction-ready.
 
-## Source-level permission
+## Source-level eligibility
 
-- Publicly accessible sources may be used privately regardless of `HELD`, `REJECTED`, `QUARANTINE_ONLY` or `TECHNICAL_TEST_ONLY` labels.
-- Global/per-source ON/OFF switches control new network retrieval only; they do not block offline analysis of retained data.
-- `model_readiness.training` and `model_readiness.prediction` remain in configuration for compatibility/reporting, but the runtime does not use them as permission gates.
-- Public redistribution, resale, sublicensing and commercial release remain separate decisions and must respect applicable publisher terms.
+The runtime enforces these requirements before training or prediction:
+
+- Source status must be `COLLECTION_APPROVED` or `DOWNSTREAM_USE_APPROVED`.
+- The matching `model_readiness.training` or `model_readiness.prediction` flag must be true after this gate passes.
+- `QUARANTINE_ONLY`, `TECHNICAL_TEST_ONLY`, `HELD`, `REJECTED`, `DISCOVERED` and `ASSESSMENT_REQUIRED` sources are blocked from training and prediction by default.
+- Canonical ingestion separately requires `DOWNSTREAM_USE_APPROVED`.
+- A source retrieval switch being OFF does not by itself block offline use of already retained data, but it never overrides the model-readiness or canonical-ingestion gates.
+- Explicit user restrictions override the general public-accessibility default. OpenFootAPI and SportsEvents24 are not eligible for training or prediction.
 
 ## Per-record eligibility for training
 
 A played-match row can contribute to a feature only when:
+
 1. The fixture identity can be resolved (competition, season, home team, away team and source-native match ID).
 2. The match is explicitly completed/played, not merely `not finished=false` or an unknown state.
 3. The result fields required by the feature are present and internally consistent.
@@ -21,11 +26,11 @@ A played-match row can contribute to a feature only when:
 5. The feature's source layer is identified. Keep report/feed, summary/play-by-play/correction and tracked/commentary layers separate.
 6. The row does not violate chronological training boundaries or introduce target leakage.
 
-Rows that fail one feature may still be retained and used for other features. Do not reject an entire source because some rows are incomplete.
+Rows that fail one feature may still be retained and used for other features only where the source-level permission gate allows it. Do not reject an entire approved source because some rows are incomplete.
 
 ## Per-record eligibility for prediction
 
-A selected future fixture can be predicted only when its ordered home/away pairing, competition, season, kickoff instant and current lifecycle are sufficiently established. Use current fixture sources and reconcile conflicts. A source may still supply historical form, goals, strength-of-schedule or tactical features even when some of its future fixture rows are stale or ambiguous.
+A selected future fixture can be predicted only when its ordered home/away pairing, competition, season, kickoff instant and current lifecycle are sufficiently established. Use current fixture sources and reconcile conflicts. A source may still supply historical form, goals, strength-of-schedule or tactical features only if its source-level training/prediction gate is open.
 
 - Exclude postponed, cancelled, past-dated scheduled or lifecycle-unknown fixtures from the confirmed-future-fixture set until reconciled.
 - Do not infer a scheduled state from a provider's generic upcoming/not-finished bucket.
@@ -54,4 +59,4 @@ Every training/evaluation/prediction run should record:
 - feature-level coverage denominators and any source conflicts;
 - model version, unchanged/changed weight configuration, calibration metrics and evaluation window.
 
-**Decision rule:** private use is permitted; data quality is decided per record and feature. A source lifecycle label is never a substitute for row-level validation.
+**Decision rule:** both source-level permission and record/feature-level readiness must pass. A source lifecycle label or a green technical test is never a substitute for row-level validation.
