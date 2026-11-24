@@ -1,6 +1,6 @@
 # 11footy qualification controls
 
-Status: private model training, evaluation and prediction are permitted under the blanket public-access policy. The parser/adapter is being implemented; per-record and per-feature checks determine which observations are used.
+Status: private model training, evaluation and prediction are permitted under the blanket public-access policy. The EPL parser is implemented and has run successfully; per-record and per-feature checks determine which observations contribute.
 
 ## 1. Qualification boundary
 
@@ -56,7 +56,7 @@ Treat 11footy's xG as a third-party model output, not verified ground truth. Kee
 
 ## 4. Initial quarantine scope
 
-If integrity, provenance and data-quality gates permit a bounded inspection, begin with a single competition asset and exclude personal-data-heavy tables from the first pass.
+The first bounded parser handles the single EPL competition asset and reads only matches, teams, competitions and seasons into the normalized snapshot. The original archive is retained intact; personal-data-heavy tables are not emitted into the normalized output.
 
 Do not stage or expose `players`, `player_absences`, birth dates, current-club histories, or other personal-data fields in the initial trial. Player/absence data requires a separate documented necessity, privacy, provenance and data-minimization assessment.
 
@@ -75,15 +75,15 @@ Private model use is permitted by project policy. The parser preserves source-na
 
 A technical check passes only with retained evidence. Preserve unknown upstream lineage and the single-release freshness limitation; neither is a source-operation permission hold. Exclude only affected records/features from a model run when their specific quality requirements fail.
 
-## 6. Maintainer clarification questions
+## 6. Optional provenance and redistribution questions
 
-Request a table-by-table rights and provenance schedule identifying:
+No maintainer permission request is required for private model use under the project policy. If further upstream provenance or separate redistribution detail is needed later, document:
 
 - Original provider/publisher and endpoint or collection method for each data layer.
 - Whether each layer is first-party, licensed, compiled, derived, corrected, or manually curated.
 - The legal basis on which 11footy may redistribute each upstream layer under CC BY-NC 4.0.
 - Whether match reports, live feeds, player/lineup records, player absences, shot coordinates, xG, and corrections have different terms or restrictions.
-- Any restrictions that apply specifically to raw/derived redistribution, public release, or commercial republication. Private model training, feature extraction, evaluation and prediction are permitted by the OpenFooty project-owner policy once the Model Data Readiness Gate passes.
+- Any restrictions that apply specifically to raw/derived redistribution, public release, or commercial republication. These are separate from blanket private-use permission.
 - Any takedown, retention, privacy, territorial, or downstream redistribution restrictions.
 - The actual release cadence and evidence of at least one later release, including correction/update history.
 
@@ -96,10 +96,12 @@ As of 2026-11-24, after the one-time public release qualification run:
 - Repository documentation, licence text, schema, and Vesta data-format documentation have been inspected.
 - Release `11footy-2026-11-10` was downloaded twice by GitHub Actions. Latest run: [44360660655](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/actions/runs/44360660655), artifact 14453619765.
 - The original EPL archive is 33,832,010 bytes. Its SHA-256, `1611ac251fbb98f1abe4ea1a4e7b5f8dcd77906f7a6c1b57f62108d7b1c08d7f`, matches both GitHub release metadata and the publisher SHA256SUMS entry.
-- The detached OpenSSH signature is mathematically valid against the Ed25519 key pinned in the publisher's Vesta repository at commit `ec2ef14b0d74258d786266e26231bbcbca6d5efb`. Fingerprint: `SHA256:EVCaZvE/5gajykcbJc24NjdMRNi7N260ZDODL5549mA`. The key is publisher-declared and its commit is unsigned, so signer identity is not independently authenticated.
+- The detached OpenSSH signature verifies against the Ed25519 key pinned in the publisher's Vesta repository at commit `ec2ef14b0d74258d786266e26231bbcbca6d5efb`. Fingerprint: `SHA256:EVCaZvE/5gajykcbJc24NjdMRNi7N260ZDODL5549mA`. The key is publisher-declared and its commit is unsigned, so signer identity is not independently authenticated. The reusable workflow records this as `VALID_AGAINST_PUBLISHER_DECLARED_KEY_UNTRUSTED_IDENTITY`.
 - ZIP CRC and 26-table CSV structure passed: 9,880 matches across 26 seasons, 45 teams, 596,014 match events, 176,556 shots and 36,076 team-statistics rows. No duplicate match IDs/natural keys, invalid UTC kickoff values, missing critical match fields or orphan match IDs in seven tested relationships were found. Full evidence: `diagnostics/11footy_release_qualification_2026-11-24.json`.
-- The 2026/27 EPL slice contains 380 fixtures: 100 played and 280 scheduled. All 380 ordered pairings match the OpenLigaDB EPL season; 100/100 played kickoff instants match and 99/100 played scores match. The score difference is Bournemouth 2-2 Brentford in 11footy versus 2-1 in OpenLigaDB; the official Premier League match page reports 2-2. Eleven upcoming fixtures in the 23–29 November sample matched the official Premier League list 11/11. Twenty-one future kickoff instants differ from OpenLigaDB, and nine rows remain marked scheduled despite past dates as of 23 November; verify these rows individually before using them as prediction fixtures.
+- The parser emits 9,880 match records, 45 teams, one competition and 26 seasons. Duplicate match IDs/natural keys, unknown team IDs, unmapped seasons and played rows missing scores are all zero. It preserves source-native match IDs, UTC kickoff, status, archive SHA-256 and per-row hashes; it does not emit `player_absences`.
+- The 2026/27 EPL slice contains 380 fixtures: 100 played and 280 scheduled. All 380 ordered pairings match the OpenLigaDB EPL season; 100/100 played kickoff instants match and 99/100 played scores match. The score difference is Bournemouth 2-2 Brentford in 11footy versus 2-1 in OpenLigaDB; the official Premier League match page reports 2-2. Eleven upcoming fixtures in the 23–29 November sample matched the official Premier League list 11/11. Twenty-one future kickoff instants differ from OpenLigaDB.
+- In the parser run at 2026-11-24 00:47:47 UTC, 270 scheduled rows had future kickoffs, ten scheduled rows were already past-dated, and zero rows were marked prediction-ready. Reconcile future fixture rows individually before prediction.
 - Upstream row-level lineage remains unknown and only one public release is evidenced. Preserve these facts as provenance/freshness limitations; they do not revoke blanket private-use permission. Public redistribution remains separate.
 - A subsequent independently inspected release has not been established. Freshness and repeatability remain unverified.
 
-This snapshot supersedes the earlier statement that no release bytes or structural audit were available. Private-use permission is established by project policy. The signature matches a publisher-pinned key but the key identity is not independently authenticated; upstream row-level lineage and repeat-release cadence remain unknown. The parser/adapter is being implemented. The 21 future kickoff differences and nine past-dated scheduled rows must be excluded from prediction until individually reconciled. No model training or prediction run, model-weight change or canonical promotion was performed by the qualification workflow.
+This snapshot supersedes the earlier statement that no release bytes or structural audit were available. Private-use permission and model training/prediction configuration are enabled by project policy; source-level flags are descriptive, not permission gates. The parser is implemented and its workflow run succeeded. The publisher-pinned signature key's identity, upstream row-level lineage and repeat-release cadence remain unknown. All scheduled rows are marked for review; no future row is currently marked prediction-ready. No model training or prediction run, model-weight change or canonical promotion was performed by the qualification workflow.
