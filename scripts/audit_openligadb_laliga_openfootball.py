@@ -107,7 +107,6 @@ def reconcile(provider_rows: list[dict], reference_rows: list[dict]) -> dict:
 
     detail: list[dict] = []
     counters: Counter[str] = Counter()
-    matched_provider_ids: set[str] = set()
     for row in provider_rows:
         pair = (team_key(row["team1_name"]), team_key(row["team2_name"]))
         refs = ref_by_pair.get(pair, [])
@@ -133,7 +132,6 @@ def reconcile(provider_rows: list[dict], reference_rows: list[dict]) -> dict:
             })
             continue
         ref = refs[0]
-        matched_provider_ids.add(str(row["match_id"]))
         ref_date = date.fromisoformat(ref["date"])
         date_match = bool(provider_dt and provider_dt.date() == ref_date)
         time_match = None
