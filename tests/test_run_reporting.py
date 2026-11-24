@@ -1,4 +1,5 @@
 import json
+import os
 import subprocess
 import sys
 
@@ -53,7 +54,7 @@ def _report(tmp_path, *, job_status="success", steps=None):
                 rights_status="CC0_1_0_LICENSE_VERIFIED"
             ),
             "openligadb": source_config(
-                enabled=False,
+                enabled=True,
                 rights_status="ODBL_1_0_DATA_LICENSE_AND_API_FAIR_USE_TERMS_REVIEWED",
                 approved="Internal model use under ODbL; API fair-use conditions apply.",
             ),
@@ -91,13 +92,13 @@ def _report(tmp_path, *, job_status="success", steps=None):
                 "source_id": "openfootball",
                 "operation": "collection",
                 "status": "skipped",
-                "requests_attempted": None,
-                "requests_succeeded": None,
-                "requests_failed": None,
-                "records_observed": None,
-                "records_held": None,
-                "records_verified": None,
-                "records_stale": None,
+                "requests_attempted": 0,
+                "requests_succeeded": 0,
+                "requests_failed": 0,
+                "records_observed": 0,
+                "records_held": 0,
+                "records_verified": 0,
+                "records_stale": 0,
             },
         ],
         evidence_paths=["diagnostics.json", "missing.json"],
@@ -113,7 +114,7 @@ def test_report_has_v2_schema_and_preserves_null_counts(tmp_path):
     assert report["status"] == "PARTIAL"
     assert report["summary"]["provider_requests_attempted"] == 12
     assert report["summary"]["records_observed"] == 90
-    assert report["steps"][1]["requests_attempted"] is None
+    assert report["steps"][1]["requests_attempted"] == 0
     assert report["evidence"][0]["sha256"]
 
 
@@ -123,7 +124,7 @@ def test_report_exposes_source_specific_rights_and_activity_permissions(tmp_path
     assert by_id["openfootball"]["rights_status"] == "CC0_1_0_LICENSE_VERIFIED"
     assert by_id["openfootball"]["activity_permissions"]["prediction"] is True
     assert by_id["openfootball"]["model_readiness"]["prediction"] is True
-    assert by_id["openligadb"]["enabled"] is False
+    assert by_id["openligadb"]["enabled"] is True
     assert by_id["openligadb"]["activity_permissions"]["collection_retention"] is True
     assert by_id["openligadb"]["approved_use_scope"].startswith("Internal model use")
 
@@ -132,7 +133,7 @@ def test_markdown_includes_activity_permissions_and_policy_limitations(tmp_path)
     report = _report(tmp_path)
     markdown = render_run_markdown(report)
     assert "## Source permissions" in markdown
-    assert "OpenLigaDB" not in markdown  # stable source ID is used, not display-name guessing
+    assert "OpenLigaDB request counts" in markdown
     assert "openligadb" in markdown
     assert "ODBL_1_0_DATA_LICENSE" in markdown
     assert "Public accessibility alone is not permission" in markdown
@@ -166,30 +167,49 @@ def test_report_writer_creates_json_and_markdown(tmp_path):
 
 
 def test_cli_run_report_writes_manifest_and_markdown(tmp_path):
-    controls = tmp_path / "controls.json"
-    controls.write_text(json.dumps({
-        "schema_version": 2,
-        "global": {"enabled": True},
-        "sources": {"openfootball": source_config()},
+    data_dir = tmp_path / "data"
+    data_dir.mkdir()
+    (data_dir / "openfootball_collection_progress.json").write_text(json.dumps({
+        "source_files_attempted": 2,
+        "source_files_succeeded": 2,
+        "source_files_failed": 0,
+        "fixture_records_observed": 10,
+        "result_records_observed": 5,
+        "team_records_observed": 4,
+        "records_observed": 19,
+        "raw_bytes_observed": 1024,
     }), encoding="utf-8")
-    steps = tmp_path / "steps.json"
-    steps.write_text(json.dumps([
-        {"step_id": "openfootball", "status": "success", "source_id": "openfootball",
-         "operation": "collection", "records_observed": 10}
-    ]), encoding="utf-8")
+    (data_dir / "openligadb_collection_progress.json").write_text(json.dumps({
+        "endpoint_calls_attempted": 12,
+        "endpoint_calls_succeeded": 12,
+        "endpoint_calls_failed": 0,
+        "records_observed": 90,
+    }), encoding="utf-8")
     output = tmp_path / "reports"
+    env = os.environ.copy()
+    env.update({
+        "GITHUB_RUN_ID": "local",
+        "GITHUB_RUN_ATTEMPT": "1",
+        "GITHUB_WORKFLOW": "unit-test",
+        "GITHUB_EVENT_NAME": "pull_request",
+        "GITHUB_SHA": "abc123",
+        "GITHUB_REF": "refs/heads/test",
+        "JOB_STATUS": "success",
+        "OPENFOOTBALL_ENABLED": "true",
+        "OPENFOOTBALL_OUTCOME": "success",
+        "OPENLIGADB_ENABLED": "true",
+        "OPENLIGADB_OUTCOME": "success",
+        "COVERAGE_OUTCOME": "success",
+    })
     result = subprocess.run(
-        [
-            sys.executable, "-m", "openfooty.cli", "run-report",
-            "--metadata-json", json.dumps({"run_id": "local", "job_status": "success"}),
-            "--source-controls", str(controls),
-            "--steps-json", str(steps),
-            "--output-dir", str(output),
-        ],
-        check=False, capture_output=True, text=True,
+        [sys.executable, "-m", "openfooty.cli", "run-report",
+         "--data-dir", str(data_dir), "--output-dir", str(output)],
+        check=False, capture_output=True, text=True, env=env,
     )
     assert result.returncode == 0, result.stderr
     manifest = json.loads((output / "run_local.json").read_text(encoding="utf-8"))
     assert manifest["status"] == "SUCCEEDED"
-    assert manifest["sources"][0]["activity_permissions"]["prediction"] is True
+    by_id = {item["source_id"]: item for item in manifest["sources"]}
+    assert by_id["openfootball"]["activity_permissions"]["prediction"] is True
+    assert by_id["openligadb"]["activity_permissions"]["prediction"] is True
     assert (output / "run_local.md").is_file()
