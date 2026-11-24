@@ -41,7 +41,7 @@ This supports a **cross-league contamination diagnosis inside the fixture record
 
 The four out-of-roster teams are AFC Ajax, AZ Alkmaar, Excelsior Rotterdam and SC Cambuur. Each appears 19 times as home team and 19 times as away team (38 participant appearances). Four official LALIGA clubs are absent from the provider roster: Athletic Club, Atlético de Madrid, CA Osasuna and FC Barcelona. The fixture-level 140 count is not the sum of participant appearances; fixtures containing two out-of-roster participants are counted once.
 
-## Traceability of the 140 held provider observations
+## Traceability of the 140 identity-uncertain provider observations
 
 The following provider-native OpenLigaDB match IDs are the 140 unmatched rows. They remain in the original observation CSV and are not deleted or rewritten.
 
@@ -62,7 +62,7 @@ The official calendar is the reference for fixture pairings, not permission to r
 ## Decision
 
 - Keep all 380 OpenLigaDB La Liga observations in the provider evidence/quarantine layer.
-- Keep the 140 contaminated observations held; do not filter them into canonical fixtures.
+- Keep the 140 contaminated observations identity-uncertain; do not relabel them as confirmed La Liga fixtures. They remain available for private use with their unresolved competition identity.
 - The 240 pairing matches may be described as independently fixture-pair corroborated, but they are not automatically promoted or prediction-ready.
 - Private training and prediction are permitted under the blanket public-access rule. This audit does not validate every row; carry the 140 identity conflicts and any kickoff/result uncertainty into downstream features instead of treating them as verified.
 - Next La Liga qualification work: verify the 240 matching rows' official kickoff instants and completed scores using official match centres, then separately resolve the 140 contaminated rows and confirm whether the provider's full season feed can be safely partitioned without losing provenance.
