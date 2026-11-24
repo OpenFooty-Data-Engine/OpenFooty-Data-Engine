@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       source_id:
-        description: "Choose an individual source or the global master switch; public accessibility grants blanket private-use permission; global and individual switches remain authoritative"
+        description: "Choose a source or global switch. Lifecycle and readiness gates still apply; public accessibility alone does not authorize use."
         required: true
         type: choice
         options:
