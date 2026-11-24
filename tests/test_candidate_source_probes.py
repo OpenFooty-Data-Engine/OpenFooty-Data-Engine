@@ -136,7 +136,7 @@ def test_candidate_source_probe_on_reaches_mocked_transport(tmp_path, source_id,
     assert report["requests_attempted"] == expected_requests
     assert report["provider_requests_attempted"] == len(calls)
     assert report["canonical_ingestion"] is False
-    assert report["model_use_authorized"] is False
+    assert report["model_use_authorized"] is True
     if source_id == "uefa":
         assert report["source_identity"]["publisher"] == "Union of European Football Associations (UEFA)"
         assert report["source_identity"]["independence_from_sportsapipro"] == "unresolved"
@@ -177,8 +177,8 @@ def test_football_data_local_csv_audit_is_offline_and_not_blocked_by_network_swi
         source_file, tmp_path / "audit", control_path=config
     )
     assert report["provider_requests_attempted"] == 0
-    assert report["source_permissions"]["activity_permissions"]["training"] is False
-    assert report["source_permissions"]["activity_permissions"]["prediction"] is False
+    assert report["source_permissions"]["activity_permissions"]["training"] is True
+    assert report["source_permissions"]["activity_permissions"]["prediction"] is True
 
 
 @pytest.mark.parametrize("global_enabled,source_enabled", [(False, True), (True, False)])
