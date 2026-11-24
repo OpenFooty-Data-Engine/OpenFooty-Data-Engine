@@ -22,7 +22,7 @@ def fixture(
         "round": round_value,
         "source_date": date,
         "source_time": time,
-        "kickoff_local_time": time,
+        "kickoff_source_time": time,
         "kickoff_timezone_id": None,
         "kickoff_utc": None,
         "home_team": home,

@@ -79,7 +79,7 @@ def test_parser_preserves_missing_status_id_and_timezone_and_hashes_row():
     assert row["source_record_id_status"] == "not_provided_by_source"
     assert row["status"] == "unknown"
     assert row["status_basis"] == "source_file_has_no_status_field"
-    assert row["kickoff_local_time"] is None
+    assert row["kickoff_source_time"] is None
     assert row["kickoff_timezone_id"] is None
     assert row["kickoff_utc"] is None
     assert row["kickoff_time_quality"] == "unverified_00_00"
@@ -88,6 +88,25 @@ def test_parser_preserves_missing_status_id_and_timezone_and_hashes_row():
     assert len(row["record_hash"]) == 64
     assert summary["unverified_00_00_count"] == 1
     assert summary["unknown_status_count"] == 1
+
+ 
+
+def test_nonzero_kickoff_is_preserved_as_source_time_without_utc_inference():
+    retrieved = datetime(2026, 11, 23, 12, 0, tzinfo=timezone.utc)
+    fixtures, _ = parse_fixture_csv(
+        _csv(time="20:30"),
+        source_file=SOURCE_FILES[0],
+        retrieved_at=retrieved,
+        payload_sha256="c" * 64,
+    )
+    row = fixtures[0]
+    assert row["source_time"] == "20:30"
+    assert row["kickoff_source_time"] == "20:30"
+    assert "kickoff_local_time" not in row
+    assert row["kickoff_timezone_id"] is None
+    assert row["kickoff_utc"] is None
+    assert "UTC date" in row["time_convention_note"]
+    assert "fixed CET-1 (UTC+1)" in row["time_convention_note"]
 
 
 def test_fixture_id_is_stable_when_kickoff_date_changes():

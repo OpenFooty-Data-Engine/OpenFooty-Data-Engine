@@ -13,6 +13,8 @@
 | Duplicate ordered date/home/away keys | 0 |
 | Blank time fields | 0 |
 | Explicit `00:00` placeholders | 215 |
+| Non-zero times with timezone unverified | 3,195 |
+| Rows with derived `kickoff_utc` | 0 |
 | Competitions containing `00:00` placeholders | 3 |
 | Publisher index | 75 competitions |
 
@@ -21,7 +23,7 @@ The 215 zero-time rows are concentrated in:
 - Primeira Liga: 63/208
 - Ligue 2: 90/189
 
-A `00:00` value is not accepted as a real kickoff. The collector must retain it as `unverified_00_00`, leave `kickoff_utc` null, and require an independent schedule check before using it as a kickoff feature.
+A `00:00` value is not accepted as a real kickoff. The collector retains it as `unverified_00_00` and leaves `kickoff_utc` null. The other 3,195 non-empty, non-zero times are `time_present_timezone_unverified`; `kickoff_utc` remains null for those rows too. The collector now uses `kickoff_source_time` rather than `kickoff_local_time`, so the fixed CET-1 clock is not misrepresented as venue-local time.
 
 ## Per-competition snapshot
 
@@ -53,12 +55,12 @@ The fixture CSV schema is exactly:
 
 `gw,date,time,home,away`
 
-The publisher's data dictionary states that dates are UTC dates but times use a fixed CET-1 convention. It also states that blank means unavailable, not zero. The files do not supply:
+The publisher's data dictionary states that `date` is a UTC date but `time` uses a fixed CET-1 (UTC+1) clock convention. This is not venue-local time. It also states that blank means unavailable, not zero. The files do not supply:
 - provider-native fixture IDs;
 - a timezone identifier per row;
 - explicit fixture lifecycle status.
 
-The source therefore cannot independently establish canonical fixture identity, UTC kickoff instant, or whether a row is scheduled, postponed, cancelled, live or completed. The source's published upstream declarations (ESPN, fixturedownload, OpenLigaDB, football-data.co.uk and Soccerway, depending on competition) are retained as provenance metadata; they are not independent verification.
+The source therefore cannot independently establish canonical fixture identity, venue-local kickoff, UTC kickoff instant, or whether a row is scheduled, postponed, cancelled, live or completed. The date and time fields have different documented bases; preserve them separately and do not combine them into a timestamp without validated conversion and date-boundary handling. The source's published upstream declarations (ESPN, fixturedownload, OpenLigaDB, football-data.co.uk and Soccerway, depending on competition) are retained as provenance metadata; they are not independent verification.
 
 The publisher's `build_summary.json` was generated at `2026-11-24T09:12:24Z`. The pinned master commit was created at `2026-11-24T09:23:30Z`.
 

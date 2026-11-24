@@ -29,8 +29,10 @@ DISCLAIMER_URL = (
 )
 EXPECTED_FIELDS = ["gw", "date", "time", "home", "away"]
 TIME_CONVENTION_NOTE = (
-    "Publisher documents a fixed CET-1 convention; daylight-saving changes may make "
-    "summer kickoff times one hour inaccurate. No UTC conversion is performed."
+    "Publisher defines date as a UTC date and time as a fixed CET-1 (UTC+1) clock "
+    "value, not venue-local time. No timezone ID is supplied. Keep source_date and "
+    "source_time separate; do not derive kickoff_utc without a validated conversion. "
+    "Summer times may differ by one hour from venue-local clocks."
 )
 
 SOURCE_FILES = (
@@ -329,11 +331,11 @@ def parse_fixture_csv(
         source_date = _parse_source_date(values["date"])
         source_time = values["time"]
         if source_time == "":
-            kickoff_local_time = None
+            kickoff_source_time = None
             kickoff_time_quality = "missing"
             missing_times += 1
         elif source_time == "00:00":
-            kickoff_local_time = None
+            kickoff_source_time = None
             kickoff_time_quality = "unverified_00_00"
             unverified_zero_times += 1
         else:
@@ -343,7 +345,7 @@ def parse_fixture_csv(
                 raise ValueError(
                     f"row {row_number} has invalid kickoff time {source_time!r}"
                 ) from error
-            kickoff_local_time = source_time
+            kickoff_source_time = source_time
             kickoff_time_quality = "time_present_timezone_unverified"
             times_present += 1
 
@@ -379,7 +381,7 @@ def parse_fixture_csv(
                 "round": values["gw"] or None,
                 "source_date": source_date.isoformat(),
                 "source_time": source_time or None,
-                "kickoff_local_time": kickoff_local_time,
+                "kickoff_source_time": kickoff_source_time,
                 "kickoff_timezone_id": None,
                 "kickoff_utc": None,
                 "kickoff_time_quality": kickoff_time_quality,
