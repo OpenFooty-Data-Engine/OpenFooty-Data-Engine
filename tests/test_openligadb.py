@@ -421,3 +421,34 @@ def test_laliga_official_kickoff_overlay_corrects_only_model_feature_timestamp()
         assert row["kickoff_utc"] in {"2026-11-29T14:30:00Z", "2026-12-06T14:30:00Z"}
         assert row["model_feature_kickoff_utc"] == item["kickoff_utc"]
         assert row["kickoff_utc"] != row["model_feature_kickoff_utc"]
+
+
+
+def test_laliga_matchday_16_official_kickoff_overlay_corrects_only_model_feature_timestamp():
+    from openfooty.openligadb import CORRECTION_OVERLAY_PATH, apply_correction_overlay
+
+    overlay = json.loads(CORRECTION_OVERLAY_PATH.read_text(encoding="utf-8"))
+    target_ids = {"85486", "85488", "85489", "85490", "85493", "85494"}
+    corrections = [item for item in overlay["corrections"] if item["source_event_id"] in target_ids]
+    assert len(corrections) == 6
+    rows = [
+        {
+            "source_event_id": item["source_event_id"],
+            "league_shortcut": "la1",
+            "home_team": item["home_team"],
+            "away_team": item["away_team"],
+            "kickoff_utc": "2026-12-13T14:30:00Z",
+            "status": "unknown",
+            "full_time_score": None,
+            "half_time_score": None,
+            "result_quality_flags": [],
+        }
+        for item in corrections
+    ]
+    corrected = apply_correction_overlay(rows)
+    by_id = {row["source_event_id"]: row for row in corrected}
+    for item in corrections:
+        row = by_id[item["source_event_id"]]
+        assert row["kickoff_utc"] == "2026-12-13T14:30:00Z"
+        assert row["model_feature_kickoff_utc"] == item["kickoff_utc"]
+        assert row["kickoff_utc"] != row["model_feature_kickoff_utc"]
