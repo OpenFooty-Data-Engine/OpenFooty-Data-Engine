@@ -30,7 +30,7 @@ def _envelope(
         "retrieved_at_utc": "2026-11-23T14:00:00Z",
         "source_url": f"https://github.com/openfootball/football.json/{competition_id}.json",
         "canonical_ingestion": canonical_ingestion,
-        "prediction_use_authorized": False,
+        "prediction_use_authorized": True,
         "normalized_records": {
             "fixtures": [
                 {
@@ -79,7 +79,7 @@ def test_build_snapshot_preserves_provenance_and_unknown_future_candidate(tmp_pa
     assert snapshot["fixtures"][0]["source_record_id"] is None
     assert snapshot["fixtures"][0]["payload_sha256"] == "a" * 64
     assert snapshot["canonical_ingestion"] is False
-    assert snapshot["prediction_use_authorized"] is False
+    assert snapshot["prediction_use_authorized"] is True
 
 
 def test_first_snapshot_has_null_change_counts():
