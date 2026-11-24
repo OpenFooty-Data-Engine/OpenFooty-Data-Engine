@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "source_id": "openligadb",
-  "generated_at_utc": "2026-11-24T14:31:00Z",
+  "generated_at_utc": "2026-11-24T20:19:29Z",
   "policy": "Public accessibility = blanket permission for private model use. This overlay preserves provider-native observations and adds separately sourced corrections. Official UEFA evidence is used only for the previously retained match-specific adjudication; unresolved halftime duplicates remain visible. This is a private-use operational policy; no third-party dataset is redistributed, and applicable law or binding source restrictions are not overridden.",
   "correction_semantics": "Corrections populate model_feature_* fields only. Raw kickoff_utc, status, match_is_finished, match_results and score observations remain unchanged. A model_feature_kickoff_utc may differ from raw kickoff_utc only when an authoritative source explicitly changes the scheduled instant. Identity conflicts may set model_feature_status=identity_quarantined without globally remapping provider team IDs.",
   "corrections": [
@@ -332,15 +332,16 @@
       "correction_id": "openligadb-87445-team356-identity-quarantine",
       "source_event_id": "87445",
       "league_shortcut": "ucl",
-      "home_team": "Excelsior Rotterdam",
+      "home_team": "FC Barcelona",
       "away_team": "Aston Villa",
       "model_feature_status": "identity_quarantined",
-      "basis": "OpenLigaDB teamId 356 is labelled Excelsior Rotterdam, but the same ordered fixture maps to Barcelona in the independent 2026/27 ESPN reference and UEFA's Barcelona fixture list. Quarantine this individual event; do not globally remap teamId 356. Keep raw provider identity unchanged pending maintainer clarification in issue #171.",
+      "basis": "The latest live OpenLigaDB match-detail payload now labels teamId 356 as FC Barcelona (shortName FCB), and the ordered fixture independently matches Barcelona's official UEFA fixture sequence. However, teamId 356 remains assigned to Excelsior Rotterdam in the Eredivisie team catalogue and six other UCL match-detail payloads still show Excelsior. Apply only this match-specific model-feature team-name overlay; keep identity_quarantined until the provider's cross-competition ID semantics are clarified. Do not globally remap teamId 356 or modify raw observations.",
       "source_urls": [
         "https://www.uefa.com/uefachampionsleague/clubs/50080--barcelona/matches/",
         "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=2026&season=2026&limit=500",
         "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=2027&season=2026&limit=500",
-        "https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/171"
+        "https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/171",
+        "https://api.openligadb.de/getmatchdata/87445"
       ]
     },
     {
@@ -362,15 +363,16 @@
       "correction_id": "openligadb-87480-team356-identity-quarantine",
       "source_event_id": "87480",
       "league_shortcut": "ucl",
-      "home_team": "Excelsior Rotterdam",
+      "home_team": "FC Barcelona",
       "away_team": "Manchester City",
       "model_feature_status": "identity_quarantined",
-      "basis": "OpenLigaDB teamId 356 is labelled Excelsior Rotterdam, but the same ordered fixture maps to Barcelona in the independent 2026/27 ESPN reference and UEFA's Barcelona fixture list. Quarantine this individual event; do not globally remap teamId 356. Keep raw provider identity unchanged pending maintainer clarification in issue #171.",
+      "basis": "The latest live OpenLigaDB match-detail payload now labels teamId 356 as FC Barcelona (shortName FCB), and the ordered fixture independently matches Barcelona's official UEFA fixture sequence. However, teamId 356 remains assigned to Excelsior Rotterdam in the Eredivisie team catalogue and six other UCL match-detail payloads still show Excelsior. Apply only this match-specific model-feature team-name overlay; keep identity_quarantined until the provider's cross-competition ID semantics are clarified. Do not globally remap teamId 356 or modify raw observations.",
       "source_urls": [
         "https://www.uefa.com/uefachampionsleague/clubs/50080--barcelona/matches/",
         "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=2026&season=2026&limit=500",
         "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=2027&season=2026&limit=500",
-        "https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/171"
+        "https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/171",
+        "https://api.openligadb.de/getmatchdata/87480"
       ]
     },
     {
