@@ -67,7 +67,7 @@ def test_authorizes_every_source_contributing_to_batch(tmp_path):
     }
 
 
-def test_public_access_grants_private_use_but_operational_status_still_blocks(tmp_path):
+def test_public_access_grants_private_use_despite_lifecycle_and_readiness_labels(tmp_path):
     path = write_controls(tmp_path, {
         "public-page": source(
             status="TECHNICAL_TEST_ONLY",
@@ -77,12 +77,12 @@ def test_public_access_grants_private_use_but_operational_status_still_blocks(tm
         )
     })
     for activity in ("training", "prediction", "canonical_ingestion", "evaluation"):
-        with pytest.raises(ActivityGateError, match="does not permit downstream use"):
-            require_records_activity(
-                [{"record_id": "x", "source_id": "public-page"}],
-                activity,
-                control_path=str(path),
-            )
+        result = require_records_activity(
+            [{"record_id": "x", "source_id": "public-page"}],
+            activity,
+            control_path=str(path),
+        )
+        assert result["authorized"] is True
 
 
 def test_public_access_is_sufficient_for_private_training_when_source_is_ready(tmp_path):
