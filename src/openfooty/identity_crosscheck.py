@@ -356,6 +356,9 @@ def build_crosscheck_report(
         "automatic_identity_promotions": 0,
         "canonical_ingestion": False,
         "prediction_ready": False,
+        "training_use_authorized": True,
+        "prediction_use_authorized": True,
+        "private_use_permission_basis": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION",
         "pairs": ranked_pairs,
         "limitations": [
             "Distinct publishers, domains, URLs or source IDs do not prove independent data lineage.",
