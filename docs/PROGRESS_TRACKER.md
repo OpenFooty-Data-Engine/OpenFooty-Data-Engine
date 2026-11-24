@@ -446,7 +446,7 @@ The earlier 57/66 review remains historical evidence for the 17 November artifac
 ### Layer 11 reporting checkpoint — 23 November 2026
 
 - PR [#456](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/pull/456) merged; merge commit `542a2f7aa2cb012a256763ebddeab34c7f45343b`.
-- Added `schemas/collection_run_report.v1.schema.json` and `src/openfooty/run_reporting.py`.
+- Added `schemas/collection_run_report.v2.schema.json` and `src/openfooty/run_reporting.py`.
 - Added `openfooty run-report`; collection workflow now emits `run_<run_id>.json` and `run_<run_id>.md` after collection/coverage steps under `if: always()`.
 - JSON and Markdown are included in the existing `openfooty-csv-<run_id>` artifact (90-day retention); Markdown is also appended to the Actions job summary.
 - Manifest records workflow run identity, parser version, source controls/rights status, step outcomes, evidence file size and SHA-256. Skipped/failed/cancelled/unknown steps remain distinct.
@@ -514,7 +514,7 @@ Evidence and limits are documented in `docs/CURRENT_SEASON_SCOPE_AND_SWITCH_AUDI
 
 ### Manual source-switch consistency — PR #221 merged
 
-PR #221 merged to main as `3d09b3b2bfcd4630d30cfb57cc6c7f09da3ef3a3`. The manual source-switch workflow now synchronizes `docs/source_capability_matrix.v1.json` with `config/source_controls.json` before committing a per-source ON/OFF change. This prevents the matrix/config reconciliation test from failing after a legitimate switch change. PR validation run `44743558597` passed 219 tests and Ruff; the 11footy workflow's PR path completed with provider download steps skipped.
+PR #221 merged to main as `3d09b3b2bfcd4630d30cfb57cc6c7f09da3ef3a3`. The manual source-switch workflow now synchronizes `docs/source_capability_matrix.v2.json` with `config/source_controls.json` before committing a per-source ON/OFF change. This prevents the matrix/config reconciliation test from failing after a legitimate switch change. PR validation run `44743558597` passed 219 tests and Ruff; the 11footy workflow's PR path completed with provider download steps skipped.
 
 ### Current-season smoke evidence (main run 44742796446)
 
