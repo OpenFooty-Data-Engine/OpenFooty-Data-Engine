@@ -86,3 +86,16 @@ The public evidence packet now includes sample event `17558211`:
 The season schedule lists fixture 125.00.062.0 for 21 November at 15:00. The later AFS Nota Informativa n.º 091, dated 12 November, states that Paio Pires FC withdrew from Campeonato Elite Sub-16 for 2026/27. The withdrawal notice predates the provider snapshot on 20 November and supports the provider's `canceled` status. The older fixture listing is retained as the original schedule, not treated as proof that the match was played.
 
 Field outcomes: home `alias_only`; away `alias_only`; competition `alias_only`; country `match`; kickoff UTC `match`; status `match` with `cancelled` adjudication. The withdrawal notice is competition-level rather than a fixture-specific cancellation notice, so its event context remains `not_assessed`. AF Setúbal's upstream independence remains unknown.
+
+ 
+## Seventh official-source case — Botafogo U20 vs Vasco da Gama U20
+
+The public evidence packet now includes sample event `17562262`:
+
+- Provider row: Botafogo U20 vs Vasco da Gama U20; U20 Carioca, Série A, Playoffs; `2026-11-21T18:00:00Z`; status `notstarted`.
+- Official FFERJ match centre: https://www.fferj.com.br/partidas/6537
+- Official FFERJ match report: https://www.fferj.com.br/noticias/meninos-da-colina-saem-na-frente-na-decisao-do-carioca-sub-20
+
+FFERJ records S.A.F Botafogo 0–1 Vasco da Gama S.A.F on 21 November 2026 at 15:00 at Nilton Santos, and identifies the competition as Estadual, Série A, Sub-20. Rio de Janeiro was on BRT (UTC−03:00), converting 15:00 local to 18:00 UTC, exactly matching the provider timestamp. The provider snapshot preceded kickoff, so `notstarted` was appropriate at snapshot time.
+
+Field outcomes: home `alias_only`; away `alias_only`; competition `alias_only`; country `match`; kickoff UTC `match`; status `match` with `scheduled` adjudication. The match centre and news report are from the same FFERJ publisher family, which remains unknown for upstream independence.
