@@ -559,12 +559,76 @@ class OpenLigaDBAdapter:
                 model_feature_rows,
                 ("source_id", "league_shortcut", "league_season", "match_id"),
             )
+
+        # Verify the feature dataset from disk, not only from the in-memory
+        # rows used for the upsert. This makes scheduled-run diagnostics
+        # evidence of persistence rather than evidence of attempted writes.
+        persisted_model_feature_rows = store.read("model_feature_match_observations")
+        persisted_feature_by_key = {
+            (
+                row["source_id"],
+                row["league_shortcut"],
+                row["league_season"],
+                row["match_id"],
+            ): row
+            for row in persisted_model_feature_rows
+        }
+        expected_feature_by_key = {
+            (
+                row["source_id"],
+                row["league_shortcut"],
+                row["league_season"],
+                row["match_id"],
+            ): row
+            for row in model_feature_rows
+        }
+        def matches_persisted_feature(persisted: dict, expected: dict) -> bool:
+            if not persisted.get("record_hash"):
+                return False
+            return all(
+                str(persisted.get(field) or "") == str(value or "")
+                for field, value in expected.items()
+                if field != "record_hash"
+            )
+
+        read_back_verified = sum(
+            matches_persisted_feature(persisted_feature_by_key.get(key, {}), row)
+            for key, row in expected_feature_by_key.items()
+        )
+        model_feature_persistence_verified = (
+            read_back_verified == len(expected_feature_by_key)
+        )
+        if not model_feature_persistence_verified:
+            expected_key_sample = next(iter(expected_feature_by_key), None)
+            persisted_key_sample = next(iter(persisted_feature_by_key), None)
+            expected_sample = expected_feature_by_key.get(expected_key_sample, {})
+            persisted_sample = persisted_feature_by_key.get(persisted_key_sample, {})
+            mismatch_fields = [
+                field
+                for field, value in expected_sample.items()
+                if field != "record_hash"
+                and str(persisted_sample.get(field) or "") != str(value or "")
+            ]
+            raise RuntimeError(
+                "OpenLigaDB model-feature persistence read-back failed: "
+                f"{read_back_verified}/{len(expected_feature_by_key)} rows verified; "
+                f"persisted_rows={len(persisted_model_feature_rows)}; "
+                f"mismatch_fields={mismatch_fields}"
+            )
+
         corrected_feature_count = sum(
             json.loads(row["model_feature_correction_json"]) is not None
             for row in model_feature_rows
         )
+        provider_correction_count = sum(
+            (
+                correction := json.loads(row["model_feature_correction_json"])
+            ) is not None
+            and str(correction.get("correction_id", "")).startswith("openligadb-")
+            for row in persisted_model_feature_rows
+        )
         worldcup_feature_summary = summarize_worldcup_model_features(
-            model_feature_rows
+            persisted_model_feature_rows
         )
 
         state_file.write_text(
@@ -619,7 +683,11 @@ class OpenLigaDBAdapter:
                 store.read("model_feature_fixture_additions")
             ),
             "model_feature_match_observations_written_or_updated": len(model_feature_rows),
+            "model_feature_match_observations_retained": len(persisted_model_feature_rows),
+            "model_feature_rows_read_back_verified": read_back_verified,
+            "model_feature_persistence_verified": model_feature_persistence_verified,
             "model_feature_corrections_applied": corrected_feature_count,
+            "provider_correction_rows_persisted": provider_correction_count,
             "worldcup_model_feature_summary": worldcup_feature_summary,
             "prediction_ready": False,
             "result_verification_status": "unverified",

@@ -162,6 +162,13 @@ def test_collection_polls_change_markers_and_skips_unchanged(tmp_path):
     assert progress["last_outcome"] == "SUCCEEDED"
     assert first["records_written_or_updated"] == 1
     assert first["records_retained"] == 1
+    assert first["model_feature_match_observations_written_or_updated"] == 1
+    assert first["model_feature_match_observations_retained"] == 1
+    assert first["model_feature_rows_read_back_verified"] == 1
+    assert first["model_feature_persistence_verified"] is True
+    persisted_features = store.read("model_feature_match_observations")
+    assert len(persisted_features) == 1
+    assert persisted_features[0]["model_feature_kickoff_utc"] == "2026-11-20T18:00:00Z"
     assert first["shared_observations_seen"] == 24
     assert first["shared_observations_retained"] == 24
     assert len(store.read("source_observations")) == 24
@@ -177,6 +184,9 @@ def test_collection_polls_change_markers_and_skips_unchanged(tmp_path):
     assert second["records_seen"] == 0
     assert second["records_written_or_updated"] == 0
     assert second["records_retained"] == 1
+    assert second["model_feature_match_observations_retained"] == 1
+    assert second["model_feature_rows_read_back_verified"] == 1
+    assert second["model_feature_persistence_verified"] is True
     assert second["shared_observations_seen"] == 0
     assert second["shared_observations_retained"] == 24
     assert len(restored_store.read("source_observations")) == 24
