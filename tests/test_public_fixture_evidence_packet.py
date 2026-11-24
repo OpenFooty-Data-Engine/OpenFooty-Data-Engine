@@ -21,7 +21,7 @@ PACKET = (
 def test_public_evidence_packet_has_unique_fixture_keys_and_valid_fields():
     packet = json.loads(PACKET.read_text(encoding="utf-8"))
     cases = packet["cases"]
-    assert len(cases) == 69
+    assert len(cases) == 70
 
     keys = []
     source_families = {}
@@ -81,7 +81,7 @@ def test_packet_has_expected_publisher_family_count_after_alias_grouping():
         for result in case["field_results"].values()
         for evidence in result.get("evidence", [])
     }
-    assert len(families) == 77
+    assert len(families) == 78
 
 
 
@@ -332,3 +332,46 @@ def test_v10_lineage_registry_keeps_fpf_upstream_independence_unknown():
     assert registry["scope"]["full_packet_case_count"] == 71
     assert registry["scope"]["full_packet_evidence_observation_count"] == 504
     assert registry["scope"]["sample_metrics_status"] == "baseline_before_v10_update_pending_offline_rebuild"
+
+
+def test_fpf_covilha_fixture_uses_club_kickoff_and_federation_result():
+    packet = json.loads(PACKET.read_text(encoding="utf-8"))
+    case = next(
+        item for item in packet["cases"]
+        if item["fixture"]["home_team_name"] == "SC Covilhã"
+    )
+    assert case["fixture"]["away_team_name"] == "Lusitano Ginásio Clube"
+    fields = case["field_results"]
+    assert fields["home_team"]["outcome"] == "match"
+    assert fields["away_team"]["outcome"] == "alias_only"
+    assert fields["competition"]["outcome"] == "alias_only"
+    assert fields["country"]["outcome"] == "match"
+    assert fields["kickoff_utc"]["outcome"] == "match"
+    assert fields["status"]["outcome"] == "match"
+    assert fields["status"]["adjudication"] == "scheduled"
+    assert fields["kickoff_utc"]["evidence"][0]["source_id"] == "sportingdacovilha"
+    assert fields["kickoff_utc"]["evidence"][0]["event_context"]["kickoff_utc"] == "2026-11-21T16:00:00Z"
+    assert fields["away_team"]["evidence"][0]["source_family_id"] == "unresolved:fpf"
+
+
+def test_v11_lineage_registry_keeps_fpf_and_club_upstream_unknown():
+    registry_path = (
+        Path(__file__).resolve().parents[1]
+        / "data" / "public_evidence" / "source_lineage_registry_2026-11-24_v11.json"
+    )
+    registry = json.loads(registry_path.read_text(encoding="utf-8"))
+    status = {
+        item["source_family_id"]: item["status"]
+        for item in registry["provider_independence"]
+    }
+    assert status["unresolved:fpf"] == "unknown"
+    assert status["unresolved:sportingdacovilha"] == "unknown"
+    inventory = {
+        item["source_family_id"]: item
+        for item in registry["source_family_inventory"]
+    }
+    assert inventory["unresolved:fpf"]["observation_count"] == 12
+    assert inventory["unresolved:sportingdacovilha"]["observation_count"] == 1
+    assert registry["scope"]["full_packet_case_count"] == 72
+    assert registry["scope"]["full_packet_evidence_observation_count"] == 510
+    assert registry["scope"]["sample_metrics_status"] == "baseline_before_v11_update_pending_offline_rebuild"
