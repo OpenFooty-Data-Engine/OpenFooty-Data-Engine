@@ -8,13 +8,13 @@ The first milestone is a bounded preflight workflow. It validates the request an
 
 ## Current operational source scope
 
-Publicly accessible data falls under the project's blanket private-use rule. The current preflight nevertheless lists only OpenLigaDB and OpenFootball football.json as operationally model-ready sources because their registry status and model-readiness flags currently pass. Other public sources are not rejected for lack of a separate private-use licence; they remain excluded until their technical lifecycle, freshness, fixture identity, provenance and record/feature quality gates pass.
+Publicly accessible data falls under the project's blanket private-use rule. The current preflight nevertheless lists only OpenLigaDB and OpenFootball football.json as operationally model-ready sources because their registry status and model-readiness flags currently pass. Other public sources are not rejected for lack of a separate private-use licence. They remain outside this integration's currently configured provider set until the required fixture coverage, identity, freshness, provenance and record/feature quality are verified. Lifecycle labels and model_readiness flags do not deny private-use permission.
 
 - OpenLigaDB: currently operationally model-ready; source-native observations and separate overlays are preserved.
 - OpenFootball football.json: currently operationally model-ready only for records/features that pass current quality checks.
 - Football.TXT, 11footy, open-matchday and other public candidates: private use is covered by the project rule, but current lifecycle/readiness/quality gates still block production prediction where applicable.
 
-The global prediction integration remains disabled because the stored-fixture lookup, collection handler and model execution path are not implemented. The source permission map does not activate this workflow by itself.
+The global prediction integration remains disabled because the stored-fixture lookup, collection handler and model execution path are not implemented. The source permission map does not activate this workflow by itself; integration implementation and selected-fixture record quality remain separate requirements.
 
 ## Trigger mechanism
 
