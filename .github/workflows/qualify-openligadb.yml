@@ -1,20 +1,6 @@
 name: Qualify OpenLigaDB Source
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "src/openfooty/openligadb_probe.py"
-      - "tests/test_openligadb_probe.py"
-      - ".github/workflows/qualify-openligadb.yml"
-  schedule:
-    # Sunday EAT; UTC day is Saturday.
-    - cron: "40 22 * * 6"
-  pull_request:
-    paths:
-      - "src/openfooty/openligadb_probe.py"
-      - "tests/test_openligadb_probe.py"
-      - ".github/workflows/qualify-openligadb.yml"
   workflow_dispatch:
 
 permissions:
