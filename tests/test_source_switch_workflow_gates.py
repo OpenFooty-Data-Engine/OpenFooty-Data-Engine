@@ -464,3 +464,9 @@ def test_11footy_qualification_runs_offline_archive_parser_after_retrieval():
     workflow = _workflow("qualify-11footy-release.yml")
     assert "openfooty.elevenfooty_archive" in workflow
     assert "src/openfooty/elevenfooty_archive.py" in workflow
+
+def test_11footy_push_qualification_is_scoped_to_parser_feature_branch():
+    workflow = _workflow("qualify-11footy-release.yml")
+    assert "branches: [feature/11footy-epl-parser]" in workflow
+    assert "github.event_name == 'push' && 'on' || 'off'" in workflow
+    assert "github.event_name != 'pull_request'" in workflow
