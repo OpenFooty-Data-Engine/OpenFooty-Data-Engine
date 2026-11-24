@@ -20,10 +20,12 @@ jobs:
           mkdir -p qualification
           base="https://github.com/fm-devlab/11footy-dataset/releases/download/11footy-2026-11-10"
           curl -fL --retry 2 --retry-delay 3 --connect-timeout 20 --max-time 300 "$base/england.premier-league.csv.zip" -o qualification/england.premier-league.csv.zip
+          curl -fL --retry 2 --retry-delay 3 --connect-timeout 20 --max-time 120 "$base/players.csv.zip" -o qualification/players.csv.zip
           curl -fL --retry 2 --retry-delay 3 --connect-timeout 20 --max-time 90 "$base/SHA256SUMS" -o qualification/SHA256SUMS
           curl -fL --retry 2 --retry-delay 3 --connect-timeout 20 --max-time 90 "$base/SHA256SUMS.sig" -o qualification/SHA256SUMS.sig
           curl -fL --retry 2 --retry-delay 3 --connect-timeout 20 --max-time 90 "https://raw.githubusercontent.com/fm-devlab/11footy-dataset/11footy-2026-11-10/SHA256SUMS" -o qualification/SHA256SUMS.from_tag
           test "$(stat -c%s qualification/england.premier-league.csv.zip)" -eq 33832010
+          test "$(stat -c%s qualification/players.csv.zip)" -eq 1588098
           test "$(stat -c%s qualification/SHA256SUMS)" -eq 4809
           test "$(stat -c%s qualification/SHA256SUMS.sig)" -eq 310
           cmp qualification/SHA256SUMS qualification/SHA256SUMS.from_tag
@@ -36,9 +38,11 @@ jobs:
           test "$(sha256sum england.premier-league.csv.zip | awk '{print $1}')" = "1611ac251fbb98f1abe4ea1a4e7b5f8dcd77906f7a6c1b57f62108d7b1c08d7f"
           test "$(sha256sum SHA256SUMS | awk '{print $1}')" = "ff739474c97fbe334826049ad8a0ca71e9f2f7ccbd5c5386fcff0460f933aac6"
           test "$(sha256sum SHA256SUMS.sig | awk '{print $1}')" = "36a1085585bc1ed5154e0dc131f2a088d2dd06394aaea6d25ec94f43dbed1548"
+          test "$(sha256sum players.csv.zip | awk '{print $1}')" = "0dc2de647cf946216189c7e6e0e00d17fa025a0b93b4806d60f185df79028e68"
           grep -E '^1611ac251fbb98f1abe4ea1a4e7b5f8dcd77906f7a6c1b57f62108d7b1c08d7f  england\.premier-league\.csv\.zip$' SHA256SUMS
           sha256sum -c --ignore-missing SHA256SUMS
           unzip -t england.premier-league.csv.zip
+          unzip -t players.csv.zip
 
       - name: Verify detached OpenSSH signature against the publisher-declared key
         shell: bash
@@ -200,6 +204,60 @@ jobs:
 
           sig = json.loads((root / "signature_verification.json").read_text())
           report["signature_verification"] = sig
+
+          players_archive = root / "players.csv.zip"
+          with zipfile.ZipFile(players_archive) as pz:
+              bad = pz.testzip()
+              if bad:
+                  raise SystemExit(f"Player ZIP CRC failure in {bad}")
+              player_member = next((n for n in pz.namelist() if n.rsplit("/", 1)[-1].lower() == "players.csv"), None)
+              if player_member is None:
+                  raise SystemExit("players.csv is missing from players.csv.zip")
+              with pz.open(player_member) as stream:
+                  player_reader = csv.DictReader(line.decode("utf-8-sig") for line in stream)
+                  player_columns = set(player_reader.fieldnames or [])
+                  if not {"player_id", "name"}.issubset(player_columns):
+                      raise SystemExit(f"players.csv missing player_id/name columns: {sorted(player_columns)}")
+                  player_ids = set()
+                  duplicate_player_ids = 0
+                  missing_player_names = 0
+                  player_rows = 0
+                  for row in player_reader:
+                      player_rows += 1
+                      pid = row.get("player_id", "")
+                      if pid in player_ids:
+                          duplicate_player_ids += 1
+                      elif pid:
+                          player_ids.add(pid)
+                      if not row.get("name"):
+                          missing_player_names += 1
+
+          player_fk_missing = 0
+          with zipfile.ZipFile(archive) as zf:
+              _, mp_reader = rows_for(zf, "match_players.csv")
+              for row in mp_reader:
+                  if row.get("player_id") and row["player_id"] not in player_ids:
+                      player_fk_missing += 1
+              _, lineup_reader = rows_for(zf, "match_players.csv")
+              lineup_rows = list(lineup_reader)
+              _, sheet_reader = rows_for(zf, "match_team_sheets.csv")
+              sheets = list(sheet_reader)
+              lineup_checks = {}
+              for mid in ("58136", "57706"):
+                  per_team = {}
+                  for row in lineup_rows:
+                      if row.get("match_id") == mid and row.get("started") == "1":
+                          per_team[row["team_id"]] = per_team.get(row["team_id"], 0) + 1
+                  sheet_counts = {row["team_id"]: int(row["starters_count"]) for row in sheets if row.get("match_id") == mid and row.get("starters_count")}
+                  lineup_checks[mid] = {"starter_counts_by_team": per_team, "team_sheet_starter_counts": sheet_counts, "matches_team_sheets": per_team == sheet_counts}
+          report["player_reference_check"] = {
+              "player_rows": player_rows,
+              "unique_player_ids": len(player_ids),
+              "duplicate_player_ids": duplicate_player_ids,
+              "missing_player_names": missing_player_names,
+              "match_players_unknown_player_ids": player_fk_missing,
+              "sample_lineup_checks": lineup_checks,
+          }
           report["quality"]["duplicate_match_ids_zero"] = report["matches_table"]["duplicate_match_ids"] == 0
           report["quality"]["duplicate_natural_keys_zero"] = report["matches_table"]["duplicate_natural_keys"] == 0
           report["quality"]["invalid_utc_zero"] = report["matches_table"]["invalid_or_non_utc_kickoff_values"] == 0
