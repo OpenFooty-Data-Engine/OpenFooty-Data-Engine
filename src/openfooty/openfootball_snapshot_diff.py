@@ -171,6 +171,7 @@ def build_snapshot(observations_dir: str | Path) -> dict[str, Any]:
         "fixtures": fixtures,
         "canonical_ingestion": False,
         "prediction_use_authorized": True,
+        "training_use_authorized": True,
     }
 
 def _identity(row: dict[str, Any]) -> tuple[str, ...]:
