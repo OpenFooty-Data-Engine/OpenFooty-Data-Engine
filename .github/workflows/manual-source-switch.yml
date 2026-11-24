@@ -32,6 +32,7 @@ on:
           - thesportsdb
           - sportsevents24
           - spl-fantasy-mirror
+          - openplay_event_dataset
           - all-sources
       state:
         description: "Turn the selected source or global master switch on or off"

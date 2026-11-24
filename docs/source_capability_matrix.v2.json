@@ -2720,75 +2720,131 @@
       "control": {
         "enabled": true,
         "status": "TECHNICAL_TEST_ONLY",
-        "rights_status": "DATASET_SPECIFIC_RESEARCH_TERMS_REVIEW_REQUIRED",
-        "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. No per-source operation allowlist or HELD/REJECTED/QUARANTINE_ONLY/TECHNICAL_TEST_ONLY label blocks private use. Source switches gate new network retrieval only; they do not block offline use of retained data. Activity-permission and model_readiness flags are informational, not private-use gates. Do not bypass technical access controls. Public redistribution and commercial use remain separate. Public datasets are available. Preserve attribution and source provenance; apply competition/field-level quality checks before use.",
+        "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
+        "approved_use_scope": "Public accessibility = blanket permission for private internal collection, retention, analysis, training, evaluation and prediction under the project-owner rule. StatsBomb Open Data is a historical tactical research dataset, not a current-season feed; record-level coverage and quality must be validated before feature use. Public redistribution and commercial use remain separate.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
-          "quarantine_retention": false,
-          "collection_retention": false,
-          "canonical_ingestion": false,
-          "analytics": false,
-          "training": false,
-          "evaluation": false,
-          "prediction": false,
+          "quarantine_retention": true,
+          "collection_retention": true,
+          "canonical_ingestion": true,
+          "analytics": true,
+          "training": true,
+          "evaluation": true,
+          "prediction": true,
           "redistribution": false,
           "commercial_use": false
         }
       },
       "advertised_capabilities": [
-        "competition_and_season_catalogue",
-        "historical_match_metadata",
-        "historical_event_streams",
-        "match_lineups_and_player_rosters",
-        "selected_match_360_data"
+        "competition_season_metadata",
+        "matches",
+        "event_data",
+        "shots",
+        "shot_xg",
+        "player_match_stats",
+        "team_match_stats",
+        "lineups",
+        "formations",
+        "cards",
+        "selected_360_freeze_frames"
       ],
       "observed_evidence": {
-        "status": "Repository tree inventory and competitions.json inspected; bulk match/event/lineup/360 file contents have not yet been downloaded or audited.",
-        "inventory_repository": "hudl/open-data",
-        "inventory_commit": "4b73468fc5b0f1950f9f66fada70ad3a4f9327cb",
-        "inventory_retrieved_at_utc": "2026-11-20",
-        "competition_season_rows": 80,
-        "unique_competitions": 24,
-        "data_files": {
-          "competitions_catalogue": 1,
-          "match_metadata": 80,
-          "event_streams": 4235,
-          "lineups": 4235,
-          "selected_match_360": 426,
-          "total": 8977
-        },
-        "total_data_bytes": 16126670930,
-        "target_competitions_present": [
-          "Premier League",
-          "La Liga",
-          "1. Bundesliga",
-          "Serie A",
-          "Ligue 1",
-          "Champions League",
-          "UEFA Europa League",
-          "African Cup of Nations",
-          "FIFA World Cup"
-        ],
-        "scope": "Catalogue rechecked; still no 2026/27 entries, so no current-season StatsBomb ingestion.",
-        "limitations": "Git tree sizes and file paths establish repository inventory only. They do not establish successful download, JSON integrity, event schema coverage, per-match completeness, or permission for uses outside the published non-commercial research terms.",
-        "current_season_assessment": {
-          "season": "2026/27",
-          "catalogue_rows": 0,
-          "decision": "NO_CURRENT_SEASON_PAYLOADS_ELIGIBLE; historical payloads excluded"
-        },
-        "latest_probe_2026_11_20": {
-          "run_id": "44780602638",
-          "requests_attempted": 1,
-          "successful_responses": 1,
+        "qualification_date": "2026-11-24",
+        "catalogue": {
           "competition_season_rows": 80,
-          "decision": "QUALIFICATION_SAMPLE_CAPTURED",
-          "current_season_2026_27_catalogue_rows": 0
-        }
+          "unique_competitions": 24
+        },
+        "sampled_competition_seasons": [
+          {
+            "competition": "Premier League",
+            "season": "2015/2016",
+            "competition_id": 2,
+            "season_id": 27,
+            "matches": 380,
+            "unique_teams": 20,
+            "event_matches": 380,
+            "three_sixty_matches": 0,
+            "coverage_note": "Complete match list for this season sample."
+          },
+          {
+            "competition": "Serie A",
+            "season": "2015/2016",
+            "competition_id": 12,
+            "season_id": 27,
+            "matches": 380,
+            "unique_teams": 20,
+            "event_matches": 380,
+            "three_sixty_matches": 0,
+            "coverage_note": "Complete match list for this season sample."
+          },
+          {
+            "competition": "La Liga",
+            "season": "2020/2021",
+            "competition_id": 11,
+            "season_id": 90,
+            "matches": 35,
+            "unique_teams": 19,
+            "event_matches": 35,
+            "three_sixty_matches": 35,
+            "coverage_note": "All 35 sampled matches involve Barcelona; selective team coverage."
+          },
+          {
+            "competition": "1. Bundesliga",
+            "season": "2023/2024",
+            "competition_id": 9,
+            "season_id": 281,
+            "matches": 34,
+            "unique_teams": 18,
+            "event_matches": 34,
+            "three_sixty_matches": 34,
+            "coverage_note": "All 34 sampled matches involve Bayer Leverkusen; selective team coverage."
+          },
+          {
+            "competition": "Ligue 1",
+            "season": "2022/2023",
+            "competition_id": 7,
+            "season_id": 235,
+            "matches": 32,
+            "unique_teams": 20,
+            "event_matches": 32,
+            "three_sixty_matches": 32,
+            "coverage_note": "All 32 sampled matches involve Paris Saint-Germain; selective team coverage."
+          }
+        ],
+        "sample_match": {
+          "match_id": 3895292,
+          "match_date": "2024-04-06",
+          "competition": "1. Bundesliga",
+          "home": "Union Berlin",
+          "away": "Bayer Leverkusen",
+          "score": "0-1",
+          "events": 3843,
+          "unique_event_ids": 3843,
+          "duplicate_event_ids": 0,
+          "unique_indexes": 3843,
+          "duplicate_indexes": 0,
+          "shot_events": 29,
+          "shots_with_xg": 29,
+          "shot_xg_sum": 3.1086,
+          "three_sixty_frames": 3195,
+          "average_players_per_360_frame": 14.86,
+          "min_players_per_frame": 3,
+          "max_players_per_frame": 21,
+          "events_without_player": 15,
+          "out_of_bounds_locations": 0,
+          "non_monotonic_event_times": 0
+        },
+        "caveats": [
+          "No 2026/27 current-season feed is established.",
+          "Recent top-tier samples are selective by team, not complete league coverage.",
+          "No bulk release download, file checksum verification or full-file audit was performed.",
+          "The repository includes LICENSE.pdf; its full text was not extracted in this pass. Private internal use is covered by project policy; public redistribution/commercial use remain separate."
+        ]
       },
       "implementation": {
-        "adapter": "No bulk collection adapter implemented yet; dataset-aware downloader/parser remains next engineering step.",
-        "qualification": "Public repository inventory and competition catalogue inspected; no bulk payload retrieval performed.",
+        "adapter": "No bulk collection adapter implemented; public GitHub JSON files available for bounded research access.",
+        "qualification": "Competition catalogue plus five major-league match-list samples and one event/lineup/360 match sample inspected.",
         "canonical_ingestion": false,
         "status": "TECHNICAL_TEST_ONLY"
       },
@@ -2798,17 +2854,12 @@
         "Keep use within non-commercial research scope; verify any dataset-specific conditions before collection or reuse."
       ],
       "freshness": {
-        "status": "HISTORICAL_DATASET; NOT_A_LIVE_OR_CURRENT_SEASON_FEED",
-        "evidence": "80 competition-season catalogue rows; last-updated metadata varies by competition and season."
+        "status": "HISTORICAL_ONLY_NO_CURRENT_SEASON_FEED",
+        "evidence": "Latest major-league season samples range from 2015/16 (Premier League, Serie A) to 2023/24 (Bundesliga); the catalogue also includes selected international 2024/2025 competitions, but no current 2026/27 league fixture feed."
       },
       "provenance": {
-        "status": "REPOSITORY_LEVEL_COMMIT_PINNED; FILE_LEVEL_AUDIT_PENDING",
-        "evidence": "Repository tree paths, file sizes, competitions.json and commit SHA retained; individual raw match/event/lineup/360 files not yet downloaded.",
-        "blockers": [
-          "Bulk file integrity and schema audit",
-          "Per-match coverage reconciliation",
-          "Resumable raw-evidence storage and retrieval report"
-        ]
+        "status": "PUBLIC_HUDL_STATSBOMB_OPEN_DATA_REPOSITORY",
+        "evidence": "Repository and dataset files are published under Hudl/StatsBomb. Underlying match-page collection lineage and the complete LICENSE.pdf text were not independently inspected in this pass; keep these as provenance/publication caveats, not private-use permission blockers."
       },
       "model_use": {
         "training": "PERMITTED_PRIVATE_INTERNAL_USE",
@@ -2817,17 +2868,24 @@
         "reason": "Private use is covered by the blanket project rule; source switches gate retrieval only and record-level quality determines usable rows."
       },
       "next_evidence": [
-        "Implement a resumable, competition-aware research downloader for every eligible StatsBomb open-data file category.",
-        "Pin the upstream commit and retain raw bytes, per-file SHA-256, source path, retrieval timestamp, competition/season/match IDs and request outcome.",
-        "Measure selected target-competition match counts and storage requirements before bulk retrieval.",
-        "Validate event, lineup and 360 JSON structures and preserve missing files as explicit unavailable outcomes.",
-        "Keep all material in research-only storage and retain StatsBomb attribution."
+        "Retrieve the public LICENSE.pdf and release/file checksum manifests; verify actual data-file hashes before any bulk parsing.",
+        "Audit full coverage.csv, matches, events, lineups and 360 files for duplicates, missingness, chronology, foreign keys and score reconciliation.",
+        "Stratify independent official match-report validation across multiple competitions/seasons and not only the featured team samples.",
+        "Document exact competition-season coverage and never treat a selective team sample as a full league.",
+        "Keep this historical tactical dataset separate from current-season fixture collection and production model inputs."
       ],
       "evidence_refs": [
-        "https://github.com/hudl/open-data/tree/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/data",
-        "https://github.com/hudl/open-data/blob/4b73468fc5b0f1950f9f66fada70ad3a4f9327cb/README.md",
-        "config/source_controls.json",
-        "docs/SOURCE_REGISTER.md"
+        "https://github.com/hudl/open-data",
+        "https://raw.githubusercontent.com/hudl/open-data/master/README.md",
+        "https://raw.githubusercontent.com/hudl/open-data/master/data/competitions.json",
+        "https://github.com/hudl/open-data/blob/master/data/matches/2/27.json",
+        "https://github.com/hudl/open-data/blob/master/data/matches/11/90.json",
+        "https://github.com/hudl/open-data/blob/master/data/matches/9/281.json",
+        "https://github.com/hudl/open-data/blob/master/data/matches/12/27.json",
+        "https://github.com/hudl/open-data/blob/master/data/matches/7/235.json",
+        "https://github.com/hudl/open-data/blob/master/data/events/3895292.json",
+        "https://github.com/hudl/open-data/blob/master/data/lineups/3895292.json",
+        "https://github.com/hudl/open-data/blob/master/data/three-sixty/3895292.json"
       ]
     },
     {
@@ -3260,6 +3318,212 @@
         "config/source_controls.json",
         "diagnostics/openfooty_cycle5_source_screen_2026-11-18.json",
         "Issue #188"
+      ]
+    },
+    {
+      "source_id": "openplay_event_dataset",
+      "source_type": "historical_event_dataset",
+      "control": {
+        "enabled": false,
+        "status": "TECHNICAL_TEST_ONLY",
+        "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
+        "approved_use_scope": "Public accessibility = blanket permission for private internal collection, retention, analysis, training, evaluation and prediction under the project-owner rule. This is a historical 2025/26 event/statistics dataset, not a 2026/27 live fixture feed. Record-level gaps and data-issue flags must be handled before feature use. Public redistribution and commercial use remain separate.",
+        "activity_permissions": {
+          "discovery": true,
+          "technical_evaluation": true,
+          "quarantine_retention": true,
+          "collection_retention": true,
+          "canonical_ingestion": true,
+          "analytics": true,
+          "training": true,
+          "evaluation": true,
+          "prediction": true,
+          "redistribution": false,
+          "commercial_use": false
+        }
+      },
+      "advertised_capabilities": [
+        "historical_matches",
+        "event_data",
+        "shot_data",
+        "shot_xg",
+        "player_match_stats",
+        "team_match_stats",
+        "lineups",
+        "formations",
+        "cards",
+        "competition_season_coverage"
+      ],
+      "observed_evidence": {
+        "qualification_date": "2026-11-24",
+        "coverage": {
+          "rows": 165,
+          "competitions": 22,
+          "in_scope_rows": 119,
+          "total_in_scope_matches": 26575,
+          "with_events": 26536,
+          "event_gaps_in_scope": 39,
+          "weighted_event_coverage_pct": 99.853,
+          "known_gaps_total": 1606,
+          "known_gaps_in_scope": 39,
+          "known_gaps_out_of_scope": 1567
+        },
+        "latest_major_league_seasons": [
+          {
+            "competition": "Premier League",
+            "season": "2025/26",
+            "matches": 380,
+            "events": 380,
+            "gaps": 0,
+            "data_issue_matches": 0
+          },
+          {
+            "competition": "La Liga",
+            "season": "2025/26",
+            "matches": 380,
+            "events": 380,
+            "gaps": 0,
+            "data_issue_matches": 0
+          },
+          {
+            "competition": "Bundesliga",
+            "season": "2025/26",
+            "matches": 306,
+            "events": 306,
+            "gaps": 0,
+            "data_issue_matches": 0
+          },
+          {
+            "competition": "Serie A",
+            "season": "2025/26",
+            "matches": 380,
+            "events": 380,
+            "gaps": 0,
+            "data_issue_matches": 0
+          },
+          {
+            "competition": "Ligue 1",
+            "season": "2025/26",
+            "matches": 306,
+            "events": 306,
+            "gaps": 0,
+            "data_issue_matches": 1
+          }
+        ],
+        "other_recent_competitions": [
+          {
+            "competition": "Africa Cup of Nations",
+            "season": "2025",
+            "matches": 52,
+            "events": 52,
+            "gaps": 0
+          },
+          {
+            "competition": "FIFA Club World Cup",
+            "season": "2025",
+            "matches": 63,
+            "events": 63,
+            "gaps": 0
+          },
+          {
+            "competition": "FIFA World Cup",
+            "season": "2026",
+            "matches": 104,
+            "events": 104,
+            "gaps": 0
+          }
+        ],
+        "data_issues": {
+          "rows": 69,
+          "unique_matches": 58,
+          "lineup_incomplete": 43,
+          "score_differs_from_events": 12,
+          "few_events": 14
+        },
+        "count_discrepancy": {
+          "coverage_and_readme_event_matches": 26536,
+          "release_description_and_dictionary_event_matches": 26547,
+          "difference": 11
+        },
+        "sample_critical_issues": [
+          {
+            "match": "Man City 4-1 Wolves",
+            "date": "2021-03-02",
+            "official_score": "4-1",
+            "event_score": "1-0"
+          },
+          {
+            "match": "Holstein Kiel 2-2 Bochum",
+            "date": "2025-02-09",
+            "official_score": "2-2",
+            "event_score": "0-0",
+            "event_count": 22,
+            "season_median_events": 1568
+          },
+          {
+            "match": "West Ham 0-1 Dinamo Zagreb",
+            "date": "2021-12-09",
+            "official_score": "0-1",
+            "event_score": "0-0",
+            "event_count": 9,
+            "season_median_events": 1604
+          }
+        ],
+        "data_dictionary_counts": {
+          "events": "41.6 million",
+          "shots": 669404,
+          "player_match_stats": 775994,
+          "team_match_stats": 53094,
+          "lineups": 1068162,
+          "formations": 245468,
+          "cards": 115499,
+          "teams": 422,
+          "players": 20782
+        },
+        "raw_parquet_downloaded": false,
+        "checksums_verified": false
+      },
+      "implementation": {
+        "adapter": "No OpenFooty adapter enabled; public GitHub release metadata inspected only.",
+        "qualification": "coverage.csv, known_gaps.csv and data_issues.csv parsed; Parquet data files not downloaded.",
+        "canonical_ingestion": false,
+        "status": "TECHNICAL_TEST_ONLY"
+      },
+      "access_restrictions": [
+        "No Parquet data file was downloaded; no full-file hash or schema validation performed.",
+        "The separate checksums.json and SHA256SUMS.txt assets were not retrieved in this pass.",
+        "39 in-scope matches lack event data; 58 unique matches carry one or more data-issue flags.",
+        "11-match discrepancy remains between coverage/README (26,536) and release description/data dictionary (26,547)."
+      ],
+      "freshness": {
+        "status": "HISTORICAL_2025_26_SNAPSHOT_NO_2026_27_LIVE_FEED",
+        "evidence": "Five major leagues have 100% event coverage for 2025/26. No 2026/27 live fixture feed is established."
+      },
+      "provenance": {
+        "status": "PUBLIC_RELEASE_WITH_PUBLISHER_DECLARED_CC_BY_4_0",
+        "evidence": "Release README declares CC BY 4.0 and attribution. Underlying upstream match-page lineage is not fully identified. Private internal use is permitted by project policy; public redistribution/commercial use remain separate."
+      },
+      "model_use": {
+        "training": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "evaluation": "PERMITTED_INTERNAL_EVALUATION",
+        "prediction": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "reason": "Public-access project rule grants private internal use. Source remains TECHNICAL_TEST_ONLY and disabled for automated retrieval until Parquet integrity and record-level quality checks pass."
+      },
+      "next_evidence": [
+        "Retrieve Parquet assets and verify SHA-256 digests.",
+        "Reconcile the 11-match discrepancy against actual Parquet row counts.",
+        "Implement feature-specific exclusions for 39 event gaps and 58 issue-flagged matches.",
+        "Resolve or exclude 12 score-differs-from-events and 14 few-events matches from event-derived features.",
+        "Validate representative 2025/26 matches across all five major leagues against official match reports.",
+        "Keep raw release data and derived feature overlays separate; do not train or alter production weights during qualification."
+      ],
+      "evidence_refs": [
+        "https://github.com/nlbair/openplay",
+        "https://github.com/nlbair/openplay/releases/tag/data-v0.1.0",
+        "https://github.com/nlbair/openplay/releases/download/data-v0.1.0/coverage.csv",
+        "https://github.com/nlbair/openplay/releases/download/data-v0.1.0/known_gaps.csv",
+        "https://github.com/nlbair/openplay/releases/download/data-v0.1.0/data_issues.csv",
+        "https://raw.githubusercontent.com/nlbair/openplay/main/DATA_DICTIONARY.md"
       ]
     }
   ],
