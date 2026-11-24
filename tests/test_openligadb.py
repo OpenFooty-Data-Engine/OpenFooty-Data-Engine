@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 
 import pytest
 
-from openfooty.openligadb import SOURCE_ENDPOINTS, collect_seasons, normalize_match
+from openfooty.openligadb import SOURCE_ENDPOINTS, apply_correction_overlay, collect_seasons, load_correction_overlay, normalize_match
 from openfooty.source_control import SourceControlError
 
 
@@ -150,8 +150,9 @@ def test_collection_writes_six_competitions_to_quarantine_only(tmp_path):
     assert result["competition_count"] == 6
     assert result["fixture_count"] == 6
     assert payload["canonical_ingestion"] is False
-    assert payload["prediction_use_authorized"] is False
-    assert payload["training_use_authorized"] is False
+    assert payload["prediction_use_authorized"] is True
+    assert payload["training_use_authorized"] is True
+    assert payload["private_model_use_policy"] == "public_accessibility_blanket_permission"
     assert payload["storage_boundary"] == "quarantine_only"
     assert len(list((tmp_path / "out").glob("*.raw"))) == 6
 
@@ -225,3 +226,78 @@ def test_source_endpoints_use_live_2026_catalogue_shortcuts():
         "uecl2026",
         "https://api.openligadb.de/getmatchdata/uecl2026/2026",
     )
+
+def test_private_correction_overlay_applies_verified_result_without_mutating_provider_row():
+    raw = _match(shortcut="pl", match_id=86635, finished=False)
+    row = normalize_match(raw, expected_shortcut="pl")
+    overlay = {
+        "corrections": [{
+            "correction_id": "openligadb-epl-86635-result-2026-11-24",
+            "source_id": "openligadb",
+            "source_event_id": "86635",
+            "observed": {
+                "status": "unknown",
+                "match_is_finished": False,
+                "full_time_score": None,
+            },
+            "corrected": {
+                "status": "completed",
+                "match_is_finished": True,
+                "full_time_score": {"home": 1, "away": 1, "result_type": "After90Minutes"},
+            },
+            "evidence": {"primary_url": "https://example.org/official-result"},
+            "correction_method": "private_source_linked_overlay",
+            "confidence": "high",
+        }]
+    }
+    corrected, summary = apply_correction_overlay([row], overlay)
+    assert row["status"] == "unknown"
+    assert row["match_is_finished"] is False
+    assert row["full_time_score"] is None
+    assert corrected[0]["provider_observed"] == {
+        "status": "unknown",
+        "match_is_finished": False,
+        "full_time_score": None,
+    }
+    assert corrected[0]["status"] == "completed"
+    assert corrected[0]["match_is_finished"] is True
+    assert corrected[0]["full_time_score"]["home"] == 1
+    assert corrected[0]["full_time_score"]["away"] == 1
+    assert corrected[0]["result_verification_status"] == "officially_verified_external"
+    assert corrected[0]["correction_applied"] is True
+    assert summary["applied_count"] == 1
+
+
+def test_private_correction_overlay_is_not_applied_after_provider_record_changes():
+    row = normalize_match(_match(shortcut="pl", match_id=86635, finished=True), expected_shortcut="pl")
+    overlay = {
+        "corrections": [{
+            "correction_id": "openligadb-epl-86635-result-2026-11-24",
+            "source_id": "openligadb",
+            "source_event_id": "86635",
+            "observed": {"status": "unknown", "match_is_finished": False, "full_time_score": None},
+            "corrected": {
+                "status": "completed",
+                "match_is_finished": True,
+                "full_time_score": {"home": 1, "away": 1, "result_type": "After90Minutes"},
+            },
+            "evidence": {"primary_url": "https://example.org/official-result"},
+            "correction_method": "private_source_linked_overlay",
+            "confidence": "high",
+        }]
+    }
+    corrected, summary = apply_correction_overlay([row], overlay)
+    assert corrected[0]["correction_applied"] is False
+    assert corrected[0]["correction_not_applied_reason"] == "provider_observation_changed_since_correction_was_authored"
+    assert corrected[0]["full_time_score"]["home"] == 2
+    assert corrected[0]["full_time_score"]["away"] == 1
+    assert summary["applied_count"] == 0
+    assert summary["not_applied"][0]["source_event_id"] == "86635"
+
+
+def test_repository_openligadb_correction_overlay_has_unique_source_events():
+    overlay = load_correction_overlay()
+    corrections = overlay["corrections"]
+    assert len(corrections) == 11
+    assert len({item["correction_id"] for item in corrections}) == 11
+    assert len({item["source_event_id"] for item in corrections}) == 11
