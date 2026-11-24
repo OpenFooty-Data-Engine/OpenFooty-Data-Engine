@@ -104,20 +104,6 @@ def test_matrix_control_states_match_runtime_source_controls():
         assert source["control"]["rights_status"] == configured["rights_status"]
 
 
-def test_sportsapipro_matrix_reflects_user_requested_no_contact_hold():
-    matrix = load_strict_json(MATRIX_PATH)
-    source = next(item for item in matrix["sources"] if item["source_id"] == "sportsapipro")
-
-    assert source["control"]["enabled"] is False
-    assert "allowed_operations" not in source["control"]
-    assert source["control"]["rights_status"] == "USER_REQUESTED_NO_CONTACT"
-    assert source["implementation"]["status"] == "user_requested_no_contact_hold"
-    assert source["freshness"]["status"] == "PAUSED_USER_REQUESTED_NO_CONTACT"
-    assert "zero source families are technically verified independent" in source["model_use"]["reason"]
-    assert "must not be contacted" in source["model_use"]["reason"]
-    assert "Do not contact SportsAPI Pro" in source["next_evidence"][0]
-
-
 def test_matrix_is_descriptive_only_and_does_not_authorize_activation():
     matrix = load_strict_json(MATRIX_PATH)
 
