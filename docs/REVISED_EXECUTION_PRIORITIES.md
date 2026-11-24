@@ -61,7 +61,7 @@ Inspect real endpoint/data coverage, source identity, freshness, rate limits and
 
 Inspect the OpenFootball `world`, `europe`, `worldcup`, and league-catalogue repositories; pin commits and exact source paths; map supported seasons and data categories against the 20 target competitions; parse only identifiable, parsable season files; report actual row counts and latest source updates.
 
-**Gate:** Treat these repositories as one source family. They may expand coverage but cannot independently corroborate one another. Keep stale or incomplete competitions held; do not confuse configured coverage with validated coverage.
+**Gate:** Treat these repositories as one source family. They may expand coverage but cannot independently corroborate one another. Keep stale or incomplete competitions flagged with freshness/completeness metadata; they remain available for private use, but do not confuse configured coverage with validated coverage.
 
 ## Priority 4 — Advanced historical/event-data qualification
 
@@ -129,9 +129,9 @@ Latest recheck:
 1. **Priority 0 — 11footy EPL qualification (#139):** manual asset retrieval and trusted-key/signature gate; source lineage/rights; isolated data-quality audit; independent reconciliation; second-release freshness.
 2. **Priority 1 — OpenLigaDB integrity defects (#77, #88, #115):** resolve La Liga contamination and match 85382 event discrepancy; complete official kickoff-instant evidence for the 240 clean La Liga fixtures; continue competition-by-competition roster/fixture/kickoff/score reconciliation. Preserve all unresolved rows in quarantine.
 3. **Priority 2 — independent no-key source qualification (#11):** continue permission, provenance, real endpoint, freshness, and independent-sample screening; do not integrate before qualification.
-4. **Priority 3 — OpenFootball CC0 catalogue expansion (#111):** continue parsing/coverage work, but hold stale files and treat all OpenFootball repositories as one source family.
+4. **Priority 3 — OpenFootball CC0 catalogue expansion (#111):** continue parsing/coverage work, retain stale files with explicit freshness metadata, and treat all OpenFootball repositories as one source family. Staleness is a feature-quality annotation, not a source hold.
 5. **Priority 4 — advanced historical/event datasets:** scoped read-only rights/schema audits for StatsBomb, Wyscout, IMPECT and DFL-authorised data.
-6. **Priority 5 — privacy/permission holds:** keep Afriskaut youth data and SportScore API inactive pending explicit review/permission.
+6. **Priority 5 — privacy and public-source use:** use the publicly accessible SportScore API under the blanket-permission rule and respect its published free-tier limits/attribution. Afriskaut public team-level data may be evaluated privately, but exclude identifiable player data about minors; keep only anonymised/aggregated team features. This is a privacy boundary, not a source permission hold.
 7. **Priority 6 — coverage consolidation and Layer 12:** update per-competition data-type coverage, provenance/raw CSV retention, repeatable daily/manual automation, recovery, diagnostics, and production-readiness evidence only after upstream gates pass.
 
 **Sequencing rule:** Priority 0 remains the first qualification target. While the external manual-dispatch/key/rights dependencies are pending, continue only non-conflicting read-only work in Priority 1 and the permitted discovery work in Priorities 2–3. Do not convert a blocker into a pass by substituting publisher claims, CI success, or public availability.
@@ -170,7 +170,7 @@ Tracking: [Issue #139](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/iss
 
 1. **La Liga contamination and stale status (#77):** live recheck at 2026-11-18 17:42:38 UTC retrieved all 10/10 target IDs; season/detail projections agreed 10/10. Eight genuine LALIGA fixtures remain unfinished with no After90Minutes result and 17-Oct update timestamps; two out-of-competition pairings remain separately identified. Provider-side cause and match 85382 goal-event discrepancy remain unresolved. Keep all 380 La Liga observations quarantined.
 2. **La Liga kickoff audit (#88):** 77/240 exact kickoff instants verified; 6/240 schedule-time-only comparisons; 163 actual kickoff comparisons outstanding. LALIGA content rights block systematic collection absent permission or a separately licensed reference. Do not infer time zones or promote observations.
-3. **Expanded competitions (#115):** 2. Bundesliga pairings 306/306, completed scores 99/99 and standings aggregates 18/18 checked; exact kickoffs 162/306, with 144 future fixtures awaiting official schedule evidence. World Cup 2026 has 104/104 final-outcome numeric agreement, but 95 regulation-time results remain unresolved because Unknown is not After90Minutes. UEFA full 396-fixture reconciliation is rights-blocked under Issue #174; the three duplicate-result anomalies remain held.
+3. **Expanded competitions (#115):** 2. Bundesliga pairings 306/306, completed scores 99/99 and standings aggregates 18/18 checked; exact kickoffs 162/306, with 144 future fixtures awaiting official schedule evidence. World Cup 2026 has 104/104 final-outcome numeric agreement, but 95 regulation-time results remain unresolved because Unknown is not After90Minutes. UEFA full 396-fixture reconciliation may use public UEFA references under the blanket-permission rule; the three duplicate-result anomalies remain unresolved data conflicts and must be represented as such.
 
 ### Priority 2 — independent provider qualification in parallel
 
@@ -244,7 +244,7 @@ Official repository: https://github.com/statsbomb/open-data.
 ### Layer status discipline
 The governing project guideline defines 12 layers and requires each to be marked COMPLETE only after implementation, acceptance evidence, automated tests, real-world extraction where applicable, documentation and no critical unresolved defects. This source-qualification cycle does not justify marking any additional layer COMPLETE. Configured competitions are not verified coverage; a historical dataset is not a future-fixture provider; and green CI is not proof of source quality or legal rights.
 
-**Production rule unchanged:** no source is promoted, no model weights or training inputs change, and no prediction-ready coverage is awarded until its own provenance, rights, integrity, freshness and independent verification gates pass.
+**Current private-use rule:** publicly accessible sources may be collected, analysed, used for private training and prediction regardless of HELD/REJECTED labels. Preserve provenance and field-level uncertainty; do not treat unverified values as verified. Canonical table writes remain a separate data-write action with duplicate/conflict handling. Source-qualification workflows do not automatically change model weights; training runs are explicit model workflows, not permission gates.
 
 
 ## Cycle 3 execution update — 2026-11-18
@@ -271,7 +271,7 @@ Tracking: [#139](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/13
 ### Priority 1 — OpenLigaDB defects remain critical
 - **#77:** keep all 380 La Liga observations quarantined. The 140 out-of-roster pairings and match 85382 goal-event discrepancy remain unresolved. Do not treat provider-side endpoint agreement as official fixture correctness.
 - **#88:** complete the remaining 163 exact kickoff comparisons only with explicit official timezone/locale evidence; no timezone inference.
-- **#115:** continue the 2. Bundesliga full fixture/result audit and World Cup result-kind/kickoff reconciliation. Keep the eight UCL fixtures associated with provider team ID 356 / “Excelsior Rotterdam” held pending source-native identity investigation; schedule similarity is not permission to remap the team to Barcelona.
+- **#115:** continue the 2. Bundesliga full fixture/result audit and World Cup result-kind/kickoff reconciliation. Keep the eight UCL fixtures associated with provider team ID 356 / “Excelsior Rotterdam” marked identity-unverified pending source-native investigation; schedule similarity is not evidence to remap the team to Barcelona.
 - Keep UEFA-wide full reconciliation blocked where source rights are not established.
 
 ### Priority 2 — New discovery lead: open-matchday (HOLD; not an independent provider)
@@ -303,7 +303,7 @@ Football API / footballapi.org remains a limited free-key fallback, not a no-key
 - Wyscout (#104): exact metadata/version/file checksum audit before data retrieval.
 - Schochastics (#105): byte-level Parquet audit as historical results only; no future-fixture coverage.
 - DFL/IDSSE (#134): seven-match research benchmark only; verify item-level authorisation and file integrity.
-- openplay (#185): hold until upstream source lineage and rights authority are documented.
+- openplay (#185): use the public repository for private analysis/training; record upstream lineage and do not count it as independent corroboration until that lineage is verified.
 - StatsBomb: confirm current exact licence and model-development/derived-publication scope before bulk use.
 - Do not count historical/event datasets as current fixture sources or independent corroborators until source overlap is established.
 
@@ -360,7 +360,7 @@ A screen of [Sporting Events football data](https://sporting-events.org/data/foo
 2. Continue direct official competition/club schedule source screening, prioritising explicit automated access and timezone semantics.
 3. Resolve 11footy signer identity, layer-level upstream rights, non-commercial model-use scope, independent reconciliation and subsequent-release freshness.
 4. Resolve OpenLigaDB La Liga contamination/event discrepancy, kickoff evidence and remaining competition identity/result audits.
-5. Keep open-matchday on hold pending fixture-row lineage and per-upstream rights.
+5. Keep open-matchday observations available for private use; retain fixture-row lineage uncertainty and do not count it as independent corroboration until upstream lineage is established.
 6. Complete bounded historical dataset audits (Wyscout, Schochastics, DFL, openplay, StatsBomb) without counting them as future-fixture providers.
 7. Maintain OpenFootball stale-file quarantine and source-family deduplication.
 8. Refresh the evidence-based 20-competition/data-type matrix; only then reassess Layer 12.
