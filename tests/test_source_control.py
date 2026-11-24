@@ -107,7 +107,7 @@ def test_model_operations_require_data_readiness_not_source_permission(tmp_path,
     require_source_operation("example", operation, path=path)
 
 
-def test_all_current_sources_start_with_model_operations_disabled():
+def test_all_public_sources_have_private_model_use_enabled():
     from pathlib import Path
 
     controls = Path(__file__).resolve().parents[1] / "config" / "source_controls.json"
