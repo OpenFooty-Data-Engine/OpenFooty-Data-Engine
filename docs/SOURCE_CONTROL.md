@@ -6,7 +6,7 @@ Public accessibility alone does not grant permission. Source retrieval switches 
 
 ## What the switches do
 
-- The global master switch and each source's ON/OFF switch gate **new network retrieval**.
+- The global master switch and each source's ON/OFF switch gate **new network retrieval**. Offline local-file audits use the separate `local_audit` operation and do not require a network switch, but still require the source's technical-evaluation permission and lifecycle status.
 - Turning a source OFF does not erase retained data or automatically revoke a separately approved offline activity.
 - Turning a source ON does not grant collection, retention, canonical-ingestion, model-use or redistribution rights.
 - A source operation must pass both the retrieval switch (when it makes network requests) and the matching activity permission/status gate.
@@ -32,7 +32,7 @@ Collection, quarantine collection, canonical ingestion, analytics, evaluation, t
 
 `src/openfooty/source_control.py` provides:
 
-- `operation_is_allowed`: non-throwing permission preflight;
+- `operation_is_allowed`: non-throwing permission preflight (including `local_audit` for offline files);
 - `require_source_operation`: fail-closed gate for a source and exact operation;
 - `source_permission_snapshot`: truthful source-specific permission evidence for reports; and
 - `source_status`: current lifecycle, rights, permission and switch state.
