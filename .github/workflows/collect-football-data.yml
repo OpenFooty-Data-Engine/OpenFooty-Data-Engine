@@ -7,6 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: write
 
 concurrency:
@@ -47,6 +48,15 @@ jobs:
           key: openligadb-state-${{ github.run_id }}
           restore-keys: |
             openligadb-state-
+      - name: Restore retained La Liga provider snapshot
+        if: steps.openligadb_gate.outputs.enabled == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: openfooty-csv-44079406971
+          repository: ${{ github.repository }}
+          run-id: 44079406971
+          github-token: ${{ github.token }}
+          path: data/reference/openligadb-laliga-snapshot
       - name: Restore OpenFootball fixture snapshot baseline cache
         uses: actions/cache@v4
         with:
@@ -101,6 +111,8 @@ jobs:
           echo "status=SKIPPED_SOURCE_SWITCH_OFF; OpenFootball collection did not run." >> "$GITHUB_STEP_SUMMARY"
       - name: Poll and collect OpenLigaDB provider observations
         if: steps.openligadb_gate.outputs.enabled == 'true'
+        env:
+          OPENLIGADB_REQUIRE_RETAINED_LALIGA_SNAPSHOT: "1"
         run: openfooty collect-openligadb
         id: collect_openligadb
       - name: Record OpenLigaDB collection skip
@@ -198,5 +210,6 @@ jobs:
           path: |
             data/processed/*
             data/quarantine/openfootball/
+            data/reference/openligadb-laliga-snapshot/provider_match_observations.csv
           if-no-files-found: warn
           retention-days: 90
