@@ -2,9 +2,9 @@
   "schema_version": 2,
   "milestone": "P1",
   "title": "OpenFooty source capability and activity permission matrix v2",
-  "generated_at_utc": "2026-11-24T17:53:10.455Z",
+  "generated_at_utc": "2026-11-24T17:55:44.632Z",
   "baseline_ref": "fix/activity-specific-source-permissions-630",
-  "baseline_commit": "e23286e33764ddd4f29123f67a66d29740e36822",
+  "baseline_commit": "226f313bffb44ccd5db7083fa6042440bf41a0fe",
   "purpose": "Separate advertised capabilities from observed evidence, implementation state, access restrictions, freshness, provenance, and source-specific activity permissions. Public accessibility alone is not permission; each activity requires explicit source terms, upstream rights and lifecycle approval.",
   "interpretation": {
     "advertised": "Capability described by the source or its documentation; not independently proven.",
@@ -229,13 +229,13 @@
       "source_id": "openplay",
       "source_type": "candidate_dataset_or_aggregator",
       "control": {
-        "enabled": true,
-        "status": "TECHNICAL_TEST_ONLY",
+        "enabled": false,
+        "status": "ASSESSMENT_REQUIRED",
         "rights_status": "PUBLISHER_AND_UPSTREAM_RIGHTS_UNRESOLVED",
         "approved_use_scope": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity.",
         "activity_permissions": {
           "discovery": true,
-          "technical_evaluation": true,
+          "technical_evaluation": false,
           "quarantine_retention": false,
           "collection_retention": false,
           "canonical_ingestion": false,
@@ -267,7 +267,7 @@
         "adapter": "No production adapter approved",
         "qualification": "Source-screening only",
         "canonical_ingestion": false,
-        "status": "TECHNICAL_TEST_ONLY"
+        "status": "ASSESSMENT_REQUIRED"
       },
       "access_restrictions": [
         "Upstream lineage and provider rights unresolved"
@@ -417,7 +417,7 @@
       "source_id": "football-data-co-uk",
       "source_type": "website_and_downloadable_data",
       "control": {
-        "enabled": true,
+        "enabled": false,
         "status": "TECHNICAL_TEST_ONLY",
         "rights_status": "PERSONAL_RESEARCH_SCOPE_AUTOMATION_AND_MODEL_TRAINING_RESTRICTED",
         "approved_use_scope": "Manual or very light non-commercial research only, subject to the publisher's stated download limits. No daily automated collection, data-training project use, model training, prediction or redistribution is approved.",
@@ -830,13 +830,13 @@
       "source_id": "worldcup26",
       "source_type": "documented_api_candidate",
       "control": {
-        "enabled": true,
-        "status": "TECHNICAL_TEST_ONLY",
+        "enabled": false,
+        "status": "ASSESSMENT_REQUIRED",
         "rights_status": "UPSTREAM_LINEAGE_AND_REUSE_RIGHTS_UNVERIFIED",
         "approved_use_scope": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity.",
         "activity_permissions": {
           "discovery": true,
-          "technical_evaluation": true,
+          "technical_evaluation": false,
           "quarantine_retention": false,
           "collection_retention": false,
           "canonical_ingestion": false,
@@ -883,7 +883,7 @@
         "adapter": "No production adapter approved",
         "qualification": "Discovery and no-key endpoint screening only",
         "canonical_ingestion": false,
-        "status": "TECHNICAL_TEST_ONLY"
+        "status": "ASSESSMENT_REQUIRED"
       },
       "access_restrictions": [
         "Upstream lineage and reuse rights unknown",
@@ -917,13 +917,13 @@
       "source_id": "uefa",
       "source_type": "first_party_competition_api",
       "control": {
-        "enabled": true,
-        "status": "TECHNICAL_TEST_ONLY",
+        "enabled": false,
+        "status": "ASSESSMENT_REQUIRED",
         "rights_status": "OFFICIAL_SITE_ACCESS_AND_REUSE_SCOPE_REVIEW_REQUIRED",
         "approved_use_scope": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity.",
         "activity_permissions": {
           "discovery": true,
-          "technical_evaluation": true,
+          "technical_evaluation": false,
           "quarantine_retention": false,
           "collection_retention": false,
           "canonical_ingestion": false,
@@ -992,7 +992,7 @@
         "adapter": "Bounded read-only live qualification probe added; collection adapter not yet implemented",
         "qualification": "Direct UEFA API endpoints and stable match/team identifiers live-tested; CI probe pending",
         "canonical_ingestion": false,
-        "status": "TECHNICAL_TEST_ONLY"
+        "status": "ASSESSMENT_REQUIRED"
       },
       "access_restrictions": [
         "Public JSON endpoints returned without API credentials in the tested requests."
@@ -1028,7 +1028,7 @@
       "source_id": "voetbalinbelgie",
       "source_type": "independently_maintained_manual_reporting_publisher",
       "control": {
-        "enabled": true,
+        "enabled": false,
         "status": "ASSESSMENT_REQUIRED",
         "rights_status": "PUBLISHER_AUTOMATION_AND_REUSE_RIGHTS_REVIEW_REQUIRED",
         "approved_use_scope": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity.",
@@ -1275,13 +1275,13 @@
       "source_id": "openfootapi",
       "source_type": "documented_aggregator_api",
       "control": {
-        "enabled": true,
-        "status": "TECHNICAL_TEST_ONLY",
+        "enabled": false,
+        "status": "ASSESSMENT_REQUIRED",
         "rights_status": "UPSTREAM_LINEAGE_AND_REUSE_RIGHTS_UNVERIFIED",
         "approved_use_scope": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity.",
         "activity_permissions": {
           "discovery": true,
-          "technical_evaluation": true,
+          "technical_evaluation": false,
           "quarantine_retention": false,
           "collection_retention": false,
           "canonical_ingestion": false,
@@ -1402,7 +1402,7 @@
         "adapter": "No production adapter approved",
         "qualification": "Public-demo probe and qualification workflow exist",
         "canonical_ingestion": false,
-        "status": "TECHNICAL_TEST_ONLY"
+        "status": "ASSESSMENT_REQUIRED"
       },
       "access_restrictions": [
         "No paid key required for evaluation according to reviewed docs; free Starter key required for complete responses",
@@ -2009,7 +2009,7 @@
       "source_id": "rfef_segunda",
       "source_type": "official_federation_schedule",
       "control": {
-        "enabled": true,
+        "enabled": false,
         "status": "DISCOVERED",
         "rights_status": "SOURCE_SPECIFIC_RIGHTS_NOT_REVIEWED",
         "approved_use_scope": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity.",
@@ -2073,7 +2073,7 @@
       "source_id": "lega_b_serie_b",
       "source_type": "official_league_schedule",
       "control": {
-        "enabled": true,
+        "enabled": false,
         "status": "HELD",
         "rights_status": "SOURCE_SPECIFIC_RIGHTS_NOT_REVIEWED",
         "approved_use_scope": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity.",
@@ -2136,7 +2136,7 @@
       "source_id": "lfp_ligue_2",
       "source_type": "official_league_schedule",
       "control": {
-        "enabled": true,
+        "enabled": false,
         "status": "HELD",
         "rights_status": "SOURCE_SPECIFIC_RIGHTS_NOT_REVIEWED",
         "approved_use_scope": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity.",
@@ -2198,7 +2198,7 @@
       "source_id": "saudi_pro_league",
       "source_type": "official_league_schedule",
       "control": {
-        "enabled": true,
+        "enabled": false,
         "status": "HELD",
         "rights_status": "SOURCE_SPECIFIC_RIGHTS_NOT_REVIEWED",
         "approved_use_scope": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity.",
@@ -2293,7 +2293,7 @@
       "source_id": "caf_afcon_2027",
       "source_type": "confederation_qualifier_schedule",
       "control": {
-        "enabled": true,
+        "enabled": false,
         "status": "DISCOVERED",
         "rights_status": "SOURCE_SPECIFIC_RIGHTS_NOT_REVIEWED",
         "approved_use_scope": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity.",
@@ -2388,7 +2388,7 @@
       "source_id": "sportstatsapi-saudi",
       "source_type": "sports_data_api",
       "control": {
-        "enabled": true,
+        "enabled": false,
         "status": "DISCOVERED",
         "rights_status": "SOURCE_SPECIFIC_RIGHTS_NOT_REVIEWED",
         "approved_use_scope": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity.",
@@ -2470,13 +2470,13 @@
       "source_id": "thesportsdb",
       "source_type": "community_sports_data_api",
       "control": {
-        "enabled": true,
-        "status": "TECHNICAL_TEST_ONLY",
+        "enabled": false,
+        "status": "ASSESSMENT_REQUIRED",
         "rights_status": "API_TERMS_AND_UPSTREAM_LINEAGE_REVIEW_REQUIRED",
         "approved_use_scope": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity.",
         "activity_permissions": {
           "discovery": true,
-          "technical_evaluation": true,
+          "technical_evaluation": false,
           "quarantine_retention": false,
           "collection_retention": false,
           "canonical_ingestion": false,
@@ -2562,7 +2562,7 @@
         "adapter": "No production adapter implemented",
         "qualification": "Narrow public API technical test only",
         "canonical_ingestion": false,
-        "status": "TECHNICAL_TEST_ONLY"
+        "status": "ASSESSMENT_REQUIRED"
       },
       "access_restrictions": [
         "API terms permit copy/modify of API-returned content subject to third-party rights",
@@ -3043,8 +3043,8 @@
       "source_id": "fifa-world-cup-2026",
       "source_type": "official_competition_schedule",
       "control": {
-        "enabled": true,
-        "status": "TECHNICAL_TEST_ONLY",
+        "enabled": false,
+        "status": "ASSESSMENT_REQUIRED",
         "rights_status": "OFFICIAL_SOURCE_REUSE_TERMS_NOT_ESTABLISHED",
         "approved_use_scope": "Manual official-source verification only. No durable data collection, canonical ingestion, analytics, training, evaluation, prediction or redistribution is approved until the applicable FIFA reuse terms are established.",
         "activity_permissions": {
@@ -3115,7 +3115,7 @@
         "adapter": "Official FIFA schedule/results reference reconciled against retained 104-row OpenLigaDB ledger; no separate future-fixture adapter required for completed tournament.",
         "qualification": "104/104 ordered fixture pairings and 104/104 final outcomes match FIFA official data; result semantics caveat retained for 95 Unknown provider fields.",
         "canonical_ingestion": false,
-        "status": "TECHNICAL_TEST_ONLY"
+        "status": "ASSESSMENT_REQUIRED"
       },
       "access_restrictions": [
         "Preserve the PDF's Eastern Time (ET) time basis; do not treat ET as venue-local time",
