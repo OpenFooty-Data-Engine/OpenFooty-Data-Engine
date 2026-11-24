@@ -2,9 +2,9 @@
   "schema_version": 1,
   "milestone": "P1",
   "title": "Machine-readable source capability and readiness matrix",
-  "generated_at_utc": "2026-11-23",
+  "generated_at_utc": "2026-11-24T06:17:38Z",
   "baseline_ref": "main",
-  "baseline_commit": "f827355d8daab426f98cd8896df654301beaed50",
+  "baseline_commit": "1d60f11ac13ce741b847632268ac17be4488f803",
   "purpose": "Separate provider-advertised capabilities from observed evidence, implementation state, access restrictions, freshness, provenance, and model readiness. Public accessibility grants blanket private-use permission; this is an evidence and readiness register, not an activation list.",
   "interpretation": {
     "advertised": "Capability described by the source or its documentation; not independently proven.",
@@ -191,10 +191,10 @@
         "evidence": "The signed archive hash and release metadata are preserved. VDF 1 uses dataset-owned match IDs and supplies no upstream provider names or row-level source URLs. The detached Ed25519 signature is mathematically valid but signer identity is not independently authenticated. The manifest omits track-record.csv.gz and track-record.db. No second release is available to establish cadence."
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "training": "BLOCKED_UNTIL_SOURCE_AND_MODEL_READINESS_APPROVAL",
         "evaluation": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
-        "reason": "Public accessibility grants blanket permission for private collection, retention, analysis, training, evaluation and prediction. No lifecycle label or per-source operation allowlist blocks private use. Data quality, identity, freshness and missingness are evaluated per record/feature; preserve unknowns and conflicts. Public redistribution and commercial use remain separate and must respect the source's published licence."
+        "prediction": "BLOCKED_UNTIL_SOURCE_AND_MODEL_READINESS_APPROVAL",
+        "reason": "Private use is not automatically enabled. Source status and the matching model_readiness flag must be approved after the Model Data Readiness Gate; canonical ingestion separately requires DOWNSTREAM_USE_APPROVED."
       },
       "next_evidence": [
         "Implement a bounded parser for the EPL archive that preserves matches, teams, team statistics, standings, events and shot layers with release/asset provenance.",
@@ -250,10 +250,10 @@
         ]
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "training": "BLOCKED_UNTIL_SOURCE_AND_MODEL_READINESS_APPROVAL",
         "evaluation": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
-        "reason": "Public accessibility grants blanket permission for private collection, retention, analysis, training, evaluation and prediction. No lifecycle label or per-source operation allowlist blocks private use. Data quality, identity, freshness and missingness are evaluated per record/feature; preserve unknowns and conflicts. Public redistribution and commercial use remain separate and must respect the source's published licence."
+        "prediction": "BLOCKED_UNTIL_SOURCE_AND_MODEL_READINESS_APPROVAL",
+        "reason": "Private use is not automatically enabled. Source status and the matching model_readiness flag must be approved after the Model Data Readiness Gate; canonical ingestion separately requires DOWNSTREAM_USE_APPROVED."
       },
       "next_evidence": [
         "Identify upstream providers per competition and data type",
@@ -347,10 +347,10 @@
         ]
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "training": "PERMITTED_AFTER_SOURCE_AND_RECORD_READINESS_GATES",
         "evaluation": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
-        "reason": "Public accessibility grants blanket permission for private collection, retention, analysis, training, evaluation and prediction. No lifecycle label or per-source operation allowlist blocks private use. Data quality, identity, freshness and missingness are evaluated per record/feature; preserve unknowns and conflicts. Public redistribution and commercial use remain separate and must respect the source's published licence."
+        "prediction": "PERMITTED_AFTER_SOURCE_AND_RECORD_READINESS_GATES",
+        "reason": "Source status and both model_readiness flags are approved; record/feature-level readiness still applies. Canonical ingestion separately requires DOWNSTREAM_USE_APPROVED."
       },
       "next_evidence": [
         "Implement a resumable, competition-aware research downloader for every eligible StatsBomb open-data file category.",
@@ -449,10 +449,10 @@
         ]
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "training": "BLOCKED_UNTIL_SOURCE_AND_MODEL_READINESS_APPROVAL",
         "evaluation": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
-        "reason": "Public accessibility grants blanket permission for private collection, retention, analysis, training, evaluation and prediction. No lifecycle label or per-source operation allowlist blocks private use. Data quality, identity, freshness and missingness are evaluated per record/feature; preserve unknowns and conflicts. Public redistribution and commercial use remain separate and must respect the source's published licence."
+        "prediction": "BLOCKED_UNTIL_SOURCE_AND_MODEL_READINESS_APPROVAL",
+        "reason": "Private use is not automatically enabled. Source status and the matching model_readiness flag must be approved after the Model Data Readiness Gate; canonical ingestion separately requires DOWNSTREAM_USE_APPROVED."
       },
       "next_evidence": [
         "Keep this source out of upcoming-fixture discovery; assess separately for historical results only",
@@ -727,10 +727,10 @@
         ]
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "training": "BLOCKED_UNTIL_SOURCE_AND_MODEL_READINESS_APPROVAL",
         "evaluation": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
-        "reason": "Public accessibility grants blanket permission for private collection, retention, analysis, training, evaluation and prediction. No lifecycle label or per-source operation allowlist blocks private use. Data quality, identity, freshness and missingness are evaluated per record/feature; preserve unknowns and conflicts. Public redistribution and commercial use remain separate and must respect the source's published licence."
+        "prediction": "BLOCKED_UNTIL_SOURCE_AND_MODEL_READINESS_APPROVAL",
+        "reason": "User hold: source switch OFF; do not call fixture CSV endpoints. No training or prediction."
       },
       "next_evidence": [
         "Run the integrated 17-target quarantine collector on the next scheduled window and retain raw payload SHA-256 hashes in its private artifact.",
@@ -803,10 +803,10 @@
         "status": "UNKNOWN"
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "training": "BLOCKED_UNTIL_SOURCE_AND_MODEL_READINESS_APPROVAL",
         "evaluation": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
-        "reason": "Public accessibility grants blanket permission for private collection, retention, analysis, training, evaluation and prediction. No lifecycle label or per-source operation allowlist blocks private use. Data quality, identity, freshness and missingness are evaluated per record/feature; preserve unknowns and conflicts. Public redistribution and commercial use remain separate and must respect the source's published licence."
+        "prediction": "BLOCKED_UNTIL_SOURCE_AND_MODEL_READINESS_APPROVAL",
+        "reason": "Private use is not automatically enabled. Source status and the matching model_readiness flag must be approved after the Model Data Readiness Gate; canonical ingestion separately requires DOWNSTREAM_USE_APPROVED."
       },
       "next_evidence": [
         "Obtain maintainer-provided endpoint snapshots and lineage documentation",
@@ -897,10 +897,10 @@
         "evidence": "UEFA-owned match API host; team IDs identify FAME namespace. FAME is an identifier/administration system, not yet proven to be the event-data origin for every field."
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "training": "BLOCKED_UNTIL_SOURCE_AND_MODEL_READINESS_APPROVAL",
         "evaluation": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
-        "reason": "Public accessibility grants blanket permission for private collection, retention, analysis, training, evaluation and prediction. No lifecycle label or per-source operation allowlist blocks private use. Data quality, identity, freshness and missingness are evaluated per record/feature; preserve unknowns and conflicts. Public redistribution and commercial use remain separate and must respect the source's published licence."
+        "prediction": "BLOCKED_UNTIL_SOURCE_AND_MODEL_READINESS_APPROVAL",
+        "reason": "Private use is not automatically enabled. Source status and the matching model_readiness flag must be approved after the Model Data Readiness Gate; canonical ingestion separately requires DOWNSTREAM_USE_APPROVED."
       },
       "next_evidence": [
         "Run live CI qualification with the source switch ON and OFF",
@@ -970,10 +970,10 @@
         "evidence": "Publisher states that volunteers manually maintain fixture/result data and that the site is not linked to football associations."
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "training": "BLOCKED_UNTIL_SOURCE_AND_MODEL_READINESS_APPROVAL",
         "evaluation": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
-        "reason": "Public accessibility grants blanket permission for private collection, retention, analysis, training, evaluation and prediction. No lifecycle label or per-source operation allowlist blocks private use. Data quality, identity, freshness and missingness are evaluated per record/feature; preserve unknowns and conflicts. Public redistribution and commercial use remain separate and must respect the source's published licence."
+        "prediction": "BLOCKED_UNTIL_SOURCE_AND_MODEL_READINESS_APPROVAL",
+        "reason": "Private use is not automatically enabled. Source status and the matching model_readiness flag must be approved after the Model Data Readiness Gate; canonical ingestion separately requires DOWNSTREAM_USE_APPROVED."
       },
       "next_evidence": [
         "Request the publisher's dedicated API access and written scope/quote at info@voetbalinbelgie.be.",
@@ -1108,10 +1108,10 @@
         "evidence": "Publisher states registered users manually enter match data and third-party database imports are not used."
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "training": "BLOCKED_UNTIL_SOURCE_AND_MODEL_READINESS_APPROVAL",
         "evaluation": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
-        "reason": "Public accessibility grants blanket permission for private collection, retention, analysis, training, evaluation and prediction. No lifecycle label or per-source operation allowlist blocks private use. Data quality, identity, freshness and missingness are evaluated per record/feature; preserve unknowns and conflicts. Public redistribution and commercial use remain separate and must respect the source's published licence."
+        "prediction": "BLOCKED_UNTIL_SOURCE_AND_MODEL_READINESS_APPROVAL",
+        "reason": "Private use is not automatically enabled. Source status and the matching model_readiness flag must be approved after the Model Data Readiness Gate; canonical ingestion separately requires DOWNSTREAM_USE_APPROVED."
       },
       "next_evidence": [
         "Run hourly quarantine collection and compare raw hashes/freshness",
@@ -1277,10 +1277,10 @@
         ]
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "training": "BLOCKED_UNTIL_SOURCE_AND_MODEL_READINESS_APPROVAL",
         "evaluation": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
-        "reason": "Public accessibility grants blanket permission for private collection, retention, analysis, training, evaluation and prediction. No lifecycle label or per-source operation allowlist blocks private use. Data quality, identity, freshness and missingness are evaluated per record/feature; preserve unknowns and conflicts. Public redistribution and commercial use remain separate and must respect the source's published licence."
+        "prediction": "BLOCKED_UNTIL_SOURCE_AND_MODEL_READINESS_APPROVAL",
+        "reason": "User restriction: manual-only 18+ qualification; no raw retention, recurring collection, canonical ingestion, redistribution, training or prediction."
       },
       "next_evidence": [
         "Clarify whether meta.total_count represents all season fixtures or the default current UTC window and validate pagination without exceeding public-demo limits.",
@@ -1700,10 +1700,10 @@
         "evidence": "Source URL, retrieval timestamp, parser version 2, payload SHA-256 and stable generated fixture IDs are retained. OpenFootball supplies no provider-native source_record_id, per-row record_hash, venue or timezone in this sample; cross-source identity, schedule status and completeness remain under review."
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "training": "PERMITTED_AFTER_SOURCE_AND_RECORD_READINESS_GATES",
         "evaluation": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
-        "reason": "Public accessibility grants blanket permission for private collection, retention, analysis, training, evaluation and prediction. No lifecycle label or per-source operation allowlist blocks private use. Data quality, identity, freshness and missingness are evaluated per record/feature; preserve unknowns and conflicts. Public redistribution and commercial use remain separate and must respect the source's published licence."
+        "prediction": "PERMITTED_AFTER_SOURCE_AND_RECORD_READINESS_GATES",
+        "reason": "Source status and both model_readiness flags are approved; record/feature-level readiness still applies. Canonical ingestion separately requires DOWNSTREAM_USE_APPROVED."
       },
       "next_evidence": [
         "Recheck all configured 2026-27 file timestamps and result freshness",
@@ -1800,10 +1800,10 @@
         "evidence": "Vendor terms describe aggregation from public sources, original processing and licensed third-party providers; the reviewed docs do not establish per-record upstream lineage."
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "training": "BLOCKED_UNTIL_SOURCE_AND_MODEL_READINESS_APPROVAL",
         "evaluation": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
-        "reason": "Public accessibility grants blanket permission for private collection, retention, analysis, training, evaluation and prediction. No lifecycle label or per-source operation allowlist blocks private use. Data quality, identity, freshness and missingness are evaluated per record/feature; preserve unknowns and conflicts. Public redistribution and commercial use remain separate and must respect the source's published licence."
+        "prediction": "BLOCKED_UNTIL_SOURCE_AND_MODEL_READINESS_APPROVAL",
+        "reason": "User-requested no contact; source switch OFF."
       },
       "next_evidence": [
         "Run bounded manual freshness and match-detail qualification using the existing user-owned key; stay within 100 requests/day and 10 requests/minute.",
@@ -1852,10 +1852,10 @@
         "status": "PUBLISHER_IDENTIFIED; REUSE_RIGHTS_UNRESOLVED"
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "training": "BLOCKED_UNTIL_SOURCE_AND_MODEL_READINESS_APPROVAL",
         "evaluation": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
-        "reason": "Public accessibility grants blanket permission for private collection, retention, analysis, training, evaluation and prediction. No lifecycle label or per-source operation allowlist blocks private use. Data quality, identity, freshness and missingness are evaluated per record/feature; preserve unknowns and conflicts. Public redistribution and commercial use remain separate and must respect the source's published licence."
+        "prediction": "BLOCKED_UNTIL_SOURCE_AND_MODEL_READINESS_APPROVAL",
+        "reason": "Manual official reference only; no automated reuse approval."
       },
       "next_evidence": [
         "Obtain express reuse rights covering automated collection and retention",
@@ -1901,10 +1901,10 @@
         "status": "PUBLISHER_IDENTIFIED; REUSE_PERMISSION_MISSING"
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "training": "BLOCKED_UNTIL_SOURCE_AND_MODEL_READINESS_APPROVAL",
         "evaluation": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
-        "reason": "Public accessibility grants blanket permission for private collection, retention, analysis, training, evaluation and prediction. No lifecycle label or per-source operation allowlist blocks private use. Data quality, identity, freshness and missingness are evaluated per record/feature; preserve unknowns and conflicts. Public redistribution and commercial use remain separate and must respect the source's published licence."
+        "prediction": "BLOCKED_UNTIL_SOURCE_AND_MODEL_READINESS_APPROVAL",
+        "reason": "Manual official reference only; no automated reuse approval."
       },
       "next_evidence": [
         "Implement bounded collection from the publicly accessible source using its normal public access path.",
@@ -1948,10 +1948,10 @@
         "status": "PUBLISHER_IDENTIFIED; REUSE_PERMISSION_MISSING"
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "training": "BLOCKED_UNTIL_SOURCE_AND_MODEL_READINESS_APPROVAL",
         "evaluation": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
-        "reason": "Public accessibility grants blanket permission for private collection, retention, analysis, training, evaluation and prediction. No lifecycle label or per-source operation allowlist blocks private use. Data quality, identity, freshness and missingness are evaluated per record/feature; preserve unknowns and conflicts. Public redistribution and commercial use remain separate and must respect the source's published licence."
+        "prediction": "BLOCKED_UNTIL_SOURCE_AND_MODEL_READINESS_APPROVAL",
+        "reason": "Manual official reference only; unresolved exact date/time conflicts."
       },
       "next_evidence": [
         "Implement bounded collection from the publicly accessible source using its normal public access path.",
@@ -2027,10 +2027,10 @@
         "evidence": "Official SPL schedule and revised PDF are identified. Five OpenFootAPI sample rows matched the official MW13 schedule, but the aggregator's underlying feed is labelled FotMob Unlicensed-Beta and the SPL terms require written permission for automated collection/reuse. No row-level provider permission evidence exists."
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "training": "BLOCKED_UNTIL_SOURCE_AND_MODEL_READINESS_APPROVAL",
         "evaluation": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
-        "reason": "Public accessibility grants blanket permission for private collection, retention, analysis, training, evaluation and prediction. No lifecycle label or per-source operation allowlist blocks private use. Data quality, identity, freshness and missingness are evaluated per record/feature; preserve unknowns and conflicts. Public redistribution and commercial use remain separate and must respect the source's published licence."
+        "prediction": "BLOCKED_UNTIL_SOURCE_AND_MODEL_READINESS_APPROVAL",
+        "reason": "Manual official reference only; automated access/reuse not approved."
       },
       "next_evidence": [
         "Implement bounded collection from the publicly accessible source using its normal public access path.",
@@ -2107,10 +2107,10 @@
         "status": "PUBLISHER_IDENTIFIED; FINALS_MATCH_SCHEDULE_NOT_YET_PUBLISHED; REUSE_RIGHTS_UNRESOLVED"
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "training": "BLOCKED_UNTIL_SOURCE_AND_MODEL_READINESS_APPROVAL",
         "evaluation": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
-        "reason": "Public accessibility grants blanket permission for private collection, retention, analysis, training, evaluation and prediction. No lifecycle label or per-source operation allowlist blocks private use. Data quality, identity, freshness and missingness are evaluated per record/feature; preserve unknowns and conflicts. Public redistribution and commercial use remain separate and must respect the source's published licence."
+        "prediction": "BLOCKED_UNTIL_SOURCE_AND_MODEL_READINESS_APPROVAL",
+        "reason": "Final draw and finals schedule unpublished; qualifier fixtures are not finals fixtures."
       },
       "next_evidence": [
         "Monitor CAF for final draw date/location in March 2027.",
@@ -2170,10 +2170,10 @@
         ]
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "training": "BLOCKED_UNTIL_SOURCE_AND_MODEL_READINESS_APPROVAL",
         "evaluation": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
-        "reason": "Public accessibility grants blanket permission for private collection, retention, analysis, training, evaluation and prediction. No lifecycle label or per-source operation allowlist blocks private use. Data quality, identity, freshness and missingness are evaluated per record/feature; preserve unknowns and conflicts. Public redistribution and commercial use remain separate and must respect the source's published licence."
+        "prediction": "BLOCKED_UNTIL_SOURCE_AND_MODEL_READINESS_APPROVAL",
+        "reason": "Discovery only; source-native terms and upstream rights unverified."
       },
       "next_evidence": [
         "Obtain a user-authorized free API key without sharing it in chat",
@@ -2294,10 +2294,10 @@
         ]
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "training": "BLOCKED_UNTIL_SOURCE_AND_MODEL_READINESS_APPROVAL",
         "evaluation": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
-        "reason": "Public accessibility grants blanket permission for private collection, retention, analysis, training, evaluation and prediction. No lifecycle label or per-source operation allowlist blocks private use. Data quality, identity, freshness and missingness are evaluated per record/feature; preserve unknowns and conflicts. Public redistribution and commercial use remain separate and must respect the source's published licence."
+        "prediction": "BLOCKED_UNTIL_SOURCE_AND_MODEL_READINESS_APPROVAL",
+        "reason": "Qualification-only; API-Football-linked upstream rights remain unresolved; no training or prediction."
       },
       "next_evidence": [
         "Establish record-level upstream source and rights",
@@ -2495,10 +2495,10 @@
         ]
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "training": "BLOCKED_UNTIL_SOURCE_AND_MODEL_READINESS_APPROVAL",
         "evaluation": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
-        "reason": "Public accessibility grants blanket permission for private collection, retention, analysis, training, evaluation and prediction. No lifecycle label or per-source operation allowlist blocks private use. Data quality, identity, freshness and missingness are evaluated per record/feature; preserve unknowns and conflicts. Public redistribution and commercial use remain separate and must respect the source's published licence."
+        "prediction": "BLOCKED_UNTIL_SOURCE_AND_MODEL_READINESS_APPROVAL",
+        "reason": "User restriction: technical-test-only and OFF; no recurring collection, retention, canonical ingestion, redistribution, training or prediction."
       },
       "next_evidence": [
         "Run the daily Saudi quarantine workflow and preserve raw response SHA-256, usage counters and response headers.",
@@ -2590,10 +2590,10 @@
         "evidence": "Adapter preserves ESPN event ID, league slug, request URL, UTC kickoff, team IDs, venue, status type and retrieval timestamp."
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "training": "BLOCKED_UNTIL_SOURCE_AND_MODEL_READINESS_APPROVAL",
         "evaluation": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
-        "reason": "Public accessibility grants blanket permission for private collection, retention, analysis, training, evaluation and prediction. No lifecycle label or per-source operation allowlist blocks private use. Data quality, identity, freshness and missingness are evaluated per record/feature; preserve unknowns and conflicts. Public redistribution and commercial use remain separate and must respect the source's published licence."
+        "prediction": "BLOCKED_UNTIL_SOURCE_AND_MODEL_READINESS_APPROVAL",
+        "reason": "Private use is not automatically enabled. Source status and the matching model_readiness flag must be approved after the Model Data Readiness Gate; canonical ingestion separately requires DOWNSTREAM_USE_APPROVED."
       },
       "next_evidence": [
         "Inspect the first daily quarantine artifact and confirm it establishes the baseline.",
@@ -2680,10 +2680,10 @@
         "evidence": "README identifies official Fantasy SPL API as upstream. MIT covers code; data notice attributes underlying data to league/providers. Raw CSV and manifest hashes are retained."
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "training": "BLOCKED_UNTIL_SOURCE_AND_MODEL_READINESS_APPROVAL",
         "evaluation": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
-        "reason": "Public accessibility grants blanket permission for private collection, retention, analysis, training, evaluation and prediction. No lifecycle label or per-source operation allowlist blocks private use. Data quality, identity, freshness and missingness are evaluated per record/feature; preserve unknowns and conflicts. Public redistribution and commercial use remain separate and must respect the source's published licence."
+        "prediction": "BLOCKED_UNTIL_SOURCE_AND_MODEL_READINESS_APPROVAL",
+        "reason": "Held: MIT code licence does not grant rights in SPL/provider-owned data; do not call the API or retain payloads."
       },
       "next_evidence": [
         "Inspect first scheduled artifact and verify both payload hashes.",
@@ -2700,15 +2700,17 @@
     }
   ],
   "global_safety_rules": [
-    "Public accessibility is blanket project permission for private collection, retention, analytics, feature engineering, model training, evaluation and prediction.",
-    "No per-source operation allowlist, HELD/REJECTED lifecycle label or model_readiness flag blocks private use.",
-    "Global/per-source ON/OFF switches gate new network retrieval only; they do not block offline use of retained data.",
-    "Public redistribution, resale, sublicensing, public release and commercial use remain separate decisions subject to applicable publisher terms.",
+    "Public accessibility is the default basis for private research collection and analysis, subject to explicit source-specific restrictions, user holds and technical-access boundaries.",
+    "Training and prediction require source status COLLECTION_APPROVED or DOWNSTREAM_USE_APPROVED plus the corresponding model_readiness flag and the record/feature-level Model Data Readiness Gate.",
+    "QUARANTINE_ONLY, TECHNICAL_TEST_ONLY, HELD, REJECTED, DISCOVERED and ASSESSMENT_REQUIRED sources are not model-ready by default.",
+    "Canonical ingestion requires DOWNSTREAM_USE_APPROVED; collection-approved and quarantine observations are not automatically promoted.",
+    "Global/per-source ON/OFF switches gate new network retrieval; they do not override model-use or canonical-ingestion gates.",
+    "Public redistribution, resale, sublicensing and public release require downstream approval and must respect applicable publisher terms.",
     "Never bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks or rate limits.",
     "Advertised capability is never counted as observed or validated coverage.",
     "A source-family mirror or aggregator is not independent corroboration of its upstream source.",
-    "Unknown, stale, conflicting or unverified observations remain available as evidence; validate each record/feature and exclude only rows that fail that specific calculation's requirements. Never represent an unknown value as confirmed.",
-    "No model weights are changed and no production prediction behavior is changed by this matrix."
+    "Unknown, stale, conflicting or unverified observations remain evidence; validate each record/feature and exclude only rows that fail that calculation's requirements. Never represent an unknown value as confirmed.",
+    "No model weights are changed and no production prediction behavior is activated by this matrix."
   ],
   "p1_acceptance": {
     "matrix_covers_all_configured_sources": true,
