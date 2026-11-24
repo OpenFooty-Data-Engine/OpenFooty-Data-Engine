@@ -110,7 +110,7 @@ def test_matrix_is_descriptive_only_and_does_not_authorize_activation():
     assert matrix["p1_acceptance"]["live_provider_requests"] is False
     assert matrix["p1_acceptance"]["production_ingestion_or_model_use"] is False
     assert any(
-        "Public accessibility grants blanket private-use permission" in rule
+        "Public accessibility is blanket project permission" in rule
         for rule in matrix["global_safety_rules"]
     )
 
