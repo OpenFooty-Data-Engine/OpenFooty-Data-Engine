@@ -43,8 +43,12 @@ def test_manual_switch_off_blocks_network_retrieval_not_offline_model_use(tmp_pa
     path = make_config(tmp_path)
     set_source_enabled("example", False, path=path)
     assert not operation_is_allowed("example", "collection", path=path)
-    with pytest.raises(SourceControlError, match="is OFF"):
+    with pytest.raises(SourceControlError, match="SKIPPED_SOURCE_SWITCH_OFF"):
         require_source_operation("example", "collection", path=path)
+    assert operation_is_allowed("example", "training", path=path)
+    assert operation_is_allowed("example", "prediction", path=path)
+    require_source_operation("example", "training", path=path)
+    require_source_operation("example", "prediction", path=path)
 
 
 def test_manual_switch_on_restores_public_private_use(tmp_path):
@@ -91,17 +95,11 @@ def test_redistribution_remains_a_separate_project_decision(tmp_path):
 
 
 @pytest.mark.parametrize("operation", ["training", "prediction"])
-def test_model_operations_require_data_readiness_not_source_permission(tmp_path, operation):
+def test_model_operations_are_not_blocked_by_source_readiness_flags(tmp_path, operation):
     path = make_config(tmp_path)
     payload = json.loads(path.read_text(encoding="utf-8"))
     payload["sources"]["example"]["status"] = "QUARANTINE_ONLY"
     payload["sources"]["example"]["model_readiness"][operation] = False
-    path.write_text(json.dumps(payload), encoding="utf-8")
-    assert not operation_is_allowed("example", operation, path=path)
-    with pytest.raises(SourceControlError, match="Model Data Readiness Gate passes"):
-        require_source_operation("example", operation, path=path)
-
-    payload["sources"]["example"]["model_readiness"][operation] = True
     path.write_text(json.dumps(payload), encoding="utf-8")
     assert operation_is_allowed("example", operation, path=path)
     require_source_operation("example", operation, path=path)
