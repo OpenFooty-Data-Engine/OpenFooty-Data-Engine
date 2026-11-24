@@ -62,6 +62,8 @@ def test_probe_rechecks_all_ids_and_keeps_failures_per_id():
     assert report["genuine_laliga_rows_missing_after90_scores"] == 7
     assert report["observations"][0]["provider_score_matches_official"] is None
     assert report["safety"]["provider_data_modified"] is False
+    assert report["safety"]["training_use_authorized"] is True
+    assert report["safety"]["prediction_use_authorized"] is True
 
 
 def test_configured_delay_is_bounded_and_defaults_to_1_1(monkeypatch):
