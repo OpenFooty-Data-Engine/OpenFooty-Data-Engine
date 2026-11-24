@@ -276,8 +276,8 @@ def test_source_endpoints_use_live_2026_catalogue_shortcuts():
         "https://api.openligadb.de/getmatchdata/bl2/2026",
     )
     assert SOURCE_ENDPOINTS["champions_league"] == (
-        "ucl2026",
-        "https://api.openligadb.de/getmatchdata/ucl2026/2026",
+        "ucl",
+        "https://api.openligadb.de/getmatchdata/ucl/2026",
     )
     assert SOURCE_ENDPOINTS["europa_league"] == (
         "uel2026",
@@ -287,3 +287,28 @@ def test_source_endpoints_use_live_2026_catalogue_shortcuts():
         "uecl2026",
         "https://api.openligadb.de/getmatchdata/uecl2026/2026",
     )
+
+
+
+def test_final_score_rejects_conflicting_after_90_duplicates_and_keeps_quality_flags():
+    match = _match()
+    match["matchResults"] = [
+        {"resultTypeKind": "HalfTime", "resultOrderID": 1, "pointsTeam1": 1, "pointsTeam2": 0},
+        {"resultTypeKind": "After90Minutes", "resultOrderID": 2, "pointsTeam1": 2, "pointsTeam2": 1},
+        {"resultTypeKind": "After90Minutes", "resultOrderID": 2, "pointsTeam1": 0, "pointsTeam2": 0},
+        {"resultTypeKind": "AfterExtraTime", "resultOrderID": 3, "pointsTeam1": 3, "pointsTeam2": 1},
+    ]
+    row = normalize_match(match, expected_shortcut="bl1")
+    assert row["full_time_score"] is None
+    assert "duplicate_result_kind:After90Minutes" in row["result_quality_flags"]
+    assert "conflicting_duplicate_result_kind:After90Minutes" in row["result_quality_flags"]
+
+
+def test_final_score_does_not_substitute_extra_time_or_penalties():
+    match = _match()
+    match["matchResults"] = [
+        {"resultTypeKind": "AfterExtraTime", "resultOrderID": 3, "pointsTeam1": 3, "pointsTeam2": 1},
+        {"resultTypeKind": "AfterPenalties", "resultOrderID": 4, "pointsTeam1": 5, "pointsTeam2": 4},
+    ]
+    row = normalize_match(match, expected_shortcut="bl1")
+    assert row["full_time_score"] is None
