@@ -45,7 +45,7 @@ OpenLigaDB also has Premier League and Bundesliga observations, but these overla
 ## Operational boundaries
 
 - OpenFootball's CC0 status permits collection, but does not cure missing/stale results, missing timezone metadata, wrong dates/times or incorrect pairings. Preserve the source observations and their conflicts; do not silently correct or promote them.
-- OpenLigaDB remains `QUARANTINE_ONLY`. Preserve attribution and comply with ODbL 1.0 share-alike requirements if a modified database is redistributed. Canonical production ingestion, model training and prediction remain blocked pending separate production/model readiness gates.
+- OpenLigaDB observations may be used privately for analysis, model training and prediction under the blanket public-access rule. Preserve attribution and ODbL 1.0 share-alike obligations for public redistribution. The quarantine store is a provenance boundary, not a private-use permission hold; carry fixture, kickoff and result uncertainty at row/feature level.
 - ESPN, Open-matchday and the Saudi public feeds are active for private quarantine collection only. OpenFootAPI, TheSportsDB, SportStatsAPI and token-gated feeds remain technical-test/discovery-only or inactive; no production model source is enabled by this count.
 - No API keys, paid trials, subscriptions, secrets, provider contacts or deployments were used or changed for this count.
 
