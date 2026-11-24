@@ -4,10 +4,10 @@
   "sources": {
     "11footy": {
       "enabled": true,
-      "rights_status": "MODEL_READINESS_PENDING_RELEASE_INTEGRITY_AND_UPSTREAM_PROVENANCE",
-      "notes": "Public accessibility policy permits private model training and prediction in principle. This source remains TECHNICAL_TEST_ONLY until release signature/hash integrity, schema validation and upstream provenance are verified; model readiness remains false pending release integrity and provenance verification.",
+      "rights_status": "PUBLIC_ACCESSIBILITY_POLICY; RELEASE_SIGNER_IDENTITY_MANIFEST_COVERAGE_UPSTREAM_LINEAGE_AND_DATA_READINESS_PENDING",
+      "notes": "The 2026-11-10 public release was downloaded and audited on 2026-11-24. The EPL ZIP SHA-256 matches both the publisher SHA256SUMS manifest and GitHub release asset digest; ZIP CRC passed. The detached OpenSSH signature verifies cryptographically against the publisher-declared Ed25519 key (fingerprint SHA256:EVCaZvE/5gajykcbJc24NjdMRNi7N260ZDODL5549mA), but that key is in a publisher-controlled repository whose introducing commit is unsigned, so signer identity is not independently authenticated. The signed manifest omits two uploaded release assets: track-record.csv.gz and track-record.db. The EPL archive contains 9,880 matches across 26 seasons, with zero duplicate match IDs/natural keys, zero missing critical match fields, zero invalid UTC kickoff values and zero orphan match references across audited tables. A 12-match stratified score/date sample matched independent sources. However, VDF 1 exposes no upstream provider names; only one public release exists; the release was built 13.49 days before retrieval; xG model provenance is unspecified; 32.9% of shot xG values are missing; team-stat layers differ; lineup sheets contain anomalous starter counts; and all 323 absence rows are inferred with unknown type and no expected return date. Keep TECHNICAL_TEST_ONLY and model_readiness false. Publisher declares CC BY-NC 4.0; do not treat the source as cleared for a monetized product.",
       "status": "TECHNICAL_TEST_ONLY",
-      "approved_use_scope": "Integrity, release and provenance qualification only at present. Private model training/prediction is permitted by project policy once the dataset passes the Model Data Readiness Gate and the relevant model-readiness checks pass.",
+      "approved_use_scope": "Public accessibility grants private model-use permission under the OpenFooty project policy. Private training, evaluation and prediction may be considered only after the Model Data Readiness Gate passes. No public redistribution is implied. Publisher-declared CC BY-NC 4.0 is non-commercial; commercial product use is not cleared.",
       "source_register": {
         "source_family": "11footy dataset",
         "publisher_operator": "fm-devlab / 11footy dataset maintainers",
@@ -25,22 +25,23 @@
           "absences"
         ],
         "competitions_covered": [
-          "Five top European leagues",
-          "Second divisions",
-          "UEFA competitions",
-          "National teams"
+          "England Premier League (EPL CSV ZIP audited; 2001/02–2026/27)",
+          "Other competitions are advertised in the publisher's release catalogue but have not been audited in this qualification"
         ],
-        "access_method": "Public GitHub release assets; release integrity verification not yet completed",
+        "access_method": "Public GitHub release assets; exact 2026-11-10 tag downloaded through a read-only GitHub Actions qualification run",
         "public_access_evidence": [
-          "https://github.com/fm-devlab/11footy-dataset"
+          "https://github.com/fm-devlab/11footy-dataset",
+          "https://github.com/fm-devlab/11footy-dataset/releases/tag/11footy-2026-11-10",
+          "https://github.com/fm-devlab/11footy/blob/ec2ef14b0d74258d786266e26231bbcbca6d5efb/config/vesta/dataset-signers",
+          "https://raw.githubusercontent.com/fm-devlab/11footy-dataset/11footy-2026-11-10/SHA256SUMS"
         ],
-        "retrieval_date": null,
+        "retrieval_date": "2026-11-24",
         "reviewer": null,
-        "review_date": "2026-11-18",
-        "next_review_trigger": "After independent release signature/hash verification and table-by-table upstream provenance review",
-        "raw_evidence_location": null,
-        "retrieval_timestamp_utc": null,
-        "payload_sha256": null
+        "review_date": "2026-11-24",
+        "next_review_trigger": "After independent authentication of the publisher-declared signer key; correction/documentation of the two release assets omitted from SHA256SUMS; table/layer upstream lineage; a later public release for freshness/cadence; and resolution of material model-feature quality gaps.",
+        "raw_evidence_location": "GitHub Actions run 45294374327; artifact 14876041144; diagnostics/11footy_release_audit_2026-11-24.json",
+        "retrieval_timestamp_utc": "2026-11-24T00:06:37Z",
+        "payload_sha256": "1611ac251fbb98f1abe4ea1a4e7b5f8dcd77906f7a6c1b57f62108d7b1c08d7f"
       },
       "model_readiness": {
         "training": false,
