@@ -564,6 +564,8 @@ class OpenLigaDBAdapter:
             "roster_audits": roster_summaries,
             "roster_audit_rows_written_or_updated": len(roster_rows),
             "prediction_ready": False,
+            "private_use_permission": True,
+            "private_use_permission_basis": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION",
             "result_verification_status": "unverified",
             "attribution": (
                 "Data from OpenLigaDB (www.openligadb.de), licensed under ODbL 1.0"
