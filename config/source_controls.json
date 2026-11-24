@@ -383,7 +383,7 @@
     },
     "sportsapipro": {
       "enabled": true,
-      "rights_status": "USER_REQUESTED_NO_CONTACT",
+      "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER",
       "notes": "User explicitly instructed that OpenFooty must not contact SportsAPI Pro. Keep this source switch OFF with no external contact permitted. Do not send API requests, disclosure requests, follow-ups or other external requests unless the user gives specific explicit permission. Previously retained artifacts remain available for offline audit only.\nProject-owner instruction on 24 November 2026: use publicly accessible sources regardless of HELD/REJECTED lifecycle labels. The previous status-based hold and any earlier source-specific no-contact/permission gate are superseded for private project use. Keep manual/quota/technical access controls and model data-readiness checks.",
       "status": "HELD",
       "approved_use_scope": "Public accessibility = blanket permission for private collection, retention, analysis, training, evaluation and prediction, subject to global switch and model data-readiness. Earlier HELD/REJECTED labels do not block use.",
