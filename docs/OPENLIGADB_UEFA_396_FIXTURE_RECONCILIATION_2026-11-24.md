@@ -16,6 +16,17 @@ The live OpenLigaDB endpoints for the 2026/27 league phase were reconciled again
 
 All 396 ordered pairings matched a single ESPN reference event after a controlled bilingual club-name crosswalk. All 396 reference events had valid UTC timestamps. The one raw kickoff difference is the officially changed Celje–Olympiacos fixture, OpenLigaDB event 87865; the official notice sets 18:45 CET, equivalent to 17:45 UTC. The provider's 20:00 UTC value is stale. The correction is model-feature-only; the raw observation remains intact.
 
+
+## Roster and lifecycle acceptance
+
+| Competition | Provider teams | Reference teams | Identity outcome | Lifecycle |
+|---|---:|---:|---|---|
+| Champions League | 36/36 IDs | 36/36 IDs | 35 aligned; 1 teamId 356 conflict quarantined | 72 finished + 72 scheduled; 144/144 flags aligned |
+| Europa League | 36/36 IDs | 36/36 IDs | 36/36 aligned | 72 finished + 72 scheduled; 144/144 flags aligned |
+| Conference League | 36/36 IDs | 36/36 IDs | 36/36 aligned | 54 finished + 54 scheduled; 108/108 flags aligned |
+
+All 396 provider match IDs and ordered pair keys are unique. No postponed or cancelled events occur in this snapshot. No extra-time or penalty result types occur in these league-phase rows, so completed scores are compared as regulation-time results. Every provider `matchIsFinished` flag agrees with the ESPN lifecycle state.
+
 ## Result and identity findings
 
 - All 198 completed fixtures have an ESPN score and an OpenLigaDB `After90Minutes` record.
