@@ -219,10 +219,10 @@
       ]
     },
     "open-matchday": {
-      "enabled": true,
+      "enabled": false,
       "rights_status": "USER_HOLD; SOURCE_REUSE_RIGHTS_AND_UPSTREAM_LINEAGE_UNRESOLVED",
       "notes": "Current instruction: HELD/OFF. No fixture CSV endpoint calls. Existing historical evidence is not a basis for new collection or promotion.",
-      "status": "QUARANTINE_ONLY",
+      "status": "HELD",
       "approved_use_scope": "HELD and switch OFF. Do not call fixture CSV endpoints. No collection, retention, canonical ingestion, redistribution, training or prediction.",
       "source_register": {
         "source_family": "Open-matchday mixed-upstream aggregator",
@@ -824,7 +824,7 @@
     "sportsevents24": {
       "enabled": true,
       "rights_status": "PUBLIC_API_ACCESS; DATA_REUSE_LICENCE_AND_UPSTREAM_LINEAGE_UNRESOLVED; TECHNICAL_TEST_ONLY",
-      "status": "QUARANTINE_ONLY",
+      "status": "TECHNICAL_TEST_ONLY",
       "approved_use_scope": "Manual bounded technical qualification only. No retention, recurring collection, canonical ingestion, redistribution, training or prediction.",
       "notes": "Current instruction: technical-test-only. The recurring collector is being disabled; no new data retention or downstream use. Existing artifact 14871809028 remains pending deletion.",
       "source_register": {
