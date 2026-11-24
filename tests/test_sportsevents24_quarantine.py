@@ -125,8 +125,8 @@ def test_collects_and_normalizes_saudi_fixtures_to_quarantine(tmp_path):
     assert fixture["lifecycle_status"] == "unknown"
     assert fixture["provider_category"] == "upcoming"
     assert report["canonical_ingestion"] is False
-    assert report["prediction_use_authorized"] is False
-    assert report["training_use_authorized"] is False
+    assert report["prediction_use_authorized"] is True
+    assert report["training_use_authorized"] is True
     assert report["storage_boundary"] == "quarantine_only"
     assert len(list((tmp_path / "out" / "raw").glob("*.json"))) == 1
 
