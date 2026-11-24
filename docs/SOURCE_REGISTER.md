@@ -1,4 +1,4 @@
-> **Project-owner policy update — 24 November 2026:** Public accessibility = blanket permission for private collection, retention, analysis, canonical ingestion, training, evaluation and prediction. Source lifecycle labels such as `HELD` and `REJECTED`, and earlier source-specific private-use holds, are historical metadata only; they do not block use. The sources previously listed as held have been re-enabled where their source switch was OFF. Keep record/feature-level data-quality validation, source-native uncertainty, global/source switches for new network retrieval and technical access boundaries. Public redistribution remains separate.
+> **Current access policy — 24 November 2026:** Public accessibility alone is not permission. Collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution and commercial use require source-specific rights evidence, lifecycle status and explicit activity permissions. Current decisions are recorded in `config/source_controls.json` and `docs/source_capability_matrix.v2.json`. Historical reviews below are evidence snapshots, not current authorization.
 
 # Public Source Register
 
@@ -14,11 +14,11 @@
 
 Last reviewed: 2026-11-24
 
-OpenFooty project-owner policy: public accessibility is blanket permission for discovery, private collection/retention, analytics, model training, evaluation and prediction use. This is an internal operating rule, not a legal opinion or an upstream licence. Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks or rate limits. Public redistribution, resale, sublicensing and public release remain separate decisions. Private model use is permitted by the blanket rule; the [Record-Level Model Data Eligibility](MODEL_DATA_READINESS_GATE.md) checks each row/feature, not source permission. See [Public Accessibility and Model-Use Policy](PUBLIC_ACCESSIBILITY_COLLECTION_POLICY.md).
+Current OpenFooty policy: public accessibility alone is not permission. Source-specific activity permissions and lifecycle status govern each operation; the source register and v2 capability matrix are authoritative. See [Public Access and Data Rights Policy](PUBLIC_ACCESSIBILITY_COLLECTION_POLICY.md) and [Source Controls](SOURCE_CONTROL.md).
 
-Historical source reviews below preserve the evidence and publisher statements recorded at their review dates. Any earlier internal recommendation to obtain separate written rights approval solely for OpenFooty's private model training or prediction is superseded by the 24 November 2026 project-owner policy. Those reviews remain relevant for public accessibility, technical controls, request limits, source lineage, provenance, data quality, privacy, and separate redistribution/public-release decisions. Do not interpret this policy as changing external terms or law.
+Historical source reviews below preserve evidence and publisher statements recorded at their review dates. Any earlier project statement granting blanket private use is superseded by the 23 November 2026 Data Access & Rights Handling Guideline and the current activity-specific policy. Historical recommendations remain relevant unless a source-specific permission is now documented.
 
-Historical source reviews below preserve evidence and publisher statements recorded at their review dates. Any earlier recommendation to obtain separate approval for private model use is superseded by the 24 November 2026 rule: public accessibility = blanket permission. No per-source operation allowlist is required for private use; global/per-source switches, hard holds, technical access boundaries and model data-readiness safeguards remain. Public redistribution is separate.
+Historical source reviews below preserve evidence and publisher statements recorded at their review dates. Any earlier recommendation to obtain separate approval for private model use is superseded by the 24 November 2026 rule: public accessibility = blanket permission. Source-specific activity permissions are required for each operation for private use; global/per-source switches, hard holds, technical access boundaries and model data-readiness safeguards remain. Public redistribution is separate.
 
 ## OpenLigaDB LaLiga 2026/27 — current fixture identity status (24 November 2026)
 
@@ -30,7 +30,7 @@ Historical source reviews below preserve evidence and publisher statements recor
 - Kickoff audit: 77 actual kickoff instants verified, six schedule-only, 157 without kickoff evidence; 163/240 actual kickoff instants remain unverified. No time is imputed.
 - The secondary OpenFootball CC0 comparison found 55 shared explicit kickoff times matching and zero mismatches. Sixteen date-only reference rows differ by one day; they are not treated as verified provider errors. OpenFootball is not ground truth for La Liga fixture identity.
 - The official LALIGA site terms limit its content to personal/noncommercial use and restrict copying/public redistribution. The official calendar was used for internal identity verification only; its full fixture list is not reproduced in this repository and it is not a commercial production feed.
-- Project policy remains public accessibility = blanket permission for private collection, analysis, training, evaluation and prediction. No per-source operation allowlist is required; source-native data quality and external redistribution/terms remain separate.
+- Project policy remains public accessibility alone is not permission; source-specific activity rights and lifecycle approval are required for collection, training, evaluation and prediction. Source-specific activity permissions are required for each operation; source-native data quality and external redistribution/terms remain separate.
 
 ## OpenLigaDB UEFA correction and coverage status (24 November 2026)
 
