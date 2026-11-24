@@ -492,7 +492,7 @@
       "source_id": "open-matchday",
       "source_type": "aggregated_dataset",
       "control": {
-        "enabled": true,
+        "enabled": false,
         "allowed_operations": [],
         "rights_status": "USER_HOLD; SOURCE_REUSE_RIGHTS_AND_UPSTREAM_LINEAGE_UNRESOLVED"
       },
@@ -1833,7 +1833,7 @@
         "adapter": "Qualification-only API client integrated; production collection adapter not implemented.",
         "qualification": "Full-pagination live capture completed 2026-11-20/21 with the user-owned free key: 27 pages, 30 requests and a 6,149-event frame. The frozen sample contains 548 fixtures; public evidence covers 65 (62 complete, 3 partial), with Layer 9 still in progress.",
         "canonical_ingestion": false,
-        "status": "private_use_enabled_manual_qualification"
+        "status": "USER_REQUESTED_NO_CONTACT_HOLD"
       },
       "access_restrictions": [
         "All API requests require a user-owned API key; signup is required.",
