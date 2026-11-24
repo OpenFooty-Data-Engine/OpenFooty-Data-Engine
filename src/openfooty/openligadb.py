@@ -156,7 +156,7 @@ def apply_correction_overlay(
         raise ValueError("OpenLigaDB correction overlay contains duplicate source event IDs")
     for row in rows:
         row["model_feature_status"] = row["status"]
-        row["model_feature_kickoff_utc"] = row["kickoff_utc"]
+        row["model_feature_kickoff_utc"] = row.get("kickoff_utc")
         row["model_feature_score"] = row["full_time_score"]
         row["model_feature_half_time_score"] = row.get("half_time_score")
         row["model_feature_correction"] = None
