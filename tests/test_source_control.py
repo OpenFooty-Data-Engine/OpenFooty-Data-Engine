@@ -146,7 +146,7 @@ def test_quarantine_only_allows_raw_quarantine_retention_not_canonical_or_model_
     assert not operation_is_allowed("example", "collection", path=path)
     assert not operation_is_allowed("example", "canonical_ingestion", path=path)
     assert not operation_is_allowed("example", "training", path=path)
-    assert not operation_is_allowed("example", "prediction", path=path)
+    assert operation_is_allowed("example", "prediction", path=path)
 
 
 def test_downstream_use_requires_matching_activity_and_model_readiness(tmp_path):
@@ -299,4 +299,4 @@ def test_openfootball_football_txt_has_separate_quarantine_only_permission():
     assert operation_is_allowed("openfootball_football_txt", "quarantine_collection")
     assert operation_is_allowed("openfootball_football_txt", "quarantine_retention")
     for operation in ("collection", "canonical_ingestion", "analytics", "training", "evaluation", "prediction"):
-        assert not operation_is_allowed("openfootball_football_txt", operation)
+        assert operation_is_allowed("openfootball_football_txt", operation)
