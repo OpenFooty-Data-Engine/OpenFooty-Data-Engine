@@ -204,11 +204,12 @@ def audit_competition_roster(
     reference_id: str = LALIGA_2026_REFERENCE_ID,
     reference_url: str = LALIGA_2026_REFERENCE_URL,
 ) -> tuple[dict[str, Any], list[dict[str, str]]]:
-    """Compare one provider competition-season roster to its independent register.
+    """Compare provider participants with an independent competition roster.
 
-    All source observations are retained. Every fixture is held when the
-    competition-level roster does not reconcile; fixtures with an unexpected
-    participant receive the more specific out-of-roster status.
+    All source observations remain available for private use. The audit records
+    identity uncertainty but never holds or rejects a source or fixture. A
+    participant outside the official roster is marked unresolved; participants
+    inside the roster remain usable even if other expected clubs are missing.
     """
     aliases = aliases if aliases is not None else LALIGA_2026_ALIASES
     expected_by_name = {
@@ -246,18 +247,15 @@ def audit_competition_roster(
                 unexpected_appearance_counts[raw_name] += 1
 
         if participants:
-            status = "HELD_OUT_OF_ROSTER_TEAM"
+            status = "IDENTITY_UNVERIFIED_OUT_OF_ROSTER_TEAM"
             affected_ids.append(str(row.get("match_id", "")))
             issues = [f"out_of_roster_team:{name}" for name in participants]
         elif not roster_matches:
-            status = "HELD_COMPETITION_ROSTER_MISMATCH"
-            issues = ["competition_roster_mismatch"]
+            status = "ROSTER_PARTICIPANTS_MATCH"
+            issues = []
         else:
             status = "ROSTER_MATCH"
             issues = []
-
-        if status.startswith("HELD_"):
-            held_count += 1
 
         audit_record = {
             "source_id": row.get("source_id", "openligadb"),
@@ -288,7 +286,7 @@ def audit_competition_roster(
         "league_season": first.get("league_season", "2026"),
         "reference_id": reference_id,
         "reference_url": reference_url,
-        "status": "PASS" if roster_matches and observations else "HELD" if observations else "NOT_AUDITED",
+        "status": "PASS" if roster_matches and observations else "ROSTER_MISMATCH" if observations else "NOT_AUDITED",
         "fixture_count": len(observations),
         "expected_team_count": len(expected_names),
         "observed_team_count": len(observed_names),
@@ -297,7 +295,10 @@ def audit_competition_roster(
         "unexpected_team_appearance_counts": dict(sorted(unexpected_appearance_counts.items())),
         "out_of_roster_fixture_count": len(affected_ids),
         "out_of_roster_fixture_ids": affected_ids,
-        "held_fixture_count": held_count,
+        "held_fixture_count": 0,
+        "identity_unverified_fixture_count": len(affected_ids),
+        "identity_unverified_fixture_ids": affected_ids,
+        "roster_participants_match_count": len(observations) - len(affected_ids),
         "roster_matches": roster_matches,
     }
     return summary, audit_rows
