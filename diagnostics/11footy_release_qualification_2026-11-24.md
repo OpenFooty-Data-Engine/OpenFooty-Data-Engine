@@ -1,6 +1,6 @@
-# 11footy EPL private-use qualification — 24 November 2026
+# 11footy EPL technical qualification — 24 November 2026
 
-**Decision:** private model training, evaluation and prediction are enabled for the validated England Premier League data slice under OpenFooty's public-accessibility blanket-permission policy. This is not a claim that every upstream record is independently sourced or suitable for every feature.
+**Decision:** technical qualification only. Release integrity and parser checks passed, but signer identity and upstream lineage/reuse rights remain unresolved. No canonical ingestion, training, evaluation, prediction or redistribution is authorized.
 
 ## Retrieved asset and integrity
 
@@ -28,11 +28,11 @@
 - The release has 41 assets; `track-record.csv.gz` and `track-record.db` are omitted from the 54-entry `SHA256SUMS` manifest. This does not invalidate the selected EPL ZIP hash.
 - VDF 1 uses dataset-owned match IDs and supplies no upstream provider names or row-level source URLs. Upstream table/layer lineage remains unknown. Only one public release is available.
 
-These are provenance/freshness limitations, not private-use permission holds.
+These are blocking rights/provenance gates; integrity verification does not authorize private model use.
 
-## Private-use scope
+## Use restrictions
 
-- Private model training, evaluation and prediction are permitted and enabled in `config/source_controls.json`; source-level readiness flags are descriptive, not permission gates. Record/feature quality determines row inclusion.
+- The source remains `TECHNICAL_TEST_ONLY` with `qualification` as its only allowed operation. Model-readiness flags remain false; no private training, evaluation or prediction is permitted.
 - Keep team-statistics `report` and `feed` layers separate; do not sum them.
 - Keep match-event `summary` and `play_by_play` layers separate; avoid double-counting.
 - Keep shot `tracked` and `commentary` layers separate; treat 11footy's xG as a third-party model output, not ground truth.
@@ -43,7 +43,7 @@ These are provenance/freshness limitations, not private-use permission holds.
 
 ## Implementation status
 
-The data is available for private model use under the blanket public-access policy. A bounded EPL parser/adapter has now been implemented in `src/openfooty/elevenfooty_archive.py` and locally run against the exact 33.8 MB archive: 9,880 match rows, 45 teams, one competition, 26 seasons, zero duplicate IDs/natural keys, zero unknown team IDs, zero unmapped seasons and zero played rows missing scores. It preserves source-native IDs, UTC kickoff, publisher status, archive hash and per-row hash; all scheduled rows are marked for prediction review and none is marked prediction-ready. Four parser unit tests pass locally. The workflow integration and CI are pending. This qualification did not perform canonical ingestion, model training or prediction, and did not change the model's agreed weights.
+The data is retained only for bounded technical qualification; no model use or canonical ingestion is authorized. A bounded EPL parser/adapter has now been implemented in `src/openfooty/elevenfooty_archive.py` and locally run against the exact 33.8 MB archive: 9,880 match rows, 45 teams, one competition, 26 seasons, zero duplicate IDs/natural keys, zero unknown team IDs, zero unmapped seasons and zero played rows missing scores. It preserves source-native IDs, UTC kickoff, publisher status, archive hash and per-row hash; all scheduled rows are marked for prediction review and none is marked prediction-ready. Four parser unit tests pass locally. The workflow integration and CI are pending. This qualification did not perform canonical ingestion, model training or prediction, and did not change the model's agreed weights.
 
 Evidence:
 - [Qualification workflow run #45293405114](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45293405114)
