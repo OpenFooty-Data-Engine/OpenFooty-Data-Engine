@@ -98,10 +98,12 @@ def test_laliga_contamination_flags_exactly_140_of_380_fixtures():
     assert set(summary["unexpected_teams"]) == set(FOREIGN)
     assert set(summary["missing_expected_teams"]) == MISSING_OFFICIAL
     assert summary["out_of_roster_fixture_count"] == 140
-    assert summary["held_fixture_count"] == 380
+    assert summary["held_fixture_count"] == 0
+    assert summary["identity_unverified_fixture_count"] == 140
+    assert summary["roster_participants_match_count"] == 240
     assert len(audits) == 380
-    assert sum(row["roster_status"] == "HELD_OUT_OF_ROSTER_TEAM" for row in audits) == 140
-    assert sum(row["roster_status"] == "HELD_COMPETITION_ROSTER_MISMATCH" for row in audits) == 240
+    assert sum(row["roster_status"] == "IDENTITY_UNVERIFIED_OUT_OF_ROSTER_TEAM" for row in audits) == 140
+    assert sum(row["roster_status"] == "ROSTER_PARTICIPANTS_MATCH" for row in audits) == 240
     assert all(row["roster_status"].startswith("HELD_") for row in audits)
 
 
