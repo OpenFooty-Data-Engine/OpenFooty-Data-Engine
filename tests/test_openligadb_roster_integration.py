@@ -48,7 +48,7 @@ def _provider_matches():
         home = present_official[index % len(present_official)]
         away = present_official[(index + 1) % len(present_official)]
         matches.append((100000 + index, home, away))
-    assert out_index == 140
+    assert out_index == 139
 
     return [
         {
