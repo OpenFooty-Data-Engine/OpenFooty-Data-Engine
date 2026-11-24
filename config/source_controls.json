@@ -4,10 +4,10 @@
   "sources": {
     "11footy": {
       "enabled": true,
-      "rights_status": "MODEL_READINESS_PENDING_RELEASE_INTEGRITY_AND_UPSTREAM_PROVENANCE",
-      "notes": "Public accessibility policy permits private model training and prediction in principle. This source remains TECHNICAL_TEST_ONLY until release signature/hash integrity, schema validation and upstream provenance are verified; model readiness remains false pending release integrity and provenance verification.",
+      "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER; TECHNICAL_MODEL_READINESS_PENDING",
+      "notes": "Public accessibility grants blanket permission for private collection, retention, analysis, model training, evaluation and prediction under the project-owner policy. The 2026-11-10 EPL archive was downloaded; its SHA-256 matches the publisher manifest and GitHub asset digest, ZIP CRC and 26-table structural checks passed. The detached signature is cryptographically valid against the publisher-pinned Vesta Ed25519 key (SHA256:EVCaZvE/5gajykcbJc24NjdMRNi7N260ZDODL5549mA), but that key's identity is not independently authenticated. Upstream row-level lineage is unknown, only one release is evidenced, and 21 current-season future kickoff instants differ from OpenLigaDB; nine rows are past-dated but still labelled scheduled. The parser/adapter is not yet integrated. Keep model_readiness flags false until the relevant historical-training or future-prediction slice passes the technical data-readiness checks. Exclude player_absences and personal-data-heavy fields from the initial feature set.",
       "status": "TECHNICAL_TEST_ONLY",
-      "approved_use_scope": "Integrity, release and provenance qualification only at present. Private model training/prediction is permitted by project policy once the dataset passes the Model Data Readiness Gate and the relevant model-readiness checks pass.",
+      "approved_use_scope": "Public accessibility = blanket permission for private collection, retention, analysis, training, evaluation and prediction. No separate source-operation approval is required. Technical model-readiness flags remain false until parser integration, row-level provenance preservation, leakage-safe feature construction and the relevant dataset-slice checks pass. Public redistribution remains separate.",
       "source_register": {
         "source_family": "11footy dataset",
         "publisher_operator": "fm-devlab / 11footy dataset maintainers",
@@ -30,17 +30,17 @@
           "UEFA competitions",
           "National teams"
         ],
-        "access_method": "Public GitHub release assets; release integrity verification not yet completed",
+        "access_method": "Public GitHub release assets; EPL archive downloaded and hash/CRC verified; detached signature valid against publisher-pinned key with signer identity not independently authenticated",
         "public_access_evidence": [
           "https://github.com/fm-devlab/11footy-dataset"
         ],
-        "retrieval_date": null,
+        "retrieval_date": "2026-11-24",
         "reviewer": null,
         "review_date": "2026-11-18",
-        "next_review_trigger": "After independent release signature/hash verification and table-by-table upstream provenance review",
-        "raw_evidence_location": null,
-        "retrieval_timestamp_utc": null,
-        "payload_sha256": null
+        "next_review_trigger": "After the bounded EPL parser/adapter is implemented, historical feature leakage checks pass, and future fixture rows are reconciled individually against current official schedules",
+        "raw_evidence_location": "GitHub Actions run 45293405114; artifact 14875825581; diagnostics/11footy_release_qualification_2026-11-24.json",
+        "retrieval_timestamp_utc": "2026-11-23T23:59:18Z",
+        "payload_sha256": "1611ac251fbb98f1abe4ea1a4e7b5f8dcd77906f7a6c1b57f62108d7b1c08d7f"
       },
       "model_readiness": {
         "training": false,
