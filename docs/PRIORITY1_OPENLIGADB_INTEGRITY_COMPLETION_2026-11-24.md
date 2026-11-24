@@ -55,9 +55,7 @@ The official [LALIGA website terms](https://www.laliga.com/en-GB/legal/legal-web
 
 ## 4. 2. Bundesliga kickoff coverage
 
-The current OpenLigaDB `bl2` snapshot contains 306 fixtures. **144 exact kickoff instants remain absent** from the current snapshot and must remain unknown until supplied by a suitable source.
-
-The [DFL legal notice](https://www.bundesliga.com/en/bundesliga/info/legal-notices) prohibits automated access and AI training on DFL site content. The project will not scrape or train on that site. The 144 missing times must come from OpenLigaDB updates or another source whose terms permit the intended use. This is an external publisher-term constraint, not a project-level permission gate.
+The current OpenLigaDB `bl2` snapshot contains 306 fixtures. **162/306 exact kickoff instants are verified; 144 remain unscheduled to exact dates/times.** The DFL/Bundesliga announcement says the next exact scheduling round will be no later than calendar week 52 (21–23 December 2026), after the UEFA Conference League league phase. The 144 missing times remain unknown until publication; no time is imputed. See the [official DFL/Bundesliga scheduling announcement](https://www.bundesliga.com/en/bundesliga/news/confirmed-kick-off-times-dates-2026-27-fixtures-23955). This is a data-availability dependency, not a project-level permission gate.
 
 ## 5. Data-use policy and integrity safeguards
 
@@ -76,12 +74,19 @@ External publisher terms and public/commercial redistribution restrictions remai
 - The row-level La Liga comparison JSON and Markdown summary are committed to the PR branch.
 - The roster regression tests assert 240 `ROSTER_MATCH` rows and 140 `OUT_OF_ROSTER_TEAM` rows; a competition-wide roster mismatch no longer globally holds clean fixture identities.
 
-## 7. Priority 1 completion decision
+## 7. Priority 1 status decision
 
-Priority 1's internally actionable OpenLigaDB integrity, fixture-identity, result-semantics and Champions League coverage work is complete and validated.
+**Priority 1 is not complete.**
 
-The remaining gaps are not marked as resolved: 163 La Liga kickoff instants, 140 La Liga fixtures absent from the OpenLigaDB provider snapshot, and 144 2. Bundesliga exact kickoff instants remain external data-availability dependencies. They require a suitable permissively usable source or future provider updates. No fixture, kickoff time or result has been invented.
+- **#77 — La Liga fixture identity:** complete and closed. All 380 retained provider observations have explicit fixture-level outcomes; 240 verified pairings are separated from 140 out-of-roster records.
+- **#88 — La Liga kickoff verification:** open. 77/240 kickoff instants verified, six schedule-only and 157 without kickoff evidence; 163/240 lack actual-kickoff verification.
+- **#115 — Expanded competition reconciliation:** open. The UCL catalogue and 14 curated correction rows are implemented; the World Cup CC0 result-semantics overlay is being integrated in this PR. 144 2. Bundesliga exact kickoff times await DFL publication, and the full 396-match UEFA fixture/kickoff audit remains incomplete.
 
+The live `la1/2026` endpoint returned an empty array on 24 November; the 380-row retained snapshot is not presented as a fresh live capture. See the [live multi-competition report](OPENLIGADB_COMPETITION_INTEGRITY_AUDIT_2026-11-24.md) and [machine-readable evidence](../diagnostics/openligadb_competition_reconciliation_2026-11-24.json).
+
+PRs [#591](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/pull/591) and [#592](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/pull/592) are merged; CI run [#45379438402](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45379438402) passed. The World Cup overlay and its tests are in the current PR; post-merge live collection must confirm 104 feature rows persist.
+
+No fixture, kickoff time, timezone or result has been invented. No model weights changed and no prediction/training run was performed.
 
 ## World Cup 2026 — score semantics now cross-source reconciled
 
