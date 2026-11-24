@@ -10,6 +10,37 @@ import pytest
 from openfooty.elevenfooty_archive import parse_archive
 
 
+def _controls(path: Path) -> Path:
+    permissions = {
+        "discovery": True,
+        "technical_evaluation": True,
+        "quarantine_retention": True,
+        "collection_retention": False,
+        "canonical_ingestion": False,
+        "analytics": False,
+        "training": False,
+        "evaluation": False,
+        "prediction": False,
+        "redistribution": False,
+        "commercial_use": False,
+    }
+    path.write_text(json.dumps({
+        "schema_version": 2,
+        "global": {"enabled": True},
+        "sources": {
+            "11footy": {
+                "enabled": True,
+                "rights_status": "SYNTHETIC_TEST_SCOPE",
+                "status": "QUARANTINE_ONLY",
+                "approved_use_scope": "Synthetic parser test only; quarantine retention is explicit.",
+                "activity_permissions": permissions,
+                "model_readiness": {"training": False, "prediction": False},
+            }
+        },
+    }), encoding="utf-8")
+    return path
+
+
 def _zip(path: Path, matches: list[dict[str, str]]) -> None:
     tables = {
         "teams.csv": [
@@ -78,14 +109,19 @@ def test_parse_archive_preserves_source_ids_and_marks_prediction_rows_for_review
         ],
     )
     digest = hashlib.sha256(archive.read_bytes()).hexdigest()
+    controls = _controls(tmp_path / "controls.json")
     report = parse_archive(
         archive,
         tmp_path / "out",
         retrieved_at_utc="2026-11-24T00:00:00Z",
         expected_sha256=digest,
         expected_size=archive.stat().st_size,
+        control_path=controls,
     )
     payload = json.loads((tmp_path / "out" / "matches.json").read_text())
+    assert report["source_permissions"]["activity_permissions"]["quarantine_retention"] is True
+    assert report["source_permissions"]["activity_permissions"]["training"] is False
+    assert report["source_permissions"]["activity_permissions"]["prediction"] is False
     assert report["match_rows"] == 2
     assert report["current_season_epl"]["status_counts"] == {
         "played": 1,
@@ -109,6 +145,7 @@ def test_parse_archive_rejects_duplicate_match_ids(tmp_path: Path) -> None:
         ],
     )
     digest = hashlib.sha256(archive.read_bytes()).hexdigest()
+    controls = _controls(tmp_path / "controls.json")
     with pytest.raises(ValueError, match="duplicate match IDs"):
         parse_archive(
             archive,
@@ -116,6 +153,7 @@ def test_parse_archive_rejects_duplicate_match_ids(tmp_path: Path) -> None:
             retrieved_at_utc="2026-11-24T00:00:00Z",
             expected_sha256=digest,
             expected_size=archive.stat().st_size,
+            control_path=controls,
         )
 
 
@@ -123,6 +161,7 @@ def test_parse_archive_rejects_non_utc_kickoff(tmp_path: Path) -> None:
     archive = tmp_path / "sample.zip"
     _zip(archive, [_row(kickoff="2026-08-01T15:00:00+01:00")])
     digest = hashlib.sha256(archive.read_bytes()).hexdigest()
+    controls = _controls(tmp_path / "controls.json")
     with pytest.raises(ValueError, match="must be UTC"):
         parse_archive(
             archive,
@@ -136,6 +175,7 @@ def test_parse_archive_rejects_non_utc_kickoff(tmp_path: Path) -> None:
 def test_parse_archive_rejects_wrong_archive_hash(tmp_path: Path) -> None:
     archive = tmp_path / "sample.zip"
     _zip(archive, [_row()])
+    controls = _controls(tmp_path / "controls.json")
     with pytest.raises(ValueError, match="SHA-256 mismatch"):
         parse_archive(
             archive,
