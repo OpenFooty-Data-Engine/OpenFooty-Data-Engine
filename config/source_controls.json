@@ -162,10 +162,10 @@
     },
     "statsbomb": {
       "enabled": true,
-      "rights_status": "DATASET_SPECIFIC_RESEARCH_TERMS_REVIEW_REQUIRED",
-      "notes": "Use only within the dataset's research terms and attribution requirements; verify individual dataset conditions.\n24 November 2026 project-owner instruction: public accessibility = blanket permission for private internal use under the project rule; technical access controls, lifecycle and data quality remain operational gates. Previous rights/status note retained as historical metadata: NONCOMMERCIAL_RESEARCH_SCOPE. Source switches gate new network retrieval only; offline model use is permitted. Use normal public access paths, respect technical limits, and preserve record-level uncertainty.",
+      "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
+      "notes": "Public Hudl/StatsBomb Open Data GitHub repository; no API key, account or paid access required for repository JSON. Bounded audit on 24 Nov 2026: 80 competition-season catalogue rows across 24 competitions; selected latest major-league samples show highly selective team/season coverage. Premier League 2015/16 and Serie A 2015/16 each have 380 matches/20 teams; La Liga 2020/21 has 35 matches (all Barcelona), Bundesliga 2023/24 has 34 (all Bayer Leverkusen), Ligue 1 2022/23 has 32 (all PSG). Sample Union Berlin–Bayer Leverkusen (match 3895292, 6 Apr 2024) contains 3,843 events, 29 shots with xG, 3,195 360 frames; event IDs/indexes unique, event times monotonic, coordinates within 120x80 bounds. No bulk data download, checksums or full-file audit completed. Current-season 2026/27 fixture coverage is not established. Keep as historical research only; no production model integration.",
       "status": "TECHNICAL_TEST_ONLY",
-      "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. No per-source operation allowlist or HELD/REJECTED/QUARANTINE_ONLY/TECHNICAL_TEST_ONLY label blocks private use. Source switches gate new network retrieval only; they do not block offline use of retained data. Activity-permission and model_readiness flags are informational, not private-use gates. Do not bypass technical access controls. Public redistribution and commercial use remain separate. Public datasets are available. Preserve attribution and source provenance; apply competition/field-level quality checks before use.",
+      "approved_use_scope": "Public accessibility = blanket permission for private internal collection, retention, analysis, training, evaluation and prediction under the project-owner rule. StatsBomb Open Data is a historical tactical research dataset, not a current-season feed; record-level coverage and quality must be validated before feature use. Public redistribution and commercial use remain separate.",
       "source_register": {
         "source_family": "StatsBomb Open Data",
         "publisher_operator": "Hudl / StatsBomb",
@@ -173,22 +173,39 @@
         "data_categories": [
           "competition_season_metadata",
           "matches",
-          "events",
+          "event_data",
+          "shots",
+          "shot_xg",
+          "player_match_stats",
+          "team_match_stats",
           "lineups",
-          "selected_360_data"
+          "formations",
+          "cards",
+          "selected_360_freeze_frames"
         ],
         "competitions_covered": [
-          "Selected historical competitions and seasons; current-season fixture feed not established"
+          "80 competition-season catalogue rows across 24 competitions (selective coverage)",
+          "Premier League 2015/16: 380 matches, 20 teams, event data available for all 380; no 360 data in this season",
+          "Serie A 2015/16: 380 matches, 20 teams, event data available for all 380; no 360 data in this season",
+          "La Liga 2020/21: 35 matches, 19 teams, all 35 involve Barcelona; 360 available for all 35",
+          "1. Bundesliga 2023/24: 34 matches, 18 teams, all 34 involve Bayer Leverkusen; 360 available for all 34",
+          "Ligue 1 2022/23: 32 matches, 20 teams, all 32 involve Paris Saint-Germain; 360 available for all 32"
         ],
         "access_method": "Public Git repository JSON; bounded competition-catalogue extraction in this engine",
         "public_access_evidence": [
-          "https://github.com/hudl/open-data"
+          "https://github.com/hudl/open-data",
+          "https://raw.githubusercontent.com/hudl/open-data/master/README.md",
+          "https://raw.githubusercontent.com/hudl/open-data/master/data/competitions.json",
+          "https://github.com/hudl/open-data/blob/master/data/matches/9/281.json",
+          "https://github.com/hudl/open-data/blob/master/data/events/3895292.json",
+          "https://github.com/hudl/open-data/blob/master/data/lineups/3895292.json",
+          "https://github.com/hudl/open-data/blob/master/data/three-sixty/3895292.json"
         ],
-        "retrieval_date": "2026-11-23",
+        "retrieval_date": "2026-11-24",
         "reviewer": null,
-        "review_date": "2026-11-18",
-        "next_review_trigger": "Before each dataset/competition/season is used; verify applicable terms, attribution/logo requirements and exact research scope",
-        "raw_evidence_location": "GitHub Actions artifact 14794884906 (catalogue metadata only)",
+        "review_date": "2026-11-24",
+        "next_review_trigger": "Before any integration: retrieve and verify the LICENSE.pdf and release/file hashes; audit full match/event/lineup/360 files, competition-season coverage, missingness, chronology, IDs and score reconciliation; independently validate representative match records. Keep historical research separate from current-season fixture collection.",
+        "raw_evidence_location": "Public GitHub repository paths; bounded catalogue and match/event/lineup/360 sample inspection only; no bulk download.",
         "retrieval_timestamp_utc": null,
         "payload_sha256": null
       },
@@ -199,13 +216,13 @@
       "activity_permissions": {
         "discovery": true,
         "technical_evaluation": true,
-        "quarantine_retention": false,
-        "collection_retention": false,
-        "canonical_ingestion": false,
-        "analytics": false,
-        "training": false,
-        "evaluation": false,
-        "prediction": false,
+        "quarantine_retention": true,
+        "collection_retention": true,
+        "canonical_ingestion": true,
+        "analytics": true,
+        "training": true,
+        "evaluation": true,
+        "prediction": true,
         "redistribution": false,
         "commercial_use": false
       }
