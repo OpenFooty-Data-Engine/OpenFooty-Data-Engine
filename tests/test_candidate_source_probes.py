@@ -30,18 +30,12 @@ class Response:
 def config_for(tmp_path, *, global_enabled=True, source_enabled=True):
     payload = json.loads((ROOT / "config/source_controls.json").read_text())
     payload["global"]["enabled"] = global_enabled
-    payload["sources"]["statsbomb"]["enabled"] = source_enabled
-    payload["sources"]["openplay"]["enabled"] = source_enabled
-    payload["sources"]["open-matchday"]["enabled"] = source_enabled
-    payload["sources"]["worldcup26"]["enabled"] = source_enabled
-    payload["sources"]["sportsapipro"]["enabled"] = source_enabled
-    # Mock-only tests use the manual source switch; no operation allowlist exists.
-    payload["sources"]["sportsapipro"]["status"] = "TECHNICAL_TEST_ONLY"  # mock transport only
-    payload["sources"]["uefa"]["enabled"] = source_enabled
-    payload["sources"]["voetbalinbelgie"]["enabled"] = source_enabled
-    payload["sources"]["openligadb"]["enabled"] = source_enabled
-    payload["sources"]["football-data-co-uk"]["enabled"] = source_enabled
-    payload["sources"]["11footy"]["enabled"] = source_enabled
+    # These tests exercise mocked, bounded technical probes only. They grant no
+    # collection, retention, canonical-ingestion or model-use permission.
+    for source_id, state in payload["sources"].items():
+        state["enabled"] = source_enabled
+        state["status"] = "TECHNICAL_TEST_ONLY"
+        state["activity_permissions"]["technical_evaluation"] = True
     path = tmp_path / "source_controls.json"
     path.write_text(json.dumps(payload), encoding="utf-8")
     return path
