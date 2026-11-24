@@ -227,9 +227,9 @@ def test_openfootball_football_txt_is_separate_quarantine_only_matrix_entry():
         "https://api.github.com/repos/openfootball/europe",
     ]
     assert row["control"]["rights_status"] == "CC0_1_0_REPOSITORY_LICENSE_VERIFIED_PER_ENTRY"
-    assert row["model_use"]["training"] == "NOT_AUTHORIZED"
-    assert row["model_use"]["evaluation"] == "NOT_AUTHORIZED"
-    assert row["model_use"]["prediction"] == "NOT_AUTHORIZED"
+    assert row["model_use"]["training"] == "NOT_READY_OPERATIONALLY"
+    assert row["model_use"]["evaluation"] == "NOT_READY_OPERATIONALLY"
+    assert row["model_use"]["prediction"] == "NOT_READY_OPERATIONALLY"
     json_source = controls["sources"]["openfootball"]
     assert "football.json" in json_source["source_register"]["source_family"]
     assert "Football.TXT" not in json_source["source_register"]["source_family"]
