@@ -14,6 +14,7 @@ Only OpenLigaDB (ODbL 1.0, subject to API fair-use conditions) and OpenFootball 
 
 Current restrictions:
 - Open-matchday: TECHNICAL_TEST_ONLY; source switch OFF; no collection, quarantine retention, canonical ingestion or model use. The 3. Liga audit is a technical candidate only.
+- OpenFootball Football.TXT (`openfootball_football_txt`): CC0-1.0 verified per repository and per catalogue entry; quarantine collection only. The five candidate files remain stale against the 14-day threshold (1,422 fixtures, 248 results); no canonical ingestion or model use.
 - 11footy: TECHNICAL_TEST_ONLY; source switch OFF; no new release download, durable retention, canonical ingestion or model use while upstream authority/lineage remain unresolved.
 - SportsEvents24, ESPN and SPL fantasy mirror: HELD and switches OFF pending upstream rights/automation review.
 - SportsAPI Pro: QUARANTINE_ONLY for bounded private audit retention; no canonical ingestion or model use.
