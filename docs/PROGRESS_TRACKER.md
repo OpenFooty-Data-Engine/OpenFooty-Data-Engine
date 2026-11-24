@@ -2,7 +2,7 @@
 
 ## Current Priority 1 — OpenLigaDB integrity status (24 November 2026)
 
-- World Cup result semantics: 104/104 ordered pairings and kickoff UTC instants cross-checked against OpenFootball CC0; 104 regulation-time features are now produced from `score.ft`. Raw OpenLigaDB Unknown rows remain unchanged (95 regulation, five after extra time, four after penalties); post-merge persisted-output confirmation pending.
+- World Cup result semantics: 104/104 ordered pairings and kickoff UTC instants cross-checked against OpenFootball CC0. The model-feature overlay uses `score.ft` for regulation scores; raw OpenLigaDB Unknown rows remain unchanged (95 regulation, five after extra time, four after penalties). The overlay is implemented and tested in the current PR; post-merge persisted-output confirmation pending.
 - La Liga identity #77 complete; kickoff #88 remains open (77 verified, six schedule-only, 157 no evidence; 163/240 lack actual-kickoff verification).
 - Expanded competition #115 remains open: 144 2. Bundesliga exact kickoff times await DFL publication; full 396-match UEFA fixture/kickoff audit remains incomplete.
 - Current live snapshot: 1,492 rows across seven non-empty endpoints; La Liga live endpoint empty; zero duplicate IDs/natural keys and zero missing UTC kickoffs. See the [live integrity report](OPENLIGADB_COMPETITION_INTEGRITY_AUDIT_2026-11-24.md) and [World Cup semantics report](OPENLIGADB_WORLDCUP_2026_RESULT_SEMANTICS_RECONCILIATION_2026-11-24.md).
