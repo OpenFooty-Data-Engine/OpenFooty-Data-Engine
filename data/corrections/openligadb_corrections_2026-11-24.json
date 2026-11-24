@@ -624,11 +624,15 @@
       "home_team": "Real Sociedad",
       "away_team": "Real Madrid",
       "kickoff_utc": "2026-12-02T18:00:00Z",
-      "basis": "Official LALIGA's 6 November schedule announcement advances Real Sociedad–Real Madrid to 2 December 2026 at 19:00; Real Madrid's official schedule independently lists the fixture at 19:00. The same Real Madrid schedule lists its 24 November match against PSV at 21:00; UEFA's official 2026/27 fixture schedule states all times CET and lists Real Madrid–PSV at 21:00, calibrating the Real Madrid schedule display to CET. Therefore 19:00 CET on 2 December is 18:00 UTC. The raw OpenLigaDB kickoff remains 2027-02-07T14:30:00Z; only the model-feature kickoff is corrected.",
+      "basis": "Official LALIGA English-GB Matchday 23 results page displays Real Sociedad–Real Madrid at 18:00 and Barcelona–Atlético at 20:30 on 2 December. The official Spanish LALIGA advance notice displays 19:00 and 21:30 respectively. The prior Matchday 13 cross-locale audit calibrated the English-GB results listing to GMT/UTC and Spanish-local pages to CET (+1 hour); on 2 December GMT is UTC. Therefore event 85563's exact kickoff is 18:00 UTC. Real Madrid's official schedule independently lists 19:00, and its 24 November 21:00 Real Madrid–PSV display matches UEFA's official 21:00 CET schedule. Preserve the raw OpenLigaDB 2027-02-07T14:30:00Z timestamp; correct only model_feature_kickoff_utc.",
       "source_urls": [
+        "https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-23",
         "https://www.laliga.com/es-US/noticias/horarios-de-los-partidos-adelantados-de-la-jornada-23-de-laliga-ea-sports",
+        "https://www.laliga.com/en-GB/laliga-easports/results",
+        "https://www.laliga.com/en-ES/laliga-easports/results",
         "https://www.realmadrid.com/en-US/schedule?filter-football=&filter-basketball=",
-        "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--202627-champions-league-all-the-league-phase-fixtures-and-results/"
+        "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--202627-champions-league-all-the-league-phase-fixtures-and-results/",
+        "https://www.fcbarcelona.com/en/football/first-team/schedule"
       ]
     }
   ]
