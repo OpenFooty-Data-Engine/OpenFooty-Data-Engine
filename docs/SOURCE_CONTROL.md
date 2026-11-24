@@ -15,7 +15,7 @@
 
 The source registry records discovery, technical evaluation, quarantine retention, collection/retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution and commercial-use scope. For publicly accessible data, private internal activities fall under the blanket project rule. Redistribution and commercial deployment remain separate.
 
-Lifecycle states describe operational readiness and data quality:
+Lifecycle states are descriptive labels, not private-use blockers. Public accessibility supplies blanket private-use permission regardless of HELD, REJECTED, QUARANTINE_ONLY or TECHNICAL_TEST_ONLY labels. The labels may describe operational status and quality, but do not deny offline use. Source switches alone gate new network retrieval. The lifecycle labels describe:
 - DISCOVERED: source identified; test its public route.
 - TECHNICAL_TEST_ONLY: bounded public-route test; no production collector enabled.
 - QUARANTINE_ONLY: preserve raw observations in quarantine; canonical promotion awaits quality review.
@@ -24,13 +24,13 @@ Lifecycle states describe operational readiness and data quality:
 - HELD: specific source/competition/records held for a technical, identity, freshness or completeness defect.
 - REJECTED: no usable public route or a project constraint is failed.
 
-A lifecycle state is not a separate private-use licence test. Keep technical controls: do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks or rate limits.
+A lifecycle state is not a private-use permission gate. Keep technical controls: do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks or rate limits. The source switch blocks new network retrieval only; it does not block offline analysis of retained public data.
 
 ## Runtime enforcement
 
-`src/openfooty/source_control.py` provides source status, network-switch checks and activity preflight. `src/openfooty/activity_gate.py` verifies that each record has explicit source provenance before a batch is consumed. These gates must enforce technical state and data quality, not reintroduce a blanket legal-permission veto for publicly accessible data.
+`src/openfooty/source_control.py` provides source status, network-switch checks and activity preflight. `src/openfooty/activity_gate.py` verifies that each record has explicit source provenance before a batch is consumed. These gates must apply the blanket private-use rule to publicly accessible sources. Source switches gate network retrieval only. Lifecycle labels, activity-permission flags and model_readiness are informational; record-level quality checks decide which rows/features can be consumed.
 
-Training and prediction also require the corresponding model-readiness flag and record/feature quality checks. A public source can be available for private use while its current records remain not ready for training or prediction.
+Training and prediction are covered by the blanket private-use rule. model_readiness flags are informational compatibility metadata; record/feature quality checks determine which rows can actually be used.
 
 ## Data quality
 
