@@ -59,10 +59,10 @@ See the [24 November live multi-competition report](OPENLIGADB_COMPETITION_INTEG
 For the 240 ordered-pairing-matched La Liga rows:
 - 83/240 provider kickoff instants exactly match explicit official evidence (77 previously verified plus six Matchday 13 rows verified after completion);
 - no schedule-only rows remain from the prior six-row Matchday 13 tranche; all six were rechecked after completion and now count as exact kickoff matches;
-- ten further clean-pairing rows now have explicit official kickoff evidence but OpenLigaDB date/time mismatches (six Matchday 14 and four Matchday 15; evidence recorded in issue #88);
+- ten further clean-pairing rows have explicit official kickoff evidence but raw OpenLigaDB date/time mismatches (six Matchday 14 and four Matchday 15). PR [#600](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/pull/600) adds separate `model_feature_kickoff_utc` corrections for all ten while preserving raw provider timestamps; scheduled times must be rechecked after each match;
 - 147 rows remain without kickoff evidence in the reviewed batch.
 
-The updated evidence split is 83 exact provider matches, ten official kickoff instants with provider timestamp mismatches (Matchdays 14–15), and 147 rows without kickoff evidence. The Matchday 13 recheck is recorded in `docs/OPENLIGADB_LALIGA_KICKOFF_AUDIT_MATCHDAY_13_2026-11-24.md` with row-level CSV/JSON evidence. The ten mismatch rows have explicit official kickoff instants, but OpenLigaDB's values are wrong. Keep unknown values null; do not infer timezone or UTC from date-only/local-time strings. The live `la1` endpoint was empty in the 24 November recheck, so no fresh provider rows were returned.
+The updated evidence split is 83 exact provider matches, ten official kickoff instants with provider timestamp mismatches (Matchdays 14–15), and 147 rows without kickoff evidence. The Matchday 13 recheck is recorded in `docs/OPENLIGADB_LALIGA_KICKOFF_AUDIT_MATCHDAY_13_2026-11-24.md` with row-level CSV/JSON evidence. The ten raw provider timestamps remain wrong but are corrected in the separate model-feature overlay; raw observations are not overwritten. Keep unknown values null; do not infer timezone or UTC from date-only/local-time strings. The live `la1` endpoint was empty in the 24 November recheck, so no fresh provider rows were returned.
 
 ### Issue #115 — Expanded competition reconciliation: OPEN
 
