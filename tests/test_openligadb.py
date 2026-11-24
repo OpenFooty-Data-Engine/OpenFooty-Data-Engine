@@ -59,6 +59,7 @@ def _controls(path, *, enabled=True, global_enabled=True, operations=None):
                     "redistribution": False,
                     "commercial_use": False,
                 },
+                "model_readiness": {"training": False, "prediction": False},
             }
         },
     }
