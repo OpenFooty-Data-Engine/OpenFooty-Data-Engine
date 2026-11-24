@@ -4,7 +4,7 @@
 
 **Status:** Approved current execution order.  
 **Baseline:** `PROJECT_GUIDELINES.md` and the 12-layer roadmap.  
-**Last reviewed:** 2026-11-24.
+**Last reviewed:** 2026-11-25.
 
 ## Current project rule
 
@@ -61,9 +61,9 @@ Evidence is recorded in [the 24 November qualification report](../diagnostics/11
 ## Archived workstream — OpenLigaDB integrity reconciliation (superseded 25 November 2026)
 
 **Status: ARCHIVED / SUPERSEDED.** Do not continue this work as the active priority, do not wait for publisher clarification or future schedule releases, and do not collect new OpenLigaDB data. Historical observations and overlays remain preserved for audit.  
-**Tracking issues:** [#77](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/77) (closed), [#88](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/88) (open), [#115](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/115) (open).
+**Tracking issues:** [#77](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/77), [#88](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/88) and [#115](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/115) are closed. #88 and #115 were closed as superseded on 25 November 2026; [#171](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/171) was also closed as superseded. No OpenLigaDB issue remains an active source-repair priority.
 
-### Current live OpenLigaDB snapshot — 24 November 2026
+### Historical live OpenLigaDB snapshot — 24 November 2026 (pre-retirement)
 
 The documented 2026 endpoints returned 1,492 rows across seven non-empty feeds (Premier League, Bundesliga, 2. Bundesliga, UCL, UEL, UECL and World Cup 2026); the La Liga `la1` endpoint returned an empty array. Across the non-empty feeds there are 600 `matchIsFinished=true` rows, 892 false rows, 882 future date/time candidates, ten past/current PL rows still flagged false, zero duplicate source IDs/natural keys, zero missing UTC kickoff timestamps, and 542 missing local `timeZoneID` values. Missing `timeZoneID` is not missing UTC kickoff. Future candidates are not confirmed lifecycle states.
 
@@ -76,7 +76,7 @@ See the [24 November live multi-competition report](OPENLIGADB_COMPETITION_INTEG
 - The production collector writes `provider_fixture_identity_audits` and `model_feature_fixture_additions` separately; raw provider observations are not rewritten.
 - PR [#591](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/pull/591) merged the integration; issue #77 is closed. The separate kickoff audit continues under #88.
 
-### Issue #88 — La Liga kickoff verification: OPEN
+### Issue #88 — La Liga kickoff verification: CLOSED / SUPERSEDED 25 November 2026
 
 For the 240 ordered-pairing-matched La Liga rows:
 - 83/240 provider kickoff instants exactly match explicit official evidence (77 previously verified plus six Matchday 13 rows verified after completion);
@@ -90,7 +90,7 @@ The updated evidence split is 83 exact raw provider matches, ten Matchdays 14–
 - **Persistence schema repair:** PR [#606](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/pull/606) adds `model_feature_kickoff_utc` to the model-feature CSV contract (schema v6). The prior schema silently dropped this field even though the feature builder produced it. The adapter now reads feature rows back from disk after upsert and fails if expected values do not persist. The regression test confirms the kickoff field survives CSV read-back. The 17 scheduled-time corrections remain pending natural-run persistence verification; do not count them as persisted until the next scheduled artifact confirms them.
 - **Legacy schema migration:** PR [#611](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/pull/611) adds a narrowly scoped v5-to-v6 migration for an existing legacy `model_feature_match_observations.csv`: it preserves existing derived rows, adds the new kickoff column blank, recomputes hashes, and lets the adapter rebuild feature values from retained raw provider observations. Raw provider datasets are not migrated or modified. Tests/Ruff/formatting passed in run [#45410106784](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45410106784).
 
-### Issue #115 — Expanded competition reconciliation: OPEN
+### Issue #115 — Expanded competition reconciliation: CLOSED / SUPERSEDED 25 November 2026
 
 - **Premier League:** ten past/current fixtures still have `matchIsFinished=false`; the model-feature overlay carries their official completed statuses/scores. A separate Bournemouth–Brentford 2–2 score correction is retained.
 - **UCL:** corrected the shortcut from `ucl2026` to `ucl`; the live endpoint returns 144 unique IDs (72 completed, 72 upcoming), not the incomplete 32-row response.
