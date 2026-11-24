@@ -1,0 +1,309 @@
+{
+  "schema_version": 1,
+  "report_id": "openligadb-laliga-140-identity-2026-11-24",
+  "generated_at_utc": "2026-11-24T01:20:40.827Z",
+  "source_snapshot": {
+    "season": "2026",
+    "league_shortcut": "la1",
+    "league_id": 4936,
+    "baseline_rows": 380,
+    "contaminated_rows": 140,
+    "clean_laliga_pairings": 240,
+    "baseline_csv_sha256": "5dc0a07e40d4eda6af019ab2145a83ba874aaf3ab10b877369d5acf0675363d6",
+    "provenance_artifact_id": 14355166916,
+    "provenance_artifact_json_sha256": "dc056667a87e021c5744b526eb51009ac859f0ae38d2fb439522743bd7b6454e"
+  },
+  "official_references": [
+    {
+      "source": "KNVB 2026/27 Eredivisie programme",
+      "url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627",
+      "purpose": "Official ordered fixture pairings and published date/date windows"
+    },
+    {
+      "source": "KNVB final programme announcement",
+      "url": "https://www.knvb.nl/node/71918",
+      "purpose": "Confirms programme finalisation and six published schedule changes; rounds 22 onward remain subject to later scheduling"
+    },
+    {
+      "source": "LALIGA Real Sociedad vs Atletico Madrid match centre",
+      "url": "https://www.laliga.com/en-GB/match/temporada-2026-2027-laliga-ea-sports-real-sociedad-atletico-de-madrid-5",
+      "purpose": "Official opponent, 0-3 result, date and matchday for the actual La Liga fixture"
+    },
+    {
+      "source": "LALIGA Matchday 5 results",
+      "url": "https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-5",
+      "purpose": "Independent official result listing"
+    }
+  ],
+  "comparison_method": "Deterministic ordered home/away team-name comparison against the KNVB 2026/27 Eredivisie programme. Provider aliases normalized only for AFC Ajax -> Ajax and AZ Alkmaar -> AZ. No fuzzy matching. Source dates compared with KNVB's published exact date or date window; no timezone conversion inferred.",
+  "summary": {
+    "rows_checked": 140,
+    "pairings_absent_from_knvb_programme": 127,
+    "knvb_pairing_date_mismatch": 11,
+    "provisional_knvb_date_window_candidate": 1,
+    "wrong_laliga_fixture_identity": 1,
+    "confirmed_eredivisie_fixtures": 0
+  },
+  "classifications": {
+    "wrong_laliga_fixture_identity": [
+      {
+        "match_id": "85382",
+        "source_date": "2026-09-13",
+        "source_home": "Real Sociedad",
+        "source_away": "AZ Alkmaar",
+        "source_score": "0-3",
+        "official_home": "Real Sociedad",
+        "official_away": "Atletico de Madrid",
+        "official_score": "0-3",
+        "official_date": "2026-09-13",
+        "official_matchday": 5,
+        "reason": "Official LALIGA match centre identifies Real Sociedad vs Atletico de Madrid; OpenLigaDB event 85382 assigns AZ Alkmaar as opponent. Score agreement does not validate fixture identity."
+      }
+    ],
+    "pairing_absent_from_knvb_programme": [
+      "85341",
+      "85347",
+      "85350",
+      "85352",
+      "85353",
+      "85339",
+      "85359",
+      "85362",
+      "85363",
+      "85364",
+      "85373",
+      "85365",
+      "85379",
+      "85375",
+      "85378",
+      "85390",
+      "85401",
+      "85395",
+      "85402",
+      "85396",
+      "85405",
+      "85408",
+      "85406",
+      "85418",
+      "85415",
+      "85423",
+      "85421",
+      "85391",
+      "85427",
+      "85426",
+      "85429",
+      "85433",
+      "85441",
+      "85439",
+      "85435",
+      "85437",
+      "85456",
+      "85457",
+      "85460",
+      "85458",
+      "85467",
+      "85468",
+      "85471",
+      "85474",
+      "85476",
+      "85477",
+      "85478",
+      "85480",
+      "88583",
+      "85485",
+      "85487",
+      "85491",
+      "85492",
+      "85496",
+      "85497",
+      "85499",
+      "85501",
+      "85507",
+      "85510",
+      "85511",
+      "85513",
+      "85516",
+      "85517",
+      "85525",
+      "85528",
+      "85529",
+      "85532",
+      "85535",
+      "85536",
+      "85537",
+      "85540",
+      "85545",
+      "85548",
+      "85551",
+      "85553",
+      "85570",
+      "85574",
+      "85576",
+      "85577",
+      "85579",
+      "85580",
+      "85590",
+      "85591",
+      "85595",
+      "85596",
+      "85600",
+      "85601",
+      "85606",
+      "85609",
+      "85612",
+      "85613",
+      "85615",
+      "85617",
+      "85618",
+      "85620",
+      "85625",
+      "85629",
+      "85632",
+      "85633",
+      "85636",
+      "85639",
+      "85640",
+      "85644",
+      "85646",
+      "85647",
+      "85649",
+      "85650",
+      "85655",
+      "85656",
+      "85659",
+      "85664",
+      "85665",
+      "85674",
+      "85676",
+      "85679",
+      "85682",
+      "85683",
+      "85685",
+      "85687",
+      "85691",
+      "85693",
+      "85699",
+      "85704",
+      "85705",
+      "85706",
+      "85709",
+      "85712"
+    ],
+    "knvb_pairing_date_mismatch": [
+      {
+        "match_id": "85344",
+        "source_date": "2026-08-27",
+        "home": "Excelsior Rotterdam",
+        "away": "Ajax",
+        "official_knvb_window": "2027-02-12 to 2027-02-14"
+      },
+      {
+        "match_id": "85366",
+        "source_date": "2026-09-05",
+        "home": "Ajax",
+        "away": "AZ",
+        "official_knvb_window": "2026-10-31 21:00"
+      },
+      {
+        "match_id": "85386",
+        "source_date": "2026-09-16",
+        "home": "AZ",
+        "away": "SC Cambuur",
+        "official_knvb_window": "2027-04-23 to 2027-04-25"
+      },
+      {
+        "match_id": "85450",
+        "source_date": "2026-11-07",
+        "home": "SC Cambuur",
+        "away": "Ajax",
+        "official_knvb_window": "2027-05-23 14:30"
+      },
+      {
+        "match_id": "85445",
+        "source_date": "2026-11-08",
+        "home": "AZ",
+        "away": "Excelsior Rotterdam",
+        "official_knvb_window": "2027-03-19 to 2027-03-21"
+      },
+      {
+        "match_id": "85521",
+        "source_date": "2027-01-10",
+        "home": "SC Cambuur",
+        "away": "Excelsior Rotterdam",
+        "official_knvb_window": "2026-08-07 20:00"
+      },
+      {
+        "match_id": "85556",
+        "source_date": "2027-02-07",
+        "home": "Ajax",
+        "away": "SC Cambuur",
+        "official_knvb_window": "2026-12-11 to 2026-12-13"
+      },
+      {
+        "match_id": "85561",
+        "source_date": "2027-02-07",
+        "home": "Excelsior Rotterdam",
+        "away": "AZ",
+        "official_knvb_window": "2026-12-18 to 2026-12-20"
+      },
+      {
+        "match_id": "85568",
+        "source_date": "2027-02-14",
+        "home": "SC Cambuur",
+        "away": "AZ",
+        "official_knvb_window": "2026-10-18 14:30"
+      },
+      {
+        "match_id": "85585",
+        "source_date": "2027-02-28",
+        "home": "Ajax",
+        "away": "Excelsior Rotterdam",
+        "official_knvb_window": "2026-09-19 20:00"
+      },
+      {
+        "match_id": "85696",
+        "source_date": "2027-05-23",
+        "home": "AZ",
+        "away": "Ajax",
+        "official_knvb_window": "2027-05-08 to 2027-05-09"
+      }
+    ],
+    "provisional_knvb_date_window_candidate": [
+      {
+        "match_id": "85670",
+        "source_date": "2027-05-02",
+        "home": "Excelsior Rotterdam",
+        "away": "SC Cambuur",
+        "official_knvb_window": "2027-04-30 to 2027-05-02",
+        "exact_official_kickoff_published": false
+      }
+    ]
+  },
+  "goal_event_ordering_audit": {
+    "status": "RESOLVED_ORDER_ONLY",
+    "run_id": 44155045595,
+    "artifact_id": 14360133868,
+    "repetitions": 3,
+    "season_endpoint_goal_ids": [
+      "148052",
+      "148054",
+      "148053"
+    ],
+    "single_endpoint_goal_ids": [
+      "148052",
+      "148053",
+      "148054"
+    ],
+    "per_goal_fields_equal_by_goal_id": true,
+    "event_content_mismatch": false
+  },
+  "current_endpoint_recheck": {
+    "observed_on": "2026-11-24",
+    "season_endpoint_url": "https://api.openligadb.de/getmatchdata/la1/2026",
+    "season_endpoint_body": "[]",
+    "single_match_url": "https://api.openligadb.de/getmatchdata/85382",
+    "single_match_status": 404,
+    "interpretation": "Current endpoint responses do not expose the retained snapshot. Reason for the change is unknown; do not infer intentional deletion or correction."
+  },
+  "decision": "Do not reclassify the 140 observations wholesale as Eredivisie. Keep raw observations unchanged. Treat 127 rows as unresolved other-competition observations, 11 as KNVB pairing/date mismatches, 1 as a provisional Eredivisie date-window candidate, and 85382 as a wrong-opponent La Liga fixture identity conflict. No row receives confirmed Eredivisie status from this audit."
+}
