@@ -235,7 +235,6 @@ def audit_competition_roster(
     audit_rows: list[dict[str, str]] = []
     affected_ids: list[str] = []
     unexpected_appearance_counts: Counter[str] = Counter()
-    held_count = 0
 
     for row in observations:
         participants = []
