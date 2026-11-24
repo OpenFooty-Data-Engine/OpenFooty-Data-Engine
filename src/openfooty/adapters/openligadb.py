@@ -23,7 +23,10 @@ from urllib.request import Request, urlopen
 from ..csv_store import CsvStore
 from ..roster_validation import COMPETITION_ROSTERS, audit_competition_roster
 from ..laliga_identity_overlay import build_laliga_fixture_identity_outputs
-from ..openligadb_model_features import build_openligadb_model_feature_rows
+from ..openligadb_model_features import (
+    build_openligadb_model_feature_rows,
+    summarize_worldcup_model_features,
+)
 
 SOURCE_ID = "openligadb"
 PARSER_VERSION = "2"
@@ -560,6 +563,9 @@ class OpenLigaDBAdapter:
             json.loads(row["model_feature_correction_json"]) is not None
             for row in model_feature_rows
         )
+        worldcup_feature_summary = summarize_worldcup_model_features(
+            model_feature_rows
+        )
 
         state_file.write_text(
             json.dumps(
@@ -614,6 +620,7 @@ class OpenLigaDBAdapter:
             ),
             "model_feature_match_observations_written_or_updated": len(model_feature_rows),
             "model_feature_corrections_applied": corrected_feature_count,
+            "worldcup_model_feature_summary": worldcup_feature_summary,
             "prediction_ready": False,
             "result_verification_status": "unverified",
             "attribution": (
