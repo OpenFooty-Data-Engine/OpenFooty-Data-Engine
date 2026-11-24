@@ -8,7 +8,7 @@ The first milestone is a bounded preflight workflow. It validates the request an
 
 ## Current operational source scope
 
-Publicly accessible data falls under the project's blanket private-use rule. The current preflight nevertheless lists only OpenLigaDB and OpenFootball football.json as operationally model-ready sources because their registry status and model-readiness flags currently pass. Other public sources are not rejected for lack of a separate private-use licence. They remain outside this integration's currently configured provider set until the required fixture coverage, identity, freshness, provenance and record/feature quality are verified. Lifecycle labels and model_readiness flags do not deny private-use permission.
+Publicly accessible data falls under the project's blanket private-use rule. The current preflight lists only OpenLigaDB and OpenFootball football.json because those are the two source adapters wired into this integration. This is an implementation-scope decision, not a private-use permission restriction. Other public sources are not rejected for lack of a separate private-use licence. They remain outside this integration's currently configured provider set until the required adapter, fixture coverage, identity, freshness, provenance and record/feature quality are verified. Lifecycle labels and model_readiness flags do not deny private-use permission.
 
 - OpenLigaDB: currently operationally model-ready; source-native observations and separate overlays are preserved.
 - OpenFootball football.json: currently operationally model-ready only for records/features that pass current quality checks.
