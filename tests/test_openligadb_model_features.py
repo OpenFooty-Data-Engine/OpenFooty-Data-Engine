@@ -445,3 +445,25 @@ def test_uefa_kickoff_score_and_team_identity_corrections_preserve_raw_observati
             "team356-identity-quarantine"
         )
 
+
+def test_laliga_matchday_23_advanced_real_sociedad_real_madrid_kickoff_preserves_raw_timestamp():
+    provider = _provider_row(
+        85563,
+        "la1",
+        "Real Sociedad",
+        "Real Madrid",
+        [],
+        finished=False,
+        kickoff_utc="2027-02-07T14:30:00Z",
+    )
+    original = json.dumps(provider, sort_keys=True)
+
+    feature = build_openligadb_model_feature_rows([provider])[0]
+
+    assert json.dumps(provider, sort_keys=True) == original
+    assert feature["kickoff_utc"] == "2027-02-07T14:30:00Z"
+    assert feature["model_feature_kickoff_utc"] == "2026-12-02T18:00:00Z"
+    correction = json.loads(feature["model_feature_correction_json"])
+    assert correction["correction_id"] == (
+        "openligadb-85563-laliga-md23-advanced-official-kickoff"
+    )
