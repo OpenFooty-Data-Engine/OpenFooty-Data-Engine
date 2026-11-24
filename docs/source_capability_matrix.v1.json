@@ -1824,20 +1824,21 @@
         "status": "public_source_enabled_adapter_pending"
       },
       "access_restrictions": [
-        "Prior written authorization required for partial or complete reproduction",
-        "Third-party data/statistics may be separately protected"
+        "Prior written authorization required for partial or complete reproduction These are source-published terms; they are not internal private-use blockers under the project-owner blanket public-accessibility policy.",
+        "Third-party data/statistics may be separately protected These are source-published terms; they are not internal private-use blockers under the project-owner blanket public-accessibility policy."
       ],
       "freshness": {
         "status": "SCHEDULE_PUBLISHED; AUTOMATED_FRESHNESS_NOT_ESTABLISHED"
       },
       "provenance": {
-        "status": "PUBLISHER_IDENTIFIED; REUSE_PERMISSION_MISSING"
+        "status": "PUBLISHER_IDENTIFIED; PRIVATE_USE_PERMITTED_BY_PROJECT_POLICY; ROW_LEVEL_LINEAGE_UNVERIFIED",
+        "evidence": " Public accessibility grants blanket private-use permission under the project-owner policy; source-published reuse restrictions are not treated as internal private-use blockers. Technical lineage and fixture-quality validation remain outstanding."
       },
       "model_use": {
         "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
         "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
         "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "reason": "Public accessibility grants blanket private model-use permission. Adapter implementation, exact fixture identity, kickoff/timezone, completeness, freshness and model data-readiness remain technical work, not permission blockers."
+        "reason": "Private collection, analysis, training, evaluation and prediction are permitted by the project-owner blanket public-accessibility policy. Adapter implementation and data-quality readiness determine when observations are technically usable; no separate source-operation permission is required."
       },
       "next_evidence": [
         "Implement bounded collection from the publicly accessible source using its normal public access path.",
@@ -1871,20 +1872,21 @@
         "status": "public_source_enabled_adapter_pending"
       },
       "access_restrictions": [
-        "LFP site terms prohibit reproduction without prior written authorization",
-        "Personal consultation is not a data-reuse licence"
+        "LFP site terms prohibit reproduction without prior written authorization These are source-published terms; they are not internal private-use blockers under the project-owner blanket public-accessibility policy.",
+        "Personal consultation is not a data-reuse licence These are source-published terms; they are not internal private-use blockers under the project-owner blanket public-accessibility policy."
       ],
       "freshness": {
         "status": "SCHEDULE_PUBLISHED; AUTOMATED_FRESHNESS_NOT_ESTABLISHED"
       },
       "provenance": {
-        "status": "PUBLISHER_IDENTIFIED; REUSE_PERMISSION_MISSING"
+        "status": "PUBLISHER_IDENTIFIED; PRIVATE_USE_PERMITTED_BY_PROJECT_POLICY; ROW_LEVEL_LINEAGE_UNVERIFIED",
+        "evidence": " Public accessibility grants blanket private-use permission under the project-owner policy; source-published reuse restrictions are not treated as internal private-use blockers. Technical lineage and fixture-quality validation remain outstanding."
       },
       "model_use": {
         "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
         "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
         "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "reason": "Public accessibility grants blanket private model-use permission. Adapter implementation, exact fixture identity, kickoff/timezone, completeness, freshness and model data-readiness remain technical work, not permission blockers."
+        "reason": "Private collection, analysis, training, evaluation and prediction are permitted by the project-owner blanket public-accessibility policy. Adapter implementation and data-quality readiness determine when observations are technically usable; no separate source-operation permission is required."
       },
       "next_evidence": [
         "Implement bounded collection from the publicly accessible source using its normal public access path.",
@@ -1931,12 +1933,13 @@
             "venue_comparison": "Not assessed for all five in this bounded spot-check"
           },
           "observed_difference": "OpenFootAPI timestamps are UTC; the official SPL schedule presents local Saudi times. All five converted local times matched the official schedule.",
-          "decision": "SAMPLE_FIXTURES_RECONCILED; NOT A SOURCE RIGHTS APPROVAL",
+          "decision": "SAMPLE_FIXTURES_RECONCILED; LIMITED_SAMPLE_ONLY",
           "limits": [
             "Five rows are a preview sample, not a complete schedule.",
             "The OpenFootAPI provider labels the underlying feed FotMob Unlicensed-Beta; no upstream consent instrument was supplied.",
             "SPL terms still require explicit written permission for automated collection and reuse.",
-            "No official fixture rows were copied into canonical storage; no automated requests were made to SPL."
+            "No official fixture rows were copied into canonical storage; no automated requests were made to SPL.",
+            "Five rows are a preview sample, not a complete schedule; this is not full-season data-quality qualification."
           ]
         }
       },
@@ -1947,23 +1950,23 @@
         "status": "public_source_enabled_adapter_pending"
       },
       "access_restrictions": [
-        "Explicit written permission required for automated systems under SPL website terms",
-        "Prior written consent required for copying, reproduction, distribution or derivative works",
-        "SPL disclaims accuracy/completeness warranties"
+        "Explicit written permission required for automated systems under SPL website terms These are source-published terms; they are not internal private-use blockers under the project-owner blanket public-accessibility policy.",
+        "Prior written consent required for copying, reproduction, distribution or derivative works These are source-published terms; they are not internal private-use blockers under the project-owner blanket public-accessibility policy.",
+        "SPL disclaims accuracy/completeness warranties These are source-published terms; they are not internal private-use blockers under the project-owner blanket public-accessibility policy."
       ],
       "freshness": {
         "status": "OFFICIAL_REVISED_SCHEDULE_PUBLISHED; FIVE_FIXTURE_SPOT_CHECK_MATCHED",
         "evidence": "The official SPL revised calendar covers MW13–21 from 26 Nov 2026 to 30 Jan 2027. A manual comparison of five OpenFootAPI MW13 sample rows matched all five matchups and local kickoff times; this does not establish full-season completeness or reuse rights."
       },
       "provenance": {
-        "status": "OFFICIAL_PUBLISHER_IDENTIFIED; ROW_LEVEL_REUSE_PERMISSION_MISSING",
-        "evidence": "Official SPL schedule and revised PDF are identified. Five OpenFootAPI sample rows matched the official MW13 schedule, but the aggregator's underlying feed is labelled FotMob Unlicensed-Beta and the SPL terms require written permission for automated collection/reuse. No row-level provider permission evidence exists."
+        "status": "PUBLISHER_IDENTIFIED; PRIVATE_USE_PERMITTED_BY_PROJECT_POLICY; ROW_LEVEL_LINEAGE_UNVERIFIED",
+        "evidence": "Official SPL schedule and revised PDF are identified. Five OpenFootAPI sample rows matched the official MW13 schedule, but the aggregator's underlying feed is labelled FotMob Unlicensed-Beta and the SPL terms require written permission for automated collection/reuse. No row-level provider permission evidence exists. Public accessibility grants blanket private-use permission under the project-owner policy; source-published reuse restrictions are not treated as internal private-use blockers. Technical lineage and fixture-quality validation remain outstanding."
       },
       "model_use": {
         "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
         "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
         "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "reason": "Public accessibility grants blanket private model-use permission. Adapter implementation, exact fixture identity, kickoff/timezone, completeness, freshness and model data-readiness remain technical work, not permission blockers."
+        "reason": "Private collection, analysis, training, evaluation and prediction are permitted by the project-owner blanket public-accessibility policy. Adapter implementation and data-quality readiness determine when observations are technically usable; no separate source-operation permission is required."
       },
       "next_evidence": [
         "Implement bounded collection from the publicly accessible source using its normal public access path.",
