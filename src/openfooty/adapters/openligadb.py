@@ -601,13 +601,19 @@ class OpenLigaDBAdapter:
         if not model_feature_persistence_verified:
             expected_key_sample = next(iter(expected_feature_by_key), None)
             persisted_key_sample = next(iter(persisted_feature_by_key), None)
+            expected_sample = expected_feature_by_key.get(expected_key_sample, {})
+            persisted_sample = persisted_feature_by_key.get(persisted_key_sample, {})
+            mismatch_fields = [
+                field
+                for field, value in expected_sample.items()
+                if field != "record_hash"
+                and str(persisted_sample.get(field) or "") != str(value or "")
+            ]
             raise RuntimeError(
                 "OpenLigaDB model-feature persistence read-back failed: "
                 f"{read_back_verified}/{len(expected_feature_by_key)} rows verified; "
                 f"persisted_rows={len(persisted_model_feature_rows)}; "
-                f"expected_key_sample={expected_key_sample}; "
-                f"persisted_key_sample={persisted_key_sample}; "
-                f"file_exists={store.path_for('model_feature_match_observations').exists()}"
+                f"mismatch_fields={mismatch_fields}"
             )
 
         corrected_feature_count = sum(
