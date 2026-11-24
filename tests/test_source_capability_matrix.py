@@ -144,7 +144,7 @@ def test_matrix_schema_metadata_and_nested_field_types():
     matrix = load_strict_json(MATRIX_PATH)
     assert matrix["schema_version"] == 2
     assert matrix["milestone"] == "P1"
-    assert matrix["baseline_ref"] == "fix/footballtxt-source-scope-632"
+    assert matrix["baseline_ref"] == "main"
     assert len(matrix["baseline_commit"]) == 40
     assert isinstance(matrix["generated_at_utc"], str)
     assert matrix["global_safety_rules"]
