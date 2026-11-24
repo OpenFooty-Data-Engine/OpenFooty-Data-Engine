@@ -339,3 +339,55 @@ def test_half_time_score_accepts_identical_duplicate_values():
     assert row["half_time_score"]["home"] == 0
     assert row["half_time_score"]["away"] == 0
     assert "duplicate_result_kind:HalfTime" in row["result_quality_flags"]
+
+
+
+def test_correction_overlay_can_adjudicate_halftime_without_rewriting_full_time(tmp_path):
+    from openfooty.openligadb import apply_correction_overlay
+
+    overlay = {
+        "schema_version": 1,
+        "source_id": "openligadb",
+        "generated_at_utc": "2026-11-24T00:00:00Z",
+        "corrections": [{
+            "correction_id": "openligadb-87412-halftime",
+            "source_event_id": "87412",
+            "league_shortcut": "ucl",
+            "home_team": "Viking",
+            "away_team": "FC Bayern München",
+            "home_half_time_score": 2,
+            "away_half_time_score": 0,
+            "resolved_quality_flags": [
+                "duplicate_result_kind:HalfTime",
+                "conflicting_duplicate_result_kind:HalfTime",
+            ],
+            "basis": "Independent DFB match centre confirms halftime 2-0.",
+            "source_urls": ["https://datencenter.dfb.de/en/data-center/champions-league/2026-2027/2/2429676"],
+        }],
+    }
+    path = tmp_path / "overlay.json"
+    path.write_text(json.dumps(overlay), encoding="utf-8")
+    row = {
+        "source_event_id": "87412",
+        "league_shortcut": "ucl",
+        "home_team": "Viking",
+        "away_team": "FC Bayern München",
+        "status": "completed",
+        "full_time_score": {"home": 3, "away": 3, "result_type": "After90Minutes"},
+        "half_time_score": None,
+        "result_quality_flags": [
+            "duplicate_result_kind:HalfTime",
+            "conflicting_duplicate_result_kind:HalfTime",
+        ],
+    }
+    result = apply_correction_overlay([row], overlay_path=path)[0]
+    assert result["model_feature_score"]["home"] == 3
+    assert result["model_feature_score"]["away"] == 3
+    assert result["model_feature_half_time_score"]["home"] == 2
+    assert result["model_feature_half_time_score"]["away"] == 0
+    assert result["model_feature_quality_flags"] == []
+    assert result["half_time_score"] is None
+    assert result["result_quality_flags"] == [
+        "conflicting_duplicate_result_kind:HalfTime",
+        "duplicate_result_kind:HalfTime",
+    ]
