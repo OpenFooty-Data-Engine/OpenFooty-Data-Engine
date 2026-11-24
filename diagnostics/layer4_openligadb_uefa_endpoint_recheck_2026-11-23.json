@@ -61,5 +61,15 @@
     "prediction_use_authorized": false,
     "training_use_authorized": false,
     "layer4_complete": false
+  },
+  "policy_supersession_as_of_2026_11_24": {
+    "public_accessibility_blanket_permission": true,
+    "private_training_permitted": true,
+    "private_prediction_permitted": true,
+    "source_status_holds": false,
+    "per_source_operation_allowlists_required": false,
+    "record_level_data_quality": true,
+    "canonical_ingestion_performed": false,
+    "reason": "Historical false authorization fields describe the 23 November workflow state; the 24 November project policy now permits private model use. The collector still does not write canonical storage."
   }
 }
