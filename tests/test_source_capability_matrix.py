@@ -105,39 +105,42 @@ def test_model_use_is_derived_from_activity_permission_and_readiness():
     controls = load_strict_json(CONTROLS_PATH)
     for source in matrix["sources"]:
         configured = controls["sources"][source["source_id"]]
-        permissions = configured["activity_permissions"]
         readiness = configured["model_readiness"]
+        public_evidence = configured["source_register"]["public_access_evidence"]
+        publicly_accessible = any(
+            isinstance(item, str) and item.strip() for item in public_evidence
+        )
+        downstream = configured["status"] == "DOWNSTREAM_USE_APPROVED"
         expected_training = (
             "PERMITTED_PRIVATE_INTERNAL_USE"
-            if permissions["training"] and readiness["training"]
-            and configured["status"] == "DOWNSTREAM_USE_APPROVED"
-            else "NOT_AUTHORIZED"
+            if publicly_accessible and downstream and readiness["training"]
+            else "NOT_READY_OPERATIONALLY"
         )
         expected_prediction = (
             "PERMITTED_PRIVATE_INTERNAL_USE"
-            if permissions["prediction"] and readiness["prediction"]
-            and configured["status"] == "DOWNSTREAM_USE_APPROVED"
-            else "NOT_AUTHORIZED"
+            if publicly_accessible and downstream and readiness["prediction"]
+            else "NOT_READY_OPERATIONALLY"
         )
         expected_evaluation = (
             "PERMITTED_INTERNAL_EVALUATION"
-            if permissions["evaluation"] and configured["status"] == "DOWNSTREAM_USE_APPROVED"
-            else "NOT_AUTHORIZED"
+            if publicly_accessible and downstream
+            else "NOT_READY_OPERATIONALLY"
         )
         assert source["model_use"]["training"] == expected_training
         assert source["model_use"]["prediction"] == expected_prediction
         assert source["model_use"]["evaluation"] == expected_evaluation
 
 
-def test_public_accessibility_is_not_a_permission_rule():
+def test_public_accessibility_is_blanket_private_use_permission():
     matrix = load_strict_json(MATRIX_PATH)
     controls = load_strict_json(CONTROLS_PATH)
     assert any(
-        "Public accessibility alone is not permission" in rule
+        "Public accessibility = blanket permission" in rule
         for rule in matrix["global_safety_rules"]
     )
-    assert "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER" not in json.dumps(controls)
-    assert "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED" not in json.dumps(matrix)
+    assert "Public accessibility = blanket permission" in controls["description"]
+    assert "Public redistribution" in controls["description"]
+    assert "Public accessibility is not permission" not in json.dumps(matrix)
 
 
 def test_matrix_schema_metadata_and_nested_field_types():
@@ -180,14 +183,14 @@ def test_held_and_discovered_sources_are_not_model_use_eligible():
         assert not operation_is_allowed(source_id, "prediction", path=CONTROLS_PATH)
 
 
-def test_only_openligadb_and_openfootball_have_private_model_permissions():
+def test_only_openligadb_and_openfootball_are_currently_model_ready():
     from openfooty.source_control import operation_is_allowed
 
     controls = load_strict_json(CONTROLS_PATH)
     ready = {
         source_id for source_id, source in controls["sources"].items()
-        if source["activity_permissions"]["training"]
-        and source["activity_permissions"]["prediction"]
+        if source["source_register"]["public_access_evidence"]
+        and source["status"] == "DOWNSTREAM_USE_APPROVED"
         and source["model_readiness"] == {"training": True, "prediction": True}
     }
     assert ready == {"openligadb", "openfootball"}
