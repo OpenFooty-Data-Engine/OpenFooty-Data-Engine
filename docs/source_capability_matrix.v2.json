@@ -3319,6 +3319,209 @@
         "diagnostics/openfooty_cycle5_source_screen_2026-11-18.json",
         "Issue #188"
       ]
+    },
+    {
+      "source_id": "openplay_event_dataset",
+      "source_type": "research_dataset",
+      "control": {
+        "enabled": false,
+        "status": "TECHNICAL_TEST_ONLY",
+        "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
+        "approved_use_scope": "Public accessibility = blanket permission for private internal collection, retention, analysis, training, evaluation and prediction under the project-owner rule. This is a historical 2025/26 event/statistics dataset, not a 2026/27 live fixture feed. Record-level gaps and data-issue flags must be handled before feature use. Public redistribution and commercial use remain separate.",
+        "activity_permissions": {
+          "discovery": true,
+          "technical_evaluation": true,
+          "quarantine_retention": true,
+          "collection_retention": true,
+          "canonical_ingestion": true,
+          "analytics": true,
+          "training": true,
+          "evaluation": true,
+          "prediction": true,
+          "redistribution": false,
+          "commercial_use": false
+        }
+      },
+      "advertised_capabilities": [
+        "historical_matches",
+        "event_data",
+        "shot_data",
+        "shot_xg",
+        "player_match_stats",
+        "team_match_stats",
+        "lineups",
+        "formations",
+        "cards",
+        "competition_season_coverage"
+      ],
+      "observed_evidence": {
+        "qualification_date": "2026-11-24",
+        "coverage": {
+          "rows": 165,
+          "competitions": 22,
+          "in_scope_rows": 119,
+          "total_in_scope_matches": 26575,
+          "with_events": 26536,
+          "event_gaps_in_scope": 39,
+          "weighted_event_coverage_pct": 99.853,
+          "known_gaps_total": 1606,
+          "known_gaps_in_scope": 39,
+          "known_gaps_out_of_scope": 1567
+        },
+        "latest_major_league_seasons": [
+          {
+            "competition": "Premier League",
+            "season": "2025/26",
+            "matches": 380,
+            "events": 380,
+            "gaps": 0,
+            "data_issue_matches": 0
+          },
+          {
+            "competition": "La Liga",
+            "season": "2025/26",
+            "matches": 380,
+            "events": 380,
+            "gaps": 0,
+            "data_issue_matches": 0
+          },
+          {
+            "competition": "Bundesliga",
+            "season": "2025/26",
+            "matches": 306,
+            "events": 306,
+            "gaps": 0,
+            "data_issue_matches": 0
+          },
+          {
+            "competition": "Serie A",
+            "season": "2025/26",
+            "matches": 380,
+            "events": 380,
+            "gaps": 0,
+            "data_issue_matches": 0
+          },
+          {
+            "competition": "Ligue 1",
+            "season": "2025/26",
+            "matches": 306,
+            "events": 306,
+            "gaps": 0,
+            "data_issue_matches": 1
+          }
+        ],
+        "other_recent_competitions": [
+          {
+            "competition": "Africa Cup of Nations",
+            "season": "2025",
+            "matches": 52,
+            "events": 52,
+            "gaps": 0
+          },
+          {
+            "competition": "FIFA Club World Cup",
+            "season": "2025",
+            "matches": 63,
+            "events": 63,
+            "gaps": 0
+          },
+          {
+            "competition": "FIFA World Cup",
+            "season": "2026",
+            "matches": 104,
+            "events": 104,
+            "gaps": 0
+          }
+        ],
+        "data_issues": {
+          "rows": 69,
+          "unique_matches": 58,
+          "lineup_incomplete": 43,
+          "score_differs_from_events": 12,
+          "few_events": 14
+        },
+        "count_discrepancy": {
+          "coverage_and_readme_event_matches": 26536,
+          "release_description_and_dictionary_event_matches": 26547,
+          "difference": 11
+        },
+        "sample_critical_issues": [
+          {
+            "match": "Man City 4-1 Wolves",
+            "date": "2021-03-02",
+            "official_score": "4-1",
+            "event_score": "1-0"
+          },
+          {
+            "match": "Holstein Kiel 2-2 Bochum",
+            "date": "2025-02-09",
+            "official_score": "2-2",
+            "event_score": "0-0",
+            "event_count": 22,
+            "season_median_events": 1568
+          },
+          {
+            "match": "West Ham 0-1 Dinamo Zagreb",
+            "date": "2021-12-09",
+            "official_score": "0-1",
+            "event_score": "0-0",
+            "event_count": 9,
+            "season_median_events": 1604
+          }
+        ],
+        "data_dictionary_counts": {
+          "events": "41.6 million",
+          "shots": 669404,
+          "player_match_stats": 775994,
+          "team_match_stats": 53094,
+          "lineups": 1068162,
+          "formations": 245468,
+          "cards": 115499,
+          "teams": 422,
+          "players": 20782
+        },
+        "raw_parquet_downloaded": false,
+        "checksums_verified": false
+      },
+      "implementation": {
+        "adapter": "No OpenFooty adapter enabled; public GitHub release metadata inspected only.",
+        "qualification": "coverage.csv, known_gaps.csv and data_issues.csv parsed; Parquet data files not downloaded.",
+        "canonical_ingestion": false,
+        "status": "TECHNICAL_TEST_ONLY"
+      },
+      "access_restrictions": [
+        "No Parquet data file was downloaded; no full-file hash or schema validation performed.",
+        "The separate checksums.json and SHA256SUMS.txt assets were not retrieved in this pass.",
+        "39 in-scope matches lack event data; 58 unique matches carry one or more data-issue flags.",
+        "11-match discrepancy remains between coverage/README (26,536) and release description/data dictionary (26,547)."
+      ],
+      "freshness": {
+        "status": "HISTORICAL_2025_26_SNAPSHOT_NO_2026_27_LIVE_FEED",
+        "evidence": "Five major leagues have 100% event coverage for 2025/26. No 2026/27 live fixture feed is established."
+      },
+      "provenance": {
+        "status": "PUBLIC_RELEASE_WITH_PUBLISHER_DECLARED_CC_BY_4_0",
+        "evidence": "Release README declares CC BY 4.0 and attribution. Underlying upstream match-page lineage is not fully identified. Private internal use is permitted by project policy; public redistribution/commercial use remain separate."
+      },
+      "model_use": "Private internal use permitted under project-owner public-access rule; no production model readiness until record-level issue filters, Parquet integrity and independent validation pass.",
+      "next_evidence": [
+        "Retrieve Parquet assets and verify SHA-256 digests.",
+        "Reconcile the 11-match discrepancy against actual Parquet row counts.",
+        "Implement feature-specific exclusions for 39 event gaps and 58 issue-flagged matches.",
+        "Resolve or exclude 12 score-differs-from-events and 14 few-events matches from event-derived features.",
+        "Validate representative 2025/26 matches across all five major leagues against official match reports.",
+        "Keep raw release data and derived feature overlays separate; do not train or alter production weights during qualification."
+      ],
+      "evidence_refs": [
+        "https://github.com/nlbair/openplay",
+        "https://github.com/nlbair/openplay/releases/tag/data-v0.1.0",
+        "https://github.com/nlbair/openplay/releases/download/data-v0.1.0/coverage.csv",
+        "https://github.com/nlbair/openplay/releases/download/data-v0.1.0/known_gaps.csv",
+        "https://github.com/nlbair/openplay/releases/download/data-v0.1.0/data_issues.csv",
+        "https://raw.githubusercontent.com/nlbair/openplay/main/DATA_DICTIONARY.md"
+      ],
+      "name": "OpenPlay Historical Event Dataset (Noah Bair)",
+      "source_family": "OpenPlay public historical event/statistics dataset"
     }
   ],
   "global_safety_rules": [
