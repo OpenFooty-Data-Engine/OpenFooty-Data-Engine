@@ -252,6 +252,8 @@ def test_collection_does_not_require_operation_allowlist(tmp_path):
     assert "allowed_operations" not in json.loads(controls.read_text(encoding="utf-8"))["sources"]["open-matchday"]
     assert operation_is_allowed("open-matchday", "quarantine_collection", path=controls)
     assert not operation_is_allowed("open-matchday", "collection", path=controls)
+
+
 def _league_index_body():
     backtick = chr(96)
     lines = [
