@@ -1,4 +1,4 @@
-> **Current access policy — 24 November 2026:** Public accessibility = blanket permission for OpenFooty's intended private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. Do not bypass technical access controls. Public redistribution and commercial use remain separate. Source lifecycle and record-level quality determine operational readiness. Current controls: `config/source_controls.json` and `docs/source_capability_matrix.v2.json`.
+> **Current access policy — 24 November 2026:** Public accessibility = blanket permission for OpenFooty's intended private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. Do not bypass technical access controls. Public redistribution and commercial use remain separate. Source lifecycle labels and model_readiness flags are informational; source switches gate network retrieval only, while record-level quality determines usable rows/features. Current controls: `config/source_controls.json` and `docs/source_capability_matrix.v2.json`.
 
 # Public Source Register
 
