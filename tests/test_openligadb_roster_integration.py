@@ -39,8 +39,8 @@ def _provider_matches():
                 matches.append((out_of_roster_ids[out_index], home, away))
                 out_index += 1
 
-    for foreign in FOREIGN:
-        for _ in range(32):
+    for foreign_index, foreign in enumerate(FOREIGN):
+        for _ in range(32 if foreign_index < 3 else 31):
             matches.append((out_of_roster_ids[out_index], foreign, present_official[0]))
             out_index += 1
 
