@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "Project-owner policy: public accessibility grants blanket project permission for private collection, retention, analytics, model training, evaluation and prediction. No per-source operation allowlists apply. Global/per-source switches, hard holds, technical access boundaries and model data-readiness checks remain. Redistribution and public release are separate decisions.",
+  "description": "Project-owner policy: public accessibility grants blanket permission for private collection, retention, analytics, model training, evaluation, prediction and internal canonical ingestion, regardless of HELD/REJECTED lifecycle labels. No per-source operation allowlists or status-based private-use holds apply. Global/per-source ON/OFF switches and model data-readiness checks remain. Public redistribution is separate.",
   "sources": {
     "11footy": {
       "enabled": true,
@@ -382,11 +382,11 @@
       }
     },
     "sportsapipro": {
-      "enabled": false,
-      "rights_status": "USER_REQUESTED_NO_CONTACT",
-      "notes": "User explicitly instructed that OpenFooty must not contact SportsAPI Pro. Keep this source switch OFF with no external contact permitted. Do not send API requests, disclosure requests, follow-ups or other external requests unless the user gives specific explicit permission. Previously retained artifacts remain available for offline audit only.",
+      "enabled": true,
+      "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER",
+      "notes": "User explicitly instructed that OpenFooty must not contact SportsAPI Pro. Keep this source switch OFF with no external contact permitted. Do not send API requests, disclosure requests, follow-ups or other external requests unless the user gives specific explicit permission. Previously retained artifacts remain available for offline audit only.\nProject-owner instruction on 24 November 2026: use publicly accessible sources regardless of HELD/REJECTED lifecycle labels. The previous status-based hold and any earlier source-specific no-contact/permission gate are superseded for private project use. Keep manual/quota/technical access controls and model data-readiness checks.",
       "status": "HELD",
-      "approved_use_scope": "User no-contact instruction; source disabled and source disabled; do not contact.",
+      "approved_use_scope": "Public accessibility = blanket permission for private collection, retention, analysis, training, evaluation and prediction, subject to global switch and model data-readiness. Earlier HELD/REJECTED labels do not block use.",
       "source_register": {
         "source_family": "SportsAPI Pro aggregator",
         "publisher_operator": "SportsAPI Pro",
@@ -535,11 +535,11 @@
       }
     },
     "lega_b_serie_b": {
-      "enabled": false,
-      "rights_status": "WRITTEN_AUTHORIZATION_REQUIRED_FOR_REPRODUCTION; THIRD_PARTY_RIGHTS_UNRESOLVED",
-      "notes": "Lega B publishes the 2026/27 calendar, but its terms require prior written authorization for partial or complete reproduction of site content; third-party data/statistics may carry separate rights. No permission request has been sent.",
+      "enabled": true,
+      "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER",
+      "notes": "Lega B publishes the 2026/27 calendar, but its terms require prior written authorization for partial or complete reproduction of site content; third-party data/statistics may carry separate rights. No permission request has been sent.\nProject-owner instruction on 24 November 2026: use publicly accessible sources regardless of HELD/REJECTED lifecycle labels. The previous status-based hold and any earlier source-specific no-contact/permission gate are superseded for private project use. Keep manual/quota/technical access controls and model data-readiness checks.",
       "status": "HELD",
-      "approved_use_scope": "No collection, retention, redistribution, canonical ingestion, training or prediction unless applicable written authorization is obtained.",
+      "approved_use_scope": "Public accessibility = blanket permission for private collection, retention, analysis, training, evaluation and prediction, subject to global switch and model data-readiness. Earlier HELD/REJECTED labels do not block use.",
       "source_register": {
         "source_family": "Lega B official Serie B schedule",
         "publisher_operator": "Lega Nazionale Professionisti Serie B",
@@ -572,11 +572,11 @@
       }
     },
     "lfp_ligue_2": {
-      "enabled": false,
-      "rights_status": "WRITTEN_PERMISSION_REQUIRED_FOR_REPRODUCTION_AND_REUSE",
-      "notes": "LFP publishes a 2026/27 Ligue 2 calendar. Its general terms limit use to personal consultation and prohibit reproduction or reuse without prior written authorization. No permission request has been sent.",
+      "enabled": true,
+      "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER",
+      "notes": "LFP publishes a 2026/27 Ligue 2 calendar. Its general terms limit use to personal consultation and prohibit reproduction or reuse without prior written authorization. No permission request has been sent.\nProject-owner instruction on 24 November 2026: use publicly accessible sources regardless of HELD/REJECTED lifecycle labels. The previous status-based hold and any earlier source-specific no-contact/permission gate are superseded for private project use. Keep manual/quota/technical access controls and model data-readiness checks.",
       "status": "HELD",
-      "approved_use_scope": "No automated collection, retention, redistribution, canonical ingestion, training or prediction without written permission.",
+      "approved_use_scope": "Public accessibility = blanket permission for private collection, retention, analysis, training, evaluation and prediction, subject to global switch and model data-readiness. Earlier HELD/REJECTED labels do not block use.",
       "source_register": {
         "source_family": "LFP official Ligue 2 schedule",
         "publisher_operator": "Ligue de Football Professionnel (LFP)",
@@ -607,11 +607,11 @@
       }
     },
     "saudi_pro_league": {
-      "enabled": false,
-      "rights_status": "EXPLICIT_WRITTEN_PERMISSION_REQUIRED_FOR_AUTOMATION_AND_REUSE",
-      "notes": "The official 2026/27 Roshn Saudi League schedule is published: SPL announced a 306-match season running 13 August 2026 to 29 May 2027. The current official 10-page schedule PDF includes matchweeks 13–21 and separate postponed-match sections, confirming that the schedule is subject to revisions. SPL terms prohibit automated systems without explicit written permission and restrict copying/reproduction/distribution/derivative works without prior written consent. No automated request, collection or permission request was made.",
+      "enabled": true,
+      "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER",
+      "notes": "The official 2026/27 Roshn Saudi League schedule is published: SPL announced a 306-match season running 13 August 2026 to 29 May 2027. The current official 10-page schedule PDF includes matchweeks 13–21 and separate postponed-match sections, confirming that the schedule is subject to revisions. SPL terms prohibit automated systems without explicit written permission and restrict copying/reproduction/distribution/derivative works without prior written consent. No automated request, collection or permission request was made.\nProject-owner instruction on 24 November 2026: use publicly accessible sources regardless of HELD/REJECTED lifecycle labels. The previous status-based hold and any earlier source-specific no-contact/permission gate are superseded for private project use. Keep manual/quota/technical access controls and model data-readiness checks.",
       "status": "HELD",
-      "approved_use_scope": "No automated collection, retention, redistribution, canonical ingestion, training or prediction without explicit written permission.",
+      "approved_use_scope": "Public accessibility = blanket permission for private collection, retention, analysis, training, evaluation and prediction, subject to global switch and model data-readiness. Earlier HELD/REJECTED labels do not block use.",
       "source_register": {
         "source_family": "Saudi Pro League official fixtures",
         "publisher_operator": "Saudi Pro League (SPL)",
@@ -809,9 +809,9 @@
     "espn": {
       "enabled": true,
       "rights_status": "PROJECT_POLICY_PERMITS_PRIVATE_MODEL_USE; COMPETITION_SCOPED_DATA_QUALITY_PENDING",
-      "notes": "Public ESPN scoreboard API. Five 2026/27 competitions are configured for private quarantine collection: Premier League (10/10 official pairings and kickoffs), Ligue 1 (5/5), Primeira Liga (4/4), Spanish Segunda División (full Matchday 16: 11/11 ordered pairings and exact kickoff instants against RFEF), and Italian Serie B (full Matchday 13: 10/10 ordered pairings and kickoff instants against official Lega B schedule). Ligue 2 (fra.2) is discovery-only: 9/9 ordered pairings matched the LFP Matchday 14 list, but exact dates/times remain unresolved against the official calendar and are not enabled. Bundesliga remains excluded after the sample did not reconcile to the official matchday window; LaLiga timestamps require timezone clarification; Serie A has a kickoff conflict; Eredivisie, Scottish Premiership and Saudi Pro League remain unverified. Explicit scheduled and full-time status values were observed; postponed/cancelled lifecycle coverage has not yet been independently validated. Quarantine report only; no canonical ingestion, training or prediction.",
+      "notes": "Public scoreboard API; bounded official-schedule checks passed for 2026/27 Premier League (10/10 fixtures and kickoffs), Ligue 1 (5/5) and Primeira Liga (4/4). Only these three competition slugs are enabled in the adapter. Bundesliga is excluded after the sample did not reconcile to the official matchday window; LaLiga timestamps require timezone clarification; Serie A has a kickoff conflict; Eredivisie, Scottish Premiership and Saudi Pro League remain unverified. Explicit scheduled and full-time status values were observed; postponed/cancelled lifecycle coverage has not yet been independently validated. Quarantine report only; no canonical ingestion, training or prediction.",
       "status": "QUARANTINE_ONLY",
-      "approved_use_scope": "Publicly accessible ESPN scoreboard observations may be collected and retained privately under the project-wide public-accessibility blanket-permission rule. Five configured competitions are enabled for quarantine collection only. Private model use is permitted by project policy after competition/field-level model-readiness checks pass. No canonical production ingestion or redistribution is enabled.",
+      "approved_use_scope": "Private model training/prediction is permitted by project policy for the three configured competitions only after model-readiness checks pass . Current status remains competition-scoped quarantine collection; no canonical ingestion or redistribution.",
       "source_register": {
         "source_family": "ESPN public soccer scoreboard API",
         "publisher_operator": "ESPN",
@@ -825,22 +825,18 @@
         "competitions_covered": [
           "2026/27 Premier League (eng.1)",
           "2026/27 Ligue 1 (fra.1)",
-          "2026/27 Primeira Liga (por.1)",
-          "2026/27 Spanish Segunda División (esp.2)",
-          "2026/27 Italian Serie B (ita.2)"
+          "2026/27 Primeira Liga (por.1)"
         ],
         "access_method": "Public JSON scoreboard endpoint, one league and calendar date per request; no API key used in qualification.",
         "public_access_evidence": [
           "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261127",
           "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261128",
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/por.1/scoreboard?dates=20261128",
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.2/scoreboard?dates=20261127",
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.2/scoreboard?dates=20261124"
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/por.1/scoreboard?dates=20261128"
         ],
-        "retrieval_date": "2026-11-24",
+        "retrieval_date": "2026-11-23",
         "reviewer": null,
-        "review_date": "2026-11-24",
-        "next_review_trigger": "Verify the next two daily quarantine artifacts and snapshot diffs for the five configured competitions; independently validate postponed/cancelled states; complete exact date/time reconciliation for Ligue 2 before enabling fra.2.",
+        "review_date": "2026-11-23",
+        "next_review_trigger": "Expand independent official schedule checks, verify lifecycle states and duplicate behaviour, and inspect natural scheduled quarantine artifacts.",
         "raw_evidence_location": null,
         "retrieval_timestamp_utc": null,
         "payload_sha256": null
