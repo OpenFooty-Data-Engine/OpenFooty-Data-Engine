@@ -60,7 +60,7 @@ jobs:
               fi
             fi
           fi
-          printf '{"signature_status":"%s","key_fingerprint":"%s","public_key_source":"https://github.com/fm-devlab/11footy/blob/ec2ef14b0d74258d786266e26231bbcbca6d5efb/config/vesta/dataset-signers","public_key_commit":"ec2ef14b0d74258d786266e26231bbcbca6d5efb","public_key_commit_signature_status":"unsigned","signer_identity_independently_authenticated":false,"namespace":"11footy-dataset","principal":"11footy-dataset"}\\n' "$status" "$fingerprint" > signature_verification.json
+          printf '{"signature_status":"%s","key_fingerprint":"%s","public_key_source":"https://github.com/fm-devlab/11footy/blob/ec2ef14b0d74258d786266e26231bbcbca6d5efb/config/vesta/dataset-signers","public_key_commit":"ec2ef14b0d74258d786266e26231bbcbca6d5efb","public_key_commit_signature_status":"unsigned","signer_identity_independently_authenticated":false,"namespace":"11footy-dataset","principal":"11footy-dataset"}\n' "$status" "$fingerprint" > signature_verification.json
           cat signature_verification.json
           if test -f signature_verify.stderr; then cat signature_verify.stderr; fi
 
