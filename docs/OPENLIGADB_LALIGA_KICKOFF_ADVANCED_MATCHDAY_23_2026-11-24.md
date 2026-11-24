@@ -26,7 +26,7 @@ https://www.realmadrid.com/en-US/schedule?filter-football=&filter-basketball=
 
 ## Timezone calibration
 
-The Real Madrid schedule page also lists its 24 November Real Madrid–PSV fixture at 21:00. UEFA's official 2026/27 Champions League fixture/results page specifies that all times are CET and lists Real Madrid–PSV at 21:00:
+The official LALIGA English-GB Matchday 23 results page directly displays Real Sociedad–Real Madrid at 18:00 and Barcelona–Atlético at 20:30 on 2 December. The official Spanish advance notice displays 19:00 and 21:30 respectively. The prior Matchday 13 cross-locale audit calibrated LALIGA's English-GB results listing to GMT/UTC and Spanish-local pages to CET (+1 hour); on 2 December GMT is UTC. This directly establishes the two UTC instants. The Real Madrid schedule/UEFA comparison below is independent corroboration. The Real Madrid schedule page also lists its 24 November Real Madrid–PSV fixture at 21:00. UEFA's official 2026/27 Champions League fixture/results page specifies that all times are CET and lists Real Madrid–PSV at 21:00:
 https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--202627-champions-league-all-the-league-phase-fixtures-and-results/
 
 The same official Real Madrid schedule's 21:00 display matches UEFA's 21:00 CET kickoff. This calibrates the Real Madrid schedule display to CET. Therefore the 2 December Real Sociedad–Real Madrid kickoff is 19:00 CET, or `2026-12-02T18:00:00Z`.
