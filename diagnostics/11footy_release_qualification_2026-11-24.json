@@ -107,7 +107,7 @@
     }
   },
   "provenance_and_signature": {
-    "signature_status_latest_run": "not_verified_public_key_unavailable",
+    "signature_status_latest_run": "VALID_AGAINST_PUBLISHER_DECLARED_KEY_UNTRUSTED_IDENTITY",
     "prior_signature_math": "CRYPTOGRAPHICALLY_VALID_UNTRUSTED_SIGNER",
     "signing_key_fingerprint": "SHA256:EVCaZvE/5gajykcbJc24NjdMRNi7N260ZDODL5549mA",
     "github_profile_public_keys_endpoint_empty": true,
@@ -121,7 +121,9 @@
       "track-record.csv.gz",
       "track-record.db"
     ],
-    "interpretation": "The selected EPL ZIP is hash-verified and structurally sound. Signer identity and upstream lineage remain unknown; the two omitted track-record assets do not affect the selected EPL ZIP's own manifest hash."
+    "interpretation": "The selected EPL ZIP is hash-verified and structurally sound. Signer identity and upstream lineage remain unknown; the two omitted track-record assets do not affect the selected EPL ZIP's own manifest hash.",
+    "signature_verification_method": "OpenSSH SSHSIG verification against the Ed25519 key pinned in the publisher Vesta repository at commit ec2ef14b0d74258d786266e26231bbcbca6d5efb; signer identity is not independently authenticated.",
+    "publisher_key_source": "https://github.com/fm-devlab/11footy/blob/ec2ef14b0d74258d786266e26231bbcbca6d5efb/config/vesta/dataset-signers"
   },
   "private_use_policy": {
     "public_accessibility_blanket_permission": true,
@@ -152,11 +154,43 @@
     "future_fixture_rule": "Use future fixtures only after row-level kickoff and lifecycle reconciliation. Do not use the nine past-dated scheduled rows or the 21 unresolved kickoff-conflict rows as confirmed prediction fixtures."
   },
   "implementation": {
-    "bounded_archive_parser": "not yet implemented",
+    "bounded_archive_parser": "implemented in feature branch; four unit tests pass locally; workflow integration and CI pending",
     "canonical_ingestion_performed": false,
     "model_training_performed": false,
     "prediction_performed": false,
     "model_weights_changed": false
   },
-  "decision": "PRIVATE_MODEL_USE_ENABLED_FOR_VALIDATED_EPL_DATA_SLICE; SIGNATURE_IDENTITY_AND_UPSTREAM_LINEAGE_REMAIN_DOCUMENTED_LIMITATIONS"
+  "decision": "PRIVATE_MODEL_USE_ENABLED_BY_PROJECT_POLICY; ARCHIVE_INTEGRITY_AND_STRUCTURE_PASS; SIGNATURE_VALID_AGAINST_PUBLISHER_KEY_BUT_IDENTITY_UNAUTHENTICATED; EPL_PARSER_IMPLEMENTED_PENDING_CI; ROW_LEVEL_FEATURE_AND_FIXTURE_VALIDATION_CONTINUES",
+  "parser": {
+    "module": "src/openfooty/elevenfooty_archive.py",
+    "parser_version": "1",
+    "local_actual_archive_parse": {
+      "match_rows": 9880,
+      "team_rows": 45,
+      "competition_rows": 1,
+      "season_rows": 26,
+      "duplicate_match_ids": 0,
+      "duplicate_natural_keys": 0,
+      "unknown_team_ids": 0,
+      "unmapped_season_ids": 0,
+      "missing_played_scores": 0,
+      "current_season_epl": {
+        "season_id": 270,
+        "rows": 380,
+        "played": 100,
+        "scheduled": 280,
+        "future_scheduled_rows": 270,
+        "past_dated_scheduled_rows": 9,
+        "prediction_ready_rows": 0
+      },
+      "all_scheduled_rows_marked_for_prediction_review": true,
+      "all_played_rows_marked_as_historical_training_candidates": true
+    },
+    "local_unit_tests": {
+      "passed": 4,
+      "failed": 0
+    },
+    "raw_archive_retained": true,
+    "player_absences_exposed_in_normalized_output": false
+  }
 }
