@@ -46,11 +46,7 @@ UTC timestamp and integration gates, while explicitly setting
 collection_started=false, data_returned=false, prediction_ready=false and
 provider_requests_attempted=0.
 
-This is intentional. Public accessibility permits private model use under the
-project policy, but current sources still have unresolved freshness, identity,
-provenance and model-readiness checks. No source is model-ready or enabled for
-prediction use by this integration. SportsAPI Pro remains disabled under the
-user's explicit no-contact instruction.
+This is intentional because the prediction execution/response path is not yet implemented and `integration_enabled=false`; it is not a source-permission denial. Public accessibility grants blanket private-use permission, including training and prediction. Sources remain usable regardless of HELD/REJECTED labels and `model_readiness` flags. Preserve freshness, identity, provenance and result uncertainty at record/feature level. SportsAPI Pro's earlier no-contact instruction is superseded; it is enabled for bounded use with the existing user-owned free-tier key when available, subject to 100 requests/day and 10 requests/minute.
 
 ## Activation gates
 
@@ -61,7 +57,7 @@ Do not enable collection or prediction use until all are evidenced:
 3. Record source lineage, native IDs, retrieval time, parser version and evidence for each field. Preserve missing values and conflicting observations; do not fabricate or silently overwrite them.
 4. Fixture identity, kickoff, score and status uncertainty are carried at row/feature level. Use a value as a confirmed feature only when its evidence supports that field; otherwise preserve it as unknown or conflicting rather than applying a source-level hold.
 5. The `model_readiness` fields remain informational compatibility metadata. They are not permission gates and do not disable private training or prediction.
-6. The prediction app rejects stale, held, conflicting, or unverified values.
+6. The prediction app preserves stale, held, conflicting and unverified values with their source and confidence metadata. It must not treat them as verified or discard the whole source. If a required fixture-identity field is unresolved, surface that uncertainty and request a fixture selection or use another public observation; unrelated fields remain usable.
 7. The response contract and failure/retry behavior pass tests in both repos.
 
 ## Current implementation boundary
