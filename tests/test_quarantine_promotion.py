@@ -73,7 +73,7 @@ def test_public_openfootball_source_can_promote_without_lifecycle_approval(tmp_p
     decision = validate_promotion_batch(
         {"competitions": [record]}, {"competitions": []}, control_path=str(controls)
     )
-    assert decision["authorized"] is True
+    assert decision["promotion_authorized"] is True
 
 
 def test_mixed_or_unknown_sources_fail_whole_promotion_batch(tmp_path):
@@ -90,8 +90,7 @@ def test_mixed_or_unknown_sources_fail_whole_promotion_batch(tmp_path):
 
 def test_conflicting_canonical_key_is_never_silently_overwritten(tmp_path):
     controls = tmp_path / "controls.json"
-    _controls(controls, status="DOWNSTREAM_USE_APPROVED",
-              operations=["qualification", "collection", "canonical_ingestion"])
+    _controls(controls, status="DOWNSTREAM_USE_APPROVED")
     incoming = _record()
     existing = {**incoming, "name": "Conflicting name"}
     with pytest.raises(PromotionError, match="refusing overwrite"):
