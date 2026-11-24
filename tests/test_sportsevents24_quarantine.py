@@ -82,13 +82,13 @@ def test_quarantine_collection_blocks_before_network_when_source_switch_off(tmp_
     assert calls == []
 
 
-def test_quarantine_collection_does_not_require_operation_allowlist(tmp_path):
+def test_quarantine_only_allows_quarantine_collection_not_production_collection(tmp_path):
     from openfooty.source_control import operation_is_allowed
 
     controls = controls_file(tmp_path, enabled=True, operations=["qualification"])
     assert "allowed_operations" not in json.loads(controls.read_text(encoding="utf-8"))["sources"]["sportsevents24"]
     assert operation_is_allowed("sportsevents24", "quarantine_collection", path=controls)
-    assert operation_is_allowed("sportsevents24", "collection", path=controls)
+    assert not operation_is_allowed("sportsevents24", "collection", path=controls)
 def test_collects_and_normalizes_saudi_fixtures_to_quarantine(tmp_path):
     control = controls_file(tmp_path)
     calls = []
