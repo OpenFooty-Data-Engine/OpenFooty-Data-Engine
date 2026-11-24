@@ -63,6 +63,7 @@ class QuarantineStore:
             "qualification_status": "UNVERIFIED_QUARANTINED",
             "canonical_ingestion": False,
             "prediction_use_authorized": True,
+            "training_use_authorized": True,
             "raw_payload_path": str(raw_path.relative_to(self.root)),
             "normalized_records": normalized_records,
         }
