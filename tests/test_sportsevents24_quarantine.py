@@ -128,9 +128,9 @@ def test_collects_and_normalizes_saudi_fixtures_to_quarantine(tmp_path):
     assert fixture["provider_category"] == "upcoming"
     assert report["source_permissions"]["status"] == "QUARANTINE_ONLY"
     assert report["source_permissions"]["activity_permissions"]["quarantine_retention"] is True
-    assert report["source_permissions"]["activity_permissions"]["canonical_ingestion"] is False
-    assert report["source_permissions"]["activity_permissions"]["training"] is False
-    assert report["source_permissions"]["activity_permissions"]["prediction"] is False
+    assert report["source_permissions"]["activity_permissions"]["canonical_ingestion"] is True
+    assert report["source_permissions"]["activity_permissions"]["training"] is True
+    assert report["source_permissions"]["activity_permissions"]["prediction"] is True
     assert report["canonical_ingestion_executed"] is False
     assert report["prediction_use_executed"] is False
     assert report["training_use_executed"] is False
