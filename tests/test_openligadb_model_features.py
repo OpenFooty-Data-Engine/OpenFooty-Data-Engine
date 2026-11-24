@@ -262,3 +262,27 @@ def test_worldcup_cc0_reference_has_104_unique_pairs_and_explicit_utc_offsets():
         re.fullmatch(r"\d{1,2}:\d{2} UTC[+-]\d{1,2}", item["time"])
         for item in matches
     )
+
+
+def test_worldcup_row_level_audit_maps_all_104_provider_events():
+    from collections import Counter
+    from pathlib import Path
+    import csv
+
+    audit_path = (
+        Path(__file__).resolve().parents[1]
+        / "diagnostics"
+        / "openligadb_worldcup_2026_match_reference_map_2026-11-24.csv"
+    )
+    with audit_path.open(encoding="utf-8", newline="") as handle:
+        rows = list(csv.DictReader(handle, delimiter="|"))
+
+    assert len(rows) == 104
+    assert len({row["openligadb_match_id"] for row in rows}) == 104
+    assert len({row["openfootball_match_number"] for row in rows}) == 104
+    assert Counter(row["unknown_result_semantics"] for row in rows) == {
+        "REGULATION_TIME": 95,
+        "AFTER_EXTRA_TIME": 5,
+        "AFTER_PENALTIES": 4,
+    }
+    assert all(row["kickoff_utc"] for row in rows)
