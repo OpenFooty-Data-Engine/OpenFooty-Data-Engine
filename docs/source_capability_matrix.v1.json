@@ -2714,7 +2714,7 @@
         "final results"
       ],
       "observed_evidence": {
-        "status": "FIFA official schedule PDF and results page identified; 104-match direct row-level reconciliation is pending.",
+        "status": "Direct row-level FIFA reconciliation complete for all 104 fixtures and final outcomes.",
         "schedule_pdf": {
           "title": "FWC26 Match Schedule_v31_16072026_EN",
           "url": "https://digitalhub.fifa.com/asset/4b5d4417-3343-4732-9cdf-14b6662af407/FWC26-Match-Schedule_English.pdf",
@@ -2729,17 +2729,35 @@
           "tournament_end": "2026-07-19",
           "final": "Spain 1-0 Argentina after extra time"
         },
+        "reconciliation": {
+          "provider_rows": 104,
+          "fifa_rows": 104,
+          "unique_fifa_match_numbers": "1-104",
+          "unique_provider_match_ids": 104,
+          "fixture_pairings_matched": 104,
+          "final_outcomes_matched": 104,
+          "direct_score_matches": 100,
+          "cumulative_after_penalties_matches": 4,
+          "after_extra_time_agreements": "9/9",
+          "penalty_tally_agreements": "4/4",
+          "result_types": {
+            "REGULATION": 95,
+            "AET": 5,
+            "PSO": 4
+          }
+        },
+        "caveat": "OpenLigaDB Unknown numeric values match FIFA's cumulative final outcomes, but 95 rows lack explicit After90Minutes semantics and must not be treated as regulation-time scores.",
         "existing_project_evidence": {
           "openligadb_rows": 104,
           "openfootball_reference_rows": 104,
           "openfootball_pairing_kickoff_match": "104/104 per Issue #115",
-          "direct_fifa_row_level_reconciliation": false
+          "direct_fifa_row_level_reconciliation": true
         },
-        "retrieval_date": "2026-11-24"
+        "comparison_artifact_sha256": "d82369ce81d9d781d5875a64bb9be753505424bf58666492ae54d1d7bd28c895"
       },
       "implementation": {
-        "adapter": "Not implemented; official FIFA source registered for reconciliation",
-        "qualification": "Official schedule and results references identified; row-level extraction and reconciliation pending",
+        "adapter": "Official FIFA schedule/results reference reconciled against retained 104-row OpenLigaDB ledger; no separate future-fixture adapter required for completed tournament.",
+        "qualification": "104/104 ordered fixture pairings and 104/104 final outcomes match FIFA official data; result semantics caveat retained for 95 Unknown provider fields.",
         "canonical_ingestion": false
       },
       "access_restrictions": [
@@ -2748,8 +2766,8 @@
         "No public redistribution approval is implied by this source entry"
       ],
       "freshness": {
-        "status": "COMPLETED_TOURNAMENT_HISTORICAL_REFERENCE",
-        "evidence": "FIFA confirms the tournament ran 11 June–19 July 2026 and comprised 104 matches; no future fixtures are expected."
+        "status": "COMPLETED_TOURNAMENT_RECONCILED_HISTORICAL_REFERENCE",
+        "evidence": "FIFA confirms 104 matches from 11 June to 19 July 2026; the full 104-row official reconciliation is retained."
       },
       "provenance": {
         "status": "OFFICIAL_FIFA_SOURCE_IDENTIFIED",
@@ -2760,20 +2778,20 @@
         "training": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
         "evaluation": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
         "prediction": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
-        "reason": "Private use is permitted under the project-owner public-accessibility rule; use existing records only after direct FIFA row-level reconciliation and record-level score/time/identity checks. Public redistribution remains separate."
+        "reason": "FIFA official final outcomes are reconciled 104/104. Preserve REGULATION/AET/PSO semantics; never treat OpenLigaDB Unknown as a regulation-time score. Public redistribution remains separate."
       },
       "next_evidence": [
-        "Normalize all 104 official FIFA schedule rows with match number, ordered teams, date, ET kickoff and venue",
-        "Extract official results and reconcile 104/104 records against existing OpenLigaDB/OpenFootball data",
-        "Preserve regulation-time, extra-time and penalty shootout results separately"
+        "No further fixture-pairing or final-outcome reconciliation is required unless FIFA issues a correction or the provider ledger changes.",
+        "Keep 95 OpenLigaDB Unknown values untyped for regulation-time; use explicit After90Minutes evidence only when available.",
+        "Preserve AET and PSO results separately from regulation-time scores."
       ],
       "evidence_refs": [
         "config/source_controls.json",
-        "diagnostics/fifa_world_cup_2026_official_source_audit_2026-11-24.json",
-        "docs/FIFA_WORLD_CUP_2026_AND_AFCON_2027_OFFICIAL_SOURCE_STATUS_2026-11-24.md",
+        "diagnostics/FIFA_WORLD_CUP_2026_104_RESULT_RECONCILIATION.csv",
+        "diagnostics/FIFA_WORLD_CUP_2026_104_RESULT_RECONCILIATION_SUMMARY.json",
+        "diagnostics/openligadb_worldcup_2026_match_reference_map_2026-11-24.csv",
         "https://www.fifa.com/en/articles/match-schedule-fixtures-results-teams-stadiums",
-        "https://digitalhub.fifa.com/asset/4b5d4417-3343-4732-9cdf-14b6662af407/FWC26-Match-Schedule_English.pdf",
-        "Issue #115"
+        "https://digitalhub.fifa.com/asset/4b5d4417-3343-4732-9cdf-14b6662af407/FWC26-Match-Schedule_English.pdf"
       ]
     }
   ],
