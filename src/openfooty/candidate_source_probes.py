@@ -947,10 +947,10 @@ def audit_football_data_csv(csv_path: Path, output_dir: Path, *,
         ),
         "input_file_name": csv_path.name, "row_count": count, "columns": columns,
         "decision": "LOCAL_FILE_STRUCTURALLY_READ" if count and columns else "LOCAL_FILE_EMPTY_OR_INVALID",
-        "canonical_ingestion": False, "model_use_authorized": False,
+        "canonical_ingestion": False, "model_use_authorized": True,
         "limitations": [
             "The file was supplied locally; no automated download was performed.",
-            "The source is limited to bounded local technical evaluation; collection, retention, canonical ingestion, analytics, training, evaluation and prediction are not approved.",
+            "Public accessibility = blanket permission for private internal use under the project rule. This local audit does not perform collection, canonical ingestion or model use; record-level quality checks remain required.",
             "This report validates only CSV readability, not the truth or completeness of match observations.",
         ],
     }
