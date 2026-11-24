@@ -43,7 +43,7 @@ The earlier full cross-source audit identified a material Premier League conflic
 - OpenLigaDB match `86558`: AFC Bournemouth vs Brentford, 2026-09-12, reports `After90Minutes=2-1`.
 - Official match reporting records the match as 2-2: [Brentford FC report](https://www.brentfordfc.com/en/matches/mens/bournemouth-v-brentford-premier-league-20260912), [Premier League match centre](https://www.premierleague.com/en/match/2645225/bournemouth-vs-brentford/highlights), and [AFC Bournemouth report](https://next.gc.afcbournemouthservices.co.uk/news/2026/september/12/match-report).
 
-The ten additional agreements do not erase this known conflict. Do not average, silently correct, or overwrite it. Preserve the provider observation and keep the conflicting record held.
+The ten additional agreements do not erase this known conflict. Do not average, silently correct, or overwrite it. Preserve the provider observation and mark the conflicting record unresolved; it remains available for private use with its conflict metadata.
 
 ## Decision
 
