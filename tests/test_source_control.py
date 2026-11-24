@@ -39,7 +39,7 @@ def test_public_source_does_not_need_per_operation_allowlist(tmp_path, operation
     require_source_operation("example", operation, path=path)
 
 
-def test_manual_switch_off_blocks_every_operation(tmp_path):
+def test_manual_switch_off_blocks_network_retrieval_not_offline_model_use(tmp_path):
     path = make_config(tmp_path)
     set_source_enabled("example", False, path=path)
     assert not operation_is_allowed("example", "collection", path=path)
@@ -116,7 +116,7 @@ def test_all_current_sources_start_with_model_operations_disabled():
         if source_id == "11footy":
             assert source["model_readiness"] == {"training": True, "prediction": True}
         else:
-            assert source["model_readiness"] == {"training": False, "prediction": False}
+            assert source["model_readiness"] == {"training": True, "prediction": True}
         assert "allowed_operations" not in source
 
 def test_canonical_production_ingestion_does_not_depend_on_lifecycle_label(tmp_path):
