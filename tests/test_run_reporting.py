@@ -101,6 +101,7 @@ def test_uninstrumented_counts_remain_null_not_zero(tmp_path):
     assert report["steps"][1]["requests_attempted"] is None
     assert report["summary"]["provider_requests_attempted"] is None
     assert report["summary"]["records_observed"] is None
+    assert report["summary"]["fixture_records_observed"] == 380
     assert report["steps"][0]["source_files_attempted"] == 8
     assert report["steps"][0]["fixture_records_observed"] == 380
     assert report["steps"][0]["raw_bytes_observed"] == 123456
@@ -145,18 +146,6 @@ def test_cli_run_report_writes_workflow_artifacts(tmp_path, monkeypatch, capsys)
         },
     }
     (tmp_path / "config" / "source_controls.json").write_text(json.dumps(controls))
-    (tmp_path / "data" / "processed" / "openfootball_collection_progress.json").write_text(
-        json.dumps({
-            "source_files_attempted": 8,
-            "source_files_succeeded": 8,
-            "source_files_failed": 0,
-            "records_observed": 3200,
-            "fixture_records_observed": 2916,
-            "result_records_observed": 1000,
-            "team_records_observed": 300,
-            "raw_bytes_observed": 1234567,
-        })
-    )
     (tmp_path / "data" / "processed" / "openligadb_collection_progress.json").write_text(
         json.dumps({
             "endpoint_calls_attempted": 7,
@@ -193,10 +182,6 @@ def test_cli_run_report_writes_workflow_artifacts(tmp_path, monkeypatch, capsys)
     assert openligadb_step["requests_succeeded"] == 6
     assert openligadb_step["requests_failed"] == 1
     assert openligadb_step["records_observed"] == 24
-    openfootball_step = next(step for step in report["steps"] if step["step_id"] == "openfootball_collection")
-    assert openfootball_step["source_files_attempted"] == 8
-    assert openfootball_step["fixture_records_observed"] == 2916
-    assert report["summary"]["fixture_records_observed"] == 2916
     assert markdown_path.is_file()
     assert "PARTIAL" in capsys.readouterr().out
 
