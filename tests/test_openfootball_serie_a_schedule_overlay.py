@@ -76,3 +76,16 @@ def test_serie_a_overlay_validates_against_schema():
     schema = load_json(SCHEMA_PATH)
     Draft202012Validator.check_schema(schema)
     Draft202012Validator(schema).validate(load_json(OVERLAY_PATH))
+
+
+def test_eight_competition_diagnostic_reduces_unverified_count_to_championship_only():
+    diagnostic = load_json(
+        ROOT / "diagnostics" / "openfootball_eight_competition_official_reconciliation_2026-11-23.json"
+    )
+    assert diagnostic["totals"]["source_rows_examined"] == 90
+    assert diagnostic["totals"]["officially_compared_rows"] == 72
+    assert diagnostic["totals"]["officially_unverified_rows"] == 18
+    assert diagnostic["totals"]["official_timezone_overlays"] == 10
+    assert diagnostic["by_competition"]["it-serie-a"]["officially_compared"] == 12
+    assert diagnostic["by_competition"]["it-serie-a"]["unverified"] == 0
+    assert diagnostic["by_competition"]["eng-championship"]["unverified"] == 18
