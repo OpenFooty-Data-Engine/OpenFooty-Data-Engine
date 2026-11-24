@@ -56,8 +56,8 @@ def test_racing_santander_alias_is_not_foreign():
     assert summary["unexpected_teams"] == []
     assert "R. Racing Club" not in summary["missing_expected_teams"]
     assert [row["roster_status"] for row in audits] == [
-        "HELD_COMPETITION_ROSTER_MISMATCH",
-        "HELD_COMPETITION_ROSTER_MISMATCH",
+        "ROSTER_PARTICIPANTS_MATCH",
+        "ROSTER_PARTICIPANTS_MATCH",
     ]
 
 
@@ -92,7 +92,7 @@ def test_laliga_contamination_flags_exactly_140_of_380_fixtures():
     assert len(rows) == 380
     summary, audits = audit_competition_roster(rows)
 
-    assert summary["status"] == "HELD"
+    assert summary["status"] == "ROSTER_MISMATCH"
     assert summary["expected_team_count"] == 20
     assert summary["observed_team_count"] == 20
     assert set(summary["unexpected_teams"]) == set(FOREIGN)
@@ -104,7 +104,7 @@ def test_laliga_contamination_flags_exactly_140_of_380_fixtures():
     assert len(audits) == 380
     assert sum(row["roster_status"] == "IDENTITY_UNVERIFIED_OUT_OF_ROSTER_TEAM" for row in audits) == 140
     assert sum(row["roster_status"] == "ROSTER_PARTICIPANTS_MATCH" for row in audits) == 240
-    assert all(row["roster_status"].startswith("HELD_") for row in audits)
+    assert all(not row["roster_status"].startswith("HELD_") for row in audits)
 
 
 
