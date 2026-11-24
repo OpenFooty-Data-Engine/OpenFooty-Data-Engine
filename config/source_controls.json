@@ -1223,7 +1223,7 @@
       "rights_status": "CC0_1_0_REPOSITORY_LICENSE_VERIFIED_PER_ENTRY",
       "status": "QUARANTINE_ONLY",
       "approved_use_scope": "Only configured Football.TXT candidate files whose upstream repository licence is verified as CC0-1.0 may be collected and retained in the separate candidate quarantine for technical/quality evaluation. No canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved.",
-      "notes": "Separate source from OpenFootball football.json. GitHub repository metadata for openfootball/europe and openfootball/world reports CC0-1.0; the catalogue independently requires licence = CC0-1.0 on every entry. The workflow writes only to data/candidates/openfootball_text. Candidate rows remain unverified and are not model-ready.",
+      "notes": "Separate source from OpenFootball football.json. GitHub repository metadata for openfootball/europe and openfootball/world reports CC0-1.0; the catalogue independently requires licence = CC0-1.0 on every entry. The workflow writes only to data/candidates/openfootball_text. Candidate rows remain unverified and are not model-ready. The 24 November 2026 candidate run (45456692774) preceded the dedicated source-ID gate and did not record a source_permissions snapshot; repository licences were independently verified as CC0-1.0. The dedicated gate and permission snapshot apply to subsequent runs.",
       "activity_permissions": {
         "discovery": true,
         "technical_evaluation": true,
