@@ -175,14 +175,16 @@ def test_football_data_local_csv_audit_never_calls_provider(tmp_path):
     assert report["model_use_authorized"] is False
 
 
-def test_football_data_local_csv_is_blocked_by_switch(tmp_path):
-    config = config_for(tmp_path, global_enabled=False)
+def test_football_data_local_csv_audit_is_offline_and_not_blocked_by_network_switch(tmp_path):
+    config = config_for(tmp_path, global_enabled=False, source_enabled=False)
     source_file = tmp_path / "E0.csv"
     source_file.write_text("Date,HomeTeam,AwayTeam\n")
-    with pytest.raises(source_control.SourceControlError):
-        candidate_source_probes.audit_football_data_csv(
-            source_file, tmp_path / "audit", control_path=config
-        )
+    report = candidate_source_probes.audit_football_data_csv(
+        source_file, tmp_path / "audit", control_path=config
+    )
+    assert report["provider_requests_attempted"] == 0
+    assert report["source_permissions"]["activity_permissions"]["training"] is False
+    assert report["source_permissions"]["activity_permissions"]["prediction"] is False
 
 
 @pytest.mark.parametrize("global_enabled,source_enabled", [(False, True), (True, False)])
