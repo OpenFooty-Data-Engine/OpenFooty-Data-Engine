@@ -10,7 +10,7 @@ def valid_request():
             "away_team": "Chelsea", "kickoff_date": "2026-12-01"}
 
 
-def test_valid_current_season_request_is_blocked_without_collection():
+def test_valid_current_season_request_is_blocked_without_collection_handler():
     request = validate_request(valid_request())
     response = build_preflight_response(request, now=datetime(2026, 11, 23, tzinfo=timezone.utc))
     assert response["request_status"] == "BLOCKED_NOT_PREDICTION_READY"
@@ -18,7 +18,7 @@ def test_valid_current_season_request_is_blocked_without_collection():
     assert response["data_returned"] is False
     assert response["prediction_ready"] is False
     assert response["provider_requests_attempted"] == 0
-    assert response["integration_gates"]["eligible_sources"] == []
+    assert response["integration_gates"]["eligible_sources"] == ["11footy"]
 
 
 @pytest.mark.parametrize("changes", [
