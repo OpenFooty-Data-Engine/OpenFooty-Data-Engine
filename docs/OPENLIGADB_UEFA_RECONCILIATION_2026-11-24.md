@@ -27,7 +27,7 @@ The same overlay retains ten stale-status completed-match results and the offici
 
 ## Other OpenLigaDB integrity gates still open
 
-- **La Liga kickoff audit:** 77/240 actual kickoff instants have been verified; six more have schedule-only evidence. The remaining 157 have no accepted actual-kickoff comparison. All 380 `la1` rows remain quarantined.
+- **La Liga kickoff audit:** 77/240 actual kickoff instants have been verified; six more have schedule-only evidence. Six further rows have schedule-only evidence; 157 have no kickoff evidence. Therefore 163/240 still lack an actual-kickoff verification. All 380 `la1` rows remain quarantined.
 - **La Liga identity:** the 140-row classification is recorded separately in `OPENLIGADB_LALIGA_140_IDENTITY_RECONCILIATION_2026-11-24.md`: 128 ordered pairings absent from the KNVB programme, 11 pairings dated outside their official windows, and one provisional date-window candidate. None is confirmed Eredivisie by that comparison.
 - **2. Bundesliga kickoff audit:** 162/306 exact kickoff instants verified; the remaining 144 Matchdays 19–34 await DFL's published exact schedule, expected no later than the week beginning 21 December 2026.
 - **UCL future fixtures:** current `ucl` endpoint returned 72 historical results and no future fixtures. The missing half of the league-phase schedule remains a coverage gap; do not infer or fabricate fixtures.
