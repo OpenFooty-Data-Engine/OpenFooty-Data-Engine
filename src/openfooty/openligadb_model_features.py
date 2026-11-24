@@ -429,6 +429,7 @@ def build_openligadb_model_feature_rows(
             "home_team": str(row["home_team"]),
             "away_team": str(row["away_team"]),
             "kickoff_utc": str(row["kickoff_utc"]),
+            "model_feature_kickoff_utc": str(row["model_feature_kickoff_utc"]),
             "raw_status": str(row["status"]),
             "raw_match_is_finished": str(row["match_is_finished"]).lower(),
             "raw_full_time_score_json": _json(row["full_time_score"]),
