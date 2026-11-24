@@ -77,6 +77,10 @@ def load_source_controls(path: str | Path | None = None) -> dict[str, Any]:
                 f"Invalid or missing source status for '{source_id}': {status!r}. "
                 f"Expected one of: {', '.join(sorted(VALID_SOURCE_STATUSES))}."
             )
+        if not isinstance(source.get("enabled"), bool):
+            raise ValueError(f"Source switch for '{source_id}' must be a boolean.")
+        if not isinstance(source.get("rights_status"), str) or not source["rights_status"].strip():
+            raise ValueError(f"Invalid rights_status for source '{source_id}'.")
         if not isinstance(source.get("approved_use_scope"), str) or not source["approved_use_scope"].strip():
             raise ValueError(f"Invalid approved_use_scope for source '{source_id}'.")
         permissions = source.get("activity_permissions")
@@ -88,8 +92,10 @@ def load_source_controls(path: str | Path | None = None) -> dict[str, Any]:
         if any(not isinstance(value, bool) for value in permissions.values()):
             raise ValueError(f"Activity permissions for source '{source_id}' must all be booleans.")
         readiness = source.get("model_readiness")
-        if not isinstance(readiness, dict) or not all(
-            isinstance(readiness.get(key), bool) for key in ("training", "prediction")
+        if (
+            not isinstance(readiness, dict)
+            or set(readiness) != {"training", "prediction"}
+            or any(not isinstance(readiness[key], bool) for key in ("training", "prediction"))
         ):
             raise ValueError(f"Invalid model_readiness flags for source '{source_id}'.")
     payload.setdefault("global", {"enabled": True})
@@ -233,6 +239,8 @@ def source_permission_snapshot(source_id: str, *, path: str | Path | None = None
     state = source_status(source_id, path=path)
     return {
         "source_id": source_id,
+        "source_enabled": state["source_enabled"],
+        "global_enabled": state["global_enabled"],
         "status": state["status"],
         "rights_status": state["rights_status"],
         "approved_use_scope": state["approved_use_scope"],
