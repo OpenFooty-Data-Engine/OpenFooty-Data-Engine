@@ -198,7 +198,7 @@ jobs:
 
 
   openligadb-laliga-cross-source-audit:
-    if: startsWith(github.ref, 'refs/heads/priority1/') || github.head_ref == 'priority1/openligadb-uefa-and-result-semantics-2026-11-24'
+    if: startsWith(github.ref, 'refs/heads/priority1/') || startsWith(github.head_ref, 'priority1/')
     name: Reconcile OpenLigaDB La Liga against CC0 OpenFootball
     needs: [test]
     runs-on: ubuntu-latest
