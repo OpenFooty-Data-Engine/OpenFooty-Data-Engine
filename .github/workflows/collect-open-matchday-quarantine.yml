@@ -91,7 +91,7 @@ jobs:
         run: |
           echo "Open-matchday collection skipped: the two-run ISO-week budget is exhausted. No source request was sent." >> "$GITHUB_STEP_SUMMARY"
       - name: Upload raw and normalized quarantine evidence
-        if: always() && steps.source_gate.outputs.enabled == 'true'
+        if: always() && steps.source_gate.outputs.enabled == 'true' && steps.source_gate.outputs.enabled == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: open-matchday-quarantine-${{ github.run_id }}-${{ github.run_attempt }}
