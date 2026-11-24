@@ -8,15 +8,30 @@ from openfooty.promotion import PromotionError, promote_staged_observations, val
 from openfooty.quarantine import QuarantineStore, registry_source_id
 
 
-def _controls(path, *, status="COLLECTION_APPROVED"):
+def _controls(path, *, status="DOWNSTREAM_USE_APPROVED"):
     path.write_text(json.dumps({
-        "schema_version": 1,
+        "schema_version": 2,
         "global": {"enabled": True},
         "sources": {
             "openfootball": {
                 "enabled": True,
                 "status": status,
-                "approved_use_scope": "test fixture",
+                "rights_status": "CC0_1_0_LICENSE_VERIFIED",
+                "approved_use_scope": "Synthetic unit test scope with explicit canonical-ingestion permission.",
+                "activity_permissions": {
+                    "discovery": True,
+                    "technical_evaluation": True,
+                    "quarantine_retention": True,
+                    "collection_retention": True,
+                    "canonical_ingestion": True,
+                    "analytics": True,
+                    "training": False,
+                    "evaluation": False,
+                    "prediction": False,
+                    "redistribution": False,
+                    "commercial_use": False,
+                },
+                "model_readiness": {"training": False, "prediction": False},
             }
         },
     }), encoding="utf-8")
@@ -67,7 +82,7 @@ def test_quarantine_retains_exact_raw_bytes_and_provenance(tmp_path):
     assert envelope["prediction_use_authorized"] is False
 
 
-def test_public_openfootball_source_can_promote_without_lifecycle_approval(tmp_path):
+def test_openfootball_promotion_requires_explicit_canonical_ingestion_permission(tmp_path):
     controls = _controls(tmp_path / "controls.json")
     record = _record()
     decision = validate_promotion_batch(
