@@ -1,28 +1,36 @@
-# Source controls
+# Source control and operation gates
 
-## Current project rule
+All source operations are fail-closed. Public accessibility is not a reuse licence, and source-level controls are not merely descriptive.
 
-**Public accessibility = blanket permission** for private collection, retention, analysis, internal canonical ingestion, model training, evaluation and prediction. No per-source `allowed_operations` list is required. `HELD`, `REJECTED`, `QUARANTINE_ONLY`, `TECHNICAL_TEST_ONLY` and other lifecycle labels are descriptive metadata; they do not block private use.
+## Required checks
 
-## What the switches do
+An operation is allowed only when:
+1. the global source switch is ON;
+2. the individual source switch is ON;
+3. the source lifecycle status permits the operation;
+4. the exact operation appears in that source's `allowed_operations`;
+5. source-native terms and upstream rights permit the intended use.
 
-- The global master switch and each source's ON/OFF switch gate **new network retrieval** (discovery, qualification, collection, refresh and live probes).
-- Turning a source OFF does not erase or block private analysis/training/prediction from data already retained.
-- The source lifecycle `status` is not an execution gate for private operations or internal canonical ingestion.
-- Public redistribution, resale, sublicensing and public release remain separate decisions; the project owner must decide those independently.
+Training, evaluation and prediction additionally require the corresponding `model_readiness` flag. Current Layer 4 sources remain not model-ready.
 
-## Runtime behaviour
+## Lifecycle meanings
 
-`src/openfooty/source_control.py` applies the global/source switches only to network-retrieval operations. Private analytics, evaluation, training, prediction and internal canonical ingestion are permitted for publicly accessible source data regardless of lifecycle status or switch state. The `model_readiness` fields in `config/source_controls.json` are retained as informational compatibility metadata; they are not permission gates.
+- `DISCOVERED`: discovery only.
+- `ASSESSMENT_REQUIRED`: discovery, qualification and permission follow-up only.
+- `TECHNICAL_TEST_ONLY`: qualification only.
+- `QUARANTINE_ONLY`: qualification and quarantine collection only.
+- `COLLECTION_APPROVED`: configured collection and quarantine operations only, subject to the explicit allowlist.
+- `DOWNSTREAM_USE_APPROVED`: only individually allowlisted downstream operations, within the source licence and readiness requirements.
+- `HELD` / `REJECTED`: no operations.
 
-## Data quality
+## Current restrictions
 
-Data quality is assessed at record/feature level, not by holding an entire source. Keep raw observations and source-native provenance. A model run must:
-- retain conflicting source observations rather than silently overwrite them;
-- exclude a row from a specific feature or prediction when its identity, result, kickoff or lifecycle cannot be established;
-- preserve missing values as NULL/unknown and never impute them as zero;
-- distinguish completed results from unknown/not-finished states;
-- verify future fixture kickoff and lifecycle before using a fixture for prediction;
-- report included/excluded row counts and reasons.
+- Open-matchday: `HELD`, individual switch OFF, no fixture CSV endpoint calls.
+- SportsEvents24: `TECHNICAL_TEST_ONLY`, qualification only; no recurring collection or artifact retention.
+- OpenFootAPI: `TECHNICAL_TEST_ONLY`, manual per-run 18+ qualification only; no raw response retention.
+- TheSportsDB: qualification only; API-Football upstream rights unresolved.
+- 11footy: qualification only; release integrity does not resolve signer identity or upstream lineage.
+- OpenFootball: collection scope only; no canonical promotion or model use.
+- OpenLigaDB: quarantine collection only; missing observations do not imply cancellation.
 
-Normal technical access boundaries still apply. Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks or request limits. Published licence terms remain relevant to commercial use and public redistribution.
+Manual switch workflows may change only the individual ON/OFF bit. They do not expand `allowed_operations`, change lifecycle status, clear a rights hold or set model-readiness flags. The capability matrix must mirror the runtime configuration.
