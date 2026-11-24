@@ -1,10 +1,10 @@
 # 11footy qualification controls
 
-Status: qualification design only; no 11footy records are approved for ingestion, training, or prediction.
+Status: **private model use enabled for the validated England Premier League slice** under the 24 November 2026 public-accessibility blanket-permission policy. Source lifecycle labels do not block private use. Public/commercial redistribution remains separate.
 
 ## 1. Qualification boundary
 
-The 11footy dataset is a non-commercial research candidate under its published CC BY-NC 4.0 notice. That notice is not treated as proof that the publisher can sublicense every upstream record or personal-data element. Under the 24 November 2026 project-owner policy, public accessibility permits private model training, evaluation and prediction; the remaining qualification gates here concern integrity, provenance, data quality, privacy and any separate redistribution/public-release activity.
+The 11footy dataset is publicly accessible under its published CC BY-NC 4.0 notice. Under OpenFooty's 24 November 2026 project-owner policy, public accessibility grants blanket permission for private collection, analysis, training, evaluation and prediction; HELD/REJECTED/TECHNICAL_TEST_ONLY labels and source-specific operation lists are not permission blockers. The CC BY-NC 4.0 notice remains a non-commercial restriction on the publisher's dataset; do not use it in a commercial product or publicly redistribute the data without an applicable separate licence. Data provenance, data quality, privacy and freshness remain recorded as evidence/limitations, not blanket source holds.
 
 The Vesta data format does not carry provider names, and its IDs are publisher-owned. OpenFooty must therefore preserve a provenance envelope outside the Vesta schema and must not infer upstream identities.
 
@@ -54,52 +54,63 @@ Store the original layer value and publisher record unchanged. Any OpenFooty-sel
 
 Treat 11footy's xG as a third-party model output, not verified ground truth. Keep it in a separate feature namespace, preserve its model/source label, and evaluate it independently before any research use.
 
-## 4. Initial quarantine scope
+## 4. Initial private-use scope
 
-If integrity, provenance and data-quality gates permit a bounded inspection, begin with a single competition asset and exclude personal-data-heavy tables from the first pass.
+The validated England Premier League archive is available for private model training, evaluation and prediction. The selected asset contains 9,880 matches across 26 seasons, including 380 matches for 2026/27 (100 played and 280 marked scheduled).
 
-Do not stage or expose `players`, `player_absences`, birth dates, current-club histories, or other personal-data fields in the initial trial. Player/absence data requires a separate documented necessity, privacy, provenance, and rights assessment.
+For the initial model feature set:
+- Use played match results and team-level statistics/standings after preserving their source-native provenance.
+- Preserve team-statistics `report` and `feed` layers separately; do not sum them.
+- Preserve event `summary` and `play_by_play` layers separately; avoid double-counting.
+- Preserve shot `tracked` and `commentary` layers separately; treat 11footy's xG as a third-party model output, not ground truth.
+- Exclude `player_absences` and other personal-data-heavy player tables from the initial feature set. Player-level availability can be added only after a separate necessity/privacy review.
+- Keep missing fields NULL/unknown; do not impute them as zero.
+- Use future fixtures only when the selected row's kickoff and lifecycle are validated against a current fixture source. Nine 2026/27 rows are marked scheduled but already past-dated as of 23 November, and 21 future kickoff instants differ from OpenLigaDB.
 
-No production ingestion or canonical promotion is permitted by this design document. Private model use is permitted by project policy after the Model Data Readiness Gate passes and the per-source training/prediction operations are enabled.
+Private model use is enabled. Canonical storage/production promotion and fixture discovery are separate engineering choices; no lifecycle status is a permission hold.
 
-## 5. Required acceptance gates
+## 5. Qualification evidence and remaining limitations
 
-1. Acquire the exact release assets and record immutable release/asset metadata.
-2. Authenticate the detached signature against a signing-key fingerprint obtained independently of the release bundle.
-3. Recompute the downloaded asset SHA-256 and compare it with the authenticated manifest; retain the verification transcript.
-4. Inspect actual schemas, row counts, nulls, duplicates, keys, relationships, status semantics, score/event consistency, and date ranges.
-5. Obtain layer-by-layer upstream lineage and collection-method documentation.
-6. Document upstream lineage and any separate redistribution/public-release restrictions. Private model training, evaluation and prediction are permitted by the project-owner public-accessibility policy; no separate source-specific rights approval is required for those private model activities.
-7. Reconcile stratified samples of fixtures, scores, statistics, lineups, events, and xG against independently accessible sources whose access and reuse terms permit the comparison.
-8. Verify ongoing freshness using a subsequent independently inspected release and compare corrections/changed records.
+### Passed for the bounded EPL private-use slice
 
-A gate passes only with retained evidence. Documentation inspection, publisher claims, a valid checksum, or a successful parser test cannot substitute for the other gates.
+1. Exact release assets downloaded: `england.premier-league.csv.zip`, `SHA256SUMS`, and `SHA256SUMS.sig`.
+2. The EPL ZIP is 33,832,010 bytes. Its SHA-256 `1611ac251fbb98f1abe4ea1a4e7b5f8dcd77906f7a6c1b57f62108d7b1c08d7f` matches both the publisher checksum manifest and GitHub release metadata.
+3. ZIP CRC passed. The archive contains 26 CSV tables. The bounded audit found 9,880 matches, 26 seasons, 45 teams, 61 venues, 596,014 match events, 176,556 shots, and 36,076 match-team-statistics rows.
+4. Match IDs and natural keys have zero duplicates; no malformed CSV rows or invalid UTC kickoff values were found; seven tested match-ID foreign-key relationships have zero orphans. The match table has no missing critical fields.
+5. The 2026/27 EPL slice has 380 rows (100 played, 280 scheduled), 20 teams, minute-precision UTC kickoffs, no missing venue IDs, and no duplicate match IDs or season/home/away/local-date keys.
+6. Reconciliation against the OpenLigaDB 2026/27 EPL snapshot matched all 380 ordered home/away pairings and all 100 played-match kickoff instants. 99/100 played scores matched. The one conflict is Bournemouth 2-2 Brentford (11footy) versus 2-1 (OpenLigaDB); the official Premier League match page confirms 2-2.
+7. A separate official Premier League schedule spot-check matched 11/11 upcoming fixtures for 23–29 November, including GMT kickoff times.
 
-## 6. Maintainer clarification questions
+### Recorded but not blocking private use
 
-Request a table-by-table rights and provenance schedule identifying:
+- The detached signature is mathematically consistent with the embedded Ed25519 key according to the prior OpenSSH `check-novalidate` evidence. The fingerprint is `SHA256:EVCaZvE/5gajykcbJc24NjdMRNi7N260ZDODL5549mA`. The publisher's GitHub profile exposes no public SSH keys, so signer identity is not independently authenticated.
+- The release has 41 assets and the checksum manifest has 54 entries. `track-record.csv.gz` and `track-record.db` are release assets omitted from `SHA256SUMS`. This is a release-wide manifest coverage gap, not evidence that the selected EPL ZIP hash is wrong.
+- VDF 1 uses dataset-owned match IDs and does not provide upstream provider names or row-level source URLs. Upstream table/layer lineage remains unknown.
+- Only one public release is visible. A later release and correction cadence are not established.
+- The selected release was built on 10 November. Nine rows marked scheduled are already past-dated as of 23 November. There are 21 future kickoff differences between the 11footy and OpenLigaDB EPL snapshots. These future fixture rows must be checked individually before use as a prediction fixture.
+- The publisher's CC BY-NC 4.0 licence is non-commercial. This does not prevent private non-commercial model research under the project policy; it does not grant commercial or public redistribution rights.
 
-- Original provider/publisher and endpoint or collection method for each data layer.
-- Whether each layer is first-party, licensed, compiled, derived, corrected, or manually curated.
-- The legal basis on which 11footy may redistribute each upstream layer under CC BY-NC 4.0.
-- Whether match reports, live feeds, player/lineup records, player absences, shot coordinates, xG, and corrections have different terms or restrictions.
-- Any restrictions that apply specifically to raw/derived redistribution, public release, or commercial republication. Private model training, feature extraction, evaluation and prediction are permitted by the OpenFooty project-owner policy once the Model Data Readiness Gate passes.
-- Any takedown, retention, privacy, territorial, or downstream redistribution restrictions.
-- The actual release cadence and evidence of at least one later release, including correction/update history.
 
-Do not treat silence or a general statement that the dataset is CC BY-NC as resolution of upstream rights.
+## 6. Provenance, privacy and redistribution follow-up
 
-## 7. Current evidence snapshot
+These are evidence and scope questions, not permission holds for private use under OpenFooty's blanket public-accessibility policy.
 
-As of 2026-11-18, after retrieval run #3:
+- Preserve the exact source/release/asset hash, table name, publisher-native record ID, retrieval timestamp, parser/transform version, and evidence references in the companion provenance envelope.
+- Keep unknown upstream providers and collection methods explicitly unknown; do not infer them or claim that 11footy is independent corroboration.
+- Keep the original report/feed, summary/play-by-play/correction, and tracked/commentary layers separate.
+- Exclude player absences and other personal-data-heavy tables from the initial model feature set.
+- Retain attribution to `11footy`, indicate modifications, and observe the CC BY-NC 4.0 non-commercial boundary. Any commercial product use or public redistribution requires a separate applicable licence.
+- Recheck for a later release when one becomes publicly available; do not infer a release cadence from the README alone.
 
-- Repository documentation, licence text, schema, and Vesta data-format documentation have been inspected.
-- Release `11footy-2026-11-10` was downloaded twice by GitHub Actions. Latest run: [44360660655](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/actions/runs/44360660655), artifact 14453619765.
-- The original EPL archive is 33,832,010 bytes. Its SHA-256, `1611ac251fbb98f1abe4ea1a4e7b5f8dcd77906f7a6c1b57f62108d7b1c08d7f`, matches both GitHub release metadata and the publisher SHA256SUMS entry.
-- The detached OpenSSH signature passes `ssh-keygen -Y check-novalidate` for namespace `11footy-dataset`. Embedded Ed25519 fingerprint: `SHA256:EVCaZvE/5gajykcbJc24NjdMRNi7N260ZDODL5549mA`. This proves signature mathematics only; the signer remains unauthenticated.
-- ZIP CRC, CSV structure, 9,880 match rows, 26 seasons, 25 tested foreign-key relationships, duplicate natural-key checks, and basic played-score/winner consistency checks passed. The detailed counts and limitations are in `diagnostics/11footy_release_audit_2026-11-18.json`.
-- The 2026/27 EPL slice contains 380 fixtures: 100 played and 280 scheduled. No prediction or training use is permitted.
-- Upstream provenance and redistribution authority remain unresolved. Private model training/evaluation/prediction are permitted by OpenFooty's 24 November project policy, but no 11footy records are model-ready until the signer/integrity, lineage, freshness and independent reconciliation gates pass. The public Studio page says some upstream sources do not permit resale/redistribution; this requires table/layer-specific clarification only if OpenFooty plans to redistribute or publicly release those records.
-- A subsequent independently inspected release has not been established. Freshness and repeatability remain unverified.
 
-This snapshot supersedes the earlier statement that no release bytes or structural audit were available. It does not close the signer, rights, stratified reconciliation, or subsequent-release gates. Do not upgrade qualification based on retrieval, checksums, or structural integrity alone.
+## 7. Current evidence snapshot — 2026-11-24
+
+- Latest qualification run: [45293405114](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45293405114); artifact [14875825581](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45293405114).
+- Release: `11footy-2026-11-10`, published 2026-11-11. Selected EPL ZIP: 33,832,010 bytes; SHA-256 `1611ac251fbb98f1abe4ea1a4e7b5f8dcd77906f7a6c1b57f62108d7b1c08d7f`.
+- GitHub asset digest and publisher manifest hash match the locally recomputed hash. ZIP CRC and the structural checks above passed.
+- The detached signature was not verified in the latest run because no public key was available at `https://github.com/fm-devlab.keys`; the downloaded `github_profile_keys` file is empty. Prior `check-novalidate` evidence shows mathematical signature consistency only, not signer identity.
+- Current-season reconciliation: 380/380 pairings match OpenLigaDB; 100/100 played kickoffs match; 99/100 scores match, with the one score conflict resolved in favour of 11footy by the official Premier League page. 11/11 upcoming fixture sample matchups and GMT kickoff times match the official Premier League published schedule.
+- Future schedule caveats: 21 11footy/OpenLigaDB kickoff differences and nine past-dated rows still marked scheduled. Use another current fixture source or row-level official reconciliation for prediction fixture selection.
+- Private model training and prediction are enabled for this source in `config/source_controls.json`. No commercial use or public redistribution is implied. The initial feature scope excludes player absences and personal-data-heavy tables.
+
+**Decision:** 11footy is available for private model training/evaluation/prediction on the validated EPL data slice under the project-owner blanket public-access policy. Signature identity, release-wide manifest coverage, upstream lineage and later-release freshness remain documented limitations; they do not reinstate a source-level private-use hold.
