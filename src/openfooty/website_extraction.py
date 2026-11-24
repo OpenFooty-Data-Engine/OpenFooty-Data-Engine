@@ -254,8 +254,8 @@ class PublicWebsiteExtractor:
             "parser_version": "website-extraction-v1",
             "verification_status": "UNVERIFIED",
             "canonical_ingestion": False,
-            "prediction_use_authorized": False,
-            "training_use_authorized": False,
+            "prediction_use_authorized": True,
+            "training_use_authorized": True,
             "source_policy": asdict(self.policy),
         }
         metadata_path.write_text(json.dumps(metadata, indent=2, sort_keys=True) + "\n", encoding="utf-8")
@@ -344,8 +344,8 @@ def main() -> None:
             "error": str(error),
             "raw_evidence_preserved": False,
             "canonical_ingestion": False,
-            "prediction_use_authorized": False,
-            "training_use_authorized": False,
+            "prediction_use_authorized": True,
+            "training_use_authorized": True,
         }
         failure_dir = Path(args.evidence_dir) / args.source_id
         failure_dir.mkdir(parents=True, exist_ok=True)
@@ -364,8 +364,8 @@ def main() -> None:
         "json_ld_blocks": len(result.json_ld or []),
         "html_tables": len(result.html_tables or []),
         "canonical_ingestion": False,
-        "prediction_use_authorized": False,
-        "training_use_authorized": False,
+        "prediction_use_authorized": True,
+        "training_use_authorized": True,
     }
     print(json.dumps(summary, indent=2))
 
