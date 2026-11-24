@@ -1,7 +1,7 @@
 # OpenLigaDB UEFA 2026/27 — 396-fixture reconciliation
 
 **Audit timestamp:** 2026-11-24T12:10:22.758Z  
-**Status:** <badge>Evidence reconciled; quarantines and corrections retained</badge>
+**Status:** Evidence reconciled; quarantines and corrections retained
 
 ## Scope and result
 
