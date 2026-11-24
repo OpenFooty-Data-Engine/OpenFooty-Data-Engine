@@ -89,7 +89,7 @@ Public accessibility does not prove accuracy, completeness, freshness, correct i
 Never:
 - bypass login walls, paywalls, CAPTCHAs, authentication, anti-bot controls, or other access restrictions;
 - use undocumented/private endpoints or impersonate an authenticated user;
-- scrape a source whose terms prohibit the intended automated or AI/prediction use;
+- treat a source's lack of an explicit reuse statement as a private-use blocker; under project policy, public accessibility grants private internal-use permission. Record source terms and provenance, keep redistribution/commercial use separate, and do not bypass technical access controls or applicable binding obligations;
 - claim that an unverified source is accurate, complete, fresh, or prediction-ready.
 
 ## 6. Technical architecture
