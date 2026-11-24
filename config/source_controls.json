@@ -250,7 +250,7 @@
           "2026/27 French Ligue 2",
           "2026/27 Turkish Süper Lig"
         ],
-        "access_method": "Public GitHub repository raw CSV files; no account, API key or authentication required; bounded allowlisted quarantine collector.",
+        "access_method": "Public GitHub raw CSV references only; no retrieval permitted while the source is HELD/OFF.",
         "public_access_evidence": [
           "https://github.com/oladeeayo/open-matchday",
           "https://github.com/oladeeayo/open-matchday/blob/master/README.md",
@@ -277,7 +277,7 @@
         "retrieval_date": "2026-11-23",
         "reviewer": null,
         "review_date": "2026-11-23",
-        "next_review_trigger": "After each collection: compare source index and file hashes, inspect per-file completeness, verify fixture identities and kickoffs against official schedules, assess duplicate and lifecycle changes, and retain upstream provenance metadata. Promote no fixture to canonical/model use until quality gates pass.",
+        "next_review_trigger": "Do not collect. Reassess only after source-native reuse rights and upstream lineage are independently verified and the user clears the hold.",
         "raw_evidence_location": "diagnostics/open_matchday_17_competition_public_snapshot_screen_2026-11-23.json (aggregate-only; raw payloads not retained)",
         "retrieval_timestamp_utc": null,
         "payload_sha256": null
@@ -848,8 +848,8 @@
         "retrieval_date": "2026-11-23",
         "reviewer": null,
         "review_date": "2026-11-23",
-        "next_review_trigger": "Daily capture: reconcile fixture identity and kickoff against official SPL revised schedule, monitor updatedAt freshness and changes, verify duplicates and status semantics, and enforce per-IP API quotas. Recheck if tournament ID, API schema or limits change.",
-        "raw_evidence_location": "data/quarantine/sportsevents24 (private GitHub Actions artifact, 30-day retention); diagnostics/sportsevents24_saudi_pro_league_qualification_2026-11-23.json",
+        "next_review_trigger": "Do not run recurring or quarantine collection. Reassess only after source-native data-reuse terms and upstream lineage are verified and the user authorizes any new qualification or retention.",
+        "raw_evidence_location": "Existing GitHub Actions artifact 14871809028 from run 45288760322; retained until manual deletion or 2026-12-23 expiry. No new artifacts permitted.",
         "retrieval_timestamp_utc": null,
         "payload_sha256": null
       },
