@@ -657,9 +657,15 @@ def main() -> None:
         def step_state(enabled: bool, outcome: str) -> str:
             return outcome.lower() if enabled else "skipped"
 
-        progress_path = Path(args.data_dir) / "openligadb_collection_progress.json"
+        openfootball_progress_path = Path(args.data_dir) / "openfootball_collection_progress.json"
         try:
-            openligadb_metrics = json.loads(progress_path.read_text(encoding="utf-8"))
+            openfootball_metrics = json.loads(openfootball_progress_path.read_text(encoding="utf-8"))
+        except (FileNotFoundError, json.JSONDecodeError):
+            openfootball_metrics = {}
+
+        openligadb_progress_path = Path(args.data_dir) / "openligadb_collection_progress.json"
+        try:
+            openligadb_metrics = json.loads(openligadb_progress_path.read_text(encoding="utf-8"))
         except (FileNotFoundError, json.JSONDecodeError):
             openligadb_metrics = {}
 
@@ -669,6 +675,14 @@ def main() -> None:
                 "status": step_state(openfootball_enabled, os.environ.get("OPENFOOTBALL_OUTCOME", "unknown")),
                 "source_id": "openfootball",
                 "operation": "collection",
+                "source_files_attempted": openfootball_metrics.get("source_files_attempted"),
+                "source_files_succeeded": openfootball_metrics.get("source_files_succeeded"),
+                "source_files_failed": openfootball_metrics.get("source_files_failed"),
+                "fixture_records_observed": openfootball_metrics.get("fixture_records_observed"),
+                "result_records_observed": openfootball_metrics.get("result_records_observed"),
+                "team_records_observed": openfootball_metrics.get("team_records_observed"),
+                "records_observed": openfootball_metrics.get("records_observed"),
+                "raw_bytes_observed": openfootball_metrics.get("raw_bytes_observed"),
             },
             {
                 "step_id": "openligadb_collection",
@@ -701,7 +715,8 @@ def main() -> None:
             "parser_version": __version__,
         }
         evidence = [
-            "collection_audit.json",
+            "openfootball_collection_progress.json",
+            "openfootball_fixture_change_report.json",
             "current_season_coverage.json",
             "openligadb_collection_report.json",
             "openligadb_collection_progress.json",
