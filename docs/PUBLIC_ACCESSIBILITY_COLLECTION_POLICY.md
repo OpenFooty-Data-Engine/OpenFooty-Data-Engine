@@ -1,22 +1,44 @@
-# Public accessibility collection policy
+# Public accessibility, rights and source-use policy
 
-## Project-owner rule
+## Governing rule
 
-**Public accessibility = blanket permission** for private collection, retention, analysis, internal canonical ingestion, model training, evaluation and prediction. No per-source operation allowlist or source lifecycle status is required. `HELD`, `REJECTED`, `QUARANTINE_ONLY` and `TECHNICAL_TEST_ONLY` are descriptive labels only; they do not block private use.
+Public accessibility is a retrieval fact, not a licence, rights grant, permission to retain, or evidence of fixture accuracy. The source-selection standard is non-commercial research with source-native terms, upstream lineage, attribution, retention limits, privacy and competition-specific coverage assessed before use.
 
-This is OpenFooty's internal project-owner policy. It does not claim to override applicable law or grant commercial/public redistribution rights beyond the publisher's published terms.
+A project-owner decision to conduct private research does not override a provider's or upstream publisher's terms. No source is approved merely because an endpoint is public, a repository is open, a test is green, or a catalogue advertises a competition.
 
-## Operational controls
+## Enforced lifecycle gates
 
-- Global and per-source ON/OFF switches control new network retrieval only.
-- An OFF switch does not block offline analysis or model use of data already retained.
-- Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits or other technical restrictions.
-- Keep request volumes within normal published limits and preserve raw responses/hashes where practical.
+| Status | Permitted operations |
+|---|---|
+| DISCOVERED / ASSESSMENT_REQUIRED | Discovery and bounded qualification only |
+| TECHNICAL_TEST_ONLY | Discovery and bounded/manual qualification only; no retention, recurring collection, canonical ingestion, training, prediction or redistribution |
+| QUARANTINE_ONLY | Quarantine collection and offline quality/reconciliation only; no canonical ingestion, training, prediction or redistribution |
+| COLLECTION_APPROVED | Collection into quarantine for the configured scope; no canonical ingestion, training or prediction |
+| DOWNSTREAM_USE_APPROVED | Private downstream use only within the exact documented scope and only when the relevant readiness flag is true |
+| HELD / REJECTED | All operations blocked |
 
-## Private model use
+A source switch being ON never overrides a lifecycle gate. A switch being OFF blocks new network retrieval. The manual switch workflow refuses to enable DISCOVERED, ASSESSMENT_REQUIRED, HELD or REJECTED sources.
 
-Private training, evaluation, back-testing and prediction are permitted for publicly accessible source data. No separate source-by-source rights approval is required solely for these private activities. Data quality is handled per record/feature under `docs/MODEL_DATA_READINESS_GATE.md`; incomplete or conflicting rows remain available as observations but must not be misrepresented as confirmed facts.
+## Separate downstream authorizations
 
-## Separate decisions
+- Training and evaluation require DOWNSTREAM_USE_APPROVED and model_readiness.training=true.
+- Prediction requires DOWNSTREAM_USE_APPROVED and model_readiness.prediction=true.
+- Canonical ingestion requires DOWNSTREAM_USE_APPROVED and canonical_ingestion_authorized=true.
+- Redistribution, public release, resale and sublicensing require DOWNSTREAM_USE_APPROVED and redistribution_authorized=true.
+- Quarantine-only observations may be inspected for quality and provenance, but they are not model-ready and cannot be promoted by a successful test.
 
-Public redistribution, resale, sublicensing, public release and commercial use are separate from private model use. Preserve publisher attribution and licence notices. Where a publisher's licence is non-commercial (for example CC BY-NC 4.0), do not use that dataset in a commercial product or publicly redistribute it without a separate applicable licence.
+## Current Layer 4 source boundaries (24 November 2026)
+
+- Open-matchday: HELD, switch OFF; no fixture CSV endpoint calls.
+- SportsEvents24: TECHNICAL_TEST_ONLY, switch OFF; no recurring collection or retention.
+- OpenFootAPI: manual-only, per-run 18+ gated qualification; no raw artifact retention or downstream use.
+- TheSportsDB: qualification-only; its API-Football-linked upstream rights remain unresolved.
+- OpenFootball: CC0 collection scope only; competition-specific quality and snapshot acceptance remain incomplete.
+- OpenLigaDB, ESPN and 11footy: quarantine-only; no canonical ingestion, training or prediction.
+- The TopMarx Saudi mirror: HELD/OFF because its code licence does not grant rights to the fixture data.
+
+The previous 24 November blanket-private-use statement is superseded for Layer 4 by this explicit source-status and no-quarantine-promotion boundary.
+
+## Required evidence before promotion
+
+Verify source-native licence/terms, upstream lineage, field-level provenance, update cadence, timezone semantics, lifecycle-status semantics, duplicate behavior, official schedule reconciliation, snapshot-diff behavior and competition-specific completeness. Keep missing records, unknown statuses and kickoff conflicts as explicit review states. Never infer cancellation from a missing snapshot row or rescheduling from a kickoff difference alone.
