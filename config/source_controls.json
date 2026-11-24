@@ -1290,6 +1290,73 @@
         "retrieval_timestamp_utc": null,
         "payload_sha256": null
       }
+    },
+    "openplay_event_dataset": {
+      "enabled": false,
+      "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
+      "notes": "Public GitHub release metadata was inspected on 24 Nov 2026. coverage.csv, known_gaps.csv and data_issues.csv were read remotely; no Parquet data file was downloaded or stored locally, no checksum was verified, and no adapter is enabled. 2025/26 event coverage is 100% in five major leagues, but 69 data-issue rows affect 58 matches and the 26,536 vs 26,547 match-count discrepancy remains. Keep disabled until Parquet retrieval, hash verification and record-level issue filtering are implemented.",
+      "status": "TECHNICAL_TEST_ONLY",
+      "approved_use_scope": "Public accessibility = blanket permission for private internal collection, retention, analysis, training, evaluation and prediction under the project-owner rule. This is a historical 2025/26 event/statistics dataset, not a 2026/27 live fixture feed. Record-level gaps and data-issue flags must be handled before feature use. Public redistribution and commercial use remain separate.",
+      "source_register": {
+        "source_family": "OpenPlay historical event dataset",
+        "publisher_operator": "Noah Bair",
+        "canonical_source_url": "https://github.com/nlbair/openplay",
+        "data_categories": [
+          "historical_matches",
+          "event_data",
+          "shot_data",
+          "shot_xg",
+          "player_match_stats",
+          "team_match_stats",
+          "lineups",
+          "formations",
+          "cards",
+          "competition_season_coverage"
+        ],
+        "competitions_covered": [
+          "22 competitions, 165 competition-season rows in coverage.csv; 119 rows in v1 scope",
+          "Premier League 2025/26: 380/380 matches with event data",
+          "La Liga 2025/26: 380/380 matches with event data",
+          "Bundesliga 2025/26: 306/306 matches with event data",
+          "Serie A 2025/26: 380/380 matches with event data",
+          "Ligue 1 2025/26: 306/306 matches with event data; one separate data-issue flag",
+          "2025 AFCON 52/52; 2025 Club World Cup 63/63; 2026 World Cup 104/104"
+        ],
+        "access_method": "Public GitHub release assets; metadata CSVs read remotely; no Parquet data files downloaded.",
+        "public_access_evidence": [
+          "https://github.com/nlbair/openplay",
+          "https://github.com/nlbair/openplay/releases/tag/data-v0.1.0",
+          "https://github.com/nlbair/openplay/releases/download/data-v0.1.0/coverage.csv",
+          "https://github.com/nlbair/openplay/releases/download/data-v0.1.0/known_gaps.csv",
+          "https://github.com/nlbair/openplay/releases/download/data-v0.1.0/data_issues.csv",
+          "https://raw.githubusercontent.com/nlbair/openplay/main/README.md",
+          "https://raw.githubusercontent.com/nlbair/openplay/main/DATA_DICTIONARY.md"
+        ],
+        "retrieval_date": "2026-11-24",
+        "reviewer": null,
+        "review_date": "2026-11-24",
+        "next_review_trigger": "Retrieve the Parquet assets through a supported public path; verify SHA-256 digests; reconcile the 11-match count discrepancy; apply record-level filters for 39 event gaps and 58 unique data-issue matches; validate score_matches_events and event ID collisions; independently validate representative matches.",
+        "raw_evidence_location": "Public release data-v0.1.0 metadata assets read remotely; no local Parquet files.",
+        "retrieval_timestamp_utc": null,
+        "payload_sha256": null
+      },
+      "model_readiness": {
+        "training": false,
+        "prediction": false
+      },
+      "activity_permissions": {
+        "discovery": true,
+        "technical_evaluation": true,
+        "quarantine_retention": true,
+        "collection_retention": true,
+        "canonical_ingestion": true,
+        "analytics": true,
+        "training": true,
+        "evaluation": true,
+        "prediction": true,
+        "redistribution": false,
+        "commercial_use": false
+      }
     }
   },
   "global": {
