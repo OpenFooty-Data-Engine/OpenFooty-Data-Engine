@@ -384,9 +384,9 @@
     "sportsapipro": {
       "enabled": true,
       "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER",
-      "notes": "User explicitly instructed that OpenFooty must not contact SportsAPI Pro. Keep this source switch OFF with no external contact permitted. Do not send API requests, disclosure requests, follow-ups or other external requests unless the user gives specific explicit permission. Previously retained artifacts remain available for offline audit only.\nProject-owner instruction on 24 November 2026: use publicly accessible sources regardless of HELD/REJECTED lifecycle labels. The previous status-based hold and any earlier source-specific no-contact/permission gate are superseded for private project use. Keep manual/quota/technical access controls and model data-readiness checks.",
+      "notes": "SportsAPI Pro publishes a public API and documents a free tier requiring a user-owned API key (100 requests/day, 10/minute). Earlier user no-contact instruction is superseded by the 24 November 2026 project-owner instruction to use publicly accessible sources under blanket private-use permission. Use the existing user-owned key and observe documented quotas; do not contact the provider for permission. Existing row-level lineage and freshness qualification remain technical tasks.",
       "status": "HELD",
-      "approved_use_scope": "Public accessibility = blanket permission for private collection, retention, analysis, training, evaluation and prediction, subject to global switch and model data-readiness. Earlier HELD/REJECTED labels do not block use.",
+      "approved_use_scope": "Public accessibility = blanket permission for private collection, retention, analysis, training, evaluation, prediction and internal canonical ingestion. HELD/REJECTED lifecycle labels do not block use. Global/source ON/OFF switches and technical data-readiness checks remain; public redistribution is separate.",
       "source_register": {
         "source_family": "SportsAPI Pro aggregator",
         "publisher_operator": "SportsAPI Pro",
@@ -537,9 +537,9 @@
     "lega_b_serie_b": {
       "enabled": true,
       "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER",
-      "notes": "Lega B publishes the 2026/27 calendar, but its terms require prior written authorization for partial or complete reproduction of site content; third-party data/statistics may carry separate rights. No permission request has been sent.\nProject-owner instruction on 24 November 2026: use publicly accessible sources regardless of HELD/REJECTED lifecycle labels. The previous status-based hold and any earlier source-specific no-contact/permission gate are superseded for private project use. Keep manual/quota/technical access controls and model data-readiness checks.",
+      "notes": "Lega B publishes the 2026/27 calendar and standings pages. Its published terms state prior written authorization is required for reproduction; this is retained as a source-published statement, not an OpenFooty private-use hold. Under the project-owner rule, publicly accessible data may be collected and used privately for analysis, training and prediction. Adapter implementation and data validation remain outstanding.",
       "status": "HELD",
-      "approved_use_scope": "Public accessibility = blanket permission for private collection, retention, analysis, training, evaluation and prediction, subject to global switch and model data-readiness. Earlier HELD/REJECTED labels do not block use.",
+      "approved_use_scope": "Public accessibility = blanket permission for private collection, retention, analysis, training, evaluation, prediction and internal canonical ingestion. HELD/REJECTED lifecycle labels do not block use. Global/source ON/OFF switches and technical data-readiness checks remain; public redistribution is separate.",
       "source_register": {
         "source_family": "Lega B official Serie B schedule",
         "publisher_operator": "Lega Nazionale Professionisti Serie B",
@@ -574,9 +574,9 @@
     "lfp_ligue_2": {
       "enabled": true,
       "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER",
-      "notes": "LFP publishes a 2026/27 Ligue 2 calendar. Its general terms limit use to personal consultation and prohibit reproduction or reuse without prior written authorization. No permission request has been sent.\nProject-owner instruction on 24 November 2026: use publicly accessible sources regardless of HELD/REJECTED lifecycle labels. The previous status-based hold and any earlier source-specific no-contact/permission gate are superseded for private project use. Keep manual/quota/technical access controls and model data-readiness checks.",
+      "notes": "LFP publishes the 2026/27 Ligue 2 calendar. Its published terms state use is limited to personal consultation and reproduction/reuse requires prior written authorization; this is retained as a source-published statement, not an OpenFooty private-use hold. Under the project-owner rule, publicly accessible data may be collected and used privately for analysis, training and prediction. Adapter implementation and data validation remain outstanding.",
       "status": "HELD",
-      "approved_use_scope": "Public accessibility = blanket permission for private collection, retention, analysis, training, evaluation and prediction, subject to global switch and model data-readiness. Earlier HELD/REJECTED labels do not block use.",
+      "approved_use_scope": "Public accessibility = blanket permission for private collection, retention, analysis, training, evaluation, prediction and internal canonical ingestion. HELD/REJECTED lifecycle labels do not block use. Global/source ON/OFF switches and technical data-readiness checks remain; public redistribution is separate.",
       "source_register": {
         "source_family": "LFP official Ligue 2 schedule",
         "publisher_operator": "Ligue de Football Professionnel (LFP)",
@@ -609,9 +609,9 @@
     "saudi_pro_league": {
       "enabled": true,
       "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER",
-      "notes": "The official 2026/27 Roshn Saudi League schedule is published: SPL announced a 306-match season running 13 August 2026 to 29 May 2027. The current official 10-page schedule PDF includes matchweeks 13–21 and separate postponed-match sections, confirming that the schedule is subject to revisions. SPL terms prohibit automated systems without explicit written permission and restrict copying/reproduction/distribution/derivative works without prior written consent. No automated request, collection or permission request was made.\nProject-owner instruction on 24 November 2026: use publicly accessible sources regardless of HELD/REJECTED lifecycle labels. The previous status-based hold and any earlier source-specific no-contact/permission gate are superseded for private project use. Keep manual/quota/technical access controls and model data-readiness checks.",
+      "notes": "The official 2026/27 Roshn Saudi League schedule is publicly published; the current 10-page schedule PDF includes matchweeks 13–21 and postponed-match sections, so fixtures can be revised. SPL published terms describe restrictions on automated systems and copying/reproduction. Under the project-owner rule, public accessibility grants blanket private-use permission; no separate per-source approval is required by OpenFooty. Adapter implementation, source-native identity, freshness and full-schedule validation remain outstanding.",
       "status": "HELD",
-      "approved_use_scope": "Public accessibility = blanket permission for private collection, retention, analysis, training, evaluation and prediction, subject to global switch and model data-readiness. Earlier HELD/REJECTED labels do not block use.",
+      "approved_use_scope": "Public accessibility = blanket permission for private collection, retention, analysis, training, evaluation, prediction and internal canonical ingestion. HELD/REJECTED lifecycle labels do not block use. Global/source ON/OFF switches and technical data-readiness checks remain; public redistribution is separate.",
       "source_register": {
         "source_family": "Saudi Pro League official fixtures",
         "publisher_operator": "Saudi Pro League (SPL)",
