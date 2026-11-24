@@ -78,7 +78,7 @@ jobs:
           matrix_path = Path("docs/source_capability_matrix.v2.json")
           controls = json.loads(controls_path.read_text(encoding="utf-8"))
           matrix = json.loads(matrix_path.read_text(encoding="utf-8"))
-          matrix["generated_at_utc"] = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+          matrix["generated_at_utc"] = datetime.now(timezone.utc).date().isoformat()
           matrix["baseline_ref"] = os.environ.get("GITHUB_REF_NAME", "main")
           matrix["baseline_commit"] = os.environ.get("GITHUB_SHA", "unknown")
           for row in matrix["sources"]:
