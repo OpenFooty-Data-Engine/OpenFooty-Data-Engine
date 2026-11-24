@@ -27,4 +27,4 @@ Do not rewrite historical diagnostics, raw provider observations, prior run arti
 
 ## Current approved model-use scope
 
-Only OpenLigaDB (ODbL 1.0, subject to API fair-use conditions) and OpenFootball football.json (CC0 1.0) currently have explicit private internal training/evaluation/prediction permissions in the registry. This does not approve public raw-data redistribution or commercial deployment. All other sources remain limited to their explicitly listed discovery/technical/quarantine activities or are held pending source-specific rights review.
+Only OpenLigaDB (ODbL 1.0, subject to API fair-use conditions) and OpenFootball football.json (CC0 1.0) currently have explicit private internal training/evaluation/prediction permissions in the registry. OpenFootball Football.TXT is a separate source ID with per-entry CC0-1.0 verification and quarantine-only permission; it has no canonical or model-use permission. This does not approve public raw-data redistribution or commercial deployment. All other sources remain limited to their explicitly listed discovery/technical/quarantine activities or are held pending source-specific rights review.

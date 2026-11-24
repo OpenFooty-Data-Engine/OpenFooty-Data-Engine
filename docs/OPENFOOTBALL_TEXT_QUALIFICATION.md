@@ -1,13 +1,14 @@
 # OpenFootball Football.TXT candidate qualification
 
-Last reviewed: 2026-11-18
+Last reviewed: 2026-11-24
 
-## Source family and rights
+## Current source-specific rights state — 24 November 2026
 
-The `openfootball/europe` and `openfootball/world` repositories describe their football.db schema, datasets and scripts as public-domain / CC0. The regional repositories belong to the same OpenFootball source family as `openfootball/football.json`; they are not independent providers and must not be counted as independent corroboration.
+The registry source ID is `openfootball_football_txt`, separate from `openfootball` (football.json). The repository metadata for the currently configured `openfootball/europe` repository reports `CC0-1.0`; the candidate catalogue also requires `licence = CC0-1.0` on every entry. `openfootball/world` is not currently configured, and any future entry from it requires a separate licence review. The approved scope is **candidate collection and retention in quarantine only**. Canonical ingestion, analytics, training, evaluation, prediction, redistribution and commercial use are not approved. No model-use permission is inherited from football.json.
 
-- Europe: https://github.com/openfootball/europe
-- World: https://github.com/openfootball/world
+The two repositories belong to the same OpenFootball project family and are not independent providers or corroborating sources.
+
+- Europe: https://github.com/openfootball/europe (GitHub repository licence metadata: CC0-1.0)
 - Format specification: https://openfootball.github.io/spec/
 - CC0 text: https://creativecommons.org/publicdomain/zero/1.0/
 
@@ -21,6 +22,7 @@ CC0 is the repository's stated dedication. The project still preserves source UR
 | Eredivisie | `openfootball/europe` | `netherlands/2026-27_nl1.txt` | candidate |
 | Primeira Liga | `openfootball/europe` | `portugal/2026-27_pt1.txt` | candidate |
 | Scottish Premiership | `openfootball/europe` | `scotland/2026-27_sco1.txt` | candidate |
+| Süper Lig | `openfootball/europe` | `turkey/2026-27_tr1.txt` | candidate |
 
 These are additional Football.TXT files beyond the existing eight JSON catalogue entries. The new catalogue intentionally does not register older Kenya/Nigeria/MLS files as current 2026/27 seasons. They may be evaluated separately for historical use.
 
@@ -100,7 +102,7 @@ The candidate-only qualification workflow is configured to run on:
 
 Each run retrieves the current candidate files from the OpenFootball repositories, records commit and per-file modification evidence, parses into the separate candidate store, and uploads the collection report and candidate CSVs as a GitHub Actions artifact. The workflow is a freshness/structure monitor, not a promotion mechanism.
 
-The last retained full live audit (17 November) found all five candidate files structurally parseable (1,422/1,422 expected fixtures) but stale against the configured 14-day thresholds; only 248 completed result rows were present. The first post-merge run is required to establish the next observation. Until repeated runs demonstrate timely updates and permitted independent reconciliation is complete, all Football.TXT candidates remain quarantined and must not be counted as prediction-ready coverage.
+The latest post-merge live run was 24 November 2026 (Actions run [#45456692774](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45456692774), artifact [#14950861603](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45456692774/artifacts/14950861603), artifact SHA-256 `dfa2ab60ecf2559bb9181dbf7516a559f246e64c0dbd4eec90e82a6d153f358c`). It collected all five candidate files (1,422 fixture rows and 248 result rows). This confirms retrieval and parser operation only; the previously measured 14-day file-age and result-age thresholds remain failed, and the run does not establish independent schedule accuracy. That run preceded the dedicated `openfootball_football_txt` source gate and did not capture a `source_permissions` snapshot; the new gate and snapshot apply to subsequent runs. Until repeated runs demonstrate timely updates and permitted independent reconciliation is complete, all Football.TXT candidates remain in quarantine and must not be counted as prediction-ready coverage.
 
 
 ## Automated candidate recheck — 18 November 2026
@@ -110,7 +112,7 @@ The first run of the recurring-workflow change completed successfully on the PR 
 - Workflow run: [44364260199](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/actions/runs/44364260199)
 - Artifact: [14455238524](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/actions/runs/44364260199/artifacts/14455238524)
 - Artifact SHA-256: `45a68880184c355219bacaac3700b4cd539d239194b036a7e08c0198c178e0f8`
-- Collection window: `2026-11-18T17:57:02Z` to `2026-11-18T17:57:07Z`
+- Latest collection window: `2026-11-24T18:11:05Z` to `2026-11-24T18:11:08Z` (Actions run `45456692774`)
 - All five files parsed successfully; 1,422/1,422 expected fixtures and 248 results were retained.
 - All five candidates still fail the 14-day freshness threshold.
 
@@ -125,4 +127,4 @@ The first run of the recurring-workflow change completed successfully on the PR 
 
 The same OpenFootball Europe commit (`63df627f3c87ce71708f016522ea236cf74332c3`) supplied all five candidate files. This is one source family and one repository snapshot, not five independent providers. Fixture-count agreement and successful parsing establish structural coverage only. The long gap between the latest results and the observation date makes the candidate files unsuitable as a live or current-results feed.
 
-**Decision unchanged:** all five remain `candidate_quarantine`; no source activation, canonical promotion, training, prediction use, or independent-corroboration credit. Repeated weekly runs will measure whether the source resumes timely updates, but cannot substitute for independent score/fixture reconciliation.
+**Decision:** the source is enabled only for the separately registered `openfootball_football_txt` quarantine collection scope. All five remain `candidate_quarantine`; no canonical promotion, analytics, training, evaluation, prediction use, or independent-corroboration credit is authorized. Repeated weekly runs will measure whether the source resumes timely updates, but cannot substitute for independent score/fixture reconciliation.

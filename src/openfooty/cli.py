@@ -401,12 +401,22 @@ def main() -> None:
             raise SystemExit(2) from error
         print(json.dumps(report, sort_keys=True))
     elif args.command == "collect-openfootball-text":
-        from .source_control import require_source_operation, SourceControlError
+        from .source_control import (
+            SourceControlError,
+            require_source_operation,
+            source_permission_snapshot,
+        )
 
         try:
-            require_source_operation("openfootball", "quarantine_collection")
+            require_source_operation("openfootball_football_txt", "quarantine_collection")
         except (SourceControlError, KeyError) as error:
-            print(json.dumps({"source_id": "openfootball", "status": getattr(error, "status", "SOURCE_OPERATION_BLOCKED"), "provider_requests_attempted": 0, "decision": "SKIPPED_OR_BLOCKED"}))
+            print(json.dumps({
+                "source_id": "openfootball_football_txt",
+                "status": getattr(error, "status", "SOURCE_OPERATION_BLOCKED"),
+                "provider_requests_attempted": 0,
+                "decision": "SKIPPED_OR_BLOCKED",
+                "source_permissions": source_permission_snapshot("openfootball_football_txt"),
+            }))
             raise SystemExit(2) from error
 
         import hashlib
@@ -424,6 +434,7 @@ def main() -> None:
         report = {
             "source_family_id": catalogue["source_family_id"],
             "source_id": catalogue["source_id"],
+            "source_permissions": source_permission_snapshot("openfootball_football_txt"),
             "collection_started_at_utc": datetime.now(timezone.utc).isoformat(),
             "qualification_status": "candidate_quarantine",
             "competitions": [],

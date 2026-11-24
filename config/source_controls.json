@@ -441,11 +441,11 @@
     "openfootball": {
       "enabled": true,
       "rights_status": "CC0_1_0_DATA_LICENSE_VERIFIED",
-      "notes": "OpenFootball JSON collection is limited to configured 2026-27 files; Football.TXT remains a separate quarantine dataset. Global and this source switch gate both. The 2026-11-23 OpenFootball collection artifact was manually reconciled against the official Premier League November fixture amendments for all ten Matchday 12 pairings: 10/10 team pairings matched, but only 2/10 source date/clock values matched; 7/10 had date+time conflicts and 1/10 had a time-only conflict. All ten OpenFootball kickoff_timezone values were null. Do not treat its current EPL kickoff observations as verified; preserve all conflicts and require official reconciliation before use. A second official sample reconciliation of the 2026-11-23 collection artifact covered 38 upcoming fixtures across EPL, Bundesliga, LaLiga and Ligue 1. All 38 ordered team pairings matched official league schedules. Of 28 rows with a source clock value, only 20 date+clock values matched and 8 conflicted; LaLiga's 10 source clock values were all missing, with 4 dates matching and 6 dates conflicting. All 38 source timezone identifiers were null. Preserve conflicts and missing fields; no inferred times or timezones. An eight-competition official sample audit on the 2026-11-23 artifact examined 90 future-date rows across EPL, Bundesliga, LaLiga, Ligue 1, Championship, Primeira Liga, Eredivisie and Serie A. 62 rows were directly comparable to official schedules; 54/62 ordered team pairings matched, 8 conflicted, 21 dates conflicted, 17 of 52 populated clock values conflicted, 10 clock values were missing, and all 90 timezone identifiers were null. Primeira Liga had 0/7 ordered pairings match its official Matchday 12 schedule; Serie A had one stale Juventus-Venezia date and a Monza-Fiorentina time conflict. EFL official TV schedule verified only 6 of 24 Championship rows; the other 18 remain unverified. Keep competition-level quality holds; do not treat this CC0 dataset as uniformly current or prediction-ready. Eight-competition official sample audit (2026-11-23 artifact) examined 90 future-date rows across EPL, Bundesliga, LaLiga, Ligue 1, Championship, Primeira Liga, Eredivisie and Serie A. 62 rows had official comparisons; 54/62 ordered team pairings matched, 8 conflicted, 21 dates conflicted, 17/52 populated clock values conflicted, 10 clock values were missing, and all 90 timezone identifiers were null. Primeira Liga had 0/7 pairings match its official Matchday 12 schedule; Serie A had a stale Juventus-Venezia date and a Monza-Fiorentina time conflict. EFL verified only 6 of 24 Championship rows; 18 remain unverified. Keep competition-level quality holds; do not treat the dataset as uniformly current or prediction-ready.\n24 November 2026 project-owner instruction: public accessibility alone is not permission; source-specific activity rights are required. Previous rights/status note retained as historical metadata: CC0_OPENFOOTBALL_SOURCE_FAMILY. Source switches gate new network retrieval only; offline model use is permitted. Use normal public access paths, respect technical limits, and preserve record-level uncertainty.",
+      "notes": "OpenFootball football.json collection is limited to configured 2026-27 JSON files. Football.TXT is a separate source ID (openfootball_football_txt), with its own switch, CC0-per-entry evidence and quarantine-only permission; no JSON model-use permission is inherited. The 2026-11-23 OpenFootball collection artifact was manually reconciled against the official Premier League November fixture amendments for all ten Matchday 12 pairings: 10/10 team pairings matched, but only 2/10 source date/clock values matched; 7/10 had date+time conflicts and 1/10 had a time-only conflict. All ten OpenFootball kickoff_timezone values were null. Do not treat its current EPL kickoff observations as verified; preserve all conflicts and require official reconciliation before use. A second official sample reconciliation of the 2026-11-23 collection artifact covered 38 upcoming fixtures across EPL, Bundesliga, LaLiga and Ligue 1. All 38 ordered team pairings matched official league schedules. Of 28 rows with a source clock value, only 20 date+clock values matched and 8 conflicted; LaLiga's 10 source clock values were all missing, with 4 dates matching and 6 dates conflicting. All 38 source timezone identifiers were null. Preserve conflicts and missing fields; no inferred times or timezones. An eight-competition official sample audit on the 2026-11-23 artifact examined 90 future-date rows across EPL, Bundesliga, LaLiga, Ligue 1, Championship, Primeira Liga, Eredivisie and Serie A. 62 rows were directly comparable to official schedules; 54/62 ordered team pairings matched, 8 conflicted, 21 dates conflicted, 17 of 52 populated clock values conflicted, 10 clock values were missing, and all 90 timezone identifiers were null. Primeira Liga had 0/7 ordered pairings match its official Matchday 12 schedule; Serie A had one stale Juventus-Venezia date and a Monza-Fiorentina time conflict. EFL official TV schedule verified only 6 of 24 Championship rows; the other 18 remain unverified. Keep competition-level quality holds; do not treat this CC0 dataset as uniformly current or prediction-ready. Eight-competition official sample audit (2026-11-23 artifact) examined 90 future-date rows across EPL, Bundesliga, LaLiga, Ligue 1, Championship, Primeira Liga, Eredivisie and Serie A. 62 rows had official comparisons; 54/62 ordered team pairings matched, 8 conflicted, 21 dates conflicted, 17/52 populated clock values conflicted, 10 clock values were missing, and all 90 timezone identifiers were null. Primeira Liga had 0/7 pairings match its official Matchday 12 schedule; Serie A had a stale Juventus-Venezia date and a Monza-Fiorentina time conflict. EFL verified only 6 of 24 Championship rows; 18 remain unverified. Keep competition-level quality holds; do not treat the dataset as uniformly current or prediction-ready.\n24 November 2026 project-owner instruction: public accessibility alone is not permission; source-specific activity rights are required. Previous rights/status note retained as historical metadata: CC0_OPENFOOTBALL_SOURCE_FAMILY. Source switches gate new network retrieval only; offline model use is permitted. Use normal public access paths, respect technical limits, and preserve record-level uncertainty.",
       "status": "DOWNSTREAM_USE_APPROVED",
       "approved_use_scope": "Private collection, retention, canonical ingestion, analytics, training, evaluation and prediction are approved for the OpenFootball football.json data under its published CC0 1.0 dedication. This project has not approved a public release or commercial deployment; preserve source provenance and apply record-level freshness, identity, lifecycle and score-quality checks. Licence: https://github.com/openfootball/football.json/blob/master/LICENSE.md.",
       "source_register": {
-        "source_family": "OpenFootball public-domain football datasets",
+        "source_family": "OpenFootball football.json dataset",
         "publisher_operator": "OpenFootball project contributors",
         "canonical_source_url": "https://github.com/openfootball/football.json",
         "data_categories": [
@@ -460,17 +460,11 @@
           "2026/27 Ligue 1",
           "2026/27 Championship",
           "2026/27 Eredivisie",
-          "2026/27 Primeira Liga",
-          "Regional Football.TXT candidates"
+          "2026/27 Primeira Liga"
         ],
-        "access_method": "Public GitHub/raw.githubusercontent.com static JSON and Football.TXT; configured JSON current-season collection",
+        "access_method": "Public GitHub/raw.githubusercontent.com static JSON; configured 2026-27 JSON collection only",
         "public_access_evidence": [
-          "https://github.com/openfootball/football.json",
-          "https://github.com/openfootball/england",
-          "https://github.com/openfootball/espana",
-          "https://github.com/openfootball/europe",
-          "https://github.com/openfootball/world",
-          "https://github.com/openfootball/worldcup"
+          "https://github.com/openfootball/football.json"
         ],
         "retrieval_date": "2026-11-23",
         "reviewer": null,
@@ -1222,6 +1216,58 @@
         "prediction": false,
         "redistribution": false,
         "commercial_use": false
+      }
+    },
+    "openfootball_football_txt": {
+      "enabled": true,
+      "rights_status": "CC0_1_0_REPOSITORY_LICENSE_VERIFIED_PER_ENTRY",
+      "status": "QUARANTINE_ONLY",
+      "approved_use_scope": "Only configured Football.TXT candidate files whose upstream repository licence is verified as CC0-1.0 may be collected and retained in the separate candidate quarantine for technical/quality evaluation. No canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved.",
+      "notes": "Separate source from OpenFootball football.json. GitHub repository metadata for the currently configured openfootball/europe repository reports CC0-1.0; the catalogue independently requires licence = CC0-1.0 on every entry. The openfootball/world repository is not currently configured; any future entry must receive a separate licence review. The workflow writes only to data/candidates/openfootball_text. Candidate rows remain unverified and are not model-ready. The 24 November 2026 candidate run (45456692774) preceded the dedicated source-ID gate and did not record a source_permissions snapshot; the configured repository licence was independently verified as CC0-1.0. The dedicated gate and permission snapshot apply to subsequent runs.",
+      "activity_permissions": {
+        "discovery": true,
+        "technical_evaluation": true,
+        "quarantine_retention": true,
+        "collection_retention": false,
+        "canonical_ingestion": false,
+        "analytics": false,
+        "training": false,
+        "evaluation": false,
+        "prediction": false,
+        "redistribution": false,
+        "commercial_use": false
+      },
+      "model_readiness": {
+        "training": false,
+        "prediction": false
+      },
+      "source_register": {
+        "source_family": "OpenFootball Football.TXT candidate repositories",
+        "publisher_operator": "OpenFootball project contributors",
+        "canonical_source_url": "https://github.com/openfootball/europe",
+        "data_categories": [
+          "fixtures",
+          "results"
+        ],
+        "competitions_covered": [
+          "2026/27 French Ligue 1",
+          "2026/27 Netherlands Eredivisie",
+          "2026/27 Portuguese Primeira Liga",
+          "2026/27 Scottish Premiership",
+          "2026/27 Turkey Süper Lig"
+        ],
+        "access_method": "Keyless public Git clone with sparse checkout of allow-listed .txt files; no HTML scraping",
+        "public_access_evidence": [
+          "https://github.com/openfootball/europe",
+          "https://api.github.com/repos/openfootball/europe"
+        ],
+        "retrieval_date": "2026-11-24",
+        "reviewer": null,
+        "review_date": "2026-11-24",
+        "next_review_trigger": "Each scheduled collection; any catalogue entry, repository, ref, file path, licence metadata or upstream lineage change",
+        "raw_evidence_location": "GitHub Actions run 45456692774 artifact openfootball-text-candidates-45456692774",
+        "retrieval_timestamp_utc": null,
+        "payload_sha256": null
       }
     }
   },

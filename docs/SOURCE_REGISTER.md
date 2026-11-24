@@ -16,6 +16,13 @@ Last reviewed: 2026-11-24
 
 Current OpenFooty policy: public accessibility alone is not permission. Source-specific activity permissions and lifecycle status govern each operation; the source register and v2 capability matrix are authoritative. See [Public Access and Data Rights Policy](PUBLIC_ACCESSIBILITY_COLLECTION_POLICY.md) and [Source Controls](SOURCE_CONTROL.md).
 
+## Current OpenFootball source boundaries — 24 November 2026
+
+- `openfootball` refers only to the `openfootball/football.json` dataset. It is CC0 1.0 and has the explicitly approved private internal model-use scope recorded in the source controls.
+- `openfootball_football_txt` refers only to the configured Football.TXT candidates from `openfootball/europe`. Its repository licence is verified as CC0-1.0 and each catalogue entry is checked; `openfootball/world` is not currently configured and would require a separate licence review. Permission is limited to collection/retention in candidate quarantine; no canonical ingestion, analytics, training, evaluation or prediction is approved.
+- These are separate source IDs and permission records, despite sharing the OpenFootball project family. They are not independent corroborating providers. Do not inherit JSON model permissions for Football.TXT or treat the candidate rows as model-ready.
+- The latest Football.TXT candidate run (24 November 2026, Actions run [#45456692774](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45456692774)) collected five candidates: 1,422 fixtures and 248 results. The files remain stale against the 14-day threshold and require independent quality/schedule validation.
+
 Historical source reviews below preserve evidence and publisher statements recorded at their review dates. Any earlier project statement granting blanket private use is superseded by the 23 November 2026 Data Access & Rights Handling Guideline and the current activity-specific policy. Historical recommendations remain relevant unless a source-specific permission is now documented.
 
 Historical source reviews below preserve evidence and publisher statements recorded at their review dates. Any earlier blanket-private-use recommendation is superseded by the 23 November 2026 Data Access & Rights Handling Guideline: public accessibility alone is not permission. Current activity decisions are governed by the source-specific permissions in config/source_controls.json. Global/per-source switches remain retrieval controls, not rights grants.
@@ -46,6 +53,8 @@ Historical source reviews below preserve evidence and publisher statements recor
 
 ## Candidate A — OpenFootball public-domain datasets
 
+> Historical combined discovery entry. Current permissions are split into `openfootball` (football.json; private model-use scope) and `openfootball_football_txt` (Football.TXT; quarantine-only). Do not infer rights or model readiness across these separate source IDs.
+
 - Repositories: https://github.com/openfootball/football.json, https://github.com/openfootball/england, https://github.com/openfootball/espana, https://github.com/openfootball/europe, https://github.com/openfootball/world, https://github.com/openfootball/worldcup
 - License evidence: the project describes its football datasets as public domain / CC0-1.0.
 - Format: static JSON and Football.TXT files hosted in public Git repositories; no sports API key required.
@@ -58,7 +67,7 @@ Historical source reviews below preserve evidence and publisher statements recor
 - **Freshness failure:** the retrieved artifact's latest completed result in every competition was 2026-09-20, although it was retrieved on 2026-11-17. There were 447 fixtures dated before 2026-11-17 without result rows. GitHub commit history for all eight configured JSON files shows the latest update at 2026-09-22 09:33:49 UTC. A successful fetch therefore does not mean the source is current.
 - **Not yet `validated` or `active`:** repeated fresh collections, source-update monitoring, and independent identity/coverage corroboration remain outstanding. Keep the 21-day result-age audit warning visible. Do not use stale or uncorroborated results as current prediction inputs. Do not describe standings, match statistics, injuries, or unconfigured competitions as supported by this adapter.
 
-### OpenFootball regional Football.TXT extension — parser-tested candidates, freshness held
+### OpenFootball regional Football.TXT extension — separate source ID, quarantine-only, freshness held
 
 - A separate multi-repository collector and Football.TXT parser were merged in PR #112 (commit `a149a65f`). The candidate catalogue now includes five 2026/27 files: France Ligue 1, Netherlands Eredivisie, Portugal Primeira Liga, Scotland Premiership and Türkiye Süper Lig.
 - Three files duplicate competitions already represented in the existing eight-file JSON catalogue. Only Scotland and Türkiye increase unique target competition coverage. All five remain in the same OpenFootball source family; they are not independent corroboration.

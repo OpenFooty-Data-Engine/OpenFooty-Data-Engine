@@ -144,7 +144,7 @@ def test_matrix_schema_metadata_and_nested_field_types():
     matrix = load_strict_json(MATRIX_PATH)
     assert matrix["schema_version"] == 2
     assert matrix["milestone"] == "P1"
-    assert matrix["baseline_ref"] == "fix/activity-specific-source-permissions-630"
+    assert matrix["baseline_ref"] == "main"
     assert len(matrix["baseline_commit"]) == 40
     assert isinstance(matrix["generated_at_utc"], str)
     assert matrix["global_safety_rules"]
@@ -208,3 +208,25 @@ def test_sportsapipro_is_quarantine_only_and_cannot_be_promoted():
     assert operation_is_allowed("sportsapipro", "quarantine_collection", path=CONTROLS_PATH)
     assert not operation_is_allowed("sportsapipro", "training", path=CONTROLS_PATH)
     assert not operation_is_allowed("sportsapipro", "prediction", path=CONTROLS_PATH)
+
+
+def test_openfootball_football_txt_is_separate_quarantine_only_matrix_entry():
+    controls = load_strict_json(CONTROLS_PATH)
+    matrix = load_strict_json(MATRIX_PATH)
+    source = controls["sources"]["openfootball_football_txt"]
+    row = next(item for item in matrix["sources"] if item["source_id"] == "openfootball_football_txt")
+    assert source["status"] == "QUARANTINE_ONLY"
+    assert source["activity_permissions"]["quarantine_retention"] is True
+    assert source["activity_permissions"]["canonical_ingestion"] is False
+    assert source["model_readiness"] == {"training": False, "prediction": False}
+    assert source["source_register"]["public_access_evidence"] == [
+        "https://github.com/openfootball/europe",
+        "https://api.github.com/repos/openfootball/europe",
+    ]
+    assert row["control"]["rights_status"] == "CC0_1_0_REPOSITORY_LICENSE_VERIFIED_PER_ENTRY"
+    assert row["model_use"]["training"] == "NOT_AUTHORIZED"
+    assert row["model_use"]["evaluation"] == "NOT_AUTHORIZED"
+    assert row["model_use"]["prediction"] == "NOT_AUTHORIZED"
+    json_source = controls["sources"]["openfootball"]
+    assert "football.json" in json_source["source_register"]["source_family"]
+    assert "Football.TXT" not in json_source["source_register"]["source_family"]

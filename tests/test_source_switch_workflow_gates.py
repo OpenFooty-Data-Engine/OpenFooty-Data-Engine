@@ -204,7 +204,7 @@ def test_openfootball_collection_checks_global_and_individual_switch_before_netw
 def test_openfootball_cli_collection_commands_enforce_runtime_source_switch() -> None:
     cli = (ROOT / "src" / "openfooty" / "cli.py").read_text(encoding="utf-8")
     assert 'require_source_operation("openfootball", "collection")' in cli
-    assert 'require_source_operation("openfootball", "quarantine_collection")' in cli
+    assert 'require_source_operation("openfootball", "quarantine_collection")' not in cli
 
 
 def test_openfootball_source_is_registered_in_both_controls_and_capability_matrix() -> None:
@@ -480,3 +480,17 @@ def test_11footy_workflow_writes_machine_readable_signature_evidence():
     assert "signature_verification.json" in workflow
     assert "signer_identity_independently_authenticated" in workflow
     assert "VALID_AGAINST_PUBLISHER_DECLARED_KEY_UNTRUSTED_IDENTITY" in workflow
+
+
+def test_football_txt_collector_uses_its_own_source_permission_gate():
+    cli = (ROOT / "src" / "openfooty" / "cli.py").read_text(encoding="utf-8")
+    start = cli.index('elif args.command == "collect-openfootball-text":')
+    end = cli.index('elif args.command == "derive-performance":', start)
+    block = cli[start:end]
+    assert 'require_source_operation("openfootball_football_txt", "quarantine_collection")' in block
+    assert 'require_source_operation("openfootball", "quarantine_collection")' not in block
+    assert 'source_permission_snapshot("openfootball_football_txt")' in block
+    workflow = _workflow("football_txt_qualification.yml")
+    assert "collect-openfootball-text" in workflow
+    switch = _workflow("manual-source-switch.yml")
+    assert "- openfootball_football_txt" in switch

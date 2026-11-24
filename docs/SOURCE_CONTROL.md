@@ -6,7 +6,7 @@ Public accessibility alone does not grant permission. Source retrieval switches 
 
 ## What the switches do
 
-- The global master switch and each source's ON/OFF switch gate **new network retrieval**. Offline local-file audits use the separate `local_audit` operation and do not require a network switch, but still require the source's technical-evaluation permission and lifecycle status.
+- The global master switch and each source's ON/OFF switch gate **new network retrieval**. Offline local-file audits use the separate `local_audit` operation and do not require a network switch, but still require the source's technical-evaluation permission and lifecycle status. OpenFootball football.json (`openfootball`) and Football.TXT (`openfootball_football_txt`) are separately registered sources; permissions never inherit across repository families or formats.
 - Turning a source OFF does not erase retained data or automatically revoke a separately approved offline activity.
 - Turning a source ON does not grant collection, retention, canonical-ingestion, model-use or redistribution rights.
 - A source operation must pass both the retrieval switch (when it makes network requests) and the matching activity permission/status gate.
