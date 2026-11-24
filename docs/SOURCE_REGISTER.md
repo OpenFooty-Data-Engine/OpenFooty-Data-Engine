@@ -2,6 +2,16 @@
 
 # Public Source Register
 
+## 25 November 2026 — OpenLigaDB retired for new collection
+
+**Operational decision: source switch OFF.** OpenLigaDB is no longer a new-collection or primary-feed candidate. The 24 November live integrity audit returned 1,492 observations across seven non-empty endpoints, but La Liga returned an empty current-season endpoint; 542 rows lacked local timezone metadata; and the project has recorded material team-identity, kickoff, result and lifecycle discrepancies. Its community-entered, non-editorially-reviewed records have required repeated manual reconciliation and feature overlays. This is not a suitable daily primary fixture feed.
+
+Preserve all historical raw observations, provider IDs, payload hashes, correction manifests and model-feature overlays unchanged for audit. The OFF switch blocks new retrieval only; it does not delete or invalidate retained data. Do not continue Issue #115 as the active project priority, wait for future DFL schedule releases, or block source replacement on a maintainer response.
+
+**Replacement path:** ESPN is the current strongest candidate. Its 24 November qualification compared 40 fixtures across five competitions with official schedules: 40/40 ordered team pairings and 40/40 kickoff instants matched. The adapter is already configured for those five competitions and runs as a separate daily seven-day quarantine collector. This sample is not yet a full-season or full-lifecycle qualification; expand coverage and inspect natural scheduled artifacts before canonical promotion. OpenFootball remains a secondary reference with known freshness/time precision limits. SportsEvents24 and the SPL mirror remain narrow Saudi cross-checks, not broad primary feeds. Open-matchday is not independent because its published pipeline includes OpenLigaDB and other existing sources; LiveScoreFootball/worldcup26 remains unqualified because upstream lineage is unknown and prior date-accuracy checks failed.
+
+
+
 ## OpenLigaDB live multi-competition status — 24 November 2026
 
 - Live recheck: 1,492 rows across seven non-empty endpoints (PL 380, Bundesliga 306, 2. Bundesliga 306, UCL 144, UEL 144, UECL 108, World Cup 104); La Liga `la1` returned an empty array.
