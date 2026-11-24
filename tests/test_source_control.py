@@ -106,7 +106,7 @@ def test_permission_snapshot_reports_effective_private_use_for_public_source(tmp
     assert snapshot["activity_permissions"]["commercial_use"] is False
 
 
-def test_public_access_permission_does_not_override_operational_status_or_readiness(tmp_path):
+def test_public_access_overrides_lifecycle_and_model_readiness_for_private_use(tmp_path):
     path = make_config(
         tmp_path,
         status="TECHNICAL_TEST_ONLY",
@@ -115,9 +115,10 @@ def test_public_access_permission_does_not_override_operational_status_or_readin
         public_access_evidence=["https://public.example/fixtures"],
     )
     assert operation_is_allowed("example", "technical_evaluation", path=path)
-    assert not operation_is_allowed("example", "collection", path=path)
-    assert not operation_is_allowed("example", "training", path=path)
-    assert not operation_is_allowed("example", "prediction", path=path)
+    assert operation_is_allowed("example", "collection", path=path)
+    assert operation_is_allowed("example", "canonical_ingestion", path=path)
+    assert operation_is_allowed("example", "training", path=path)
+    assert operation_is_allowed("example", "prediction", path=path)
 
 
 def test_collection_approval_is_separate_from_downstream_model_use(tmp_path):
