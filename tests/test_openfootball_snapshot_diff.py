@@ -300,3 +300,15 @@ def test_build_snapshot_rejects_conflicting_latest_observations(tmp_path):
 
     with pytest.raises(ValueError, match="Conflicting latest"):
         build_snapshot(observations)
+
+def test_legacy_false_prediction_flag_does_not_block_public_snapshot_use(tmp_path):
+    observations = tmp_path / "observations"
+    envelope = _envelope("eng-pl", "fixture-legacy")
+    envelope["prediction_use_authorized"] = False
+    _write_envelope(observations, "legacy.json", envelope)
+
+    snapshot = build_snapshot(observations)
+
+    assert snapshot["fixture_count"] == 1
+    assert snapshot["prediction_use_authorized"] is True
+    assert snapshot["training_use_authorized"] is True
