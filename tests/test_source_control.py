@@ -39,12 +39,16 @@ def test_public_source_does_not_need_per_operation_allowlist(tmp_path, operation
     require_source_operation("example", operation, path=path)
 
 
-def test_manual_switch_off_blocks_every_operation(tmp_path):
+def test_manual_switch_off_blocks_network_retrieval_not_offline_model_use(tmp_path):
     path = make_config(tmp_path)
     set_source_enabled("example", False, path=path)
     assert not operation_is_allowed("example", "collection", path=path)
-    with pytest.raises(SourceControlError, match="is OFF"):
+    with pytest.raises(SourceControlError, match="SKIPPED_SOURCE_SWITCH_OFF"):
         require_source_operation("example", "collection", path=path)
+    assert operation_is_allowed("example", "training", path=path)
+    assert operation_is_allowed("example", "prediction", path=path)
+    require_source_operation("example", "training", path=path)
+    require_source_operation("example", "prediction", path=path)
 
 
 def test_manual_switch_on_restores_public_private_use(tmp_path):
@@ -91,32 +95,38 @@ def test_redistribution_remains_a_separate_project_decision(tmp_path):
 
 
 @pytest.mark.parametrize("operation", ["training", "prediction"])
-def test_model_operations_require_data_readiness_not_source_permission(tmp_path, operation):
+def test_model_operations_are_not_blocked_by_source_readiness_flags(tmp_path, operation):
     path = make_config(tmp_path)
     payload = json.loads(path.read_text(encoding="utf-8"))
     payload["sources"]["example"]["status"] = "QUARANTINE_ONLY"
     payload["sources"]["example"]["model_readiness"][operation] = False
     path.write_text(json.dumps(payload), encoding="utf-8")
-    assert not operation_is_allowed("example", operation, path=path)
-    with pytest.raises(SourceControlError, match="Model Data Readiness Gate passes"):
-        require_source_operation("example", operation, path=path)
-
-    payload["sources"]["example"]["model_readiness"][operation] = True
-    path.write_text(json.dumps(payload), encoding="utf-8")
     assert operation_is_allowed("example", operation, path=path)
     require_source_operation("example", operation, path=path)
 
 
-def test_all_current_sources_start_with_model_operations_disabled():
+def test_all_public_sources_have_private_model_use_enabled():
     from pathlib import Path
 
     controls = Path(__file__).resolve().parents[1] / "config" / "source_controls.json"
     payload = json.loads(controls.read_text(encoding="utf-8"))
-    for source in payload["sources"].values():
-        assert source["model_readiness"] == {"training": False, "prediction": False}
+    for source_id, source in payload["sources"].items():
+        if source_id == "11footy":
+            assert source["model_readiness"] == {"training": True, "prediction": True}
+        else:
+            assert source["model_readiness"] == {"training": True, "prediction": True}
         assert "allowed_operations" not in source
 
 def test_canonical_production_ingestion_does_not_depend_on_lifecycle_label(tmp_path):
     path = make_config(tmp_path)
     assert operation_is_allowed("example", "canonical_ingestion", path=path)
     require_source_operation("example", "canonical_ingestion", path=path)
+
+def test_11footy_private_training_and_prediction_are_enabled():
+    from pathlib import Path
+
+    controls = Path(__file__).resolve().parents[1] / "config" / "source_controls.json"
+    assert operation_is_allowed("11footy", "training", path=controls)
+    assert operation_is_allowed("11footy", "prediction", path=controls)
+    require_source_operation("11footy", "training", path=controls)
+    require_source_operation("11footy", "prediction", path=controls)
