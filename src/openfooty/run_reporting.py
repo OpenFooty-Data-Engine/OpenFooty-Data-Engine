@@ -99,6 +99,13 @@ def build_run_report(
             "records_held": _reported_count(item, "records_held"),
             "records_verified": _reported_count(item, "records_verified"),
             "records_stale": _reported_count(item, "records_stale"),
+            "source_files_attempted": _reported_count(item, "source_files_attempted"),
+            "source_files_succeeded": _reported_count(item, "source_files_succeeded"),
+            "source_files_failed": _reported_count(item, "source_files_failed"),
+            "fixture_records_observed": _reported_count(item, "fixture_records_observed"),
+            "result_records_observed": _reported_count(item, "result_records_observed"),
+            "team_records_observed": _reported_count(item, "team_records_observed"),
+            "raw_bytes_observed": _reported_count(item, "raw_bytes_observed"),
         })
     steps.sort(key=lambda item: item["step_id"])
 
@@ -144,6 +151,13 @@ def build_run_report(
             "records_held": _aggregate_count(steps, "records_held"),
             "records_verified": _aggregate_count(steps, "records_verified"),
             "records_stale": _aggregate_count(steps, "records_stale"),
+            "source_files_attempted": _aggregate_count(steps, "source_files_attempted"),
+            "source_files_succeeded": _aggregate_count(steps, "source_files_succeeded"),
+            "source_files_failed": _aggregate_count(steps, "source_files_failed"),
+            "fixture_records_observed": _aggregate_count(steps, "fixture_records_observed"),
+            "result_records_observed": _aggregate_count(steps, "result_records_observed"),
+            "team_records_observed": _aggregate_count(steps, "team_records_observed"),
+            "raw_bytes_observed": _aggregate_count(steps, "raw_bytes_observed"),
         },
         "limitations": [
             "A step marked skipped is not a successful empty collection.",
@@ -192,6 +206,13 @@ def render_run_markdown(report: dict[str, Any]) -> str:
         f"{_display_count(summary['records_held'])} held, "
         f"{_display_count(summary['records_verified'])} verified, "
         f"{_display_count(summary['records_stale'])} stale",
+        f"- Source files: {_display_count(summary['source_files_succeeded'])} read successfully, "
+        f"{_display_count(summary['source_files_failed'])} failed of "
+        f"{_display_count(summary['source_files_attempted'])} attempted",
+        f"- Observed records: {_display_count(summary['fixture_records_observed'])} fixtures, "
+        f"{_display_count(summary['result_records_observed'])} results, "
+        f"{_display_count(summary['team_records_observed'])} teams; "
+        f"raw bytes: {_display_count(summary['raw_bytes_observed'])}",
         f"- Evidence files: {summary['evidence_files_available']} available, "
         f"{summary['evidence_files_missing']} missing",
         "",
