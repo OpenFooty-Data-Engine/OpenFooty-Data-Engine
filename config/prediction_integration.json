@@ -4,6 +4,8 @@
   "on_demand_collection_enabled": false,
   "collection_handler_implemented": false,
   "prediction_use_authorized": true,
-  "eligible_sources": [],
-  "reason": "Public accessibility grants OpenFooty project permission for private model training, evaluation and prediction. The integration remains fail-closed because no source is model-ready or has training/prediction operations enabled, the on-demand collection handler is not implemented, and integration remains disabled. Enable only after the Model Data Readiness Gate passes for a source and the exact source operations and model_readiness flags are enabled."
+  "eligible_sources": [
+    "11footy"
+  ],
+  "reason": "Public accessibility grants blanket private model-use permission. 11footy private training/evaluation/prediction permission is enabled and its bounded EPL data passed structural checks and current-season reconciliation. The integration remains disabled only because the on-demand collection handler and prediction execution path are not implemented in this engine; this is an implementation gap, not a source permission hold. Use only validated historical/team-level records and row-level verified future fixtures. Preserve unknowns, source layers and the CC BY-NC non-commercial boundary."
 }
