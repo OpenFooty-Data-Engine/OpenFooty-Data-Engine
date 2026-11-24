@@ -23,7 +23,7 @@ CC0 is the repository's stated dedication. The project still preserves source UR
 | Eredivisie | `openfootball/europe` | `netherlands/2026-27_nl1.txt` | candidate |
 | Primeira Liga | `openfootball/europe` | `portugal/2026-27_pt1.txt` | candidate |
 | Scottish Premiership | `openfootball/europe` | `scotland/2026-27_sco1.txt` | candidate |
-| Süper Lig | `openfootball/europe` | `turkey/2026-27_tur1.txt` | candidate |
+| Süper Lig | `openfootball/europe` | `turkey/2026-27_tr1.txt` | candidate |
 
 These are additional Football.TXT files beyond the existing eight JSON catalogue entries. The new catalogue intentionally does not register older Kenya/Nigeria/MLS files as current 2026/27 seasons. They may be evaluated separately for historical use.
 
