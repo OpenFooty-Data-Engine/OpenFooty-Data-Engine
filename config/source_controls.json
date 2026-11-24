@@ -3,11 +3,11 @@
   "description": "Public accessibility is not, by itself, permission for collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use. Each activity requires source-specific evidence, upstream rights and an explicit activity permission. Discovery, technical evaluation, collection/retention, redistribution and downstream model use are separate decisions. Source switches gate new network retrieval only; they do not grant rights. Record-level quality checks preserve NULLs and conflicts.",
   "sources": {
     "11footy": {
-      "enabled": true,
+      "enabled": false,
       "rights_status": "CC_BY_NC_4_0_NOTICE_UPSTREAM_AUTHORITY_UNRESOLVED",
       "notes": "Publicly accessible release asset is available for private model training, evaluation and prediction under the project-owner blanket-permission policy; HELD/REJECTED/TECHNICAL_TEST_ONLY lifecycle labels are not permission blockers. EPL archive SHA-256 matches the publisher SHA256SUMS and GitHub release metadata; ZIP CRC and 26-table structural checks passed. The detached signature is valid against the Ed25519 key pinned in the publisher Vesta repository (SHA256:EVCaZvE/5gajykcbJc24NjdMRNi7N260ZDODL5549mA), but signer identity is not independently authenticated. The provenance-preserving parser now emits 9,880 match records with publisher-native IDs and per-row hashes; 9,600 played rows are historical training candidates, subject to feature-level leakage/quality review. All 280 scheduled rows require prediction review; the latest parse found 10 past-dated scheduled rows and 270 future rows, with zero prediction-ready rows pending fixture reconciliation. Upstream table/layer lineage remains unknown; only one public release is evidenced. Exclude player_absences and personal-data-heavy tables from initial model features. Public redistribution and commercial use remain separate from private model use.",
-      "status": "QUARANTINE_ONLY",
-      "approved_use_scope": "Bounded technical/integrity evaluation only. The repository displays a CC BY-NC 4.0 notice, but publisher authority over upstream records and table-level lineage remain unresolved. No production collection/retention, canonical ingestion, training, evaluation, prediction or redistribution is approved.",
+      "status": "TECHNICAL_TEST_ONLY",
+      "approved_use_scope": "Bounded technical/integrity evaluation only. The repository displays a CC BY-NC 4.0 notice, but publisher authority over upstream records and table-level lineage remain unresolved. The manual release-download switch is OFF; no new download, durable retention, canonical ingestion, training, evaluation, prediction or redistribution is approved.",
       "source_register": {
         "source_family": "11footy dataset",
         "publisher_operator": "fm-devlab / 11footy dataset maintainers",
@@ -266,11 +266,11 @@
       }
     },
     "open-matchday": {
-      "enabled": true,
+      "enabled": false,
       "rights_status": "NONCOMMERCIAL_COMPILATION_UPSTREAM_RIGHTS_REVIEW_REQUIRED",
       "notes": "Re-enabled under the project-owner rule: public accessibility = blanket permission for private collection, retention, analysis, internal canonical ingestion, model training, evaluation and prediction. Lifecycle labels are descriptive and do not block private use. The publisher index lists 75 competitions; all 17 configured project target folders match the live LEAGUE_INDEX.md at the audited publisher commit. Missing project targets remain Saudi Pro League, FIFA World Cup and AFCON 2027; Belgian Pro League remains excluded. Maximum two scheduled collection runs per ISO week. The collector retrieves only the publisher's public GitHub files and does not call upstream providers directly. Preserve upstream-source declarations as provenance metadata, not permission blockers. Current fixture snapshot (publisher commit 96677da89111985ef0b445ba45012b00d60d0490; 2026-11-24 daily refresh): 17 files, 3,410 rows, zero duplicate ordered date/home/away keys, zero blank time fields, and 215 explicit 00:00 placeholders (Ligue 1 62, Primeira Liga 63, Ligue 2 90). The previous 2026-11-23 aggregate screen counted 3,417 rows; seven past-date rows are absent from the current fixture-only files. Absence from a later fixture file does not prove completion, postponement or cancellation. CSV has no provider-native fixture ID, timezone identifier or explicit fixture status; publisher documents a fixed CET-1 time convention, so kickoff UTC must not be invented. Private downstream use is permitted by project policy, subject to row/feature-level identity, kickoff, freshness and lifecycle checks. The current collector only captures raw/normalized quarantine snapshots; it does not itself execute canonical ingestion, analytics, training or prediction. Public redistribution and commercial redistribution remain separate decisions.",
-      "status": "QUARANTINE_ONLY",
-      "approved_use_scope": "Bounded read-only technical evaluation and manual validation only. The compilation is described as informational/non-commercial and upstream provider terms continue to apply. No automated production collection, durable retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved. The 3. Liga snapshot remains technical-test-only; fixture dates/times beyond DFB-confirmed matchdays are provisional.",
+      "status": "TECHNICAL_TEST_ONLY",
+      "approved_use_scope": "Bounded read-only technical evaluation and manual validation only. The compilation is described as informational/non-commercial and upstream provider terms continue to apply. The scheduled collection switch is OFF. No automated production collection, durable retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved. The 3. Liga snapshot remains technical-test-only; fixture dates/times beyond DFB-confirmed matchdays are provisional.",
       "source_register": {
         "source_family": "Open-matchday mixed-upstream aggregator",
         "publisher_operator": "oladeeayo / open-matchday maintainers",
@@ -502,8 +502,8 @@
       "enabled": true,
       "rights_status": "PRIVATE_AUDIT_RETENTION_SCOPE_REVIEWED_UPSTREAM_LINEAGE_UNRESOLVED",
       "notes": "User explicitly instructed that OpenFooty must not contact SportsAPI Pro. Keep this source switch OFF with no external contact permitted. Do not send API requests, disclosure requests, follow-ups or other external requests unless the user gives specific explicit permission. Previously retained artifacts remain available for offline audit only.\nProject-owner instruction on 24 November 2026: use publicly accessible sources regardless of HELD/REJECTED lifecycle labels. The previous status-based hold and any earlier source-specific no-contact/permission gate are superseded for private project use. Keep manual/quota/technical access controls and model data-readiness checks.\n24 November 2026 project-owner instruction: public accessibility = blanket permission for private use. Previous rights/status note retained as historical metadata: PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER. Source switches gate new network retrieval only; offline model use is permitted. Use normal public access paths, respect technical limits, and preserve record-level uncertainty.",
-      "status": "HELD",
-      "approved_use_scope": "Bounded qualification and private internal audit/quarantine retention only, as documented by the provider terms. Upstream provider identities remain unresolved; no canonical ingestion, analytics, training, evaluation, prediction or public redistribution is approved.",
+      "status": "QUARANTINE_ONLY",
+      "approved_use_scope": "Bounded technical evaluation and private internal audit/quarantine retention only. The provider terms permit private audit retention within the stated request limits; upstream provider identity and data lineage remain unresolved. No canonical ingestion, analytics, training, evaluation, prediction or public redistribution is approved.",
       "source_register": {
         "source_family": "SportsAPI Pro aggregator",
         "publisher_operator": "SportsAPI Pro",
@@ -1018,7 +1018,7 @@
       }
     },
     "sportsevents24": {
-      "enabled": true,
+      "enabled": false,
       "rights_status": "UPSTREAM_LINEAGE_AND_AUTOMATION_RIGHTS_UNRESOLVED",
       "status": "HELD",
       "approved_use_scope": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity.",
@@ -1068,7 +1068,7 @@
       }
     },
     "espn": {
-      "enabled": true,
+      "enabled": false,
       "rights_status": "SITE_TERMS_AND_AUTOMATED_ACCESS_SCOPE_UNVERIFIED",
       "notes": "Public scoreboard API; bounded official-schedule checks passed for 2026/27 Premier League (10/10 fixtures and kickoffs), Ligue 1 (5/5) and Primeira Liga (4/4). Only these three competition slugs are enabled in the adapter. Bundesliga is excluded after the sample did not reconcile to the official matchday window; LaLiga timestamps require timezone clarification; Serie A has a kickoff conflict; Eredivisie, Scottish Premiership and Saudi Pro League remain unverified. Explicit scheduled and full-time status values were observed; postponed/cancelled lifecycle coverage has not yet been independently validated. Quarantine report only; no canonical ingestion, training or prediction.\n24 November 2026 project-owner instruction: public accessibility = blanket permission for private use. Previous rights/status note retained as historical metadata: PROJECT_POLICY_PERMITS_PRIVATE_MODEL_USE; COMPETITION_SCOPED_DATA_QUALITY_PENDING. Source switches gate new network retrieval only; offline model use is permitted. Use normal public access paths, respect technical limits, and preserve record-level uncertainty.",
       "status": "HELD",
@@ -1121,7 +1121,7 @@
       }
     },
     "spl-fantasy-mirror": {
-      "enabled": true,
+      "enabled": false,
       "rights_status": "UPSTREAM_SOURCE_RIGHTS_UNRESOLVED",
       "status": "HELD",
       "approved_use_scope": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity.",
