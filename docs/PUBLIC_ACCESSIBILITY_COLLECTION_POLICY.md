@@ -39,13 +39,13 @@ Public accessibility supplies the project's blanket private-use permission. It d
 | HELD | Specific source, endpoint, competition or records are held for a technical, identity, freshness or data-quality issue |
 | REJECTED | Source fails a project constraint (for example, a paid-key requirement) or has no usable public access route |
 
-Lifecycle state is an operational and data-quality control, not a separate private-use licence test. A source may be publicly usable under the project rule while its records remain held because they are stale, incomplete, ambiguous or technically inaccessible.
+Lifecycle labels are descriptive metadata and do not block private use of publicly accessible material. HELD, REJECTED, QUARANTINE_ONLY and TECHNICAL_TEST_ONLY labels are not private-use permission gates. Technical access restrictions still block retrieval where they prevent access; record-level quality determines which observations/features are usable.
 
 ## Machine-enforced controls
 
-The authoritative registry is `config/source_controls.json` (schema v2). Activity permissions document the project's intended use scope; they must not be interpreted as requiring a separate publisher licence for private internal use where the material is publicly accessible. Source ON/OFF switches control new network retrieval, not rights.
+The authoritative registry is `config/source_controls.json` (schema v2). Activity permission maps and model_readiness flags are informational compatibility/reporting metadata, not private-use gates. Public accessibility supplies blanket private-use permission. Source ON/OFF switches control new network retrieval only; they do not block offline use of retained data.
 
-Model readiness and record-level quality remain additional gates. Training/prediction must not use rows marked held, stale, conflicting, incomplete or leakage-prone. A source-level permission does not make every row prediction-ready.
+Model_readiness is informational metadata, not a permission gate. Training/prediction must still exclude rows/features that fail identity, freshness, lifecycle, completeness, leakage or other record-level quality checks. A source-level permission does not make every row prediction-ready.
 
 ## Public redistribution and commercial use
 
