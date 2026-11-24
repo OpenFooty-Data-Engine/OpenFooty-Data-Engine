@@ -3322,7 +3322,7 @@
     },
     {
       "source_id": "openplay_event_dataset",
-      "source_type": "research_dataset",
+      "source_type": "historical_event_dataset",
       "control": {
         "enabled": false,
         "status": "TECHNICAL_TEST_ONLY",
@@ -3519,9 +3519,7 @@
         "https://github.com/nlbair/openplay/releases/download/data-v0.1.0/known_gaps.csv",
         "https://github.com/nlbair/openplay/releases/download/data-v0.1.0/data_issues.csv",
         "https://raw.githubusercontent.com/nlbair/openplay/main/DATA_DICTIONARY.md"
-      ],
-      "name": "OpenPlay Historical Event Dataset (Noah Bair)",
-      "source_family": "OpenPlay public historical event/statistics dataset"
+      ]
     }
   ],
   "global_safety_rules": [
