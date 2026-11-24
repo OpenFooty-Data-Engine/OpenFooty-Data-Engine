@@ -104,8 +104,8 @@ jobs:
         if: steps.source_gate.outputs.enabled == 'true'
         id: signature
         env:
-          SIGNER_PUBLIC_KEY: \${{ vars.FOOTY_11FOOTY_SIGNER_PUBLIC_KEY }}
-          SIGNER_IDENTITY: \${{ vars.FOOTY_11FOOTY_SIGNER_IDENTITY }}
+          SIGNER_PUBLIC_KEY: ${{ vars.FOOTY_11FOOTY_SIGNER_PUBLIC_KEY }}
+          SIGNER_IDENTITY: ${{ vars.FOOTY_11FOOTY_SIGNER_IDENTITY }}
         run: |
           set -euo pipefail
           if [ -n "$SIGNER_PUBLIC_KEY" ] && [ -n "$SIGNER_IDENTITY" ]; then
