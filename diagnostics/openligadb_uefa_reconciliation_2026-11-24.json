@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "report_type": "openligadb_uefa_reconciliation",
+  "generated_at_utc": "2026-11-24T09:15:00Z",
+  "snapshot": {
+    "artifact_id": 14871689885,
+    "total_rows": 1276,
+    "competitions": 6,
+    "source": "OpenLigaDB"
+  },
+  "champions_league": {
+    "wrong_shortcut": "ucl2026",
+    "wrong_shortcut_rows": 32,
+    "wrong_shortcut_dates": [
+      "2026-09-08"
+    ],
+    "correct_shortcut": "ucl",
+    "live_rows": 144,
+    "unique_match_ids": 144,
+    "duplicate_match_ids": 0,
+    "completed_rows": 72,
+    "upcoming_rows": 72,
+    "observed_shortcut": "ucl",
+    "min_kickoff_date": "2026-09-08",
+    "max_kickoff_date": "2027-01-27",
+    "expected_league_phase_matches": 144,
+    "missing_coverage": 0,
+    "interpretation": "Correcting the collector shortcut from ucl2026 to ucl restores all 144 unique league-phase fixtures, including 72 upcoming fixtures. No fixture is inferred or fabricated."
+  },
+  "matches": [
+    {
+      "source_event_id": "87412",
+      "competition": "ucl",
+      "home_team": "Viking",
+      "away_team": "FC Bayern München",
+      "raw_half_time_rows": [
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "raw_after_90": [
+        [
+          3,
+          3
+        ]
+      ],
+      "adjudicated_half_time": [
+        2,
+        0
+      ],
+      "full_time": [
+        3,
+        3
+      ],
+      "evidence": [
+        "https://datencenter.dfb.de/en/data-center/champions-league/2026-2027/2/2429676",
+        "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-uefa-champions-league-all-the-league-phase-fixtures-a/"
+      ],
+      "raw_preserved": true
+    },
+    {
+      "source_event_id": "87778",
+      "competition": "uel2026",
+      "home_team": "AZ Alkmaar",
+      "away_team": "Hapoel Beer-Sheva",
+      "raw_half_time_rows": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "raw_after_90": [
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "adjudicated_half_time": [
+        0,
+        0
+      ],
+      "adjudicated_full_time": [
+        2,
+        1
+      ],
+      "evidence": [
+        "https://www.uefa.com/uefaeuropaleague/news/02a8-2174cafa5bb6-82bbc20c9b92-1000--2026-27-uefa-europa-league-all-the-league-phase-fixtures-and-results/",
+        "https://www.uefa.com/uefaeuropaleague/news/02aa-21d5fae639b5-76054eaabd62-1000--europa-league-matchday-2-highlights-and-round-up-benfica-/"
+      ],
+      "raw_preserved": true
+    },
+    {
+      "source_event_id": "88290",
+      "competition": "uecl2026",
+      "home_team": "Brighton & Hove Albion F.C.",
+      "away_team": "FK Kauno Žalgiris",
+      "raw_half_time_rows": [
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "raw_after_90": [
+        [
+          4,
+          0
+        ]
+      ],
+      "adjudicated_half_time": [
+        2,
+        0
+      ],
+      "full_time": [
+        4,
+        0
+      ],
+      "evidence": [
+        "https://www.uefa.com/uefaconferenceleague/news/02a8-2174cb200f25-b94693ddff4e-1000--2026-27-conference-league-league-phase-fixtures/",
+        "https://www.skysports.com/football/brighton-and-hove-albion-vs-kauno-zalgiris/7574650310034865232"
+      ],
+      "raw_preserved": true
+    }
+  ],
+  "outstanding": {
+    "laliga_actual_kickoffs_verified": 77,
+    "laliga_schedule_only": 6,
+    "laliga_actual_kickoffs_unverified": 163,
+    "bl2_exact_kickoffs_verified": 162,
+    "bl2_pending_exact_kickoffs": 144,
+    "ucl_future_fixtures_present": 72,
+    "laliga_rows_without_any_kickoff_evidence": 157,
+    "ucl_expected_fixtures": 144,
+    "ucl_missing_fixtures": 0
+  },
+  "handling": "Separate model_feature_* adjudications only; raw OpenLigaDB observations remain unchanged."
+}

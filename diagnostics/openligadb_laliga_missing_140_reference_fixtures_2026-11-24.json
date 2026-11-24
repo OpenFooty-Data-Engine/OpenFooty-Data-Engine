@@ -1,0 +1,1306 @@
+{
+  "schema_version": 1,
+  "report_type": "openligadb_laliga_missing_roster_fixture_reconciliation",
+  "generated_at_utc": "2026-11-24T09:30:00Z",
+  "reference": {
+    "repository": "openfootball/espana",
+    "path": "2026-27/1-liga.txt",
+    "blob_sha": "6cf146e62dc3aed1ad202b98b864a5007394ee7c",
+    "license": "CC0 1.0 Universal",
+    "url": "https://github.com/openfootball/espana/blob/master/2026-27/1-liga.txt"
+  },
+  "reference_counts": {
+    "fixtures": 380,
+    "unique_ordered_pairings": 380,
+    "teams": 20,
+    "explicit_kickoff_times": 87
+  },
+  "openligadb_roster_context": {
+    "provider_rows": 380,
+    "shared_teams": 16,
+    "shared_ordered_pairings": 240,
+    "foreign_team_names": [
+      "AFC Ajax",
+      "AZ Alkmaar",
+      "Excelsior Rotterdam",
+      "SC Cambuur"
+    ],
+    "missing_reference_team_names": [
+      "Club Atlético de Madrid",
+      "FC Barcelona",
+      "Athletic Club",
+      "CA Osasuna"
+    ]
+  },
+  "missing_reference_fixtures": {
+    "count": 140,
+    "explicit_kickoff_times": 32,
+    "fixtures": [
+      {
+        "line": 19,
+        "date": "2026-08-19",
+        "kickoff_local": "21:00",
+        "home_team": "Club Atlético de Madrid",
+        "away_team": "Málaga CF",
+        "home_key": "club atletico de madrid",
+        "away_key": "malaga cf"
+      },
+      {
+        "line": 28,
+        "date": "2026-08-22",
+        "kickoff_local": "17:00",
+        "home_team": "Athletic Club",
+        "away_team": "Sevilla FC",
+        "home_key": "athletic club",
+        "away_key": "sevilla fc"
+      },
+      {
+        "line": 32,
+        "date": "2026-08-23",
+        "kickoff_local": "17:00",
+        "home_team": "Club Atlético de Madrid",
+        "away_team": "Villarreal CF",
+        "home_key": "club atletico de madrid",
+        "away_key": "villarreal cf"
+      },
+      {
+        "line": 34,
+        "date": "2026-08-23",
+        "kickoff_local": "21:30",
+        "home_team": "Elche CF",
+        "away_team": "FC Barcelona",
+        "home_key": "elche cf",
+        "away_key": "fc barcelona"
+      },
+      {
+        "line": 36,
+        "date": "2026-08-24",
+        "kickoff_local": "19:30",
+        "home_team": "CA Osasuna",
+        "away_team": "Levante UD",
+        "home_key": "ca osasuna",
+        "away_key": "levante ud"
+      },
+      {
+        "line": 46,
+        "date": "2026-08-27",
+        "kickoff_local": "20:30",
+        "home_team": "RC Celta de Vigo",
+        "away_team": "CA Osasuna",
+        "home_key": "rc celta de vigo",
+        "away_key": "ca osasuna"
+      },
+      {
+        "line": 47,
+        "date": "2026-08-27",
+        "kickoff_local": "21:00",
+        "home_team": "FC Barcelona",
+        "away_team": "Athletic Club",
+        "home_key": "fc barcelona",
+        "away_key": "athletic club"
+      },
+      {
+        "line": 57,
+        "date": "2026-08-29",
+        "kickoff_local": "21:30",
+        "home_team": "Sevilla FC",
+        "away_team": "Club Atlético de Madrid",
+        "home_key": "sevilla fc",
+        "away_key": "club atletico de madrid"
+      },
+      {
+        "line": 61,
+        "date": "2026-08-30",
+        "kickoff_local": "21:30",
+        "home_team": "RC Celta de Vigo",
+        "away_team": "Athletic Club",
+        "home_key": "rc celta de vigo",
+        "away_key": "athletic club"
+      },
+      {
+        "line": 63,
+        "date": "2026-08-31",
+        "kickoff_local": "19:30",
+        "home_team": "CA Osasuna",
+        "away_team": "Getafe CF",
+        "home_key": "ca osasuna",
+        "away_key": "getafe cf"
+      },
+      {
+        "line": 64,
+        "date": "2026-08-31",
+        "kickoff_local": "21:30",
+        "home_team": "FC Barcelona",
+        "away_team": "Rayo Vallecano de Madrid",
+        "home_key": "fc barcelona",
+        "away_key": "rayo vallecano de madrid"
+      },
+      {
+        "line": 76,
+        "date": "2026-09-05",
+        "kickoff_local": "16:15",
+        "home_team": "Athletic Club",
+        "away_team": "Club Atlético de Madrid",
+        "home_key": "athletic club",
+        "away_key": "club atletico de madrid"
+      },
+      {
+        "line": 80,
+        "date": "2026-09-06",
+        "kickoff_local": "16:15",
+        "home_team": "Valencia CF",
+        "away_team": "FC Barcelona",
+        "home_key": "valencia cf",
+        "away_key": "fc barcelona"
+      },
+      {
+        "line": 81,
+        "date": "2026-09-06",
+        "kickoff_local": "18:30",
+        "home_team": "Deportivo Alavés",
+        "away_team": "CA Osasuna",
+        "home_key": "deportivo alaves",
+        "away_key": "ca osasuna"
+      },
+      {
+        "line": 94,
+        "date": "2026-09-12",
+        "kickoff_local": "16:15",
+        "home_team": "CA Osasuna",
+        "away_team": "RCD Espanyol de Barcelona",
+        "home_key": "ca osasuna",
+        "away_key": "rcd espanyol de barcelona"
+      },
+      {
+        "line": 95,
+        "date": "2026-09-12",
+        "kickoff_local": "18:30",
+        "home_team": "Athletic Club",
+        "away_team": "Elche CF",
+        "home_key": "athletic club",
+        "away_key": "elche cf"
+      },
+      {
+        "line": 99,
+        "date": "2026-09-13",
+        "kickoff_local": "16:15",
+        "home_team": "Levante UD",
+        "away_team": "FC Barcelona",
+        "home_key": "levante ud",
+        "away_key": "fc barcelona"
+      },
+      {
+        "line": 101,
+        "date": "2026-09-13",
+        "kickoff_local": "21:00",
+        "home_team": "Real Sociedad de Fútbol",
+        "away_team": "Club Atlético de Madrid",
+        "home_key": "real sociedad de futbol",
+        "away_key": "club atletico de madrid"
+      },
+      {
+        "line": 113,
+        "date": "2026-09-16",
+        "kickoff_local": null,
+        "home_team": "Club Atlético de Madrid",
+        "away_team": "CA Osasuna",
+        "home_key": "club atletico de madrid",
+        "away_key": "ca osasuna"
+      },
+      {
+        "line": 114,
+        "date": "2026-09-16",
+        "kickoff_local": "21:30",
+        "home_team": "FC Barcelona",
+        "away_team": "Real Racing Club de Santander",
+        "home_key": "fc barcelona",
+        "away_key": "real racing club de santander"
+      },
+      {
+        "line": 124,
+        "date": "2026-09-19",
+        "kickoff_local": "14:00",
+        "home_team": "CA Osasuna",
+        "away_team": "Rayo Vallecano de Madrid",
+        "home_key": "ca osasuna",
+        "away_key": "rayo vallecano de madrid"
+      },
+      {
+        "line": 125,
+        "date": "2026-09-19",
+        "kickoff_local": "16:15",
+        "home_team": "Athletic Club",
+        "away_team": "Deportivo Alavés",
+        "home_key": "athletic club",
+        "away_key": "deportivo alaves"
+      },
+      {
+        "line": 127,
+        "date": "2026-09-19",
+        "kickoff_local": "21:00",
+        "home_team": "Sevilla FC",
+        "away_team": "FC Barcelona",
+        "home_key": "sevilla fc",
+        "away_key": "fc barcelona"
+      },
+      {
+        "line": 130,
+        "date": "2026-09-20",
+        "kickoff_local": "16:15",
+        "home_team": "Club Atlético de Madrid",
+        "away_team": "Real Madrid CF",
+        "home_key": "club atletico de madrid",
+        "away_key": "real madrid cf"
+      },
+      {
+        "line": 140,
+        "date": "2026-10-10",
+        "kickoff_local": "14:00",
+        "home_team": "Rayo Vallecano de Madrid",
+        "away_team": "Athletic Club",
+        "home_key": "rayo vallecano de madrid",
+        "away_key": "athletic club"
+      },
+      {
+        "line": 141,
+        "date": "2026-10-10",
+        "kickoff_local": "16:15",
+        "home_team": "Deportivo Alavés",
+        "away_team": "Club Atlético de Madrid",
+        "home_key": "deportivo alaves",
+        "away_key": "club atletico de madrid"
+      },
+      {
+        "line": 142,
+        "date": "2026-10-10",
+        "kickoff_local": "18:30",
+        "home_team": "FC Barcelona",
+        "away_team": "Getafe CF",
+        "home_key": "fc barcelona",
+        "away_key": "getafe cf"
+      },
+      {
+        "line": 147,
+        "date": "2026-10-11",
+        "kickoff_local": "18:30",
+        "home_team": "Real Betis Balompié",
+        "away_team": "CA Osasuna",
+        "home_key": "real betis balompie",
+        "away_key": "ca osasuna"
+      },
+      {
+        "line": 157,
+        "date": "2026-10-17",
+        "kickoff_local": "14:00",
+        "home_team": "RCD Espanyol de Barcelona",
+        "away_team": "Club Atlético de Madrid",
+        "home_key": "rcd espanyol de barcelona",
+        "away_key": "club atletico de madrid"
+      },
+      {
+        "line": 159,
+        "date": "2026-10-17",
+        "kickoff_local": "18:30",
+        "home_team": "Real Betis Balompié",
+        "away_team": "FC Barcelona",
+        "home_key": "real betis balompie",
+        "away_key": "fc barcelona"
+      },
+      {
+        "line": 160,
+        "date": "2026-10-17",
+        "kickoff_local": "21:00",
+        "home_team": "Valencia CF",
+        "away_team": "Athletic Club",
+        "home_key": "valencia cf",
+        "away_key": "athletic club"
+      },
+      {
+        "line": 162,
+        "date": "2026-10-18",
+        "kickoff_local": "14:00",
+        "home_team": "CA Osasuna",
+        "away_team": "Real Racing Club de Santander",
+        "home_key": "ca osasuna",
+        "away_key": "real racing club de santander"
+      },
+      {
+        "line": 172,
+        "date": "2026-10-21",
+        "kickoff_local": "20:00",
+        "home_team": "Levante UD",
+        "away_team": "Athletic Club",
+        "home_key": "levante ud",
+        "away_key": "athletic club"
+      },
+      {
+        "line": 179,
+        "date": "2026-10-25",
+        "kickoff_local": null,
+        "home_team": "Athletic Club",
+        "away_team": "Getafe CF",
+        "home_key": "athletic club",
+        "away_key": "getafe cf"
+      },
+      {
+        "line": 180,
+        "date": "2026-10-25",
+        "kickoff_local": null,
+        "home_team": "Sevilla FC",
+        "away_team": "CA Osasuna",
+        "home_key": "sevilla fc",
+        "away_key": "ca osasuna"
+      },
+      {
+        "line": 182,
+        "date": "2026-10-25",
+        "kickoff_local": null,
+        "home_team": "FC Barcelona",
+        "away_team": "Real Madrid CF",
+        "home_key": "fc barcelona",
+        "away_key": "real madrid cf"
+      },
+      {
+        "line": 183,
+        "date": "2026-10-25",
+        "kickoff_local": null,
+        "home_team": "Club Atlético de Madrid",
+        "away_team": "RC Deportivo La Coruña",
+        "home_key": "club atletico de madrid",
+        "away_key": "rc deportivo la coruna"
+      },
+      {
+        "line": 194,
+        "date": "2026-11-01",
+        "kickoff_local": null,
+        "home_team": "Athletic Club",
+        "away_team": "Real Sociedad de Fútbol",
+        "home_key": "athletic club",
+        "away_key": "real sociedad de futbol"
+      },
+      {
+        "line": 195,
+        "date": "2026-11-01",
+        "kickoff_local": null,
+        "home_team": "Levante UD",
+        "away_team": "Club Atlético de Madrid",
+        "home_key": "levante ud",
+        "away_key": "club atletico de madrid"
+      },
+      {
+        "line": 196,
+        "date": "2026-11-01",
+        "kickoff_local": null,
+        "home_team": "RC Deportivo La Coruña",
+        "away_team": "CA Osasuna",
+        "home_key": "rc deportivo la coruna",
+        "away_key": "ca osasuna"
+      },
+      {
+        "line": 197,
+        "date": "2026-11-01",
+        "kickoff_local": null,
+        "home_team": "FC Barcelona",
+        "away_team": "Deportivo Alavés",
+        "home_key": "fc barcelona",
+        "away_key": "deportivo alaves"
+      },
+      {
+        "line": 206,
+        "date": "2026-11-08",
+        "kickoff_local": null,
+        "home_team": "CA Osasuna",
+        "away_team": "Athletic Club",
+        "home_key": "ca osasuna",
+        "away_key": "athletic club"
+      },
+      {
+        "line": 213,
+        "date": "2026-11-08",
+        "kickoff_local": null,
+        "home_team": "Club Atlético de Madrid",
+        "away_team": "FC Barcelona",
+        "home_key": "club atletico de madrid",
+        "away_key": "fc barcelona"
+      },
+      {
+        "line": 219,
+        "date": "2026-11-22",
+        "kickoff_local": null,
+        "home_team": "Athletic Club",
+        "away_team": "RCD Espanyol de Barcelona",
+        "home_key": "athletic club",
+        "away_key": "rcd espanyol de barcelona"
+      },
+      {
+        "line": 220,
+        "date": "2026-11-22",
+        "kickoff_local": null,
+        "home_team": "FC Barcelona",
+        "away_team": "Villarreal CF",
+        "home_key": "fc barcelona",
+        "away_key": "villarreal cf"
+      },
+      {
+        "line": 223,
+        "date": "2026-11-22",
+        "kickoff_local": null,
+        "home_team": "CA Osasuna",
+        "away_team": "Málaga CF",
+        "home_key": "ca osasuna",
+        "away_key": "malaga cf"
+      },
+      {
+        "line": 224,
+        "date": "2026-11-22",
+        "kickoff_local": null,
+        "home_team": "Getafe CF",
+        "away_team": "Club Atlético de Madrid",
+        "home_key": "getafe cf",
+        "away_key": "club atletico de madrid"
+      },
+      {
+        "line": 234,
+        "date": "2026-11-29",
+        "kickoff_local": null,
+        "home_team": "Elche CF",
+        "away_team": "Club Atlético de Madrid",
+        "home_key": "elche cf",
+        "away_key": "club atletico de madrid"
+      },
+      {
+        "line": 236,
+        "date": "2026-11-29",
+        "kickoff_local": null,
+        "home_team": "Valencia CF",
+        "away_team": "CA Osasuna",
+        "home_key": "valencia cf",
+        "away_key": "ca osasuna"
+      },
+      {
+        "line": 241,
+        "date": "2026-11-29",
+        "kickoff_local": null,
+        "home_team": "RC Deportivo La Coruña",
+        "away_team": "FC Barcelona",
+        "home_key": "rc deportivo la coruna",
+        "away_key": "fc barcelona"
+      },
+      {
+        "line": 242,
+        "date": "2026-11-29",
+        "kickoff_local": null,
+        "home_team": "Málaga CF",
+        "away_team": "Athletic Club",
+        "home_key": "malaga cf",
+        "away_key": "athletic club"
+      },
+      {
+        "line": 247,
+        "date": "2026-12-06",
+        "kickoff_local": null,
+        "home_team": "CA Osasuna",
+        "away_team": "Elche CF",
+        "home_key": "ca osasuna",
+        "away_key": "elche cf"
+      },
+      {
+        "line": 250,
+        "date": "2026-12-06",
+        "kickoff_local": null,
+        "home_team": "Club Atlético de Madrid",
+        "away_team": "Real Betis Balompié",
+        "home_key": "club atletico de madrid",
+        "away_key": "real betis balompie"
+      },
+      {
+        "line": 252,
+        "date": "2026-12-06",
+        "kickoff_local": null,
+        "home_team": "FC Barcelona",
+        "away_team": "RC Celta de Vigo",
+        "home_key": "fc barcelona",
+        "away_key": "rc celta de vigo"
+      },
+      {
+        "line": 254,
+        "date": "2026-12-06",
+        "kickoff_local": null,
+        "home_team": "Athletic Club",
+        "away_team": "Real Madrid CF",
+        "home_key": "athletic club",
+        "away_key": "real madrid cf"
+      },
+      {
+        "line": 262,
+        "date": "2026-12-13",
+        "kickoff_local": null,
+        "home_team": "Málaga CF",
+        "away_team": "FC Barcelona",
+        "home_key": "malaga cf",
+        "away_key": "fc barcelona"
+      },
+      {
+        "line": 263,
+        "date": "2026-12-13",
+        "kickoff_local": null,
+        "home_team": "Real Madrid CF",
+        "away_team": "CA Osasuna",
+        "home_key": "real madrid cf",
+        "away_key": "ca osasuna"
+      },
+      {
+        "line": 264,
+        "date": "2026-12-13",
+        "kickoff_local": null,
+        "home_team": "RC Deportivo La Coruña",
+        "away_team": "Athletic Club",
+        "home_key": "rc deportivo la coruna",
+        "away_key": "athletic club"
+      },
+      {
+        "line": 270,
+        "date": "2026-12-13",
+        "kickoff_local": null,
+        "home_team": "Club Atlético de Madrid",
+        "away_team": "Valencia CF",
+        "home_key": "club atletico de madrid",
+        "away_key": "valencia cf"
+      },
+      {
+        "line": 275,
+        "date": "2026-12-20",
+        "kickoff_local": null,
+        "home_team": "Athletic Club",
+        "away_team": "Real Betis Balompié",
+        "home_key": "athletic club",
+        "away_key": "real betis balompie"
+      },
+      {
+        "line": 279,
+        "date": "2026-12-20",
+        "kickoff_local": null,
+        "home_team": "CA Osasuna",
+        "away_team": "Villarreal CF",
+        "home_key": "ca osasuna",
+        "away_key": "villarreal cf"
+      },
+      {
+        "line": 280,
+        "date": "2026-12-20",
+        "kickoff_local": null,
+        "home_team": "FC Barcelona",
+        "away_team": "Real Sociedad de Fútbol",
+        "home_key": "fc barcelona",
+        "away_key": "real sociedad de futbol"
+      },
+      {
+        "line": 281,
+        "date": "2026-12-20",
+        "kickoff_local": null,
+        "home_team": "RC Celta de Vigo",
+        "away_team": "Club Atlético de Madrid",
+        "home_key": "rc celta de vigo",
+        "away_key": "club atletico de madrid"
+      },
+      {
+        "line": 290,
+        "date": "2027-01-03",
+        "kickoff_local": null,
+        "home_team": "Real Sociedad de Fútbol",
+        "away_team": "CA Osasuna",
+        "home_key": "real sociedad de futbol",
+        "away_key": "ca osasuna"
+      },
+      {
+        "line": 292,
+        "date": "2027-01-03",
+        "kickoff_local": null,
+        "home_team": "Real Racing Club de Santander",
+        "away_team": "Athletic Club",
+        "home_key": "real racing club de santander",
+        "away_key": "athletic club"
+      },
+      {
+        "line": 296,
+        "date": "2027-01-03",
+        "kickoff_local": null,
+        "home_team": "RCD Espanyol de Barcelona",
+        "away_team": "FC Barcelona",
+        "home_key": "rcd espanyol de barcelona",
+        "away_key": "fc barcelona"
+      },
+      {
+        "line": 298,
+        "date": "2027-01-03",
+        "kickoff_local": null,
+        "home_team": "Rayo Vallecano de Madrid",
+        "away_team": "Club Atlético de Madrid",
+        "home_key": "rayo vallecano de madrid",
+        "away_key": "club atletico de madrid"
+      },
+      {
+        "line": 303,
+        "date": "2027-01-10",
+        "kickoff_local": null,
+        "home_team": "Athletic Club",
+        "away_team": "Villarreal CF",
+        "home_key": "athletic club",
+        "away_key": "villarreal cf"
+      },
+      {
+        "line": 306,
+        "date": "2027-01-10",
+        "kickoff_local": null,
+        "home_team": "CA Osasuna",
+        "away_team": "FC Barcelona",
+        "home_key": "ca osasuna",
+        "away_key": "fc barcelona"
+      },
+      {
+        "line": 308,
+        "date": "2027-01-10",
+        "kickoff_local": null,
+        "home_team": "Club Atlético de Madrid",
+        "away_team": "Real Racing Club de Santander",
+        "home_key": "club atletico de madrid",
+        "away_key": "real racing club de santander"
+      },
+      {
+        "line": 318,
+        "date": "2027-01-17",
+        "kickoff_local": null,
+        "home_team": "FC Barcelona",
+        "away_team": "Elche CF",
+        "home_key": "fc barcelona",
+        "away_key": "elche cf"
+      },
+      {
+        "line": 320,
+        "date": "2027-01-17",
+        "kickoff_local": null,
+        "home_team": "Real Racing Club de Santander",
+        "away_team": "CA Osasuna",
+        "home_key": "real racing club de santander",
+        "away_key": "ca osasuna"
+      },
+      {
+        "line": 323,
+        "date": "2027-01-17",
+        "kickoff_local": null,
+        "home_team": "Getafe CF",
+        "away_team": "Athletic Club",
+        "home_key": "getafe cf",
+        "away_key": "athletic club"
+      },
+      {
+        "line": 326,
+        "date": "2027-01-17",
+        "kickoff_local": null,
+        "home_team": "Club Atlético de Madrid",
+        "away_team": "Real Sociedad de Fútbol",
+        "home_key": "club atletico de madrid",
+        "away_key": "real sociedad de futbol"
+      },
+      {
+        "line": 332,
+        "date": "2027-01-24",
+        "kickoff_local": null,
+        "home_team": "Getafe CF",
+        "away_team": "CA Osasuna",
+        "home_key": "getafe cf",
+        "away_key": "ca osasuna"
+      },
+      {
+        "line": 335,
+        "date": "2027-01-24",
+        "kickoff_local": null,
+        "home_team": "Deportivo Alavés",
+        "away_team": "FC Barcelona",
+        "home_key": "deportivo alaves",
+        "away_key": "fc barcelona"
+      },
+      {
+        "line": 338,
+        "date": "2027-01-24",
+        "kickoff_local": null,
+        "home_team": "Athletic Club",
+        "away_team": "Levante UD",
+        "home_key": "athletic club",
+        "away_key": "levante ud"
+      },
+      {
+        "line": 340,
+        "date": "2027-01-24",
+        "kickoff_local": null,
+        "home_team": "RC Deportivo La Coruña",
+        "away_team": "Club Atlético de Madrid",
+        "home_key": "rc deportivo la coruna",
+        "away_key": "club atletico de madrid"
+      },
+      {
+        "line": 347,
+        "date": "2027-01-31",
+        "kickoff_local": null,
+        "home_team": "Club Atlético de Madrid",
+        "away_team": "RCD Espanyol de Barcelona",
+        "home_key": "club atletico de madrid",
+        "away_key": "rcd espanyol de barcelona"
+      },
+      {
+        "line": 351,
+        "date": "2027-01-31",
+        "kickoff_local": null,
+        "home_team": "FC Barcelona",
+        "away_team": "Valencia CF",
+        "home_key": "fc barcelona",
+        "away_key": "valencia cf"
+      },
+      {
+        "line": 352,
+        "date": "2027-01-31",
+        "kickoff_local": null,
+        "home_team": "Sevilla FC",
+        "away_team": "Athletic Club",
+        "home_key": "sevilla fc",
+        "away_key": "athletic club"
+      },
+      {
+        "line": 353,
+        "date": "2027-01-31",
+        "kickoff_local": null,
+        "home_team": "CA Osasuna",
+        "away_team": "RC Deportivo La Coruña",
+        "home_key": "ca osasuna",
+        "away_key": "rc deportivo la coruna"
+      },
+      {
+        "line": 359,
+        "date": "2027-02-07",
+        "kickoff_local": null,
+        "home_team": "Athletic Club",
+        "away_team": "CA Osasuna",
+        "home_key": "athletic club",
+        "away_key": "ca osasuna"
+      },
+      {
+        "line": 368,
+        "date": "2027-02-07",
+        "kickoff_local": null,
+        "home_team": "FC Barcelona",
+        "away_team": "Club Atlético de Madrid",
+        "home_key": "fc barcelona",
+        "away_key": "club atletico de madrid"
+      },
+      {
+        "line": 374,
+        "date": "2027-02-14",
+        "kickoff_local": null,
+        "home_team": "CA Osasuna",
+        "away_team": "Club Atlético de Madrid",
+        "home_key": "ca osasuna",
+        "away_key": "club atletico de madrid"
+      },
+      {
+        "line": 376,
+        "date": "2027-02-14",
+        "kickoff_local": null,
+        "home_team": "Villarreal CF",
+        "away_team": "FC Barcelona",
+        "home_key": "villarreal cf",
+        "away_key": "fc barcelona"
+      },
+      {
+        "line": 382,
+        "date": "2027-02-14",
+        "kickoff_local": null,
+        "home_team": "Real Madrid CF",
+        "away_team": "Athletic Club",
+        "home_key": "real madrid cf",
+        "away_key": "athletic club"
+      },
+      {
+        "line": 390,
+        "date": "2027-02-21",
+        "kickoff_local": null,
+        "home_team": "FC Barcelona",
+        "away_team": "Levante UD",
+        "home_key": "fc barcelona",
+        "away_key": "levante ud"
+      },
+      {
+        "line": 391,
+        "date": "2027-02-21",
+        "kickoff_local": null,
+        "home_team": "Athletic Club",
+        "away_team": "RC Celta de Vigo",
+        "home_key": "athletic club",
+        "away_key": "rc celta de vigo"
+      },
+      {
+        "line": 392,
+        "date": "2027-02-21",
+        "kickoff_local": null,
+        "home_team": "RCD Espanyol de Barcelona",
+        "away_team": "CA Osasuna",
+        "home_key": "rcd espanyol de barcelona",
+        "away_key": "ca osasuna"
+      },
+      {
+        "line": 394,
+        "date": "2027-02-21",
+        "kickoff_local": null,
+        "home_team": "Club Atlético de Madrid",
+        "away_team": "Elche CF",
+        "home_key": "club atletico de madrid",
+        "away_key": "elche cf"
+      },
+      {
+        "line": 403,
+        "date": "2027-02-28",
+        "kickoff_local": null,
+        "home_team": "Málaga CF",
+        "away_team": "Club Atlético de Madrid",
+        "home_key": "malaga cf",
+        "away_key": "club atletico de madrid"
+      },
+      {
+        "line": 404,
+        "date": "2027-02-28",
+        "kickoff_local": null,
+        "home_team": "CA Osasuna",
+        "away_team": "Sevilla FC",
+        "home_key": "ca osasuna",
+        "away_key": "sevilla fc"
+      },
+      {
+        "line": 407,
+        "date": "2027-02-28",
+        "kickoff_local": null,
+        "home_team": "Athletic Club",
+        "away_team": "FC Barcelona",
+        "home_key": "athletic club",
+        "away_key": "fc barcelona"
+      },
+      {
+        "line": 415,
+        "date": "2027-03-07",
+        "kickoff_local": null,
+        "home_team": "FC Barcelona",
+        "away_team": "Real Betis Balompié",
+        "home_key": "fc barcelona",
+        "away_key": "real betis balompie"
+      },
+      {
+        "line": 417,
+        "date": "2027-03-07",
+        "kickoff_local": null,
+        "home_team": "Deportivo Alavés",
+        "away_team": "Athletic Club",
+        "home_key": "deportivo alaves",
+        "away_key": "athletic club"
+      },
+      {
+        "line": 418,
+        "date": "2027-03-07",
+        "kickoff_local": null,
+        "home_team": "Rayo Vallecano de Madrid",
+        "away_team": "CA Osasuna",
+        "home_key": "rayo vallecano de madrid",
+        "away_key": "ca osasuna"
+      },
+      {
+        "line": 420,
+        "date": "2027-03-07",
+        "kickoff_local": null,
+        "home_team": "Club Atlético de Madrid",
+        "away_team": "RC Celta de Vigo",
+        "home_key": "club atletico de madrid",
+        "away_key": "rc celta de vigo"
+      },
+      {
+        "line": 429,
+        "date": "2027-03-14",
+        "kickoff_local": null,
+        "home_team": "CA Osasuna",
+        "away_team": "RC Celta de Vigo",
+        "home_key": "ca osasuna",
+        "away_key": "rc celta de vigo"
+      },
+      {
+        "line": 432,
+        "date": "2027-03-14",
+        "kickoff_local": null,
+        "home_team": "Athletic Club",
+        "away_team": "Valencia CF",
+        "home_key": "athletic club",
+        "away_key": "valencia cf"
+      },
+      {
+        "line": 434,
+        "date": "2027-03-14",
+        "kickoff_local": null,
+        "home_team": "Real Racing Club de Santander",
+        "away_team": "Club Atlético de Madrid",
+        "home_key": "real racing club de santander",
+        "away_key": "club atletico de madrid"
+      },
+      {
+        "line": 437,
+        "date": "2027-03-14",
+        "kickoff_local": null,
+        "home_team": "FC Barcelona",
+        "away_team": "RC Deportivo La Coruña",
+        "home_key": "fc barcelona",
+        "away_key": "rc deportivo la coruna"
+      },
+      {
+        "line": 445,
+        "date": "2027-03-21",
+        "kickoff_local": null,
+        "home_team": "Levante UD",
+        "away_team": "CA Osasuna",
+        "home_key": "levante ud",
+        "away_key": "ca osasuna"
+      },
+      {
+        "line": 447,
+        "date": "2027-03-21",
+        "kickoff_local": null,
+        "home_team": "Rayo Vallecano de Madrid",
+        "away_team": "FC Barcelona",
+        "home_key": "rayo vallecano de madrid",
+        "away_key": "fc barcelona"
+      },
+      {
+        "line": 449,
+        "date": "2027-03-21",
+        "kickoff_local": null,
+        "home_team": "RCD Espanyol de Barcelona",
+        "away_team": "Athletic Club",
+        "home_key": "rcd espanyol de barcelona",
+        "away_key": "athletic club"
+      },
+      {
+        "line": 452,
+        "date": "2027-03-21",
+        "kickoff_local": null,
+        "home_team": "Club Atlético de Madrid",
+        "away_team": "Getafe CF",
+        "home_key": "club atletico de madrid",
+        "away_key": "getafe cf"
+      },
+      {
+        "line": 458,
+        "date": "2027-04-04",
+        "kickoff_local": null,
+        "home_team": "FC Barcelona",
+        "away_team": "Sevilla FC",
+        "home_key": "fc barcelona",
+        "away_key": "sevilla fc"
+      },
+      {
+        "line": 459,
+        "date": "2027-04-04",
+        "kickoff_local": null,
+        "home_team": "Málaga CF",
+        "away_team": "CA Osasuna",
+        "home_key": "malaga cf",
+        "away_key": "ca osasuna"
+      },
+      {
+        "line": 460,
+        "date": "2027-04-04",
+        "kickoff_local": null,
+        "home_team": "Athletic Club",
+        "away_team": "Real Racing Club de Santander",
+        "home_key": "athletic club",
+        "away_key": "real racing club de santander"
+      },
+      {
+        "line": 464,
+        "date": "2027-04-04",
+        "kickoff_local": null,
+        "home_team": "Real Madrid CF",
+        "away_team": "Club Atlético de Madrid",
+        "home_key": "real madrid cf",
+        "away_key": "club atletico de madrid"
+      },
+      {
+        "line": 473,
+        "date": "2027-04-11",
+        "kickoff_local": null,
+        "home_team": "Villarreal CF",
+        "away_team": "Athletic Club",
+        "home_key": "villarreal cf",
+        "away_key": "athletic club"
+      },
+      {
+        "line": 478,
+        "date": "2027-04-11",
+        "kickoff_local": null,
+        "home_team": "Real Racing Club de Santander",
+        "away_team": "FC Barcelona",
+        "home_key": "real racing club de santander",
+        "away_key": "fc barcelona"
+      },
+      {
+        "line": 479,
+        "date": "2027-04-11",
+        "kickoff_local": null,
+        "home_team": "CA Osasuna",
+        "away_team": "Real Madrid CF",
+        "home_key": "ca osasuna",
+        "away_key": "real madrid cf"
+      },
+      {
+        "line": 480,
+        "date": "2027-04-11",
+        "kickoff_local": null,
+        "home_team": "Club Atlético de Madrid",
+        "away_team": "Levante UD",
+        "home_key": "club atletico de madrid",
+        "away_key": "levante ud"
+      },
+      {
+        "line": 485,
+        "date": "2027-04-18",
+        "kickoff_local": null,
+        "home_team": "Club Atlético de Madrid",
+        "away_team": "Sevilla FC",
+        "home_key": "club atletico de madrid",
+        "away_key": "sevilla fc"
+      },
+      {
+        "line": 486,
+        "date": "2027-04-18",
+        "kickoff_local": null,
+        "home_team": "FC Barcelona",
+        "away_team": "RCD Espanyol de Barcelona",
+        "home_key": "fc barcelona",
+        "away_key": "rcd espanyol de barcelona"
+      },
+      {
+        "line": 491,
+        "date": "2027-04-18",
+        "kickoff_local": null,
+        "home_team": "Elche CF",
+        "away_team": "CA Osasuna",
+        "home_key": "elche cf",
+        "away_key": "ca osasuna"
+      },
+      {
+        "line": 493,
+        "date": "2027-04-18",
+        "kickoff_local": null,
+        "home_team": "Real Betis Balompié",
+        "away_team": "Athletic Club",
+        "home_key": "real betis balompie",
+        "away_key": "athletic club"
+      },
+      {
+        "line": 501,
+        "date": "2027-04-21",
+        "kickoff_local": null,
+        "home_team": "RC Celta de Vigo",
+        "away_team": "FC Barcelona",
+        "home_key": "rc celta de vigo",
+        "away_key": "fc barcelona"
+      },
+      {
+        "line": 502,
+        "date": "2027-04-21",
+        "kickoff_local": null,
+        "home_team": "CA Osasuna",
+        "away_team": "Deportivo Alavés",
+        "home_key": "ca osasuna",
+        "away_key": "deportivo alaves"
+      },
+      {
+        "line": 504,
+        "date": "2027-04-21",
+        "kickoff_local": null,
+        "home_team": "Athletic Club",
+        "away_team": "RC Deportivo La Coruña",
+        "home_key": "athletic club",
+        "away_key": "rc deportivo la coruna"
+      },
+      {
+        "line": 506,
+        "date": "2027-04-21",
+        "kickoff_local": null,
+        "home_team": "Villarreal CF",
+        "away_team": "Club Atlético de Madrid",
+        "home_key": "villarreal cf",
+        "away_key": "club atletico de madrid"
+      },
+      {
+        "line": 515,
+        "date": "2027-05-02",
+        "kickoff_local": null,
+        "home_team": "Real Sociedad de Fútbol",
+        "away_team": "Athletic Club",
+        "home_key": "real sociedad de futbol",
+        "away_key": "athletic club"
+      },
+      {
+        "line": 516,
+        "date": "2027-05-02",
+        "kickoff_local": null,
+        "home_team": "FC Barcelona",
+        "away_team": "CA Osasuna",
+        "home_key": "fc barcelona",
+        "away_key": "ca osasuna"
+      },
+      {
+        "line": 522,
+        "date": "2027-05-02",
+        "kickoff_local": null,
+        "home_team": "Club Atlético de Madrid",
+        "away_team": "Deportivo Alavés",
+        "home_key": "club atletico de madrid",
+        "away_key": "deportivo alaves"
+      },
+      {
+        "line": 527,
+        "date": "2027-05-09",
+        "kickoff_local": null,
+        "home_team": "Valencia CF",
+        "away_team": "Club Atlético de Madrid",
+        "home_key": "valencia cf",
+        "away_key": "club atletico de madrid"
+      },
+      {
+        "line": 528,
+        "date": "2027-05-09",
+        "kickoff_local": null,
+        "home_team": "CA Osasuna",
+        "away_team": "Real Sociedad de Fútbol",
+        "home_key": "ca osasuna",
+        "away_key": "real sociedad de futbol"
+      },
+      {
+        "line": 530,
+        "date": "2027-05-09",
+        "kickoff_local": null,
+        "home_team": "Athletic Club",
+        "away_team": "Málaga CF",
+        "home_key": "athletic club",
+        "away_key": "malaga cf"
+      },
+      {
+        "line": 534,
+        "date": "2027-05-09",
+        "kickoff_local": null,
+        "home_team": "Real Madrid CF",
+        "away_team": "FC Barcelona",
+        "home_key": "real madrid cf",
+        "away_key": "fc barcelona"
+      },
+      {
+        "line": 541,
+        "date": "2027-05-16",
+        "kickoff_local": null,
+        "home_team": "Club Atlético de Madrid",
+        "away_team": "Rayo Vallecano de Madrid",
+        "home_key": "club atletico de madrid",
+        "away_key": "rayo vallecano de madrid"
+      },
+      {
+        "line": 543,
+        "date": "2027-05-16",
+        "kickoff_local": null,
+        "home_team": "Real Sociedad de Fútbol",
+        "away_team": "FC Barcelona",
+        "home_key": "real sociedad de futbol",
+        "away_key": "fc barcelona"
+      },
+      {
+        "line": 544,
+        "date": "2027-05-16",
+        "kickoff_local": null,
+        "home_team": "Elche CF",
+        "away_team": "Athletic Club",
+        "home_key": "elche cf",
+        "away_key": "athletic club"
+      },
+      {
+        "line": 550,
+        "date": "2027-05-16",
+        "kickoff_local": null,
+        "home_team": "CA Osasuna",
+        "away_team": "Real Betis Balompié",
+        "home_key": "ca osasuna",
+        "away_key": "real betis balompie"
+      },
+      {
+        "line": 555,
+        "date": "2027-05-23",
+        "kickoff_local": null,
+        "home_team": "Club Atlético de Madrid",
+        "away_team": "Athletic Club",
+        "home_key": "club atletico de madrid",
+        "away_key": "athletic club"
+      },
+      {
+        "line": 558,
+        "date": "2027-05-23",
+        "kickoff_local": null,
+        "home_team": "Villarreal CF",
+        "away_team": "CA Osasuna",
+        "home_key": "villarreal cf",
+        "away_key": "ca osasuna"
+      },
+      {
+        "line": 562,
+        "date": "2027-05-23",
+        "kickoff_local": null,
+        "home_team": "FC Barcelona",
+        "away_team": "Málaga CF",
+        "home_key": "fc barcelona",
+        "away_key": "malaga cf"
+      },
+      {
+        "line": 571,
+        "date": "2027-05-30",
+        "kickoff_local": null,
+        "home_team": "Real Betis Balompié",
+        "away_team": "Club Atlético de Madrid",
+        "home_key": "real betis balompie",
+        "away_key": "club atletico de madrid"
+      },
+      {
+        "line": 575,
+        "date": "2027-05-30",
+        "kickoff_local": null,
+        "home_team": "Athletic Club",
+        "away_team": "Rayo Vallecano de Madrid",
+        "home_key": "athletic club",
+        "away_key": "rayo vallecano de madrid"
+      },
+      {
+        "line": 577,
+        "date": "2027-05-30",
+        "kickoff_local": null,
+        "home_team": "Getafe CF",
+        "away_team": "FC Barcelona",
+        "home_key": "getafe cf",
+        "away_key": "fc barcelona"
+      },
+      {
+        "line": 578,
+        "date": "2027-05-30",
+        "kickoff_local": null,
+        "home_team": "CA Osasuna",
+        "away_team": "Valencia CF",
+        "home_key": "ca osasuna",
+        "away_key": "valencia cf"
+      }
+    ]
+  },
+  "common_roster_fixtures": {
+    "count": 240,
+    "expected_directed_pairings": 240
+  },
+  "interpretation": "The OpenLigaDB La Liga season contains a 16-team shared Spanish roster plus four Dutch clubs. The CC0 OpenFootball reference has 20 Spanish teams. The 140 reference fixtures involving Atlético de Madrid, Barcelona, Athletic Club and Osasuna are absent from the OpenLigaDB roster. This is an independent reference comparison, not an official LALIGA verification. Missing kickoff times remain unknown."
+}

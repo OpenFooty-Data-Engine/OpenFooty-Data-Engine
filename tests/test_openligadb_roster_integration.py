@@ -47,7 +47,7 @@ def _provider_matches():
     ]
 
 
-def test_adapter_preserves_all_observations_and_writes_roster_quarantine(tmp_path):
+def test_adapter_preserves_all_observations_and_writes_roster_quality_flags(tmp_path):
     matches = _provider_matches()
 
     def fake_fetch(path):
@@ -81,8 +81,8 @@ def test_adapter_preserves_all_observations_and_writes_roster_quarantine(tmp_pat
     assert len(audits) == 380
     assert all(row["result_verification_status"] == "unverified" for row in observations)
     assert report["prediction_ready"] is False
-    assert report["roster_audits"][0]["status"] == "HELD"
+    assert report["roster_audits"][0]["status"] == "ROSTER_MISMATCH"
     assert report["roster_audits"][0]["out_of_roster_fixture_count"] == 140
-    assert report["roster_audits"][0]["held_fixture_count"] == 380
-    assert sum(row["roster_status"] == "HELD_OUT_OF_ROSTER_TEAM" for row in audits) == 140
-    assert sum(row["roster_status"] == "HELD_COMPETITION_ROSTER_MISMATCH" for row in audits) == 240
+    assert report["roster_audits"][0]["roster_match_fixture_count"] == 240
+    assert sum(row["roster_status"] == "OUT_OF_ROSTER_TEAM" for row in audits) == 140
+    assert sum(row["roster_status"] == "ROSTER_MATCH" for row in audits) == 240

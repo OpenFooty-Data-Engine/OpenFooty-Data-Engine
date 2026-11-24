@@ -1,24 +1,23 @@
 {
   "schema_version": 1,
   "source_id": "openligadb",
-  "generated_at_utc": "2026-11-24T00:35:00Z",
-  "policy": "Public accessibility = blanket permission for private model use. This overlay preserves provider-native observations and adds separately sourced corrections.",
-  "correction_semantics": "Corrections populate model_feature_* fields only. Raw status, match_is_finished, match_results and full_time_score remain unchanged.",
+  "generated_at_utc": "2026-11-24T00:50:00Z",
+  "policy": "Public accessibility = blanket permission for private model use. This overlay preserves provider-native observations and adds separately sourced corrections. Official UEFA evidence is used only for the previously retained match-specific adjudication; unresolved halftime duplicates remain visible.",
+  "correction_semantics": "Corrections populate model_feature_* fields only. Raw status, match_is_finished, match_results and full_time_score remain unchanged. Unambiguous After90Minutes is required for the raw model feature; a verified correction may resolve a specific conflicting result kind while preserving the raw duplicate observations.",
   "corrections": [
     {
-      "correction_id": "openligadb-86635-official-result",
-      "source_event_id": "86635",
+      "correction_id": "openligadb-86558-official-result",
+      "source_event_id": "86558",
       "league_shortcut": "pl",
-      "home_team": "Manchester City",
-      "away_team": "Fulham",
-      "home_score": 1,
-      "away_score": 1,
+      "home_team": "AFC Bournemouth",
+      "away_team": "Brentford",
+      "home_score": 2,
+      "away_score": 2,
       "result_type": "After90Minutes",
       "model_feature_status": "completed",
-      "basis": "OpenLigaDB reports matchIsFinished=false and no full-time score despite the fixture having been played. Guardian results page confirms the listed After90Minutes score; RTE independently confirms the 21-22 November subset.",
+      "basis": "OpenLigaDB raw score is 2-1; the official Premier League match centre confirms 2-2. Retain the provider observation and apply this separately sourced model-feature correction.",
       "source_urls": [
-        "https://www.theguardian.com/football/premierleague/results",
-        "https://www.rte.ie/sport/results/soccer/premier-league/36781/results/?page=1"
+        "https://www.premierleague.com/en/match/2645225/bournemouth-vs-brentford/highlights"
       ]
     },
     {
@@ -44,6 +43,22 @@
       "home_team": "Aston Villa",
       "away_team": "Sunderland",
       "home_score": 0,
+      "away_score": 0,
+      "result_type": "After90Minutes",
+      "model_feature_status": "completed",
+      "basis": "OpenLigaDB reports matchIsFinished=false and no full-time score despite the fixture having been played. Guardian results page confirms the listed After90Minutes score; RTE independently confirms the 21-22 November subset.",
+      "source_urls": [
+        "https://www.theguardian.com/football/premierleague/results",
+        "https://www.rte.ie/sport/results/soccer/premier-league/36781/results/?page=1"
+      ]
+    },
+    {
+      "correction_id": "openligadb-86630-official-result",
+      "source_event_id": "86630",
+      "league_shortcut": "pl",
+      "home_team": "Brentford",
+      "away_team": "Everton",
+      "home_score": 4,
       "away_score": 0,
       "result_type": "After90Minutes",
       "model_feature_status": "completed",
@@ -86,38 +101,6 @@
       ]
     },
     {
-      "correction_id": "openligadb-86637-official-result",
-      "source_event_id": "86637",
-      "league_shortcut": "pl",
-      "home_team": "Tottenham Hotspur",
-      "away_team": "Ipswich Town",
-      "home_score": 2,
-      "away_score": 0,
-      "result_type": "After90Minutes",
-      "model_feature_status": "completed",
-      "basis": "OpenLigaDB reports matchIsFinished=false and no full-time score despite the fixture having been played. Guardian results page confirms the listed After90Minutes score; RTE independently confirms the 21-22 November subset.",
-      "source_urls": [
-        "https://www.theguardian.com/football/premierleague/results",
-        "https://www.rte.ie/sport/results/soccer/premier-league/36781/results/?page=1"
-      ]
-    },
-    {
-      "correction_id": "openligadb-86636-official-result",
-      "source_event_id": "86636",
-      "league_shortcut": "pl",
-      "home_team": "Newcastle United",
-      "away_team": "Arsenal",
-      "home_score": 2,
-      "away_score": 2,
-      "result_type": "After90Minutes",
-      "model_feature_status": "completed",
-      "basis": "OpenLigaDB reports matchIsFinished=false and no full-time score despite the fixture having been played. Guardian results page confirms the listed After90Minutes score; RTE independently confirms the 21-22 November subset.",
-      "source_urls": [
-        "https://www.theguardian.com/football/premierleague/results",
-        "https://www.rte.ie/sport/results/soccer/premier-league/36781/results/?page=1"
-      ]
-    },
-    {
       "correction_id": "openligadb-86633-official-result",
       "source_event_id": "86633",
       "league_shortcut": "pl",
@@ -150,12 +133,44 @@
       ]
     },
     {
-      "correction_id": "openligadb-86630-official-result",
-      "source_event_id": "86630",
+      "correction_id": "openligadb-86635-official-result",
+      "source_event_id": "86635",
       "league_shortcut": "pl",
-      "home_team": "Brentford",
-      "away_team": "Everton",
-      "home_score": 4,
+      "home_team": "Manchester City",
+      "away_team": "Fulham",
+      "home_score": 1,
+      "away_score": 1,
+      "result_type": "After90Minutes",
+      "model_feature_status": "completed",
+      "basis": "OpenLigaDB reports matchIsFinished=false and no full-time score despite the fixture having been played. Guardian results page confirms the listed After90Minutes score; RTE independently confirms the 21-22 November subset.",
+      "source_urls": [
+        "https://www.theguardian.com/football/premierleague/results",
+        "https://www.rte.ie/sport/results/soccer/premier-league/36781/results/?page=1"
+      ]
+    },
+    {
+      "correction_id": "openligadb-86636-official-result",
+      "source_event_id": "86636",
+      "league_shortcut": "pl",
+      "home_team": "Newcastle United",
+      "away_team": "Arsenal",
+      "home_score": 2,
+      "away_score": 2,
+      "result_type": "After90Minutes",
+      "model_feature_status": "completed",
+      "basis": "OpenLigaDB reports matchIsFinished=false and no full-time score despite the fixture having been played. Guardian results page confirms the listed After90Minutes score; RTE independently confirms the 21-22 November subset.",
+      "source_urls": [
+        "https://www.theguardian.com/football/premierleague/results",
+        "https://www.rte.ie/sport/results/soccer/premier-league/36781/results/?page=1"
+      ]
+    },
+    {
+      "correction_id": "openligadb-86637-official-result",
+      "source_event_id": "86637",
+      "league_shortcut": "pl",
+      "home_team": "Tottenham Hotspur",
+      "away_team": "Ipswich Town",
+      "home_score": 2,
       "away_score": 0,
       "result_type": "After90Minutes",
       "model_feature_status": "completed",
@@ -166,18 +181,61 @@
       ]
     },
     {
-      "correction_id": "openligadb-86558-official-result",
-      "source_event_id": "86558",
-      "league_shortcut": "pl",
-      "home_team": "AFC Bournemouth",
-      "away_team": "Brentford",
+      "correction_id": "openligadb-87412-independent-halftime-adjudication",
+      "source_event_id": "87412",
+      "league_shortcut": "ucl",
+      "home_team": "Viking",
+      "away_team": "FC Bayern München",
+      "home_half_time_score": 2,
+      "away_half_time_score": 0,
+      "basis": "The OpenLigaDB payload has conflicting halftime rows (2-0 and 0-0); the DFB match data centre records Viking 3-3 Bayern München (2-0 at halftime). The full-time source score already agrees and is not overwritten.",
+      "source_urls": [
+        "https://datencenter.dfb.de/en/data-center/champions-league/2026-2027/2/2429676"
+      ],
+      "resolved_quality_flags": [
+        "duplicate_result_kind:HalfTime",
+        "conflicting_duplicate_result_kind:HalfTime"
+      ]
+    },
+    {
+      "correction_id": "openligadb-87778-official-after90-correction",
+      "source_event_id": "87778",
+      "league_shortcut": "uel2026",
+      "home_team": "AZ Alkmaar",
+      "away_team": "Hapoel Beer Scheva",
       "home_score": 2,
-      "away_score": 2,
+      "away_score": 1,
       "result_type": "After90Minutes",
       "model_feature_status": "completed",
-      "basis": "OpenLigaDB raw score is 2-1; the official Premier League match centre confirms 2-2. Retain the provider observation and apply this separately sourced model-feature correction.",
+      "basis": "The retained OpenLigaDB payload contains conflicting After90Minutes values 2-1 and 0-0. UEFA's 2026/27 Europa League fixtures/results publication and official Matchday 2 round-up both confirm 2-1. Raw duplicate values remain unchanged.",
       "source_urls": [
-        "https://www.premierleague.com/en/match/2645225/bournemouth-vs-brentford/highlights"
+        "https://www.uefa.com/uefaeuropaleague/news/02a8-2174cafa5bb6-82bbc20c9b92-1000--2026-27-europa-league-all-the-league-phase-fixtures-and-results/",
+        "https://www.uefa.com/uefaeuropaleague/news/02aa-21d5fae639b5-76054eaabd62-1000--europa-league-matchday-2-highlights-and-round-up-benfica-/"
+      ],
+      "resolved_quality_flags": [
+        "duplicate_result_kind:After90Minutes",
+        "conflicting_duplicate_result_kind:After90Minutes",
+        "duplicate_result_kind:HalfTime"
+      ],
+      "home_half_time_score": 0,
+      "away_half_time_score": 0
+    },
+    {
+      "correction_id": "openligadb-88290-independent-halftime-adjudication",
+      "source_event_id": "88290",
+      "league_shortcut": "uecl2026",
+      "home_team": "Brighton & Hove Albion F.C.",
+      "away_team": "FK Kauno Žalgiris",
+      "home_half_time_score": 2,
+      "away_half_time_score": 0,
+      "basis": "The OpenLigaDB payload has conflicting halftime rows (2-0 and 0-0). UEFA confirms the 4-0 full-time result and Sky Sports match report states Brighton doubled the lead on the stroke of halftime; the halftime score is 2-0.",
+      "source_urls": [
+        "https://www.uefa.com/uefaconferenceleague/news/02a8-2174cb200f25-b94693ddff4e-1000--2026-27-conference-league-league-phase-fixtures/",
+        "https://www.skysports.com/football/brighton-and-hove-albion-vs-kauno-zalgiris/7574650310034865232"
+      ],
+      "resolved_quality_flags": [
+        "duplicate_result_kind:HalfTime",
+        "conflicting_duplicate_result_kind:HalfTime"
       ]
     }
   ]

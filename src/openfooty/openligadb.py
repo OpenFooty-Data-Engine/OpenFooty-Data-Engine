@@ -15,13 +15,13 @@ SOURCE_ID = "openligadb"
 USER_AGENT = "OpenFooty-Data-Engine/0.1 (+https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine)"
 TIMEOUT_SECONDS = 25
 SEASON = 2026
-CORRECTION_OVERLAY_PATH = Path(__file__).resolve().parents[2] / "data" / "corrections" / "openligadb_epl_2026-11-24.json"
+CORRECTION_OVERLAY_PATH = Path(__file__).resolve().parents[2] / "data" / "corrections" / "openligadb_corrections_2026-11-24.json"
 
 SOURCE_ENDPOINTS = {
     "premier_league": ("pl", f"https://api.openligadb.de/getmatchdata/pl/{SEASON}"),
     "bundesliga": ("bl1", f"https://api.openligadb.de/getmatchdata/bl1/{SEASON}"),
     "bundesliga_2": ("bl2", f"https://api.openligadb.de/getmatchdata/bl2/{SEASON}"),
-    "champions_league": ("ucl2026", f"https://api.openligadb.de/getmatchdata/ucl2026/{SEASON}"),
+    "champions_league": ("ucl", f"https://api.openligadb.de/getmatchdata/ucl/{SEASON}"),
     "europa_league": ("uel2026", f"https://api.openligadb.de/getmatchdata/uel2026/{SEASON}"),
     "conference_league": ("uecl2026", f"https://api.openligadb.de/getmatchdata/uecl2026/{SEASON}"),
 }
@@ -34,22 +34,53 @@ def _parse_utc(value: str) -> str:
     return parsed.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
 
 
-def _final_score(match_results: list[dict]) -> dict | None:
-    candidates = [
-        item for item in match_results
-        if item.get("resultTypeKind") in {"After90Minutes", "AfterExtraTime", "AfterPenaltyShootout"}
-    ]
+def _result_quality_flags(match_results: list[dict]) -> list[str]:
+    """Expose duplicate/conflicting result kinds without silently selecting a row."""
+    by_kind: dict[str, list[dict]] = {}
+    flags: list[str] = []
+    for item in match_results:
+        kind = item.get("resultTypeKind")
+        if not kind:
+            flags.append("result_type_kind_missing")
+            continue
+        by_kind.setdefault(str(kind), []).append(item)
+    for kind, items in by_kind.items():
+        if len(items) < 2:
+            continue
+        flags.append(f"duplicate_result_kind:{kind}")
+        scores = {
+            (item.get("pointsTeam1"), item.get("pointsTeam2"))
+            for item in items
+        }
+        if len(scores) > 1:
+            flags.append(f"conflicting_duplicate_result_kind:{kind}")
+    return sorted(set(flags))
+
+
+def _score_for_kind(match_results: list[dict], result_kind: str) -> dict | None:
+    candidates = [item for item in match_results if item.get("resultTypeKind") == result_kind]
     if not candidates:
-        candidates = [item for item in match_results if item.get("resultTypeID") == 2]
-    if not candidates:
+        return None
+    scores = {(item.get("pointsTeam1"), item.get("pointsTeam2")) for item in candidates}
+    if len(scores) != 1:
         return None
     result = max(candidates, key=lambda item: int(item.get("resultOrderID") or 0))
     return {
         "home": result.get("pointsTeam1"),
         "away": result.get("pointsTeam2"),
-        "result_type": result.get("resultTypeKind") or result.get("resultName"),
+        "result_type": result_kind,
         "result_order_id": result.get("resultOrderID"),
     }
+
+
+def _final_score(match_results: list[dict]) -> dict | None:
+    """Return an unambiguous regulation-time score only; never substitute ET/penalties."""
+    return _score_for_kind(match_results, "After90Minutes")
+
+
+def _half_time_score(match_results: list[dict]) -> dict | None:
+    """Return a halftime score only when duplicate provider rows agree."""
+    return _score_for_kind(match_results, "HalfTime")
 
 
 def normalize_match(match: dict, *, expected_shortcut: str) -> dict:
@@ -101,6 +132,8 @@ def normalize_match(match: dict, *, expected_shortcut: str) -> dict:
         ),
         "match_is_finished": match["matchIsFinished"],
         "full_time_score": _final_score(results) if match["matchIsFinished"] else None,
+        "half_time_score": _half_time_score(results) if match["matchIsFinished"] else None,
+        "result_quality_flags": _result_quality_flags(results),
         "match_results": results,
         "goals": goals,
         "last_update_datetime": match.get("lastUpdateDateTime"),
@@ -124,7 +157,9 @@ def apply_correction_overlay(
     for row in rows:
         row["model_feature_status"] = row["status"]
         row["model_feature_score"] = row["full_time_score"]
+        row["model_feature_half_time_score"] = row.get("half_time_score")
         row["model_feature_correction"] = None
+        row["model_feature_quality_flags"] = list(row.get("result_quality_flags") or [])
         correction = by_id.get(str(row["source_event_id"]))
         if correction is None:
             continue
@@ -132,18 +167,32 @@ def apply_correction_overlay(
             raise ValueError(f"Correction competition mismatch for OpenLigaDB event {row['source_event_id']}")
         if row["home_team"] != correction["home_team"] or row["away_team"] != correction["away_team"]:
             raise ValueError(f"Correction fixture identity mismatch for OpenLigaDB event {row['source_event_id']}")
-        row["model_feature_status"] = correction["model_feature_status"]
-        row["model_feature_score"] = {
-            "home": correction["home_score"],
-            "away": correction["away_score"],
-            "result_type": correction["result_type"],
-            "result_order_id": None,
-        }
+        if correction.get("model_feature_status"):
+            row["model_feature_status"] = correction["model_feature_status"]
+        if "home_score" in correction and "away_score" in correction:
+            row["model_feature_score"] = {
+                "home": correction["home_score"],
+                "away": correction["away_score"],
+                "result_type": correction.get("result_type", "After90Minutes"),
+                "result_order_id": None,
+            }
+        if "home_half_time_score" in correction and "away_half_time_score" in correction:
+            row["model_feature_half_time_score"] = {
+                "home": correction["home_half_time_score"],
+                "away": correction["away_half_time_score"],
+                "result_type": "HalfTime",
+                "result_order_id": None,
+            }
+        resolved_flags = set(correction.get("resolved_quality_flags") or [])
+        row["model_feature_quality_flags"] = [
+            flag for flag in row["model_feature_quality_flags"] if flag not in resolved_flags
+        ]
         row["model_feature_correction"] = {
             "correction_id": correction["correction_id"],
             "basis": correction["basis"],
             "source_urls": correction["source_urls"],
             "verified_at_utc": overlay["generated_at_utc"],
+            "resolved_quality_flags": sorted(resolved_flags),
         }
     return rows
 

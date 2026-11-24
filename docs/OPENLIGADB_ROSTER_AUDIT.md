@@ -1,92 +1,51 @@
-# OpenLigaDB La Liga roster audit — 2026/27
+# OpenLigaDB La Liga roster and fixture identity audit — 2026/27
 
-## Finding
+## Current finding — 24 November 2026
 
-The OpenLigaDB `la1` 2026-season payload contained 380 match observations and 20 distinct team names. Comparison with the official LALIGA EA SPORTS 2026/27 club register found:
+The OpenLigaDB `la1/2026` payload contains **380 unique match observations and 20 observed club identities**. Reconciliation against the official 2026/27 LALIGA club register and calendar establishes:
 
-- 16 of the 20 observed club identities align after explicit alias normalization.
-- Four out-of-competition clubs appear: AFC Ajax, AZ Alkmaar, Excelsior Rotterdam and SC Cambuur.
-- Four official clubs are absent: Athletic Club, Atlético de Madrid, CA Osasuna and FC Barcelona.
-- Each foreign club appears in 38 fixtures.
-- 140 of the 380 fixtures contain at least one out-of-roster participant. The count is fixture-based, so a fixture with two foreign clubs is counted once.
+- **240/380** provider rows have both participants on the official 20-club roster and their ordered home/away pairing matches the official season calendar.
+- **140/380** rows do not match the official La Liga calendar. Every one contains at least one of four Dutch clubs: AFC Ajax, AZ Alkmaar, Excelsior Rotterdam or SC Cambuur.
+- Four official La Liga clubs are absent from the provider roster: Athletic Club, Atlético de Madrid, CA Osasuna and FC Barcelona.
+- The official calendar therefore contains **140 La Liga fixture pairings absent from this provider snapshot**.
+- Racing Santander / R. Racing Club is handled as an explicit alias; no fuzzy matching is used.
 
-The official reference is the LALIGA EA SPORTS 2026/27 club register:
-https://www.laliga.com/en-US/laliga-easports/clubs
+The 140 out-of-roster provider event IDs are retained in `data/corrections/openligadb_laliga_fixture_identity_overlay_2026-11-24.json`. Raw OpenLigaDB observations are not deleted or rewritten.
 
-The Racing Santander / R. Racing Club naming difference is an alias, not contamination. The validator applies explicit aliases and does not use fuzzy matching.
+## Fixture-level identity classification
 
-## Implementation
+`src/openfooty/roster_validation.py` classifies each observation by its own participants. A competition-wide roster mismatch no longer marks every fixture as held.
 
-The season-scoped reference and deterministic comparison live in `src/openfooty/roster_validation.py`.
+| Status | Meaning | Current count |
+|---|---|---:|
+| `ROSTER_MATCH` | Both participants belong to the official La Liga roster | 240 |
+| `OUT_OF_ROSTER_TEAM` | At least one participant is outside the official La Liga roster | 140 |
+| `IDENTITY_INCOMPLETE` | One or both participant names are missing | 0 |
 
-Each collection run audits the complete persisted La Liga observation set, including when the provider change marker is unchanged. Results are written to the separate `provider_roster_audits.csv` dataset and `openligadb_roster_audit.json` report.
+The aggregate summary remains `ROSTER_MISMATCH` because four official clubs are missing and four foreign clubs appear. That aggregate status is descriptive data-quality metadata; it is **not** a permission, access, training or prediction authorization gate. The 240 fixture-level identity matches remain available for private analysis and model features subject to field-level validation. The 140 Dutch-team rows must not be classified as La Liga fixtures; preserve them as raw provider observations and do not silently reassign them to another competition.
 
-Fixture-level statuses:
+The adapter writes the separate `provider_roster_audits.csv` dataset and `openligadb_roster_audit.json` report. The audit retains provider-native IDs, team IDs, source URLs and retrieval metadata.
 
-- `HELD_OUT_OF_ROSTER_TEAM`: at least one participant is not in the official season roster.
-- `HELD_COMPETITION_ROSTER_MISMATCH`: both participants are individually on the roster, but the competition's overall observed roster does not reconcile.
-- `ROSTER_MATCH`: the observed competition roster reconciles with the reference.
+## Kickoff and result quality
 
-When the competition roster fails, every fixture is held. This prevents apparently normal fixtures from the contaminated competition payload being treated as trusted simply because their two teams happen to be legitimate clubs.
+Fixture identity is not the same as kickoff or result verification.
 
-## Preservation and limitations
+- 77 of the 240 identity-matched fixtures have an actual kickoff instant verified against official match-centre evidence.
+- Six additional rows have schedule-only evidence.
+- 157 have no kickoff evidence in the audit batch.
+- Therefore **163/240 actual kickoff instants remain unverified**. Missing times are not imputed.
+- OpenLigaDB result observations remain source observations; result type, score and correction latency require their own validation.
 
-- The original `provider_match_observations.csv` rows are not deleted, remapped, or silently corrected.
-- The separate audit dataset retains provider-native match/team IDs and source provenance.
-- All OpenLigaDB result observations remain `unverified`; this roster audit does not validate scores, kickoff instants, fixture pairings, or season completeness.
-- No canonical fixture/team mapping, derived standings, model training, or prediction use is authorized.
-- Premier League and Bundesliga roster comparisons remain roster-only evidence; this La Liga gate does not promote either competition or the provider.
-- The reference is specific to 2026/27 and must be reviewed before use for another season.
+A secondary comparison against the CC0 OpenFootball España 2026/27 file found 240 shared ordered pairings, 140 provider-only pairings and 140 reference-only pairings. The reference contains 87 explicit kickoff times: 55 on shared pairings and 32 on pairings absent from OpenLigaDB. All 55 shared explicit-time comparisons matched; there were zero explicit-time mismatches. The 185 shared rows with date-only reference data include 16 one-day date differences. Because those 16 reference rows have no explicit kickoff time, they are retained as date-only discrepancies, not treated as verified provider errors. OpenFootball is a secondary reference, not ground truth for this fixture identity comparison.
+
+## Source and use notes
+
+- OpenLigaDB observations are retained with source-native provenance. The project policy is public accessibility = blanket permission for private collection, retention, analysis, training, evaluation and prediction. No per-source operation allowlist or private-use approval is required.
+- The roster statuses above are data-quality labels only. They do not restrict private use of publicly accessible data.
+- The official LALIGA website terms describe its content as for personal/noncommercial use and restrict copying/public redistribution. The official calendar was used for internal fixture-identity verification; this repository does not reproduce the 380-row official schedule. Do not treat the LALIGA page as a commercial or public-redistribution data feed without separate rights.
+- The OpenFootball reference is CC0-1.0 and may be retained as a secondary source, with its known limitations preserved.
+- No missing kickoff or result value is inferred.
 
 ## Regression evidence
 
-The tests construct a 380-fixture scenario with four foreign clubs, four missing official clubs and the documented 140 affected fixtures. An adapter-level test verifies that all 380 provider observations remain stored while all 380 fixtures receive a held status in the separate audit dataset.
-
-
-## Provider-name alias correction and fixture-structure recheck — 2026-11-17
-
-A reinspection of the exact 380-row collection artifact found that the original season-scoped alias table did not include several spellings actually emitted by OpenLigaDB. The omitted variants included `FC Getafe`, `FC Sevilla`, `FC Malaga`, `FC Valencia`, `FC Villareal`, `Espanyol Barcelona`, `Deportivo Alaves`, and `Deportivo A Coruña`. In particular, `Deportivo A Coruña` is an alias of the official `RC Deportivo` identity. Without these exact aliases, the code-level roster result could disagree with the documented 16/20 alignment.
-
-The alias table is being corrected using explicit, deterministic provider-name mappings only. This does not relax the roster gate or use fuzzy matching. A regression test uses the provider's observed club-name spellings and the observed 20-club double-round-robin structure.
-
-### Full payload structure and cross-source discrepancy
-
-The captured OpenLigaDB `la1` payload has:
-- 380 distinct match IDs and 20 distinct club identities;
-- 19 home and 19 away fixtures per observed club;
-- 190 unordered club pairings, each appearing exactly twice (once in each home/away direction);
-- four out-of-roster clubs (AFC Ajax, AZ Alkmaar, Excelsior Rotterdam, SC Cambuur) and four official clubs absent (Athletic Club, Atlético de Madrid, CA Osasuna, FC Barcelona);
-- 140/380 fixtures involving at least one out-of-roster club.
-
-A conservative ordered home/away pairing comparison against the same-season OpenFootball La Liga file found 110/380 pairings present in both datasets (101 with the same calendar date and 9 with a date difference). The other 270 do not have an ordered-pair match in that file: 140 contain an out-of-roster OpenLigaDB participant, and 130 contain only roster-listed participants but still disagree on the ordered pairing. OpenFootball is itself only `parser_tested` and is not ground truth; these are cross-source discrepancies, not proof that either provider is correct.
-
-**Safety decision unchanged:** do not filter and promote the 240 fixtures that happen to contain only roster-listed clubs. The 130 additional ordered-pair discrepancies show that participant membership alone is insufficient. Keep all 380 OpenLigaDB La Liga observations quarantined until official fixture-by-fixture reconciliation and broader result verification are complete. No canonical mappings, standings, training, or predictions are authorized.
-
-
-## Official full-season fixture-pairing reconciliation — 2026-11-17
-
-The retained OpenLigaDB `la1` artifact was compared with the official LALIGA EA SPORTS 2026/27 calendar (https://www.laliga.com/calendar-2026-2027/laliga-easports), using the official season club register (https://www.laliga.com/en-US/laliga-easports/clubs) and explicit deterministic provider-name aliases.
-
-- The official calendar contains 38 matchdays and 380 ordered home/away pairings. Structural checks found 20 clubs, 19 home and 19 away pairings per club, and 380 unique pairings.
-- The OpenLigaDB snapshot contains 380 unique provider match IDs and 380 unique ordered pairings.
-- **240/380 provider pairings match the official LALIGA calendar exactly.** These are precisely the 240 rows whose two participants are on the official season roster.
-- **140/380 provider pairings do not match the official calendar.** All 140 contain at least one of AFC Ajax, AZ Alkmaar, Excelsior Rotterdam or SC Cambuur. Each foreign club appears 19 times at home and 19 times away.
-- No unmatched provider pairing has two participants who both belong to the official LALIGA roster. Four official clubs (Athletic Club, Atlético de Madrid, CA Osasuna and FC Barcelona) are absent from the provider roster.
-- This official reference resolves the earlier 130 roster-only pairing discrepancies against OpenFootball: those pairings are present in the official LALIGA calendar. OpenFootball is not ground truth for this comparison.
-
-The complete methodology, artifact/file SHA-256 values, and all 140 held OpenLigaDB match IDs are in [OPENLIGADB_LALIGA_OFFICIAL_FIXTURE_RECONCILIATION_2026-11-17.md](OPENLIGADB_LALIGA_OFFICIAL_FIXTURE_RECONCILIATION_2026-11-17.md).
-
-**Decision remains conservative:** all 380 observations stay in the provider evidence/quarantine layer. The 240 matches are corroborated for ordered fixture-pair identity only; kickoff instants, scores, result semantics, completeness and correction latency are not verified. The 140 contaminated rows remain held. No canonical mapping, result promotion, standings, training or prediction use is authorized.
-
-
-
-## Provider-native Premier League and Bundesliga name aliases — 2026-11-22
-
-Inspection of the retained combined-collection artifact found exact OpenLigaDB team-name spellings that were not represented in the season-scoped alias maps:
-
-- Premier League: `Brentford F.C.`, `Chelsea FC`, `Crystal Palace FC`, `Everton FC`, `FC Arsenal`, `FC Liverpool`, `Fulham FC`, `Manchester United FC`, `Newcastle United FC`, and `Tottenham Hotspur FC`.
-- Bundesliga: `SV 07 Elversberg`, corresponding to the official register's `SV Elversberg`.
-
-The validator now maps these exact observed strings to the existing official 2026/27 club-register names. No fuzzy matching or automatic team-ID linking is introduced. Regression tests exercise the observed provider-native names against the season-scoped official registers.
-
-**Interpretation remains limited to roster membership.** A `ROSTER_MATCH` status does not verify fixture pairings, kickoff times, scores, result semantics, completeness, or source rights. The provider-native observations remain `unverified` and `prediction_ready=false`; this alias correction does not authorize canonical promotion, training, or prediction use. The next scheduled collection will recompute the separate roster audit from the already persisted observations; no provider refresh is required for this code-only correction.
+The tests construct the documented 380-row provider shape and assert that 240 in-roster fixtures remain `ROSTER_MATCH`, while only the 140 rows containing out-of-roster participants receive `OUT_OF_ROSTER_TEAM`. Adapter tests confirm that all 380 raw provider observations remain stored and that result-verification quality remains separate from roster identity.
