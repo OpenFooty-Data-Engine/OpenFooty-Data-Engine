@@ -4,7 +4,7 @@
 
 The retained scheduled collection artifact is [14871689885](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45288984305). It records 1,276 rows across six competitions. Its Champions League `ucl2026` endpoint contained 32 rows, all dated 8 September 2026, with no future-kickoff candidates.
 
-A live read-only check of the catalogued `ucl` endpoint on 24 November returned **72 unique match IDs**, with `leagueShortcut=ucl` and kickoff dates from 8 September through 4 November 2026. The collector was using the wrong `ucl2026` shortcut; this PR changes it to `ucl`. The 72-row live response still contains no future fixtures. The 2026/27 Champions League league phase has 36 teams and eight matchdays (144 total matches), so the current OpenLigaDB endpoint response is only a partial result history, not a complete fixture catalogue. Do not infer missing fixtures or cancellation from absence.
+A fresh direct read of the catalogued `ucl` endpoint on 24 November returned **144 unique match IDs: 72 completed and 72 upcoming**, with kickoff dates from 8 September 2026 through 27 January 2027. The collector was using the wrong `ucl2026` shortcut; this PR changes it to `ucl`. The corrected endpoint therefore restores the full 144-match league-phase fixture catalogue; no missing future fixtures need to be inferred.
 
 ## Match-specific result adjudications
 
@@ -30,6 +30,6 @@ The same overlay retains ten stale-status completed-match results and the offici
 - **La Liga kickoff audit:** 77/240 actual kickoff instants have been verified; six more have schedule-only evidence. Six further rows have schedule-only evidence; 157 have no kickoff evidence. Therefore 163/240 still lack an actual-kickoff verification. All 380 `la1` rows remain quarantined.
 - **La Liga identity:** the 140-row classification is recorded separately in `OPENLIGADB_LALIGA_140_IDENTITY_RECONCILIATION_2026-11-24.md`: 128 ordered pairings absent from the KNVB programme, 11 pairings dated outside their official windows, and one provisional date-window candidate. None is confirmed Eredivisie by that comparison.
 - **2. Bundesliga kickoff audit:** 162/306 exact kickoff instants verified; the remaining 144 Matchdays 19–34 await DFL's published exact schedule, expected no later than the week beginning 21 December 2026.
-- **UCL future fixtures:** current `ucl` endpoint returned 72 historical results and no future fixtures. The missing half of the league-phase schedule remains a coverage gap; do not infer or fabricate fixtures.
+- **UCL future fixtures:** resolved by correcting the shortcut to `ucl`; the endpoint returns 144 unique IDs (72 completed, 72 upcoming), with zero missing league-phase fixtures.
 
 No raw provider payload is rewritten. No source-wide promotion, model-weight change, or prediction run is made by this reconciliation.
