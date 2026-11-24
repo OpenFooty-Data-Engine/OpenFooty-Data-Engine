@@ -38,7 +38,7 @@ These are provenance/freshness limitations, not private-use permission holds.
 - Keep shot `tracked` and `commentary` layers separate; treat 11footy's xG as a third-party model output, not ground truth.
 - Preserve NULL/unknown values; do not impute missing values as zero.
 - Exclude `player_absences.csv` and other personal-data-heavy player tables from the initial feature set.
-- Use upcoming fixtures only after row-level kickoff/status validation against a current fixture source. The parser currently marks all scheduled rows for review and zero future rows prediction-ready.
+- Use upcoming fixtures only after row-level kickoff/status validation against a current fixture source. The parser marks every scheduled row for review and none as prediction-ready. The parser currently marks all scheduled rows for review and zero future rows prediction-ready.
 - The publisher's CC BY-NC 4.0 licence is non-commercial. The blanket project policy does not create commercial-use or public-redistribution rights.
 
 ## Implementation status
