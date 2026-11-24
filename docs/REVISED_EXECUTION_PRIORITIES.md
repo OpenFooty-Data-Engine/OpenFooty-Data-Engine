@@ -23,7 +23,7 @@
 ## Priority 0 — 11footy EPL private-use qualification
 
 **Tracking issue:** [#139](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/139)  
-<badge color="success">Complete for private model use</badge>
+**Status: COMPLETE for private model use**
 
 Evidence is recorded in [the 24 November qualification report](../diagnostics/11footy_release_qualification_2026-11-24.md) and machine-readable report.
 
