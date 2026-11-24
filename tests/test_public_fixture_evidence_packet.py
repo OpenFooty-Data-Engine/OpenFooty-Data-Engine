@@ -21,7 +21,7 @@ PACKET = (
 def test_public_evidence_packet_has_unique_fixture_keys_and_valid_fields():
     packet = json.loads(PACKET.read_text(encoding="utf-8"))
     cases = packet["cases"]
-    assert len(cases) == 70
+    assert len(cases) == 71
 
     keys = []
     source_families = {}
@@ -81,7 +81,7 @@ def test_packet_has_expected_publisher_family_count_after_alias_grouping():
         for result in case["field_results"].values()
         for evidence in result.get("evidence", [])
     }
-    assert len(families) == 78
+    assert len(families) == 79
 
 
 
@@ -375,3 +375,47 @@ def test_v11_lineage_registry_keeps_fpf_and_club_upstream_unknown():
     assert registry["scope"]["full_packet_case_count"] == 72
     assert registry["scope"]["full_packet_evidence_observation_count"] == 510
     assert registry["scope"]["sample_metrics_status"] == "baseline_before_v11_update_pending_offline_rebuild"
+
+
+def test_afbraga_fixture_uses_official_scheduled_programme():
+    packet = json.loads(PACKET.read_text(encoding="utf-8"))
+    case = next(
+        item for item in packet["cases"]
+        if item["fixture"]["home_team_name"] == "Santiago Mascotelos"
+    )
+    assert case["fixture"]["away_team_name"] == "FC Marinhas"
+    fields = case["field_results"]
+    assert fields["home_team"]["outcome"] == "alias_only"
+    assert fields["away_team"]["outcome"] == "match"
+    assert fields["competition"]["outcome"] == "alias_only"
+    assert fields["country"]["outcome"] == "match"
+    assert fields["kickoff_utc"]["outcome"] == "match"
+    assert fields["status"]["outcome"] == "match"
+    assert fields["status"]["adjudication"] == "scheduled"
+    for result in fields.values():
+        evidence = result["evidence"][0]
+        assert evidence["source_id"] == "afbraga"
+        assert evidence["source_family_id"] == "unresolved:afbraga"
+        assert evidence["independence_status"] == "unknown"
+        assert evidence["event_context"]["kickoff_utc"] == "2026-11-21T15:00:00Z"
+
+
+def test_v12_lineage_registry_keeps_afbraga_upstream_unknown():
+    registry_path = (
+        Path(__file__).resolve().parents[1]
+        / "data" / "public_evidence" / "source_lineage_registry_2026-11-24_v12.json"
+    )
+    registry = json.loads(registry_path.read_text(encoding="utf-8"))
+    status = {
+        item["source_family_id"]: item["status"]
+        for item in registry["provider_independence"]
+    }
+    assert status["unresolved:afbraga"] == "unknown"
+    inventory = {
+        item["source_family_id"]: item
+        for item in registry["source_family_inventory"]
+    }
+    assert inventory["unresolved:afbraga"]["observation_count"] == 6
+    assert registry["scope"]["full_packet_case_count"] == 73
+    assert registry["scope"]["full_packet_evidence_observation_count"] == 516
+    assert registry["scope"]["sample_metrics_status"] == "baseline_before_v12_update_pending_offline_rebuild"
