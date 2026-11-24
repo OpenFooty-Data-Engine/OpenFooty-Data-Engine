@@ -1,0 +1,209 @@
+{
+  "report_id": "11footy_release_audit_2026_11_24",
+  "generated_at_utc": "2026-11-24T00:06:37Z",
+  "release": {
+    "tag": "11footy-2026-11-10",
+    "release_id": 441080565,
+    "published_at": "2026-11-11",
+    "public_release_count": 1,
+    "release_asset_count": 41,
+    "built_at_utc": "2026-11-10T12:21:18Z",
+    "age_days_at_retrieval": 13.49
+  },
+  "workflow_evidence": {
+    "run_id": 45294374327,
+    "artifact_id": 14876041144,
+    "artifact_size_bytes": 35438212,
+    "artifact_sha256": "3f133348c72876e98f7ac5766a6a5c0fed5717b36088b9493799d9ec6603f2a2",
+    "retention_days": 30
+  },
+  "assets": [
+    {
+      "name": "england.premier-league.csv.zip",
+      "size_bytes": 33832010,
+      "sha256": "1611ac251fbb98f1abe4ea1a4e7b5f8dcd77906f7a6c1b57f62108d7b1c08d7f",
+      "manifest_match": true,
+      "github_digest_match": true,
+      "zip_crc_pass": true
+    },
+    {
+      "name": "players.csv.zip",
+      "size_bytes": 1588098,
+      "sha256": "0dc2de647cf946216189c7e6e0e00d17fa025a0b93b4806d60f185df79028e68",
+      "manifest_match": true,
+      "github_digest_match": true,
+      "zip_crc_pass": true
+    },
+    {
+      "name": "SHA256SUMS",
+      "size_bytes": 4809,
+      "sha256": "ff739474c97fbe334826049ad8a0ca71e9f2f7ccbd5c5386fcff0460f933aac6",
+      "tag_copy_byte_identical": true
+    },
+    {
+      "name": "SHA256SUMS.sig",
+      "size_bytes": 310,
+      "sha256": "36a1085585bc1ed5154e0dc131f2a088d2dd06394aaea6d25ec94f43dbed1548"
+    }
+  ],
+  "signature": {
+    "cryptographic_verification": "PASS",
+    "namespace": "11footy-dataset",
+    "principal": "11footy-dataset",
+    "key_type": "ssh-ed25519",
+    "key_fingerprint": "SHA256:EVCaZvE/5gajykcbJc24NjdMRNi7N260ZDODL5549mA",
+    "key_source": "https://github.com/fm-devlab/11footy/blob/ec2ef14b0d74258d786266e26231bbcbca6d5efb/config/vesta/dataset-signers",
+    "key_commit": "ec2ef14b0d74258d786266e26231bbcbca6d5efb",
+    "key_commit_signed": false,
+    "dataset_tag_commit_signed": false,
+    "signer_identity_independently_authenticated": false
+  },
+  "manifest_coverage": {
+    "entries": 54,
+    "release_assets": 41,
+    "non_metadata_assets": 39,
+    "assets_matching_manifest_and_github_digest": 37,
+    "missing_assets": [
+      "track-record.csv.gz",
+      "track-record.db"
+    ],
+    "mismatches": 0,
+    "tag_manifest_byte_identical": true
+  },
+  "epl_archive_integrity": {
+    "csv_tables": 26,
+    "matches": 9880,
+    "played": 9600,
+    "scheduled": 280,
+    "seasons": 26,
+    "matches_per_season": 380,
+    "date_min": "2001-08-18",
+    "date_max": "2027-05-30",
+    "teams": 45,
+    "venues": 61,
+    "referees": 189,
+    "match_events": 596014,
+    "shots": 176556,
+    "match_players": 344270,
+    "player_match_statistics": 337475,
+    "team_statistics": 36076,
+    "team_sheets": 19200,
+    "match_officials": 15531,
+    "player_absences": 323,
+    "match_id_duplicates": 0,
+    "natural_fixture_key_duplicates": 0,
+    "missing_critical_match_fields": 0,
+    "invalid_or_non_utc_kickoffs": 0,
+    "duplicate_key_tables_checked": 13,
+    "duplicate_keys_across_those_tables": 0,
+    "orphan_match_ids_across_seven_child_tables": 0,
+    "player_archive": {
+      "rows": 89128,
+      "unique_ids": 89128,
+      "duplicate_ids": 0,
+      "missing_names": 0,
+      "unresolved_match_player_ids": 0
+    }
+  },
+  "independent_reconciliation": {
+    "sample_size": 12,
+    "seasons": [
+      "2001-02",
+      "2007-08",
+      "2013-14",
+      "2019-20",
+      "2025-26",
+      "2026-27"
+    ],
+    "pairings_matched": 12,
+    "dates_matched": 12,
+    "scores_matched": 12,
+    "bounded_sample_only": true
+  },
+  "feature_quality": {
+    "shots": {
+      "rows": 176556,
+      "xg_missing": 58150,
+      "xg_missing_percent": 32.94,
+      "coordinates_missing": 35279,
+      "coordinates_missing_percent": 19.98,
+      "player_id_missing": 1691
+    },
+    "match_events": {
+      "rows": 596014,
+      "player_id_missing": 96512,
+      "player_id_missing_percent": 16.19,
+      "team_id_missing": 73022,
+      "team_id_missing_percent": 12.25,
+      "minute_missing": 22542,
+      "minute_missing_percent": 3.78
+    },
+    "team_statistics": {
+      "report_rows": 19200,
+      "feed_rows": 16876,
+      "feed_coverage_percent": 87.9,
+      "played_matches_without_feed_layer": 1162,
+      "report_possession_missing": 19200,
+      "report_passes_missing": 19200,
+      "feed_corners_missing": 759,
+      "feed_fouls_missing": 759
+    },
+    "team_sheets": {
+      "rows": 19200,
+      "rows_not_reporting_11_starters": 362,
+      "starter_mismatches": 40,
+      "bench_mismatches": 53,
+      "formations_missing": 5684,
+      "formations_missing_percent": 29.6
+    },
+    "player_absences": {
+      "rows": 323,
+      "kind_unknown": 323,
+      "certainty_inferred": 323,
+      "sources_count_one": 323,
+      "expected_until_missing": 323,
+      "basis": {
+        "sheets": 277,
+        "roster": 46
+      }
+    }
+  },
+  "provenance": {
+    "provider_names_in_vdf1": false,
+    "row_level_upstream_lineage": false,
+    "source_layer_identity": "not documented",
+    "status": "INCOMPLETE"
+  },
+  "freshness": {
+    "built_at_utc": "2026-11-10T12:21:18Z",
+    "retrieved_at_utc": "2026-11-24T00:06:37Z",
+    "age_days": 13.49,
+    "public_release_count": 1,
+    "repeatable_cadence_established": false
+  },
+  "license": {
+    "publisher_declared": "CC BY-NC 4.0",
+    "commercial_use_cleared": false,
+    "public_redistribution_cleared": false
+  },
+  "disposition": {
+    "source_status": "TECHNICAL_TEST_ONLY",
+    "canonical_ingestion": false,
+    "training_enabled": false,
+    "prediction_enabled": false,
+    "model_readiness": {
+      "training": false,
+      "prediction": false
+    }
+  },
+  "outstanding_gates": [
+    "Independently authenticate the publisher-declared signing key; its introducing commit is unsigned.",
+    "Resolve the two release assets omitted from SHA256SUMS.",
+    "Document table/layer upstream provenance and collection methods.",
+    "Verify a later release and establish repeatable freshness/update cadence.",
+    "Complete wider stratified reconciliation of events, shots, team statistics and player data.",
+    "Resolve or exclude incomplete xG, lineup and inferred-absence features before model readiness.",
+    "Do not use the CC BY-NC dataset in a monetized product without separate commercial-use clearance."
+  ],
+  "maintainer_contacted": false
+}
