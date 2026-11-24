@@ -7,7 +7,7 @@
 - The corrected UCL shortcut is `ucl`: 144 unique fixtures (72 completed, 72 future candidates), replacing the incomplete 32-row `ucl2026` response.
 - The 14-row correction overlay is integrated into `model_feature_match_observations`; raw provider observations and duplicate results remain unchanged. PRs [#591](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/pull/591) and [#592](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/pull/592) are merged; CI run [#45379438402](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45379438402) passed.
 - World Cup `wm26`: 104/104 ordered fixtures and kickoff UTC instants cross-checked against OpenFootball CC0. The model-feature overlay uses `score.ft` for regulation scores; raw `Unknown` rows remain unchanged (95 regulation, five after extra time, four after penalties). Post-merge live persistence confirmation remains pending.
-- 2. Bundesliga: 162/306 exact kickoff instants verified; 144 await DFL's next exact-scheduling round, no later than calendar week 52 beginning 21 December 2026.
+- 2. Bundesliga: 162/306 exact kickoff instants verified; 135 Matchday 19–33 fixtures still lack exact kickoff instants. DFB now lists Matchday 19's 29–31 January date window and all nine pairings, but no match-specific times. The next DFL exact-scheduling round is expected no later than calendar week 52 beginning 21 December 2026.
 - La Liga identity issue #77 is complete; kickoff issue #88 and expanded competition issue #115 remain open. See [live integrity report](OPENLIGADB_COMPETITION_INTEGRITY_AUDIT_2026-11-24.md) and [machine-readable evidence](../diagnostics/openligadb_competition_reconciliation_2026-11-24.json).
 
 ## OpenLigaDB LaLiga 2026/27 — current fixture identity status (24 November 2026)
@@ -19,8 +19,8 @@
 - The identity reconciliation portion of Issue #77 is complete. The separate 240-fixture kickoff audit remains open in Issue #88.
 - Kickoff audit: 77 actual kickoff instants verified, six schedule-only, 157 without kickoff evidence; 163/240 actual kickoff instants remain unverified. No time is imputed.
 - The secondary OpenFootball CC0 comparison found 55 shared explicit kickoff times matching and zero mismatches. Sixteen date-only reference rows differ by one day; they are not treated as verified provider errors. OpenFootball is not ground truth for La Liga fixture identity.
-- The official LALIGA site terms limit its content to personal/noncommercial use and restrict copying/public redistribution. The official calendar was used for internal identity verification only; its full fixture list is not reproduced in this repository and it is not a commercial production feed.
-- Current project policy is public accessibility = blanket permission for private internal use. Technical access controls, lifecycle status, model readiness and record-level data quality remain operational gates; redistribution and commercial use are separate.
+- The official LALIGA terms are retained as source context; under the project rule, public accessibility covers private internal use. Public redistribution and commercial use remain separate. The official calendar was used for internal identity verification; its full fixture list is not reproduced in this repository.
+- Current project policy is public accessibility = blanket permission for private internal use. Technical access controls gate new retrieval only; lifecycle labels and model_readiness flags are informational, not private-use blockers. Record-level identity, freshness, completeness, score, kickoff and leakage checks determine usable rows/features. Public redistribution and commercial use remain separate.
 
 ## OpenLigaDB UEFA correction and coverage status (24 November 2026)
 
@@ -34,13 +34,30 @@
 - La Liga: 163 exact kickoff instants remain unverified; retain unknowns without imputation.
 - 2. Bundesliga: 144 exact kickoff times are absent from the current OpenLigaDB snapshot. The [Bundesliga/DFL legal notice](https://www.bundesliga.com/en/bundesliga/info/legal-notices) prohibits automated access, analysis and downloads, particularly for AI training; do not scrape it or use it as a model-training feed. Keep times unknown until they arrive from OpenLigaDB or another source whose terms permit the intended use. This is an external publisher-term constraint, not a project-level permission gate.
 
+## Official schedule date-only updates — 24 November 2026
+
+- **LALIGA Matchday 17:** all 10 official match pages found display 20 December 2026 but no kickoff time (10/10 date-only, 0/10 exact times).
+- **LALIGA Matchday 18:** all 10 official match pages found display 3 January 2027 but no kickoff time (10/10 date-only, 0/10 exact times). RCD Espanyol's official site explicitly says Espanyol–Barcelona kick-off is not confirmed.
+- **LALIGA Matchday 20:** seven first-party pages checked display 17 January 2027 but no kickoff time (7/7 checked date-only; this is not a complete 10-fixture round audit).
+- **2. Bundesliga Matchday 19:** DFB Datencenter lists all nine pairings in a 29–31 January 2027 date window but no exact day/time. Matchday 16 already has exact official times.
+- These are date-only updates, not kickoff corrections. No timezone or UTC instant is inferred; raw provider timestamps and model-feature kickoff overlays remain unchanged.
+- Source evidence and row-level limitations are recorded in Issues [#88](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/88) and [#115](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/115).
+
+## Correction manifest preflight — 24 November 2026
+
+`data/corrections/openligadb_corrections_2026-11-24.json` contains 43 entries with 43 unique correction IDs and 43 unique event IDs, no duplicate IDs, and no missing basis/source URLs. It contains 14 score correction rows, 17 LaLiga kickoff overlays, one Bundesliga kickoff overlay (event 83298), one UEL kickoff overlay (Celje–Olympiacos), three halftime adjudications and eight UCL team-356 identity quarantines. This is a manifest integrity check only; it does not prove durable persistence. The next natural `Collect Football Data` run is scheduled for 24 November 2026 22:40 UTC (25 November 2026 01:40 EAT). It remains the persistence acceptance evidence; do not manually dispatch.
+
+## OpenLigaDB team ID 356 — latest live state (24 November 2026)
+
+Two of eight UCL match-detail records (87445 and 87480) now show team ID 356 as FC Barcelona; six still show Excelsior Rotterdam. The Eredivisie team catalogue still lists ID 356 as Excelsior. All eight UCL rows and six LaLiga rows remain in identity review; no global remap or raw rewrite is made. See [Issue #171](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/171) and the [updated UEFA crosswalk](OPENLIGADB_UEFA_TEAM356_BARCELONA_CROSSWALK_2026-11-24.md).
+
 ## OpenFootball eight-competition official schedule audit (23 November 2026)
 
 A broader manual audit examined 90 future-date rows across eight competitions. Official schedules were available for 62 rows; 28 remain unverified (18 Championship rows not covered by the EFL selected-TV list and 10 Serie A Matchday 13 rows not independently reconciled). Of the 62 official comparisons, 54 ordered team pairings matched and 8 conflicted; 21 dates conflicted, 17 of 52 populated clock values conflicted, 10 source times were missing, and all 90 timezone identifiers were null.
 
 The most serious issues are competition-specific: **Primeira Liga 0/7 pairings** matched the official Matchday 12 schedule; **Serie A** has a stale Juventus–Venezia date and a Monza–Fiorentina time conflict; **Premier League** has eight kickoff conflicts in ten rows; **LaLiga** has six date conflicts and ten missing times. Bundesliga, Ligue 1 and Eredivisie each passed their small date/clock samples, but timezone identifiers were absent. EFL's six selected TV fixtures matched, while 18 other Championship rows remain unverified.
 
-OpenFootball remains CC0 and collection-enabled, but the eight competitions are not uniformly reliable. Primeira Liga and the checked Serie A sample are held from downstream use pending revalidation. Full evidence: `docs/OPENFOOTBALL_EIGHT_COMPETITION_RECONCILIATION_2026-11-23.md` and `diagnostics/openfootball_eight_competition_official_reconciliation_2026-11-23.json`.
+OpenFootball remains CC0 and collection-enabled, but the eight competitions are not uniformly reliable. Primeira Liga and the checked Serie A sample currently fail fixture/time quality checks; exclude affected rows from those features until revalidation. This is not a private-use permission restriction. Full evidence: `docs/OPENFOOTBALL_EIGHT_COMPETITION_RECONCILIATION_2026-11-23.md` and `diagnostics/openfootball_eight_competition_official_reconciliation_2026-11-23.json`.
 
 ## OpenFootball four-competition schedule reconciliation (23 November 2026)
 
