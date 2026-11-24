@@ -8,11 +8,11 @@
   "collector_behavior": "The collector preserves kickoff_source_time and leaves kickoff_timezone_id and kickoff_utc null; no UTC timestamp is derived.",
   "aggregate": {
     "competitions_sampled": 17,
-    "official_pair_date_evidence_found": 16,
-    "exact_time_equivalent_confirmed": 13,
+    "official_pair_date_evidence_found": 17,
+    "exact_time_equivalent_confirmed": 15,
     "official_time_basis_or_display_ambiguous": 2,
-    "official_date_mismatch": 1,
-    "official_schedule_not_specific_enough": 1
+    "official_date_mismatch": 0,
+    "official_schedule_not_specific_enough": 0
   },
   "rows": [
     {
@@ -54,10 +54,10 @@
       "source_date": "2026-11-27",
       "source_time": "20:45",
       "fixture": "Venezia FC vs Bologna FC",
-      "official": "2026-11-27 19:45 (timezone not stated in extracted official listing)",
+      "official": "Official Venezia schedule page displays 2026-11-27 19:45; separate official Lega Serie A article lists Venezia-Bologna at 20:45 (timezone labels not explicit in the extracted fields)",
       "result": "TIME_BASIS_AMBIGUOUS",
-      "official_url": "https://en.legaseriea.it/serie-a/fixtures-results",
-      "note": "Official page extraction did not expose the match row; search-indexed time has no timezone label. Do not assert equivalence or mismatch."
+      "official_url": "https://en.legaseriea.it/team/venezia/schedule",
+      "note": "Official Lega Serie A sources show two different clock displays: the Venezia team schedule page shows 19:45, while the official article's upcoming-match list shows 20:45. The retrieved page text does not label the timezone basis for either display. Preserve the conflict; do not infer UTC/local equivalence."
     },
     {
       "competition": "Ligue 1",
@@ -65,10 +65,10 @@
       "source_date": "2026-11-27",
       "source_time": "20:45",
       "fixture": "Stade Brestois 29 vs Paris FC",
-      "official": "2026-11-28 (Saturday), Matchday 12",
-      "result": "OFFICIAL_DATE_MISMATCH",
-      "official_url": "https://www.lfp.fr/assets/L1_MD_2627_CALENDRIER_SOMBRE_920e8f5afd.pdf",
-      "note": "Official LFP PDF places this pairing on Saturday 28 November; Open-matchday lists 27 November. PDF does not provide the exact kickoff time. Keep this row out of verified fixture use until resolved."
+      "official": "2026-11-27 20:45 France local (CET)",
+      "result": "MATCHED",
+      "official_url": "https://ligue1.com/fr/articles/l1_article_5843-",
+      "note": "LFP TV-programming publication explicitly lists Stade Brestois 29 vs Paris FC on Friday 27 November 2026 at 20:45. This confirms the source date and fixed UTC+1 time; the broader calendar PDF was not sufficiently specific for this matchday assignment."
     },
     {
       "competition": "UEFA Champions League",
@@ -186,10 +186,10 @@
       "source_date": "2026-12-04",
       "source_time": "20:00",
       "fixture": "Clermont Foot 63 vs FC Metz",
-      "official": "Matchday 14 weekend 4 December; reviewed LFP article does not list this pairing or its exact time",
-      "result": "OFFICIAL_SCHEDULE_NOT_SPECIFIC_ENOUGH",
-      "official_url": "https://www.lfp.fr/article/ligue-2-bkt-le-calendrier-de-la-saison-2026-2027",
-      "note": "Third-party schedules show 19:00 UTC, but this is not official confirmation. Keep pairing/time unverified."
+      "official": "2026-12-04 20:00 France local (CET)",
+      "result": "MATCHED",
+      "official_url": "https://ligue1.com/fr/articles/l1_article_5918-",
+      "note": "The official LFP TV-programming publication for Matchday 14 explicitly lists Clermont Foot 63 vs FC Metz on Friday 4 December 2026 at 20:00."
     },
     {
       "competition": "Süper Lig",
@@ -205,15 +205,14 @@
   ],
   "conclusions": [
     "This is a one-row-per-competition sample, not a full 3,410-row reconciliation.",
-    "The Ligue 1 Brest–Paris FC row is dated 27 November in Open-matchday but the official LFP first-half calendar places the pairing on Saturday 28 November. Keep it unverified and record a date mismatch.",
-    "Serie A and Segunda have official time displays whose timezone basis is not explicit in the retrieved page content; do not force a conversion.",
-    "The Ligue 2 official calendar publication does not confirm the sampled Clermont–Metz pairing/time; a third-party time is not a substitute for official evidence.",
-    "The UEFA Europa League sample illustrates a venue-change limitation: the official venue moved to Batumi, but the CSV schema has no venue field."
+    "The Ligue 1 Brest–Paris FC candidate is confirmed by the official LFP TV-programming publication as Friday 27 November 2026 at 20:45; the earlier date-mismatch classification based on the broader calendar PDF was incorrect.",
+    "The Ligue 2 Clermont–Metz candidate is confirmed by the official LFP Matchday 14 TV-programming publication as Friday 4 December 2026 at 20:00.",
+    "Serie A's official Venezia schedule page and official news article expose different clock displays without explicit timezone labels; preserve the conflict rather than force a conversion.",
+    "Segunda División has an official schedule announcement and a separate match-detail display with different clock values and no explicit timezone label; preserve both observations.",
+    "The UEFA Europa League sample illustrates a venue-change limitation: the official venue moved to Batumi, but the CSV schema has no venue column."
   ],
   "next_steps": [
-    "Investigate the Ligue 1 date mismatch and check whether the publisher's next build corrects it.",
-    "Resolve the Serie A and Segunda display-time bases from official schedule details.",
-    "Obtain an official match-level Ligue 2 fixture page for Clermont–Metz before promoting that row.",
+    "Resolve the Serie A and Segunda official display-time bases from explicit timezone metadata or a documented official display convention.",
     "Extend official reconciliation beyond this 17-row sample, prioritizing the 215 zero-time rows and fixtures used for upcoming predictions."
   ]
 }
