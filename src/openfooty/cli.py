@@ -659,13 +659,21 @@ def main() -> None:
 
         openfootball_progress_path = Path(args.data_dir) / "openfootball_collection_progress.json"
         try:
-            openfootball_metrics = json.loads(openfootball_progress_path.read_text(encoding="utf-8"))
+            openfootball_metrics = (
+                json.loads(openfootball_progress_path.read_text(encoding="utf-8"))
+                if openfootball_enabled and os.environ.get("OPENFOOTBALL_OUTCOME", "unknown").lower() == "success"
+                else {}
+            )
         except (FileNotFoundError, json.JSONDecodeError):
             openfootball_metrics = {}
 
         openligadb_progress_path = Path(args.data_dir) / "openligadb_collection_progress.json"
         try:
-            openligadb_metrics = json.loads(openligadb_progress_path.read_text(encoding="utf-8"))
+            openligadb_metrics = (
+                json.loads(openligadb_progress_path.read_text(encoding="utf-8"))
+                if openligadb_enabled and os.environ.get("OPENLIGADB_OUTCOME", "unknown").lower() == "success"
+                else {}
+            )
         except (FileNotFoundError, json.JSONDecodeError):
             openligadb_metrics = {}
 
