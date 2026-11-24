@@ -131,3 +131,17 @@ def test_source_and_season_are_validated():
     current["season"] = "2025/26"
     with pytest.raises(ValueError, match="season must be 2026/27"):
         compare_snapshots(None, current)
+
+
+
+def test_private_use_permission_is_separate_from_collection_and_quality_state():
+    report = compare_snapshots(None, snapshot([fixture()]))
+    assert report["private_use_permission"] == "PERMITTED_BY_PROJECT_OWNER_POLICY"
+    assert report["canonical_ingestion_authorized"] is True
+    assert report["training_use_authorized"] is True
+    assert report["prediction_use_authorized"] is True
+    assert report["redistribution_authorized"] is False
+    assert report["canonical_ingestion_executed"] is False
+    assert report["training_use_executed"] is False
+    assert report["prediction_use_executed"] is False
+    assert report["record_level_quality_gate_required"] is True
