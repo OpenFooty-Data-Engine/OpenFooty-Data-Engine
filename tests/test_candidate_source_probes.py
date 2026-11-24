@@ -225,7 +225,7 @@ def test_11footy_runtime_gate_on_reaches_mocked_transport(tmp_path):
     ]
 
 
-def test_11footy_download_helper_gates_each_asset_and_writes_evidence(tmp_path):
+def test_11footy_data_download_is_blocked_without_collection_permission(tmp_path):
     config = config_for(tmp_path)
     calls = []
 
@@ -233,13 +233,13 @@ def test_11footy_download_helper_gates_each_asset_and_writes_evidence(tmp_path):
         calls.append(request.full_url)
         return Response(b"test-bytes")
 
-    evidence = download_release_assets(
-        "test-release", tmp_path / "evidence", opener=opener, control_path=config
-    )
-    assert len(evidence) == 3
-    assert len(calls) == 3
-    assert all((tmp_path / "evidence" / name).is_file()
-               for name in ("england.premier-league.csv.zip", "SHA256SUMS", "SHA256SUMS.sig"))
+    with pytest.raises(source_control.SourceControlError) as error:
+        download_release_assets(
+            "test-release", tmp_path / "evidence", opener=opener, control_path=config
+        )
+    assert error.value.status == "SOURCE_ACTIVITY_NOT_APPROVED"
+    assert calls == []
+    assert not (tmp_path / "evidence").exists()
 
 
 def test_candidate_probe_reports_zero_attempts_when_switch_is_off(tmp_path):
