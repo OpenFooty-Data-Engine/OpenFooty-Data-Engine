@@ -409,3 +409,4 @@ The 396-row UEFA league-phase reconciliation is documented in `docs/OPENLIGADB_U
 
 Priority 1 is **not complete** yet. Continue with La Liga kickoff audit #88 and classify the 2. Bundesliga's 144 unpublished kickoff times without inventing values. Issue #171 remains open for provider clarification.
 
+UEFA #174 acceptance is explicit for roster and lifecycle as well as pairings, kickoffs and results: 36-team rosters per competition, 396/396 lifecycle flags aligned, zero postponed/cancelled events, and no extra-time/penalty result types in this league-phase snapshot. The single UCL teamId 356 identity conflict remains quarantined rather than globally remapped.

@@ -1417,3 +1417,7 @@ This is collection eligibility only, not verified or prediction-ready coverage. 
 - Row-level redacted manifest and source payload hashes: `diagnostics/openligadb_uefa_396_fixture_reconciliation_2026-11-24.csv` and `diagnostics/openligadb_uefa_396_fixture_reconciliation_summary_2026-11-24.json`.
 - This closes the UEFA reconciliation work tracked by issue #174 after this PR passes CI and is merged. Priority 1 remains active for La Liga kickoff audit #88 and the 2. Bundesliga unpublished kickoff set.
 
+## 24 November 2026 — UEFA roster/lifecycle acceptance addendum
+
+- Explicit roster comparison: 36/36 provider team IDs and 36/36 ESPN team IDs in each competition. UCL has one provider identity conflict (teamId 356) quarantined; UEL and UECL are 36/36 aligned.
+- Lifecycle comparison: 198 finished and 198 scheduled; all 396 provider finished flags align with ESPN. No postponed/cancelled events, and no extra-time/penalty result types occur in this league-phase snapshot.
