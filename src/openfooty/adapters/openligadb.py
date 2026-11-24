@@ -22,6 +22,7 @@ from urllib.request import Request, urlopen
 
 from ..csv_store import CsvStore
 from ..roster_validation import COMPETITION_ROSTERS, audit_competition_roster
+from ..laliga_identity_overlay import build_laliga_fixture_identity_outputs
 
 SOURCE_ID = "openligadb"
 PARSER_VERSION = "2"
@@ -518,6 +519,29 @@ class OpenLigaDBAdapter:
                 ("source_id", "league_shortcut", "league_season", "match_id"),
             )
 
+        # La Liga has a separate fixture-identity overlay and CC0 reference-only
+        # additions. These datasets never mutate provider-native observations.
+        (
+            fixture_identity_rows,
+            reference_fixture_additions,
+            fixture_identity_summary,
+        ) = build_laliga_fixture_identity_outputs(
+            persisted_observations,
+            roster_rows,
+        )
+        if fixture_identity_rows:
+            store.upsert(
+                "provider_fixture_identity_audits",
+                fixture_identity_rows,
+                ("source_id", "league_shortcut", "league_season", "match_id"),
+            )
+        if reference_fixture_additions:
+            store.upsert(
+                "model_feature_fixture_additions",
+                reference_fixture_additions,
+                ("source_id", "competition_id", "season_id", "source_record_id"),
+            )
+
         state_file.write_text(
             json.dumps(
                 {
@@ -563,6 +587,12 @@ class OpenLigaDBAdapter:
             "match_detail_observations_seen": len(all_match_detail_rows),
             "roster_audits": roster_summaries,
             "roster_audit_rows_written_or_updated": len(roster_rows),
+            "fixture_identity_overlay": fixture_identity_summary,
+            "fixture_identity_audit_rows_written_or_updated": len(fixture_identity_rows),
+            "model_feature_fixture_additions_seen": len(reference_fixture_additions),
+            "model_feature_fixture_additions_retained": len(
+                store.read("model_feature_fixture_additions")
+            ),
             "prediction_ready": False,
             "result_verification_status": "unverified",
             "attribution": (
