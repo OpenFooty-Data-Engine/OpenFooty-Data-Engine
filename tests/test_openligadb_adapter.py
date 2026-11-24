@@ -166,6 +166,8 @@ def test_collection_polls_change_markers_and_skips_unchanged(tmp_path):
     assert first["model_feature_match_observations_retained"] == 1
     assert first["model_feature_rows_read_back_verified"] == 1
     assert first["model_feature_persistence_verified"] is True
+    assert first["provider_correction_rows_persisted"] == 0
+    assert first["laliga_scheduled_kickoff_corrections_persisted"] == 0
     persisted_features = store.read("model_feature_match_observations")
     assert len(persisted_features) == 1
     assert persisted_features[0]["model_feature_kickoff_utc"] == "2026-11-20T18:00:00Z"
