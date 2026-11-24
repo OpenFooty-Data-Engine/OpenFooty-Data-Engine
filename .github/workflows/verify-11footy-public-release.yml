@@ -60,25 +60,9 @@ jobs:
               fi
             fi
           fi
-          python - <<'PY'
-          import json
-          import os
-          report = {
-              "signature_status": os.environ.get("SIGNATURE_STATUS", "not_verified"),
-              "key_fingerprint": os.environ.get("KEY_FINGERPRINT", ""),
-              "public_key_source": "https://github.com/fm-devlab/11footy/blob/ec2ef14b0d74258d786266e26231bbcbca6d5efb/config/vesta/dataset-signers",
-              "public_key_commit": "ec2ef14b0d74258d786266e26231bbcbca6d5efb",
-              "public_key_commit_signature_status": "unsigned",
-              "signer_identity_independently_authenticated": False,
-              "namespace": "11footy-dataset",
-              "principal": "11footy-dataset"
-          }
-          open("signature_verification.json", "w", encoding="utf-8").write(json.dumps(report, indent=2) + "\\n")
-          print(json.dumps(report, indent=2))
-          PY
-        env:
-          SIGNATURE_STATUS: ${{ env.SIGNATURE_STATUS }}
-          KEY_FINGERPRINT: ${{ env.KEY_FINGERPRINT }}
+          printf '{"signature_status":"%s","key_fingerprint":"%s","public_key_source":"https://github.com/fm-devlab/11footy/blob/ec2ef14b0d74258d786266e26231bbcbca6d5efb/config/vesta/dataset-signers","public_key_commit":"ec2ef14b0d74258d786266e26231bbcbca6d5efb","public_key_commit_signature_status":"unsigned","signer_identity_independently_authenticated":false,"namespace":"11footy-dataset","principal":"11footy-dataset"}\\n' "$status" "$fingerprint" > signature_verification.json
+          cat signature_verification.json
+          if test -f signature_verify.stderr; then cat signature_verify.stderr; fi
 
       - name: Inspect CSV tables, schema, duplicate keys and referential integrity
         shell: bash
