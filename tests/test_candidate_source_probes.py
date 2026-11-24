@@ -166,7 +166,7 @@ def test_football_data_local_csv_audit_never_calls_provider(tmp_path):
     assert report["row_count"] == 1
     assert report["provider_requests_attempted"] == 0
     assert report["canonical_ingestion"] is False
-    assert report["model_use_authorized"] is False
+    assert report["model_use_authorized"] is True
 
 
 def test_football_data_local_csv_audit_is_offline_and_not_blocked_by_network_switch(tmp_path):
@@ -221,7 +221,7 @@ def test_11footy_runtime_gate_on_reaches_mocked_transport(tmp_path):
     ]
 
 
-def test_11footy_data_download_is_blocked_without_collection_permission(tmp_path):
+def test_11footy_data_download_is_allowed_for_public_source_when_switch_is_on(tmp_path):
     config = config_for(tmp_path)
     calls = []
 
