@@ -6,7 +6,7 @@ from openfooty.activity_gate import ActivityGateError, require_records_activity
 from openfooty.source_control import operation_is_allowed
 
 
-def _controls(tmp_path, *, status="COLLECTION_APPROVED", training=False, prediction=False):
+def _controls(tmp_path, *, source_a_status="COLLECTION_APPROVED", training=False, prediction=False):
     path = tmp_path / "source_controls.json"
     path.write_text(json.dumps({
         "schema_version": 1,
@@ -14,63 +14,70 @@ def _controls(tmp_path, *, status="COLLECTION_APPROVED", training=False, predict
         "sources": {
             "source-a": {
                 "enabled": True,
-                "status": status,
-                "approved_use_scope": "Public accessibility = blanket private-use permission.",
+                "status": source_a_status,
+                "approved_use_scope": "Test source scope.",
                 "model_readiness": {"training": training, "prediction": prediction},
+                "canonical_ingestion_authorized": False,
+                "redistribution_authorized": False,
             },
             "source-b": {
                 "enabled": True,
                 "status": "DOWNSTREAM_USE_APPROVED",
-                "approved_use_scope": "Public accessibility = blanket private-use permission.",
-                "model_readiness": {"training": True, "prediction": False},
+                "approved_use_scope": "Test downstream scope.",
+                "model_readiness": {"training": True, "prediction": True},
+                "canonical_ingestion_authorized": False,
+                "redistribution_authorized": False,
             },
         },
     }), encoding="utf-8")
     return path
 
 
-def test_public_source_can_perform_internal_canonical_ingestion_without_operation_allowlist(tmp_path):
+def test_collection_approved_source_cannot_enter_canonical_ingestion(tmp_path):
     path = _controls(tmp_path)
-    assert operation_is_allowed("source-a", "canonical_ingestion", path=path)
-    result = require_records_activity([{"source_id": "source-a"}], "canonical_ingestion", control_path=str(path))
-    assert result["authorized"] is True
+    assert not operation_is_allowed("source-a", "canonical_ingestion", path=path)
+    with pytest.raises(ActivityGateError, match="blocked"):
+        require_records_activity([{"source_id": "source-a"}], "canonical_ingestion", control_path=str(path))
 
 
-def test_model_training_is_permitted_when_source_readiness_flag_is_false(tmp_path):
-    path = _controls(tmp_path, training=False)
-    assert operation_is_allowed("source-a", "training", path=path)
-    result = require_records_activity([{"source_id": "source-a"}], "training", control_path=str(path))
-    assert result["authorized"] is True
+def test_collection_approved_source_cannot_train_even_if_flag_is_true(tmp_path):
+    path = _controls(tmp_path, training=True)
+    assert not operation_is_allowed("source-a", "training", path=path)
+    with pytest.raises(ActivityGateError, match="blocked"):
+        require_records_activity([{"source_id": "source-a"}], "training", control_path=str(path))
+
+
+def test_downstream_approved_source_with_readiness_can_train(tmp_path):
+    path = _controls(tmp_path)
+    result = require_records_activity([{"source_id": "source-b"}], "training", control_path=str(path))
+    assert result == {
+        "activity": "training", "authorized": True, "record_count": 1,
+        "source_ids": ["source-b"],
+    }
+
+
+def test_quarantine_source_cannot_train_even_when_flags_are_true(tmp_path):
+    path = _controls(tmp_path, source_a_status="QUARANTINE_ONLY", training=True)
+    assert not operation_is_allowed("source-a", "training", path=path)
+    with pytest.raises(ActivityGateError, match="blocked"):
+        require_records_activity([{"source_id": "source-a"}], "training", control_path=str(path))
+
+
+def test_all_contributing_sources_must_pass_before_any_batch_is_authorized(tmp_path):
+    path = _controls(tmp_path, source_a_status="QUARANTINE_ONLY", training=True)
+    with pytest.raises(ActivityGateError, match="source-a"):
+        require_records_activity(
+            [{"source_id": "source-b"}, {"evidence_refs": [{"source_id": "source-a"}]}],
+            "training",
+            control_path=str(path),
+        )
 
 
 def test_public_redistribution_remains_a_separate_project_decision(tmp_path):
     path = _controls(tmp_path)
-    assert not operation_is_allowed("source-a", "redistribution", path=path)
+    assert not operation_is_allowed("source-b", "redistribution", path=path)
     with pytest.raises(ActivityGateError, match="blocked"):
-        require_records_activity([{"source_id": "source-a"}], "redistribution", control_path=str(path))
-
-
-def test_all_contributing_public_sources_are_allowed_without_source_readiness_flags(tmp_path):
-    path = _controls(tmp_path, training=False)
-    result = require_records_activity(
-        [{"source_id": "source-b"}, {"evidence_refs": [{"source_id": "source-a"}]}],
-        "training",
-        control_path=str(path),
-    )
-    assert result["authorized"] is True
-
-
-def test_ready_public_sources_return_auditable_batch_decision(tmp_path):
-    path = _controls(tmp_path, status="QUARANTINE_ONLY", training=True)
-    result = require_records_activity(
-        [{"source_id": "source-a"}, {"evidence_refs": [{"source_id": "source-b"}]}],
-        "training",
-        control_path=str(path),
-    )
-    assert result == {
-        "activity": "training", "authorized": True, "record_count": 2,
-        "source_ids": ["source-a", "source-b"],
-    }
+        require_records_activity([{"source_id": "source-b"}], "redistribution", control_path=str(path))
 
 
 def test_missing_source_provenance_fails_closed(tmp_path):
@@ -87,22 +94,17 @@ def test_empty_batch_and_unknown_activity_fail_closed(tmp_path):
         require_records_activity([{"source_id": "source-a"}], "unlisted_activity", control_path=str(path))
 
 
-def test_source_switch_off_does_not_block_offline_training_batch(tmp_path):
-    path = _controls(tmp_path, training=True)
+def test_source_switch_off_does_not_block_offline_training_for_downstream_source(tmp_path):
+    path = _controls(tmp_path)
     payload = json.loads(path.read_text(encoding="utf-8"))
     payload["sources"]["source-b"]["enabled"] = False
     path.write_text(json.dumps(payload), encoding="utf-8")
-    result = require_records_activity(
-        [{"source_id": "source-a"}, {"source_id": "source-b"}],
-        "training",
-        control_path=str(path),
-    )
+    result = require_records_activity([{"source_id": "source-b"}], "training", control_path=str(path))
     assert result["authorized"] is True
 
+
 @pytest.mark.parametrize("status", ["HELD", "REJECTED"])
-def test_lifecycle_labels_do_not_block_private_batch_use(tmp_path, status):
-    path = _controls(tmp_path, status=status)
-    result = require_records_activity(
-        [{"source_id": "source-a"}], "canonical_ingestion", control_path=str(path)
-    )
-    assert result["authorized"] is True
+def test_held_and_rejected_sources_cannot_be_used_offline(tmp_path, status):
+    path = _controls(tmp_path, source_a_status=status, training=True)
+    with pytest.raises(ActivityGateError, match="blocked"):
+        require_records_activity([{"source_id": "source-a"}], "training", control_path=str(path))
