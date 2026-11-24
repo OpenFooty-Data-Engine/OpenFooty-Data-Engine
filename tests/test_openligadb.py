@@ -312,3 +312,30 @@ def test_final_score_does_not_substitute_extra_time_or_penalties():
     ]
     row = normalize_match(match, expected_shortcut="bl1")
     assert row["full_time_score"] is None
+
+
+
+def test_half_time_score_requires_consistent_duplicate_values():
+    match = _match()
+    match["matchResults"] = [
+        {"resultTypeKind": "HalfTime", "resultOrderID": 1, "pointsTeam1": 2, "pointsTeam2": 0},
+        {"resultTypeKind": "HalfTime", "resultOrderID": 1, "pointsTeam1": 0, "pointsTeam2": 0},
+        {"resultTypeKind": "After90Minutes", "resultOrderID": 2, "pointsTeam1": 3, "pointsTeam2": 3},
+    ]
+    row = normalize_match(match, expected_shortcut="bl1")
+    assert row["half_time_score"] is None
+    assert row["full_time_score"]["home"] == 3
+    assert "conflicting_duplicate_result_kind:HalfTime" in row["result_quality_flags"]
+
+
+def test_half_time_score_accepts_identical_duplicate_values():
+    match = _match()
+    match["matchResults"] = [
+        {"resultTypeKind": "HalfTime", "resultOrderID": 1, "pointsTeam1": 0, "pointsTeam2": 0},
+        {"resultTypeKind": "HalfTime", "resultOrderID": 1, "pointsTeam1": 0, "pointsTeam2": 0},
+        {"resultTypeKind": "After90Minutes", "resultOrderID": 2, "pointsTeam1": 2, "pointsTeam2": 1},
+    ]
+    row = normalize_match(match, expected_shortcut="bl1")
+    assert row["half_time_score"]["home"] == 0
+    assert row["half_time_score"]["away"] == 0
+    assert "duplicate_result_kind:HalfTime" in row["result_quality_flags"]
