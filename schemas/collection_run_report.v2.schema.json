@@ -1,0 +1,555 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openfooty.local/schemas/collection_run_report.v2.schema.json",
+  "title": "OpenFooty collection run report v2",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "report_id",
+    "generated_at_utc",
+    "run",
+    "status",
+    "parser_version",
+    "sources",
+    "steps",
+    "evidence",
+    "summary",
+    "limitations"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 2
+    },
+    "report_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "generated_at_utc": {
+      "type": "string",
+      "minLength": 1
+    },
+    "run": {
+      "type": "object",
+      "required": [
+        "run_id",
+        "run_attempt",
+        "workflow",
+        "event",
+        "commit_sha",
+        "ref",
+        "started_at_utc",
+        "finished_at_utc",
+        "job_status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "run_id": {
+          "type": "string"
+        },
+        "run_attempt": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "workflow": {
+          "type": "string"
+        },
+        "event": {
+          "type": "string"
+        },
+        "commit_sha": {
+          "type": "string"
+        },
+        "ref": {
+          "type": "string"
+        },
+        "started_at_utc": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "finished_at_utc": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "job_status": {
+          "type": "string"
+        }
+      }
+    },
+    "status": {
+      "enum": [
+        "SUCCEEDED",
+        "PARTIAL",
+        "FAILED",
+        "CANCELLED",
+        "INCOMPLETE"
+      ]
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "source_id",
+          "enabled",
+          "status",
+          "rights_status",
+          "approved_use_scope",
+          "activity_permissions",
+          "model_readiness"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "source_id": {
+            "type": "string"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "DISCOVERED",
+              "ASSESSMENT_REQUIRED",
+              "TECHNICAL_TEST_ONLY",
+              "QUARANTINE_ONLY",
+              "COLLECTION_APPROVED",
+              "DOWNSTREAM_USE_APPROVED",
+              "HELD",
+              "REJECTED"
+            ]
+          },
+          "rights_status": {
+            "type": "string"
+          },
+          "approved_use_scope": {
+            "type": "string"
+          },
+          "activity_permissions": {
+            "type": "object",
+            "required": [
+              "discovery",
+              "technical_evaluation",
+              "quarantine_retention",
+              "collection_retention",
+              "canonical_ingestion",
+              "analytics",
+              "training",
+              "evaluation",
+              "prediction",
+              "redistribution",
+              "commercial_use"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "discovery": {
+                "type": "boolean"
+              },
+              "technical_evaluation": {
+                "type": "boolean"
+              },
+              "quarantine_retention": {
+                "type": "boolean"
+              },
+              "collection_retention": {
+                "type": "boolean"
+              },
+              "canonical_ingestion": {
+                "type": "boolean"
+              },
+              "analytics": {
+                "type": "boolean"
+              },
+              "training": {
+                "type": "boolean"
+              },
+              "evaluation": {
+                "type": "boolean"
+              },
+              "prediction": {
+                "type": "boolean"
+              },
+              "redistribution": {
+                "type": "boolean"
+              },
+              "commercial_use": {
+                "type": "boolean"
+              }
+            }
+          },
+          "model_readiness": {
+            "type": "object",
+            "required": [
+              "training",
+              "prediction"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "training": {
+                "type": "boolean"
+              },
+              "prediction": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "step_id",
+          "status",
+          "source_id",
+          "operation",
+          "requests_attempted",
+          "requests_succeeded",
+          "requests_failed",
+          "records_observed",
+          "records_held",
+          "records_verified",
+          "records_stale",
+          "source_files_attempted",
+          "source_files_succeeded",
+          "source_files_failed",
+          "fixture_records_observed",
+          "result_records_observed",
+          "team_records_observed",
+          "raw_bytes_observed"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "step_id": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "SUCCESS",
+              "FAILURE",
+              "CANCELLED",
+              "SKIPPED",
+              "UNKNOWN"
+            ]
+          },
+          "source_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "operation": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "requests_attempted": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "requests_succeeded": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "requests_failed": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "records_observed": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "records_held": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "records_verified": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "records_stale": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "source_files_attempted": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "source_files_succeeded": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "source_files_failed": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "fixture_records_observed": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "result_records_observed": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "team_records_observed": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "raw_bytes_observed": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "available",
+          "size_bytes",
+          "sha256"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "available": {
+            "type": "boolean"
+          },
+          "size_bytes": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "sha256": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "steps_total",
+        "steps_succeeded",
+        "steps_skipped",
+        "steps_failed",
+        "steps_cancelled",
+        "evidence_files_available",
+        "evidence_files_missing",
+        "provider_requests_attempted",
+        "provider_requests_succeeded",
+        "provider_requests_failed",
+        "records_observed",
+        "records_held",
+        "records_verified",
+        "records_stale",
+        "source_files_attempted",
+        "source_files_succeeded",
+        "source_files_failed",
+        "fixture_records_observed",
+        "result_records_observed",
+        "team_records_observed",
+        "raw_bytes_observed"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "steps_total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "steps_succeeded": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "steps_skipped": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "steps_failed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "steps_cancelled": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "evidence_files_available": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "evidence_files_missing": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "provider_requests_attempted": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "provider_requests_succeeded": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "provider_requests_failed": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "records_observed": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "records_held": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "records_verified": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "records_stale": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "source_files_attempted": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "source_files_succeeded": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "source_files_failed": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "fixture_records_observed": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "result_records_observed": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "team_records_observed": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "raw_bytes_observed": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "parser_version": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}
