@@ -3,7 +3,7 @@ import json
 from openfooty.openligadb_model_features import build_openligadb_model_feature_rows
 
 
-def _provider_row(event_id, shortcut, home, away, results):
+def _provider_row(event_id, shortcut, home, away, results, *, finished=True):
     return {
         "source_id": "openligadb",
         "league_id": "8",
@@ -12,7 +12,7 @@ def _provider_row(event_id, shortcut, home, away, results):
         "league_season": "2026",
         "match_id": str(event_id),
         "kickoff_utc": "2026-11-20T18:00:00Z",
-        "match_finished_flag": "true",
+        "match_finished_flag": "true" if finished else "false",
         "team1_id": "1",
         "team1_name": home,
         "team2_id": "2",
@@ -32,7 +32,7 @@ def _provider_row(event_id, shortcut, home, away, results):
 
 def test_model_features_apply_verified_corrections_without_mutating_raw_observations():
     rows = [
-        _provider_row(86558, "pl", "AFC Bournemouth", "Brentford", [
+        _provider_row(86558, "pl", "AFC Bournemouth", "Brentford F.C.", [
             {"resultTypeKind": "HalfTime", "resultOrderID": 1, "pointsTeam1": 1, "pointsTeam2": 0},
             {"resultTypeKind": "After90Minutes", "resultOrderID": 2, "pointsTeam1": 2, "pointsTeam2": 1},
         ]),
@@ -110,3 +110,38 @@ def test_model_feature_rows_keep_laliga_identity_separate_from_score_quality():
     assert row["fixture_identity_status"] == "WRONG_LALIGA_FIXTURE_IDENTITY"
     assert json.loads(row["model_feature_score_json"])["away"] == 3
     assert row["raw_full_time_score_json"] == row["model_feature_score_json"]
+
+
+def test_all_fourteen_corrections_match_provider_native_ordered_team_identity():
+    fixtures = [
+        (86558, "pl", "AFC Bournemouth", "Brentford F.C.", True),
+        (86628, "pl", "AFC Bournemouth", "Nottingham Forest", False),
+        (86629, "pl", "Aston Villa", "Sunderland", False),
+        (86630, "pl", "Brentford F.C.", "Everton FC", False),
+        (86631, "pl", "Chelsea FC", "Leeds United", False),
+        (86632, "pl", "Coventry City", "Crystal Palace FC", False),
+        (86633, "pl", "Hull City", "Brighton & Hove Albion", False),
+        (86634, "pl", "FC Liverpool", "Manchester United FC", False),
+        (86635, "pl", "Manchester City", "Fulham FC", False),
+        (86636, "pl", "Newcastle United FC", "FC Arsenal", False),
+        (86637, "pl", "Tottenham Hotspur FC", "Ipswich Town", False),
+        (87412, "ucl", "Viking", "FC Bayern München", True),
+        (87778, "uel2026", "AZ Alkmaar", "Hapoel Beer Scheva", True),
+        (88290, "uecl2026", "Brighton & Hove Albion F.C.", "FK Kauno Žalgiris", True),
+    ]
+    rows = [
+        _provider_row(event_id, league, home, away, [], finished=finished)
+        for event_id, league, home, away, finished in fixtures
+    ]
+    features = build_openligadb_model_feature_rows(rows)
+    assert len(features) == 14
+    assert all(
+        json.loads(row["model_feature_correction_json"]) is not None
+        for row in features
+    )
+    corrected_status = {
+        row["match_id"]: row["model_feature_status"]
+        for row in features
+    }
+    for event_id in range(86628, 86638):
+        assert corrected_status[str(event_id)] == "completed"
