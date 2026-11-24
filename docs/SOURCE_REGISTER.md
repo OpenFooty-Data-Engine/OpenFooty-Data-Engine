@@ -12,7 +12,7 @@ Preserve all historical raw observations, provider IDs, payload hashes, correcti
 
 
 
-## OpenLigaDB live multi-competition status — 24 November 2026
+## Historical OpenLigaDB live multi-competition status — 24 November 2026 (pre-retirement)
 
 - Live recheck: 1,492 rows across seven non-empty endpoints (PL 380, Bundesliga 306, 2. Bundesliga 306, UCL 144, UEL 144, UECL 108, World Cup 104); La Liga `la1` returned an empty array.
 - No duplicate source IDs/natural keys and no missing UTC kickoff values. 542 rows lack `timeZoneID`; this is missing local-zone metadata, not missing UTC.
