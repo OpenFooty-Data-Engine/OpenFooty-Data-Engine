@@ -10,7 +10,7 @@ from openfooty.csv_store import CsvStore
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMAS = {
-    "collection_audit": ROOT / "schemas" / "collection_audit.v4.schema.json",
+    "collection_audit": ROOT / "schemas" / "collection_audit.v5.schema.json",
     "coverage": ROOT / "schemas" / "current_season_coverage.v1.schema.json",
     "source_qualification": ROOT / "schemas" / "source_qualification_report.v1.schema.json",
     "openfootapi_public_demo": ROOT / "schemas" / "openfootapi_public_demo_probe.v1.schema.json",
