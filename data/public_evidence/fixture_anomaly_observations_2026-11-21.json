@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "Public-source observations for sampled temporal-status anomalies and targeted broad schedule/publisher checks. Expanded on 21 November 2026 with twenty-two additional fixtures from official club, association and competition schedules and corroborating local reporting. This file intentionally contains no provider event IDs. Three previously missing country fields have been supported by official county/national federation evidence.",
+  "description": "Public-source observations for sampled temporal-status anomalies and targeted broad schedule/publisher checks. Expanded on 21 November 2026 with twenty-two additional fixtures from official club, association and competition schedules and corroborating local reporting; updated on 24 November 2026 with the official FPF match record for AD Camacha vs CD Cinfães. No provider-independence claim is made.",
   "cases": [
     {
       "fixture": {
@@ -7071,6 +7071,159 @@
               "retrieved_at_utc": "2026-11-21T06:29:06Z",
               "observed_value": "Status: PLANIFIKUAR (scheduled)",
               "observation_note": "The official FSHF schedule marks the pairing as planned; retrieval preceded the provider's scheduled kickoff."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "AD Camacha",
+        "away_team_name": "CD Cinfães",
+        "tournament_name": "Campeonato de Portugal, Group B",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "fpf-official",
+              "source_family_id": "unresolved:fpf",
+              "independence_status": "unknown",
+              "url": "https://resultados.fpf.pt/Match/GetMatchInformation?matchId=2579500",
+              "retrieved_at_utc": "2026-11-24T20:34:31.098Z",
+              "observed_value": "Ad Camacha",
+              "observation_note": "Official FPF match record lists Ad Camacha as the home side.",
+              "event_context": {
+                "competition": "CAMPEONATO DE PORTUGAL",
+                "home_team": "Ad Camacha",
+                "away_team": "Cd Cinfães",
+                "kickoff_utc": "2026-11-21T15:00:00Z",
+                "event_identity_basis": "The official FPF match record identifies the same home and away teams, Campeonato de Portugal competition and exact 21-Nov-2026 15:00 kickoff."
+              }
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "fpf-official",
+              "source_family_id": "unresolved:fpf",
+              "independence_status": "unknown",
+              "url": "https://resultados.fpf.pt/Match/GetMatchInformation?matchId=2579500",
+              "retrieved_at_utc": "2026-11-24T20:34:31.098Z",
+              "observed_value": "Cd Cinfães",
+              "observation_note": "Official FPF match record lists Cd Cinfães as the away side.",
+              "event_context": {
+                "competition": "CAMPEONATO DE PORTUGAL",
+                "home_team": "Ad Camacha",
+                "away_team": "Cd Cinfães",
+                "kickoff_utc": "2026-11-21T15:00:00Z",
+                "event_identity_basis": "The official FPF match record identifies the same home and away teams, Campeonato de Portugal competition and exact 21-Nov-2026 15:00 kickoff."
+              }
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "fpf-official",
+              "source_family_id": "unresolved:fpf",
+              "independence_status": "unknown",
+              "url": "https://resultados.fpf.pt/Match/GetMatchInformation?matchId=2579500",
+              "retrieved_at_utc": "2026-11-24T20:34:31.098Z",
+              "observed_value": "CAMPEONATO DE PORTUGAL",
+              "observation_note": "Official FPF match record identifies Campeonato de Portugal; this matches the provider's unique-tournament label.",
+              "event_context": {
+                "competition": "CAMPEONATO DE PORTUGAL",
+                "home_team": "Ad Camacha",
+                "away_team": "Cd Cinfães",
+                "kickoff_utc": "2026-11-21T15:00:00Z",
+                "event_identity_basis": "The official FPF match record identifies the same home and away teams, Campeonato de Portugal competition and exact 21-Nov-2026 15:00 kickoff."
+              }
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "fpf-official",
+              "source_family_id": "unresolved:fpf",
+              "independence_status": "unknown",
+              "url": "https://resultados.fpf.pt/Match/GetMatchInformation?matchId=2579500",
+              "retrieved_at_utc": "2026-11-24T20:34:31.098Z",
+              "observed_value": "Official FPF Campeonato de Portugal match record; Portuguese national federation competition.",
+              "observation_note": "The Portuguese Football Federation's official match record and competition system identify the fixture as a Portuguese domestic competition.",
+              "event_context": {
+                "competition": "CAMPEONATO DE PORTUGAL",
+                "home_team": "Ad Camacha",
+                "away_team": "Cd Cinfães",
+                "kickoff_utc": "2026-11-21T15:00:00Z",
+                "event_identity_basis": "The official FPF match record identifies the same home and away teams, Campeonato de Portugal competition and exact 21-Nov-2026 15:00 kickoff."
+              }
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "fpf-official",
+              "source_family_id": "unresolved:fpf",
+              "independence_status": "unknown",
+              "url": "https://resultados.fpf.pt/Match/GetMatchInformation?matchId=2579500",
+              "retrieved_at_utc": "2026-11-24T20:34:31.098Z",
+              "observed_value": "21-11-2026, 15:00, Estádio da Camacha",
+              "observation_note": "Camacha is in Madeira, on UTC+00:00 on 21 November 2026; the official 15:00 local kickoff equals 15:00 UTC and exactly matches the provider timestamp.",
+              "event_context": {
+                "competition": "CAMPEONATO DE PORTUGAL",
+                "home_team": "Ad Camacha",
+                "away_team": "Cd Cinfães",
+                "kickoff_utc": "2026-11-21T15:00:00Z",
+                "event_identity_basis": "The official FPF match record identifies the same home and away teams, Campeonato de Portugal competition and exact 21-Nov-2026 15:00 kickoff."
+              }
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "adjudication": "scheduled",
+          "evidence": [
+            {
+              "source_id": "fpf-official",
+              "source_family_id": "unresolved:fpf",
+              "independence_status": "unknown",
+              "url": "https://resultados.fpf.pt/Match/GetMatchInformation?matchId=2579500",
+              "retrieved_at_utc": "2026-11-24T20:34:31.098Z",
+              "observed_value": "Final score 0–1; match played on 21-11-2026 at 15:00.",
+              "observation_note": "The provider snapshot was captured on 20-Nov-2026 at 19:15:07Z, before the scheduled kickoff. Its notstarted status is consistent with the official match subsequently being played.",
+              "event_context": {
+                "competition": "CAMPEONATO DE PORTUGAL",
+                "home_team": "Ad Camacha",
+                "away_team": "Cd Cinfães",
+                "kickoff_utc": "2026-11-21T15:00:00Z",
+                "event_identity_basis": "The official FPF match record identifies the same home and away teams, Campeonato de Portugal competition and exact 21-Nov-2026 15:00 kickoff."
+              }
+            },
+            {
+              "source_id": "fpf-official",
+              "source_family_id": "unresolved:fpf",
+              "independence_status": "unknown",
+              "url": "https://www.fpf.pt/pt/News/Todas-as-not%C3%ADcias/Not%C3%ADcia/news/58852",
+              "retrieved_at_utc": "2026-11-24T20:34:31.098Z",
+              "observed_value": "FPF report dated 21 November 2026: CD Cinfães won 1–0 away at Camacha in round 8 of Série B.",
+              "observation_note": "The FPF's official match report confirms the fixture was completed after the provider snapshot.",
+              "event_context": {
+                "competition": "CAMPEONATO DE PORTUGAL",
+                "home_team": "Ad Camacha",
+                "away_team": "Cd Cinfães",
+                "kickoff_utc": "2026-11-21T15:00:00Z",
+                "event_identity_basis": "The official FPF match record identifies the same home and away teams, Campeonato de Portugal competition and exact 21-Nov-2026 15:00 kickoff."
+              }
             }
           ]
         }

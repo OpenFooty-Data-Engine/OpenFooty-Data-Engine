@@ -21,7 +21,7 @@ PACKET = (
 def test_public_evidence_packet_has_unique_fixture_keys_and_valid_fields():
     packet = json.loads(PACKET.read_text(encoding="utf-8"))
     cases = packet["cases"]
-    assert len(cases) == 68
+    assert len(cases) == 69
 
     keys = []
     source_families = {}
@@ -81,7 +81,7 @@ def test_packet_has_expected_publisher_family_count_after_alias_grouping():
         for result in case["field_results"].values()
         for evidence in result.get("evidence", [])
     }
-    assert len(families) == 76
+    assert len(families) == 77
 
 
 
@@ -291,3 +291,44 @@ def test_fussball_de_provisional_fixture_remains_uncertain():
     status = case["field_results"]["status"]
     assert status["outcome"] == "uncertain"
     assert "vorläufige Spiele" in status["evidence"][0]["observed_value"]
+
+
+
+def test_fpf_camacha_fixture_is_fully_corroborated_without_independence_credit():
+    packet = json.loads(PACKET.read_text(encoding="utf-8"))
+    case = next(
+        item for item in packet["cases"]
+        if item["fixture"]["home_team_name"] == "AD Camacha"
+    )
+    assert case["fixture"]["away_team_name"] == "CD Cinfães"
+    fields = case["field_results"]
+    assert set(fields) == set(FIELD_NAMES)
+    assert all(fields[name]["outcome"] == "match" for name in FIELD_NAMES)
+    assert fields["status"]["adjudication"] == "scheduled"
+    for result in fields.values():
+        for evidence in result["evidence"]:
+            assert evidence["source_id"] == "fpf-official"
+            assert evidence["source_family_id"] == "unresolved:fpf"
+            assert evidence["independence_status"] == "unknown"
+            assert evidence["event_context"]["kickoff_utc"] == "2026-11-21T15:00:00Z"
+
+
+def test_v10_lineage_registry_keeps_fpf_upstream_independence_unknown():
+    registry_path = (
+        Path(__file__).resolve().parents[1]
+        / "data" / "public_evidence" / "source_lineage_registry_2026-11-24.json"
+    )
+    registry = json.loads(registry_path.read_text(encoding="utf-8"))
+    status = {
+        item["source_family_id"]: item["status"]
+        for item in registry["provider_independence"]
+    }
+    assert status["unresolved:fpf"] == "unknown"
+    inventory = {
+        item["source_family_id"]: item
+        for item in registry["source_family_inventory"]
+    }
+    assert inventory["unresolved:fpf"]["source_ids"] == ["fpf-official"]
+    assert registry["scope"]["full_packet_case_count"] == 71
+    assert registry["scope"]["full_packet_evidence_observation_count"] == 504
+    assert registry["scope"]["sample_metrics_status"] == "baseline_before_v10_update_pending_offline_rebuild"
