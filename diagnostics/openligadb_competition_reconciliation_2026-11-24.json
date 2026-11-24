@@ -1,0 +1,258 @@
+{
+  "schema_version": 1,
+  "report_type": "openligadb_competition_integrity_reconciliation",
+  "generated_at_utc": "2026-11-24T10:56:43.581Z",
+  "season": "2026/27",
+  "source_id": "openligadb",
+  "retrieval_method": "Read-only GET requests to the documented public season endpoints; no authentication or write requests.",
+  "competitions": [
+    {
+      "shortcut": "pl",
+      "name": "Premier League",
+      "endpoint": "https://api.openligadb.de/getmatchdata/pl/2026",
+      "rows": 380,
+      "unique_source_ids": 380,
+      "duplicate_source_ids": 0,
+      "duplicate_natural_keys": 0,
+      "finished": 100,
+      "not_finished": 280,
+      "future_kickoff_candidates": 270,
+      "past_or_current_not_finished": 10,
+      "timezone_id_missing": 71,
+      "kickoff_utc_missing": 0,
+      "last_update_min_utc": "2026-08-23T04:22:35.800Z",
+      "last_update_max_utc": "2026-11-20T04:15:58.317Z",
+      "result_kind_counts": {
+        "HalfTime": 100,
+        "After90Minutes": 100
+      }
+    },
+    {
+      "shortcut": "bl1",
+      "name": "Bundesliga",
+      "endpoint": "https://api.openligadb.de/getmatchdata/bl1/2026",
+      "rows": 306,
+      "unique_source_ids": 306,
+      "duplicate_source_ids": 0,
+      "duplicate_natural_keys": 0,
+      "finished": 90,
+      "not_finished": 216,
+      "future_kickoff_candidates": 216,
+      "past_or_current_not_finished": 0,
+      "timezone_id_missing": 78,
+      "kickoff_utc_missing": 0,
+      "last_update_min_utc": "2026-07-03T08:22:24.033Z",
+      "last_update_max_utc": "2026-11-22T19:30:39.223Z",
+      "result_kind_counts": {
+        "HalfTime": 90,
+        "After90Minutes": 90
+      }
+    },
+    {
+      "shortcut": "bl2",
+      "name": "2. Bundesliga",
+      "endpoint": "https://api.openligadb.de/getmatchdata/bl2/2026",
+      "rows": 306,
+      "unique_source_ids": 306,
+      "duplicate_source_ids": 0,
+      "duplicate_natural_keys": 0,
+      "finished": 108,
+      "not_finished": 198,
+      "future_kickoff_candidates": 198,
+      "past_or_current_not_finished": 0,
+      "timezone_id_missing": 96,
+      "kickoff_utc_missing": 0,
+      "last_update_min_utc": "2026-07-03T15:45:32.220Z",
+      "last_update_max_utc": "2026-11-22T15:27:42.653Z",
+      "result_kind_counts": {
+        "HalfTime": 108,
+        "After90Minutes": 108
+      }
+    },
+    {
+      "shortcut": "ucl",
+      "name": "UEFA Champions League",
+      "endpoint": "https://api.openligadb.de/getmatchdata/ucl/2026",
+      "rows": 144,
+      "unique_source_ids": 144,
+      "duplicate_source_ids": 0,
+      "duplicate_natural_keys": 0,
+      "finished": 72,
+      "not_finished": 72,
+      "future_kickoff_candidates": 72,
+      "past_or_current_not_finished": 0,
+      "timezone_id_missing": 72,
+      "kickoff_utc_missing": 0,
+      "last_update_min_utc": "2026-08-29T18:33:01.713Z",
+      "last_update_max_utc": "2026-11-04T22:58:49.050Z",
+      "result_kind_counts": {
+        "HalfTime": 73,
+        "After90Minutes": 72
+      }
+    },
+    {
+      "shortcut": "uel2026",
+      "name": "UEFA Europa League",
+      "endpoint": "https://api.openligadb.de/getmatchdata/uel2026/2026",
+      "rows": 144,
+      "unique_source_ids": 144,
+      "duplicate_source_ids": 0,
+      "duplicate_natural_keys": 0,
+      "finished": 72,
+      "not_finished": 72,
+      "future_kickoff_candidates": 72,
+      "past_or_current_not_finished": 0,
+      "timezone_id_missing": 72,
+      "kickoff_utc_missing": 0,
+      "last_update_min_utc": "2026-09-14T12:21:43.630Z",
+      "last_update_max_utc": "2026-11-05T23:38:25.953Z",
+      "result_kind_counts": {
+        "HalfTime": 75,
+        "After90Minutes": 73
+      }
+    },
+    {
+      "shortcut": "uecl2026",
+      "name": "UEFA Conference League",
+      "endpoint": "https://api.openligadb.de/getmatchdata/uecl2026/2026",
+      "rows": 108,
+      "unique_source_ids": 108,
+      "duplicate_source_ids": 0,
+      "duplicate_natural_keys": 0,
+      "finished": 54,
+      "not_finished": 54,
+      "future_kickoff_candidates": 54,
+      "past_or_current_not_finished": 0,
+      "timezone_id_missing": 54,
+      "kickoff_utc_missing": 0,
+      "last_update_min_utc": "2026-10-12T23:21:52.013Z",
+      "last_update_max_utc": "2026-11-06T02:57:27.833Z",
+      "result_kind_counts": {
+        "HalfTime": 55,
+        "After90Minutes": 54
+      }
+    },
+    {
+      "shortcut": "la1",
+      "name": "La Liga",
+      "endpoint": "https://api.openligadb.de/getmatchdata/la1/2026",
+      "rows": 0,
+      "unique_source_ids": 0,
+      "duplicate_source_ids": 0,
+      "duplicate_natural_keys": 0,
+      "finished": 0,
+      "not_finished": 0,
+      "future_kickoff_candidates": 0,
+      "past_or_current_not_finished": 0,
+      "timezone_id_missing": 0,
+      "kickoff_utc_missing": 0,
+      "last_update_min_utc": null,
+      "last_update_max_utc": null,
+      "result_kind_counts": {},
+      "status": "EMPTY_LIVE_ENDPOINT",
+      "retained_baseline": {
+        "rows": 380,
+        "clean_laliga_pairings": 240,
+        "out_of_roster_rows": 140,
+        "identity_report": "diagnostics/openligadb_laliga_140_identity_reconciliation_2026-11-24.json",
+        "kickoff_report": "diagnostics/openligadb_laliga_openfootball_reconciliation_2026-11-24.json"
+      }
+    },
+    {
+      "shortcut": "wm26",
+      "name": "FIFA World Cup 2026",
+      "endpoint": "https://api.openligadb.de/getmatchdata/wm26/2026",
+      "rows": 104,
+      "unique_source_ids": 104,
+      "duplicate_source_ids": 0,
+      "duplicate_natural_keys": 0,
+      "finished": 104,
+      "not_finished": 0,
+      "future_kickoff_candidates": 0,
+      "past_or_current_not_finished": 0,
+      "timezone_id_missing": 99,
+      "kickoff_utc_missing": 0,
+      "last_update_min_utc": "2026-06-14T00:56:06.737Z",
+      "last_update_max_utc": "2026-07-20T00:02:03.030Z",
+      "result_kind_counts": {
+        "HalfTime": 104,
+        "Unknown": 104,
+        "After90Minutes": 9,
+        "AfterExtraTime": 9,
+        "AfterPenalties": 4
+      },
+      "unknown_result_kind_rows": 104,
+      "finished_without_after90_minutes": 95
+    }
+  ],
+  "totals": {
+    "live_nonempty_rows": 1492,
+    "unique_source_ids": 1492,
+    "duplicate_source_ids": 0,
+    "duplicate_natural_keys": 0,
+    "kickoff_utc_missing": 0,
+    "timezone_id_missing": 542,
+    "finished_rows": 614,
+    "not_finished_rows": 838,
+    "future_kickoff_candidates": 882,
+    "past_or_current_not_finished": 10
+  },
+  "correction_overlay": {
+    "correction_rows": 14,
+    "premier_league_rows": 11,
+    "premier_league_stale_status_rows": 10,
+    "premier_league_score_only_rows": 1,
+    "uefa_rows": 3,
+    "events": {
+      "premier_league": [
+        86558,
+        86628,
+        86629,
+        86630,
+        86631,
+        86632,
+        86633,
+        86634,
+        86635,
+        86636,
+        86637
+      ],
+      "ucl": [
+        87412
+      ],
+      "uel2026": [
+        87778
+      ],
+      "uecl2026": [
+        88290
+      ]
+    },
+    "implementation": "src/openfooty/openligadb_model_features.py",
+    "output_dataset": "model_feature_match_observations",
+    "raw_observations_mutated": false,
+    "provider_native_identity_regression_fix_pr": 592,
+    "ci_run_id": 45379438402
+  },
+  "priority1_status": {
+    "issue_77": "CLOSED — all 380 retained La Liga rows have disjoint fixture identity outcomes; 240 verified pairings and 140 out-of-roster classifications.",
+    "issue_88": "OPEN — 77/240 kickoff instants verified, 6 additional schedule-only records, 157 with no kickoff evidence; 163/240 do not yet have an actual-kickoff verification.",
+    "issue_115": "OPEN — Premier League stale statuses and three UEFA duplicate/result anomalies are covered by the correction overlay; UCL catalogue shortcut fixed; World Cup result semantics and full 396-row UEFA reconciliation remain open.",
+    "bundesliga2_kickoffs": {
+      "verified": 162,
+      "total": 306,
+      "unverified": 144,
+      "next_official_scheduling_window": "2026-12-21 to 2026-12-23",
+      "source": "https://www.bundesliga.com/en/bundesliga/news/confirmed-kick-off-times-dates-2026-27-fixtures-23955"
+    },
+    "world_cup": "104 completed matches carry Unknown result-kind rows; 95 lack an explicit After90Minutes result. Unknown is not treated as a regulation-time score.",
+    "uefa_full_reconciliation": "396 match-by-match fixture/kickoff checks remain incomplete."
+  },
+  "caveats": [
+    "future_kickoff_candidates is a timestamp/date heuristic, not a confirmed lifecycle status.",
+    "matchIsFinished=false does not distinguish scheduled, postponed, cancelled or live.",
+    "timezone_id_missing counts missing local timezone identifiers; it does not mean kickoff_utc is missing. All non-empty endpoints supplied kickoff UTC values.",
+    "lastUpdateDateTime min/max are row-level record-update timestamps, not a provider-wide freshness heartbeat.",
+    "The La Liga live endpoint returned an empty array; the retained 380-row baseline is a separate earlier snapshot and is not represented as a fresh live response.",
+    "Correction outputs are model features; raw provider statuses, results and duplicate rows remain unchanged."
+  ]
+}
