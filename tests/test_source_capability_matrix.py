@@ -100,6 +100,22 @@ def test_matrix_control_states_match_runtime_source_controls():
         assert source["control"]["activity_permissions"] == configured["activity_permissions"]
 
 
+def test_every_public_source_has_blanket_private_use_scope_and_only_one_lacks_public_evidence():
+    controls = load_strict_json(CONTROLS_PATH)
+    public_sources = {
+        source_id for source_id, source in controls["sources"].items()
+        if source["source_register"]["public_access_evidence"]
+    }
+    without_public_evidence = set(controls["sources"]) - public_sources
+    assert without_public_evidence == {"openfootapi"}
+    for source_id in public_sources:
+        scope = controls["sources"][source_id]["approved_use_scope"].lower()
+        assert scope.startswith("public accessibility = blanket permission")
+        assert "no private use" not in scope
+        assert "no model use" not in scope
+        assert "private use is not permitted" not in scope
+
+
 def test_model_use_is_derived_from_activity_permission_and_readiness():
     matrix = load_strict_json(MATRIX_PATH)
     controls = load_strict_json(CONTROLS_PATH)
