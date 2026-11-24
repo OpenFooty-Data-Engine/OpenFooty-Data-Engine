@@ -38,14 +38,42 @@ Evidence is recorded in [the 24 November qualification report](../diagnostics/11
 
 ## Priority 1 — Resolve OpenLigaDB integrity defects
 
-**Tracking issues:** [#77](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/77), [#88](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/88), [#115](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/115)
+**Status: IN PROGRESS — do not advance to Priority 2 until all three tracking issues meet their acceptance criteria.**  
+**Tracking issues:** [#77](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/77) (closed), [#88](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/88) (open), [#115](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/115) (open).
 
-1. **#77 — La Liga contamination and match 85382 event discrepancy.** Preserve all observations and conflicts; investigate the 140 out-of-roster records and the goal-event mismatch. Use publicly accessible observations for private analysis; no source-level status hold applies.
-2. **#88 — Official kickoff reconciliation.** Resolve all 240 clean ordered-pairing kickoff instants with explicit locale/time-zone evidence. Do not infer UTC from a displayed clock time.
-3. **#115 — Expanded competition reconciliation.** Audit roster, fixtures, kickoff, score and lifecycle evidence competition by competition. Add the newly observed Premier League score conflict for match 58120 (OpenLigaDB 2-1 versus 11footy 2-2; official Premier League confirms 2-2), the 32 past-dated not-finished UCL rows, and 10 past/current not-finished Premier League rows.
-4. **Current OpenLigaDB snapshot:** 1,276 rows across six competitions; 424 completed and 852 lifecycle-unknown; 810 future-kickoff candidates; zero duplicate source IDs or natural keys. The UCL endpoint has zero future candidates. Do not treat `matchIsFinished=false` as proof of scheduled status.
+### Current live OpenLigaDB snapshot — 24 November 2026
 
-**Acceptance:** preserve conflicting source observations, correct or annotate confirmed errors, and make each row's identity, score, kickoff and lifecycle uncertainty explicit. A source is not held because of a lifecycle label; individual uncertain rows must not be represented as confirmed facts.
+The documented 2026 endpoints returned 1,492 rows across seven non-empty feeds (Premier League, Bundesliga, 2. Bundesliga, UCL, UEL, UECL and World Cup 2026); the La Liga `la1` endpoint returned an empty array. Across the non-empty feeds there are 600 `matchIsFinished=true` rows, 892 false rows, 882 future date/time candidates, ten past/current PL rows still flagged false, zero duplicate source IDs/natural keys, zero missing UTC kickoff timestamps, and 542 missing local `timeZoneID` values. Missing `timeZoneID` is not missing UTC kickoff. Future candidates are not confirmed lifecycle states.
+
+See the [24 November live multi-competition report](OPENLIGADB_COMPETITION_INTEGRITY_AUDIT_2026-11-24.md) and [machine-readable audit](../diagnostics/openligadb_competition_reconciliation_2026-11-24.json).
+
+### Issue #77 — La Liga fixture identity: COMPLETE
+
+- All 380 retained La Liga provider observations have disjoint fixture-level outcomes: 240 `VERIFIED_LALIGA_PAIRING`; one `WRONG_LALIGA_FIXTURE_IDENTITY` (event 85382); 127 `UNRESOLVED_OTHER_COMPETITION`; 11 `SCHEDULE_PAIRING_MISMATCH`; one `PROVISIONAL_EREDIVISIE_CANDIDATE` (event 85670).
+- The 140 OpenFootball CC0 reference-only candidates remain a separate feature dataset: 32 explicit local-time strings with timezone unverified and 108 date-only rows. No UTC/timezone is inferred.
+- The production collector writes `provider_fixture_identity_audits` and `model_feature_fixture_additions` separately; raw provider observations are not rewritten.
+- PR [#591](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/pull/591) merged the integration; issue #77 is closed. The separate kickoff audit continues under #88.
+
+### Issue #88 — La Liga kickoff verification: OPEN
+
+For the 240 ordered-pairing-matched La Liga rows:
+- 77/240 kickoff instants verified against explicit official evidence;
+- six additional rows have schedule-only evidence;
+- 157 rows have no kickoff evidence in the reviewed batch.
+
+Thus 163/240 still lack actual-kickoff verification. Keep unknown values null; do not infer timezone or UTC from date-only/local-time strings. The live `la1` endpoint was empty in the 24 November recheck, so no fresh provider rows were returned.
+
+### Issue #115 — Expanded competition reconciliation: OPEN
+
+- **Premier League:** ten past/current fixtures still have `matchIsFinished=false`; the model-feature overlay carries their official completed statuses/scores. A separate Bournemouth–Brentford 2–2 score correction is retained.
+- **UCL:** corrected the shortcut from `ucl2026` to `ucl`; the live endpoint returns 144 unique IDs (72 completed, 72 upcoming), not the incomplete 32-row response.
+- **UEFA result anomalies:** event 87412 (UCL halftime), 87778 (UEL full-time/halftime duplicates) and 88290 (UECL halftime) have separate adjudicated model-feature values. Raw duplicate/result rows remain unchanged.
+- **Correction implementation:** 14 provider-identity-checked corrections now materialize in the separate `model_feature_match_observations` dataset. PR [#591](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/pull/591) integrated the feature path; PR [#592](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/pull/592) fixed exact provider-native team names. Tests/Ruff and the correction identity regression suite passed in Actions run [#45379438402](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45379438402). A post-merge live run must still confirm the persisted output.
+- **2. Bundesliga:** 162/306 exact kickoff instants verified; 144 remain unscheduled to exact dates/times. DFL says the next exact scheduling round will be no later than calendar week 52, beginning 21 December 2026. Wait for publication; do not impute.
+- **World Cup 2026:** 104 completed matches have `Unknown` result-kind rows; 95/104 lack an explicit `After90Minutes` score. Never treat `Unknown` as a regulation-time score.
+- **UEFA full fixture audit:** the full 396-match UCL/UEL/UECL match-by-match fixture and kickoff reconciliation remains incomplete.
+
+**Acceptance:** preserve conflicting source observations; correct or annotate only evidenced errors; keep each row's identity, score, kickoff and lifecycle uncertainty explicit; do not promote placeholders or ambiguous result kinds as facts. No model weights changed and no prediction run was performed.
 
 ## Priority 2 — Qualify the next independent no-key source
 
