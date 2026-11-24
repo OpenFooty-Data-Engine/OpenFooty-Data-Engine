@@ -5,28 +5,8 @@
   "collection_handler_implemented": false,
   "prediction_use_authorized": true,
   "eligible_sources": [
-    "11footy",
-    "openligadb",
-    "openplay",
-    "statsbomb",
-    "football-data-co-uk",
-    "open-matchday",
-    "worldcup26",
-    "openfootapi",
     "openfootball",
-    "sportsapipro",
-    "uefa",
-    "voetbalinbelgie",
-    "rfef_segunda",
-    "lega_b_serie_b",
-    "lfp_ligue_2",
-    "saudi_pro_league",
-    "caf_afcon_2027",
-    "sportstatsapi-saudi",
-    "thesportsdb",
-    "sportsevents24",
-    "espn",
-    "spl-fantasy-mirror"
+    "statsbomb"
   ],
-  "reason": "Public accessibility grants blanket private-use permission across all configured public sources, including private model training, evaluation and prediction. Lifecycle labels and per-source operation allowlists are not blockers; global/per-source switches gate new network retrieval only. All configured public sources are eligible private-use inputs. The prediction integration remains disabled solely because the on-demand collection handler and model execution path are not implemented in this engine. This is an implementation task, not a source permission hold. Validate records/features individually and preserve missing values and conflicts."
+  "reason": "Prediction integration remains disabled because the on-demand collection handler and model execution path are not implemented. Only explicitly model-ready sources are listed: OpenFootball (COLLECTION_APPROVED) and StatsBomb (DOWNSTREAM_USE_APPROVED). Runtime source controls enforce status and model_readiness.training/prediction flags; quarantine, technical-test, held, discovered and assessment-required sources are excluded. Canonical ingestion requires DOWNSTREAM_USE_APPROVED. No quarantine data are promoted and no prediction is run by this configuration."
 }
