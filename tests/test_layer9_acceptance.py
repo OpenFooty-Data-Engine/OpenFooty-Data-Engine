@@ -79,6 +79,9 @@ def test_acceptance_allows_held_unresolved_queue_and_unknown_source_lineage():
     assert report["open_data_quality_work"]["source_lineage_review_required"] is True
     assert report["safety"]["canonical_ingestion"] is False
     assert report["safety"]["prediction_ready"] is False
+    assert report["safety"]["model_use_authorized"] is True
+    assert report["safety"]["training_use_authorized"] is True
+    assert report["safety"]["prediction_use_authorized"] is True
 
 
 def test_acceptance_fails_if_cross_source_verification_has_no_real_pairs():
