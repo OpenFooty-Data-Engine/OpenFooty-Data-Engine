@@ -199,3 +199,14 @@ def test_future_window_cannot_exceed_api_limit(tmp_path):
             to_date="2027-01-01",
         )
     assert calls == []
+
+
+def test_repository_sportsevents24_is_technical_test_only_and_off():
+    from pathlib import Path
+
+    controls = Path(__file__).resolve().parents[1] / "config" / "source_controls.json"
+    state = source_control.source_status("sportsevents24", path=controls)
+    assert state["status"] == "TECHNICAL_TEST_ONLY"
+    assert state["enabled"] is False
+    assert not source_control.operation_is_allowed("sportsevents24", "quarantine_collection", path=controls)
+    assert not source_control.operation_is_allowed("sportsevents24", "qualification", path=controls)
