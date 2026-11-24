@@ -140,5 +140,8 @@ def test_openligadb_source_notes_separate_quality_quarantine_from_private_use():
     assert source["status"] == "QUARANTINE_ONLY"
     assert "data-quality lifecycle label, not a rights" in source["notes"]
     assert "correct `ucl` endpoint returned 144 unique fixtures" in source["notes"]
+    assert "Europa League uses `uel2026` (144 fixtures)" in source["notes"]
+    assert "Conference League uses `uecl2026` (108 fixtures)" in source["notes"]
+    assert "un-suffixed `uel` and `uecl` endpoints return empty arrays" in source["notes"]
     assert "canonical ingestion, prediction and training remain disabled" not in source["notes"]
     assert source["model_readiness"] == {"training": True, "prediction": True}
