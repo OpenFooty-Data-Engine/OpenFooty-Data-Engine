@@ -452,3 +452,28 @@ def test_laliga_matchday_16_official_kickoff_overlay_corrects_only_model_feature
         assert row["kickoff_utc"] == "2026-12-13T14:30:00Z"
         assert row["model_feature_kickoff_utc"] == item["kickoff_utc"]
         assert row["kickoff_utc"] != row["model_feature_kickoff_utc"]
+
+def test_laliga_matchday_23_advanced_real_sociedad_real_madrid_uses_calibrated_cet_kickoff():
+    from openfooty.openligadb import CORRECTION_OVERLAY_PATH, apply_correction_overlay
+
+    overlay = json.loads(CORRECTION_OVERLAY_PATH.read_text(encoding="utf-8"))
+    correction = next(
+        item for item in overlay["corrections"] if item["source_event_id"] == "85563"
+    )
+    row = {
+        "source_event_id": "85563",
+        "league_shortcut": "la1",
+        "home_team": "Real Sociedad",
+        "away_team": "Real Madrid",
+        "kickoff_utc": "2027-02-07T14:30:00Z",
+        "status": "unknown",
+        "full_time_score": None,
+        "half_time_score": None,
+        "result_quality_flags": [],
+    }
+
+    corrected = apply_correction_overlay([row])[0]
+
+    assert corrected["kickoff_utc"] == "2027-02-07T14:30:00Z"
+    assert corrected["model_feature_kickoff_utc"] == "2026-12-02T18:00:00Z"
+    assert corrected["model_feature_correction"]["correction_id"] == correction["correction_id"]
