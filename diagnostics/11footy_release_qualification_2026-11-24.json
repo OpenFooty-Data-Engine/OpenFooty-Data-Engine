@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "report_type": "11footy_private_model_use_qualification",
-  "generated_at_utc": "2026-11-24T00:20:00Z",
+  "generated_at_utc": "2026-11-24T00:50:00Z",
   "source": {
     "repository": "https://github.com/fm-devlab/11footy-dataset",
     "release_tag": "11footy-2026-11-10",
@@ -11,12 +11,12 @@
     "commercial_use_permitted": false
   },
   "retrieval": {
-    "workflow_run_id": 45293405114,
-    "workflow_run_url": "https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45293405114",
-    "artifact_id": 14875825581,
-    "artifact_name": "11footy-release-qualification-2026-11-24",
-    "artifact_size_bytes": 33848158,
-    "artifact_sha256": "721ad4b51c60e96fca5e9ffc481963c1a31102f87003f353c1b050db6f213ab5",
+    "workflow_run_id": 45300023280,
+    "workflow_run_url": "https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45300023280",
+    "artifact_id": 14877608408,
+    "artifact_name": "11footy-release-integrity-11footy-2026-11-10-45300023280",
+    "artifact_size_bytes": 34665194,
+    "artifact_sha256": "75b9bd412913e4f1e7878aeb2f79b836be294db4b3a2c19beeda547047668cae",
     "asset_name": "england.premier-league.csv.zip",
     "asset_size_bytes": 33832010,
     "asset_sha256": "1611ac251fbb98f1abe4ea1a4e7b5f8dcd77906f7a6c1b57f62108d7b1c08d7f",
@@ -66,7 +66,9 @@
     "status_values": [
       "played",
       "scheduled"
-    ]
+    ],
+    "future_kickoff_rows_after_2026_11_24_004747_utc": 270,
+    "past_dated_scheduled_rows_as_of_2026_11_24_004747_utc": 10
   },
   "reconciliation": {
     "openligadb": {
@@ -107,7 +109,7 @@
     }
   },
   "provenance_and_signature": {
-    "signature_status_latest_run": "not_verified_public_key_unavailable",
+    "signature_status_latest_run": "VALID_AGAINST_PUBLISHER_DECLARED_KEY_UNTRUSTED_IDENTITY",
     "prior_signature_math": "CRYPTOGRAPHICALLY_VALID_UNTRUSTED_SIGNER",
     "signing_key_fingerprint": "SHA256:EVCaZvE/5gajykcbJc24NjdMRNi7N260ZDODL5549mA",
     "github_profile_public_keys_endpoint_empty": true,
@@ -121,7 +123,9 @@
       "track-record.csv.gz",
       "track-record.db"
     ],
-    "interpretation": "The selected EPL ZIP is hash-verified and structurally sound. Signer identity and upstream lineage remain unknown; the two omitted track-record assets do not affect the selected EPL ZIP's own manifest hash."
+    "interpretation": "The selected EPL ZIP is hash-verified and structurally sound. Signer identity and upstream lineage remain unknown; the two omitted track-record assets do not affect the selected EPL ZIP's own manifest hash.",
+    "signature_verification_method": "OpenSSH SSHSIG verification against the Ed25519 key pinned in the publisher Vesta repository at commit ec2ef14b0d74258d786266e26231bbcbca6d5efb; the key's identity is not independently authenticated.",
+    "publisher_key_source": "https://github.com/fm-devlab/11footy/blob/ec2ef14b0d74258d786266e26231bbcbca6d5efb/config/vesta/dataset-signers"
   },
   "private_use_policy": {
     "public_accessibility_blanket_permission": true,
@@ -152,11 +156,65 @@
     "future_fixture_rule": "Use future fixtures only after row-level kickoff and lifecycle reconciliation. Do not use the nine past-dated scheduled rows or the 21 unresolved kickoff-conflict rows as confirmed prediction fixtures."
   },
   "implementation": {
-    "bounded_archive_parser": "not yet implemented",
+    "bounded_archive_parser": "implemented and executed successfully in workflow run 45300023280",
     "canonical_ingestion_performed": false,
     "model_training_performed": false,
     "prediction_performed": false,
-    "model_weights_changed": false
+    "model_weights_changed": false,
+    "parser_run": {
+      "run_id": 45300023280,
+      "artifact_id": 14877608408,
+      "parser_version": "1",
+      "match_rows": 9880,
+      "team_rows": 45,
+      "competition_rows": 1,
+      "season_rows": 26,
+      "duplicate_match_ids": 0,
+      "duplicate_natural_keys": 0,
+      "unknown_team_ids": 0,
+      "unmapped_season_ids": 0,
+      "missing_played_scores": 0,
+      "all_280_scheduled_rows_require_prediction_review": true,
+      "future_scheduled_rows": 270,
+      "past_dated_scheduled_rows_as_of_2026_11_24_004747_utc": 10,
+      "prediction_ready_rows": 0,
+      "historical_training_candidate_rows": 9600,
+      "historical_training_feature_review_required": true,
+      "raw_archive_retained": true,
+      "normalized_output_excludes_player_absences": true
+    }
   },
-  "decision": "PRIVATE_MODEL_USE_ENABLED_FOR_VALIDATED_EPL_DATA_SLICE; SIGNATURE_IDENTITY_AND_UPSTREAM_LINEAGE_REMAIN_DOCUMENTED_LIMITATIONS"
+  "decision": "PRIVATE_MODEL_USE_ENABLED_BY_PROJECT_POLICY; RELEASE_HASH_STRUCTURE_SIGNATURE_AND_PARSER_VERIFIED; FUTURE_FIXTURE_ROW_QUALITY_REVIEW_REMAINS",
+  "parser": {
+    "module": "src/openfooty/elevenfooty_archive.py",
+    "parser_version": "1",
+    "local_actual_archive_parse": {
+      "match_rows": 9880,
+      "team_rows": 45,
+      "competition_rows": 1,
+      "season_rows": 26,
+      "duplicate_match_ids": 0,
+      "duplicate_natural_keys": 0,
+      "unknown_team_ids": 0,
+      "unmapped_season_ids": 0,
+      "missing_played_scores": 0,
+      "current_season_epl": {
+        "season_id": 270,
+        "rows": 380,
+        "played": 100,
+        "scheduled": 280,
+        "future_scheduled_rows": 270,
+        "past_dated_scheduled_rows": 9,
+        "prediction_ready_rows": 0
+      },
+      "all_scheduled_rows_marked_for_prediction_review": true,
+      "all_played_rows_marked_as_historical_training_candidates": true
+    },
+    "local_unit_tests": {
+      "passed": 4,
+      "failed": 0
+    },
+    "raw_archive_retained": true,
+    "player_absences_exposed_in_normalized_output": false
+  }
 }

@@ -5,7 +5,7 @@
     "11footy": {
       "enabled": true,
       "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER",
-      "notes": "Publicly accessible release asset is available for private model training, evaluation and prediction under the 24 November project-owner blanket-permission policy; HELD/REJECTED/TECHNICAL_TEST_ONLY lifecycle labels are not permission blockers. EPL archive SHA-256 matches both publisher SHA256SUMS and GitHub release metadata; ZIP CRC, CSV structure, duplicate-key and tested match-ID relationship checks passed. Current 2026/27 EPL results reconciled 100/100 pairings and UTC kickoffs against OpenLigaDB; 99/100 scores agree, with the single OpenLigaDB discrepancy (Bournemouth 2-2 Brentford) confirmed by the official Premier League source. Eleven upcoming fixtures for 23–29 Nov matched official Premier League pairings and GMT kickoffs 11/11. The detached signature is mathematically consistent with the embedded key per prior check-novalidate evidence, but the signing identity is not independently authenticated; GitHub profile exposes no public SSH keys. Two release assets (track-record.csv.gz and track-record.db) are omitted from SHA256SUMS; this does not affect the selected EPL CSV ZIP hash. Upstream table/layer lineage is unknown. Keep source attribution and CC BY-NC non-commercial scope; exclude player_absences and personal-data-heavy tables from initial model features. Future fixture rows with unresolved kickoff conflicts or stale/past-dated scheduled status must be validated against a current fixture source before prediction.\n24 November 2026 project-owner instruction: public accessibility = blanket permission for private use. Previous rights/status note retained as historical metadata: PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER; CC_BY-NC_4.0_NONCOMMERCIAL; SIGNATURE_IDENTITY_UNVERIFIED; UPSTREAM_LINEAGE_UNRESOLVED. Source switches gate new network retrieval only; offline model use is permitted. Use normal public access paths, respect technical limits, and preserve record-level uncertainty.",
+      "notes": "Publicly accessible release asset is available for private model training, evaluation and prediction under the project-owner blanket-permission policy; HELD/REJECTED/TECHNICAL_TEST_ONLY lifecycle labels are not permission blockers. EPL archive SHA-256 matches the publisher SHA256SUMS and GitHub release metadata; ZIP CRC and 26-table structural checks passed. The detached signature is valid against the Ed25519 key pinned in the publisher Vesta repository (SHA256:EVCaZvE/5gajykcbJc24NjdMRNi7N260ZDODL5549mA), but signer identity is not independently authenticated. The provenance-preserving parser now emits 9,880 match records with publisher-native IDs and per-row hashes; 9,600 played rows are historical training candidates, subject to feature-level leakage/quality review. All 280 scheduled rows require prediction review; the latest parse found 10 past-dated scheduled rows and 270 future rows, with zero prediction-ready rows pending fixture reconciliation. Upstream table/layer lineage remains unknown; only one public release is evidenced. Exclude player_absences and personal-data-heavy tables from initial model features. Public redistribution and commercial use remain separate from private model use.",
       "status": "QUARANTINE_ONLY",
       "approved_use_scope": "Private collection, retention, analysis, internal canonical ingestion, model training, evaluation and prediction are permitted for publicly accessible data under the project-owner blanket-permission rule. Lifecycle labels and per-source operation allowlists do not block private use. Preserve source-native evidence and apply row/feature-level quality checks; public redistribution and commercial use remain separate.",
       "source_register": {
@@ -30,16 +30,16 @@
           "UEFA competitions",
           "National teams"
         ],
-        "access_method": "Public GitHub release assets; release integrity verification not yet completed",
+        "access_method": "Public GitHub release assets; EPL archive SHA/manifest/GitHub digest verified, ZIP CRC passed, detached signature valid against publisher-pinned key (identity not independently authenticated); provenance-preserving EPL parser run",
         "public_access_evidence": [
           "https://github.com/fm-devlab/11footy-dataset"
         ],
-        "retrieval_date": "2026-11-23",
+        "retrieval_date": "2026-11-24",
         "reviewer": null,
         "review_date": "2026-11-24",
-        "next_review_trigger": "When a new public release appears, or before expanding into player-level/personal data or public/commercial redistribution.",
-        "raw_evidence_location": "GitHub Actions artifact 14875825581; run 45293405114",
-        "retrieval_timestamp_utc": "2026-11-23T23:59:39Z",
+        "next_review_trigger": "When a new public release appears, or before expanding into player-level/personal data or public/commercial redistribution; run the EPL parser after each new release.",
+        "raw_evidence_location": "GitHub Actions run 45300023280; artifact 14877608408; diagnostics/11footy_release_qualification_2026-11-24.json",
+        "retrieval_timestamp_utc": "2026-11-24T00:47:47Z",
         "payload_sha256": "1611ac251fbb98f1abe4ea1a4e7b5f8dcd77906f7a6c1b57f62108d7b1c08d7f"
       },
       "model_readiness": {

@@ -24,7 +24,7 @@
 ## Provenance and signature notes
 
 - The selected EPL ZIP's own hash is verified against the publisher manifest and GitHub asset digest.
-- The latest workflow could not verify the detached signature because the publisher's GitHub account exposes no public SSH keys. Prior `check-novalidate` evidence shows mathematical consistency with the embedded Ed25519 key, fingerprint `SHA256:EVCaZvE/5gajykcbJc24NjdMRNi7N260ZDODL5549mA`, but does not authenticate the signer.
+- The detached signature verifies against the Ed25519 key pinned in the publisher's Vesta repository at commit `ec2ef14b0d74258d786266e26231bbcbca6d5efb`, fingerprint `SHA256:EVCaZvE/5gajykcbJc24NjdMRNi7N260ZDODL5549mA`. The key is publisher-declared and the commit is unsigned; signer identity is not independently authenticated. The reusable workflow now checks this key when no independently trusted key is configured.
 - The release has 41 assets; `track-record.csv.gz` and `track-record.db` are omitted from the 54-entry `SHA256SUMS` manifest. This does not invalidate the selected EPL ZIP hash.
 - VDF 1 uses dataset-owned match IDs and supplies no upstream provider names or row-level source URLs. Upstream table/layer lineage remains unknown. Only one public release is available.
 
@@ -32,18 +32,18 @@ These are provenance/freshness limitations, not private-use permission holds.
 
 ## Private-use scope
 
-- Private model training, evaluation and prediction are enabled in `config/source_controls.json`.
+- Private model training, evaluation and prediction are permitted and enabled in `config/source_controls.json`; source-level readiness flags are descriptive, not permission gates. Record/feature quality determines row inclusion.
 - Keep team-statistics `report` and `feed` layers separate; do not sum them.
 - Keep match-event `summary` and `play_by_play` layers separate; avoid double-counting.
 - Keep shot `tracked` and `commentary` layers separate; treat 11footy's xG as a third-party model output, not ground truth.
 - Preserve NULL/unknown values; do not impute missing values as zero.
 - Exclude `player_absences.csv` and other personal-data-heavy player tables from the initial feature set.
-- Use upcoming fixtures only after row-level kickoff/status validation against a current fixture source.
+- Use upcoming fixtures only after row-level kickoff/status validation against a current fixture source. The parser marks every scheduled row for review and none as prediction-ready. The parser currently marks all scheduled rows for review and zero future rows prediction-ready.
 - The publisher's CC BY-NC 4.0 licence is non-commercial. The blanket project policy does not create commercial-use or public-redistribution rights.
 
 ## Implementation status
 
-The data is available for private model use. A bounded archive parser/adapter is still to be implemented. This qualification did not perform canonical ingestion, model training or prediction, and did not change the model's agreed weights.
+The data is available for private model use under the blanket public-access policy. A bounded EPL parser/adapter has now been implemented in `src/openfooty/elevenfooty_archive.py` and locally run against the exact 33.8 MB archive: 9,880 match rows, 45 teams, one competition, 26 seasons, zero duplicate IDs/natural keys, zero unknown team IDs, zero unmapped seasons and zero played rows missing scores. It preserves source-native IDs, UTC kickoff, publisher status, archive hash and per-row hash; all scheduled rows are marked for prediction review and none is marked prediction-ready. Four parser unit tests pass locally. The workflow integration and CI are pending. This qualification did not perform canonical ingestion, model training or prediction, and did not change the model's agreed weights.
 
 Evidence:
 - [Qualification workflow run #45293405114](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45293405114)
