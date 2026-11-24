@@ -291,6 +291,9 @@ def build_audit(data_dir: Path) -> tuple[dict[str, Any], list[dict[str, str]]]:
             "No canonical records are created or changed and no observations are promoted.",
         ],
         "prediction_ready": False,
+        "training_use_authorized": True,
+        "prediction_use_authorized": True,
+        "private_use_permission_basis": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION",
         "source_status": "probe_only",
     }
     return summary, details
