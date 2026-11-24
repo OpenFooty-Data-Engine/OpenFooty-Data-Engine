@@ -130,6 +130,7 @@ def test_internal_promotion_is_not_blocked_by_source_switch_off(tmp_path):
         season_id="eng-pl:2026-27",
         raw_payload=raw,
         normalized_records={"competitions": [_record()]},
+        control_path=str(controls),
     )
     class MemoryStore:
         def __init__(self):
@@ -215,6 +216,42 @@ def test_promotion_rejects_record_provenance_mismatch_with_envelope(tmp_path):
 
 
 
+
+def test_quarantine_retention_is_offline_and_not_blocked_by_network_switch(tmp_path):
+    controls = _controls(tmp_path / "controls.json")
+    payload = json.loads(controls.read_text(encoding="utf-8"))
+    payload["sources"]["openfootball"]["enabled"] = False
+    controls.write_text(json.dumps(payload), encoding="utf-8")
+    store = QuarantineStore(tmp_path / "staging")
+    envelope = store.retain(
+        provider_source_id="openfootball_football_json",
+        source_url="https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
+        retrieved_at_utc="2026-11-23T10:00:00Z",
+        competition_id="eng-pl",
+        season_id="eng-pl:2026-27",
+        raw_payload=b'{"matches":[]}',
+        normalized_records={"competitions": [_record()]},
+        control_path=str(controls),
+    )
+    assert envelope["registry_source_id"] == "openfootball"
+
+
+def test_quarantine_retention_fails_when_lifecycle_is_not_approved(tmp_path):
+    controls = _controls(tmp_path / "controls.json", status="TECHNICAL_TEST_ONLY")
+    store = QuarantineStore(tmp_path / "staging")
+    with pytest.raises(Exception):
+        store.retain(
+            provider_source_id="openfootball_football_json",
+            source_url="https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
+            retrieved_at_utc="2026-11-23T10:00:00Z",
+            competition_id="eng-pl",
+            season_id="eng-pl:2026-27",
+            raw_payload=b'{"matches":[]}',
+            normalized_records={"competitions": [_record()]},
+            control_path=str(controls),
+        )
+
+
 def test_authorized_promotion_uses_multi_dataset_transaction(tmp_path):
     controls = _controls(
         tmp_path / "controls.json",
@@ -229,6 +266,7 @@ def test_authorized_promotion_uses_multi_dataset_transaction(tmp_path):
         season_id="eng-pl:2026-27",
         raw_payload=b'{"matches":[]}',
         normalized_records={"competitions": [_record()]},
+        control_path=str(controls),
     )
     canonical = CsvStore(tmp_path / "canonical")
     decision = promote_staged_observations(
