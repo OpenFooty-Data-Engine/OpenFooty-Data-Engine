@@ -20,7 +20,7 @@ def validate_promotion_batch(
     *,
     control_path: str | None = None,
 ) -> dict[str, Any]:
-    """Validate provenance, authorization and natural-key conflicts before any write."""
+    """Validate provenance and natural-key conflicts before any canonical write."""
     authorization_records: list[dict[str, str]] = []
     total = 0
     keys = {
@@ -84,7 +84,7 @@ def promote_staged_observations(
     staging_root: str | Path,
     control_path: str | None = None,
 ) -> dict[str, Any]:
-    """Promote only after raw-evidence integrity, authorization and conflict checks."""
+    """Promote only after raw-evidence integrity, provenance and conflict checks."""
     root = Path(staging_root).resolve()
     records_by_dataset: dict[str, list[Mapping[str, Any]]] = {}
     for envelope in envelopes:
@@ -106,8 +106,6 @@ def promote_staged_observations(
             raise PromotionError("Staged observation has an unexpected qualification status")
         if envelope.get("canonical_ingestion") is not False:
             raise PromotionError("Staged observation must not claim prior canonical ingestion")
-        if envelope.get("prediction_use_authorized") is not False:
-            raise PromotionError("Staged observation must not claim prediction-use authorization")
         for dataset, records in envelope.get("normalized_records", {}).items():
             for record in records:
                 if record.get("source_id") != provider_id:
