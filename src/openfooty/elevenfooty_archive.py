@@ -74,8 +74,8 @@ def parse_archive(
     control_path: str | Path | None = None,
 ) -> dict[str, Any]:
     """Parse source-native matches/teams only within an approved technical-retention scope."""
-    require_source_operation(SOURCE_ID, "technical_evaluation", path=control_path)
-    require_source_operation(SOURCE_ID, "quarantine_collection", path=control_path)
+    require_source_operation(SOURCE_ID, "local_audit", path=control_path)
+    require_source_operation(SOURCE_ID, "quarantine_retention", path=control_path)
     retrieved = datetime.fromisoformat(retrieved_at_utc.replace("Z", "+00:00"))
     if retrieved.tzinfo is None or retrieved.utcoffset() is None:
         raise ValueError("retrieved_at_utc must be timezone-aware")
