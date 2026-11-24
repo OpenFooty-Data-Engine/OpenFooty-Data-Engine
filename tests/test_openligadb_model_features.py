@@ -1,9 +1,15 @@
 import json
 
-from openfooty.openligadb_model_features import build_openligadb_model_feature_rows
+from openfooty.openligadb_model_features import (
+    build_openligadb_model_feature_rows,
+    summarize_worldcup_model_features,
+)
 
 
-def _provider_row(event_id, shortcut, home, away, results, *, finished=True, kickoff_utc="2026-11-20T18:00:00Z"):
+def _provider_row(
+    event_id, shortcut, home, away, results, *, finished=True,
+    kickoff_utc="2026-11-20T18:00:00Z",
+):
     return {
         "source_id": "openligadb",
         "league_id": "8",
@@ -217,3 +223,15 @@ def test_worldcup_unknown_results_use_cc0_regulation_scores_not_final_penalty_sc
     assert json.loads(extra_time["model_feature_correction_json"])[
         "openligadb_unknown_result_semantics"
     ] == "AFTER_EXTRA_TIME"
+
+    summary = summarize_worldcup_model_features(features)
+    assert summary["reference_rows"] == 104
+    assert summary["provider_worldcup_rows"] == 3
+    assert summary["reference_reconciled_rows"] == 3
+    assert summary["not_reference_reconciled_rows"] == 0
+    assert summary["unknown_result_semantics_counts"] == {
+        "AFTER_EXTRA_TIME": 1,
+        "AFTER_PENALTIES": 1,
+        "REGULATION_TIME": 1,
+    }
+    assert summary["explicit_result_kind_row_counts"]["After90Minutes"] == 2
