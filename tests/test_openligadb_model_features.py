@@ -467,3 +467,6 @@ def test_laliga_matchday_23_advanced_real_sociedad_real_madrid_kickoff_preserves
     assert correction["correction_id"] == (
         "openligadb-85563-laliga-md23-advanced-official-kickoff"
     )
+    assert "https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-23" in (
+        correction["source_urls"]
+    )
