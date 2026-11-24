@@ -16,6 +16,11 @@ on:
         required: true
         default: "11footy-2026-11-10"
         type: string
+  push:
+    branches: [feature/11footy-epl-parser]
+    paths:
+      - .github/workflows/qualify-11footy-release.yml
+      - src/openfooty/elevenfooty_archive.py
   pull_request:
     branches: [main]
     paths:
@@ -47,7 +52,7 @@ jobs:
         id: source_gate
         env:
           EVENT_NAME: ${{ github.event_name }}
-          RUN_MODE: ${{ inputs.run_mode || 'off' }}
+          RUN_MODE: ${{ inputs.run_mode || (github.event_name == 'push' && 'on' || 'off') }}
         run: |
           python - <<'PY'
           import json, os
