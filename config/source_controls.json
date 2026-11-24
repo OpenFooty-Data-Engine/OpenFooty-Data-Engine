@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "description": "Public accessibility = blanket permission for OpenFooty's intended private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. Source lifecycle and model_readiness flags are operational/data-quality gates, not separate publisher-licence approval gates. Source switches control new network retrieval. Do not bypass logins, paywalls, CAPTCHAs, anti-bot controls, IP blocks or rate limits. Public redistribution and commercial use remain separate; preserve provenance and NULLs.",
+  "description": "Public accessibility = blanket permission for OpenFooty's intended private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. No per-source operation allowlist or HELD/REJECTED/TECHNICAL_TEST_ONLY lifecycle label blocks private use. Source switches gate new network retrieval only; they do not block offline use of retained data. Activity permission maps and model_readiness flags are informational compatibility/reporting metadata, not private-use gates. Record-level quality checks preserve NULLs and conflicts. Do not bypass logins, paywalls, CAPTCHAs, anti-bot controls, IP blocks or rate limits. Public redistribution and commercial use remain separate.",
   "sources": {
     "11footy": {
       "enabled": false,
