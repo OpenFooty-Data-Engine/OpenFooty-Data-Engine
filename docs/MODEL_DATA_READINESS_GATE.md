@@ -2,19 +2,20 @@
 
 ## Purpose
 
-This document defines record/feature-level quality checks for training, evaluation and prediction. It does **not** grant source rights. Rights approval and data quality are independent gates; both must pass.
+This document defines record/feature-level quality checks for training, evaluation and prediction. Under the project rule, public accessibility = blanket permission for private internal use. Technical access controls and data quality remain independent operational gates.
 
-## Source permission gate
+## Public-access and operational readiness gate
 
-A record can enter canonical/model workflows only when all applicable conditions are met:
+Publicly accessible material may be used for OpenFooty's intended private internal collection, retention, canonical ingestion, analytics, training, evaluation and prediction under the blanket project rule. Do not bypass logins, paywalls, CAPTCHAs, anti-bot controls, IP blocks or rate limits. Public redistribution and commercial deployment remain separate.
 
-1. Its source status is DOWNSTREAM_USE_APPROVED.
-2. The exact activity permission (canonical ingestion, analytics, training, evaluation or prediction) is true in `config/source_controls.json`.
+Before a record enters a model workflow:
+1. Its source has a genuinely accessible public route and collection did not bypass technical controls.
+2. The source's operational lifecycle status permits the requested operation.
 3. For training/prediction, the corresponding `model_readiness` flag is true.
-4. The applicable upstream licence/terms, access conditions and provenance support that activity and scope.
-5. Every source contributing to the record/batch passes the activity gate.
+4. Every contributing record has explicit source provenance and passes the record/feature checks below.
+5. Every contributing source is available for the requested technical operation; source switches apply only to new network retrieval.
 
-Public accessibility, a source switch being ON, a source's advertised capability or a previous technical test does not establish permission.
+A source may be publicly usable under the blanket project rule while its current records remain held, stale, incomplete, ambiguous or not prediction-ready.
 
 ## Per-record eligibility for training
 
