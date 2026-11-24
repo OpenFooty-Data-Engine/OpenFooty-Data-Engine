@@ -62,7 +62,7 @@ For the 240 ordered-pairing-matched La Liga rows:
 - ten further clean-pairing rows now have explicit official kickoff evidence but OpenLigaDB date/time mismatches (six Matchday 14 and four Matchday 15; evidence recorded in issue #88);
 - 147 rows remain without kickoff evidence in the reviewed batch.
 
-Thus 163/240 still lack actual-kickoff verification. Keep unknown values null; do not infer timezone or UTC from date-only/local-time strings. The live `la1` endpoint was empty in the 24 November recheck, so no fresh provider rows were returned.
+Thus 153/240 still lack actual-kickoff verification: six have schedule-only evidence and 147 have no kickoff evidence. The ten mismatch rows have explicit official kickoff instants, but OpenLigaDB's values are wrong. Keep unknown values null; do not infer timezone or UTC from date-only/local-time strings. The live `la1` endpoint was empty in the 24 November recheck, so no fresh provider rows were returned.
 
 ### Issue #115 — Expanded competition reconciliation: OPEN
 
