@@ -10,13 +10,13 @@ CAF's 18 November 2026 update confirms nine finalists and says the remaining pla
 
 CAF's tournament guide states that the exact finals match schedule, venues and kick-off times will be announced later. The tournament dates are 19 June–17 July 2027, but the final draw date/location and finals schedule are not published in the checked official material: [CAF — AFCON PAMOJA 2027 guide](https://www.cafonline.com/afcon2025/news/everything-you-need-to-know-about-totalenergies-caf-africa-cup-of-nations-pamoja-2027/).
 
-**Decision:** no finals fixture import or finals coverage credit. Keep qualifier observations separate. Recheck only when CAF publishes the final draw and finals schedule.
+**AFCON 2027 finals draw and match schedule are not published.** Decision: no finals fixture import or finals coverage credit. Keep qualifier observations separate. Recheck only when CAF publishes the final draw and finals schedule.
 
 ### Bundesliga Matchday 24
 
 The DFL/Bundesliga announcement dated 5 November 2026 confirms exact dates and kick-off times through Bundesliga Matchday 18. It says the next exact scheduling round will be published no later than the week beginning 21 December 2026: [Bundesliga — fixture times confirmed up until Matchday 18](https://www.bundesliga.com/en/bundesliga/news/confirmed-kick-off-times-dates-2026-27-fixtures-23955/).
 
-**Decision:** all nine Bundesliga Matchday 24 cross-source differences remain **UNVERIFIED**. Do not correct, select or infer exact dates/times until the DFL publishes the relevant official schedule.
+**nine Bundesliga Matchday 24 differences remain unverified.** All nine cross-source differences remain **UNVERIFIED**. Do not correct, select or infer exact dates/times until the DFL publishes the relevant official schedule.
 
 ## Naturally scheduled snapshot runs
 
