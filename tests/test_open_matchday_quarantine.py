@@ -286,13 +286,13 @@ def test_collection_switch_off_blocks_before_any_request(tmp_path):
     assert called is False
 
 
-def test_collection_does_not_require_operation_allowlist(tmp_path):
+def test_quarantine_collection_requires_permission_and_does_not_grant_collection(tmp_path):
     from openfooty.source_control import operation_is_allowed
 
     controls = _controls(tmp_path / "controls.json", operations=["qualification"])
     assert "allowed_operations" not in json.loads(controls.read_text(encoding="utf-8"))["sources"]["open-matchday"]
     assert operation_is_allowed("open-matchday", "quarantine_collection", path=controls)
-    assert operation_is_allowed("open-matchday", "collection", path=controls)
+    assert not operation_is_allowed("open-matchday", "collection", path=controls)
 def _league_index_body():
     backtick = chr(96)
     lines = [
