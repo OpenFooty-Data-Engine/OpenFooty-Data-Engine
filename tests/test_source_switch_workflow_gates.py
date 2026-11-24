@@ -458,3 +458,8 @@ def test_11footy_signature_workflow_uses_publisher_pinned_key_without_claiming_i
     assert "VALID_AGAINST_PUBLISHER_DECLARED_KEY_UNTRUSTED_IDENTITY" in workflow
     assert "signer identity is not independently authenticated" in workflow
     assert "FOOTY_11FOOTY_SIGNER_PUBLIC_KEY" in workflow
+
+def test_11footy_qualification_runs_offline_archive_parser_after_retrieval():
+    workflow = _workflow("qualify-11footy-release.yml")
+    assert "openfooty.elevenfooty_archive" in workflow
+    assert "src/openfooty/elevenfooty_archive.py" in workflow
