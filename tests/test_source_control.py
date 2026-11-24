@@ -146,7 +146,7 @@ def test_quarantine_only_allows_raw_quarantine_retention_not_canonical_or_model_
     assert not operation_is_allowed("example", "collection", path=path)
     assert not operation_is_allowed("example", "canonical_ingestion", path=path)
     assert not operation_is_allowed("example", "training", path=path)
-    assert operation_is_allowed("example", "prediction", path=path)
+    assert not operation_is_allowed("example", "prediction", path=path)
 
 
 def test_model_readiness_is_informational_for_explicit_private_use(tmp_path):
