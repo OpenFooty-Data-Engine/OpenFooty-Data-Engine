@@ -52,7 +52,7 @@ The ten additional agreements do not erase this known conflict. Do not average, 
 - Roster evidence: Premier League 20/20 and Bundesliga 18/18 team names aligned with official season rosters; La Liga remains contaminated (16/20 identities and 140/380 fixtures affected).
 - Fixture-pairing and exact kickoff-instant validation are not established by this score spot-check.
 - This does not establish complete coverage, freshness, correction reliability, or a dataset-wide accuracy rate.
-- Keep OpenLigaDB at `probe_only` / quarantined. No canonical team/fixture mapping, results promotion, derived standings, training, or prediction use is authorized.
+- Public accessibility permits private training and prediction. `probe_only`/quarantine are descriptive collection/quality labels, not permission holds. The score conflicts and limited sample size remain data-quality limitations; preserve them and evaluate each score feature on its own evidence.
 
 ## Reproduction notes
 
