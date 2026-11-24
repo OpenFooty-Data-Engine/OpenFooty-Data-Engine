@@ -83,6 +83,7 @@ def main() -> None:
     )
     collect_parser.add_argument("--cache-dir", default="data/cache/sources")
     collect_parser.add_argument("--data-dir", default="data/quarantine/openfootball")
+    collect_parser.add_argument("--progress-file", default="data/processed/openfootball_collection_progress.json")
 
     promote_parser = subparsers.add_parser(
         "promote-staged-openfootball",
@@ -239,6 +240,8 @@ def main() -> None:
             print(f"{item['competition_id']}: {item['name']} ({item['season_id']}; {item['path']})")
     elif args.command == "collect-openfootball":
         from datetime import datetime, timezone
+        import hashlib
+
         from .adapters.openfootball import OpenFootballAdapter
         from .adapters.openfootball_git import OpenFootballGitSource
         from .quarantine import QuarantineStore
@@ -254,38 +257,123 @@ def main() -> None:
         source = OpenFootballGitSource(args.cache_dir)
         staging = QuarantineStore(args.data_dir)
         adapter = OpenFootballAdapter()
+        progress_path = Path(args.progress_file)
+        progress_path.parent.mkdir(parents=True, exist_ok=True)
+        progress = {
+            "schema_version": 1,
+            "source_id": "openfootball",
+            "operation": "quarantine_collection",
+            "status": "RUNNING",
+            "started_at_utc": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+            "source_files_attempted": 0,
+            "source_files_succeeded": 0,
+            "source_files_failed": 0,
+            "competitions_staged": 0,
+            "fixture_records_observed": 0,
+            "result_records_observed": 0,
+            "team_records_observed": 0,
+            "records_observed": 0,
+            "raw_bytes_observed": 0,
+            "payloads": [],
+            "errors": [],
+        }
+
+        def persist_progress():
+            progress_path.write_text(
+                json.dumps(progress, indent=2, sort_keys=True) + "\n",
+                encoding="utf-8",
+            )
+
         staged = 0
-        for item in catalogue["competitions"]:
-            raw_payload = source.fetch_raw_file(item["path"], ref=catalogue["ref"])
-            payload = json.loads(raw_payload.decode("utf-8"))
-            retrieved_at = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
-            source_url = source.source_url(item["path"], ref=catalogue["ref"])
-            rows = adapter.parse_season(
-                payload, competition_id=item["competition_id"], season_id=item["season_id"],
-                country=item["country"], source_url=source_url, retrieved_at_utc=retrieved_at,
-            )
-            envelope = staging.retain(
-                provider_source_id=source.SOURCE_ID,
-                source_url=source_url,
-                retrieved_at_utc=retrieved_at,
-                competition_id=item["competition_id"],
-                season_id=item["season_id"],
-                raw_payload=raw_payload,
-                normalized_records=rows,
-            )
-            staged += 1
-            print(
-                f"Quarantined {item['name']} ({item['season_id']}); "
-                f"payload_sha256={envelope['payload_sha256']}; canonical_ingestion=false"
-            )
+        current_source_path = None
+        try:
+            for item in catalogue["competitions"]:
+                current_source_path = item["path"]
+                progress["source_files_attempted"] += 1
+                persist_progress()
+                try:
+                    raw_payload = source.fetch_raw_file(item["path"], ref=catalogue["ref"])
+                except Exception as error:
+                    progress["source_files_failed"] += 1
+                    progress["errors"].append({
+                        "path": item["path"],
+                        "error_type": type(error).__name__,
+                        "message": str(error),
+                    })
+                    persist_progress()
+                    raise
+
+                payload = json.loads(raw_payload.decode("utf-8"))
+                retrieved_at = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+                source_url = source.source_url(item["path"], ref=catalogue["ref"])
+                rows = adapter.parse_season(
+                    payload, competition_id=item["competition_id"], season_id=item["season_id"],
+                    country=item["country"], source_url=source_url, retrieved_at_utc=retrieved_at,
+                )
+                envelope = staging.retain(
+                    provider_source_id=source.SOURCE_ID,
+                    source_url=source_url,
+                    retrieved_at_utc=retrieved_at,
+                    competition_id=item["competition_id"],
+                    season_id=item["season_id"],
+                    raw_payload=raw_payload,
+                    normalized_records=rows,
+                )
+                fixture_count = len(rows["fixtures"])
+                result_count = len(rows["results"])
+                team_count = len(rows["teams"])
+                normalized_count = sum(len(records) for records in rows.values())
+                progress["source_files_succeeded"] += 1
+                progress["competitions_staged"] += 1
+                progress["fixture_records_observed"] += fixture_count
+                progress["result_records_observed"] += result_count
+                progress["team_records_observed"] += team_count
+                progress["records_observed"] += normalized_count
+                progress["raw_bytes_observed"] += len(raw_payload)
+                progress["payloads"].append({
+                    "path": item["path"],
+                    "payload_sha256": envelope["payload_sha256"],
+                    "bytes": len(raw_payload),
+                    "fixtures": fixture_count,
+                    "results": result_count,
+                    "teams": team_count,
+                })
+                staged += 1
+                persist_progress()
+                print(
+                    f"Quarantined {item['name']} ({item['season_id']}); "
+                    f"payload_sha256={envelope['payload_sha256']}; canonical_ingestion=false"
+                )
+        except Exception as error:
+            if progress["source_files_attempted"] > (
+                progress["source_files_succeeded"] + progress["source_files_failed"]
+            ):
+                progress["source_files_failed"] += 1
+                progress["errors"].append({
+                    "path": current_source_path,
+                    "error_type": type(error).__name__,
+                    "message": str(error),
+                })
+            progress["status"] = "FAILED"
+            progress["finished_at_utc"] = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+            progress["errors"].append({
+                "error_type": type(error).__name__,
+                "message": str(error),
+            })
+            persist_progress()
+            raise
+
+        progress["status"] = "SUCCEEDED"
+        progress["finished_at_utc"] = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+        persist_progress()
         print(json.dumps({
             "source_id": "openfootball",
             "provider_source_id": source.SOURCE_ID,
             "decision": "OBSERVATIONS_STAGED_ONLY",
             "competitions_staged": staged,
+            "progress_report": str(progress_path),
             "staging_dir": str(Path(args.data_dir)),
             "canonical_ingestion": False,
-            "prediction_use_authorized": False,
         }, sort_keys=True))
     elif args.command == "promote-staged-openfootball":
         from .csv_store import CsvStore
@@ -580,9 +668,23 @@ def main() -> None:
         def step_state(enabled: bool, outcome: str) -> str:
             return outcome.lower() if enabled else "skipped"
 
-        progress_path = Path(args.data_dir) / "openligadb_collection_progress.json"
+        openfootball_progress_path = Path(args.data_dir) / "openfootball_collection_progress.json"
         try:
-            openligadb_metrics = json.loads(progress_path.read_text(encoding="utf-8"))
+            openfootball_metrics = (
+                json.loads(openfootball_progress_path.read_text(encoding="utf-8"))
+                if openfootball_enabled and os.environ.get("OPENFOOTBALL_OUTCOME", "unknown").lower() == "success"
+                else {}
+            )
+        except (FileNotFoundError, json.JSONDecodeError):
+            openfootball_metrics = {}
+
+        openligadb_progress_path = Path(args.data_dir) / "openligadb_collection_progress.json"
+        try:
+            openligadb_metrics = (
+                json.loads(openligadb_progress_path.read_text(encoding="utf-8"))
+                if openligadb_enabled and os.environ.get("OPENLIGADB_OUTCOME", "unknown").lower() == "success"
+                else {}
+            )
         except (FileNotFoundError, json.JSONDecodeError):
             openligadb_metrics = {}
 
@@ -592,6 +694,14 @@ def main() -> None:
                 "status": step_state(openfootball_enabled, os.environ.get("OPENFOOTBALL_OUTCOME", "unknown")),
                 "source_id": "openfootball",
                 "operation": "collection",
+                "source_files_attempted": openfootball_metrics.get("source_files_attempted"),
+                "source_files_succeeded": openfootball_metrics.get("source_files_succeeded"),
+                "source_files_failed": openfootball_metrics.get("source_files_failed"),
+                "fixture_records_observed": openfootball_metrics.get("fixture_records_observed"),
+                "result_records_observed": openfootball_metrics.get("result_records_observed"),
+                "team_records_observed": openfootball_metrics.get("team_records_observed"),
+                "records_observed": openfootball_metrics.get("records_observed"),
+                "raw_bytes_observed": openfootball_metrics.get("raw_bytes_observed"),
             },
             {
                 "step_id": "openligadb_collection",
@@ -624,7 +734,8 @@ def main() -> None:
             "parser_version": __version__,
         }
         evidence = [
-            "collection_audit.json",
+            "openfootball_collection_progress.json",
+            "openfootball_fixture_change_report.json",
             "current_season_coverage.json",
             "openligadb_collection_report.json",
             "openligadb_collection_progress.json",

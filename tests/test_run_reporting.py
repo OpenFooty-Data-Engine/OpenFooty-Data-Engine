@@ -42,7 +42,10 @@ def _report(tmp_path, job_status="success", outcomes=None):
         step_outcomes=outcomes or [
             {"step_id": "openfootball", "status": "success", "source_id": "openfootball",
              "operation": "collection", "requests_attempted": 2, "requests_succeeded": 2,
-             "records_observed": 380},
+             "records_observed": 380, "source_files_attempted": 8,
+             "source_files_succeeded": 8, "source_files_failed": 0,
+             "fixture_records_observed": 380, "result_records_observed": 100,
+             "team_records_observed": 20, "raw_bytes_observed": 123456},
             {"step_id": "openligadb", "status": "skipped", "source_id": "openligadb",
              "operation": "collection"},
         ],
@@ -98,6 +101,10 @@ def test_uninstrumented_counts_remain_null_not_zero(tmp_path):
     assert report["steps"][1]["requests_attempted"] is None
     assert report["summary"]["provider_requests_attempted"] is None
     assert report["summary"]["records_observed"] is None
+    assert report["summary"]["fixture_records_observed"] == 380
+    assert report["steps"][0]["source_files_attempted"] == 8
+    assert report["steps"][0]["fixture_records_observed"] == 380
+    assert report["steps"][0]["raw_bytes_observed"] == 123456
 
 
 def test_markdown_is_deterministic_and_includes_partial_status(tmp_path):

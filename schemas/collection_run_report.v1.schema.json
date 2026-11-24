@@ -132,7 +132,14 @@
           "records_observed",
           "records_held",
           "records_verified",
-          "records_stale"
+          "records_stale",
+          "source_files_attempted",
+          "source_files_succeeded",
+          "source_files_failed",
+          "fixture_records_observed",
+          "result_records_observed",
+          "team_records_observed",
+          "raw_bytes_observed"
         ],
         "additionalProperties": false,
         "properties": {
@@ -208,6 +215,55 @@
               "null"
             ],
             "minimum": 0
+          },
+          "source_files_attempted": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "source_files_succeeded": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "source_files_failed": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "fixture_records_observed": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "result_records_observed": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "team_records_observed": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "raw_bytes_observed": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
           }
         }
       }
@@ -263,7 +319,14 @@
         "records_observed",
         "records_held",
         "records_verified",
-        "records_stale"
+        "records_stale",
+        "source_files_attempted",
+        "source_files_succeeded",
+        "source_files_failed",
+        "fixture_records_observed",
+        "result_records_observed",
+        "team_records_observed",
+        "raw_bytes_observed"
       ],
       "additionalProperties": false,
       "properties": {
@@ -338,6 +401,55 @@
           "minimum": 0
         },
         "records_stale": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "source_files_attempted": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "source_files_succeeded": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "source_files_failed": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "fixture_records_observed": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "result_records_observed": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "team_records_observed": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "raw_bytes_observed": {
           "type": [
             "integer",
             "null"

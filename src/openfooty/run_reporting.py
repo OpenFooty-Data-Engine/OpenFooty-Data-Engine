@@ -43,6 +43,11 @@ def _aggregate_count(steps: list[dict[str, Any]], key: str) -> int | None:
     return sum(values) if values and all(value is not None for value in values) else None
 
 
+def _aggregate_reported_count(steps: list[dict[str, Any]], key: str) -> int | None:
+    values = [step[key] for step in steps if step[key] is not None]
+    return sum(values) if values else None
+
+
 def _display_count(value: int | None) -> str:
     return str(value) if value is not None else "not reported"
 
@@ -99,6 +104,13 @@ def build_run_report(
             "records_held": _reported_count(item, "records_held"),
             "records_verified": _reported_count(item, "records_verified"),
             "records_stale": _reported_count(item, "records_stale"),
+            "source_files_attempted": _reported_count(item, "source_files_attempted"),
+            "source_files_succeeded": _reported_count(item, "source_files_succeeded"),
+            "source_files_failed": _reported_count(item, "source_files_failed"),
+            "fixture_records_observed": _reported_count(item, "fixture_records_observed"),
+            "result_records_observed": _reported_count(item, "result_records_observed"),
+            "team_records_observed": _reported_count(item, "team_records_observed"),
+            "raw_bytes_observed": _reported_count(item, "raw_bytes_observed"),
         })
     steps.sort(key=lambda item: item["step_id"])
 
@@ -144,12 +156,19 @@ def build_run_report(
             "records_held": _aggregate_count(steps, "records_held"),
             "records_verified": _aggregate_count(steps, "records_verified"),
             "records_stale": _aggregate_count(steps, "records_stale"),
+            "source_files_attempted": _aggregate_reported_count(steps, "source_files_attempted"),
+            "source_files_succeeded": _aggregate_reported_count(steps, "source_files_succeeded"),
+            "source_files_failed": _aggregate_reported_count(steps, "source_files_failed"),
+            "fixture_records_observed": _aggregate_reported_count(steps, "fixture_records_observed"),
+            "result_records_observed": _aggregate_reported_count(steps, "result_records_observed"),
+            "team_records_observed": _aggregate_reported_count(steps, "team_records_observed"),
+            "raw_bytes_observed": _aggregate_reported_count(steps, "raw_bytes_observed"),
         },
         "limitations": [
             "A step marked skipped is not a successful empty collection.",
             "Request and record counts remain null when step-level instrumentation did not report them; missing counts are never converted to zero.",
             "OpenLigaDB request counts represent logical endpoint calls; retries internal to its HTTP fetcher are not counted separately.",
-            "This manifest records workflow evidence; it does not authorize canonical ingestion, source promotion, training, or model use.",
+            "This manifest records workflow evidence; public accessibility grants blanket private-use permission, while row/feature suitability and provenance must be assessed from the recorded evidence.",
         ],
     }
 
@@ -192,6 +211,13 @@ def render_run_markdown(report: dict[str, Any]) -> str:
         f"{_display_count(summary['records_held'])} held, "
         f"{_display_count(summary['records_verified'])} verified, "
         f"{_display_count(summary['records_stale'])} stale",
+        f"- Source files: {_display_count(summary['source_files_succeeded'])} read successfully, "
+        f"{_display_count(summary['source_files_failed'])} failed of "
+        f"{_display_count(summary['source_files_attempted'])} attempted",
+        f"- Observed records: {_display_count(summary['fixture_records_observed'])} fixtures, "
+        f"{_display_count(summary['result_records_observed'])} results, "
+        f"{_display_count(summary['team_records_observed'])} teams; "
+        f"raw bytes: {_display_count(summary['raw_bytes_observed'])}",
         f"- Evidence files: {summary['evidence_files_available']} available, "
         f"{summary['evidence_files_missing']} missing",
         "",
