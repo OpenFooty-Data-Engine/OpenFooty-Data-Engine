@@ -402,6 +402,136 @@
         "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard?dates=2027&season=2026&limit=500",
         "https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/171"
       ]
+    },
+    {
+      "correction_id": "openligadb-85470-laliga-official-kickoff",
+      "source_event_id": "85470",
+      "league_shortcut": "la1",
+      "home_team": "Levante UD",
+      "away_team": "Racing Santander",
+      "kickoff_utc": "2026-11-27T20:00:00Z",
+      "basis": "OpenLigaDB retained kickoff is a shared 14:30 UTC placeholder that conflicts with the official LALIGA 2026/27 Matchday schedule. The English-GB LALIGA page displays the published kickoff in GMT (UTC+00:00) on these November/December dates; the Spanish locale displays the corresponding time one hour later (CET, UTC+01:00). Apply the official scheduled instant only to model_feature_kickoff_utc. Preserve raw provider kickoff_utc unchanged.",
+      "source_urls": [
+        "https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-14",
+        "https://www.laliga.com/en-GB/laliga-easports/results"
+      ]
+    },
+    {
+      "correction_id": "openligadb-85465-laliga-official-kickoff",
+      "source_event_id": "85465",
+      "league_shortcut": "la1",
+      "home_team": "Real Betis",
+      "away_team": "Rayo Vallecano",
+      "kickoff_utc": "2026-11-28T13:00:00Z",
+      "basis": "OpenLigaDB retained kickoff is a shared 14:30 UTC placeholder that conflicts with the official LALIGA 2026/27 Matchday schedule. The English-GB LALIGA page displays the published kickoff in GMT (UTC+00:00) on these November/December dates; the Spanish locale displays the corresponding time one hour later (CET, UTC+01:00). Apply the official scheduled instant only to model_feature_kickoff_utc. Preserve raw provider kickoff_utc unchanged.",
+      "source_urls": [
+        "https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-14",
+        "https://www.laliga.com/en-GB/laliga-easports/results"
+      ]
+    },
+    {
+      "correction_id": "openligadb-85472-laliga-official-kickoff",
+      "source_event_id": "85472",
+      "league_shortcut": "la1",
+      "home_team": "Real Madrid",
+      "away_team": "Deportivo Alaves",
+      "kickoff_utc": "2026-11-28T20:00:00Z",
+      "basis": "OpenLigaDB retained kickoff is a shared 14:30 UTC placeholder that conflicts with the official LALIGA 2026/27 Matchday schedule. The English-GB LALIGA page displays the published kickoff in GMT (UTC+00:00) on these November/December dates; the Spanish locale displays the corresponding time one hour later (CET, UTC+01:00). Apply the official scheduled instant only to model_feature_kickoff_utc. Preserve raw provider kickoff_utc unchanged.",
+      "source_urls": [
+        "https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-14",
+        "https://www.laliga.com/en-GB/laliga-easports/results"
+      ]
+    },
+    {
+      "correction_id": "openligadb-85466-laliga-official-kickoff",
+      "source_event_id": "85466",
+      "league_shortcut": "la1",
+      "home_team": "Celta Vigo",
+      "away_team": "FC Villareal",
+      "kickoff_utc": "2026-11-29T17:30:00Z",
+      "basis": "OpenLigaDB retained kickoff is a shared 14:30 UTC placeholder that conflicts with the official LALIGA 2026/27 Matchday schedule. The English-GB LALIGA page displays the published kickoff in GMT (UTC+00:00) on these November/December dates; the Spanish locale displays the corresponding time one hour later (CET, UTC+01:00). Apply the official scheduled instant only to model_feature_kickoff_utc. Preserve raw provider kickoff_utc unchanged.",
+      "source_urls": [
+        "https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-14",
+        "https://www.laliga.com/en-GB/laliga-easports/results"
+      ]
+    },
+    {
+      "correction_id": "openligadb-85473-laliga-official-kickoff",
+      "source_event_id": "85473",
+      "league_shortcut": "la1",
+      "home_team": "Real Sociedad",
+      "away_team": "FC Sevilla",
+      "kickoff_utc": "2026-11-29T20:00:00Z",
+      "basis": "OpenLigaDB retained kickoff is a shared 14:30 UTC placeholder that conflicts with the official LALIGA 2026/27 Matchday schedule. The English-GB LALIGA page displays the published kickoff in GMT (UTC+00:00) on these November/December dates; the Spanish locale displays the corresponding time one hour later (CET, UTC+01:00). Apply the official scheduled instant only to model_feature_kickoff_utc. Preserve raw provider kickoff_utc unchanged.",
+      "source_urls": [
+        "https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-14",
+        "https://www.laliga.com/en-GB/laliga-easports/results"
+      ]
+    },
+    {
+      "correction_id": "openligadb-85469-laliga-official-kickoff",
+      "source_event_id": "85469",
+      "league_shortcut": "la1",
+      "home_team": "Espanyol Barcelona",
+      "away_team": "FC Getafe",
+      "kickoff_utc": "2026-11-30T20:00:00Z",
+      "basis": "OpenLigaDB retained kickoff is a shared 14:30 UTC placeholder that conflicts with the official LALIGA 2026/27 Matchday schedule. The English-GB LALIGA page displays the published kickoff in GMT (UTC+00:00) on these November/December dates; the Spanish locale displays the corresponding time one hour later (CET, UTC+01:00). Apply the official scheduled instant only to model_feature_kickoff_utc. Preserve raw provider kickoff_utc unchanged.",
+      "source_urls": [
+        "https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-14",
+        "https://www.laliga.com/en-GB/laliga-easports/results"
+      ]
+    },
+    {
+      "correction_id": "openligadb-85475-laliga-official-kickoff",
+      "source_event_id": "85475",
+      "league_shortcut": "la1",
+      "home_team": "Deportivo Alaves",
+      "away_team": "Espanyol Barcelona",
+      "kickoff_utc": "2026-12-04T20:00:00Z",
+      "basis": "OpenLigaDB retained kickoff is a shared 14:30 UTC placeholder that conflicts with the official LALIGA 2026/27 Matchday schedule. The English-GB LALIGA page displays the published kickoff in GMT (UTC+00:00) on these November/December dates; the Spanish locale displays the corresponding time one hour later (CET, UTC+01:00). Apply the official scheduled instant only to model_feature_kickoff_utc. Preserve raw provider kickoff_utc unchanged.",
+      "source_urls": [
+        "https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-15",
+        "https://www.laliga.com/en-GB/laliga-easports/results"
+      ]
+    },
+    {
+      "correction_id": "openligadb-85481-laliga-official-kickoff",
+      "source_event_id": "85481",
+      "league_shortcut": "la1",
+      "home_team": "Racing Santander",
+      "away_team": "Deportivo A Coruña",
+      "kickoff_utc": "2026-12-05T13:00:00Z",
+      "basis": "OpenLigaDB retained kickoff is a shared 14:30 UTC placeholder that conflicts with the official LALIGA 2026/27 Matchday schedule. The English-GB LALIGA page displays the published kickoff in GMT (UTC+00:00) on these November/December dates; the Spanish locale displays the corresponding time one hour later (CET, UTC+01:00). Apply the official scheduled instant only to model_feature_kickoff_utc. Preserve raw provider kickoff_utc unchanged.",
+      "source_urls": [
+        "https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-15",
+        "https://www.laliga.com/en-GB/laliga-easports/results"
+      ]
+    },
+    {
+      "correction_id": "openligadb-85482-laliga-official-kickoff",
+      "source_event_id": "85482",
+      "league_shortcut": "la1",
+      "home_team": "Rayo Vallecano",
+      "away_team": "Levante UD",
+      "kickoff_utc": "2026-12-05T15:15:00Z",
+      "basis": "OpenLigaDB retained kickoff is a shared 14:30 UTC placeholder that conflicts with the official LALIGA 2026/27 Matchday schedule. The English-GB LALIGA page displays the published kickoff in GMT (UTC+00:00) on these November/December dates; the Spanish locale displays the corresponding time one hour later (CET, UTC+01:00). Apply the official scheduled instant only to model_feature_kickoff_utc. Preserve raw provider kickoff_utc unchanged.",
+      "source_urls": [
+        "https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-15",
+        "https://www.laliga.com/en-GB/laliga-easports/results"
+      ]
+    },
+    {
+      "correction_id": "openligadb-85484-laliga-official-kickoff",
+      "source_event_id": "85484",
+      "league_shortcut": "la1",
+      "home_team": "FC Villareal",
+      "away_team": "Real Sociedad",
+      "kickoff_utc": "2026-12-05T17:30:00Z",
+      "basis": "OpenLigaDB retained kickoff is a shared 14:30 UTC placeholder that conflicts with the official LALIGA 2026/27 Matchday schedule. The English-GB LALIGA page displays the published kickoff in GMT (UTC+00:00) on these November/December dates; the Spanish locale displays the corresponding time one hour later (CET, UTC+01:00). Apply the official scheduled instant only to model_feature_kickoff_utc. Preserve raw provider kickoff_utc unchanged.",
+      "source_urls": [
+        "https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-15",
+        "https://www.laliga.com/en-GB/laliga-easports/results"
+      ]
     }
   ]
 }
