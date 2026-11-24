@@ -253,12 +253,12 @@ def test_cli_all_sources_switch_is_exposed():
     assert "set_global_source_enabled" in cli
 
 
-def test_public_source_operations_do_not_require_allowlists():
+def test_technical_evaluation_and_collection_require_distinct_permissions():
     from openfooty.source_control import operation_is_allowed
 
     controls = Path(__file__).resolve().parents[1] / "config" / "source_controls.json"
     assert operation_is_allowed("openfootapi", "qualification", path=controls)
-    assert operation_is_allowed("openfootapi", "collection", path=controls)
+    assert not operation_is_allowed("openfootapi", "collection", path=controls)
     assert "allowed_operations" not in json.loads(controls.read_text())["sources"]["openfootapi"]
 
 
