@@ -1,62 +1,64 @@
-# OpenLigaDB La Liga 140-row identity reconciliation — 24 November 2026
+# OpenLigaDB La Liga 2026/27 — 140-row fixture identity reconciliation
 
-## Result
+**Reviewed:** 24 November 2026  
+**Provider baseline:** retained OpenLigaDB `la1/2026` snapshot, 380 rows  
+**Current live endpoint note:** the audited `/getmatchdata/la1/2026` endpoint returned an empty array during the recheck; `/getmatchdata/85382` returned 404. The retained 380-row baseline remains the evidence set for this reconciliation.
 
-The retained 2026 La Liga baseline contains 380 rows. The 140 rows involving AFC Ajax, AZ Alkmaar, Excelsior Rotterdam or SC Cambuur were compared with the KNVB's published 2026/27 VriendenLoterij Eredivisie concept programme.
+## 1. Complete 380-row identity result
 
-| Classification | Rows |
-|---|---:|
-| Ordered pairing absent from KNVB programme | 128 |
-| Ordered pairing exists, provider date outside official round window | 11 |
-| Provisional date-window candidate | 1 |
-| Confirmed Eredivisie rows | **0** |
-| **Total** | **140** |
+The broad roster audit identifies 240 rows whose two participants and ordered home/away pairing match the official 2026/27 La Liga calendar. The remaining 140 rows contain at least one out-of-roster Dutch participant.
 
-The classification totals reconcile to 140. An earlier comment stating 127 absent was a one-row arithmetic error; the correct count is 128 absent, 11 date mismatches and one candidate.
+All 380 provider rows now have a separate, fixture-level identity outcome:
 
-## Eleven ordered-pairing date mismatches
+| Fixture identity outcome | Rows | Handling |
+|---|---:|---|
+| `VERIFIED_LALIGA_PAIRING` | 240 | Available for private La Liga analysis/features, subject to kickoff and result quality |
+| `WRONG_LALIGA_FIXTURE_IDENTITY` | 1 | Exclude from La Liga fixture features; preserve provider observation |
+| `UNRESOLVED_OTHER_COMPETITION` | 127 | True competition not established; do not reassign |
+| `SCHEDULE_PAIRING_MISMATCH` | 11 | Pairing appears in KNVB programme but provider date is outside the official round window; not confirmed Eredivisie |
+| `PROVISIONAL_EREDIVISIE_CANDIDATE` | 1 | Date falls within a KNVB round window, but exact kickoff is unpublished; candidate only |
 
-| OpenLigaDB ID | Fixture | Provider date | Official KNVB round/window |
-|---:|---|---|---|
-| 85344 | Excelsior Rotterdam vs AFC Ajax | 2026-08-27 | 22: 12–14 February 2027 |
-| 85366 | AFC Ajax vs AZ Alkmaar | 2026-09-05 | 11: 31 October 2026 |
-| 85386 | AZ Alkmaar vs SC Cambuur | 2026-09-16 | 30: 23–25 April 2027 |
-| 85450 | SC Cambuur vs AFC Ajax | 2026-11-07 | 34: 23 May 2027 |
-| 85445 | AZ Alkmaar vs Excelsior Rotterdam | 2026-11-08 | 17: 18–20 December 2026 |
-| 85521 | SC Cambuur vs Excelsior Rotterdam | 2027-01-10 | 31: 30 April–2 May 2027 |
-| 85556 | AFC Ajax vs SC Cambuur | 2027-02-07 | 16: 11–13 December 2026 |
-| 85561 | Excelsior Rotterdam vs AZ Alkmaar | 2027-02-07 | 2: 15 August 2026 |
-| 85568 | SC Cambuur vs AZ Alkmaar | 2027-02-14 | 9: 18 October 2026 |
-| 85585 | AFC Ajax vs Excelsior Rotterdam | 2027-02-28 | 7: 19 September 2026 |
-| 85696 | AZ Alkmaar vs AFC Ajax | 2027-05-23 | 32: 8–9 May 2027 |
+The 140-row outcomes are disjoint and sum to 140. The 240 verified La Liga pairings plus the 140 specific non-La-Liga outcomes account for all 380 provider observations.
 
-## Provisional candidate
+## 2. Specific identity conflicts
 
-Event **85670**, Excelsior Rotterdam vs SC Cambuur, is dated 2 May 2027. The KNVB programme places this ordered pairing in Round 31, 30 April–2 May 2027. The date falls inside the published window, but the exact kickoff is not published. This is a candidate only, not a confirmed Eredivisie assignment.
+- **Event 85382:** the retained provider row has a wrong-opponent identity conflict. The official match-centre evidence is linked in [Issue #77](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/77). The provider-native row is preserved; its score is not silently attached to a different canonical fixture.
+- **Event 85670:** provisional Eredivisie candidate only. The date falls within the KNVB round window, but exact kickoff evidence is not available, so the competition assignment remains provisional.
+- **11 schedule-pairing mismatches:** the ordered pairing appears in the KNVB programme, but the provider date does not fit the corresponding official round window. These are not promoted as confirmed Eredivisie fixtures.
+- **127 unresolved other-competition rows:** the ordered pairing is absent from the KNVB 2026/27 programme. No alternate competition assignment is inferred.
 
-## 128 pairings absent from the KNVB programme
+The machine-readable event-level evidence and original category lists remain in [the reconciliation JSON](../diagnostics/openligadb_laliga_140_identity_reconciliation_2026-11-24.json). The operational overlay is [`openligadb_laliga_fixture_identity_overlay_2026-11-24.json`](../data/corrections/openligadb_laliga_fixture_identity_overlay_2026-11-24.json).
 
-The complete event-ID list is retained in `diagnostics/openligadb_laliga_140_identity_reconciliation_2026-11-24.json`. Absence from the KNVB programme is not proof of the correct competition; these rows remain unresolved rather than being reassigned.
+## 3. Separate CC0 reference-only fixture additions
 
-## Separate event 85382 identity defect
+The [OpenFootball España 2026/27 CC0 reference comparison](../diagnostics/openligadb_laliga_missing_140_reference_fixtures_2026-11-24.json) contains 140 reference-only fixture candidates involving the four official clubs absent from the OpenLigaDB roster:
 
-OpenLigaDB labels event 85382 as Real Sociedad vs AZ Alkmaar (0–3). The official LALIGA match centre identifies Real Sociedad vs Atlético de Madrid (0–3). The prior goal-array difference was ordering only: the three goal events match by stable `goalID` and per-goal fields. The fixture identity remains wrong and must not be promoted.
+- 32 rows contain an explicit local kickoff-time string.
+- 108 rows are date-only.
+- The reference file does not declare a timezone. All 32 explicit times are retained as local-time strings with timezone unverified; no UTC conversion is performed.
+- All 108 date-only rows remain untimed.
+- These are `REFERENCE_ONLY_CANDIDATE` model-feature additions, not raw OpenLigaDB observations and not official LALIGA match-centre records.
 
-## Provenance and handling
+The OpenLigaDB adapter now writes two separate datasets:
+- `provider_fixture_identity_audits`: 380 provider rows with the disjoint identity outcomes above.
+- `model_feature_fixture_additions`: 140 CC0 reference-only candidate fixtures, with source line, blob SHA, licence, date and time precision preserved.
 
-- Baseline artifact: [Actions artifact 14327160033](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/44737746114)
-- ZIP SHA-256: `594111b12c840ed49a31a3a12b00321de94243a8d5f0334047431da8ce901b78`
-- Extracted CSV SHA-256: `5dc0a07e40d4eda6af019ab2145a83ba874aaf3ab10b877369d5acf0675363d6`
-- KNVB reference: [2026/27 concept programme PDF](https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627)
+Neither dataset mutates `provider_match_observations`. The candidate additions do not infer `kickoff_utc` or timezone.
 
-All 380 `la1` observations remain quarantined and `result_verification_status=unverified`. No raw source row is changed, no competition assignment is inferred, and no score, standings, training or prediction feature is promoted by this reconciliation.
+## 4. Kickoff quality remains a separate audit
 
-## Full-season roster comparison against the CC0 reference
+For the 240 verified La Liga pairings, 77 actual kickoff instants are verified, six rows have schedule-only evidence and 157 have no kickoff evidence in the reviewed batch. Therefore 163/240 actual kickoff instants remain unverified. No missing time is imputed.
 
-The retained [OpenFootball España 2026/27 fixture file](../data/reference/openfootball_espana_2026-27_1-liga.txt) contains 380 fixtures, 20 Spanish clubs and 380 unique ordered pairings. Its declared licence is CC0 1.0 Universal; it is an independent comparison dataset, not an official LALIGA schedule.
+The secondary OpenFootball comparison found 55 shared explicit kickoff-time matches and zero mismatches. Sixteen one-day date differences are date-only reference rows without an explicit kickoff time; they are not adjudicated as provider errors.
 
-OpenLigaDB's 380 `la1` rows contain 16 Spanish clubs plus four Dutch clubs. The four Spanish clubs present in the reference but absent from the OpenLigaDB roster are **Club Atlético de Madrid, FC Barcelona, Athletic Club and CA Osasuna**. The reference contains **140 fixtures involving at least one of these four clubs** that are absent from the OpenLigaDB dataset. The other 240 reference pairings are the complete 16-team shared-roster subset.
+## 5. Data-use and handling policy
 
-The companion [140 missing-fixture JSON](../diagnostics/openligadb_laliga_missing_140_reference_fixtures_2026-11-24.json) lists every missing reference fixture with source line, date and only those kickoff times explicitly printed by OpenFootball. The reference has 87 explicit kickoff times in total; 32 fall among the 140 missing-team fixtures and 55 among the 240 shared-roster fixtures. Date-only rows remain untimed.
+- Project policy remains public accessibility = blanket permission for private collection, retention, analysis, training, evaluation and prediction. No per-source operation allowlist or private-use approval is required.
+- Identity outcomes are fixture-level data-quality metadata, not permission or access controls.
+- Raw provider observations remain unchanged. Derived identity outcomes and reference-only additions are separate datasets.
+- The official LALIGA website terms limit its content to personal/private use and restrict commercial use and public redistribution. The official calendar is used as an internal identity reference only; its full fixture list is not reproduced in this repository.
+- OpenFootball is CC0-1.0 and may be retained as a reference-only source. Its 140 additions remain explicitly marked as candidates, not official fixture verification.
 
-**Structural conclusion:** OpenLigaDB's 2026/27 `la1` season is not a complete 20-team La Liga schedule. It contains a 16-team Spanish round-robin subset plus 140 fixtures involving four Dutch clubs, while omitting 140 fixtures involving four Spanish clubs. The 240 clean rows must not be described as complete league coverage.
+## 6. Acceptance result
+
+The identity reconciliation now assigns an explicit outcome to all 380 retained provider observations, preserves the raw records, separates the 140 CC0 reference-only candidates, and keeps kickoff precision/timezone unknown where unsupported. The identity portion of Issue #77 is complete. The separate 240-fixture kickoff audit remains tracked in Issue #88.

@@ -1,0 +1,112 @@
+import json
+
+from openfooty.openligadb_model_features import build_openligadb_model_feature_rows
+
+
+def _provider_row(event_id, shortcut, home, away, results):
+    return {
+        "source_id": "openligadb",
+        "league_id": "8",
+        "league_name": "test",
+        "league_shortcut": shortcut,
+        "league_season": "2026",
+        "match_id": str(event_id),
+        "kickoff_utc": "2026-11-20T18:00:00Z",
+        "match_finished_flag": "true",
+        "team1_id": "1",
+        "team1_name": home,
+        "team2_id": "2",
+        "team2_name": away,
+        "match_results_json": json.dumps(results),
+        "result_type_ids_json": "[]",
+        "result_type_catalogue_json": "[]",
+        "last_update_utc": "2026-11-20T20:00:00Z",
+        "result_verification_status": "unverified",
+        "source_url": "https://api.openligadb.de/getmatchdata/test/2026",
+        "retrieved_at_utc": "2026-11-24T10:00:00Z",
+        "parser_version": "2",
+        "source_record_id": str(event_id),
+        "record_hash": f"raw-{event_id}",
+    }
+
+
+def test_model_features_apply_verified_corrections_without_mutating_raw_observations():
+    rows = [
+        _provider_row(86558, "pl", "AFC Bournemouth", "Brentford", [
+            {"resultTypeKind": "HalfTime", "resultOrderID": 1, "pointsTeam1": 1, "pointsTeam2": 0},
+            {"resultTypeKind": "After90Minutes", "resultOrderID": 2, "pointsTeam1": 2, "pointsTeam2": 1},
+        ]),
+        _provider_row(87412, "ucl", "Viking", "FC Bayern München", [
+            {"resultTypeKind": "HalfTime", "resultOrderID": 1, "pointsTeam1": 2, "pointsTeam2": 0},
+            {"resultTypeKind": "HalfTime", "resultOrderID": 1, "pointsTeam1": 0, "pointsTeam2": 0},
+            {"resultTypeKind": "After90Minutes", "resultOrderID": 2, "pointsTeam1": 3, "pointsTeam2": 3},
+        ]),
+        _provider_row(87778, "uel2026", "AZ Alkmaar", "Hapoel Beer Scheva", [
+            {"resultTypeKind": "HalfTime", "resultOrderID": 1, "pointsTeam1": 0, "pointsTeam2": 0},
+            {"resultTypeKind": "HalfTime", "resultOrderID": 1, "pointsTeam1": 0, "pointsTeam2": 0},
+            {"resultTypeKind": "HalfTime", "resultOrderID": 1, "pointsTeam1": 0, "pointsTeam2": 0},
+            {"resultTypeKind": "HalfTime", "resultOrderID": 1, "pointsTeam1": 0, "pointsTeam2": 0},
+            {"resultTypeKind": "After90Minutes", "resultOrderID": 2, "pointsTeam1": 2, "pointsTeam2": 1},
+            {"resultTypeKind": "After90Minutes", "resultOrderID": 2, "pointsTeam1": 0, "pointsTeam2": 0},
+        ]),
+        _provider_row(88290, "uecl2026", "Brighton & Hove Albion F.C.", "FK Kauno Žalgiris", [
+            {"resultTypeKind": "HalfTime", "resultOrderID": 1, "pointsTeam1": 2, "pointsTeam2": 0},
+            {"resultTypeKind": "HalfTime", "resultOrderID": 1, "pointsTeam1": 0, "pointsTeam2": 0},
+            {"resultTypeKind": "After90Minutes", "resultOrderID": 2, "pointsTeam1": 4, "pointsTeam2": 0},
+        ]),
+    ]
+    original = json.dumps(rows, sort_keys=True)
+    result = build_openligadb_model_feature_rows(rows)
+    by_id = {row["match_id"]: row for row in result}
+
+    assert json.dumps(rows, sort_keys=True) == original
+    assert len(result) == 4
+
+    bournemouth = by_id["86558"]
+    assert json.loads(bournemouth["raw_full_time_score_json"])["away"] == 1
+    assert json.loads(bournemouth["model_feature_score_json"])["away"] == 2
+    assert bournemouth["model_feature_status"] == "completed"
+    assert json.loads(bournemouth["model_feature_correction_json"])["correction_id"] == (
+        "openligadb-86558-official-result"
+    )
+
+    viking = by_id["87412"]
+    assert json.loads(viking["raw_half_time_score_json"]) is None
+    assert json.loads(viking["model_feature_half_time_score_json"])["home"] == 2
+    assert "conflicting_duplicate_result_kind:HalfTime" in json.loads(
+        viking["raw_result_quality_flags_json"]
+    )
+    assert "conflicting_duplicate_result_kind:HalfTime" not in json.loads(
+        viking["model_feature_quality_flags_json"]
+    )
+
+    az = by_id["87778"]
+    assert json.loads(az["raw_full_time_score_json"]) is None
+    assert json.loads(az["model_feature_score_json"])["away"] == 1
+    assert json.loads(az["model_feature_half_time_score_json"])["home"] == 0
+    assert "conflicting_duplicate_result_kind:After90Minutes" not in json.loads(
+        az["model_feature_quality_flags_json"]
+    )
+
+    brighton = by_id["88290"]
+    assert json.loads(brighton["raw_half_time_score_json"]) is None
+    assert json.loads(brighton["model_feature_half_time_score_json"])["home"] == 2
+
+
+def test_model_feature_rows_keep_laliga_identity_separate_from_score_quality():
+    provider = _provider_row(
+        85382,
+        "la1",
+        "Real Sociedad",
+        "AZ Alkmaar",
+        [{"resultTypeKind": "After90Minutes", "resultOrderID": 2, "pointsTeam1": 0, "pointsTeam2": 3}],
+    )
+    identity = [{
+        "league_shortcut": "la1",
+        "match_id": "85382",
+        "fixture_identity_status": "WRONG_LALIGA_FIXTURE_IDENTITY",
+    }]
+    row = build_openligadb_model_feature_rows([provider], identity)[0]
+    assert row["fixture_identity_status"] == "WRONG_LALIGA_FIXTURE_IDENTITY"
+    assert json.loads(row["model_feature_score_json"])["away"] == 3
+    assert row["raw_full_time_score_json"] == row["model_feature_score_json"]
