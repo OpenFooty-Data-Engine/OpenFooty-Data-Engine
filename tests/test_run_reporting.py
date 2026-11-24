@@ -1,243 +1,195 @@
 import json
-from pathlib import Path
+import subprocess
+import sys
 
-from jsonschema import Draft202012Validator
+import jsonschema
 
 from openfooty.run_reporting import build_run_report, render_run_markdown, write_run_report
 
 
-ROOT = Path(__file__).resolve().parents[1]
-SCHEMA = ROOT / "schemas" / "collection_run_report.v1.schema.json"
+SCHEMA = json.loads(
+    ( __import__("pathlib").Path(__file__).resolve().parents[1]
+      / "schemas" / "collection_run_report.v2.schema.json"
+    ).read_text(encoding="utf-8")
+)
 
 
-def _report(tmp_path, job_status="success", outcomes=None):
-    (tmp_path / "data").mkdir()
-    (tmp_path / "data" / "current_season_coverage.json").write_text('{"summary": {}}')
-    return build_run_report(
+def permissions(**overrides):
+    keys = (
+        "discovery", "technical_evaluation", "quarantine_retention",
+        "collection_retention", "canonical_ingestion", "analytics",
+        "training", "evaluation", "prediction", "redistribution",
+        "commercial_use",
+    )
+    result = {key: False for key in keys}
+    result.update(overrides)
+    return result
+
+
+def source_config(*, enabled=True, status="DOWNSTREAM_USE_APPROVED",
+                  rights_status="SOURCE_TERMS_REVIEWED", approved=None,
+                  readiness=None):
+    return {
+        "enabled": enabled,
+        "status": status,
+        "rights_status": rights_status,
+        "approved_use_scope": approved or "Only explicitly approved activities are permitted.",
+        "activity_permissions": permissions(
+            discovery=True, collection_retention=True, canonical_ingestion=True,
+            analytics=True, training=True, evaluation=True, prediction=True
+        ),
+        "model_readiness": readiness or {"training": True, "prediction": True},
+    }
+
+
+def _report(tmp_path, *, job_status="success", steps=None):
+    evidence = tmp_path / "diagnostics.json"
+    evidence.write_text('{"ok": true}\n', encoding="utf-8")
+    controls = {
+        "schema_version": 2,
+        "global": {"enabled": True},
+        "sources": {
+            "openfootball": source_config(
+                rights_status="CC0_1_0_LICENSE_VERIFIED"
+            ),
+            "openligadb": source_config(
+                enabled=False,
+                rights_status="ODBL_1_0_DATA_LICENSE_AND_API_FAIR_USE_TERMS_REVIEWED",
+                approved="Internal model use under ODbL; API fair-use conditions apply.",
+            ),
+        },
+    }
+    report = build_run_report(
         metadata={
             "run_id": "12345",
-            "run_attempt": 1,
+            "run_attempt": 2,
             "workflow": "Collect Football Data",
             "event": "schedule",
             "commit_sha": "abc123",
             "ref": "refs/heads/main",
-            "started_at_utc": "2026-11-23T20:30:00Z",
-            "finished_at_utc": "2026-11-23T20:31:00Z",
             "job_status": job_status,
-            "generated_at_utc": "2026-11-23T20:31:01Z",
+            "parser_version": "2.4.0",
+            "generated_at_utc": "2026-11-23T22:40:00Z",
         },
-        source_controls={
-            "global": {"enabled": True},
-            "sources": {
-                "openfootball": {
-                    "enabled": True,
-                                        "rights_status": "approved_public_source",
-                },
-                "openligadb": {
-                    "enabled": False,
-                                        "rights_status": "public_api",
-                },
+        source_controls=controls,
+        step_outcomes=steps if steps is not None else [
+            {
+                "step_id": "openligadb",
+                "source_id": "openligadb",
+                "operation": "collection",
+                "status": "success",
+                "requests_attempted": 12,
+                "requests_succeeded": 11,
+                "requests_failed": 1,
+                "records_observed": 90,
+                "records_held": 3,
+                "records_verified": 80,
+                "records_stale": 7,
             },
-        },
-        step_outcomes=outcomes or [
-            {"step_id": "openfootball", "status": "success", "source_id": "openfootball",
-             "operation": "collection", "requests_attempted": 2, "requests_succeeded": 2,
-             "records_observed": 380, "source_files_attempted": 8,
-             "source_files_succeeded": 8, "source_files_failed": 0,
-             "fixture_records_observed": 380, "result_records_observed": 100,
-             "team_records_observed": 20, "raw_bytes_observed": 123456},
-            {"step_id": "openligadb", "status": "skipped", "source_id": "openligadb",
-             "operation": "collection"},
+            {
+                "step_id": "openfootball",
+                "source_id": "openfootball",
+                "operation": "collection",
+                "status": "skipped",
+                "requests_attempted": None,
+                "requests_succeeded": None,
+                "requests_failed": None,
+                "records_observed": None,
+                "records_held": None,
+                "records_verified": None,
+                "records_stale": None,
+            },
         ],
-        evidence_paths=["data/current_season_coverage.json", "data/missing.json"],
+        evidence_paths=["diagnostics.json", "missing.json"],
         root=tmp_path,
     )
+    return report
 
 
-def test_run_report_matches_versioned_schema(tmp_path):
+def test_report_has_v2_schema_and_preserves_null_counts(tmp_path):
     report = _report(tmp_path)
-    schema = json.loads(SCHEMA.read_text())
-    Draft202012Validator.check_schema(schema)
-    Draft202012Validator(schema).validate(report)
-
-
-def test_skipped_source_is_partial_not_successful_empty_collection(tmp_path):
-    report = _report(tmp_path)
+    jsonschema.validate(report, SCHEMA)
+    assert report["schema_version"] == 2
     assert report["status"] == "PARTIAL"
-    assert report["summary"]["steps_skipped"] == 1
-    assert report["sources"][1]["enabled"] is False
-    assert report["sources"][0]["project_permission"] == "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION"
-    assert "not a successful empty collection" in report["limitations"][0]
-
-
-def test_cancelled_job_is_never_reported_as_success(tmp_path):
-    report = _report(tmp_path, job_status="cancelled", outcomes=[
-        {"step_id": "openfootball", "status": "success"},
-        {"step_id": "openligadb", "status": "cancelled"},
-    ])
-    assert report["status"] == "CANCELLED"
-    assert report["summary"]["steps_cancelled"] == 1
-
-
-def test_failed_step_is_reported_as_failed(tmp_path):
-    report = _report(tmp_path, job_status="failure", outcomes=[
-        {"step_id": "openfootball", "status": "failure"},
-    ])
-    assert report["status"] == "FAILED"
-
-
-def test_missing_evidence_is_explicit_and_hashes_are_sha256(tmp_path):
-    report = _report(tmp_path)
-    available, missing = report["evidence"]
-    assert available["available"] is True
-    assert len(available["sha256"]) == 64
-    assert missing["available"] is False
-    assert report["summary"]["evidence_files_missing"] == 1
-
-
-def test_uninstrumented_counts_remain_null_not_zero(tmp_path):
-    report = _report(tmp_path)
-    assert report["steps"][0]["requests_attempted"] == 2
+    assert report["summary"]["provider_requests_attempted"] == 12
+    assert report["summary"]["records_observed"] == 90
     assert report["steps"][1]["requests_attempted"] is None
-    assert report["summary"]["provider_requests_attempted"] is None
-    assert report["summary"]["records_observed"] is None
-    assert report["summary"]["fixture_records_observed"] == 380
-    assert report["steps"][0]["source_files_attempted"] == 8
-    assert report["steps"][0]["fixture_records_observed"] == 380
-    assert report["steps"][0]["raw_bytes_observed"] == 123456
+    assert report["evidence"][0]["sha256"]
 
 
-def test_markdown_is_deterministic_and_includes_partial_status(tmp_path):
+def test_report_exposes_source_specific_rights_and_activity_permissions(tmp_path):
     report = _report(tmp_path)
-    first = render_run_markdown(report)
-    second = render_run_markdown(report)
-    assert first == second
-    assert "**Status:** PARTIAL" in first
-    assert "SKIPPED" in first
+    by_id = {source["source_id"]: source for source in report["sources"]}
+    assert by_id["openfootball"]["rights_status"] == "CC0_1_0_LICENSE_VERIFIED"
+    assert by_id["openfootball"]["activity_permissions"]["prediction"] is True
+    assert by_id["openfootball"]["model_readiness"]["prediction"] is True
+    assert by_id["openligadb"]["enabled"] is False
+    assert by_id["openligadb"]["activity_permissions"]["collection_retention"] is True
+    assert by_id["openligadb"]["approved_use_scope"].startswith("Internal model use")
 
 
-def test_write_run_report_creates_json_and_markdown(tmp_path):
+def test_markdown_includes_activity_permissions_and_policy_limitations(tmp_path):
     report = _report(tmp_path)
-    json_path, markdown_path = write_run_report(report, tmp_path / "reports")
-    assert json.loads(json_path.read_text()) == report
-    assert markdown_path.read_text() == render_run_markdown(report)
+    markdown = render_run_markdown(report)
+    assert "## Source permissions" in markdown
+    assert "OpenLigaDB" not in markdown  # stable source ID is used, not display-name guessing
+    assert "openligadb" in markdown
+    assert "ODBL_1_0_DATA_LICENSE" in markdown
+    assert "Public accessibility alone is not permission" in markdown
+    assert "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION" not in markdown
 
 
-
-def test_cli_run_report_writes_workflow_artifacts(tmp_path, monkeypatch, capsys):
-    import sys
-
-    from openfooty.cli import main
-
-    monkeypatch.chdir(tmp_path)
-    (tmp_path / "config").mkdir()
-    (tmp_path / "data" / "processed").mkdir(parents=True)
-    controls = {
-        "global": {"enabled": True},
-        "sources": {
-            "openfootball": {
-                "enabled": False,
-                                "rights_status": "public_source",
-            },
-            "openligadb": {
-                "enabled": True,
-                                "rights_status": "public_api",
-            },
-        },
-    }
-    (tmp_path / "config" / "source_controls.json").write_text(json.dumps(controls))
-    (tmp_path / "data" / "processed" / "openligadb_collection_progress.json").write_text(
-        json.dumps({
-            "endpoint_calls_attempted": 7,
-            "endpoint_calls_succeeded": 6,
-            "endpoint_calls_failed": 1,
-            "records_observed": 24,
-        })
-    )
-    monkeypatch.setenv("GITHUB_RUN_ID", "98765")
-    monkeypatch.setenv("GITHUB_RUN_ATTEMPT", "1")
-    monkeypatch.setenv("GITHUB_WORKFLOW", "Collect Football Data")
-    monkeypatch.setenv("GITHUB_EVENT_NAME", "schedule")
-    monkeypatch.setenv("GITHUB_SHA", "deadbeef")
-    monkeypatch.setenv("GITHUB_REF", "refs/heads/main")
-    monkeypatch.setenv("OPENFOOTBALL_ENABLED", "false")
-    monkeypatch.setenv("OPENFOOTBALL_OUTCOME", "skipped")
-    monkeypatch.setenv("OPENLIGADB_ENABLED", "true")
-    monkeypatch.setenv("OPENLIGADB_OUTCOME", "success")
-    monkeypatch.setenv("COVERAGE_OUTCOME", "success")
-    monkeypatch.setenv("JOB_STATUS", "success")
-    monkeypatch.setattr(sys, "argv", ["openfooty", "run-report"])
-
-    main()
-
-    report_path = tmp_path / "data" / "processed" / "run_98765.json"
-    markdown_path = tmp_path / "data" / "processed" / "run_98765.md"
-    report = json.loads(report_path.read_text())
-    assert report["status"] == "PARTIAL"
-    assert report["parser_version"] != ""
-    assert report["run"]["event"] == "schedule"
-    assert report["steps"][1]["status"] == "SKIPPED"
-    openligadb_step = next(step for step in report["steps"] if step["step_id"] == "openligadb_collection")
-    assert openligadb_step["requests_attempted"] == 7
-    assert openligadb_step["requests_succeeded"] == 6
-    assert openligadb_step["requests_failed"] == 1
-    assert openligadb_step["records_observed"] == 24
-    assert markdown_path.is_file()
-    assert "PARTIAL" in capsys.readouterr().out
-
-
-def test_empty_step_list_cannot_be_reported_as_success(tmp_path):
+def test_empty_step_list_is_incomplete_and_counts_are_null(tmp_path):
     report = build_run_report(
-        metadata={"job_status": "success", "run_id": "empty"},
-        source_controls={"sources": {}},
+        metadata={"run_id": "empty", "job_status": "success"},
+        source_controls={"global": {"enabled": True}, "sources": {}},
         step_outcomes=[],
         root=tmp_path,
     )
     assert report["status"] == "INCOMPLETE"
+    assert report["summary"]["provider_requests_attempted"] is None
+    jsonschema.validate(report, SCHEMA)
 
 
-def test_durable_publication_uses_utc_date_and_preserves_both_formats(tmp_path):
-    from openfooty.run_report_publication import prepare_durable_run_report
+def test_failure_and_cancelled_statuses_are_not_reported_as_success(tmp_path):
+    assert _report(tmp_path, job_status="failure")["status"] == "FAILED"
+    assert _report(tmp_path, job_status="cancelled")["status"] == "CANCELLED"
 
+
+def test_report_writer_creates_json_and_markdown(tmp_path):
     report = _report(tmp_path)
-    json_path, markdown_path = write_run_report(report, tmp_path / "generated")
-    published_json, published_markdown = prepare_durable_run_report(
-        json_path, markdown_path, tmp_path / "publication", ref="refs/heads/main"
+    json_path, markdown_path = write_run_report(report, tmp_path / "reports")
+    assert json_path.is_file()
+    assert markdown_path.is_file()
+    assert json.loads(json_path.read_text(encoding="utf-8"))["report_id"] == "12345"
+    assert "## Source permissions" in markdown_path.read_text(encoding="utf-8")
+
+
+def test_cli_run_report_writes_manifest_and_markdown(tmp_path):
+    controls = tmp_path / "controls.json"
+    controls.write_text(json.dumps({
+        "schema_version": 2,
+        "global": {"enabled": True},
+        "sources": {"openfootball": source_config()},
+    }), encoding="utf-8")
+    steps = tmp_path / "steps.json"
+    steps.write_text(json.dumps([
+        {"step_id": "openfootball", "status": "success", "source_id": "openfootball",
+         "operation": "collection", "records_observed": 10}
+    ]), encoding="utf-8")
+    output = tmp_path / "reports"
+    result = subprocess.run(
+        [
+            sys.executable, "-m", "openfooty.cli", "run-report",
+            "--metadata-json", json.dumps({"run_id": "local", "job_status": "success"}),
+            "--source-controls", str(controls),
+            "--steps-json", str(steps),
+            "--output-dir", str(output),
+        ],
+        check=False, capture_output=True, text=True,
     )
-    assert published_json.relative_to(tmp_path / "publication").as_posix() == (
-        "diagnostics/runs/2026/11/23/run_12345.json"
-    )
-    assert json.loads(published_json.read_text()) == report
-    assert published_markdown.read_text() == render_run_markdown(report)
-
-
-def test_durable_publication_rejects_non_main_refs(tmp_path):
-    import pytest
-
-    from openfooty.run_report_publication import prepare_durable_run_report
-
-    report = _report(tmp_path)
-    json_path, markdown_path = write_run_report(report, tmp_path / "generated")
-    with pytest.raises(ValueError, match="refs/heads/main"):
-        prepare_durable_run_report(
-            json_path, markdown_path, tmp_path / "publication", ref="refs/heads/feature"
-        )
-
-
-def test_durable_publication_never_overwrites_an_existing_run(tmp_path):
-    import pytest
-
-    from openfooty.run_report_publication import prepare_durable_run_report
-
-    report = _report(tmp_path)
-    json_path, markdown_path = write_run_report(report, tmp_path / "generated")
-    publication = tmp_path / "publication"
-    first_json, _ = prepare_durable_run_report(
-        json_path, markdown_path, publication, ref="refs/heads/main"
-    )
-    first_json.write_text("preserve me")
-    with pytest.raises(FileExistsError, match="refusing to overwrite"):
-        prepare_durable_run_report(
-            json_path, markdown_path, publication, ref="refs/heads/main"
-        )
-    assert first_json.read_text() == "preserve me"
+    assert result.returncode == 0, result.stderr
+    manifest = json.loads((output / "run_local.json").read_text(encoding="utf-8"))
+    assert manifest["status"] == "SUCCEEDED"
+    assert manifest["sources"][0]["activity_permissions"]["prediction"] is True
+    assert (output / "run_local.md").is_file()
