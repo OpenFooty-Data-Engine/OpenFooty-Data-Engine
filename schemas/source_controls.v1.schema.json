@@ -25,6 +25,7 @@
         "type": "object",
         "required": [
           "enabled",
+          "public_access_verified",
           "rights_status",
           "notes",
           "status",
@@ -186,6 +187,10 @@
                 "type": "boolean"
               }
             }
+          },
+          "public_access_verified": {
+            "type": "boolean",
+            "description": "Factual check that this source has a verified public access path; not a per-operation permission list."
           }
         }
       }
