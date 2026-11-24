@@ -1,27 +1,57 @@
-# Model Data Readiness Gate
+# Record-level model data eligibility
 
-**Purpose:** operational quality safeguards for private model training, evaluation and prediction under the project-owner public-accessibility policy.
+## Purpose
 
-**Public accessibility = blanket permission.** This checklist is about whether the data is technically reliable enough to use, not whether a source has separately authorised each operation.
+This document defines **record/feature-level data quality checks** for training and prediction. It is not a source permission gate. Under OpenFooty's current project rule, public accessibility grants blanket permission for private collection, analysis, training, evaluation and prediction. No source lifecycle label, source-level `model_readiness` flag or per-source operation allowlist blocks private use.
 
-## Required checks before a dataset enters a model run
+## Source-level permission
 
-1. **Identity and provenance** — identify source, competition, season, retrieval time and source-native fixture/team IDs where available. Preserve source URL, payload hash, adapter version and raw observation. Keep unknown upstream lineage explicitly unknown; do not call an aggregator independent corroboration.
-2. **Structural integrity** — validate schema, required fields, types, team identity and competition/season mapping. Detect duplicate provider IDs and natural keys. Preserve conflicts; never silently choose one conflicting observation.
-3. **Time and lifecycle** — store kickoff instants in UTC with original source timezone/offset. Do not infer a kickoff timezone from a display label. Keep scheduled/live/postponed/cancelled/abandoned/finished/unknown values source-native. Missing fixture rows or a false finished flag do not prove a fixture is scheduled or cancelled.
-4. **Freshness and coverage** — measure retrieval freshness and latest completed-result age. Measure competition and season coverage against a bounded expected population. Mark incomplete or stale windows; a successful HTTP response does not prove complete coverage.
-5. **Model leakage prevention** — every feature for a fixture must use only information available before its prediction cutoff. Historical rolling form, standings, injuries, lineups and team strength must be time-indexed. Results, post-match statistics and later corrections must not leak into pre-match features. Use chronological train/validation/test splits, never random row splits for time-dependent fixtures.
-6. **Evaluation** — compare against a simple baseline. Report sample size, competition/season scope, class metrics and probability calibration. Use multiclass log loss and Brier score for home/draw/away probabilities where applicable. Track results by competition and time window; retain model version, feature snapshot and prediction timestamp.
+- Publicly accessible sources may be used privately regardless of `HELD`, `REJECTED`, `QUARANTINE_ONLY` or `TECHNICAL_TEST_ONLY` labels.
+- Global/per-source ON/OFF switches control new network retrieval only; they do not block offline analysis of retained data.
+- `model_readiness.training` and `model_readiness.prediction` remain in configuration for compatibility/reporting, but the runtime does not use them as permission gates.
+- Public redistribution, resale, sublicensing and commercial release remain separate decisions and must respect applicable publisher terms.
 
-## Operational rule
+## Per-record eligibility for training
 
-- Publicly accessible data is permitted for private training, evaluation and prediction without a source-specific operation allowlist.
-- Global/per-source OFF switches block execution. HELD/REJECTED and other lifecycle labels do not block private use.
-- Quarantine is not a model-use prohibition. A quarantined dataset can be used in a controlled model run once its relevant data-readiness checks pass and its `model_readiness.training` or `model_readiness.prediction` flag is true.
-- A failed check excludes the affected source, competition or field from that model run. It does not erase the source or its raw evidence.
-- Do not promote data into canonical production storage merely because it was used in an experimental model run.
-- Do not change the model's agreed weights merely because a new source becomes available. Evaluate impact with out-of-sample metrics first.
+A played-match row can contribute to a feature only when:
+1. The fixture identity can be resolved (competition, season, home team, away team and source-native match ID).
+2. The match is explicitly completed/played, not merely `not finished=false` or an unknown state.
+3. The result fields required by the feature are present and internally consistent.
+4. Kickoff/date fields are parseable; timezone uncertainty is retained and not silently converted.
+5. The feature's source layer is identified. Keep report/feed, summary/play-by-play/correction and tracked/commentary layers separate.
+6. The row does not violate chronological training boundaries or introduce target leakage.
 
-## Per-run record
+Rows that fail one feature may still be retained and used for other features. Do not reject an entire source because some rows are incomplete.
 
-Every source starts with `model_readiness.training=false` and `model_readiness.prediction=false`. Set a flag true after the relevant source/competition/field checks above pass. The flag is a technical data-quality gate, not a permission approval. Every training or prediction run should record run ID and timestamp UTC; model and feature-code versions; source snapshot IDs and payload hashes; competitions, seasons and fixture cutoff; rows/features included and excluded, with reasons; leakage checks and validation split; evaluation metrics and calibration; prediction probabilities and eventual result linkage.
+## Per-record eligibility for prediction
+
+A selected future fixture can be predicted only when its ordered home/away pairing, competition, season, kickoff instant and current lifecycle are sufficiently established. Use current fixture sources and reconcile conflicts. A source may still supply historical form, goals, strength-of-schedule or tactical features even when some of its future fixture rows are stale or ambiguous.
+
+- Exclude postponed, cancelled, past-dated scheduled or lifecycle-unknown fixtures from the confirmed-future-fixture set until reconciled.
+- Do not infer a scheduled state from a provider's generic upcoming/not-finished bucket.
+- Keep all conflicting timestamps and source observations in the evidence record.
+- Run predictions only after the user searches for and selects a stored future fixture, as required by the project workflow.
+
+## Missing data and feature handling
+
+- Preserve NULL/unknown; no zero imputation.
+- Calculate feature availability per row and report denominators.
+- If a required feature is absent, exclude that feature or row for that calculation; do not invent a value.
+- Keep the agreed model weights unchanged unless the user explicitly requests a change.
+- Preserve the tactical breakdown and its original weighting; do not collapse source-native event/statistic layers.
+
+## Player availability and personal data
+
+Do not include `player_absences` or other personal-data-heavy tables in the initial 11footy feature set. Add player-level availability only after a separate necessity/privacy review and only with appropriately public, relevant information.
+
+## Required model-run report
+
+Every training/evaluation/prediction run should record:
+- source IDs, release/snapshot IDs, source-native record IDs and payload hashes;
+- retrieval timestamp, parser/transform version and data window;
+- candidate, included and excluded row counts;
+- exclusion reasons (identity conflict, missing kickoff, unknown status, missing feature, leakage, duplicate);
+- feature-level coverage denominators and any source conflicts;
+- model version, unchanged/changed weight configuration, calibration metrics and evaluation window.
+
+**Decision rule:** private use is permitted; data quality is decided per record and feature. A source lifecycle label is never a substitute for row-level validation.
