@@ -53,6 +53,8 @@ Historical source reviews below preserve evidence and publisher statements recor
 
 ## Candidate A — OpenFootball public-domain datasets
 
+> Historical combined discovery entry. Current permissions are split into `openfootball` (football.json; private model-use scope) and `openfootball_football_txt` (Football.TXT; quarantine-only). Do not infer rights or model readiness across these separate source IDs.
+
 - Repositories: https://github.com/openfootball/football.json, https://github.com/openfootball/england, https://github.com/openfootball/espana, https://github.com/openfootball/europe, https://github.com/openfootball/world, https://github.com/openfootball/worldcup
 - License evidence: the project describes its football datasets as public domain / CC0-1.0.
 - Format: static JSON and Football.TXT files hosted in public Git repositories; no sports API key required.
@@ -65,7 +67,7 @@ Historical source reviews below preserve evidence and publisher statements recor
 - **Freshness failure:** the retrieved artifact's latest completed result in every competition was 2026-09-20, although it was retrieved on 2026-11-17. There were 447 fixtures dated before 2026-11-17 without result rows. GitHub commit history for all eight configured JSON files shows the latest update at 2026-09-22 09:33:49 UTC. A successful fetch therefore does not mean the source is current.
 - **Not yet `validated` or `active`:** repeated fresh collections, source-update monitoring, and independent identity/coverage corroboration remain outstanding. Keep the 21-day result-age audit warning visible. Do not use stale or uncorroborated results as current prediction inputs. Do not describe standings, match statistics, injuries, or unconfigured competitions as supported by this adapter.
 
-### OpenFootball regional Football.TXT extension — parser-tested candidates, freshness held
+### OpenFootball regional Football.TXT extension — separate source ID, quarantine-only, freshness held
 
 - A separate multi-repository collector and Football.TXT parser were merged in PR #112 (commit `a149a65f`). The candidate catalogue now includes five 2026/27 files: France Ligue 1, Netherlands Eredivisie, Portugal Primeira Liga, Scotland Premiership and Türkiye Süper Lig.
 - Three files duplicate competitions already represented in the existing eight-file JSON catalogue. Only Scotland and Türkiye increase unique target competition coverage. All five remain in the same OpenFootball source family; they are not independent corroboration.
