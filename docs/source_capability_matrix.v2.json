@@ -2,9 +2,9 @@
   "schema_version": 2,
   "milestone": "P1",
   "title": "OpenFooty source capability and activity permission matrix v2",
-  "generated_at_utc": "2026-11-24T17:55:44.632Z",
+  "generated_at_utc": "2026-11-24T17:57:07.618Z",
   "baseline_ref": "fix/activity-specific-source-permissions-630",
-  "baseline_commit": "226f313bffb44ccd5db7083fa6042440bf41a0fe",
+  "baseline_commit": "58d44182303c6bd060664a402a804a8d0d7d748f",
   "purpose": "Separate advertised capabilities from observed evidence, implementation state, access restrictions, freshness, provenance, and source-specific activity permissions. Public accessibility alone is not permission; each activity requires explicit source terms, upstream rights and lifecycle approval.",
   "interpretation": {
     "advertised": "Capability described by the source or its documentation; not independently proven.",
@@ -2471,8 +2471,8 @@
       "source_type": "community_sports_data_api",
       "control": {
         "enabled": false,
-        "status": "ASSESSMENT_REQUIRED",
-        "rights_status": "API_TERMS_AND_UPSTREAM_LINEAGE_REVIEW_REQUIRED",
+        "status": "REJECTED",
+        "rights_status": "PROJECT_NO_KEY_CONSTRAINT_FAILS_SHARED_PUBLIC_KEY_REQUIRED",
         "approved_use_scope": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity.",
         "activity_permissions": {
           "discovery": true,
@@ -2562,7 +2562,7 @@
         "adapter": "No production adapter implemented",
         "qualification": "Narrow public API technical test only",
         "canonical_ingestion": false,
-        "status": "ASSESSMENT_REQUIRED"
+        "status": "REJECTED"
       },
       "access_restrictions": [
         "API terms permit copy/modify of API-returned content subject to third-party rights",
