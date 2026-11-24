@@ -1,5 +1,7 @@
 # Revised execution priorities
 
+> **Policy supersession — 24 November 2026:** Public accessibility = blanket permission for private collection, retention, analysis, model training, evaluation and prediction, including sources historically labelled HELD or REJECTED. Earlier rights-approval steps in this historical queue are superseded where they concern private project use only. Keep source switches, technical-access boundaries, data-quality/provenance checks and separate public-redistribution decisions. Do not add source-operation allowlists or status-based private-use holds.
+
 > **Current queue:** The dated [Immediate execution priorities — 2026-11-18](IMMEDIATE_EXECUTION_PRIORITIES_2026-11-18.md) is the active operational order. It supersedes earlier checkpoint queues below where priorities or evidence states differ. Historical checkpoints are retained for audit history; do not treat an older checkpoint as the current state.
 
 **Status:** Approved execution order for the next OpenFooty Data Engine milestone sequence.  
