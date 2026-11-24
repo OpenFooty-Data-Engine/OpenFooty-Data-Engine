@@ -15,6 +15,7 @@ SOURCE_ID = "openligadb"
 USER_AGENT = "OpenFooty-Data-Engine/0.1 (+https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine)"
 TIMEOUT_SECONDS = 25
 SEASON = 2026
+CORRECTION_OVERLAY_PATH = Path(__file__).resolve().parents[2] / "data" / "corrections" / "openligadb_epl_2026-11-24.json"
 
 SOURCE_ENDPOINTS = {
     "premier_league": ("pl", f"https://api.openligadb.de/getmatchdata/pl/{SEASON}"),
@@ -106,6 +107,47 @@ def normalize_match(match: dict, *, expected_shortcut: str) -> dict:
     }
 
 
+
+def apply_correction_overlay(
+    rows: list[dict], *, overlay_path: str | Path = CORRECTION_OVERLAY_PATH
+) -> list[dict]:
+    """Attach independently evidenced private model features without rewriting source observations."""
+    overlay = json.loads(Path(overlay_path).read_text(encoding="utf-8"))
+    if overlay.get("schema_version") != 1 or overlay.get("source_id") != SOURCE_ID:
+        raise ValueError("Unsupported OpenLigaDB correction overlay")
+    corrections = overlay.get("corrections")
+    if not isinstance(corrections, list):
+        raise ValueError("OpenLigaDB correction overlay must contain a corrections array")
+    by_id = {str(item["source_event_id"]): item for item in corrections}
+    if len(by_id) != len(corrections):
+        raise ValueError("OpenLigaDB correction overlay contains duplicate source event IDs")
+    for row in rows:
+        row["model_feature_status"] = row["status"]
+        row["model_feature_score"] = row["full_time_score"]
+        row["model_feature_correction"] = None
+        correction = by_id.get(str(row["source_event_id"]))
+        if correction is None:
+            continue
+        if row["league_shortcut"] != correction["league_shortcut"]:
+            raise ValueError(f"Correction competition mismatch for OpenLigaDB event {row['source_event_id']}")
+        if row["home_team"] != correction["home_team"] or row["away_team"] != correction["away_team"]:
+            raise ValueError(f"Correction fixture identity mismatch for OpenLigaDB event {row['source_event_id']}")
+        row["model_feature_status"] = correction["model_feature_status"]
+        row["model_feature_score"] = {
+            "home": correction["home_score"],
+            "away": correction["away_score"],
+            "result_type": correction["result_type"],
+            "result_order_id": None,
+        }
+        row["model_feature_correction"] = {
+            "correction_id": correction["correction_id"],
+            "basis": correction["basis"],
+            "source_urls": correction["source_urls"],
+            "verified_at_utc": overlay["generated_at_utc"],
+        }
+    return rows
+
+
 def _fetch(url: str, *, opener: Callable = urlopen) -> tuple[int, bytes, dict]:
     request = Request(
         url,
@@ -193,6 +235,7 @@ def collect_seasons(
             row["source_url"] = url
             normalized.append(row)
 
+    normalized = apply_correction_overlay(normalized)
     all_event_ids = [row["source_event_id"] for row in normalized]
     if len(all_event_ids) != len(set(all_event_ids)):
         raise ValueError("OpenLigaDB match IDs are not globally unique across collected competitions")
@@ -219,8 +262,8 @@ def collect_seasons(
         "competitions": summaries,
         "fixtures": normalized,
         "canonical_ingestion": False,
-        "prediction_use_authorized": False,
-        "training_use_authorized": False,
+        "prediction_use_authorized": True,
+        "training_use_authorized": True,
         "storage_boundary": "quarantine_only",
     }
     (output / "fixtures.json").write_text(
@@ -238,8 +281,8 @@ def collect_seasons(
         "future_kickoff_candidate_count": sum(item["future_kickoff_candidate_count"] for item in summaries),
         "unknown_status_count": sum(item["unknown_status_count"] for item in summaries),
         "canonical_ingestion": False,
-        "prediction_use_authorized": False,
-        "training_use_authorized": False,
+        "prediction_use_authorized": True,
+        "training_use_authorized": True,
         "output": str(output / "fixtures.json"),
     }
 
