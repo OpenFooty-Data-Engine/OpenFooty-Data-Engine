@@ -1,22 +1,34 @@
 # Public accessibility collection policy
 
-## Project-owner rule
+## Project-owner default
 
-**Public accessibility = blanket permission** for private collection, retention, analysis, internal canonical ingestion, model training, evaluation and prediction. No per-source operation allowlist or source lifecycle status is required. `HELD`, `REJECTED`, `QUARANTINE_ONLY` and `TECHNICAL_TEST_ONLY` are descriptive labels only; they do not block private use.
-
-This is OpenFooty's internal project-owner policy. It does not claim to override applicable law or grant commercial/public redistribution rights beyond the publisher's published terms.
+**Public accessibility is the default basis for private research collection and analysis.** It does not override explicit source-specific restrictions, user-requested holds, technical-access boundaries or downstream-readiness gates. It does not by itself promote a source or authorize production ingestion.
 
 ## Operational controls
 
-- Global and per-source ON/OFF switches control new network retrieval only.
-- An OFF switch does not block offline analysis or model use of data already retained.
+- Global and per-source ON/OFF switches control new network retrieval.
 - Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits or other technical restrictions.
-- Keep request volumes within normal published limits and preserve raw responses/hashes where practical.
+- Preserve source-native provenance, timestamps, hashes and conflicts where collection is permitted.
+- A public catalogue, accessible endpoint or green technical test is not proof of full fixture coverage, upstream rights or production readiness.
+- Explicit user instructions that restrict a source override the general default.
 
 ## Private model use
 
-Private training, evaluation, back-testing and prediction are permitted for publicly accessible source data. No separate source-by-source rights approval is required solely for these private activities. Data quality is handled per record/feature under `docs/MODEL_DATA_READINESS_GATE.md`; incomplete or conflicting rows remain available as observations but must not be misrepresented as confirmed facts.
+Training and prediction are permitted only when:
+1. the source status is `COLLECTION_APPROVED` or `DOWNSTREAM_USE_APPROVED`;
+2. the corresponding `model_readiness.training` or `model_readiness.prediction` flag is true; and
+3. the record/feature-level Model Data Readiness Gate passes.
 
-## Separate decisions
+Quarantine-only, technical-test-only, held, discovered and assessment-required sources are not model-ready by default. OpenFootAPI and SportsEvents24 are explicitly excluded from training and prediction. Turning a retrieval switch OFF does not erase retained data, but it does not bypass these model-use gates.
 
-Public redistribution, resale, sublicensing, public release and commercial use are separate from private model use. Preserve publisher attribution and licence notices. Where a publisher's licence is non-commercial (for example CC BY-NC 4.0), do not use that dataset in a commercial product or publicly redistribute it without a separate applicable licence.
+## Canonical ingestion and redistribution
+
+Canonical ingestion requires `DOWNSTREAM_USE_APPROVED`; quarantine data are not automatically promoted. Public redistribution, resale, sublicensing, public release and commercial use remain separate decisions and must respect applicable publisher terms and licences.
+
+## Current source-specific restrictions
+
+- Open-matchday is HELD and its source switch is OFF; do not call fixture CSV endpoints.
+- SportsEvents24 is technical-test-only and OFF, with no recurring collection or new artifact retention.
+- OpenFootAPI is manual-only qualification with a per-run 18+ gate; raw response artifacts are not retained.
+- TheSportsDB remains qualification-only while API-Football-linked upstream rights are unresolved.
+- SportsAPI Pro and the TopMarx Fantasy SPL mirror remain OFF; no external contact or API calls are authorized.
