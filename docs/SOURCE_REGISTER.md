@@ -1,4 +1,4 @@
-> **Current access policy — 24 November 2026:** Public accessibility alone is not permission. Collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution and commercial use require source-specific rights evidence, lifecycle status and explicit activity permissions. Current decisions are recorded in `config/source_controls.json` and `docs/source_capability_matrix.v2.json`. Historical reviews below are evidence snapshots, not current authorization.
+> **Current access policy — 24 November 2026:** Public accessibility = blanket permission for OpenFooty's intended private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. Do not bypass technical access controls. Public redistribution and commercial use remain separate. Source lifecycle and record-level quality determine operational readiness. Current controls: `config/source_controls.json` and `docs/source_capability_matrix.v2.json`.
 
 # Public Source Register
 
@@ -14,7 +14,7 @@
 
 Last reviewed: 2026-11-24
 
-Current OpenFooty policy: public accessibility alone is not permission. Source-specific activity permissions and lifecycle status govern each operation; the source register and v2 capability matrix are authoritative. See [Public Access and Data Rights Policy](PUBLIC_ACCESSIBILITY_COLLECTION_POLICY.md) and [Source Controls](SOURCE_CONTROL.md).
+Current OpenFooty policy: public accessibility = blanket permission for private internal use. Technical access controls, source lifecycle and record-level data quality remain operational gates; public redistribution and commercial use are separate. See [Public Access and Data Rights Policy](PUBLIC_ACCESSIBILITY_COLLECTION_POLICY.md) and [Source Controls](SOURCE_CONTROL.md).
 
 ## Current OpenFootball source boundaries — 24 November 2026
 
@@ -37,7 +37,7 @@ Historical source reviews below preserve evidence and publisher statements recor
 - Kickoff audit: 77 actual kickoff instants verified, six schedule-only, 157 without kickoff evidence; 163/240 actual kickoff instants remain unverified. No time is imputed.
 - The secondary OpenFootball CC0 comparison found 55 shared explicit kickoff times matching and zero mismatches. Sixteen date-only reference rows differ by one day; they are not treated as verified provider errors. OpenFootball is not ground truth for La Liga fixture identity.
 - The official LALIGA site terms limit its content to personal/noncommercial use and restrict copying/public redistribution. The official calendar was used for internal identity verification only; its full fixture list is not reproduced in this repository and it is not a commercial production feed.
-- Project policy remains public accessibility alone is not permission; source-specific activity rights and lifecycle approval are required for collection, training, evaluation and prediction. Source-specific activity permissions are required for each operation; source-native data quality and external redistribution/terms remain separate.
+- Current project policy is public accessibility = blanket permission for private internal use. Technical access controls, lifecycle status, model readiness and record-level data quality remain operational gates; redistribution and commercial use are separate.
 
 ## OpenLigaDB UEFA correction and coverage status (24 November 2026)
 
