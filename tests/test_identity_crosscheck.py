@@ -57,6 +57,8 @@ def test_distinct_unknown_families_are_candidates_not_auto_verified():
     assert pair["promotion_permitted"] is False
     assert report["automatic_identity_promotions"] == 0
     assert report["canonical_ingestion"] is False
+    assert report["training_use_authorized"] is True
+    assert report["prediction_use_authorized"] is True
 
 
 def test_only_explicitly_verified_distinct_families_receive_independence_credit():
