@@ -86,7 +86,7 @@ def _worldcup_score_pair(value: object) -> tuple[int, int] | None:
 
 
 def _worldcup_utc_from_offset(date_value: str, time_value: str) -> tuple[str, str]:
-    match = re.fullmatch(r"(\\d{1,2}):(\\d{2}) UTC([+-])(\\d{1,2})", str(time_value).strip())
+    match = re.fullmatch(r"(\d{1,2}):(\d{2}) UTC([+-])(\d{1,2})", str(time_value).strip())
     if not match:
         raise ValueError(f"OpenFootball World Cup time has no explicit UTC offset: {time_value}")
     hour, minute, sign, offset_hours = match.groups()
