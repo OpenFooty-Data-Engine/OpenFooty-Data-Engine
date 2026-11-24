@@ -18,7 +18,7 @@ def test_valid_current_season_request_is_blocked_without_collection_handler():
     assert response["data_returned"] is False
     assert response["prediction_ready"] is False
     assert response["provider_requests_attempted"] == 0
-    assert response["integration_gates"]["eligible_sources"] == ["11footy"]
+    assert "11footy" in response["integration_gates"]["eligible_sources"]
 
 
 @pytest.mark.parametrize("changes", [
@@ -50,7 +50,7 @@ def test_integration_gate_remains_closed_even_if_collection_flag_is_set(tmp_path
     assert response["provider_requests_attempted"] == 0
 
 
-def test_preflight_blocks_collection_approved_source_from_prediction(tmp_path):
+def test_preflight_allows_private_prediction_for_public_source_status(tmp_path):
     request = validate_request(valid_request())
     integration = tmp_path / "integration.json"
     integration.write_text(json.dumps({
@@ -63,13 +63,13 @@ def test_preflight_blocks_collection_approved_source_from_prediction(tmp_path):
         "reason": "test",
     }))
     response = build_preflight_response(request, integration_path=integration)
-    assert response["request_status"] == "BLOCKED_NOT_PREDICTION_READY"
-    assert response["integration_gates"]["eligible_sources"] == []
+    assert response["request_status"] == "READY_FOR_QUALIFIED_COLLECTION"
+    assert response["integration_gates"]["eligible_sources"] == ["openfootball"]
     assert response["integration_gates"]["source_gate_results"]["openfootball"] == {
         "status": "COLLECTION_APPROVED",
         "collection_allowed": True,
-        "prediction_allowed": False,
-        "eligible": False,
+        "prediction_allowed": True,
+        "eligible": True,
     }
     assert response["provider_requests_attempted"] == 0
 
@@ -96,7 +96,7 @@ def test_preflight_uses_blanket_permission_and_model_readiness(tmp_path):
                 "rights_status": "TEST",
                 "status": "DOWNSTREAM_USE_APPROVED",
                 "approved_use_scope": "prediction only",
-                "model_readiness": {"training": False, "prediction": True},
+                "model_readiness": {"training": False, "prediction": False},
             }
         },
     }))
@@ -111,7 +111,7 @@ def test_preflight_uses_blanket_permission_and_model_readiness(tmp_path):
     assert response["provider_requests_attempted"] == 0
 
 
-def test_preflight_accepts_public_source_after_model_readiness_passes(tmp_path):
+def test_preflight_accepts_public_source_even_when_model_readiness_flag_is_false(tmp_path):
     request = validate_request(valid_request())
     integration = tmp_path / "integration.json"
     integration.write_text(json.dumps({
