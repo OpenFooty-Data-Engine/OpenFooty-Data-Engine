@@ -286,13 +286,9 @@ def collect_quarantine(
         "duplicate_natural_keys": duplicate_natural_keys,
         "failures": failures,
         "output_dir": str(output),
-        "private_use_permission": "PERMITTED_BY_PROJECT_OWNER_POLICY",
-        "internal_canonical_ingestion_permitted_by_project_policy": True,
-        "training_use_permitted_by_project_policy": True,
-        "prediction_use_permitted_by_project_policy": True,
-        "canonical_ingestion_executed": False,
-        "prediction_use_executed": False,
-        "training_use_executed": False,
+        "source_permissions": source_control.source_permission_snapshot(
+            SOURCE_ID, path=control
+        ),
         "record_level_quality_gate_required": True,
         "storage_boundary": "quarantine_only",
     }
