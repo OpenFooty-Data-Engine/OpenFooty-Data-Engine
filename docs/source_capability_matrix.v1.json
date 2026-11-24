@@ -1779,7 +1779,7 @@
       "control": {
         "enabled": false,
         "allowed_operations": [],
-        "rights_status": "USER_REQUESTED_NO_CONTACT_OR_API_CALLS"
+        "rights_status": "USER_REQUESTED_NO_CONTACT"
       },
       "advertised_capabilities": [
         "current_season_fixtures_and_results",
@@ -1855,7 +1855,7 @@
         "training": "BLOCKED_PENDING_SOURCE_RIGHTS_AND_MODEL_READINESS",
         "evaluation": "BLOCKED_PENDING_SOURCE_RIGHTS_AND_MODEL_READINESS",
         "prediction": "BLOCKED_PENDING_SOURCE_RIGHTS_AND_MODEL_READINESS",
-        "reason": "No Layer 4 source is approved for training, evaluation or prediction in this checkpoint. Source-native rights, upstream lineage, explicit operation allowlists and model_readiness must all pass."
+        "reason": "User-requested no-contact hold. Zero source families are technically verified independent; SportsAPI Pro must not be contacted. No API calls, account creation, token access or outreach."
       },
       "next_evidence": [
         "Run bounded manual freshness and match-detail qualification using the existing user-owned key; stay within 100 requests/day and 10 requests/minute.",
@@ -2261,7 +2261,7 @@
         "allowed_operations": [
           "qualification"
         ],
-        "rights_status": "API_FOOTBALL_UPSTREAM_RIGHTS_UNRESOLVED; TIMEZONE_OFFSET_MISSING; QUALIFICATION_ONLY"
+        "rights_status": "UPSTREAM_LINEAGE_UNRESOLVED; API_FOOTBALL_UPSTREAM_RIGHTS_UNRESOLVED; TIMEZONE_OFFSET_MISSING; QUALIFICATION_ONLY"
       },
       "advertised_capabilities": [
         "fixtures",
