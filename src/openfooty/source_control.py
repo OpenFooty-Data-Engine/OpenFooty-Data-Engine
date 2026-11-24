@@ -1,4 +1,4 @@
-"""Global and per-source manual switches with project-wide public-access permission."""
+"""Global/source retrieval switches plus explicit model-use and downstream gates."""
 from __future__ import annotations
 
 import json
@@ -7,7 +7,9 @@ from typing import Any
 
 CONFIG_PATH = Path(__file__).resolve().parents[2] / "config" / "source_controls.json"
 NETWORK_OPERATIONS = {"discovery", "qualification", "collection", "quarantine_collection", "live_probe", "refresh", "download", "reconciliation"}
-SEPARATELY_APPROVED_OPERATIONS = {"redistribution", "public_release", "resale", "sublicensing"}
+SEPARATELY_APPROVED_OPERATIONS = {"canonical_ingestion", "redistribution", "public_release", "resale", "sublicensing"}
+MODEL_OPERATIONS = {"training", "prediction"}
+MODEL_ELIGIBLE_STATUSES = {"COLLECTION_APPROVED", "DOWNSTREAM_USE_APPROVED"}
 VALID_SOURCE_STATUSES = {
     "DISCOVERED", "ASSESSMENT_REQUIRED", "TECHNICAL_TEST_ONLY", "QUARANTINE_ONLY",
     "COLLECTION_APPROVED", "DOWNSTREAM_USE_APPROVED", "HELD", "REJECTED",
@@ -85,16 +87,25 @@ def source_is_enabled(source_id: str, *, path: str | Path | None = None) -> bool
 def operation_is_allowed(
     source_id: str, operation: str, *, path: str | Path | None = None
 ) -> bool:
-    """Public accessibility grants blanket private-use permission.
+    """Return whether a source may perform a specific operation.
 
-    Global/source switches gate new network retrieval only. They do not block
-    offline analytics, training, evaluation, prediction or internal ingestion.
-    HELD/REJECTED labels and model_readiness flags are descriptive, not gates.
-    Public redistribution remains a separate decision.
+    Public accessibility is the default private-research basis, but it does not
+    override source-specific holds or downstream readiness. Network operations
+    require the global and source switches. Training/prediction require an
+    approved source status and the matching model_readiness flag. Canonical
+    ingestion and redistribution require DOWNSTREAM_USE_APPROVED.
     """
     state = source_status(source_id, path=path)
+    model_readiness = state.get("model_readiness", {})
     return bool(
         (operation not in NETWORK_OPERATIONS or state["enabled"])
+        and (
+            operation not in MODEL_OPERATIONS
+            or (
+                state["status"] in MODEL_ELIGIBLE_STATUSES
+                and model_readiness.get(operation) is True
+            )
+        )
         and (
             operation not in SEPARATELY_APPROVED_OPERATIONS
             or state["status"] == "DOWNSTREAM_USE_APPROVED"
@@ -123,9 +134,22 @@ def require_source_operation(
             f"{operation} was not run.",
             status="SKIPPED_SOURCE_SWITCH_OFF",
         )
+    if operation in MODEL_OPERATIONS:
+        model_readiness = state.get("model_readiness", {})
+        if state["status"] not in MODEL_ELIGIBLE_STATUSES or model_readiness.get(operation) is not True:
+            raise SourceControlError(
+                f"Operation '{operation}' is blocked: source '{source_id}' must be "
+                "COLLECTION_APPROVED or DOWNSTREAM_USE_APPROVED and its matching "
+                f"model_readiness.{operation} flag must be true after the data-readiness gate."
+            )
     if operation in SEPARATELY_APPROVED_OPERATIONS and state["status"] != "DOWNSTREAM_USE_APPROVED":
+        if operation == "canonical_ingestion":
+            raise SourceControlError(
+                "Canonical ingestion requires DOWNSTREAM_USE_APPROVED; collection-approved, "
+                "quarantine, technical-test, held and discovered observations are not promoted."
+            )
         raise SourceControlError(
-            f"Operation '{operation}' is a separate public-redistribution decision and is not enabled."
+            f"Operation '{operation}' requires DOWNSTREAM_USE_APPROVED and a separate decision."
         )
 
 def set_source_enabled(
