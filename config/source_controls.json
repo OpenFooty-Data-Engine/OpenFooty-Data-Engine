@@ -384,9 +384,9 @@
     "sportsapipro": {
       "enabled": true,
       "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER",
-      "notes": "User explicitly instructed that OpenFooty must not contact SportsAPI Pro. Keep this source switch OFF with no external contact permitted. Do not send API requests, disclosure requests, follow-ups or other external requests unless the user gives specific explicit permission. Previously retained artifacts remain available for offline audit only.\nProject-owner instruction on 24 November 2026: use publicly accessible sources regardless of HELD/REJECTED lifecycle labels. The previous status-based hold and any earlier source-specific no-contact/permission gate are superseded for private project use. Keep manual/quota/technical access controls and model data-readiness checks.\n24 November 2026 project-owner instruction: public accessibility = blanket permission for private use. Previous rights/status note retained as historical metadata: PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER. Source switches gate new network retrieval only; offline model use is permitted. Use normal public access paths, respect technical limits, and preserve record-level uncertainty.",
-      "status": "HELD",
-      "approved_use_scope": "Private collection, retention, analysis, internal canonical ingestion, model training, evaluation and prediction are permitted for publicly accessible data under the project-owner blanket-permission rule. Lifecycle labels and per-source operation allowlists do not block private use. Preserve source-native evidence and apply row/feature-level quality checks; public redistribution and commercial use remain separate.",
+      "notes": "The previous no-contact instruction and HELD status are superseded by the project-owner instruction of 24 November 2026: public accessibility = blanket permission for private use. Use the existing user-owned free-tier API key if available in the configured secret; do not store credentials in source control. Respect the documented 100 requests/day and 10 requests/minute limits. If the secret is absent, record a technical credential gap; do not treat it as a permission hold. Preserve row-level upstream-lineage and data-quality uncertainty.",
+      "status": "COLLECTION_APPROVED",
+      "approved_use_scope": "Private collection, retention, analysis, internal ingestion, model training, evaluation and prediction are permitted under the public-accessibility blanket-permission rule. Use the existing user-owned free-tier API key through normal public API routes; no external contact or separate permission request is required. Respect published rate/request quotas. Public redistribution and commercial use remain separate.",
       "source_register": {
         "source_family": "SportsAPI Pro aggregator",
         "publisher_operator": "SportsAPI Pro",
@@ -406,7 +406,7 @@
         "competitions_covered": [
           "Vendor documentation claims broad current-season coverage; no OpenFooty live qualification"
         ],
-        "access_method": "Account/API-key REST API; no-contact instruction; disabled",
+        "access_method": "Account/API-key REST API; use the existing user-owned free-tier key from the configured secret; no external contact required",
         "public_access_evidence": [
           "https://docs.sportsapipro.com/api-reference/football-v2/coverage",
           "https://docs.sportsapipro.com/api-reference/football-v2/what-you-get",
@@ -415,7 +415,7 @@
         "retrieval_date": null,
         "reviewer": null,
         "review_date": "2026-11-21",
-        "next_review_trigger": "Only after the user gives specific explicit permission for contact or API requests; keep all operations disabled until then",
+        "next_review_trigger": "Complete bounded manual freshness, match-detail and row-level provenance qualification within the published free-tier quotas",
         "raw_evidence_location": null,
         "retrieval_timestamp_utc": null,
         "payload_sha256": null
