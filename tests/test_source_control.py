@@ -141,6 +141,18 @@ def test_global_master_switch_preserves_individual_source_switches(tmp_path):
     assert source_status("example", path=path)["enabled"] is True
 
 
+def test_manual_switch_cannot_enable_held_or_unqualified_sources(tmp_path):
+    from openfooty.source_control import set_source_enabled
+
+    path = make_config(tmp_path, status="HELD", enabled=False)
+    with pytest.raises(SourceControlError, match="Cannot enable source"):
+        set_source_enabled("example", True, path=path)
+
+    path = make_config(tmp_path, status="DISCOVERED", enabled=False)
+    with pytest.raises(SourceControlError, match="Cannot enable source"):
+        set_source_enabled("example", True, path=path)
+
+
 def test_unknown_source_fails_closed(tmp_path):
     path = make_config(tmp_path)
     with pytest.raises(KeyError, match="Unknown source"):
