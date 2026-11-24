@@ -1,7 +1,7 @@
-# Priority 1 — OpenLigaDB integrity completion report
+# Priority 1 — OpenLigaDB integrity status and remaining work
 
 **Report date:** 24 November 2026  
-**Status:** Internally actionable integrity and reconciliation work completed. Remaining data-availability gaps are explicitly recorded as external dependencies; no missing values have been fabricated.
+**Status: IN PROGRESS.** Issue #77 (La Liga fixture identity) is complete and closed. Issues #88 (240 La Liga kickoff instants) and #115 (expanded competition reconciliation) remain open. This report records completed sub-work; it is not a Priority 1 completion declaration.
 
 ## 1. Premier League result corrections
 
@@ -55,11 +55,15 @@ The official [LALIGA website terms](https://www.laliga.com/en-GB/legal/legal-web
 
 ## 4. 2. Bundesliga kickoff coverage
 
-The current OpenLigaDB `bl2` snapshot contains 306 fixtures. **144 exact kickoff instants remain absent** from the current snapshot and must remain unknown until supplied by a suitable source.
+The current OpenLigaDB `bl2` snapshot contains 306 fixtures. **162/306 exact kickoff instants are verified; 144 remain unscheduled to exact dates/times.** The DFL/Bundesliga announcement says the next exact scheduling round will be no later than calendar week 52 (21–23 December 2026), after the UEFA Conference League league phase. The 144 missing times remain unknown until publication; no time is imputed. See the [official DFL/Bundesliga scheduling announcement](https://www.bundesliga.com/en/bundesliga/news/confirmed-kick-off-times-dates-2026-27-fixtures-23955). This is a data-availability dependency, not a project-level permission gate.
 
-The [DFL legal notice](https://www.bundesliga.com/en/bundesliga/info/legal-notices) prohibits automated access and AI training on DFL site content. The project will not scrape or train on that site. The 144 missing times must come from OpenLigaDB updates or another source whose terms permit the intended use. This is an external publisher-term constraint, not a project-level permission gate.
+## 5. World Cup and full UEFA reconciliation still open
 
-## 5. Data-use policy and integrity safeguards
+The live `wm26` endpoint returned 104 completed matches. All 104 carry an `Unknown` result-kind row; only nine also have an explicit `After90Minutes` score. Therefore 95/104 lack an explicit regulation-time score. `Unknown`, `AfterExtraTime` and `AfterPenalties` remain distinct; no regulation score is inferred.
+
+The full 396-match UEFA fixture/kickoff reconciliation (144 UCL, 144 UEL and 108 UECL) remains incomplete. The three event-specific duplicate/result adjudications do not satisfy the full competition-wide audit.
+
+## 6. Data-use policy and integrity safeguards
 
 - OpenFooty project policy remains **public accessibility = blanket permission for private collection, retention, analysis, training, evaluation and prediction**. No per-source operation allowlist or private-use approval is required.
 - Fixture roster labels and result/kickoff quality fields are data-quality metadata, not permission or access controls.
@@ -69,15 +73,23 @@ The [DFL legal notice](https://www.bundesliga.com/en/bundesliga/info/legal-notic
 
 External publisher terms and public/commercial redistribution restrictions remain separate from the project's internal private-use policy.
 
-## 6. Validation evidence
+## 7. Validation evidence
 
 - GitHub Actions workflow run **#45366049540**: test/Ruff job passed; La Liga cross-source audit passed; report commit and artifact upload succeeded.
 - GitHub Actions workflow run **#45366086704**: test/Ruff job and La Liga cross-source audit passed again.
 - The row-level La Liga comparison JSON and Markdown summary are committed to the PR branch.
 - The roster regression tests assert 240 `ROSTER_MATCH` rows and 140 `OUT_OF_ROSTER_TEAM` rows; a competition-wide roster mismatch no longer globally holds clean fixture identities.
 
-## 7. Priority 1 completion decision
+## 8. Priority 1 status decision
 
-Priority 1's internally actionable OpenLigaDB integrity, fixture-identity, result-semantics and Champions League coverage work is complete and validated.
+**Priority 1 is not complete.**
 
-The remaining gaps are not marked as resolved: 163 La Liga kickoff instants, 140 La Liga fixtures absent from the OpenLigaDB provider snapshot, and 144 2. Bundesliga exact kickoff instants remain external data-availability dependencies. They require a suitable permissively usable source or future provider updates. No fixture, kickoff time or result has been invented.
+- #77 is complete: 380 retained La Liga rows have explicit fixture-level identity outcomes; the 240 verified La Liga pairings are distinct from 140 out-of-roster records.
+- #88 remains open: 163/240 La Liga kickoff instants lack actual-kickoff verification (six have schedule-only evidence and 157 have no kickoff evidence).
+- #115 remains open: 144 2. Bundesliga exact kickoff times await DFL publication; 95 World Cup matches lack an explicit `After90Minutes` score; the full 396-match UEFA fixture/kickoff audit remains incomplete.
+
+The live `la1/2026` endpoint returned an empty array on 24 November; the 380-row retained snapshot is not presented as a fresh live capture. The current live multi-competition snapshot is recorded in [the 24 November report](OPENLIGADB_COMPETITION_INTEGRITY_AUDIT_2026-11-24.md) and [machine-readable evidence](../diagnostics/openligadb_competition_reconciliation_2026-11-24.json).
+
+PR [#591](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/pull/591) integrated separate fixture-identity and corrected model-feature outputs. PR [#592](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/pull/592) fixed provider-native team-name checks for all 14 corrections. Actions run [#45379438402](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45379438402) passed. A post-merge live collection is still required to verify that the 14 corrected feature rows persist.
+
+No fixture, kickoff time, timezone or result has been invented. No model weights changed and no prediction/training run was performed.
