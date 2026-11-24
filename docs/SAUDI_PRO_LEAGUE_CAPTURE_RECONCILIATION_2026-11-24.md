@@ -2,7 +2,7 @@
 
 **Audit date:** 24 November 2026  
 **Scope:** SportsEvents24 Saudi Pro League capture, TopMarx/spl Fantasy SPL mirror capture, and comparison with the official SPL 2026/27 revised calendar.  
-**Disposition:** Both scheduled captures are verified. The two sources agree on the nine Matchweek 13 fixtures. All 85 fixtures listed in the official revised calendar (81 Matchweeks 13–21 fixtures plus four rescheduled Matchweek 9 fixtures) match the mirror by ordered teams, date and kickoff instant. One completed fixture has a stale `finished=false` flag and must not be treated as an authoritative lifecycle state. The remaining 117 future-dated mirror rows beyond the published revised-calendar window are not yet independently schedule-verified.
+**Disposition:** Both scheduled captures are verified. The two sources agree on the nine Matchweek 13 fixtures. All 85 fixtures listed in the official revised calendar (81 Matchweeks 13–21 fixtures, three postponed Matchweek 9 fixtures, and one postponed Matchweek 10 fixture) match the mirror by ordered teams, date and kickoff instant. One completed fixture has a stale `finished=false` flag and must not be treated as an authoritative lifecycle state. The remaining 117 future-dated mirror rows beyond the published revised-calendar window are not yet independently schedule-verified.
 
 ## 1. SportsEvents24 Saudi capture
 
@@ -49,11 +49,14 @@ Observed capture:
 
 ## 3. Reconciliation against the official SPL revised calendar
 
-The official revised PDF lists 81 fixtures for Matchweeks 13–21 and four rescheduled Matchweek 9 fixtures (20 November, 7 December and two on 21 December): 85 fixture rows in total.
+The official revised PDF lists 81 fixtures for Matchweeks 13–21, three postponed Matchweek 9 fixtures (20 November and two on 21 December), and one postponed Matchweek 10 fixture (7 December): 85 fixture rows in total.
+
+The breakdown matters: the 7 December Abha–Al Kholood match is Matchweek 10, not Matchweek 9. The three Matchweek 9 postponements are Al Ahli–Al Nassr (20 November), Al Riyadh–Al Hilal (21 December), and Al Ittihad–Al Shabab (21 December).
 
 Independent row-by-row comparison against the 306-row mirror found:
 - 81/81 Matchweeks 13–21 fixtures matched by ordered home/away teams, date and kickoff instant.
-- 3/3 future rescheduled Matchweek 9 fixtures (7 and 21 December) matched by ordered teams, date and kickoff instant.
+- 3/3 postponed Matchweek 9 fixtures (20 November and two on 21 December) matched by ordered teams, date and kickoff instant.
+- 1/1 postponed Matchweek 10 fixture (7 December: Abha vs Al Kholood) matched by ordered teams, date and kickoff instant.
 - The 20 November Al Ahli–Al Nassr fixture also matched the official date and kickoff. Its score, 3–1, agrees with the official SPL match centre.
 - Therefore, 85/85 official revised-calendar fixtures match the mirror on ordered teams, date and kickoff. The official PDF is the schedule authority; the Fantasy mirror remains a secondary copy, not independent corroboration of itself.
 
