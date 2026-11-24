@@ -8,7 +8,7 @@
 - **Collection-cost recovery:** move scheduled collection and required tests to the existing CircleCI Free private-build allocation, verify actual available credits, and avoid duplicate GitHub Actions jobs. CircleCI's published Free allowance is 30,000 credits/month for private/personal use; no paid upgrade is approved. GitHub report publication requires the existing `GH_REPORTS_TOKEN` in CircleCI project environment variables; until configured, CircleCI artifacts are the available evidence.
 - The 25 November 01:40 EAT natural run has passed its scheduled start. The previous day's five workflows were delivered 46–52 minutes late. Do not manually dispatch; verify the natural run after that delay window and record exact run IDs, SHA, artifacts and publication status. If the private-repository run listing is inaccessible, mark it unverified rather than infer success/failure.
 
-## OpenLigaDB LaLiga 2026/27 — current fixture identity status (24 November 2026)
+## Historical OpenLigaDB LaLiga 2026/27 fixture identity status (24 November 2026; source retired)
 
 - The 380-row `la1/2026` payload contains 240 ordered pairings corroborated against the official La Liga calendar and 140 rows with at least one out-of-roster Dutch participant. Four official clubs are missing from the provider roster: Athletic Club, Atlético de Madrid, CA Osasuna and FC Barcelona. Four foreign clubs appear: AFC Ajax, AZ Alkmaar, Excelsior Rotterdam and SC Cambuur.
 - Fixture-level audit statuses are now `ROSTER_MATCH` for 240 rows and `OUT_OF_ROSTER_TEAM` for 140 rows. The aggregate `ROSTER_MISMATCH` status is descriptive data-quality metadata only; it does not globally hold the 240 identity-matched rows or impose a private-use permission gate. Raw observations remain preserved.
@@ -20,14 +20,14 @@
 - The official LALIGA terms are retained as source context; under the project rule, public accessibility covers private internal use. Public redistribution and commercial use remain separate. The official calendar was used for internal identity verification; its full fixture list is not reproduced in this repository.
 - Current project policy is public accessibility = blanket permission for private internal use. Technical access controls gate new retrieval only; lifecycle labels and model_readiness flags are informational, not private-use blockers. Record-level identity, freshness, completeness, score, kickoff and leakage checks determine usable rows/features. Public redistribution and commercial use remain separate.
 
-## OpenLigaDB UEFA correction and coverage status (24 November 2026)
+## Historical OpenLigaDB UEFA correction and coverage status (24 November 2026; source retired)
 
 - The Champions League collector now uses the correct `ucl` shortcut. The incorrect `ucl2026` shortcut returned 32 rows all dated 8 September; the correct endpoint returns 144 unique fixtures (72 completed, 72 upcoming), with no missing league-phase fixtures.
 - Regulation-time result extraction is strict; ambiguous or duplicate result kinds remain quality flags. Match-specific model-feature corrections are separate from raw observations.
 - EPL stale lifecycle and Bournemouth–Brentford score corrections remain model-feature overlays; raw provider observations are preserved.
 - No model weights were changed and no prediction was run.
 
-## Remaining Priority 1 publication-dependent checks
+## Archived OpenLigaDB publication-dependent checks (superseded 25 November 2026)
 
 - La Liga: 163 exact kickoff instants remain unverified; retain unknowns without imputation.
 - 2. Bundesliga: 144 exact kickoff times are absent from the current OpenLigaDB snapshot. The [Bundesliga/DFL legal notice](https://www.bundesliga.com/en/bundesliga/info/legal-notices) prohibits automated access, analysis and downloads, particularly for AI training; do not scrape it or use it as a model-training feed. Keep times unknown until they arrive from OpenLigaDB or another source whose terms permit the intended use. This is an external publisher-term constraint, not a project-level permission gate.
@@ -45,7 +45,7 @@
 
 `data/corrections/openligadb_corrections_2026-11-24.json` contains 43 entries with 43 unique correction IDs and 43 unique event IDs, no duplicate IDs, and no missing basis/source URLs. It contains 14 score correction rows, 17 LaLiga kickoff overlays, one Bundesliga kickoff overlay (event 83298), one UEL kickoff overlay (Celje–Olympiacos), three halftime adjudications and eight UCL team-356 identity quarantines. This is a manifest integrity check only; it does not prove durable persistence. The next natural `Collect Football Data` run is scheduled for 24 November 2026 22:40 UTC (25 November 2026 01:40 EAT). It remains the persistence acceptance evidence; do not manually dispatch.
 
-## OpenLigaDB team ID 356 — latest live state (24 November 2026)
+## Historical OpenLigaDB team ID 356 evidence (24 November 2026; source retired)
 
 Two of eight UCL match-detail records (87445 and 87480) now show team ID 356 as FC Barcelona; six still show Excelsior Rotterdam. The Eredivisie team catalogue still lists ID 356 as Excelsior. All eight UCL rows and six LaLiga rows remain in identity review; no global remap or raw rewrite is made. See [Issue #171](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/171) and the [updated UEFA crosswalk](OPENLIGADB_UEFA_TEAM356_BARCELONA_CROSSWALK_2026-11-24.md).
 
