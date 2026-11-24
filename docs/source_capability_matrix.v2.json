@@ -4,7 +4,7 @@
   "title": "OpenFooty source capability and activity permission matrix v2",
   "generated_at_utc": "2026-11-24",
   "baseline_ref": "main",
-  "baseline_commit": "6e4a06f00bc5d6924bd2ce538da63872d5cb276e",
+  "baseline_commit": "00deec20499977def35462d08f0f8533b95425a0",
   "purpose": "Separate advertised capabilities from observed evidence, implementation state, access restrictions, freshness, provenance, and source-specific activity permissions. Public accessibility alone is not permission; each activity requires explicit source terms, upstream rights and lifecycle approval.",
   "interpretation": {
     "advertised": "Capability described by the source or its documentation; not independently proven.",
@@ -1743,8 +1743,7 @@
         "candidate_result_rows": 248,
         "per_entry_license_requirement": "CC0-1.0",
         "repository_license_metadata": {
-          "openfootball/europe": "CC0-1.0",
-          "openfootball/world": "CC0-1.0"
+          "openfootball/europe": "CC0-1.0"
         },
         "storage_boundary": "candidate_quarantine_only",
         "canonical_ingestion_performed": false,
@@ -1791,7 +1790,6 @@
         "docs/OPENFOOTBALL_TEXT_QUALIFICATION.md",
         ".github/workflows/football_txt_qualification.yml",
         "https://api.github.com/repos/openfootball/europe",
-        "https://api.github.com/repos/openfootball/world",
         "https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45456692774",
         "https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45456692774/artifacts/14950861603"
       ]
