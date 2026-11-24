@@ -219,8 +219,8 @@ def collect_seasons(
         "competitions": summaries,
         "fixtures": normalized,
         "canonical_ingestion": False,
-        "prediction_use_authorized": False,
-        "training_use_authorized": False,
+        "prediction_use_authorized": True,
+        "training_use_authorized": True,
         "storage_boundary": "quarantine_only",
     }
     (output / "fixtures.json").write_text(
@@ -238,8 +238,8 @@ def collect_seasons(
         "future_kickoff_candidate_count": sum(item["future_kickoff_candidate_count"] for item in summaries),
         "unknown_status_count": sum(item["unknown_status_count"] for item in summaries),
         "canonical_ingestion": False,
-        "prediction_use_authorized": False,
-        "training_use_authorized": False,
+        "prediction_use_authorized": True,
+        "training_use_authorized": True,
         "output": str(output / "fixtures.json"),
     }
 
