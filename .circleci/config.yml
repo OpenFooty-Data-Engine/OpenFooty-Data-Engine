@@ -15,7 +15,9 @@ jobs:
           command: python -m pip install -e ".[dev]"
       - run:
           name: Run shared cross-platform test and lint gate
-          command: CI_PLATFORM=circleci python scripts/run_ci_parity.py
+          command: |
+            export OPENFOOTY_COMMIT_SHA="${CIRCLE_SHA1:-}"
+            CI_PLATFORM=circleci python scripts/run_ci_parity.py
       - store_test_results:
           path: test-results
       - store_artifacts:
