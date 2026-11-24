@@ -27,7 +27,7 @@ def permissions(**overrides):
 
 
 def make_config(tmp_path, *, status="TECHNICAL_TEST_ONLY", enabled=True,
-                activity_permissions=None, readiness=None):
+                activity_permissions=None, readiness=None, public_access_evidence=None):
     path = tmp_path / "source_controls.json"
     path.write_text(json.dumps({
         "schema_version": 2,
@@ -42,6 +42,7 @@ def make_config(tmp_path, *, status="TECHNICAL_TEST_ONLY", enabled=True,
                     discovery=True, technical_evaluation=True
                 ),
                 "model_readiness": readiness or {"training": False, "prediction": False},
+                "source_register": {"public_access_evidence": public_access_evidence or []},
             }
         },
     }))
@@ -59,11 +60,46 @@ def test_discovery_and_bounded_technical_evaluation_require_explicit_permission(
     "collection", "quarantine_collection", "canonical_ingestion",
     "analytics", "evaluation", "training", "prediction", "redistribution",
 ])
-def test_public_accessibility_alone_does_not_authorize_an_activity(tmp_path, operation):
-    path = make_config(tmp_path)
+def test_missing_public_access_evidence_does_not_trigger_blanket_permission(tmp_path, operation):
+    path = make_config(
+        tmp_path,
+        status="DOWNSTREAM_USE_APPROVED",
+        readiness={"training": True, "prediction": True},
+    )
     assert not operation_is_allowed("example", operation, path=path)
     with pytest.raises(SourceControlError):
         require_source_operation("example", operation, path=path)
+
+
+def test_public_access_grants_private_use_but_not_redistribution_or_commercial_use(tmp_path):
+    path = make_config(
+        tmp_path,
+        status="DOWNSTREAM_USE_APPROVED",
+        activity_permissions=permissions(discovery=True),
+        readiness={"training": True, "prediction": True},
+        public_access_evidence=["https://public.example/fixtures"],
+    )
+    for operation in (
+        "collection", "quarantine_collection", "quarantine_retention",
+        "canonical_ingestion", "analytics", "evaluation", "training", "prediction",
+    ):
+        assert operation_is_allowed("example", operation, path=path), operation
+    assert not operation_is_allowed("example", "redistribution", path=path)
+    assert not operation_is_allowed("example", "commercial_use", path=path)
+
+
+def test_public_access_permission_does_not_override_operational_status_or_readiness(tmp_path):
+    path = make_config(
+        tmp_path,
+        status="TECHNICAL_TEST_ONLY",
+        activity_permissions=permissions(discovery=True),
+        readiness={"training": False, "prediction": False},
+        public_access_evidence=["https://public.example/fixtures"],
+    )
+    assert operation_is_allowed("example", "technical_evaluation", path=path)
+    assert not operation_is_allowed("example", "collection", path=path)
+    assert not operation_is_allowed("example", "training", path=path)
+    assert not operation_is_allowed("example", "prediction", path=path)
 
 
 def test_collection_approval_is_separate_from_downstream_model_use(tmp_path):
