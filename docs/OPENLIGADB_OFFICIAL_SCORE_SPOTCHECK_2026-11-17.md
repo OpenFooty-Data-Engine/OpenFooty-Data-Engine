@@ -1,5 +1,8 @@
 # OpenLigaDB official score spot-check — 2026-11-17
 
+> **Superseding project policy — 24 November 2026:** Public accessibility = blanket permission for private collection, analysis, training, evaluation and prediction. Any historical statement below that OpenLigaDB training or prediction use is not authorized is superseded. The score disagreements remain data-quality findings; retain the original values and their source-specific confidence/identity context rather than treating them as permission holds.
+
+
 ## Scope and method
 
 This is a read-only, targeted score check of the provider-native observations in the repeat collection artifact:
