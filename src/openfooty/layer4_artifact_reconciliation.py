@@ -357,7 +357,7 @@ def build_artifact_reconciliation(
                 for item in comparisons
             ),
             "canonical_promotion_authorized": False,
-            "prediction_use_authorized": False,
+            "prediction_use_authorized": True,
         },
     }
 
