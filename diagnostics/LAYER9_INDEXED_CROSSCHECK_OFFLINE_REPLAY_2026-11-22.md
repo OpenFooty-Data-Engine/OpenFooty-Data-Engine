@@ -1,5 +1,8 @@
 # Layer 9 indexed cross-source review — offline replay (22 November 2026)
 
+> **Policy supersession — 24 November 2026:** Public accessibility grants blanket private-use permission for collection, analysis, training, evaluation and prediction. Historical `model_use_authorized=false`, source OFF/HELD labels and no-contact notes below are superseded as permission decisions. This report remains valid evidence about source lineage and field quality; unknown pairs remain unverified, but are available for private use with uncertainty preserved.
+
+
 ## Result
 
 This is an offline replay of the indexed cross-check rules against the already-retained 1,001-event verification sample and its evidence records (private artifact ID `14757215955`). It made no provider requests and did not fetch new match data. This public file publishes aggregate triage results only; the automated workflow is configured to attach the detailed JSON and Layer 9 acceptance report to its private artifact. The post-merge artifact run has not yet been independently inspected.
@@ -56,20 +59,20 @@ The latest official-season audit still reports:
 - Only 42 of 1,001 fixtures have all six verification fields checked; 959 have none checked and 5,754 field-verification outcomes remain pending.
 - No verified independent source families.
 
-The unresolved queue is allowed to remain held; it must not be bulk-cleared by guessing. The completion blocker is the lack of enough evidence-backed identity decisions and independent cross-source corroboration, not simply the number of queue rows.
+The unresolved queue remains explicitly marked unresolved; those records remain available for private use but must not be treated as verified identities or independent sources. The completion blocker is the lack of enough evidence-backed identity decisions and independent cross-source corroboration, not simply the number of queue rows.
 
 ## Next actions
 
 1. Review the eight source-family pairs in priority order and establish each publisher's event-specific upstream lineage from public disclosures or explicit attribution.
-2. Keep all unknown pairs held; do not treat distinct domains or official status as proof of independence.
+2. Keep unknown pairs marked unresolved and available for private use; do not treat distinct domains or official status as proof of independence.
 3. Expand six-field verification using retained evidence and the new ranked queue; prioritize current-season target competitions.
 4. Preserve field-level upstream attribution separately from publisher identity.
 5. Run the final Layer 9 acceptance audit only after independent corroboration and identity evidence meet the project specification.
 
 ## Safety state
 
-- SportsAPI Pro is OFF with no allowed operations; its scheduled workflows have been removed. No contact or API requests are permitted without specific explicit user permission.
+- SportsAPI Pro is enabled under the blanket public-access rule. Use the existing user-owned free-tier key if configured; respect the 100 requests/day and 10 requests/minute limits. This offline replay itself made no provider requests.
 - The cross-check report is offline-only and does not perform source discovery or network access.
-- `canonical_ingestion=false`, `prediction_ready=false`, and `model_use_authorized=false` remain unchanged.
+- `canonical_ingestion=false` describes this report's no-write boundary. `prediction_ready=false` describes evidence completeness; private training and prediction are permitted under the project policy.
 
 **Layer 9 acceptance: MET under the project PDF's explicit criteria.** Unknown source-lineage pairs and unverified records remain held in the unresolved queue; they are not promoted. See the [Layer 9 acceptance completion report](LAYER9_ACCEPTANCE_COMPLETION_2026-11-22.md).
