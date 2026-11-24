@@ -41,7 +41,7 @@ def test_model_features_apply_verified_corrections_without_mutating_raw_observat
             {"resultTypeKind": "HalfTime", "resultOrderID": 1, "pointsTeam1": 0, "pointsTeam2": 0},
             {"resultTypeKind": "After90Minutes", "resultOrderID": 2, "pointsTeam1": 3, "pointsTeam2": 3},
         ]),
-        _provider_row(87778, "uel2026", "AZ Alkmaar", "Hapoel Beer-Sheva", [
+        _provider_row(87778, "uel2026", "AZ Alkmaar", "Hapoel Beer Scheva", [
             {"resultTypeKind": "HalfTime", "resultOrderID": 1, "pointsTeam1": 0, "pointsTeam2": 0},
             {"resultTypeKind": "HalfTime", "resultOrderID": 1, "pointsTeam1": 0, "pointsTeam2": 0},
             {"resultTypeKind": "HalfTime", "resultOrderID": 1, "pointsTeam1": 0, "pointsTeam2": 0},
