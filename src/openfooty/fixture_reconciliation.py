@@ -240,4 +240,5 @@ def reconcile_fixture_sets(
         "cases": cases,
         "canonical_promotion_authorized": False,
         "prediction_use_authorized": True,
+            "training_use_authorized": True,
     }
