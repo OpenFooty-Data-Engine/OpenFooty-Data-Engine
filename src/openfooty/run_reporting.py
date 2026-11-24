@@ -43,6 +43,11 @@ def _aggregate_count(steps: list[dict[str, Any]], key: str) -> int | None:
     return sum(values) if values and all(value is not None for value in values) else None
 
 
+def _aggregate_reported_count(steps: list[dict[str, Any]], key: str) -> int | None:
+    values = [step[key] for step in steps if step[key] is not None]
+    return sum(values) if values else None
+
+
 def _display_count(value: int | None) -> str:
     return str(value) if value is not None else "not reported"
 
@@ -151,13 +156,13 @@ def build_run_report(
             "records_held": _aggregate_count(steps, "records_held"),
             "records_verified": _aggregate_count(steps, "records_verified"),
             "records_stale": _aggregate_count(steps, "records_stale"),
-            "source_files_attempted": _aggregate_count(steps, "source_files_attempted"),
-            "source_files_succeeded": _aggregate_count(steps, "source_files_succeeded"),
-            "source_files_failed": _aggregate_count(steps, "source_files_failed"),
-            "fixture_records_observed": _aggregate_count(steps, "fixture_records_observed"),
-            "result_records_observed": _aggregate_count(steps, "result_records_observed"),
-            "team_records_observed": _aggregate_count(steps, "team_records_observed"),
-            "raw_bytes_observed": _aggregate_count(steps, "raw_bytes_observed"),
+            "source_files_attempted": _aggregate_reported_count(steps, "source_files_attempted"),
+            "source_files_succeeded": _aggregate_reported_count(steps, "source_files_succeeded"),
+            "source_files_failed": _aggregate_reported_count(steps, "source_files_failed"),
+            "fixture_records_observed": _aggregate_reported_count(steps, "fixture_records_observed"),
+            "result_records_observed": _aggregate_reported_count(steps, "result_records_observed"),
+            "team_records_observed": _aggregate_reported_count(steps, "team_records_observed"),
+            "raw_bytes_observed": _aggregate_reported_count(steps, "raw_bytes_observed"),
         },
         "limitations": [
             "A step marked skipped is not a successful empty collection.",
