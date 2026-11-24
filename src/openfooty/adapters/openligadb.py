@@ -582,8 +582,17 @@ class OpenLigaDBAdapter:
             ): row
             for row in model_feature_rows
         }
+        def matches_persisted_feature(persisted: dict, expected: dict) -> bool:
+            if not persisted.get("record_hash"):
+                return False
+            return all(
+                str(persisted.get(field) or "") == str(value or "")
+                for field, value in expected.items()
+                if field != "record_hash"
+            )
+
         read_back_verified = sum(
-            persisted_feature_by_key.get(key, {}).get("record_hash") == row["record_hash"]
+            matches_persisted_feature(persisted_feature_by_key.get(key, {}), row)
             for key, row in expected_feature_by_key.items()
         )
         model_feature_persistence_verified = (
