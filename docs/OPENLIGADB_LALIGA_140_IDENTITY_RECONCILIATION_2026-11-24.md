@@ -27,13 +27,14 @@ The earlier goal-array discrepancy is resolved separately. Three repeated season
 
 ## KNVB comparison
 
-The 140 rows contain four out-of-roster Dutch clubs: Ajax, AZ, Excelsior Rotterdam and SC Cambuur. The official KNVB programme contains 12 ordered pairings that also occur among the 140 provider rows. Eleven of those rows have source dates outside the official schedule date/window. Event 85670 (Excelsior Rotterdam vs SC Cambuur, 2 May 2027) falls within the programme's provisional 30 April–2 May window, but the exact matchday kickoff has not been published in the reviewed programme.
+The 140 rows contain four out-of-roster Dutch clubs: Ajax, AZ, Excelsior Rotterdam and SC Cambuur. The KNVB programme contains 12 ordered pairings that also occur among the 140 provider rows. Eleven of those rows have source dates outside the published official date/date-window evidence available on 24 November. Event 85670 (Excelsior Rotterdam vs SC Cambuur, 2 May 2027) falls within the provisional 30 April–2 May window, but the exact matchday date/time has not yet been published. The KNVB final-programme announcement states that matchdays 22 onward are scheduled in stages; later changes remain possible.
 
 The 127 remaining rows do not match an ordered pairing in the official KNVB programme. They remain unresolved observations; this audit does not assign them to another competition.
 
 Official schedule references:
-- [KNVB 2026/27 programme PDF](https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627)
+- [KNVB current Eredivisie programme](https://www.knvb.nl/competities/eredivisie/programma)
 - [KNVB final programme announcement](https://www.knvb.nl/node/71918)
+- [KNVB concept programme PDF](https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627), used only for provisional date windows where final dates/times are not yet published
 
 ## Current provider endpoint state
 
