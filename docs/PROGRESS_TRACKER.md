@@ -1,3 +1,5 @@
+> **Current governing policy — 24 November 2026:** Public accessibility = blanket permission for private collection, retention, analysis, model training, evaluation and prediction, including sources historically labelled HELD or REJECTED. Rights/permission holds in older entries below are historical context, not current internal blockers for private use. Data-quality, provenance, freshness, privacy and technical-access checks still determine usable data; public redistribution remains separate.
+
 ## OpenFootball eight-competition official schedule audit (23 November 2026)
 
 A broader manual audit examined 90 future-date rows across eight competitions. Official schedules were available for 62 rows; 28 remain unverified (18 Championship rows not covered by the EFL selected-TV list and 10 Serie A Matchday 13 rows not independently reconciled). Of the 62 official comparisons, 54 ordered team pairings matched and 8 conflicted; 21 dates conflicted, 17 of 52 populated clock values conflicted, 10 source times were missing, and all 90 timezone identifiers were null.
