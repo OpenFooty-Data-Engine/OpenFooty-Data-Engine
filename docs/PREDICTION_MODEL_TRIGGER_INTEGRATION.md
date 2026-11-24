@@ -58,7 +58,7 @@ Do not enable collection or prediction use until all are evidenced:
 
 1. A current-season source passes freshness and fixture-identity checks.
 2. The source is reachable through a public route without bypassing access controls; record source lineage and preserve unknowns rather than fabricating them. A separate rights approval is not required solely for private model use under the project policy.
-3. The source is allowed for the relevant operation in source_controls.json, and its model_readiness.prediction flag is true after the Model Data Readiness Gate passes.
+3. The source status is COLLECTION_APPROVED or DOWNSTREAM_USE_APPROVED and its model_readiness.prediction flag is true after the Model Data Readiness Gate passes. Quarantine, technical-test, held, discovered and assessment-required sources are excluded; explicit source-specific user restrictions override the public-accessibility default.
 4. The fixture resolves unambiguously; unresolved aliases are held.
 5. Returned fields carry source URL, retrieval time, parser version, native
    identity where available, and verification status.
