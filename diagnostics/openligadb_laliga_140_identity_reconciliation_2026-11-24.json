@@ -258,5 +258,28 @@
     "official_score": "0-3",
     "interpretation": "Wrong-opponent La Liga fixture identity; goal-event ordering discrepancy is resolved by stable goalID comparison. Do not promote the fixture identity."
   },
-  "handling": "Keep all 380 la1 observations quarantined. Do not rewrite raw rows, infer competition identity, promote scores, derive standings, train or predict from these rows."
+  "handling": "Keep all 380 la1 observations quarantined. Do not rewrite raw rows, infer competition identity, promote scores, derive standings, train or predict from these rows.",
+  "reference_roster_reconciliation": {
+    "reference_file": "data/reference/openfootball_espana_2026-27_1-liga.txt",
+    "reference_repository": "openfootball/espana",
+    "reference_blob_sha": "6cf146e62dc3aed1ad202b98b864a5007394ee7c",
+    "reference_license": "CC0 1.0 Universal",
+    "reference_fixture_count": 380,
+    "reference_team_count": 20,
+    "reference_unique_ordered_pairings": 380,
+    "shared_spanish_team_count": 16,
+    "shared_ordered_pairings": 240,
+    "missing_spanish_teams": [
+      "Club Atlético de Madrid",
+      "FC Barcelona",
+      "Athletic Club",
+      "CA Osasuna"
+    ],
+    "missing_reference_fixture_count": 140,
+    "missing_reference_fixture_file": "diagnostics/openligadb_laliga_missing_140_reference_fixtures_2026-11-24.json",
+    "explicit_reference_kickoff_count": 87,
+    "explicit_kickoff_in_missing_140": 32,
+    "explicit_kickoff_in_shared_240": 55,
+    "interpretation": "The OpenLigaDB la1 roster is 16 Spanish teams plus four Dutch teams. It omits 140 fixtures involving four Spanish clubs and includes 140 fixtures involving four Dutch clubs. This is an independent CC0 comparison, not an official LALIGA verification."
+  }
 }
