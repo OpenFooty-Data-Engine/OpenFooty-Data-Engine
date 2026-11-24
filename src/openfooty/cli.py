@@ -285,8 +285,10 @@ def main() -> None:
             )
 
         staged = 0
+        current_source_path = None
         try:
             for item in catalogue["competitions"]:
+                current_source_path = item["path"]
                 progress["source_files_attempted"] += 1
                 persist_progress()
                 try:
@@ -343,6 +345,15 @@ def main() -> None:
                     f"payload_sha256={envelope['payload_sha256']}; canonical_ingestion=false"
                 )
         except Exception as error:
+            if progress["source_files_attempted"] > (
+                progress["source_files_succeeded"] + progress["source_files_failed"]
+            ):
+                progress["source_files_failed"] += 1
+                progress["errors"].append({
+                    "path": current_source_path,
+                    "error_type": type(error).__name__,
+                    "message": str(error),
+                })
             progress["status"] = "FAILED"
             progress["finished_at_utc"] = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
             progress["errors"].append({
