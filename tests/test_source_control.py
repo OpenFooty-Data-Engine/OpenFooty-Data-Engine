@@ -112,11 +112,23 @@ def test_all_current_sources_start_with_model_operations_disabled():
 
     controls = Path(__file__).resolve().parents[1] / "config" / "source_controls.json"
     payload = json.loads(controls.read_text(encoding="utf-8"))
-    for source in payload["sources"].values():
-        assert source["model_readiness"] == {"training": False, "prediction": False}
+    for source_id, source in payload["sources"].items():
+        if source_id == "11footy":
+            assert source["model_readiness"] == {"training": True, "prediction": True}
+        else:
+            assert source["model_readiness"] == {"training": False, "prediction": False}
         assert "allowed_operations" not in source
 
 def test_canonical_production_ingestion_does_not_depend_on_lifecycle_label(tmp_path):
     path = make_config(tmp_path)
     assert operation_is_allowed("example", "canonical_ingestion", path=path)
     require_source_operation("example", "canonical_ingestion", path=path)
+
+def test_11footy_private_training_and_prediction_are_enabled():
+    from pathlib import Path
+
+    controls = Path(__file__).resolve().parents[1] / "config" / "source_controls.json"
+    assert operation_is_allowed("11footy", "training", path=controls)
+    assert operation_is_allowed("11footy", "prediction", path=controls)
+    require_source_operation("11footy", "training", path=controls)
+    require_source_operation("11footy", "prediction", path=controls)
