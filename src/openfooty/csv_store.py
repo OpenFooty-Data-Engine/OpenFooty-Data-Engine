@@ -87,6 +87,24 @@ class CsvStore:
             reader = csv.DictReader(handle)
             expected = list(SCHEMAS[dataset])
             if reader.fieldnames != expected:
+                legacy_model_feature_header = [
+                    column
+                    for column in expected
+                    if column != "model_feature_kickoff_utc"
+                ]
+                if (
+                    dataset == "model_feature_match_observations"
+                    and reader.fieldnames == legacy_model_feature_header
+                ):
+                    # Schema v5 did not persist model_feature_kickoff_utc.
+                    # Migrate only this derived dataset; the adapter rebuilds
+                    # feature values from retained provider observations.
+                    legacy_rows = list(reader)
+                    for row in legacy_rows:
+                        row["model_feature_kickoff_utc"] = ""
+                        row["record_hash"] = ""
+                    self.write(dataset, legacy_rows)
+                    return self.read(dataset)
                 raise ValueError(
                     f"Invalid header in {path}: expected {expected}, got {reader.fieldnames}"
                 )
