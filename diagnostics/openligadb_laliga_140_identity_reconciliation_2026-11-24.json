@@ -15,14 +15,19 @@
   },
   "official_references": [
     {
-      "source": "KNVB 2026/27 Eredivisie programme",
-      "url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627",
-      "purpose": "Official ordered fixture pairings and published date/date windows"
+      "source": "KNVB current Eredivisie programme",
+      "url": "https://www.knvb.nl/competities/eredivisie/programma",
+      "purpose": "Current official fixture page; use exact dates and kickoff times where published"
     },
     {
       "source": "KNVB final programme announcement",
       "url": "https://www.knvb.nl/node/71918",
-      "purpose": "Confirms programme finalisation and six published schedule changes; rounds 22 onward remain subject to later scheduling"
+      "purpose": "Confirms the programme is finalised, records published changes and explains that later matchdays are scheduled in stages"
+    },
+    {
+      "source": "KNVB concept programme PDF",
+      "url": "https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627",
+      "purpose": "Provisional ordered pairings and date windows only where final dates/times are not yet published"
     },
     {
       "source": "LALIGA Real Sociedad vs Atletico Madrid match centre",
@@ -35,14 +40,15 @@
       "purpose": "Independent official result listing"
     }
   ],
-  "comparison_method": "Deterministic ordered home/away team-name comparison against the KNVB 2026/27 Eredivisie programme. Provider aliases normalized only for AFC Ajax -> Ajax and AZ Alkmaar -> AZ. No fuzzy matching. Source dates compared with KNVB's published exact date or date window; no timezone conversion inferred.",
+  "comparison_method": "Deterministic ordered home/away team-name comparison against the KNVB 2026/27 Eredivisie programme. The current KNVB schedule page and final-programme announcement are used for exact dates/times where published; the concept PDF is used only for provisional date windows where the final schedule is not yet published. Provider aliases normalized only for AFC Ajax -> Ajax and AZ Alkmaar -> AZ. No fuzzy matching. Source UTC date strings compared with official local dates/date windows only; no timezone conversion inferred.",
   "summary": {
     "rows_checked": 140,
     "pairings_absent_from_knvb_programme": 127,
     "knvb_pairing_date_mismatch": 11,
     "provisional_knvb_date_window_candidate": 1,
     "wrong_laliga_fixture_identity": 1,
-    "confirmed_eredivisie_fixtures": 0
+    "confirmed_eredivisie_fixtures": 0,
+    "note": "The 11 date mismatches are against the published KNVB date/date-window evidence available on 24 November 2026; later scheduling changes remain possible for matchdays whose exact dates/times are not yet published."
   },
   "classifications": {
     "wrong_laliga_fixture_identity": [
