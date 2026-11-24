@@ -1,0 +1,2035 @@
+{
+  "source_id": "openfootball",
+  "competition_id": "wm26",
+  "season_id": "2026",
+  "competition_name": "World Cup 2026",
+  "license": "CC0-1.0",
+  "source_url": "https://github.com/openfootball/worldcup.json/blob/master/2026/worldcup.json",
+  "source_blob_sha": "a99c2098b1cfaa5d3be08bf1ac60d68612925655",
+  "retrieved_at_utc": "2026-11-24T11:07:20.786Z",
+  "parser_version": "openfootball-worldcup-reference-1",
+  "score_semantics": {
+    "ft": "regulation-time score after 90 minutes",
+    "ht": "half-time score",
+    "et": "cumulative score after extra time",
+    "p": "penalty shootout tally"
+  },
+  "kickoff_semantics": "The time field includes an explicit UTC offset; convert that offset directly to UTC. Do not infer a venue timezone.",
+  "matches": [
+    {
+      "source_match_number": 1,
+      "date": "2026-06-11",
+      "time": "13:00 UTC-6",
+      "home_team": "Mexico",
+      "away_team": "South Africa",
+      "score": {
+        "ft": [
+          2,
+          0
+        ],
+        "ht": [
+          1,
+          0
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 2,
+      "date": "2026-06-11",
+      "time": "20:00 UTC-6",
+      "home_team": "South Korea",
+      "away_team": "Czech Republic",
+      "score": {
+        "ft": [
+          2,
+          1
+        ],
+        "ht": [
+          0,
+          0
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 3,
+      "date": "2026-06-18",
+      "time": "12:00 UTC-4",
+      "home_team": "Czech Republic",
+      "away_team": "South Africa",
+      "score": {
+        "ft": [
+          1,
+          1
+        ],
+        "ht": [
+          1,
+          0
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 4,
+      "date": "2026-06-18",
+      "time": "19:00 UTC-6",
+      "home_team": "Mexico",
+      "away_team": "South Korea",
+      "score": {
+        "ft": [
+          1,
+          0
+        ],
+        "ht": [
+          0,
+          0
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 5,
+      "date": "2026-06-24",
+      "time": "19:00 UTC-6",
+      "home_team": "Czech Republic",
+      "away_team": "Mexico",
+      "score": {
+        "ft": [
+          0,
+          3
+        ],
+        "ht": [
+          0,
+          0
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 6,
+      "date": "2026-06-24",
+      "time": "19:00 UTC-6",
+      "home_team": "South Africa",
+      "away_team": "South Korea",
+      "score": {
+        "ft": [
+          1,
+          0
+        ],
+        "ht": [
+          0,
+          0
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 7,
+      "date": "2026-06-12",
+      "time": "15:00 UTC-4",
+      "home_team": "Canada",
+      "away_team": "Bosnia & Herzegovina",
+      "score": {
+        "ft": [
+          1,
+          1
+        ],
+        "ht": [
+          0,
+          1
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 8,
+      "date": "2026-06-13",
+      "time": "12:00 UTC-7",
+      "home_team": "Qatar",
+      "away_team": "Switzerland",
+      "score": {
+        "ft": [
+          1,
+          1
+        ],
+        "ht": [
+          0,
+          1
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 9,
+      "date": "2026-06-18",
+      "time": "12:00 UTC-7",
+      "home_team": "Switzerland",
+      "away_team": "Bosnia & Herzegovina",
+      "score": {
+        "ft": [
+          4,
+          1
+        ],
+        "ht": [
+          0,
+          0
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 10,
+      "date": "2026-06-18",
+      "time": "15:00 UTC-7",
+      "home_team": "Canada",
+      "away_team": "Qatar",
+      "score": {
+        "ft": [
+          6,
+          0
+        ],
+        "ht": [
+          3,
+          0
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 11,
+      "date": "2026-06-24",
+      "time": "12:00 UTC-7",
+      "home_team": "Switzerland",
+      "away_team": "Canada",
+      "score": {
+        "ft": [
+          2,
+          1
+        ],
+        "ht": [
+          0,
+          0
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 12,
+      "date": "2026-06-24",
+      "time": "12:00 UTC-7",
+      "home_team": "Bosnia & Herzegovina",
+      "away_team": "Qatar",
+      "score": {
+        "ft": [
+          3,
+          1
+        ],
+        "ht": [
+          2,
+          1
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 13,
+      "date": "2026-06-13",
+      "time": "18:00 UTC-4",
+      "home_team": "Brazil",
+      "away_team": "Morocco",
+      "score": {
+        "ft": [
+          1,
+          1
+        ],
+        "ht": [
+          1,
+          1
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 14,
+      "date": "2026-06-13",
+      "time": "21:00 UTC-4",
+      "home_team": "Haiti",
+      "away_team": "Scotland",
+      "score": {
+        "ft": [
+          0,
+          1
+        ],
+        "ht": [
+          0,
+          1
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 15,
+      "date": "2026-06-19",
+      "time": "18:00 UTC-4",
+      "home_team": "Scotland",
+      "away_team": "Morocco",
+      "score": {
+        "ft": [
+          0,
+          1
+        ],
+        "ht": [
+          0,
+          1
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 16,
+      "date": "2026-06-19",
+      "time": "20:30 UTC-4",
+      "home_team": "Brazil",
+      "away_team": "Haiti",
+      "score": {
+        "ft": [
+          3,
+          0
+        ],
+        "ht": [
+          3,
+          0
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 17,
+      "date": "2026-06-24",
+      "time": "18:00 UTC-4",
+      "home_team": "Scotland",
+      "away_team": "Brazil",
+      "score": {
+        "ft": [
+          0,
+          3
+        ],
+        "ht": [
+          0,
+          2
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 18,
+      "date": "2026-06-24",
+      "time": "18:00 UTC-4",
+      "home_team": "Morocco",
+      "away_team": "Haiti",
+      "score": {
+        "ft": [
+          4,
+          2
+        ],
+        "ht": [
+          2,
+          2
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 19,
+      "date": "2026-06-12",
+      "time": "18:00 UTC-7",
+      "home_team": "USA",
+      "away_team": "Paraguay",
+      "score": {
+        "ft": [
+          4,
+          1
+        ],
+        "ht": [
+          3,
+          0
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 20,
+      "date": "2026-06-13",
+      "time": "21:00 UTC-7",
+      "home_team": "Australia",
+      "away_team": "Turkey",
+      "score": {
+        "ft": [
+          2,
+          0
+        ],
+        "ht": [
+          1,
+          0
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 21,
+      "date": "2026-06-19",
+      "time": "12:00 UTC-7",
+      "home_team": "USA",
+      "away_team": "Australia",
+      "score": {
+        "ft": [
+          2,
+          0
+        ],
+        "ht": [
+          2,
+          0
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 22,
+      "date": "2026-06-19",
+      "time": "20:00 UTC-7",
+      "home_team": "Turkey",
+      "away_team": "Paraguay",
+      "score": {
+        "ft": [
+          0,
+          1
+        ],
+        "ht": [
+          0,
+          1
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 23,
+      "date": "2026-06-25",
+      "time": "19:00 UTC-7",
+      "home_team": "Turkey",
+      "away_team": "USA",
+      "score": {
+        "ft": [
+          3,
+          2
+        ],
+        "ht": [
+          2,
+          1
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 24,
+      "date": "2026-06-25",
+      "time": "19:00 UTC-7",
+      "home_team": "Paraguay",
+      "away_team": "Australia",
+      "score": {
+        "ft": [
+          0,
+          0
+        ],
+        "ht": [
+          0,
+          0
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 25,
+      "date": "2026-06-14",
+      "time": "12:00 UTC-5",
+      "home_team": "Germany",
+      "away_team": "Curaçao",
+      "score": {
+        "ft": [
+          7,
+          1
+        ],
+        "ht": [
+          3,
+          1
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 26,
+      "date": "2026-06-14",
+      "time": "19:00 UTC-4",
+      "home_team": "Ivory Coast",
+      "away_team": "Ecuador",
+      "score": {
+        "ft": [
+          1,
+          0
+        ],
+        "ht": [
+          0,
+          0
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 27,
+      "date": "2026-06-20",
+      "time": "16:00 UTC-4",
+      "home_team": "Germany",
+      "away_team": "Ivory Coast",
+      "score": {
+        "ft": [
+          2,
+          1
+        ],
+        "ht": [
+          0,
+          1
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 28,
+      "date": "2026-06-20",
+      "time": "19:00 UTC-5",
+      "home_team": "Ecuador",
+      "away_team": "Curaçao",
+      "score": {
+        "ft": [
+          0,
+          0
+        ],
+        "ht": [
+          0,
+          0
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 29,
+      "date": "2026-06-25",
+      "time": "16:00 UTC-4",
+      "home_team": "Curaçao",
+      "away_team": "Ivory Coast",
+      "score": {
+        "ft": [
+          0,
+          2
+        ],
+        "ht": [
+          0,
+          1
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 30,
+      "date": "2026-06-25",
+      "time": "16:00 UTC-4",
+      "home_team": "Ecuador",
+      "away_team": "Germany",
+      "score": {
+        "ft": [
+          2,
+          1
+        ],
+        "ht": [
+          1,
+          1
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 31,
+      "date": "2026-06-14",
+      "time": "15:00 UTC-5",
+      "home_team": "Netherlands",
+      "away_team": "Japan",
+      "score": {
+        "ft": [
+          2,
+          2
+        ],
+        "ht": [
+          0,
+          0
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 32,
+      "date": "2026-06-14",
+      "time": "20:00 UTC-6",
+      "home_team": "Sweden",
+      "away_team": "Tunisia",
+      "score": {
+        "ft": [
+          5,
+          1
+        ],
+        "ht": [
+          2,
+          1
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 33,
+      "date": "2026-06-20",
+      "time": "12:00 UTC-5",
+      "home_team": "Netherlands",
+      "away_team": "Sweden",
+      "score": {
+        "ft": [
+          5,
+          1
+        ],
+        "ht": [
+          2,
+          0
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 34,
+      "date": "2026-06-20",
+      "time": "22:00 UTC-6",
+      "home_team": "Tunisia",
+      "away_team": "Japan",
+      "score": {
+        "ft": [
+          0,
+          4
+        ],
+        "ht": [
+          0,
+          2
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 35,
+      "date": "2026-06-25",
+      "time": "18:00 UTC-5",
+      "home_team": "Japan",
+      "away_team": "Sweden",
+      "score": {
+        "ft": [
+          1,
+          1
+        ],
+        "ht": [
+          0,
+          0
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 36,
+      "date": "2026-06-25",
+      "time": "18:00 UTC-5",
+      "home_team": "Tunisia",
+      "away_team": "Netherlands",
+      "score": {
+        "ft": [
+          1,
+          3
+        ],
+        "ht": [
+          0,
+          2
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 37,
+      "date": "2026-06-15",
+      "time": "12:00 UTC-7",
+      "home_team": "Belgium",
+      "away_team": "Egypt",
+      "score": {
+        "ft": [
+          1,
+          1
+        ],
+        "ht": [
+          0,
+          1
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 38,
+      "date": "2026-06-15",
+      "time": "18:00 UTC-7",
+      "home_team": "Iran",
+      "away_team": "New Zealand",
+      "score": {
+        "ft": [
+          2,
+          2
+        ],
+        "ht": [
+          1,
+          1
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 39,
+      "date": "2026-06-21",
+      "time": "12:00 UTC-7",
+      "home_team": "Belgium",
+      "away_team": "Iran",
+      "score": {
+        "ft": [
+          0,
+          0
+        ],
+        "ht": [
+          0,
+          0
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 40,
+      "date": "2026-06-21",
+      "time": "18:00 UTC-7",
+      "home_team": "New Zealand",
+      "away_team": "Egypt",
+      "score": {
+        "ft": [
+          1,
+          3
+        ],
+        "ht": [
+          1,
+          0
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 41,
+      "date": "2026-06-26",
+      "time": "20:00 UTC-7",
+      "home_team": "Egypt",
+      "away_team": "Iran",
+      "score": {
+        "ft": [
+          1,
+          1
+        ],
+        "ht": [
+          1,
+          1
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 42,
+      "date": "2026-06-26",
+      "time": "20:00 UTC-7",
+      "home_team": "New Zealand",
+      "away_team": "Belgium",
+      "score": {
+        "ft": [
+          1,
+          5
+        ],
+        "ht": [
+          0,
+          1
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 43,
+      "date": "2026-06-15",
+      "time": "12:00 UTC-4",
+      "home_team": "Spain",
+      "away_team": "Cape Verde",
+      "score": {
+        "ft": [
+          0,
+          0
+        ],
+        "ht": [
+          0,
+          0
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 44,
+      "date": "2026-06-15",
+      "time": "18:00 UTC-4",
+      "home_team": "Saudi Arabia",
+      "away_team": "Uruguay",
+      "score": {
+        "ft": [
+          1,
+          1
+        ],
+        "ht": [
+          1,
+          0
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 45,
+      "date": "2026-06-21",
+      "time": "12:00 UTC-4",
+      "home_team": "Spain",
+      "away_team": "Saudi Arabia",
+      "score": {
+        "ft": [
+          4,
+          0
+        ],
+        "ht": [
+          3,
+          0
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 46,
+      "date": "2026-06-21",
+      "time": "18:00 UTC-4",
+      "home_team": "Uruguay",
+      "away_team": "Cape Verde",
+      "score": {
+        "ft": [
+          2,
+          2
+        ],
+        "ht": [
+          2,
+          1
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 47,
+      "date": "2026-06-26",
+      "time": "19:00 UTC-5",
+      "home_team": "Cape Verde",
+      "away_team": "Saudi Arabia",
+      "score": {
+        "ft": [
+          0,
+          0
+        ],
+        "ht": [
+          0,
+          0
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 48,
+      "date": "2026-06-26",
+      "time": "18:00 UTC-6",
+      "home_team": "Uruguay",
+      "away_team": "Spain",
+      "score": {
+        "ft": [
+          0,
+          1
+        ],
+        "ht": [
+          0,
+          1
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 49,
+      "date": "2026-06-16",
+      "time": "15:00 UTC-4",
+      "home_team": "France",
+      "away_team": "Senegal",
+      "score": {
+        "ft": [
+          3,
+          1
+        ],
+        "ht": [
+          0,
+          0
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 50,
+      "date": "2026-06-16",
+      "time": "18:00 UTC-4",
+      "home_team": "Iraq",
+      "away_team": "Norway",
+      "score": {
+        "ft": [
+          1,
+          4
+        ],
+        "ht": [
+          1,
+          2
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 51,
+      "date": "2026-06-22",
+      "time": "17:00 UTC-4",
+      "home_team": "France",
+      "away_team": "Iraq",
+      "score": {
+        "ft": [
+          3,
+          0
+        ],
+        "ht": [
+          1,
+          0
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 52,
+      "date": "2026-06-22",
+      "time": "20:00 UTC-4",
+      "home_team": "Norway",
+      "away_team": "Senegal",
+      "score": {
+        "ft": [
+          3,
+          2
+        ],
+        "ht": [
+          1,
+          0
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 53,
+      "date": "2026-06-26",
+      "time": "15:00 UTC-4",
+      "home_team": "Norway",
+      "away_team": "France",
+      "score": {
+        "ft": [
+          1,
+          4
+        ],
+        "ht": [
+          1,
+          3
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 54,
+      "date": "2026-06-26",
+      "time": "15:00 UTC-4",
+      "home_team": "Senegal",
+      "away_team": "Iraq",
+      "score": {
+        "ft": [
+          5,
+          0
+        ],
+        "ht": [
+          1,
+          0
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 55,
+      "date": "2026-06-16",
+      "time": "20:00 UTC-5",
+      "home_team": "Argentina",
+      "away_team": "Algeria",
+      "score": {
+        "ft": [
+          3,
+          0
+        ],
+        "ht": [
+          1,
+          0
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 56,
+      "date": "2026-06-16",
+      "time": "21:00 UTC-7",
+      "home_team": "Austria",
+      "away_team": "Jordan",
+      "score": {
+        "ft": [
+          3,
+          1
+        ],
+        "ht": [
+          1,
+          0
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 57,
+      "date": "2026-06-22",
+      "time": "12:00 UTC-5",
+      "home_team": "Argentina",
+      "away_team": "Austria",
+      "score": {
+        "ft": [
+          2,
+          0
+        ],
+        "ht": [
+          1,
+          0
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 58,
+      "date": "2026-06-22",
+      "time": "20:00 UTC-7",
+      "home_team": "Jordan",
+      "away_team": "Algeria",
+      "score": {
+        "ft": [
+          1,
+          2
+        ],
+        "ht": [
+          1,
+          0
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 59,
+      "date": "2026-06-27",
+      "time": "21:00 UTC-5",
+      "home_team": "Algeria",
+      "away_team": "Austria",
+      "score": {
+        "ft": [
+          3,
+          3
+        ],
+        "ht": [
+          1,
+          1
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 60,
+      "date": "2026-06-27",
+      "time": "21:00 UTC-5",
+      "home_team": "Jordan",
+      "away_team": "Argentina",
+      "score": {
+        "ft": [
+          1,
+          3
+        ],
+        "ht": [
+          0,
+          2
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 61,
+      "date": "2026-06-17",
+      "time": "12:00 UTC-5",
+      "home_team": "Portugal",
+      "away_team": "DR Congo",
+      "score": {
+        "ft": [
+          1,
+          1
+        ],
+        "ht": [
+          1,
+          1
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 62,
+      "date": "2026-06-17",
+      "time": "20:00 UTC-6",
+      "home_team": "Uzbekistan",
+      "away_team": "Colombia",
+      "score": {
+        "ft": [
+          1,
+          3
+        ],
+        "ht": [
+          0,
+          1
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 63,
+      "date": "2026-06-23",
+      "time": "12:00 UTC-5",
+      "home_team": "Portugal",
+      "away_team": "Uzbekistan",
+      "score": {
+        "ft": [
+          5,
+          0
+        ],
+        "ht": [
+          3,
+          0
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 64,
+      "date": "2026-06-23",
+      "time": "20:00 UTC-6",
+      "home_team": "Colombia",
+      "away_team": "DR Congo",
+      "score": {
+        "ft": [
+          1,
+          0
+        ],
+        "ht": [
+          0,
+          0
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 65,
+      "date": "2026-06-27",
+      "time": "19:30 UTC-4",
+      "home_team": "Colombia",
+      "away_team": "Portugal",
+      "score": {
+        "ft": [
+          0,
+          0
+        ],
+        "ht": [
+          0,
+          0
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 66,
+      "date": "2026-06-27",
+      "time": "19:30 UTC-4",
+      "home_team": "DR Congo",
+      "away_team": "Uzbekistan",
+      "score": {
+        "ft": [
+          3,
+          1
+        ],
+        "ht": [
+          0,
+          1
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 67,
+      "date": "2026-06-17",
+      "time": "15:00 UTC-5",
+      "home_team": "England",
+      "away_team": "Croatia",
+      "score": {
+        "ft": [
+          4,
+          2
+        ],
+        "ht": [
+          2,
+          2
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 68,
+      "date": "2026-06-17",
+      "time": "19:00 UTC-4",
+      "home_team": "Ghana",
+      "away_team": "Panama",
+      "score": {
+        "ft": [
+          1,
+          0
+        ],
+        "ht": [
+          0,
+          0
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 69,
+      "date": "2026-06-23",
+      "time": "16:00 UTC-4",
+      "home_team": "England",
+      "away_team": "Ghana",
+      "score": {
+        "ft": [
+          0,
+          0
+        ],
+        "ht": [
+          0,
+          0
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 70,
+      "date": "2026-06-23",
+      "time": "19:00 UTC-4",
+      "home_team": "Panama",
+      "away_team": "Croatia",
+      "score": {
+        "ft": [
+          0,
+          1
+        ],
+        "ht": [
+          0,
+          0
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 71,
+      "date": "2026-06-27",
+      "time": "17:00 UTC-4",
+      "home_team": "Panama",
+      "away_team": "England",
+      "score": {
+        "ft": [
+          0,
+          2
+        ],
+        "ht": [
+          0,
+          0
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 72,
+      "date": "2026-06-27",
+      "time": "17:00 UTC-4",
+      "home_team": "Croatia",
+      "away_team": "Ghana",
+      "score": {
+        "ft": [
+          2,
+          1
+        ],
+        "ht": [
+          1,
+          0
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 73,
+      "date": "2026-06-28",
+      "time": "12:00 UTC-7",
+      "home_team": "South Africa",
+      "away_team": "Canada",
+      "score": {
+        "ft": [
+          0,
+          1
+        ],
+        "ht": [
+          0,
+          0
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 74,
+      "date": "2026-06-29",
+      "time": "16:30 UTC-4",
+      "home_team": "Germany",
+      "away_team": "Paraguay",
+      "score": {
+        "ft": [
+          1,
+          1
+        ],
+        "ht": [
+          0,
+          1
+        ],
+        "et": [
+          1,
+          1
+        ],
+        "p": [
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "source_match_number": 75,
+      "date": "2026-06-29",
+      "time": "19:00 UTC-6",
+      "home_team": "Netherlands",
+      "away_team": "Morocco",
+      "score": {
+        "ft": [
+          1,
+          1
+        ],
+        "ht": [
+          0,
+          0
+        ],
+        "et": [
+          1,
+          1
+        ],
+        "p": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "source_match_number": 76,
+      "date": "2026-06-29",
+      "time": "12:00 UTC-5",
+      "home_team": "Brazil",
+      "away_team": "Japan",
+      "score": {
+        "ft": [
+          2,
+          1
+        ],
+        "ht": [
+          0,
+          1
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 77,
+      "date": "2026-06-30",
+      "time": "17:00 UTC-4",
+      "home_team": "France",
+      "away_team": "Sweden",
+      "score": {
+        "ft": [
+          3,
+          0
+        ],
+        "ht": [
+          1,
+          0
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 78,
+      "date": "2026-06-30",
+      "time": "12:00 UTC-5",
+      "home_team": "Ivory Coast",
+      "away_team": "Norway",
+      "score": {
+        "ft": [
+          1,
+          2
+        ],
+        "ht": [
+          0,
+          1
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 79,
+      "date": "2026-06-30",
+      "time": "19:00 UTC-6",
+      "home_team": "Mexico",
+      "away_team": "Ecuador",
+      "score": {
+        "ft": [
+          2,
+          0
+        ],
+        "ht": [
+          1,
+          0
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 80,
+      "date": "2026-07-01",
+      "time": "12:00 UTC-4",
+      "home_team": "England",
+      "away_team": "DR Congo",
+      "score": {
+        "ft": [
+          2,
+          1
+        ],
+        "ht": [
+          0,
+          1
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 81,
+      "date": "2026-07-01",
+      "time": "17:00 UTC-7",
+      "home_team": "USA",
+      "away_team": "Bosnia & Herzegovina",
+      "score": {
+        "ft": [
+          2,
+          0
+        ],
+        "ht": [
+          1,
+          0
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 82,
+      "date": "2026-07-01",
+      "time": "13:00 UTC-7",
+      "home_team": "Belgium",
+      "away_team": "Senegal",
+      "score": {
+        "ft": [
+          2,
+          2
+        ],
+        "ht": [
+          0,
+          1
+        ],
+        "et": [
+          3,
+          2
+        ],
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 83,
+      "date": "2026-07-02",
+      "time": "19:00 UTC-4",
+      "home_team": "Portugal",
+      "away_team": "Croatia",
+      "score": {
+        "ft": [
+          2,
+          1
+        ],
+        "ht": [
+          0,
+          0
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 84,
+      "date": "2026-07-02",
+      "time": "12:00 UTC-7",
+      "home_team": "Spain",
+      "away_team": "Austria",
+      "score": {
+        "ft": [
+          3,
+          0
+        ],
+        "ht": [
+          1,
+          0
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 85,
+      "date": "2026-07-02",
+      "time": "20:00 UTC-7",
+      "home_team": "Switzerland",
+      "away_team": "Algeria",
+      "score": {
+        "ft": [
+          2,
+          0
+        ],
+        "ht": [
+          1,
+          0
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 86,
+      "date": "2026-07-03",
+      "time": "18:00 UTC-4",
+      "home_team": "Argentina",
+      "away_team": "Cape Verde",
+      "score": {
+        "ft": [
+          1,
+          1
+        ],
+        "ht": [
+          1,
+          0
+        ],
+        "et": [
+          3,
+          2
+        ],
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 87,
+      "date": "2026-07-03",
+      "time": "20:30 UTC-5",
+      "home_team": "Colombia",
+      "away_team": "Ghana",
+      "score": {
+        "ft": [
+          1,
+          0
+        ],
+        "ht": [
+          1,
+          0
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 88,
+      "date": "2026-07-03",
+      "time": "13:00 UTC-5",
+      "home_team": "Australia",
+      "away_team": "Egypt",
+      "score": {
+        "ft": [
+          1,
+          1
+        ],
+        "ht": [
+          0,
+          1
+        ],
+        "et": [
+          1,
+          1
+        ],
+        "p": [
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "source_match_number": 89,
+      "date": "2026-07-04",
+      "time": "17:00 UTC-4",
+      "home_team": "Paraguay",
+      "away_team": "France",
+      "score": {
+        "ft": [
+          0,
+          1
+        ],
+        "ht": [
+          0,
+          0
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 90,
+      "date": "2026-07-04",
+      "time": "12:00 UTC-5",
+      "home_team": "Canada",
+      "away_team": "Morocco",
+      "score": {
+        "ft": [
+          0,
+          3
+        ],
+        "ht": [
+          0,
+          0
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 91,
+      "date": "2026-07-05",
+      "time": "16:00 UTC-4",
+      "home_team": "Brazil",
+      "away_team": "Norway",
+      "score": {
+        "ft": [
+          1,
+          2
+        ],
+        "ht": [
+          0,
+          0
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 92,
+      "date": "2026-07-05",
+      "time": "18:00 UTC-6",
+      "home_team": "Mexico",
+      "away_team": "England",
+      "score": {
+        "ft": [
+          2,
+          3
+        ],
+        "ht": [
+          1,
+          2
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 93,
+      "date": "2026-07-06",
+      "time": "14:00 UTC-5",
+      "home_team": "Portugal",
+      "away_team": "Spain",
+      "score": {
+        "ft": [
+          0,
+          1
+        ],
+        "ht": [
+          0,
+          0
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 94,
+      "date": "2026-07-06",
+      "time": "17:00 UTC-7",
+      "home_team": "USA",
+      "away_team": "Belgium",
+      "score": {
+        "ft": [
+          1,
+          4
+        ],
+        "ht": [
+          1,
+          2
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 95,
+      "date": "2026-07-07",
+      "time": "12:00 UTC-4",
+      "home_team": "Argentina",
+      "away_team": "Egypt",
+      "score": {
+        "ft": [
+          3,
+          2
+        ],
+        "ht": [
+          0,
+          1
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 96,
+      "date": "2026-07-07",
+      "time": "13:00 UTC-7",
+      "home_team": "Switzerland",
+      "away_team": "Colombia",
+      "score": {
+        "ft": [
+          0,
+          0
+        ],
+        "ht": [
+          0,
+          0
+        ],
+        "et": [
+          0,
+          0
+        ],
+        "p": [
+          4,
+          3
+        ]
+      }
+    },
+    {
+      "source_match_number": 97,
+      "date": "2026-07-09",
+      "time": "16:00 UTC-4",
+      "home_team": "France",
+      "away_team": "Morocco",
+      "score": {
+        "ft": [
+          2,
+          0
+        ],
+        "ht": [
+          0,
+          0
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 98,
+      "date": "2026-07-10",
+      "time": "12:00 UTC-7",
+      "home_team": "Spain",
+      "away_team": "Belgium",
+      "score": {
+        "ft": [
+          2,
+          1
+        ],
+        "ht": [
+          1,
+          1
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 99,
+      "date": "2026-07-11",
+      "time": "17:00 UTC-4",
+      "home_team": "Norway",
+      "away_team": "England",
+      "score": {
+        "ft": [
+          1,
+          1
+        ],
+        "ht": [
+          1,
+          1
+        ],
+        "et": [
+          1,
+          2
+        ],
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 100,
+      "date": "2026-07-11",
+      "time": "20:00 UTC-5",
+      "home_team": "Argentina",
+      "away_team": "Switzerland",
+      "score": {
+        "ft": [
+          1,
+          1
+        ],
+        "ht": [
+          1,
+          0
+        ],
+        "et": [
+          3,
+          1
+        ],
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 101,
+      "date": "2026-07-14",
+      "time": "14:00 UTC-5",
+      "home_team": "France",
+      "away_team": "Spain",
+      "score": {
+        "ft": [
+          0,
+          2
+        ],
+        "ht": [
+          0,
+          1
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 102,
+      "date": "2026-07-15",
+      "time": "15:00 UTC-4",
+      "home_team": "England",
+      "away_team": "Argentina",
+      "score": {
+        "ft": [
+          1,
+          2
+        ],
+        "ht": [
+          0,
+          0
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 103,
+      "date": "2026-07-18",
+      "time": "17:00 UTC-4",
+      "home_team": "France",
+      "away_team": "England",
+      "score": {
+        "ft": [
+          4,
+          6
+        ],
+        "ht": [
+          0,
+          4
+        ],
+        "et": null,
+        "p": null
+      }
+    },
+    {
+      "source_match_number": 104,
+      "date": "2026-07-19",
+      "time": "15:00 UTC-4",
+      "home_team": "Spain",
+      "away_team": "Argentina",
+      "score": {
+        "ft": [
+          0,
+          0
+        ],
+        "ht": [
+          0,
+          0
+        ],
+        "et": [
+          1,
+          0
+        ],
+        "p": null
+      }
+    }
+  ]
+}
