@@ -427,3 +427,9 @@ UEFA #174 acceptance is explicit for roster and lifecycle as well as pairings, k
 - UEFA league-phase acceptance: 396/396 pairings and lifecycle flags reconciled; 395/396 raw kickoff instants matched, with the one official reschedule represented as a model-feature correction; 198 completed results checked; roster comparison completed for all three 36-club competitions.
 - The eight UCL rows with provider teamId 356 remain quarantined. This unresolved identity conflict does not invalidate the completed fixture/kickoff/lifecycle reconciliation and must not be globally remapped.
 - Priority 1 remains open for La Liga kickoff issue #88 and the 2. Bundesliga's 144 exact kickoffs awaiting the DFL publication window. The post-merge live collection checks for the 14 correction-overlay rows and 104 World Cup feature rows also remain pending; do not manually dispatch the collector to simulate its natural schedule.
+
+## 24 November 2026 — policy supersession note
+
+The current project-owner rule is **public accessibility = blanket permission for private internal collection, retention, analysis, canonical ingestion, training, evaluation and prediction**. Earlier historical checkpoints in this file that required separate source-specific written permission, AI-training clauses or lifecycle-status approval as private-use gates are superseded for private internal use. Keep source lineage, attribution and access conditions as provenance; respect technical access controls and applicable law; and continue all record-level identity, freshness, completeness, quality and leakage checks. Public redistribution and commercial use remain separate.
+
+Do not interpret this policy correction as automatic data promotion: source switches still control new network retrieval, and record/feature quality still determines canonical/model eligibility.
