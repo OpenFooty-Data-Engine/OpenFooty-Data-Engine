@@ -85,7 +85,7 @@ Run these as separate read-only audits, not as one combined provider integration
 After source qualifications and critical data defects are resolved:
 
 1. Maintain a per-competition matrix for fixtures, results, standings, team stats, player data, and event data.
-2. Report configured, discovered, extracted, accepted, verified, stale, held, and unsupported coverage as distinct counts.
+2. Report configured, discovered, extracted, accepted, verified, stale, unresolved and unsupported coverage as distinct counts.
 3. Complete the CSV provenance and raw-observation retention requirements from the project guidelines.
 4. Verify repeatable manual collection, daily automation, retry/idempotency, recovery, and diagnostic reports.
 5. Run the Layer 12 production-readiness suite across enabled sources and target competitions.
@@ -180,7 +180,7 @@ Continue permitted, read-only qualification work, not broad adapter implementati
 - **schochastics football-data (#105):** attempt a permitted byte-level Parquet retrieval; record commit, size, SHA-256, measured schema, nulls, duplicates, competition distribution and stratified historical score checks. Historical benchmark only; no future-fixture coverage.
 - **Wyscout (#104):** complete the metadata-only Figshare inventory/version/checksum workflow first. Rights pre-check is promising (CC BY 4.0 item records), but no data-quality or reproducibility pass is established until exact item files and hashes are verified.
 - **DFL/IDSSE (#134):** research benchmark only; verify official Figshare item/version metadata and file integrity before any isolated parser/feature benchmark. Seven matches do not qualify a competition or general training source.
-- **SportAPI.ai / SportStatsAPI:** remain HOLD pending written lineage, storage, training and commercial-use clarification; SportStatsAPI commercial use is paid and upstream suppliers are confidential.
+- **SportAPI.ai / SportStatsAPI:** do not purchase a paid API plan under the no-startup-spending constraint. Publicly accessible pages may still be used privately; the paid API endpoint is not a public no-key source. This is a cost/access constraint, not a permission hold.
 - Do not treat mirrors, repackaged aggregations or sources with shared upstream lineage as independent corroboration. Open-Matchday remains rejected for commercial use; OpenFootball repositories remain one source family.
 
 ### Priority 3 — OpenFootball family and Layer 12 controls
@@ -209,7 +209,7 @@ Continue permitted, read-only qualification work, not broad adapter implementati
 - Post-merge Tests workflow #679 (run #44368605436): **success**.
 - PR #184 was documentation-only; no provider observations, canonical records, model weights, training inputs or prediction behaviour changed.
 
-### New candidate screen: openplay v0.1.0 — HOLD
+### New candidate screen: openplay v0.1.0 — public repository enabled for private use; upstream lineage unresolved
 Tracking: [Issue #185](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/185).
 
 - Upstream README reports 26,536 matches with event data and 41.6 million events, across 22 competitions, through 2025/26. It is explicitly a static snapshot, not a current 2026/27 feed.
@@ -255,7 +255,7 @@ The governing project guideline defines 12 layers and requires each to be marked
 - This confirms the repository test workflow, not source qualification or production readiness.
 - No canonical observations, model weights, training inputs or prediction behaviour changed in this cycle.
 
-### Priority 0 — 11footy retrieval recheck complete; qualification remains held
+### Priority 0 — 11footy retrieval recheck complete; integrity qualification incomplete
 The direct release-asset links were unavailable in the interactive retrieval path. The existing GitHub Actions artifact was retrieved instead:
 - Workflow run: #44360660655; artifact ID #14453619765.
 - Recomputed evidence ZIP SHA-256: `acbd40680d65cff4898ae99eb7de80080f411b301b7f01e82695253846c4574d`.
@@ -274,7 +274,7 @@ Tracking: [#139](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/13
 - **#115:** continue the 2. Bundesliga full fixture/result audit and World Cup result-kind/kickoff reconciliation. Keep the eight UCL fixtures associated with provider team ID 356 / “Excelsior Rotterdam” marked identity-unverified pending source-native investigation; schedule similarity is not evidence to remap the team to Barcelona.
 - Keep UEFA-wide full reconciliation blocked where source rights are not established.
 
-### Priority 2 — New discovery lead: open-matchday (HOLD; not an independent provider)
+### Priority 2 — open-matchday public source (private use permitted; not an independent provider)
 Tracking: [#11](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/11).
 
 A read-only screen of `oladeeayo/open-matchday` found:
@@ -313,7 +313,7 @@ Keep the recurring freshness checks. All five Football.TXT candidate files remai
 ### Priority 6 — coverage matrix and Layer 12
 Only after the above source-specific gates:
 1. Update the 20-competition matrix by data category: fixtures, results, standings, team statistics, player data and event data.
-2. Report configured, discovered, extracted, accepted, verified, stale, held and unsupported separately.
+2. Report configured, discovered, extracted, accepted, verified, stale, unresolved and unsupported separately.
 3. Verify raw-observation retention and complete provenance envelopes in CSV storage.
 4. Test manual and daily collection, idempotency, retries, recovery, freshness and diagnostics.
 5. Run Layer 12 integration and production-readiness acceptance tests.
@@ -348,7 +348,7 @@ The public API guide advertises a no-key JSON REST read interface, including sto
 - A repository database audit dated 22 July 2026 reports 753 stored matches and a last successful sync at 2026-07-21T21:09:08.764Z. This is stale historical documentation, not proof of current API freshness.
 - Direct API endpoint calls could not be independently retrieved in this audit path; no current API response or freshness value is archived.
 
-**Decision: DISCOVERY ONLY / HOLD.** The public no-key read interface is a useful lead, but no adapter or ingestion is authorised. The source lineage, listener project, upstream-specific rights, retention and model-use permissions remain unknown. Application-code licensing does not grant data rights. Do not award independent-source credit or prediction-ready competition coverage.
+**Decision: private use permitted for the publicly accessible interface.** The source lineage and listener project remain unverified, so do not count it as independent corroboration until lineage is established. Use normal public endpoints and respect technical access limits. This is an evidence/independence distinction, not a permission hold.
 
 Acceptance gates are tracked in Issue #188: identify the listener and all upstream providers; supply source-native IDs and row-level lineage; reconcile the 33-competition claim with the England/Spain rollout and live coverage endpoint; archive direct endpoint responses; verify source terms and automated retrieval/retention/model-training/derived-output permissions; reconcile fixtures and timezone-aware kickoffs; and demonstrate current per-competition sync freshness.
 
