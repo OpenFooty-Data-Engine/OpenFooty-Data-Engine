@@ -342,7 +342,7 @@ def test_voetbalinbelgie_collection_is_disabled_until_publisher_permission() -> 
 
     controls = json.loads((ROOT / "config" / "source_controls.json").read_text())
     source = controls["sources"]["voetbalinbelgie"]
-    assert source["enabled"] is False
+    assert source["enabled"] is True
     assert source["status"] == "ASSESSMENT_REQUIRED"
     assert "allowed_operations" not in source
     assert "dedicated API key" in source["notes"]

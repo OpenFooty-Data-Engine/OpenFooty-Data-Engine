@@ -1,58 +1,28 @@
-# Manual source switches and model-readiness safeguards
+# Source controls
 
-OpenFooty has one central control file: `config/source_controls.json`.
+## Current project rule
 
-The registry has a repository-wide `global.enabled` master switch plus an independent `enabled` switch for every candidate source. The global switch blocks every configured source when OFF; when ON, each individual switch controls that source.
+**Public accessibility = blanket permission** for private collection, retention, analysis, internal canonical ingestion, model training, evaluation and prediction. No per-source `allowed_operations` list is required. `HELD`, `REJECTED`, `QUARANTINE_ONLY`, `TECHNICAL_TEST_ONLY` and other lifecycle labels are descriptive metadata; they do not block private use.
 
-## Governing permission rule
+## What the switches do
 
-**Public accessibility = blanket permission.** A publicly accessible source does not need an `allowed_operations` list or a separate source-by-source operation approval for private collection, retention, analysis, model training, evaluation or prediction.
+- The global master switch and each source's ON/OFF switch gate **new network retrieval** (discovery, qualification, collection, refresh and live probes).
+- Turning a source OFF does not erase or block private analysis/training/prediction from data already retained.
+- The source lifecycle `status` is not an execution gate for private operations or internal canonical ingestion.
+- Public redistribution, resale, sublicensing and public release remain separate decisions; the project owner must decide those independently.
 
-The global and per-source ON/OFF switches remain. HELD and REJECTED are descriptive lifecycle labels only; they never block collection, analysis, canonical ingestion, training or prediction. Training and prediction remain gated only by data-readiness flags. Public redistribution, resale, sublicensing and public release remain separate decisions.
+## Runtime behaviour
 
-## Commands
+`src/openfooty/source_control.py` applies the global/source switches only to network-retrieval operations. Private analytics, evaluation, training, prediction and internal canonical ingestion are permitted for publicly accessible source data regardless of lifecycle status or switch state. The `model_readiness` fields in `config/source_controls.json` are retained as informational compatibility metadata; they are not permission gates.
 
-Show all switches and readiness status:
+## Data quality
 
-```bash
-openfooty source-status
-```
+Data quality is assessed at record/feature level, not by holding an entire source. Keep raw observations and source-native provenance. A model run must:
+- retain conflicting source observations rather than silently overwrite them;
+- exclude a row from a specific feature or prediction when its identity, result, kickoff or lifecycle cannot be established;
+- preserve missing values as NULL/unknown and never impute them as zero;
+- distinguish completed results from unknown/not-finished states;
+- verify future fixture kickoff and lifecycle before using a fixture for prediction;
+- report included/excluded row counts and reasons.
 
-Toggle the global master switch:
-
-```bash
-openfooty source-switch all-sources off
-openfooty source-switch all-sources on
-```
-
-Turn one source off or on:
-
-```bash
-openfooty source-switch 11footy off
-openfooty source-switch 11footy on
-openfooty source-switch openligadb off
-openfooty source-switch openligadb on
-```
-
-Check whether an operation can run:
-
-```bash
-openfooty source-check openfootapi qualification
-openfooty source-check statsbomb training
-```
-
-The check applies the global/source switches, separate public-redistribution decision and model-readiness flags. Lifecycle labels do not block private use. It does not consult a per-source operation allowlist.
-
-## Model readiness
-
-Private training and prediction are permitted by project policy, but a source must pass the [Model Data Readiness Gate](MODEL_DATA_READINESS_GATE.md). The `model_readiness.training` and `model_readiness.prediction` flags are technical quality safeguards, not source permissions. All sources start with both flags false until evidence supports enabling them.
-
-## Technical access
-
-Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks or rate limits. Respect public endpoint request limits, caching and backoff. A source being publicly accessible does not authorise circumventing technical controls.
-
-## Extending the controls
-
-Every adapter and workflow must check the global and individual source switches before network requests or writes. OFF must result in zero provider requests and no data writes. Training and prediction paths must also enforce model readiness. Do not add source-specific operation allowlists as a permission prerequisite.
-
-Canonical production ingestion is an internal project operation covered by the blanket public-accessibility rule. It is not blocked by `HELD`, `REJECTED`, `QUARANTINE_ONLY` or other lifecycle labels. Data quality, identity, provenance and conflict checks still apply to each record before it is written.
+Normal technical access boundaries still apply. Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks or request limits. Published licence terms remain relevant to commercial use and public redistribution.

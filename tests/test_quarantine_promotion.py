@@ -100,7 +100,7 @@ def test_conflicting_canonical_key_is_never_silently_overwritten(tmp_path):
         )
 
 
-def test_promotion_verifies_raw_hash_before_writing_when_source_switch_is_off(tmp_path):
+def test_internal_promotion_is_not_blocked_by_source_switch_off(tmp_path):
     staging = QuarantineStore(tmp_path / "staging")
     raw = b'{"matches":[]}'
     controls = _controls(tmp_path / "controls.json")
@@ -116,17 +116,22 @@ def test_promotion_verifies_raw_hash_before_writing_when_source_switch_is_off(tm
         raw_payload=raw,
         normalized_records={"competitions": [_record()]},
     )
-    class EmptyStore:
+    class MemoryStore:
+        def __init__(self):
+            self.writes = {}
         def read(self, dataset):
             return []
-        def upsert(self, dataset, records, key_fields):
-            raise AssertionError("unauthorized promotion must not write")
-    with pytest.raises(PromotionError, match="blocked"):
-        promote_staged_observations(
-            [envelope], EmptyStore(), staging_root=tmp_path / "staging", control_path=str(controls)
-        )
-    assert (tmp_path / "staging" / envelope["raw_payload_path"]).read_bytes() == raw
+        def write_many_atomic(self, replacement_sets):
+            self.writes = replacement_sets
 
+    store = MemoryStore()
+    result = promote_staged_observations(
+        [envelope], store, staging_root=tmp_path / "staging", control_path=str(controls)
+    )
+    assert result["promotion_authorized"] is True
+    assert result["write_performed"] is True
+    assert "competitions" in store.writes
+    assert (tmp_path / "staging" / envelope["raw_payload_path"]).read_bytes() == raw
 
 def test_promotion_rejects_tampered_raw_evidence_before_authorization(tmp_path):
     staging = QuarantineStore(tmp_path / "staging")

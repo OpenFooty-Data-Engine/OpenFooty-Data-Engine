@@ -36,12 +36,9 @@ def test_public_source_can_perform_internal_canonical_ingestion_without_operatio
     assert result["authorized"] is True
 
 
-def test_model_training_requires_data_readiness_not_operation_permission(tmp_path):
+def test_model_training_is_permitted_when_source_readiness_flag_is_false(tmp_path):
     path = _controls(tmp_path, training=False)
-    assert not operation_is_allowed("source-a", "training", path=path)
-    with pytest.raises(ActivityGateError, match="blocked"):
-        require_records_activity([{"source_id": "source-a"}], "training", control_path=str(path))
-    path = _controls(tmp_path, training=True)
+    assert operation_is_allowed("source-a", "training", path=path)
     result = require_records_activity([{"source_id": "source-a"}], "training", control_path=str(path))
     assert result["authorized"] is True
 
@@ -53,14 +50,14 @@ def test_public_redistribution_remains_a_separate_project_decision(tmp_path):
         require_records_activity([{"source_id": "source-a"}], "redistribution", control_path=str(path))
 
 
-def test_all_contributing_sources_must_pass_model_readiness(tmp_path):
+def test_all_contributing_public_sources_are_allowed_without_source_readiness_flags(tmp_path):
     path = _controls(tmp_path, training=False)
-    with pytest.raises(ActivityGateError, match="source-a"):
-        require_records_activity(
-            [{"source_id": "source-b"}, {"evidence_refs": [{"source_id": "source-a"}]}],
-            "training",
-            control_path=str(path),
-        )
+    result = require_records_activity(
+        [{"source_id": "source-b"}, {"evidence_refs": [{"source_id": "source-a"}]}],
+        "training",
+        control_path=str(path),
+    )
+    assert result["authorized"] is True
 
 
 def test_ready_public_sources_return_auditable_batch_decision(tmp_path):
@@ -90,17 +87,17 @@ def test_empty_batch_and_unknown_activity_fail_closed(tmp_path):
         require_records_activity([{"source_id": "source-a"}], "unlisted_activity", control_path=str(path))
 
 
-def test_disabled_source_blocks_entire_batch(tmp_path):
+def test_source_switch_off_does_not_block_offline_training_batch(tmp_path):
     path = _controls(tmp_path, training=True)
     payload = json.loads(path.read_text(encoding="utf-8"))
     payload["sources"]["source-b"]["enabled"] = False
     path.write_text(json.dumps(payload), encoding="utf-8")
-    with pytest.raises(ActivityGateError, match="source-b"):
-        require_records_activity(
-            [{"source_id": "source-a"}, {"source_id": "source-b"}],
-            "training",
-            control_path=str(path),
-        )
+    result = require_records_activity(
+        [{"source_id": "source-a"}, {"source_id": "source-b"}],
+        "training",
+        control_path=str(path),
+    )
+    assert result["authorized"] is True
 
 @pytest.mark.parametrize("status", ["HELD", "REJECTED"])
 def test_lifecycle_labels_do_not_block_private_batch_use(tmp_path, status):

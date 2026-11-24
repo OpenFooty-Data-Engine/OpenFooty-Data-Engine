@@ -1,60 +1,59 @@
 # Revised execution priorities
 
-> **Policy supersession — 24 November 2026:** Public accessibility = blanket permission for private collection, retention, analysis, model training, evaluation and prediction, including sources historically labelled HELD or REJECTED. Earlier rights-approval steps in this historical queue are superseded where they concern private project use only. Keep source switches, technical-access boundaries, data-quality/provenance checks and separate public-redistribution decisions. Do not add source-operation allowlists or status-based private-use holds.
+> **Current queue as of 24 November 2026:** Priority 0 (11footy private-use qualification) is complete for the validated EPL slice. **Priority 1 — OpenLigaDB integrity defects** is now active. Historical checkpoints below remain for audit history; this top-level queue governs current work.
 
-> **Current queue:** The dated [Immediate execution priorities — 2026-11-18](IMMEDIATE_EXECUTION_PRIORITIES_2026-11-18.md) is the active operational order. It supersedes earlier checkpoint queues below where priorities or evidence states differ. Historical checkpoints are retained for audit history; do not treat an older checkpoint as the current state.
+**Status:** Approved current execution order.  
+**Baseline:** `PROJECT_GUIDELINES.md` and the 12-layer roadmap.  
+**Last reviewed:** 2026-11-24.
 
-**Status:** Approved execution order for the next OpenFooty Data Engine milestone sequence.  
-**Baseline:** `PROJECT_GUIDELINES.md` and the 12-layer roadmap remain the governing engineering baseline. The revised non-commercial research policy governs source selection and intended use.  
-**Last reviewed:** 2026-11-18.
+## Current project rule
+
+**Public accessibility = blanket permission** for private collection, retention, analysis, canonical ingestion, model training, evaluation and prediction. No per-source operation allowlist is required, and HELD/REJECTED/TECHNICAL_TEST_ONLY lifecycle labels do not block private use. Global/per-source ON/OFF switches gate new network retrieval only; they do not block offline use of retained data. Normal technical access boundaries and request limits must be respected. Data quality is handled at record/feature level: preserve missing values and uncertainty, and exclude only records that fail the specific operation's minimum data requirements. Public redistribution and commercial use remain separate from this private-use rule.
 
 ## Execution principles
 
-1. Accuracy before quantity; evidence before verification.
-2. A source is not approved because it is public, free, downloadable, or labelled open.
-3. Keep discovery, technical qualification, legal/rights qualification, independent reconciliation, and production approval as separate states.
-4. Preserve publisher-native observations and hashes; never overwrite conflicts or infer missing values.
-5. Keep unverified data quarantined. No canonical promotion, model training, prediction input, or coverage credit before the relevant gates pass.
-6. No paid football API keys, prohibited scraping, access-control bypass, or unapproved external contact.
-7. Work in small auditable increments. Every milestone produces a GitHub-accessible evidence report and updates the relevant issue.
+1. Accuracy before quantity; preserve source-native evidence and conflicts.
+2. Do not infer missing values, fixture statuses, timezones, or upstream provenance.
+3. Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, rate limits or other technical restrictions.
+4. Keep data layers distinct; do not merge or double-count report/feed, summary/play-by-play, or tracked/commentary layers.
+5. Keep personal-data-heavy fields out of initial model features unless a separate purpose/privacy review supports them.
+6. Retain hashes, timestamps, parser versions, denominators, exceptions and GitHub-accessible reports.
+7. Preserve the model's agreed weights; evaluate calibration before changing them.
 
-## Priority 0 — Finish the bounded 11footy EPL qualification
+## Priority 0 — 11footy EPL private-use qualification
 
-**Tracking issue:** [#139](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/139)  
-**Current state:** Discovery and documentation controls are in place; independent integrity, upstream-rights, reconciliation, and release-freshness gates remain open.
+**Tracking issue:** [#139](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/139)  
+**Status: COMPLETE for private model use**
 
-Sequence:
+Evidence is recorded in [the 24 November qualification report](../diagnostics/11footy_release_qualification_2026-11-24.md) and machine-readable report.
 
-1. Obtain the exact `england.premier-league.csv.zip`, `SHA256SUMS`, and `SHA256SUMS.sig` bytes for release `11footy-2026-11-10`.
-2. Independently authenticate the signing-key fingerprint; do not trust a key solely because it appears in a repository controlled by the same publisher.
-3. Verify the detached signature and recompute the ZIP hash against the authenticated manifest. Preserve a verification transcript and exact asset metadata.
-4. Inspect the bounded EPL dataset: schema, row counts, date range, nulls, duplicate keys, relationships, fixture/result status, score consistency, event chronology, and layer-specific distributions.
-5. Preserve report/feed, summary/play-by-play/correction, tracked/commentary, and publisher xG as separate source-native layers.
-6. Obtain written, layer-by-layer upstream provenance and intended-use/redistribution clarification, including model training, evaluation, and publication of derived predictions.
-7. Reconcile stratified EPL samples against independent sources whose access and reuse terms permit comparison.
-8. Verify a later release and correction history before claiming ongoing freshness.
+- Exact EPL archive, manifest and detached signature downloaded. The selected 33,832,010-byte ZIP hash matches both the publisher manifest and GitHub release digest; ZIP CRC passed.
+- 26 CSV tables; 9,880 matches across 26 seasons; 45 teams; 596,014 match events; 176,556 shots; 36,076 team-statistics rows.
+- No duplicate match IDs/natural keys, malformed CSV rows, invalid UTC kickoffs or missing critical match fields. Seven tested match-ID foreign-key relationships had zero orphans.
+- Current 2026/27 EPL slice: 380 matches (100 played, 280 scheduled). All 380 pairings match OpenLigaDB; all 100 played kickoffs match; 99/100 scores match. The one OpenLigaDB score conflict (Bournemouth 2-2 Brentford versus 2-1) is resolved by the official Premier League page in favour of 2-2.
+- Eleven upcoming fixtures for 23–29 November matched the official Premier League pairings and GMT kickoffs 11/11.
+- All configured publicly accessible sources are enabled for private model use; source switches gate network retrieval only, and model-readiness fields are informational compatibility metadata rather than permission gates. 11footy's validated EPL slice is available for private model use; lifecycle labels are not permission holds.
 
-**Gate:** No 11footy ingestion, canonical promotion, training, prediction, or competition-coverage credit until each applicable gate has retained evidence. Exclude player absences and other personal-data-heavy fields from the initial audit.
+**Recorded limitations, not private-use holds:** the signing key identity is not independently authenticated; two release assets (`track-record.csv.gz`, `track-record.db`) are absent from the checksum manifest; upstream table/layer lineage is unknown; only one release is available; nine scheduled rows are past-dated and 21 future kickoff instants differ from OpenLigaDB. The publisher's CC BY-NC 4.0 licence remains non-commercial. Exclude `player_absences` and personal-data-heavy tables from the initial model feature set. A bounded archive parser is still an implementation task; no model weights were changed and no training/prediction run was performed by the qualification workflow.
 
-**External dependency:** The exact release ZIP, manifest, and detached signature must be available for byte-level verification. If they cannot be obtained through the execution environment, request those files rather than claiming the audit passed. Do not contact the publisher or open an external support request without authorization.
+## Priority 1 — Resolve OpenLigaDB integrity defects
 
-## Priority 1 — Resolve known OpenLigaDB integrity defects
+**Tracking issues:** [#77](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/77), [#88](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/88), [#115](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/115)
 
-**Tracking issues:** [#77](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/77), [#88](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/88), [#115](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/115)
-
-1. **#77 — La Liga contamination and match 85382 event discrepancy.** Preserve all 380 observations as quarantined; investigate the 140 out-of-roster records and the goal-event mismatch; request provider explanation/correction through permitted channels; do not infer cause.
+1. **#77 — La Liga contamination and match 85382 event discrepancy.** Preserve all observations and conflicts; investigate the 140 out-of-roster records and the goal-event mismatch. Use publicly accessible observations for private analysis; no source-level status hold applies.
 2. **#88 — Official kickoff reconciliation.** Resolve all 240 clean ordered-pairing kickoff instants with explicit locale/time-zone evidence. Do not infer UTC from a displayed clock time.
-3. **#115 — Expanded competition reconciliation.** Audit roster, fixtures, kickoff, and score evidence for each target competition; report validated, partial, held, and unsupported separately.
+3. **#115 — Expanded competition reconciliation.** Audit roster, fixtures, kickoff, score and lifecycle evidence competition by competition. Add the newly observed Premier League score conflict for match 58120 (OpenLigaDB 2-1 versus 11footy 2-2; official Premier League confirms 2-2), the 32 past-dated not-finished UCL rows, and 10 past/current not-finished Premier League rows.
+4. **Current OpenLigaDB snapshot:** 1,276 rows across six competitions; 424 completed and 852 lifecycle-unknown; 810 future-kickoff candidates; zero duplicate source IDs or natural keys. The UCL endpoint has zero future candidates. Do not treat `matchIsFinished=false` as proof of scheduled status.
 
-**Gate:** No unresolved conflicting score or ambiguous team/fixture identity in any competition called validated. Score, kickoff, identity, freshness, and legal/access qualification remain separate gates.
+**Acceptance:** preserve conflicting source observations, correct or annotate confirmed errors, and make each row's identity, score, kickoff and lifecycle uncertainty explicit. A source is not held because of a lifecycle label; individual uncertain rows must not be represented as confirmed facts.
 
 ## Priority 2 — Qualify the next independent no-key source
 
 **Tracking issue:** [#11](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/11)
 
-Complete the source's permission and provenance screen, inspect real endpoint/data coverage, run a low-volume read-only probe only when permitted, and reconcile a sample independently. Distinguish a genuinely independent provider from another mirror or repository in an existing source family.
+Inspect real endpoint/data coverage, source identity, freshness, rate limits and row-level lineage; run bounded collection through normal public access paths and reconcile a sample. Public accessibility already grants private-use permission; no separate source-by-source permission approval is required solely for private model use. Distinguish a genuinely independent provider from another mirror or repository in an existing source family.
 
-**Gate:** Do not build a production adapter or award independent corroboration until permission, stable identity, useful coverage, freshness, and data quality are evidenced.
+**Gate:** Do not claim independent corroboration or award coverage credit until stable identity, useful coverage, freshness and data quality are evidenced. This is an evidence-quality distinction, not a private-use permission hold.
 
 ## Priority 3 — Expand the existing CC0 catalogue without overstating independence
 

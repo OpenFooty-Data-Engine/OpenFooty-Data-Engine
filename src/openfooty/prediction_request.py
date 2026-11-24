@@ -101,9 +101,9 @@ def build_preflight_response(
                 "status": state["status"],
                 "collection_allowed": collection_allowed,
                 "prediction_allowed": prediction_allowed,
-                "eligible": collection_allowed and prediction_allowed,
+                "eligible": prediction_allowed,
             }
-            if collection_allowed and prediction_allowed:
+            if prediction_allowed:
                 eligible_sources.append(source_id)
         except (KeyError, ValueError) as error:
             source_gate_results[source_id] = {
@@ -113,13 +113,13 @@ def build_preflight_response(
                 "eligible": False,
                 "reason": str(error),
             }
-    ready = enabled and collection and handler and authorized and bool(eligible_sources)
+    ready = enabled and authorized and bool(eligible_sources)
     stamp = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
     return {
         "schema_version": 1,
         "request_id": request["request_id"],
         "generated_at_utc": stamp.isoformat(timespec="seconds").replace("+00:00", "Z"),
-        "request_status": "READY_FOR_QUALIFIED_COLLECTION" if ready else "BLOCKED_NOT_PREDICTION_READY",
+        "request_status": "READY_FOR_STORED_DATA_PREDICTION" if ready else "BLOCKED_NOT_PREDICTION_READY",
         "fixture_request": request,
         "integration_gates": {
             "integration_enabled": enabled,
@@ -135,7 +135,7 @@ def build_preflight_response(
         "data_returned": False,
         "prediction_ready": False,
         "provider_requests_attempted": 0,
-        "next_action": "Complete source qualification and implement the targeted collector before enabling this request path."
+        "next_action": "Implement stored-fixture lookup and prediction execution. On-demand collection is optional and may run only when selected fixture data is missing and the relevant source switch is ON."
     }
 
 

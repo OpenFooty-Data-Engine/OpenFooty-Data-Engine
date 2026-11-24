@@ -10,7 +10,7 @@ def valid_request():
             "away_team": "Chelsea", "kickoff_date": "2026-12-01"}
 
 
-def test_valid_current_season_request_is_blocked_without_collection():
+def test_valid_current_season_request_is_blocked_without_collection_handler():
     request = validate_request(valid_request())
     response = build_preflight_response(request, now=datetime(2026, 11, 23, tzinfo=timezone.utc))
     assert response["request_status"] == "BLOCKED_NOT_PREDICTION_READY"
@@ -18,7 +18,7 @@ def test_valid_current_season_request_is_blocked_without_collection():
     assert response["data_returned"] is False
     assert response["prediction_ready"] is False
     assert response["provider_requests_attempted"] == 0
-    assert response["integration_gates"]["eligible_sources"] == []
+    assert "11footy" in response["integration_gates"]["eligible_sources"]
 
 
 @pytest.mark.parametrize("changes", [
@@ -50,7 +50,7 @@ def test_integration_gate_remains_closed_even_if_collection_flag_is_set(tmp_path
     assert response["provider_requests_attempted"] == 0
 
 
-def test_preflight_blocks_collection_approved_source_from_prediction(tmp_path):
+def test_preflight_allows_private_prediction_for_public_source_status(tmp_path):
     request = validate_request(valid_request())
     integration = tmp_path / "integration.json"
     integration.write_text(json.dumps({
@@ -63,18 +63,18 @@ def test_preflight_blocks_collection_approved_source_from_prediction(tmp_path):
         "reason": "test",
     }))
     response = build_preflight_response(request, integration_path=integration)
-    assert response["request_status"] == "BLOCKED_NOT_PREDICTION_READY"
-    assert response["integration_gates"]["eligible_sources"] == []
+    assert response["request_status"] == "READY_FOR_STORED_DATA_PREDICTION"
+    assert response["integration_gates"]["eligible_sources"] == ["openfootball"]
     assert response["integration_gates"]["source_gate_results"]["openfootball"] == {
         "status": "COLLECTION_APPROVED",
         "collection_allowed": True,
-        "prediction_allowed": False,
-        "eligible": False,
+        "prediction_allowed": True,
+        "eligible": True,
     }
     assert response["provider_requests_attempted"] == 0
 
 
-def test_preflight_uses_blanket_permission_and_model_readiness(tmp_path):
+def test_preflight_uses_blanket_permission_even_when_readiness_flags_are_false(tmp_path):
     request = validate_request(valid_request())
     integration = tmp_path / "integration.json"
     integration.write_text(json.dumps({
@@ -96,14 +96,14 @@ def test_preflight_uses_blanket_permission_and_model_readiness(tmp_path):
                 "rights_status": "TEST",
                 "status": "DOWNSTREAM_USE_APPROVED",
                 "approved_use_scope": "prediction only",
-                "model_readiness": {"training": False, "prediction": True},
+                "model_readiness": {"training": False, "prediction": False},
             }
         },
     }))
     response = build_preflight_response(
         request, integration_path=integration, source_controls_path=controls
     )
-    assert response["request_status"] == "READY_FOR_QUALIFIED_COLLECTION"
+    assert response["request_status"] == "READY_FOR_STORED_DATA_PREDICTION"
     gate = response["integration_gates"]["source_gate_results"]["example"]
     assert gate["prediction_allowed"] is True
     assert gate["collection_allowed"] is True
@@ -111,7 +111,7 @@ def test_preflight_uses_blanket_permission_and_model_readiness(tmp_path):
     assert response["provider_requests_attempted"] == 0
 
 
-def test_preflight_accepts_public_source_after_model_readiness_passes(tmp_path):
+def test_preflight_accepts_public_source_even_when_model_readiness_flag_is_false(tmp_path):
     request = validate_request(valid_request())
     integration = tmp_path / "integration.json"
     integration.write_text(json.dumps({
@@ -140,9 +140,48 @@ def test_preflight_accepts_public_source_after_model_readiness_passes(tmp_path):
     response = build_preflight_response(
         request, integration_path=integration, source_controls_path=controls
     )
-    assert response["request_status"] == "READY_FOR_QUALIFIED_COLLECTION"
+    assert response["request_status"] == "READY_FOR_STORED_DATA_PREDICTION"
     assert response["integration_gates"]["eligible_sources"] == ["example"]
     assert response["integration_gates"]["source_gate_results"]["example"]["eligible"] is True
     assert response["collection_started"] is False
     assert response["prediction_ready"] is False
     assert response["provider_requests_attempted"] == 0
+
+def test_stored_data_prediction_does_not_require_on_demand_collection(tmp_path):
+    request = validate_request(valid_request())
+    integration = tmp_path / "integration.json"
+    integration.write_text(json.dumps({
+        "schema_version": 1,
+        "integration_enabled": True,
+        "on_demand_collection_enabled": False,
+        "collection_handler_implemented": False,
+        "prediction_use_authorized": True,
+        "eligible_sources": ["example"],
+        "reason": "stored fixture data is already available",
+    }))
+    controls = tmp_path / "source_controls.json"
+    controls.write_text(json.dumps({
+        "schema_version": 1,
+        "global": {"enabled": False},
+        "sources": {
+            "example": {
+                "enabled": False,
+                "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER",
+                "status": "HELD",
+                "approved_use_scope": "private use",
+                "model_readiness": {"training": False, "prediction": False},
+            }
+        },
+    }))
+    response = build_preflight_response(
+        request, integration_path=integration, source_controls_path=controls
+    )
+    assert response["request_status"] == "READY_FOR_STORED_DATA_PREDICTION"
+    assert response["integration_gates"]["source_gate_results"]["example"] == {
+        "status": "HELD",
+        "collection_allowed": False,
+        "prediction_allowed": True,
+        "eligible": True,
+    }
+    assert response["provider_requests_attempted"] == 0
+    assert response["collection_started"] is False
