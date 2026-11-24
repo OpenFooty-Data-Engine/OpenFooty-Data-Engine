@@ -646,7 +646,7 @@
     "caf_afcon_2027": {
       "enabled": true,
       "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER",
-      "notes": "CAF has published the 2027 AFCON qualifying schedule and reported that six teams qualified after Matchday 4 on 18 November 2026; together with the three automatic co-host qualifiers, nine finalists are confirmed. The 24-team finals are scheduled for 19 June–17 July 2027. The reviewed CAF publications provide qualifier fixtures, not a finals tournament match schedule. Discovery only; no finals fixture collection or model use is approved.\n24 November 2026 project-owner instruction: public accessibility = blanket permission for private use. Previous rights/status note retained as historical metadata: QUALIFIER_REFERENCE_ONLY; FINALS_FIXTURES_AND_REUSE_RIGHTS_UNRESOLVED. Source switches gate new network retrieval only; offline model use is permitted. Use normal public access paths, respect technical limits, and preserve record-level uncertainty.",
+      "notes": "CAF's official 18 November 2026 report confirms six new qualifiers after Matchday 4 (Benin, Burkina Faso, Cameroon, Mali, Morocco and Senegal), joining automatic co-host qualifiers Kenya, Tanzania and Uganda: nine of 24 finalists are confirmed. The 24-team finals are scheduled for 19 June–17 July 2027. Qualifying Matchdays 5 and 6 are scheduled for 22–30 March 2027. The reviewed official CAF publications provide qualifier fixtures and tournament dates, but not the final tournament's match-by-match schedule, venue allocation or kickoff times. 24 November 2026 project-owner rule: public accessibility = blanket permission for private use; lifecycle labels do not block private use. Preserve qualifiers separately from finals and do not invent final fixtures.",
       "status": "DISCOVERED",
       "approved_use_scope": "Private collection, retention, analysis, internal canonical ingestion, model training, evaluation and prediction are permitted for publicly accessible data under the project-owner blanket-permission rule. Lifecycle labels and per-source operation allowlists do not block private use. Preserve source-native evidence and apply row/feature-level quality checks; public redistribution and commercial use remain separate.",
       "source_register": {
@@ -657,19 +657,20 @@
           "qualifying_fixtures"
         ],
         "competitions_covered": [
-          "2027 Africa Cup of Nations qualifiers; six additional teams confirmed after Matchday 4 on 18 November 2026, plus three automatic co-hosts; finals match schedule not published in reviewed evidence"
+          "AFCON PAMOJA 2027 qualifiers; nine of 24 finalists confirmed after Matchday 4 on 18 November 2026 (three automatic co-hosts plus six qualified teams); finals scheduled 19 June–17 July 2027; final match-by-match schedule not published in reviewed CAF evidence"
         ],
         "access_method": "Manual review of CAF public qualifier announcements; no automated extraction.",
         "public_access_evidence": [
-          "https://www.cafonline.com/afcon2025/news/road-to-afcon-2027-totalenergies-caf-afcon-pamoja-2027-qualifiers-take-centre-stage-as-matchdays-1-and-2-kick-off/",
+          "https://www.cafonline.com/afcon2025/news/road-to-east-africa-caf-announces-kick-off-final-and-qualifiers-dates-for-the-totalenergies-caf-africa-cup-of-nations-pamoja-2027/",
           "https://www.cafonline.com/afcon/news/six-nations-book-totalenergies-caf-afcon-pamoja-2027-places-as-matchday-4-concludes/",
-          "https://www.cafonline.com/afcon2025/news/everything-you-need-to-know-about-totalenergies-caf-africa-cup-of-nations-pamoja-2027/"
+          "https://www.cafonline.com/afcon2025/news/everything-you-need-to-know-about-totalenergies-caf-africa-cup-of-nations-pamoja-2027/",
+          "https://www.cafonline.com/afcon/news/"
         ],
-        "retrieval_date": "2026-11-23",
+        "retrieval_date": "2026-11-24",
         "reviewer": null,
-        "review_date": "2026-11-23",
-        "next_review_trigger": "After CAF publishes the finals tournament draw and match schedule, and the applicable terms/licence have been reviewed for the proposed collection and retention.",
-        "raw_evidence_location": null,
+        "review_date": "2026-11-24",
+        "next_review_trigger": "After CAF publishes the final-tournament draw and match-by-match schedule with official dates, kickoff times and venues; continue monitoring official CAF news and schedule pages in the meantime.",
+        "raw_evidence_location": "diagnostics/caf_afcon_2027_official_status_2026-11-24.json",
         "retrieval_timestamp_utc": null,
         "payload_sha256": null
       },
@@ -876,6 +877,46 @@
         "review_date": "2026-11-23",
         "next_review_trigger": "Daily capture; verify raw hashes, manifest freshness, duplicate keys, kickoff changes and official SPL reconciliation.",
         "raw_evidence_location": "Private GitHub Actions quarantine artifact; diagnostics/spl_fantasy_mirror_qualification_2026-11-23.json",
+        "retrieval_timestamp_utc": null,
+        "payload_sha256": null
+      },
+      "model_readiness": {
+        "training": true,
+        "prediction": true
+      }
+    },
+    "fifa-world-cup-2026": {
+      "enabled": true,
+      "status": "DISCOVERED",
+      "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER",
+      "notes": "FIFA's official 16 July 2026 match-schedule PDF (version 31) lists all 104 match numbers, teams, venues and kickoff times; all kickoff times are Eastern Time (ET). FIFA's official tournament results page states that 48 teams played 104 matches from 11 June to 19 July 2026 and records Spain's 1–0 AET final win over Argentina. The existing OpenLigaDB 104-match feed has been reconciled against the OpenFootball CC0 reference, but a direct 104-row comparison against FIFA's official schedule/results has not yet been completed. This source is an official historical schedule/results reference, not a future-fixture feed. 24 November 2026 project-owner rule: public accessibility = blanket permission for private use; lifecycle labels do not block private use. Use ordinary public access paths and preserve row-level uncertainty.",
+      "approved_use_scope": "Private collection, retention, analysis, internal canonical ingestion, model training, evaluation and prediction are permitted for publicly accessible data under the project-owner blanket-permission rule. Lifecycle labels and per-source operation allowlists do not block private use. Preserve source-native evidence and apply row/feature-level quality checks; public redistribution and commercial use remain separate.",
+      "source_register": {
+        "source_family": "FIFA official World Cup schedule and results",
+        "publisher_operator": "Fédération Internationale de Football Association (FIFA)",
+        "canonical_source_url": "https://www.fifa.com/en/articles/match-schedule-fixtures-results-teams-stadiums",
+        "data_categories": [
+          "fixtures",
+          "results",
+          "teams",
+          "venues",
+          "kickoff_times"
+        ],
+        "competitions_covered": [
+          "FIFA World Cup 2026; 48 teams; 104 matches; tournament completed 11 June–19 July 2026"
+        ],
+        "access_method": "Public FIFA schedule/results page and official one-page match-schedule PDF; manual public retrieval; no account, API key or authentication.",
+        "public_access_evidence": [
+          "https://www.fifa.com/en/articles/match-schedule-fixtures-results-teams-stadiums",
+          "https://digitalhub.fifa.com/asset/4b5d4417-3343-4732-9cdf-14b6662af407/FWC26-Match-Schedule_English.pdf",
+          "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/match-schedule-fixtures-results-teams-stadiums",
+          "https://www.fifa.com/en/tournaments/mens/worldcup/2026/articles/knockout-stage-match-schedule-bracket"
+        ],
+        "retrieval_date": "2026-11-24",
+        "reviewer": null,
+        "review_date": "2026-11-24",
+        "next_review_trigger": "After a reproducible extraction of the 104 official fixtures/results and a row-level reconciliation against the existing OpenLigaDB and OpenFootball 104-match records; preserve ET as the source time basis and convert only with exact venue-local timezone evidence.",
+        "raw_evidence_location": "diagnostics/fifa_world_cup_2026_official_source_audit_2026-11-24.json",
         "retrieval_timestamp_utc": null,
         "payload_sha256": null
       },
