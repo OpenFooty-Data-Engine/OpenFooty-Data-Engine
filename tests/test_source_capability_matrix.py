@@ -152,14 +152,14 @@ def test_open_matchday_is_enabled_for_quarantine_collection_under_public_access_
     assert "allowed_operations" not in configured
     assert operation_is_allowed("open-matchday", "quarantine_collection", path=CONTROLS_PATH)
     assert operation_is_allowed("open-matchday", "collection", path=CONTROLS_PATH)
-    assert configured["rights_status"] == "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER; MODEL_READINESS_PENDING"
+    assert configured["rights_status"] == "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER"
     assert len(configured["source_register"]["competitions_covered"]) == 17
     assert len(observed["observed_evidence"]["quarantine_allowlist"]["allowlisted_fixture_paths"]) == 17
     assert "2026/27 Saudi Pro League" not in configured["source_register"]["competitions_covered"]
     assert observed["observed_evidence"]["quarantine_allowlist"]["configured_target_competition_count"] == 17
     assert observed["implementation"]["canonical_ingestion"] is False
-    assert observed["model_use"]["training"] == "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS"
-    assert observed["model_use"]["prediction"] == "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS"
+    assert observed["model_use"]["training"] == "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED"
+    assert observed["model_use"]["prediction"] == "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED"
 
 
 def test_saudi_and_afcon_sources_keep_their_current_operation_gates():
@@ -174,9 +174,9 @@ def test_saudi_and_afcon_sources_keep_their_current_operation_gates():
     assert saudi["status"] == "HELD"
     assert "allowed_operations" not in saudi
     assert saudi_matrix["implementation"]["canonical_ingestion"] is False
-    assert saudi_matrix["model_use"]["prediction"] == "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS"
+    assert saudi_matrix["model_use"]["prediction"] == "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED"
     assert caf["enabled"] is True
     assert caf["status"] == "DISCOVERED"
     assert "allowed_operations" not in caf
     assert caf_matrix["implementation"]["canonical_ingestion"] is False
-    assert caf_matrix["model_use"]["prediction"] == "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS"
+    assert caf_matrix["model_use"]["prediction"] == "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED"
