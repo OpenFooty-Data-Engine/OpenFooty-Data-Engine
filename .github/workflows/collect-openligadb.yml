@@ -32,12 +32,10 @@ jobs:
           print("OpenLigaDB source switch: " + ("ON" if enabled else "OFF"))
           PY
       - name: Set up Python
-        if: steps.source_gate.outputs.enabled == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Install OpenFooty
-        if: steps.source_gate.outputs.enabled == 'true'
         run: python -m pip install -e .
       - name: Restore previous OpenLigaDB fixture snapshot
         if: steps.source_gate.outputs.enabled == 'true'
@@ -77,7 +75,6 @@ jobs:
       - name: Record retired source skip
         if: steps.source_gate.outputs.enabled != 'true'
         run: |
-          python -m pip install -e .
           python -m openfooty.source_skip_records --source-id openligadb --operation quarantine_collection
           echo "status=SKIPPED_SOURCE_SWITCH_OFF; OpenLigaDB is retired for new collection." >> "$GITHUB_STEP_SUMMARY"
       - name: Upload raw and normalized quarantine snapshot
