@@ -5,12 +5,12 @@
   "generated_at_utc": "2026-11-24",
   "baseline_ref": "main",
   "baseline_commit": "e4d1bbd76b28b8e04c5ee994c503ff059eea35aa",
-  "purpose": "Separate advertised capabilities from observed evidence, implementation state, access restrictions, freshness, provenance, and source-specific activity permissions. Public accessibility alone is not permission; each activity requires explicit source terms, upstream rights and lifecycle approval.",
+  "purpose": "Separate advertised capabilities from observed evidence, implementation state, access restrictions, freshness, provenance, source operational status and record-level readiness. Public accessibility = blanket permission for intended private internal project use. Source lifecycle and model readiness are operational/data-quality gates, not separate publisher-licence approval gates.",
   "interpretation": {
     "advertised": "Capability described by the source or its documentation; not independently proven.",
     "observed": "Capability or record counts actually inspected in retained project evidence.",
     "implementation_status": "Whether an OpenFooty adapter or bounded qualification workflow exists.",
-    "model_use": "Model use is permitted only when the source status is DOWNSTREAM_USE_APPROVED, the exact activity permission is true, model_readiness is true for training/prediction, and record-level quality gates pass. A source switch does not grant rights.",
+    "model_use": "Publicly accessible material is covered by the project's blanket private-use rule. Training/prediction still require a usable public access route, operational lifecycle status, model_readiness=true and record/feature quality checks. Redistribution and commercial use are separate.",
     "unknown_values": "Unknown, unverified, or not inspected values must remain explicit and must not be treated as zero or as permission."
   },
   "sources": [
@@ -207,10 +207,10 @@
         "evidence": "The signed archive hash and release metadata are preserved. VDF 1 uses dataset-owned match IDs and supplies no upstream provider names or row-level source URLs. The detached Ed25519 signature is mathematically valid but signer identity is not independently authenticated. The manifest omits track-record.csv.gz and track-record.db. No second release is available to establish cadence."
       },
       "model_use": {
-        "training": "NOT_AUTHORIZED",
-        "evaluation": "NOT_AUTHORIZED",
-        "prediction": "NOT_AUTHORIZED",
-        "reason": "Bounded technical/integrity evaluation only. The repository displays a CC BY-NC 4.0 notice, but publisher authority over upstream records and table-level lineage remain unresolved. The manual release-download switch is OFF; no new download, durable retention, canonical ingestion, training, evaluation, prediction or redistribution is approved."
+        "training": "NOT_READY_OPERATIONALLY",
+        "evaluation": "NOT_READY_OPERATIONALLY",
+        "prediction": "NOT_READY_OPERATIONALLY",
+        "reason": "Private use covered by blanket project rule; lifecycle/readiness/record-quality gates still apply."
       },
       "next_evidence": [
         "Implement a bounded parser for the EPL archive that preserves matches, teams, team statistics, standings, events and shot layers with release/asset provenance.",
@@ -304,10 +304,10 @@
         "status": "PUBLISHER_IDENTIFIED; FINALS_MATCH_SCHEDULE_NOT_YET_PUBLISHED; REUSE_RIGHTS_UNRESOLVED"
       },
       "model_use": {
-        "training": "NOT_AUTHORIZED",
-        "evaluation": "NOT_AUTHORIZED",
-        "prediction": "NOT_AUTHORIZED",
-        "reason": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity."
+        "training": "NOT_READY_OPERATIONALLY",
+        "evaluation": "NOT_READY_OPERATIONALLY",
+        "prediction": "NOT_READY_OPERATIONALLY",
+        "reason": "Private use covered by blanket project rule; lifecycle/readiness/record-quality gates still apply."
       },
       "next_evidence": [
         "Monitor CAF for final draw date/location in March 2027.",
@@ -412,10 +412,10 @@
         "evidence": "Adapter preserves ESPN event ID, league slug, request URL, UTC kickoff, team IDs, venue, status type and retrieval timestamp."
       },
       "model_use": {
-        "training": "NOT_AUTHORIZED",
-        "evaluation": "NOT_AUTHORIZED",
-        "prediction": "NOT_AUTHORIZED",
-        "reason": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity."
+        "training": "NOT_READY_OPERATIONALLY",
+        "evaluation": "NOT_READY_OPERATIONALLY",
+        "prediction": "NOT_READY_OPERATIONALLY",
+        "reason": "Private use covered by blanket project rule; lifecycle/readiness/record-quality gates still apply."
       },
       "next_evidence": [
         "Inspect the first daily quarantine artifact and confirm it establishes the baseline.",
@@ -528,10 +528,10 @@
         "official_schedule_pdf": "https://digitalhub.fifa.com/asset/4b5d4417-3343-4732-9cdf-14b6662af407/FWC26-Match-Schedule_English.pdf"
       },
       "model_use": {
-        "training": "NOT_AUTHORIZED",
-        "evaluation": "NOT_AUTHORIZED",
-        "prediction": "NOT_AUTHORIZED",
-        "reason": "Manual official-source verification only. No durable data collection, canonical ingestion, analytics, training, evaluation, prediction or redistribution is approved until the applicable FIFA reuse terms are established."
+        "training": "NOT_READY_OPERATIONALLY",
+        "evaluation": "NOT_READY_OPERATIONALLY",
+        "prediction": "NOT_READY_OPERATIONALLY",
+        "reason": "Private use covered by blanket project rule; lifecycle/readiness/record-quality gates still apply."
       },
       "next_evidence": [
         "No further fixture-pairing or final-outcome reconciliation is required unless FIFA issues a correction or the provider ledger changes.",
@@ -646,10 +646,10 @@
         ]
       },
       "model_use": {
-        "training": "NOT_AUTHORIZED",
-        "evaluation": "NOT_AUTHORIZED",
-        "prediction": "NOT_AUTHORIZED",
-        "reason": "Manual or very light non-commercial research only, subject to the publisher's stated download limits. No daily automated collection, data-training project use, model training, prediction or redistribution is approved."
+        "training": "NOT_READY_OPERATIONALLY",
+        "evaluation": "NOT_READY_OPERATIONALLY",
+        "prediction": "NOT_READY_OPERATIONALLY",
+        "reason": "Private use covered by blanket project rule; lifecycle/readiness/record-quality gates still apply."
       },
       "next_evidence": [
         "Keep this source out of upcoming-fixture discovery; assess separately for historical results only",
@@ -716,10 +716,10 @@
         "status": "PUBLISHER_IDENTIFIED; REUSE_PERMISSION_MISSING"
       },
       "model_use": {
-        "training": "NOT_AUTHORIZED",
-        "evaluation": "NOT_AUTHORIZED",
-        "prediction": "NOT_AUTHORIZED",
-        "reason": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity."
+        "training": "NOT_READY_OPERATIONALLY",
+        "evaluation": "NOT_READY_OPERATIONALLY",
+        "prediction": "NOT_READY_OPERATIONALLY",
+        "reason": "Private use covered by blanket project rule; lifecycle/readiness/record-quality gates still apply."
       },
       "next_evidence": [
         "Implement bounded collection from the publicly accessible source using its normal public access path.",
@@ -778,10 +778,10 @@
         "status": "PUBLISHER_IDENTIFIED; REUSE_PERMISSION_MISSING"
       },
       "model_use": {
-        "training": "NOT_AUTHORIZED",
-        "evaluation": "NOT_AUTHORIZED",
-        "prediction": "NOT_AUTHORIZED",
-        "reason": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity."
+        "training": "NOT_READY_OPERATIONALLY",
+        "evaluation": "NOT_READY_OPERATIONALLY",
+        "prediction": "NOT_READY_OPERATIONALLY",
+        "reason": "Private use covered by blanket project rule; lifecycle/readiness/record-quality gates still apply."
       },
       "next_evidence": [
         "Implement bounded collection from the publicly accessible source using its normal public access path.",
@@ -1064,10 +1064,10 @@
         ]
       },
       "model_use": {
-        "training": "NOT_AUTHORIZED",
-        "evaluation": "NOT_AUTHORIZED",
-        "prediction": "NOT_AUTHORIZED",
-        "reason": "Bounded read-only technical evaluation and manual validation only. The compilation is described as informational/non-commercial and upstream provider terms continue to apply. The scheduled collection switch is OFF. No automated production collection, durable retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved. The 3. Liga snapshot remains technical-test-only; fixture dates/times beyond DFB-confirmed matchdays are provisional."
+        "training": "NOT_READY_OPERATIONALLY",
+        "evaluation": "NOT_READY_OPERATIONALLY",
+        "prediction": "NOT_READY_OPERATIONALLY",
+        "reason": "Private use covered by blanket project rule; lifecycle/readiness/record-quality gates still apply."
       },
       "next_evidence": [
         "Run the integrated 17-target quarantine collector on the next scheduled window and retain raw payload SHA-256 hashes in its private artifact.",
@@ -1246,10 +1246,10 @@
         ]
       },
       "model_use": {
-        "training": "NOT_AUTHORIZED",
-        "evaluation": "NOT_AUTHORIZED",
-        "prediction": "NOT_AUTHORIZED",
-        "reason": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity."
+        "training": "NOT_READY_OPERATIONALLY",
+        "evaluation": "NOT_READY_OPERATIONALLY",
+        "prediction": "NOT_READY_OPERATIONALLY",
+        "reason": "Public-access evidence is not recorded; confirm public accessibility before applying blanket private-use rule."
       },
       "next_evidence": [
         "Clarify whether meta.total_count represents all season fixtures or the default current UTC window and validate pagination without exceeding public-demo limits.",
@@ -1687,7 +1687,7 @@
         "training": "PERMITTED_PRIVATE_INTERNAL_USE",
         "evaluation": "PERMITTED_INTERNAL_EVALUATION",
         "prediction": "PERMITTED_PRIVATE_INTERNAL_USE",
-        "reason": "Private collection, retention, canonical ingestion, analytics, training, evaluation and prediction are approved for the OpenFootball football.json data under its published CC0 1.0 dedication. This project has not approved a public release or commercial deployment; preserve source provenance and apply record-level freshness, identity, lifecycle and score-quality checks. Licence: https://github.com/openfootball/football.json/blob/master/LICENSE.md."
+        "reason": "Private use covered by blanket project rule; lifecycle/readiness/record-quality gates still apply."
       },
       "next_evidence": [
         "Recheck all configured 2026-27 file timestamps and result freshness",
@@ -1774,10 +1774,10 @@
         "evidence": "The collector records repository, path, ref, repository commit SHA, source-file last-modified time, retrieval timestamp, payload SHA-256 and parser version. The five files remain same-family OpenFootball data, not independent corroboration; row-level timezone and independent schedule validation remain incomplete."
       },
       "model_use": {
-        "training": "NOT_AUTHORIZED",
-        "evaluation": "NOT_AUTHORIZED",
-        "prediction": "NOT_AUTHORIZED",
-        "reason": "Only configured Football.TXT candidate files whose upstream repository licence is verified as CC0-1.0 may be collected and retained in the separate candidate quarantine for technical/quality evaluation. No canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved."
+        "training": "NOT_READY_OPERATIONALLY",
+        "evaluation": "NOT_READY_OPERATIONALLY",
+        "prediction": "NOT_READY_OPERATIONALLY",
+        "reason": "Private use covered by blanket project rule; lifecycle/readiness/record-quality gates still apply."
       },
       "next_evidence": [
         "Recheck every configured file's last-modified time and latest completed-result age against the 14-day threshold.",
@@ -1931,7 +1931,7 @@
         "training": "PERMITTED_PRIVATE_INTERNAL_USE",
         "evaluation": "PERMITTED_INTERNAL_EVALUATION",
         "prediction": "PERMITTED_PRIVATE_INTERNAL_USE",
-        "reason": "Private internal collection, retention, canonical ingestion, analytics, training, evaluation and prediction are approved under ODbL 1.0 for the relevant data. Attribution and ODbL share-alike conditions apply if a modified database is publicly redistributed. API fair-use conditions and request limits apply, including caching, staggered requests, a meaningful User-Agent and backoff. Public raw-data redistribution and commercial deployment are not approved by this project."
+        "reason": "Private use covered by blanket project rule; lifecycle/readiness/record-quality gates still apply."
       },
       "next_evidence": [
         "Run hourly quarantine collection and compare raw hashes/freshness",
@@ -2009,10 +2009,10 @@
         ]
       },
       "model_use": {
-        "training": "NOT_AUTHORIZED",
-        "evaluation": "NOT_AUTHORIZED",
-        "prediction": "NOT_AUTHORIZED",
-        "reason": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity."
+        "training": "NOT_READY_OPERATIONALLY",
+        "evaluation": "NOT_READY_OPERATIONALLY",
+        "prediction": "NOT_READY_OPERATIONALLY",
+        "reason": "Private use covered by blanket project rule; lifecycle/readiness/record-quality gates still apply."
       },
       "next_evidence": [
         "Identify upstream providers per competition and data type",
@@ -2072,10 +2072,10 @@
         "status": "PUBLISHER_IDENTIFIED; REUSE_RIGHTS_UNRESOLVED"
       },
       "model_use": {
-        "training": "NOT_AUTHORIZED",
-        "evaluation": "NOT_AUTHORIZED",
-        "prediction": "NOT_AUTHORIZED",
-        "reason": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity."
+        "training": "NOT_READY_OPERATIONALLY",
+        "evaluation": "NOT_READY_OPERATIONALLY",
+        "prediction": "NOT_READY_OPERATIONALLY",
+        "reason": "Private use covered by blanket project rule; lifecycle/readiness/record-quality gates still apply."
       },
       "next_evidence": [
         "Obtain express reuse rights covering automated collection and retention",
@@ -2167,10 +2167,10 @@
         "evidence": "Official SPL schedule and revised PDF are identified. Five OpenFootAPI sample rows matched the official MW13 schedule, but the aggregator's underlying feed is labelled FotMob Unlicensed-Beta and the SPL terms require written permission for automated collection/reuse. No row-level provider permission evidence exists."
       },
       "model_use": {
-        "training": "NOT_AUTHORIZED",
-        "evaluation": "NOT_AUTHORIZED",
-        "prediction": "NOT_AUTHORIZED",
-        "reason": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity."
+        "training": "NOT_READY_OPERATIONALLY",
+        "evaluation": "NOT_READY_OPERATIONALLY",
+        "prediction": "NOT_READY_OPERATIONALLY",
+        "reason": "Private use covered by blanket project rule; lifecycle/readiness/record-quality gates still apply."
       },
       "next_evidence": [
         "Implement bounded collection from the publicly accessible source using its normal public access path.",
@@ -2266,10 +2266,10 @@
         "evidence": "README identifies official Fantasy SPL API as upstream. MIT covers code; data notice attributes underlying data to league/providers. Raw CSV and manifest hashes are retained."
       },
       "model_use": {
-        "training": "NOT_AUTHORIZED",
-        "evaluation": "NOT_AUTHORIZED",
-        "prediction": "NOT_AUTHORIZED",
-        "reason": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity."
+        "training": "NOT_READY_OPERATIONALLY",
+        "evaluation": "NOT_READY_OPERATIONALLY",
+        "prediction": "NOT_READY_OPERATIONALLY",
+        "reason": "Private use covered by blanket project rule; lifecycle/readiness/record-quality gates still apply."
       },
       "next_evidence": [
         "Inspect first scheduled artifact and verify both payload hashes.",
@@ -2377,10 +2377,10 @@
         "evidence": "Vendor terms describe aggregation from public sources, original processing and licensed third-party providers; the reviewed docs do not establish per-record upstream lineage."
       },
       "model_use": {
-        "training": "NOT_AUTHORIZED",
-        "evaluation": "NOT_AUTHORIZED",
-        "prediction": "NOT_AUTHORIZED",
-        "reason": "Bounded technical evaluation and private internal audit/quarantine retention only. The provider terms permit private audit retention within the stated request limits; upstream provider identity and data lineage remain unresolved. No canonical ingestion, analytics, training, evaluation, prediction or public redistribution is approved."
+        "training": "NOT_READY_OPERATIONALLY",
+        "evaluation": "NOT_READY_OPERATIONALLY",
+        "prediction": "NOT_READY_OPERATIONALLY",
+        "reason": "Private use covered by blanket project rule; lifecycle/readiness/record-quality gates still apply."
       },
       "next_evidence": [
         "Run bounded manual freshness and match-detail qualification using the existing user-owned key; stay within 100 requests/day and 10 requests/minute.",
@@ -2589,10 +2589,10 @@
         ]
       },
       "model_use": {
-        "training": "NOT_AUTHORIZED",
-        "evaluation": "NOT_AUTHORIZED",
-        "prediction": "NOT_AUTHORIZED",
-        "reason": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity."
+        "training": "NOT_READY_OPERATIONALLY",
+        "evaluation": "NOT_READY_OPERATIONALLY",
+        "prediction": "NOT_READY_OPERATIONALLY",
+        "reason": "Private use covered by blanket project rule; lifecycle/readiness/record-quality gates still apply."
       },
       "next_evidence": [
         "Run the daily Saudi quarantine workflow and preserve raw response SHA-256, usage counters and response headers.",
@@ -2671,10 +2671,10 @@
         ]
       },
       "model_use": {
-        "training": "NOT_AUTHORIZED",
-        "evaluation": "NOT_AUTHORIZED",
-        "prediction": "NOT_AUTHORIZED",
-        "reason": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity."
+        "training": "NOT_READY_OPERATIONALLY",
+        "evaluation": "NOT_READY_OPERATIONALLY",
+        "prediction": "NOT_READY_OPERATIONALLY",
+        "reason": "Private use covered by blanket project rule; lifecycle/readiness/record-quality gates still apply."
       },
       "next_evidence": [
         "Obtain a user-authorized free API key without sharing it in chat",
@@ -2787,10 +2787,10 @@
         ]
       },
       "model_use": {
-        "training": "NOT_AUTHORIZED",
-        "evaluation": "NOT_AUTHORIZED",
-        "prediction": "NOT_AUTHORIZED",
-        "reason": "Documentation and bounded metadata evaluation only. Verify the exact dataset/competition terms, attribution/logo requirements, personal-data conditions and permitted model-development scope before any dataset collection or model use."
+        "training": "NOT_READY_OPERATIONALLY",
+        "evaluation": "NOT_READY_OPERATIONALLY",
+        "prediction": "NOT_READY_OPERATIONALLY",
+        "reason": "Private use covered by blanket project rule; lifecycle/readiness/record-quality gates still apply."
       },
       "next_evidence": [
         "Implement a resumable, competition-aware research downloader for every eligible StatsBomb open-data file category.",
@@ -2927,10 +2927,10 @@
         ]
       },
       "model_use": {
-        "training": "NOT_AUTHORIZED",
-        "evaluation": "NOT_AUTHORIZED",
-        "prediction": "NOT_AUTHORIZED",
-        "reason": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity."
+        "training": "NOT_READY_OPERATIONALLY",
+        "evaluation": "NOT_READY_OPERATIONALLY",
+        "prediction": "NOT_READY_OPERATIONALLY",
+        "reason": "Private use covered by blanket project rule; lifecycle/readiness/record-quality gates still apply."
       },
       "next_evidence": [
         "Establish record-level upstream source and rights",
@@ -3044,10 +3044,10 @@
         "evidence": "UEFA-owned match API host; team IDs identify FAME namespace. FAME is an identifier/administration system, not yet proven to be the event-data origin for every field."
       },
       "model_use": {
-        "training": "NOT_AUTHORIZED",
-        "evaluation": "NOT_AUTHORIZED",
-        "prediction": "NOT_AUTHORIZED",
-        "reason": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity."
+        "training": "NOT_READY_OPERATIONALLY",
+        "evaluation": "NOT_READY_OPERATIONALLY",
+        "prediction": "NOT_READY_OPERATIONALLY",
+        "reason": "Private use covered by blanket project rule; lifecycle/readiness/record-quality gates still apply."
       },
       "next_evidence": [
         "Run live CI qualification with the source switch ON and OFF",
@@ -3132,10 +3132,10 @@
         "evidence": "Publisher states that volunteers manually maintain fixture/result data and that the site is not linked to football associations."
       },
       "model_use": {
-        "training": "NOT_AUTHORIZED",
-        "evaluation": "NOT_AUTHORIZED",
-        "prediction": "NOT_AUTHORIZED",
-        "reason": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity."
+        "training": "NOT_READY_OPERATIONALLY",
+        "evaluation": "NOT_READY_OPERATIONALLY",
+        "prediction": "NOT_READY_OPERATIONALLY",
+        "reason": "Private use covered by blanket project rule; lifecycle/readiness/record-quality gates still apply."
       },
       "next_evidence": [
         "Request the publisher's dedicated API access and written scope/quote at info@voetbalinbelgie.be.",
@@ -3222,10 +3222,10 @@
         "status": "UNKNOWN"
       },
       "model_use": {
-        "training": "NOT_AUTHORIZED",
-        "evaluation": "NOT_AUTHORIZED",
-        "prediction": "NOT_AUTHORIZED",
-        "reason": "Discovery only. No automated collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use is approved until exact source terms, access conditions and upstream rights support that activity."
+        "training": "NOT_READY_OPERATIONALLY",
+        "evaluation": "NOT_READY_OPERATIONALLY",
+        "prediction": "NOT_READY_OPERATIONALLY",
+        "reason": "Private use covered by blanket project rule; lifecycle/readiness/record-quality gates still apply."
       },
       "next_evidence": [
         "Obtain maintainer-provided endpoint snapshots and lineage documentation",
@@ -3240,14 +3240,13 @@
     }
   ],
   "global_safety_rules": [
-    "Public accessibility alone is not permission for collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use.",
-    "Every activity requires explicit source-specific rights evidence, approved scope, lifecycle status and a true activity permission; missing or false permissions fail closed.",
-    "A source ON/OFF switch controls new network retrieval only and does not grant collection, retention, model-use or redistribution rights.",
-    "Collection/retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution and commercial deployment are separate decisions.",
-    "DOWNSTREAM_USE_APPROVED applies only to the specific activities explicitly marked true in the source activity_permissions map.",
-    "QUARANTINE_ONLY permits only the approved raw-observation quarantine scope; canonical ingestion and model use remain blocked.",
+    "Public accessibility = blanket permission for OpenFooty's intended private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction.",
+    "Do not bypass logins, authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits or other technical access restrictions.",
+    "Source lifecycle status, network switches, model readiness and record-level data quality are operational gates; they do not negate the blanket private-use rule.",
+    "A source ON/OFF switch controls new network retrieval only; it does not authorize bypassing a blocked route or make stale/conflicting records prediction-ready.",
+    "Private internal use does not automatically authorize public redistribution, resale, sublicensing or commercial deployment.",
     "Preserve raw provider observations and provenance; corrections belong in separate overlays and failed records remain quarantined.",
-    "Unknown, unverified or uninspected values remain explicit and are never treated as zero or as permission."
+    "Unknown, unverified or uninspected values remain explicit and are never treated as zero."
   ],
   "p1_acceptance": {
     "matrix_covers_all_configured_sources": true,
