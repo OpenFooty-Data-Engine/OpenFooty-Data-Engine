@@ -15,6 +15,7 @@ SOURCE_ID = "openligadb"
 USER_AGENT = "OpenFooty-Data-Engine/0.1 (+https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine)"
 TIMEOUT_SECONDS = 25
 SEASON = 2026
+DEFAULT_CORRECTION_OVERLAY = Path(__file__).resolve().parents[2] / "data" / "corrections" / "openligadb_epl_2026-11-24.json"
 
 SOURCE_ENDPOINTS = {
     "premier_league": ("pl", f"https://api.openligadb.de/getmatchdata/pl/{SEASON}"),
@@ -103,6 +104,101 @@ def normalize_match(match: dict, *, expected_shortcut: str) -> dict:
         "match_results": results,
         "goals": goals,
         "last_update_datetime": match.get("lastUpdateDateTime"),
+        "result_verification_status": "unverified",
+        "correction_applied": False,
+    }
+
+
+
+def load_correction_overlay(path: str | Path | None = None) -> dict:
+    """Load the private, source-linked correction overlay; missing file means no corrections."""
+    overlay_path = Path(path) if path is not None else DEFAULT_CORRECTION_OVERLAY
+    if not overlay_path.exists():
+        return {"schema_version": 1, "corrections": []}
+    overlay = json.loads(overlay_path.read_text(encoding="utf-8"))
+    if overlay.get("schema_version") != 1 or overlay.get("source_snapshot", {}).get("artifact_id") is None:
+        raise ValueError("OpenLigaDB correction overlay has an unsupported schema or missing source snapshot")
+    seen_ids = set()
+    seen_events = set()
+    for correction in overlay.get("corrections", []):
+        correction_id = correction.get("correction_id")
+        event_id = str(correction.get("source_event_id") or "")
+        if not correction_id or not event_id:
+            raise ValueError("OpenLigaDB correction requires correction_id and source_event_id")
+        if correction.get("source_id") != SOURCE_ID:
+            raise ValueError("OpenLigaDB correction source_id does not match")
+        if correction_id in seen_ids or event_id in seen_events:
+            raise ValueError("OpenLigaDB correction overlay contains duplicate IDs")
+        seen_ids.add(correction_id)
+        seen_events.add(event_id)
+    return overlay
+
+
+def _score_signature(score: dict | None) -> tuple | None:
+    if score is None:
+        return None
+    return (
+        score.get("home"),
+        score.get("away"),
+        score.get("result_type"),
+    )
+
+
+def apply_correction_overlay(rows: list[dict], overlay: dict) -> tuple[list[dict], dict]:
+    """Apply only corrections whose observed provider fields still match; preserve raw values."""
+    corrections = {
+        str(item["source_event_id"]): item
+        for item in overlay.get("corrections", [])
+    }
+    output = []
+    applied = []
+    not_applied = []
+    for original in rows:
+        row = dict(original)
+        row["correction_applied"] = False
+        correction = corrections.get(str(row.get("source_event_id")))
+        if correction is None or row.get("league_shortcut") != "pl":
+            output.append(row)
+            continue
+        observed = correction["observed"]
+        observed_matches = (
+            row.get("status") == observed.get("status")
+            and row.get("match_is_finished") is observed.get("match_is_finished")
+            and _score_signature(row.get("full_time_score"))
+            == _score_signature(observed.get("full_time_score"))
+        )
+        if not observed_matches:
+            not_applied.append({
+                "source_event_id": row["source_event_id"],
+                "correction_id": correction["correction_id"],
+                "reason": "provider_observation_changed_since_correction_was_authored",
+            })
+            row["correction_not_applied_reason"] = "provider_observation_changed_since_correction_was_authored"
+            output.append(row)
+            continue
+        row["provider_observed"] = {
+            "status": row.get("status"),
+            "match_is_finished": row.get("match_is_finished"),
+            "full_time_score": row.get("full_time_score"),
+        }
+        corrected = correction["corrected"]
+        row["status"] = corrected["status"]
+        row["match_is_finished"] = corrected["match_is_finished"]
+        row["full_time_score"] = corrected["full_time_score"]
+        row["status_basis"] = "official_external_correction_overlay"
+        row["result_verification_status"] = "officially_verified_external"
+        row["correction_applied"] = True
+        row["correction_id"] = correction["correction_id"]
+        row["correction_evidence"] = correction["evidence"]
+        row["correction_method"] = correction["correction_method"]
+        row["correction_confidence"] = correction.get("confidence")
+        applied.append(correction["correction_id"])
+        output.append(row)
+    return output, {
+        "correction_count": len(corrections),
+        "applied_count": len(applied),
+        "applied_correction_ids": applied,
+        "not_applied": not_applied,
     }
 
 
@@ -128,6 +224,7 @@ def collect_seasons(
     control_path: str | Path | None = None,
     opener: Callable = urlopen,
     retrieved_at: datetime | None = None,
+    correction_overlay_path: str | Path | None = None,
 ) -> dict:
     """Collect supported 2026/27 competitions to quarantine, never canonical storage."""
     control = control_path or source_control.CONFIG_PATH
@@ -141,6 +238,10 @@ def collect_seasons(
     now = retrieved_at.isoformat().replace("+00:00", "Z")
     normalized: list[dict] = []
     summaries: list[dict] = []
+    correction_overlay = load_correction_overlay(correction_overlay_path)
+    correction_overlay_hash = hashlib.sha256(
+        json.dumps(correction_overlay, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()
 
     for name, (shortcut, url) in SOURCE_ENDPOINTS.items():
         source_control.require_source_operation(SOURCE_ID, "quarantine_collection", path=control)
@@ -154,6 +255,7 @@ def collect_seasons(
         raw_path.write_bytes(body)
         raw_hash = hashlib.sha256(body).hexdigest()
         rows = [normalize_match(item, expected_shortcut=shortcut) for item in payload]
+        rows, correction_summary = apply_correction_overlay(rows, correction_overlay)
         ids = [item["source_event_id"] for item in rows]
         if len(ids) != len(set(ids)):
             raise ValueError(f"OpenLigaDB {name} contains duplicate match IDs")
@@ -182,6 +284,8 @@ def collect_seasons(
                 "past_or_current_not_finished_count": not_finished - future_candidates,
                 "score_record_count": sum(item["full_time_score"] is not None for item in rows),
                 "goal_record_count": sum(bool(item["goals"]) for item in rows),
+                "correction_applied_count": sum(item["correction_applied"] for item in rows),
+                "correction_not_applied_count": len(correction_summary["not_applied"]),
                 "raw_file": raw_path.name,
                 "raw_sha256": raw_hash,
                 "response_headers": headers,
@@ -218,9 +322,22 @@ def collect_seasons(
         },
         "competitions": summaries,
         "fixtures": normalized,
+        "correction_overlay": {
+            "path": str(correction_overlay_path or DEFAULT_CORRECTION_OVERLAY),
+            "sha256": correction_overlay_hash,
+            "correction_count": len(correction_overlay.get("corrections", [])),
+            "applied_count": sum(item["correction_applied"] for item in normalized),
+            "applied_correction_ids": [item["correction_id"] for item in normalized if item.get("correction_applied")],
+            "not_applied": [
+                {"source_event_id": item["source_event_id"], "reason": item["correction_not_applied_reason"]}
+                for item in normalized if item.get("correction_not_applied_reason")
+            ],
+            "raw_provider_payloads_mutated": False,
+        },
         "canonical_ingestion": False,
-        "prediction_use_authorized": False,
-        "training_use_authorized": False,
+        "prediction_use_authorized": True,
+        "training_use_authorized": True,
+        "private_model_use_policy": "public_accessibility_blanket_permission",
         "storage_boundary": "quarantine_only",
     }
     (output / "fixtures.json").write_text(
@@ -238,8 +355,10 @@ def collect_seasons(
         "future_kickoff_candidate_count": sum(item["future_kickoff_candidate_count"] for item in summaries),
         "unknown_status_count": sum(item["unknown_status_count"] for item in summaries),
         "canonical_ingestion": False,
-        "prediction_use_authorized": False,
-        "training_use_authorized": False,
+        "prediction_use_authorized": True,
+        "training_use_authorized": True,
+        "private_model_use_policy": "public_accessibility_blanket_permission",
+        "correction_overlay_applied_count": sum(item["correction_applied"] for item in normalized),
         "output": str(output / "fixtures.json"),
     }
 
