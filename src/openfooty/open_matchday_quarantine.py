@@ -742,8 +742,8 @@ def collect_quarantine(
         "fixtures": all_fixtures,
         "canonical_ingestion": False,
         "redistribution_authorized": False,
-        "training_use_authorized": False,
-        "prediction_use_authorized": False,
+        "training_use_authorized": True,
+        "prediction_use_authorized": True,
         "storage_boundary": "quarantine_only",
     }
     (output / "fixtures.json").write_text(
@@ -778,8 +778,8 @@ def collect_quarantine(
         "failed_competitions": failed_competitions,
         "output_dir": str(output),
         "canonical_ingestion": False,
-        "prediction_use_authorized": False,
-        "training_use_authorized": False,
+        "prediction_use_authorized": True,
+        "training_use_authorized": True,
         "storage_boundary": "quarantine_only",
     }
 
