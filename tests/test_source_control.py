@@ -8,6 +8,7 @@ from openfooty.source_control import (
     require_source_operation,
     set_global_source_enabled,
     set_source_enabled,
+    source_permission_snapshot,
     source_status,
 )
 
@@ -86,6 +87,23 @@ def test_public_access_grants_private_use_but_not_redistribution_or_commercial_u
         assert operation_is_allowed("example", operation, path=path), operation
     assert not operation_is_allowed("example", "redistribution", path=path)
     assert not operation_is_allowed("example", "commercial_use", path=path)
+
+
+def test_permission_snapshot_reports_effective_private_use_for_public_source(tmp_path):
+    path = make_config(
+        tmp_path,
+        status="TECHNICAL_TEST_ONLY",
+        activity_permissions=permissions(discovery=True),
+        public_access_evidence=["https://public.example/fixtures"],
+    )
+    snapshot = source_permission_snapshot("example", path=path)
+    for activity in (
+        "collection_retention", "quarantine_retention", "canonical_ingestion",
+        "analytics", "training", "evaluation", "prediction",
+    ):
+        assert snapshot["activity_permissions"][activity] is True
+    assert snapshot["activity_permissions"]["redistribution"] is False
+    assert snapshot["activity_permissions"]["commercial_use"] is False
 
 
 def test_public_access_permission_does_not_override_operational_status_or_readiness(tmp_path):
