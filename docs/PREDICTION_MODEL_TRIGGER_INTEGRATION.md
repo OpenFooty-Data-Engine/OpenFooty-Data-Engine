@@ -1,75 +1,25 @@
-# Prediction-model-triggered OpenFooty integration
+# Prediction model trigger integration
 
-## Purpose
+## Current decision: disabled
 
-The prediction application may request an on-demand refresh for one selected
-fixture. OpenFooty remains an independent collection and validation engine;
-the prediction application is a downstream, read-only consumer. Public accessibility grants project permission for private model training and prediction. A request from the model does not bypass technical access controls, identity, freshness, provenance or data-quality gates.
+The prediction integration is disabled. on_demand_collection_enabled=false, collection_handler_implemented=false, prediction_use_authorized=false and eligible_sources=[].
 
-The first milestone is a bounded preflight workflow. It validates the request
-and reports whether collection and prediction use are operationally ready. The
-project policy permission flag is true, but this workflow does not yet collect
-or return football data.
+No Layer 4 fixture source is currently approved for prediction. Technical-test-only and quarantine-only sources are excluded, and collection approval is not downstream-use approval.
 
-## Trigger mechanism
+## Required sequence
 
-The prediction application dispatches
-.github/workflows/prediction-fixture-request.yml through the GitHub Actions
-workflow_dispatch API, then reads the run and downloads its seven-day response
-artifact. Store the token only in the prediction app hosting platform's secrets.
-It needs the minimum repository permissions to dispatch a workflow and read
-the run and artifact. Never commit the token or include it in request JSON.
+1. The user searches for and selects a stored future fixture from the approved fixture catalogue.
+2. Validate competition, season, team identities, kickoff, status, provenance and freshness without calling a provider.
+3. Confirm that at least one source is DOWNSTREAM_USE_APPROVED and model_readiness.prediction=true for the exact record/feature set.
+4. Confirm that the fixture passes duplicate, kickoff-conflict, lifecycle and completeness checks.
+5. Only then may a prediction request be considered. No automatic prediction should run on collection or fixture discovery.
 
-This workflow is separate from the daily collector and cannot start the full
-scheduled collection.
+## Prohibited shortcuts
 
-## Request contract
+- Do not use TECHNICAL_TEST_ONLY, QUARANTINE_ONLY or COLLECTION_APPROVED observations for prediction.
+- Do not call providers or perform on-demand collection as a side effect of a prediction request.
+- Do not treat a green parser/test, catalogue count, mirrored dataset or public endpoint as prediction approval.
+- Do not impute missing values or infer scheduled/postponed/cancelled/live states from incomplete fields.
+- Canonical ingestion and redistribution remain separately gated operations.
 
-Send the workflow dispatch two inputs: request_id (the same correlation identifier) and request_json. The request_json value must be one JSON object with exactly these fields:
-
-| Field | Type | Rule |
-|---|---|---|
-| request_id | string | 8–80 safe identifier characters; unique per request |
-| competition_id | string | Exact ID from the configured competition catalogue |
-| season_id | string | Exact catalogue ID for the configured 2026/27 season |
-| home_team | string | Non-empty, at most 100 characters |
-| away_team | string | Non-empty, at most 100 characters; different from home |
-| kickoff_date | string | ISO date YYYY-MM-DD |
-
-No provider name, URL, arbitrary command, file path, API key, or free-form
-source instruction is accepted.
-
-## Current safety response
-
-The response is currently BLOCKED_NOT_PREDICTION_READY. It records the request,
-UTC timestamp and integration gates, while explicitly setting
-collection_started=false, data_returned=false, prediction_ready=false and
-provider_requests_attempted=0.
-
-This is intentional. Public accessibility permits private model use under the
-project policy, but current sources still have unresolved freshness, identity,
-provenance and model-readiness checks. No source is model-ready or enabled for
-prediction use by this integration. SportsAPI Pro remains disabled under the
-user's explicit no-contact instruction.
-
-## Activation gates
-
-Do not enable collection or prediction use until all are evidenced:
-
-1. A current-season source passes freshness and fixture-identity checks.
-2. The source is reachable through a public route without bypassing access controls; record source lineage and preserve unknowns rather than fabricating them. A separate rights approval is not required solely for private model use under the project policy.
-3. The source is allowed for the relevant operation in source_controls.json, and its model_readiness.prediction flag is true after the Model Data Readiness Gate passes.
-4. The fixture resolves unambiguously; unresolved aliases are held.
-5. Returned fields carry source URL, retrieval time, parser version, native
-   identity where available, and verification status.
-6. The prediction app rejects stale, held, conflicting, or unverified values.
-7. The response contract and failure/retry behavior pass tests in both repos.
-
-## Current implementation boundary
-
-The preflight uses repository configuration and local Python validation only.
-It makes no football-provider requests, does not run the scheduled collector,
-does not change source controls, does not write canonical datasets, and does
-not feed the prediction model. The next milestone is the read-only response
-adapter in the prediction app and a narrowly scoped collection path, only
-after at least one source is qualified for prediction use.
+The current integration configuration intentionally contains no eligible sources.
