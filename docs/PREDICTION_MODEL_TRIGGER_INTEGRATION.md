@@ -2,19 +2,19 @@
 
 ## Purpose
 
-The prediction application may request an on-demand refresh for one selected fixture. OpenFooty remains an independent collection and validation engine; the prediction application is a downstream, read-only consumer. Public accessibility alone does not grant permission for collection or prediction.
+The prediction application may request an on-demand refresh for one selected fixture. OpenFooty remains an independent collection and validation engine; the prediction application is a downstream, read-only consumer. Public accessibility = blanket permission for private internal collection and prediction under the project rule. Do not bypass technical access controls; redistribution and commercial use remain separate.
 
 The first milestone is a bounded preflight workflow. It validates the request and reports whether collection and prediction use are operationally ready. It does not collect or return football data.
 
-## Current source permission scope
+## Current operational source scope
 
-The current prediction configuration lists only OpenLigaDB and OpenFootball as eligible private model-use sources:
+Publicly accessible data falls under the project's blanket private-use rule. The current preflight nevertheless lists only OpenLigaDB and OpenFootball football.json as operationally model-ready sources because their registry status and model-readiness flags currently pass. Other public sources are not rejected for lack of a separate private-use licence; they remain excluded until their technical lifecycle, freshness, fixture identity, provenance and record/feature quality gates pass.
 
-- OpenLigaDB: ODbL 1.0 internal use, subject to attribution, API fair-use and share-alike conditions for public database redistribution.
-- OpenFootball football.json: CC0 1.0 internal use.
-- All other sources remain excluded from prediction until their exact upstream terms, lineage and activity permissions are approved.
+- OpenLigaDB: currently operationally model-ready; source-native observations and separate overlays are preserved.
+- OpenFootball football.json: currently operationally model-ready only for records/features that pass current quality checks.
+- Football.TXT, 11footy, open-matchday and other public candidates: private use is covered by the project rule, but current lifecycle/readiness/quality gates still block production prediction where applicable.
 
-The global prediction integration remains disabled because the stored-fixture lookup, collection handler and model execution path are not implemented. The per-source permission flags do not activate this workflow by themselves.
+The global prediction integration remains disabled because the stored-fixture lookup, collection handler and model execution path are not implemented. The source permission map does not activate this workflow by itself.
 
 ## Trigger mechanism
 
