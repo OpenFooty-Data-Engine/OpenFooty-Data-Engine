@@ -1,4 +1,4 @@
-"""Global and per-source manual switches with project-wide public-access permission."""
+"""Manual source switches, blanket public-access policy and model-readiness safeguards."""
 from __future__ import annotations
 
 import json
@@ -6,8 +6,15 @@ from pathlib import Path
 from typing import Any
 
 CONFIG_PATH = Path(__file__).resolve().parents[2] / "config" / "source_controls.json"
+DISCOVERY_OPERATIONS = {"discovery", "qualification", "permission_followup"}
+PRIVATE_OPERATIONS = {
+    "collection", "quarantine_collection", "reconciliation", "canonical_ingestion",
+    "noncommercial_research", "analytics", "evaluation", "backtesting", "calibration",
+    "training", "prediction",
+}
 MODEL_OPERATIONS = {"training", "prediction"}
 SEPARATELY_APPROVED_OPERATIONS = {"redistribution", "public_release", "resale", "sublicensing"}
+SUPPORTED_OPERATIONS = DISCOVERY_OPERATIONS | PRIVATE_OPERATIONS | SEPARATELY_APPROVED_OPERATIONS
 VALID_SOURCE_STATUSES = {
     "DISCOVERED", "ASSESSMENT_REQUIRED", "TECHNICAL_TEST_ONLY", "QUARANTINE_ONLY",
     "COLLECTION_APPROVED", "DOWNSTREAM_USE_APPROVED", "HELD", "REJECTED",
@@ -41,6 +48,10 @@ def load_source_controls(path: str | Path | None = None) -> dict[str, Any]:
             )
         if not isinstance(source.get("approved_use_scope", ""), str):
             raise ValueError(f"Invalid approved_use_scope for source '{source_id}'.")
+        if not isinstance(source.get("public_access_verified"), bool):
+            raise ValueError(
+                f"Invalid or missing public_access_verified for source '{source_id}'."
+            )
     payload.setdefault("global", {"enabled": True})
     if not isinstance(payload["global"], dict) or not isinstance(payload["global"].get("enabled", True), bool):
         raise ValueError(f"Invalid global source switch in: {config_path}")
@@ -85,17 +96,22 @@ def source_is_enabled(source_id: str, *, path: str | Path | None = None) -> bool
 def operation_is_allowed(
     source_id: str, operation: str, *, path: str | Path | None = None
 ) -> bool:
-    """Publicly accessible sources permit private operations regardless of lifecycle label.
+    """Apply blanket private-use permission only to verified public sources.
 
-    Only global/source switches, separate public-release decisions and model-data
-    readiness can block an operation. HELD/REJECTED are descriptive labels, not gates.
+    There is no per-source operation allowlist and lifecycle labels do not gate
+    private use. Public access is a factual source-level condition; model readiness
+    is a separate data-quality gate; public redistribution remains separate.
     """
     state = source_status(source_id, path=path)
-    return bool(
-        state["enabled"]
-        and (operation not in SEPARATELY_APPROVED_OPERATIONS or state["status"] == "DOWNSTREAM_USE_APPROVED")
-        and (operation not in MODEL_OPERATIONS or state.get("model_readiness", {}).get(operation) is True)
-    )
+    if not state["enabled"] or operation not in SUPPORTED_OPERATIONS:
+        return False
+    if operation in PRIVATE_OPERATIONS and state.get("public_access_verified") is not True:
+        return False
+    if operation in SEPARATELY_APPROVED_OPERATIONS and state["status"] != "DOWNSTREAM_USE_APPROVED":
+        return False
+    if operation in MODEL_OPERATIONS and state.get("model_readiness", {}).get(operation) is not True:
+        return False
+    return True
 
 
 def require_source_enabled(source_id: str, *, path: str | Path | None = None) -> None:
@@ -119,6 +135,17 @@ def require_source_operation(
             f"SKIPPED_SOURCE_SWITCH_OFF: {source_id} blocked because {reason}; "
             f"{operation} was not run.",
             status="SKIPPED_SOURCE_SWITCH_OFF",
+        )
+    if operation not in SUPPORTED_OPERATIONS:
+        raise SourceControlError(
+            f"Unsupported source operation '{operation}'.",
+            status="UNSUPPORTED_SOURCE_OPERATION",
+        )
+    if operation in PRIVATE_OPERATIONS and state.get("public_access_verified") is not True:
+        raise SourceControlError(
+            f"SKIPPED_PUBLIC_ACCESS_UNVERIFIED: {source_id} is not verified as publicly accessible; "
+            "the blanket private-use policy does not apply and no provider request was sent.",
+            status="SKIPPED_PUBLIC_ACCESS_UNVERIFIED",
         )
     if operation in SEPARATELY_APPROVED_OPERATIONS and state["status"] != "DOWNSTREAM_USE_APPROVED":
         raise SourceControlError(
