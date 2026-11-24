@@ -160,7 +160,8 @@ def test_11footy_workflow_pull_request_path_is_forced_off_and_dispatch_defaults_
     assert 'os.environ["EVENT_NAME"] != "pull_request"' in text
     assert 'os.environ["RUN_MODE"] == "on"' in text
     assert "provider_requests_sent=0" in text
-    assert "  push:" not in text
+    assert "  push:" in text
+    assert "branches: [feature/11footy-epl-parser]" in text
 
 
 def test_p0_workflows_support_configurable_self_hosted_runner_without_fork_exposure() -> None:
@@ -469,7 +470,7 @@ def test_11footy_push_qualification_is_scoped_to_parser_feature_branch():
     workflow = _workflow("qualify-11footy-release.yml")
     assert "branches: [feature/11footy-epl-parser]" in workflow
     assert "github.event_name == 'push' && 'on' || 'off'" in workflow
-    assert "github.event_name != 'pull_request'" in workflow
+    assert 'os.environ["EVENT_NAME"] != "pull_request"' in workflow
 
 def test_11footy_workflow_writes_machine_readable_signature_evidence():
     workflow = _workflow("qualify-11footy-release.yml")
