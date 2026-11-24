@@ -349,8 +349,8 @@
         "venues"
       ],
       "observed_evidence": {
-        "qualification_date": "2026-11-23",
-        "sample_window": "2026-11-27 to 2026-11-29",
+        "qualification_date": "2026-11-24",
+        "sample_window": "2026-11-24 to 2026-12-01",
         "independent_official_schedule_checks": {
           "premier_league": {
             "fixtures": 10,
@@ -369,43 +369,63 @@
             "ordered_pairings_matched": 4,
             "kickoff_date_time_matched": 4,
             "official_source": "https://ligaportugal.pt/backoffice/assets/Comunicado_Oficial_n_58_Marcacao_de_jogos_das_Jornadas_6_a_12_da_Liga_Portugal_Betclic_85394259b8.pdf"
+          },
+          "spanish_segunda": {
+            "fixtures": 11,
+            "ordered_pairings_matched": 11,
+            "kickoff_date_time_matched": 11,
+            "official_source": "https://www.laliga.com/en-GB/laliga-hypermotion/calendar/2026-27/regular-season/matchday-16"
+          },
+          "italian_serie_b": {
+            "fixtures": 10,
+            "ordered_pairings_matched": 10,
+            "kickoff_date_time_matched": 10,
+            "official_source": "https://www.legab.it/seriebkt/calendario/2026-2027/stagione-regolare"
           }
         },
+        "totals": {
+          "fixtures": 40,
+          "ordered_pairings_matched": 40,
+          "kickoff_date_time_matched": 40
+        },
         "lifecycle_status_sample": {
-          "scheduled_events": 19,
+          "upcoming_events": 40,
           "completed_events": 7,
           "observed_status_values": [
             "STATUS_SCHEDULED",
             "STATUS_FULL_TIME"
           ],
           "postponed_observed": false,
-          "cancelled_observed": false
+          "cancelled_observed": false,
+          "suspended_observed": false,
+          "delayed_observed": false
         },
         "excluded_or_unverified_competitions": {
-          "bundesliga": "Sample requires further DFL matchday-specific reconciliation; not enabled in the adapter.",
+          "ligue_2": "Nine pairings matched but exact date/time conflicts with the published LFP schedule; not enabled.",
           "laliga": "Official page timezone basis is not explicit; kickoff UTC comparison remains unresolved.",
           "serie_a": "One of three checked kickoff values conflicts with the official Lega Serie A time.",
+          "bundesliga": "Additional matchday-specific reconciliation required.",
           "eredivisie": "No independent official schedule comparison completed.",
-          "scottish_premiership": "Only two checked fixtures matched SPFL; remaining sample rows unverified.",
-          "saudi_pro_league": "Official fixture/time comparison incomplete."
+          "scottish_premiership": "Only two checked pairings independently confirmed; remaining sample unverified.",
+          "saudi_pro_league": "Covered separately by the SportsEvents24 quarantine source; not enabled in the ESPN adapter."
         },
         "raw_payloads_retained": false,
-        "note": "The adapter is restricted to the three competitions with exact bounded official schedule matches. This is not a whole-season completeness claim.",
-        "snapshot_diff_implementation": "Compares source event IDs across the current and previous successful artifact; reports additions, missing-from-current-window, kickoff changes, status changes and team identity changes. Missing rows are not cancellations and no automatic corrections occur."
+        "note": "Five competition samples passed bounded independent official schedule checks. This is not a whole-season completeness or lifecycle certification."
       },
       "implementation": {
-        "adapter": "src/openfooty/adapters/espn.py; daily/manual quarantine collector with cross-run snapshot comparison",
-        "qualification": "Public scoreboard samples independently compared with official league schedules",
+        "adapter": "src/openfooty/adapters/espn.py; daily quarantine collector with cross-run snapshot comparison",
+        "qualification": "Public scoreboard samples independently compared with official league schedules in five competitions",
         "canonical_ingestion": false,
-        "status": "HELD"
+        "status": "QUARANTINE_ONLY"
       },
       "access_restrictions": [
-        "Only the three checked competition slugs are configured; other competitions are rejected by the adapter.",
-        "Postponed/cancelled status values have not yet been observed in a real event sample."
+        "Only the five checked competition slugs are configured; other competitions are rejected by the adapter.",
+        "Postponed/cancelled/suspended/delayed status values have not yet been observed in a real event sample.",
+        "The first natural scheduled artifact must establish request completeness, unique event IDs, duplicate natural keys and a baseline before further promotion."
       ],
       "freshness": {
-        "status": "LIVE_SAMPLE_MATCHES_OFFICIAL_IN_THREE_COMPETITIONS",
-        "evidence": "19 upcoming fixtures checked across Premier League (10/10), Ligue 1 (5/5) and Primeira Liga (4/4); all ordered pairings and published kickoff times matched in the bounded official schedule checks."
+        "status": "LIVE_SAMPLE_MATCHES_OFFICIAL_IN_FIVE_COMPETITIONS",
+        "evidence": "40 fixtures across Premier League (10), Ligue 1 (5), Primeira Liga (4), Spanish Segunda (11) and Italian Serie B (10) matched official ordered pairings and published kickoff instants."
       },
       "provenance": {
         "status": "SOURCE_EVENT_ID_AND_SCOREBOARD_URL_PRESERVED",
@@ -418,18 +438,21 @@
         "reason": "Private use is covered by the blanket project rule; source switches gate retrieval only and record-level quality determines usable rows."
       },
       "next_evidence": [
-        "Inspect the first daily quarantine artifact and confirm it establishes the baseline.",
-        "Inspect the next daily artifact and verify added, missing-from-window, kickoff, status and team-identity changes without treating missing rows as cancellations.",
-        "Verify real postponed and cancelled event-state semantics before claiming lifecycle coverage.",
+        "Inspect the first natural scheduled five-competition quarantine artifact and confirm all 35 requests completed.",
+        "Verify unique source event IDs and no duplicate natural fixture keys.",
+        "Inspect the next daily artifact for additions, missing-from-window rows, kickoff changes, status changes and team-identity changes; missing rows are not cancellations.",
+        "Verify real postponed, cancelled, suspended and delayed status semantics before claiming lifecycle coverage.",
         "Expand official schedule validation before adding any further competition slug."
       ],
       "evidence_refs": [
         "config/source_controls.json",
         "src/openfooty/adapters/espn.py",
         "tests/test_espn_adapter.py",
-        "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261128",
+        "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261127",
         "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261128",
         "https://site.api.espn.com/apis/site/v2/sports/soccer/por.1/scoreboard?dates=20261128",
+        "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.2/scoreboard?dates=20261127",
+        "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.2/scoreboard?dates=20261124",
         "https://www.premierleague.com/en/news/4725574",
         "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
         "https://ligaportugal.pt/backoffice/assets/Comunicado_Oficial_n_58_Marcacao_de_jogos_das_Jornadas_6_a_12_da_Liga_Portugal_Betclic_85394259b8.pdf"
@@ -2566,7 +2589,7 @@
         "qualification": "Bounded public API and official SPL reconciliation",
         "canonical_ingestion": false,
         "collection": "Daily 7-day Saudi Pro League fixture window; private 30-day quarantine artifact; quota-aware pagination",
-        "status": "HELD"
+        "status": "QUARANTINE_ONLY"
       },
       "access_restrictions": [
         "Public anonymous beta API; no signup, key or Authorization header required.",
@@ -2595,10 +2618,11 @@
         "reason": "Private use is covered by the blanket project rule; source switches gate retrieval only and record-level quality determines usable rows."
       },
       "next_evidence": [
-        "Run the daily Saudi quarantine workflow and preserve raw response SHA-256, usage counters and response headers.",
+        "Inspect the first natural Saudi quarantine artifact for request count, raw payload hashes, unique event IDs and natural keys.",
         "Reconcile every captured fixture with the latest official SPL revised schedule.",
-        "Monitor updatedAt age, duplicate IDs and changes to scheduled kickoff/venue.",
-        "Keep all observations quarantined; do not canonicalize, train or predict until lifecycle and provenance quality gates pass."
+        "Monitor updatedAt age, duplicate tournament IDs and changes to kickoff/venue.",
+        "Keep lifecycle status unknown unless independently evidenced; provider upcoming/result is not an official lifecycle state.",
+        "Do not promote records from quarantine until identity, freshness and completeness checks pass."
       ],
       "evidence_refs": [
         "https://sportsevents24.com/api",
