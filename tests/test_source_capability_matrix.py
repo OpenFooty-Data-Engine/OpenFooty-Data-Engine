@@ -160,6 +160,14 @@ def test_open_matchday_is_held_off_and_excluded_from_collection():
     assert observed["model_use"]["prediction"] == "BLOCKED_PENDING_DOWNSTREAM_APPROVAL_AND_READINESS"
 
 
+def test_spl_fantasy_mirror_is_held_because_fixture_data_is_not_openly_licensed():
+    controls = load_strict_json(CONTROLS_PATH)
+    source = controls["sources"]["spl-fantasy-mirror"]
+    assert source["enabled"] is False
+    assert source["status"] == "HELD"
+    assert source["rights_status"] == "DATA_RIGHTS_RETAINED_BY_SAUDI_PRO_LEAGUE_AND_PROVIDERS"
+
+
 def test_saudi_and_afcon_sources_remain_held_or_discovered_and_not_model_eligible():
     from openfooty.source_control import operation_is_allowed
 
