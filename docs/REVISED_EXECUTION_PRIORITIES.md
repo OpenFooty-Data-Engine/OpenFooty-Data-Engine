@@ -1,6 +1,6 @@
 # Revised execution priorities
 
-> **Current queue as of 24 November 2026:** Priority 0 (11footy private-use qualification) is complete for the validated EPL slice. **Priority 1 — OpenLigaDB integrity defects** is now active. Historical checkpoints below remain for audit history; this top-level queue governs current work.
+> **Current queue as of 25 November 2026:** OpenLigaDB has been retired for new collection. **Priority 1 — replace the live fixture source and move scheduled collection to CircleCI's free private-build allocation.** Historical OpenLigaDB investigations remain archived evidence and no longer block project progress.
 
 **Status:** Approved current execution order.  
 **Baseline:** `PROJECT_GUIDELINES.md` and the 12-layer roadmap.  
@@ -20,6 +20,28 @@
 6. Retain hashes, timestamps, parser versions, denominators, exceptions and GitHub-accessible reports.
 7. Preserve the model's agreed weights; evaluate calibration before changing them.
 
+## Priority 1 — Replace the live fixture source and recover free scheduled collection
+
+**Decision date:** 25 November 2026. **OpenLigaDB is retired for new network collection.** Its historical observations, provider IDs, raw payload hashes and correction overlays remain preserved; do not delete or rewrite them. The source switch is OFF.
+
+Reason for replacement: the 24 November live audit returned 1,492 observations across seven non-empty feeds but the La Liga endpoint was empty, 542 rows lacked local timezone metadata, and the project has accumulated material identity, kickoff, result and lifecycle discrepancies requiring repeated manual overlays. This is not a reliable primary live fixture feed for a daily prediction-data engine. The workstream must not wait for the DFL's future scheduling publication or an OpenLigaDB maintainer response.
+
+**Immediate replacement candidate — ESPN public scoreboard.** Five competitions have already passed bounded official-schedule checks: Premier League 10/10, Ligue 1 5/5, Primeira Liga 4/4, Spanish Segunda 11/11 and Italian Serie B 10/10; total **40/40 ordered pairings and 40/40 exact kickoff instants**. ESPN has a no-key adapter and a daily seven-day quarantine collector. This is the strongest existing replacement candidate, but its present evidence is a 40-row sample, not full-season completeness or full lifecycle certification. Expand its competition coverage and inspect natural daily artifacts before canonical promotion.
+
+**Secondary/reference sources.**
+- OpenFootball football.json remains a broad CC0 fixture reference, not a primary feed: its upstream Football.TXT inputs are volunteer-maintained and observed snapshots have had stale results and many missing kickoff times.
+- SportsEvents24 is a Saudi-only candidate; its last measured update timestamp was approximately 13.89 days stale despite a 9/9 schedule sample. Do not make it a general primary source.
+- SPL fantasy mirror has 306 rows but placeholder-like future times and unknown statuses; keep it as a limited cross-check only.
+- Do not adopt open-matchday as an independent provider: its declared inputs include OpenLigaDB and other existing sources, and it documents fixed CET-1 time handling.
+- Do not re-adopt worldcup26/LiveScoreFootball as a primary source: upstream lineage remains unknown and prior direct date-accuracy checks failed.
+- Screen free-tier API candidates such as StrikerAPI (free key/limited monthly credits) and regional public APIs such as American Soccer Analysis; no paid football API keys or paid upgrades.
+
+**Source acceptance:** at least 30 upcoming fixtures across five or more competitions and 30 completed results; exact ordered-pairing, UTC kickoff and score denominators; target >=99% pairing, >=98% kickoff where exact times are published and >=99% completed-score agreement. Preserve missing/ambiguous fields as unknown. Verify source-native IDs, pagination, date boundaries, freshness, request limits, and lifecycle changes. Choose a primary and fallback only after evidence; do not replace one unreliable feed with an unverified aggregator.
+
+**Collection-cost recovery:** move the daily collection and authoritative tests off GitHub-hosted Actions to the existing CircleCI pipeline, subject to verifying the connected project and actual free-credit balance. CircleCI Free currently includes 30,000 monthly credits for private/personal builds; at 10 credits/minute for Linux Medium this is approximately 3,000 build minutes. Do not purchase credits or upgrade. Keep GitHub Actions minimal and non-duplicative. Preserve GitHub-accessible diagnostics using a narrowly scoped `GH_REPORTS_TOKEN` stored in CircleCI project environment variables; if the user has not configured it, retain CircleCI artifacts and report the one-time setup requirement rather than claiming GitHub publication.
+
+**Natural run on 25 November:** the 01:40 EAT schedule has passed, but GitHub previously delivered the 24 November collection 46–52 minutes late. Check the natural run after that observed delay window; never dispatch or rerun it to simulate a scheduled run. Report exact run ID, SHA, conclusion, artifacts and diagnostics publication. If the private-repository run listing remains inaccessible, mark it unverified and request the run URL rather than guessing.
+
 ## Priority 0 — 11footy EPL private-use qualification
 
 **Tracking issue:** [#139](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/139)  
@@ -36,9 +58,9 @@ Evidence is recorded in [the 24 November qualification report](../diagnostics/11
 
 **Recorded limitations, not private-use holds:** the signing key identity is not independently authenticated; two release assets (`track-record.csv.gz`, `track-record.db`) are absent from the checksum manifest; upstream table/layer lineage is unknown; only one release is available; nine scheduled rows are past-dated and 21 future kickoff instants differ from OpenLigaDB. The publisher's CC BY-NC 4.0 licence remains non-commercial. Exclude `player_absences` and personal-data-heavy tables from the initial model feature set. A bounded archive parser is still an implementation task; no model weights were changed and no training/prediction run was performed by the qualification workflow.
 
-## Priority 1 — Resolve OpenLigaDB integrity defects
+## Archived workstream — OpenLigaDB integrity reconciliation (superseded 25 November 2026)
 
-**Status: IN PROGRESS — do not advance to Priority 2 until all three tracking issues meet their acceptance criteria.**  
+**Status: ARCHIVED / SUPERSEDED.** Do not continue this work as the active priority, do not wait for publisher clarification or future schedule releases, and do not collect new OpenLigaDB data. Historical observations and overlays remain preserved for audit.  
 **Tracking issues:** [#77](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/77) (closed), [#88](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/88) (open), [#115](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/115) (open).
 
 ### Current live OpenLigaDB snapshot — 24 November 2026
@@ -83,7 +105,7 @@ The updated evidence split is 83 exact raw provider matches, ten Matchdays 14–
 
 **Acceptance:** preserve conflicting source observations; correct or annotate only evidenced errors; keep each row's identity, score, kickoff and lifecycle uncertainty explicit; do not promote placeholders or ambiguous result kinds as facts. No model weights changed and no prediction run was performed.
 
-## Priority 2 — Qualify the next independent no-key source
+## Priority 2 — Expand the ESPN fixture feed and qualify a genuinely independent fallback
 
 **Tracking issue:** [#11](https://github.com/Cyber-Ghorst/OpenFooty-Data-Engine/issues/11)
 
