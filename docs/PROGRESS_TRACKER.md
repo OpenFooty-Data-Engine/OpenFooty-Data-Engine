@@ -1446,9 +1446,24 @@ The project-owner rule is **public accessibility = blanket permission for privat
 - Issue #115's contradictory policy wording has been corrected. The source-control registry and capability matrix are being synchronized to the same rule.
 - PR #638 enables the existing ESPN quarantine adapter for five schedule-verified competitions (`eng.1`, `fra.1`, `por.1`, `esp.2`, `ita.2`): 40/40 ordered pairings and 40/40 kickoff instants matched official schedules. The adapter remains quarantine-only; canonical ingestion, training and prediction inputs are unchanged.
 - PR #638 also enables the existing SportsEvents24 Saudi quarantine collector for tournament `5473`: 9/9 sampled fixtures matched the official SPL revised calendar for ordered teams, date, UTC kickoff and venue. The source has no official lifecycle field and no row-level upstream lineage; lifecycle remains unknown and observations remain quarantine-only.
-- Both sources are enabled in the PR branch, not yet on `main` until PR #638 passes its final checks and merges. The next natural scheduled run is expected at 22:40 UTC on 24 November. Do not manually dispatch either collector; acceptance requires the natural run's artifact and diagnostics.
+- PR #638 merged successfully as `7e233b6335f05f79656cf68b8faae9ff0ef2268f`; both sources are now enabled on `main` for quarantine-only collection. The first natural scheduled run remains the acceptance gate. The next natural scheduled run is expected at 22:40 UTC on 24 November. Do not manually dispatch either collector; acceptance requires the natural run's artifact and diagnostics.
 - The source capability matrix records ESPN as an ESPN-family public source, not an independent mirror family; WorldCup26 issue #188 is closed as redundant/not selected. SportScore issue #110 is closed as not qualified for Layer 7 statistics because four completed-match samples returned empty statistics arrays.
 - OpenFootAPI issue #190 remains a technical qualification candidate. Its health endpoint is public, but the full catalogue endpoint requires the published demo bearer token or a free Starter key; its terms require users to be at least 18. No account or key was created and no production access was enabled.
 - Priority 1 remains incomplete until the natural `Collect Football Data` run and durable artifact prove the required persistence metrics. La Liga exact kickoff publication (issue #88) and the OpenLigaDB team-ID-356 identity conflict (issue #171) remain quarantined/unresolved.
 
 No raw provider observation was rewritten, no canonical fixture was promoted, no model weight changed, and no training or prediction run was made by this work.
+
+
+## 24 November 2026 — StatsBomb historical tactical dataset qualification
+
+The public Hudl/StatsBomb Open Data repository was audited as a distinct, free historical tactical source. The catalogue contains 80 competition-season rows across 24 competitions. Five major-league samples show selective rather than uniform coverage:
+
+- Premier League 2015/16: 380 matches, 20 teams, events available for all 380; no 360 data in this season sample.
+- Serie A 2015/16: 380 matches, 20 teams, events available for all 380; no 360 data in this season sample.
+- La Liga 2020/21: 35 matches, 19 teams; all 35 involve Barcelona and all 35 have 360 data.
+- Bundesliga 2023/24: 34 matches, 18 teams; all 34 involve Bayer Leverkusen and all 34 have 360 data.
+- Ligue 1 2022/23: 32 matches, 20 teams; all 32 involve Paris Saint-Germain and all 32 have 360 data.
+
+A bounded match-level sample (Union Berlin 0–1 Bayer Leverkusen, 6 April 2024; match ID 3895292) contained 3,843 events, 29 shots with xG, and 3,195 360 frames. Event IDs and indexes were unique, event timestamps were monotonic, and sampled locations remained within the 120×80 coordinate bounds. The sample is technically rich for tactical research, but the recent league samples are selective by team, not complete league seasons.
+
+**Decision:** qualify StatsBomb Open Data for historical tactical research only. It is not a 2026/27 fixture source and is not approved as complete current-season model coverage. No bulk download, checksum verification, canonical ingestion, training or prediction was performed. Full release-file integrity and stratified official-match validation remain follow-up gates.
