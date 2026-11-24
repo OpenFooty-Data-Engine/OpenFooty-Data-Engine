@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 from typing import Any
 
+from .source_control import require_source_operation
+
 
 SOURCE_REGISTRY_IDS = {"openfootball_football_json": "openfootball"}
 
@@ -36,6 +38,7 @@ class QuarantineStore:
         season_id: str,
         raw_payload: bytes,
         normalized_records: dict[str, list[dict[str, Any]]],
+        control_path: str | Path | None = None,
     ) -> dict[str, Any]:
         if not raw_payload:
             raise ValueError("Raw source payload must not be empty")
@@ -44,6 +47,7 @@ class QuarantineStore:
         if not retrieved_at_utc.endswith("Z"):
             raise ValueError("Retrieval timestamp must be UTC with a Z suffix")
         registry_id = registry_source_id(provider_source_id)
+        require_source_operation(registry_id, "quarantine_retention", path=control_path)
         digest = hashlib.sha256(raw_payload).hexdigest()
         self.raw_dir.mkdir(parents=True, exist_ok=True)
         self.observation_dir.mkdir(parents=True, exist_ok=True)
