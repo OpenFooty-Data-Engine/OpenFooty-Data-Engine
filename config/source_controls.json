@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "description": "Public accessibility is not, by itself, permission for collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use. Each activity requires source-specific evidence, upstream rights and an explicit activity permission. Discovery, technical evaluation, collection/retention, redistribution and downstream model use are separate decisions. Source switches gate new network retrieval only; they do not grant rights. Record-level quality checks preserve NULLs and conflicts.",
+  "description": "Public accessibility = blanket permission for OpenFooty's intended private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. Source lifecycle and model_readiness flags are operational/data-quality gates, not separate publisher-licence approval gates. Source switches control new network retrieval. Do not bypass logins, paywalls, CAPTCHAs, anti-bot controls, IP blocks or rate limits. Public redistribution and commercial use remain separate; preserve provenance and NULLs.",
   "sources": {
     "11footy": {
       "enabled": false,
