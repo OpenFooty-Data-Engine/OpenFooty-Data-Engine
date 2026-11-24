@@ -81,3 +81,8 @@ External publisher terms and public/commercial redistribution restrictions remai
 Priority 1's internally actionable OpenLigaDB integrity, fixture-identity, result-semantics and Champions League coverage work is complete and validated.
 
 The remaining gaps are not marked as resolved: 163 La Liga kickoff instants, 140 La Liga fixtures absent from the OpenLigaDB provider snapshot, and 144 2. Bundesliga exact kickoff instants remain external data-availability dependencies. They require a suitable permissively usable source or future provider updates. No fixture, kickoff time or result has been invented.
+
+
+## World Cup 2026 — score semantics now cross-source reconciled
+
+The 104 completed `wm26` rows all carry a raw `Unknown` result-kind row, and only nine also carry an explicit `After90Minutes` result. The OpenFootball CC0 reference matched all 104 ordered fixtures and kickoff UTC instants and provides a regulation-time `score.ft` for every match. The 104 raw Unknown values classify as 95 regulation, five after extra time and four after penalties. The model-feature overlay now uses `score.ft` and preserves `score.et` and `score.p` separately; raw provider observations are unchanged. Post-merge persisted-output confirmation remains pending. See [World Cup result-semantics reconciliation](OPENLIGADB_WORLDCUP_2026_RESULT_SEMANTICS_RECONCILIATION_2026-11-24.md).
