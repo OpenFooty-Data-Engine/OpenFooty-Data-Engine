@@ -212,3 +212,8 @@ The observed OpenLigaDB match payload exposes `matchIsFinished` as a boolean, bu
 - `future_kickoff_candidate=true` is a separate observation only when the timezone-aware UTC kickoff is later than the collection timestamp and `matchIsFinished=false`. It is a candidate for upcoming review, not a confirmed scheduled status.
 
 The prior normalizer incorrectly labelled every unfinished match as `scheduled`. The 23 November retained artifacts therefore contain a derived status label, not a provider-supplied schedule status. The historical artifacts are preserved unchanged; future artifacts use the corrected semantics. This leaves postponed/cancelled/live identification unresolved and keeps the Layer 4 status acceptance gate open.
+
+
+## Latest 140-row identity reconciliation — 2026-11-24
+
+The [24 November machine-readable audit](../diagnostics/openligadb_laliga_140_identity_reconciliation_2026-11-24.json) and [human-readable report](OPENLIGADB_LALIGA_140_IDENTITY_RECONCILIATION_2026-11-24.md) compare all 140 out-of-roster rows against the KNVB 2026/27 programme and official LALIGA match centre. Findings: 127 ordered pairings are absent from the KNVB programme, 11 pairings have source dates outside the published official date/date-window evidence, one row (85670) is a provisional date-window candidate, and event 85382 is a wrong-opponent La Liga fixture identity. The earlier 85382 goal-array difference is resolved as ordering only. The current OpenLigaDB season endpoint returned an empty array and the individual 85382 endpoint returned 404 on 24 November; the reason is unknown. Raw observations remain unchanged. Private model use is permitted under the blanket public-access rule; row/feature uncertainty must be preserved.
