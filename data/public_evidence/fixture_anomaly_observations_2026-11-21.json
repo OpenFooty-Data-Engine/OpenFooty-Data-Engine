@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "Public-source observations for sampled temporal-status anomalies and targeted broad schedule/publisher checks. Expanded on 21 November 2026 with twenty-two additional fixtures from official club, association and competition schedules and corroborating local reporting; updated on 24 November 2026 with the official FPF match record for AD Camacha vs CD Cinfães. No provider-independence claim is made. Added the official FPF/club evidence for SC Covilhã vs Lusitano Ginásio Clube on 24 November 2026. Added official AF Braga evidence for Santiago Mascotelos vs FC Marinhas on 24 November 2026.",
+  "description": "Public-source observations for sampled temporal-status anomalies and targeted broad schedule/publisher checks. Expanded on 21 November 2026 with twenty-two additional fixtures from official club, association and competition schedules and corroborating local reporting; updated on 24 November 2026 with the official FPF match record for AD Camacha vs CD Cinfães. No provider-independence claim is made. Added the official FPF/club evidence for SC Covilhã vs Lusitano Ginásio Clube on 24 November 2026. Added official AF Braga evidence for Santiago Mascotelos vs FC Marinhas on 24 November 2026. Added official AF Algarve evidence for Lusitano FC VRSA vs GD Lagoa on 24 November 2026.",
   "cases": [
     {
       "fixture": {
@@ -7521,6 +7521,211 @@
                 "away_team": "FC Marinhas",
                 "kickoff_utc": "2026-11-21T15:00:00Z",
                 "event_identity_basis": "AF Braga's Nota Informativa Nº 11, updated 20-Nov-2026 at 18:00, lists fixture 111.01.085.0 as Santiago Mascotelos FC vs FC Marinhas in Pró-Nacional Seniores at 15:00 on 21 November."
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "Lusitano FC VRSA",
+        "away_team_name": "GD Lagoa",
+        "tournament_name": "A.F. Algarve Taça Distrital",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "afalgarve-official",
+              "source_family_id": "unresolved:afalgarve",
+              "independence_status": "unknown",
+              "url": "https://afalgarve.pt/wp-content/uploads/2026/10/Jogos-20-26-nov-3.pdf",
+              "retrieved_at_utc": "2026-11-24T20:43:03.117Z",
+              "observed_value": "Lusitano FC",
+              "observation_note": "The official AF Algarve list uses the club's registered name Lusitano FC; provider adds VRSA.",
+              "event_context": {
+                "competition": "Taça do Algarve Futebol - 2ª Eliminatória",
+                "competition_alias_basis": "The official AF Algarve competition name is Taça do Algarve Futebol - 2ª Eliminatória; the provider uses A.F. Algarve Taça Distrital.",
+                "home_team": "Lusitano FC",
+                "home_team_alias_basis": "The official AF Algarve schedule uses Lusitano FC; provider adds the VRSA geographic suffix.",
+                "away_team": "GD Lagoa",
+                "kickoff_utc": "2026-11-21T15:00:00Z",
+                "event_identity_basis": "AF Algarve's 18-Nov updated match list identifies fixture 100.02.005.0 as Lusitano FC vs GD Lagoa at 15:00 on 21-Nov at Campo Francisco Gomes Socorro. The same fixture code appears in the earlier 3-Nov programme."
+              }
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "afalgarve-official",
+              "source_family_id": "unresolved:afalgarve",
+              "independence_status": "unknown",
+              "url": "https://afalgarve.pt/wp-content/uploads/2026/10/Jogos-20-26-nov-3.pdf",
+              "retrieved_at_utc": "2026-11-24T20:43:03.117Z",
+              "observed_value": "GD Lagoa",
+              "observation_note": "The official AF Algarve list confirms GD Lagoa as the away club.",
+              "event_context": {
+                "competition": "Taça do Algarve Futebol - 2ª Eliminatória",
+                "competition_alias_basis": "The official AF Algarve competition name is Taça do Algarve Futebol - 2ª Eliminatória; the provider uses A.F. Algarve Taça Distrital.",
+                "home_team": "Lusitano FC",
+                "home_team_alias_basis": "The official AF Algarve schedule uses Lusitano FC; provider adds the VRSA geographic suffix.",
+                "away_team": "GD Lagoa",
+                "kickoff_utc": "2026-11-21T15:00:00Z",
+                "event_identity_basis": "AF Algarve's 18-Nov updated match list identifies fixture 100.02.005.0 as Lusitano FC vs GD Lagoa at 15:00 on 21-Nov at Campo Francisco Gomes Socorro. The same fixture code appears in the earlier 3-Nov programme."
+              }
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "afalgarve-official",
+              "source_family_id": "unresolved:afalgarve",
+              "independence_status": "unknown",
+              "url": "https://afalgarve.pt/wp-content/uploads/2026/10/Jogos-20-26-nov-3.pdf",
+              "retrieved_at_utc": "2026-11-24T20:43:03.117Z",
+              "observed_value": "Taça do Algarve Futebol - 2ª Eliminatória",
+              "observation_note": "Official AF Algarve competition label corresponds to provider's A.F. Algarve Taça Distrital.",
+              "event_context": {
+                "competition": "Taça do Algarve Futebol - 2ª Eliminatória",
+                "competition_alias_basis": "The official AF Algarve competition name is Taça do Algarve Futebol - 2ª Eliminatória; the provider uses A.F. Algarve Taça Distrital.",
+                "home_team": "Lusitano FC",
+                "home_team_alias_basis": "The official AF Algarve schedule uses Lusitano FC; provider adds the VRSA geographic suffix.",
+                "away_team": "GD Lagoa",
+                "kickoff_utc": "2026-11-21T15:00:00Z",
+                "event_identity_basis": "AF Algarve's 18-Nov updated match list identifies fixture 100.02.005.0 as Lusitano FC vs GD Lagoa at 15:00 on 21-Nov at Campo Francisco Gomes Socorro. The same fixture code appears in the earlier 3-Nov programme."
+              }
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "afalgarve-official",
+              "source_family_id": "unresolved:afalgarve",
+              "independence_status": "unknown",
+              "url": "https://afalgarve.pt/wp-content/uploads/2026/10/Jogos-20-26-nov-3.pdf",
+              "retrieved_at_utc": "2026-11-24T20:43:03.117Z",
+              "observed_value": "Associação de Futebol do Algarve, Complexo Desportivo da Penha, Faro, Portugal",
+              "observation_note": "The official association document identifies AF Algarve and its Faro, Portugal address.",
+              "event_context": {
+                "competition": "Taça do Algarve Futebol - 2ª Eliminatória",
+                "competition_alias_basis": "The official AF Algarve competition name is Taça do Algarve Futebol - 2ª Eliminatória; the provider uses A.F. Algarve Taça Distrital.",
+                "home_team": "Lusitano FC",
+                "home_team_alias_basis": "The official AF Algarve schedule uses Lusitano FC; provider adds the VRSA geographic suffix.",
+                "away_team": "GD Lagoa",
+                "kickoff_utc": "2026-11-21T15:00:00Z",
+                "event_identity_basis": "AF Algarve's 18-Nov updated match list identifies fixture 100.02.005.0 as Lusitano FC vs GD Lagoa at 15:00 on 21-Nov at Campo Francisco Gomes Socorro. The same fixture code appears in the earlier 3-Nov programme."
+              }
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "afalgarve-official",
+              "source_family_id": "unresolved:afalgarve",
+              "independence_status": "unknown",
+              "url": "https://afalgarve.pt/wp-content/uploads/2026/10/Jogos-20-26-nov-3.pdf",
+              "retrieved_at_utc": "2026-11-24T20:43:03.117Z",
+              "observed_value": "21/11/2026 15:00, fixture 100.02.005.0",
+              "observation_note": "The updated AF Algarve match list dated 18-Nov-2026 gives the exact fixture and 15:00 kickoff. Vila Real de Santo António is on mainland Portugal time (UTC+00:00), so this is 15:00 UTC and matches the provider timestamp.",
+              "event_context": {
+                "competition": "Taça do Algarve Futebol - 2ª Eliminatória",
+                "competition_alias_basis": "The official AF Algarve competition name is Taça do Algarve Futebol - 2ª Eliminatória; the provider uses A.F. Algarve Taça Distrital.",
+                "home_team": "Lusitano FC",
+                "home_team_alias_basis": "The official AF Algarve schedule uses Lusitano FC; provider adds the VRSA geographic suffix.",
+                "away_team": "GD Lagoa",
+                "kickoff_utc": "2026-11-21T15:00:00Z",
+                "event_identity_basis": "AF Algarve's 18-Nov updated match list identifies fixture 100.02.005.0 as Lusitano FC vs GD Lagoa at 15:00 on 21-Nov at Campo Francisco Gomes Socorro. The same fixture code appears in the earlier 3-Nov programme."
+              }
+            },
+            {
+              "source_id": "afalgarve-official",
+              "source_family_id": "unresolved:afalgarve",
+              "independence_status": "unknown",
+              "url": "https://afalgarve.pt/wp-content/uploads/2026/11/nom-19.pdf",
+              "retrieved_at_utc": "2026-11-24T20:43:03.117Z",
+              "observed_value": "21-11-2026 15:00, Lusitano FC - GD Lagoa",
+              "observation_note": "The official referee appointment list independently within the same AF Algarve publisher family confirms the same pairing and 21-Nov 15:00 time.",
+              "event_context": {
+                "competition": "Taça do Algarve Futebol - 2ª Eliminatória",
+                "competition_alias_basis": "The official AF Algarve competition name is Taça do Algarve Futebol - 2ª Eliminatória; the provider uses A.F. Algarve Taça Distrital.",
+                "home_team": "Lusitano FC",
+                "home_team_alias_basis": "The official AF Algarve schedule uses Lusitano FC; provider adds the VRSA geographic suffix.",
+                "away_team": "GD Lagoa",
+                "kickoff_utc": "2026-11-21T15:00:00Z",
+                "event_identity_basis": "AF Algarve's 18-Nov updated match list identifies fixture 100.02.005.0 as Lusitano FC vs GD Lagoa at 15:00 on 21-Nov at Campo Francisco Gomes Socorro. The same fixture code appears in the earlier 3-Nov programme."
+              }
+            },
+            {
+              "source_id": "afalgarve-official",
+              "source_family_id": "unresolved:afalgarve",
+              "independence_status": "unknown",
+              "url": "https://afalgarve.pt/wp-content/uploads/2026/11/CO-47.pdf",
+              "retrieved_at_utc": "2026-11-24T20:43:03.117Z",
+              "observed_value": "22/11/2026 15:00, fixture 100.02.005.0",
+              "observation_note": "The earlier 3-Nov programme shows the same official fixture code and pairing on 22-Nov. The 18-Nov updated list supersedes this earlier date with 21-Nov; retain the original observation as schedule history.",
+              "event_context": {
+                "competition": "Taça do Algarve Futebol - 2ª Eliminatória",
+                "competition_alias_basis": "The official AF Algarve competition name is Taça do Algarve Futebol - 2ª Eliminatória; the provider uses A.F. Algarve Taça Distrital.",
+                "home_team": "Lusitano FC",
+                "home_team_alias_basis": "The official AF Algarve schedule uses Lusitano FC; provider adds the VRSA geographic suffix.",
+                "away_team": "GD Lagoa",
+                "kickoff_utc": "2026-11-22T15:00:00Z",
+                "event_identity_basis": "AF Algarve's 3-Nov CO-47 lists fixture 100.02.005.0 as Lusitano FC vs GD Lagoa on 22-Nov at 15:00; the later 18-Nov updated match list retains the same fixture code and pairing but moves it to 21-Nov at 15:00.",
+                "rescheduled_from_kickoff_utc": "2026-11-22T15:00:00Z",
+                "rescheduled_to_kickoff_utc": "2026-11-21T15:00:00Z"
+              }
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "adjudication": "scheduled",
+          "evidence": [
+            {
+              "source_id": "afalgarve-official",
+              "source_family_id": "unresolved:afalgarve",
+              "independence_status": "unknown",
+              "url": "https://afalgarve.pt/wp-content/uploads/2026/10/Jogos-20-26-nov-3.pdf",
+              "retrieved_at_utc": "2026-11-24T20:43:03.117Z",
+              "observed_value": "Listed as scheduled for 21-Nov-2026 at 15:00 in the 18-Nov updated match list.",
+              "observation_note": "The official updated schedule predates the provider snapshot at 19:15:07Z on 20-Nov and supports the provider's notstarted status.",
+              "event_context": {
+                "competition": "Taça do Algarve Futebol - 2ª Eliminatória",
+                "competition_alias_basis": "The official AF Algarve competition name is Taça do Algarve Futebol - 2ª Eliminatória; the provider uses A.F. Algarve Taça Distrital.",
+                "home_team": "Lusitano FC",
+                "home_team_alias_basis": "The official AF Algarve schedule uses Lusitano FC; provider adds the VRSA geographic suffix.",
+                "away_team": "GD Lagoa",
+                "kickoff_utc": "2026-11-21T15:00:00Z",
+                "event_identity_basis": "AF Algarve's 18-Nov updated match list identifies fixture 100.02.005.0 as Lusitano FC vs GD Lagoa at 15:00 on 21-Nov at Campo Francisco Gomes Socorro. The same fixture code appears in the earlier 3-Nov programme."
+              }
+            },
+            {
+              "source_id": "afalgarve-official",
+              "source_family_id": "unresolved:afalgarve",
+              "independence_status": "unknown",
+              "url": "https://afalgarve.pt/wp-content/uploads/2026/11/nom-19.pdf",
+              "retrieved_at_utc": "2026-11-24T20:43:03.117Z",
+              "observed_value": "Referee team appointed for Lusitano FC - GD Lagoa on 21-11-2026 at 15:00.",
+              "observation_note": "The official referee appointments confirm the fixture was still scheduled for the provider snapshot date.",
+              "event_context": {
+                "competition": "Taça do Algarve Futebol - 2ª Eliminatória",
+                "competition_alias_basis": "The official AF Algarve competition name is Taça do Algarve Futebol - 2ª Eliminatória; the provider uses A.F. Algarve Taça Distrital.",
+                "home_team": "Lusitano FC",
+                "home_team_alias_basis": "The official AF Algarve schedule uses Lusitano FC; provider adds the VRSA geographic suffix.",
+                "away_team": "GD Lagoa",
+                "kickoff_utc": "2026-11-21T15:00:00Z",
+                "event_identity_basis": "AF Algarve's 18-Nov updated match list identifies fixture 100.02.005.0 as Lusitano FC vs GD Lagoa at 15:00 on 21-Nov at Campo Francisco Gomes Socorro. The same fixture code appears in the earlier 3-Nov programme."
               }
             }
           ]
