@@ -59,3 +59,17 @@ The public evidence packet now includes sample event `17102202`:
 AF Braga's Nota Informativa Nº 11, dated 20 November and explicitly updated at 18:00, lists fixture 111.01.085.0 as Santiago Mascotelos FC vs FC Marinhas in Pró-Nacional Seniores at 15:00 on 21 November. The venue is in Candoso Santiago, mainland Portugal (UTC+00:00), so the official time converts to 15:00 UTC. The programme was updated before the provider snapshot at 19:15:07Z on 20 November.
 
 Field outcomes: home `alias_only`; away `match`; competition `alias_only`; country `match`; kickoff UTC `match`; status `match` with `scheduled` adjudication. The AF Braga publisher family remains `unknown` for upstream independence; no independent-source credit is awarded.
+
+ 
+## Fourth official-source case — Lusitano FC VRSA vs GD Lagoa
+
+The public evidence packet now includes sample event `17596855`:
+
+- Provider row: Lusitano FC VRSA vs GD Lagoa; A.F. Algarve Taça Distrital; `2026-11-21T15:00:00Z`; status `notstarted`.
+- Official updated match list (18-Nov): https://afalgarve.pt/wp-content/uploads/2026/10/Jogos-20-26-nov-3.pdf
+- Official referee appointments: https://afalgarve.pt/wp-content/uploads/2026/11/nom-19.pdf
+- Earlier official programme (3-Nov): https://afalgarve.pt/wp-content/uploads/2026/11/CO-47.pdf
+
+The 18-Nov updated match list and referee appointments both identify fixture 100.02.005.0 as Lusitano FC vs GD Lagoa at 15:00 on 21 November. The earlier 3-Nov programme lists the same fixture code and pairing on 22 November at 15:00; the later 18-Nov schedule supersedes that date. Vila Real de Santo António is on mainland Portugal time (UTC+00:00), so the updated 15:00 kickoff equals 15:00 UTC.
+
+Field outcomes: home `alias_only`; away `match`; competition `alias_only`; country `match`; kickoff UTC `match`; status `match` with `scheduled` adjudication. The old 22-Nov entry is preserved as schedule history and linked to the updated 21-Nov event using the identical official fixture code. AF Algarve's upstream independence remains unknown.
