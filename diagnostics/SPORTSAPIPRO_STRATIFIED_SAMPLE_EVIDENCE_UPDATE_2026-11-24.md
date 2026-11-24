@@ -47,3 +47,15 @@ The public evidence packet now also includes sample event `16560232`:
 The FPF report confirms SC Covilhã 1–2 Lusitano GC in round 14 of Liga 3 Placard, Série B, at Estádio José Santos Pinto. The club preview published 15 November gives the same opponent, date and venue at 16:00. Covilhã is on mainland Portugal time (UTC+00:00), so the kickoff is exactly 16:00 UTC.
 
 Field outcomes: home `match`; away `alias_only` (Lusitano GC vs Lusitano Ginásio Clube); competition `alias_only` (Liga 3 Placard / Série B vs Liga 3 / Group B); country `match`; kickoff UTC `match`; status `match` with `scheduled` adjudication at the 20-Nov snapshot. FPF and the club are distinct publishers, but technical upstream independence remains unknown for both. No independent-source credit is awarded.
+
+ 
+## Third official-source case — Santiago Mascotelos vs FC Marinhas
+
+The public evidence packet now includes sample event `17102202`:
+
+- Provider row: Santiago Mascotelos vs FC Marinhas; A.F. Braga Pro-nacional; `2026-11-21T15:00:00Z`; status `notstarted`.
+- Official AF Braga programme: https://afbraga.fpf.pt/DesktopModules/InstitutionalDocuments/DownloadFiles.ashx?IdDoc=195482
+
+AF Braga's Nota Informativa Nº 11, dated 20 November and explicitly updated at 18:00, lists fixture 111.01.085.0 as Santiago Mascotelos FC vs FC Marinhas in Pró-Nacional Seniores at 15:00 on 21 November. The venue is in Candoso Santiago, mainland Portugal (UTC+00:00), so the official time converts to 15:00 UTC. The programme was updated before the provider snapshot at 19:15:07Z on 20 November.
+
+Field outcomes: home `alias_only`; away `match`; competition `alias_only`; country `match`; kickoff UTC `match`; status `match` with `scheduled` adjudication. The AF Braga publisher family remains `unknown` for upstream independence; no independent-source credit is awarded.
