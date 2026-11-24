@@ -2701,13 +2701,13 @@
   ],
   "global_safety_rules": [
     "Public accessibility is blanket project permission for private collection, retention, analytics, feature engineering, model training, evaluation and prediction.",
-    "Private model use requires data-quality readiness and leakage prevention; no source-specific operation allowlist is required.",
-    "Public redistribution, resale, sublicensing and public release remain separate activities requiring separate approval.",
+    "No per-source operation allowlist, HELD/REJECTED lifecycle label or model_readiness flag blocks private use.",
+    "Global/per-source ON/OFF switches gate new network retrieval only; they do not block offline use of retained data.",
+    "Public redistribution, resale, sublicensing, public release and commercial use remain separate decisions subject to applicable publisher terms.",
     "Never bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks or rate limits.",
-    "Public accessibility grants blanket private-use permission. Global/per-source switches, hard holds, technical access boundaries and applicable data-readiness gates still apply.",
     "Advertised capability is never counted as observed or validated coverage.",
     "A source-family mirror or aggregator is not independent corroboration of its upstream source.",
-    "Unknown, held, stale, conflicting or unverified observations do not enter model runs or canonical prediction inputs.",
+    "Unknown, stale, conflicting or unverified observations remain available as evidence; validate each record/feature and exclude only rows that fail that specific calculation's requirements. Never represent an unknown value as confirmed.",
     "No model weights are changed and no production prediction behavior is changed by this matrix."
   ],
   "p1_acceptance": {
