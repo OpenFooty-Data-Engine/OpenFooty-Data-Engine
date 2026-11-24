@@ -37,7 +37,7 @@ def test_thesportsdb_premier_league_sample_remains_qualification_only():
     assert "API_FOOTBALL_UPSTREAM_RIGHTS_UNRESOLVED" in source["notes"]
 
     matrix = json.loads(
-        (root / "docs/source_capability_matrix.v1.json").read_text(encoding="utf-8")
+        (root / "docs/source_capability_matrix.v2.json").read_text(encoding="utf-8")
     )
     evidence = next(
         item for item in matrix["sources"] if item["source_id"] == "thesportsdb"
@@ -56,7 +56,7 @@ def test_thesportsdb_premier_league_sample_remains_qualification_only():
 def test_openfootball_epl_official_schedule_reconciliation_is_aggregate_and_flags_conflicts():
     root = Path(__file__).resolve().parents[1]
     matrix = json.loads(
-        (root / "docs/source_capability_matrix.v1.json").read_text(encoding="utf-8")
+        (root / "docs/source_capability_matrix.v2.json").read_text(encoding="utf-8")
     )
     evidence = next(
         item for item in matrix["sources"] if item["source_id"] == "openfootball"
