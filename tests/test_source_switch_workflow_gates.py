@@ -211,7 +211,7 @@ def test_openfootball_source_is_registered_in_both_controls_and_capability_matri
     import json
 
     controls = json.loads((ROOT / "config" / "source_controls.json").read_text())
-    matrix = json.loads((ROOT / "docs" / "source_capability_matrix.v1.json").read_text())
+    matrix = json.loads((ROOT / "docs" / "source_capability_matrix.v2.json").read_text())
     assert controls["sources"]["openfootball"]["enabled"] is True
     assert "allowed_operations" not in controls["sources"]["openfootball"]
     row = next(item for item in matrix["sources"] if item["source_id"] == "openfootball")
@@ -234,7 +234,7 @@ def test_manual_switch_workflow_exposes_every_configured_source() -> None:
 
 def test_global_master_switch_description_is_explicit() -> None:
     workflow = _workflow("manual-source-switch.yml")
-    assert "individual source or the global master switch" in workflow
+    assert "source or the global network-retrieval switch" in workflow
 
 
 def test_manual_switch_workflow_exposes_openfootball_source() -> None:
@@ -247,7 +247,7 @@ def test_manual_switch_workflow_keeps_capability_matrix_in_sync() -> None:
     text = _workflow("manual-source-switch.yml")
     assert "Sync source capability matrix control snapshot" in text
     assert 'state = controls["sources"][row["source_id"]]' in text
-    assert "git add config/source_controls.json docs/source_capability_matrix.v1.json" in text
+    assert "git add config/source_controls.json docs/source_capability_matrix.v2.json" in text
 
 
 def test_disabled_provider_workflows_write_machine_readable_skip_records() -> None:
@@ -376,19 +376,22 @@ def test_sportsapipro_match_detail_probe_is_manual_only_and_switch_gated() -> No
     assert "sportsapipro-match-detail-probe-" in text
 
 
-def test_sportsapipro_is_enabled_under_blanket_public_access_permission() -> None:
+def test_sportsapipro_is_quarantine_only_for_private_audit_retention() -> None:
     import json
 
     controls = json.loads((ROOT / "config" / "source_controls.json").read_text())
-    matrix = json.loads((ROOT / "docs" / "source_capability_matrix.v1.json").read_text())
+    matrix = json.loads((ROOT / "docs" / "source_capability_matrix.v2.json").read_text())
     source = controls["sources"]["sportsapipro"]
     row = next(item for item in matrix["sources"] if item["source_id"] == "sportsapipro")
     assert source["enabled"] is True
-    assert "allowed_operations" not in source
-    assert source["rights_status"] == "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER"
+    assert source["status"] == "QUARANTINE_ONLY"
+    assert source["activity_permissions"]["quarantine_retention"] is True
+    assert source["activity_permissions"]["training"] is False
+    assert source["activity_permissions"]["prediction"] is False
     assert row["control"]["enabled"] is True
-    assert "allowed_operations" not in row["control"]
-    assert row["control"]["rights_status"] == "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER"
+    assert row["control"]["status"] == "QUARANTINE_ONLY"
+    assert row["control"]["activity_permissions"] == source["activity_permissions"]
+    assert row["control"]["rights_status"] == source["rights_status"]
 
 
 def test_manual_sportsapipro_qualification_requires_explicit_quota_override() -> None:
