@@ -222,10 +222,7 @@ jobs:
           test -s "$(find baseline -name provider_match_observations.csv -print -quit)"
       - name: Reconcile all 380 La Liga observations
         run: |
-          python scripts/audit_openligadb_laliga_openfootball.py \\
-            --baseline-dir baseline \\
-            --reference data/reference/openfootball_espana_2026-27_1-liga.txt \\
-            --output-dir diagnostics
+          python scripts/audit_openligadb_laliga_openfootball.py --baseline-dir baseline --reference data/reference/openfootball_espana_2026-27_1-liga.txt --output-dir diagnostics
       - name: Publish aggregate reconciliation summary
         run: |
           python - <<'PY'
