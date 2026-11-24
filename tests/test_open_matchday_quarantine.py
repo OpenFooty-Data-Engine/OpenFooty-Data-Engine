@@ -102,6 +102,7 @@ def test_nonzero_kickoff_is_preserved_as_source_time_without_utc_inference():
     row = fixtures[0]
     assert row["source_time"] == "20:30"
     assert row["kickoff_source_time"] == "20:30"
+    assert "kickoff_local_time" not in row
     assert row["kickoff_timezone_id"] is None
     assert row["kickoff_utc"] is None
     assert "UTC date" in row["time_convention_note"]
