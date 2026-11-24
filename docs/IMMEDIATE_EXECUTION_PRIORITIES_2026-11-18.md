@@ -1,4 +1,4 @@
-> **Policy supersession — 24 November 2026:** Any historical reference in this document to per-source `allowed_operations` or a requirement that a source explicitly allow each requested operation is superseded. OpenFooty's current rule is **public accessibility = blanket permission** for private collection, retention, analysis, training, evaluation and prediction. Global/per-source ON/OFF switches, HELD/REJECTED hard holds, technical access boundaries and model data-readiness safeguards remain. Public redistribution remains a separate decision.
+> **Policy supersession — 24 November 2026:** Any historical reference in this document to per-source `allowed_operations` or a requirement that a source explicitly allow each requested operation is superseded. OpenFooty's current rule is **public accessibility = blanket permission** for private collection, retention, analysis, training, evaluation and prediction. Global/per-source ON/OFF switches control new network retrieval; HELD/REJECTED labels do not block private use. Technical access boundaries remain, and data quality is handled per record/feature. Public redistribution remains a separate decision.
 
 # Immediate execution priorities — 2026-11-18
 
@@ -95,7 +95,7 @@ Evidence: [live audit report](OPENFOOTAPI_LIVE_PUBLIC_DEMO_AUDIT_2026-11-18.md),
 1. Keep all 380 La Liga observations quarantined while the 140 out-of-roster pairings and match 85382 event discrepancy remain unresolved.
 2. Complete exact kickoff-instant evidence for the 240 clean La Liga pairings; 77 were exact, 6 schedule-only and 163 remained outstanding at the latest audit.
 3. Continue competition-specific identity, roster, result-kind, score and kickoff reconciliation.
-4. Keep the UEFA full-reconciliation work rights-blocked where permission is not established.
+4. Use publicly accessible UEFA reference material for private reconciliation under the blanket-permission rule; keep conflicting result rows marked as data-quality uncertainty until matched to official records.
 5. Preserve the World Cup distinction between regulation time, extra time, penalties and `Unknown`; never infer a missing regulation-time result.
 6. Keep community-entered provider observations in their own quarantined CSVs; no silent canonical promotion.
 
