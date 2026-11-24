@@ -41,9 +41,10 @@ QUARANTINE_STATUSES = {
 }
 DOWNSTREAM_STATUSES = {"DOWNSTREAM_USE_APPROVED"}
 PRIVATE_INTERNAL_OPERATIONS = {
-    "collection", "quarantine_collection", "quarantine_retention",
-    "canonical_ingestion", "analytics", "noncommercial_research",
-    "evaluation", "training", "prediction",
+    "discovery", "qualification", "technical_evaluation", "local_audit",
+    "live_probe", "refresh", "download", "reconciliation", "collection",
+    "quarantine_collection", "quarantine_retention", "canonical_ingestion",
+    "analytics", "noncommercial_research", "evaluation", "training", "prediction",
 }
 TECHNICAL_STATUSES = {
     "TECHNICAL_TEST_ONLY", "QUARANTINE_ONLY", "COLLECTION_APPROVED", "DOWNSTREAM_USE_APPROVED",
@@ -156,18 +157,22 @@ def _operation_block(state: dict[str, Any], operation: str) -> tuple[str, str] |
             "SKIPPED_SOURCE_SWITCH_OFF",
             f"{state['source_id']} blocked because {reason}; {operation} was not run.",
         )
+    public_evidence = state.get("source_register", {}).get("public_access_evidence", [])
+    publicly_accessible = (
+        isinstance(public_evidence, list)
+        and any(isinstance(item, str) and item.strip() for item in public_evidence)
+    )
+    # Project rule: public accessibility is blanket permission for private internal
+    # activities. Lifecycle labels and model_readiness are informational; network
+    # switches above still gate new retrieval, and record-level quality gates remain.
+    if operation in PRIVATE_INTERNAL_OPERATIONS and publicly_accessible:
+        return None
     if state["activity_permissions"].get(permission_key) is not True:
-        public_evidence = state.get("source_register", {}).get("public_access_evidence", [])
-        publicly_accessible = (
-            isinstance(public_evidence, list)
-            and any(isinstance(item, str) and item.strip() for item in public_evidence)
+        return (
+            "SOURCE_ACTIVITY_NOT_APPROVED",
+            f"{state['source_id']} is not approved for '{operation}'. "
+            f"No qualifying public-access evidence or explicit '{permission_key}' permission exists.",
         )
-        if not (operation in PRIVATE_INTERNAL_OPERATIONS and publicly_accessible):
-            return (
-                "SOURCE_ACTIVITY_NOT_APPROVED",
-                f"{state['source_id']} is not approved for '{operation}'. "
-                f"No qualifying public-access evidence or explicit '{permission_key}' permission exists.",
-            )
     status = state["status"]
     if operation in {"local_audit", "qualification", "technical_evaluation", "live_probe", "reconciliation"} and status not in TECHNICAL_STATUSES:
         return (
@@ -193,13 +198,6 @@ def _operation_block(state: dict[str, Any], operation: str) -> tuple[str, str] |
             "SOURCE_STATUS_NOT_APPROVED",
             f"{state['source_id']} status {status} does not permit downstream use.",
         )
-    if operation in {"training", "prediction"}:
-        readiness = state.get("model_readiness", {})
-        if readiness.get(operation) is not True:
-            return (
-                "SOURCE_MODEL_NOT_READY",
-                f"{state['source_id']} is not marked ready for model {operation}.",
-            )
     return None
 
 
