@@ -75,4 +75,16 @@ SCHEMAS = {
         "source_url", "source_blob_sha", "retrieved_at_utc",
         "parser_version", "record_hash",
     ),
+    # Corrected features are stored separately; raw observations remain immutable.
+    "model_feature_match_observations": (
+        "source_id", "league_shortcut", "league_season", "match_id",
+        "home_team", "away_team", "kickoff_utc", "raw_status",
+        "raw_match_is_finished", "raw_full_time_score_json",
+        "raw_half_time_score_json", "raw_result_quality_flags_json",
+        "fixture_identity_status", "model_feature_status",
+        "model_feature_score_json", "model_feature_half_time_score_json",
+        "model_feature_correction_json", "model_feature_quality_flags_json",
+        "source_url", "retrieved_at_utc", "parser_version",
+        "source_record_id", "record_hash",
+    ),
 }
