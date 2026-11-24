@@ -59,7 +59,7 @@ def _view(row: dict[str, Any] | None) -> dict[str, Any] | None:
         return None
     fields = (
         "fixture_id", "competition_id", "competition", "round", "source_date",
-        "source_time", "kickoff_local_time", "kickoff_timezone_id", "kickoff_utc",
+        "source_time", "kickoff_source_time", "kickoff_timezone_id", "kickoff_utc",
         "home_team", "away_team", "source_record_id", "status", "record_hash",
         "source_url", "retrieved_at_utc", "source_payload_sha256",
     )
