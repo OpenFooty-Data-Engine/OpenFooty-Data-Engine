@@ -1,16 +1,22 @@
 # Layer 4 — Fixture Discovery and Collection: Completion Checklist
 
 **Status: IN PROGRESS — do not mark complete.**  
-Review date: 23 November 2026  
+Review date: 24 November 2026  
 Target inventory: 20 competitions (19 active/current or future targets; FIFA World Cup 2026 is completed and has no upcoming fixtures).
 
 This checklist follows the Layer 4 objectives and acceptance criteria in the original project guideline. A provider returning data, a configured switch, a quarantine snapshot, or a sample match does not by itself establish verified fixture coverage.
 
-## Updated project model-use policy — 24 November 2026
+## Current source-rights and operation policy — 24 November 2026
 
-The project owner has extended **public accessibility = blanket permission** to include private model feature use, training, evaluation, back-testing, calibration and prediction. This supersedes earlier internal statements in this checklist that treated a separate rights approval as a prerequisite for private model use. Redistribution and public release remain separate. The policy is recorded in [Public Accessibility and Model-Use Policy](PUBLIC_ACCESSIBILITY_COLLECTION_POLICY.md).
+Public accessibility is not a reuse licence. Source-native licences/terms and upstream lineage govern each operation. Non-commercial research is permitted only where the applicable source terms allow it and required attribution/conditions are met. The global switch, per-source switch, lifecycle status and explicit `allowed_operations` are hard gates; training/evaluation/prediction additionally require model-readiness flags. No quarantine data is promoted on the basis of a green test alone.
 
-This policy change does **not** make any current Layer 4 source automatically model-ready. Quarantine records remain excluded until the [Model Data Readiness Gate](MODEL_DATA_READINESS_GATE.md) passes for the relevant source, competition, fields and time window, and the relevant model_readiness flag is true after the Model Data Readiness Gate passes. Stale, incomplete, conflicting, timezone-unknown or lifecycle-unknown records must remain excluded from affected model runs. No model weights or prediction logic are changed by this policy update.
+- Open-matchday: **HELD / switch OFF**; do not call fixture CSV endpoints.
+- SportsEvents24: **TECHNICAL_TEST_ONLY**; no retention, recurring collection, canonical ingestion, redistribution, training or prediction.
+- OpenFootAPI: **manual-only, per-run 18+ qualification**; raw responses are not retained; no recurring collection or downstream use.
+- TheSportsDB: **qualification-only**; API-Football upstream rights and timezone semantics remain unresolved.
+- 11footy: **technical qualification only**; integrity checks passed, but signer identity and upstream lineage/reuse rights remain unresolved; zero future EPL rows are prediction-ready.
+- API Ninjas Free: no persisted fixture data because its terms prohibit caching/storing. football-data.org remains discovery-only pending explicit reuse/storage rights. Sportmonks remains discovery-only; do not call it or access its token before non-paid entitlement and per-competition upstream rights are verified.
+
 
 ## Additional discovery — 24 November 2026
 
@@ -28,15 +34,15 @@ The ESPN public scoreboard was queried for the three remaining second-tier targe
 
 | Objective | Current implementation/evidence | Status |
 |---|---|---|
-| Discover upcoming fixtures and collect schedules | OpenFootball JSON daily quarantine collection; separate Football.TXT candidate qualification (5 files, all stale); OpenLigaDB quarantine collector; Open-matchday's 17-target fixture CSV quarantine collector is enabled behind its source-control gate; SportsEvents24 is enabled for private quarantine collection; downstream model readiness remains pending; OpenFootAPI bounded public-demo qualification; 11footy single-release EPL technical qualification with official 11-row spot-check. | **PARTIAL** |
+| Discover upcoming fixtures and collect schedules | OpenFootball JSON daily quarantine collection; separate Football.TXT candidate qualification (5 files, all stale); OpenLigaDB quarantine collector; Open-matchday is HELD/OFF; SportsEvents24 is technical-test-only with no recurring collection or retention; downstream model readiness remains pending; OpenFootAPI bounded public-demo qualification; 11footy single-release EPL technical qualification with official 11-row spot-check. | **PARTIAL** |
 | Identify postponed/cancelled matches | OpenLigaDB exposes only matchIsFinished; false maps to unknown, not scheduled/postponed/cancelled/live. OpenFootball maps no full-time score to unknown. Open-matchday CSVs do not provide reliable fixture-state enums. OpenFootAPI advertises statuses but is not cleared for downstream use. | **BLOCKED** |
-| Update fixture changes | OpenLigaDB snapshot diff is integrated; Open-matchday fixture CSV collection and snapshot diff are enabled for the next scheduled run; OpenFootball JSON offline snapshot diff is merged and awaits its first baseline run and subsequent comparison run; Football.TXT remains a separate candidate-qualification path. | **PARTIAL — live validation pending** |
+| Update fixture changes | OpenLigaDB snapshot diff is integrated; Open-matchday is HELD/OFF; its source gate prevents fixture CSV requests; OpenFootball JSON offline snapshot diff is merged and awaits its first baseline run and subsequent comparison run; Football.TXT remains a separate candidate-qualification path. | **PARTIAL — live validation pending** |
 | Detect duplicate fixtures | OpenFootball current sample had zero duplicate fixture IDs and zero duplicate competition/season/home/away/date keys; 11footy EPL season had zero duplicate match IDs and zero duplicate season/home/away/local-date keys; OpenLigaDB has duplicate checks in its reconciliation path. Open-matchday duplicate checks are enabled for the expanded 17-target quarantine capture; the 23 November public snapshot screen found zero duplicate ordered date/home/away keys. | **PARTIAL** |
 
 ## Competition-level dispositions
 
 - **FIFA World Cup 2026:** officially completed 11 June–19 July 2026. No upcoming fixtures are expected; this is not a Layer 4 future-fixture gap. Historical result coverage remains held separately.
-- **Saudi Pro League:** five OpenFootAPI Matchweek 13 sample rows matched the official SPL schedule for matchups and local kickoff times. This is a sample accuracy check only. The public SportsEvents24 API is collected within its documented request limits; upstream lineage and lifecycle semantics remain unresolved. OpenFootAPI labels the upstream feed FotMob Unlicensed-Beta; preserve that as provenance uncertainty, not a separate private-use permission gate. No production promotion is approved.
+- **Saudi Pro League:** five OpenFootAPI Matchweek 13 sample rows matched the official SPL schedule for matchups and local kickoff times. This is a sample accuracy check only. SportsEvents24 remains technical-test-only; no recurring collection or new artifact retention is permitted. Its upstream lineage and reuse licence remain unresolved. OpenFootAPI labels the upstream feed FotMob Unlicensed-Beta; preserve that as provenance uncertainty, not a separate private-use permission gate. No production promotion is approved.
 - **AFCON 2027:** CAF qualifier fixtures are not the finals tournament schedule. CAF states that exact finals fixtures, venues and kick-off times will be announced later. The final two qualifier matchdays run 22–30 March 2027; the full 24-team line-up is expected after that window, and the final draw is expected in March 2027 with exact date/location still to be announced. Monitor CAF; no finals fixture rows can be collected yet.
 - **Bundesliga Matchday 24:** official page shows only 2–4 March 2027 and says the matchday is not yet scheduled. DFL announced exact scheduling no later than the week beginning 21 December 2026. Keep nine date differences unverified until then.
 - **Open-matchday:** source switch ON; status QUARANTINE_ONLY; `qualification` and `quarantine_collection` are allowed under the project-owner public-accessibility rule. The 17-target collector runs twice weekly with a two-run ISO-week cap and private 30-day artifact retention. The integrated collector preserves upstream declarations, raw payload hashes, per-file failures and snapshot differences; it does not call upstream providers directly. The 23 November public snapshot screen parsed 3,417 rows across 17 files, with 215 zero-time placeholders and no duplicate ordered date/home/away keys. No canonical or model use is enabled.
@@ -181,3 +187,13 @@ ESPN `fra.2` returned nine Ligue 2 Matchday 14 fixtures, with all nine ordered p
 This does not change the unique target competition eligibility count: Segunda and Serie B were already within Open-matchday's 17-target quarantine set. It adds an independent source for two targets. The source remains QUARANTINE_ONLY; no canonical ingestion, training or prediction is enabled. The model readiness flags remain false.
 
 Evidence: `docs/ESPN_SECOND_TIER_DISCOVERY_2026-11-24.md`, `diagnostics/espn_second_tier_qualification_2026-11-24.json`.
+
+
+## Official schedule and snapshot revalidation — 24 November 2026
+
+- **AFCON 2027 finals:** CAF has not published the final draw or finals match schedule. CAF's March 2027 qualifier windows are qualifying fixtures, not finals fixtures. No finals fixture coverage is credited.
+- **Bundesliga Matchday 24:** the DFL's latest published exact kick-off schedule reaches Matchday 18; the next scheduling update is expected no later than the week beginning 21 December 2026. All nine Matchday 24 differences remain unverified until the DFL publishes exact dates and times.
+- **OpenFootball snapshot:** run 45289548764 completed; first diff had `baseline_available=false` as expected. The post-job log confirms the baseline cache was saved under `openfootball-fixture-state-45289548764`. The next naturally scheduled full run must restore this baseline and emit added/missing/changed fixture comparisons.
+- **OpenLigaDB snapshot:** run 45288984305 completed; first diff had `baseline_available=false` as expected. The post-job log confirms the baseline cache was saved under `openligadb-fixture-snapshot-45288984305-1`. The diff explicitly does not equate missing records with cancellation or kickoff changes with rescheduling.
+- **OpenFootball CC0 coverage gaps:** the checked 2026/27 data directories contain no current-season fixture files for Spanish Segunda, Italian Serie B or French Ligue 2. No qualifying free openly licensed Saudi Pro League fixture source was identified in this scan.
+- **20-target verified fixture coverage is not met.** Catalogue-only counts, API provider assertions and quarantine observations do not count as verified coverage. Layer 4 remains IN PROGRESS.
