@@ -1,4 +1,4 @@
-"""Source switches and fail-closed, activity-specific permission gates."""
+"""Source switches, public-use permission, and independent readiness gates."""
 from __future__ import annotations
 
 import json
@@ -61,7 +61,7 @@ REQUIRED_ACTIVITY_PERMISSIONS = {
 
 
 class SourceControlError(RuntimeError):
-    """Raised when a source is disabled or an activity is not explicitly approved."""
+    """Raised when retrieval, permission, lifecycle, or model-readiness gates fail."""
 
     def __init__(self, message: str, *, status: str = "SOURCE_ACTIVITY_NOT_APPROVED"):
         super().__init__(message)
@@ -162,12 +162,11 @@ def _operation_block(state: dict[str, Any], operation: str) -> tuple[str, str] |
         isinstance(public_evidence, list)
         and any(isinstance(item, str) and item.strip() for item in public_evidence)
     )
-    # Project rule: public accessibility is blanket permission for private internal
-    # activities. Lifecycle labels and model_readiness are informational; network
-    # switches above still gate new retrieval, and record-level quality gates remain.
-    if operation in PRIVATE_INTERNAL_OPERATIONS and publicly_accessible:
-        return None
-    if state["activity_permissions"].get(permission_key) is not True:
+    # Public accessibility grants private-use permission. It does not confer
+    # source lifecycle approval or model readiness; those quality gates are checked
+    # below independently of permission.
+    private_use_permitted = operation in PRIVATE_INTERNAL_OPERATIONS and publicly_accessible
+    if not private_use_permitted and state["activity_permissions"].get(permission_key) is not True:
         return (
             "SOURCE_ACTIVITY_NOT_APPROVED",
             f"{state['source_id']} is not approved for '{operation}'. "
@@ -198,6 +197,13 @@ def _operation_block(state: dict[str, Any], operation: str) -> tuple[str, str] |
             "SOURCE_STATUS_NOT_APPROVED",
             f"{state['source_id']} status {status} does not permit downstream use.",
         )
+    if operation in {"training", "prediction"}:
+        if state.get("model_readiness", {}).get(operation) is not True:
+            return (
+                "SOURCE_MODEL_NOT_READY",
+                f"{state['source_id']} is not marked ready for {operation}; "
+                "public access grants permission but does not establish data quality.",
+            )
     return None
 
 
