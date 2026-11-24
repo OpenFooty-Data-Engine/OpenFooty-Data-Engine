@@ -49,7 +49,7 @@ The live result-kind counts show the known UEFA duplicate patterns:
 
 The three match-specific adjudications remain separate model features; no raw duplicate is deleted or silently selected.
 
-World Cup 2026 has 104 completed matches and 104 `Unknown` result-kind rows. Only nine have an explicit `After90Minutes` result; **95/104 lack an explicit regulation-time score**. The `Unknown` value is not treated as a 90-minute score. `AfterExtraTime` and `AfterPenalties` remain separate result kinds.
+World Cup 2026 has 104 completed matches and 104 raw `Unknown` result-kind rows; only nine have an explicit `After90Minutes` result. A strict ordered-pairing and explicit-offset comparison against the OpenFootball CC0 reference matched 104/104 fixtures and 104/104 kickoff instants and supplied a regulation-time `score.ft` for all 104. The raw `Unknown` values classify as 95 regulation, five after extra time and four after penalties; they are not promoted as regulation scores. The model-feature overlay now uses `score.ft` and stores extra-time/penalty values separately. Raw provider observations remain unchanged; post-merge persisted-output confirmation is pending. See [World Cup result-semantics report](OPENLIGADB_WORLDCUP_2026_RESULT_SEMANTICS_RECONCILIATION_2026-11-24.md).
 
 ## 5. Remaining kickoff work
 

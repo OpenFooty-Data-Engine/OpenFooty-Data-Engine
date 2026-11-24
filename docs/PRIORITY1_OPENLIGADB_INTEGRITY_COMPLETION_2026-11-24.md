@@ -57,9 +57,9 @@ The official [LALIGA website terms](https://www.laliga.com/en-GB/legal/legal-web
 
 The current OpenLigaDB `bl2` snapshot contains 306 fixtures. **162/306 exact kickoff instants are verified; 144 remain unscheduled to exact dates/times.** The DFL/Bundesliga announcement says the next exact scheduling round will be no later than calendar week 52 (21–23 December 2026), after the UEFA Conference League league phase. The 144 missing times remain unknown until publication; no time is imputed. See the [official DFL/Bundesliga scheduling announcement](https://www.bundesliga.com/en/bundesliga/news/confirmed-kick-off-times-dates-2026-27-fixtures-23955). This is a data-availability dependency, not a project-level permission gate.
 
-## 5. World Cup and full UEFA reconciliation still open
+## 5. World Cup result semantics reconciled; full UEFA audit remains open
 
-The live `wm26` endpoint returned 104 completed matches. All 104 carry an `Unknown` result-kind row; only nine also have an explicit `After90Minutes` score. Therefore 95/104 lack an explicit regulation-time score. `Unknown`, `AfterExtraTime` and `AfterPenalties` remain distinct; no regulation score is inferred.
+The live `wm26` endpoint returned 104 completed matches. All 104 carry an `Unknown` result-kind row; only nine also have an explicit `After90Minutes` score. The OpenFootball CC0 reference matched 104/104 ordered pairings and kickoff UTC instants and provides a regulation-time `score.ft` for all 104. The raw Unknown values classify as 95 regulation, five after extra time and four after penalties. The model-feature overlay uses `score.ft` and preserves `score.et` and `score.p` separately; raw provider observations remain unchanged. The overlay is implemented and tested in this PR; post-merge persisted-output confirmation remains pending.
 
 The full 396-match UEFA fixture/kickoff reconciliation (144 UCL, 144 UEL and 108 UECL) remains incomplete. The three event-specific duplicate/result adjudications do not satisfy the full competition-wide audit.
 
@@ -86,7 +86,7 @@ External publisher terms and public/commercial redistribution restrictions remai
 
 - #77 is complete: 380 retained La Liga rows have explicit fixture-level identity outcomes; the 240 verified La Liga pairings are distinct from 140 out-of-roster records.
 - #88 remains open: 163/240 La Liga kickoff instants lack actual-kickoff verification (six have schedule-only evidence and 157 have no kickoff evidence).
-- #115 remains open: 144 2. Bundesliga exact kickoff times await DFL publication; 95 World Cup matches lack an explicit `After90Minutes` score; the full 396-match UEFA fixture/kickoff audit remains incomplete.
+- #115 remains open: the World Cup CC0 result-semantics overlay is implemented and tested, with post-merge persistence confirmation pending; 144 2. Bundesliga exact kickoff times await DFL publication; the full 396-match UEFA fixture/kickoff audit remains incomplete.
 
 The live `la1/2026` endpoint returned an empty array on 24 November; the 380-row retained snapshot is not presented as a fresh live capture. The current live multi-competition snapshot is recorded in [the 24 November report](OPENLIGADB_COMPETITION_INTEGRITY_AUDIT_2026-11-24.md) and [machine-readable evidence](../diagnostics/openligadb_competition_reconciliation_2026-11-24.json).
 

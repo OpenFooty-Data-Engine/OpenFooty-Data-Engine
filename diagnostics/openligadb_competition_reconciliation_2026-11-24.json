@@ -236,7 +236,7 @@
   "priority1_status": {
     "issue_77": "CLOSED — all 380 retained La Liga rows have disjoint fixture identity outcomes; 240 verified pairings and 140 out-of-roster classifications.",
     "issue_88": "OPEN — 77/240 kickoff instants verified, 6 additional schedule-only records, 157 with no kickoff evidence; 163/240 do not yet have an actual-kickoff verification.",
-    "issue_115": "OPEN — Premier League stale statuses and three UEFA duplicate/result anomalies are covered by the correction overlay; UCL catalogue shortcut fixed; World Cup result semantics and full 396-row UEFA reconciliation remain open.",
+    "issue_115": "OPEN — Premier League stale statuses and three UEFA duplicate/result anomalies are covered by the correction overlay; UCL catalogue shortcut fixed; World Cup CC0 result-semantics overlay implemented and tested; 2. Bundesliga 144 exact times and full 396-row UEFA reconciliation remain open.",
     "bundesliga2_kickoffs": {
       "verified": 162,
       "total": 306,
@@ -244,7 +244,7 @@
       "next_official_scheduling_window": "2026-12-21 to 2026-12-23",
       "source": "https://www.bundesliga.com/en/bundesliga/news/confirmed-kick-off-times-dates-2026-27-fixtures-23955"
     },
-    "world_cup": "104 completed matches carry Unknown result-kind rows; 95 lack an explicit After90Minutes result. Unknown is not treated as a regulation-time score.",
+    "world_cup": "104/104 ordered pairings and kickoff UTC instants cross-checked against OpenFootball CC0; model-feature overlay uses score.ft for all 104 regulation scores. Raw Unknown rows remain unchanged (95 regulation, five after extra time, four after penalties); post-merge live persistence confirmation pending.",
     "uefa_full_reconciliation": "396 match-by-match fixture/kickoff checks remain incomplete."
   },
   "caveats": [
@@ -254,5 +254,6 @@
     "lastUpdateDateTime min/max are row-level record-update timestamps, not a provider-wide freshness heartbeat.",
     "The La Liga live endpoint returned an empty array; the retained 380-row baseline is a separate earlier snapshot and is not represented as a fresh live response.",
     "Correction outputs are model features; raw provider statuses, results and duplicate rows remain unchanged."
-  ]
+  ],
+  "world_cup": "104 completed matches, 104 raw Unknown result-kind rows; 95 lack explicit After90Minutes. Cross-source CC0 comparison matches 104/104 ordered pairings and kickoff UTC instants and provides 104 regulation-time model features. Raw Unknown remains unchanged; classifications are 95 regulation, five after extra time and four after penalties."
 }
