@@ -1,8 +1,10 @@
+> **Current status — 24 November 2026:** Public accessibility = blanket permission for private collection, analysis, training, evaluation and prediction. No HELD/REJECTED lifecycle label, per-source operation allowlist or model-readiness flag blocks private use. Global/per-source switches gate new network retrieval only; offline use of retained data is unaffected. This document contains historical qualification snapshots below; older statements that private model use is prohibited are superseded. The current collector applies the source-linked correction overlay at `data/corrections/openligadb_epl_2026-11-24.json` to normalized output while preserving raw provider payloads. The collector still writes its raw/normalized artifacts to quarantine storage; this is a storage boundary, not a private-use hold.
+
 # OpenLigaDB qualification and adapter status
 
 ## Scope decision
 
-On 2026-11-17 the project owner explicitly authorized expansion from website-only collection to documented public APIs that require no API key, subscription or payment. OpenLigaDB is the first API adapter. It is permitted to collect provider-native observations, but those observations remain quarantined from canonical fixtures/results and the prediction pipeline.
+On 2026-11-17 the project owner explicitly authorized expansion from website-only collection to documented public APIs that require no API key, subscription or payment. OpenLigaDB is the first API adapter. Provider-native observations are collected and retained with provenance. Private model use is permitted under the blanket policy; the collector's quarantine storage boundary does not prevent offline training, evaluation or prediction from normalized observations.
 
 ## Live catalogue evidence
 
@@ -101,13 +103,14 @@ The current adapter already retains the complete per-match `matchResults` JSON a
 
 Provider reference: https://github.com/OpenLigaDB/OpenLigaDB-Samples/discussions/136
 
-## Quarantine and non-promotion rules
+## Raw retention, private use and canonical storage
 
-- No canonical team IDs or fixture IDs are created.
-- No rows are written to canonical `fixtures.csv` or `results.csv`.
-- Raw `matchResults` JSON and result-type IDs are retained, with the result-type catalogue, for audit and later reconciliation.
-- Every row has `result_verification_status=unverified`.
-- No OpenLigaDB observation may feed derived standings, team performance, model training, or predictions at this stage.
+- Raw `matchResults` JSON, goal events, result-type IDs and the result-type catalogue are retained unchanged with hashes and provider-native IDs.
+- The private correction overlay at `data/corrections/openligadb_epl_2026-11-24.json` is applied only to the normalized `fixtures.json` output when the provider's current observation still matches the overlay's recorded original values. The raw provider payload is never rewritten.
+- Each corrected row preserves the original provider status/score, correction ID, evidence URLs and confidence. If the provider record changes, the stale correction is not applied.
+- Private training, evaluation and prediction use are permitted. Data quality is checked per record/feature; unknown or conflicting rows are not treated as confirmed facts.
+- The scheduled collector writes raw and normalized artifacts to quarantine storage and does not write canonical `fixtures.csv` or `results.csv`. This is the current collector's storage behavior, not a source-level permission hold.
+- No canonical team IDs or fixture IDs are created by this collector. Canonical mapping is a separate implementation choice and must preserve provider-native IDs and correction provenance.
 - Team names, logos and crests must not be treated as licensed brand assets.
 
 ## Provider terms and licence
