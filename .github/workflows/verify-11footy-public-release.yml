@@ -40,25 +40,45 @@ jobs:
           sha256sum -c --ignore-missing SHA256SUMS
           unzip -t england.premier-league.csv.zip
 
-      - name: Attempt detached OpenSSH signature verification
+      - name: Verify detached OpenSSH signature against the publisher-declared key
         shell: bash
         run: |
           set -u
           cd qualification
+          key_commit="ec2ef14b0d74258d786266e26231bbcbca6d5efb"
+          key_url="https://raw.githubusercontent.com/fm-devlab/11footy/${key_commit}/config/vesta/dataset-signers"
           status="not_verified_public_key_unavailable"
-          if curl -fsSL --connect-timeout 15 --max-time 45 https://github.com/fm-devlab.keys -o github_profile_keys && test -s github_profile_keys; then
-            awk 'NF >= 2 && $1 ~ /^ssh-/ {print "fm-devlab namespaces=\"11footy-dataset\" " $1 " " $2}' github_profile_keys > allowed_signers
-            if test -s allowed_signers; then
-              if ssh-keygen -Y verify -f allowed_signers -I fm-devlab -n 11footy-dataset -s SHA256SUMS.sig < SHA256SUMS > signature_verify.stdout 2> signature_verify.stderr; then
-                status="verified_with_public_github_profile_key"
+          fingerprint=""
+          if curl -fsSL --connect-timeout 15 --max-time 45 "$key_url" -o dataset-signers && grep -q '^11footy-dataset namespaces="11footy-dataset" ssh-' dataset-signers; then
+            awk '$1 == "11footy-dataset" && $2 ~ /namespaces=/ {print $3 " " $4}' dataset-signers > dataset_signing_key.pub
+            if test -s dataset_signing_key.pub; then
+              fingerprint="$(ssh-keygen -lf dataset_signing_key.pub | awk '{print $2}')"
+              if ssh-keygen -Y verify -f dataset-signers -I 11footy-dataset -n 11footy-dataset -s SHA256SUMS.sig < SHA256SUMS > signature_verify.stdout 2> signature_verify.stderr; then
+                status="verified_against_publisher_declared_key"
               else
                 status="not_verified_signature_key_not_matched_or_invalid"
               fi
             fi
           fi
-          printf '{"signature_status":"%s","tag_commit_signature_status":"unsigned","public_key_source":"https://github.com/fm-devlab.keys","namespace":"11footy-dataset"}\n' "$status" > signature_verification.json
-          cat signature_verification.json
-          if test -f signature_verify.stderr; then cat signature_verify.stderr; fi
+          python - <<'PY'
+          import json
+          import os
+          report = {
+              "signature_status": os.environ.get("SIGNATURE_STATUS", "not_verified"),
+              "key_fingerprint": os.environ.get("KEY_FINGERPRINT", ""),
+              "public_key_source": "https://github.com/fm-devlab/11footy/blob/ec2ef14b0d74258d786266e26231bbcbca6d5efb/config/vesta/dataset-signers",
+              "public_key_commit": "ec2ef14b0d74258d786266e26231bbcbca6d5efb",
+              "public_key_commit_signature_status": "unsigned",
+              "signer_identity_independently_authenticated": False,
+              "namespace": "11footy-dataset",
+              "principal": "11footy-dataset"
+          }
+          open("signature_verification.json", "w", encoding="utf-8").write(json.dumps(report, indent=2) + "\\n")
+          print(json.dumps(report, indent=2))
+          PY
+        env:
+          SIGNATURE_STATUS: ${{ env.SIGNATURE_STATUS }}
+          KEY_FINGERPRINT: ${{ env.KEY_FINGERPRINT }}
 
       - name: Inspect CSV tables, schema, duplicate keys and referential integrity
         shell: bash
