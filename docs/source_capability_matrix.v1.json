@@ -19,7 +19,7 @@
       "source_type": "published_dataset_release",
       "control": {
         "enabled": true,
-        "rights_status": "MODEL_READINESS_PENDING_RELEASE_INTEGRITY_AND_UPSTREAM_PROVENANCE"
+        "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER; CC_BY-NC_4.0_NONCOMMERCIAL; SIGNATURE_IDENTITY_UNVERIFIED; UPSTREAM_LINEAGE_UNRESOLVED"
       },
       "advertised_capabilities": [
         "fixtures",
@@ -103,11 +103,78 @@
           "status_mismatches": 55,
           "official_schedule_spotcheck_matchup_and_time_matches": "11/11",
           "note": "Cross-source differences are diagnostic only; no data was promoted or merged."
+        },
+        "latest_qualification_2026_11_24": {
+          "workflow_run_id": 45293405114,
+          "artifact_id": 14875825581,
+          "release_tag": "11footy-2026-11-10",
+          "asset": "england.premier-league.csv.zip",
+          "asset_bytes": 33832010,
+          "asset_sha256": "1611ac251fbb98f1abe4ea1a4e7b5f8dcd77906f7a6c1b57f62108d7b1c08d7f",
+          "publisher_manifest_match": true,
+          "github_release_digest_match": true,
+          "zip_crc": "PASS",
+          "csv_tables": 26,
+          "matches": 9880,
+          "seasons": 26,
+          "teams": 45,
+          "duplicate_match_ids": 0,
+          "duplicate_natural_keys": 0,
+          "invalid_utc_kickoffs": 0,
+          "missing_critical_match_fields": 0,
+          "tested_match_id_foreign_key_relationships": 7,
+          "orphan_match_ids": 0,
+          "current_season": {
+            "season": "2026/27",
+            "matches": 380,
+            "played": 100,
+            "scheduled": 280,
+            "scheduled_future_rows_after_2026_11_23": 271,
+            "past_dated_scheduled_rows": 9,
+            "missing_kickoffs": 0,
+            "missing_venues": 0
+          },
+          "openligadb_reconciliation": {
+            "pairings_matched": 380,
+            "kickoff_instants_exact": 359,
+            "kickoff_instants_different": 21,
+            "played_pairings_matched": 100,
+            "played_kickoffs_exact": 100,
+            "played_scores_matched": 99,
+            "score_conflict": {
+              "match_id": 58120,
+              "match": "AFC Bournemouth 2-2 Brentford",
+              "openligadb_score": "2-1",
+              "official_score": "2-2",
+              "official_source": "https://www.premierleague.com/en/match/2645225/bournemouth-vs-brentford/highlights"
+            }
+          },
+          "official_schedule_spotcheck": {
+            "fixtures": 11,
+            "pairings_matched": 11,
+            "kickoff_times_matched": 11,
+            "source_url": "https://www.premierleague.com/en/news/4675097/all-380-fixtures-for-the-202627-premier-league-season"
+          },
+          "signature": {
+            "latest_status": "not_verified_public_key_unavailable",
+            "prior_mathematical_check": "CRYPTOGRAPHICALLY_VALID_UNTRUSTED_SIGNER",
+            "fingerprint": "SHA256:EVCaZvE/5gajykcbJc24NjdMRNi7N260ZDODL5549mA",
+            "github_public_keys_endpoint_empty": true,
+            "tag_commit_signature_status": "unsigned"
+          },
+          "manifest_gaps": [
+            "track-record.csv.gz",
+            "track-record.db"
+          ],
+          "release_assets": 41,
+          "manifest_entries": 54,
+          "public_release_count": 1,
+          "upstream_lineage": "unknown at table/layer level"
         }
       },
       "implementation": {
-        "adapter": "No production collection adapter approved",
-        "qualification": "Release retrieval and structural audit workflow exists",
+        "adapter": "Bounded EPL archive parser not yet implemented; raw release and validation evidence retained.",
+        "qualification": "Private model-use enabled for the validated EPL slice; preserve source-native layers and exclude personal-data-heavy tables from initial features.",
         "canonical_ingestion": false
       },
       "access_restrictions": [
@@ -116,25 +183,25 @@
         "Personal-data-heavy tables excluded from initial qualification"
       ],
       "freshness": {
-        "status": "TECHNICAL_FIXTURE_SAMPLE_MATCHES_OFFICIAL; RELEASE_STALE",
-        "evidence": "11/11 sampled upcoming fixtures for 23–29 November matched the official Premier League schedule, but the release was built 10 November and still labels nine 21–22 November rows scheduled as of 23 November. Latest played result is 8 November. No second release is available."
+        "status": "HISTORICAL_DATA_USABLE; FUTURE_FIXTURE_ROWS_REQUIRE_ROW_LEVEL_REFRESH",
+        "evidence": "Release built 2026-11-10; one public release only. 271 current-season scheduled rows are future-dated after 23 Nov, but nine scheduled rows are already past-dated and 21 future kickoff instants differ from OpenLigaDB. Eleven 23–29 Nov upcoming fixtures matched the official Premier League schedule 11/11."
       },
       "provenance": {
-        "status": "PARTIAL; DATASET_OWNED_IDS_AND_UPSTREAM_LINEAGE_UNRESOLVED",
+        "status": "PARTIAL; SIGNATURE_IDENTITY_AND_UPSTREAM_LINEAGE_UNRESOLVED",
         "evidence": "The signed archive hash and release metadata are preserved. VDF 1 uses dataset-owned match IDs and supplies no upstream provider names or row-level source URLs. The detached Ed25519 signature is mathematically valid but signer identity is not independently authenticated. The manifest omits track-record.csv.gz and track-record.db. No second release is available to establish cadence."
       },
       "model_use": {
-        "training": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "prediction": "PERMITTED_BY_PROJECT_POLICY_PENDING_DATA_READINESS",
-        "reason": "Public accessibility grants project permission for private model training, evaluation and prediction. This source is not yet admitted to a model run until its data passes the Model Data Readiness Gate. This is an operational quality/readiness hold, not a separate permission requirement."
+        "training": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "evaluation": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "prediction": "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED",
+        "reason": "Public accessibility grants blanket private-use permission, including training, evaluation and prediction. This source's bounded EPL archive has passed structural integrity checks and a complete 2026/27 pairing/played-result reconciliation against OpenLigaDB, with the single score conflict resolved by the official Premier League source. Use historical and team-level data privately. For future fixtures, require row-level kickoff/status verification; 21 scheduled kickoff conflicts and nine past-dated scheduled rows remain. Signature identity, release-wide manifest coverage and upstream lineage are provenance limitations, not private-use permission holds. CC BY-NC 4.0 remains non-commercial; public/commercial redistribution is separate."
       },
       "next_evidence": [
-        "Authenticate the publisher signing-key fingerprint through an independent channel.",
-        "Obtain table/layer-level upstream source and redistribution rights evidence.",
-        "Clarify why track-record.csv.gz and track-record.db are omitted from the signed SHA256SUMS manifest.",
-        "Obtain and compare a second public release to establish update cadence and current-season freshness.",
-        "Keep all 11footy data technical-test-only; do not promote or use for model training/prediction."
+        "Implement a bounded parser for the EPL archive that preserves matches, teams, team statistics, standings, events and shot layers with release/asset provenance.",
+        "Use only validated played matches and team-level features for initial private training; preserve nulls and keep publisher layers separate.",
+        "Use future fixtures only after row-level reconciliation with a current fixture source; do not use the nine past-dated scheduled rows or unresolved kickoff conflicts as confirmed future fixtures.",
+        "Exclude player_absences and personal-data-heavy tables from the initial model feature set.",
+        "Monitor for a later release; maintain the CC BY-NC non-commercial attribution boundary."
       ],
       "evidence_refs": [
         "docs/11FOOTY_QUALIFICATION_CONTROLS.md",
