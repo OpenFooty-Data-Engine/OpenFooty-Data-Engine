@@ -1846,8 +1846,8 @@
             "This check does not verify postponed, cancelled or live status."
           ],
           "decision": "ORDERED_PAIRINGS_VERIFIED; DATE_RECONCILIATION_REQUIRED; OFFICIAL_DUPLICATE_FLAGGED",
-          "canonical_ingestion": false,
-          "prediction_use_authorized": false
+          "canonical_ingestion_performed": false,
+          "prediction_use_performed": false
         }
       },
       "implementation": {
