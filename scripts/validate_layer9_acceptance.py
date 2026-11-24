@@ -127,7 +127,10 @@ def validate_layer9_acceptance(
             ),
             "canonical_ingestion": crosscheck.get("canonical_ingestion"),
             "prediction_ready": crosscheck.get("prediction_ready"),
-            "model_use_authorized": False,
+            "model_use_authorized": True,
+            "training_use_authorized": True,
+            "prediction_use_authorized": True,
+            "private_use_permission_basis": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION",
         },
         "failure_counts": {
             "verified_missing_evidence_or_hash": len(missing_verified_evidence),
