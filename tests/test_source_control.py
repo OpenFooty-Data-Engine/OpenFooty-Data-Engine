@@ -12,51 +12,160 @@ from openfooty.source_control import (
 )
 
 
-def make_config(tmp_path):
+PERMISSION_KEYS = (
+    "discovery", "technical_evaluation", "quarantine_retention",
+    "collection_retention", "canonical_ingestion", "analytics",
+    "training", "evaluation", "prediction", "redistribution",
+    "commercial_use",
+)
+
+
+def permissions(**overrides):
+    result = {key: False for key in PERMISSION_KEYS}
+    result.update(overrides)
+    return result
+
+
+def make_config(tmp_path, *, status="TECHNICAL_TEST_ONLY", enabled=True,
+                activity_permissions=None, readiness=None):
     path = tmp_path / "source_controls.json"
     path.write_text(json.dumps({
-        "schema_version": 1,
+        "schema_version": 2,
+        "global": {"enabled": True},
         "sources": {
             "example": {
-                "enabled": True,
-                "rights_status": "PUBLIC_ACCESSIBLE",
-                "status": "TECHNICAL_TEST_ONLY",
-                "approved_use_scope": "Public accessibility = blanket private-use permission.",
-                "model_readiness": {"training": False, "prediction": False},
+                "enabled": enabled,
+                "rights_status": "SOURCE_TERMS_REVIEWED",
+                "status": status,
+                "approved_use_scope": "Explicit test scope; no permission inferred from public accessibility.",
+                "activity_permissions": activity_permissions or permissions(
+                    discovery=True, technical_evaluation=True
+                ),
+                "model_readiness": readiness or {"training": False, "prediction": False},
             }
         },
     }))
     return path
 
 
+def test_discovery_and_bounded_technical_evaluation_require_explicit_permission(tmp_path):
+    path = make_config(tmp_path)
+    assert operation_is_allowed("example", "discovery", path=path)
+    assert operation_is_allowed("example", "qualification", path=path)
+    require_source_operation("example", "technical_evaluation", path=path)
+
+
 @pytest.mark.parametrize("operation", [
-    "discovery", "qualification", "collection", "quarantine_collection",
-    "analytics", "evaluation",
+    "collection", "quarantine_collection", "canonical_ingestion",
+    "analytics", "evaluation", "training", "prediction", "redistribution",
 ])
-def test_public_source_does_not_need_per_operation_allowlist(tmp_path, operation):
+def test_public_accessibility_alone_does_not_authorize_an_activity(tmp_path, operation):
     path = make_config(tmp_path)
-    assert operation_is_allowed("example", operation, path=path)
-    require_source_operation("example", operation, path=path)
+    assert not operation_is_allowed("example", operation, path=path)
+    with pytest.raises(SourceControlError):
+        require_source_operation("example", operation, path=path)
 
 
-def test_manual_switch_off_blocks_network_retrieval_not_offline_model_use(tmp_path):
-    path = make_config(tmp_path)
-    set_source_enabled("example", False, path=path)
+def test_collection_approval_is_separate_from_downstream_model_use(tmp_path):
+    path = make_config(
+        tmp_path,
+        status="COLLECTION_APPROVED",
+        activity_permissions=permissions(discovery=True, collection_retention=True),
+    )
+    assert operation_is_allowed("example", "collection", path=path)
+    assert not operation_is_allowed("example", "canonical_ingestion", path=path)
+    assert not operation_is_allowed("example", "training", path=path)
+
+
+def test_quarantine_only_allows_raw_quarantine_retention_not_canonical_or_model_use(tmp_path):
+    path = make_config(
+        tmp_path,
+        status="QUARANTINE_ONLY",
+        activity_permissions=permissions(
+            discovery=True, technical_evaluation=True, quarantine_retention=True
+        ),
+    )
+    assert operation_is_allowed("example", "quarantine_collection", path=path)
+    assert not operation_is_allowed("example", "collection", path=path)
+    assert not operation_is_allowed("example", "canonical_ingestion", path=path)
+    assert not operation_is_allowed("example", "training", path=path)
+    assert not operation_is_allowed("example", "prediction", path=path)
+
+
+def test_downstream_use_requires_matching_activity_and_model_readiness(tmp_path):
+    path = make_config(
+        tmp_path,
+        status="DOWNSTREAM_USE_APPROVED",
+        activity_permissions=permissions(
+            discovery=True, collection_retention=True, canonical_ingestion=True,
+            analytics=True, training=True, evaluation=True, prediction=True
+        ),
+        readiness={"training": True, "prediction": False},
+    )
+    assert operation_is_allowed("example", "collection", path=path)
+    assert operation_is_allowed("example", "canonical_ingestion", path=path)
+    assert operation_is_allowed("example", "analytics", path=path)
+    assert operation_is_allowed("example", "training", path=path)
+    assert operation_is_allowed("example", "evaluation", path=path)
+    assert not operation_is_allowed("example", "prediction", path=path)
+
+
+def test_network_switch_off_blocks_retrieval_but_not_separately_authorized_offline_use(tmp_path):
+    path = make_config(
+        tmp_path,
+        status="DOWNSTREAM_USE_APPROVED",
+        enabled=False,
+        activity_permissions=permissions(
+            discovery=True, collection_retention=True, canonical_ingestion=True,
+            analytics=True, training=True, prediction=True
+        ),
+        readiness={"training": True, "prediction": True},
+    )
     assert not operation_is_allowed("example", "collection", path=path)
     with pytest.raises(SourceControlError, match="SKIPPED_SOURCE_SWITCH_OFF"):
         require_source_operation("example", "collection", path=path)
     assert operation_is_allowed("example", "training", path=path)
     assert operation_is_allowed("example", "prediction", path=path)
-    require_source_operation("example", "training", path=path)
-    require_source_operation("example", "prediction", path=path)
 
 
-def test_manual_switch_on_restores_public_private_use(tmp_path):
-    path = make_config(tmp_path)
-    set_source_enabled("example", False, path=path)
+def test_switch_on_does_not_grant_collection_without_activity_permission(tmp_path):
+    path = make_config(tmp_path, status="COLLECTION_APPROVED")
     state = set_source_enabled("example", True, path=path)
     assert state["enabled"] is True
-    require_source_operation("example", "collection", path=path)
+    assert not operation_is_allowed("example", "collection", path=path)
+
+
+def test_held_and_rejected_sources_fail_closed_for_collection_and_downstream_use(tmp_path):
+    for status in ("HELD", "REJECTED"):
+        path = make_config(
+            tmp_path,
+            status=status,
+            activity_permissions=permissions(
+                discovery=True, technical_evaluation=True, collection_retention=True,
+                canonical_ingestion=True, analytics=True, training=True,
+                evaluation=True, prediction=True
+            ),
+            readiness={"training": True, "prediction": True},
+        )
+        assert operation_is_allowed("example", "discovery", path=path)
+        assert not operation_is_allowed("example", "collection", path=path)
+        assert not operation_is_allowed("example", "canonical_ingestion", path=path)
+        assert not operation_is_allowed("example", "training", path=path)
+        assert not operation_is_allowed("example", "prediction", path=path)
+
+
+def test_redistribution_and_commercial_use_are_separate_permissions(tmp_path):
+    path = make_config(
+        tmp_path,
+        status="DOWNSTREAM_USE_APPROVED",
+        activity_permissions=permissions(
+            discovery=True, prediction=True, redistribution=False, commercial_use=False
+        ),
+        readiness={"training": False, "prediction": True},
+    )
+    assert operation_is_allowed("example", "prediction", path=path)
+    assert not operation_is_allowed("example", "redistribution", path=path)
+    assert not operation_is_allowed("example", "commercial_use", path=path)
 
 
 def test_global_master_switch_preserves_individual_source_switches(tmp_path):
@@ -69,79 +178,57 @@ def test_global_master_switch_preserves_individual_source_switches(tmp_path):
     assert source_status("example", path=path)["enabled"] is True
 
 
-def test_unknown_source_fails_closed(tmp_path):
+def test_unknown_source_and_unknown_operation_fail_closed(tmp_path):
     path = make_config(tmp_path)
     with pytest.raises(KeyError, match="Unknown source"):
         source_status("missing", path=path)
+    assert not operation_is_allowed("example", "invented_operation", path=path)
+    with pytest.raises(SourceControlError, match="Unsupported source operation"):
+        require_source_operation("example", "invented_operation", path=path)
 
 
-@pytest.mark.parametrize("status", ["HELD", "REJECTED"])
-def test_held_and_rejected_labels_do_not_block_private_operations(tmp_path, status):
+def test_missing_or_incomplete_activity_permissions_fail_config_load(tmp_path):
     path = make_config(tmp_path)
     payload = json.loads(path.read_text(encoding="utf-8"))
-    payload["sources"]["example"]["status"] = status
+    del payload["sources"]["example"]["activity_permissions"]["prediction"]
     path.write_text(json.dumps(payload), encoding="utf-8")
-    assert operation_is_allowed("example", "collection", path=path)
-    require_source_operation("example", "collection", path=path)
-    assert operation_is_allowed("example", "canonical_ingestion", path=path)
-    require_source_operation("example", "canonical_ingestion", path=path)
+    with pytest.raises(ValueError, match="activity permissions"):
+        source_status("example", path=path)
 
 
-def test_redistribution_remains_a_separate_project_decision(tmp_path):
-    path = make_config(tmp_path)
-    assert not operation_is_allowed("example", "redistribution", path=path)
-    with pytest.raises(SourceControlError, match="separate public-redistribution decision"):
-        require_source_operation("example", "redistribution", path=path)
-
-
-@pytest.mark.parametrize("operation", ["training", "prediction"])
-def test_model_operations_are_not_blocked_by_source_readiness_flags(tmp_path, operation):
-    path = make_config(tmp_path)
-    payload = json.loads(path.read_text(encoding="utf-8"))
-    payload["sources"]["example"]["status"] = "QUARANTINE_ONLY"
-    payload["sources"]["example"]["model_readiness"][operation] = False
-    path.write_text(json.dumps(payload), encoding="utf-8")
-    assert operation_is_allowed("example", operation, path=path)
-    require_source_operation("example", operation, path=path)
-
-
-def test_all_public_sources_have_private_model_use_enabled():
+def test_only_explicitly_approved_sources_are_model_ready_in_registry():
     from pathlib import Path
 
     controls = Path(__file__).resolve().parents[1] / "config" / "source_controls.json"
     payload = json.loads(controls.read_text(encoding="utf-8"))
-    for source_id, source in payload["sources"].items():
-        if source_id == "11footy":
-            assert source["model_readiness"] == {"training": True, "prediction": True}
-        else:
-            assert source["model_readiness"] == {"training": True, "prediction": True}
-        assert "allowed_operations" not in source
+    ready = {
+        source_id for source_id, source in payload["sources"].items()
+        if source["activity_permissions"]["training"]
+        and source["activity_permissions"]["prediction"]
+        and source["model_readiness"] == {"training": True, "prediction": True}
+    }
+    assert ready == {"openligadb", "openfootball"}
 
-def test_canonical_production_ingestion_does_not_depend_on_lifecycle_label(tmp_path):
-    path = make_config(tmp_path)
-    assert operation_is_allowed("example", "canonical_ingestion", path=path)
-    require_source_operation("example", "canonical_ingestion", path=path)
 
-def test_11footy_private_training_and_prediction_are_enabled():
+def test_openligadb_has_odbl_scope_and_model_use_permission():
     from pathlib import Path
 
     controls = Path(__file__).resolve().parents[1] / "config" / "source_controls.json"
-    assert operation_is_allowed("11footy", "training", path=controls)
-    assert operation_is_allowed("11footy", "prediction", path=controls)
-    require_source_operation("11footy", "training", path=controls)
-    require_source_operation("11footy", "prediction", path=controls)
+    source = json.loads(controls.read_text(encoding="utf-8"))["sources"]["openligadb"]
+    assert source["status"] == "DOWNSTREAM_USE_APPROVED"
+    assert source["rights_status"].startswith("ODBL_1_0")
+    assert source["activity_permissions"]["prediction"] is True
+    assert "fair-use" in source["approved_use_scope"]
+    assert "share-alike" in source["approved_use_scope"]
 
-def test_openligadb_source_notes_separate_quality_quarantine_from_private_use():
+
+def test_open_matchday_is_not_approved_for_collection_or_model_use():
     from pathlib import Path
 
     controls = Path(__file__).resolve().parents[1] / "config" / "source_controls.json"
-    payload = json.loads(controls.read_text(encoding="utf-8"))
-    source = payload["sources"]["openligadb"]
-    assert source["status"] == "QUARANTINE_ONLY"
-    assert "data-quality lifecycle label, not a rights" in source["notes"]
-    assert "correct `ucl` endpoint returned 144 unique fixtures" in source["notes"]
-    assert "Europa League uses `uel2026` (144 fixtures)" in source["notes"]
-    assert "Conference League uses `uecl2026` (108 fixtures)" in source["notes"]
-    assert "un-suffixed `uel` and `uecl` endpoints return empty arrays" in source["notes"]
-    assert "canonical ingestion, prediction and training remain disabled" not in source["notes"]
-    assert source["model_readiness"] == {"training": True, "prediction": True}
+    source = json.loads(controls.read_text(encoding="utf-8"))["sources"]["open-matchday"]
+    assert source["status"] == "TECHNICAL_TEST_ONLY"
+    assert source["activity_permissions"]["quarantine_retention"] is False
+    assert source["activity_permissions"]["collection_retention"] is False
+    assert source["activity_permissions"]["training"] is False
+    assert source["activity_permissions"]["prediction"] is False
