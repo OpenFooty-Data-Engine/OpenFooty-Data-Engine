@@ -50,3 +50,13 @@ OpenLigaDB labels event 85382 as Real Sociedad vs AZ Alkmaar (0–3). The offici
 - KNVB reference: [2026/27 concept programme PDF](https://www.knvb.nl/downloads/bestand/30057/conceptcompetitieprogrammavriendenloterijeredivisie202627)
 
 All 380 `la1` observations remain quarantined and `result_verification_status=unverified`. No raw source row is changed, no competition assignment is inferred, and no score, standings, training or prediction feature is promoted by this reconciliation.
+
+## Full-season roster comparison against the CC0 reference
+
+The retained [OpenFootball España 2026/27 fixture file](../data/reference/openfootball_espana_2026-27_1-liga.txt) contains 380 fixtures, 20 Spanish clubs and 380 unique ordered pairings. Its declared licence is CC0 1.0 Universal; it is an independent comparison dataset, not an official LALIGA schedule.
+
+OpenLigaDB's 380 `la1` rows contain 16 Spanish clubs plus four Dutch clubs. The four Spanish clubs present in the reference but absent from the OpenLigaDB roster are **Club Atlético de Madrid, FC Barcelona, Athletic Club and CA Osasuna**. The reference contains **140 fixtures involving at least one of these four clubs** that are absent from the OpenLigaDB dataset. The other 240 reference pairings are the complete 16-team shared-roster subset.
+
+The companion [140 missing-fixture JSON](../diagnostics/openligadb_laliga_missing_140_reference_fixtures_2026-11-24.json) lists every missing reference fixture with source line, date and only those kickoff times explicitly printed by OpenFootball. The reference has 87 explicit kickoff times in total; 32 fall among the 140 missing-team fixtures and 55 among the 240 shared-roster fixtures. Date-only rows remain untimed.
+
+**Structural conclusion:** OpenLigaDB's 2026/27 `la1` season is not a complete 20-team La Liga schedule. It contains a 16-team Spanish round-robin subset plus 140 fixtures involving four Dutch clubs, while omitting 140 fixtures involving four Spanish clubs. The 240 clean rows must not be described as complete league coverage.
