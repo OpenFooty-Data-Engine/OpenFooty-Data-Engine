@@ -24,13 +24,13 @@ The season-scoped reference and deterministic comparison live in `src/openfooty/
 
 Each collection run audits the complete persisted La Liga observation set, including when the provider change marker is unchanged. Results are written to the separate `provider_roster_audits.csv` dataset and `openligadb_roster_audit.json` report.
 
-Fixture-level statuses:
+Row-level statuses (descriptive only; none is a permission hold):
 
-- `HELD_OUT_OF_ROSTER_TEAM`: at least one participant is not in the official season roster.
-- `HELD_COMPETITION_ROSTER_MISMATCH`: both participants are individually on the roster, but the competition's overall observed roster does not reconcile.
-- `ROSTER_MATCH`: the observed competition roster reconciles with the reference.
+- `IDENTITY_UNVERIFIED_OUT_OF_ROSTER_TEAM`: at least one participant is not in the official season roster. Keep the observation available for private use, but do not label it as a confirmed La Liga fixture.
+- `ROSTER_PARTICIPANTS_MATCH`: both participants are on the official roster, even if other expected clubs are missing from the provider's overall roster.
+- `ROSTER_MATCH`: the full observed competition roster reconciles with the reference.
 
-When the competition roster fails, every fixture is held. This prevents apparently normal fixtures from the contaminated competition payload being treated as trusted simply because their two teams happen to be legitimate clubs.
+The 2026/27 audit therefore records 140 identity-uncertain rows and 240 rows whose participants match the official roster. It records zero held fixtures. The separate official fixture-pairing reconciliation confirms that the 240 roster-matched pairings also match the official LALIGA calendar.
 
 ## Preservation and limitations
 
@@ -43,14 +43,14 @@ When the competition roster fails, every fixture is held. This prevents apparent
 
 ## Regression evidence
 
-The tests construct a 380-fixture scenario with four foreign clubs, four missing official clubs and the documented 140 affected fixtures. An adapter-level test verifies that all 380 provider observations remain stored while all 380 fixtures receive a held status in the separate audit dataset.
+The tests construct a 380-fixture scenario with four foreign clubs, four missing official clubs and the documented 140 affected fixtures. An adapter-level test verifies that all 380 provider observations remain stored, 140 receive an identity-uncertain status, 240 receive a roster-participants-match status, and zero fixtures are held.
 
 
 ## Provider-name alias correction and fixture-structure recheck — 2026-11-17
 
 A reinspection of the exact 380-row collection artifact found that the original season-scoped alias table did not include several spellings actually emitted by OpenLigaDB. The omitted variants included `FC Getafe`, `FC Sevilla`, `FC Malaga`, `FC Valencia`, `FC Villareal`, `Espanyol Barcelona`, `Deportivo Alaves`, and `Deportivo A Coruña`. In particular, `Deportivo A Coruña` is an alias of the official `RC Deportivo` identity. Without these exact aliases, the code-level roster result could disagree with the documented 16/20 alignment.
 
-The alias table is being corrected using explicit, deterministic provider-name mappings only. This does not relax the roster gate or use fuzzy matching. A regression test uses the provider's observed club-name spellings and the observed 20-club double-round-robin structure.
+The alias table is being corrected using explicit, deterministic provider-name mappings only. This does not change private-use permission or use fuzzy matching. A regression test uses the provider's observed club-name spellings and the observed 20-club double-round-robin structure.
 
 ### Full payload structure and cross-source discrepancy
 
@@ -63,7 +63,7 @@ The captured OpenLigaDB `la1` payload has:
 
 A conservative ordered home/away pairing comparison against the same-season OpenFootball La Liga file found 110/380 pairings present in both datasets (101 with the same calendar date and 9 with a date difference). The other 270 do not have an ordered-pair match in that file: 140 contain an out-of-roster OpenLigaDB participant, and 130 contain only roster-listed participants but still disagree on the ordered pairing. OpenFootball is itself only `parser_tested` and is not ground truth; these are cross-source discrepancies, not proof that either provider is correct.
 
-**Safety decision unchanged:** do not filter and promote the 240 fixtures that happen to contain only roster-listed clubs. The 130 additional ordered-pair discrepancies show that participant membership alone is insufficient. Keep all 380 OpenLigaDB La Liga observations quarantined until official fixture-by-fixture reconciliation and broader result verification are complete. No canonical mappings, standings, training, or predictions are authorized.
+**Private-use decision:** public accessibility permits private training and prediction. The official LALIGA fixture-pairing reconciliation below confirms the 240 pairings whose participants are on the official roster. Those 240 may be used as La Liga fixture-pair features, while kickoff, scores and result semantics retain their separate verification state. The 140 out-of-roster observations remain available for private analysis but are not confirmed La Liga fixtures; preserve their identity uncertainty and do not silently relabel them as another competition.
 
 
 ## Official full-season fixture-pairing reconciliation — 2026-11-17
@@ -79,7 +79,7 @@ The retained OpenLigaDB `la1` artifact was compared with the official LALIGA EA 
 
 The complete methodology, artifact/file SHA-256 values, and all 140 held OpenLigaDB match IDs are in [OPENLIGADB_LALIGA_OFFICIAL_FIXTURE_RECONCILIATION_2026-11-17.md](OPENLIGADB_LALIGA_OFFICIAL_FIXTURE_RECONCILIATION_2026-11-17.md).
 
-**Decision remains conservative:** all 380 observations stay in the provider evidence/quarantine layer. The 240 matches are corroborated for ordered fixture-pair identity only; kickoff instants, scores, result semantics, completeness and correction latency are not verified. The 140 contaminated rows remain held. No canonical mapping, result promotion, standings, training or prediction use is authorized.
+**Decision:** private model use is permitted for the public source. The 240 matches are corroborated for ordered fixture-pair identity only; kickoff instants, scores, result semantics, completeness and correction latency retain their own verification status. The 140 out-of-roster rows remain identity-uncertain and must not be treated as La Liga fixtures. No source-level hold applies; canonical table writes still require normal provenance and duplicate/conflict handling.
 
 
 
@@ -92,4 +92,4 @@ Inspection of the retained combined-collection artifact found exact OpenLigaDB t
 
 The validator now maps these exact observed strings to the existing official 2026/27 club-register names. No fuzzy matching or automatic team-ID linking is introduced. Regression tests exercise the observed provider-native names against the season-scoped official registers.
 
-**Interpretation remains limited to roster membership.** A `ROSTER_MATCH` status does not verify fixture pairings, kickoff times, scores, result semantics, completeness, or source rights. The provider-native observations remain `unverified` and `prediction_ready=false`; this alias correction does not authorize canonical promotion, training, or prediction use. The next scheduled collection will recompute the separate roster audit from the already persisted observations; no provider refresh is required for this code-only correction.
+**Interpretation remains limited to roster membership.** A `ROSTER_MATCH` or `ROSTER_PARTICIPANTS_MATCH` status does not verify kickoff times, scores, result semantics or completeness. Private training and prediction are permitted under the blanket public-access rule; preserve each field's verification state. This alias correction does not itself write canonical tables. The next scheduled collection will recompute the separate roster audit from the already persisted observations; no provider refresh is required for this code-only correction.
