@@ -53,7 +53,26 @@ The official Bundesliga match-detail pages for every Matchday 19–33 currently 
 - [Matchday 32](https://www.bundesliga.com/de/2bundesliga/spieltag/2026-2027/32)
 - [Matchday 33](https://www.bundesliga.com/de/2bundesliga/spieltag/2026-2027/33)
 
-These 15 rounds contain 135 fixtures (15 × 9). The DFL/Bundesliga announcement says the next exact scheduling block will be published no later than calendar week 52 (21–23 December 2026):
+These 15 rounds contain 135 fixtures (15 × 9). The official DFB Datencenter pages for Matchdays 19–33 were also checked individually; none publishes an exact kickoff time on those pages:
+- [DFB Datencenter Matchday 19](https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/19)
+- [DFB Datencenter Matchday 20](https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/20)
+- [DFB Datencenter Matchday 21](https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/21)
+- [DFB Datencenter Matchday 22](https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/22)
+- [DFB Datencenter Matchday 23](https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/23)
+- [DFB Datencenter Matchday 24](https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/24)
+- [DFB Datencenter Matchday 25](https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/25)
+- [DFB Datencenter Matchday 26](https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/26)
+- [DFB Datencenter Matchday 27](https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/27)
+- [DFB Datencenter Matchday 28](https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/28)
+- [DFB Datencenter Matchday 29](https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/29)
+- [DFB Datencenter Matchday 30](https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/30)
+- [DFB Datencenter Matchday 31](https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/31)
+- [DFB Datencenter Matchday 32](https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/32)
+- [DFB Datencenter Matchday 33](https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/33)
+
+This independently confirms that the 135 fixtures in Matchdays 19–33 remain unscheduled to exact kickoff times in both the DFL/Bundesliga match-detail pages and the DFB Datencenter.
+
+The DFL/Bundesliga announcement says the next exact scheduling block will be published no later than calendar week 52 (21–23 December 2026):
 https://www.bundesliga.com/en/bundesliga/news/confirmed-kick-off-times-dates-2026-27-fixtures-23955
 
 ## Updated coverage
