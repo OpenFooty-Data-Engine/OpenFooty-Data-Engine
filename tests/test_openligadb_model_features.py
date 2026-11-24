@@ -259,6 +259,6 @@ def test_worldcup_cc0_reference_has_104_unique_pairs_and_explicit_utc_offsets():
     assert len(pairings) == 104
     assert all(item["score"]["ft"] and item["score"]["ht"] for item in matches)
     assert all(
-        re.fullmatch(r"\\d{1,2}:\\d{2} UTC[+-]\\d{1,2}", item["time"])
+        re.fullmatch(r"\d{1,2}:\d{2} UTC[+-]\d{1,2}", item["time"])
         for item in matches
     )
