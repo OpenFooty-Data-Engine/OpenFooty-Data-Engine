@@ -21,7 +21,9 @@
     "blank_time_rows": 0,
     "duplicate_ordered_date_home_away_keys": 0,
     "files_with_zero_time_placeholders": 3,
-    "distinct_competition_rows": 17
+    "distinct_competition_rows": 17,
+    "time_present_timezone_unverified_rows": 3195,
+    "all_kickoff_utc_null": true
   },
   "schema": [
     "gw",
@@ -35,7 +37,11 @@
     "timezone_identifier": false,
     "explicit_fixture_status": false,
     "source_time_convention": "Fixed CET-1 convention documented by publisher; daylight-saving differences may make summer kickoff times one hour inaccurate.",
-    "source_fixture_status": "No status field; rows are fixture candidates, not authoritative scheduled/live/postponed/cancelled/completed states."
+    "source_fixture_status": "No status field; rows are fixture candidates, not authoritative scheduled/live/postponed/cancelled/completed states.",
+    "date_field": "UTC date (YYYY-MM-DD), as stated in the publisher data dictionary.",
+    "time_field": "Fixed CET-1 (UTC+1) clock value, not venue-local time; daylight-saving differences can make it one hour different from venue-local clocks.",
+    "date_time_pairing": "Date and time use different documented bases. Preserve source_date and source_time separately; do not combine them into a timestamp without validated conversion and date-boundary handling.",
+    "collector_behavior": "The collector preserves source_time as kickoff_source_time when non-zero, sets kickoff_timezone_id=null and kickoff_utc=null for every row. 00:00 is unverified_00_00; other non-empty times are time_present_timezone_unverified."
   },
   "quality_decision": "PRIVATE_USE_PERMITTED_SUBJECT_TO_RECORD_LEVEL_QUALITY_GATES",
   "private_use_permission": "PERMITTED_BY_PROJECT_OWNER_POLICY",
@@ -302,7 +308,8 @@
     "The publisher documents a fixed CET-1 time convention; exact UTC kickoff cannot be inferred safely from this field alone.",
     "Open-matchday is an aggregator. Its per-competition upstream source declarations are provenance metadata, not independent corroboration.",
     "No full 3,410-row official schedule reconciliation was performed in this source-level screen. Official fixture checks remain a separate record-level gate.",
-    "The publisher describes the compilation as informational and non-commercial with attribution; resale, sublicensing, paid access and public redistribution are not approved by this audit. Upstream provider rights remain a separate consideration."
+    "The publisher describes the compilation as informational and non-commercial with attribution; resale, sublicensing, paid access and public redistribution are not approved by this audit. Upstream provider rights remain a separate consideration.",
+    "The collector does not derive kickoff_utc for any row. It preserves non-zero clock values as kickoff_source_time and marks them time_present_timezone_unverified until official schedule/timezone evidence supports conversion."
   ],
   "missing_project_targets": [
     "Saudi Pro League",
@@ -313,6 +320,7 @@
     "Belgian Pro League"
   ],
   "next_steps": [
+    "Preserve source_date (UTC date) and kickoff_source_time (fixed CET-1/UTC+1 clock) as separate values; derive UTC only after validated conversion and boundary handling.",
     "Run the scheduled Open-matchday collector to retain raw CSVs, metadata and SHA-256 payload hashes for 30 days.",
     "Use the collector's 17-folder live LEAGUE_INDEX and DISCLAIMER comparison before every retrieval.",
     "Reconcile candidate fixtures against official competition schedules; verify team identities and exact dates/times.",
