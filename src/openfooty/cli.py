@@ -166,16 +166,22 @@ def main() -> None:
     args = parser.parse_args()
 
     if args.command == "source-status":
-        from .source_control import load_source_controls
+        from .source_control import SUPPORTED_OPERATIONS, load_source_controls, operation_is_allowed
 
         controls = load_source_controls()
         global_switch = "ON" if controls.get("global", {}).get("enabled", True) else "OFF"
         print(f"GLOBAL SOURCE SWITCH: {global_switch}")
         for source_id, state in sorted(controls["sources"].items()):
             switch = "ON" if state["enabled"] and controls.get("global", {}).get("enabled", True) else "OFF"
+            allowed = sorted(
+                operation for operation in SUPPORTED_OPERATIONS
+                if operation_is_allowed(source_id, operation)
+            )
             print(
                 f"{source_id}: {switch} | status={state.get('status', 'UNSPECIFIED')} | "
-                f"private_use=PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION | "
+                f"allowed_operations={','.join(allowed) or 'none'} | "
+                f"training_ready={state.get('model_readiness', {}).get('training', False)} | "
+                f"prediction_ready={state.get('model_readiness', {}).get('prediction', False)} | "
                 f"rights={state.get('rights_status', 'UNSPECIFIED')}"
             )
     elif args.command == "source-switch":
