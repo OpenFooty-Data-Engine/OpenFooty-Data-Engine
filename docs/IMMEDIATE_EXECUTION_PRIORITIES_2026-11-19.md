@@ -94,7 +94,7 @@ Actions:
 1. Keep all 380 La Liga observations quarantined; preserve the 140 out-of-roster pairings and match 85382 event discrepancy.
 2. Complete remaining exact kickoff-instant comparisons for the 240 clean La Liga pairings using permitted evidence; never infer timezone.
 3. Continue PL, Bundesliga and 2. Bundesliga fixture/result reconciliation and document denominators.
-4. Keep UCL/UEL/UECL duplicate/conflicting result rows held. UEFA-wide reference collection remains rights-blocked absent permission or a lawful alternative.
+4. Preserve UCL/UEL/UECL duplicate/conflicting result rows as data-quality conflicts. Use publicly accessible UEFA references for private reconciliation; no separate source permission approval is required under the blanket-permission rule.
 5. Preserve World Cup `After90Minutes`, `AfterExtraTime`, `AfterPenalties` and `Unknown` separately; never infer regulation-time outcomes.
 6. Keep provider-native observations separate from canonical fixtures/results and predictions.
 
