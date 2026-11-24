@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "Public-source observations for sampled temporal-status anomalies and targeted broad schedule/publisher checks. Expanded on 21 November 2026 with twenty-two additional fixtures from official club, association and competition schedules and corroborating local reporting; updated on 24 November 2026 with the official FPF match record for AD Camacha vs CD Cinfães. No provider-independence claim is made. Added the official FPF/club evidence for SC Covilhã vs Lusitano Ginásio Clube on 24 November 2026. Added official AF Braga evidence for Santiago Mascotelos vs FC Marinhas on 24 November 2026. Added official AF Algarve evidence for Lusitano FC VRSA vs GD Lagoa on 24 November 2026.",
+  "description": "Public-source observations for sampled temporal-status anomalies and targeted broad schedule/publisher checks. Expanded on 21 November 2026 with twenty-two additional fixtures from official club, association and competition schedules and corroborating local reporting; updated on 24 November 2026 with the official FPF match record for AD Camacha vs CD Cinfães. No provider-independence claim is made. Added the official FPF/club evidence for SC Covilhã vs Lusitano Ginásio Clube on 24 November 2026. Added official AF Braga evidence for Santiago Mascotelos vs FC Marinhas on 24 November 2026. Added official AF Algarve evidence for Lusitano FC VRSA vs GD Lagoa on 24 November 2026. Added official AF Setúbal withdrawal evidence for Paio Pires FC U16 vs Charneca U16 on 24 November 2026.",
   "cases": [
     {
       "fixture": {
@@ -7726,6 +7726,174 @@
                 "away_team": "GD Lagoa",
                 "kickoff_utc": "2026-11-21T15:00:00Z",
                 "event_identity_basis": "AF Algarve's 18-Nov updated match list identifies fixture 100.02.005.0 as Lusitano FC vs GD Lagoa at 15:00 on 21-Nov at Campo Francisco Gomes Socorro. The same fixture code appears in the earlier 3-Nov programme."
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fixture": {
+        "home_team_name": "Paio Pires FC U16",
+        "away_team_name": "Charneca U16",
+        "tournament_name": "U16 AFS Divisão Elite Setúbal",
+        "date_utc": "2026-11-21"
+      },
+      "field_results": {
+        "home_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "afsetubal-official",
+              "source_family_id": "unresolved:afsetubal",
+              "independence_status": "unknown",
+              "url": "https://afsetubal.fpf.pt/DesktopModules/AssociationsDocuments/DownloadFiles.ashx?IdDoc=190751",
+              "retrieved_at_utc": "2026-11-24T20:45:58.410Z",
+              "observed_value": "Paio Pires FC",
+              "observation_note": "The official AFS schedule uses the registered club name without the provider's U16 suffix.",
+              "event_context": {
+                "competition": "Campeonato Elite Sub-16",
+                "competition_alias_basis": "AF Setúbal's official competition title Campeonato Elite Sub-16 corresponds to the provider's U16 AFS Divisão Elite Setúbal.",
+                "home_team": "Paio Pires FC",
+                "home_team_alias_basis": "The official schedule lists Paio Pires FC; the provider adds the U16 age-group suffix.",
+                "away_team": "Charneca Caparica FC",
+                "away_team_alias_basis": "The official schedule lists Charneca Caparica FC; the provider shortens this to Charneca U16.",
+                "kickoff_utc": "2026-11-21T15:00:00Z",
+                "event_identity_basis": "AF Setúbal's season schedule lists fixture 125.00.062.0 as Paio Pires FC vs Charneca Caparica FC on 21-Nov-2026 at 15:00 at Estádio Vale d'Abelha."
+              }
+            }
+          ]
+        },
+        "away_team": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "afsetubal-official",
+              "source_family_id": "unresolved:afsetubal",
+              "independence_status": "unknown",
+              "url": "https://afsetubal.fpf.pt/DesktopModules/AssociationsDocuments/DownloadFiles.ashx?IdDoc=190751",
+              "retrieved_at_utc": "2026-11-24T20:45:58.410Z",
+              "observed_value": "Charneca Caparica FC",
+              "observation_note": "The official AFS schedule uses the full club name; the provider shortens it to Charneca U16.",
+              "event_context": {
+                "competition": "Campeonato Elite Sub-16",
+                "competition_alias_basis": "AF Setúbal's official competition title Campeonato Elite Sub-16 corresponds to the provider's U16 AFS Divisão Elite Setúbal.",
+                "home_team": "Paio Pires FC",
+                "home_team_alias_basis": "The official schedule lists Paio Pires FC; the provider adds the U16 age-group suffix.",
+                "away_team": "Charneca Caparica FC",
+                "away_team_alias_basis": "The official schedule lists Charneca Caparica FC; the provider shortens this to Charneca U16.",
+                "kickoff_utc": "2026-11-21T15:00:00Z",
+                "event_identity_basis": "AF Setúbal's season schedule lists fixture 125.00.062.0 as Paio Pires FC vs Charneca Caparica FC on 21-Nov-2026 at 15:00 at Estádio Vale d'Abelha."
+              }
+            }
+          ]
+        },
+        "competition": {
+          "outcome": "alias_only",
+          "evidence": [
+            {
+              "source_id": "afsetubal-official",
+              "source_family_id": "unresolved:afsetubal",
+              "independence_status": "unknown",
+              "url": "https://afsetubal.fpf.pt/DesktopModules/AssociationsDocuments/DownloadFiles.ashx?IdDoc=190751",
+              "retrieved_at_utc": "2026-11-24T20:45:58.410Z",
+              "observed_value": "Campeonato Elite Sub-16 - 2026/27, Fase Única, Série Única",
+              "observation_note": "Official AFS competition label corresponds to the provider's U16 AFS Divisão Elite Setúbal.",
+              "event_context": {
+                "competition": "Campeonato Elite Sub-16",
+                "competition_alias_basis": "AF Setúbal's official competition title Campeonato Elite Sub-16 corresponds to the provider's U16 AFS Divisão Elite Setúbal.",
+                "home_team": "Paio Pires FC",
+                "home_team_alias_basis": "The official schedule lists Paio Pires FC; the provider adds the U16 age-group suffix.",
+                "away_team": "Charneca Caparica FC",
+                "away_team_alias_basis": "The official schedule lists Charneca Caparica FC; the provider shortens this to Charneca U16.",
+                "kickoff_utc": "2026-11-21T15:00:00Z",
+                "event_identity_basis": "AF Setúbal's season schedule lists fixture 125.00.062.0 as Paio Pires FC vs Charneca Caparica FC on 21-Nov-2026 at 15:00 at Estádio Vale d'Abelha."
+              }
+            }
+          ]
+        },
+        "country": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "afsetubal-official",
+              "source_family_id": "unresolved:afsetubal",
+              "independence_status": "unknown",
+              "url": "https://afsetubal.fpf.pt/DesktopModules/AssociationsDocuments/DownloadFiles.ashx?IdDoc=190751",
+              "retrieved_at_utc": "2026-11-24T20:45:58.410Z",
+              "observed_value": "Associação de Futebol de Setúbal official schedule; venues in Setúbal district, Portugal",
+              "observation_note": "The official AFS schedule and venue records identify the competition within Portugal.",
+              "event_context": {
+                "competition": "Campeonato Elite Sub-16",
+                "competition_alias_basis": "AF Setúbal's official competition title Campeonato Elite Sub-16 corresponds to the provider's U16 AFS Divisão Elite Setúbal.",
+                "home_team": "Paio Pires FC",
+                "home_team_alias_basis": "The official schedule lists Paio Pires FC; the provider adds the U16 age-group suffix.",
+                "away_team": "Charneca Caparica FC",
+                "away_team_alias_basis": "The official schedule lists Charneca Caparica FC; the provider shortens this to Charneca U16.",
+                "kickoff_utc": "2026-11-21T15:00:00Z",
+                "event_identity_basis": "AF Setúbal's season schedule lists fixture 125.00.062.0 as Paio Pires FC vs Charneca Caparica FC on 21-Nov-2026 at 15:00 at Estádio Vale d'Abelha."
+              }
+            }
+          ]
+        },
+        "kickoff_utc": {
+          "outcome": "match",
+          "evidence": [
+            {
+              "source_id": "afsetubal-official",
+              "source_family_id": "unresolved:afsetubal",
+              "independence_status": "unknown",
+              "url": "https://afsetubal.fpf.pt/DesktopModules/AssociationsDocuments/DownloadFiles.ashx?IdDoc=190751",
+              "retrieved_at_utc": "2026-11-24T20:45:58.410Z",
+              "observed_value": "21/11/2026 15:00, fixture 125.00.062.0, Estádio Vale d'Abelha - Aldeia de Paio Pires",
+              "observation_note": "Aldeia de Paio Pires is in mainland Portugal (UTC+00:00), so the official 15:00 local kickoff equals 15:00 UTC and matches the provider timestamp.",
+              "event_context": {
+                "competition": "Campeonato Elite Sub-16",
+                "competition_alias_basis": "AF Setúbal's official competition title Campeonato Elite Sub-16 corresponds to the provider's U16 AFS Divisão Elite Setúbal.",
+                "home_team": "Paio Pires FC",
+                "home_team_alias_basis": "The official schedule lists Paio Pires FC; the provider adds the U16 age-group suffix.",
+                "away_team": "Charneca Caparica FC",
+                "away_team_alias_basis": "The official schedule lists Charneca Caparica FC; the provider shortens this to Charneca U16.",
+                "kickoff_utc": "2026-11-21T15:00:00Z",
+                "event_identity_basis": "AF Setúbal's season schedule lists fixture 125.00.062.0 as Paio Pires FC vs Charneca Caparica FC on 21-Nov-2026 at 15:00 at Estádio Vale d'Abelha."
+              }
+            }
+          ]
+        },
+        "status": {
+          "outcome": "match",
+          "adjudication": "cancelled",
+          "evidence": [
+            {
+              "source_id": "afsetubal-official",
+              "source_family_id": "unresolved:afsetubal",
+              "independence_status": "unknown",
+              "url": "https://afsetubal.fpf.pt/DesktopModules/AssociationsDocuments/DownloadFiles.ashx?IdDoc=190751",
+              "retrieved_at_utc": "2026-11-24T20:45:58.410Z",
+              "observed_value": "The season schedule originally lists fixture 125.00.062.0 for 21-Nov-2026 at 15:00.",
+              "observation_note": "This establishes the original scheduled fixture, but predates the later withdrawal notice.",
+              "event_context": {
+                "competition": "Campeonato Elite Sub-16",
+                "competition_alias_basis": "AF Setúbal's official competition title Campeonato Elite Sub-16 corresponds to the provider's U16 AFS Divisão Elite Setúbal.",
+                "home_team": "Paio Pires FC",
+                "home_team_alias_basis": "The official schedule lists Paio Pires FC; the provider adds the U16 age-group suffix.",
+                "away_team": "Charneca Caparica FC",
+                "away_team_alias_basis": "The official schedule lists Charneca Caparica FC; the provider shortens this to Charneca U16.",
+                "kickoff_utc": "2026-11-21T15:00:00Z",
+                "event_identity_basis": "AF Setúbal's season schedule lists fixture 125.00.062.0 as Paio Pires FC vs Charneca Caparica FC on 21-Nov-2026 at 15:00 at Estádio Vale d'Abelha."
+              }
+            },
+            {
+              "source_id": "afsetubal-official",
+              "source_family_id": "unresolved:afsetubal",
+              "independence_status": "unknown",
+              "url": "https://afsetubal.fpf.pt/DesktopModules/InstitutionalDocuments/DownloadFiles.ashx?IdDoc=195061",
+              "retrieved_at_utc": "2026-11-24T20:45:58.410Z",
+              "observed_value": "AF Setúbal Nota Informativa n.º 091, dated 12-Nov-2026: Paio Pires Futebol Clube withdrew from Campeonato Elite Sub-16 for 2026/27.",
+              "observation_note": "The withdrawal notice predates the provider snapshot on 20-Nov and supersedes the earlier season schedule for participation status. This supports the provider's canceled status; it does not claim the match was played.",
+              "event_context": {
+                "status": "not_assessed",
+                "reason": "The AFS withdrawal notice applies to the club's participation in the competition but does not itself identify the 21-Nov fixture; the separate official schedule supplies the event identity."
               }
             }
           ]

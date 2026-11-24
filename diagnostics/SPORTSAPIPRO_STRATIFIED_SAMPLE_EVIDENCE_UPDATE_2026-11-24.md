@@ -73,3 +73,16 @@ The public evidence packet now includes sample event `17596855`:
 The 18-Nov updated match list and referee appointments both identify fixture 100.02.005.0 as Lusitano FC vs GD Lagoa at 15:00 on 21 November. The earlier 3-Nov programme lists the same fixture code and pairing on 22 November at 15:00; the later 18-Nov schedule supersedes that date. Vila Real de Santo António is on mainland Portugal time (UTC+00:00), so the updated 15:00 kickoff equals 15:00 UTC.
 
 Field outcomes: home `alias_only`; away `match`; competition `alias_only`; country `match`; kickoff UTC `match`; status `match` with `scheduled` adjudication. The old 22-Nov entry is preserved as schedule history and linked to the updated 21-Nov event using the identical official fixture code. AF Algarve's upstream independence remains unknown.
+
+ 
+## Sixth official-source case — Paio Pires FC U16 vs Charneca U16
+
+The public evidence packet now includes sample event `17558211`:
+
+- Provider row: Paio Pires FC U16 vs Charneca U16; U16 AFS Divisão Elite Setúbal; `2026-11-21T15:00:00Z`; provider status `canceled`.
+- Official AF Setúbal season schedule: https://afsetubal.fpf.pt/DesktopModules/AssociationsDocuments/DownloadFiles.ashx?IdDoc=190751
+- Official AF Setúbal withdrawal notice: https://afsetubal.fpf.pt/DesktopModules/InstitutionalDocuments/DownloadFiles.ashx?IdDoc=195061
+
+The season schedule lists fixture 125.00.062.0 for 21 November at 15:00. The later AFS Nota Informativa n.º 091, dated 12 November, states that Paio Pires FC withdrew from Campeonato Elite Sub-16 for 2026/27. The withdrawal notice predates the provider snapshot on 20 November and supports the provider's `canceled` status. The older fixture listing is retained as the original schedule, not treated as proof that the match was played.
+
+Field outcomes: home `alias_only`; away `alias_only`; competition `alias_only`; country `match`; kickoff UTC `match`; status `match` with `cancelled` adjudication. The withdrawal notice is competition-level rather than a fixture-specific cancellation notice, so its event context remains `not_assessed`. AF Setúbal's upstream independence remains unknown.
