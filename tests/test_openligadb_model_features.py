@@ -235,3 +235,30 @@ def test_worldcup_unknown_results_use_cc0_regulation_scores_not_final_penalty_sc
         "REGULATION_TIME": 1,
     }
     assert summary["explicit_result_kind_row_counts"]["After90Minutes"] == 2
+
+
+def test_worldcup_cc0_reference_has_104_unique_pairs_and_explicit_utc_offsets():
+    from pathlib import Path
+    import re
+
+    reference_path = (
+        Path(__file__).resolve().parents[1]
+        / "data"
+        / "reference"
+        / "openfootball_worldcup_2026_cc0.json"
+    )
+    reference = json.loads(reference_path.read_text(encoding="utf-8"))
+    matches = reference["matches"]
+    pairings = {
+        (item["home_team"], item["away_team"])
+        for item in matches
+    }
+
+    assert reference["license"] == "CC0-1.0"
+    assert len(matches) == 104
+    assert len(pairings) == 104
+    assert all(item["score"]["ft"] and item["score"]["ht"] for item in matches)
+    assert all(
+        re.fullmatch(r"\\d{1,2}:\\d{2} UTC[+-]\\d{1,2}", item["time"])
+        for item in matches
+    )
