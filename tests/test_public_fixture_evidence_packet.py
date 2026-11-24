@@ -21,7 +21,7 @@ PACKET = (
 def test_public_evidence_packet_has_unique_fixture_keys_and_valid_fields():
     packet = json.loads(PACKET.read_text(encoding="utf-8"))
     cases = packet["cases"]
-    assert len(cases) == 72
+    assert len(cases) == 73
 
     keys = []
     source_families = {}
@@ -81,7 +81,7 @@ def test_packet_has_expected_publisher_family_count_after_alias_grouping():
         for result in case["field_results"].values()
         for evidence in result.get("evidence", [])
     }
-    assert len(families) == 80
+    assert len(families) == 81
 
 
 
@@ -463,3 +463,43 @@ def test_v13_lineage_registry_keeps_afalgarve_upstream_unknown():
     assert registry["scope"]["full_packet_case_count"] == 74
     assert registry["scope"]["full_packet_evidence_observation_count"] == 525
     assert registry["scope"]["sample_metrics_status"] == "baseline_before_v13_update_pending_offline_rebuild"
+
+
+def test_afsetubal_withdrawal_supports_cancelled_paio_pires_fixture():
+    packet = json.loads(PACKET.read_text(encoding="utf-8"))
+    case = next(
+        item for item in packet["cases"]
+        if item["fixture"]["home_team_name"] == "Paio Pires FC U16"
+    )
+    assert case["fixture"]["away_team_name"] == "Charneca U16"
+    fields = case["field_results"]
+    assert fields["home_team"]["outcome"] == "alias_only"
+    assert fields["away_team"]["outcome"] == "alias_only"
+    assert fields["competition"]["outcome"] == "alias_only"
+    assert fields["country"]["outcome"] == "match"
+    assert fields["kickoff_utc"]["outcome"] == "match"
+    assert fields["status"]["outcome"] == "match"
+    assert fields["status"]["adjudication"] == "cancelled"
+    assert fields["status"]["evidence"][1]["event_context"]["status"] == "not_assessed"
+    assert fields["status"]["evidence"][1]["source_family_id"] == "unresolved:afsetubal"
+
+
+def test_v14_lineage_registry_keeps_afsetubal_upstream_unknown():
+    registry_path = (
+        Path(__file__).resolve().parents[1]
+        / "data" / "public_evidence" / "source_lineage_registry_2026-11-24_v14.json"
+    )
+    registry = json.loads(registry_path.read_text(encoding="utf-8"))
+    status = {
+        item["source_family_id"]: item["status"]
+        for item in registry["provider_independence"]
+    }
+    assert status["unresolved:afsetubal"] == "unknown"
+    inventory = {
+        item["source_family_id"]: item
+        for item in registry["source_family_inventory"]
+    }
+    assert inventory["unresolved:afsetubal"]["observation_count"] == 7
+    assert registry["scope"]["full_packet_case_count"] == 75
+    assert registry["scope"]["full_packet_evidence_observation_count"] == 532
+    assert registry["scope"]["sample_metrics_status"] == "baseline_before_v14_update_pending_offline_rebuild"
