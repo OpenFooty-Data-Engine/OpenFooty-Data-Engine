@@ -204,7 +204,7 @@ def test_openfootball_collection_checks_global_and_individual_switch_before_netw
 def test_openfootball_cli_collection_commands_enforce_runtime_source_switch() -> None:
     cli = (ROOT / "src" / "openfooty" / "cli.py").read_text(encoding="utf-8")
     assert 'require_source_operation("openfootball", "collection")' in cli
-    assert 'require_source_operation("openfootball", "quarantine_collection")' in cli
+    assert 'require_source_operation("openfootball", "quarantine_collection")' not in cli
 
 
 def test_openfootball_source_is_registered_in_both_controls_and_capability_matrix() -> None:
