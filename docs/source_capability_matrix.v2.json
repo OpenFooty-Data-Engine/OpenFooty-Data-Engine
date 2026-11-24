@@ -3503,7 +3503,12 @@
         "status": "PUBLIC_RELEASE_WITH_PUBLISHER_DECLARED_CC_BY_4_0",
         "evidence": "Release README declares CC BY 4.0 and attribution. Underlying upstream match-page lineage is not fully identified. Private internal use is permitted by project policy; public redistribution/commercial use remain separate."
       },
-      "model_use": "Private internal use permitted under project-owner public-access rule; no production model readiness until record-level issue filters, Parquet integrity and independent validation pass.",
+      "model_use": {
+        "training": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "evaluation": "PERMITTED_INTERNAL_EVALUATION",
+        "prediction": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "reason": "Public-access project rule grants private internal use. Source remains TECHNICAL_TEST_ONLY and disabled for automated retrieval until Parquet integrity and record-level quality checks pass."
+      },
       "next_evidence": [
         "Retrieve Parquet assets and verify SHA-256 digests.",
         "Reconcile the 11-match discrepancy against actual Parquet row counts.",
