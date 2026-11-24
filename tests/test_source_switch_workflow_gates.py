@@ -39,7 +39,10 @@ def test_openfootapi_probe_is_manual_only_per_run_gated_and_does_not_retain_raw_
 def test_openligadb_probe_is_gated_before_network_probe() -> None:
     text = _workflow("qualify-openligadb.yml")
     assert '"openligadb"' in text
-    assert "if: github.event_name != 'pull_request'" in text
+    assert "schedule:" not in text
+    assert "push:" not in text
+    assert "pull_request:" not in text
+    assert "workflow_dispatch:" in text
     assert "if: steps.source_gate.outputs.enabled == 'true'" in text
     assert text.index("Enforce OpenLigaDB manual switch") < text.index("Run read-only provider qualification probe")
 
@@ -54,7 +57,6 @@ def test_daily_collection_runs_at_0140_eat_via_utc_cron() -> None:
 def test_all_scheduled_collection_and_quarantine_jobs_use_0140_eat() -> None:
     daily = (
         "collect-football-data.yml",
-        "collect-openligadb.yml",
         "collect-sportsevents24-saudi-quarantine.yml",
         "layer4-spl-fantasy-mirror-quarantine.yml",
         "layer4-espn-fixture-quarantine.yml",
@@ -69,7 +71,8 @@ def test_all_scheduled_collection_and_quarantine_jobs_use_0140_eat() -> None:
     assert 'cron: "40 22 * * 3"' in matchday
 
     sunday_probe = _workflow("qualify-openligadb.yml")
-    assert 'cron: "40 22 * * 6"' in sunday_probe
+    assert "schedule:" not in sunday_probe
+    assert "workflow_dispatch:" in sunday_probe
     wyscout = _workflow("wyscout-figshare-metadata-audit.yml")
     assert 'cron: "40 22 * * 0"' in wyscout
 
@@ -321,9 +324,12 @@ def test_skip_record_helper_is_shared_by_source_workflows() -> None:
 
 def test_openligadb_quarantine_collector_does_not_run_on_pull_request_updates() -> None:
     text = _workflow("collect-openligadb.yml")
-    assert "schedule:" in text
+    assert "schedule:" not in text
     assert "workflow_dispatch:" in text
     assert "pull_request:" not in text
+    assert "if: steps.source_gate.outputs.enabled == 'true'" in text
+    assert text.index("Check OpenLigaDB source switch before any request") < text.index("Collect 2026/27 competitions into quarantine")
+    assert "Record retired source skip" in text
     collector = (ROOT / "src" / "openfooty" / "openligadb.py").read_text(encoding="utf-8")
     assert "require_source_operation" in collector
     assert 'SOURCE_ID = "openligadb"' in collector
