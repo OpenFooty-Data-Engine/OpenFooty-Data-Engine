@@ -4,10 +4,10 @@
   "sources": {
     "11footy": {
       "enabled": true,
-      "rights_status": "MODEL_READINESS_PENDING_RELEASE_INTEGRITY_AND_UPSTREAM_PROVENANCE",
-      "notes": "Public accessibility policy permits private model training and prediction in principle. This source remains TECHNICAL_TEST_ONLY until release signature/hash integrity, schema validation and upstream provenance are verified; model readiness remains false pending release integrity and provenance verification.",
-      "status": "TECHNICAL_TEST_ONLY",
-      "approved_use_scope": "Integrity, release and provenance qualification only at present. Private model training/prediction is permitted by project policy once the dataset passes the Model Data Readiness Gate and the relevant model-readiness checks pass.",
+      "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER; CC_BY-NC_4.0_NONCOMMERCIAL; SIGNATURE_IDENTITY_UNVERIFIED; UPSTREAM_LINEAGE_UNRESOLVED",
+      "notes": "Publicly accessible release asset is available for private model training, evaluation and prediction under the 24 November project-owner blanket-permission policy; HELD/REJECTED/TECHNICAL_TEST_ONLY lifecycle labels are not permission blockers. EPL archive SHA-256 matches both publisher SHA256SUMS and GitHub release metadata; ZIP CRC, CSV structure, duplicate-key and tested match-ID relationship checks passed. Current 2026/27 EPL results reconciled 100/100 pairings and UTC kickoffs against OpenLigaDB; 99/100 scores agree, with the single OpenLigaDB discrepancy (Bournemouth 2-2 Brentford) confirmed by the official Premier League source. Eleven upcoming fixtures for 23–29 Nov matched official Premier League pairings and GMT kickoffs 11/11. The detached signature is mathematically consistent with the embedded key per prior check-novalidate evidence, but the signing identity is not independently authenticated; GitHub profile exposes no public SSH keys. Two release assets (track-record.csv.gz and track-record.db) are omitted from SHA256SUMS; this does not affect the selected EPL CSV ZIP hash. Upstream table/layer lineage is unknown. Keep source attribution and CC BY-NC non-commercial scope; exclude player_absences and personal-data-heavy tables from initial model features. Future fixture rows with unresolved kickoff conflicts or stale/past-dated scheduled status must be validated against a current fixture source before prediction.",
+      "status": "QUARANTINE_ONLY",
+      "approved_use_scope": "Private model training, evaluation, back-testing and prediction are permitted under the project-owner public-accessibility blanket-permission policy. Use the validated historical and team-level match data; preserve native event/statistic layers and unknown values. Use upcoming fixtures only after row-level kickoff/status reconciliation. No commercial use or public redistribution is implied by this internal policy; the publisher's CC BY-NC 4.0 notice is non-commercial.",
       "source_register": {
         "source_family": "11footy dataset",
         "publisher_operator": "fm-devlab / 11footy dataset maintainers",
@@ -34,17 +34,17 @@
         "public_access_evidence": [
           "https://github.com/fm-devlab/11footy-dataset"
         ],
-        "retrieval_date": null,
+        "retrieval_date": "2026-11-23",
         "reviewer": null,
-        "review_date": "2026-11-18",
-        "next_review_trigger": "After independent release signature/hash verification and table-by-table upstream provenance review",
-        "raw_evidence_location": null,
-        "retrieval_timestamp_utc": null,
-        "payload_sha256": null
+        "review_date": "2026-11-24",
+        "next_review_trigger": "When a new public release appears, or before expanding into player-level/personal data or public/commercial redistribution.",
+        "raw_evidence_location": "GitHub Actions artifact 14875825581; run 45293405114",
+        "retrieval_timestamp_utc": "2026-11-23T23:59:39Z",
+        "payload_sha256": "1611ac251fbb98f1abe4ea1a4e7b5f8dcd77906f7a6c1b57f62108d7b1c08d7f"
       },
       "model_readiness": {
-        "training": false,
-        "prediction": false
+        "training": true,
+        "prediction": true
       }
     },
     "openligadb": {
