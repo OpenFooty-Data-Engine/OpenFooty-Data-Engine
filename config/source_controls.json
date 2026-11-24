@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "description": "Project-owner rule: public accessibility = blanket permission for private collection, retention, analysis, internal ingestion, training, evaluation and prediction for all publicly accessible sources, regardless of lifecycle labels or per-operation allowlists. HELD/REJECTED/TECHNICAL_TEST_ONLY are descriptive labels, not blockers. Global/per-source switches gate new network retrieval only; offline private model use is not blocked by a switch. Data quality is assessed per record/feature, preserving NULLs and conflicts. Public redistribution/commercial use is separate.",
+  "description": "Layer 4 source controls. Source-native licences/terms and upstream lineage govern each operation; public accessibility alone is not a reuse licence. Global and per-source switches, lifecycle status, explicit allowed_operations and model_readiness gates are enforced. No source is promoted on a green test alone.",
   "sources": {
     "11footy": {
       "enabled": true,
-      "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER",
-      "notes": "Publicly accessible release asset is available for private model training, evaluation and prediction under the project-owner blanket-permission policy; HELD/REJECTED/TECHNICAL_TEST_ONLY lifecycle labels are not permission blockers. EPL archive SHA-256 matches the publisher SHA256SUMS and GitHub release metadata; ZIP CRC and 26-table structural checks passed. The detached signature is valid against the Ed25519 key pinned in the publisher Vesta repository (SHA256:EVCaZvE/5gajykcbJc24NjdMRNi7N260ZDODL5549mA), but signer identity is not independently authenticated. The provenance-preserving parser now emits 9,880 match records with publisher-native IDs and per-row hashes; 9,600 played rows are historical training candidates, subject to feature-level leakage/quality review. All 280 scheduled rows require prediction review; the latest parse found 10 past-dated scheduled rows and 270 future rows, with zero prediction-ready rows pending fixture reconciliation. Upstream table/layer lineage remains unknown; only one public release is evidenced. Exclude player_absences and personal-data-heavy tables from initial model features. Public redistribution and commercial use remain separate from private model use.",
-      "status": "QUARANTINE_ONLY",
-      "approved_use_scope": "Private collection, retention, analysis, internal canonical ingestion, model training, evaluation and prediction are permitted for publicly accessible data under the project-owner blanket-permission rule. Lifecycle labels and per-source operation allowlists do not block private use. Preserve source-native evidence and apply row/feature-level quality checks; public redistribution and commercial use remain separate.",
+      "rights_status": "CC_BY_NC_4_0_RELEASE; SIGNER_IDENTITY_UNAUTHENTICATED; UPSTREAM_LINEAGE_AND_REUSE_RIGHTS_UNRESOLVED",
+      "notes": "Integrity and parser qualification completed, but no source promotion: signer identity and upstream lineage remain unresolved; 0 future EPL rows are prediction-ready.",
+      "status": "TECHNICAL_TEST_ONLY",
+      "approved_use_scope": "Technical qualification only. Release integrity checks passed, but signer identity and upstream lineage/reuse rights remain unresolved. No canonical ingestion, training, prediction or redistribution.",
       "source_register": {
         "source_family": "11footy dataset",
         "publisher_operator": "fm-devlab / 11footy dataset maintainers",
@@ -43,16 +43,19 @@
         "payload_sha256": "1611ac251fbb98f1abe4ea1a4e7b5f8dcd77906f7a6c1b57f62108d7b1c08d7f"
       },
       "model_readiness": {
-        "training": true,
-        "prediction": true
-      }
+        "training": false,
+        "prediction": false
+      },
+      "allowed_operations": [
+        "qualification"
+      ]
     },
     "openligadb": {
       "enabled": true,
-      "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER",
-      "notes": "OpenLigaDB is a user-entered community database. Publisher states records are manually entered and no third-party database imports are used. The 2026/27 quarantine collector covers Premier League, Bundesliga, 2. Bundesliga, Champions League, Europa League and Conference League. Fresh official-schedule reconciliation: EPL Matchweek 12 10/10 pairings and dates (8/8 explicit UTC kickoffs); Bundesliga Matchdays 12–18 63/63 pairings and 62/63 kickoff values; 2. Bundesliga Matchdays 12–18 63/63 pairings and 63/63 dates within official DFL matchday ranges. EPL local/UTC fields disagree by one hour; Bundesliga match 83298 has a one-day kickoff conflict. matchIsFinished=false remains unknown, not a scheduled/postponed/cancelled/live status. The source is not editorially reviewed and completeness/timeliness are not guaranteed. Collection remains quarantine-only; canonical ingestion, prediction and training remain disabled. Live UEFA endpoint recheck on 2026-11-23: catalogue shortcut is ucl2026 (not ucl); the old ucl endpoint returned an empty array. The corrected ucl2026 endpoint returned only 32 records, all in groupOrderID 1 and none future-dated after 2026-11-23, so it is incomplete for the current UCL schedule and is not qualified for upcoming fixtures. uel2026 returned 144 records with 72 future candidates; its MD5 sample matched official UEFA pairings and UTC kickoffs 18/18, but those MD5 rows had 2026-09-14 update timestamps. uecl2026 returned 108 records with 54 future candidates; its MD4 sample matched official UEFA pairings and UTC kickoffs 18/18, but those rows had 2026-10-12 update timestamps. Keep all six competitions quarantine-only; do not treat these two UEFA sample checks as full-season or lifecycle qualification.\n24 November 2026 project-owner instruction: public accessibility = blanket permission for private use. Previous rights/status note retained as historical metadata: PROJECT_POLICY_PERMITS_PRIVATE_MODEL_USE; DATA_QUALITY_READINESS_PENDING. Source switches gate new network retrieval only; offline model use is permitted. Use normal public access paths, respect technical limits, and preserve record-level uncertainty.",
+      "rights_status": "COMMUNITY_API_REUSE_TERMS_NOT_VERIFIED; QUARANTINE_ONLY",
+      "notes": "Quarantine-only. The 24 Nov scheduled run saved its first snapshot baseline cache. Missing fixtures and status changes must not be interpreted as cancellations without official evidence.",
       "status": "QUARANTINE_ONLY",
-      "approved_use_scope": "Private collection, retention, analysis, internal canonical ingestion, model training, evaluation and prediction are permitted for publicly accessible data under the project-owner blanket-permission rule. Lifecycle labels and per-source operation allowlists do not block private use. Preserve source-native evidence and apply row/feature-level quality checks; public redistribution and commercial use remain separate.",
+      "approved_use_scope": "Quarantine collection and snapshot comparison only. Missing records are not cancellations; status remains unknown without source-native evidence. No canonical promotion or model use.",
       "source_register": {
         "source_family": "OpenLigaDB community API",
         "publisher_operator": "OpenLigaDB community project",
@@ -88,16 +91,20 @@
         "payload_sha256": null
       },
       "model_readiness": {
-        "training": true,
-        "prediction": true
-      }
+        "training": false,
+        "prediction": false
+      },
+      "allowed_operations": [
+        "qualification",
+        "quarantine_collection"
+      ]
     },
     "openplay": {
       "enabled": true,
-      "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER",
-      "notes": "Qualification only until upstream lineage and reuse rights are documented.\n24 November 2026 project-owner instruction: public accessibility = blanket permission for private use. Previous rights/status note retained as historical metadata: HOLD_UPSTREAM_LINEAGE. Source switches gate new network retrieval only; offline model use is permitted. Use normal public access paths, respect technical limits, and preserve record-level uncertainty.",
+      "rights_status": "UPSTREAM_LINEAGE_UNRESOLVED; TECHNICAL_TEST_ONLY",
+      "notes": "Layer 4 scope: preserve source-native values, unknowns and conflicts. No source promotion on a green test alone; source rights, upstream lineage, freshness, timezone, lifecycle and independent reconciliation must be evidenced before expanding operations.",
       "status": "TECHNICAL_TEST_ONLY",
-      "approved_use_scope": "Private collection, retention, analysis, internal canonical ingestion, model training, evaluation and prediction are permitted for publicly accessible data under the project-owner blanket-permission rule. Lifecycle labels and per-source operation allowlists do not block private use. Preserve source-native evidence and apply row/feature-level quality checks; public redistribution and commercial use remain separate.",
+      "approved_use_scope": "Technical qualification only; upstream lineage unresolved.",
       "source_register": {
         "source_family": "OpenPlay candidate source",
         "publisher_operator": null,
@@ -117,16 +124,19 @@
         "payload_sha256": null
       },
       "model_readiness": {
-        "training": true,
-        "prediction": true
-      }
+        "training": false,
+        "prediction": false
+      },
+      "allowed_operations": [
+        "qualification"
+      ]
     },
     "statsbomb": {
       "enabled": true,
-      "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER",
-      "notes": "Use only within the dataset's research terms and attribution requirements; verify individual dataset conditions.\n24 November 2026 project-owner instruction: public accessibility = blanket permission for private use. Previous rights/status note retained as historical metadata: NONCOMMERCIAL_RESEARCH_SCOPE. Source switches gate new network retrieval only; offline model use is permitted. Use normal public access paths, respect technical limits, and preserve record-level uncertainty.",
+      "rights_status": "NONCOMMERCIAL_RESEARCH_SCOPE; ATTRIBUTION_REQUIRED",
+      "notes": "Layer 4 scope: preserve source-native values, unknowns and conflicts. No source promotion on a green test alone; source rights, upstream lineage, freshness, timezone, lifecycle and independent reconciliation must be evidenced before expanding operations.",
       "status": "DOWNSTREAM_USE_APPROVED",
-      "approved_use_scope": "Private collection, retention, analysis, internal canonical ingestion, model training, evaluation and prediction are permitted for publicly accessible data under the project-owner blanket-permission rule. Lifecycle labels and per-source operation allowlists do not block private use. Preserve source-native evidence and apply row/feature-level quality checks; public redistribution and commercial use remain separate.",
+      "approved_use_scope": "Non-commercial research only within the source licence and attribution requirements. Training and prediction remain disabled pending separate readiness and operation approval.",
       "source_register": {
         "source_family": "StatsBomb Open Data",
         "publisher_operator": "Hudl / StatsBomb",
@@ -154,16 +164,20 @@
         "payload_sha256": null
       },
       "model_readiness": {
-        "training": true,
-        "prediction": true
-      }
+        "training": false,
+        "prediction": false
+      },
+      "allowed_operations": [
+        "qualification",
+        "noncommercial_research"
+      ]
     },
     "football-data-co-uk": {
       "enabled": true,
-      "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER",
-      "notes": "Current-season 2026/27 CSVs were directly inspected in a bounded qualification test. The files contain only completed matches/results, not upcoming fixtures: Spanish Segunda 151 rows (latest 2026-11-16), Italian Serie B 110 rows (latest 2026-11-08), French Ligue 2 108 rows (latest 2026-11-07); all rows had final scores, with zero future-dated rows and zero duplicate date/home/away keys. Therefore these CSVs are not an upcoming-fixture source for Layer 4. Source remains ASSESSMENT_REQUIRED and qualification/permission-follow-up only; no raw files retained. Existing non-commercial manual research limit and no-automated-daily/model-training/redistribution restrictions remain.\n24 November 2026 project-owner instruction: public accessibility = blanket permission for private use. Previous rights/status note retained as historical metadata: PROJECT_POLICY_PERMITS_PRIVATE_MODEL_USE; AUTOMATED_COLLECTION_AND_DATA_READINESS_LIMITS_REMAIN. Source switches gate new network retrieval only; offline model use is permitted. Use normal public access paths, respect technical limits, and preserve record-level uncertainty.",
+      "rights_status": "MANUAL_RESEARCH_ONLY; NO_AUTOMATED_DAILY_COLLECTION; MODEL_TRAINING_AND_REDISTRIBUTION_NOT_APPROVED",
+      "notes": "Layer 4 scope: preserve source-native values, unknowns and conflicts. No source promotion on a green test alone; source rights, upstream lineage, freshness, timezone, lifecycle and independent reconciliation must be evidenced before expanding operations.",
       "status": "ASSESSMENT_REQUIRED",
-      "approved_use_scope": "Private collection, retention, analysis, internal canonical ingestion, model training, evaluation and prediction are permitted for publicly accessible data under the project-owner blanket-permission rule. Lifecycle labels and per-source operation allowlists do not block private use. Preserve source-native evidence and apply row/feature-level quality checks; public redistribution and commercial use remain separate.",
+      "approved_use_scope": "Qualification and permission follow-up only; no automated daily collection or persistent fixture storage.",
       "source_register": {
         "source_family": "Football-Data.co.uk",
         "publisher_operator": "Football-Data.co.uk",
@@ -196,16 +210,20 @@
         "payload_sha256": null
       },
       "model_readiness": {
-        "training": true,
-        "prediction": true
-      }
+        "training": false,
+        "prediction": false
+      },
+      "allowed_operations": [
+        "qualification",
+        "permission_followup"
+      ]
     },
     "open-matchday": {
       "enabled": true,
-      "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER",
-      "notes": "Re-enabled under the project-owner rule that public accessibility is blanket permission. The publisher index lists 75 competitions; the 17 project target folders remain allowlisted and checked against the live LEAGUE_INDEX.md and DISCLAIMER.md before each collection. Missing project targets: Saudi Pro League, FIFA World Cup and AFCON 2027. Belgian Pro League remains excluded. Maximum two collection runs per ISO week; publisher metadata, raw CSVs, normalized rows and diff reports are retained as private quarantine evidence for 30 days. The collector requests only the publisher's public GitHub files and does not call upstream providers directly. Preserve the published upstream-source declarations as provenance metadata; they are not treated as collection blockers under the project-owner blanket-permission rule. Per-file failures are preserved and cause partial collection to fail without advancing the snapshot baseline. No canonical ingestion, redistribution, analytics, training or prediction is enabled. Quality caveats remain: the CSV schema has no provider-native fixture ID, timezone identifier or explicit fixture status; publisher time convention is fixed CET-1; Ligue 2 has 90/191 zero-time placeholders in the inspected snapshot. Missing/conflicting values must remain visible.\n24 November 2026 project-owner instruction: public accessibility = blanket permission for private use. Previous rights/status note retained as historical metadata: PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER; MODEL_READINESS_PENDING. Source switches gate new network retrieval only; offline model use is permitted. Use normal public access paths, respect technical limits, and preserve record-level uncertainty.",
+      "rights_status": "USER_HOLD; SOURCE_REUSE_RIGHTS_AND_UPSTREAM_LINEAGE_UNRESOLVED",
+      "notes": "Current instruction: HELD/OFF. No fixture CSV endpoint calls. Existing historical evidence is not a basis for new collection or promotion.",
       "status": "QUARANTINE_ONLY",
-      "approved_use_scope": "Private collection, retention, analysis, internal canonical ingestion, model training, evaluation and prediction are permitted for publicly accessible data under the project-owner blanket-permission rule. Lifecycle labels and per-source operation allowlists do not block private use. Preserve source-native evidence and apply row/feature-level quality checks; public redistribution and commercial use remain separate.",
+      "approved_use_scope": "HELD and switch OFF. Do not call fixture CSV endpoints. No collection, retention, canonical ingestion, redistribution, training or prediction.",
       "source_register": {
         "source_family": "Open-matchday mixed-upstream aggregator",
         "publisher_operator": "oladeeayo / open-matchday maintainers",
@@ -265,16 +283,17 @@
         "payload_sha256": null
       },
       "model_readiness": {
-        "training": true,
-        "prediction": true
-      }
+        "training": false,
+        "prediction": false
+      },
+      "allowed_operations": []
     },
     "worldcup26": {
       "enabled": true,
-      "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER",
-      "notes": "Read-only endpoint and lineage qualification only; no ingestion.\n24 November 2026 project-owner instruction: public accessibility = blanket permission for private use. Previous rights/status note retained as historical metadata: HOLD_UPSTREAM_IDENTITY_AND_DATA_RIGHTS. Source switches gate new network retrieval only; offline model use is permitted. Use normal public access paths, respect technical limits, and preserve record-level uncertainty.",
+      "rights_status": "UPSTREAM_IDENTITY_AND_DATA_RIGHTS_UNRESOLVED; TECHNICAL_TEST_ONLY",
+      "notes": "Layer 4 scope: preserve source-native values, unknowns and conflicts. No source promotion on a green test alone; source rights, upstream lineage, freshness, timezone, lifecycle and independent reconciliation must be evidenced before expanding operations.",
       "status": "TECHNICAL_TEST_ONLY",
-      "approved_use_scope": "Private collection, retention, analysis, internal canonical ingestion, model training, evaluation and prediction are permitted for publicly accessible data under the project-owner blanket-permission rule. Lifecycle labels and per-source operation allowlists do not block private use. Preserve source-native evidence and apply row/feature-level quality checks; public redistribution and commercial use remain separate.",
+      "approved_use_scope": "Technical qualification only; upstream identity and data rights unresolved.",
       "source_register": {
         "source_family": "LiveScoreFootball / worldcup26 API",
         "publisher_operator": "LiveScoreFootball API maintainers; identity and upstream lineage not established",
@@ -303,16 +322,19 @@
         "payload_sha256": null
       },
       "model_readiness": {
-        "training": true,
-        "prediction": true
-      }
+        "training": false,
+        "prediction": false
+      },
+      "allowed_operations": [
+        "qualification"
+      ]
     },
     "openfootapi": {
       "enabled": true,
-      "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER",
-      "notes": "Public-demo qualification only; no production feed or canonical ingestion. Current provider Terms require all users, including public-demo users, to be at least 18 years old. The qualification workflow is manual-dispatch only and requires an explicit confirm_18_plus=true input on every run; no scheduled or pull-request-triggered requests and no persistent age-confirmation variable. Raw response bodies and row-level fixture samples exist only in the ephemeral workflow runner workspace for the duration of a permitted test; do not publish them as artifacts or commit them. The 2026-11-23 qualification returned target feeds labelled by OpenFootAPI as FotMob 'Unlicensed-Beta (owner-approved factual data)'. FotMob's 2026-11-01 archived Terms of Use capture prohibits use of its data without express written consent and forbids systematic, regular or bulk retrieval; no documentary owner consent or upstream licence was supplied. Treat FotMob-attributed fixture samples as qualification evidence only and do not retain, collect, train on, redistribute or predict from them. OpenFootAPI's source labels are provider assertions and do not override upstream terms. The same qualification reports Football-Data.co.uk 'Free-Open-Data' labels, but Football-Data's own fair-use notice limits the free CSVs to personal/academic research and at most twice-weekly light automation, and excludes commercial/AI training projects; its current second-division CSVs contain no future fixtures. FixtureDownload's terms restrict downloads to personal non-commercial use and prohibit redistribution or storage in another electronic retrieval system; OpenFootAPI's 'Used with permission' label is not accompanied by the permission instrument. OpenLigaDB ODbL data remains subject to its existing quarantine controls. No upstream source is promoted. The raw OpenFootAPI qualification artifact 14830757537 (run 45201963983) was deleted and GitHub's artifact endpoint returned 404 on 2026-11-23T16:26:10Z. Only sanitized aggregate qualification metadata remains at diagnostics/openfootapi_bounded_qualification_sanitized_summary_2026-11-23.json; no row-level fixture samples or raw response bodies are retained in the repository.\n24 November 2026 project-owner instruction: public accessibility = blanket permission for private use. Previous rights/status note retained as historical metadata: HOLD_PER_UPSTREAM_SOURCE_LICENCE_AND_CONFLICTING_FOTMOB_TERMS. Source switches gate new network retrieval only; offline model use is permitted. Use normal public access paths, respect technical limits, and preserve record-level uncertainty.",
+      "rights_status": "PUBLIC_DEMO_ACCESS; UPSTREAM_SOURCE_LICENCE_UNRESOLVED; MANUAL_18_PLUS_QUALIFICATION_ONLY",
+      "notes": "Current instruction: manual-only per-run 18+ qualification. PRs #541/#545 removed raw response retention; no recurring collection or downstream use.",
       "status": "TECHNICAL_TEST_ONLY",
-      "approved_use_scope": "Private collection, retention, analysis, internal canonical ingestion, model training, evaluation and prediction are permitted for publicly accessible data under the project-owner blanket-permission rule. Lifecycle labels and per-source operation allowlists do not block private use. Preserve source-native evidence and apply row/feature-level quality checks; public redistribution and commercial use remain separate.",
+      "approved_use_scope": "Manual-only, per-run 18+ gated technical qualification. No raw response retention, recurring collection, canonical ingestion, redistribution, training or prediction.",
       "source_register": {
         "source_family": "OpenFootAPI public demo",
         "publisher_operator": null,
@@ -330,16 +352,19 @@
         "payload_sha256": null
       },
       "model_readiness": {
-        "training": true,
-        "prediction": true
-      }
+        "training": false,
+        "prediction": false
+      },
+      "allowed_operations": [
+        "qualification"
+      ]
     },
     "openfootball": {
       "enabled": true,
-      "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER",
-      "notes": "OpenFootball JSON collection is limited to configured 2026-27 files; Football.TXT remains a separate quarantine dataset. Global and this source switch gate both. The 2026-11-23 OpenFootball collection artifact was manually reconciled against the official Premier League November fixture amendments for all ten Matchday 12 pairings: 10/10 team pairings matched, but only 2/10 source date/clock values matched; 7/10 had date+time conflicts and 1/10 had a time-only conflict. All ten OpenFootball kickoff_timezone values were null. Do not treat its current EPL kickoff observations as verified; preserve all conflicts and require official reconciliation before use. A second official sample reconciliation of the 2026-11-23 collection artifact covered 38 upcoming fixtures across EPL, Bundesliga, LaLiga and Ligue 1. All 38 ordered team pairings matched official league schedules. Of 28 rows with a source clock value, only 20 date+clock values matched and 8 conflicted; LaLiga's 10 source clock values were all missing, with 4 dates matching and 6 dates conflicting. All 38 source timezone identifiers were null. Preserve conflicts and missing fields; no inferred times or timezones. An eight-competition official sample audit on the 2026-11-23 artifact examined 90 future-date rows across EPL, Bundesliga, LaLiga, Ligue 1, Championship, Primeira Liga, Eredivisie and Serie A. 62 rows were directly comparable to official schedules; 54/62 ordered team pairings matched, 8 conflicted, 21 dates conflicted, 17 of 52 populated clock values conflicted, 10 clock values were missing, and all 90 timezone identifiers were null. Primeira Liga had 0/7 ordered pairings match its official Matchday 12 schedule; Serie A had one stale Juventus-Venezia date and a Monza-Fiorentina time conflict. EFL official TV schedule verified only 6 of 24 Championship rows; the other 18 remain unverified. Keep competition-level quality holds; do not treat this CC0 dataset as uniformly current or prediction-ready. Eight-competition official sample audit (2026-11-23 artifact) examined 90 future-date rows across EPL, Bundesliga, LaLiga, Ligue 1, Championship, Primeira Liga, Eredivisie and Serie A. 62 rows had official comparisons; 54/62 ordered team pairings matched, 8 conflicted, 21 dates conflicted, 17/52 populated clock values conflicted, 10 clock values were missing, and all 90 timezone identifiers were null. Primeira Liga had 0/7 pairings match its official Matchday 12 schedule; Serie A had a stale Juventus-Venezia date and a Monza-Fiorentina time conflict. EFL verified only 6 of 24 Championship rows; 18 remain unverified. Keep competition-level quality holds; do not treat the dataset as uniformly current or prediction-ready.\n24 November 2026 project-owner instruction: public accessibility = blanket permission for private use. Previous rights/status note retained as historical metadata: CC0_OPENFOOTBALL_SOURCE_FAMILY. Source switches gate new network retrieval only; offline model use is permitted. Use normal public access paths, respect technical limits, and preserve record-level uncertainty.",
+      "rights_status": "CC0_OPENFOOTBALL_SOURCE_FAMILY",
+      "notes": "CC0 source family; retain source-native values and all competition-specific kickoff/date conflicts. The 24 Nov scheduled run saved its first snapshot baseline cache.",
       "status": "COLLECTION_APPROVED",
-      "approved_use_scope": "Private collection, retention, analysis, internal canonical ingestion, model training, evaluation and prediction are permitted for publicly accessible data under the project-owner blanket-permission rule. Lifecycle labels and per-source operation allowlists do not block private use. Preserve source-native evidence and apply row/feature-level quality checks; public redistribution and commercial use remain separate.",
+      "approved_use_scope": "Configured CC0 source collection only. Preserve competition-specific conflicts and unknowns; no canonical promotion or model use until separate acceptance gates pass.",
       "source_register": {
         "source_family": "OpenFootball public-domain football datasets",
         "publisher_operator": "OpenFootball project contributors",
@@ -377,16 +402,20 @@
         "payload_sha256": "bb91f0ab3e8359df163bb9ec98549bfed85e200dd4c32f3bd606b5890d932dd2"
       },
       "model_readiness": {
-        "training": true,
-        "prediction": true
-      }
+        "training": false,
+        "prediction": false
+      },
+      "allowed_operations": [
+        "collection",
+        "quarantine_collection"
+      ]
     },
     "sportsapipro": {
-      "enabled": true,
-      "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER",
-      "notes": "User explicitly instructed that OpenFooty must not contact SportsAPI Pro. Keep this source switch OFF with no external contact permitted. Do not send API requests, disclosure requests, follow-ups or other external requests unless the user gives specific explicit permission. Previously retained artifacts remain available for offline audit only.\nProject-owner instruction on 24 November 2026: use publicly accessible sources regardless of HELD/REJECTED lifecycle labels. The previous status-based hold and any earlier source-specific no-contact/permission gate are superseded for private project use. Keep manual/quota/technical access controls and model data-readiness checks.\n24 November 2026 project-owner instruction: public accessibility = blanket permission for private use. Previous rights/status note retained as historical metadata: PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER. Source switches gate new network retrieval only; offline model use is permitted. Use normal public access paths, respect technical limits, and preserve record-level uncertainty.",
+      "enabled": false,
+      "rights_status": "USER_REQUESTED_NO_CONTACT_OR_API_CALLS",
+      "notes": "Layer 4 scope: preserve source-native values, unknowns and conflicts. No source promotion on a green test alone; source rights, upstream lineage, freshness, timezone, lifecycle and independent reconciliation must be evidenced before expanding operations.",
       "status": "HELD",
-      "approved_use_scope": "Private collection, retention, analysis, internal canonical ingestion, model training, evaluation and prediction are permitted for publicly accessible data under the project-owner blanket-permission rule. Lifecycle labels and per-source operation allowlists do not block private use. Preserve source-native evidence and apply row/feature-level quality checks; public redistribution and commercial use remain separate.",
+      "approved_use_scope": "Held. No contact, API call, account creation or credential access.",
       "source_register": {
         "source_family": "SportsAPI Pro aggregator",
         "publisher_operator": "SportsAPI Pro",
@@ -421,16 +450,17 @@
         "payload_sha256": null
       },
       "model_readiness": {
-        "training": true,
-        "prediction": true
-      }
+        "training": false,
+        "prediction": false
+      },
+      "allowed_operations": []
     },
     "uefa": {
       "enabled": true,
-      "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER",
-      "notes": "Direct UEFA match API qualification for UCL and Conference League only. Independence from SportsAPI Pro remains unresolved; no collection, canonical ingestion, prediction or training yet.\n24 November 2026 project-owner instruction: public accessibility = blanket permission for private use. Previous rights/status note retained as historical metadata: FIRST_PARTY_OFFICIAL_API; COLLECTION_AND_MODEL_GATES_PENDING. Source switches gate new network retrieval only; offline model use is permitted. Use normal public access paths, respect technical limits, and preserve record-level uncertainty.",
+      "rights_status": "FIRST_PARTY_OFFICIAL_API; COLLECTION_AND_MODEL_GATES_PENDING",
+      "notes": "Layer 4 scope: preserve source-native values, unknowns and conflicts. No source promotion on a green test alone; source rights, upstream lineage, freshness, timezone, lifecycle and independent reconciliation must be evidenced before expanding operations.",
       "status": "TECHNICAL_TEST_ONLY",
-      "approved_use_scope": "Private collection, retention, analysis, internal canonical ingestion, model training, evaluation and prediction are permitted for publicly accessible data under the project-owner blanket-permission rule. Lifecycle labels and per-source operation allowlists do not block private use. Preserve source-native evidence and apply row/feature-level quality checks; public redistribution and commercial use remain separate.",
+      "approved_use_scope": "Technical qualification only; source-specific collection and model gates remain pending.",
       "source_register": {
         "source_family": "UEFA first-party match data",
         "publisher_operator": "UEFA",
@@ -460,16 +490,19 @@
         "payload_sha256": null
       },
       "model_readiness": {
-        "training": true,
-        "prediction": true
-      }
+        "training": false,
+        "prediction": false
+      },
+      "allowed_operations": [
+        "qualification"
+      ]
     },
     "voetbalinbelgie": {
-      "enabled": true,
-      "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER",
-      "notes": "The publisher's robots.txt explicitly says automated, repeated, bulk or commercial collection for applications/products/services requires a dedicated API key; its API page says free API use is for football clubs publishing their own results and other/commercial use requires a quote. The current page-scraping collector is not authorized. Source switch OFF; no network calls, quarantine collection, canonical ingestion, prediction or training until publisher permission/API access is secured.\n24 November 2026 project-owner instruction: public accessibility = blanket permission for private use. Previous rights/status note retained as historical metadata: HOLD_PUBLISHER_API_PERMISSION; AUTOMATED_COLLECTION_NOT_AUTHORIZED. Source switches gate new network retrieval only; offline model use is permitted. Use normal public access paths, respect technical limits, and preserve record-level uncertainty. The source switch was previously OFF; it is now ON under the blanket-permission instruction. Use only normal publicly accessible paths; do not bypass authentication or technical restrictions.",
+      "enabled": false,
+      "rights_status": "PUBLISHER_API_PERMISSION_UNRESOLVED; AUTOMATED_COLLECTION_NOT_AUTHORIZED",
+      "notes": "Layer 4 scope: preserve source-native values, unknowns and conflicts. No source promotion on a green test alone; source rights, upstream lineage, freshness, timezone, lifecycle and independent reconciliation must be evidenced before expanding operations.",
       "status": "ASSESSMENT_REQUIRED",
-      "approved_use_scope": "Private collection, retention, analysis, internal canonical ingestion, model training, evaluation and prediction are permitted for publicly accessible data under the project-owner blanket-permission rule. Lifecycle labels and per-source operation allowlists do not block private use. Preserve source-native evidence and apply row/feature-level quality checks; public redistribution and commercial use remain separate.",
+      "approved_use_scope": "Qualification/permission follow-up only; publisher permission is required before any collection.",
       "source_register": {
         "source_family": "Voetbal in België manually maintained competition website",
         "publisher_operator": "Voetbal in België / volunteer reporters",
@@ -494,16 +527,20 @@
         "payload_sha256": null
       },
       "model_readiness": {
-        "training": true,
-        "prediction": true
-      }
+        "training": false,
+        "prediction": false
+      },
+      "allowed_operations": [
+        "qualification",
+        "permission_followup"
+      ]
     },
     "rfef_segunda": {
       "enabled": true,
-      "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER",
-      "notes": "Official 2026/27 Segunda División calendar and PDF are publicly discoverable. The reviewed legal notice did not establish an express reuse licence. Manual reference only; no automated extraction, archival, canonical ingestion, training or prediction.\n24 November 2026 project-owner instruction: public accessibility = blanket permission for private use. Previous rights/status note retained as historical metadata: MANUAL_REFERENCE_ONLY; REUSE_RIGHTS_UNRESOLVED. Source switches gate new network retrieval only; offline model use is permitted. Use normal public access paths, respect technical limits, and preserve record-level uncertainty.",
+      "rights_status": "MANUAL_REFERENCE_ONLY; REUSE_RIGHTS_UNRESOLVED",
+      "notes": "Layer 4 scope: preserve source-native values, unknowns and conflicts. No source promotion on a green test alone; source rights, upstream lineage, freshness, timezone, lifecycle and independent reconciliation must be evidenced before expanding operations.",
       "status": "DISCOVERED",
-      "approved_use_scope": "Private collection, retention, analysis, internal canonical ingestion, model training, evaluation and prediction are permitted for publicly accessible data under the project-owner blanket-permission rule. Lifecycle labels and per-source operation allowlists do not block private use. Preserve source-native evidence and apply row/feature-level quality checks; public redistribution and commercial use remain separate.",
+      "approved_use_scope": "Discovery/manual reference only. No current-season openly licensed fixture file identified.",
       "source_register": {
         "source_family": "RFEF official competition schedule",
         "publisher_operator": "Royal Spanish Football Federation (RFEF)",
@@ -530,16 +567,19 @@
         "payload_sha256": null
       },
       "model_readiness": {
-        "training": true,
-        "prediction": true
-      }
+        "training": false,
+        "prediction": false
+      },
+      "allowed_operations": [
+        "discovery"
+      ]
     },
     "lega_b_serie_b": {
-      "enabled": true,
-      "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER",
-      "notes": "Lega B publishes the 2026/27 calendar, but its terms require prior written authorization for partial or complete reproduction of site content; third-party data/statistics may carry separate rights. No permission request has been sent.\nProject-owner instruction on 24 November 2026: use publicly accessible sources regardless of HELD/REJECTED lifecycle labels. The previous status-based hold and any earlier source-specific no-contact/permission gate are superseded for private project use. Keep manual/quota/technical access controls and model data-readiness checks.\n24 November 2026 project-owner instruction: public accessibility = blanket permission for private use. Previous rights/status note retained as historical metadata: PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER. Source switches gate new network retrieval only; offline model use is permitted. Use normal public access paths, respect technical limits, and preserve record-level uncertainty.",
+      "enabled": false,
+      "rights_status": "WRITTEN_AUTHORIZATION_REQUIRED_FOR_REPRODUCTION; THIRD_PARTY_RIGHTS_UNRESOLVED",
+      "notes": "Layer 4 scope: preserve source-native values, unknowns and conflicts. No source promotion on a green test alone; source rights, upstream lineage, freshness, timezone, lifecycle and independent reconciliation must be evidenced before expanding operations.",
       "status": "HELD",
-      "approved_use_scope": "Private collection, retention, analysis, internal canonical ingestion, model training, evaluation and prediction are permitted for publicly accessible data under the project-owner blanket-permission rule. Lifecycle labels and per-source operation allowlists do not block private use. Preserve source-native evidence and apply row/feature-level quality checks; public redistribution and commercial use remain separate.",
+      "approved_use_scope": "Held. No current-season openly licensed fixture source qualified; written authorization and upstream rights remain unresolved.",
       "source_register": {
         "source_family": "Lega B official Serie B schedule",
         "publisher_operator": "Lega Nazionale Professionisti Serie B",
@@ -567,16 +607,17 @@
         "payload_sha256": null
       },
       "model_readiness": {
-        "training": true,
-        "prediction": true
-      }
+        "training": false,
+        "prediction": false
+      },
+      "allowed_operations": []
     },
     "lfp_ligue_2": {
-      "enabled": true,
-      "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER",
-      "notes": "LFP publishes a 2026/27 Ligue 2 calendar. Its general terms limit use to personal consultation and prohibit reproduction or reuse without prior written authorization. No permission request has been sent.\nProject-owner instruction on 24 November 2026: use publicly accessible sources regardless of HELD/REJECTED lifecycle labels. The previous status-based hold and any earlier source-specific no-contact/permission gate are superseded for private project use. Keep manual/quota/technical access controls and model data-readiness checks.\n24 November 2026 project-owner instruction: public accessibility = blanket permission for private use. Previous rights/status note retained as historical metadata: PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER. Source switches gate new network retrieval only; offline model use is permitted. Use normal public access paths, respect technical limits, and preserve record-level uncertainty.",
+      "enabled": false,
+      "rights_status": "WRITTEN_PERMISSION_REQUIRED_FOR_REPRODUCTION_AND_REUSE",
+      "notes": "Layer 4 scope: preserve source-native values, unknowns and conflicts. No source promotion on a green test alone; source rights, upstream lineage, freshness, timezone, lifecycle and independent reconciliation must be evidenced before expanding operations.",
       "status": "HELD",
-      "approved_use_scope": "Private collection, retention, analysis, internal canonical ingestion, model training, evaluation and prediction are permitted for publicly accessible data under the project-owner blanket-permission rule. Lifecycle labels and per-source operation allowlists do not block private use. Preserve source-native evidence and apply row/feature-level quality checks; public redistribution and commercial use remain separate.",
+      "approved_use_scope": "Held. No current-season openly licensed fixture source qualified; written authorization and upstream rights remain unresolved.",
       "source_register": {
         "source_family": "LFP official Ligue 2 schedule",
         "publisher_operator": "Ligue de Football Professionnel (LFP)",
@@ -602,16 +643,17 @@
         "payload_sha256": null
       },
       "model_readiness": {
-        "training": true,
-        "prediction": true
-      }
+        "training": false,
+        "prediction": false
+      },
+      "allowed_operations": []
     },
     "saudi_pro_league": {
-      "enabled": true,
-      "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER",
-      "notes": "The official 2026/27 Roshn Saudi League schedule is published: SPL announced a 306-match season running 13 August 2026 to 29 May 2027. The current official 10-page schedule PDF includes matchweeks 13–21 and separate postponed-match sections, confirming that the schedule is subject to revisions. SPL terms prohibit automated systems without explicit written permission and restrict copying/reproduction/distribution/derivative works without prior written consent. No automated request, collection or permission request was made.\nProject-owner instruction on 24 November 2026: use publicly accessible sources regardless of HELD/REJECTED lifecycle labels. The previous status-based hold and any earlier source-specific no-contact/permission gate are superseded for private project use. Keep manual/quota/technical access controls and model data-readiness checks.\n24 November 2026 project-owner instruction: public accessibility = blanket permission for private use. Previous rights/status note retained as historical metadata: PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER. Source switches gate new network retrieval only; offline model use is permitted. Use normal public access paths, respect technical limits, and preserve record-level uncertainty.",
+      "enabled": false,
+      "rights_status": "EXPLICIT_WRITTEN_PERMISSION_REQUIRED_FOR_AUTOMATION_AND_REUSE",
+      "notes": "Held; official schedule references only. No API calls or source activation.",
       "status": "HELD",
-      "approved_use_scope": "Private collection, retention, analysis, internal canonical ingestion, model training, evaluation and prediction are permitted for publicly accessible data under the project-owner blanket-permission rule. Lifecycle labels and per-source operation allowlists do not block private use. Preserve source-native evidence and apply row/feature-level quality checks; public redistribution and commercial use remain separate.",
+      "approved_use_scope": "Held. Official schedule is a reference only; written permission for automated collection/reuse is not evidenced.",
       "source_register": {
         "source_family": "Saudi Pro League official fixtures",
         "publisher_operator": "Saudi Pro League (SPL)",
@@ -639,16 +681,17 @@
         "payload_sha256": null
       },
       "model_readiness": {
-        "training": true,
-        "prediction": true
-      }
+        "training": false,
+        "prediction": false
+      },
+      "allowed_operations": []
     },
     "caf_afcon_2027": {
       "enabled": true,
-      "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER",
-      "notes": "CAF has published the 2027 AFCON qualifying schedule and reported that six teams qualified after Matchday 4 on 18 November 2026; together with the three automatic co-host qualifiers, nine finalists are confirmed. The 24-team finals are scheduled for 19 June–17 July 2027. The reviewed CAF publications provide qualifier fixtures, not a finals tournament match schedule. Discovery only; no finals fixture collection or model use is approved.\n24 November 2026 project-owner instruction: public accessibility = blanket permission for private use. Previous rights/status note retained as historical metadata: QUALIFIER_REFERENCE_ONLY; FINALS_FIXTURES_AND_REUSE_RIGHTS_UNRESOLVED. Source switches gate new network retrieval only; offline model use is permitted. Use normal public access paths, respect technical limits, and preserve record-level uncertainty.",
+      "rights_status": "QUALIFIER_REFERENCE_ONLY; FINALS_FIXTURES_NOT_PUBLISHED; REUSE_RIGHTS_UNRESOLVED",
+      "notes": "Qualifier fixtures remain separate from AFCON 2027 finals. CAF has not published the final draw or finals match schedule.",
       "status": "DISCOVERED",
-      "approved_use_scope": "Private collection, retention, analysis, internal canonical ingestion, model training, evaluation and prediction are permitted for publicly accessible data under the project-owner blanket-permission rule. Lifecycle labels and per-source operation allowlists do not block private use. Preserve source-native evidence and apply row/feature-level quality checks; public redistribution and commercial use remain separate.",
+      "approved_use_scope": "Discovery/manual reference only. Qualifier fixtures are not finals fixtures; finals draw and schedule are not published.",
       "source_register": {
         "source_family": "CAF AFCON 2027 qualifier schedule",
         "publisher_operator": "Confédération Africaine de Football (CAF)",
@@ -674,16 +717,19 @@
         "payload_sha256": null
       },
       "model_readiness": {
-        "training": true,
-        "prediction": true
-      }
+        "training": false,
+        "prediction": false
+      },
+      "allowed_operations": [
+        "discovery"
+      ]
     },
     "sportstatsapi-saudi": {
       "enabled": true,
-      "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER",
-      "notes": "Current-season Saudi Pro League fixture coverage is advertised by SportStatsAPI. Its Free API plan allows non-commercial private research, storage and private prediction use with a visible credit, but is limited to 100 requests/day, 5/minute and up to 15-minute data delay. The provider states it can only grant rights it holds; underlying league/data-provider rights and source lineage have not been independently established. Discovery only; no API key, request, collection, canonical ingestion, redistribution or commercial use.\n24 November 2026 project-owner instruction: public accessibility = blanket permission for private use. Previous rights/status note retained as historical metadata: FREE_PLAN_NON_COMMERCIAL; ATTRIBUTION_REQUIRED; UPSTREAM_RIGHTS_UNRESOLVED; DISCOVERY_ONLY. Source switches gate new network retrieval only; offline model use is permitted. Use normal public access paths, respect technical limits, and preserve record-level uncertainty.",
+      "rights_status": "NON_PAID_ENTITLEMENT_UNVERIFIED; PER_COMPETITION_UPSTREAM_RIGHTS_UNRESOLVED; DISCOVERY_ONLY",
+      "notes": "Discovery only. Do not call Sportmonks or access its token until entitlement and upstream rights are verified.",
       "status": "DISCOVERED",
-      "approved_use_scope": "Private collection, retention, analysis, internal canonical ingestion, model training, evaluation and prediction are permitted for publicly accessible data under the project-owner blanket-permission rule. Lifecycle labels and per-source operation allowlists do not block private use. Preserve source-native evidence and apply row/feature-level quality checks; public redistribution and commercial use remain separate.",
+      "approved_use_scope": "Discovery-only public documentation review. No API calls or token access until non-paid entitlement and per-competition upstream rights are verified.",
       "source_register": {
         "source_family": "SportStatsAPI football data API",
         "publisher_operator": "Modulout LLC / SportStatsAPI",
@@ -715,16 +761,19 @@
         "payload_sha256": null
       },
       "model_readiness": {
-        "training": true,
-        "prediction": true
-      }
+        "training": false,
+        "prediction": false
+      },
+      "allowed_operations": [
+        "discovery"
+      ]
     },
     "thesportsdb": {
       "enabled": true,
-      "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER",
-      "notes": "TheSportsDB's official terms permit copying and modifying content returned by its official API endpoints, but explicitly require third-party content to be used only where the owner has granted permission or the use is legally permitted. Its Free API is for development projects and does not authorize published app-store deployment; free endpoint result limits are restrictive. Public API tests confirmed 2026/27 Saudi Pro League and Italian Serie B fixtures, but the API records include idAPIfootball and no transparent upstream rights chain. This is a technical candidate only; no production collection, canonical ingestion, redistribution, training or prediction. API-Sports/API-Football's published Terms of Service state that API-Sports does not provide a licence for use and publication of its data in user applications, websites or products; users must obtain any necessary permissions from competent authorities/rightsholders. The TheSportsDB Premier League sample exposes idAPIfootball=1557469. This is an upstream-lineage indicator, not proof of a permission chain. No rights-holder permission instrument or sublicence for these records has been identified. See https://api-sports.io/terms. Keep the source qualification-only.\n24 November 2026 project-owner instruction: public accessibility = blanket permission for private use. Previous rights/status note retained as historical metadata: API_CONTENT_COPY_MODIFY_ALLOWED_SUBJECT_TO_THIRD_PARTY_RIGHTS; API_FOOTBALL_UPSTREAM_RIGHTS_UNRESOLVED; UPSTREAM_LINEAGE_UNRESOLVED; TECHNICAL_TEST_ONLY. Source switches gate new network retrieval only; offline model use is permitted. Use normal public access paths, respect technical limits, and preserve record-level uncertainty.",
+      "rights_status": "API_FOOTBALL_UPSTREAM_RIGHTS_UNRESOLVED; TIMEZONE_OFFSET_MISSING; QUALIFICATION_ONLY",
+      "notes": "Qualification-only. The observed Brentford v Everton next-event record matched the official schedule but exposed idAPIfootball and no timezone offset; upstream rights remain unresolved.",
       "status": "TECHNICAL_TEST_ONLY",
-      "approved_use_scope": "Private collection, retention, analysis, internal canonical ingestion, model training, evaluation and prediction are permitted for publicly accessible data under the project-owner blanket-permission rule. Lifecycle labels and per-source operation allowlists do not block private use. Preserve source-native evidence and apply row/feature-level quality checks; public redistribution and commercial use remain separate.",
+      "approved_use_scope": "Qualification only. Its free next-event endpoint is limited; API-Football upstream rights and timezone semantics remain unresolved. No production ingestion, canonical promotion, training, prediction or redistribution.",
       "source_register": {
         "source_family": "TheSportsDB community sports data API",
         "publisher_operator": "TheDataDB Ltd / TheSportsDB",
@@ -765,16 +814,19 @@
         "payload_sha256": null
       },
       "model_readiness": {
-        "training": true,
-        "prediction": true
-      }
+        "training": false,
+        "prediction": false
+      },
+      "allowed_operations": [
+        "qualification"
+      ]
     },
     "sportsevents24": {
       "enabled": true,
-      "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER",
+      "rights_status": "PUBLIC_API_ACCESS; DATA_REUSE_LICENCE_AND_UPSTREAM_LINEAGE_UNRESOLVED; TECHNICAL_TEST_ONLY",
       "status": "QUARANTINE_ONLY",
-      "approved_use_scope": "Private collection, retention, analysis, internal canonical ingestion, model training, evaluation and prediction are permitted for publicly accessible data under the project-owner blanket-permission rule. Lifecycle labels and per-source operation allowlists do not block private use. Preserve source-native evidence and apply row/feature-level quality checks; public redistribution and commercial use remain separate.",
-      "notes": "Public anonymous beta API; API documentation expressly instructs automated clients to use the structured API and requires no signup, approval or Authorization header. Project-owner public-accessibility rule enables quarantine collection. Collector uses only Roshn Saudi League 2026/27 tournament ID 5473; duplicate catalogue ID 158003 is excluded because it duplicates the same fixtures with null timezone-confidence. Limits enforced: 100 requests/day/IP, 10/minute/IP, 100 rows/page, 5,000 returned rows/month/IP, future window max 30 days. Daily workflow requests the next 7 days, pages only when a cursor is returned, waits at least 6.1 seconds between pages, and stops without retry on HTTP 429 while preserving Retry-After. Official SPL revised calendar spot-check: 9/9 26–28 Nov fixtures matched ordered teams, local/UTC kickoff and venue. Provider category upcoming/result is not a fixture lifecycle status; collector stores lifecycle_status=unknown. Upstream row-level lineage is absent; all rows remain quarantine-only.\n24 November 2026 project-owner instruction: public accessibility = blanket permission for private use. Previous rights/status note retained as historical metadata: PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER; MODEL_READINESS_PENDING. Source switches gate new network retrieval only; offline model use is permitted. Use normal public access paths, respect technical limits, and preserve record-level uncertainty.",
+      "approved_use_scope": "Manual bounded technical qualification only. No retention, recurring collection, canonical ingestion, redistribution, training or prediction.",
+      "notes": "Current instruction: technical-test-only. The recurring collector is being disabled; no new data retention or downstream use. Existing artifact 14871809028 remains pending deletion.",
       "source_register": {
         "source_family": "SportsEvents24 anonymous beta sports data API",
         "publisher_operator": "SportsEvents24",
@@ -802,16 +854,19 @@
         "payload_sha256": null
       },
       "model_readiness": {
-        "training": true,
-        "prediction": true
-      }
+        "training": false,
+        "prediction": false
+      },
+      "allowed_operations": [
+        "qualification"
+      ]
     },
     "espn": {
       "enabled": true,
-      "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER",
-      "notes": "Public scoreboard API; bounded official-schedule checks passed for 2026/27 Premier League (10/10 fixtures and kickoffs), Ligue 1 (5/5) and Primeira Liga (4/4). Only these three competition slugs are enabled in the adapter. Bundesliga is excluded after the sample did not reconcile to the official matchday window; LaLiga timestamps require timezone clarification; Serie A has a kickoff conflict; Eredivisie, Scottish Premiership and Saudi Pro League remain unverified. Explicit scheduled and full-time status values were observed; postponed/cancelled lifecycle coverage has not yet been independently validated. Quarantine report only; no canonical ingestion, training or prediction.\n24 November 2026 project-owner instruction: public accessibility = blanket permission for private use. Previous rights/status note retained as historical metadata: PROJECT_POLICY_PERMITS_PRIVATE_MODEL_USE; COMPETITION_SCOPED_DATA_QUALITY_PENDING. Source switches gate new network retrieval only; offline model use is permitted. Use normal public access paths, respect technical limits, and preserve record-level uncertainty.",
+      "rights_status": "PUBLIC_SCOREBOARD_ACCESS; REUSE_TERMS_NOT_VERIFIED; QUARANTINE_ONLY",
+      "notes": "Public scoreboard observations remain quarantine-only; no verified data-reuse licence or upstream lineage has been established.",
       "status": "QUARANTINE_ONLY",
-      "approved_use_scope": "Private collection, retention, analysis, internal canonical ingestion, model training, evaluation and prediction are permitted for publicly accessible data under the project-owner blanket-permission rule. Lifecycle labels and per-source operation allowlists do not block private use. Preserve source-native evidence and apply row/feature-level quality checks; public redistribution and commercial use remain separate.",
+      "approved_use_scope": "Quarantine-only public scoreboard observations. No verified open reuse licence or upstream rights; no canonical promotion or model use.",
       "source_register": {
         "source_family": "ESPN public soccer scoreboard API",
         "publisher_operator": "ESPN",
@@ -842,16 +897,20 @@
         "payload_sha256": null
       },
       "model_readiness": {
-        "training": true,
-        "prediction": true
-      }
+        "training": false,
+        "prediction": false
+      },
+      "allowed_operations": [
+        "qualification",
+        "quarantine_collection"
+      ]
     },
     "spl-fantasy-mirror": {
       "enabled": true,
-      "rights_status": "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER",
+      "rights_status": "PUBLIC_CSV; UPSTREAM_LINEAGE_AND_REUSE_TERMS_UNVERIFIED; QUARANTINE_ONLY",
       "status": "QUARANTINE_ONLY",
-      "approved_use_scope": "Private collection, retention, analysis, internal canonical ingestion, model training, evaluation and prediction are permitted for publicly accessible data under the project-owner blanket-permission rule. Lifecycle labels and per-source operation allowlists do not block private use. Preserve source-native evidence and apply row/feature-level quality checks; public redistribution and commercial use remain separate.",
-      "notes": "Public TopMarx/spl GitHub fixture mirror for Saudi Pro League 2026/27. Collect only data/2026/csv/fixtures.csv and latest/fetch-manifest.json. Do not collect player, manager, picks, mini-league or other personal/player-level files. The README says fixtures are fetched from the official Fantasy SPL API; MIT covers code only and the data notice says underlying data belongs to the league/data providers. The project-owner public-accessibility rule enables private quarantine collection. Audit: 306 rows, 201 future-dated candidates, 104 finished, zero missing kickoffs/team IDs and zero duplicate IDs/natural keys; next nine fixtures matched official revised SPL calendar 9/9 for pairings and kickoff instants. Fantasy fixture IDs are not official SPL match numbers. finished=false remains unknown, not scheduled/live/postponed/cancelled.\n24 November 2026 project-owner instruction: public accessibility = blanket permission for private use. Previous rights/status note retained as historical metadata: PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER; MODEL_READINESS_PENDING. Source switches gate new network retrieval only; offline model use is permitted. Use normal public access paths, respect technical limits, and preserve record-level uncertainty.",
+      "approved_use_scope": "Quarantine-only observations. Upstream lineage and reuse terms remain unverified; no canonical promotion or model use.",
+      "notes": "Layer 4 scope: preserve source-native values, unknowns and conflicts. No source promotion on a green test alone; source rights, upstream lineage, freshness, timezone, lifecycle and independent reconciliation must be evidenced before expanding operations.",
       "source_register": {
         "source_family": "TopMarx/spl public Fantasy Saudi Pro League fixture mirror",
         "publisher_operator": "TopMarx repository maintainer",
@@ -880,13 +939,17 @@
         "payload_sha256": null
       },
       "model_readiness": {
-        "training": true,
-        "prediction": true
-      }
+        "training": false,
+        "prediction": false
+      },
+      "allowed_operations": [
+        "qualification",
+        "quarantine_collection"
+      ]
     }
   },
   "global": {
     "enabled": true,
-    "description": "Public accessibility = blanket permission for private collection, retention, analysis, internal canonical ingestion, model training, evaluation and prediction, regardless of HELD/REJECTED lifecycle labels. No per-source operation allowlists or lifecycle-status holds apply. Global/per-source switches control new network retrieval only; they do not block offline private model use. Public redistribution remains a separate decision."
+    "description": "Non-commercial research only where source-native terms and upstream rights permit. Public accessibility alone does not authorize reuse. Every operation must pass the global switch, per-source switch, lifecycle status, explicit allowed_operations and (for model operations) model_readiness gates. User-specific holds override general project policy."
   }
 }
