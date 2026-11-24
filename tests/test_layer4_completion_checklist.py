@@ -32,9 +32,9 @@ def test_thesportsdb_premier_league_sample_remains_qualification_only():
     )
     source = controls["sources"]["thesportsdb"]
     assert source["status"] == "TECHNICAL_TEST_ONLY"
-    assert "allowed_operations" not in source
-    assert "UPSTREAM_LINEAGE_UNRESOLVED" in source["notes"]
-    assert "API_FOOTBALL_UPSTREAM_RIGHTS_UNRESOLVED" in source["notes"]
+    assert source["allowed_operations"] == ["qualification"]
+    assert "UPSTREAM_LINEAGE_UNRESOLVED" in source["rights_status"]
+    assert "API_FOOTBALL_UPSTREAM_RIGHTS_UNRESOLVED" in source["rights_status"]
 
     matrix = json.loads(
         (root / "docs/source_capability_matrix.v1.json").read_text(encoding="utf-8")
@@ -88,3 +88,13 @@ def test_layer4_alternative_source_screen_does_not_activate_unqualified_provider
     assert candidates["api-ninjas"]["data_caching_storing_allowed"] is False
     assert candidates["football-data.org"]["layer4_decision"] == "DISCOVERY_ONLY_RIGHTS_UNVERIFIED"
     assert candidates["sportmonks"]["layer4_decision"] == "DISCOVERY_ONLY_ENTITLEMENT_AND_UPSTREAM_RIGHTS_UNVERIFIED"
+
+
+def test_layer4_revalidation_report_keeps_schedule_and_coverage_blockers_explicit():
+    root = Path(__file__).resolve().parents[1]
+    report = (root / "docs/LAYER4_REVALIDATION_2026-11-24.md").read_text(encoding="utf-8")
+    assert "Layer 4 remains IN PROGRESS" in report
+    assert "AFCON 2027 finals draw and match schedule are not published" in report
+    assert "nine Bundesliga Matchday 24 differences remain unverified" in report
+    assert "20-target verified fixture coverage is not met" in report
+    assert "missing records are not cancellations" in report
