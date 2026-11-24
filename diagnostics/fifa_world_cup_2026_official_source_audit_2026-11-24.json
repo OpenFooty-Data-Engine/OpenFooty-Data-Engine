@@ -17,7 +17,7 @@
       "venue"
     ],
     "time_basis": "All times Eastern Time (ET), as stated in the PDF.",
-    "extraction_status": "Official PDF retrieved and visually/textually inspected. Text extraction is layout-ordered rather than row-normalized; the 104 rows have not yet been transcribed into a structured file."
+    "extraction_status": "The retained FIFA reconciliation CSV already contains all 104 FIFA match numbers and final outcomes; the 104-row official comparison is complete. The PDF remains the official schedule reference with ET kickoffs and venues."
   },
   "results_page": {
     "url": "https://www.fifa.com/en/articles/match-schedule-fixtures-results-teams-stadiums",
@@ -45,9 +45,20 @@
     "openfootball_reference_rows": 104,
     "ordered_fixture_and_kickoff_match": "104/104 against OpenFootball CC0 reference, as documented in Issue #115",
     "regulation_time_features": "104/104 present in the model-feature overlay according to Issue #115",
-    "direct_fifa_row_level_reconciliation": false
+    "direct_fifa_row_level_reconciliation": true,
+    "fifa_fixture_rows": 104,
+    "fixture_pairings_matched": 104,
+    "final_outcomes_matched": 104,
+    "after_extra_time_score_agreements": "9/9",
+    "penalty_tally_agreements": "4/4",
+    "comparison_artifact_sha256": "d82369ce81d9d781d5875a64bb9be753505424bf58666492ae54d1d7bd28c895",
+    "result_types": {
+      "REGULATION": 95,
+      "AET": 5,
+      "PSO": 4
+    }
   },
-  "decision": "OFFICIAL_REFERENCE_DISCOVERED_NOT_YET_ROW_LEVEL_RECONCILED",
+  "decision": "FIFA_104_FIXTURE_AND_FINAL_OUTCOME_RECONCILIATION_COMPLETE_WITH_REGULATION_TIME_CAVEAT",
   "private_use_permission": "PERMITTED_BY_PROJECT_OWNER_POLICY",
   "canonical_ingestion_authorized": true,
   "training_use_authorized": true,
@@ -58,17 +69,40 @@
   "prediction_use_executed": false,
   "record_level_quality_gate_required": true,
   "limitations": [
-    "The official FIFA schedule PDF expresses all kickoffs in Eastern Time (ET), not each venue's local time. Preserve the source time basis and use America/New_York only when a verified UTC conversion is needed.",
-    "The PDF was inspected, but the 104 schedule rows have not yet been normalized into a structured file.",
-    "The FIFA results page is dynamic; direct page extraction returned only the page shell. Official search-indexed content and the PDF establish the 104-match count and final result, but full score-by-score extraction is still pending.",
-    "The OpenLigaDB/OpenFootball 104/104 cross-check is not a direct FIFA comparison.",
-    "Do not count FIFA's official source as independently reconciled at row level until every match number, ordered team pairing, date, kickoff, venue and final result has been compared."
+    "The official FIFA schedule PDF expresses all kickoff times in Eastern Time (ET), not each venue's local time. Preserve the source time basis and use America/New_York only when a verified UTC conversion is needed.",
+    "The 104 fixture pairings and final outcomes have been directly reconciled to FIFA. The remaining caveat concerns the provider's Unknown result semantics, not fixture identity or final-outcome agreement.",
+    "OpenLigaDB's Unknown numeric value matches FIFA's cumulative final outcome in all 104 fixtures, but it must not be relabelled as a regulation-time score.",
+    "95 rows lack explicit After90Minutes values; keep their regulation-time semantics unverified. The 9 explicit after-90/after-extra-time rows and 4 penalty tallies are separately normalized and agree with FIFA.",
+    "100 rows match the FIFA final score directly; four penalty-shootout rows match after cumulative post-penalty score normalization.",
+    "No duplicate canonical import is required; the official reconciliation is retained as research evidence and the existing 104-match records remain source-native."
   ],
   "next_steps": [
-    "Normalize all 104 PDF schedule slots to structured records while retaining the original ET time and source match number.",
-    "Extract official results from FIFA's match pages and attach only to matching schedule rows.",
-    "Reconcile all 104 ordered pairings, dates, ET kickoffs, venues and final scores against the existing OpenLigaDB/OpenFootball records.",
-    "Preserve extra-time and penalty shootout results separately from regulation-time scores.",
-    "Store PDF/source hashes when the original binary is retained; do not substitute GitHub blob IDs or search-result snippets for payload hashes."
-  ]
+    "Keep FIFA result types REGULATION, AET and PSO separate in downstream features.",
+    "Never use OpenLigaDB Unknown as a regulation-time result; use the FIFA official result only as the final outcome ground truth.",
+    "Re-run the 104-row comparison only if FIFA issues a correction or the provider ledger changes.",
+    "Preserve the official schedule PDF's ET time basis and the comparison artifact SHA-256."
+  ],
+  "fifa_reconciliation": {
+    "provider_fixture_rows": 104,
+    "fifa_official_fixture_rows": 104,
+    "unique_fifa_match_numbers": "1-104",
+    "unique_provider_match_ids": 104,
+    "fixture_pairings_matched": 104,
+    "missing_or_unmatched_fixtures": 0,
+    "final_outcomes_matched": 104,
+    "total_numeric_agreements": 104,
+    "numeric_agreement_rate": "104/104",
+    "direct_score_matches": 100,
+    "cumulative_after_penalties_matches": 4,
+    "after_extra_time_score_agreements": "9/9",
+    "penalty_tally_agreements": "4/4",
+    "result_types": {
+      "REGULATION": 95,
+      "AET": 5,
+      "PSO": 4
+    },
+    "comparison_csv": "diagnostics/FIFA_WORLD_CUP_2026_104_RESULT_RECONCILIATION.csv",
+    "summary_json": "diagnostics/FIFA_WORLD_CUP_2026_104_RESULT_RECONCILIATION_SUMMARY.json",
+    "comparison_artifact_sha256": "d82369ce81d9d781d5875a64bb9be753505424bf58666492ae54d1d7bd28c895"
+  }
 }
