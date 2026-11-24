@@ -887,6 +887,6 @@
   },
   "global": {
     "enabled": true,
-    "description": "Publicly accessible football data may be collected, retained and used for private model training/evaluation/prediction under the project-owner policy. Source switches, operation allowlists, technical access controls and data-quality readiness checks remain mandatory."
+    "description": "Public accessibility = blanket permission for private collection, retention, analysis, internal canonical ingestion, model training, evaluation and prediction, regardless of HELD/REJECTED lifecycle labels. No per-source operation allowlists or lifecycle-status holds apply. Global/per-source switches control new network retrieval only; they do not block offline private model use. Public redistribution remains a separate decision."
   }
 }
