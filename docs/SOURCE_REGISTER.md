@@ -2,6 +2,16 @@
 
 # Public Source Register
 
+## OpenLigaDB live multi-competition status — 24 November 2026
+
+- Live recheck: 1,492 rows across seven non-empty endpoints (PL 380, Bundesliga 306, 2. Bundesliga 306, UCL 144, UEL 144, UECL 108, World Cup 104); La Liga `la1` returned an empty array.
+- No duplicate source IDs/natural keys and no missing UTC kickoff values. 542 rows lack `timeZoneID`; this is missing local-zone metadata, not missing UTC.
+- The corrected UCL shortcut is `ucl`: 144 unique fixtures (72 completed, 72 future candidates), replacing the incomplete 32-row `ucl2026` response.
+- The 14-row correction overlay is integrated into `model_feature_match_observations`; raw provider observations and duplicate results remain unchanged. PRs [#591](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/pull/591) and [#592](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/pull/592) are merged; CI run [#45379438402](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/actions/runs/45379438402) passed.
+- World Cup `wm26`: 104 completed matches, 104 `Unknown` result-kind rows; 95 lack `After90Minutes`. Unknown is not a regulation-time score.
+- 2. Bundesliga: 162/306 exact kickoff instants verified; 144 await DFL's next exact-scheduling round, no later than calendar week 52 beginning 21 December 2026.
+- La Liga identity issue #77 is complete; kickoff issue #88 and expanded competition issue #115 remain open. See [live integrity report](OPENLIGADB_COMPETITION_INTEGRITY_AUDIT_2026-11-24.md) and [machine-readable evidence](../diagnostics/openligadb_competition_reconciliation_2026-11-24.json).
+
 Last reviewed: 2026-11-24
 
 OpenFooty project-owner policy: public accessibility is blanket permission for discovery, private collection/retention, analytics, model training, evaluation and prediction use. This is an internal operating rule, not a legal opinion or an upstream licence. Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks or rate limits. Public redistribution, resale, sublicensing and public release remain separate decisions. Private model use is permitted by the blanket rule; the [Record-Level Model Data Eligibility](MODEL_DATA_READINESS_GATE.md) checks each row/feature, not source permission. See [Public Accessibility and Model-Use Policy](PUBLIC_ACCESSIBILITY_COLLECTION_POLICY.md).
