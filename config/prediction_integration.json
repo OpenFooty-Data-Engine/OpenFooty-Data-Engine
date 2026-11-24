@@ -3,30 +3,7 @@
   "integration_enabled": false,
   "on_demand_collection_enabled": false,
   "collection_handler_implemented": false,
-  "prediction_use_authorized": true,
-  "eligible_sources": [
-    "11footy",
-    "openligadb",
-    "openplay",
-    "statsbomb",
-    "football-data-co-uk",
-    "open-matchday",
-    "worldcup26",
-    "openfootapi",
-    "openfootball",
-    "sportsapipro",
-    "uefa",
-    "voetbalinbelgie",
-    "rfef_segunda",
-    "lega_b_serie_b",
-    "lfp_ligue_2",
-    "saudi_pro_league",
-    "caf_afcon_2027",
-    "sportstatsapi-saudi",
-    "thesportsdb",
-    "sportsevents24",
-    "espn",
-    "spl-fantasy-mirror"
-  ],
-  "reason": "Public accessibility grants blanket private-use permission across all configured public sources, including private model training, evaluation and prediction. Lifecycle labels and per-source operation allowlists are not blockers; global/per-source switches gate new network retrieval only. All configured public sources are eligible private-use inputs. The prediction integration remains disabled solely because the on-demand collection handler and model execution path are not implemented in this engine. This is an implementation task, not a source permission hold. Validate records/features individually and preserve missing values and conflicts."
+  "prediction_use_authorized": false,
+  "eligible_sources": [],
+  "reason": "Prediction integration remains disabled. No Layer 4 source is currently approved for prediction: technical-test and quarantine-only sources are excluded, and collection approval is not downstream-use approval. Re-enable only after source-specific provenance, lifecycle, kickoff, duplicate and live-change acceptance gates pass, model_readiness.prediction is true, and the user selects a stored future fixture."
 }
