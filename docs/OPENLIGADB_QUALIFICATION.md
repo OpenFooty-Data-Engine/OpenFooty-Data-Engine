@@ -1,5 +1,8 @@
 # OpenLigaDB qualification and adapter status
 
+> **Superseding project policy — 24 November 2026:** Public accessibility = blanket permission for private collection, retention, analysis, model training, evaluation and prediction. Earlier statements in this historical report saying training or prediction was not authorized are superseded. `probe_only`, `quarantined`, and `unverified` are descriptive data-quality/storage labels, not permission holds. Use the retained observations privately; assess identity, score, kickoff and result semantics at record/feature level. The adapter's quarantine storage path does not block private model use.
+
+
 ## Scope decision
 
 On 2026-11-17 the project owner explicitly authorized expansion from website-only collection to documented public APIs that require no API key, subscription or payment. OpenLigaDB is the first API adapter. It is permitted to collect provider-native observations, but those observations remain quarantined from canonical fixtures/results and the prediction pipeline.
