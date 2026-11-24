@@ -10,7 +10,7 @@ This checklist follows the Layer 4 objectives and acceptance criteria in the ori
 
 The project owner has extended **public accessibility = blanket permission** to include private model feature use, training, evaluation, back-testing, calibration and prediction. This supersedes earlier internal statements in this checklist that treated a separate rights approval as a prerequisite for private model use. Redistribution and public release remain separate. The policy is recorded in [Public Accessibility and Model-Use Policy](PUBLIC_ACCESSIBILITY_COLLECTION_POLICY.md).
 
-This policy change does **not** make any current Layer 4 source automatically model-ready. Quarantine records remain excluded until the [Model Data Readiness Gate](MODEL_DATA_READINESS_GATE.md) passes for the relevant source, competition, fields and time window, and the relevant model_readiness flag is true after the Model Data Readiness Gate passes. Stale, incomplete, conflicting, timezone-unknown or lifecycle-unknown records must remain excluded from affected model runs. No model weights or prediction logic are changed by this policy update.
+This policy change does **not** certify that every field is accurate. However, no source-level `model_readiness` flag, `HELD`/`REJECTED` lifecycle label or per-source operation allowlist blocks private use. Global/per-source switches gate new network retrieval only. Preserve stale, incomplete, conflicting, timezone-unknown and lifecycle-unknown values explicitly; assess the affected feature at row level rather than excluding the whole source. `model_readiness` remains informational compatibility metadata. No model weights or prediction logic are changed by this policy update.
 
 ## Additional discovery — 24 November 2026
 
