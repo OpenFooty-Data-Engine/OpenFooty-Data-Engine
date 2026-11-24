@@ -110,7 +110,7 @@ def test_matrix_is_descriptive_only_and_does_not_authorize_activation():
     assert matrix["p1_acceptance"]["live_provider_requests"] is False
     assert matrix["p1_acceptance"]["production_ingestion_or_model_use"] is False
     assert any(
-        "Public accessibility is blanket project permission" in rule
+        "Public accessibility alone is not a licence" in rule
         for rule in matrix["global_safety_rules"]
     )
 
@@ -139,7 +139,7 @@ def test_matrix_schema_metadata_and_nested_field_types():
         assert all(isinstance(value, str) for value in source["model_use"].values())
 
 
-def test_open_matchday_is_enabled_for_quarantine_collection_under_public_access_rule():
+def test_open_matchday_is_held_off_and_excluded_from_collection():
     from openfooty.source_control import operation_is_allowed
 
     controls = load_strict_json(CONTROLS_PATH)
@@ -147,22 +147,22 @@ def test_open_matchday_is_enabled_for_quarantine_collection_under_public_access_
     configured = controls["sources"]["open-matchday"]
     observed = next(item for item in matrix["sources"] if item["source_id"] == "open-matchday")
 
-    assert configured["enabled"] is True
-    assert configured["status"] == "QUARANTINE_ONLY"
+    assert configured["enabled"] is False
+    assert configured["status"] == "HELD"
     assert "allowed_operations" not in configured
-    assert operation_is_allowed("open-matchday", "quarantine_collection", path=CONTROLS_PATH)
-    assert operation_is_allowed("open-matchday", "collection", path=CONTROLS_PATH)
-    assert configured["rights_status"] == "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION_PER_PROJECT_OWNER"
+    assert not operation_is_allowed("open-matchday", "quarantine_collection", path=CONTROLS_PATH)
+    assert configured["rights_status"] == "UPSTREAM_LINEAGE_AND_REUSE_RIGHTS_UNRESOLVED"
     assert len(configured["source_register"]["competitions_covered"]) == 17
     assert len(observed["observed_evidence"]["quarantine_allowlist"]["allowlisted_fixture_paths"]) == 17
-    assert "2026/27 Saudi Pro League" not in configured["source_register"]["competitions_covered"]
     assert observed["observed_evidence"]["quarantine_allowlist"]["configured_target_competition_count"] == 17
     assert observed["implementation"]["canonical_ingestion"] is False
-    assert observed["model_use"]["training"] == "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED"
-    assert observed["model_use"]["prediction"] == "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED"
+    assert observed["model_use"]["training"] == "BLOCKED_PENDING_DOWNSTREAM_APPROVAL_AND_READINESS"
+    assert observed["model_use"]["prediction"] == "BLOCKED_PENDING_DOWNSTREAM_APPROVAL_AND_READINESS"
 
 
-def test_saudi_and_afcon_sources_are_usable_despite_lifecycle_labels():
+def test_saudi_and_afcon_sources_remain_held_or_discovered_and_not_model_eligible():
+    from openfooty.source_control import operation_is_allowed
+
     controls = load_strict_json(CONTROLS_PATH)
     matrix = load_strict_json(MATRIX_PATH)
     saudi = controls["sources"]["saudi_pro_league"]
@@ -170,18 +170,17 @@ def test_saudi_and_afcon_sources_are_usable_despite_lifecycle_labels():
     saudi_matrix = next(item for item in matrix["sources"] if item["source_id"] == "saudi_pro_league")
     caf_matrix = next(item for item in matrix["sources"] if item["source_id"] == "caf_afcon_2027")
 
-    assert saudi["enabled"] is True
+    assert saudi["enabled"] is False
     assert saudi["status"] == "HELD"
-    assert "allowed_operations" not in saudi
+    assert not operation_is_allowed("saudi_pro_league", "training", path=CONTROLS_PATH)
+    assert not operation_is_allowed("saudi_pro_league", "prediction", path=CONTROLS_PATH)
     assert saudi_matrix["implementation"]["canonical_ingestion"] is False
-    from openfooty.source_control import operation_is_allowed
-    assert operation_is_allowed("saudi_pro_league", "training", path=CONTROLS_PATH)
-    assert operation_is_allowed("saudi_pro_league", "prediction", path=CONTROLS_PATH)
-    assert saudi_matrix["model_use"]["prediction"] == "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED"
-    assert caf["enabled"] is True
+    assert saudi_matrix["model_use"]["prediction"] == "BLOCKED_PENDING_DOWNSTREAM_APPROVAL_AND_READINESS"
+
+    assert caf["enabled"] is False
     assert caf["status"] == "DISCOVERED"
-    assert "allowed_operations" not in caf
+    assert not operation_is_allowed("caf_afcon_2027", "training", path=CONTROLS_PATH)
+    assert not operation_is_allowed("caf_afcon_2027", "prediction", path=CONTROLS_PATH)
     assert caf_matrix["implementation"]["canonical_ingestion"] is False
-    assert operation_is_allowed("caf_afcon_2027", "training", path=CONTROLS_PATH)
-    assert operation_is_allowed("caf_afcon_2027", "prediction", path=CONTROLS_PATH)
-    assert caf_matrix["model_use"]["prediction"] == "PERMITTED_BY_PROJECT_POLICY_PRIVATE_USE_ENABLED"
+    assert caf_matrix["model_use"]["prediction"] == "BLOCKED_PENDING_DOWNSTREAM_APPROVAL_AND_READINESS"
+
