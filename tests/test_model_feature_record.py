@@ -299,3 +299,43 @@ def test_invalid_weight_totals_are_rejected(tmp_path):
     path.write_text(json.dumps(config))
     with pytest.raises(ValueError, match="sum to 100"):
         load_model_weights(path)
+
+
+
+def test_unsupported_fpl_competition_remains_unknown_without_team_rows():
+    availability = {
+        "source_id": "fpl",
+        "supported": False,
+        "fixture_id": "eng.1:TARGET-1",
+        "competition_id": "eng.1",
+        "as_of_kickoff_utc": "2026-11-30T20:00:00Z",
+        "home_team_id": "team-home",
+        "away_team_id": "team-away",
+        "team_impact_score": None,
+    }
+    record = _build(availability=availability)
+    assert record["components"]["player_availability"]["status"]["complete"] is False
+    assert record["components"]["player_availability"]["observations"]["supported"] is False
+    assert record["prediction_ready"] is False
+
+
+def test_tactical_compatibility_requires_validation_and_calibration():
+    tactical = _tactical()
+    tactical["tactical_matchup"].update({
+        "compatibility_score": 0.7,
+        "compatibility_validated": True,
+        "formula_version": "compat-v1",
+    })
+    with pytest.raises(ValueError, match="without validation metadata"):
+        _build(tactical=tactical)
+
+
+def test_availability_impact_requires_validation_and_calibration():
+    availability = _availability()
+    availability.update({
+        "team_impact_score": 0.4,
+        "team_impact_validated": True,
+        "team_impact_formula_version": "impact-v1",
+    })
+    with pytest.raises(ValueError, match="without validation metadata"):
+        _build(availability=availability)
