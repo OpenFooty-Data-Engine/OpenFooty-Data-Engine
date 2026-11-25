@@ -135,3 +135,21 @@ def test_extract_summary_teams_rejects_wrong_team_order_identity():
     assert len(teams) == 2
     assert any("summary home team" in error for error in errors)
     assert any("summary away team" in error for error in errors)
+
+
+def test_optional_non_numeric_metric_is_preserved_as_missing():
+    fixture = {
+        "event_id": "event-1",
+        "home_team_id": "home-1",
+        "away_team_id": "away-1",
+    }
+    home = team_row("home-1", "Home Club", "home")
+    away = team_row("away-1", "Away Club", "away")
+    home["statistics"].append({"name": "optionalMetric", "displayValue": "N/A"})
+    teams, errors = extract_summary_teams(
+        {"boxscore": {"teams": [home, away]}},
+        fixture,
+    )
+    assert errors == []
+    assert "optionalMetric" not in teams[0]["metrics"]
+    assert teams[0]["non_numeric_optional_metrics"] == ["optionalMetric"]
