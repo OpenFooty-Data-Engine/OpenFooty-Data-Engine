@@ -12,7 +12,10 @@ FEATURE_VERSION = "pre-match-team-features-v1"
 HISTORY_WINDOW = 10
 LATEST_FIVE_WEIGHT = 0.60
 PRECEDING_FIVE_WEIGHT = 0.40
-COMPLETED_STATUSES = frozenset({"played", "completed", "final", "finished"})
+COMPLETED_STATUSES = frozenset({
+    "played", "completed", "final", "finished", "ft", "aet", "pen",
+    "full time", "match finished",
+})
 
 
 def _text(row: Mapping[str, Any], field: str, record_id: str) -> str:
