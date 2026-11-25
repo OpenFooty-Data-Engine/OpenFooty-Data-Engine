@@ -188,6 +188,12 @@ def _team_observation(
     chance_next: Counter[str] = Counter()
     minutes_by_status: Counter[str] = Counter()
     starts_by_status: Counter[str] = Counter()
+    minutes_by_chance: Counter[str] = Counter()
+    starts_by_chance: Counter[str] = Counter()
+    minutes_by_position_and_chance: dict[str, Counter[str]] = defaultdict(Counter)
+    starts_by_position_and_chance: dict[str, Counter[str]] = defaultdict(Counter)
+    missing_minutes = 0
+    missing_starts = 0
     missing_chance = 0
     missing_news = 0
 
@@ -206,10 +212,24 @@ def _team_observation(
                 missing_chance += 1
         if player.get("news_added_utc") is None:
             missing_news += 1
-        if player.get("minutes") is not None:
-            minutes_by_status[status] += player["minutes"]
-        if player.get("starts") is not None:
-            starts_by_status[status] += player["starts"]
+        chance_next_value = player.get("chance_of_playing_next_round")
+        chance_next_key = (
+            "null" if chance_next_value is None else str(chance_next_value)
+        )
+        minutes = player.get("minutes")
+        if minutes is not None:
+            minutes_by_status[status] += minutes
+            minutes_by_chance[chance_next_key] += minutes
+            minutes_by_position_and_chance[position][chance_next_key] += minutes
+        else:
+            missing_minutes += 1
+        starts = player.get("starts")
+        if starts is not None:
+            starts_by_status[status] += starts
+            starts_by_chance[chance_next_key] += starts
+            starts_by_position_and_chance[position][chance_next_key] += starts
+        else:
+            missing_starts += 1
 
     return {
         "canonical_team_id": canonical_team_id,
@@ -228,6 +248,18 @@ def _team_observation(
         "missing_news_timestamp_count": missing_news,
         "season_minutes_by_status": dict(sorted(minutes_by_status.items())),
         "season_starts_by_status": dict(sorted(starts_by_status.items())),
+        "season_minutes_by_chance_next_round": dict(sorted(minutes_by_chance.items())),
+        "season_starts_by_chance_next_round": dict(sorted(starts_by_chance.items())),
+        "season_minutes_by_position_and_chance_next_round": {
+            position: dict(sorted(counts.items()))
+            for position, counts in sorted(minutes_by_position_and_chance.items())
+        },
+        "season_starts_by_position_and_chance_next_round": {
+            position: dict(sorted(counts.items()))
+            for position, counts in sorted(starts_by_position_and_chance.items())
+        },
+        "missing_season_minutes_count": missing_minutes,
+        "missing_season_starts_count": missing_starts,
         "season_minutes_and_starts_are_context_only": True,
     }
 
