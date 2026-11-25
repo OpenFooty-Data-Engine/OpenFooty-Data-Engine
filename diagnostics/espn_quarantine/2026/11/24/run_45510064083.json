@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "report_type": "espn_quarantine_sanitized_aggregate",
+  "generated_at_utc": "2026-11-24T23:27:15Z",
+  "run": {
+    "workflow": "Layer 4 ESPN fixture quarantine",
+    "event": "schedule",
+    "run_id": "45510064083",
+    "run_url": "https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/45510064083",
+    "commit_sha": "2c85aaaf0129ca7a916ab5859d00e7ad89a1b45b"
+  },
+  "artifact": {
+    "artifact_id": "14974193290",
+    "name": "espn-layer4-fixtures-45510064083",
+    "size_bytes": 5207,
+    "sha256": "ef4675c8bc2dc3241bb0ebf80002949b2cf551822821f287883b8b97fa88c625",
+    "retention_days": 7,
+    "expires_at_utc": "2026-12-01T23:27:15Z",
+    "contains_raw_quarantine_report": true
+  },
+  "raw_report": {
+    "sha256": "7a2b8d194602d7a0c623fac4003f395eff386c35dc5f50365f3ebe481da88f6d",
+    "size_bytes": 59318,
+    "raw_fixture_records_republished": false
+  },
+  "source": {
+    "source_id": "espn",
+    "season": "2026/27",
+    "storage_boundary": "quarantine_only",
+    "window": {
+      "start_date": "2026-11-24",
+      "days": 7
+    },
+    "request_count": 35,
+    "request_budget_max": 50,
+    "competition_count": 5,
+    "competitions": [
+      {
+        "slug": "eng.1",
+        "fixture_count": 10
+      },
+      {
+        "slug": "fra.1",
+        "fixture_count": 9
+      },
+      {
+        "slug": "por.1",
+        "fixture_count": 9
+      },
+      {
+        "slug": "esp.2",
+        "fixture_count": 11
+      },
+      {
+        "slug": "ita.2",
+        "fixture_count": 20
+      }
+    ],
+    "fixture_count": 59,
+    "unique_source_event_ids": 59,
+    "duplicate_source_event_ids": 0,
+    "duplicate_natural_keys": 0,
+    "duplicate_validation": "passed_before_report_write",
+    "status_counts": {
+      "completed": 6,
+      "scheduled": 53
+    }
+  },
+  "snapshot_diff": {
+    "baseline": false,
+    "previous_fixture_count": 27,
+    "current_fixture_count": 59,
+    "counts": {
+      "added": 33,
+      "missing_from_current_window": 1,
+      "kickoff_changed": 0,
+      "status_changed": 0,
+      "time_valid_changed": 26,
+      "identity_changed": 0
+    },
+    "missing_means_cancelled": false,
+    "automatic_corrections": 0
+  },
+  "use_boundaries": {
+    "canonical_ingestion": false,
+    "training_use": false,
+    "prediction_use": false,
+    "raw_fixture_records_published": false
+  },
+  "interpretation": [
+    "This is a five-competition natural scheduled capture; it does not verify the later seven-competition expansion.",
+    "The one missing-from-window event is not evidence of cancellation.",
+    "The 26 time_valid changes are preserved as observations; no kickoff or identity correction was applied.",
+    "The raw artifact is temporary and expires on 2026-12-01; this durable file contains aggregate metadata only."
+  ]
+}
