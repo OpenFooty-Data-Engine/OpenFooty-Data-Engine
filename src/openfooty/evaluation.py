@@ -125,6 +125,10 @@ def _validate_prediction(
     )
     if created >= kickoff or feature_created >= kickoff:
         raise ValueError(f"Prediction {prediction_id} or its feature record was created at/after kickoff")
+    if feature_created > created:
+        raise ValueError(
+            f"Prediction {prediction_id} references a feature record generated after the prediction"
+        )
     if created > as_of:
         raise ValueError(f"Prediction {prediction_id} was created after evaluation as-of time")
 
