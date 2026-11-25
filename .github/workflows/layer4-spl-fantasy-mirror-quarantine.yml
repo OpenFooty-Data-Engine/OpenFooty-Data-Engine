@@ -33,14 +33,14 @@ jobs:
               controls["sources"]["spl-fantasy-mirror"].get("enabled", False)
           )
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-              output.write(f"enabled={'true' if enabled else 'false'}\\n")
+              output.write(f"enabled={'true' if enabled else 'false'}\n")
           if enabled:
               print("SPL mirror source switch is ON; bounded quarantine collection may proceed.")
           else:
               message = "SPL mirror source switch is OFF; collection intentionally skipped and no provider request was sent."
               print(message)
               with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
-                  summary.write(f"{message}\\n")
+                  summary.write(f"{message}\n")
           PY
       - name: Capture fixtures-only public snapshot
         if: steps.source.outputs.enabled == 'true'
