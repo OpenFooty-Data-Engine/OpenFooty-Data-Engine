@@ -303,3 +303,24 @@ def test_target_fixture_retrieval_must_precede_kickoff_and_have_provenance():
             previous_season_id="2025-26",
         )
 
+
+
+def test_scheduled_target_fixture_row_in_archive_is_not_historical_collision():
+    rows = _ten_match_history()
+    target = _target()
+    rows.append(_match(
+        target["fixture_id"],
+        target["kickoff_utc"],
+        target["home_team_id"],
+        target["away_team_id"],
+        None,
+        None,
+        status="scheduled",
+    ))
+    result = build_pre_match_team_features(
+        rows, [target],
+        current_season_id="2026-27",
+        previous_season_id="2025-26",
+    )[0]
+    assert result["home_team"]["history"]["used_match_count"] == 10
+    assert target["fixture_id"] not in result["home_team"]["history"]["history_match_ids"]
