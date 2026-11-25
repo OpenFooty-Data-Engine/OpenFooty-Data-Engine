@@ -57,13 +57,17 @@ jobs:
               raise SystemExit("Missing STRIKERAPI_API_KEY secret; no request sent.")
           PY
 
+      - name: Determine UTC budget month
+        id: month
+        run: echo "month=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
+
       - name: Restore this month's conservative credit ledger
         uses: actions/cache/restore@v4
         with:
           path: .cache/strikerapi/credit_budget.json
-          key: strikerapi-credit-budget-${{ format('{0}-{1}', github.run_id, github.run_attempt) }}-${{ github.run_number }}
+          key: strikerapi-credit-budget-${{ steps.month.outputs.month }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
-            strikerapi-credit-budget-${{ github.run_id }}-
+            strikerapi-credit-budget-${{ steps.month.outputs.month }}-
 
       - name: Run bounded fixture and result qualification
         if: steps.gate.outcome == 'success'
@@ -85,7 +89,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: .cache/strikerapi/credit_budget.json
-          key: strikerapi-credit-budget-${{ format('{0}-{1}', github.run_id, github.run_attempt) }}-${{ github.run_number }}
+          key: strikerapi-credit-budget-${{ steps.month.outputs.month }}-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Upload qualification evidence
         if: always()
