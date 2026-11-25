@@ -1081,7 +1081,7 @@
     "espn": {
       "enabled": true,
       "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
-      "notes": "Public ESPN JSON scoreboard; no API key used. Five competitions passed independent official-schedule reconciliation: Premier League (10/10), Ligue 1 (5/5), Primeira Liga (4/4), Spanish Segunda División (11/11), Italian Serie B (10/10); total 40/40 ordered pairings and 40/40 kickoff instants. Adapter is restricted to these five competition slugs and writes a separate quarantine report only. Seven-day run budget: 35 date-scoped requests; hard cap 50. Explicit scheduled and full-time states observed; postponed/cancelled/suspended/delayed lifecycle coverage remains unverified. Source switch enabled for natural scheduled quarantine collection. No canonical ingestion or model integration is enabled by this adapter. Preserve raw provider IDs and uncertainty. Source capability matrix synchronized with this control record on 24 November 2026. Acceptance evidence must come from the natural scheduled workflow; do not manually dispatch a collector to simulate it.",
+      "notes": "Public ESPN JSON scoreboard; no API key used. Seven competitions configured after bounded independent official-schedule reconciliation: Premier League (10/10), Ligue 1 (5/5), Primeira Liga (4/4), Spanish Segunda División (11/11), Italian Serie B (10/10), Bundesliga (8/8), and UEFA Champions League (9/9); total 57/57 ordered pairings and 57/57 kickoff instants across the recorded samples. Adapter writes a separate quarantine report only. Seven-day run budget: 49 date-scoped requests; hard cap 50. Explicit scheduled and full-time states observed; postponed/cancelled/suspended/delayed lifecycle coverage remains unverified. Source switch remains enabled for natural scheduled quarantine collection. No canonical ingestion or model integration is enabled by this adapter. Preserve raw provider IDs and uncertainty. Source capability matrix synchronized with this control record on 25 November 2026. Acceptance evidence must come from the natural scheduled workflow; do not manually dispatch a collector to simulate it.",
       "status": "QUARANTINE_ONLY",
       "approved_use_scope": "Public accessibility = blanket permission for private internal collection, retention, analysis, training, evaluation and prediction under the project-owner rule. This source is enabled for private quarantine collection only at its current data-quality stage. Public redistribution and commercial use remain separate.",
       "source_register": {
@@ -1099,7 +1099,9 @@
           "2026/27 Ligue 1 (fra.1)",
           "2026/27 Primeira Liga (por.1)",
           "2026/27 Spanish Segunda División (esp.2)",
-          "2026/27 Italian Serie B (ita.2)"
+          "2026/27 Italian Serie B (ita.2)",
+          "2026/27 Bundesliga (ger.1)",
+          "2026/27 UEFA Champions League (uefa.champions)"
         ],
         "access_method": "Public JSON scoreboard endpoint, one league and calendar date per request; no API key used in qualification.",
         "public_access_evidence": [
@@ -1111,8 +1113,8 @@
         ],
         "retrieval_date": "2026-11-24",
         "reviewer": null,
-        "review_date": "2026-11-24",
-        "next_review_trigger": "Inspect the first natural scheduled quarantine artifact for all 35 requests, unique event IDs and duplicate natural keys; then verify daily snapshot changes and independently observed lifecycle transitions before any broader data-scope promotion.",
+        "review_date": "2026-11-25",
+        "next_review_trigger": "Inspect the first natural scheduled seven-competition quarantine artifact for all 49 requests, unique event IDs and duplicate natural keys; then verify daily snapshot changes and independently observed lifecycle transitions before any broader data-scope promotion.",
         "raw_evidence_location": null,
         "retrieval_timestamp_utc": null,
         "payload_sha256": null
