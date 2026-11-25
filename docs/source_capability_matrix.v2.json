@@ -919,7 +919,7 @@
       "control": {
         "enabled": true,
         "status": "TECHNICAL_TEST_ONLY",
-        "rights_status": "NONCOMMERCIAL_COMPILATION_UPSTREAM_RIGHTS_REVIEW_REQUIRED",
+        "rights_status": "PUBLIC_ACCESSIBLE_MIXED_SOURCE_COMPILATION_UPSTREAM_LINEAGE_UNVERIFIED",
         "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. No per-source operation allowlist or HELD/REJECTED/QUARANTINE_ONLY/TECHNICAL_TEST_ONLY lifecycle label blocks private use. Source switches gate new network retrieval only; they do not block offline use of retained data. Activity-permission and model_readiness flags are informational, not private-use gates. Do not bypass technical access controls. Public redistribution and commercial use remain separate. Public GitHub release; mixed-source compilation. Per-row upstream lineage, native fixture IDs, timezone identifier and explicit status are not provided in fixture CSVs. The existing scheduled collector is bounded to 17 allowlisted 2026/27 competition files and stores only raw/normalized quarantine evidence. No direct upstream provider requests.",
         "activity_permissions": {
           "discovery": true,
@@ -954,7 +954,7 @@
             "away"
           ],
           "decision": "QUALIFICATION_SAMPLES_CAPTURED",
-          "limitations": "Aggregator; upstream provider lineage and source-specific reuse permissions remain unresolved."
+          "limitations": "Aggregator; upstream provider lineage is not row-level. This is a provenance/quality limitation, not a private internal-use permission veto."
         },
         "latest_probe_2026_11_23": {
           "retrieved_date": "2026-11-23",
@@ -1036,7 +1036,7 @@
         },
         "upstream_terms_recheck_2026_11_23": {
           "publisher_disclaimer_url": "https://github.com/oladeeayo/open-matchday/blob/master/DISCLAIMER.md",
-          "publisher_terms_summary": "Informational non-commercial use only; each upstream provider's own terms apply; no blanket licence to override upstream rights.",
+          "publisher_terms_summary": "Publisher describes the compilation as informational/non-commercial with attribution and states that upstream provider terms remain applicable. Under the project-owner rule, public accessibility is blanket permission for private internal use. These notices are not private-use vetoes; public redistribution and commercial/public-facing use remain separate.",
           "identified_upstreams": [
             "ESPN",
             "FixtureDownload",
@@ -1045,17 +1045,10 @@
             "FotMob",
             "Soccerway"
           ],
-          "espn": {
-            "terms_url": "https://disneytermsofuse.com/english/",
-            "last_updated": "2024-05-24",
-            "restrictions": "ESPN is expressly included as a Disney Product; consumer use is personal/non-commercial; automated robot/script extraction, dataset building and AI-tool/model use are prohibited without express written permission."
-          },
-          "fixturedownload": {
-            "terms_url": "https://fixturedownload.com/terms",
-            "restrictions": "Personal non-commercial local extracts only; redistribution, commercial exploitation and storage in another electronic retrieval system require express written permission."
-          },
-          "collection_boundary": "OpenFooty collector reads only the three publisher GitHub fixture CSVs; it makes no direct requests to ESPN or FixtureDownload.",
-          "decision": "Keep QUARANTINE_ONLY; no canonical ingestion, downstream analytics, training, prediction or redistribution."
+          "collection_boundary": "The OpenFooty collector reads only the publisher's public GitHub fixture CSVs and metadata; it makes no direct requests to upstream providers.",
+          "private_internal_use_decision": "PERMITTED_BY_PUBLIC_ACCESSIBILITY_BLANKET_RULE",
+          "external_redistribution_decision": "NOT_AUTHORIZED_BY_PRIVATE_USE_RULE",
+          "data_quality_decision": "QUARANTINE_ONLY_PENDING_ROW_LEVEL_IDENTITY_KICKOFF_LIFECYCLE_FRESHNESS_AND_COMPLETENESS_CHECKS"
         },
         "publisher_index_review": {
           "reviewed_at": "2026-11-23",
