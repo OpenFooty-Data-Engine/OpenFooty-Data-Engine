@@ -405,7 +405,7 @@ def apply_observation(
     entry["team_stats_sha256"] = observation["team_stats_sha256"]
     entry["match_result_sha256"] = observation["match_result_sha256"]
     entry["record_sha256"] = observation["record_sha256"]
-    entry["source_response_sha256"] = observation["source_response_sha256"
+    entry["source_response_sha256"] = observation["source_response_sha256"]
     entry["revision_count"] = len(index["revisions"][key])
     entry["latest_revision_path"] = revision_path.relative_to(archive_dir).as_posix()
     return "revision"
