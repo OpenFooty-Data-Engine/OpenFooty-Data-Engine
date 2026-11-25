@@ -61,13 +61,27 @@ def _status(event: dict) -> dict:
         "STATUS_SUSPENDED": "suspended",
         "STATUS_DELAYED": "delayed",
     }
+    mapped_status = mapping.get(raw_name)
+    if mapped_status is not None:
+        normalized_status = mapped_status
+        classification_basis = "status_type"
+    elif state == "in" and status_type.get("completed") is not True:
+        # ESPN uses additional phase-specific values such as STATUS_SECOND_HALF.
+        # Preserve the raw type, but use its explicit in-progress state as a
+        # conservative fallback rather than misclassifying an active match.
+        normalized_status = "live"
+        classification_basis = "provider_state"
+    else:
+        normalized_status = "unknown"
+        classification_basis = "unmapped_status_type"
     return {
-        "status": mapping.get(raw_name, "unknown"),
+        "status": normalized_status,
         "status_type": raw_name,
         "status_state": state,
         "status_completed": status_type.get("completed"),
         "status_detail": status_type.get("detail"),
         "status_description": status_type.get("description"),
+        "status_classification_basis": classification_basis,
     }
 
 
