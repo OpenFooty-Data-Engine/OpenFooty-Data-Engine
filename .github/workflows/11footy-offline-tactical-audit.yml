@@ -34,23 +34,12 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Download retained 11footy qualification artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: 11footy-release-qualification-2026-11-24
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          repository: ${{ github.repository }}
-          run-id: 45293405114
-          path: inputs/11footy
-
-      - name: Download natural ESPN fixture snapshot
-        uses: actions/download-artifact@v4
-        with:
-          name: espn-layer4-fixtures-45510064083
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          repository: ${{ github.repository }}
-          run-id: 45510064083
-          path: inputs/espn
+      - name: Download retained artifacts from prior runs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh run download 45293405114 --name 11footy-release-qualification-2026-11-24 --dir inputs/11footy
+          gh run download 45510064083 --name espn-layer4-fixtures-45510064083 --dir inputs/espn
 
       - name: Build tactical feature audit offline
         env:
