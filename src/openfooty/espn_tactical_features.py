@@ -37,8 +37,6 @@ METRIC_MAP = {
     "penaltyKickShots": "penalties_taken",
     "penaltyKickGoals": "penalties_scored",
 }
-ACTIVE_SEASONS = {"2025", "2026"}
-
 
 def _canonical_sha256(payload: Any) -> str:
     encoded = json.dumps(
@@ -372,9 +370,17 @@ def build_espn_tactical_features(
 def write_report(report: dict[str, Any], output_dir: str | Path) -> tuple[Path, Path]:
     output = Path(output_dir)
     output.mkdir(parents=True, exist_ok=True)
-    stamp = report["generated_at_utc"][:10]
+    stamp = (
+        report["generated_at_utc"]
+        .replace("-", "")
+        .replace(":", "")
+        .replace("T", "_")
+        .replace("Z", "")
+    )
     json_path = output / f"espn_tactical_features_{stamp}.json"
     md_path = output / f"espn_tactical_features_{stamp}.md"
+    if json_path.exists() or md_path.exists():
+        raise FileExistsError(f"Refusing to overwrite an existing ESPN feature report: {stamp}")
     json_path.write_text(
         json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
