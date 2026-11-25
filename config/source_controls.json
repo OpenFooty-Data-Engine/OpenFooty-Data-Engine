@@ -283,11 +283,11 @@
       }
     },
     "open-matchday": {
-      "enabled": false,
-      "rights_status": "NONCOMMERCIAL_COMPILATION_UPSTREAM_RIGHTS_REVIEW_REQUIRED",
-      "notes": "Historical activation statement superseded by the revised rights guideline. Open-matchday is now TECHNICAL_TEST_ONLY with its network switch OFF and no production collection or model use is operationally enabled while the source remains technical-test-only and its provenance/quality gates are incomplete. The publisher index lists 75 competitions; all 17 configured project target folders match the live LEAGUE_INDEX.md at the audited publisher commit. Missing project targets remain Saudi Pro League, FIFA World Cup and AFCON 2027; Belgian Pro League remains excluded. Maximum two scheduled collection runs per ISO week. The collector retrieves only the publisher's public GitHub files and does not call upstream providers directly. Preserve upstream-source declarations as provenance metadata, not permission blockers. Current fixture snapshot (publisher commit 96677da89111985ef0b445ba45012b00d60d0490; 2026-11-24 daily refresh): 17 files, 3,410 rows, zero duplicate ordered date/home/away keys, zero blank time fields, and 215 explicit 00:00 placeholders (Ligue 1 62, Primeira Liga 63, Ligue 2 90). The previous 2026-11-23 aggregate screen counted 3,417 rows; seven past-date rows are absent from the current fixture-only files. Absence from a later fixture file does not prove completion, postponement or cancellation. CSV has no provider-native fixture ID, timezone identifier or explicit fixture status; publisher documents a fixed CET-1 time convention, so kickoff UTC must not be invented. Private downstream use is permitted by project policy, subject to row/feature-level identity, kickoff, freshness and lifecycle checks. The current collector only captures raw/normalized quarantine snapshots; it does not itself execute canonical ingestion, analytics, training or prediction. Public redistribution and commercial redistribution remain separate decisions.",
+      "enabled": true,
+      "rights_status": "PUBLIC_ACCESSIBLE_MIXED_SOURCE_COMPILATION_UPSTREAM_LINEAGE_UNVERIFIED",
+      "notes": "PUBLIC-ACCESS POLICY ALIGNED — 26 November 2026. The public repository/raw CSVs are available without authentication. Under the owner rule, public accessibility is blanket permission for private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction; the lifecycle label and model_readiness flags are informational, not permission vetoes. Network switch is ON for the existing bounded 17-competition scheduled collector, which writes only raw/normalized quarantine snapshots. No direct upstream-provider requests are made. Keep all source observations, raw payloads and hashes. The publisher compilation is mixed-source and has no per-row source attribution, native fixture IDs, explicit status or timezone identifier. Preserve source date/time and never infer UTC from the fixed CET-1 convention. Reconcile fixture identity, kickoff, freshness and lifecycle per row before feature use. Model readiness remains false; no model scoring/training/prediction is activated by this source-control change. Public redistribution and commercial use remain separate.",
       "status": "TECHNICAL_TEST_ONLY",
-      "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. No per-source operation allowlist or HELD/REJECTED/QUARANTINE_ONLY/TECHNICAL_TEST_ONLY label blocks private use. Source switches gate new network retrieval only; they do not block offline use of retained data. Activity-permission and model_readiness flags are informational, not private-use gates. Do not bypass technical access controls. Public redistribution and commercial use remain separate. Public GitHub release. The 75-competition compilation is mixed-source. 3. Liga results declare OpenLigaDB as source; fixture/goals lineage is competition-level only. Goal events are incomplete and later fixture rounds provisional. The scheduled collection switch is OFF; offline private use remains covered.",
+      "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. No per-source operation allowlist or HELD/REJECTED/QUARANTINE_ONLY/TECHNICAL_TEST_ONLY lifecycle label blocks private use. Source switches gate new network retrieval only; they do not block offline use of retained data. Activity-permission and model_readiness flags are informational, not private-use gates. Do not bypass technical access controls. Public redistribution and commercial use remain separate. Public GitHub release; mixed-source compilation. Per-row upstream lineage, native fixture IDs, timezone identifier and explicit status are not provided in fixture CSVs. The existing scheduled collector is bounded to 17 allowlisted 2026/27 competition files and stores only raw/normalized quarantine evidence. No direct upstream provider requests.",
       "source_register": {
         "source_family": "Open-matchday mixed-upstream aggregator",
         "publisher_operator": "oladeeayo / open-matchday maintainers",
@@ -353,13 +353,13 @@
       "activity_permissions": {
         "discovery": true,
         "technical_evaluation": true,
-        "quarantine_retention": false,
-        "collection_retention": false,
-        "canonical_ingestion": false,
-        "analytics": false,
-        "training": false,
-        "evaluation": false,
-        "prediction": false,
+        "quarantine_retention": true,
+        "collection_retention": true,
+        "canonical_ingestion": true,
+        "analytics": true,
+        "training": true,
+        "evaluation": true,
+        "prediction": true,
         "redistribution": false,
         "commercial_use": false
       }

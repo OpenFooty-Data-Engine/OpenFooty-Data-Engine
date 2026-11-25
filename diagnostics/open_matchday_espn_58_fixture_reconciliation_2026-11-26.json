@@ -1,0 +1,92 @@
+{
+  "report_id": "open_matchday_espn_58_fixture_reconciliation",
+  "source_id": "open-matchday",
+  "publisher_repository": "https://github.com/oladeeayo/open-matchday",
+  "publisher_commit": "968bc4fdb0adfd2a412962793b59fda2c39bdfd9",
+  "publisher_commit_date_utc": "2026-11-25T07:57:42Z",
+  "espn_workflow_run_id": 45704665610,
+  "espn_artifact_id": 15064821538,
+  "espn_artifact_zip_sha256": "69ec322b1e59ec574d3d0428fc94433c74d2b76fddd0364d65869c408d0f4d1c",
+  "window": {
+    "start_date": "2026-11-27",
+    "end_date": "2026-11-30"
+  },
+  "summary": {
+    "competitions": 6,
+    "open_matchday_fixture_rows": 58,
+    "espn_scheduled_rows": 58,
+    "ordered_pairing_matches": 58,
+    "ordered_pairing_mismatches": 0,
+    "source_time_offset_matches": 58,
+    "source_time_offset_mismatches": 0,
+    "source_time_offset_minutes": 60
+  },
+  "matching_method": "Competition and source date exact; ordered home/away pairings compared using manually curated source-to-ESPN team aliases plus Unicode diacritic and punctuation normalization. No fuzzy/token-set matching. Times compared as source clock values against ESPN UTC; the observed source_time - ESPN kickoff_utc difference was consistently +60 minutes.",
+  "competitions": [
+    {
+      "slug": "eng.1",
+      "name": "Premier League",
+      "rows": 10,
+      "matched": 10,
+      "source_time_offset_minutes": 60,
+      "git_blob_sha": "97dd8da6d529abeae1269a5bee2e7ddbad6d99e4"
+    },
+    {
+      "slug": "fra.1",
+      "name": "Ligue 1",
+      "rows": 9,
+      "matched": 9,
+      "source_time_offset_minutes": 60,
+      "git_blob_sha": "0104767b10f4f47b8000c4911f1083e32c7d1fe7"
+    },
+    {
+      "slug": "por.1",
+      "name": "Primeira Liga",
+      "rows": 9,
+      "matched": 9,
+      "source_time_offset_minutes": 60,
+      "git_blob_sha": "466ba94c2833f5599a2dbd70a4e85e575ae4f3b7"
+    },
+    {
+      "slug": "esp.2",
+      "name": "Spanish Segunda División",
+      "rows": 11,
+      "matched": 11,
+      "source_time_offset_minutes": 60,
+      "git_blob_sha": "9b14da5711aa20ff1934b40ab32319348a22a80f"
+    },
+    {
+      "slug": "ita.2",
+      "name": "Italian Serie B",
+      "rows": 10,
+      "matched": 10,
+      "source_time_offset_minutes": 60,
+      "git_blob_sha": "f126931200b1fa6a8eb1dfa66a5584865a9a3d34"
+    },
+    {
+      "slug": "ger.1",
+      "name": "Bundesliga",
+      "rows": 9,
+      "matched": 9,
+      "source_time_offset_minutes": 60,
+      "git_blob_sha": "af0f095b882a9d0ca40eb219deecac86931550d1"
+    }
+  ],
+  "source_file_git_blob_sha_note": "Git blob SHA-1 object identifiers, not SHA-256 file payload digests.",
+  "independence_assessment": "Not independent corroboration. All six competition declarations in the publisher LEAGUE_INDEX.md include ESPN as an upstream source. This is aggregator-output consistency reconciliation only.",
+  "timezone_assessment": "The documented fixed UTC+1 convention matches this 58-fixture late-November sample. It does not validate timezone IDs or universal seasonal conversion. The adapter must continue storing source_date/source_time separately and kickoff_utc=null.",
+  "limitations": [
+    "No per-row upstream provider lineage or native fixture IDs.",
+    "No explicit status field in the fixture CSV.",
+    "No independent official schedule comparison in this bounded audit.",
+    "No source promotion, canonical ingestion, model scoring, training or prediction follows from this result."
+  ],
+  "decision": "58_OF_58_ORDERED_PAIRINGS_AND_58_OF_58_FIXED_OFFSET_CHECKS_MATCHED; KEEP_QUARANTINE_AND_DO_NOT_COUNT_AS_INDEPENDENT_SOURCE",
+  "budget": {
+    "max_runs_per_iso_week": 2,
+    "week_48_budget_already_exhausted_by_two_prior_2026_11_23_attempts": true,
+    "next_eligible_natural_run_local": "2026-11-30T01:40:00+03:00",
+    "next_eligible_natural_run_utc": "2026-11-29T22:40:00Z",
+    "manual_dispatch_used": false
+  }
+}

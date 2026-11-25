@@ -296,16 +296,16 @@ def test_open_matchday_public_access_grants_private_use_but_switch_off_blocks_ne
 
     controls = Path(__file__).resolve().parents[1] / "config" / "source_controls.json"
     source = json.loads(controls.read_text(encoding="utf-8"))["sources"]["open-matchday"]
-    assert source["status"] == "TECHNICAL_TEST_ONLY"
-    assert source["enabled"] is False
-    assert source["activity_permissions"]["training"] is False
-    assert source["activity_permissions"]["prediction"] is False
+    assert source["status"] == "TECHNICAL_TEST_ONLY"  # informational lifecycle label
+    assert source["enabled"] is True  # explicit network-retrieval switch
+    assert source["activity_permissions"]["training"] is True
+    assert source["activity_permissions"]["prediction"] is True
     assert operation_is_allowed("open-matchday", "quarantine_retention", path=controls)
     assert operation_is_allowed("open-matchday", "canonical_ingestion", path=controls)
     assert operation_is_allowed("open-matchday", "training", path=controls)
     assert operation_is_allowed("open-matchday", "prediction", path=controls)
-    assert not operation_is_allowed("open-matchday", "quarantine_collection", path=controls)
-    assert not operation_is_allowed("open-matchday", "collection", path=controls)
+    assert operation_is_allowed("open-matchday", "quarantine_collection", path=controls)
+    assert operation_is_allowed("open-matchday", "collection", path=controls)
 
 
 def test_openfootball_football_txt_private_use_is_not_blocked_by_quarantine_label():
