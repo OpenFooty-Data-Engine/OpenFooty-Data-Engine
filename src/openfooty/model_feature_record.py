@@ -326,13 +326,20 @@ def build_unified_pre_match_feature_record(
             raise ValueError("Availability observations refer to a different competition")
         if str(availability_feature.get("as_of_kickoff_utc") or "") != str(target["kickoff_utc"]):
             raise ValueError("Availability observations refer to a different target kickoff")
-        availability_home = availability_feature.get("home_team") or {}
-        availability_away = availability_feature.get("away_team") or {}
-        if availability_home.get("canonical_team_id") != home_id:
-            raise ValueError("Availability home-team identity mismatch")
-        if availability_away.get("canonical_team_id") != away_id:
-            raise ValueError("Availability away-team identity mismatch")
-        _check_pre_kickoff_retrievals(availability_feature, kickoff, "Availability")
+        if availability_feature.get("supported") is False:
+            if (
+                str(availability_feature.get("home_team_id") or "") != home_id
+                or str(availability_feature.get("away_team_id") or "") != away_id
+            ):
+                raise ValueError("Unsupported availability observation has mismatched team identity")
+        else:
+            availability_home = availability_feature.get("home_team") or {}
+            availability_away = availability_feature.get("away_team") or {}
+            if availability_home.get("canonical_team_id") != home_id:
+                raise ValueError("Availability home-team identity mismatch")
+            if availability_away.get("canonical_team_id") != away_id:
+                raise ValueError("Availability away-team identity mismatch")
+            _check_pre_kickoff_retrievals(availability_feature, kickoff, "Availability")
 
     temporal_home_complete = _team_history_complete(home_temporal)
     temporal_away_complete = _team_history_complete(away_temporal)
@@ -354,6 +361,7 @@ def build_unified_pre_match_feature_record(
     compatibility_validated = (
         compatibility_score is not None
         and compatibility.get("compatibility_validated") is True
+        and compatibility.get("compatibility_calibrated") is True
         and bool(compatibility.get("formula_version"))
     )
     if compatibility_score is not None and not compatibility_validated:
@@ -367,6 +375,7 @@ def build_unified_pre_match_feature_record(
         availability_supported
         and availability_feature.get("team_impact_score") is not None
         and availability_feature.get("team_impact_validated") is True
+        and availability_feature.get("team_impact_calibrated") is True
         and bool(availability_feature.get("team_impact_formula_version"))
     )
     if (
