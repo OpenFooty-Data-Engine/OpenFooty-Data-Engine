@@ -90,18 +90,14 @@ openfooty collect-openfootball-text
 
 The run report preserves repository commit, file URL, retrieval time, parser version and fixture/result counts. The parser leaves missing scores empty and kickoff timezones unspecified. It does not provide the match statistics required by Layer 7. See [Football.TXT qualification](docs/OPENFOOTBALL_TEXT_QUALIFICATION.md).
 
-## Second source: OpenLigaDB (quarantined API observations)
+## Fixture source replacement status — 25 November 2026
 
-The project owner has explicitly expanded the scope to include permitted no-key public APIs. OpenLigaDB is the first API adapter. The original observation adapter remains limited to its seven configured candidate shortcuts. A separate read-only qualification probe now discovers eight available target shortcuts: Premier League, La Liga, Bundesliga, 2. Bundesliga, Champions League, Europa League, Conference League and World Cup 2026. The five new unique target candidates require independent reconciliation before any adapter expansion. The adapter polls documented group change markers and stores provider-native match payloads in `provider_match_observations.csv`, separately from canonical `fixtures.csv` and `results.csv`.
+**OpenLigaDB is retired for new network collection.** Its source switch is OFF. Preserve all previously retained raw observations, provider IDs, hashes and correction overlays unchanged; do not use the manual collector command for new retrieval. The natural 25 November scheduled run confirmed `SKIPPED_SOURCE_SWITCH_OFF` with zero provider requests.
 
-OpenLigaDB is community-entered and does not guarantee accuracy, completeness or timeliness. Every result remains marked `unverified`; no OpenLigaDB observation is promoted into canonical fixtures/results, derived standings, or predictions. Attribution is recorded, and any redistribution of a modified database must comply with ODbL 1.0 share-alike requirements. Team logos and crests are not covered by that licence.
+The direct ESPN public scoreboard is the active replacement candidate and remains **quarantine-only**. The current `main` scheduled run covered five competitions (Premier League, Ligue 1, Primeira Liga, Spanish Segunda and Italian Serie B): 35 date-scoped requests, 59 fixtures and 59 unique provider event IDs. This is a successful collection sample, not full-season or full-lifecycle certification.
 
-The latest probe uses the provider's `resultTypeKind` mapping (HalfTime, After90Minutes, Unknown, AfterExtraTime, AfterPenalties) and records duplicate/conflicting score rows. It found a conflicting Europa League full-time record and unresolved World Cup `Unknown` results; all observations remain probe-only. The combined source matrix currently identifies 15/20 target competitions, not 15 prediction-ready competitions. See [combined target-source coverage](docs/TARGET_SOURCE_COVERAGE_MATRIX_2026-11-18.md) and [OpenLigaDB qualification](docs/OPENLIGADB_QUALIFICATION.md).
+PR [#659](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/659) proposes expanding ESPN to seven competitions by adding Bundesliga and UEFA Champions League. Its bounded official-schedule evidence is 57/57 ordered pairings and 57/57 exact published kickoff instants across the seven sampled competitions. The seven-day request budget is 49, below the 50-request ceiling. The expanded branch is still under CI and documentation review; do not treat the seven-competition schedule as accepted until the first natural scheduled artifact is inspected.
 
-Run manually:
+OpenFootball remains a secondary reference only where fresh and record-accurate. Aggregators and mirrors are not counted as independent upstream origins. Unknown kickoff, lifecycle, identity and result fields remain unknown; no silent correction or imputation is allowed.
 
-```bash
-openfooty collect-openligadb
-```
-
-Use `--force` to refresh every available candidate league. The change-marker state is stored in `data/cache/openligadb_state.json`; retain this cache between scheduled runs so unchanged season payloads are not repeatedly downloaded. See [OpenLigaDB qualification](docs/OPENLIGADB_QUALIFICATION.md) and [Collection Operations](docs/COLLECTION_OPERATIONS.md).
+See [Issue #654](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/issues/654) for the source-replacement acceptance gates and [Layer 4 completion checklist](docs/LAYER4_COMPLETION_CHECKLIST.md) for current status.
