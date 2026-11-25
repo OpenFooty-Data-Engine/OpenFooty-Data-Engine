@@ -3790,7 +3790,12 @@
         "upstream_record_lineage_disclosed": false,
         "record_revision_history_available": false,
         "live_api_requests": 0,
-        "account_or_api_key_created": false
+        "account_or_api_key_created": false,
+        "pr_number": 693,
+        "merge_commit_sha": "187c55e92efdff97975bbe97447feeda60554545",
+        "ci_run_id": 45677216713,
+        "pytest_passed": 878,
+        "ruff_passed": true
       },
       "implementation": {
         "adapter": "src/openfooty/adapters/strikerapi.py",
@@ -3802,7 +3807,9 @@
         "monthly_credit_cap": 500,
         "per_run_credit_cap": 200,
         "canonical_ingestion": false,
-        "status": "IMPLEMENTED_LIVE_CREDENTIAL_PENDING"
+        "status": "MERGED_CI_PASS_LIVE_CREDENTIAL_PENDING",
+        "pr_url": "https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/693",
+        "merge_commit_sha": "187c55e92efdff97975bbe97447feeda60554545"
       },
       "access_restrictions": [
         "API key required in STRIKERAPI_API_KEY GitHub Actions secret; never commit or print it.",
