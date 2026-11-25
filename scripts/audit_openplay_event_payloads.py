@@ -118,6 +118,8 @@ def write_report(report, output_dir: Path) -> None:
         f"- Discrepancy rows: {report.get('discrepancy_rows', 0)}",
         f"- Match rows found: {report.get('match_rows_found', 0)}",
         f"- Event files hash-verified: {len(report.get('event_assets', []))}",
+        f"- Match-table official scores matching independent evidence: {report.get('independent_score_matches', 0)}/{report.get('discrepancy_rows', 0)}",
+        f"- Event-summary scores matching independent official results: {report.get('event_scores_matching_independent_official', 0)}/{report.get('discrepancy_rows', 0)}",
         "", "## Checks", "",
     ]
     lines.extend(f"- {key}: {value}" for key, value in report.get("checks", {}).items())
@@ -126,7 +128,9 @@ def write_report(report, output_dir: Path) -> None:
         lines.extend([
             f"### {row['match_id']} — {row.get('home_team')} vs {row.get('away_team')}",
             f"- Competition/season: {row['comp']} / {row['season']}",
-            f"- Official score: {row['official_score']['home']}-{row['official_score']['away']}",
+            f"- Official score (match table): {row['official_score']['home']}-{row['official_score']['away']}",
+            f"- Independently reconciled official score: {row.get('independent_official_result')}",
+            f"- Independent validation: {row.get('independent_validation_status')}",
             f"- Event-summary score: {row['match_table_event_score']['home']}-{row['match_table_event_score']['away']}",
             f"- Event rows: {row['parquet_event_rows']} / expected {row['match_table_n_events']}",
             f"- Non-shootout goal events: {row['non_shootout_goal_event_count']}",
