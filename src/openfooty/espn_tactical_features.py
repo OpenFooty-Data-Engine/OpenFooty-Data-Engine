@@ -150,6 +150,7 @@ def load_espn_summary_archive(
 
         event_id = str(observation["source_event_id"])
         slug = str(observation["competition_slug"])
+        match_id = f"{slug}:{event_id}"
         kickoff = str(observation["kickoff_utc"])
         retrieved = str(observation["source_retrieved_at_utc"])
         _parse_utc(kickoff, "kickoff_utc")
@@ -158,7 +159,7 @@ def load_espn_summary_archive(
             missing_score_count += 1
 
         history_matches.append({
-            "match_id": event_id,
+            "match_id": match_id,
             "source_id": SOURCE_ID,
             "source_record_id": event_id,
             "record_hash": observation["record_sha256"],
@@ -176,7 +177,7 @@ def load_espn_summary_archive(
 
         for team in observation["teams"]:
             row: dict[str, Any] = {
-                "match_id": event_id,
+                "match_id": match_id,
                 "team_id": str(team["team_id"]),
                 "layer": "feed",
             }
@@ -241,13 +242,14 @@ def normalize_target_fixtures(
             continue
         event_id = str(row.get("source_event_id") or "")
         slug = str(row.get("competition_slug") or "")
+        match_id = f"{slug}:{event_id}"
         home_id = str(row.get("home_team_id") or "")
         away_id = str(row.get("away_team_id") or "")
         if not event_id or not slug or not home_id or not away_id or home_id == away_id:
             raise ValueError("Scheduled ESPN target has incomplete event/team identity")
-        if event_id in seen:
-            raise ValueError(f"Duplicate ESPN target event ID: {event_id}")
-        seen.add(event_id)
+        if match_id in seen:
+            raise ValueError(f"Duplicate ESPN target event ID: {match_id}")
+        seen.add(match_id)
         kickoff = str(row.get("kickoff_utc") or "")
         retrieved = str(row.get("retrieved_at_utc") or "")
         kickoff_dt = _parse_utc(kickoff, "target kickoff_utc")
@@ -255,8 +257,8 @@ def normalize_target_fixtures(
         if retrieved_dt >= kickoff_dt:
             raise ValueError(f"Target fixture {event_id} was retrieved at/after kickoff")
         normalized = {
-            "match_id": event_id,
-            "fixture_id": event_id,
+            "match_id": match_id,
+            "fixture_id": match_id,
             "source_id": SOURCE_ID,
             "source_record_id": event_id,
             "season_id": str(current_season_id),
