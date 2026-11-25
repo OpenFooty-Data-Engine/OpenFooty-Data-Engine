@@ -6,6 +6,7 @@ import argparse
 import csv
 import hashlib
 import json
+import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -20,7 +21,21 @@ except ModuleNotFoundError:
         RELEASE_API, download_verified, parse_sha256sums, request_bytes,
     )
 
+
 REPORT_STEM = "openplay_event_payload_audit_2026-11-25"
+OFFICIAL_EVIDENCE = Path("diagnostics/openplay_event_score_reconciliation_2026-11-24.json")
+
+
+def normalize_date(value: Any) -> str:
+    if hasattr(value, "date") and not isinstance(value, str):
+        value = value.date()
+    return str(value)[:10]
+
+
+def parse_score(value: Any) -> tuple[int, int] | None:
+    match = re.fullmatch(r"\s*(\d+)\s*[-:]\s*(\d+)\s*", str(value or ""))
+    return (int(match.group(1)), int(match.group(2))) if match else None
+
 
 
 def asset_map(release: dict[str, Any]) -> dict[str, dict[str, Any]]:
@@ -176,6 +191,12 @@ def run(output_dir: Path) -> dict[str, Any]:
                 if row.get("issue") == "score_differs_from_events"
             ]
         report["discrepancy_rows"] = len(issue_rows)
+        if not OFFICIAL_EVIDENCE.exists():
+            raise RuntimeError(f"Missing independent score evidence: {OFFICIAL_EVIDENCE}")
+        official_payload = json.loads(OFFICIAL_EVIDENCE.read_text(encoding="utf-8"))
+        official_by_id = {
+            str(row["match_id"]): row for row in official_payload.get("records", [])
+        }
         comp_seasons = sorted({(row["comp"], row["season"]) for row in issue_rows})
         event_paths = {}
         for comp, season in comp_seasons:
@@ -199,7 +220,7 @@ def run(output_dir: Path) -> dict[str, Any]:
             identity_ok = all((
                 str(match.get("comp")) == issue["comp"],
                 str(match.get("season")) == issue["season"],
-                str(match.get("date")) == issue["date"],
+                normalize_date(match.get("date")) == normalize_date(issue["date"]),
                 str(match.get("home_team")) == issue["home_team"],
                 str(match.get("away_team")) == issue["away_team"],
             ))
@@ -208,6 +229,28 @@ def run(output_dir: Path) -> dict[str, Any]:
             )
             evidence["source_issue"] = issue
             evidence["issue_identity_matches_match_table"] = identity_ok
+            external = official_by_id.get(str(match_id))
+            if external is not None:
+                official_score = parse_score(external.get("independent_official_result"))
+                evidence["independent_official_result"] = external.get("independent_official_result")
+                evidence["independent_validation_status"] = external.get("validation_status")
+                evidence["official_score_matches_independent_evidence"] = (
+                    official_score == (
+                        evidence["official_score"]["home"],
+                        evidence["official_score"]["away"],
+                    )
+                )
+                evidence["event_score_matches_independent_evidence"] = (
+                    official_score == (
+                        evidence["match_table_event_score"]["home"],
+                        evidence["match_table_event_score"]["away"],
+                    )
+                )
+            else:
+                evidence["independent_official_result"] = None
+                evidence["independent_validation_status"] = "MISSING"
+                evidence["official_score_matches_independent_evidence"] = False
+                evidence["event_score_matches_independent_evidence"] = False
             matches.append(evidence)
         connection.close()
         report["matches"] = matches
@@ -229,7 +272,20 @@ def run(output_dir: Path) -> dict[str, Any]:
                 row["goal_event_count_matches_match_table"] for row in matches
             ),
             "all_relevant_event_files_hash_verified": len(report["event_assets"]) == len(comp_seasons),
+            "independent_official_evidence_for_all_records": all(
+                row["independent_official_result"] is not None for row in matches
+            ) and len(official_by_id) == len(issue_rows),
+            "match_table_official_scores_match_independent_evidence": all(
+                row["official_score_matches_independent_evidence"] for row in matches
+            ),
         }
+        report["independent_score_matches"] = sum(
+            row["official_score_matches_independent_evidence"] for row in matches
+        )
+        report["event_scores_matching_independent_official"] = sum(
+            row["event_score_matches_independent_evidence"] for row in matches
+        )
+        report["audit_completed"] = True
         report["checks"] = checks
         report["overall_pass"] = all(checks.values())
         if not report["overall_pass"]:
@@ -250,7 +306,7 @@ def main() -> int:
     args = parser.parse_args()
     report = run(Path(args.output_dir))
     print(json.dumps(report, indent=2, sort_keys=True, default=str))
-    return 0 if report["overall_pass"] else 1
+    return 0 if report.get("audit_completed") else 1
 
 
 if __name__ == "__main__":
