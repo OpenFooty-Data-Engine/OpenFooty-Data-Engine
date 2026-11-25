@@ -21,7 +21,8 @@ permissions:
 
 jobs:
   collect:
-    runs-on: ubuntu-latest
+    # Reuse the verified Blacksmith runner configuration; fall back to GitHub-hosted Ubuntu if unset.
+    runs-on: ${{ fromJSON(vars.OPENFOOTY_RUNNER_LABELS || '["ubuntu-latest"]') }}
     timeout-minutes: 10
     steps:
       - name: Checkout
@@ -46,6 +47,7 @@ jobs:
           fi
 
       - name: Collect qualified ESPN fixtures to quarantine
+        id: collect
         env:
           START_DATE_INPUT: ${{ inputs.start_date }}
           DAYS_INPUT: ${{ inputs.days }}
@@ -64,10 +66,94 @@ jobs:
           fi
           python -m openfooty.adapters.espn "${ARGS[@]}"
 
-      - name: Upload quarantine report
+      - name: Build GitHub-readable ESPN run report
+        if: always() && steps.collect.outcome == 'success'
+        env:
+          COMMIT_SHA: ${{ github.sha }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+          EVENT_NAME: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref }}
+          RUNNER_NAME: ${{ runner.name }}
+          RUNNER_OS: ${{ runner.os }}
+          JOB_STATUS: ${{ job.status }}
+          COLLECT_OUTCOME: ${{ steps.collect.outcome }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import platform
+          from pathlib import Path
+
+          report_path = Path("data/quarantine/espn/espn_fixtures.json")
+          report = json.loads(report_path.read_text(encoding="utf-8"))
+          diff = report.get("snapshot_diff") or {}
+          metadata = {
+              "schema_version": 1,
+              "workflow": os.environ.get("GITHUB_WORKFLOW"),
+              "run_id": os.environ["RUN_ID"],
+              "run_attempt": int(os.environ["RUN_ATTEMPT"]),
+              "commit_sha": os.environ["COMMIT_SHA"],
+              "event": os.environ["EVENT_NAME"],
+              "ref": os.environ["REF_NAME"],
+              "runner": {
+                  "name": os.environ["RUNNER_NAME"],
+                  "os": os.environ["RUNNER_OS"],
+              },
+              "python_version": platform.python_version(),
+              "job_status": os.environ["JOB_STATUS"],
+              "collection_outcome": os.environ["COLLECT_OUTCOME"],
+              "overall_pass": (
+                  os.environ["JOB_STATUS"] == "success"
+                  and os.environ["COLLECT_OUTCOME"] == "success"
+              ),
+              "report_file": "espn_fixtures.json",
+              "generated_at_utc": report.get("generated_at_utc"),
+          }
+          output_dir = report_path.parent
+          (output_dir / "espn_workflow_run.json").write_text(
+              json.dumps(metadata, indent=2) + chr(10), encoding="utf-8"
+          )
+          lines = [
+              "# ESPN Layer 4 quarantine collection",
+              "",
+              f"- **Overall:** {'PASS' if metadata['overall_pass'] else 'FAIL'}",
+              f"- Run: `{metadata['run_id']}` (attempt {metadata['run_attempt']})",
+              f"- Commit: `{metadata['commit_sha']}`",
+              f"- Runner: `{metadata['runner']['name']}` ({metadata['runner']['os']})",
+              f"- Python: `{metadata['python_version']}`",
+              f"- Generated: `{report.get('generated_at_utc')}`",
+              f"- Season: `{report.get('season')}`",
+              f"- Window: `{report.get('window', {}).get('start_date')}` for "
+              f"`{report.get('window', {}).get('days')}` day(s)",
+              f"- Competitions: {report.get('competition_count')}",
+              f"- Requests: {report.get('request_count')}",
+              f"- Fixtures: {report.get('fixture_count')}",
+              f"- Unique provider event IDs: {report.get('unique_source_event_ids')}",
+              f"- Snapshot baseline: `{diff.get('baseline')}`",
+              f"- Snapshot changes: `{json.dumps(diff.get('counts', {}), sort_keys=True)}`",
+              f"- Status counts: `{json.dumps(report.get('status_counts', {}), sort_keys=True)}`",
+              "- Storage boundary: `quarantine_only`",
+              "- Canonical ingestion, training and prediction use: **false**",
+              "",
+              "The full fixture-level evidence is in `espn_fixtures.json`; "
+              "run metadata is in `espn_workflow_run.json`.",
+          ]
+          summary = chr(10).join(lines) + chr(10)
+          (output_dir / "espn_fixtures.md").write_text(summary, encoding="utf-8")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as handle:
+              handle.write(summary)
+          print(json.dumps(metadata, indent=2))
+          PY
+
+      - name: Upload ESPN quarantine evidence and run report
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: espn-layer4-fixtures-${{ github.run_id }}
-          path: data/quarantine/espn/espn_fixtures.json
-          if-no-files-found: error
-          retention-days: 7
+          name: espn-layer4-fixtures-${{ github.run_id }}-attempt-${{ github.run_attempt }}
+          path: |
+            data/quarantine/espn/espn_fixtures.json
+            data/quarantine/espn/espn_fixtures.md
+            data/quarantine/espn/espn_workflow_run.json
+          if-no-files-found: warn
+          retention-days: 90
