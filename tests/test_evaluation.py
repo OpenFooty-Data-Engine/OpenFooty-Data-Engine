@@ -126,6 +126,13 @@ def test_feature_record_created_after_kickoff_is_rejected():
         _report([prediction])
 
 
+def test_feature_record_generated_after_prediction_is_rejected():
+    prediction = _prediction(1)
+    prediction["feature_record_generated_at_utc"] = "2026-11-09T10:01:00Z"
+    with pytest.raises(ValueError, match="feature record generated after the prediction"):
+        _report([prediction])
+
+
 def test_result_observed_before_kickoff_is_rejected():
     prediction = _prediction(1)
     prediction["actual_result"]["result_observed_at_utc"] = "2026-11-10T14:59:00Z"
