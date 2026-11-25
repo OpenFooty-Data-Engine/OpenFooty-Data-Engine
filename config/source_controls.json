@@ -1412,6 +1412,75 @@
         "redistribution": false,
         "commercial_use": false
       }
+    },
+    "strikerapi": {
+      "enabled": true,
+      "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
+      "notes": "StrikerAPI Free is enabled for manual, bounded qualification only. The free tier documents 500 credits/month without a card; each list_games request costs two credits. The adapter queries 12 provider league enums overlapping the current 20-target registry, retains raw response pages and hashes, and reserves credits in a persisted monthly ledger before each call. Provider documentation describes fixtures/results as available and lineups/box scores and match events as partial. Per-record upstream lineage and revision history are not disclosed. This is an aggregator and is not counted as independent corroboration. No account/key is stored in the repository; workflow reads STRIKERAPI_API_KEY only from GitHub Actions secrets. No canonical ingestion, training or prediction is enabled by the qualification adapter.",
+      "status": "QUARANTINE_ONLY",
+      "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. No per-source lifecycle or permission label blocks private use. Source switches gate new network retrieval only; record-level identity, freshness, completeness, lifecycle, leakage and feature-quality checks determine usable data. Do not bypass authentication or technical access controls. Public redistribution and commercial use remain separate.",
+      "source_register": {
+        "source_family": "StrikerAPI soccer data API",
+        "publisher_operator": "StrikerAPI",
+        "canonical_source_url": "https://strikerapi.com/docs/atlas",
+        "data_categories": [
+          "fixtures",
+          "results",
+          "lineups",
+          "player_match_statistics",
+          "team_match_statistics",
+          "match_events",
+          "shots",
+          "shot_locations",
+          "xg",
+          "standings",
+          "ratings"
+        ],
+        "competitions_covered": [
+          "Premier League",
+          "Championship",
+          "La Liga",
+          "Serie A",
+          "Bundesliga",
+          "Ligue 1",
+          "UEFA Champions League",
+          "UEFA Europa League",
+          "UEFA Conference League",
+          "Eredivisie",
+          "Primeira Liga",
+          "Scottish Premiership"
+        ],
+        "access_method": "Documented REST POST API with account API key in x-api-key header; Free plan is 500 credits/month with no card. Qualification uses list_games only.",
+        "public_access_evidence": [
+          "https://strikerapi.com/docs/list-games",
+          "https://strikerapi.com/docs/atlas",
+          "https://strikerapi.com/docs/timing-and-rights"
+        ],
+        "retrieval_date": "2026-11-25",
+        "reviewer": null,
+        "review_date": "2026-11-25",
+        "next_review_trigger": "After the owner adds STRIKERAPI_API_KEY as a GitHub Actions secret and runs the bounded qualification workflow: inspect raw hashes, pagination, fixture identity, UTC kickoff, result status and score agreement across the 12 target leagues. Do not count StrikerAPI as independent corroboration because record-level upstream lineage is undisclosed.",
+        "raw_evidence_location": "Pending first live qualification artifact",
+        "retrieval_timestamp_utc": null,
+        "payload_sha256": null
+      },
+      "model_readiness": {
+        "training": false,
+        "prediction": false
+      },
+      "activity_permissions": {
+        "discovery": true,
+        "technical_evaluation": true,
+        "quarantine_retention": true,
+        "collection_retention": true,
+        "canonical_ingestion": true,
+        "analytics": true,
+        "training": true,
+        "evaluation": true,
+        "prediction": true,
+        "redistribution": false,
+        "commercial_use": false
+      }
     }
   },
   "global": {
