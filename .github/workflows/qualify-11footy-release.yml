@@ -70,7 +70,7 @@ jobs:
           PY
 
       - name: Re-parse retained 11footy release artifact offline within two-season scope
-        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && env.GITHUB_ACTIONS == 'true'
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && startsWith(runner.name, 'blacksmith-')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
