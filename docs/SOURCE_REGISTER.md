@@ -1013,3 +1013,18 @@ First-party references reviewed:
 - https://sportscore.com/developers/
 - https://sportscore.com/developers/api/
 - https://sportscore.com/developers/terms/
+
+
+## 25 November 2026 — StrikerAPI Free qualification implementation
+
+The project owner authorized use of StrikerAPI's free tier. The source is registered as enabled for manual, bounded qualification only; no paid plan, wallet, or scheduled collection is configured.
+
+- Official docs: https://strikerapi.com/docs/list-games, https://strikerapi.com/docs/atlas, https://strikerapi.com/docs/timing-and-rights
+- Free tier: 500 credits/month, no card; `list_games` costs 2 credits per request.
+- The adapter queries 12 provider league enums that overlap the current 20-target registry, covering a 30-day completed-results window and a 30-day upcoming-fixture window. Expected initial usage is 48 credits before pagination.
+- Raw response pages are retained with SHA-256 hashes, request parameters, retrieval time, provider-native game/team IDs, ordered teams, status, scores and kickoff fields. Missing/invalid timestamps remain unknown.
+- A persisted monthly credit ledger reserves credits before each call; the manual workflow is capped at 500 credits/month and 200 credits/run and serialized to prevent parallel budget races.
+- The adapter writes qualification evidence only. It does not write canonical fixtures/results, training inputs or predictions.
+- StrikerAPI does not disclose per-record upstream lineage or record revision history. Treat it as an aggregator, not independent corroboration. Match statistics/lineups/events are documented as partial and will require a separate field-by-field qualification.
+- **Live status:** no account or key has yet been created/configured and no provider request has been sent. The first live qualification run remains pending the `STRIKERAPI_API_KEY` GitHub Actions secret.
+
