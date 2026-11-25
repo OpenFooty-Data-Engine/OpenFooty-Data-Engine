@@ -18,6 +18,7 @@ def _match(
     season="2026-27",
     competition="premier-league",
     status="played",
+    retrieved_at="2026-11-25T12:00:00Z",
 ):
     return {
         "match_id": str(match_id),
@@ -25,7 +26,7 @@ def _match(
         "source_record_id": str(match_id),
         "record_hash": f"sha256-{match_id}",
         "source_url": "https://example.test/matches.json",
-        "retrieved_at_utc": "2026-11-25T12:00:00Z",
+        "retrieved_at_utc": retrieved_at,
         "season_id": season,
         "competition_id": competition,
         "home_team_id": home,
@@ -108,6 +109,10 @@ def test_same_kickoff_future_and_incomplete_rows_never_enter_history():
         _match("future", "2026-11-26T18:00:00Z", "A", "D", 9, 0),
         _match("scheduled-past", "2026-11-10T18:00:00Z", "A", "E", None, None, status="scheduled"),
         _match("played-no-score", "2026-11-11T18:00:00Z", "A", "F", None, None),
+        _match(
+            "retrieved-late", "2026-11-10T18:00:00Z", "A", "late-source", 3, 0,
+            retrieved_at="2026-11-25T20:00:00Z",
+        ),
         _match("older-season", "2024-11-10T18:00:00Z", "A", "G", 9, 0, season="2024-25"),
         _match("other-competition", "2026-11-12T18:00:00Z", "A", "H", 9, 0, season="2025-26", competition="cup"),
     ])
@@ -122,13 +127,16 @@ def test_same_kickoff_future_and_incomplete_rows_never_enter_history():
     assert "future" not in ids
     assert "scheduled-past" not in ids
     assert "played-no-score" not in ids
+    assert "retrieved-late" not in ids
     assert "older-season" not in ids
     assert "other-competition" not in ids
     excluded = home["excluded_history_counts"]
     assert excluded["not_prior"] == 2
     assert excluded["not_completed"] == 1
     assert excluded["missing_score"] == 1
+    assert excluded["retrieved_after_target"] == 1
     assert excluded["out_of_scope_season"] == 1
+    assert "SOURCE_RECORD_RETRIEVED_AFTER_TARGET_KICKOFF_EXCLUDED" in home["quality_flags"]
     assert excluded["other_competition"] == 1
 
 
@@ -255,3 +263,23 @@ def test_target_fixture_cannot_also_appear_in_history():
             current_season_id="2026-27",
             previous_season_id="2025-26",
         )
+
+def test_older_season_rows_are_excluded_without_requiring_active_feature_timestamps():
+    older = _match(
+        "old-opaque", "2024-10-01T15:00:00Z", "A", "old-team", 2, 0,
+        season="2024-25",
+    )
+    older["kickoff_utc"] = "2024-10-01T15:00:00"
+    older.pop("record_hash")
+    older.pop("source_url")
+    older.pop("retrieved_at_utc")
+    result = build_pre_match_team_features(
+        [older], [_target()],
+        current_season_id="2026-27",
+        previous_season_id="2025-26",
+    )[0]
+    home = result["home_team"]
+    assert home["history"]["used_match_count"] == 0
+    assert home["excluded_history_counts"]["out_of_scope_season"] == 1
+    assert home["history"]["weighted_features"] is None
+
