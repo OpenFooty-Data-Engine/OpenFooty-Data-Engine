@@ -312,7 +312,7 @@ def parse_archive(
         "missing_critical_fields": dict(missing),
         "status_counts": dict(status_counts),
         "current_season_epl": {
-            "season_id": "270",
+            "season_id": current_season_id,
             "rows": current_season_rows,
             "status_counts": dict(current_season_status),
             "future_scheduled_rows": future_rows,
