@@ -189,3 +189,15 @@ def test_fetch_summary_does_not_bypass_forbidden_access(monkeypatch):
             sleeper=lambda _seconds: None,
         )
     assert len(calls) == 1
+
+
+def test_rebuild_metric_coverage_reports_per_competition(tmp_path):
+    index = adapter.load_archive_index(tmp_path)
+    f = fixture()
+    obs = observation()
+    adapter.apply_observation(tmp_path, index, f, obs)
+    coverage = adapter.rebuild_metric_coverage(tmp_path, index)
+    assert coverage["eng.1"]["team_rows"] == 2
+    assert coverage["eng.1"]["missing_core_metric_team_rows"] == 0
+    assert coverage["eng.1"]["metrics"]["possessionPct"] == 2
+    assert coverage["eng.1"]["metrics"]["totalShots"] == 2
