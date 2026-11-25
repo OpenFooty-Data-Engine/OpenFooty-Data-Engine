@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_current_season_scope_is_explicit_and_disallows_historical_imports():
+def test_two_season_scope_is_explicit_and_excludes_older_seasons():
     scope = json.loads((ROOT / "config" / "season_scope.json").read_text())
     assert scope["current_season"] == {
         "id": "2026-27", "label": "2026/27", "start_year": 2026, "end_year": 2027
@@ -13,6 +13,10 @@ def test_current_season_scope_is_explicit_and_disallows_historical_imports():
     assert scope["policy"]["only_current_season"] is True
     assert scope["policy"]["import_historical_seasons"] is False
     assert scope["policy"]["keep_historical_catalogue_metadata_only"] is True
+    assert scope["policy"]["previous_season_for_features"] is True
+    assert scope["policy"]["maximum_active_seasons"] == 2
+    assert scope["policy"]["previous_season_prediction_fixture_requests"] is False
+    assert "Do not retrieve or expand" in scope["policy"]["older_seasons"]
 
 
 def test_openfootball_json_and_text_catalogues_only_configure_2026_27():
