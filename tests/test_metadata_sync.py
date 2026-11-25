@@ -38,7 +38,7 @@ def sample_report():
     }
 
 
-def test_sync_run_report_writes_only_operational_metadata(monkeypatch, sample_report):
+def _capture_sync(monkeypatch):
     calls = {}
 
     def record_run(**kwargs):
@@ -50,7 +50,11 @@ def test_sync_run_report_writes_only_operational_metadata(monkeypatch, sample_re
 
     monkeypatch.setattr(metadata_sync.metadata_db, "record_collection_run", record_run)
     monkeypatch.setattr(metadata_sync.metadata_db, "record_diagnostic_report", record_report)
+    return calls
 
+
+def test_sync_run_report_writes_only_operational_metadata(monkeypatch, sample_report):
+    calls = _capture_sync(monkeypatch)
     result = metadata_sync.sync_run_report(
         sample_report, storage_uri="https://github.com/example/reports/run_12345.json"
     )
@@ -67,6 +71,39 @@ def test_sync_run_report_writes_only_operational_metadata(monkeypatch, sample_re
     assert calls["report"]["report_type"] == "collection_run"
     assert calls["report"]["storage_uri"].endswith("run_12345.json")
     assert calls["report"]["payload"] == sample_report
+
+
+def test_sync_run_report_uses_finish_boundary_when_start_is_missing(monkeypatch, sample_report):
+    calls = _capture_sync(monkeypatch)
+    sample_report["run"]["started_at_utc"] = None
+    sample_report["run"]["finished_at_utc"] = "2026-11-23T11:59:59.999990+00:00"
+    sample_report["generated_at_utc"] = "2026-11-23T12:00:00+00:00"
+
+    metadata_sync.sync_run_report(sample_report)
+
+    assert calls["run"]["started_at"] == "2026-11-23T11:59:59.999990+00:00"
+    assert calls["run"]["finished_at"] == "2026-11-23T11:59:59.999990+00:00"
+    assert calls["run"]["metrics"]["reported_started_at_utc"] is None
+    assert calls["run"]["metrics"]["timestamp_quality"] == (
+        "start_missing_started_at_uses_finish_boundary"
+    )
+
+
+def test_sync_run_report_does_not_persist_reversed_timestamp_interval(monkeypatch, sample_report):
+    calls = _capture_sync(monkeypatch)
+    sample_report["run"]["started_at_utc"] = "2026-11-23T12:00:00+00:00"
+    sample_report["run"]["finished_at_utc"] = "2026-11-23T11:59:59+00:00"
+
+    metadata_sync.sync_run_report(sample_report)
+
+    assert calls["run"]["started_at"] == "2026-11-23T12:00:00+00:00"
+    assert calls["run"]["finished_at"] is None
+    assert calls["run"]["metrics"]["reported_finished_at_utc"] == (
+        "2026-11-23T11:59:59+00:00"
+    )
+    assert calls["run"]["metrics"]["timestamp_quality"] == (
+        "reported_finish_precedes_start_finish_not_persisted"
+    )
 
 
 def test_sync_run_report_is_idempotent_for_same_workflow_attempt(monkeypatch, sample_report):
