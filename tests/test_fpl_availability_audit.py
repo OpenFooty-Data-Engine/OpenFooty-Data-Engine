@@ -32,6 +32,7 @@ def test_build_report_emits_only_aggregate_team_availability():
             {
                 "id": 101,
                 "team": 1,
+                "element_type": 1,
                 "status": "i",
                 "chance_of_playing_this_round": 0,
                 "chance_of_playing_next_round": 25,
@@ -42,6 +43,7 @@ def test_build_report_emits_only_aggregate_team_availability():
             {
                 "id": 102,
                 "team": 1,
+                "element_type": 3,
                 "status": "a",
                 "chance_of_playing_this_round": None,
                 "chance_of_playing_next_round": None,
@@ -57,6 +59,14 @@ def test_build_report_emits_only_aggregate_team_availability():
     assert report["player_record_count"] == 2
     assert report["unique_player_id_count"] == 2
     assert report["teams"][0]["status_counts"] == {"i": 1, "a": 1}
+    assert report["teams"][0]["position_status_counts"] == {
+        "1": {"i": 1},
+        "3": {"a": 1},
+    }
+    assert report["teams"][0]["position_chance_next_round_counts"] == {
+        "1": {"25": 1},
+        "3": {"null": 1},
+    }
     assert report["teams"][0]["chance_next_round_counts"] == {"25": 1, "null": 1}
     assert report["teams"][0]["latest_news_added_utc"] == "2026-11-24T10:00:00Z"
     rendered = str(report)
@@ -94,6 +104,7 @@ def test_build_report_passes_complete_twenty_team_snapshot():
         {
             "id": team_id,
             "team": team_id,
+            "element_type": 1,
             "status": "a",
             "chance_of_playing_this_round": None,
             "chance_of_playing_next_round": None,
@@ -115,3 +126,19 @@ def test_build_report_passes_complete_twenty_team_snapshot():
     assert report["team_count"] == 20
     assert report["player_record_count"] == 20
     assert report["missing_news_timestamp_count"] == 20
+
+
+
+def test_build_report_fails_when_position_type_is_missing():
+    payload = {
+        "teams": [{"id": 1, "name": "Example FC"}],
+        "events": [{"id": 12, "name": "Gameweek 12", "deadline_time": "2026-11-27T18:30:00Z"}],
+        "elements": [{"id": 101, "team": 1, "status": "a"}],
+    }
+    report = build_report(
+        payload,
+        b"{}",
+        datetime(2026, 11, 25, 12, 0, tzinfo=timezone.utc),
+    )
+    assert report["overall_pass"] is False
+    assert report["teams"][0]["missing_position_count"] == 1
