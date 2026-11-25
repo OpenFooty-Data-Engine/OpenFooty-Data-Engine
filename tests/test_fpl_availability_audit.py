@@ -23,7 +23,11 @@ def test_optional_chance_preserves_null_and_rejects_unknown_values():
 def test_build_report_emits_only_aggregate_team_availability():
     payload = {
         "teams": [{"id": 1, "name": "Example FC"}],
-        "events": [{"id": 12, "name": "Gameweek 12", "deadline_time": "2026-11-27T18:30:00Z"}],
+        "events": [{
+            "id": 12,
+            "name": "Gameweek 12",
+            "deadline_time": "2026-11-27T18:30:00Z",
+        }],
         "elements": [
             {
                 "id": 101,
@@ -64,7 +68,11 @@ def test_build_report_emits_only_aggregate_team_availability():
 def test_build_report_flags_unknown_status_and_duplicate_player_ids():
     payload = {
         "teams": [{"id": 1, "name": "Example FC"}],
-        "events": [],
+        "events": [{
+            "id": 12,
+            "name": "Gameweek 12",
+            "deadline_time": "2026-11-27T18:30:00Z",
+        }],
         "elements": [
             {"id": 1, "team": 1, "status": "x"},
             {"id": 1, "team": 1, "status": "a"},
