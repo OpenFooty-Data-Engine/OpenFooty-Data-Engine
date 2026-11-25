@@ -116,6 +116,8 @@ def write_report(report, output_dir: Path) -> None:
         f"- Discrepancy rows: {report.get('discrepancy_rows', 0)}",
         f"- Match rows found: {report.get('match_rows_found', 0)}",
         f"- Event files hash-verified: {len(report.get('event_assets', []))}",
+        f"- Source score-mismatch flags: {report.get('source_score_mismatch_flags', 0)}",
+        f"- Event-summary scores differing from match scores: {report.get('event_summary_score_differs_from_match_score', 0)}",
         "", "## Checks", "",
     ]
     lines.extend(f"- {key}: {value}" for key, value in report.get("checks", {}).items())
