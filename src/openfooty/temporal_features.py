@@ -367,7 +367,15 @@ def build_pre_match_team_features(
         if source_key in seen_ids:
             raise ValueError(f"Duplicate source match ID: {source_key}")
         seen_ids.add(source_key)
-        if not match["out_of_scope"]:
+        # Scheduled/future fixture rows can coexist in a source archive with
+        # completed history. Only completed, scored records belong to the
+        # historical identity set used to detect a target/history collision.
+        if (
+            not match["out_of_scope"]
+            and match["status"] in COMPLETED_STATUSES
+            and match["home_goals"] is not None
+            and match["away_goals"] is not None
+        ):
             natural_key = (
                 match["competition_id"], match["season_id"], match["kickoff_utc_text"],
                 match["home_team_id"], match["away_team_id"],
