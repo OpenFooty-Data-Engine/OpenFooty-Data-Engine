@@ -3731,7 +3731,7 @@
         "enabled": true,
         "status": "QUARANTINE_ONLY",
         "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
-        "approved_use_scope": "Public accessibility = blanket permission for private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. Source switches gate new retrieval; record-level quality determines usable rows. Public redistribution and commercial use remain separate.",
+        "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. No per-source lifecycle or permission label blocks private use. Source switches gate new network retrieval only; record-level identity, freshness, completeness, lifecycle, leakage and feature-quality checks determine usable data. Do not bypass authentication or technical access controls. Public redistribution and commercial use remain separate.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
