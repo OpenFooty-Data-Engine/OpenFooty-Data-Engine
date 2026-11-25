@@ -9,6 +9,8 @@
 - Next natural run is scheduled Monday/Thursday EAT at 01:40 (Sunday/Wednesday 22:40 UTC). Verify actual run and artifact; do not manually dispatch as acceptance evidence.
 
 ## 26 November 2026 — latest priority progress
+- **Completed-score cross-check:** 139 completed results matched between Open-matchday and the separate OpenFootball/Football.TXT dataset across five competitions; 139/139 full-time scores agreed. The matched Open-matchday result rows expose per-row source tags (110 fixturedl, 29 openligadb). OpenFootball's files were last committed 22 September, and 102 OpenFootball completed rows did not match under the strict key and remain unresolved. This is historical consistency evidence, not live freshness or complete upstream independence.
+
 - **Official fixture reconciliation:** PR research branch now records 47 upcoming fixtures across five competitions matched against official Premier League, DFB, Ligue 1, Liga Portugal and LALIGA schedules. All 47 ordered pairings and official kickoff instants matched. The publisher's fixed UTC+1 clock is consistent in this sample: 28 rows equal official CET local time; 19 rows are one hour ahead of official GMT/WET. A separate correction overlay preserves raw source values and records verified UTC instants. This is a bounded overlay only; no source-wide promotion or model activation.
 
 
