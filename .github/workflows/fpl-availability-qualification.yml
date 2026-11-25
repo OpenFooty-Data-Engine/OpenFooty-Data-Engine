@@ -52,7 +52,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: fpl-availability-audit-\${{ github.run_id }}-attempt-\${{ github.run_attempt }}
+          name: fpl-availability-audit-${{ github.run_id }}-attempt-${{ github.run_attempt }}
           path: |
             diagnostics/fpl_availability_audit_*.json
             diagnostics/fpl_availability_audit_*.md
