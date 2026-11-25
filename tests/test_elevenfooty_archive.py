@@ -84,7 +84,7 @@ def _row(
 ) -> dict[str, str]:
     return {
         "match_id": match_id,
-        "season_id": "270",
+        "season_id": season_id,
         "competition_code": "PL",
         "kickoff_utc": kickoff,
         "kickoff_precision": "minute",
