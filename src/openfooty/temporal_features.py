@@ -170,6 +170,7 @@ def _team_match_view(match: dict[str, Any], team_id: str) -> dict[str, Any]:
         "source_record_id": match["source_record_id"],
         "record_hash": match["record_hash"],
         "source_url": match["source_url"],
+        "retrieved_at_utc": match["retrieved_at_utc"],
     }
 
 
