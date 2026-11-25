@@ -54,15 +54,17 @@ def test_daily_collection_runs_at_0140_eat_via_utc_cron() -> None:
     assert "  workflow_dispatch:" in text
 
 
-def test_all_scheduled_collection_and_quarantine_jobs_use_0140_eat() -> None:
-    daily = (
+def test_all_scheduled_collection_and_quarantine_jobs_use_configured_eat_times() -> None:
+    daily_at_0140 = (
         "collect-football-data.yml",
         "collect-sportsevents24-saudi-quarantine.yml",
         "layer4-spl-fantasy-mirror-quarantine.yml",
-        "layer4-espn-fixture-quarantine.yml",
     )
-    for filename in daily:
+    for filename in daily_at_0140:
         assert 'cron: "40 22 * * *"' in _workflow(filename), filename
+
+    espn = _workflow("layer4-espn-fixture-quarantine.yml")
+    assert 'cron: "30 20 * * *"' in espn
 
     football_txt = _workflow("football_txt_qualification.yml")
     assert 'cron: "40 22 * * 0"' in football_txt
