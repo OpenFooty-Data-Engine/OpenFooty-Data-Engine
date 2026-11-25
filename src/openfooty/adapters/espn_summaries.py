@@ -379,6 +379,35 @@ def apply_observation(
     return "revision"
 
 
+def rebuild_metric_coverage(
+    archive_dir: Path, index: dict[str, Any]
+) -> dict[str, Any]:
+    coverage: dict[str, dict[str, Any]] = {}
+    for key, entry in index["observations"].items():
+        relative_path = entry.get("latest_revision_path") or entry["path"]
+        observation_path = archive_dir / relative_path
+        observation = json.loads(observation_path.read_text(encoding="utf-8"))
+        slug = str(entry["competition_slug"])
+        bucket = coverage.setdefault(
+            slug,
+            {"team_rows": 0, "missing_core_metric_team_rows": 0, "metrics": {}},
+        )
+        for team in observation.get("teams", []):
+            bucket["team_rows"] += 1
+            if team.get("missing_core_metrics"):
+                bucket["missing_core_metric_team_rows"] += 1
+            for metric in team.get("metrics", {}):
+                bucket["metrics"][metric] = bucket["metrics"].get(metric, 0) + 1
+    return {
+        slug: {
+            "team_rows": item["team_rows"],
+            "missing_core_metric_team_rows": item["missing_core_metric_team_rows"],
+            "metrics": dict(sorted(item["metrics"].items())),
+        }
+        for slug, item in sorted(coverage.items())
+    }
+
+
 def _should_recheck(
     fixture: dict[str, Any],
     entry: dict[str, Any],
@@ -462,6 +491,8 @@ def collect_summaries(
 
     if attempts:
         index["updated_at_utc"] = iso_utc(now)
+    index["metric_coverage_by_competition"] = rebuild_metric_coverage(archive, index)
+    if attempts or index.get("metric_coverage_by_competition"):
         _write_json(archive / "archive_index.json", index)
 
     report = {
@@ -483,6 +514,7 @@ def collect_summaries(
         "deferred_candidate_count": max(0, len(candidates) - len(selected)),
         "archive_observation_count": len(index["observations"]),
         "archive_revision_count": sum(len(items) for items in index["revisions"].values()),
+        "metric_coverage_by_competition": index.get("metric_coverage_by_competition", {}),
         "errors": errors,
         "source_permissions": source_permission_snapshot(SOURCE_ID, path=control_path),
         "canonical_ingestion": False,
@@ -515,6 +547,17 @@ def collect_summaries(
         "",
         report["data_boundary"],
     ]
+    if report["metric_coverage_by_competition"]:
+        lines.extend(["", "## Metric coverage by competition", ""])
+        for slug, coverage in report["metric_coverage_by_competition"].items():
+            lines.append(
+                f"### {slug}: {coverage['team_rows']} team rows; "
+                f"{coverage['missing_core_metric_team_rows']} with missing core metrics"
+            )
+            lines.extend(
+                f"- {metric}: {count}/{coverage['team_rows']}"
+                for metric, count in coverage["metrics"].items()
+            )
     if errors:
         lines.extend(["", "## Errors", ""])
         lines.extend(f"- {error}" for error in errors)
