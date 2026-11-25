@@ -257,7 +257,7 @@ def _query_games(
     raw_dir: Path,
     retrieved_at_utc: str,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    all_games: list[dict[str, Any]] = []
+    game_rows: list[tuple[dict[str, Any], dict[str, Any]]] = []
     page_evidence: list[dict[str, Any]] = []
     offset = 0
     for page_number in range(MAX_PAGES_PER_QUERY):
@@ -278,9 +278,7 @@ def _query_games(
         games = data.get("games")
         if not isinstance(games, list):
             raise ValueError(f"StrikerAPI list_games returned no games array for {league}/{status}")
-        all_games.extend(games)
-        next_offset = data.get("next_offset")
-        page_evidence.append({
+        page = {
             "league": league,
             "status": status,
             "request_params": params,
@@ -290,8 +288,11 @@ def _query_games(
             "raw_payload_path": str(raw_path),
             "returned_count": len(games),
             "reported_count": data.get("count"),
-            "next_offset": next_offset,
-        })
+            "next_offset": data.get("next_offset"),
+        }
+        page_evidence.append(page)
+        game_rows.extend((game, page) for game in games)
+        next_offset = data.get("next_offset")
         if next_offset in (None, ""):
             break
         if not isinstance(next_offset, int) or next_offset <= offset:
@@ -301,7 +302,7 @@ def _query_games(
         raise ValueError(
             f"StrikerAPI pagination exceeded {MAX_PAGES_PER_QUERY} pages for {league}/{status}"
         )
-    return all_games, page_evidence
+    return game_rows, page_evidence
 
 
 def collect_qualification(
@@ -341,7 +342,7 @@ def collect_qualification(
             ("final", start_results, end_results),
             ("scheduled", start_fixtures, end_fixtures),
         ):
-            games, page_rows = _query_games(
+            game_rows, page_rows = _query_games(
                 client,
                 league=provider_league,
                 season=2026,
@@ -352,8 +353,7 @@ def collect_qualification(
                 retrieved_at_utc=retrieved_at_utc,
             )
             pages.extend(page_rows)
-            for game in games:
-                page = page_rows[-1]
+            for game, page in game_rows:
                 fixtures.append(normalize_game(
                     game,
                     target_competition_id=target_id,
@@ -368,11 +368,11 @@ def collect_qualification(
     duplicate_ids = sorted({value for value in ids if ids.count(value) > 1})
     natural_keys = [
         (
-            row["target_competition_id"],
-            row["provider_season"],
-            row["home_team_id"],
-            row["away_team_id"],
-            row["kickoff_utc"] or row["starts_at_raw"] or row["date_utc"],
+            str(row["target_competition_id"]),
+            str(row["provider_season"] or ""),
+            str(row["home_team_id"]),
+            str(row["away_team_id"]),
+            str(row["kickoff_utc"] or row["starts_at_raw"] or row["date_utc"] or ""),
         )
         for row in fixtures
     ]
