@@ -69,16 +69,21 @@ jobs:
               print("provider_requests_sent=0")
           PY
 
+      - name: Download retained 11footy artifact for offline scope validation
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        uses: actions/download-artifact@v4
+        with:
+          name: 11footy-release-integrity-11footy-2026-11-10-45300023280
+          repository: ${{ github.repository }}
+          run-id: 45300023280
+          github-token: ${{ github.token }}
+          path: evidence/retained
+
       - name: Re-parse retained 11footy release artifact offline within two-season scope
         if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          mkdir -p evidence/retained evidence/parsed
-          gh run download 45300023280 \
-            --name 11footy-release-integrity-11footy-2026-11-10-45300023280 \
-            --dir evidence/retained
+          mkdir -p evidence/parsed
           test -s evidence/retained/england.premier-league.csv.zip
           test -s evidence/retained/parse_report.json
           retrieved_at="$(python -c 'import json; print(json.load(open("evidence/retained/parse_report.json", encoding="utf-8"))["retrieved_at_utc"])')"
