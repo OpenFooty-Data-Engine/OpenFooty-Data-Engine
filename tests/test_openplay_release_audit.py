@@ -17,7 +17,7 @@ def test_parse_sha256sums_accepts_standard_and_binary_filename_lines():
     digest_a = "a" * 64
     digest_b = "b" * 64
     parsed = parse_sha256sums(
-        f"{digest_a}  matches.parquet\\n{digest_b} *coverage.csv\\n"
+        f"{digest_a}  matches.parquet\n{digest_b} *coverage.csv\n"
     )
     assert parsed == {"matches.parquet": digest_a, "coverage.csv": digest_b}
 
