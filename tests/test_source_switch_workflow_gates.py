@@ -505,7 +505,7 @@ def test_football_txt_collector_uses_its_own_source_permission_gate():
 def test_11footy_pull_request_reuses_retained_archive_for_offline_two_season_audit():
     workflow = _workflow("qualify-11footy-release.yml")
     assert "actions: read" in workflow
-    marker = "Download retained 11footy artifact for offline scope validation"
+    marker = "Re-parse retained 11footy release artifact offline within two-season scope"
     start = workflow.index(marker)
     end = workflow.index("Download original release assets", start)
     offline = workflow[start:end]
