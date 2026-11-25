@@ -6,6 +6,7 @@ This module evaluates stored predictions only. It does not generate predictions,
 
 Each prediction must identify one exact fixture and contain:
 - prediction and feature-record timestamps, both strictly before kickoff
+- feature-record generation timestamp must be no later than prediction creation timestamp
 - a content-addressed feature-record SHA-256
 - feature_record_prediction_ready=true and prediction_ready=true
 - one model version and one weight-config ID for the evaluation
