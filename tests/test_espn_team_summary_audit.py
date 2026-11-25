@@ -60,7 +60,6 @@ def team_row(team_id, name, side):
         "accuratePasses": "350",
         "effectiveTackles": "8",
         "totalTackles": "15",
-        "interceptions": "9",
         "wonCorners": "0",
     }
     return {
@@ -113,6 +112,7 @@ def test_extract_summary_teams_preserves_zero_and_missing_metrics():
     assert len(teams) == 2
     assert teams[0]["metrics"]["wonCorners"] == 0.0
     assert all(metric in teams[0]["metrics"] for metric in CORE_METRICS)
+    assert "interceptions" not in teams[0]["metrics"]
     assert "leaders" not in str(teams)
     assert "Must not be emitted" not in str(teams)
 
