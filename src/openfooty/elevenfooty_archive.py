@@ -105,11 +105,6 @@ def parse_archive(
         raise ValueError("retrieved_at_utc must be timezone-aware")
     retrieved = retrieved.astimezone(timezone.utc)
     retrieved_text = retrieved.isoformat(timespec="seconds").replace("+00:00", "Z")
-    current_season_id, previous_season_id = _in_scope_seasons(seasons, retrieved.date())
-    in_scope_season_ids = {current_season_id}
-    if previous_season_id is not None:
-        in_scope_season_ids.add(previous_season_id)
-
     source_path = Path(archive_path)
     payload = source_path.read_bytes()
     digest = _sha256(payload)
@@ -126,6 +121,11 @@ def parse_archive(
         competitions = _read_csv(zf, "competitions.csv")
         seasons = _read_csv(zf, "seasons.csv")
         matches = _read_csv(zf, "matches.csv")
+
+    current_season_id, previous_season_id = _in_scope_seasons(seasons, retrieved.date())
+    in_scope_season_ids = {current_season_id}
+    if previous_season_id is not None:
+        in_scope_season_ids.add(previous_season_id)
 
     team_names = {
         row.get("team_id", ""): row.get("name", "")
