@@ -917,20 +917,20 @@
       "source_id": "open-matchday",
       "source_type": "aggregated_dataset",
       "control": {
-        "enabled": false,
+        "enabled": true,
         "status": "TECHNICAL_TEST_ONLY",
         "rights_status": "NONCOMMERCIAL_COMPILATION_UPSTREAM_RIGHTS_REVIEW_REQUIRED",
-        "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. No per-source operation allowlist or HELD/REJECTED/QUARANTINE_ONLY/TECHNICAL_TEST_ONLY label blocks private use. Source switches gate new network retrieval only; they do not block offline use of retained data. Activity-permission and model_readiness flags are informational, not private-use gates. Do not bypass technical access controls. Public redistribution and commercial use remain separate. Public GitHub release. The 75-competition compilation is mixed-source. 3. Liga results declare OpenLigaDB as source; fixture/goals lineage is competition-level only. Goal events are incomplete and later fixture rounds provisional. The scheduled collection switch is OFF; offline private use remains covered.",
+        "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. No per-source operation allowlist or HELD/REJECTED/QUARANTINE_ONLY/TECHNICAL_TEST_ONLY lifecycle label blocks private use. Source switches gate new network retrieval only; they do not block offline use of retained data. Activity-permission and model_readiness flags are informational, not private-use gates. Do not bypass technical access controls. Public redistribution and commercial use remain separate. Public GitHub release; mixed-source compilation. Per-row upstream lineage, native fixture IDs, timezone identifier and explicit status are not provided in fixture CSVs. The existing scheduled collector is bounded to 17 allowlisted 2026/27 competition files and stores only raw/normalized quarantine evidence. No direct upstream provider requests.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
-          "quarantine_retention": false,
-          "collection_retention": false,
-          "canonical_ingestion": false,
-          "analytics": false,
-          "training": false,
-          "evaluation": false,
-          "prediction": false,
+          "quarantine_retention": true,
+          "collection_retention": true,
+          "canonical_ingestion": true,
+          "analytics": true,
+          "training": true,
+          "evaluation": true,
+          "prediction": true,
           "redistribution": false,
           "commercial_use": false
         }
@@ -940,7 +940,7 @@
         "daily_build_claim"
       ],
       "observed_evidence": {
-        "status": "Publisher build summary and league inventory inspected; no complete row-level provenance audit accepted",
+        "status": "BOUNDED_58_FIXTURE_RECONCILIATION_COMPLETED; NOT_INDEPENDENT_SOURCE_QUALIFICATION",
         "latest_probe_2026_11_20": {
           "run_id": "44780602638",
           "requests_attempted": 2,
@@ -1142,6 +1142,74 @@
           },
           "weekly_budget_blocked_run": 45193181932,
           "note": "Both budgeted runs fetched 741 fixture rows from the same three allowlisted competitions. The third attempt was blocked by the two-run weekly cap. The expanded 18-target allowlist has not yet run."
+        },
+        "latest_cross_source_screen_2026_11_26": {
+          "publisher_commit": "968bc4fdb0adfd2a412962793b59fda2c39bdfd9",
+          "publisher_commit_date_utc": "2026-11-25T07:57:42Z",
+          "window_utc_dates": [
+            "2026-11-27",
+            "2026-11-30"
+          ],
+          "espn_artifact_id": 15064821538,
+          "espn_workflow_run_id": 45704665610,
+          "espn_artifact_zip_sha256": "69ec322b1e59ec574d3d0428fc94433c74d2b76fddd0364d65869c408d0f4d1c",
+          "competitions": [
+            {
+              "slug": "eng.1",
+              "name": "Premier League",
+              "rows": 10,
+              "matched_ordered_pairings": 10,
+              "source_time_minus_espn_utc_minutes": 60,
+              "git_blob_sha": "97dd8da6d529abeae1269a5bee2e7ddbad6d99e4"
+            },
+            {
+              "slug": "fra.1",
+              "name": "Ligue 1",
+              "rows": 9,
+              "matched_ordered_pairings": 9,
+              "source_time_minus_espn_utc_minutes": 60,
+              "git_blob_sha": "0104767b10f4f47b8000c4911f1083e32c7d1fe7"
+            },
+            {
+              "slug": "por.1",
+              "name": "Primeira Liga",
+              "rows": 9,
+              "matched_ordered_pairings": 9,
+              "source_time_minus_espn_utc_minutes": 60,
+              "git_blob_sha": "466ba94c2833f5599a2dbd70a4e85e575ae4f3b7"
+            },
+            {
+              "slug": "esp.2",
+              "name": "Spanish Segunda División",
+              "rows": 11,
+              "matched_ordered_pairings": 11,
+              "source_time_minus_espn_utc_minutes": 60,
+              "git_blob_sha": "9b14da5711aa20ff1934b40ab32319348a22a80f"
+            },
+            {
+              "slug": "ita.2",
+              "name": "Italian Serie B",
+              "rows": 10,
+              "matched_ordered_pairings": 10,
+              "source_time_minus_espn_utc_minutes": 60,
+              "git_blob_sha": "f126931200b1fa6a8eb1dfa66a5584865a9a3d34"
+            },
+            {
+              "slug": "ger.1",
+              "name": "Bundesliga",
+              "rows": 9,
+              "matched_ordered_pairings": 9,
+              "source_time_minus_espn_utc_minutes": 60,
+              "git_blob_sha": "af0f095b882a9d0ca40eb219deecac86931550d1"
+            }
+          ],
+          "total_fixture_pairings": 58,
+          "matched_ordered_pairings": 58,
+          "exact_source_time_offset_matches": 58,
+          "source_time_offset_minutes": 60,
+          "team_name_normalization": "Explicit manually curated aliases plus Unicode diacritic and punctuation normalization only; no fuzzy/token-set matching.",
+          "independence_assessment": "Not independent corroboration: all six competition source declarations include ESPN as an upstream input. This is aggregator-output reconciliation only.",
+          "timezone_assessment": "The fixed UTC+1 convention is empirically consistent with all 58 ESPN UTC kickoffs in this late-November sample. This is not a validated timezone ID or general seasonal conversion; preserve source_date/source_time and leave kickoff_utc null."
         }
       },
       "implementation": {
@@ -1164,23 +1232,24 @@
         "status": "TECHNICAL_TEST_ONLY"
       },
       "access_restrictions": [
-        "Project-owner operating rule treats publicly accessible source material as permitted for OpenFooty use.",
-        "No paywall, login, CAPTCHA, anti-bot, rate-limit or other technical access-control bypass.",
-        "Only the 17 allowlisted 2026/27 fixture CSV files are collected; no results, odds, goals or match statistics are collected.",
-        "QUARANTINE_ONLY: no canonical ingestion, redistribution, analytics, training or prediction use.",
-        "Maximum two collection runs per ISO week; GitHub raw repository only; no direct requests to upstream providers.",
-        "Preserve missing status and timezone as unknown; 00:00 values are unverified placeholders."
+        "New network retrieval is enabled only for the existing 17 allowlisted 2026/27 fixture CSVs and publisher metadata.",
+        "No login, paywall, CAPTCHA, anti-bot, IP-block or rate-limit bypass; no direct upstream provider requests.",
+        "No public redistribution, resale, sublicensing or commercial deployment is authorized by the private-use rule.",
+        "Fixture CSVs do not provide native fixture IDs, explicit status or timezone identifiers; preserve missing values as unknown.",
+        "Keep the current collector's storage boundary at raw/normalized quarantine until record-level identity, kickoff, lifecycle, freshness and completeness checks pass."
       ],
       "freshness": {
-        "status": "17_COMPETITION_FILES_PRESENT; CURRENT_SNAPSHOT_SCREENED",
-        "evidence": "All 17 allowlisted 2026/27 CSVs were retrieved from the public repository on 23 November 2026. 3,417 rows parsed; 3,410 date candidates are later than 23 November; zero duplicate ordered date/home/away keys; 215 zero-time placeholders remain unresolved. This is a direct repository snapshot screen, not the scheduled private artifact run."
+        "status": "PUBLISHER_SNAPSHOT_2026_11_25_SCREENED; SIX_COMPETITION_WINDOW_RECONCILED",
+        "evidence": "The publisher master commit dated 2026-11-25 was sampled in six competitions for 2026-11-27 through 2026-11-30. All 58 fixture pairings matched the 58 scheduled ESPN rows after explicit team-name alias review. Source times were consistently 60 minutes ahead of ESPN UTC in this late-November sample. The full 17-file collection remains pending its natural scheduled run.",
+        "limitation": "A consistent offset in one winter window does not establish a timezone ID or a universal seasonal conversion. The CSV time field remains source_time only; do not write kickoff_utc from this result."
       },
       "provenance": {
-        "status": "UPSTREAM_LINEAGE_DECLARED_AT_COMPETITION_LEVEL; ROW_LEVEL_LINEAGE_ABSENT",
+        "status": "MIXED_UPSTREAM_DECLARATIONS; ROW_LEVEL_LINEAGE_ABSENT",
         "blockers": [
-          "Aggregator is not an independent corroborating source.",
-          "No row-level lineage identifies the upstream provider for each fixture.",
-          "Missing fixture IDs, timezone identifiers and lifecycle statuses remain quality limitations."
+          "The six reconciled competitions all declare ESPN among their upstream inputs; therefore the 58/58 result is not independent corroboration.",
+          "No per-row origin/provider field or native fixture ID is present in fixtures CSVs.",
+          "Other publisher-declared origins are mixed by competition; no row-level assignment identifies which upstream produced a given fixture.",
+          "Do not count this aggregator as an independent source in the two-origin acceptance gate."
         ]
       },
       "model_use": {
@@ -1190,10 +1259,11 @@
         "reason": "Private use is covered by the blanket project rule; source switches gate retrieval only and record-level quality determines usable rows."
       },
       "next_evidence": [
-        "Run the integrated 17-target quarantine collector on the next scheduled window and retain raw payload SHA-256 hashes in its private artifact.",
-        "Reconcile all 17 competition files against official fixture schedules and verify kickoff/timezone semantics.",
-        "Test reschedule, postponement, cancellation, abandonment and duplicate-change detection.",
-        "Keep zero-time placeholder rows unresolved and keep all observations quarantined until quality gates pass."
+        "Verify the next natural 17-file collector artifact, including all raw payload SHA-256 hashes and publisher metadata snapshots.",
+        "Reconcile at least 30 fixtures across five competitions against official schedules or genuinely independent origins; exclude the six ESPN-overlap competitions from any independence claim.",
+        "Validate timezone semantics separately by country/season and retain source date/time without UTC inference until validated.",
+        "Test lifecycle changes, postponed/cancelled fixtures, duplicates, missing rows and snapshot diffs.",
+        "Keep canonical/model readiness false until row-level provenance, identity, kickoff, freshness and completeness gates pass."
       ],
       "evidence_refs": [
         "docs/SOURCE_REGISTER.md",
@@ -1202,7 +1272,10 @@
         "diagnostics/open_matchday_second_division_fixture_qualification_2026-11-23.json",
         ".github/workflows/collect-open-matchday-quarantine.yml",
         "src/openfooty/open_matchday_quarantine.py",
-        "diagnostics/open_matchday_quarantine_activation_2026-11-23.json"
+        "diagnostics/open_matchday_quarantine_activation_2026-11-23.json",
+        "diagnostics/open_matchday_espn_58_fixture_reconciliation_2026-11-26.json",
+        "PR #706",
+        "Issue #654"
       ]
     },
     {
