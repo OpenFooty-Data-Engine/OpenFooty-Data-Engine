@@ -98,7 +98,12 @@ def load_archive(archive_path: Path) -> tuple[list[dict[str, str]], dict[str, st
         teams_rows = list(csv.DictReader(io.TextIOWrapper(archive.open("teams.csv"), encoding="utf-8")))
         stats = list(csv.DictReader(io.TextIOWrapper(archive.open("match_team_statistics.csv"), encoding="utf-8")))
 
-    team_names = {str(row["team_id"]): str(row["name"]) for row in teams_rows}
+    team_names: dict[str, str] = {}
+    for row in teams_rows:
+        team_id = str(row["team_id"])
+        if team_id in team_names:
+            raise ValueError(f"Duplicate 11footy team id: {team_id}")
+        team_names[team_id] = str(row["name"])
     feed_stats = [row for row in stats if row.get("layer") == "feed"]
     return matches, team_names, feed_stats
 
@@ -282,14 +287,24 @@ def audit_sample(
         raise ValueError(f"11footy/ESPN away score mismatch for event {sample['event_id']}")
 
     match_id = str(archive_match["match_id"])
-    rows_by_team = {
-        str(row["team_id"]): row
-        for row in feed_stats if str(row.get("match_id")) == match_id
-    }
-    home_archive = rows_by_team.get(str(archive_match["home_team_id"]))
-    away_archive = rows_by_team.get(str(archive_match["away_team_id"]))
-    if home_archive is None or away_archive is None:
-        raise ValueError(f"11footy feed layer missing one or both teams for match {match_id}")
+    match_rows = [
+        row for row in feed_stats if str(row.get("match_id")) == match_id
+    ]
+    home_rows = [
+        row for row in match_rows
+        if str(row.get("team_id")) == str(archive_match["home_team_id"])
+    ]
+    away_rows = [
+        row for row in match_rows
+        if str(row.get("team_id")) == str(archive_match["away_team_id"])
+    ]
+    if len(home_rows) != 1 or len(away_rows) != 1:
+        raise ValueError(
+            f"Expected exactly one feed row per team for match {match_id}; "
+            f"home={len(home_rows)}, away={len(away_rows)}"
+        )
+    home_archive = home_rows[0]
+    away_archive = away_rows[0]
 
     summary_url = f"{BASE_URL}/eng.1/summary?event={sample['event_id']}"
     summary, summary_bytes, summary_retrieved = request_json(summary_url)
