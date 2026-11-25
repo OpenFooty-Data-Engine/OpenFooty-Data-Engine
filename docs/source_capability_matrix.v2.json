@@ -3421,7 +3421,7 @@
         "enabled": false,
         "status": "TECHNICAL_TEST_ONLY",
         "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
-        "approved_use_scope": "Public accessibility = blanket permission for private internal collection, retention, analysis, training, evaluation and prediction under the project-owner rule. This is a historical 2025/26 event/statistics dataset, not a 2026/27 live fixture feed. Record-level gaps and data-issue flags must be handled before feature use. Public redistribution and commercial use remain separate.",
+        "approved_use_scope": "Public accessibility = blanket permission for private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project-owner rule. Source lifecycle labels and activity-permission flags do not create private-use permission vetoes. Technical access controls must not be bypassed. This historical 2025/26 dataset is not a future-fixture feed. Record-level identity, completeness, event-score, freshness and leakage checks remain mandatory. Public redistribution and commercial use remain separate.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -3576,8 +3576,8 @@
           "teams": 422,
           "players": 20782
         },
-        "raw_parquet_downloaded": false,
-        "checksums_verified": false,
+        "raw_parquet_downloaded": true,
+        "checksums_verified": "Selected assets only: matches.parquet, data_issues.csv, checksums.json, SHA256SUMS.txt and eight affected event files; not the full release.",
         "score_reconciliation": {
           "date": "2026-11-24",
           "checked_rows": 12,
@@ -3589,12 +3589,39 @@
           "false_positive_reported_event_score": "1-1",
           "false_positive_data_issues_detail": "official 0-2, events 1-1",
           "evidence_file": "diagnostics/openplay_event_score_reconciliation_2026-11-24.json",
-          "raw_parquet_event_files_inspected": false
+          "raw_parquet_event_files_inspected": true,
+          "raw_parquet_audit_run_id": "45698905229",
+          "raw_parquet_audit_artifact_id": "15062620503",
+          "match_table_official_scores_matching_independent_evidence": 11,
+          "event_scores_matching_independent_official": 1
+        },
+        "raw_parquet_audit": {
+          "date": "2026-11-25",
+          "workflow_run_id": "45698905229",
+          "artifact_id": "15062620503",
+          "issue_rows_inspected": 12,
+          "event_files_hash_verified": 8,
+          "match_rows_found": 12,
+          "match_identity_matches": 12,
+          "event_row_counts_match_match_table": 12,
+          "goal_event_counts_match_match_table": 12,
+          "independent_official_scores_matching_match_table": 11,
+          "event_scores_matching_independent_official": 1,
+          "source_consistency_pass": false,
+          "false_positive_match_id": "1834511",
+          "false_positive_official_result": "1-1",
+          "false_positive_match_table_score": "0-2",
+          "false_positive_event_score": "1-1",
+          "confirmed_event_score_mismatches": 11,
+          "raw_observations_modified": false,
+          "canonical_ingestion": false,
+          "training": false,
+          "prediction": false
         }
       },
       "implementation": {
-        "adapter": "No OpenFooty adapter enabled; public GitHub release metadata inspected only.",
-        "qualification": "coverage.csv, known_gaps.csv and data_issues.csv parsed; all 12 score-difference metadata rows reconciled against public match reports. Parquet data files not downloaded or inspected.",
+        "adapter": "Bounded OpenPlay release-integrity and raw event-payload audit tooling; no production feature adapter enabled.",
+        "qualification": "Selected release assets hash-verified; 12 score/event discrepancy rows reconciled against match and event Parquet payloads; source consistency remains failed for known data issues.",
         "canonical_ingestion": false,
         "status": "TECHNICAL_TEST_ONLY"
       },
@@ -3619,12 +3646,11 @@
         "reason": "Public-access project rule grants private internal use. Source remains TECHNICAL_TEST_ONLY and disabled for automated retrieval until Parquet integrity and record-level quality checks pass."
       },
       "next_evidence": [
-        "Retrieve Parquet assets and verify SHA-256 digests.",
-        "Reconcile the 11-match count discrepancy against actual Parquet row counts.",
-        "Inspect all 12 Parquet match/event rows; preserve the 11 event-score exclusions and verify the Union Berlin–Bochum match-row score separately.",
-        "Implement feature-specific exclusions for 39 event gaps and 58 issue-flagged matches.",
-        "Resolve or exclude the 14 few-events matches from event-derived features.",
-        "Validate representative 2025/26 matches across all five major leagues against official match reports."
+        "Verify the remaining release assets and full dataset counts; selected-file hashes do not establish whole-release integrity",
+        "Implement record-level filters for all 69 data-issue rows and 39 in-scope event gaps",
+        "Resolve the 26,536 versus 26,547 event-match count discrepancy",
+        "Validate event ID collisions, own-goal semantics, lineup completeness and event-derived feature families",
+        "Keep the 11 confirmed event-score mismatches excluded from event-derived goal features and quarantine the Union Berlin–Bochum match-table score"
       ],
       "evidence_refs": [
         "https://github.com/nlbair/openplay",
@@ -3632,7 +3658,10 @@
         "https://github.com/nlbair/openplay/releases/download/data-v0.1.0/coverage.csv",
         "https://github.com/nlbair/openplay/releases/download/data-v0.1.0/known_gaps.csv",
         "https://github.com/nlbair/openplay/releases/download/data-v0.1.0/data_issues.csv",
-        "https://raw.githubusercontent.com/nlbair/openplay/main/DATA_DICTIONARY.md"
+        "https://raw.githubusercontent.com/nlbair/openplay/main/DATA_DICTIONARY.md",
+        "https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/45698905229",
+        "diagnostics/openplay_event_payload_audit_2026-11-25.json",
+        "diagnostics/openplay_event_payload_audit_2026-11-25.md"
       ]
     },
     {
