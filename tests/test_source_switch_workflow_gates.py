@@ -520,3 +520,15 @@ def test_11footy_pull_request_reuses_retained_archive_for_offline_two_season_aud
     assert "provider_requests_sent=0" in workflow
     assert "Download original release assets" in workflow
     assert "if: steps.source_gate.outputs.enabled == 'true'" in workflow
+
+
+def test_retired_openligadb_laliga_cross_source_audit_is_archived_not_repeated_in_ci():
+    import json
+
+    workflow = _workflow("tests.yml")
+    assert "openligadb-laliga-cross-source-audit:" not in workflow
+    report = ROOT / "diagnostics" / "openligadb_laliga_openfootball_reconciliation_2026-11-24.json"
+    assert report.is_file()
+    data = json.loads(report.read_text(encoding="utf-8"))
+    assert data["provider_rows"] == 380
+    assert data["reference_rows"] == 380
