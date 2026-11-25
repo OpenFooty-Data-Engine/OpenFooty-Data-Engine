@@ -298,33 +298,43 @@ def build_report() -> dict[str, Any]:
         ],
     }
     metric_presence: Counter[str] = Counter()
-    sample_count = 0
-    try:
-        for sample in SAMPLES:
+    for sample in SAMPLES:
+        try:
             result = audit_sample(sample)
-            report["samples"].append(result)
-            sample_count += 1
-            for team in result["teams"]:
-                metric_presence.update(team["metrics"].keys())
-            report["errors"].extend(result["errors"])
-        report["metric_presence_team_rows"] = dict(sorted(metric_presence.items()))
-        report["sample_count"] = sample_count
-        report["current_season_sample_count"] = sum(
-            sample["season_year"] == 2026 for sample in report["samples"]
-        )
-        report["previous_season_sample_count"] = sum(
-            sample["season_year"] == 2025 for sample in report["samples"]
-        )
-        report["overall_pass"] = (
-            sample_count == len(SAMPLES)
-            and all(sample["pass"] for sample in report["samples"])
-            and not report["errors"]
-        )
-    except Exception as exc:
-        report["errors"].append(f"{type(exc).__name__}: {exc}")
-        report["sample_count"] = sample_count
-        report["metric_presence_team_rows"] = dict(sorted(metric_presence.items()))
-        report["overall_pass"] = False
+        except Exception as exc:
+            result = {
+                "competition_slug": sample["slug"],
+                "event_id": sample["event_id"],
+                "season_year": sample["season_year"],
+                "kickoff_utc": None,
+                "teams": [],
+                "errors": [f"{type(exc).__name__}: {exc}"],
+                "pass": False,
+            }
+        report["samples"].append(result)
+        for team in result.get("teams", []):
+            metric_presence.update(team["metrics"].keys())
+        report["errors"].extend(result.get("errors", []))
+
+    report["metric_presence_team_rows"] = dict(sorted(metric_presence.items()))
+    report["sample_count"] = len(report["samples"])
+    report["passed_sample_count"] = sum(
+        sample["pass"] for sample in report["samples"]
+    )
+    report["team_rows_observed"] = sum(
+        len(sample.get("teams", [])) for sample in report["samples"]
+    )
+    report["current_season_sample_count"] = sum(
+        sample["season_year"] == 2026 for sample in report["samples"]
+    )
+    report["previous_season_sample_count"] = sum(
+        sample["season_year"] == 2025 for sample in report["samples"]
+    )
+    report["overall_pass"] = (
+        report["sample_count"] == len(SAMPLES)
+        and report["passed_sample_count"] == len(SAMPLES)
+        and not report["errors"]
+    )
     return report
 
 
@@ -340,6 +350,8 @@ def write_reports(report: dict[str, Any], output_dir: Path) -> None:
         "",
         f"- Audit time (UTC): {report['audited_at_utc']}",
         f"- Samples: {report.get('sample_count', 0)}",
+        f"- Passed samples: {report.get('passed_sample_count', 0)}",
+        f"- Team rows observed: {report.get('team_rows_observed', 0)}",
         f"- Current-season samples: {report.get('current_season_sample_count', 0)}",
         f"- Previous-season samples: {report.get('previous_season_sample_count', 0)}",
         f"- Overall pass: **{report['overall_pass']}**",
@@ -350,14 +362,14 @@ def write_reports(report: dict[str, Any], output_dir: Path) -> None:
     for sample in report.get("samples", []):
         lines.append(
             f"- {sample['competition_slug']} / event {sample['event_id']} "
-            f"({sample['season_year']}, {sample['kickoff_utc']}): "
+            f"({sample['season_year']}, {sample.get('kickoff_utc') or 'kickoff unavailable'}): "
             f"{'PASS' if sample['pass'] else 'FAIL'}; "
             f"teams={len(sample['teams'])}; "
-            f"metric counts={[team['metric_count'] for team in sample['teams']]}"
+            f"metric counts={[team['metric_count'] for team in sample.get('teams', [])]}"
         )
     lines.extend(["", "## Metric presence across team rows", ""])
     lines.extend(
-        f"- {metric}: {count}/{2 * report.get('sample_count', 0)}"
+        f"- {metric}: {count}/{report.get('team_rows_observed', 0)}"
         for metric, count in sorted(report.get("metric_presence_team_rows", {}).items())
     )
     lines.extend(["", "## Limitations", ""])
