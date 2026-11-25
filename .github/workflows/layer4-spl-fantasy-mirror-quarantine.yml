@@ -19,9 +19,34 @@ jobs:
           python-version: "3.12"
       - name: Install project
         run: python -m pip install -e .
+      - name: Check source-control switch
+        id: source
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          controls = json.loads(Path("config/source_controls.json").read_text(encoding="utf-8"))
+          enabled = bool(controls.get("global", {}).get("enabled", True)) and bool(
+              controls["sources"]["spl-fantasy-mirror"].get("enabled", False)
+          )
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"enabled={'true' if enabled else 'false'}\n")
+          if enabled:
+              print("SPL mirror source switch is ON; bounded quarantine collection may proceed.")
+          else:
+              message = "SPL mirror source switch is OFF; collection intentionally skipped and no provider request was sent."
+              print(message)
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+                  summary.write(f"{message}\n")
+          PY
       - name: Capture fixtures-only public snapshot
+        if: steps.source.outputs.enabled == 'true'
         run: python -m openfooty.adapters.spl_fantasy_mirror --output-dir data/quarantine/spl-fantasy-mirror
       - name: Upload private quarantine evidence
+        if: steps.source.outputs.enabled == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: spl-fantasy-mirror-${{ github.run_id }}

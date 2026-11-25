@@ -5,10 +5,18 @@ from __future__ import annotations
 import argparse
 import json
 import uuid
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
 from . import metadata_db
+
+
+def _timestamp(value: str) -> datetime:
+    parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    if parsed.tzinfo is None or parsed.utcoffset() is None:
+        raise ValueError(f"Run-report timestamp must include a timezone: {value!r}")
+    return parsed
 
 
 def sync_run_report(report: dict[str, Any], *, storage_uri: str | None = None) -> dict[str, str]:
@@ -38,8 +46,24 @@ def sync_run_report(report: dict[str, Any], *, storage_uri: str | None = None) -
         raise ValueError(f"Unsupported run report status: {report.get('status')!r}")
 
     generated_at = report.get("generated_at_utc")
-    started_at = run.get("started_at_utc") or generated_at
-    finished_at = run.get("finished_at_utc") or generated_at
+    reported_started_at = run.get("started_at_utc")
+    reported_finished_at = run.get("finished_at_utc") or generated_at
+    started_at = reported_started_at or reported_finished_at or generated_at
+    finished_at = reported_finished_at
+    timestamp_quality = "reported"
+    if not reported_started_at and reported_finished_at:
+        # Some collectors omit started_at_utc. Use the known finish boundary for
+        # both database endpoints rather than inventing an earlier start or
+        # falling back to generated_at (which can be a few microseconds later).
+        started_at = reported_finished_at
+        timestamp_quality = "start_missing_started_at_uses_finish_boundary"
+    elif started_at and finished_at and _timestamp(finished_at) < _timestamp(started_at):
+        # Keep the raw values in metrics/report payload, but do not insert an
+        # invalid interval into the database. A missing finish is safer than
+        # silently reversing the reported start and finish semantics.
+        finished_at = None
+        timestamp_quality = "reported_finish_precedes_start_finish_not_persisted"
+
     sources = {
         str(item.get("source_id")): {
             "enabled": bool(item.get("enabled")),
@@ -60,6 +84,9 @@ def sync_run_report(report: dict[str, Any], *, storage_uri: str | None = None) -
         "event": run.get("event"),
         "commit_sha": run.get("commit_sha"),
         "ref": run.get("ref"),
+        "reported_started_at_utc": reported_started_at,
+        "reported_finished_at_utc": reported_finished_at,
+        "timestamp_quality": timestamp_quality,
     }
 
     metadata_db.record_collection_run(
