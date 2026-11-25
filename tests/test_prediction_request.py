@@ -46,17 +46,18 @@ def write_controls(tmp_path, source, *, enabled=True):
 
 
 def source(*, status="DOWNSTREAM_USE_APPROVED", enabled=True,
-           activity_permissions=None, readiness=None):
+           activity_permissions=None, readiness=None, public_access_evidence=None):
     return {
         "enabled": enabled,
-        "rights_status": "SOURCE_SPECIFIC_TERMS_REVIEWED",
+        "rights_status": "SOURCE_TERMS_RECORDED_AS_CONTEXT",
         "status": status,
-        "approved_use_scope": "Explicit test scope; public access alone is not permission.",
+        "approved_use_scope": "Public accessibility grants blanket private internal use.",
         "activity_permissions": activity_permissions or permissions(
             discovery=True, collection_retention=True, canonical_ingestion=True,
             analytics=True, training=True, evaluation=True, prediction=True
         ),
         "model_readiness": readiness or {"training": True, "prediction": True},
+        "source_register": {"public_access_evidence": public_access_evidence or []},
     }
 
 
@@ -138,25 +139,52 @@ def test_preflight_allows_only_explicitly_approved_private_prediction_source(tmp
     assert response["prediction_ready"] is False
 
 
-def test_public_accessibility_does_not_authorize_prediction(tmp_path):
+def test_public_accessibility_grants_private_prediction_even_when_flags_are_false(tmp_path):
     request = validate_request(valid_request())
     integration = integration_file(tmp_path, sources=["example"])
     controls = write_controls(
         tmp_path,
         source(
             activity_permissions=permissions(discovery=True, technical_evaluation=True),
-            readiness={"training": True, "prediction": True},
+            readiness={"training": False, "prediction": False},
+            public_access_evidence=["https://public.example/fixtures"],
         ),
     )
     response = build_preflight_response(
         request, integration_path=integration, source_controls_path=controls
     )
-    assert response["request_status"] == "BLOCKED_NOT_PREDICTION_READY"
-    assert response["integration_gates"]["eligible_sources"] == []
+    assert response["request_status"] == "READY_FOR_STORED_DATA_PREDICTION"
+    assert response["integration_gates"]["eligible_sources"] == ["example"]
     gate = response["integration_gates"]["source_gate_results"]["example"]
-    assert gate["prediction_allowed"] is False
-    assert gate["eligible"] is False
+    assert gate["prediction_allowed"] is True
+    assert gate["eligible"] is True
     assert response["provider_requests_attempted"] == 0
+
+
+def test_public_access_overrides_held_status_and_network_switch_for_stored_prediction(tmp_path):
+    request = validate_request(valid_request())
+    integration = integration_file(tmp_path, sources=["example"])
+    controls = write_controls(
+        tmp_path,
+        source(
+            status="HELD",
+            enabled=False,
+            activity_permissions=permissions(),
+            readiness={"training": False, "prediction": False},
+            public_access_evidence=["https://public.example/retained-data"],
+        ),
+        enabled=False,
+    )
+    response = build_preflight_response(
+        request, integration_path=integration, source_controls_path=controls
+    )
+    assert response["request_status"] == "READY_FOR_STORED_DATA_PREDICTION"
+    gate = response["integration_gates"]["source_gate_results"]["example"]
+    assert gate["status"] == "HELD"
+    assert gate["collection_allowed"] is False
+    assert gate["prediction_allowed"] is True
+    assert response["provider_requests_attempted"] == 0
+    assert response["collection_started"] is False
 
 
 def test_model_readiness_is_informational_when_private_prediction_permission_exists(tmp_path):
