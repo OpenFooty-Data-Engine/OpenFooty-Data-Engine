@@ -75,7 +75,7 @@
   ],
   "limitations": [
     "This validates only the 47 listed fixtures and this late-November window.",
-    "Open-matchday provides no per-row upstream origin or native provider event ID; an official schedule match does not prove which upstream produced the aggregator row.",
+    "Open-matchday provides no per-row upstream lineage or native provider event ID; an official schedule match does not prove which upstream produced the aggregator row.",
     "Official local timezone IDs and offsets are used only for this bounded correction overlay; raw source date/time remain unchanged.",
     "This overlay does not promote the other 17-competition feed rows or authorize public redistribution/commercial use."
   ],
