@@ -1,6 +1,14 @@
 name: 11footy offline tactical feature audit
 
 on:
+  pull_request:
+    paths:
+      - ".github/workflows/11footy-offline-tactical-audit.yml"
+      - "src/openfooty/tactical_features.py"
+      - "scripts/build_11footy_tactical_audit.py"
+      - "docs/TACTICAL_FEATURE_CONTRACT.md"
+      - "tests/test_tactical_features.py"
+      - "tests/test_11footy_tactical_audit.py"
   workflow_dispatch:
     inputs:
       archive_retrieved_at_utc:
@@ -51,7 +59,7 @@ jobs:
           python scripts/build_11footy_tactical_audit.py \
             --archive-artifact inputs/11footy/england.premier-league.csv.zip \
             --espn-artifact inputs/espn/espn_fixtures.json \
-            --archive-retrieved-at-utc "${{ inputs.archive_retrieved_at_utc }}" \
+            --archive-retrieved-at-utc "${{ inputs.archive_retrieved_at_utc || '2026-11-24T00:47:47Z' }}" \
             --current-season-id 270 \
             --previous-season-id 269 \
             --output-json diagnostics/11footy_tactical_feature_audit_2026-11-25.json \
