@@ -12,6 +12,8 @@ def fixture(event_id="100", kickoff="2026-11-21T12:30:00Z"):
         "source_event_id": event_id,
         "competition_slug": "eng.1",
         "season": 2026,
+        "season_year": 2026,
+        "season_label": "2026/27",
         "home_team_id": "1",
         "home_team": "Home Club",
         "away_team_id": "2",
