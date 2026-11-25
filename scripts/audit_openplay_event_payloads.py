@@ -76,7 +76,7 @@ def inspect_match(connection, match_row, event_path: Path) -> dict[str, Any]:
         "match_table_n_events": expected_events,
         "parquet_event_rows": len(rows),
         "non_shootout_goal_event_count": len(goals),
-        "shootout_goal_event_count": len(shootout.__len__() and shootout or []),
+        "shootout_goal_event_count": len(shootout),
         "goal_events": goal_events,
         "event_row_count_matches_match_table": len(rows) == expected_events,
         "goal_event_count_matches_match_table": len(goals) == home_goals + away_goals,
@@ -154,7 +154,7 @@ def run(output_dir: Path) -> dict[str, Any]:
             raise RuntimeError("SHA256SUMS.txt digest differs from GitHub release metadata")
         (output_dir / "SHA256SUMS.txt").write_bytes(sums_payload)
         manifest = parse_sha256sums(sums_payload.decode("utf-8"))
-        checksums_result = download_release_asset("checksums.json", assets, manifest, {}, output_dir)
+        checksums_result = download_release_asset("checksums.json", assets, manifest, None, output_dir)
         report["assets"].append(checksums_result)
         checksums = json.loads((output_dir / "checksums.json").read_text(encoding="utf-8"))
 
