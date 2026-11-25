@@ -86,7 +86,7 @@ jobs:
         run: |
           set -euo pipefail
           archive_path="$RUNNER_TEMP/espn-summary-archive"
-          git -C "$archive_path" add archive_index.json observations revisions
+          git -C "$archive_path" add -A
           if git -C "$archive_path" diff --cached --quiet; then
             echo "No archive changes to commit."
             exit 0
