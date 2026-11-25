@@ -341,16 +341,20 @@ def _match_team_metrics(
     possession = raw_stats["possession_percent"]
     if possession is not None and possession > 100:
         raise ValueError(f"Possession outside [0, 100] for match {match_id}, team {team_id}")
-    for field in ("shots_on_target", "accurate_passes", "accurate_crosses", "accurate_long_balls",
-                  "effective_tackles", "effective_clearances"):
-        if raw_stats[field] is not None and raw_stats[field] > (raw_stats.get({
-            "shots_on_target": "shots",
-            "accurate_passes": "passes",
-            "accurate_crosses": "crosses",
-            "accurate_long_balls": "long_balls",
-            "effective_tackles": "tackles",
-            "effective_clearances": "clearances",
-        }[field]) or 0):
+    denominator_fields = {
+        "shots_on_target": "shots",
+        "accurate_passes": "passes",
+        "accurate_crosses": "crosses",
+        "accurate_long_balls": "long_balls",
+        "effective_tackles": "tackles",
+        "effective_clearances": "clearances",
+    }
+    for field, denominator_field in denominator_fields.items():
+        numerator = raw_stats[field]
+        denominator = raw_stats[denominator_field]
+        # A missing denominator is unknown, not zero. Preserve missingness and
+        # leave the derived ratio unavailable rather than rejecting the row.
+        if numerator is not None and denominator is not None and numerator > denominator:
             raise ValueError(f"{field} exceeds its total for match {match_id}, team {team_id}")
 
     defensive_actions = None
