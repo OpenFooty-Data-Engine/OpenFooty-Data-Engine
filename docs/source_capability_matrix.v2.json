@@ -349,7 +349,7 @@
         "venues"
       ],
       "observed_evidence": {
-        "qualification_date": "2026-11-24",
+        "qualification_date": "2026-11-25",
         "sample_window": "2026-11-24 to 2026-12-01",
         "independent_official_schedule_checks": {
           "premier_league": {
@@ -381,12 +381,24 @@
             "ordered_pairings_matched": 10,
             "kickoff_date_time_matched": 10,
             "official_source": "https://www.legab.it/seriebkt/calendario/2026-2027/stagione-regolare"
+          },
+          "bundesliga": {
+            "fixtures": 8,
+            "ordered_pairings_matched": 8,
+            "kickoff_date_time_matched": 8,
+            "official_source": "https://products.bundesliga.com/fixtures"
+          },
+          "uefa_champions_league": {
+            "fixtures": 9,
+            "ordered_pairings_matched": 9,
+            "kickoff_date_time_matched": 9,
+            "official_source": "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase/"
           }
         },
         "totals": {
-          "fixtures": 40,
-          "ordered_pairings_matched": 40,
-          "kickoff_date_time_matched": 40
+          "fixtures": 57,
+          "ordered_pairings_matched": 57,
+          "kickoff_date_time_matched": 57
         },
         "lifecycle_status_sample": {
           "upcoming_events": 40,
@@ -410,22 +422,23 @@
           "saudi_pro_league": "Covered separately by the SportsEvents24 quarantine source; not enabled in the ESPN adapter."
         },
         "raw_payloads_retained": false,
-        "note": "Five competition samples passed bounded independent official schedule checks. This is not a whole-season completeness or lifecycle certification."
+        "note": "Seven competition samples passed bounded independent official schedule checks. This is not a whole-season completeness or lifecycle certification. The adapter's seven-day request budget is 49 (7 competitions × 7 calendar dates), below the 50-request hard cap."
       },
       "implementation": {
         "adapter": "src/openfooty/adapters/espn.py; daily quarantine collector with cross-run snapshot comparison",
-        "qualification": "Public scoreboard samples independently compared with official league schedules in five competitions",
+        "qualification": "Public ESPN scoreboard samples independently compared with official league schedules in seven competitions; adapter expansion is committed on the priority branch but tests have not yet been executed.",
         "canonical_ingestion": false,
         "status": "QUARANTINE_ONLY"
       },
       "access_restrictions": [
-        "Only the five checked competition slugs are configured; other competitions are rejected by the adapter.",
+        "Only the seven checked competition slugs are configured; other competitions are rejected by the adapter.",
         "Postponed/cancelled/suspended/delayed status values have not yet been observed in a real event sample.",
-        "The first natural scheduled artifact must establish request completeness, unique event IDs, duplicate natural keys and a baseline before further promotion."
+        "The first natural scheduled seven-competition artifact must establish all 49 requests, unique event IDs, duplicate natural keys and a baseline before further promotion.",
+        "Bundesliga and UEFA Champions League validation is bounded to the published samples (8 and 9 fixtures respectively), not a full-season certification."
       ],
       "freshness": {
-        "status": "LIVE_SAMPLE_MATCHES_OFFICIAL_IN_FIVE_COMPETITIONS",
-        "evidence": "40 fixtures across Premier League (10), Ligue 1 (5), Primeira Liga (4), Spanish Segunda (11) and Italian Serie B (10) matched official ordered pairings and published kickoff instants."
+        "status": "LIVE_SAMPLE_MATCHES_OFFICIAL_IN_SEVEN_COMPETITIONS",
+        "evidence": "57 fixtures across Premier League (10), Ligue 1 (5), Primeira Liga (4), Spanish Segunda (11), Italian Serie B (10), Bundesliga (8) and UEFA Champions League (9) matched official ordered pairings and published kickoff instants."
       },
       "provenance": {
         "status": "SOURCE_EVENT_ID_AND_SCOREBOARD_URL_PRESERVED",
@@ -438,7 +451,7 @@
         "reason": "Private use is covered by the blanket project rule; source switches gate retrieval only and record-level quality determines usable rows."
       },
       "next_evidence": [
-        "Inspect the first natural scheduled five-competition quarantine artifact and confirm all 35 requests completed.",
+        "Run the first natural scheduled seven-competition quarantine artifact and confirm all 49 requests completed.",
         "Verify unique source event IDs and no duplicate natural fixture keys.",
         "Inspect the next daily artifact for additions, missing-from-window rows, kickoff changes, status changes and team-identity changes; missing rows are not cancellations.",
         "Verify real postponed, cancelled, suspended and delayed status semantics before claiming lifecycle coverage.",
@@ -455,7 +468,9 @@
         "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.2/scoreboard?dates=20261124",
         "https://www.premierleague.com/en/news/4725574",
         "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
-        "https://ligaportugal.pt/backoffice/assets/Comunicado_Oficial_n_58_Marcacao_de_jogos_das_Jornadas_6_a_12_da_Liga_Portugal_Betclic_85394259b8.pdf"
+        "https://ligaportugal.pt/backoffice/assets/Comunicado_Oficial_n_58_Marcacao_de_jogos_das_Jornadas_6_a_12_da_Liga_Portugal_Betclic_85394259b8.pdf",
+        "https://products.bundesliga.com/fixtures",
+        "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase/"
       ]
     },
     {
