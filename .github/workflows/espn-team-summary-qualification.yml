@@ -44,7 +44,7 @@ jobs:
         run: pytest -q tests/test_espn_team_summary_audit.py
 
       - name: Lint audit code
-        run: ruff check scripts/audit_espn_team_summaries.py tests/test_espn_team_summary_audit.py
+        run: ruff check scripts/audit_espn_team_summaries.py tests/test_espn_team_summary_audit.py scripts/compare_espn_11footy_team_stats.py tests/test_espn_11footy_overlap.py
 
       - name: Fetch and audit bounded ESPN match-summary samples
         run: python scripts/audit_espn_team_summaries.py --output-dir diagnostics
@@ -59,10 +59,7 @@ jobs:
           repository: ${{ github.repository }}
 
       - name: Compare ESPN and 11footy team statistics on five overlapping matches
-        run: |
-          python scripts/compare_espn_11footy_team_stats.py \\
-            --archive inputs/11footy/england.premier-league.csv.zip \\
-            --output-dir diagnostics
+        run: python scripts/compare_espn_11footy_team_stats.py --archive inputs/11footy/england.premier-league.csv.zip --output-dir diagnostics
 
       - name: Add report to job summary
         if: always()
