@@ -95,7 +95,7 @@ def test_normalize_rejects_missing_timezone_and_unqualified_league():
     with pytest.raises(ValueError, match="explicit timezone"):
         normalize_event(event, league_slug="eng.1", retrieved_at_utc="2026-11-23T20:00:00Z")
     with pytest.raises(ValueError, match="Unqualified"):
-        normalize_event(_event(), league_slug="ger.1", retrieved_at_utc="2026-11-23T20:00:00Z")
+        normalize_event(_event(), league_slug="fra.2", retrieved_at_utc="2026-11-23T20:00:00Z")
 
 
 def test_collect_window_deduplicates_and_writes_quarantine_report(tmp_path):
@@ -116,10 +116,10 @@ def test_collect_window_deduplicates_and_writes_quarantine_report(tmp_path):
         control_path=controls,
     )
     assert result["fixture_count"] == 1
-    assert result["request_count"] == 5
+    assert result["request_count"] == 7
     report = json.loads((tmp_path / "espn_fixtures.json").read_text())
     assert report["storage_boundary"] == "quarantine_only"
-    assert report["competition_count"] == 5
+    assert report["competition_count"] == 7
     assert report["canonical_ingestion"] is False
     assert report["prediction_use"] is False
     assert report["source_permissions"]["activity_permissions"]["quarantine_retention"] is True
@@ -211,7 +211,7 @@ def test_compare_snapshots_requires_previous_fixture_list():
 
 @pytest.mark.parametrize(
     ("slug", "name"),
-    [("esp.2", "Spanish Segunda División"), ("ita.2", "Italian Serie B")],
+    [("esp.2", "Spanish Segunda División"), ("ita.2", "Italian Serie B"), ("ger.1", "Bundesliga"), ("uefa.champions", "UEFA Champions League")],
 )
 def test_second_tier_competitions_are_qualified_for_quarantine(slug, name):
     row = normalize_event(
@@ -228,13 +228,30 @@ def test_ligue_2_remains_unqualified_until_exact_schedule_reconciliation():
         )
 
 
+
+def test_seven_day_window_uses_49_requests_within_hard_cap(tmp_path):
+    controls = _controls(tmp_path / "controls.json")
+    result = collect_window(
+        tmp_path,
+        start_date=date(2026, 11, 28),
+        days=7,
+        fetcher=lambda slug, match_date: {
+            "url": f"https://example.invalid/{slug}/{match_date:%Y%m%d}",
+            "payload": {"events": []},
+        },
+        retrieved_at=datetime(2026, 11, 23, 20, 0, tzinfo=timezone.utc),
+        control_path=controls,
+    )
+    assert result["request_count"] == 49
+
+
 def test_collect_window_enforces_total_request_budget(tmp_path):
     controls = _controls(tmp_path / "controls.json")
     with pytest.raises(ValueError, match="maximum is 50"):
         collect_window(
             tmp_path,
             start_date=date(2026, 11, 28),
-            days=11,
+            days=8,
             fetcher=lambda slug, match_date: {"url": "https://example.invalid", "payload": {"events": []}},
             retrieved_at=datetime(2026, 11, 23, 20, 0, tzinfo=timezone.utc),
             control_path=controls,

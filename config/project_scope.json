@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "effective_date": "2026-11-25",
+  "status": "BINDING_PROJECT_OWNER_SCOPE",
+  "season_window": {
+    "current_season": 1,
+    "previous_seasons": 1,
+    "maximum_active_seasons": 2
+  },
+  "collection_rules": {
+    "current_season": [
+      "future_fixtures",
+      "completed_fixtures",
+      "results",
+      "standings",
+      "available_match_statistics",
+      "team_performance"
+    ],
+    "previous_season": [
+      "completed_results",
+      "team_performance",
+      "match_statistics_where_available"
+    ],
+    "older_seasons": "Do not retrieve or expand. Preserve already-retained records unchanged for audit; exclude from active collection and model scope unless the owner changes this policy."
+  },
+  "model_form": {
+    "window_matches": 10,
+    "latest_five_weight": 0.6,
+    "preceding_five_weight": 0.4,
+    "older_season_fallback": false,
+    "missing_data_policy": "Preserve missing coverage; do not impute or silently extend beyond the two-season scope."
+  },
+  "season_resolution": "Use competition season catalogues and source evidence; do not assume season equals calendar year.",
+  "source_selection": "Evaluate current-season future-fixture discovery separately from previous-season historical coverage. Prefer accuracy, freshness, provenance and verified record quality over archive size.",
+  "storage": "Retain provenance and existing older records, but do not expand active datasets beyond current plus immediately preceding season.",
+  "reporting": [
+    "current_season",
+    "previous_season",
+    "out_of_scope_record_count",
+    "season_resolution_evidence"
+  ]
+}

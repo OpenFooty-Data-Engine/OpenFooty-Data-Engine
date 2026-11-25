@@ -500,3 +500,16 @@ def test_football_txt_collector_uses_its_own_source_permission_gate():
     assert "collect-openfootball-text" in workflow
     switch = _workflow("manual-source-switch.yml")
     assert "- openfootball_football_txt" in switch
+
+
+def test_11footy_offline_scope_audit_is_manual_only_and_uses_retained_artifact():
+    text = _workflow("11footy-offline-scope-audit.yml")
+    assert "workflow_dispatch:" in text
+    assert "pull_request:" not in text
+    assert "schedule:" not in text
+    assert "push:" not in text
+    assert "gh run download" in text
+    assert "python -m openfooty.elevenfooty_archive" in text
+    assert "Provider network requests: **0**" in text
+    assert "retention-days: 90" in text
+    assert "curl --fail" not in text

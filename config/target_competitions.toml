@@ -17,7 +17,7 @@ region = "England"
 season_id = "eng-premier-league:2026-27"
 season_label = "2026/27"
 source_assessment_status = "CANDIDATE_REVIEWED_QUARANTINE"
-source_assessment = "OpenFootball current-season candidate; OpenLigaDB has a known score/identity reconciliation backlog and remains quarantine-only."
+source_assessment = "OpenFootball current-season candidate; OpenLigaDB is retired for new network collection. Preserve its historical observations and corrections; the natural 25 November run confirmed the source switch OFF."
 evidence = ["docs/TARGET_SOURCE_COVERAGE_MATRIX_2026-11-18.md", "docs/OPENLIGADB_QUALIFICATION.md"]
 coverage_ids = ["eng-pl", "pl"]
 
@@ -39,7 +39,7 @@ region = "Spain"
 season_id = "esp-la-liga:2026-27"
 season_label = "2026/27"
 source_assessment_status = "HELD_CONTAMINATED_CANDIDATE"
-source_assessment = "OpenFootball candidate; OpenLigaDB La Liga feed has documented out-of-roster contamination and remains held."
+source_assessment = "OpenFootball candidate has documented date/time gaps and conflicts; OpenLigaDB's contaminated historical feed is retired for new retrieval. Preserve its 380-row identity audit and 140 out-of-roster observations unchanged."
 evidence = ["docs/TARGET_SOURCE_COVERAGE_MATRIX_2026-11-18.md", "docs/OPENLIGADB_ROSTER_AUDIT.md"]
 coverage_ids = ["es-laliga", "la1"]
 
@@ -61,7 +61,7 @@ region = "Germany"
 season_id = "de-bundesliga:2026-27"
 season_label = "2026/27"
 source_assessment_status = "CANDIDATE_REVIEWED_QUARANTINE"
-source_assessment = "OpenFootball candidate; OpenLigaDB candidate has limited official spot-checks and unresolved whole-feed reconciliation. Nine Matchday 24 date differences remain unverified because DFL's official page still says the round is not yet scheduled (2–4 March 2027 window only); next exact scheduling update is due no later than the week beginning 21 December 2026."
+source_assessment = "OpenFootball current-season candidate; ESPN ger.1 now has an additional bounded 8/8 official pairing and kickoff sample and is proposed for quarantine collection in PR #659. OpenLigaDB is retired. Nine Matchday 24 date differences remain unverified because DFL's official page still says the round is not yet scheduled (2–4 March 2027 window only)."
 evidence = ["docs/TARGET_SOURCE_COVERAGE_MATRIX_2026-11-18.md"]
 coverage_ids = ["de-bundesliga", "bl1"]
 
@@ -72,7 +72,7 @@ region = "Germany"
 season_id = "de-2-bundesliga:2026-27"
 season_label = "2026/27"
 source_assessment_status = "QUARANTINE_CANDIDATE"
-source_assessment = "OpenLigaDB candidate with bounded official spot-checks only; full identity, kickoff, score and completeness reconciliation remains open."
+source_assessment = "OpenFootball current-season candidate with incomplete official kickoff/lifecycle verification. OpenLigaDB's historical observations are preserved, but the source is retired for new retrieval."
 evidence = ["docs/TARGET_SOURCE_COVERAGE_MATRIX_2026-11-18.md"]
 coverage_ids = ["bl2"]
 
@@ -127,7 +127,7 @@ region = "Europe"
 season_id = "uefa-champions-league:2026-27"
 season_label = "2026/27"
 source_assessment_status = "QUARANTINE_CANDIDATE"
-source_assessment = "OpenLigaDB 2026/27 candidate; duplicate halftime observations remain unresolved and full competition verification is incomplete."
+source_assessment = "ESPN uefa.champions has a bounded 9/9 official pairing and kickoff sample and is proposed for quarantine collection in PR #659. OpenLigaDB is retired for new retrieval; retain its historical observations only."
 evidence = ["docs/TARGET_SOURCE_COVERAGE_MATRIX_2026-11-18.md"]
 coverage_ids = ["ucl"]
 
@@ -138,7 +138,7 @@ region = "Europe"
 season_id = "uefa-europa-league:2026-27"
 season_label = "2026/27"
 source_assessment_status = "QUARANTINE_CONFLICT_RETAINED"
-source_assessment = "OpenLigaDB candidate; conflicting raw full-time observation remains preserved/held even though UEFA official evidence supports 2-1 for the adjudicated match."
+source_assessment = "OpenLigaDB is retired for new retrieval. Preserve the conflicting historical raw full-time observation and its separate adjudication overlay; no new feed is active for this competition."
 evidence = ["docs/TARGET_SOURCE_COVERAGE_MATRIX_2026-11-18.md", "docs/PROGRESS_TRACKER.md"]
 coverage_ids = ["uel2026"]
 
@@ -149,7 +149,7 @@ region = "Europe"
 season_id = "uefa-conference-league:2026-27"
 season_label = "2026/27"
 source_assessment_status = "QUARANTINE_CANDIDATE"
-source_assessment = "OpenLigaDB 2026/27 candidate; duplicate halftime observations remain unresolved and full competition verification is incomplete."
+source_assessment = "OpenLigaDB is retired for new retrieval. Preserve its historical observations; no current independent feed is accepted for this competition."
 evidence = ["docs/TARGET_SOURCE_COVERAGE_MATRIX_2026-11-18.md"]
 coverage_ids = ["uecl2026"]
 
@@ -218,7 +218,7 @@ source_assessment_status = "HISTORICAL_TOURNAMENT_CANDIDATE_HELD"
 layer4_fixture_status = "COMPLETED_NO_UPCOMING_FIXTURES"
 tournament_start_date = "2026-06-11"
 tournament_end_date = "2026-07-19"
-source_assessment = "FIFA confirms the 2026 tournament concluded on 19 July 2026. No upcoming fixtures are expected for this tournament as of 23 November 2026; this is not an outstanding Layer 4 future-fixture source gap. Historical result coverage remains held: OpenLigaDB has 2026 tournament observations, but 95/104 finished matches lack an After90Minutes result and result semantics remain unresolved."
+source_assessment = "FIFA confirms the 2026 tournament concluded on 19 July 2026. No upcoming fixtures are expected for this tournament as of 23 November 2026; this is not an outstanding Layer 4 future-fixture source gap. Historical result coverage remains held: retained OpenLigaDB observations are preserved, but 95/104 finished matches lack an After90Minutes result and result semantics remain unresolved. OpenLigaDB is retired for new retrieval."
 evidence = ["docs/TARGET_SOURCE_COVERAGE_MATRIX_2026-11-18.md", "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/match-schedule-fixtures-results-teams", "https://gpcustomersupportfwc2026.tickets.fifa.com/hc/en-gb/articles/28784380306717-7-When-and-where-will-the-opening-and-final-matches-of-the-FIFA-World-Cup-2026-be-held"]
 coverage_ids = ["wm26"]
 

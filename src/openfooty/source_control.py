@@ -1,4 +1,4 @@
-"""Source switches and fail-closed, activity-specific permission gates."""
+"""Source switches plus blanket private-use permission for publicly accessible data."""
 from __future__ import annotations
 
 import json
@@ -61,7 +61,7 @@ REQUIRED_ACTIVITY_PERMISSIONS = {
 
 
 class SourceControlError(RuntimeError):
-    """Raised when a source is disabled or an activity is not explicitly approved."""
+    """Raised when retrieval is switched off or an operation is outside project policy."""
 
     def __init__(self, message: str, *, status: str = "SOURCE_ACTIVITY_NOT_APPROVED"):
         super().__init__(message)
@@ -204,7 +204,7 @@ def _operation_block(state: dict[str, Any], operation: str) -> tuple[str, str] |
 def operation_is_allowed(
     source_id: str, operation: str, *, path: str | Path | None = None
 ) -> bool:
-    """Apply blanket private-use permission to public sources, then enforce technical status and quality gates."""
+    """Allow private internal use of public sources; keep network switches and external-use boundaries separate."""
     state = source_status(source_id, path=path)
     return _operation_block(state, operation) is None
 

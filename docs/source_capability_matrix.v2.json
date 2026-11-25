@@ -184,19 +184,101 @@
           "release_assets": 41,
           "manifest_entries": 54,
           "public_release_count": 1,
-          "upstream_lineage": "unknown at table/layer level"
+          "upstream_lineage": "unknown at table/layer level",
+          "parser_scope_update_2026_11_25": {
+            "parser_version": "2",
+            "scope": "Current season plus immediately preceding season only",
+            "season_resolution": "Source first_match_on/last_match_on date ranges; no hard-coded season IDs",
+            "out_of_scope_rows": "Validated for structural integrity and counted, then excluded from normalized output",
+            "raw_archive": "Preserved unchanged for audit",
+            "test_status": "ADDED_NOT_EXECUTED"
+          }
+        },
+        "latest_offline_parser_v2_2026_11_25": {
+          "workflow_run_id": 45607419494,
+          "artifact_id": 15018976240,
+          "artifact_name": "11footy-offline-two-season-scope-45607419494",
+          "parser_version": "2",
+          "network_retrieval": "none; retained GitHub artifact reused",
+          "archive_sha256": "1611ac251fbb98f1abe4ea1a4e7b5f8dcd77906f7a6c1b57f62108d7b1c08d7f",
+          "archive_match_rows": 9880,
+          "active_normalized_rows": 760,
+          "out_of_scope_rows_excluded": 9120,
+          "current_season": {
+            "season_id": 270,
+            "label": "2026/27",
+            "rows": 380,
+            "played": 100,
+            "scheduled": 280,
+            "future_scheduled": 270,
+            "past_dated_scheduled": 10,
+            "prediction_ready": 0
+          },
+          "previous_season": {
+            "season_id": 269,
+            "label": "2025/26",
+            "rows": 380,
+            "played": 380
+          },
+          "in_scope_played_rows_with_scores": 480,
+          "duplicate_match_ids": 0,
+          "duplicate_natural_keys": 0,
+          "unknown_team_ids": 0,
+          "unmapped_season_ids": 0,
+          "missing_played_scores": 0,
+          "missing_critical_fields": {},
+          "outcome": "PASS; older seasons excluded from normalized output while raw archive preserved unchanged"
+        },
+        "latest_feature_quality_audit_2026_11_25": {
+          "diagnostic_json": "diagnostics/11footy_two_season_feature_audit_2026-11-25.json",
+          "diagnostic_markdown": "diagnostics/11footy_two_season_feature_audit_2026-11-25.md",
+          "played_matches": 480,
+          "events": {
+            "summary_layer_coverage": "480/480",
+            "play_by_play_coverage": "479/480",
+            "identical_cross_layer_signatures": 1648,
+            "final_score_agreement": "480/480"
+          },
+          "team_statistics": {
+            "feed_coverage": "480/480",
+            "feed_rows": 960,
+            "missing_woodwork_values": 2,
+            "report_rows": 960,
+            "feed_report_differences": {
+              "shots": 18,
+              "red_cards": 7,
+              "yellow_cards": 20,
+              "shots_on_target": 10,
+              "fouls": 11,
+              "corners": 7
+            }
+          },
+          "shots": {
+            "coverage": "480/480",
+            "tracked_with_xg": 11885,
+            "commentary_without_xg": 1318,
+            "cross_layer_duplicate_signatures": 14
+          },
+          "lineups": {
+            "coverage": "480/480",
+            "team_match_groups": 960,
+            "exactly_11_starters": "960/960",
+            "duplicate_player_keys": 0
+          },
+          "feature_temporal_controls": "strictly pre-kickoff joins; previous-season aggregates only for current-season baselines; standings snapshots strictly before target matchday; head-to-head rebuilt from dated matches; exclude player_absences"
         }
       },
       "implementation": {
-        "adapter": "Bounded EPL archive parser not yet implemented; raw release and validation evidence retained.",
-        "qualification": "Private model-use enabled for the validated EPL slice; preserve source-native layers and exclude personal-data-heavy tables from initial features.",
+        "adapter": "Implemented bounded EPL archive parser v2. It validates the full retained archive and writes normalized match records only for the current and immediately preceding season resolved from source season date ranges; older rows are counted and excluded. Raw archive remains preserved. Automated tests added; execution pending a verified runner.",
+        "qualification": "Private internal use follows the project public-access rule. Parser v2 successfully validated the retained EPL archive offline and emitted only the current and immediately preceding seasons. No canonical ingestion or model use is implied; review in-scope features for temporal leakage, result consistency, completeness and source lineage first.",
         "canonical_ingestion": false,
-        "status": "TECHNICAL_TEST_ONLY"
+        "status": "IMPLEMENTED_OFFLINE_TESTED"
       },
       "access_restrictions": [
-        "CC BY-NC 4.0 notice",
-        "Publisher authority over upstream records unresolved",
-        "Personal-data-heavy tables excluded from initial qualification"
+        "CC BY-NC 4.0 notice retained as source metadata; it is not a private internal-use gate under the project-owner rule",
+        "Publisher authority over upstream records and table/layer lineage remain unresolved",
+        "Personal-data-heavy tables, including player_absences, are excluded from initial model features",
+        "Public redistribution and commercial deployment remain separate from private internal use"
       ],
       "freshness": {
         "status": "HISTORICAL_DATA_USABLE; FUTURE_FIXTURE_ROWS_REQUIRE_ROW_LEVEL_REFRESH",
@@ -213,11 +295,11 @@
         "reason": "Private use is covered by the blanket project rule; source switches gate retrieval only and record-level quality determines usable rows."
       },
       "next_evidence": [
-        "Implement a bounded parser for the EPL archive that preserves matches, teams, team statistics, standings, events and shot layers with release/asset provenance.",
-        "Use only validated played matches and team-level features for initial private training; preserve nulls and keep publisher layers separate.",
-        "Use future fixtures only after row-level reconciliation with a current fixture source; do not use the nine past-dated scheduled rows or unresolved kickoff conflicts as confirmed future fixtures.",
-        "Exclude player_absences and personal-data-heavy tables from the initial model feature set.",
-        "Monitor for a later release; maintain the CC BY-NC non-commercial attribution boundary."
+        "Review the 480 in-scope played rows for temporal leakage, result consistency, feature completeness and source lineage before training/evaluation use.",
+        "Reconcile the 270 future scheduled rows and 10 past-dated scheduled rows with the current fixture source; keep all future rows prediction-ineligible until exact fixture identity is verified.",
+        "Implement and test strict pre-kickoff feature joins for events, shots, team statistics, player statistics, standings and prior-season aggregates.",
+        "Exclude player_absences and other personal-data-heavy tables from initial model features.",
+        "Repeat parser v2 offline validation if a new public release is published; preserve the prior archive and report."
       ],
       "evidence_refs": [
         "docs/11FOOTY_QUALIFICATION_CONTROLS.md",
@@ -349,7 +431,7 @@
         "venues"
       ],
       "observed_evidence": {
-        "qualification_date": "2026-11-24",
+        "qualification_date": "2026-11-25",
         "sample_window": "2026-11-24 to 2026-12-01",
         "independent_official_schedule_checks": {
           "premier_league": {
@@ -381,12 +463,24 @@
             "ordered_pairings_matched": 10,
             "kickoff_date_time_matched": 10,
             "official_source": "https://www.legab.it/seriebkt/calendario/2026-2027/stagione-regolare"
+          },
+          "bundesliga": {
+            "fixtures": 8,
+            "ordered_pairings_matched": 8,
+            "kickoff_date_time_matched": 8,
+            "official_source": "https://products.bundesliga.com/fixtures"
+          },
+          "uefa_champions_league": {
+            "fixtures": 9,
+            "ordered_pairings_matched": 9,
+            "kickoff_date_time_matched": 9,
+            "official_source": "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase/"
           }
         },
         "totals": {
-          "fixtures": 40,
-          "ordered_pairings_matched": 40,
-          "kickoff_date_time_matched": 40
+          "fixtures": 57,
+          "ordered_pairings_matched": 57,
+          "kickoff_date_time_matched": 57
         },
         "lifecycle_status_sample": {
           "upcoming_events": 40,
@@ -410,22 +504,23 @@
           "saudi_pro_league": "Covered separately by the SportsEvents24 quarantine source; not enabled in the ESPN adapter."
         },
         "raw_payloads_retained": false,
-        "note": "Five competition samples passed bounded independent official schedule checks. This is not a whole-season completeness or lifecycle certification."
+        "note": "Seven competition samples passed bounded independent official schedule checks. This is not a whole-season completeness or lifecycle certification. The adapter's seven-day request budget is 49 (7 competitions × 7 calendar dates), below the 50-request hard cap."
       },
       "implementation": {
         "adapter": "src/openfooty/adapters/espn.py; daily quarantine collector with cross-run snapshot comparison",
-        "qualification": "Public scoreboard samples independently compared with official league schedules in five competitions",
+        "qualification": "Public ESPN scoreboard samples independently compared with official league schedules in seven competitions; adapter expansion is committed on the priority branch but tests have not yet been executed.",
         "canonical_ingestion": false,
         "status": "QUARANTINE_ONLY"
       },
       "access_restrictions": [
-        "Only the five checked competition slugs are configured; other competitions are rejected by the adapter.",
+        "Only the seven checked competition slugs are configured; other competitions are rejected by the adapter.",
         "Postponed/cancelled/suspended/delayed status values have not yet been observed in a real event sample.",
-        "The first natural scheduled artifact must establish request completeness, unique event IDs, duplicate natural keys and a baseline before further promotion."
+        "The first natural scheduled seven-competition artifact must establish all 49 requests, unique event IDs, duplicate natural keys and a baseline before further promotion.",
+        "Bundesliga and UEFA Champions League validation is bounded to the published samples (8 and 9 fixtures respectively), not a full-season certification."
       ],
       "freshness": {
-        "status": "LIVE_SAMPLE_MATCHES_OFFICIAL_IN_FIVE_COMPETITIONS",
-        "evidence": "40 fixtures across Premier League (10), Ligue 1 (5), Primeira Liga (4), Spanish Segunda (11) and Italian Serie B (10) matched official ordered pairings and published kickoff instants."
+        "status": "LIVE_SAMPLE_MATCHES_OFFICIAL_IN_SEVEN_COMPETITIONS",
+        "evidence": "57 fixtures across Premier League (10), Ligue 1 (5), Primeira Liga (4), Spanish Segunda (11), Italian Serie B (10), Bundesliga (8) and UEFA Champions League (9) matched official ordered pairings and published kickoff instants."
       },
       "provenance": {
         "status": "SOURCE_EVENT_ID_AND_SCOREBOARD_URL_PRESERVED",
@@ -438,7 +533,7 @@
         "reason": "Private use is covered by the blanket project rule; source switches gate retrieval only and record-level quality determines usable rows."
       },
       "next_evidence": [
-        "Inspect the first natural scheduled five-competition quarantine artifact and confirm all 35 requests completed.",
+        "Run the first natural scheduled seven-competition quarantine artifact and confirm all 49 requests completed.",
         "Verify unique source event IDs and no duplicate natural fixture keys.",
         "Inspect the next daily artifact for additions, missing-from-window rows, kickoff changes, status changes and team-identity changes; missing rows are not cancellations.",
         "Verify real postponed, cancelled, suspended and delayed status semantics before claiming lifecycle coverage.",
@@ -455,7 +550,9 @@
         "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.2/scoreboard?dates=20261124",
         "https://www.premierleague.com/en/news/4725574",
         "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
-        "https://ligaportugal.pt/backoffice/assets/Comunicado_Oficial_n_58_Marcacao_de_jogos_das_Jornadas_6_a_12_da_Liga_Portugal_Betclic_85394259b8.pdf"
+        "https://ligaportugal.pt/backoffice/assets/Comunicado_Oficial_n_58_Marcacao_de_jogos_das_Jornadas_6_a_12_da_Liga_Portugal_Betclic_85394259b8.pdf",
+        "https://products.bundesliga.com/fixtures",
+        "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase/"
       ]
     },
     {

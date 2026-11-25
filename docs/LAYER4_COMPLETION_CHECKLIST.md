@@ -195,3 +195,18 @@ ESPN `fra.2` returned nine Ligue 2 Matchday 14 fixtures, with all nine ordered p
 This does not change the unique target competition eligibility count: Segunda and Serie B were already within Open-matchday's 17-target quarantine set. It adds an independent source for two targets. The source remains QUARANTINE_ONLY; no canonical ingestion, training or prediction is enabled. The model readiness flags remain false.
 
 Evidence: `docs/ESPN_SECOND_TIER_DISCOVERY_2026-11-24.md`, `diagnostics/espn_second_tier_qualification_2026-11-24.json`.
+
+
+## Superseding source and collection decision — 25 November 2026
+
+- OpenLigaDB is retired for new network collection. Its source switch is OFF; previously retained raw observations, provider IDs, hashes and correction overlays remain preserved. The natural scheduled collection run confirmed `SKIPPED_SOURCE_SWITCH_OFF` with zero provider requests.
+- Natural ESPN run [#45510064083](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/45510064083) succeeded on the five-competition baseline: 35 requests, 59 fixtures, 59 unique provider event IDs, 53 scheduled and 6 completed. Snapshot comparison recorded 33 additions, one event missing from the current window (not treated as cancellation), no kickoff/status/identity changes, and 26 time-validity changes. This is a sample, not full-season qualification.
+- Natural combined collection run [#45510528068](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/45510528068) succeeded; OpenFootball collection and durable diagnostics publication succeeded, while OpenLigaDB was skipped by its OFF switch.
+- PR [#659](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/659) proposes the seven-competition ESPN expansion (adding Bundesliga and UEFA Champions League) with 49 requests per seven-day window. It remains draft pending CI and documentation review. No manual ESPN dispatch was used; the first natural seven-competition artifact is still required.
+- Blacksmith's test/lint pilot is complete (PR [#657](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/657)); collection workflows have not yet been migrated. Keep their schedules unchanged until a controlled migration and natural-run verification are complete.
+- The binding active data scope is current season plus immediately preceding season only. Do not retrieve older seasons or extend the ten-match form window beyond available in-scope data.
+
+
+### One-off OpenLigaDB La Liga reconciliation archived
+
+The retained 380-row OpenLigaDB La Liga snapshot was reconciled against the 380-row CC0 OpenFootball reference. The machine-readable report remains at `diagnostics/openligadb_laliga_openfootball_reconciliation_2026-11-24.json` and its Markdown companion at `diagnostics/openligadb_laliga_openfootball_reconciliation_2026-11-24.md`. The audit is complete as a historical evidence exercise; it is no longer repeated on every priority-branch CI run. OpenLigaDB remains retired for new network collection, and its historical observations are preserved unchanged.

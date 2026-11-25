@@ -10,8 +10,13 @@
     "only_current_season": true,
     "import_historical_seasons": false,
     "keep_historical_catalogue_metadata_only": true,
-    "missing_current_season_data": "record as unavailable; do not substitute prior seasons",
-    "stale_or_unverified_current_season_data": "retain as held or stale; do not silently promote"
+    "missing_current_season_data": "record as unavailable; do not substitute missing current-season fixtures/results with older-season fixtures",
+    "stale_or_unverified_current_season_data": "retain as held or stale; do not silently promote",
+    "previous_season_for_features": true,
+    "maximum_active_seasons": 2,
+    "previous_season_prediction_fixture_requests": false,
+    "older_seasons": "Do not retrieve or expand; preserve previously retained records unchanged and exclude them from active model scope.",
+    "previous_season_feature_use": "allow only the immediately preceding season for historical team/performance baselines and the existing last-10 form calculation"
   },
   "provider_season_mapping": {
     "openfootball": "2026-27",
@@ -38,7 +43,9 @@
   "last_verified_utc": "2026-11-20",
   "notes": [
     "StatsBomb's pinned catalogue has 80 competition-season rows and zero 2026/27 entries; its historical event/lineup/360 payloads are excluded.",
-    "OpenLigaDB is enabled for general current-season collection and writes provider-native fields to the shared source-observation ledger; its observations remain unverified and are not silently promoted to canonical fixtures/results.",
-    "OpenFootball configured paths and OpenMatchday fixtures_2627.csv are explicitly current-season candidates; freshness and rights/quality gates still apply."
+    "OpenFootball configured paths and OpenMatchday fixtures_2627.csv are explicitly current-season candidates; freshness and rights/quality gates still apply.",
+    "Project-owner scope update 2026-11-25: active data is limited to current season plus immediately preceding season. Previous-season completed results/performance may support features; prediction fixture requests remain current-season only. No older-season retrieval or archive expansion.",
+    "OpenLigaDB is retired for new network retrieval; its source switch is OFF. Preserve retained raw observations and correction overlays unchanged.",
+    "Active scope is current season plus immediately preceding season only. Previous-season completed results may support features; prediction fixture requests remain current-season only. No older-season retrieval or fallback."
   ]
 }
