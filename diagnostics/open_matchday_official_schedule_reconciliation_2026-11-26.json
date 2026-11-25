@@ -1,0 +1,64 @@
+{
+  "report_id": "open_matchday_official_schedule_reconciliation",
+  "review_date": "2026-11-26",
+  "publisher_repository": "https://github.com/oladeeayo/open-matchday",
+  "publisher_commit": "968bc4fdb0adfd2a412962793b59fda2c39bdfd9",
+  "window": {
+    "start_date": "2026-11-27",
+    "end_date": "2026-11-30"
+  },
+  "summary": {
+    "competition_count": 5,
+    "fixture_count": 47,
+    "ordered_pairings_matched": 47,
+    "ordered_pairing_mismatches": 0,
+    "official_kickoff_matches": 47,
+    "kickoff_mismatches": 0,
+    "source_clock_minus_official_local_minutes": {
+      "0": 28,
+      "60": 19
+    },
+    "source_clock_fixed_offset_minutes": 60
+  },
+  "official_sources": [
+    {
+      "competition": "Premier League",
+      "official_source_url": "https://www.premierleague.com/en/news/4725574/fixture-amendments-for-premier-league-matches-in-november",
+      "timezone": "Europe/London",
+      "offset_minutes": 0
+    },
+    {
+      "competition": "Bundesliga",
+      "official_source_url": "https://datencenter.dfb.de/de/competitions/bundesliga/seasons/2026-2027/matchday/11",
+      "timezone": "Europe/Berlin",
+      "offset_minutes": 60
+    },
+    {
+      "competition": "Ligue 1",
+      "official_source_url": "https://ligue1.com/fr/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+      "timezone": "Europe/Paris",
+      "offset_minutes": 60
+    },
+    {
+      "competition": "Primeira Liga",
+      "official_source_url": "https://www.ligaportugal.pt/backoffice/assets/Comunicado_Oficial_n_58_Marcacao_de_jogos_das_Jornadas_6_a_12_da_Liga_Portugal_Betclic_85394259b8.pdf",
+      "timezone": "Europe/Lisbon",
+      "offset_minutes": 0
+    },
+    {
+      "competition": "La Liga",
+      "official_source_url": "https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-14",
+      "timezone": "Europe/Madrid",
+      "offset_minutes": 60
+    }
+  ],
+  "method": "Exact competition/date/ordered home-away pairing. Source team names were compared after explicit manually curated aliases plus Unicode diacritic and punctuation normalization only; no fuzzy matching. Kickoff values were compared using each official competition timezone for this November date range. Raw publisher source_time is retained separately.",
+  "independence_assessment": "Five official league/federation schedule sources independently confirm the 47 listed pairings and kickoff instants. The aggregator's per-row upstream lineage remains unknown, so this does not prove that each aggregator row came from an independent upstream provider.",
+  "timezone_assessment": "The publisher's fixed UTC+1 clock convention is confirmed for these 47 fixtures: source time is either equal to official CET local time (28 rows) or 60 minutes ahead of official GMT/WET local time (19 rows). All 47 convert to the same UTC instant as the official schedule. Do not generalize this sample to other seasons or future DST periods without a new official check.",
+  "overlay_path": "data/corrections/open_matchday_official_kickoff_overlay_2026-11-26.json",
+  "raw_source_mutated": false,
+  "canonical_ingestion_executed": false,
+  "training_use_executed": false,
+  "prediction_use_executed": false,
+  "redistribution_authorized": false
+}
