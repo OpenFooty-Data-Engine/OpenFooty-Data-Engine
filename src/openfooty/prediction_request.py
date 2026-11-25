@@ -64,8 +64,13 @@ def validate_request(request: dict[str, Any], *, catalogue_path: Path = CATALOGU
     policy = scope.get("policy", {})
     if normalized["season_id"].rsplit(":", 1)[-1] != current:
         raise PredictionRequestError("Only the configured current season is permitted.")
-    if policy.get("only_current_season") is not True or policy.get("import_historical_seasons") is not False:
-        raise PredictionRequestError("Current-season-only policy is not explicitly enforced.")
+    if (
+        policy.get("only_current_season") is not True
+        or policy.get("previous_season_for_features") is not True
+        or policy.get("maximum_active_seasons") != 2
+        or policy.get("previous_season_prediction_fixture_requests") is not False
+    ):
+        raise PredictionRequestError("Two-season feature scope/current-season fixture policy is not explicitly enforced.")
     return normalized
 
 
