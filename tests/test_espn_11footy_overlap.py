@@ -91,8 +91,10 @@ def test_parse_espn_team_stats_uses_only_two_team_boxscore():
         "leaders": [{"athlete": {"fullName": "Must not be read"}}],
     }
     stats = parse_espn_team_stats(summary)
-    assert stats["home"]["totalShots"] == 10
-    assert stats["home"]["possessionPct"] == parse_decimal("55.0")
-    assert stats["away"]["totalShots"] == 5
+    assert stats["home"]["team_id"] == "1"
+    assert stats["home"]["team_name"] == "Home"
+    assert stats["home"]["metrics"]["totalShots"] == 10
+    assert stats["home"]["metrics"]["possessionPct"] == parse_decimal("55.0")
+    assert stats["away"]["metrics"]["totalShots"] == 5
     assert "leaders" not in str(stats)
     assert "Must not be read" not in str(stats)
