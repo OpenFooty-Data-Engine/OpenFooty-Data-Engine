@@ -50,6 +50,7 @@ def _target(*, fixture_id="target-1", kickoff="2026-11-25T18:00:00Z", season="20
         "source_record_id": fixture_id,
         "record_hash": f"target-hash-{fixture_id}",
         "source_url": "https://example.test/target.json",
+        "retrieved_at_utc": "2026-11-25T12:00:00Z",
     }
 
 
@@ -282,4 +283,23 @@ def test_older_season_rows_are_excluded_without_requiring_active_feature_timesta
     assert home["history"]["used_match_count"] == 0
     assert home["excluded_history_counts"]["out_of_scope_season"] == 1
     assert home["history"]["weighted_features"] is None
+
+def test_target_fixture_retrieval_must_precede_kickoff_and_have_provenance():
+    target = _target()
+    target["retrieved_at_utc"] = target["kickoff_utc"]
+    with pytest.raises(ValueError, match="not retrieved before its kickoff"):
+        build_pre_match_team_features(
+            _ten_match_history(), [target],
+            current_season_id="2026-27",
+            previous_season_id="2025-26",
+        )
+
+    target = _target()
+    target.pop("record_hash")
+    with pytest.raises(ValueError, match="missing required record_hash"):
+        build_pre_match_team_features(
+            _ten_match_history(), [target],
+            current_season_id="2026-27",
+            previous_season_id="2025-26",
+        )
 
