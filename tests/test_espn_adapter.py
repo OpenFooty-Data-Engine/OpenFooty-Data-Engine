@@ -37,7 +37,7 @@ def _controls(path):
     return path
 
 
-def _event(status="STATUS_SCHEDULED", state="pre", completed=False):
+def _event(status="STATUS_SCHEDULED", state="pre", completed=False, home_score=None, away_score=None):
     return {
         "id": "401879227",
         "date": "2026-11-28T15:00Z",
@@ -51,8 +51,8 @@ def _event(status="STATUS_SCHEDULED", state="pre", completed=False):
                 "description": "Scheduled" if not completed else "Full Time",
             }},
             "competitors": [
-                {"homeAway": "home", "team": {"id": "357", "displayName": "Leeds United"}},
-                {"homeAway": "away", "team": {"id": "371", "displayName": "Coventry City"}},
+                {"homeAway": "home", "score": home_score, "team": {"id": "357", "displayName": "Leeds United"}},
+                {"homeAway": "away", "score": away_score, "team": {"id": "371", "displayName": "Coventry City"}},
             ],
         }],
     }
@@ -70,11 +70,13 @@ def test_normalize_preserves_source_identity_utc_venue_and_scheduled_state():
     assert row["time_valid"] is True
     assert row["status"] == "scheduled"
     assert row["status_type"] == "STATUS_SCHEDULED"
+    assert row["home_score"] is None
+    assert row["away_score"] is None
 
 
 def test_status_mapping_preserves_full_time_and_unknown_values():
     completed = normalize_event(
-        _event("STATUS_FULL_TIME", "post", True),
+        _event("STATUS_FULL_TIME", "post", True, home_score="2", away_score="1"),
         league_slug="eng.1",
         retrieved_at_utc="2026-11-23T20:00:00Z",
     )
@@ -85,6 +87,8 @@ def test_status_mapping_preserves_full_time_and_unknown_values():
     )
     assert completed["status"] == "completed"
     assert completed["status_completed"] is True
+    assert completed["home_score"] == "2"
+    assert completed["away_score"] == "1"
     assert unknown["status"] == "unknown"
     assert unknown["status_type"] == "STATUS_UNRECOGNIZED"
 
