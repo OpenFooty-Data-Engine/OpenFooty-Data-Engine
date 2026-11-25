@@ -8,7 +8,7 @@ def test_open_matchday_next_eligible_scheduled_run_is_after_utc_iso_week_reset()
     assert first.isocalendar().week == 48
     assert second.isocalendar().week == 48
     assert eligible.isocalendar().week == 49
-    assert (eligible + timedelta(hours=3)).isoformat() == "2026-12-03T01:40:00+03:00"
+    assert eligible.astimezone(timezone(timedelta(hours=3))).isoformat() == "2026-12-03T01:40:00+03:00"
 
 
 def test_weekly_budget_uses_utc_iso_week_not_local_eat_date():
