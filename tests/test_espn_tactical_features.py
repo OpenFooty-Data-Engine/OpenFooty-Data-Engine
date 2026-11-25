@@ -196,7 +196,7 @@ def test_missing_optional_metric_is_not_imputed(tmp_path):
     report = build_espn_tactical_features(tmp_path, target_report())
     feature = report["features"][0]
     assert feature["home_team"]["playing_style"]["crosses_per_100_passes"] is None
-    assert feature["home_team"]["coverage"]["crosses_per_100_passes"]["complete"] is False
+    assert feature["home_team"]["feature_coverage"]["crosses_per_100_passes"]["complete"] is False
 
 
 def test_target_retrieval_at_or_after_kickoff_is_rejected():
