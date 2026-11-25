@@ -5,8 +5,8 @@
 ## 1. Non-negotiable requirements
 
 1. No paid sports APIs, subscription feeds, or API keys.
-2. Collect from public websites and documented no-key public APIs only where automated access and reuse are permitted.
-3. Treat website and API adapters as separate source classes with source-specific access policies, polling rules, caching, attribution, and licence obligations.
+2. Collect from publicly accessible websites and documented public APIs without bypassing technical access controls. Public accessibility supplies blanket permission for private internal use under the project-owner rule.
+3. Treat website and API adapters as separate source classes with source-specific technical-access checks, polling rules, caching, provenance, and attribution metadata. Record licence/terms context, but do not make it a private internal-use permission gate.
 4. Support scheduled and user-triggered/on-demand collection.
 5. Cover top domestic leagues and major international competitions through a configurable catalogue.
 6. Store data in documented, versioned CSV schemas.
@@ -43,7 +43,7 @@ A competition is not supported merely because its name appears on a page. Track 
 
 Every adapter declares its stable source ID and public base URL, dataset types, competition/season coverage and evidence URLs, access-policy review date/result, minimum request interval, concurrency limit, parser version, known gaps, and unsupported fields.
 
-Website adapters must follow each site's robots.txt and terms. API adapters must use documented endpoints only, honour provider-specific polling, caching, User-Agent, rate-limit and backoff instructions, and record the applicable data licence. Do not activate an adapter until access rules, parser output, coverage, freshness and identity assumptions have been checked. Provider-native observations must remain separate from canonical fixtures/results until independently reconciled.
+Website and API adapters must use publicly accessible routes and must not bypass logins, paywalls, CAPTCHAs, anti-bot controls, rate limits, or other technical restrictions. Record robots.txt, terms and licence notices as source context; they are not separate private internal-use permission gates under the project-owner rule. Honour reasonable request pacing, caching, User-Agent, rate-limit and backoff controls. Do not activate an adapter until technical access, parser output, coverage, freshness and identity assumptions have been checked. Provider-native observations must remain separate from canonical fixtures/results until independently reconciled.
 
 ## 5. CSV storage contract
 
@@ -65,18 +65,18 @@ Optional datasets require a documented schema and verified source support. Do no
 
 ## 7. Quality gates
 
-Every PR must test schema validation, stable CSV headers/encoding, deduplication/idempotence, atomic writes, provenance completeness, missing-value handling, parser fixtures from permitted sources, and rate limiting/retries.
+Every PR must test schema validation, stable CSV headers/encoding, deduplication/idempotence, atomic writes, provenance completeness, missing-value handling, parser fixtures from publicly accessible sources, and rate limiting/retries.
 
 A source/competition is production-ready only when access policy, parser, coverage, freshness, and identity mapping are verified. Report coverage by dataset, not only competition count.
 
 ## 8. Security, ethics, and operations
 
-No API keys are required. Never commit cookies, session tokens, personal data, or browser profiles. Do not scrape private/authenticated pages. Respect terms, robots.txt, copyright, licences and attribution. Use a descriptive User-Agent, keep request volume low, cache aggressively, and avoid logging sensitive headers.
+No paid API keys are required. Never commit cookies, session tokens, personal data, or browser profiles. Do not scrape private/authenticated pages or bypass technical access controls. Record terms, robots.txt, copyright, licences and attribution as provenance; they do not block private internal use under the project-owner rule. Preserve attribution and applicable notices if public redistribution or commercial deployment is separately approved. Use a descriptive User-Agent, keep request volume low, cache aggressively, and avoid logging sensitive headers.
 
 ## 9. Milestones
 
 - M0 — Repository foundation: docs, package layout, schemas, CSV repository, tests, CI.
-- M1 — Source discovery: identify candidate websites and public APIs, verify permitted access, record evidence and coverage.
+- M1 — Source discovery: identify candidate websites and public APIs, verify public accessibility and technical access constraints, record evidence and coverage.
 - M2 — First adapters: implement high-quality adapters; validate fixtures and results, then derive provisional standings/team performance with full provenance.
 - M3 — Multi-source coverage: independent corroboration and safe entity resolution.
 - M4 — Scheduler and on-demand interface: configurable jobs, locks, run history, CLI/UI triggers.

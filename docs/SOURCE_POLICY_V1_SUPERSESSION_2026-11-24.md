@@ -2,7 +2,7 @@
 
 **Effective 24 November 2026**
 
-The earlier 24 November interpretation that public accessibility is not permission is superseded by the project-owner clarification and the revised OpenFooty Data Access & Rights Handling Guideline v1.0.
+The earlier 23–24 November wording that public accessibility is not permission is superseded by the explicit project-owner direction reaffirmed on 25 November 2026. This owner direction also supersedes conflicting wording in the uploaded OpenFooty Data Access & Rights Handling Guideline v1.0.
 
 ## Current governing rule
 

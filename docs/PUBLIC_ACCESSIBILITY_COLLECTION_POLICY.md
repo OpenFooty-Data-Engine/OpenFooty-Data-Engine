@@ -1,6 +1,6 @@
 # Public access and data rights policy
 
-**Governing project rule:** OpenFooty Data Access & Rights Handling Guideline v1.0, 23 November 2026.
+**Governing project rule:** explicit project-owner direction, reaffirmed 25 November 2026. This direction supersedes any conflicting wording in the uploaded 23 November 2026 guideline.
 
 ## Governing principle
 
