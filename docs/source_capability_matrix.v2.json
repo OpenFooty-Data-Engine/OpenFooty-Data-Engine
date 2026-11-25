@@ -1247,6 +1247,63 @@
             "60": 19
           },
           "decision": "47_OF_47_OFFICIAL_SCHEDULE_PAIRINGS_AND_KICKOFFS_MATCHED; BOUNDED_OVERLAY_ONLY"
+        },
+        "latest_completed_result_reconciliation_2026_11_26": {
+          "diagnostic": "diagnostics/open_matchday_openfootball_139_result_reconciliation_2026-11-26.json",
+          "openfootball_commit": "e6744429ee395bc86f247348c6184bb08d4eb361",
+          "openfootball_commit_date_utc": "2026-09-22T09:33:49Z",
+          "competitions": [
+            {
+              "competition": "Premier League",
+              "matched": 45,
+              "score_agreements": 45,
+              "score_mismatches": 0,
+              "open_matchday_source_tags": {
+                "fixturedl": 45
+              }
+            },
+            {
+              "competition": "Bundesliga",
+              "matched": 29,
+              "score_agreements": 29,
+              "score_mismatches": 0,
+              "open_matchday_source_tags": {
+                "openligadb": 29
+              }
+            },
+            {
+              "competition": "Ligue 1",
+              "matched": 19,
+              "score_agreements": 19,
+              "score_mismatches": 0,
+              "open_matchday_source_tags": {
+                "fixturedl": 19
+              }
+            },
+            {
+              "competition": "Primeira Liga",
+              "matched": 17,
+              "score_agreements": 17,
+              "score_mismatches": 0,
+              "open_matchday_source_tags": {
+                "fixturedl": 17
+              }
+            },
+            {
+              "competition": "La Liga",
+              "matched": 29,
+              "score_agreements": 29,
+              "score_mismatches": 0,
+              "open_matchday_source_tags": {
+                "fixturedl": 29
+              }
+            }
+          ],
+          "matched_completed_results": 139,
+          "score_agreements": 139,
+          "score_mismatches": 0,
+          "unmatched_openfootball_completed_rows": 102,
+          "decision": "BOUNDED_CROSS_DATASET_RESULT_CONSISTENCY; OPENFOOTBALL_SNAPSHOT_STALE_AFTER_2026_09_22"
         }
       },
       "implementation": {
@@ -1281,11 +1338,12 @@
         "limitation": "This is a bounded four-day sample; it does not establish freshness/completeness for the full 17-competition catalogue or future rescheduling."
       },
       "provenance": {
-        "status": "COMPETITION_LEVEL_UPSTREAM_DECLARATIONS; ROW_LEVEL_LINEAGE_ABSENT; OFFICIAL_SCHEDULE_OVERLAY_AVAILABLE_FOR_47_ROWS",
+        "status": "FIXTURE_ROWS_NO_PER_ROW_LINEAGE; RESULT_ROWS_HAVE_SOURCE_TAGS; OFFICIAL_SCHEDULE_OVERLAY_FOR_47_FIXTURES; CROSS_DATASET_RESULT_CHECK_139_MATCHED",
         "blockers": [
-          "The publisher does not identify the upstream provider for each fixture row or supply native event IDs.",
-          "Official schedule comparison validates the 47 listed fixtures, but does not prove which upstream provider contributed each aggregator row.",
-          "The aggregator must not be counted as an independent source origin without row-level lineage."
+          "The publisher does not identify the upstream provider for each fixture row or supply native fixture event IDs.",
+          "Completed-result CSV rows expose a per-row source tag (fixturedl/openligadb in the matched subset), but this lineage does not extend to the fixture CSVs.",
+          "OpenFootball is a separate Football.TXT-generated dataset, but it does not declare per-record upstream provenance and its 2026/27 snapshot is stale after 22 September.",
+          "The 139/139 matched score agreement is a bounded consistency check, not a full independent-origin qualification."
         ]
       },
       "model_use": {
@@ -1296,7 +1354,7 @@
       },
       "next_evidence": [
         "Verify the next eligible natural 17-file collection after the ISO-week request budget resets on 30 November 2026.",
-        "Extend official schedule reconciliation to at least 30 completed results across five competitions, retaining exact score denominators.",
+        "Obtain at least 30 completed results across five competitions from official result pages or genuinely independent origins with per-row source attribution; the 139/139 cross-dataset score check is historical consistency evidence only.",
         "Test fixture lifecycle changes, postponements, cancellations, abandoned matches and snapshot diff behavior.",
         "Keep rows outside the 47-record overlay unresolved and retain null native IDs/status where unavailable.",
         "Do not activate model features until all record-level identity, chronology, freshness and completeness gates pass."
