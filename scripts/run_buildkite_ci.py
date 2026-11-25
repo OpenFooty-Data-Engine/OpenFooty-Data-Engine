@@ -16,7 +16,7 @@ REPORT_PATH = Path("ci-reports/buildkite-ci-report.json")
 
 
 def run_check(name: str, command: list[str]) -> dict[str, Any]:
-    print(f"\\n==> {name}: {' '.join(command)}", flush=True)
+    print(f"\n==> {name}: {' '.join(command)}", flush=True)
     completed = subprocess.run(
         command,
         check=False,
@@ -56,16 +56,13 @@ def main() -> int:
         "pytest": pytest,
         "ruff": ruff,
         "overall": "passed"
-        if all(
-            result["status"] == "passed"
-            for result in (install, pytest, ruff)
-        )
+        if all(result["status"] == "passed" for result in (install, pytest, ruff))
         else "failed",
     }
 
     REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    REPORT_PATH.write_text(json.dumps(report, indent=2) + "\\n", encoding="utf-8")
-    print(f"\\nBuild report written to {REPORT_PATH}", flush=True)
+    REPORT_PATH.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    print(f"\nBuild report written to {REPORT_PATH}", flush=True)
     print(json.dumps(report, indent=2), flush=True)
     return 0 if report["overall"] == "passed" else 1
 
