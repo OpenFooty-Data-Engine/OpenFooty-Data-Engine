@@ -148,11 +148,7 @@ def test_snapshot_tampering_is_detected(tmp_path):
 
 
 def test_caller_supplied_freshness_threshold_is_reported(tmp_path):
-    _append(
-        tmp_path,
-        "2026-11-20T10:00:00Z",
-        payload=_payload(news_added="2026-11-19T08:00:00Z"),
-    )
+    _append(tmp_path, "2026-11-25T10:00:00Z")
     report = build_pre_match_availability_observations(
         tmp_path,
         _target(),
