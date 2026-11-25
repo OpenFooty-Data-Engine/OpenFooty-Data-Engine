@@ -144,7 +144,7 @@ def fetch_summary(
     *,
     opener: Callable[..., Any] = urllib.request.urlopen,
     sleeper: Callable[[float], None] = time.sleep,
-    attempts: int = 3,
+    attempts: int = 2,
 ) -> tuple[dict[str, Any], bytes, str]:
     url = (
         f"{API_ROOT}/{fixture['competition_slug']}/summary"
@@ -508,6 +508,7 @@ def collect_summaries(
         "recheck_candidates_count": len(rechecks),
         "request_budget": max_requests,
         "requests_attempted": attempts,
+        "max_http_attempts_upper_bound": max_requests * 2,
         "new_observation_count": counts["new"],
         "unchanged_recheck_count": counts["unchanged"],
         "revision_count": counts["revision"],
