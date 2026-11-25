@@ -14,7 +14,7 @@ on:
       archive_retrieved_at_utc:
         description: Original retrieval timestamp recorded for the retained 11footy archive
         required: true
-        default: "2026-11-24T00:47:47Z"
+        default: "2026-11-23T23:59:26Z"
         type: string
 
 permissions:
@@ -104,7 +104,7 @@ jobs:
           python scripts/build_11footy_tactical_audit.py \
             --archive-artifact inputs/11footy/england.premier-league.csv.zip \
             --espn-artifact inputs/espn/espn_fixtures.json \
-            --archive-retrieved-at-utc "${{ inputs.archive_retrieved_at_utc || '2026-11-24T00:47:47Z' }}" \
+            --archive-retrieved-at-utc "${{ inputs.archive_retrieved_at_utc || '2026-11-23T23:59:26Z' }}" \
             --current-season-id 270 \
             --previous-season-id 269 \
             --output-json diagnostics/11footy_tactical_feature_audit_2026-11-25.json \
