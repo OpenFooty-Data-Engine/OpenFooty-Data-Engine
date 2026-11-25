@@ -133,7 +133,14 @@
         "5-3-2": 12,
         "4-3-2-1": 10,
         "4-4-1-1": 8,
-        "3-4-1-2": 7
+        "3-4-1-2": 7,
+        "4-2-2-2": 7,
+        "4-1-3-2": 7,
+        "4-5-1": 6,
+        "4-3-1-2": 2,
+        "3-1-4-2": 2,
+        "3-5-1-1": 2,
+        "4-1-2-1-2": 1
       }
     },
     "player_match_statistics": {
@@ -150,7 +157,7 @@
     "previous_season_aggregates": "2025/26 team/player season aggregates may be used as prior-season baselines for 2026/27 fixtures, subject to source-quality checks.",
     "current_season_aggregates": "Do not use current-season season-end/aggregate tables as historical pre-match features. Current-season match-derived form is stale after 2026-11-08 and must be rebuilt from verified completed fixtures.",
     "standings": "standings.after_matchday and form_last_five are post-round snapshots; use only snapshots strictly before the target fixture's matchday to avoid same-round leakage.",
-    "head_to_head": "Do not use the pre-aggregated head_to_head table until rebuilt from dated source matches and filtered to matches before the target kickoff.",
+    "head_to_head": "The 772-row pre-aggregated head_to_head table has no explicit as-of timestamp; exclude until rebuilt from dated matches and filtered to matches before target kickoff.",
     "lineups": "match_players and match_team_sheets are post-match records in this release; use only as historical features. Future lineups require a separately verified pre-kickoff publication.",
     "player_absences": "Exclude player_absences and other personal-data-heavy tables from initial model features.",
     "event_layers": "Preserve play_by_play and summary layers separately; 1,648 event signatures overlap across layers.",
