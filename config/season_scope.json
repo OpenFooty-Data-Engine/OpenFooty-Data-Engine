@@ -8,7 +8,7 @@
   },
   "policy": {
     "only_current_season": true,
-    "import_historical_seasons": true,
+    "import_historical_seasons": false,
     "keep_historical_catalogue_metadata_only": true,
     "missing_current_season_data": "record as unavailable; do not substitute missing current-season fixtures/results with older-season fixtures",
     "stale_or_unverified_current_season_data": "retain as held or stale; do not silently promote",
