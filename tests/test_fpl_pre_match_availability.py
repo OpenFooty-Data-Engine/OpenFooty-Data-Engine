@@ -190,3 +190,19 @@ def test_future_news_timestamp_is_rejected_by_snapshot_verification(tmp_path):
     )
     with pytest.raises(ValueError, match="future-dated news_added"):
         load_latest_pre_match_snapshot(tmp_path, "2026-11-28T12:00:00Z")
+
+
+def test_missing_season_minutes_and_starts_are_counted_without_imputation(tmp_path):
+    payload = _payload()
+    payload["elements"][1]["minutes"] = None
+    payload["elements"][1]["starts"] = None
+    _append(tmp_path, "2026-11-25T10:00:00Z", payload=payload)
+    report = build_pre_match_availability_observations(
+        tmp_path, _target(), canonical_team_to_fpl_id=_mapping()
+    )
+    home = report["home_team"]
+    assert home["missing_season_minutes_count"] == 1
+    assert home["missing_season_starts_count"] == 1
+    assert home["season_minutes_by_chance_next_round"] == {"25": 900}
+    assert home["season_starts_by_chance_next_round"] == {"25": 10}
+    assert home["team_impact_score"] if "team_impact_score" in home else report["team_impact_score"] is None
