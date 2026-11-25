@@ -86,3 +86,32 @@ def test_build_report_flags_unknown_status_and_duplicate_player_ids():
     assert report["overall_pass"] is False
     assert report["unknown_status_counts"] == {"x": 1}
     assert any("Duplicate player id" in error for error in report["errors"])
+
+
+def test_build_report_passes_complete_twenty_team_snapshot():
+    teams = [{"id": team_id, "name": f"Club {team_id}"} for team_id in range(1, 21)]
+    elements = [
+        {
+            "id": team_id,
+            "team": team_id,
+            "status": "a",
+            "chance_of_playing_this_round": None,
+            "chance_of_playing_next_round": None,
+            "news_added": None,
+        }
+        for team_id in range(1, 21)
+    ]
+    payload = {
+        "teams": teams,
+        "elements": elements,
+        "events": [{"id": 12, "name": "Gameweek 12", "deadline_time": "2026-11-27T18:30:00Z"}],
+    }
+    report = build_report(
+        payload,
+        b'{"snapshot":"complete"}',
+        datetime(2026, 11, 25, 12, 0, tzinfo=timezone.utc),
+    )
+    assert report["overall_pass"] is True
+    assert report["team_count"] == 20
+    assert report["player_record_count"] == 20
+    assert report["missing_news_timestamp_count"] == 20
