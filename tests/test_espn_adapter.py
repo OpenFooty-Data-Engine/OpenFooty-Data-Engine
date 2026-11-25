@@ -116,10 +116,10 @@ def test_collect_window_deduplicates_and_writes_quarantine_report(tmp_path):
         control_path=controls,
     )
     assert result["fixture_count"] == 1
-    assert result["request_count"] == 5
+    assert result["request_count"] == 7
     report = json.loads((tmp_path / "espn_fixtures.json").read_text())
     assert report["storage_boundary"] == "quarantine_only"
-    assert report["competition_count"] == 5
+    assert report["competition_count"] == 7
     assert report["canonical_ingestion"] is False
     assert report["prediction_use"] is False
     assert report["source_permissions"]["activity_permissions"]["quarantine_retention"] is True
@@ -211,7 +211,7 @@ def test_compare_snapshots_requires_previous_fixture_list():
 
 @pytest.mark.parametrize(
     ("slug", "name"),
-    [("esp.2", "Spanish Segunda División"), ("ita.2", "Italian Serie B")],
+    [("esp.2", "Spanish Segunda División"), ("ita.2", "Italian Serie B"), ("ger.1", "Bundesliga"), ("uefa.champions", "UEFA Champions League")],
 )
 def test_second_tier_competitions_are_qualified_for_quarantine(slug, name):
     row = normalize_event(
