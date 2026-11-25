@@ -20,7 +20,7 @@ ASSET_NAME = "england.premier-league.csv.zip"
 ASSET_URL = f"https://github.com/fm-devlab/11footy-dataset/releases/download/{RELEASE_TAG}/{ASSET_NAME}"
 EXPECTED_SHA256 = "1611ac251fbb98f1abe4ea1a4e7b5f8dcd77906f7a6c1b57f62108d7b1c08d7f"
 EXPECTED_SIZE = 33_832_010
-PARSER_VERSION = "1"
+PARSER_VERSION = "2"
 REQUIRED_MATCH_FIELDS = (
     "match_id", "season_id", "competition_code", "kickoff_utc",
     "home_team_id", "away_team_id", "status",
