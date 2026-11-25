@@ -8,14 +8,19 @@ on:
       - ".github/workflows/espn-team-summary-qualification.yml"
       - "scripts/audit_espn_team_summaries.py"
       - "tests/test_espn_team_summary_audit.py"
+      - "scripts/compare_espn_11footy_team_stats.py"
+      - "tests/test_espn_11footy_overlap.py"
   pull_request:
     paths:
       - ".github/workflows/espn-team-summary-qualification.yml"
       - "scripts/audit_espn_team_summaries.py"
       - "tests/test_espn_team_summary_audit.py"
+      - "scripts/compare_espn_11footy_team_stats.py"
+      - "tests/test_espn_11footy_overlap.py"
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
 
 jobs:
@@ -44,15 +49,29 @@ jobs:
       - name: Fetch and audit bounded ESPN match-summary samples
         run: python scripts/audit_espn_team_summaries.py --output-dir diagnostics
 
+      - name: Download retained 11footy archive for overlap comparison
+        uses: actions/download-artifact@v4
+        with:
+          name: 11footy-release-qualification-2026-11-24
+          path: inputs/11footy
+          run-id: 45293405114
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+
+      - name: Compare ESPN and 11footy team statistics on five overlapping matches
+        run: |
+          python scripts/compare_espn_11footy_team_stats.py \\
+            --archive inputs/11footy/england.premier-league.csv.zip \\
+            --output-dir diagnostics
+
       - name: Add report to job summary
         if: always()
         run: |
-          report=$(find diagnostics -maxdepth 1 -name 'espn_team_summary_audit_*.md' -print -quit)
-          if [ -n "$report" ]; then
-            cat "$report" >> "$GITHUB_STEP_SUMMARY"
-          else
-            echo "No ESPN team-summary report was produced." >> "$GITHUB_STEP_SUMMARY"
-          fi
+          for report in diagnostics/espn_team_summary_audit_*.md diagnostics/espn_11footy_overlap_*.md; do
+            if [ -f "$report" ]; then
+              cat "$report" >> "$GITHUB_STEP_SUMMARY"
+            fi
+          done
 
       - name: Upload team-level audit report
         if: always()
@@ -62,5 +81,7 @@ jobs:
           path: |
             diagnostics/espn_team_summary_audit_*.json
             diagnostics/espn_team_summary_audit_*.md
+            diagnostics/espn_11footy_overlap_*.json
+            diagnostics/espn_11footy_overlap_*.md
           if-no-files-found: warn
           retention-days: 90
