@@ -136,23 +136,28 @@ def find_archive_match(
     return candidates[0]
 
 
-def parse_espn_team_stats(summary: dict[str, Any]) -> dict[str, dict[str, Decimal]]:
+def parse_espn_team_stats(summary: dict[str, Any]) -> dict[str, dict[str, Any]]:
     boxscore = summary.get("boxscore") or {}
     rows = boxscore.get("teams")
     if not isinstance(rows, list) or len(rows) != 2:
         raise ValueError("ESPN summary does not contain exactly two team boxscores")
-    result: dict[str, dict[str, Decimal]] = {}
+    result: dict[str, dict[str, Any]] = {}
     for row in rows:
         side = str(row.get("homeAway") or "")
         if side not in {"home", "away"} or side in result:
             raise ValueError(f"Invalid/duplicate ESPN team side: {side!r}")
+        team = row.get("team") or {}
         stats: dict[str, Decimal] = {}
         for item in row.get("statistics") or []:
             name = item.get("name")
             value = parse_decimal(item.get("displayValue"))
             if name and value is not None:
                 stats[str(name)] = value
-        result[side] = stats
+        result[side] = {
+            "team_id": str(team.get("id") or ""),
+            "team_name": str(team.get("displayName") or team.get("name") or ""),
+            "metrics": stats,
+        }
     if set(result) != {"home", "away"}:
         raise ValueError("ESPN summary is missing a home or away team")
     return result
@@ -312,7 +317,12 @@ def audit_sample(
 
     team_results = []
     for side, archive_row in (("home", home_archive), ("away", away_archive)):
-        comparison = compare_metric_maps(archive_row, espn_stats[side])
+        summary_team = espn_stats[side]
+        if summary_team["team_id"] != event[side]["team_id"]:
+            raise ValueError(f"ESPN summary {side} team ID differs from scoreboard")
+        if normalize_name(summary_team["team_name"]) != normalize_name(event[side]["name"]):
+            raise ValueError(f"ESPN summary {side} team name differs from scoreboard")
+        comparison = compare_metric_maps(archive_row, summary_team["metrics"])
         team_results.append({
             "side": side,
             "team_name": event[side]["name"],
