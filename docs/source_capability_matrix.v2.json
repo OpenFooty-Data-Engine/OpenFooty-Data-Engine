@@ -184,14 +184,22 @@
           "release_assets": 41,
           "manifest_entries": 54,
           "public_release_count": 1,
-          "upstream_lineage": "unknown at table/layer level"
+          "upstream_lineage": "unknown at table/layer level",
+          "parser_scope_update_2026_11_25": {
+            "parser_version": "2",
+            "scope": "Current season plus immediately preceding season only",
+            "season_resolution": "Source first_match_on/last_match_on date ranges; no hard-coded season IDs",
+            "out_of_scope_rows": "Validated for structural integrity and counted, then excluded from normalized output",
+            "raw_archive": "Preserved unchanged for audit",
+            "test_status": "ADDED_NOT_EXECUTED"
+          }
         }
       },
       "implementation": {
-        "adapter": "Bounded EPL archive parser not yet implemented; raw release and validation evidence retained.",
+        "adapter": "Implemented bounded EPL archive parser v2. It validates the full retained archive and writes normalized match records only for the current and immediately preceding season resolved from source season date ranges; older rows are counted and excluded. Raw archive remains preserved. Automated tests added; execution pending a verified runner.",
         "qualification": "Private model-use enabled for the validated EPL slice; preserve source-native layers and exclude personal-data-heavy tables from initial features.",
         "canonical_ingestion": false,
-        "status": "TECHNICAL_TEST_ONLY"
+        "status": "IMPLEMENTED_NOT_TESTED"
       },
       "access_restrictions": [
         "CC BY-NC 4.0 notice",
@@ -213,11 +221,11 @@
         "reason": "Private use is covered by the blanket project rule; source switches gate retrieval only and record-level quality determines usable rows."
       },
       "next_evidence": [
-        "Implement a bounded parser for the EPL archive that preserves matches, teams, team statistics, standings, events and shot layers with release/asset provenance.",
-        "Use only validated played matches and team-level features for initial private training; preserve nulls and keep publisher layers separate.",
-        "Use future fixtures only after row-level reconciliation with a current fixture source; do not use the nine past-dated scheduled rows or unresolved kickoff conflicts as confirmed future fixtures.",
-        "Exclude player_absences and personal-data-heavy tables from the initial model feature set.",
-        "Monitor for a later release; maintain the CC BY-NC non-commercial attribution boundary."
+        "Run pytest and Ruff for parser v2 on a verified CI runner.",
+        "Inspect the parser report against the real retained EPL archive: current and immediately preceding season IDs, included row counts, excluded older row counts, and preserved archive hash.",
+        "Review in-scope played rows for temporal leakage, result consistency, feature completeness and source lineage before training/evaluation use.",
+        "Use future fixtures only after row-level reconciliation with a current fixture source; stale or conflicting scheduled rows remain excluded.",
+        "Exclude player_absences and personal-data-heavy tables from initial model features."
       ],
       "evidence_refs": [
         "docs/11FOOTY_QUALIFICATION_CONTROLS.md",
