@@ -128,6 +128,8 @@ def _validate_prediction(
     if created > as_of:
         raise ValueError(f"Prediction {prediction_id} was created after evaluation as-of time")
 
+    if row.get("feature_record_prediction_ready") is not True or row.get("prediction_ready") is not True:
+        raise ValueError(f"Prediction {prediction_id} is not backed by a prediction-ready feature record")
     feature_hash = str(row.get("feature_record_sha256") or "").lower()
     if not re.fullmatch(r"[0-9a-f]{64}", feature_hash):
         raise ValueError(f"Prediction {prediction_id} has invalid feature_record_sha256")
@@ -417,6 +419,13 @@ def build_evaluation_report(
         "model_version": next(iter(model_versions)),
         "weight_config_id": next(iter(weight_configs)),
         "prediction_count": len(evaluated),
+        "data_quality": {
+            "invalid_record_count": 0,
+            "missing_probability_count": 0,
+            "missing_final_result_count": 0,
+            "prediction_ready_feature_record_count": len(evaluated),
+            "rejected_records_policy": "Fail closed; any invalid or missing record aborts evaluation",
+        },
         "baseline_training_match_count": len(baseline),
         "baseline_training_class_counts": {label: baseline_counts[label] for label in OUTCOMES},
         "baseline_probabilities": baseline_probabilities,
