@@ -57,19 +57,37 @@ def _match_id(row: Mapping[str, Any], *, kind: str) -> str:
     return value
 
 
-def _normalise_history_row(row: Mapping[str, Any]) -> dict[str, Any]:
+def _normalise_history_row(
+    row: Mapping[str, Any], active_season_ids: set[str]
+) -> dict[str, Any]:
     match_id = _match_id(row, kind="history match")
     source_id = _text(row, "source_id", match_id)
     source_record_id = str(row.get("source_record_id") or match_id).strip()
-    record_hash = _text(row, "record_hash", match_id)
-    source_url = _text(row, "source_url", match_id)
-    retrieved_at = _parse_utc(row.get("retrieved_at_utc"), record_id=match_id, field="retrieved_at_utc")
     season_id = _text(row, "season_id", match_id)
     competition_id = _text(row, "competition_id", match_id)
     home_team_id = _text(row, "home_team_id", match_id)
     away_team_id = _text(row, "away_team_id", match_id)
     if home_team_id == away_team_id:
         raise ValueError(f"History match {match_id!r} has identical teams")
+    base = {
+        "match_id": match_id,
+        "source_id": source_id,
+        "source_record_id": source_record_id,
+        "season_id": season_id,
+        "competition_id": competition_id,
+        "home_team_id": home_team_id,
+        "away_team_id": away_team_id,
+    }
+    # Older-season rows are counted and excluded without requiring their
+    # timestamps or model provenance to be valid for active feature use.
+    if season_id not in active_season_ids:
+        return {**base, "out_of_scope": True}
+
+    record_hash = _text(row, "record_hash", match_id)
+    source_url = _text(row, "source_url", match_id)
+    retrieved_at = _parse_utc(
+        row.get("retrieved_at_utc"), record_id=match_id, field="retrieved_at_utc"
+    )
     kickoff = _parse_utc(row.get("kickoff_utc"), record_id=match_id)
     status = str(row.get("status") or row.get("result_status") or "").strip().casefold()
     home_goals = _score(
@@ -83,16 +101,12 @@ def _normalise_history_row(row: Mapping[str, Any]) -> dict[str, Any]:
         field="away_goals/away_score",
     )
     return {
-        "match_id": match_id,
-        "source_id": source_id,
-        "source_record_id": source_record_id,
+        **base,
+        "out_of_scope": False,
         "record_hash": record_hash,
         "source_url": source_url,
         "retrieved_at_utc": retrieved_at.isoformat(timespec="seconds").replace("+00:00", "Z"),
-        "season_id": season_id,
-        "competition_id": competition_id,
-        "home_team_id": home_team_id,
-        "away_team_id": away_team_id,
+        "retrieved_at": retrieved_at,
         "kickoff_utc": kickoff,
         "kickoff_utc_text": kickoff.isoformat(timespec="seconds").replace("+00:00", "Z"),
         "status": status,
@@ -247,6 +261,8 @@ def _build_team_block(
         quality_flags.append("CROSS_COMPETITION_ROWS_EXCLUDED")
     if excluded["not_prior"]:
         quality_flags.append("SAME_KICKOFF_OR_FUTURE_ROWS_EXCLUDED")
+    if excluded["retrieved_after_target"]:
+        quality_flags.append("SOURCE_RECORD_RETRIEVED_AFTER_TARGET_KICKOFF_EXCLUDED")
     if excluded["not_completed"]:
         quality_flags.append("NON_COMPLETED_ROWS_EXCLUDED")
     if excluded["missing_score"]:
@@ -324,8 +340,9 @@ def build_pre_match_team_features(
     if current_season_id == previous_season_id:
         raise ValueError("Current and previous season IDs must be different")
 
+    active_season_ids = {current_season_id, previous_season_id}
     normalized_matches = [
-        _normalise_history_row(row) for row in history_matches
+        _normalise_history_row(row, active_season_ids) for row in history_matches
     ]
     seen_ids: set[tuple[str, str]] = set()
     seen_natural: set[tuple[str, ...]] = set()
@@ -334,13 +351,14 @@ def build_pre_match_team_features(
         if source_key in seen_ids:
             raise ValueError(f"Duplicate source match ID: {source_key}")
         seen_ids.add(source_key)
-        natural_key = (
-            match["competition_id"], match["season_id"], match["kickoff_utc_text"],
-            match["home_team_id"], match["away_team_id"],
-        )
-        if natural_key in seen_natural:
-            raise ValueError(f"Duplicate natural match key: {natural_key}")
-        seen_natural.add(natural_key)
+        if not match["out_of_scope"]:
+            natural_key = (
+                match["competition_id"], match["season_id"], match["kickoff_utc_text"],
+                match["home_team_id"], match["away_team_id"],
+            )
+            if natural_key in seen_natural:
+                raise ValueError(f"Duplicate natural match key: {natural_key}")
+            seen_natural.add(natural_key)
 
     output = []
     seen_targets: set[str] = set()
@@ -368,7 +386,7 @@ def build_pre_match_team_features(
             for match in normalized_matches:
                 if team_id not in (match["home_team_id"], match["away_team_id"]):
                     continue
-                if match["season_id"] not in {current_season_id, previous_season_id}:
+                if match["out_of_scope"]:
                     excluded["out_of_scope_season"] += 1
                     continue
                 if same_competition_only and match["competition_id"] != target["competition_id"]:
@@ -376,6 +394,9 @@ def build_pre_match_team_features(
                     continue
                 if match["kickoff_utc"] >= target["kickoff_utc"]:
                     excluded["not_prior"] += 1
+                    continue
+                if match["retrieved_at"] >= target["kickoff_utc"]:
+                    excluded["retrieved_after_target"] += 1
                     continue
                 if match["status"] not in COMPLETED_STATUSES:
                     excluded["not_completed"] += 1
