@@ -1508,3 +1508,15 @@ The earlier 24 November entry stating that no Parquet files had been downloaded 
 - The audit completed successfully as a diagnostic run, but source-consistency is **not a pass**. Only the affected subset was hash-verified; the full 142-file release, all 69 issue rows, 39 in-scope gaps, event-ID collisions and all feature families still require qualification.
 
 This is a historical 2025/26 dataset, not a future-fixture source. Public accessibility = blanket permission remains the private-use policy; this hold is based on data correctness and completeness, not rights. No raw data was rewritten, no canonical promotion occurred, and no training or prediction was run.
+
+
+## 25 November 2026 — ESPN/11footy Premier League fixture cross-check
+
+A bounded seven-day comparison was completed using the retained 11footy parser artifact and the ESPN quarantine artifact:
+
+- 11footy archive: `11footy-2026-11-10`, SHA-256 `1611ac251fbb98f1abe4ea1a4e7b5f8dcd77906f7a6c1b57f62108d7b1c08d7f`; retrieved 24 November 00:47:47 UTC.
+- ESPN quarantine snapshot: run [#45510064083](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/45510064083); 59 fixtures across five competitions, including ten Premier League fixtures; retrieved 24 November 23:27:13 UTC.
+- All 10/10 ordered Premier League pairings and all 10/10 exact UTC kickoff instants matched between ESPN and 11footy for 27–29 November.
+- The machine-readable row-level evidence is `diagnostics/espn_11footy_epl_fixture_reconciliation_2026-11-25.json`.
+
+This is a positive bounded sample, not full source qualification: it covers only ten fixtures in one competition and one week; 11footy upstream per-record lineage remains unproven. The 11footy archive still has 270 future scheduled rows, ten past-dated scheduled rows at retrieval, and zero prediction-ready rows. Its current-season played slice ends 8 November, so it is stale for later pre-match history. ESPN remains quarantine-only. No canonical promotion, training or prediction was performed.
