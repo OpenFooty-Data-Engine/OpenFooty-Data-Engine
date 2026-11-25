@@ -41,7 +41,7 @@ jobs:
         run: python -m pip install pytest ruff
 
       - name: Test ESPN audit parser
-        run: pytest -q tests/test_espn_team_summary_audit.py
+        run: pytest -q tests/test_espn_team_summary_audit.py tests/test_espn_11footy_overlap.py
 
       - name: Lint audit code
         run: ruff check scripts/audit_espn_team_summaries.py tests/test_espn_team_summary_audit.py scripts/compare_espn_11footy_team_stats.py tests/test_espn_11footy_overlap.py
