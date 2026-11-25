@@ -143,7 +143,11 @@ def build_report(payload: dict[str, Any], raw_bytes: bytes,
             ("chance_of_playing_this_round", "chance_this_round_counts"),
             ("chance_of_playing_next_round", "chance_next_round_counts"),
         ):
-            chance = optional_chance(player.get(field), field, errors)
+            chance = (
+                chance_next_for_position
+                if field == "chance_of_playing_next_round"
+                else optional_chance(player.get(field), field, errors)
+            )
             bucket = "null" if chance is None else str(chance)
             summary[output_key][bucket] = summary[output_key].get(bucket, 0) + 1
 
