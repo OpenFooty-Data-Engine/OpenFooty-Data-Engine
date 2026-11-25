@@ -56,8 +56,8 @@ def build_report(payload: dict[str, Any], raw_bytes: bytes,
     events = payload.get("events")
     if not isinstance(teams, list) or not isinstance(players, list):
         raise ValueError("Response must contain teams[] and elements[] arrays")
-    if not isinstance(events, list):
-        raise ValueError("Response must contain events[] array")
+    if not isinstance(events, list) or not events:
+        raise ValueError("Response must contain a non-empty events[] array")
 
     team_by_id: dict[int, str] = {}
     for team in teams:
@@ -163,6 +163,7 @@ def build_report(payload: dict[str, Any], raw_bytes: bytes,
         "retrieved_at_utc": retrieved_at.isoformat().replace("+00:00", "Z"),
         "payload_sha256": hashlib.sha256(raw_bytes).hexdigest(),
         "team_count": len(team_by_id),
+        "event_count": len(event_rows),
         "player_record_count": len(players),
         "unique_player_id_count": len(seen_player_ids),
         "unknown_status_counts": unknown_status_counts,
@@ -174,6 +175,7 @@ def build_report(payload: dict[str, Any], raw_bytes: bytes,
         "errors": errors,
         "overall_pass": (
             len(team_by_id) == 20
+            and len(event_rows) > 0
             and len(players) > 0
             and len(seen_player_ids) == len(players)
             and not errors
@@ -206,8 +208,9 @@ def fetch_payload() -> tuple[dict[str, Any], bytes, datetime]:
 
 def write_reports(report: dict[str, Any], output_dir: Path) -> None:
     output_dir.mkdir(parents=True, exist_ok=True)
-    json_path = output_dir / "fpl_availability_audit_2026-11-25.json"
-    md_path = output_dir / "fpl_availability_audit_2026-11-25.md"
+    date_stamp = report["retrieved_at_utc"][:10]
+    json_path = output_dir / f"fpl_availability_audit_{date_stamp}.json"
+    md_path = output_dir / f"fpl_availability_audit_{date_stamp}.md"
     json_path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     lines = [
         "# FPL public availability feed audit",
@@ -216,6 +219,7 @@ def write_reports(report: dict[str, Any], output_dir: Path) -> None:
         f"- Endpoint: {report['endpoint']}",
         f"- Payload SHA-256: {report['payload_sha256']}",
         f"- Teams: {report['team_count']}",
+        f"- Events: {report.get('event_count', 0)}",
         f"- Player records: {report['player_record_count']}",
         f"- Unique player IDs: {report['unique_player_id_count']}",
         f"- Overall schema pass: {report['overall_pass']}",
@@ -266,6 +270,7 @@ def run(output_dir: Path) -> dict[str, Any]:
             "retrieved_at_utc": now.isoformat().replace("+00:00", "Z"),
             "payload_sha256": None,
             "team_count": 0,
+            "event_count": 0,
             "player_record_count": 0,
             "unique_player_id_count": 0,
             "status_counts": {},
