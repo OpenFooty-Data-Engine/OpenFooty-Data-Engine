@@ -132,11 +132,12 @@ def test_credit_ledger_reserves_before_call_and_enforces_monthly_and_run_caps(tm
     with pytest.raises(CreditBudgetExceeded, match="Monthly"):
         ledger.reserve(4)
     ledger2 = CreditLedger(
-        tmp_path / "credits.json",
-        monthly_cap=4,
+        tmp_path / "other-credits.json",
+        monthly_cap=10,
         run_cap=2,
         now=datetime(2026, 11, 25, tzinfo=timezone.utc),
     )
+    ledger2.reserve(2)
     with pytest.raises(CreditBudgetExceeded, match="Per-run"):
         ledger2.reserve(2)
 
