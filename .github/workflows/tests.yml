@@ -22,10 +22,125 @@ jobs:
           cache: pip
       - name: Install project and test tools
         run: python -m pip install -e ".[dev]"
+      - name: Prepare CI result directory
+        run: mkdir -p ci-results
+
       - name: Run tests
-        run: pytest -q
+        id: pytest
+        continue-on-error: true
+        run: |
+          set +e
+          pytest -q --junitxml=ci-results/pytest-junit.xml > ci-results/pytest.txt 2>&1
+          result=$?
+          cat ci-results/pytest.txt
+          echo "exit_code=$result" >> "$GITHUB_OUTPUT"
+          exit 0
+
       - name: Check formatting and lint
-        run: ruff check .
+        id: ruff
+        if: always()
+        continue-on-error: true
+        run: |
+          set +e
+          ruff check . --output-format=json > ci-results/ruff.json
+          result=$?
+          ruff check . > ci-results/ruff.txt 2>&1
+          cat ci-results/ruff.txt
+          echo "exit_code=$result" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: Build machine-readable CI report and GitHub summary
+        if: always()
+        env:
+          TEST_EXIT_CODE: ${{ steps.pytest.outputs.exit_code || 'not_run' }}
+          RUFF_EXIT_CODE: ${{ steps.ruff.outputs.exit_code || 'not_run' }}
+          COMMIT_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+          RUNNER_NAME: ${{ runner.name }}
+          RUNNER_OS: ${{ runner.os }}
+          EVENT_NAME: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import platform
+          import sys
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          test_code = os.environ["TEST_EXIT_CODE"]
+          ruff_code = os.environ["RUFF_EXIT_CODE"]
+          passed = test_code == "0" and ruff_code == "0"
+          report = {
+              "schema_version": 1,
+              "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+              "commit_sha": os.environ["COMMIT_SHA"],
+              "run_id": os.environ["RUN_ID"],
+              "run_attempt": int(os.environ["RUN_ATTEMPT"]),
+              "event": os.environ["EVENT_NAME"],
+              "ref": os.environ["REF_NAME"],
+              "runner": {
+                  "name": os.environ["RUNNER_NAME"],
+                  "os": os.environ["RUNNER_OS"],
+              },
+              "python_version": platform.python_version(),
+              "pytest": {
+                  "exit_code": test_code,
+                  "passed": test_code == "0",
+                  "junit_file": "pytest-junit.xml",
+                  "output_file": "pytest.txt",
+              },
+              "ruff": {
+                  "exit_code": ruff_code,
+                  "passed": ruff_code == "0",
+                  "json_file": "ruff.json",
+                  "output_file": "ruff.txt",
+              },
+              "overall_pass": passed,
+          }
+          Path("ci-results/ci-report.json").write_text(
+              json.dumps(report, indent=2) + "\\n", encoding="utf-8"
+          )
+          lines = [
+              "## OpenFooty CI results",
+              "",
+              f"- **Overall:** {'PASS' if passed else 'FAIL'}",
+              f"- Commit: `{report['commit_sha']}`",
+              f"- Runner: `{report['runner']['name']}` ({report['runner']['os']})",
+              f"- Python: `{report['python_version']}`",
+              f"- pytest exit code: `{test_code}`",
+              f"- Ruff exit code: `{ruff_code}`",
+              f"- Run: `{report['run_id']}` (attempt {report['run_attempt']})",
+              "",
+              "Detailed JSON, JUnit XML and text logs are attached as the "
+              "`openfooty-ci-results` workflow artifact.",
+          ]
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+              f.write("\\n".join(lines) + "\\n")
+          print(json.dumps(report, indent=2))
+          PY
+
+      - name: Export CI results to GitHub Actions
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: openfooty-ci-results-${{ github.run_id }}-attempt-${{ github.run_attempt }}
+          path: ci-results/
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Enforce test and lint result
+        if: always()
+        env:
+          TEST_EXIT_CODE: ${{ steps.pytest.outputs.exit_code || 'not_run' }}
+          RUFF_EXIT_CODE: ${{ steps.ruff.outputs.exit_code || 'not_run' }}
+        run: |
+          if [ "$TEST_EXIT_CODE" != "0" ] || [ "$RUFF_EXIT_CODE" != "0" ]; then
+            echo "CI failed: pytest=$TEST_EXIT_CODE, ruff=$RUFF_EXIT_CODE"
+            exit 1
+          fi
 
   offline-fixture-summary:
     if: github.event_name == 'pull_request' && github.head_ref == 'ci/layer9-offline-summary-backfill-2026-11-21'
