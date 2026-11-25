@@ -500,3 +500,21 @@ def test_football_txt_collector_uses_its_own_source_permission_gate():
     assert "collect-openfootball-text" in workflow
     switch = _workflow("manual-source-switch.yml")
     assert "- openfootball_football_txt" in switch
+
+
+def test_11footy_pull_request_reuses_retained_archive_for_offline_two_season_audit():
+    workflow = _workflow("qualify-11footy-release.yml")
+    assert "actions: read" in workflow
+    marker = "Re-parse retained 11footy release artifact offline within two-season scope"
+    start = workflow.index(marker)
+    end = workflow.index("Download original release assets", start)
+    offline = workflow[start:end]
+    assert "github.event_name == 'pull_request'" in offline
+    assert "github.event.pull_request.head.repo.full_name == github.repository" in offline
+    assert "gh run download 45300023280" in offline
+    assert "python -m openfooty.elevenfooty_archive" in offline
+    assert "1611ac251fbb98f1abe4ea1a4e7b5f8dcd77906f7a6c1b57f62108d7b1c08d7f" in offline
+    assert "9120" in offline and "760" in offline
+    assert "provider_requests_sent=0" in workflow
+    assert "Download original release assets" in workflow
+    assert "if: steps.source_gate.outputs.enabled == 'true'" in workflow
