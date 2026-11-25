@@ -128,6 +128,17 @@ def _normalise_target(row: Mapping[str, Any], current_season_id: str) -> dict[st
     if home_team_id == away_team_id:
         raise ValueError(f"Target fixture {fixture_id!r} has identical teams")
     kickoff = _parse_utc(row.get("kickoff_utc"), record_id=fixture_id)
+    retrieved_at = _parse_utc(
+        row.get("retrieved_at_utc"), record_id=fixture_id, field="retrieved_at_utc"
+    )
+    if retrieved_at >= kickoff:
+        raise ValueError(
+            f"Target fixture {fixture_id!r} was not retrieved before its kickoff"
+        )
+    source_id = _text(row, "source_id", fixture_id)
+    source_record_id = _text(row, "source_record_id", fixture_id)
+    record_hash = _text(row, "record_hash", fixture_id)
+    source_url = _text(row, "source_url", fixture_id)
     return {
         "fixture_id": fixture_id,
         "season_id": season_id,
@@ -136,10 +147,11 @@ def _normalise_target(row: Mapping[str, Any], current_season_id: str) -> dict[st
         "away_team_id": away_team_id,
         "kickoff_utc": kickoff,
         "kickoff_utc_text": kickoff.isoformat(timespec="seconds").replace("+00:00", "Z"),
-        "source_id": row.get("source_id"),
-        "source_record_id": row.get("source_record_id") or fixture_id,
-        "record_hash": row.get("record_hash"),
-        "source_url": row.get("source_url"),
+        "source_id": source_id,
+        "source_record_id": source_record_id,
+        "record_hash": record_hash,
+        "source_url": source_url,
+        "retrieved_at_utc": retrieved_at.isoformat(timespec="seconds").replace("+00:00", "Z"),
     }
 
 
@@ -426,6 +438,7 @@ def build_pre_match_team_features(
                 "source_record_id": target["source_record_id"],
                 "record_hash": target["record_hash"],
                 "source_url": target["source_url"],
+                "retrieved_at_utc": target["retrieved_at_utc"],
             },
             "history_policy": {
                 "current_season_id": current_season_id,
