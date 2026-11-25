@@ -26,4 +26,4 @@ def test_completed_result_audit_preserves_row_source_tags_and_freshness_limits()
     ) == 139
     assert report["comparison_commit_date_utc"] == "2026-09-22T09:33:49Z"
     assert "stale" in report["decision"].lower() or "historical" in report["freshness"].lower()
-    assert "per-record upstream lineage" in report["limitations"][1].lower()
+    assert "per-row source lineage" in report["limitations"][1].lower()
