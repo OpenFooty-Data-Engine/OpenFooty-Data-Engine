@@ -1203,6 +1203,50 @@
           "team_name_normalization": "Explicit manually curated aliases plus Unicode diacritic and punctuation normalization only; no fuzzy/token-set matching.",
           "independence_assessment": "Not independent corroboration: all six competition source declarations include ESPN as an upstream input. This is aggregator-output reconciliation only.",
           "timezone_assessment": "The fixed UTC+1 convention is empirically consistent with all 58 ESPN UTC kickoffs in this late-November sample. This is not a validated timezone ID or general seasonal conversion; preserve source_date/source_time and leave kickoff_utc null."
+        },
+        "latest_official_schedule_reconciliation_2026_11_26": {
+          "diagnostic": "diagnostics/open_matchday_official_schedule_reconciliation_2026-11-26.json",
+          "overlay": "data/corrections/open_matchday_official_kickoff_overlay_2026-11-26.json",
+          "publisher_commit": "968bc4fdb0adfd2a412962793b59fda2c39bdfd9",
+          "window": [
+            "2026-11-27",
+            "2026-11-30"
+          ],
+          "competitions": [
+            {
+              "competition": "Premier League",
+              "fixtures": 10,
+              "official_source_url": "https://www.premierleague.com/en/news/4725574/fixture-amendments-for-premier-league-matches-in-november"
+            },
+            {
+              "competition": "Bundesliga",
+              "fixtures": 9,
+              "official_source_url": "https://datencenter.dfb.de/de/competitions/bundesliga/seasons/2026-2027/matchday/11"
+            },
+            {
+              "competition": "Ligue 1",
+              "fixtures": 9,
+              "official_source_url": "https://ligue1.com/fr/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027"
+            },
+            {
+              "competition": "Primeira Liga",
+              "fixtures": 9,
+              "official_source_url": "https://www.ligaportugal.pt/backoffice/assets/Comunicado_Oficial_n_58_Marcacao_de_jogos_das_Jornadas_6_a_12_da_Liga_Portugal_Betclic_85394259b8.pdf"
+            },
+            {
+              "competition": "La Liga",
+              "fixtures": 10,
+              "official_source_url": "https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-14"
+            }
+          ],
+          "fixture_pairings": 47,
+          "ordered_pairings_matched": 47,
+          "kickoff_matches": 47,
+          "source_time_offset_distribution_minutes": {
+            "0": 28,
+            "60": 19
+          },
+          "decision": "47_OF_47_OFFICIAL_SCHEDULE_PAIRINGS_AND_KICKOFFS_MATCHED; BOUNDED_OVERLAY_ONLY"
         }
       },
       "implementation": {
@@ -1232,17 +1276,16 @@
         "Keep the current collector's storage boundary at raw/normalized quarantine until record-level identity, kickoff, lifecycle, freshness and completeness checks pass."
       ],
       "freshness": {
-        "status": "PUBLISHER_SNAPSHOT_2026_11_25_SCREENED; SIX_COMPETITION_WINDOW_RECONCILED",
-        "evidence": "The publisher master commit dated 2026-11-25 was sampled in six competitions for 2026-11-27 through 2026-11-30. All 58 fixture pairings matched the 58 scheduled ESPN rows after explicit team-name alias review. Source times were consistently 60 minutes ahead of ESPN UTC in this late-November sample. The full 17-file collection remains pending its natural scheduled run.",
-        "limitation": "A consistent offset in one winter window does not establish a timezone ID or a universal seasonal conversion. The CSV time field remains source_time only; do not write kickoff_utc from this result."
+        "status": "47_FIXTURES_OFFICIALLY_RECONCILED_ACROSS_FIVE_COMPETITIONS; NATURAL_17_FILE_COLLECTION_PENDING",
+        "evidence": "The 25 November publisher commit was reconciled against five official league/federation schedule sources for 47 upcoming fixtures dated 27–30 November. All 47 ordered pairings and kickoff instants matched. The existing 17-file natural collection has not yet run with the source switch enabled.",
+        "limitation": "This is a bounded four-day sample; it does not establish freshness/completeness for the full 17-competition catalogue or future rescheduling."
       },
       "provenance": {
-        "status": "MIXED_UPSTREAM_DECLARATIONS; ROW_LEVEL_LINEAGE_ABSENT",
+        "status": "COMPETITION_LEVEL_UPSTREAM_DECLARATIONS; ROW_LEVEL_LINEAGE_ABSENT; OFFICIAL_SCHEDULE_OVERLAY_AVAILABLE_FOR_47_ROWS",
         "blockers": [
-          "The six reconciled competitions all declare ESPN among their upstream inputs; therefore the 58/58 result is not independent corroboration.",
-          "No per-row origin/provider field or native fixture ID is present in fixtures CSVs.",
-          "Other publisher-declared origins are mixed by competition; no row-level assignment identifies which upstream produced a given fixture.",
-          "Do not count this aggregator as an independent source in the two-origin acceptance gate."
+          "The publisher does not identify the upstream provider for each fixture row or supply native event IDs.",
+          "Official schedule comparison validates the 47 listed fixtures, but does not prove which upstream provider contributed each aggregator row.",
+          "The aggregator must not be counted as an independent source origin without row-level lineage."
         ]
       },
       "model_use": {
@@ -1252,11 +1295,11 @@
         "reason": "Private use is covered by the blanket project rule; source switches gate retrieval only and record-level quality determines usable rows."
       },
       "next_evidence": [
-        "Verify the next natural 17-file collector artifact, including all raw payload SHA-256 hashes and publisher metadata snapshots.",
-        "Reconcile at least 30 fixtures across five competitions against official schedules or genuinely independent origins; exclude the six ESPN-overlap competitions from any independence claim.",
-        "Validate timezone semantics separately by country/season and retain source date/time without UTC inference until validated.",
-        "Test lifecycle changes, postponed/cancelled fixtures, duplicates, missing rows and snapshot diffs.",
-        "Keep canonical/model readiness false until row-level provenance, identity, kickoff, freshness and completeness gates pass."
+        "Verify the next eligible natural 17-file collection after the ISO-week request budget resets on 30 November 2026.",
+        "Extend official schedule reconciliation to at least 30 completed results across five competitions, retaining exact score denominators.",
+        "Test fixture lifecycle changes, postponements, cancellations, abandoned matches and snapshot diff behavior.",
+        "Keep rows outside the 47-record overlay unresolved and retain null native IDs/status where unavailable.",
+        "Do not activate model features until all record-level identity, chronology, freshness and completeness gates pass."
       ],
       "evidence_refs": [
         "docs/SOURCE_REGISTER.md",
