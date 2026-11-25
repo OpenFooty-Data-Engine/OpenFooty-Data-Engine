@@ -26,4 +26,4 @@ def test_runtime_season_policy_separates_feature_history_from_fixture_requests()
     assert policy["previous_season_for_features"] is True
     assert policy["maximum_active_seasons"] == 2
     assert policy["previous_season_prediction_fixture_requests"] is False
-    assert policy["import_historical_seasons"] is True
+    assert policy["import_historical_seasons"] is False
