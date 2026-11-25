@@ -31,7 +31,7 @@ CORE_METRICS = (
 )
 
 # Seven current-season samples cover the existing ESPN source expansion.
-# Two previous-season samples verify that date-scoped retrieval resolves 2025/26.
+# Seven previous-season samples now cover every competition in the current ESPN expansion.
 SAMPLES = (
     {"slug": "eng.1", "event_id": "401879233", "date": "20261121",
      "season_year": 2026, "home_id": "382", "away_id": "370"},
@@ -51,6 +51,16 @@ SAMPLES = (
      "season_year": 2025, "home_id": "331", "away_id": "360"},
     {"slug": "fra.1", "event_id": "746709", "date": "20260517",
      "season_year": 2025, "home_id": "6997", "away_id": "7868"},
+    {"slug": "por.1", "event_id": "750544", "date": "20260516",
+     "season_year": 2025, "home_id": "437", "away_id": "12215"},
+    {"slug": "esp.2", "event_id": "748984", "date": "20260531",
+     "season_year": 2025, "home_id": "6832", "away_id": "95"},
+    {"slug": "ita.2", "event_id": "755090", "date": "20260508",
+     "season_year": 2025, "home_id": "3257", "away_id": "106"},
+    {"slug": "ger.1", "event_id": "747020", "date": "20260516",
+     "season_year": 2025, "home_id": "132", "away_id": "122"},
+    {"slug": "uefa.champions", "event_id": "401862897", "date": "20260530",
+     "season_year": 2025, "home_id": "160", "away_id": "359"},
 )
 
 
