@@ -243,19 +243,9 @@ def build_pre_match_availability_observations(
     """Return aggregate EPL availability observations; never emit a team-impact score."""
     competition = str(target_fixture.get("competition_id") or "")
     fixture_id = str(target_fixture.get("fixture_id") or target_fixture.get("match_id") or "")
-    if competition not in SUPPORTED_COMPETITIONS:
-        return {
-            "source_id": SOURCE_ID,
-            "supported": False,
-            "fixture_id": fixture_id,
-            "reason": "FPL availability source is qualified for Premier League only",
-            "prediction_use": False,
-            "team_impact_score": None,
-        }
-
     home_id = str(target_fixture.get("home_team_id") or "")
     away_id = str(target_fixture.get("away_team_id") or "")
-    if not fixture_id or not home_id or not away_id or home_id == away_id:
+    if not fixture_id or not competition or not home_id or not away_id or home_id == away_id:
         raise ValueError("Target fixture has incomplete or conflicting team identity")
     kickoff = _utc(target_fixture.get("kickoff_utc"), "target kickoff")
     fixture_retrieved = _utc(
@@ -263,6 +253,22 @@ def build_pre_match_availability_observations(
     )
     if fixture_retrieved >= kickoff:
         raise ValueError("Target fixture was not retrieved before kickoff")
+
+    if competition not in SUPPORTED_COMPETITIONS:
+        return {
+            "schema_version": "fpl-pre-match-availability-observations-v1",
+            "source_id": SOURCE_ID,
+            "supported": False,
+            "fixture_id": fixture_id,
+            "competition_id": competition,
+            "as_of_kickoff_utc": target_fixture["kickoff_utc"],
+            "home_team_id": home_id,
+            "away_team_id": away_id,
+            "reason": "FPL availability source is qualified for Premier League only",
+            "prediction_use": False,
+            "training_use": False,
+            "team_impact_score": None,
+        }
     if max_age_seconds is not None and max_age_seconds < 0:
         raise ValueError("max_age_seconds must be non-negative or None")
 
