@@ -58,7 +58,7 @@ def _zip(path: Path, matches: list[dict[str, str]], seasons=None) -> None:
         ],
         "seasons.csv": seasons or [
             {
-                "season_id": season_id,
+                "season_id": "270",
                 "competition_id": "1",
                 "name": "2026-27",
                 "first_match_on": "2026-08-01",
