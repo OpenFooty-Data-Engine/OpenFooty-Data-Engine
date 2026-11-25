@@ -1,6 +1,8 @@
 import pytest
 
-from scripts.audit_openplay_event_payloads import (\n    asset_map, download_release_asset, inspect_match, normalize_date, parse_score,\n)
+from scripts.audit_openplay_event_payloads import (
+    asset_map, download_release_asset, inspect_match, normalize_date, parse_score,
+)
 
 
 def test_asset_map_indexes_release_assets_by_name():
