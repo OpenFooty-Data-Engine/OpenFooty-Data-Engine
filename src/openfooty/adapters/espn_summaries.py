@@ -125,6 +125,8 @@ def select_completed_fixtures(
             "home_team": home_name,
             "away_team_id": away_id,
             "away_team": away_name,
+            "home_score": row.get("home_score"),
+            "away_score": row.get("away_score"),
             "kickoff_utc": kickoff,
             "fixture_retrieved_at_utc": row.get("retrieved_at_utc"),
             "fixture_source_url": row.get("source_url"),
@@ -238,6 +240,25 @@ def build_observation(
         raise ValueError(f"ESPN event {fixture['source_event_id']} missing home/away team")
     ordered_teams = [teams["home"], teams["away"]]
     team_stats_hash = canonical_sha256(ordered_teams)
+
+    def parse_score(value: object) -> int | None:
+        raw = str(value or "").strip()
+        return int(raw) if raw.isdigit() else None
+
+    home_score_raw = fixture.get("home_score")
+    away_score_raw = fixture.get("away_score")
+    home_goals = parse_score(home_score_raw)
+    away_goals = parse_score(away_score_raw)
+    match_result_hash = canonical_sha256({
+        "home_score_raw": home_score_raw,
+        "away_score_raw": away_score_raw,
+        "home_goals": home_goals,
+        "away_goals": away_goals,
+    })
+    record_hash = canonical_sha256({
+        "team_stats_sha256": team_stats_hash,
+        "match_result_sha256": match_result_hash,
+    })
     summary_url = (
         f"{API_ROOT}/{fixture['competition_slug']}/summary"
         f"?event={fixture['source_event_id']}"
@@ -254,6 +275,13 @@ def build_observation(
         "home_team": fixture["home_team"],
         "away_team_id": fixture["away_team_id"],
         "away_team": fixture["away_team"],
+        "home_score_raw": home_score_raw,
+        "away_score_raw": away_score_raw,
+        "home_goals": home_goals,
+        "away_goals": away_goals,
+        "score_complete": home_goals is not None and away_goals is not None,
+        "match_result_sha256": match_result_hash,
+        "record_sha256": record_hash,
         "status": "completed",
         "fixture_retrieved_at_utc": fixture.get("fixture_retrieved_at_utc"),
         "fixture_source_url": fixture.get("fixture_source_url"),
@@ -349,6 +377,8 @@ def apply_observation(
             "season_year": fixture["season_year"],
             "kickoff_utc": fixture["kickoff_utc"],
             "team_stats_sha256": observation["team_stats_sha256"],
+            "match_result_sha256": observation["match_result_sha256"],
+            "record_sha256": observation["record_sha256"],
             "source_response_sha256": observation["source_response_sha256"],
             "last_source_response_sha256": observation["source_response_sha256"],
             "first_retrieved_at_utc": observation["source_retrieved_at_utc"],
@@ -360,7 +390,7 @@ def apply_observation(
 
     entry["last_checked_at_utc"] = observation["source_retrieved_at_utc"]
     entry["last_source_response_sha256"] = observation["source_response_sha256"]
-    if entry.get("team_stats_sha256") == observation["team_stats_sha256"]:
+    if entry.get("record_sha256", entry.get("team_stats_sha256")) == observation["record_sha256"]:
         return "unchanged"
 
     revision_path = _revision_path(
@@ -373,7 +403,9 @@ def apply_observation(
         revision_path.relative_to(archive_dir).as_posix()
     )
     entry["team_stats_sha256"] = observation["team_stats_sha256"]
-    entry["source_response_sha256"] = observation["source_response_sha256"]
+    entry["match_result_sha256"] = observation["match_result_sha256"]
+    entry["record_sha256"] = observation["record_sha256"]
+    entry["source_response_sha256"] = observation["source_response_sha256"
     entry["revision_count"] = len(index["revisions"][key])
     entry["latest_revision_path"] = revision_path.relative_to(archive_dir).as_posix()
     return "revision"
