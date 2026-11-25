@@ -272,7 +272,7 @@ def build_snapshot(
     }
     minimal_payload["snapshot_sha256"] = canonical_sha256({
         key: value for key, value in minimal_payload.items()
-        if key not in {"snapshot_sha256", "retrieved_at_utc", "payload_sha256"}
+        if key not in {"snapshot_sha256", "snapshot_id", "retrieved_at_utc", "payload_sha256"}
     })
 
     report = {
@@ -478,7 +478,9 @@ def main() -> int:
         season_label=args.season_label,
     )
     print(json.dumps(report, indent=2, sort_keys=True))
-    return 0 if report["overall_pass"] else 1
+    # Persist the quarantined snapshot even when validation flags are present;
+    # the workflow evaluates overall_pass after the archive commit.
+    return 0
 
 
 if __name__ == "__main__":
