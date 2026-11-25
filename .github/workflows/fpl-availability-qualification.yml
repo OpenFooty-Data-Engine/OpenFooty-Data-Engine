@@ -1,0 +1,60 @@
+name: FPL availability source qualification
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/fpl-availability-qualification.yml"
+      - "scripts/audit_fpl_availability.py"
+      - "tests/test_fpl_availability_audit.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fpl-availability-audit:
+    # This is a small public-source qualification job, not a daily collection runner.
+    # Use the standard GitHub-hosted runner to avoid depending on Buildkite/Blacksmith.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install test and lint tools
+        run: python -m pip install pytest ruff
+
+      - name: Test availability parser
+        run: pytest -q tests/test_fpl_availability_audit.py
+
+      - name: Lint audit code
+        run: ruff check scripts/audit_fpl_availability.py tests/test_fpl_availability_audit.py
+
+      - name: Fetch and audit public FPL availability snapshot
+        run: python scripts/audit_fpl_availability.py --output-dir diagnostics
+
+      - name: Add report to job summary
+        if: always()
+        run: |
+          report=$(find diagnostics -maxdepth 1 -name 'fpl_availability_audit_*.md' -print -quit)
+          if [ -n "$report" ]; then
+            cat "$report" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No FPL availability report was produced." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload aggregate availability report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fpl-availability-audit-\${{ github.run_id }}-attempt-\${{ github.run_attempt }}
+          path: |
+            diagnostics/fpl_availability_audit_*.json
+            diagnostics/fpl_availability_audit_*.md
+          if-no-files-found: warn
+          retention-days: 90
