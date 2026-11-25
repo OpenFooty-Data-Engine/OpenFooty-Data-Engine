@@ -96,28 +96,55 @@ def request_bytes(url: str, accept: str = "*/*") -> bytes:
         return response.read()
 
 
-def download_verified(name: str, asset: dict[str, Any],
-                      manifest: dict[str, str], directory: Path) -> dict[str, Any]:
+def download_verified(
+    name: str,
+    asset: dict[str, Any],
+    manifest: dict[str, str],
+    directory: Path,
+    checksums: dict[str, Any] | None = None,
+) -> dict[str, Any]:
     api_digest = str(asset.get("digest") or "")
     if not api_digest.startswith("sha256:"):
         raise RuntimeError(f"Missing GitHub API SHA-256 digest for {name}")
     payload = request_bytes(asset["browser_download_url"])
     actual = sha256_bytes(payload)
     if len(payload) != int(asset["size"]):
-        raise RuntimeError(f"Size mismatch for {name}: downloaded {len(payload)}, API {asset['size']}")
+        raise RuntimeError(
+            f"Size mismatch for {name}: downloaded {len(payload)}, API {asset['size']}"
+        )
     if actual != api_digest.split(":", 1)[1].lower():
         raise RuntimeError(f"GitHub API digest mismatch for {name}")
+
     manifest_match = None
-    if name not in {"checksums.json", "SHA256SUMS.txt"}:
+    if name != "SHA256SUMS.txt":
         expected = manifest.get(name)
         if expected is None:
             raise RuntimeError(f"{name} is absent from SHA256SUMS.txt")
         if actual != expected:
             raise RuntimeError(f"SHA256SUMS.txt digest mismatch for {name}")
         manifest_match = True
+
+    checksums_json_match = None
+    if checksums is not None:
+        checksum_entry = checksums.get(name)
+        if not isinstance(checksum_entry, dict):
+            raise RuntimeError(f"{name} is absent from checksums.json")
+        expected_json_digest = str(checksum_entry.get("sha256") or "").lower()
+        if not expected_json_digest:
+            raise RuntimeError(f"checksums.json has no SHA-256 value for {name}")
+        if actual != expected_json_digest:
+            raise RuntimeError(f"checksums.json digest mismatch for {name}")
+        checksums_json_match = True
+
     (directory / name).write_bytes(payload)
-    return {"name": name, "size_bytes": len(payload), "sha256": actual,
-            "github_api_digest_match": True, "sha256sums_match": manifest_match}
+    return {
+        "name": name,
+        "size_bytes": len(payload),
+        "sha256": actual,
+        "github_api_digest_match": True,
+        "sha256sums_match": manifest_match,
+        "checksums_json_match": checksums_json_match,
+    }
 
 
 def write_reports(report: dict[str, Any], directory: Path) -> None:
@@ -196,12 +223,31 @@ def run(output_dir: Path) -> dict[str, Any]:
             "sha256sums_match": None,
         })
 
-        for name in DOWNLOAD_NAMES:
-            if name != "SHA256SUMS.txt":
-                report["assets"].append(download_verified(name, assets[name], manifest, output_dir))
+        report["assets"].append(
+            download_verified(
+                "checksums.json", assets["checksums.json"], manifest, output_dir
+            )
+        )
+        checksums = json.loads(
+            (output_dir / "checksums.json").read_text(encoding="utf-8")
+        )
+        report["checksums_json_valid"] = (
+            isinstance(checksums, dict)
+            and all(
+                isinstance(value, dict) and isinstance(value.get("sha256"), str)
+                for value in checksums.values()
+            )
+        )
+        if not report["checksums_json_valid"]:
+            raise RuntimeError("checksums.json has an unexpected schema")
 
-        checksums = json.loads((output_dir / "checksums.json").read_text(encoding="utf-8"))
-        report["checksums_json_valid"] = isinstance(checksums, (dict, list))
+        for name in DOWNLOAD_NAMES:
+            if name not in {"SHA256SUMS.txt", "checksums.json"}:
+                report["assets"].append(
+                    download_verified(
+                        name, assets[name], manifest, output_dir, checksums
+                    )
+                )
 
         import duckdb
         connection = duckdb.connect(database=":memory:")
