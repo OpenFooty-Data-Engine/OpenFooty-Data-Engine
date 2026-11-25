@@ -49,8 +49,8 @@ jobs:
                          and config["sources"]["strikerapi"].get("enabled", False))
           has_key = bool(os.environ.get("STRIKERAPI_API_KEY", "").strip())
           with open(os.environ["GITHUB_OUTPUT"], "a") as output:
-              output.write(f"enabled={str(enabled).lower()}\\n")
-              output.write(f"has_key={str(has_key).lower()}\\n")
+              output.write(f"enabled={str(enabled).lower()}\n")
+              output.write(f"has_key={str(has_key).lower()}\n")
           if not enabled:
               raise SystemExit("StrikerAPI source switch is OFF; no request sent.")
           if not has_key:
@@ -76,12 +76,12 @@ jobs:
           LOOKBACK_DAYS: ${{ inputs.lookback_days }}
           LOOKAHEAD_DAYS: ${{ inputs.lookahead_days }}
         run: |
-          python -m openfooty.adapters.strikerapi \\
-            --output-dir data/qualification/strikerapi \\
-            --lookback-days "$LOOKBACK_DAYS" \\
-            --lookahead-days "$LOOKAHEAD_DAYS" \\
-            --credit-ledger .cache/strikerapi/credit_budget.json \\
-            --monthly-credit-cap 500 \\
+          python -m openfooty.adapters.strikerapi \
+            --output-dir data/qualification/strikerapi \
+            --lookback-days "$LOOKBACK_DAYS" \
+            --lookahead-days "$LOOKAHEAD_DAYS" \
+            --credit-ledger .cache/strikerapi/credit_budget.json \
+            --monthly-credit-cap 500 \
             --max-credits-per-run 200
 
       - name: Save monthly credit ledger
