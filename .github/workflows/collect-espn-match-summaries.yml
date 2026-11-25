@@ -1,0 +1,137 @@
+name: Collect ESPN completed match summaries
+
+on:
+  workflow_run:
+    workflows:
+      - "Layer 4 ESPN fixture quarantine"
+    types:
+      - completed
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: "Successful ESPN fixture quarantine run ID"
+        required: true
+        type: string
+      source_run_attempt:
+        description: "Fixture workflow run attempt"
+        required: false
+        default: "1"
+        type: string
+
+permissions:
+  actions: read
+  contents: write
+
+concurrency:
+  group: espn-summary-archive
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SOURCE_RUN_ID: ${{ github.event.workflow_run.id || inputs.source_run_id }}
+      SOURCE_RUN_ATTEMPT: ${{ github.event.workflow_run.run_attempt || inputs.source_run_attempt || '1' }}
+    steps:
+      - name: Check out current engine
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download fixture snapshot from triggering run
+        uses: actions/download-artifact@v4
+        with:
+          name: espn-layer4-fixtures-${{ env.SOURCE_RUN_ID }}-attempt-${{ env.SOURCE_RUN_ATTEMPT }}
+          path: inputs/espn
+          run-id: ${{ env.SOURCE_RUN_ID }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+
+      - name: Prepare private append-only archive worktree
+        run: |
+          set -euo pipefail
+          archive_path="$RUNNER_TEMP/espn-summary-archive"
+          if git ls-remote --exit-code --heads origin espn-summary-archive >/dev/null 2>&1; then
+            git fetch origin espn-summary-archive
+            git worktree add -B espn-summary-archive "$archive_path" origin/espn-summary-archive
+          else
+            git worktree add -b espn-summary-archive "$archive_path" HEAD
+          fi
+
+      - name: Collect completed team summaries
+        id: collect
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m openfooty.adapters.espn_summaries \
+            --fixture-report inputs/espn/espn_fixtures.json \
+            --archive-dir "$RUNNER_TEMP/espn-summary-archive" \
+            --output-dir diagnostics \
+            --max-requests 10 \
+            --recheck-days 2
+
+      - name: Commit new observations and revisions to private archive branch
+        if: always() && steps.collect.outcome == 'success'
+        run: |
+          set -euo pipefail
+          archive_path="$RUNNER_TEMP/espn-summary-archive"
+          git -C "$archive_path" add archive_index.json observations revisions
+          if git -C "$archive_path" diff --cached --quiet; then
+            echo "No archive changes to commit."
+            exit 0
+          fi
+          git -C "$archive_path" config user.name "github-actions[bot]"
+          git -C "$archive_path" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C "$archive_path" commit -m "data: archive ESPN team summaries from run $SOURCE_RUN_ID [skip ci]"
+          git -C "$archive_path" push origin HEAD:espn-summary-archive
+
+      - name: Publish aggregate collection report to job summary
+        if: always()
+        run: |
+          for report in diagnostics/espn_summary_collection_*.md; do
+            if [ -f "$report" ]; then
+              cat "$report" >> "$GITHUB_STEP_SUMMARY"
+            fi
+          done
+
+      - name: Upload aggregate collection diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: espn-summary-collection-${{ github.run_id }}-attempt-${{ github.run_attempt }}
+          path: |
+            diagnostics/espn_summary_collection_*.json
+            diagnostics/espn_summary_collection_*.md
+          if-no-files-found: warn
+          retention-days: 90
+
+      - name: Enforce per-event collection result
+        if: always() && steps.collect.outcome == 'success'
+        run: |
+          python - <<'PY'
+          import glob, json, sys
+          paths = sorted(glob.glob("diagnostics/espn_summary_collection_*.json"))
+          if not paths:
+              raise SystemExit("Collection report was not produced")
+          report = json.load(open(paths[-1], encoding="utf-8"))
+          print(json.dumps({
+              "overall_pass": report.get("overall_pass"),
+              "requests_attempted": report.get("requests_attempted"),
+              "new_observation_count": report.get("new_observation_count"),
+              "revision_count": report.get("revision_count"),
+              "errors": report.get("errors"),
+          }, indent=2))
+          if not report.get("overall_pass"):
+              raise SystemExit(1)
+          PY
