@@ -1069,7 +1069,7 @@
         "quarantine_allowlist": {
           "configured_target_competition_count": 17,
           "actual_expanded_capture_status": "PENDING_NEXT_SCHEDULED_COLLECTION",
-          "next_eligible_collection_utc": "2026-11-26T05:17:00Z",
+          "next_eligible_collection_utc": "2026-12-02T22:40:00Z",
           "metadata_snapshots_required": [
             "LEAGUE_INDEX.md",
             "DISCLAIMER.md"
@@ -1115,6 +1115,12 @@
             "data/ITA_2_serie-b/fixtures_2627.csv",
             "data/FRA_2_ligue-2/fixtures_2627.csv",
             "data/TUR_1_super-lig/fixtures_2627.csv"
+          ],
+          "next_eligible_collection_local": "2026-12-03T01:40:00+03:00",
+          "week_48_budget_exhausted_by_prior_runs": true,
+          "scheduled_occurrences_skipped_before_reset_utc": [
+            "2026-11-25T22:40:00Z",
+            "2026-11-29T22:40:00Z"
           ]
         },
         "prior_capture": {
@@ -1353,7 +1359,7 @@
         "reason": "Private use is covered by the blanket project rule; source switches gate retrieval only and record-level quality determines usable rows."
       },
       "next_evidence": [
-        "Verify the next eligible natural 17-file collection after the ISO-week request budget resets on 30 November 2026.",
+        "Verify the next eligible natural 17-file collection after the UTC ISO-week request budget resets: 2 December 2026 22:40 UTC / 3 December 01:40 EAT.",
         "Obtain at least 30 completed results across five competitions from official result pages or genuinely independent origins with per-row source attribution; the 139/139 cross-dataset score check is historical consistency evidence only.",
         "Test fixture lifecycle changes, postponements, cancellations, abandoned matches and snapshot diff behavior.",
         "Keep rows outside the 47-record overlay unresolved and retain null native IDs/status where unavailable.",
