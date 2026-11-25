@@ -1,6 +1,5 @@
 {
   "report_id": "open_matchday_espn_58_fixture_reconciliation",
-  "generated_at_utc": "2026-11-25T21:53:00Z",
   "source_id": "open-matchday",
   "publisher_repository": "https://github.com/oladeeayo/open-matchday",
   "publisher_commit": "968bc4fdb0adfd2a412962793b59fda2c39bdfd9",
@@ -82,5 +81,12 @@
     "No independent official schedule comparison in this bounded audit.",
     "No source promotion, canonical ingestion, model scoring, training or prediction follows from this result."
   ],
-  "decision": "58_OF_58_ORDERED_PAIRINGS_AND_58_OF_58_FIXED_OFFSET_CHECKS_MATCHED; KEEP_QUARANTINE_AND_DO_NOT_COUNT_AS_INDEPENDENT_SOURCE"
+  "decision": "58_OF_58_ORDERED_PAIRINGS_AND_58_OF_58_FIXED_OFFSET_CHECKS_MATCHED; KEEP_QUARANTINE_AND_DO_NOT_COUNT_AS_INDEPENDENT_SOURCE",
+  "budget": {
+    "max_runs_per_iso_week": 2,
+    "week_48_budget_already_exhausted_by_two_prior_2026_11_23_attempts": true,
+    "next_eligible_natural_run_local": "2026-11-30T01:40:00+03:00",
+    "next_eligible_natural_run_utc": "2026-11-29T22:40:00Z",
+    "manual_dispatch_used": false
+  }
 }
