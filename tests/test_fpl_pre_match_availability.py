@@ -120,7 +120,26 @@ def test_aggregate_observations_preserve_status_position_and_missingness(tmp_pat
     }
     assert report["home_team"]["missing_chance_count"] == 1
     assert report["home_team"]["missing_news_timestamp_count"] == 1
+    assert report["home_team"]["season_minutes_by_chance_next_round"] == {
+        "25": 900,
+        "null": 700,
+    }
+    assert report["home_team"]["season_starts_by_chance_next_round"] == {
+        "25": 10,
+        "null": 8,
+    }
+    assert report["home_team"]["season_minutes_by_position_and_chance_next_round"] == {
+        "1": {"25": 900},
+        "3": {"null": 700},
+    }
+    assert report["home_team"]["season_starts_by_position_and_chance_next_round"] == {
+        "1": {"25": 10},
+        "3": {"null": 8},
+    }
+    assert report["home_team"]["missing_season_minutes_count"] == 0
+    assert report["home_team"]["missing_season_starts_count"] == 0
     assert report["away_team"]["status_counts"] == {"a": 1}
+    assert report["away_team"]["season_minutes_by_chance_next_round"] == {"100": 810}
     assert report["team_impact_score"] is None
     assert report["prediction_use"] is False
     assert report["model_weight_activation"] is False
