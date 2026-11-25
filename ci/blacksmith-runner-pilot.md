@@ -11,3 +11,5 @@ Pilot scope:
 - The GitHub Actions run summary shows the overall result, commit SHA, runner name, Python version, and pytest/Ruff exit codes.
 
 - Fake-fetch OpenLigaDB adapter tests use a temporary test-only source-control config with the OpenLigaDB switch enabled; the committed production source switch remains OFF and the fixture never enables live network retrieval.
+
+- Latest verified Blacksmith CI run: 758 tests passed, Ruff passed, overall PASS; artifact `openfooty-ci-results-45602518493-attempt-1` was downloaded and inspected.
