@@ -1,0 +1,63 @@
+name: OpenPlay release integrity audit
+
+on:
+  push:
+    branches:
+      - "qualification/openplay-release-integrity-2026-11-25"
+    paths:
+      - ".github/workflows/openplay-release-integrity-audit.yml"
+      - "scripts/audit_openplay_release.py"
+      - "tests/test_openplay_release_audit.py"
+  pull_request:
+    paths:
+      - ".github/workflows/openplay-release-integrity-audit.yml"
+      - "scripts/audit_openplay_release.py"
+      - "tests/test_openplay_release_audit.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  release-integrity:
+    runs-on: ${{ vars.OPENFOOTY_RUNNER_LABELS || 'ubuntu-latest' }}
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install audit dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install duckdb pytest
+
+      - name: Test audit helpers
+        run: pytest -q tests/test_openplay_release_audit.py
+
+      - name: Download and verify bounded OpenPlay release subset
+        run: python scripts/audit_openplay_release.py --output-dir diagnostics
+
+      - name: Add audit report to job summary
+        if: always()
+        run: |
+          if [ -f diagnostics/openplay_release_integrity_2026-11-25.md ]; then
+            cat diagnostics/openplay_release_integrity_2026-11-25.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "The audit did not produce a report." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload OpenPlay integrity report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: openplay-release-integrity-${{ github.run_id }}-attempt-${{ github.run_attempt }}
+          path: |
+            diagnostics/openplay_release_integrity_2026-11-25.json
+            diagnostics/openplay_release_integrity_2026-11-25.md
+          if-no-files-found: warn
+          retention-days: 90
