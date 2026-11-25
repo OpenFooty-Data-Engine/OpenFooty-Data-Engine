@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "report_type": "11footy_two_season_feature_quality_audit",
+  "audit_date": "2026-11-25",
+  "source_id": "11footy",
+  "release_tag": "11footy-2026-11-10",
+  "original_retrieval_timestamp_utc": "2026-11-24T00:47:47Z",
+  "archive_sha256": "1611ac251fbb98f1abe4ea1a4e7b5f8dcd77906f7a6c1b57f62108d7b1c08d7f",
+  "parser_version": 2,
+  "parser_artifact": {
+    "workflow_run_id": 45607663382,
+    "artifact_id": 15018312949
+  },
+  "retrieval_method": "Offline analysis of the already-retained GitHub artifact; no upstream network request",
+  "scope": {
+    "current_season": {
+      "season_id": "270",
+      "label": "2026/27",
+      "match_rows": 380,
+      "played": 100,
+      "scheduled": 280,
+      "last_played_kickoff_utc": "2026-11-08T16:30:00Z",
+      "future_scheduled_at_retrieval": 270,
+      "past_dated_scheduled_at_retrieval": 10
+    },
+    "previous_season": {
+      "season_id": "269",
+      "label": "2025/26",
+      "match_rows": 380,
+      "played": 380
+    },
+    "active_normalized_rows": 760,
+    "older_rows_excluded_from_normalized_output_but_preserved_in_raw_archive": 9120,
+    "future_prediction_ready_rows": 0
+  },
+  "played_match_data_coverage": {
+    "played_matches": 480,
+    "match_events": {
+      "matches_with_any_events": 480,
+      "summary_layer_matches": 480,
+      "play_by_play_layer_matches": 479,
+      "play_by_play_missing_match_ids": [
+        "57959"
+      ],
+      "play_by_play_rows": 31486,
+      "summary_rows": 9547,
+      "event_ids_unique": 41033,
+      "identical_cross_layer_event_signatures": 1648,
+      "final_event_score_agrees_with_matches_csv": 480,
+      "score_discrepancies": 0
+    },
+    "match_team_statistics": {
+      "matches_with_two_feed_rows": 480,
+      "feed_rows": 960,
+      "report_rows": 960,
+      "feed_missing_values": {
+        "woodwork": 2
+      },
+      "feed_missing_value_match_id": "57959",
+      "report_layer_fields_missing_all_rows": [
+        "shots_blocked",
+        "offsides",
+        "possession_percent",
+        "passes",
+        "accurate_passes",
+        "crosses",
+        "accurate_crosses",
+        "long_balls",
+        "accurate_long_balls",
+        "tackles",
+        "effective_tackles",
+        "interceptions",
+        "clearances",
+        "effective_clearances",
+        "saves",
+        "penalties_taken",
+        "penalties_scored",
+        "woodwork"
+      ],
+      "feed_report_value_differences": {
+        "shots": 18,
+        "red_cards": 7,
+        "yellow_cards": 20,
+        "shots_on_target": 10,
+        "fouls": 11,
+        "corners": 7
+      },
+      "feed_invariants": {
+        "possession_sum_outliers": 0,
+        "accurate_passes_exceeding_passes": 0,
+        "shots_on_target_exceeding_shots": 0,
+        "negative_numeric_values": 0
+      }
+    },
+    "shots": {
+      "matches_with_shot_rows": 480,
+      "total_rows": 13203,
+      "tracked_rows": 11885,
+      "tracked_rows_with_xg": 11885,
+      "commentary_rows": 1318,
+      "commentary_rows_without_xg": 1318,
+      "cross_layer_duplicate_signatures": 14,
+      "xg_out_of_range_rows": 0,
+      "xg_min": 0.0004740273136073494,
+      "xg_max": 0.9965824773224896
+    },
+    "match_players": {
+      "matches_with_player_rows": 480,
+      "rows": 19190,
+      "match_team_groups": 960,
+      "teams_with_exactly_11_starters": 960,
+      "duplicate_player_keys": 0,
+      "team_roster_size_distribution": {
+        "18": 2,
+        "19": 7,
+        "20": 950,
+        "21": 1
+      }
+    },
+    "match_team_sheets": {
+      "matches_with_sheets": 480,
+      "rows": 960,
+      "starters_count_11_rows": 960,
+      "formation_counts": {
+        "4-2-3-1": 549,
+        "3-4-2-1": 127,
+        "4-3-3": 107,
+        "5-4-1": 28,
+        "4-1-4-1": 26,
+        "3-5-2": 26,
+        "4-4-2": 18,
+        "3-4-3": 15,
+        "5-3-2": 12,
+        "4-3-2-1": 10,
+        "4-4-1-1": 8,
+        "3-4-1-2": 7
+      }
+    },
+    "player_match_statistics": {
+      "matches_with_rows": 480,
+      "rows": 19189
+    },
+    "player_match_event_counts": {
+      "matches_with_rows": 480,
+      "rows": 16057
+    }
+  },
+  "feature_use_controls": {
+    "safe_temporal_rule": "Only use match-derived events, statistics, shots and player performance from matches completed before the target fixture kickoff.",
+    "previous_season_aggregates": "2025/26 team/player season aggregates may be used as prior-season baselines for 2026/27 fixtures, subject to source-quality checks.",
+    "current_season_aggregates": "Do not use current-season season-end/aggregate tables as historical pre-match features. Current-season match-derived form is stale after 2026-11-08 and must be rebuilt from verified completed fixtures.",
+    "standings": "standings.after_matchday and form_last_five are post-round snapshots; use only snapshots strictly before the target fixture's matchday to avoid same-round leakage.",
+    "head_to_head": "Do not use the pre-aggregated head_to_head table until rebuilt from dated source matches and filtered to matches before the target kickoff.",
+    "lineups": "match_players and match_team_sheets are post-match records in this release; use only as historical features. Future lineups require a separately verified pre-kickoff publication.",
+    "player_absences": "Exclude player_absences and other personal-data-heavy tables from initial model features.",
+    "event_layers": "Preserve play_by_play and summary layers separately; 1,648 event signatures overlap across layers.",
+    "team_stat_layers": "Preserve feed and report layers separately; prefer feed for candidate numeric match features because it is materially more complete, without overwriting report observations.",
+    "shot_layers": "Use tracked shots for xG; commentary layer has no xG and 14 signatures overlap across layers. Preserve both layers and avoid double counting."
+  },
+  "limitations": [
+    "The release was published 2026-11-10 and contains no current-season played results after 2026-11-08.",
+    "Ten current-season rows dated 2026-11-21 through 2026-11-23 still have status scheduled at the retained retrieval timestamp.",
+    "The table/layer upstream lineage is not independently established; only one public release is evidenced.",
+    "No future fixture from this archive is prediction-ready until reconciled by exact fixture identity with the current fixture source.",
+    "The play_by_play layer is missing for match 57959; its summary layer exists, but feed-layer woodwork stats are missing for both teams."
+  ],
+  "decision": "The 2025/26 completed match data and the available 2026/27 played-match slice have strong structural coverage for offline feature engineering, but no source rows are promoted to production model features by this audit alone. Apply strict temporal joins, preserve layers, exclude personal-data-heavy tables, refresh current-season records, and keep future fixtures prediction-ineligible until canonical identity reconciliation."
+}
