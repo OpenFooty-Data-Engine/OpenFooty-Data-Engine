@@ -133,6 +133,10 @@ def test_fpl_observation_is_not_applied_outside_premier_league(tmp_path):
         canonical_team_to_fpl_id=_mapping(),
     )
     assert report["supported"] is False
+    assert report["fixture_id"] == "eng.1:target-1"
+    assert report["competition_id"] == "fra.1"
+    assert report["home_team_id"] == "canonical-home"
+    assert report["away_team_id"] == "canonical-away"
     assert report["team_impact_score"] is None
 
 
