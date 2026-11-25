@@ -211,6 +211,7 @@ def extract_summary_teams(
             )
 
         metrics: dict[str, float] = {}
+        non_numeric_optional_metrics: list[str] = []
         for statistic in team_row.get("statistics") or []:
             name = statistic.get("name")
             value = statistic.get("displayValue")
@@ -219,9 +220,13 @@ def extract_summary_teams(
             try:
                 metrics[str(name)] = float(str(value).replace(",", ""))
             except ValueError:
-                errors.append(
-                    f"{fixture['event_id']} team {team_id}: non-numeric {name}={value!r}"
-                )
+                if str(name) in CORE_METRICS:
+                    errors.append(
+                        f"{fixture['event_id']} team {team_id}: "
+                        f"non-numeric core metric {name}={value!r}"
+                    )
+                else:
+                    non_numeric_optional_metrics.append(str(name))
 
         missing_core = [name for name in CORE_METRICS if name not in metrics]
         extracted.append({
@@ -231,6 +236,7 @@ def extract_summary_teams(
             "metrics": metrics,
             "metric_count": len(metrics),
             "missing_core_metrics": missing_core,
+            "non_numeric_optional_metrics": non_numeric_optional_metrics,
         })
 
     if seen_home_away != {"home", "away"}:
@@ -273,6 +279,11 @@ def audit_sample(sample: dict[str, Any]) -> dict[str, Any]:
             "away": fixture["away_team_id"],
         },
         "teams": teams,
+        "warnings": [
+            f"{sample['event_id']} team {team['team_id']}: non-numeric optional metrics "
+            + ", ".join(team["non_numeric_optional_metrics"])
+            for team in teams if team["non_numeric_optional_metrics"]
+        ],
         "errors": errors,
         "pass": not errors and len(teams) == 2,
     }
@@ -287,6 +298,7 @@ def build_report() -> dict[str, Any]:
         "audited_at_utc": iso_utc(utc_now()),
         "samples": [],
         "errors": [],
+        "warnings": [],
         "overall_pass": False,
         "core_metrics": list(CORE_METRICS),
         "limitations": [
@@ -315,6 +327,7 @@ def build_report() -> dict[str, Any]:
         for team in result.get("teams", []):
             metric_presence.update(team["metrics"].keys())
         report["errors"].extend(result.get("errors", []))
+        report["warnings"].extend(result.get("warnings", []))
 
     report["metric_presence_team_rows"] = dict(sorted(metric_presence.items()))
     report["sample_count"] = len(report["samples"])
@@ -374,6 +387,9 @@ def write_reports(report: dict[str, Any], output_dir: Path) -> None:
     )
     lines.extend(["", "## Limitations", ""])
     lines.extend(f"- {item}" for item in report["limitations"])
+    if report.get("warnings"):
+        lines.extend(["", "## Warnings (optional metrics preserved as missing)", ""])
+        lines.extend(f"- {warning}" for warning in report["warnings"])
     if report.get("errors"):
         lines.extend(["", "## Errors", ""])
         lines.extend(f"- {error}" for error in report["errors"])
