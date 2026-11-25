@@ -11,7 +11,14 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from scripts.audit_openplay_release import RELEASE_API, download_verified, parse_sha256sums, request_bytes
+try:
+    from scripts.audit_openplay_release import (
+        RELEASE_API, download_verified, parse_sha256sums, request_bytes,
+    )
+except ModuleNotFoundError:
+    from audit_openplay_release import (
+        RELEASE_API, download_verified, parse_sha256sums, request_bytes,
+    )
 
 REPORT_STEM = "openplay_event_payload_audit_2026-11-25"
 
