@@ -9,7 +9,6 @@ import hashlib
 import io
 import json
 import zipfile
-from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -189,20 +188,29 @@ def build_report(
     previous_season_id: str,
 ) -> dict[str, Any]:
     if not zipfile.is_zipfile(archive_artifact):
-        raise ValueError("11footy qualification artifact must be a ZIP file")
+        raise ValueError("11footy archive input must be a ZIP file")
     with zipfile.ZipFile(archive_artifact) as outer:
         names = [
             name for name in outer.namelist()
             if name.rsplit("/", 1)[-1] == "england.premier-league.csv.zip"
         ]
-        if len(names) != 1:
-            raise ValueError("11footy qualification artifact must contain one EPL archive")
+        if len(names) > 1:
+            raise ValueError("11footy artifact contains more than one EPL archive")
         import tempfile
 
         with tempfile.TemporaryDirectory() as directory:
             inner_path = Path(directory) / "england.premier-league.csv.zip"
-            inner_path.write_bytes(outer.read(names[0]))
+            if names:
+                inner_path.write_bytes(outer.read(names[0]))
+            elif "matches.csv" in {
+                name.rsplit("/", 1)[-1] for name in outer.namelist()
+            }:
+                inner_path.write_bytes(archive_artifact.read_bytes())
+            else:
+                raise ValueError("11footy input ZIP does not contain the EPL archive or matches.csv")
             espn_report = _load_espn_artifact(espn_artifact)
+            if espn_report.get("source_id") != "espn":
+                raise ValueError("Target fixture artifact is not identified as ESPN")
             targets, reconciliation = _resolve_targets(
                 inner_path, espn_report, current_season_id
             )
