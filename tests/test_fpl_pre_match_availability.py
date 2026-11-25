@@ -205,4 +205,4 @@ def test_missing_season_minutes_and_starts_are_counted_without_imputation(tmp_pa
     assert home["missing_season_starts_count"] == 1
     assert home["season_minutes_by_chance_next_round"] == {"25": 900}
     assert home["season_starts_by_chance_next_round"] == {"25": 10}
-    assert home["team_impact_score"] if "team_impact_score" in home else report["team_impact_score"] is None
+    assert report["team_impact_score"] is None
