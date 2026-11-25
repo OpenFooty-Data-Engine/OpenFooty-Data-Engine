@@ -1296,7 +1296,7 @@
     "openplay_event_dataset": {
       "enabled": false,
       "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
-      "notes": "Public GitHub release metadata was inspected on 24 Nov 2026. coverage.csv, known_gaps.csv and data_issues.csv were read remotely; no Parquet data file was downloaded or stored locally, no checksum was verified, and no adapter is enabled. 2025/26 event coverage is 100% in five major leagues, but 69 data-issue rows affect 58 matches and the 26,536 vs 26,547 match-count discrepancy remains. Keep disabled until Parquet retrieval, hash verification and record-level issue filtering are implemented. Capability-matrix v2 entry is synchronized; source switch remains OFF pending Parquet retrieval and hash verification. Current private-use permission follows the public-access project rule; source remains disabled for network retrieval pending full Parquet integrity and feature-level quality validation. Official-result reconciliation of all 12 score_differs_from_events metadata rows on 24 Nov 2026 found 11 confirmed event-score discrepancies and one false-positive flag: Union Berlin–Bochum was officially 1-1, matching the reported event score, while data_issues.csv states 0-2. No Parquet event payload was inspected; raw data remains unchanged.",
+      "notes": "Public GitHub release data-v0.1.0 is permitted for private internal use under the project-owner rule. On 25 Nov 2026, the bounded raw-payload audit verified GitHub API SHA-256 digests, SHA256SUMS.txt and checksums.json for matches.parquet, data_issues.csv and all eight event files containing the 12 score_differs_from_events records. All 12 issue rows matched one match row after date normalization; event-row counts and non-shootout goal-event counts matched the match-table summaries for all 12. Independent official-result evidence matches 11/12 matches.parquet official scores, but only 1/12 event-summary scores. Union Berlin–Bochum (1834511) is a false-positive score flag: official result and event payload are 1-1, while matches.parquet and data_issues.csv say 0-2. The other 11 records have confirmed event-goal deficits. Keep enabled=false for automated collection/canonical promotion until full-release integrity, 69 data-issue filtering, 39 event gaps, the 26,536 vs 26,547 count discrepancy and feature-level quality are handled. This is a historical 2025/26 snapshot, not a future-fixture feed. Raw Parquet observations were not rewritten. Public redistribution and commercial use remain separate.",
       "status": "TECHNICAL_TEST_ONLY",
       "approved_use_scope": "Public accessibility = blanket permission for private internal collection, retention, analysis, training, evaluation and prediction under the project-owner rule. This is a historical 2025/26 event/statistics dataset, not a 2026/27 live fixture feed. Record-level gaps and data-issue flags must be handled before feature use. Public redistribution and commercial use remain separate.",
       "source_register": {
@@ -1324,7 +1324,7 @@
           "Ligue 1 2025/26: 306/306 matches with event data; one separate data-issue flag",
           "2025 AFCON 52/52; 2025 Club World Cup 63/63; 2026 World Cup 104/104"
         ],
-        "access_method": "Public GitHub release assets; metadata CSVs read remotely; no Parquet data files downloaded.",
+        "access_method": "Public GitHub release assets; bounded audit downloaded and verified matches.parquet, data_issues.csv, checksums.json, SHA256SUMS.txt and eight affected competition-season event Parquet files against GitHub API digests and publisher SHA-256 manifests.",
         "public_access_evidence": [
           "https://github.com/nlbair/openplay",
           "https://github.com/nlbair/openplay/releases/tag/data-v0.1.0",
@@ -1334,11 +1334,11 @@
           "https://raw.githubusercontent.com/nlbair/openplay/main/README.md",
           "https://raw.githubusercontent.com/nlbair/openplay/main/DATA_DICTIONARY.md"
         ],
-        "retrieval_date": "2026-11-24",
+        "retrieval_date": "2026-11-25",
         "reviewer": null,
-        "review_date": "2026-11-24",
-        "next_review_trigger": "Retrieve the Parquet assets through a supported public path; verify SHA-256 digests; reconcile the 11-match count discrepancy; apply record-level filters for 39 event gaps and 58 unique data-issue matches; validate score_matches_events and event ID collisions; independently validate representative matches.",
-        "raw_evidence_location": "Public release data-v0.1.0 metadata assets read remotely; no local Parquet files.",
+        "review_date": "2026-11-25",
+        "next_review_trigger": "Verify the remaining release assets and full dataset counts; implement record-level filtering for all 69 data-issue rows and 39 in-scope event gaps; resolve the 26,536 vs 26,547 match-count discrepancy; validate event IDs and all event-derived feature families; retain 11 confirmed score/event exclusions and the Union Berlin–Bochum match-score correction overlay without rewriting raw data.",
+        "raw_evidence_location": "GitHub Actions run 45698905229 artifact 15062620503; diagnostics/openplay_event_payload_audit_2026-11-25.json and .md; diagnostics/openplay_event_score_reconciliation_2026-11-24.json.",
         "retrieval_timestamp_utc": null,
         "payload_sha256": null
       },
