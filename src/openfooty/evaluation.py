@@ -168,6 +168,8 @@ def _validate_prediction(
         "home_goals": home_goals,
         "away_goals": away_goals,
         "result_source_id": actual["source_id"],
+        "result_source_url": actual["source_url"],
+        "result_observed_at_utc": actual["result_observed_at_utc"],
         "result_record_hash": actual["record_hash"],
     }
 
@@ -199,6 +201,9 @@ def _validate_baseline_result(
         "actual_outcome": actual,
         "home_goals": home_goals,
         "away_goals": away_goals,
+        "source_id": row["source_id"],
+        "source_url": row["source_url"],
+        "result_observed_at_utc": row["result_observed_at_utc"],
         "record_hash": row["record_hash"],
     }
 
@@ -415,6 +420,8 @@ def build_evaluation_report(
             "end_utc_exclusive": end.isoformat(timespec="seconds").replace("+00:00", "Z"),
             "as_of_utc": as_of.isoformat(timespec="seconds").replace("+00:00", "Z"),
             "method": "chronological_holdout",
+            "prediction_window_boundary": "[start, end)",
+            "predicted_outcome_tie_break_order": list(OUTCOMES),
         },
         "model_version": next(iter(model_versions)),
         "weight_config_id": next(iter(weight_configs)),
@@ -441,8 +448,26 @@ def build_evaluation_report(
             "weight_configurations_mixed": False,
         },
         "source_provenance": {
-            "evaluation_result_record_hashes": sorted({row["result_record_hash"] for row in evaluated}),
-            "baseline_result_record_hashes": sorted({row["record_hash"] for row in baseline}),
+            "evaluation_results": [
+                {
+                    "fixture_id": row["fixture_id"],
+                    "source_id": row["result_source_id"],
+                    "source_url": row["result_source_url"],
+                    "result_observed_at_utc": row["result_observed_at_utc"],
+                    "record_hash": row["result_record_hash"],
+                }
+                for row in evaluated
+            ],
+            "baseline_results": [
+                {
+                    "fixture_id": row["fixture_id"],
+                    "source_id": row["source_id"],
+                    "source_url": row["source_url"],
+                    "result_observed_at_utc": row["result_observed_at_utc"],
+                    "record_hash": row["record_hash"],
+                }
+                for row in baseline
+            ],
             "feature_record_hashes": sorted({row["feature_record_sha256"] for row in evaluated}),
         },
         "boundaries": {
