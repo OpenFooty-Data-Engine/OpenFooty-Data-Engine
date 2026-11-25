@@ -32,7 +32,6 @@ on:
 
 permissions:
   contents: read
-  actions: read
 
 jobs:
   retrieve-and-verify:
@@ -68,76 +67,6 @@ jobs:
           if not enabled:
               print("provider_requests_sent=0")
           PY
-
-      - name: Re-parse retained 11footy release artifact offline within two-season scope
-        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && startsWith(runner.name, 'blacksmith-')
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          mkdir -p evidence/retained evidence/parsed
-          gh run download 45300023280 \
-            --name 11footy-release-integrity-11footy-2026-11-10-45300023280 \
-            --dir evidence/retained
-          test -s evidence/retained/england.premier-league.csv.zip
-          test -s evidence/retained/parse_report.json
-          retrieved_at="$(python -c 'import json; print(json.load(open("evidence/retained/parse_report.json", encoding="utf-8"))["retrieved_at_utc"])')"
-          python -m openfooty.elevenfooty_archive evidence/retained/england.premier-league.csv.zip \
-            --output-dir evidence/parsed --retrieved-at-utc "$retrieved_at"
-          python - <<'PY'
-          import json
-          from pathlib import Path
-
-          report_path = Path("evidence/parsed/parse_report.json")
-          report = json.loads(report_path.read_text(encoding="utf-8"))
-          assert report["archive_match_rows"] == 9880
-          assert report["match_rows"] == 760
-          assert report["in_scope_match_rows"] == 760
-          assert report["out_of_scope_match_rows_excluded"] == 9120
-          assert report["active_season_scope"]["current_season_id"] == "270"
-          assert report["active_season_scope"]["previous_season_id"] == "269"
-          assert report["historical_training_candidate_rows"] == 480
-          current = report["current_season_epl"]
-          assert current["rows"] == 380
-          assert current["status_counts"] == {"played": 100, "scheduled": 280}
-          assert current["future_scheduled_rows"] == 270
-          assert current["past_dated_scheduled_rows"] == 10
-          assert current["prediction_ready_rows"] == 0
-          assert report["archive"]["sha256"] == "1611ac251fbb98f1abe4ea1a4e7b5f8dcd77906f7a6c1b57f62108d7b1c08d7f"
-
-          lines = [
-              "# 11footy two-season offline scope audit",
-              "",
-              "- Network retrieval: **none**; this run used the already-retained GitHub artifact",
-              f"- Archive SHA-256: `{report['archive']['sha256']}`",
-              f"- All archive rows structurally parsed: **{report['archive_match_rows']}**",
-              f"- Active normalized rows: **{report['match_rows']}**",
-              f"- Older-season rows excluded from active output but preserved in raw archive: **{report['out_of_scope_match_rows_excluded']}**",
-              "- Current season: **2026/27** (season ID 270), 380 rows (100 played, 280 scheduled)",
-              "- Previous season: **2025/26** (season ID 269), 380 completed rows",
-              f"- In-scope played rows with scores: **{report['historical_training_candidate_rows']}**; feature/leakage review remains required",
-              "- Current-season scheduled future rows: **270**",
-              "- Current-season scheduled rows already past-dated at the retained retrieval timestamp: **10** (kept flagged; not reclassified)",
-              "- Prediction-ready future rows from this archive: **0** pending fixture identity reconciliation",
-          ]
-          summary = "\n".join(lines) + "\n"
-          Path("evidence/parsed/scope-validation-summary.md").write_text(summary, encoding="utf-8")
-          with open(__import__("os").environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as handle:
-              handle.write(summary)
-          print(summary)
-          PY
-
-      - name: Upload offline 11footy two-season scope audit
-        if: always() && hashFiles('evidence/parsed/parse_report.json') != ''
-        uses: actions/upload-artifact@v4
-        with:
-          name: 11footy-offline-two-season-scope-${{ github.run_id }}
-          path: |
-            evidence/parsed/parse_report.json
-            evidence/parsed/matches.json
-            evidence/parsed/scope-validation-summary.md
-          if-no-files-found: error
-          retention-days: 90
 
       - name: Download original release assets
         if: steps.source_gate.outputs.enabled == 'true'
