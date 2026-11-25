@@ -344,7 +344,15 @@ def main() -> int:
     )
     args.output_md.write_text(render_markdown(report), encoding="utf-8")
     print(json.dumps(report["summary"], indent=2))
-    return 0 if report["summary"]["target_fixtures_with_exact_pairing_and_kickoff"] else 1
+    reconciliation = report["target_fixture_reconciliation"]
+    fully_reconciled = (
+        reconciliation["candidate_future_fixture_count"] > 0
+        and reconciliation["unmatched_count"] == 0
+        and not reconciliation["duplicate_source_event_ids"]
+        and reconciliation["exact_pairing_and_kickoff_match_count"]
+        == reconciliation["candidate_future_fixture_count"]
+    )
+    return 0 if fully_reconciled else 1
 
 
 if __name__ == "__main__":
