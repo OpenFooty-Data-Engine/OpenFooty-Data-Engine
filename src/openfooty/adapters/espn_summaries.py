@@ -350,6 +350,7 @@ def apply_observation(
             "kickoff_utc": fixture["kickoff_utc"],
             "team_stats_sha256": observation["team_stats_sha256"],
             "source_response_sha256": observation["source_response_sha256"],
+            "last_source_response_sha256": observation["source_response_sha256"],
             "first_retrieved_at_utc": observation["source_retrieved_at_utc"],
             "last_checked_at_utc": observation["source_retrieved_at_utc"],
             "revision_count": 0,
@@ -358,6 +359,7 @@ def apply_observation(
         return "new"
 
     entry["last_checked_at_utc"] = observation["source_retrieved_at_utc"]
+    entry["last_source_response_sha256"] = observation["source_response_sha256"]
     if entry.get("team_stats_sha256") == observation["team_stats_sha256"]:
         return "unchanged"
 
@@ -539,7 +541,9 @@ def main() -> int:
         recheck_days=args.recheck_days,
     )
     print(json.dumps(report, indent=2, sort_keys=True))
-    return 0 if report["overall_pass"] else 1
+    # Per-event failures are reported and evaluated by the workflow after
+    # successful observations have been committed to the private archive branch.
+    return 0
 
 
 if __name__ == "__main__":
