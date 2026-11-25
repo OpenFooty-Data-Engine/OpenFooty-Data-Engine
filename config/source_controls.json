@@ -1359,6 +1359,59 @@
         "redistribution": false,
         "commercial_use": false
       }
+    },
+    "fpl": {
+      "enabled": true,
+      "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
+      "status": "QUARANTINE_ONLY",
+      "approved_use_scope": "Public accessibility = blanket permission for private internal collection, retention, analytics, research, training, evaluation and prediction. This source is limited to private internal use; public redistribution and commercial use are separate decisions. Do not bypass technical access controls. Record-level freshness, completeness and feature-quality gates remain mandatory.",
+      "notes": "Official Fantasy Premier League public bootstrap-static endpoint. Collect only minimal player ID, team ID, position type, status, chance-of-playing values, news_added timestamp, season minutes and starts. Do not retain player names, free-text news, birth dates, prices, fantasy points, ownership, transfer counts, photographs or unrelated personal/player fields. Source is quarantine-only pending official injury-news comparison and validated team-impact aggregation; the 5% model component is not activated.",
+      "source_register": {
+        "source_family": "Official Fantasy Premier League public API",
+        "publisher_operator": "Fantasy Premier League / Premier League",
+        "canonical_source_url": "https://fantasy.premierleague.com/api/bootstrap-static/",
+        "data_categories": [
+          "player_ids",
+          "team_ids",
+          "position_type",
+          "availability_status",
+          "chance_of_playing",
+          "news_added_timestamps",
+          "season_minutes",
+          "season_starts"
+        ],
+        "competitions_covered": [
+          "Premier League 2026/27"
+        ],
+        "access_method": "Anonymous public JSON GET; no credentials, no account and no access-control bypass.",
+        "public_access_evidence": [
+          "https://fantasy.premierleague.com/api/bootstrap-static/"
+        ],
+        "retrieval_date": "2026-11-25",
+        "reviewer": null,
+        "review_date": "2026-11-25",
+        "next_review_trigger": "Daily minimal-field snapshots; compare statuses with official Premier League injury-news publications; validate timestamp freshness, status transitions, player/team identity and season minutes/starts.",
+        "raw_evidence_location": "Private branch fpl-availability-archive; aggregate-only GitHub Actions diagnostics.",
+        "retrieval_timestamp_utc": null,
+        "payload_sha256": null
+      },
+      "model_readiness": {
+        "training": false,
+        "prediction": false
+      },
+      "activity_permissions": {
+        "discovery": true,
+        "technical_evaluation": true,
+        "quarantine_retention": true,
+        "collection_retention": true,
+        "canonical_ingestion": false,
+        "analytics": true,
+        "training": true,
+        "evaluation": true,
+        "prediction": true,
+        "redistribution": false,
+        "commercial_use": false
+      }
     }
   },
   "global": {
