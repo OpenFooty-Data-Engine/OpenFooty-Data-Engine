@@ -205,3 +205,8 @@ Evidence: `docs/ESPN_SECOND_TIER_DISCOVERY_2026-11-24.md`, `diagnostics/espn_sec
 - PR [#659](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/659) proposes the seven-competition ESPN expansion (adding Bundesliga and UEFA Champions League) with 49 requests per seven-day window. It remains draft pending CI and documentation review. No manual ESPN dispatch was used; the first natural seven-competition artifact is still required.
 - Blacksmith's test/lint pilot is complete (PR [#657](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/657)); collection workflows have not yet been migrated. Keep their schedules unchanged until a controlled migration and natural-run verification are complete.
 - The binding active data scope is current season plus immediately preceding season only. Do not retrieve older seasons or extend the ten-match form window beyond available in-scope data.
+
+
+### One-off OpenLigaDB La Liga reconciliation archived
+
+The retained 380-row OpenLigaDB La Liga snapshot was reconciled against the 380-row CC0 OpenFootball reference. The machine-readable report remains at `diagnostics/openligadb_laliga_openfootball_reconciliation_2026-11-24.json` and its Markdown companion at `diagnostics/openligadb_laliga_openfootball_reconciliation_2026-11-24.md`. The audit is complete as a historical evidence exercise; it is no longer repeated on every priority-branch CI run. OpenLigaDB remains retired for new network collection, and its historical observations are preserved unchanged.
