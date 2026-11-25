@@ -41,7 +41,7 @@ def _controls(path: Path) -> Path:
     return path
 
 
-def _zip(path: Path, matches: list[dict[str, str]]) -> None:
+def _zip(path: Path, matches: list[dict[str, str]], seasons=None) -> None:
     tables = {
         "teams.csv": [
             {"team_id": "1", "name": "Home FC"},
@@ -56,9 +56,9 @@ def _zip(path: Path, matches: list[dict[str, str]]) -> None:
                 "time_zone": "Europe/London",
             },
         ],
-        "seasons.csv": [
+        "seasons.csv": seasons or [
             {
-                "season_id": "270",
+                "season_id": season_id,
                 "competition_id": "1",
                 "name": "2026-27",
                 "first_match_on": "2026-08-01",
@@ -80,6 +80,7 @@ def _row(
     match_id: str = "m1",
     status: str = "played",
     kickoff: str = "2026-08-01T15:00:00Z",
+    season_id: str = "270",
 ) -> dict[str, str]:
     return {
         "match_id": match_id,
@@ -133,6 +134,37 @@ def test_parse_archive_preserves_source_ids_and_marks_prediction_rows_for_review
     assert payload["records"][1]["future_prediction_candidate"] is False
     assert payload["records"][1]["home_team_name"] == "Home FC"
     assert (tmp_path / "out" / "england.premier-league.csv.zip").exists()
+
+
+def test_parse_archive_emits_only_current_and_previous_seasons(tmp_path: Path) -> None:
+    archive = tmp_path / "sample.zip"
+    seasons = [
+        {"season_id": "268", "competition_id": "1", "name": "2024-25",
+         "first_match_on": "2024-08-01", "last_match_on": "2025-05-30"},
+        {"season_id": "269", "competition_id": "1", "name": "2025-26",
+         "first_match_on": "2025-08-01", "last_match_on": "2026-05-30"},
+        {"season_id": "270", "competition_id": "1", "name": "2026-27",
+         "first_match_on": "2026-08-01", "last_match_on": "2027-05-30"},
+    ]
+    _zip(archive, [
+        _row("old", season_id="268", kickoff="2024-09-01T15:00:00Z"),
+        _row("previous", season_id="269", kickoff="2025-09-01T15:00:00Z"),
+        _row("current", season_id="270", kickoff="2026-09-01T15:00:00Z"),
+    ], seasons=seasons)
+    digest = hashlib.sha256(archive.read_bytes()).hexdigest()
+    report = parse_archive(
+        archive, tmp_path / "out", retrieved_at_utc="2026-11-24T00:00:00Z",
+        expected_sha256=digest, expected_size=archive.stat().st_size,
+        control_path=_controls(tmp_path / "controls.json"),
+    )
+    payload = json.loads((tmp_path / "out" / "matches.json").read_text())
+    assert report["archive_match_rows"] == 3
+    assert report["match_rows"] == 2
+    assert report["in_scope_match_rows"] == 2
+    assert report["out_of_scope_match_rows_excluded"] == 1
+    assert report["active_season_scope"]["current_season_id"] == "270"
+    assert report["active_season_scope"]["previous_season_id"] == "269"
+    assert {row["source_record_id"] for row in payload["records"]} == {"previous", "current"}
 
 
 def test_parse_archive_rejects_duplicate_match_ids(tmp_path: Path) -> None:
