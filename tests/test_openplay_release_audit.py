@@ -120,3 +120,26 @@ def test_download_verified_fails_on_checksums_json_disagreement(
             tmp_path,
             {"matches.parquet": {"sha256": "0" * 64}},
         )
+
+
+def test_checksums_json_can_be_verified_by_github_digest_when_not_in_sha256sums(
+    tmp_path, monkeypatch
+):
+    payload = b'{"matches.parquet":{"sha256":"abc"}}'
+    digest = hashlib.sha256(payload).hexdigest()
+    monkeypatch.setattr(audit, "request_bytes", lambda _url: payload)
+    asset = {
+        "digest": f"sha256:{digest}",
+        "size": len(payload),
+        "browser_download_url": "https://example.test/checksums.json",
+    }
+    result = download_verified(
+        "checksums.json",
+        asset,
+        {},
+        tmp_path,
+        require_sha256sums=False,
+    )
+    assert result["github_api_digest_match"] is True
+    assert result["sha256sums_match"] is None
+    assert (tmp_path / "checksums.json").read_bytes() == payload
