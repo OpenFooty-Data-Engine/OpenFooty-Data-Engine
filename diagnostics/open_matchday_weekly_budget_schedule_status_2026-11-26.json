@@ -12,10 +12,19 @@
     "iso_week_key_source": "date -u +%G-W%V",
     "week_48_prior_reservations": 2,
     "prior_attempts_utc": [
-      "2026-11-23T05:17:00Z",
-      "2026-11-23T05:??:??Z"
+      "2026-11-23T14:09:43Z",
+      "2026-11-23T14:18:24Z"
     ],
-    "budget_exhausted": true
+    "budget_exhausted": true,
+    "prior_reserved_run_ids": [
+      45191209209,
+      45192774626
+    ],
+    "budget_blocked_run_id": 45193181932,
+    "scheduled_occurrences_skipped_before_reset_utc": [
+      "2026-11-25T22:40:00Z",
+      "2026-11-29T22:40:00Z"
+    ]
   },
   "scheduled_occurrences": [
     {
