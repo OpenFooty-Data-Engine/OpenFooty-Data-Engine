@@ -8,13 +8,16 @@ The first milestone is a bounded preflight workflow. It validates the request an
 
 ## Current operational source scope
 
-Publicly accessible data falls under the project's blanket private-use rule. The current preflight lists only OpenLigaDB and OpenFootball football.json because those are the two source adapters wired into this integration. This is an implementation-scope decision, not a private-use permission restriction. Other public sources are not rejected for lack of a separate private-use licence. They remain outside this integration's currently configured provider set until the required adapter, fixture coverage, identity, freshness, provenance and record/feature quality are verified. Lifecycle labels and model_readiness flags do not deny private-use permission.
+Public accessibility = blanket permission for private/internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project-owner rule. Do not treat source terms, upstream-rights uncertainty, lifecycle labels, activity-permission fields or model_readiness flags as separate private-use permission vetoes. Do not bypass logins, paywalls, CAPTCHAs, anti-bot controls, IP blocks or rate limits. Public redistribution and commercial/public-facing use remain separate decisions.
 
-- OpenLigaDB: currently operationally model-ready; source-native observations and separate overlays are preserved.
-- OpenFootball football.json: currently operationally model-ready only for records/features that pass current quality checks.
-- Football.TXT, 11footy, open-matchday and other public candidates: private use is covered by the project rule, but current lifecycle/readiness/quality gates still block production prediction where applicable.
+The preflight currently lists OpenLigaDB and OpenFootball football.json because those are the two source IDs wired into its configuration. This is an adapter/configuration scope statement, not a claim that either feed is currently reliable or production-ready.
 
-The global prediction integration remains disabled because the stored-fixture lookup, collection handler and model execution path are not implemented. The source permission map does not activate this workflow by itself; integration implementation and selected-fixture record quality remain separate requirements.
+- **OpenLigaDB:** retired for new network collection as of 25 November 2026; its source switch is OFF. Preserve historical raw observations, native IDs, hashes and correction overlays. Retained records may be used offline only when the exact fixture, kickoff, result and lifecycle evidence passes the applicable record-level checks. Do not restart its network collector under this integration.
+- **OpenFootball football.json:** source switch is ON, but the 23 November 2026 EPL sample had 10/10 ordered team pairings and only 2/10 exact kickoff values; all ten timezone fields were null. Treat conflicting/unverified kickoff observations as not prediction-ready until reconciled with authoritative fixture evidence.
+- **ESPN and StrikerAPI:** bounded fixture collection/qualification evidence exists, but they remain quarantine-only in their current source controls and are not yet wired into this preflight. Their data must not be described as canonical or prediction-ready based only on successful collection.
+- **11footy:** its EPL archive integrity/parser qualification is complete for private research use; the 2026/27 scheduled slice still has unresolved fixture reconciliation and zero prediction-ready rows.
+
+The global prediction integration remains disabled because stored-fixture lookup, response handling and model execution are not implemented. The request preflight must continue to return BLOCKED_NOT_PREDICTION_READY. Source permission is settled by the project rule; fixture identity, chronology, completeness, freshness, provenance, feature readiness and implementation remain independent quality/engineering requirements.
 
 ## Trigger mechanism
 
@@ -45,16 +48,17 @@ This is intentional. Source permission is not the same as implementation readine
 
 ## Activation gates
 
-Do not enable collection or prediction use until all are evidenced:
+Do not enable prediction execution until all are evidenced:
 
-1. A current-season source passes freshness and fixture-identity checks.
-2. The exact source licence/terms and upstream lineage support the intended collection, retention and prediction activity.
-3. The source's status is DOWNSTREAM_USE_APPROVED and its activity_permissions.prediction flag is true; collection also requires collection_retention=true and the network switch ON.
-4. The source model_readiness.prediction flag is true after the Model Data Readiness Gate passes.
-5. The fixture resolves unambiguously; unresolved aliases are held.
-6. Returned fields carry source URL, retrieval time, parser version, native identity where available, and verification status.
-7. The prediction app rejects stale, held, conflicting or unverified values.
-8. The response contract and failure/retry behavior pass tests in both repos.
+1. The exact stored fixture resolves unambiguously to canonical competition, season, home team, away team and kickoff.
+2. Every contributing feature is derived strictly before target kickoff; the feature-record generation timestamp is no later than prediction creation.
+3. Required model components have complete, verified inputs. Missing values remain missing; no imputation or missing-component weight renormalization is allowed.
+4. Source records preserve native IDs, source URLs, retrieval/observation timestamps, parser versions, raw evidence hashes and correction history.
+5. Conflicting, stale, held-for-quality, identity-ambiguous or otherwise unverified values are excluded from prediction features without rewriting raw observations.
+6. The selected stored fixture and feature record pass the model's readiness checks. A source-level readiness flag is not a substitute for row-level and feature-level evidence.
+7. The response contract, duplicate-request handling and failure/retry behavior pass tests in both repositories.
+
+For new network retrieval, the relevant source switch must be ON and all technical access controls/rate limits must be respected. This is separate from private-use permission and from offline use of retained data.
 
 ## Current implementation boundary
 
