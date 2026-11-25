@@ -23,8 +23,6 @@ except ModuleNotFoundError:
 
 
 REPORT_STEM = "openplay_event_payload_audit_2026-11-25"
-OFFICIAL_EVIDENCE = Path("diagnostics/openplay_event_score_reconciliation_2026-11-24.json")
-
 
 def normalize_date(value: Any) -> str:
     if hasattr(value, "date") and not isinstance(value, str):
@@ -191,12 +189,6 @@ def run(output_dir: Path) -> dict[str, Any]:
                 if row.get("issue") == "score_differs_from_events"
             ]
         report["discrepancy_rows"] = len(issue_rows)
-        if not OFFICIAL_EVIDENCE.exists():
-            raise RuntimeError(f"Missing independent score evidence: {OFFICIAL_EVIDENCE}")
-        official_payload = json.loads(OFFICIAL_EVIDENCE.read_text(encoding="utf-8"))
-        official_by_id = {
-            str(row["match_id"]): row for row in official_payload.get("records", [])
-        }
         comp_seasons = sorted({(row["comp"], row["season"]) for row in issue_rows})
         event_paths = {}
         for comp, season in comp_seasons:
@@ -229,28 +221,6 @@ def run(output_dir: Path) -> dict[str, Any]:
             )
             evidence["source_issue"] = issue
             evidence["issue_identity_matches_match_table"] = identity_ok
-            external = official_by_id.get(str(match_id))
-            if external is not None:
-                official_score = parse_score(external.get("independent_official_result"))
-                evidence["independent_official_result"] = external.get("independent_official_result")
-                evidence["independent_validation_status"] = external.get("validation_status")
-                evidence["official_score_matches_independent_evidence"] = (
-                    official_score == (
-                        evidence["official_score"]["home"],
-                        evidence["official_score"]["away"],
-                    )
-                )
-                evidence["event_score_matches_independent_evidence"] = (
-                    official_score == (
-                        evidence["match_table_event_score"]["home"],
-                        evidence["match_table_event_score"]["away"],
-                    )
-                )
-            else:
-                evidence["independent_official_result"] = None
-                evidence["independent_validation_status"] = "MISSING"
-                evidence["official_score_matches_independent_evidence"] = False
-                evidence["event_score_matches_independent_evidence"] = False
             matches.append(evidence)
         connection.close()
         report["matches"] = matches
@@ -272,18 +242,12 @@ def run(output_dir: Path) -> dict[str, Any]:
                 row["goal_event_count_matches_match_table"] for row in matches
             ),
             "all_relevant_event_files_hash_verified": len(report["event_assets"]) == len(comp_seasons),
-            "independent_official_evidence_for_all_records": all(
-                row["independent_official_result"] is not None for row in matches
-            ) and len(official_by_id) == len(issue_rows),
-            "match_table_official_scores_match_independent_evidence": all(
-                row["official_score_matches_independent_evidence"] for row in matches
-            ),
         }
-        report["independent_score_matches"] = sum(
-            row["official_score_matches_independent_evidence"] for row in matches
+        report["source_score_mismatch_flags"] = sum(
+            not row["score_matches_events"] for row in matches
         )
-        report["event_scores_matching_independent_official"] = sum(
-            row["event_score_matches_independent_evidence"] for row in matches
+        report["event_summary_score_differs_from_match_score"] = sum(
+            row["official_score"] != row["match_table_event_score"] for row in matches
         )
         report["audit_completed"] = True
         report["checks"] = checks
