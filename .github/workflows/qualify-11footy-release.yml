@@ -125,7 +125,7 @@ jobs:
               "- Current-season scheduled rows already past-dated at the retained retrieval timestamp: **10** (kept flagged; not reclassified)",
               "- Prediction-ready future rows from this archive: **0** pending fixture identity reconciliation",
           ]
-          summary = "\\n".join(lines) + "\\n"
+          summary = "\n".join(lines) + "\n"
           Path("evidence/parsed/scope-validation-summary.md").write_text(summary, encoding="utf-8")
           with open(__import__("os").environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as handle:
               handle.write(summary)
