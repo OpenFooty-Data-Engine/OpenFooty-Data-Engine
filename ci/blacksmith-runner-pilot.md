@@ -7,3 +7,5 @@ Pilot scope:
 - Keep fork-originated pull requests on GitHub-hosted runners.
 - Do not migrate collection or scheduled workflows during this pilot.
 - Verify pytest, Ruff, commit SHA, GitHub check status and job logs before expanding use.
+- Each run publishes `openfooty-ci-results-<run-id>-attempt-<attempt>` as a 90-day GitHub Actions artifact containing `ci-report.json`, pytest output/JUnit XML, and Ruff JSON/text output.
+- The GitHub Actions run summary shows the overall result, commit SHA, runner name, Python version, and pytest/Ruff exit codes.
