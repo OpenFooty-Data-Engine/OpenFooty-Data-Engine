@@ -3,7 +3,7 @@ name: 11footy offline tactical feature audit
 on:
   push:
     branches:
-      - "features/11footy-tactical-profiles-rebased-2026-11-25"
+      - "features/11footy-tactical-profiles-main-rebase-2026-11-25"
     paths:
       - ".github/workflows/11footy-offline-tactical-audit.yml"
       - "src/openfooty/tactical_features.py"
