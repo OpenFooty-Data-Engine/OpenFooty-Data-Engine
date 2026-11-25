@@ -285,7 +285,14 @@ def build_unified_pre_match_feature_record(
         ("strength-of-schedule", strength_policy),
         ("tactical", tactical_policy),
     ):
-        if policy.get("strictly_before_target_kickoff") is not True:
+        if name == "strength-of-schedule":
+            strict_scope = (
+                policy.get("strict_kickoff_and_retrieval_time_boundaries") is True
+                and policy.get("opponent_strength_as_of_historical_match_kickoff") is True
+            )
+        else:
+            strict_scope = policy.get("strictly_before_target_kickoff") is True
+        if not strict_scope:
             raise ValueError(f"{name} history policy does not enforce strict pre-kickoff scope")
         if policy.get("target_fixtures_current_season_only") is not True:
             raise ValueError(f"{name} history policy does not restrict targets to current season")
