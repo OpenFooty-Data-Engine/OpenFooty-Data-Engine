@@ -34,6 +34,19 @@ The engine must remain independent of the existing football prediction applicati
 
 Coverage targets are goals, not claims of current support. Always report configured, observed, validated, and active coverage separately.
 
+## Binding season scope (project-owner decision, 25 November 2026)
+
+OpenFooty collects and uses **the current season and immediately preceding season only**. This limit applies to discovery, network retrieval, ingestion, canonical storage growth, feature preparation, validation, source qualification, reports, and model inputs. Do not fetch older seasons merely to increase row counts or build a larger archive. Existing older records may be retained unchanged for audit, but they are outside active collection and model scope unless the project owner explicitly changes this rule.
+
+- **Current season:** upcoming and completed fixtures, results, current standings, and available match/team statistics. Current-season fixture discovery must include future fixtures.
+- **Previous season:** completed results and performance data needed to establish team strength, opponent strength, home/away baselines, and other pre-match features.
+- **Model form window:** retain the existing last-10-match calculation: latest five matches carry 60% of the form rating and the preceding five carry 40%. Do not widen this to older seasons by default. Where a promoted team lacks ten eligible matches in the current/previous-season scope, preserve the shortfall as missing coverage; do not silently reach further back or impute values.
+- **Season boundaries:** determine season identity from the competition's season catalogue and source evidence, not a fixed calendar-year assumption. Keep season labels and source-native season IDs.
+- **Source selection:** distinguish current-season/future-fixture sources from previous-season historical sources. A provider is not useful merely because it offers deep archives.
+- **Storage:** keep provenance and any pre-existing out-of-scope records, but do not expand active datasets with older seasons. Reports must disclose the two in-scope seasons and flag out-of-scope rows separately.
+
+The machine-readable policy is [config/project_scope.json](config/project_scope.json).
+
 ## 3. Target competitions
 
 | Region | Competition |
