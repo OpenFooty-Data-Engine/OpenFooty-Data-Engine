@@ -1494,3 +1494,17 @@ All 12 `score_differs_from_events` rows in OpenPlay v0.1.0 `data_issues.csv` wer
 The 11 confirmed mismatches remain excluded from event-derived goal features until the Parquet event payloads can be inspected and a separate overlay applied. For Union Berlin–Bochum, quarantine the metadata-reported match score and inspect the Parquet match row; do not rewrite the raw record. The machine-readable report is `diagnostics/openplay_event_score_reconciliation_2026-11-24.json`.
 
 No Parquet data file was downloaded, no raw observation was changed, and no model training or prediction was run.
+
+
+## 25 November 2026 — OpenPlay raw Parquet payload audit
+
+The earlier 24 November entry stating that no Parquet files had been downloaded is superseded by this bounded audit update. PR #699 merged as `215cfd6b75ae80504679ad406067b61cd1593637`; its successful evidence-generation workflow is [run #45698905229](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/45698905229), artifact `15062620503`.
+
+- Verified GitHub API SHA-256 digests, publisher `SHA256SUMS.txt`, and `checksums.json` for `matches.parquet`, `data_issues.csv`, and all eight affected competition-season event Parquet files.
+- Inspected all 12 `score_differs_from_events` records against exactly one match row and the corresponding raw event rows. Date identity, event-row counts and non-shootout goal-event counts reconciled for all 12.
+- Independent official-result evidence matches 11/12 match-table official scores, but only 1/12 event-summary scores.
+- Eleven rows are confirmed event-goal deficits; exclude them from event-derived goal features until separately repaired or overlaid.
+- Union Berlin–Bochum (match ID 1834511) is the exception: official result and event payload are 1-1, but `matches.parquet` and `data_issues.csv` state 0-2. Quarantine the match-table score; preserve the raw Parquet record.
+- The audit completed successfully as a diagnostic run, but source-consistency is **not a pass**. Only the affected subset was hash-verified; the full 142-file release, all 69 issue rows, 39 in-scope gaps, event-ID collisions and all feature families still require qualification.
+
+This is a historical 2025/26 dataset, not a future-fixture source. Public accessibility = blanket permission remains the private-use policy; this hold is based on data correctness and completeness, not rights. No raw data was rewritten, no canonical promotion occurred, and no training or prediction was run.
