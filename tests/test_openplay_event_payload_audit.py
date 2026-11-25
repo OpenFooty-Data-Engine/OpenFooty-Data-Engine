@@ -1,6 +1,6 @@
 import pytest
 
-from scripts.audit_openplay_event_payloads import asset_map, download_release_asset, inspect_match
+from scripts.audit_openplay_event_payloads import (\n    asset_map, download_release_asset, inspect_match, normalize_date, parse_score,\n)
 
 
 def test_asset_map_indexes_release_assets_by_name():
@@ -46,3 +46,15 @@ def test_inspect_match_separates_regular_and_shootout_goals():
     assert result["shootout_goal_event_count"] == 1
     assert result["goal_event_count_matches_match_table"] is True
     assert len(result["goal_events"]) == 2
+
+def test_normalize_date_handles_duckdb_datetime_values():
+    from datetime import datetime
+
+    assert normalize_date(datetime(2024, 1, 21, 0, 0)) == "2024-01-21"
+    assert normalize_date("2024-01-21") == "2024-01-21"
+
+
+def test_parse_score_requires_two_integer_scores():
+    assert parse_score("official 1-1") is None
+    assert parse_score("1-1") == (1, 1)
+    assert parse_score(" 0 : 2 ") == (0, 2)
