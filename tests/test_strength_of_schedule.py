@@ -124,10 +124,11 @@ def test_same_time_future_and_late_retrieval_opponent_rows_are_excluded():
     )[0]
     o0 = next(x for x in result["home_team"]["opponents"] if x["opponent_team_id"] == "O0")
     rating = o0["opponent_strength"]
+    assert "a-match-0" not in rating["history_match_ids"]
     assert "o0-same-time" not in rating["history_match_ids"]
     assert "o0-future" not in rating["history_match_ids"]
     assert "o0-retrieved-late" not in rating["history_match_ids"]
-    assert rating["excluded_history_counts"]["not_prior"] == 2
+    assert rating["excluded_history_counts"]["not_prior"] == 3
     assert rating["excluded_history_counts"]["retrieved_after_rated_match"] == 1
 
 
