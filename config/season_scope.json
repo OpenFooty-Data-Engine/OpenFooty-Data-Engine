@@ -43,8 +43,9 @@
   "last_verified_utc": "2026-11-20",
   "notes": [
     "StatsBomb's pinned catalogue has 80 competition-season rows and zero 2026/27 entries; its historical event/lineup/360 payloads are excluded.",
-    "OpenLigaDB is enabled for general current-season collection and writes provider-native fields to the shared source-observation ledger; its observations remain unverified and are not silently promoted to canonical fixtures/results.",
     "OpenFootball configured paths and OpenMatchday fixtures_2627.csv are explicitly current-season candidates; freshness and rights/quality gates still apply.",
-    "Project-owner scope update 2026-11-25: active data is limited to current season plus immediately preceding season. Previous-season completed results/performance may support features; prediction fixture requests remain current-season only. No older-season retrieval or archive expansion."
+    "Project-owner scope update 2026-11-25: active data is limited to current season plus immediately preceding season. Previous-season completed results/performance may support features; prediction fixture requests remain current-season only. No older-season retrieval or archive expansion.",
+    "OpenLigaDB is retired for new network retrieval; its source switch is OFF. Preserve retained raw observations and correction overlays unchanged.",
+    "Active scope is current season plus immediately preceding season only. Previous-season completed results may support features; prediction fixture requests remain current-season only. No older-season retrieval or fallback."
   ]
 }
