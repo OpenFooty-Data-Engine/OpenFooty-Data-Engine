@@ -1,0 +1,309 @@
+"""Leakage-safe opponent-strength and strength-of-schedule features."""
+
+from __future__ import annotations
+
+from collections import Counter
+from collections.abc import Mapping
+from typing import Any
+
+from openfooty.temporal_features import (
+    COMPLETED_STATUSES,
+    HISTORY_WINDOW,
+    LATEST_FIVE_WEIGHT,
+    PRECEDING_FIVE_WEIGHT,
+    _normalise_history_row,
+    _normalise_target,
+    _team_match_view,
+    _weighted_features,
+)
+
+
+FEATURE_VERSION = "opponent-strength-asof-v1"
+
+
+def _natural_key(match: Mapping[str, Any]) -> tuple[str, ...]:
+    return (
+        str(match["competition_id"]),
+        str(match["season_id"]),
+        str(match["kickoff_utc_text"]),
+        str(match["home_team_id"]),
+        str(match["away_team_id"]),
+    )
+
+
+def _provenance(rows: list[dict[str, Any]]) -> list[dict[str, str]]:
+    return [
+        {
+            "match_id": row["match_id"],
+            "season_id": row["season_id"],
+            "kickoff_utc": row["kickoff_utc_text"],
+            "source_id": row["source_id"],
+            "source_record_id": row["source_record_id"],
+            "record_hash": row["record_hash"],
+            "source_url": row["source_url"],
+            "retrieved_at_utc": row["retrieved_at_utc"],
+        }
+        for row in rows
+    ]
+
+
+def _opponent_rating(
+    opponent_id: str,
+    rated_match: dict[str, Any],
+    all_matches: list[dict[str, Any]],
+    active_season_ids: set[str],
+    same_competition_only: bool,
+) -> dict[str, Any]:
+    excluded = Counter()
+    eligible = []
+    for match in all_matches:
+        if match["out_of_scope"]:
+            if opponent_id in (match["home_team_id"], match["away_team_id"]):
+                excluded["out_of_scope_season"] += 1
+            continue
+        if opponent_id not in (match["home_team_id"], match["away_team_id"]):
+            continue
+        if same_competition_only and match["competition_id"] != rated_match["competition_id"]:
+            excluded["other_competition"] += 1
+            continue
+        if match["kickoff_utc"] >= rated_match["kickoff_utc"]:
+            excluded["not_prior"] += 1
+            continue
+        if match["retrieved_at"] >= rated_match["kickoff_utc"]:
+            excluded["retrieved_after_rated_match"] += 1
+            continue
+        if match["status"] not in COMPLETED_STATUSES:
+            excluded["not_completed"] += 1
+            continue
+        if match["home_goals"] is None or match["away_goals"] is None:
+            excluded["missing_score"] += 1
+            continue
+        eligible.append(match)
+
+    eligible.sort(
+        key=lambda row: (row["kickoff_utc"], row["match_id"]), reverse=True
+    )
+    selected = eligible[:HISTORY_WINDOW]
+    views = [_team_match_view(match, opponent_id) for match in selected]
+    complete = len(selected) == HISTORY_WINDOW
+    weighted = _weighted_features(views) if complete else None
+    return {
+        "opponent_team_id": opponent_id,
+        "as_of_kickoff_utc": rated_match["kickoff_utc_text"],
+        "required_matches": HISTORY_WINDOW,
+        "available_completed_matches": len(eligible),
+        "used_match_count": len(selected),
+        "coverage_complete": complete,
+        "weighted_points_rate": weighted["weighted_points_rate"] if weighted else None,
+        "latest_five_weight": LATEST_FIVE_WEIGHT,
+        "preceding_five_weight": PRECEDING_FIVE_WEIGHT,
+        "history_match_ids": [row["match_id"] for row in selected],
+        "history_season_ids": sorted({row["season_id"] for row in selected}),
+        "provenance": _provenance(selected),
+        "excluded_history_counts": dict(sorted(excluded.items())),
+        "quality_flags": [] if complete else ["INCOMPLETE_OPPONENT_LAST_10_HISTORY"],
+    }
+
+
+def _team_schedule(
+    team_id: str,
+    target_role: str,
+    target: dict[str, Any],
+    all_matches: list[dict[str, Any]],
+    active_season_ids: set[str],
+    same_competition_only: bool,
+) -> dict[str, Any]:
+    excluded = Counter()
+    eligible = []
+    for match in all_matches:
+        if match["out_of_scope"]:
+            if team_id in (match["home_team_id"], match["away_team_id"]):
+                excluded["out_of_scope_season"] += 1
+            continue
+        if team_id not in (match["home_team_id"], match["away_team_id"]):
+            continue
+        if same_competition_only and match["competition_id"] != target["competition_id"]:
+            excluded["other_competition"] += 1
+            continue
+        if match["kickoff_utc"] >= target["kickoff_utc"]:
+            excluded["not_prior"] += 1
+            continue
+        if match["retrieved_at"] >= target["kickoff_utc"]:
+            excluded["retrieved_after_target"] += 1
+            continue
+        if match["status"] not in COMPLETED_STATUSES:
+            excluded["not_completed"] += 1
+            continue
+        if match["home_goals"] is None or match["away_goals"] is None:
+            excluded["missing_score"] += 1
+            continue
+        eligible.append(match)
+
+    eligible.sort(
+        key=lambda row: (row["kickoff_utc"], row["match_id"]), reverse=True
+    )
+    selected = eligible[:HISTORY_WINDOW]
+    opponent_rows = []
+    for match in selected:
+        opponent_id = (
+            match["away_team_id"] if match["home_team_id"] == team_id
+            else match["home_team_id"]
+        )
+        opponent_rows.append({
+            "team_match_id": match["match_id"],
+            "team_match_kickoff_utc": match["kickoff_utc_text"],
+            "opponent_team_id": opponent_id,
+            "opponent_strength": _opponent_rating(
+                opponent_id,
+                match,
+                all_matches,
+                active_season_ids,
+                same_competition_only,
+            ),
+        })
+
+    complete_team_window = len(selected) == HISTORY_WINDOW
+    complete_opponent_ratings = (
+        complete_team_window
+        and len(opponent_rows) == HISTORY_WINDOW
+        and all(row["opponent_strength"]["coverage_complete"] for row in opponent_rows)
+    )
+    weighted_strength = None
+    if complete_opponent_ratings:
+        # selected is newest-first: first five are the latest five.
+        latest_five = sum(
+            row["opponent_strength"]["weighted_points_rate"]
+            for row in opponent_rows[:5]
+        ) / 5
+        preceding_five = sum(
+            row["opponent_strength"]["weighted_points_rate"]
+            for row in opponent_rows[5:10]
+        ) / 5
+        weighted_strength = round(
+            LATEST_FIVE_WEIGHT * latest_five
+            + PRECEDING_FIVE_WEIGHT * preceding_five,
+            6,
+        )
+
+    flags = []
+    if not complete_team_window:
+        flags.append("INCOMPLETE_TEAM_LAST_10_HISTORY")
+    if complete_team_window and not complete_opponent_ratings:
+        flags.append("INCOMPLETE_OPPONENT_STRENGTH_COVERAGE")
+    if excluded["out_of_scope_season"]:
+        flags.append("OLDER_SEASON_ROWS_EXCLUDED")
+    if excluded["other_competition"]:
+        flags.append("CROSS_COMPETITION_ROWS_EXCLUDED")
+    if excluded["not_prior"]:
+        flags.append("SAME_KICKOFF_OR_FUTURE_ROWS_EXCLUDED")
+    if excluded["retrieved_after_target"]:
+        flags.append("SOURCE_RECORD_RETRIEVED_AFTER_TARGET_KICKOFF_EXCLUDED")
+
+    return {
+        "team_id": team_id,
+        "target_role": target_role,
+        "required_matches": HISTORY_WINDOW,
+        "available_completed_matches": len(eligible),
+        "used_match_count": len(selected),
+        "team_history_complete": complete_team_window,
+        "opponent_ratings_complete": complete_opponent_ratings,
+        "weighted_strength_of_schedule": weighted_strength,
+        "latest_five_weight": LATEST_FIVE_WEIGHT,
+        "preceding_five_weight": PRECEDING_FIVE_WEIGHT,
+        "history_match_ids": [row["match_id"] for row in selected],
+        "history_season_ids": sorted({row["season_id"] for row in selected}),
+        "opponents": opponent_rows,
+        "provenance": _provenance(selected),
+        "excluded_history_counts": dict(sorted(excluded.items())),
+        "quality_flags": sorted(set(flags)),
+    }
+
+
+def build_strength_of_schedule_features(
+    history_matches: list[dict[str, Any]],
+    target_fixtures: list[dict[str, Any]],
+    *,
+    current_season_id: str,
+    previous_season_id: str,
+    same_competition_only: bool = True,
+) -> list[dict[str, Any]]:
+    """Rate each historical opponent using only that opponent's prior-ten form.
+
+    Opponent form is calculated as of the kickoff of the historical fixture
+    being rated. This prevents the opponent's later results from leaking
+    backwards into the historical schedule-strength assessment.
+    """
+    current_season_id = str(current_season_id).strip()
+    previous_season_id = str(previous_season_id).strip()
+    if not current_season_id or not previous_season_id:
+        raise ValueError("Current and previous season IDs must be explicit")
+    if current_season_id == previous_season_id:
+        raise ValueError("Current and previous season IDs must be different")
+    active_season_ids = {current_season_id, previous_season_id}
+
+    matches = [
+        _normalise_history_row(row, active_season_ids) for row in history_matches
+    ]
+    seen_source_ids: set[tuple[str, str]] = set()
+    seen_natural_keys: set[tuple[str, ...]] = set()
+    for match in matches:
+        source_key = (match["source_id"], match["match_id"])
+        if source_key in seen_source_ids:
+            raise ValueError(f"Duplicate source match ID: {source_key}")
+        seen_source_ids.add(source_key)
+        if not match["out_of_scope"]:
+            natural_key = _natural_key(match)
+            if natural_key in seen_natural_keys:
+                raise ValueError(f"Duplicate natural match key: {natural_key}")
+            seen_natural_keys.add(natural_key)
+
+    results = []
+    seen_targets: set[str] = set()
+    for raw_target in target_fixtures:
+        target = _normalise_target(raw_target, current_season_id)
+        if target["fixture_id"] in seen_targets:
+            raise ValueError(f"Duplicate target fixture ID: {target['fixture_id']}")
+        seen_targets.add(target["fixture_id"])
+        if _natural_key(target) in seen_natural_keys:
+            raise ValueError(
+                f"Target fixture {target['fixture_id']!r} is also present in history"
+            )
+
+        results.append({
+            "feature_version": FEATURE_VERSION,
+            "target_fixture": {
+                "fixture_id": target["fixture_id"],
+                "competition_id": target["competition_id"],
+                "season_id": target["season_id"],
+                "kickoff_utc": target["kickoff_utc_text"],
+                "source_id": target["source_id"],
+                "source_record_id": target["source_record_id"],
+                "record_hash": target["record_hash"],
+                "source_url": target["source_url"],
+                "retrieved_at_utc": target["retrieved_at_utc"],
+            },
+            "history_policy": {
+                "current_season_id": current_season_id,
+                "previous_season_id": previous_season_id,
+                "active_season_ids": [current_season_id, previous_season_id],
+                "target_fixtures_current_season_only": True,
+                "opponent_strength_as_of_historical_match_kickoff": True,
+                "strict_kickoff_and_retrieval_time_boundaries": True,
+                "same_competition_only": same_competition_only,
+                "history_window": HISTORY_WINDOW,
+                "latest_five_weight": LATEST_FIVE_WEIGHT,
+                "preceding_five_weight": PRECEDING_FIVE_WEIGHT,
+                "older_season_fallback": False,
+                "missing_data_policy": "preserve incomplete coverage; no imputation",
+            },
+            "as_of_kickoff_utc": target["kickoff_utc_text"],
+            "home_team": _team_schedule(
+                target["home_team_id"], "home", target, matches,
+                active_season_ids, same_competition_only,
+            ),
+            "away_team": _team_schedule(
+                target["away_team_id"], "away", target, matches,
+                active_season_ids, same_competition_only,
+            ),
+        })
+    return results
