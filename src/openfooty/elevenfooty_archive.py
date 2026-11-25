@@ -322,7 +322,8 @@ def parse_archive(
         "source_permissions": source_permission_snapshot(SOURCE_ID, path=control_path),
         "historical_training_candidate_rows": historical_training_candidates,
         "historical_training_feature_review_required": True,
-        "model_permission_gate_enforced": True,
+        "private_use_policy_applied": True,
+        "record_quality_gate_required": True,
         "model_use_note": (
             "Private internal use follows the project-owner public-access rule. "
             "Record-level feature quality, temporal leakage, source lineage and "
