@@ -1,0 +1,72 @@
+name: 11footy offline tactical feature audit
+
+on:
+  workflow_dispatch:
+    inputs:
+      archive_retrieved_at_utc:
+        description: Original retrieval timestamp recorded for the retained 11footy archive
+        required: true
+        default: "2026-11-24T00:47:47Z"
+        type: string
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  tactical-audit:
+    runs-on: ${{ vars.OPENFOOTY_RUNNER_LABELS || 'ubuntu-latest' }}
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download retained 11footy qualification artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: 11footy-release-qualification-2026-11-24
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: 45293405114
+          path: inputs/11footy
+
+      - name: Download natural ESPN fixture snapshot
+        uses: actions/download-artifact@v4
+        with:
+          name: espn-layer4-fixtures-45510064083
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: 45510064083
+          path: inputs/espn
+
+      - name: Build tactical feature audit offline
+        env:
+          PYTHONPATH: src
+        run: |
+          python scripts/build_11footy_tactical_audit.py \
+            --archive-artifact inputs/11footy/england.premier-league.csv.zip \
+            --espn-artifact inputs/espn/espn_fixtures.json \
+            --archive-retrieved-at-utc "${{ inputs.archive_retrieved_at_utc }}" \
+            --current-season-id 270 \
+            --previous-season-id 269 \
+            --output-json diagnostics/11footy_tactical_feature_audit_2026-11-25.json \
+            --output-md diagnostics/11footy_tactical_feature_audit_2026-11-25.md
+
+      - name: Publish report in job summary
+        run: |
+          cat diagnostics/11footy_tactical_feature_audit_2026-11-25.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload tactical feature audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: 11footy-tactical-feature-audit-${{ github.run_id }}-attempt-${{ github.run_attempt }}
+          path: |
+            diagnostics/11footy_tactical_feature_audit_2026-11-25.json
+            diagnostics/11footy_tactical_feature_audit_2026-11-25.md
+          if-no-files-found: error
+          retention-days: 90
