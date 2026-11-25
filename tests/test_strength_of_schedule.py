@@ -236,3 +236,34 @@ def test_target_fixture_cannot_appear_in_history_and_target_must_be_current_seas
             current_season_id="2026-27",
             previous_season_id="2025-26",
         )
+
+def test_previous_season_opponent_history_is_allowed_within_two_season_boundary():
+    rows = _history()
+    previous = next(row for row in rows if row["match_id"] == "O0-prior-0")
+    previous["season_id"] = "2025-26"
+    result = build_strength_of_schedule_features(
+        rows, [_target()],
+        current_season_id="2026-27",
+        previous_season_id="2025-26",
+    )[0]
+    o0 = next(x for x in result["home_team"]["opponents"] if x["opponent_team_id"] == "O0")
+    assert o0["opponent_strength"]["coverage_complete"] is True
+    assert "2025-26" in o0["opponent_strength"]["history_season_ids"]
+
+
+def test_short_target_team_history_keeps_schedule_strength_null():
+    rows = [
+        row for row in _history()
+        if row["match_id"] != "a-match-0"
+    ]
+    result = build_strength_of_schedule_features(
+        rows, [_target()],
+        current_season_id="2026-27",
+        previous_season_id="2025-26",
+    )[0]
+    home = result["home_team"]
+    assert home["used_match_count"] == 9
+    assert home["team_history_complete"] is False
+    assert home["opponent_ratings_complete"] is False
+    assert home["weighted_strength_of_schedule"] is None
+
