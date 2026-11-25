@@ -174,8 +174,10 @@ def test_collect_qualification_captures_raw_pages_and_stays_quarantine_only(tmp_
     def opener(request, timeout):
         params = json.loads(request.data)
         status = params["status"]
-        game = _game("future-1") if status == "scheduled" else _game(
-            "past-1", "final", "2026-11-20T15:00:00Z"
+        game = (
+            _game(f"{params['league']}-future")
+            if status == "scheduled"
+            else _game(f"{params['league']}-past", "final", "2026-11-20T15:00:00Z")
         )
         if status == "final":
             game["home"]["score"] = 2
@@ -201,7 +203,7 @@ def test_collect_qualification_captures_raw_pages_and_stays_quarantine_only(tmp_
     assert report["training_use"] is False
     assert report["prediction_use"] is False
     assert len(list((tmp_path / "out" / "raw").glob("*.json"))) == 24
-    assert report["fixtures"][0]["source_game_id"] in {"future-1", "past-1"}
+    assert report["fixtures"][0]["source_game_id"] in {"soccer-past", "soccer-future"}
 
 
 def test_collect_requires_enabled_source_switch(tmp_path):
