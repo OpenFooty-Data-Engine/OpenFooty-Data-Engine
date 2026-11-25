@@ -1,0 +1,101 @@
+name: StrikerAPI free-tier qualification
+
+on:
+  workflow_dispatch:
+    inputs:
+      lookback_days:
+        description: "Days of completed results to sample (1-90)"
+        required: true
+        default: "30"
+        type: string
+      lookahead_days:
+        description: "Days of upcoming fixtures to sample (1-90)"
+        required: true
+        default: "30"
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: strikerapi-free-tier-monthly-budget
+  cancel-in-progress: false
+
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install OpenFooty
+        run: python -m pip install -e .
+
+      - name: Check source switch and API secret
+        id: gate
+        env:
+          STRIKERAPI_API_KEY: ${{ secrets.STRIKERAPI_API_KEY }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          config = json.loads(Path("config/source_controls.json").read_text())
+          enabled = bool(config.get("global", {}).get("enabled", True)
+                         and config["sources"]["strikerapi"].get("enabled", False))
+          has_key = bool(os.environ.get("STRIKERAPI_API_KEY", "").strip())
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              output.write(f"enabled={str(enabled).lower()}\n")
+              output.write(f"has_key={str(has_key).lower()}\n")
+          if not enabled:
+              raise SystemExit("StrikerAPI source switch is OFF; no request sent.")
+          if not has_key:
+              raise SystemExit("Missing STRIKERAPI_API_KEY secret; no request sent.")
+          PY
+
+      - name: Determine UTC budget month
+        id: month
+        run: echo "month=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
+
+      - name: Restore this month's conservative credit ledger
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/strikerapi/credit_budget.json
+          key: strikerapi-credit-budget-${{ steps.month.outputs.month }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            strikerapi-credit-budget-${{ steps.month.outputs.month }}-
+
+      - name: Run bounded fixture and result qualification
+        if: steps.gate.outcome == 'success'
+        env:
+          STRIKERAPI_API_KEY: ${{ secrets.STRIKERAPI_API_KEY }}
+          LOOKBACK_DAYS: ${{ inputs.lookback_days }}
+          LOOKAHEAD_DAYS: ${{ inputs.lookahead_days }}
+        run: |
+          python -m openfooty.adapters.strikerapi \
+            --output-dir data/qualification/strikerapi \
+            --lookback-days "$LOOKBACK_DAYS" \
+            --lookahead-days "$LOOKAHEAD_DAYS" \
+            --credit-ledger .cache/strikerapi/credit_budget.json \
+            --monthly-credit-cap 500 \
+            --max-credits-per-run 200
+
+      - name: Save monthly credit ledger
+        if: always() && hashFiles('.cache/strikerapi/credit_budget.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/strikerapi/credit_budget.json
+          key: strikerapi-credit-budget-${{ steps.month.outputs.month }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Upload qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: strikerapi-free-tier-qualification-${{ github.run_id }}-${{ github.run_attempt }}
+          path: data/qualification/strikerapi/
+          if-no-files-found: warn
+          retention-days: 90

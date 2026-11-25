@@ -1,6 +1,6 @@
 # OpenFooty Data Engine
 
-An independent, no-API-key football data collection system. It gathers publicly accessible football information from permitted web pages, normalizes it, and stores auditable CSV datasets for downstream analysis and prediction.
+An independent football data collection system. It gathers publicly accessible football information from public websites and free-tier APIs, normalizes it, and stores auditable datasets for downstream analysis and prediction.
 
 ## Project governance
 
@@ -13,7 +13,7 @@ OpenFooty actively collects and uses only the current season and immediately pre
 
 ## Operating principles
 
-- No paid or key-based sports APIs; permitted public website and documented no-key API adapters.
+- No paid sports APIs or paid upgrades. Use public websites and free-tier APIs; credentialed free tiers must use GitHub Actions secrets and explicit source-level request/credit budgets.
 - Both scheduled background collection and user-triggered on-demand collection.
 - Broad top-competition coverage, enabled only when a source is validated.
 - Preserve source URL, retrieval time, source name, parser version, and source record identity.
@@ -23,7 +23,7 @@ OpenFooty actively collects and uses only the current season and immediately pre
 
 ## Architecture
 
-Public football websites and documented no-key APIs → source adapters → source-specific fetch policy/rate limiter/cache/raw evidence → parsers → validation/entity resolution → CSV repository.
+Public football websites and documented free-tier APIs → source adapters → source-specific fetch policy/rate limiter/cache/raw evidence → parsers → validation/entity resolution → CSV repository.
 
 Core datasets: competitions, seasons, teams, team aliases, fixtures, results, standings, team performance, match statistics, source observations, and collection runs. Standings and team performance are currently derived from completed, validated results; they are provisional calculations, not official league tables. Optional player availability data is collected only where publicly supported and verified.
 

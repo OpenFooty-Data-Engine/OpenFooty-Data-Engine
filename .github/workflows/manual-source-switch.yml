@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       source_id:
-        description: "Choose a source or the global network-retrieval switch. A switch does not grant rights; source-specific activity permissions remain authoritative."
+        description: "Choose a source or the global network-retrieval switch. Public accessibility grants private internal use; the switch controls new retrieval and record-level quality controls downstream use."
         required: true
         type: choice
         options:
@@ -34,6 +34,7 @@ on:
           - spl-fantasy-mirror
           - openplay_event_dataset
           - fpl
+          - strikerapi
           - all-sources
       state:
         description: "Turn the selected source or global master switch on or off"
