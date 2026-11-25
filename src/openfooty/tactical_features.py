@@ -2,8 +2,13 @@
 
 from __future__ import annotations
 
+import csv
 import hashlib
+import io
 import json
+import zipfile
+from datetime import datetime, timezone
+from pathlib import Path
 from collections import Counter, defaultdict
 from collections.abc import Mapping
 from typing import Any
@@ -12,8 +17,10 @@ from openfooty.temporal_features import (
     HISTORY_WINDOW,
     LATEST_FIVE_WEIGHT,
     PRECEDING_FIVE_WEIGHT,
+    _normalise_history_row,
     build_pre_match_team_features,
 )
+from openfooty.elevenfooty_archive import ASSET_URL, EXPECTED_SHA256, EXPECTED_SIZE, SOURCE_ID
 
 
 FEATURE_VERSION = "11footy-tactical-profiles-v1"
@@ -183,6 +190,28 @@ def _shot_metrics(
             "xg_rows_complete": False,
             "feed_shot_count": feed_shots,
             "tracked_vs_feed_shot_count_match": False,
+            "layer": SHOT_LAYER_USED,
+            "row_hash": None,
+        }
+    if count == 0 and feed_shots == 0:
+        return {
+            "tracked_shots": 0.0,
+            "tracked_xg": 0.0,
+            "xg_per_tracked_shot": None,
+            "mean_shot_distance_m": None,
+            "penalty_area_shot_share": None,
+            "six_yard_box_shot_share": None,
+            "outside_box_shot_share": None,
+            "open_play_shot_share": None,
+            "set_piece_shot_share": None,
+            "corner_shot_share": None,
+            "direct_free_kick_shot_share": None,
+            "penalty_shot_share": None,
+        }, {
+            "tracked_shot_rows": 0,
+            "xg_rows_complete": True,
+            "feed_shot_count": feed_shots,
+            "tracked_vs_feed_shot_count_match": True,
             "layer": SHOT_LAYER_USED,
             "row_hash": None,
         }
@@ -435,8 +464,9 @@ def _aggregate_team(
         "team_statistics_feed": sum(not row["coverage"]["team_statistics_feed"] for row in match_metrics),
         "play_by_play_events": sum(not row["coverage"]["play_by_play_events"]["coverage"] for row in match_metrics),
         "team_sheets": sum(not row["coverage"]["team_sheet"] for row in match_metrics),
-        "tracked_shots_without_rows": sum(
+        "tracked_shots_missing_when_feed_positive": sum(
             row["coverage"]["tracked_shots"]["tracked_shot_rows"] == 0
+            and row["coverage"]["tracked_shots"]["feed_shot_count"] not in (None, 0)
             for row in match_metrics
         ),
     }
@@ -560,8 +590,9 @@ def build_tactical_features(
     same_competition_only: bool = True,
 ) -> list[dict[str, Any]]:
     """Build tactical profiles from pre-target history and distinct source layers."""
-    if not archive_sha256 or len(str(archive_sha256)) != 64:
-        raise ValueError("A verified 64-character archive SHA-256 is required")
+    digest = str(archive_sha256).casefold()
+    if len(digest) != 64 or any(char not in "0123456789abcdef" for char in digest):
+        raise ValueError("A verified 64-character hexadecimal archive SHA-256 is required")
     tables = _prepare_tables(team_statistics, shots, events, team_sheets)
     base_features = build_pre_match_team_features(
         history_matches,
@@ -570,7 +601,11 @@ def build_tactical_features(
         previous_season_id=previous_season_id,
         same_competition_only=same_competition_only,
     )
-    matches_by_id = {str(row["match_id"]): row for row in history_matches}
+    active_seasons = {str(current_season_id), str(previous_season_id)}
+    normalized_matches = [
+        _normalise_history_row(row, active_seasons) for row in history_matches
+    ]
+    matches_by_id = {row["match_id"]: row for row in normalized_matches}
     outputs = []
     for base in base_features:
         home = _aggregate_team(
@@ -591,7 +626,7 @@ def build_tactical_features(
             "feature_version": FEATURE_VERSION,
             "source": {
                 "source_id": "11footy",
-                "archive_sha256": str(archive_sha256),
+                "archive_sha256": digest,
                 "team_statistics_layer_used": STAT_LAYER_USED,
                 "event_layer_used": EVENT_LAYER_USED,
                 "shot_layer_used": SHOT_LAYER_USED,
@@ -612,3 +647,172 @@ def build_tactical_features(
             },
         })
     return outputs
+
+def _read_csv_member(archive: zipfile.ZipFile, basename: str) -> list[dict[str, str]]:
+    member = next(
+        (
+            name for name in archive.namelist()
+            if name.rsplit("/", 1)[-1].casefold() == basename.casefold()
+        ),
+        None,
+    )
+    if member is None:
+        raise ValueError(f"Required 11footy table is missing: {basename}")
+    with archive.open(member) as binary:
+        reader = csv.DictReader(
+            io.TextIOWrapper(binary, encoding="utf-8-sig", newline="")
+        )
+        if not reader.fieldnames:
+            raise ValueError(f"11footy table has no header: {basename}")
+        return [dict(row) for row in reader]
+
+
+def load_11footy_tactical_inputs(
+    archive_path: str | Path,
+    *,
+    retrieved_at_utc: str,
+    current_season_id: str,
+    previous_season_id: str,
+    expected_sha256: str = EXPECTED_SHA256,
+    expected_size: int = EXPECTED_SIZE,
+) -> dict[str, Any]:
+    """Verify and load only the match-related tables needed for tactical features."""
+    source_path = Path(archive_path)
+    payload = source_path.read_bytes()
+    digest = hashlib.sha256(payload).hexdigest()
+    if len(payload) != expected_size:
+        raise ValueError(f"11footy archive size mismatch: {len(payload)} != {expected_size}")
+    if digest != expected_sha256:
+        raise ValueError(f"11footy archive SHA-256 mismatch: {digest} != {expected_sha256}")
+    retrieved = datetime.fromisoformat(str(retrieved_at_utc).replace("Z", "+00:00"))
+    if retrieved.tzinfo is None or retrieved.utcoffset() is None:
+        raise ValueError("retrieved_at_utc must be timezone-aware")
+    if retrieved.utcoffset().total_seconds() != 0:
+        raise ValueError("retrieved_at_utc must be UTC")
+    retrieved_text = retrieved.astimezone(timezone.utc).isoformat(
+        timespec="seconds"
+    ).replace("+00:00", "Z")
+
+    current_season_id = str(current_season_id).strip()
+    previous_season_id = str(previous_season_id).strip()
+    if not current_season_id or not previous_season_id or current_season_id == previous_season_id:
+        raise ValueError("Distinct current and previous season IDs are required")
+
+    with zipfile.ZipFile(io.BytesIO(payload)) as archive:
+        bad_member = archive.testzip()
+        if bad_member is not None:
+            raise ValueError(f"11footy ZIP CRC failed for {bad_member}")
+        seasons = _read_csv_member(archive, "seasons.csv")
+        competitions = _read_csv_member(archive, "competitions.csv")
+        matches = _read_csv_member(archive, "matches.csv")
+        team_statistics = _read_csv_member(archive, "match_team_statistics.csv")
+        shots = _read_csv_member(archive, "shots.csv")
+        events = _read_csv_member(archive, "match_events.csv")
+        team_sheets = _read_csv_member(archive, "match_team_sheets.csv")
+
+    season_ids = {str(row.get("season_id") or "").strip() for row in seasons}
+    if current_season_id not in season_ids or previous_season_id not in season_ids:
+        raise ValueError("Requested current/previous season IDs are absent from 11footy catalogue")
+    competition_by_code = {
+        str(row.get("code") or "").strip(): str(row.get("competition_id") or "").strip()
+        for row in competitions
+    }
+    if any(not key or not value for key, value in competition_by_code.items()):
+        raise ValueError("11footy competition catalogue contains incomplete IDs")
+
+    history_matches = []
+    active_match_ids = set()
+    for row in matches:
+        match_id = str(row.get("match_id") or "").strip()
+        season_id = str(row.get("season_id") or "").strip()
+        competition_code = str(row.get("competition_code") or "").strip()
+        if not match_id or not season_id or competition_code not in competition_by_code:
+            raise ValueError("11footy matches table contains incomplete match identity")
+        history_matches.append({
+            "match_id": match_id,
+            "source_id": SOURCE_ID,
+            "source_record_id": match_id,
+            "record_hash": _row_hash(row),
+            "source_url": ASSET_URL,
+            "retrieved_at_utc": retrieved_text,
+            "season_id": season_id,
+            "competition_id": competition_by_code[competition_code],
+            "home_team_id": str(row.get("home_team_id") or "").strip(),
+            "away_team_id": str(row.get("away_team_id") or "").strip(),
+            "kickoff_utc": str(row.get("kickoff_utc") or "").strip(),
+            "status": str(row.get("status") or "").strip().casefold(),
+            "home_goals": row.get("home_goals"),
+            "away_goals": row.get("away_goals"),
+        })
+        if season_id in {current_season_id, previous_season_id}:
+            active_match_ids.add(match_id)
+
+    def scoped(rows: list[dict[str, str]]) -> list[dict[str, str]]:
+        return [
+            row for row in rows
+            if str(row.get("match_id") or "").strip() in active_match_ids
+        ]
+
+    return {
+        "source_id": SOURCE_ID,
+        "archive_sha256": digest,
+        "archive_size_bytes": len(payload),
+        "retrieved_at_utc": retrieved_text,
+        "current_season_id": current_season_id,
+        "previous_season_id": previous_season_id,
+        "history_matches": history_matches,
+        "team_statistics": scoped(team_statistics),
+        "shots": scoped(shots),
+        "events": scoped(events),
+        "team_sheets": scoped(team_sheets),
+        "scope_counts": {
+            "all_match_rows": len(matches),
+            "active_season_match_rows": len(active_match_ids),
+            "older_season_match_rows_excluded": len(matches) - len(active_match_ids),
+            "team_statistics_rows": len(scoped(team_statistics)),
+            "shot_rows": len(scoped(shots)),
+            "event_rows": len(scoped(events)),
+            "team_sheet_rows": len(scoped(team_sheets)),
+        },
+    }
+
+
+def build_tactical_features_from_archive(
+    archive_path: str | Path,
+    target_fixtures: list[dict[str, Any]],
+    *,
+    retrieved_at_utc: str,
+    current_season_id: str,
+    previous_season_id: str,
+    expected_sha256: str = EXPECTED_SHA256,
+    expected_size: int = EXPECTED_SIZE,
+    same_competition_only: bool = True,
+) -> dict[str, Any]:
+    """Verify the retained release, then build tactical features for supplied targets."""
+    inputs = load_11footy_tactical_inputs(
+        archive_path,
+        retrieved_at_utc=retrieved_at_utc,
+        current_season_id=current_season_id,
+        previous_season_id=previous_season_id,
+        expected_sha256=expected_sha256,
+        expected_size=expected_size,
+    )
+    features = build_tactical_features(
+        inputs["history_matches"],
+        inputs["team_statistics"],
+        inputs["shots"],
+        inputs["events"],
+        inputs["team_sheets"],
+        target_fixtures,
+        current_season_id=current_season_id,
+        previous_season_id=previous_season_id,
+        archive_sha256=inputs["archive_sha256"],
+        same_competition_only=same_competition_only,
+    )
+    return {
+        "source_scope": inputs["scope_counts"],
+        "archive_sha256": inputs["archive_sha256"],
+        "retrieved_at_utc": inputs["retrieved_at_utc"],
+        "features": features,
+    }
+
