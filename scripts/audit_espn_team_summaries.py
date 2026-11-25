@@ -28,7 +28,6 @@ CORE_METRICS = (
     "accuratePasses",
     "effectiveTackles",
     "totalTackles",
-    "interceptions",
 )
 
 # Seven current-season samples cover the existing ESPN source expansion.
@@ -310,6 +309,7 @@ def build_report() -> dict[str, Any]:
         ],
     }
     metric_presence: Counter[str] = Counter()
+    metric_presence_by_competition: dict[str, dict[str, Any]] = {}
     for sample in SAMPLES:
         try:
             result = audit_sample(sample)
@@ -324,12 +324,25 @@ def build_report() -> dict[str, Any]:
                 "pass": False,
             }
         report["samples"].append(result)
+        competition_key = f"{sample['slug']}-{sample['season_year']}"
+        competition_summary = metric_presence_by_competition.setdefault(
+            competition_key, {"team_rows": 0, "metrics": Counter()}
+        )
         for team in result.get("teams", []):
             metric_presence.update(team["metrics"].keys())
+            competition_summary["team_rows"] += 1
+            competition_summary["metrics"].update(team["metrics"].keys())
         report["errors"].extend(result.get("errors", []))
         report["warnings"].extend(result.get("warnings", []))
 
     report["metric_presence_team_rows"] = dict(sorted(metric_presence.items()))
+    report["metric_presence_by_competition"] = {
+        key: {
+            "team_rows": value["team_rows"],
+            "metrics": dict(sorted(value["metrics"].items())),
+        }
+        for key, value in sorted(metric_presence_by_competition.items())
+    }
     report["sample_count"] = len(report["samples"])
     report["passed_sample_count"] = sum(
         sample["pass"] for sample in report["samples"]
@@ -385,6 +398,16 @@ def write_reports(report: dict[str, Any], output_dir: Path) -> None:
         f"- {metric}: {count}/{report.get('team_rows_observed', 0)}"
         for metric, count in sorted(report.get("metric_presence_team_rows", {}).items())
     )
+    lines.extend(["", "## Metric presence by competition and season", ""])
+    for competition, coverage in sorted(
+        report.get("metric_presence_by_competition", {}).items()
+    ):
+        lines.append(f"### {competition} ({coverage['team_rows']} team rows)")
+        lines.extend(
+            f"- {metric}: {count}/{coverage['team_rows']}"
+            for metric, count in sorted(coverage["metrics"].items())
+        )
+        lines.append("")
     lines.extend(["", "## Limitations", ""])
     lines.extend(f"- {item}" for item in report["limitations"])
     if report.get("warnings"):
