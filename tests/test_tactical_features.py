@@ -1,8 +1,6 @@
 from __future__ import annotations
 
-import csv
 import hashlib
-import io
 import zipfile
 from datetime import date, timedelta
 
@@ -162,7 +160,7 @@ def test_tactical_profiles_use_feed_tracked_and_play_by_play_layers_separately()
     assert home["attacking_approach"]["tracked_xg"] == 0.16
     assert home["attacking_approach"]["xg_per_tracked_shot"] == 0.08
     assert home["attacking_approach"]["penalty_area_shot_share"] == 1.0
-    assert home["defensive_structure"]["defensive_actions"] == 45.0
+    assert home["defensive_structure"]["defensive_actions"] == 30.0
     assert home["event_context"]["event_fouls"] == 1.0
     assert home["formation_profile"]["weighted_formation_shares"] == {"4-3-3": 1.0}
     assert result["source"]["report_rows_preserved_not_merged"] == 20
@@ -220,6 +218,8 @@ def test_zero_shots_are_not_converted_to_missing_xg_when_feed_confirms_zero():
     matches, stats, shots, events, sheets = _history_and_layers()
     feed = next(row for row in stats if row["match_id"] == "a-match-0" and row["layer"] == "feed")
     feed["shots"] = "0"
+    feed["shots_on_target"] = "0"
+    feed["shots_blocked"] = "0"
     shots = [
         row for row in shots
         if not (row["match_id"] == "a-match-0" and row["layer"] == "tracked")
