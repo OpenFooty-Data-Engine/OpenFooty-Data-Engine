@@ -20,7 +20,7 @@ def _matches(teams, offset):
     ]
 
 
-def test_adapter_audits_premier_league_and_bundesliga_each_run(tmp_path):
+def test_adapter_audits_premier_league_and_bundesliga_each_run(tmp_path, openligadb_collection_enabled):
     payloads = {
         "pl": _matches(PREMIER_LEAGUE_2026_TEAMS, 1000),
         "bl1": _matches(BUNDESLIGA_2026_TEAMS, 2000),
