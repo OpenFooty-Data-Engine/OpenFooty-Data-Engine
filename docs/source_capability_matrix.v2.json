@@ -3532,6 +3532,8 @@
           "unique_matches": 58,
           "lineup_incomplete": 43,
           "score_differs_from_events": 12,
+          "confirmed_event_score_mismatches": 11,
+          "false_positive_score_flags": 1,
           "few_events": 14
         },
         "count_discrepancy": {
@@ -3575,11 +3577,24 @@
           "players": 20782
         },
         "raw_parquet_downloaded": false,
-        "checksums_verified": false
+        "checksums_verified": false,
+        "score_reconciliation": {
+          "date": "2026-11-24",
+          "checked_rows": 12,
+          "official_results_verified": 12,
+          "confirmed_event_score_mismatches": 11,
+          "false_positive_issue_flags": 1,
+          "false_positive_match_id": "1834511",
+          "false_positive_official_result": "1-1",
+          "false_positive_reported_event_score": "1-1",
+          "false_positive_data_issues_detail": "official 0-2, events 1-1",
+          "evidence_file": "diagnostics/openplay_event_score_reconciliation_2026-11-24.json",
+          "raw_parquet_event_files_inspected": false
+        }
       },
       "implementation": {
         "adapter": "No OpenFooty adapter enabled; public GitHub release metadata inspected only.",
-        "qualification": "coverage.csv, known_gaps.csv and data_issues.csv parsed; Parquet data files not downloaded.",
+        "qualification": "coverage.csv, known_gaps.csv and data_issues.csv parsed; all 12 score-difference metadata rows reconciled against public match reports. Parquet data files not downloaded or inspected.",
         "canonical_ingestion": false,
         "status": "TECHNICAL_TEST_ONLY"
       },
@@ -3587,7 +3602,7 @@
         "No Parquet data file was downloaded; no full-file hash or schema validation performed.",
         "The separate checksums.json and SHA256SUMS.txt assets were not retrieved in this pass.",
         "39 in-scope matches lack event data; 58 unique matches carry one or more data-issue flags.",
-        "11-match discrepancy remains between coverage/README (26,536) and release description/data dictionary (26,547)."
+        "Of 12 score-difference flags, 11 are corroborated as event-score discrepancies; one Union Berlin–Bochum flag is false positive because the official result and reported event score are 1-1."
       ],
       "freshness": {
         "status": "HISTORICAL_2025_26_SNAPSHOT_NO_2026_27_LIVE_FEED",
@@ -3605,11 +3620,11 @@
       },
       "next_evidence": [
         "Retrieve Parquet assets and verify SHA-256 digests.",
-        "Reconcile the 11-match discrepancy against actual Parquet row counts.",
+        "Reconcile the 11-match count discrepancy against actual Parquet row counts.",
+        "Inspect all 12 Parquet match/event rows; preserve the 11 event-score exclusions and verify the Union Berlin–Bochum match-row score separately.",
         "Implement feature-specific exclusions for 39 event gaps and 58 issue-flagged matches.",
-        "Resolve or exclude 12 score-differs-from-events and 14 few-events matches from event-derived features.",
-        "Validate representative 2025/26 matches across all five major leagues against official match reports.",
-        "Keep raw release data and derived feature overlays separate; do not train or alter production weights during qualification."
+        "Resolve or exclude the 14 few-events matches from event-derived features.",
+        "Validate representative 2025/26 matches across all five major leagues against official match reports."
       ],
       "evidence_refs": [
         "https://github.com/nlbair/openplay",
