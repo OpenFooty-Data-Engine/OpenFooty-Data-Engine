@@ -80,6 +80,16 @@ def test_status_mapping_preserves_full_time_and_unknown_values():
         league_slug="eng.1",
         retrieved_at_utc="2026-11-23T20:00:00Z",
     )
+    second_half = normalize_event(
+        _event("STATUS_SECOND_HALF", "in", False),
+        league_slug="eng.1",
+        retrieved_at_utc="2026-11-23T20:00:00Z",
+    )
+    state_fallback = normalize_event(
+        _event("STATUS_UNRECOGNIZED", "in", False),
+        league_slug="eng.1",
+        retrieved_at_utc="2026-11-23T20:00:00Z",
+    )
     unknown = normalize_event(
         _event("STATUS_UNRECOGNIZED", "post", True),
         league_slug="eng.1",
@@ -89,8 +99,13 @@ def test_status_mapping_preserves_full_time_and_unknown_values():
     assert completed["status_completed"] is True
     assert completed["home_score"] == "2"
     assert completed["away_score"] == "1"
+    assert second_half["status"] == "live"
+    assert second_half["status_classification_basis"] == "provider_state"
+    assert state_fallback["status"] == "live"
+    assert state_fallback["status_classification_basis"] == "provider_state"
     assert unknown["status"] == "unknown"
     assert unknown["status_type"] == "STATUS_UNRECOGNIZED"
+    assert unknown["status_classification_basis"] == "unmapped_status_type"
 
 
 def test_normalize_rejects_missing_timezone_and_unqualified_league():
