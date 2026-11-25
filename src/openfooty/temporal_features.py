@@ -63,6 +63,7 @@ def _normalise_history_row(row: Mapping[str, Any]) -> dict[str, Any]:
     source_record_id = str(row.get("source_record_id") or match_id).strip()
     record_hash = _text(row, "record_hash", match_id)
     source_url = _text(row, "source_url", match_id)
+    retrieved_at = _parse_utc(row.get("retrieved_at_utc"), record_id=match_id, field="retrieved_at_utc")
     season_id = _text(row, "season_id", match_id)
     competition_id = _text(row, "competition_id", match_id)
     home_team_id = _text(row, "home_team_id", match_id)
@@ -87,6 +88,7 @@ def _normalise_history_row(row: Mapping[str, Any]) -> dict[str, Any]:
         "source_record_id": source_record_id,
         "record_hash": record_hash,
         "source_url": source_url,
+        "retrieved_at_utc": retrieved_at.isoformat(timespec="seconds").replace("+00:00", "Z"),
         "season_id": season_id,
         "competition_id": competition_id,
         "home_team_id": home_team_id,
@@ -260,6 +262,7 @@ def _build_team_block(
                 "source_record_id": row["source_record_id"],
                 "record_hash": row["record_hash"],
                 "source_url": row["source_url"],
+                "retrieved_at_utc": row["retrieved_at_utc"],
             }
             for row in rows
         ]
@@ -272,7 +275,7 @@ def _build_team_block(
             "available_completed_matches": len(team_rows),
             "used_match_count": len(latest_ten),
             "coverage_complete": full_window,
-            "form_last_10": latest_five["form"] + preceding_five["form"]
+            "form_last_10": preceding_five["form"] + latest_five["form"]
             if full_window and latest_five and preceding_five
             else "".join(row["outcome"] for row in reversed(latest_ten)),
             "latest_five": latest_five,
