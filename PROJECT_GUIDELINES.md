@@ -11,19 +11,19 @@ These guidelines consolidate the project owner's uploaded project specification 
 
 ## 1. Mission
 
-Build an independent engine that discovers, collects, normalizes, validates, stores, and reports football data from permitted public sources. The resulting datasets should support football research, statistical analysis, historical evaluation, and future independent prediction models.
+Build an independent engine that discovers, collects, normalizes, validates, stores, and reports football data from publicly accessible sources. The resulting datasets should support football research, statistical analysis, historical evaluation, and future independent prediction models.
 
 The engine must remain independent of the existing football prediction application. Integration with that application is a later, read-only consumer task and must not be used to weaken collection or verification rules.
 
 ## 2. Core objectives
 
-1. Collect football data from multiple independent, permitted sources.
+1. Collect football data from multiple independent, publicly accessible sources.
 2. Work toward the 20 target competitions listed below.
 3. Discover and refresh upcoming fixtures.
 4. Collect completed results and historical match data where available.
 5. Collect standings and team-performance information.
-6. Collect match statistics where source rights and coverage permit.
-7. Collect public squad/player information, injuries, and suspensions only where permitted and verifiable.
+6. Collect match statistics where publicly accessible sources expose them and record-level quality checks pass.
+7. Collect publicly accessible squad/player information, injuries, and suspensions where verifiable.
 8. Validate data before promotion into canonical datasets.
 9. Preserve source-native identifiers and original source evidence.
 10. Detect duplicate records, conflicting observations, and ambiguous identities.
@@ -89,7 +89,7 @@ Capture official standings only from eligible sources. Calculated standings must
 Collect possession, total shots, shots on target, corners, fouls, cards, and other defensive statistics only when an eligible source actually provides them. Link every statistic to the correct fixture and team. Keep unsupported fields empty.
 
 ### Player information
-Where publicly accessible and legally permitted, collect player identity, team, position, appearances, goals, assists, injuries, suspensions, and availability. Time-sensitive information must include retrieval timestamps and source provenance.
+Where publicly accessible, collect player identity, team, position, appearances, goals, assists, injuries, suspensions, and availability; preserve source context and validate each record. Time-sensitive information must include retrieval timestamps and source provenance.
 
 ## 5. Source qualification and responsible access
 
@@ -187,9 +187,9 @@ Each run report should include run ID, start/end timestamps, sources attempted/s
 - Keep `main` stable; use feature branches for substantial changes.
 - Open pull requests for significant modifications.
 - Run relevant tests, lint, and live smoke checks before merging.
-- The project owner has granted standing permission to merge when the required checks are healthy; this does not waive review of data rights, provenance, or acceptance evidence.
+- The project owner has granted standing permission to merge when the required checks are healthy; this does not waive review of technical access, provenance, data quality, or acceptance evidence.
 - Never commit API keys, passwords, tokens, or other credentials.
-- Document every new adapter and its rights/access decision.
+- Document every new adapter's public-access evidence, technical access constraints, provenance, request policy, and record-quality assessment; source-rights uncertainty is not a private-use veto under the project-owner rule.
 - Keep generated datasets out of source control unless a specific reviewed reason requires otherwise.
 - Preserve diagnostic reports as GitHub Actions artifacts and/or documented repository reports.
 - Never report a milestone as complete without verifiable evidence.
