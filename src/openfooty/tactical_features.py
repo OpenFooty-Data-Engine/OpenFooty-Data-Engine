@@ -24,6 +24,7 @@ from openfooty.elevenfooty_archive import ASSET_URL, EXPECTED_SHA256, EXPECTED_S
 
 
 FEATURE_VERSION = "11footy-tactical-profiles-v1"
+CURRENT_SEASON_LAST_PLAYED_KICKOFF_UTC = "2026-11-08T16:30:00Z"
 STAT_LAYER_USED = "feed"
 EVENT_LAYER_USED = "play_by_play"
 SHOT_LAYER_USED = "tracked"
@@ -212,6 +213,28 @@ def _shot_metrics(
             "xg_rows_complete": True,
             "feed_shot_count": feed_shots,
             "tracked_vs_feed_shot_count_match": True,
+            "layer": SHOT_LAYER_USED,
+            "row_hash": None,
+        }
+    if count == 0 and feed_shots is None:
+        return {
+            "tracked_shots": 0.0,
+            "tracked_xg": None,
+            "xg_per_tracked_shot": None,
+            "mean_shot_distance_m": None,
+            "penalty_area_shot_share": None,
+            "six_yard_box_shot_share": None,
+            "outside_box_shot_share": None,
+            "open_play_shot_share": None,
+            "set_piece_shot_share": None,
+            "corner_shot_share": None,
+            "direct_free_kick_shot_share": None,
+            "penalty_shot_share": None,
+        }, {
+            "tracked_shot_rows": 0,
+            "xg_rows_complete": False,
+            "feed_shot_count": None,
+            "tracked_vs_feed_shot_count_match": None,
             "layer": SHOT_LAYER_USED,
             "row_hash": None,
         }
@@ -643,7 +666,7 @@ def build_tactical_features(
             "readiness": {
                 "prediction_ready": False,
                 "reason": "Feature engineering output only; caller must verify target identity, source freshness and feature completeness.",
-                "current_season_data_last_played_kickoff_utc": "2026-11-08T16:30:00Z",
+                "current_season_data_last_played_kickoff_utc": CURRENT_SEASON_LAST_PLAYED_KICKOFF_UTC,
             },
         })
     return outputs
