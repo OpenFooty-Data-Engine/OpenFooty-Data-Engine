@@ -106,19 +106,26 @@ def test_permission_snapshot_reports_effective_private_use_for_public_source(tmp
     assert snapshot["activity_permissions"]["commercial_use"] is False
 
 
-def test_public_access_overrides_lifecycle_and_model_readiness_for_private_use(tmp_path):
+@pytest.mark.parametrize("status", [
+    "DISCOVERED", "ASSESSMENT_REQUIRED", "TECHNICAL_TEST_ONLY",
+    "QUARANTINE_ONLY", "HELD", "REJECTED",
+])
+def test_public_access_overrides_all_lifecycle_and_model_readiness_for_private_use(tmp_path, status):
     path = make_config(
         tmp_path,
-        status="TECHNICAL_TEST_ONLY",
+        status=status,
         activity_permissions=permissions(discovery=True),
         readiness={"training": False, "prediction": False},
         public_access_evidence=["https://public.example/fixtures"],
     )
-    assert operation_is_allowed("example", "technical_evaluation", path=path)
-    assert operation_is_allowed("example", "collection", path=path)
-    assert operation_is_allowed("example", "canonical_ingestion", path=path)
-    assert operation_is_allowed("example", "training", path=path)
-    assert operation_is_allowed("example", "prediction", path=path)
+    for operation in (
+        "discovery", "technical_evaluation", "local_audit", "collection",
+        "quarantine_collection", "quarantine_retention", "canonical_ingestion",
+        "analytics", "evaluation", "training", "prediction",
+    ):
+        assert operation_is_allowed("example", operation, path=path), (status, operation)
+    assert not operation_is_allowed("example", "redistribution", path=path)
+    assert not operation_is_allowed("example", "commercial_use", path=path)
 
 
 def test_collection_approval_is_separate_from_downstream_model_use(tmp_path):
@@ -253,18 +260,23 @@ def test_missing_or_incomplete_activity_permissions_fail_config_load(tmp_path):
         source_status("example", path=path)
 
 
-def test_only_explicitly_approved_sources_are_model_ready_in_registry():
+def test_publicly_accessible_registry_sources_are_permitted_for_private_internal_use():
     from pathlib import Path
 
     controls = Path(__file__).resolve().parents[1] / "config" / "source_controls.json"
     payload = json.loads(controls.read_text(encoding="utf-8"))
-    ready = {
+    public_sources = {
         source_id for source_id, source in payload["sources"].items()
-        if source["activity_permissions"]["training"]
-        and source["activity_permissions"]["prediction"]
-        and source["model_readiness"] == {"training": True, "prediction": True}
+        if source.get("source_register", {}).get("public_access_evidence")
     }
-    assert ready == {"openligadb", "openfootball"}
+    assert public_sources
+    for source_id in public_sources:
+        for operation in (
+            "canonical_ingestion", "analytics", "evaluation", "training", "prediction",
+        ):
+            assert operation_is_allowed(source_id, operation, path=controls), (source_id, operation)
+        assert not operation_is_allowed(source_id, "redistribution", path=controls), source_id
+        assert not operation_is_allowed(source_id, "commercial_use", path=controls), source_id
 
 
 def test_openligadb_has_odbl_scope_and_model_use_permission():
@@ -279,16 +291,21 @@ def test_openligadb_has_odbl_scope_and_model_use_permission():
     assert "share-alike" in source["approved_use_scope"]
 
 
-def test_open_matchday_is_not_approved_for_collection_or_model_use():
+def test_open_matchday_public_access_grants_private_use_but_switch_off_blocks_new_collection():
     from pathlib import Path
 
     controls = Path(__file__).resolve().parents[1] / "config" / "source_controls.json"
     source = json.loads(controls.read_text(encoding="utf-8"))["sources"]["open-matchday"]
     assert source["status"] == "TECHNICAL_TEST_ONLY"
-    assert source["activity_permissions"]["quarantine_retention"] is False
-    assert source["activity_permissions"]["collection_retention"] is False
+    assert source["enabled"] is False
     assert source["activity_permissions"]["training"] is False
     assert source["activity_permissions"]["prediction"] is False
+    assert operation_is_allowed("open-matchday", "quarantine_retention", path=controls)
+    assert operation_is_allowed("open-matchday", "canonical_ingestion", path=controls)
+    assert operation_is_allowed("open-matchday", "training", path=controls)
+    assert operation_is_allowed("open-matchday", "prediction", path=controls)
+    assert not operation_is_allowed("open-matchday", "quarantine_collection", path=controls)
+    assert not operation_is_allowed("open-matchday", "collection", path=controls)
 
 
 def test_openfootball_football_txt_private_use_is_not_blocked_by_quarantine_label():
