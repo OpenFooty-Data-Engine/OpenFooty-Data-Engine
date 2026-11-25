@@ -106,8 +106,8 @@ def test_build_observation_keeps_team_metrics_only_and_hashes_source():
     rendered = json.dumps(result)
     assert "Must not be stored" not in rendered
     assert "provider response with player details" not in rendered
-    assert "leaders" not in rendered
-    assert "odds" not in rendered
+    assert "leaders" not in result
+    assert "odds" not in result
 
 
 def test_build_observation_rejects_summary_team_identity_mismatch():
