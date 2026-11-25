@@ -1,0 +1,245 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openfooty.local/schemas/openfootball_efl_club_schedule_verification.v1.schema.json",
+  "title": "OpenFootball EFL official club schedule verification v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "report_type",
+    "generated_at_utc",
+    "source_artifact",
+    "competition",
+    "matchday",
+    "official_timezone",
+    "timezone_basis",
+    "rows",
+    "totals",
+    "remaining_championship_rows",
+    "decision"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "report_type": {
+      "const": "openfootball_efl_matchday17_wednesday_club_verification"
+    },
+    "generated_at_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source_artifact": {
+      "type": "object",
+      "required": [
+        "repository",
+        "ref",
+        "path",
+        "commit_sha",
+        "blob_sha",
+        "license"
+      ],
+      "properties": {
+        "repository": {
+          "const": "openfootball/football.json"
+        },
+        "ref": {
+          "type": "string"
+        },
+        "path": {
+          "const": "2026-27/en.2.json"
+        },
+        "commit_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "blob_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "license": {
+          "const": "CC0-1.0"
+        }
+      },
+      "additionalProperties": false
+    },
+    "competition": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "season"
+      ],
+      "properties": {
+        "id": {
+          "const": "eng-championship"
+        },
+        "name": {
+          "const": "EFL Championship"
+        },
+        "season": {
+          "const": "2026-27"
+        }
+      },
+      "additionalProperties": false
+    },
+    "matchday": {
+      "const": "Matchday 17"
+    },
+    "official_timezone": {
+      "const": "Europe/London"
+    },
+    "timezone_basis": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rows": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source_row_index",
+          "source_row_key",
+          "source_round",
+          "source_date",
+          "source_time",
+          "source_home_team",
+          "source_away_team",
+          "official_date",
+          "official_time",
+          "official_timezone",
+          "official_kickoff_utc",
+          "official_evidence",
+          "official_source_urls",
+          "verification_status",
+          "previously_unverified",
+          "correction_required",
+          "raw_source_mutated"
+        ],
+        "properties": {
+          "source_row_index": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 379
+          },
+          "source_row_key": {
+            "type": "string"
+          },
+          "source_round": {
+            "const": "Matchday 17"
+          },
+          "source_date": {
+            "const": "2026-11-25"
+          },
+          "source_time": {
+            "const": "19:45"
+          },
+          "source_home_team": {
+            "type": "string"
+          },
+          "source_away_team": {
+            "type": "string"
+          },
+          "official_date": {
+            "const": "2026-11-25"
+          },
+          "official_time": {
+            "const": "19:45"
+          },
+          "official_timezone": {
+            "const": "Europe/London"
+          },
+          "official_kickoff_utc": {
+            "const": "2026-11-25T19:45:00Z"
+          },
+          "official_evidence": {
+            "type": "string"
+          },
+          "official_source_urls": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "verification_status": {
+            "const": "OFFICIAL_CLUB_SCHEDULE_VERIFIED"
+          },
+          "previously_unverified": {
+            "const": true
+          },
+          "correction_required": {
+            "const": false
+          },
+          "raw_source_mutated": {
+            "const": false
+          }
+        }
+      }
+    },
+    "totals": {
+      "type": "object",
+      "required": [
+        "source_rows",
+        "ordered_pairings_verified",
+        "official_dates_verified",
+        "official_times_verified",
+        "previously_unverified_rows_verified",
+        "correction_required",
+        "raw_source_mutations"
+      ],
+      "properties": {
+        "source_rows": {
+          "const": 2
+        },
+        "ordered_pairings_verified": {
+          "const": 2
+        },
+        "official_dates_verified": {
+          "const": 2
+        },
+        "official_times_verified": {
+          "const": 2
+        },
+        "previously_unverified_rows_verified": {
+          "const": 2
+        },
+        "correction_required": {
+          "const": 0
+        },
+        "raw_source_mutations": {
+          "const": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "remaining_championship_rows": {
+      "type": "object",
+      "required": [
+        "previously_unverified",
+        "matchday17_november25",
+        "matchday18_november28"
+      ],
+      "properties": {
+        "previously_unverified": {
+          "const": 9
+        },
+        "matchday17_november25": {
+          "const": 1
+        },
+        "matchday18_november28": {
+          "const": 8
+        }
+      },
+      "additionalProperties": false
+    },
+    "decision": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

@@ -83,10 +83,10 @@ def test_eight_competition_diagnostic_reduces_unverified_count_to_championship_o
         ROOT / "diagnostics" / "openfootball_eight_competition_official_reconciliation_2026-11-23.json"
     )
     assert diagnostic["totals"]["source_rows_examined"] == 90
-    assert diagnostic["totals"]["officially_compared_rows"] == 79
-    assert diagnostic["totals"]["officially_unverified_rows"] == 11
+    assert diagnostic["totals"]["officially_compared_rows"] == 81
+    assert diagnostic["totals"]["officially_unverified_rows"] == 9
     assert diagnostic["totals"]["official_timezone_overlays"] == 10
     assert diagnostic["totals"]["official_efl_match_centre_verified_rows"] == 8
     assert diagnostic["by_competition"]["it-serie-a"]["officially_compared"] == 12
     assert diagnostic["by_competition"]["it-serie-a"]["unverified"] == 0
-    assert diagnostic["by_competition"]["eng-championship"]["unverified"] == 11
+    assert diagnostic["by_competition"]["eng-championship"]["unverified"] == 9
