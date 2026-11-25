@@ -1,0 +1,66 @@
+name: ESPN team-summary source qualification
+
+on:
+  push:
+    branches:
+      - "qualification/espn-match-summary-team-stats-2026-11-25"
+    paths:
+      - ".github/workflows/espn-team-summary-qualification.yml"
+      - "scripts/audit_espn_team_summaries.py"
+      - "tests/test_espn_team_summary_audit.py"
+  pull_request:
+    paths:
+      - ".github/workflows/espn-team-summary-qualification.yml"
+      - "scripts/audit_espn_team_summaries.py"
+      - "tests/test_espn_team_summary_audit.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  espn-team-summary-audit:
+    # Small public-source audit; independent of Buildkite and managed runners.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install test and lint tools
+        run: python -m pip install pytest ruff
+
+      - name: Test ESPN audit parser
+        run: pytest -q tests/test_espn_team_summary_audit.py
+
+      - name: Lint audit code
+        run: ruff check scripts/audit_espn_team_summaries.py tests/test_espn_team_summary_audit.py
+
+      - name: Fetch and audit bounded ESPN match-summary samples
+        run: python scripts/audit_espn_team_summaries.py --output-dir diagnostics
+
+      - name: Add report to job summary
+        if: always()
+        run: |
+          report=$(find diagnostics -maxdepth 1 -name 'espn_team_summary_audit_*.md' -print -quit)
+          if [ -n "$report" ]; then
+            cat "$report" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No ESPN team-summary report was produced." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload team-level audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: espn-team-summary-audit-${{ github.run_id }}-attempt-${{ github.run_attempt }}
+          path: |
+            diagnostics/espn_team_summary_audit_*.json
+            diagnostics/espn_team_summary_audit_*.md
+          if-no-files-found: warn
+          retention-days: 90
