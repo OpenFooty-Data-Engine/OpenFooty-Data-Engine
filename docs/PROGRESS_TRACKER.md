@@ -1476,3 +1476,21 @@ The separate `nlbair/openplay` historical event dataset must not be confused wit
 - Quality flags: 69 rows across 58 unique matches (43 incomplete lineups, 12 score/event score mismatches, 14 low-event matches). Exclude affected rows from the specific features they invalidate.
 - The release/README/dictionary count discrepancy remains 26,536 versus 26,547 event matches. Parquet files and checksum manifests remain unverified.
 - Source is historical 2025/26 data, not a 2026/27 live fixture feed. It remains disabled for automated ingestion and `TECHNICAL_TEST_ONLY` until Parquet integrity and record-level filters pass.
+
+
+## Project-owner scope update — two active seasons only (25 November 2026)
+
+- Binding scope: current season plus immediately preceding season. No older-season retrieval or archive expansion. Previously retained older records remain unchanged for audit and are excluded from active collection/model scope.
+- Current season supplies future/completed fixtures, results, standings and available match/team statistics. Previous season supplies completed results and performance baselines. Prediction fixture requests remain current-season only.
+- Existing form method is unchanged: latest five matches weighted 60%, preceding five weighted 40%, over a ten-match window. Missing matches are not imputed and do not justify reaching further back than the two-season boundary.
+- Added config/project_scope.json; updated config/season_scope.json, PROJECT_GUIDELINES.md, and README.md.
+- Updated prediction-request preflight to require the two-season feature policy while continuing to reject previous-season fixture requests.
+- 11footy parser v2 validates the full retained archive but emits only current + immediately previous season rows, counts excluded older rows, and retains the original archive unchanged. Season IDs are derived from source season date ranges.
+- Added synthetic tests for two-season filtering and project-scope configuration. **Tests and Ruff have not been executed**; parser has not been rerun against the real retained archive. This work is implemented but not verified/complete.
+
+## Priority 1 — ESPN competition expansion (25 November 2026)
+
+- Expanded bounded quarantine adapter from five to seven reconciled competitions: Premier League, Ligue 1, Primeira Liga, Spanish Segunda, Italian Serie B, Bundesliga and UEFA Champions League.
+- Seven-day collection is bounded to 49 requests against a 50-request hard cap.
+- Added adapter tests for new competitions, request budget and over-budget rejection.
+- Acceptance remains pending: no pytest/Ruff run, no live provider run, no natural scheduled artifact review, no canonical ingestion and no prediction integration. Keep the source quarantine-only until the natural scheduled artifact proves all 49 requests, unique provider IDs, no duplicate natural keys and snapshot lifecycle semantics.
