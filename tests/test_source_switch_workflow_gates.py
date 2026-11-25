@@ -511,6 +511,7 @@ def test_11footy_pull_request_reuses_retained_archive_for_offline_two_season_aud
     offline = workflow[start:end]
     assert "github.event_name == 'pull_request'" in offline
     assert "github.event.pull_request.head.repo.full_name == github.repository" in offline
+    assert "env.GITHUB_ACTIONS == 'true'" in offline
     assert "gh run download 45300023280" in offline
     assert "GH_TOKEN: ${{ github.token }}" in offline
     assert "python -m openfooty.elevenfooty_archive" in offline
