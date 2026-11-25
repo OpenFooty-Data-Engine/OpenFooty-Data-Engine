@@ -228,6 +228,44 @@
           "missing_played_scores": 0,
           "missing_critical_fields": {},
           "outcome": "PASS; older seasons excluded from normalized output while raw archive preserved unchanged"
+        },
+        "latest_feature_quality_audit_2026_11_25": {
+          "diagnostic_json": "diagnostics/11footy_two_season_feature_audit_2026-11-25.json",
+          "diagnostic_markdown": "diagnostics/11footy_two_season_feature_audit_2026-11-25.md",
+          "played_matches": 480,
+          "events": {
+            "summary_layer_coverage": "480/480",
+            "play_by_play_coverage": "479/480",
+            "identical_cross_layer_signatures": 1648,
+            "final_score_agreement": "480/480"
+          },
+          "team_statistics": {
+            "feed_coverage": "480/480",
+            "feed_rows": 960,
+            "missing_woodwork_values": 2,
+            "report_rows": 960,
+            "feed_report_differences": {
+              "shots": 18,
+              "red_cards": 7,
+              "yellow_cards": 20,
+              "shots_on_target": 10,
+              "fouls": 11,
+              "corners": 7
+            }
+          },
+          "shots": {
+            "coverage": "480/480",
+            "tracked_with_xg": 11885,
+            "commentary_without_xg": 1318,
+            "cross_layer_duplicate_signatures": 14
+          },
+          "lineups": {
+            "coverage": "480/480",
+            "team_match_groups": 960,
+            "exactly_11_starters": "960/960",
+            "duplicate_player_keys": 0
+          },
+          "feature_temporal_controls": "strictly pre-kickoff joins; previous-season aggregates only for current-season baselines; standings snapshots strictly before target matchday; head-to-head rebuilt from dated matches; exclude player_absences"
         }
       },
       "implementation": {
@@ -259,6 +297,7 @@
       "next_evidence": [
         "Review the 480 in-scope played rows for temporal leakage, result consistency, feature completeness and source lineage before training/evaluation use.",
         "Reconcile the 270 future scheduled rows and 10 past-dated scheduled rows with the current fixture source; keep all future rows prediction-ineligible until exact fixture identity is verified.",
+        "Implement and test strict pre-kickoff feature joins for events, shots, team statistics, player statistics, standings and prior-season aggregates.",
         "Exclude player_absences and other personal-data-heavy tables from initial model features.",
         "Repeat parser v2 offline validation if a new public release is published; preserve the prior archive and report."
       ],
