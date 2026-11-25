@@ -2,9 +2,9 @@
   "schema_version": 2,
   "milestone": "P1",
   "title": "OpenFooty source capability and activity permission matrix v2",
-  "generated_at_utc": "2026-11-24",
+  "generated_at_utc": "2026-11-25",
   "baseline_ref": "main",
-  "baseline_commit": "e4d1bbd76b28b8e04c5ee994c503ff059eea35aa",
+  "baseline_commit": "11e6a1e72bce162ad757e70bb8e11a884205c866",
   "purpose": "Separate advertised capabilities from observed evidence, implementation state, access restrictions, freshness, provenance and record-level quality. Public accessibility = blanket permission for intended private internal project use; source switches gate network retrieval only, while lifecycle labels and model_readiness are informational.",
   "interpretation": {
     "advertised": "Capability described by the source or its documentation; not independently proven.",
@@ -3618,6 +3618,110 @@
         "https://github.com/nlbair/openplay/releases/download/data-v0.1.0/known_gaps.csv",
         "https://github.com/nlbair/openplay/releases/download/data-v0.1.0/data_issues.csv",
         "https://raw.githubusercontent.com/nlbair/openplay/main/DATA_DICTIONARY.md"
+      ]
+    },
+    {
+      "source_id": "fpl",
+      "source_type": "official_public_api",
+      "control": {
+        "enabled": true,
+        "status": "QUARANTINE_ONLY",
+        "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
+        "approved_use_scope": "Public accessibility = blanket permission for private internal collection, retention, analytics, research, training, evaluation and prediction. This source is limited to private internal use; public redistribution and commercial use are separate decisions. Do not bypass technical access controls. Record-level freshness, completeness and feature-quality gates remain mandatory.",
+        "activity_permissions": {
+          "discovery": true,
+          "technical_evaluation": true,
+          "quarantine_retention": true,
+          "collection_retention": true,
+          "canonical_ingestion": false,
+          "analytics": true,
+          "training": true,
+          "evaluation": true,
+          "prediction": true,
+          "redistribution": false,
+          "commercial_use": false
+        }
+      },
+      "advertised_capabilities": [
+        "player_ids",
+        "team_ids",
+        "position_type",
+        "availability_status",
+        "chance_of_playing",
+        "news_added_timestamps",
+        "season_minutes",
+        "season_starts"
+      ],
+      "observed_evidence": {
+        "audit_date": "2026-11-25",
+        "endpoint": "https://fantasy.premierleague.com/api/bootstrap-static/",
+        "retrieval_run_id": 45640394674,
+        "aggregate_artifact_id": 15035317065,
+        "retrieved_at_utc": "2026-11-25T15:01:17Z",
+        "teams": 20,
+        "player_records": 674,
+        "unique_player_ids": 674,
+        "status_counts": {
+          "a": 481,
+          "d": 14,
+          "i": 67,
+          "s": 5,
+          "n": 1,
+          "u": 106
+        },
+        "records_with_news_added_timestamp": 390,
+        "records_missing_news_added_timestamp": 284,
+        "future_news_added_timestamps": 0,
+        "unknown_status_codes": {},
+        "limitations": [
+          "Only one live snapshot has been audited; repeated prospective stability is not yet proven.",
+          "The FPL status field is not an independently verified injury report and may include selection/non-selection semantics.",
+          "No official Premier League injury-news publication comparison has been completed.",
+          "Season-to-date minutes and starts are not last-ten player-importance measures.",
+          "Coverage is Premier League only."
+        ]
+      },
+      "implementation": {
+        "adapter": "src/openfooty/adapters/fpl_availability.py",
+        "workflow": ".github/workflows/collect-fpl-availability.yml",
+        "canonical_ingestion": false,
+        "collection": "Daily minimal-field snapshot to a dedicated private archive branch; aggregate-only workflow diagnostics.",
+        "status": "PENDING_FIRST_SCHEDULED_SNAPSHOT"
+      },
+      "access_restrictions": [
+        "Anonymous public bootstrap-static endpoint only; no login, key or access-control bypass.",
+        "Persist only player ID, team ID/name, position type, status, chance values, news_added timestamp, season minutes and starts.",
+        "Exclude player names, free-text news, birth dates, prices, fantasy points, ownership, transfers, photos and raw provider payloads.",
+        "Missing timestamps/chances/minutes/starts remain missing; unknown status codes remain visible.",
+        "Private internal use only; no public redistribution or commercial use."
+      ],
+      "freshness": {
+        "status": "ONE_LIVE_SNAPSHOT_VERIFIED; DAILY_PRIVATE_ARCHIVE_PENDING",
+        "evidence": "Audit run 45640394674 retrieved 20 teams and 674 unique player IDs at 2026-11-25T15:01:17Z; 284 records lacked news_added and 0 were future-dated."
+      },
+      "provenance": {
+        "status": "OFFICIAL_FPL_PUBLIC_API; SOURCE_LINEAGE_DIRECT_TO_PUBLISHER",
+        "evidence": "Public anonymous bootstrap-static endpoint operated by Fantasy Premier League / Premier League. No third-party mirror is used."
+      },
+      "model_use": {
+        "training": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "evaluation": "PERMITTED_INTERNAL_EVALUATION",
+        "prediction": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "reason": "Public accessibility = blanket permission for private internal use. This is permission only; record-level freshness, completeness and validated player-impact features determine actual model eligibility. The 5% player-availability component is not activated."
+      },
+      "next_evidence": [
+        "Verify first scheduled minimal-field snapshot and private archive branch write.",
+        "Compare status changes with official Premier League injury-news publications.",
+        "Measure update freshness and missing-news timestamp rates across repeated snapshots.",
+        "Validate player/team identity and season-minute/start semantics.",
+        "Design a defensible team-impact aggregation using player importance; do not use season totals as a last-ten proxy.",
+        "Keep player availability out of prediction inputs until feature and temporal gates pass."
+      ],
+      "evidence_refs": [
+        "https://fantasy.premierleague.com/api/bootstrap-static/",
+        "https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/45640394674",
+        "https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/issues/673",
+        "https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/682"
       ]
     }
   ],
