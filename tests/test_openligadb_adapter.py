@@ -112,7 +112,7 @@ def test_shared_observations_flatten_fixtures_and_every_result_type():
     assert all(row["record_hash"] for row in observations)
 
 
-def test_collection_polls_change_markers_and_skips_unchanged(tmp_path):
+def test_collection_polls_change_markers_and_skips_unchanged(tmp_path, openligadb_collection_enabled):
     calls = []
 
     def fake_fetch(path):
@@ -199,7 +199,7 @@ def test_collection_polls_change_markers_and_skips_unchanged(tmp_path):
     assert "/getmatchdata/pl/2026" not in calls
 
 
-def test_collection_refreshes_when_group_marker_changes(tmp_path):
+def test_collection_refreshes_when_group_marker_changes(tmp_path, openligadb_collection_enabled):
     marker = {"value": "2026-11-17T09:00:00Z"}
 
     def fake_fetch(path):
@@ -237,7 +237,7 @@ def test_collection_refreshes_when_group_marker_changes(tmp_path):
 
 
 
-def test_collection_covers_all_eight_observed_target_competitions(tmp_path):
+def test_collection_covers_all_eight_observed_target_competitions(tmp_path, openligadb_collection_enabled):
     from openfooty.adapters.openligadb import CANDIDATE_SHORTCUTS
 
     available = ("pl", "la1", "bl1", "bl2", "ucl", "uel2026", "uecl2026", "wm26")
@@ -369,7 +369,7 @@ def test_parse_match_detail_observations_preserves_full_payload():
     assert raw["dataset"] == "match_details"
 
 
-def test_supplemental_schema_backfill_runs_when_matchday_marker_is_unchanged(tmp_path):
+def test_supplemental_schema_backfill_runs_when_matchday_marker_is_unchanged(tmp_path, openligadb_collection_enabled):
     calls = []
 
     def fake_fetch(path):
@@ -487,7 +487,7 @@ def test_shared_observations_preserve_duplicate_result_kind_and_order_rows():
     assert preserved_scores == {(2, 0), (0, 0)}
 
 
-def test_parser_version_migration_rebuilds_shared_observations_without_refetch(tmp_path):
+def test_parser_version_migration_rebuilds_shared_observations_without_refetch(tmp_path, openligadb_collection_enabled):
     matches = [{
         "matchID": 87412,
         "matchDateTimeUTC": "2026-10-13T19:00:00Z",

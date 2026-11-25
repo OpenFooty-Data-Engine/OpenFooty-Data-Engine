@@ -63,7 +63,7 @@ def _provider_matches():
     ]
 
 
-def test_adapter_preserves_all_observations_and_writes_roster_quality_flags(tmp_path):
+def test_adapter_preserves_all_observations_and_writes_roster_quality_flags(tmp_path, openligadb_collection_enabled):
     matches = _provider_matches()
 
     def fake_fetch(path):
