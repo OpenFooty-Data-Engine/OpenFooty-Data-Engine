@@ -20,7 +20,8 @@ permissions:
 
 jobs:
   release-integrity:
-    runs-on: ${{ vars.OPENFOOTY_RUNNER_LABELS || 'ubuntu-latest' }}
+    # Small public-release audit; keep independent of the managed runner queue.
+    runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - name: Checkout
