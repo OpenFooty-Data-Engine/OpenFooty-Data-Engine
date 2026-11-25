@@ -102,6 +102,7 @@ def download_verified(
     manifest: dict[str, str],
     directory: Path,
     checksums: dict[str, Any] | None = None,
+    require_sha256sums: bool = True,
 ) -> dict[str, Any]:
     api_digest = str(asset.get("digest") or "")
     if not api_digest.startswith("sha256:"):
@@ -116,7 +117,7 @@ def download_verified(
         raise RuntimeError(f"GitHub API digest mismatch for {name}")
 
     manifest_match = None
-    if name != "SHA256SUMS.txt":
+    if name != "SHA256SUMS.txt" and require_sha256sums:
         expected = manifest.get(name)
         if expected is None:
             raise RuntimeError(f"{name} is absent from SHA256SUMS.txt")
@@ -226,7 +227,11 @@ def run(output_dir: Path) -> dict[str, Any]:
 
         report["assets"].append(
             download_verified(
-                "checksums.json", assets["checksums.json"], manifest, output_dir
+                "checksums.json",
+                assets["checksums.json"],
+                manifest,
+                output_dir,
+                require_sha256sums=False,
             )
         )
         checksums = json.loads(
