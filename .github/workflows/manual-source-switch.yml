@@ -33,6 +33,7 @@ on:
           - sportsevents24
           - spl-fantasy-mirror
           - openplay_event_dataset
+          - fpl
           - all-sources
       state:
         description: "Turn the selected source or global master switch on or off"
@@ -92,26 +93,28 @@ jobs:
                   "approved_use_scope": state["approved_use_scope"],
                   "activity_permissions": state["activity_permissions"],
               }
-              permissions = state["activity_permissions"]
-              readiness = state["model_readiness"]
+              public_access_evidence = state["source_register"].get(
+                  "public_access_evidence", []
+              )
+              publicly_accessible = any(
+                  isinstance(item, str) and item.strip()
+                  for item in public_access_evidence
+              )
               row["model_use"] = {
                   "training": (
                       "PERMITTED_PRIVATE_INTERNAL_USE"
-                      if permissions["training"] and readiness["training"]
-                      and state["status"] == "DOWNSTREAM_USE_APPROVED"
-                      else "NOT_AUTHORIZED"
+                      if publicly_accessible
+                      else "NOT_ESTABLISHED_PUBLIC_ACCESS"
                   ),
                   "evaluation": (
                       "PERMITTED_INTERNAL_EVALUATION"
-                      if permissions["evaluation"]
-                      and state["status"] == "DOWNSTREAM_USE_APPROVED"
-                      else "NOT_AUTHORIZED"
+                      if publicly_accessible
+                      else "NOT_ESTABLISHED_PUBLIC_ACCESS"
                   ),
                   "prediction": (
                       "PERMITTED_PRIVATE_INTERNAL_USE"
-                      if permissions["prediction"] and readiness["prediction"]
-                      and state["status"] == "DOWNSTREAM_USE_APPROVED"
-                      else "NOT_AUTHORIZED"
+                      if publicly_accessible
+                      else "NOT_ESTABLISHED_PUBLIC_ACCESS"
                   ),
                   "reason": state["approved_use_scope"],
               }
