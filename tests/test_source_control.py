@@ -317,3 +317,12 @@ def test_openfootball_football_txt_private_use_is_not_blocked_by_quarantine_labe
     assert operation_is_allowed("openfootball_football_txt", "quarantine_retention")
     for operation in ("collection", "canonical_ingestion", "analytics", "training", "evaluation", "prediction"):
         assert operation_is_allowed("openfootball_football_txt", operation)
+
+
+def test_fpl_public_source_allows_private_quarantine_collection_only():
+    assert operation_is_allowed("fpl", "quarantine_collection")
+    assert operation_is_allowed("fpl", "collection")
+    assert operation_is_allowed("fpl", "training")
+    assert operation_is_allowed("fpl", "prediction")
+    assert not operation_is_allowed("fpl", "redistribution")
+    assert not operation_is_allowed("fpl", "commercial_use")
