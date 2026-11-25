@@ -1362,7 +1362,7 @@
     },
     "fpl": {
       "enabled": true,
-      "rights_status": "PUBLIC_ACCESSIBLE_PRIVATE_INTERNAL_ONLY",
+      "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
       "status": "QUARANTINE_ONLY",
       "approved_use_scope": "Public accessibility = blanket permission for private internal collection, retention, analytics, research, training, evaluation and prediction. This source is limited to private internal use; public redistribution and commercial use are separate decisions. Do not bypass technical access controls. Record-level freshness, completeness and feature-quality gates remain mandatory.",
       "notes": "Official Fantasy Premier League public bootstrap-static endpoint. Collect only minimal player ID, team ID, position type, status, chance-of-playing values, news_added timestamp, season minutes and starts. Do not retain player names, free-text news, birth dates, prices, fantasy points, ownership, transfer counts, photographs or unrelated personal/player fields. Source is quarantine-only pending official injury-news comparison and validated team-impact aggregation; the 5% model component is not activated.",
