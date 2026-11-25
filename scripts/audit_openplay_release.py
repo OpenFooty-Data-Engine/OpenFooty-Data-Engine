@@ -162,7 +162,8 @@ def write_reports(report: dict[str, Any], directory: Path) -> None:
     for asset in report.get("assets", []):
         lines.append(
             f"- {asset['name']}: {asset['size_bytes']} bytes; SHA-256 {asset['sha256']}; "
-            f"GitHub API verified; SHA256SUMS match: {asset['sha256sums_match']}"
+            f"GitHub API verified; SHA256SUMS match: {asset['sha256sums_match']}; "
+            f"checksums.json match: {asset.get('checksums_json_match')}"
         )
     lines.extend(["", "## Match table scope counts", ""])
     for key, value in report.get("match_counts", {}).items():
