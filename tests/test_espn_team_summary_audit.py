@@ -1,5 +1,6 @@
 from scripts.audit_espn_team_summaries import (
     CORE_METRICS,
+    SAMPLES,
     extract_summary_teams,
     find_scoreboard_event,
 )
@@ -153,3 +154,22 @@ def test_optional_non_numeric_metric_is_preserved_as_missing():
     assert errors == []
     assert "optionalMetric" not in teams[0]["metrics"]
     assert teams[0]["non_numeric_optional_metrics"] == ["optionalMetric"]
+
+
+
+def test_previous_season_samples_cover_all_seven_qualified_competitions():
+    current = [sample for sample in SAMPLES if sample["season_year"] == 2026]
+    previous = [sample for sample in SAMPLES if sample["season_year"] == 2025]
+    expected = {
+        "eng.1",
+        "fra.1",
+        "por.1",
+        "esp.2",
+        "ita.2",
+        "ger.1",
+        "uefa.champions",
+    }
+    assert len(current) == 7
+    assert len(previous) == 7
+    assert {sample["slug"] for sample in previous} == expected
+    assert len({sample["event_id"] for sample in SAMPLES}) == len(SAMPLES)
