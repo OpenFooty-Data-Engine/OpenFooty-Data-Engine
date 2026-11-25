@@ -1,6 +1,13 @@
 name: FPL availability source qualification
 
 on:
+  push:
+    branches:
+      - "qualification/fpl-availability-feed-2026-11-25"
+    paths:
+      - ".github/workflows/fpl-availability-qualification.yml"
+      - "scripts/audit_fpl_availability.py"
+      - "tests/test_fpl_availability_audit.py"
   pull_request:
     paths:
       - ".github/workflows/fpl-availability-qualification.yml"
