@@ -75,6 +75,9 @@ def build_report(payload: dict[str, Any], raw_bytes: bytes,
             "team_name": team_name,
             "player_records": 0,
             "status_counts": {},
+            "position_status_counts": {},
+            "position_chance_next_round_counts": {},
+            "missing_position_count": 0,
             "chance_this_round_counts": {},
             "chance_next_round_counts": {},
             "news_timestamp_count": 0,
@@ -105,12 +108,35 @@ def build_report(payload: dict[str, Any], raw_bytes: bytes,
 
         summary = summaries[team_id]
         summary["player_records"] += 1
+        position = player.get("element_type")
+        if isinstance(position, bool) or not isinstance(position, int) or position not in {1, 2, 3, 4}:
+            summary["missing_position_count"] += 1
+            errors.append(f"Player id {player_id}: missing or invalid element_type")
+            position_key = "<missing>"
+        else:
+            position_key = str(position)
         status = str(player.get("status") or "").strip().lower()
         if status not in VALID_STATUSES:
             key = status or "<missing>"
             unknown_status_counts[key] = unknown_status_counts.get(key, 0) + 1
-        summary["status_counts"][status or "<missing>"] = (
-            summary["status_counts"].get(status or "<missing>", 0) + 1
+        status_key = status or "<missing>"
+        summary["status_counts"][status_key] = (
+            summary["status_counts"].get(status_key, 0) + 1
+        )
+        summary["position_status_counts"].setdefault(position_key, {})
+        summary["position_status_counts"][position_key][status_key] = (
+            summary["position_status_counts"][position_key].get(status_key, 0) + 1
+        )
+
+        chance_next_for_position = optional_chance(
+            player.get("chance_of_playing_next_round"),
+            "chance_of_playing_next_round",
+            errors,
+        )
+        chance_key = "null" if chance_next_for_position is None else str(chance_next_for_position)
+        summary["position_chance_next_round_counts"].setdefault(position_key, {})
+        summary["position_chance_next_round_counts"][position_key][chance_key] = (
+            summary["position_chance_next_round_counts"][position_key].get(chance_key, 0) + 1
         )
 
         for field, output_key in (
@@ -208,9 +234,18 @@ def fetch_payload() -> tuple[dict[str, Any], bytes, datetime]:
 
 def write_reports(report: dict[str, Any], output_dir: Path) -> None:
     output_dir.mkdir(parents=True, exist_ok=True)
-    date_stamp = report["retrieved_at_utc"][:10]
+    date_stamp = (
+        report["retrieved_at_utc"]
+        .replace("-", "")
+        .replace(":", "")
+        .replace("T", "_")
+        .replace("Z", "")
+        .replace(".", "")
+    )
     json_path = output_dir / f"fpl_availability_audit_{date_stamp}.json"
     md_path = output_dir / f"fpl_availability_audit_{date_stamp}.md"
+    if json_path.exists() or md_path.exists():
+        raise FileExistsError(f"Refusing to overwrite FPL availability audit report: {date_stamp}")
     json_path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     lines = [
         "# FPL public availability feed audit",
@@ -233,6 +268,7 @@ def write_reports(report: dict[str, Any], output_dir: Path) -> None:
         lines.append(
             f"- {team['team_name']} (team {team['team_id']}): "
             f"{team['player_records']} player rows; statuses {team['status_counts']}; "
+            f"position/status {team['position_status_counts']}; "
             f"latest news timestamp {team['latest_news_added_utc']}"
         )
     lines.extend([
