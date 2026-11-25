@@ -1,4 +1,10 @@
+import hashlib
+
+import pytest
+
+import scripts.audit_openplay_release as audit
 from scripts.audit_openplay_release import (
+    download_verified,
     parse_sha256sums,
     summarize_coverage,
     summarize_data_issues,
@@ -11,7 +17,7 @@ def test_parse_sha256sums_accepts_standard_and_binary_filename_lines():
     digest_a = "a" * 64
     digest_b = "b" * 64
     parsed = parse_sha256sums(
-        f"{digest_a}  matches.parquet\n{digest_b} *coverage.csv\n"
+        f"{digest_a}  matches.parquet\\n{digest_b} *coverage.csv\\n"
     )
     assert parsed == {"matches.parquet": digest_a, "coverage.csv": digest_b}
 
@@ -69,3 +75,48 @@ def test_summarize_data_issues_counts_rows_and_unique_matches():
         "unique_matches": 2,
         "issue_counts": {"few_events": 2, "lineup_incomplete": 1},
     }
+
+
+def test_download_verified_checks_api_sha256_sums_and_checksums_json(
+    tmp_path, monkeypatch
+):
+    payload = b"verified OpenPlay sample"
+    digest = hashlib.sha256(payload).hexdigest()
+    monkeypatch.setattr(audit, "request_bytes", lambda _url: payload)
+    asset = {
+        "digest": f"sha256:{digest}",
+        "size": len(payload),
+        "browser_download_url": "https://example.test/matches.parquet",
+    }
+    result = download_verified(
+        "matches.parquet",
+        asset,
+        {"matches.parquet": digest},
+        tmp_path,
+        {"matches.parquet": {"sha256": digest}},
+    )
+    assert result["github_api_digest_match"] is True
+    assert result["sha256sums_match"] is True
+    assert result["checksums_json_match"] is True
+    assert (tmp_path / "matches.parquet").read_bytes() == payload
+
+
+def test_download_verified_fails_on_checksums_json_disagreement(
+    tmp_path, monkeypatch
+):
+    payload = b"verified OpenPlay sample"
+    digest = hashlib.sha256(payload).hexdigest()
+    monkeypatch.setattr(audit, "request_bytes", lambda _url: payload)
+    asset = {
+        "digest": f"sha256:{digest}",
+        "size": len(payload),
+        "browser_download_url": "https://example.test/matches.parquet",
+    }
+    with pytest.raises(RuntimeError, match="checksums.json digest mismatch"):
+        download_verified(
+            "matches.parquet",
+            asset,
+            {"matches.parquet": digest},
+            tmp_path,
+            {"matches.parquet": {"sha256": "0" * 64}},
+        )
