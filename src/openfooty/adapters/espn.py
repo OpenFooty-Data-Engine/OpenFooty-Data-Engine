@@ -22,13 +22,17 @@ PARSER_VERSION = "2"
 MAX_REQUESTS_PER_RUN = 50
 TIMEOUT_SECONDS = 25
 USER_AGENT = "OpenFooty-Data-Engine/0.1 (+https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine)"
-# These five competitions passed bounded, independent official-schedule checks.
+# These seven competitions passed bounded official-schedule reconciliation.
+# The 2026-11-25 expansion adds Bundesliga and UEFA Champions League. Seven
+# days require 49 requests, remaining within the 50-request hard cap.
 QUALIFIED_LEAGUES = {
     "eng.1": "Premier League",
     "fra.1": "Ligue 1",
     "por.1": "Primeira Liga",
     "esp.2": "Spanish Segunda División",
     "ita.2": "Italian Serie B",
+    "ger.1": "Bundesliga",
+    "uefa.champions": "UEFA Champions League",
 }
 
 
