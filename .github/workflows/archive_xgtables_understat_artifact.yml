@@ -1,0 +1,93 @@
+name: Archive and re-audit retained xGTables Understat files
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/archive_xgtables_understat_artifact.yml"
+
+permissions:
+  actions: read
+  contents: write
+
+concurrency:
+  group: archive-xgtables-understat-artifact
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install OpenFooty
+        run: python -m pip install -e .
+      - name: Download already-collected workflow artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p data/quarantine/xgtables-understat-files
+          gh run download 45814481608 \
+            --repo "$GITHUB_REPOSITORY" \
+            --name xgtables-understat-files-45814481608 \
+            --dir data/quarantine/xgtables-understat-files
+      - name: Re-audit retained files without provider requests
+        run: |
+          python -m openfooty.xgtables_understat_archive_reaudit \
+            --output-dir data/quarantine/xgtables-understat-files
+      - name: Upload re-audited evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: xgtables-understat-re-audit-${{ github.run_id }}
+          path: data/quarantine/xgtables-understat-files/
+          if-no-files-found: error
+          retention-days: 90
+      - name: Check out private source archive
+        uses: actions/checkout@v4
+        with:
+          ref: source-archive
+          path: source-archive
+          fetch-depth: 0
+      - name: Commit raw files and corrected report to private source archive
+        run: |
+          archive_dir="source-archive/xgtables/understat/files/2025/2026-11-26"
+          mkdir -p "$archive_dir"
+          cp -R data/quarantine/xgtables-understat-files/raw "$archive_dir/"
+          for file in index.json metadata.json report.json report.md; do
+            cp "data/quarantine/xgtables-understat-files/$file" "$archive_dir/"
+          done
+          git -C source-archive config user.name "github-actions[bot]"
+          git -C source-archive config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C source-archive add "xgtables/understat/files/2025/2026-11-26"
+          git -C source-archive add -f "xgtables/understat/files/2025/2026-11-26/raw"
+          if ! git -C source-archive diff --cached --quiet; then
+            git -C source-archive commit -m "archive: retain xGTables Understat raw files and corrected audit"
+            git -C source-archive push origin HEAD:source-archive
+          fi
+      - name: Check out diagnostics reports
+        uses: actions/checkout@v4
+        with:
+          ref: diagnostics-reports
+          path: diagnostics-reports
+          fetch-depth: 0
+      - name: Publish corrected dated diagnostic
+        run: |
+          mkdir -p diagnostics-reports/diagnostics/xgtables
+          cp data/quarantine/xgtables-understat-files/report.json \
+            diagnostics-reports/diagnostics/xgtables/understat_files_2026-11-26_reaudited.json
+          cp data/quarantine/xgtables-understat-files/report.md \
+            diagnostics-reports/diagnostics/xgtables/understat_files_2026-11-26_reaudited.md
+          git -C diagnostics-reports config user.name "github-actions[bot]"
+          git -C diagnostics-reports config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C diagnostics-reports add diagnostics/xgtables
+          if ! git -C diagnostics-reports diff --cached --quiet; then
+            git -C diagnostics-reports commit -m "diagnostics: publish corrected Understat archive audit"
+            git -C diagnostics-reports push origin HEAD:diagnostics-reports
+          fi
