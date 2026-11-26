@@ -69,6 +69,8 @@ def normalize_fixture(provider, row):
         league, home, away = row.get("league") or {}, row.get("home") or {}, row.get("away") or {}
         kickoff, event_id, status = row.get("startTime"), row.get("id"), row.get("status")
         home_score, away_score = row.get("homeScore"), row.get("awayScore")
+        season_info = row.get("season") or league.get("season")
+        season_id = season_info.get("id") if isinstance(season_info, dict) else season_info
     elif provider == "highlightly":
         league, home, away = row.get("league") or {}, row.get("homeTeam") or {}, row.get("awayTeam") or {}
         kickoff, event_id, status = row.get("date"), row.get("id"), row.get("state")
@@ -77,11 +79,15 @@ def normalize_fixture(provider, row):
         home_score = away_score = None
         if isinstance(score_text, str) and " - " in score_text:
             home_score, away_score = score_text.split(" - ", 1)
+        season_info = row.get("season") or league.get("season")
+        season_id = season_info.get("id") if isinstance(season_info, dict) else season_info
     elif provider == "football_data":
         league, home, away = row.get("competition") or {}, row.get("homeTeam") or {}, row.get("awayTeam") or {}
         kickoff, event_id, status = row.get("utcDate"), row.get("id"), row.get("status")
         full_time = (row.get("score") or {}).get("fullTime") or {}
         home_score, away_score = full_time.get("home"), full_time.get("away")
+        season_info = row.get("season") or {}
+        season_id = season_info.get("id") if isinstance(season_info, dict) else season_info
     else:
         raise ValueError(f"Unknown provider: {provider}")
     kickoff_utc = parse_utc(kickoff)
@@ -90,6 +96,8 @@ def normalize_fixture(provider, row):
         "provider": provider,
         "provider_event_id": str(event_id) if event_id is not None else None,
         "competition_name": league.get("name"),
+        "provider_competition_id": str(league.get("id")) if league.get("id") is not None else None,
+        "provider_season_id": str(season_id) if season_id is not None else None,
         "home_team_id": str(home_id) if home_id is not None else None,
         "home_team": home.get("name"),
         "away_team_id": str(away_id) if away_id is not None else None,
