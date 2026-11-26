@@ -172,14 +172,27 @@ def probe_fixtures(
             "retrieved_at_utc": retrieved.isoformat(),
             "run_id": run_id,
             "source_switch": {"enabled": False, "status": error.status, "message": str(error)},
-            "source": {"source_id": SOURCE_ID, "api_key_used": False, "request_count": 0},
+            "source": {
+                "source_id": SOURCE_ID,
+                "api_key_used": False,
+                "request_count": 0,
+                "planned_requests_per_run": len(leagues),
+                "requests_attempted": 0,
+                "requests_succeeded": 0,
+                "retry_count": 0,
+            },
             "summary": {
                 "league_count_requested": len(leagues),
                 "league_count_successful": 0,
                 "league_count_failed": 0,
+                "league_count_not_attempted": len(leagues),
                 "total_fixtures": 0,
                 "fixtures_within_7_calendar_days": 0,
-                "fixture_volume_reference_met": False,
+                "fixture_volume_reference": {
+                    "threshold": 90,
+                    "scope": "candidate fixture pool in the next seven source-calendar dates; not 90 per day",
+                    "met": False,
+                },
             },
             "league_results": {},
             "qualification": {
@@ -398,7 +411,8 @@ def probe_fixtures(
         if index < len(leagues) - 1:
             sleep_fn(delay_seconds)
 
-    failed = len(leagues) - requests_succeeded
+    failed = request_attempts - requests_succeeded
+    not_attempted = len(leagues) - request_attempts
     if stopped_reason == "RATE_LIMITED":
         qualification_status = "RATE_LIMITED"
     elif stopped_reason:
@@ -457,6 +471,7 @@ def probe_fixtures(
             "league_count_requested": len(leagues),
             "league_count_successful": requests_succeeded,
             "league_count_failed": failed,
+            "league_count_not_attempted": not_attempted,
             "total_fixtures": total_fixtures,
             "unique_fixture_keys": len(all_fixture_keys),
             "duplicate_fixture_rows": duplicate_fixture_rows,
