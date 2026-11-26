@@ -14,7 +14,13 @@
       "Segunda División",
       "Ligue 1",
       "Premiership",
-      "Primeira Liga"
+      "Primeira Liga",
+      "Serie B",
+      "UEFA Europa League",
+      "UEFA Conference League",
+      "Eredivisie",
+      "Saudi Pro League",
+      "Süper Lig"
     ],
     "applies_only_to_season": "2026-27",
     "raw_provider_observations": "unchanged",
@@ -22,17 +28,43 @@
     "automatic_fuzzy_matching": "not authorized",
     "engine_consumption": "NOT_YET_IMPLEMENTED",
     "promotion_rule": "A future reconciliation change must consume only explicitly accepted entries from this register, retain provider-native IDs and provenance, and preserve exact kickoff checks.",
-    "reviewed_fixture_count": 60,
-    "alias_count": 185,
+    "reviewed_fixture_count": 96,
+    "alias_count": 281,
     "alias_counts_by_provider": {
-      "football_data": 66,
-      "highlightly": 62,
-      "datasportsapi": 57
+      "football_data": 78,
+      "highlightly": 86,
+      "datasportsapi": 117
     },
     "manual_review_candidate_pairs_total": 68,
     "manual_review_candidate_pairs_with_official_context": 26,
     "manual_review_candidate_pairs_remaining": 42,
-    "expansion_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    "expansion_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+    "region_by_competition": {
+      "Premier League": "England",
+      "Championship": "England",
+      "Bundesliga": "Germany",
+      "Serie A": "Italy",
+      "La Liga": "Spain",
+      "2. Bundesliga": "Germany",
+      "Segunda División": "Spain",
+      "Ligue 1": "France",
+      "Premiership": "Scotland",
+      "Primeira Liga": "Portugal",
+      "Serie B": "Italy",
+      "UEFA Europa League": "Europe",
+      "UEFA Conference League": "Europe",
+      "Eredivisie": "Netherlands",
+      "Saudi Pro League": "Saudi Arabia",
+      "Süper Lig": "Türkiye"
+    },
+    "provider_observation_count": 187,
+    "expansion_audits": [
+      "data/verification/official_fixture_audit_2026-11-26.json",
+      "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "data/verification/official_fixture_audit_expansion_2_2026-11-26.json",
+      "data/verification/official_fixture_audit_turkey_2026-11-26.json"
+    ],
+    "official_audit_count": 4
   },
   "verified_events": [
     {
@@ -79,7 +111,8 @@
         "published_schedule": "2026-11-27 20:00 Europe/London",
         "timezone": "Europe/London",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "England"
     },
     {
       "target_competition": "Premier League",
@@ -125,7 +158,8 @@
         "published_schedule": "2026-11-28 15:00 Europe/London",
         "timezone": "Europe/London",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "England"
     },
     {
       "target_competition": "Premier League",
@@ -171,7 +205,8 @@
         "published_schedule": "2026-11-28 15:00 Europe/London",
         "timezone": "Europe/London",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "England"
     },
     {
       "target_competition": "Premier League",
@@ -217,7 +252,8 @@
         "published_schedule": "2026-11-28 17:30 Europe/London",
         "timezone": "Europe/London",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "England"
     },
     {
       "target_competition": "Premier League",
@@ -253,7 +289,8 @@
         "published_schedule": "2026-11-29 12:00 Europe/London",
         "timezone": "Europe/London",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "England"
     },
     {
       "target_competition": "Premier League",
@@ -289,7 +326,8 @@
         "published_schedule": "2026-11-29 14:05 Europe/London",
         "timezone": "Europe/London",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "England"
     },
     {
       "target_competition": "Bundesliga",
@@ -335,7 +373,8 @@
         "published_schedule": "2026-11-27 20:30 Europe/Berlin",
         "timezone": "Europe/Berlin",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "Germany"
     },
     {
       "target_competition": "Bundesliga",
@@ -381,7 +420,8 @@
         "published_schedule": "2026-11-28 15:30 Europe/Berlin",
         "timezone": "Europe/Berlin",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "Germany"
     },
     {
       "target_competition": "Bundesliga",
@@ -427,7 +467,8 @@
         "published_schedule": "2026-11-28 15:30 Europe/Berlin",
         "timezone": "Europe/Berlin",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "Germany"
     },
     {
       "target_competition": "Bundesliga",
@@ -473,7 +514,8 @@
         "published_schedule": "2026-11-28 15:30 Europe/Berlin",
         "timezone": "Europe/Berlin",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "Germany"
     },
     {
       "target_competition": "Bundesliga",
@@ -519,7 +561,8 @@
         "published_schedule": "2026-11-28 15:30 Europe/Berlin",
         "timezone": "Europe/Berlin",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "Germany"
     },
     {
       "target_competition": "Bundesliga",
@@ -565,7 +608,8 @@
         "published_schedule": "2026-11-28 18:30 Europe/Berlin",
         "timezone": "Europe/Berlin",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "Germany"
     },
     {
       "target_competition": "Serie A",
@@ -611,7 +655,8 @@
         "published_schedule": "2026-11-27 20:45 Europe/Rome",
         "timezone": "Europe/Rome",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "Italy"
     },
     {
       "target_competition": "Serie A",
@@ -657,7 +702,8 @@
         "published_schedule": "2026-11-28 15:00 Europe/Rome",
         "timezone": "Europe/Rome",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "Italy"
     },
     {
       "target_competition": "Serie A",
@@ -703,7 +749,8 @@
         "published_schedule": "2026-11-28 18:00 Europe/Rome",
         "timezone": "Europe/Rome",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "Italy"
     },
     {
       "target_competition": "Serie A",
@@ -749,7 +796,8 @@
         "published_schedule": "2026-11-28 20:45 Europe/Rome",
         "timezone": "Europe/Rome",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "Italy"
     },
     {
       "target_competition": "Serie A",
@@ -785,7 +833,8 @@
         "published_schedule": "2026-11-29 12:30 Europe/Rome",
         "timezone": "Europe/Rome",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "Italy"
     },
     {
       "target_competition": "Serie A",
@@ -821,7 +870,8 @@
         "published_schedule": "2026-11-29 15:00 Europe/Rome",
         "timezone": "Europe/Rome",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "Italy"
     },
     {
       "target_competition": "La Liga",
@@ -867,7 +917,8 @@
         "published_schedule": "2026-11-27 21:00 Europe/Madrid",
         "timezone": "Europe/Madrid",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "Spain"
     },
     {
       "target_competition": "La Liga",
@@ -903,7 +954,8 @@
         "published_schedule": "2026-11-28 14:00 Europe/Madrid",
         "timezone": "Europe/Madrid",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "Spain"
     },
     {
       "target_competition": "La Liga",
@@ -949,7 +1001,8 @@
         "published_schedule": "2026-11-28 16:15 Europe/Madrid",
         "timezone": "Europe/Madrid",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "Spain"
     },
     {
       "target_competition": "La Liga",
@@ -995,7 +1048,8 @@
         "published_schedule": "2026-11-28 18:30 Europe/Madrid",
         "timezone": "Europe/Madrid",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "Spain"
     },
     {
       "target_competition": "La Liga",
@@ -1041,7 +1095,8 @@
         "published_schedule": "2026-11-28 21:00 Europe/Madrid",
         "timezone": "Europe/Madrid",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "Spain"
     },
     {
       "target_competition": "La Liga",
@@ -1077,7 +1132,8 @@
         "published_schedule": "2026-11-29 14:00 Europe/Madrid",
         "timezone": "Europe/Madrid",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "Spain"
     },
     {
       "target_competition": "Championship",
@@ -1123,7 +1179,8 @@
         "published_schedule": "2026-11-27 20:00 Europe/London",
         "timezone": "Europe/London",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "England"
     },
     {
       "target_competition": "Championship",
@@ -1159,7 +1216,8 @@
         "published_schedule": "2026-11-28 12:30 Europe/London",
         "timezone": "Europe/London",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "England"
     },
     {
       "target_competition": "Championship",
@@ -1195,7 +1253,8 @@
         "published_schedule": "2026-11-28 12:30 Europe/London",
         "timezone": "Europe/London",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "England"
     },
     {
       "target_competition": "Championship",
@@ -1231,7 +1290,8 @@
         "published_schedule": "2026-11-28 12:30 Europe/London",
         "timezone": "Europe/London",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "England"
     },
     {
       "target_competition": "Championship",
@@ -1267,7 +1327,8 @@
         "published_schedule": "2026-11-28 15:00 Europe/London",
         "timezone": "Europe/London",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "England"
     },
     {
       "target_competition": "Championship",
@@ -1303,7 +1364,8 @@
         "published_schedule": "2026-11-28 15:00 Europe/London",
         "timezone": "Europe/London",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "England"
     },
     {
       "target_competition": "2. Bundesliga",
@@ -1339,7 +1401,8 @@
         "published_schedule": "2026-11-27 18:30 Europe/Berlin",
         "timezone": "Europe/Berlin",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "Germany"
     },
     {
       "target_competition": "2. Bundesliga",
@@ -1375,7 +1438,8 @@
         "published_schedule": "2026-11-27 18:30 Europe/Berlin",
         "timezone": "Europe/Berlin",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "Germany"
     },
     {
       "target_competition": "2. Bundesliga",
@@ -1401,7 +1465,8 @@
         "published_schedule": "2026-11-28 13:00 Europe/Berlin",
         "timezone": "Europe/Berlin",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "Germany"
     },
     {
       "target_competition": "2. Bundesliga",
@@ -1427,7 +1492,8 @@
         "published_schedule": "2026-11-28 13:00 Europe/Berlin",
         "timezone": "Europe/Berlin",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "Germany"
     },
     {
       "target_competition": "2. Bundesliga",
@@ -1453,7 +1519,8 @@
         "published_schedule": "2026-11-28 13:00 Europe/Berlin",
         "timezone": "Europe/Berlin",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "Germany"
     },
     {
       "target_competition": "2. Bundesliga",
@@ -1489,7 +1556,8 @@
         "published_schedule": "2026-11-28 20:30 Europe/Berlin",
         "timezone": "Europe/Berlin",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "Germany"
     },
     {
       "target_competition": "Segunda División",
@@ -1525,7 +1593,8 @@
         "published_schedule": "2026-11-27 20:30 Europe/Madrid",
         "timezone": "Europe/Madrid",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "Spain"
     },
     {
       "target_competition": "Segunda División",
@@ -1551,7 +1620,8 @@
         "published_schedule": "2026-11-28 14:00 Europe/Madrid",
         "timezone": "Europe/Madrid",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "Spain"
     },
     {
       "target_competition": "Segunda División",
@@ -1587,7 +1657,8 @@
         "published_schedule": "2026-11-28 16:15 Europe/Madrid",
         "timezone": "Europe/Madrid",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "Spain"
     },
     {
       "target_competition": "Segunda División",
@@ -1623,7 +1694,8 @@
         "published_schedule": "2026-11-28 16:15 Europe/Madrid",
         "timezone": "Europe/Madrid",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "Spain"
     },
     {
       "target_competition": "Segunda División",
@@ -1659,7 +1731,8 @@
         "published_schedule": "2026-11-28 18:30 Europe/Madrid",
         "timezone": "Europe/Madrid",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "Spain"
     },
     {
       "target_competition": "Segunda División",
@@ -1695,7 +1768,8 @@
         "published_schedule": "2026-11-28 21:00 Europe/Madrid",
         "timezone": "Europe/Madrid",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "Spain"
     },
     {
       "target_competition": "Ligue 1",
@@ -1741,7 +1815,8 @@
         "published_schedule": "2026-11-27 20:45 Europe/Paris",
         "timezone": "Europe/Paris",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "France"
     },
     {
       "target_competition": "Ligue 1",
@@ -1787,7 +1862,8 @@
         "published_schedule": "2026-11-28 17:15 Europe/Paris",
         "timezone": "Europe/Paris",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "France"
     },
     {
       "target_competition": "Ligue 1",
@@ -1833,7 +1909,8 @@
         "published_schedule": "2026-11-28 20:45 Europe/Paris",
         "timezone": "Europe/Paris",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "France"
     },
     {
       "target_competition": "Ligue 1",
@@ -1879,7 +1956,8 @@
         "published_schedule": "2026-11-28 20:45 Europe/Paris",
         "timezone": "Europe/Paris",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "France"
     },
     {
       "target_competition": "Ligue 1",
@@ -1925,7 +2003,8 @@
         "published_schedule": "2026-11-28 20:45 Europe/Paris",
         "timezone": "Europe/Paris",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "France"
     },
     {
       "target_competition": "Ligue 1",
@@ -1971,7 +2050,8 @@
         "published_schedule": "2026-11-28 20:45 Europe/Paris",
         "timezone": "Europe/Paris",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "France"
     },
     {
       "target_competition": "Premiership",
@@ -2007,7 +2087,8 @@
         "published_schedule": "2026-11-28 15:00 Europe/London",
         "timezone": "Europe/London",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "Scotland"
     },
     {
       "target_competition": "Premiership",
@@ -2043,7 +2124,8 @@
         "published_schedule": "2026-11-28 15:00 Europe/London",
         "timezone": "Europe/London",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "Scotland"
     },
     {
       "target_competition": "Premiership",
@@ -2079,7 +2161,8 @@
         "published_schedule": "2026-11-28 15:00 Europe/London",
         "timezone": "Europe/London",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "Scotland"
     },
     {
       "target_competition": "Premiership",
@@ -2115,7 +2198,8 @@
         "published_schedule": "2026-11-28 15:00 Europe/London",
         "timezone": "Europe/London",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "Scotland"
     },
     {
       "target_competition": "Premiership",
@@ -2151,7 +2235,8 @@
         "published_schedule": "2026-11-28 17:45 Europe/London",
         "timezone": "Europe/London",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "Scotland"
     },
     {
       "target_competition": "Premiership",
@@ -2177,7 +2262,8 @@
         "published_schedule": "2026-11-29 15:00 Europe/London",
         "timezone": "Europe/London",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "Scotland"
     },
     {
       "target_competition": "Primeira Liga",
@@ -2213,7 +2299,8 @@
         "published_schedule": "2026-11-27 20:15 Europe/Lisbon",
         "timezone": "Europe/Lisbon",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "Portugal"
     },
     {
       "target_competition": "Primeira Liga",
@@ -2249,7 +2336,8 @@
         "published_schedule": "2026-11-28 15:30 Europe/Lisbon",
         "timezone": "Europe/Lisbon",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "Portugal"
     },
     {
       "target_competition": "Primeira Liga",
@@ -2285,7 +2373,8 @@
         "published_schedule": "2026-11-28 15:30 Europe/Lisbon",
         "timezone": "Europe/Lisbon",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "Portugal"
     },
     {
       "target_competition": "Primeira Liga",
@@ -2321,7 +2410,8 @@
         "published_schedule": "2026-11-28 18:00 Europe/Lisbon",
         "timezone": "Europe/Lisbon",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "Portugal"
     },
     {
       "target_competition": "Primeira Liga",
@@ -2357,7 +2447,8 @@
         "published_schedule": "2026-11-28 20:30 Europe/Lisbon",
         "timezone": "Europe/Lisbon",
         "event_context": "same_event_and_exact_utc_kickoff"
-      }
+      },
+      "region": "Portugal"
     },
     {
       "target_competition": "Primeira Liga",
@@ -2383,6 +2474,1099 @@
         "published_schedule": "2026-11-29 18:00 Europe/Lisbon",
         "timezone": "Europe/Lisbon",
         "event_context": "same_event_and_exact_utc_kickoff"
+      },
+      "region": "Portugal"
+    },
+    {
+      "target_competition": "Serie B",
+      "region": "Italy",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T14:00:00Z",
+      "official_fixture_label": "Ascoli v Virtus Entella",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "1221756",
+          "provider_competition_id": "195923",
+          "provider_season_id": null,
+          "home_team_id": "132995",
+          "home_team": "Ascoli",
+          "away_team_id": "179696",
+          "away_team": "Virtus Entella"
+        },
+        {
+          "provider": "highlightly",
+          "provider_event_id": "1362982808",
+          "provider_competition_id": "116520",
+          "provider_season_id": "2026",
+          "home_team_id": "432241",
+          "home_team": "Ascoli",
+          "away_team_id": "449261",
+          "away_team": "Virtus Entella"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "Lega B / Lega Nazionale Professionisti B",
+        "url": "https://www.legab.it/seriebkt/calendario",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-28 15:00 Europe/Rome",
+        "timezone": "Europe/Rome",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Serie B",
+      "region": "Italy",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T14:00:00Z",
+      "official_fixture_label": "Carrarese v Juve Stabia",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "1221757",
+          "provider_competition_id": "195923",
+          "provider_season_id": null,
+          "home_team_id": "172694",
+          "home_team": "Carrarese",
+          "away_team_id": "177551",
+          "away_team": "Juve Stabia"
+        },
+        {
+          "provider": "highlightly",
+          "provider_event_id": "1362983659",
+          "provider_competition_id": "116520",
+          "provider_season_id": "2026",
+          "home_team_id": "1346215",
+          "home_team": "Carrarese",
+          "away_team_id": "735197",
+          "away_team": "Juve Stabia"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "Lega B / Lega Nazionale Professionisti B",
+        "url": "https://www.legab.it/seriebkt/calendario",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-28 15:00 Europe/Rome",
+        "timezone": "Europe/Rome",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Serie B",
+      "region": "Italy",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T14:00:00Z",
+      "official_fixture_label": "Empoli v Hellas Verona",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "1221755",
+          "provider_competition_id": "195923",
+          "provider_season_id": null,
+          "home_team_id": "133298",
+          "home_team": "Empoli",
+          "away_team_id": "38179",
+          "away_team": "Hellas Verona"
+        },
+        {
+          "provider": "highlightly",
+          "provider_event_id": "1362985361",
+          "provider_competition_id": "116520",
+          "provider_season_id": "2026",
+          "home_team_id": "435645",
+          "home_team": "Empoli",
+          "away_team_id": "429688",
+          "away_team": "Verona"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "Lega B / Lega Nazionale Professionisti B",
+        "url": "https://www.legab.it/seriebkt/calendario",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-28 15:00 Europe/Rome",
+        "timezone": "Europe/Rome",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Serie B",
+      "region": "Italy",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T16:15:00Z",
+      "official_fixture_label": "L.R. Vicenza v Cesena",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "1221758",
+          "provider_competition_id": "195923",
+          "provider_season_id": null,
+          "home_team_id": "132646",
+          "home_team": "L.R. Vicenza",
+          "away_team_id": "132725",
+          "away_team": "Cesena"
+        },
+        {
+          "provider": "highlightly",
+          "provider_event_id": "1362986212",
+          "provider_competition_id": "116520",
+          "provider_season_id": "2026",
+          "home_team_id": "1348768",
+          "home_team": "Vicenza Virtus",
+          "away_team_id": "433943",
+          "away_team": "Cesena"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "Lega B / Lega Nazionale Professionisti B",
+        "url": "https://www.legab.it/seriebkt/calendario",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-28 17:15 Europe/Rome",
+        "timezone": "Europe/Rome",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Serie B",
+      "region": "Italy",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T18:30:00Z",
+      "official_fixture_label": "Palermo v Benevento",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "1221759",
+          "provider_competition_id": "195923",
+          "provider_season_id": null,
+          "home_team_id": "17001",
+          "home_team": "Palermo",
+          "away_team_id": "269472",
+          "away_team": "Benevento"
+        },
+        {
+          "provider": "highlightly",
+          "provider_event_id": "1362987914",
+          "provider_competition_id": "116520",
+          "provider_season_id": "2026",
+          "home_team_id": "445006",
+          "home_team": "Palermo",
+          "away_team_id": "431390",
+          "away_team": "Benevento"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "Lega B / Lega Nazionale Professionisti B",
+        "url": "https://www.legab.it/seriebkt/calendario",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-28 19:30 Europe/Rome",
+        "timezone": "Europe/Rome",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Serie B",
+      "region": "Italy",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-29T14:00:00Z",
+      "official_fixture_label": "Modena v Padova",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "1221760",
+          "provider_competition_id": "195923",
+          "provider_season_id": null,
+          "home_team_id": "73323",
+          "home_team": "Modena",
+          "away_team_id": "38169",
+          "away_team": "Padova"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "Lega B / Lega Nazionale Professionisti B",
+        "url": "https://www.legab.it/seriebkt/calendario",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-29 15:00 Europe/Rome",
+        "timezone": "Europe/Rome",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "UEFA Europa League",
+      "region": "Europe",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-26T20:00:00Z",
+      "official_fixture_label": "AC Sparta Praha v AZ Alkmaar",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "669867",
+          "provider_competition_id": "43443",
+          "provider_season_id": null,
+          "home_team_id": "112235",
+          "home_team": "AC Sparta Praha",
+          "away_team_id": "133215",
+          "away_team": "AZ Alkmaar"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "UEFA",
+        "url": "https://www.uefa.com/uefaeuropaleague/news/02a8-2174cafa5bb6-82bbc20c9b92-1000--2026-27-uefa-europa-league-all-the-league-phase-fixtures-and-re/",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-26 21:00 Europe/Paris",
+        "timezone": "Europe/Paris",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "UEFA Europa League",
+      "region": "Europe",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-26T20:00:00Z",
+      "official_fixture_label": "Crystal Palace v Real Sociedad",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "247025",
+          "provider_competition_id": "43443",
+          "provider_season_id": null,
+          "home_team_id": "168293",
+          "home_team": "Crystal Palace",
+          "away_team_id": "4434",
+          "away_team": "Real Sociedad"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "UEFA",
+        "url": "https://www.uefa.com/uefaeuropaleague/news/02a8-2174cafa5bb6-82bbc20c9b92-1000--2026-27-uefa-europa-league-all-the-league-phase-fixtures-and-re/",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-26 21:00 Europe/Paris",
+        "timezone": "Europe/Paris",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "UEFA Europa League",
+      "region": "Europe",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-26T20:00:00Z",
+      "official_fixture_label": "Ferencváros TC v NK Celje",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "669868",
+          "provider_competition_id": "43443",
+          "provider_season_id": null,
+          "home_team_id": "43491",
+          "home_team": "Ferencváros TC",
+          "away_team_id": "132887",
+          "away_team": "NK Celje"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "UEFA",
+        "url": "https://www.uefa.com/uefaeuropaleague/news/02a8-2174cafa5bb6-82bbc20c9b92-1000--2026-27-uefa-europa-league-all-the-league-phase-fixtures-and-re/",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-26 21:00 Europe/Paris",
+        "timezone": "Europe/Paris",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "UEFA Europa League",
+      "region": "Europe",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-26T20:00:00Z",
+      "official_fixture_label": "Juventus v Omonia Nicosia",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "247113",
+          "provider_competition_id": "43443",
+          "provider_season_id": null,
+          "home_team_id": "16914",
+          "home_team": "Juventus",
+          "away_team_id": "195267",
+          "away_team": "Omonia Nicosia"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "UEFA",
+        "url": "https://www.uefa.com/uefaeuropaleague/news/02a8-2174cafa5bb6-82bbc20c9b92-1000--2026-27-uefa-europa-league-all-the-league-phase-fixtures-and-re/",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-26 21:00 Europe/Paris",
+        "timezone": "Europe/Paris",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "UEFA Europa League",
+      "region": "Europe",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-26T20:00:00Z",
+      "official_fixture_label": "NEC Nijmegen v Stade Rennais",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "247415",
+          "provider_competition_id": "43443",
+          "provider_season_id": null,
+          "home_team_id": "112239",
+          "home_team": "NEC Nijmegen",
+          "away_team_id": "169940",
+          "away_team": "Stade Rennais"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "UEFA",
+        "url": "https://www.uefa.com/uefaeuropaleague/news/02a8-2174cafa5bb6-82bbc20c9b92-1000--2026-27-uefa-europa-league-all-the-league-phase-fixtures-and-re/",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-26 21:00 Europe/Paris",
+        "timezone": "Europe/Paris",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "UEFA Europa League",
+      "region": "Europe",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-26T20:00:00Z",
+      "official_fixture_label": "OFI Crete v RSC Anderlecht",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "669869",
+          "provider_competition_id": "43443",
+          "provider_season_id": null,
+          "home_team_id": "195266",
+          "home_team": "OFI Crete",
+          "away_team_id": "43482",
+          "away_team": "RSC Anderlecht"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "UEFA",
+        "url": "https://www.uefa.com/uefaeuropaleague/news/02a8-2174cafa5bb6-82bbc20c9b92-1000--2026-27-uefa-europa-league-all-the-league-phase-fixtures-and-re/",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-26 21:00 Europe/Paris",
+        "timezone": "Europe/Paris",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "UEFA Conference League",
+      "region": "Europe",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-26T20:00:00Z",
+      "official_fixture_label": "FC Nordsjælland v Panathinaikos FC",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "622162",
+          "provider_competition_id": "38322",
+          "provider_season_id": null,
+          "home_team_id": "43507",
+          "home_team": "FC Nordsjælland",
+          "away_team_id": "43520",
+          "away_team": "Panathinaikos FC"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "UEFA",
+        "url": "https://www.uefa.com/uefaconferenceleague/news/02a8-2174cb200f25-b94693ddff4e-1000--2026-27-conference-league-all-the-league-phase-fixtures/",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-26 21:00 Europe/Paris",
+        "timezone": "Europe/Paris",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "UEFA Conference League",
+      "region": "Europe",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-26T20:00:00Z",
+      "official_fixture_label": "FK Borac Banja Luka v Atalanta",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "247102",
+          "provider_competition_id": "38322",
+          "provider_season_id": null,
+          "home_team_id": "195272",
+          "home_team": "FK Borac Banja Luka",
+          "away_team_id": "195273",
+          "away_team": "Atalanta"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "UEFA",
+        "url": "https://www.uefa.com/uefaconferenceleague/news/02a8-2174cb200f25-b94693ddff4e-1000--2026-27-conference-league-all-the-league-phase-fixtures/",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-26 21:00 Europe/Paris",
+        "timezone": "Europe/Paris",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "UEFA Conference League",
+      "region": "Europe",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-26T20:00:00Z",
+      "official_fixture_label": "HNK Hajduk Split v Sint-Truidense VV",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "670415",
+          "provider_competition_id": "38322",
+          "provider_season_id": null,
+          "home_team_id": "179699",
+          "home_team": "HNK Hajduk Split",
+          "away_team_id": "16865",
+          "away_team": "Sint-Truidense VV"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "UEFA",
+        "url": "https://www.uefa.com/uefaconferenceleague/news/02a8-2174cb200f25-b94693ddff4e-1000--2026-27-conference-league-all-the-league-phase-fixtures/",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-26 21:00 Europe/Paris",
+        "timezone": "Europe/Paris",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "UEFA Conference League",
+      "region": "Europe",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-26T20:00:00Z",
+      "official_fixture_label": "Inter Club d'Escaldes v FC København",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "670416",
+          "provider_competition_id": "38322",
+          "provider_season_id": null,
+          "home_team_id": "195269",
+          "home_team": "Inter Club d'Escaldes",
+          "away_team_id": "3703",
+          "away_team": "FC København"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "UEFA",
+        "url": "https://www.uefa.com/uefaconferenceleague/news/02a8-2174cb200f25-b94693ddff4e-1000--2026-27-conference-league-all-the-league-phase-fixtures/",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-26 21:00 Europe/Paris",
+        "timezone": "Europe/Paris",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "UEFA Conference League",
+      "region": "Europe",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-26T20:00:00Z",
+      "official_fixture_label": "KAA Gent v FK Crvena zvezda",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "670417",
+          "provider_competition_id": "38322",
+          "provider_season_id": null,
+          "home_team_id": "176429",
+          "home_team": "KAA Gent",
+          "away_team_id": "112234",
+          "away_team": "FK Crvena zvezda"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "UEFA",
+        "url": "https://www.uefa.com/uefaconferenceleague/news/02a8-2174cb200f25-b94693ddff4e-1000--2026-27-conference-league-all-the-league-phase-fixtures/",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-26 21:00 Europe/Paris",
+        "timezone": "Europe/Paris",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "UEFA Conference League",
+      "region": "Europe",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-26T20:00:00Z",
+      "official_fixture_label": "CSKA Sofia v Trabzonspor",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "670414",
+          "provider_competition_id": "38322",
+          "provider_season_id": null,
+          "home_team_id": "177656",
+          "home_team": "CSKA Sofia",
+          "away_team_id": "132686",
+          "away_team": "Trabzonspor"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "UEFA",
+        "url": "https://www.uefa.com/uefaconferenceleague/news/02a8-2174cb200f25-b94693ddff4e-1000--2026-27-conference-league-all-the-league-phase-fixtures/",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-26 21:00 Europe/Paris",
+        "timezone": "Europe/Paris",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Eredivisie",
+      "region": "Netherlands",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-27T19:00:00Z",
+      "official_fixture_label": "FC Groningen v Willem II",
+      "provider_observations": [
+        {
+          "provider": "highlightly",
+          "provider_event_id": "1320955322",
+          "provider_competition_id": "75672",
+          "provider_season_id": "2026",
+          "home_team_id": "172686",
+          "home_team": "Groningen",
+          "away_team_id": "166729",
+          "away_team": "Willem II"
+        },
+        {
+          "provider": "football_data",
+          "provider_event_id": "558820",
+          "provider_competition_id": "2003",
+          "provider_season_id": "2493",
+          "home_team_id": "677",
+          "home_team": "FC Groningen",
+          "away_team_id": "672",
+          "away_team": "Willem II Tilburg"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "KNVB",
+        "url": "https://www.knvb.nl/competities/eredivisie/programma",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-27 20:00 Europe/Amsterdam",
+        "timezone": "Europe/Amsterdam",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Eredivisie",
+      "region": "Netherlands",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T15:30:00Z",
+      "official_fixture_label": "Excelsior v Telstar",
+      "provider_observations": [
+        {
+          "provider": "highlightly",
+          "provider_event_id": "1320953620",
+          "provider_competition_id": "75672",
+          "provider_season_id": "2026",
+          "home_team_id": "167580",
+          "home_team": "Excelsior",
+          "away_team_id": "364161",
+          "away_team": "Telstar"
+        },
+        {
+          "provider": "football_data",
+          "provider_event_id": "558825",
+          "provider_competition_id": "2003",
+          "provider_season_id": "2493",
+          "home_team_id": "670",
+          "home_team": "SBV Excelsior",
+          "away_team_id": "1912",
+          "away_team": "Telstar 1963"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "KNVB",
+        "url": "https://www.knvb.nl/competities/eredivisie/programma",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-28 16:30 Europe/Amsterdam",
+        "timezone": "Europe/Amsterdam",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Eredivisie",
+      "region": "Netherlands",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T17:45:00Z",
+      "official_fixture_label": "PSV v Go Ahead Eagles",
+      "provider_observations": [
+        {
+          "provider": "highlightly",
+          "provider_event_id": "1320957024",
+          "provider_competition_id": "75672",
+          "provider_season_id": "2026",
+          "home_team_id": "168431",
+          "home_team": "PSV Eindhoven",
+          "away_team_id": "349694",
+          "away_team": "GO Ahead Eagles"
+        },
+        {
+          "provider": "football_data",
+          "provider_event_id": "558826",
+          "provider_competition_id": "2003",
+          "provider_season_id": "2493",
+          "home_team_id": "674",
+          "home_team": "PSV",
+          "away_team_id": "718",
+          "away_team": "Go Ahead Eagles"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "KNVB",
+        "url": "https://www.knvb.nl/competities/eredivisie/programma",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-28 18:45 Europe/Amsterdam",
+        "timezone": "Europe/Amsterdam",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Eredivisie",
+      "region": "Netherlands",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T20:00:00Z",
+      "official_fixture_label": "SC Cambuur-Leeuwarden v Sparta Rotterdam",
+      "provider_observations": [
+        {
+          "provider": "highlightly",
+          "provider_event_id": "1320951918",
+          "provider_competition_id": "75672",
+          "provider_season_id": "2026",
+          "home_team_id": "358204",
+          "home_team": "Cambuur",
+          "away_team_id": "363310",
+          "away_team": "Sparta Rotterdam"
+        },
+        {
+          "provider": "football_data",
+          "provider_event_id": "558819",
+          "provider_competition_id": "2003",
+          "provider_season_id": "2493",
+          "home_team_id": "1909",
+          "home_team": "SC Cambuur-Leeuwarden",
+          "away_team_id": "6806",
+          "away_team": "Sparta Rotterdam"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "KNVB",
+        "url": "https://www.knvb.nl/competities/eredivisie/programma",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-28 21:00 Europe/Amsterdam",
+        "timezone": "Europe/Amsterdam",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Eredivisie",
+      "region": "Netherlands",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-29T11:15:00Z",
+      "official_fixture_label": "ADO Den Haag v FC Utrecht",
+      "provider_observations": [
+        {
+          "provider": "football_data",
+          "provider_event_id": "558827",
+          "provider_competition_id": "2003",
+          "provider_season_id": "2493",
+          "home_team_id": "680",
+          "home_team": "ADO Den Haag",
+          "away_team_id": "676",
+          "away_team": "FC Utrecht"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "KNVB",
+        "url": "https://www.knvb.nl/competities/eredivisie/programma",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-29 12:15 Europe/Amsterdam",
+        "timezone": "Europe/Amsterdam",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Eredivisie",
+      "region": "Netherlands",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-29T13:30:00Z",
+      "official_fixture_label": "Feyenoord Rotterdam v AFC Ajax",
+      "provider_observations": [
+        {
+          "provider": "football_data",
+          "provider_event_id": "558824",
+          "provider_competition_id": "2003",
+          "provider_season_id": "2493",
+          "home_team_id": "675",
+          "home_team": "Feyenoord Rotterdam",
+          "away_team_id": "678",
+          "away_team": "AFC Ajax"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "KNVB",
+        "url": "https://www.knvb.nl/competities/eredivisie/programma",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-29 14:30 Europe/Amsterdam",
+        "timezone": "Europe/Amsterdam",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Saudi Pro League",
+      "region": "Saudi Arabia",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-27T12:15:00Z",
+      "official_fixture_label": "Al-Kholood v Al-Khaleej",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "1085949",
+          "provider_competition_id": "195250",
+          "provider_season_id": null,
+          "home_team_id": "231369",
+          "home_team": "Al-Kholood",
+          "away_team_id": "224377",
+          "away_team": "Al-Khaleej"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "Saudi Pro League",
+        "url": "https://www.spl.com.sa/en/fixtures-results",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-27 15:15 Asia/Riyadh",
+        "timezone": "Asia/Riyadh",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Saudi Pro League",
+      "region": "Saudi Arabia",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-27T14:20:00Z",
+      "official_fixture_label": "Al-Qadsiah v Al-Fayha",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "1085950",
+          "provider_competition_id": "195250",
+          "provider_season_id": null,
+          "home_team_id": "199769",
+          "home_team": "Al-Qadsiah",
+          "away_team_id": "195275",
+          "away_team": "Al-Fayha"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "Saudi Pro League",
+        "url": "https://www.spl.com.sa/en/fixtures-results",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-27 17:20 Asia/Riyadh",
+        "timezone": "Asia/Riyadh",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Saudi Pro League",
+      "region": "Saudi Arabia",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-27T17:30:00Z",
+      "official_fixture_label": "Al-Ittihad v NEOM SC",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "1085951",
+          "provider_competition_id": "195250",
+          "provider_season_id": null,
+          "home_team_id": "81685",
+          "home_team": "Al-Ittihad",
+          "away_team_id": "199768",
+          "away_team": "Neom SC"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "Saudi Pro League",
+        "url": "https://www.spl.com.sa/en/fixtures-results",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-27 20:30 Asia/Riyadh",
+        "timezone": "Asia/Riyadh",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Saudi Pro League",
+      "region": "Saudi Arabia",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T12:15:00Z",
+      "official_fixture_label": "Al-Hazem v Al-Nassr",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "1085952",
+          "provider_competition_id": "195250",
+          "provider_season_id": null,
+          "home_team_id": "219557",
+          "home_team": "Al-Hazem",
+          "away_team_id": "112244",
+          "away_team": "Al-Nassr"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "Saudi Pro League",
+        "url": "https://www.spl.com.sa/en/fixtures-results",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-28 15:15 Asia/Riyadh",
+        "timezone": "Asia/Riyadh",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Saudi Pro League",
+      "region": "Saudi Arabia",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T14:20:00Z",
+      "official_fixture_label": "Al-Ettifaq v Al-Hilal",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "1084837",
+          "provider_competition_id": "195250",
+          "provider_season_id": null,
+          "home_team_id": "225105",
+          "home_team": "Al-Ettifaq",
+          "away_team_id": "48558",
+          "away_team": "Al-Hilal"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "Saudi Pro League",
+        "url": "https://www.spl.com.sa/en/fixtures-results",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-28 17:20 Asia/Riyadh",
+        "timezone": "Asia/Riyadh",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Saudi Pro League",
+      "region": "Saudi Arabia",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T17:30:00Z",
+      "official_fixture_label": "Al-Ahli v Al-Taawoun",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "1085953",
+          "provider_competition_id": "195250",
+          "provider_season_id": null,
+          "home_team_id": "231366",
+          "home_team": "Al-Ahli",
+          "away_team_id": "224423",
+          "away_team": "Al-Taawoun"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "Saudi Pro League",
+        "url": "https://www.spl.com.sa/en/fixtures-results",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-28 20:30 Asia/Riyadh",
+        "timezone": "Asia/Riyadh",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Süper Lig",
+      "region": "Türkiye",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-27T17:00:00Z",
+      "official_fixture_label": "Corendon Alanyaspor v Tümosan Konyaspor",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "661774",
+          "provider_competition_id": "172801",
+          "provider_season_id": null,
+          "home_team_id": "172689",
+          "home_team": "Alanyaspor",
+          "away_team_id": "250300",
+          "away_team": "Konyaspor"
+        },
+        {
+          "provider": "highlightly",
+          "provider_event_id": "1348389009",
+          "provider_competition_id": "173537",
+          "provider_season_id": "2026",
+          "home_team_id": "848380",
+          "home_team": "Alanyaspor",
+          "away_team_id": "517341",
+          "away_team": "Konyaspor"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "Turkish Football Federation (TFF)",
+        "url": "https://www.tff.org/default.aspx?ftxtID=2966&pageID=600",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-27 20:00 Europe/Istanbul",
+        "timezone": "Europe/Istanbul",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Süper Lig",
+      "region": "Türkiye",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-27T17:00:00Z",
+      "official_fixture_label": "Çaykur Rizespor A.Ş. v Kasımpaşa A.Ş.",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "661775",
+          "provider_competition_id": "172801",
+          "provider_season_id": null,
+          "home_team_id": "73344",
+          "home_team": "Çaykur Rizespor",
+          "away_team_id": "250301",
+          "away_team": "Kasımpaşa"
+        },
+        {
+          "provider": "highlightly",
+          "provider_event_id": "1348394966",
+          "provider_competition_id": "173537",
+          "provider_season_id": "2026",
+          "home_team_id": "857741",
+          "home_team": "Rizespor",
+          "away_team_id": "855188",
+          "away_team": "Kasımpaşa"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "Turkish Football Federation (TFF)",
+        "url": "https://www.tff.org/default.aspx?ftxtID=2966&pageID=600",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-27 20:00 Europe/Istanbul",
+        "timezone": "Europe/Istanbul",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Süper Lig",
+      "region": "Türkiye",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T13:00:00Z",
+      "official_fixture_label": "Samsunspor A.Ş. v Gençlerbirliği",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "661776",
+          "provider_competition_id": "172801",
+          "provider_season_id": null,
+          "home_team_id": "269470",
+          "home_team": "Samsunspor",
+          "away_team_id": "172690",
+          "away_team": "Gençlerbirliği"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "Turkish Football Federation (TFF)",
+        "url": "https://www.tff.org/default.aspx?ftxtID=2966&pageID=600",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-28 16:00 Europe/Istanbul",
+        "timezone": "Europe/Istanbul",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Süper Lig",
+      "region": "Türkiye",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T16:00:00Z",
+      "official_fixture_label": "Gaziantep Futbol Kulübü A.Ş. v Amed Sportif Faaliyetler",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "661777",
+          "provider_competition_id": "172801",
+          "provider_season_id": null,
+          "home_team_id": "73341",
+          "home_team": "Gaziantep FK",
+          "away_team_id": "81679",
+          "away_team": "Amedspor"
+        },
+        {
+          "provider": "highlightly",
+          "provider_event_id": "1348393264",
+          "provider_competition_id": "173537",
+          "provider_season_id": "2026",
+          "home_team_id": "3041407",
+          "home_team": "Gazişehir Gaziantep",
+          "away_team_id": "3046513",
+          "away_team": "Amed"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "Turkish Football Federation (TFF)",
+        "url": "https://www.tff.org/default.aspx?ftxtID=2966&pageID=600",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-28 19:00 Europe/Istanbul",
+        "timezone": "Europe/Istanbul",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Süper Lig",
+      "region": "Türkiye",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-29T10:30:00Z",
+      "official_fixture_label": "Arca Çorum FK v Kocaelispor",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "661778",
+          "provider_competition_id": "172801",
+          "provider_season_id": null,
+          "home_team_id": "275997",
+          "home_team": "Çorum FK",
+          "away_team_id": "177549",
+          "away_team": "Kocaelispor"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "Turkish Football Federation (TFF)",
+        "url": "https://www.tff.org/default.aspx?ftxtID=2966&pageID=600",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-29 13:30 Europe/Istanbul",
+        "timezone": "Europe/Istanbul",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Süper Lig",
+      "region": "Türkiye",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-29T13:00:00Z",
+      "official_fixture_label": "Eyüpspor v İstanbul Başakşehir FK",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "661779",
+          "provider_competition_id": "172801",
+          "provider_season_id": null,
+          "home_team_id": "267097",
+          "home_team": "Eyüpspor",
+          "away_team_id": "177548",
+          "away_team": "Başakşehir FK"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "Turkish Football Federation (TFF)",
+        "url": "https://www.tff.org/default.aspx?ftxtID=2966&pageID=600",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-29 16:00 Europe/Istanbul",
+        "timezone": "Europe/Istanbul",
+        "event_context": "same_event_and_exact_utc_kickoff"
       }
     }
   ],
@@ -2397,7 +3581,8 @@
       "kickoff_utc": "2026-11-29T14:05:00Z",
       "official_event_index": 5,
       "official_source_url": "https://www.premierleague.com/en/news/4725574",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "England"
     },
     {
       "competition": "Premier League",
@@ -2409,7 +3594,8 @@
       "kickoff_utc": "2026-11-29T14:05:00Z",
       "official_event_index": 5,
       "official_source_url": "https://www.premierleague.com/en/news/4725574",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "England"
     },
     {
       "competition": "Bundesliga",
@@ -2421,7 +3607,8 @@
       "kickoff_utc": "2026-11-27T19:30:00Z",
       "official_event_index": 6,
       "official_source_url": "https://products.bundesliga.com/fixtures",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "Germany"
     },
     {
       "competition": "Championship",
@@ -2433,7 +3620,8 @@
       "kickoff_utc": "2026-11-27T20:00:00Z",
       "official_event_index": 24,
       "official_source_url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "England"
     },
     {
       "competition": "Championship",
@@ -2445,7 +3633,8 @@
       "kickoff_utc": "2026-11-27T20:00:00Z",
       "official_event_index": 24,
       "official_source_url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "England"
     },
     {
       "competition": "La Liga",
@@ -2457,7 +3646,8 @@
       "kickoff_utc": "2026-11-28T20:00:00Z",
       "official_event_index": 22,
       "official_source_url": "https://www.laliga.com/en-GB/laliga-easports",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "Spain"
     },
     {
       "competition": "La Liga",
@@ -2469,7 +3659,8 @@
       "kickoff_utc": "2026-11-28T15:15:00Z",
       "official_event_index": 20,
       "official_source_url": "https://www.laliga.com/en-GB/laliga-easports",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "Spain"
     },
     {
       "competition": "Premier League",
@@ -2481,7 +3672,8 @@
       "kickoff_utc": "2026-11-27T20:00:00Z",
       "official_event_index": 0,
       "official_source_url": "https://www.premierleague.com/en/news/4725574",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "England"
     },
     {
       "competition": "Premier League",
@@ -2493,7 +3685,8 @@
       "kickoff_utc": "2026-11-27T20:00:00Z",
       "official_event_index": 0,
       "official_source_url": "https://www.premierleague.com/en/news/4725574",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "England"
     },
     {
       "competition": "Premier League",
@@ -2505,7 +3698,8 @@
       "kickoff_utc": "2026-11-28T15:00:00Z",
       "official_event_index": 1,
       "official_source_url": "https://www.premierleague.com/en/news/4725574",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "England"
     },
     {
       "competition": "Premier League",
@@ -2517,7 +3711,8 @@
       "kickoff_utc": "2026-11-28T15:00:00Z",
       "official_event_index": 1,
       "official_source_url": "https://www.premierleague.com/en/news/4725574",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "England"
     },
     {
       "competition": "Premier League",
@@ -2529,7 +3724,8 @@
       "kickoff_utc": "2026-11-28T15:00:00Z",
       "official_event_index": 1,
       "official_source_url": "https://www.premierleague.com/en/news/4725574",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "England"
     },
     {
       "competition": "Premier League",
@@ -2541,7 +3737,8 @@
       "kickoff_utc": "2026-11-28T15:00:00Z",
       "official_event_index": 1,
       "official_source_url": "https://www.premierleague.com/en/news/4725574",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "England"
     },
     {
       "competition": "Premier League",
@@ -2553,7 +3750,8 @@
       "kickoff_utc": "2026-11-28T15:00:00Z",
       "official_event_index": 2,
       "official_source_url": "https://www.premierleague.com/en/news/4725574",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "England"
     },
     {
       "competition": "Premier League",
@@ -2565,7 +3763,8 @@
       "kickoff_utc": "2026-11-28T15:00:00Z",
       "official_event_index": 2,
       "official_source_url": "https://www.premierleague.com/en/news/4725574",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "England"
     },
     {
       "competition": "Premier League",
@@ -2577,7 +3776,8 @@
       "kickoff_utc": "2026-11-28T17:30:00Z",
       "official_event_index": 3,
       "official_source_url": "https://www.premierleague.com/en/news/4725574",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "England"
     },
     {
       "competition": "Premier League",
@@ -2589,7 +3789,8 @@
       "kickoff_utc": "2026-11-28T17:30:00Z",
       "official_event_index": 3,
       "official_source_url": "https://www.premierleague.com/en/news/4725574",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "England"
     },
     {
       "competition": "Premier League",
@@ -2601,7 +3802,8 @@
       "kickoff_utc": "2026-11-28T17:30:00Z",
       "official_event_index": 3,
       "official_source_url": "https://www.premierleague.com/en/news/4725574",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "England"
     },
     {
       "competition": "Premier League",
@@ -2613,7 +3815,8 @@
       "kickoff_utc": "2026-11-29T12:00:00Z",
       "official_event_index": 4,
       "official_source_url": "https://www.premierleague.com/en/news/4725574",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "England"
     },
     {
       "competition": "Premier League",
@@ -2625,7 +3828,8 @@
       "kickoff_utc": "2026-11-29T12:00:00Z",
       "official_event_index": 4,
       "official_source_url": "https://www.premierleague.com/en/news/4725574",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "England"
     },
     {
       "competition": "Premier League",
@@ -2637,7 +3841,8 @@
       "kickoff_utc": "2026-11-29T12:00:00Z",
       "official_event_index": 4,
       "official_source_url": "https://www.premierleague.com/en/news/4725574",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "England"
     },
     {
       "competition": "Bundesliga",
@@ -2649,7 +3854,8 @@
       "kickoff_utc": "2026-11-27T19:30:00Z",
       "official_event_index": 6,
       "official_source_url": "https://products.bundesliga.com/fixtures",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "Germany"
     },
     {
       "competition": "Bundesliga",
@@ -2661,7 +3867,8 @@
       "kickoff_utc": "2026-11-28T14:30:00Z",
       "official_event_index": 7,
       "official_source_url": "https://products.bundesliga.com/fixtures",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "Germany"
     },
     {
       "competition": "Bundesliga",
@@ -2673,7 +3880,8 @@
       "kickoff_utc": "2026-11-28T14:30:00Z",
       "official_event_index": 7,
       "official_source_url": "https://products.bundesliga.com/fixtures",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "Germany"
     },
     {
       "competition": "Bundesliga",
@@ -2685,7 +3893,8 @@
       "kickoff_utc": "2026-11-28T14:30:00Z",
       "official_event_index": 8,
       "official_source_url": "https://products.bundesliga.com/fixtures",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "Germany"
     },
     {
       "competition": "Bundesliga",
@@ -2697,7 +3906,8 @@
       "kickoff_utc": "2026-11-28T14:30:00Z",
       "official_event_index": 9,
       "official_source_url": "https://products.bundesliga.com/fixtures",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "Germany"
     },
     {
       "competition": "Bundesliga",
@@ -2709,7 +3919,8 @@
       "kickoff_utc": "2026-11-28T14:30:00Z",
       "official_event_index": 9,
       "official_source_url": "https://products.bundesliga.com/fixtures",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "Germany"
     },
     {
       "competition": "Bundesliga",
@@ -2721,7 +3932,8 @@
       "kickoff_utc": "2026-11-28T14:30:00Z",
       "official_event_index": 9,
       "official_source_url": "https://products.bundesliga.com/fixtures",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "Germany"
     },
     {
       "competition": "Serie A",
@@ -2733,7 +3945,8 @@
       "kickoff_utc": "2026-11-27T19:45:00Z",
       "official_event_index": 12,
       "official_source_url": "https://en.legaseriea.it/serie-a/news/the-referees-for-the-13th-round-x6016",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "Italy"
     },
     {
       "competition": "Serie A",
@@ -2745,7 +3958,8 @@
       "kickoff_utc": "2026-11-27T19:45:00Z",
       "official_event_index": 12,
       "official_source_url": "https://en.legaseriea.it/serie-a/news/the-referees-for-the-13th-round-x6016",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "Italy"
     },
     {
       "competition": "Serie A",
@@ -2757,7 +3971,8 @@
       "kickoff_utc": "2026-11-28T14:00:00Z",
       "official_event_index": 13,
       "official_source_url": "https://en.legaseriea.it/serie-a/news/the-referees-for-the-13th-round-x6016",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "Italy"
     },
     {
       "competition": "Serie A",
@@ -2769,7 +3984,8 @@
       "kickoff_utc": "2026-11-28T14:00:00Z",
       "official_event_index": 13,
       "official_source_url": "https://en.legaseriea.it/serie-a/news/the-referees-for-the-13th-round-x6016",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "Italy"
     },
     {
       "competition": "Serie A",
@@ -2781,7 +3997,8 @@
       "kickoff_utc": "2026-11-28T17:00:00Z",
       "official_event_index": 14,
       "official_source_url": "https://en.legaseriea.it/serie-a/news/the-referees-for-the-13th-round-x6016",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "Italy"
     },
     {
       "competition": "Serie A",
@@ -2793,7 +4010,8 @@
       "kickoff_utc": "2026-11-28T17:00:00Z",
       "official_event_index": 14,
       "official_source_url": "https://en.legaseriea.it/serie-a/news/the-referees-for-the-13th-round-x6016",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "Italy"
     },
     {
       "competition": "Serie A",
@@ -2805,7 +4023,8 @@
       "kickoff_utc": "2026-11-28T19:45:00Z",
       "official_event_index": 15,
       "official_source_url": "https://en.legaseriea.it/serie-a/news/the-referees-for-the-13th-round-x6016",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "Italy"
     },
     {
       "competition": "Serie A",
@@ -2817,7 +4036,8 @@
       "kickoff_utc": "2026-11-28T19:45:00Z",
       "official_event_index": 15,
       "official_source_url": "https://en.legaseriea.it/serie-a/news/the-referees-for-the-13th-round-x6016",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "Italy"
     },
     {
       "competition": "Serie A",
@@ -2829,7 +4049,8 @@
       "kickoff_utc": "2026-11-29T11:30:00Z",
       "official_event_index": 16,
       "official_source_url": "https://en.legaseriea.it/serie-a/news/the-referees-for-the-13th-round-x6016",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "Italy"
     },
     {
       "competition": "Serie A",
@@ -2841,7 +4062,8 @@
       "kickoff_utc": "2026-11-29T11:30:00Z",
       "official_event_index": 16,
       "official_source_url": "https://en.legaseriea.it/serie-a/news/the-referees-for-the-13th-round-x6016",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "Italy"
     },
     {
       "competition": "Serie A",
@@ -2853,7 +4075,8 @@
       "kickoff_utc": "2026-11-29T14:00:00Z",
       "official_event_index": 17,
       "official_source_url": "https://en.legaseriea.it/serie-a/news/the-referees-for-the-13th-round-x6016",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "Italy"
     },
     {
       "competition": "Serie A",
@@ -2865,7 +4088,8 @@
       "kickoff_utc": "2026-11-29T14:00:00Z",
       "official_event_index": 17,
       "official_source_url": "https://en.legaseriea.it/serie-a/news/the-referees-for-the-13th-round-x6016",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "Italy"
     },
     {
       "competition": "Serie A",
@@ -2877,7 +4101,8 @@
       "kickoff_utc": "2026-11-29T14:00:00Z",
       "official_event_index": 17,
       "official_source_url": "https://en.legaseriea.it/serie-a/news/the-referees-for-the-13th-round-x6016",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "Italy"
     },
     {
       "competition": "La Liga",
@@ -2889,7 +4114,8 @@
       "kickoff_utc": "2026-11-27T20:00:00Z",
       "official_event_index": 18,
       "official_source_url": "https://www.laliga.com/en-GB/laliga-easports",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "Spain"
     },
     {
       "competition": "La Liga",
@@ -2901,7 +4127,8 @@
       "kickoff_utc": "2026-11-27T20:00:00Z",
       "official_event_index": 18,
       "official_source_url": "https://www.laliga.com/en-GB/laliga-easports",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "Spain"
     },
     {
       "competition": "La Liga",
@@ -2913,7 +4140,8 @@
       "kickoff_utc": "2026-11-27T20:00:00Z",
       "official_event_index": 18,
       "official_source_url": "https://www.laliga.com/en-GB/laliga-easports",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "Spain"
     },
     {
       "competition": "La Liga",
@@ -2925,7 +4153,8 @@
       "kickoff_utc": "2026-11-28T13:00:00Z",
       "official_event_index": 19,
       "official_source_url": "https://www.laliga.com/en-GB/laliga-easports",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "Spain"
     },
     {
       "competition": "La Liga",
@@ -2937,7 +4166,8 @@
       "kickoff_utc": "2026-11-28T13:00:00Z",
       "official_event_index": 19,
       "official_source_url": "https://www.laliga.com/en-GB/laliga-easports",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "Spain"
     },
     {
       "competition": "La Liga",
@@ -2949,7 +4179,8 @@
       "kickoff_utc": "2026-11-28T17:30:00Z",
       "official_event_index": 21,
       "official_source_url": "https://www.laliga.com/en-GB/laliga-easports",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "Spain"
     },
     {
       "competition": "La Liga",
@@ -2961,7 +4192,8 @@
       "kickoff_utc": "2026-11-28T17:30:00Z",
       "official_event_index": 21,
       "official_source_url": "https://www.laliga.com/en-GB/laliga-easports",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "Spain"
     },
     {
       "competition": "La Liga",
@@ -2973,7 +4205,8 @@
       "kickoff_utc": "2026-11-28T17:30:00Z",
       "official_event_index": 21,
       "official_source_url": "https://www.laliga.com/en-GB/laliga-easports",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "Spain"
     },
     {
       "competition": "La Liga",
@@ -2985,7 +4218,8 @@
       "kickoff_utc": "2026-11-28T17:30:00Z",
       "official_event_index": 21,
       "official_source_url": "https://www.laliga.com/en-GB/laliga-easports",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "Spain"
     },
     {
       "competition": "La Liga",
@@ -2997,7 +4231,8 @@
       "kickoff_utc": "2026-11-28T17:30:00Z",
       "official_event_index": 21,
       "official_source_url": "https://www.laliga.com/en-GB/laliga-easports",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "Spain"
     },
     {
       "competition": "La Liga",
@@ -3009,7 +4244,8 @@
       "kickoff_utc": "2026-11-28T20:00:00Z",
       "official_event_index": 22,
       "official_source_url": "https://www.laliga.com/en-GB/laliga-easports",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "Spain"
     },
     {
       "competition": "La Liga",
@@ -3021,7 +4257,8 @@
       "kickoff_utc": "2026-11-29T13:00:00Z",
       "official_event_index": 23,
       "official_source_url": "https://www.laliga.com/en-GB/laliga-easports",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "Spain"
     },
     {
       "competition": "La Liga",
@@ -3033,7 +4270,8 @@
       "kickoff_utc": "2026-11-29T13:00:00Z",
       "official_event_index": 23,
       "official_source_url": "https://www.laliga.com/en-GB/laliga-easports",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "Spain"
     },
     {
       "competition": "Championship",
@@ -3045,7 +4283,8 @@
       "kickoff_utc": "2026-11-28T12:30:00Z",
       "official_event_index": 25,
       "official_source_url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "England"
     },
     {
       "competition": "Championship",
@@ -3057,7 +4296,8 @@
       "kickoff_utc": "2026-11-28T12:30:00Z",
       "official_event_index": 25,
       "official_source_url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "England"
     },
     {
       "competition": "Championship",
@@ -3069,7 +4309,8 @@
       "kickoff_utc": "2026-11-28T12:30:00Z",
       "official_event_index": 26,
       "official_source_url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "England"
     },
     {
       "competition": "Championship",
@@ -3081,7 +4322,8 @@
       "kickoff_utc": "2026-11-28T12:30:00Z",
       "official_event_index": 26,
       "official_source_url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "England"
     },
     {
       "competition": "Championship",
@@ -3093,7 +4335,8 @@
       "kickoff_utc": "2026-11-28T12:30:00Z",
       "official_event_index": 26,
       "official_source_url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "England"
     },
     {
       "competition": "Championship",
@@ -3105,7 +4348,8 @@
       "kickoff_utc": "2026-11-28T12:30:00Z",
       "official_event_index": 27,
       "official_source_url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "England"
     },
     {
       "competition": "Championship",
@@ -3117,7 +4361,8 @@
       "kickoff_utc": "2026-11-28T12:30:00Z",
       "official_event_index": 27,
       "official_source_url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "England"
     },
     {
       "competition": "Championship",
@@ -3129,7 +4374,8 @@
       "kickoff_utc": "2026-11-28T15:00:00Z",
       "official_event_index": 28,
       "official_source_url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "England"
     },
     {
       "competition": "Championship",
@@ -3141,7 +4387,8 @@
       "kickoff_utc": "2026-11-28T15:00:00Z",
       "official_event_index": 28,
       "official_source_url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "England"
     },
     {
       "competition": "Championship",
@@ -3153,7 +4400,8 @@
       "kickoff_utc": "2026-11-28T15:00:00Z",
       "official_event_index": 29,
       "official_source_url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "England"
     },
     {
       "competition": "Championship",
@@ -3165,7 +4413,8 @@
       "kickoff_utc": "2026-11-28T15:00:00Z",
       "official_event_index": 29,
       "official_source_url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
-      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "region": "England"
     },
     {
       "competition": "2. Bundesliga",
@@ -3177,7 +4426,8 @@
       "kickoff_utc": "2026-11-27T17:30:00Z",
       "official_event_index": 30,
       "official_source_url": "https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/13",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Germany"
     },
     {
       "competition": "2. Bundesliga",
@@ -3189,7 +4439,8 @@
       "kickoff_utc": "2026-11-27T17:30:00Z",
       "official_event_index": 30,
       "official_source_url": "https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/13",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Germany"
     },
     {
       "competition": "2. Bundesliga",
@@ -3201,7 +4452,8 @@
       "kickoff_utc": "2026-11-27T17:30:00Z",
       "official_event_index": 30,
       "official_source_url": "https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/13",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Germany"
     },
     {
       "competition": "2. Bundesliga",
@@ -3213,7 +4465,8 @@
       "kickoff_utc": "2026-11-27T17:30:00Z",
       "official_event_index": 30,
       "official_source_url": "https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/13",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Germany"
     },
     {
       "competition": "2. Bundesliga",
@@ -3225,7 +4478,8 @@
       "kickoff_utc": "2026-11-27T17:30:00Z",
       "official_event_index": 31,
       "official_source_url": "https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/13",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Germany"
     },
     {
       "competition": "2. Bundesliga",
@@ -3237,7 +4491,8 @@
       "kickoff_utc": "2026-11-27T17:30:00Z",
       "official_event_index": 31,
       "official_source_url": "https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/13",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Germany"
     },
     {
       "competition": "2. Bundesliga",
@@ -3249,7 +4504,8 @@
       "kickoff_utc": "2026-11-27T17:30:00Z",
       "official_event_index": 31,
       "official_source_url": "https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/13",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Germany"
     },
     {
       "competition": "2. Bundesliga",
@@ -3261,7 +4517,8 @@
       "kickoff_utc": "2026-11-27T17:30:00Z",
       "official_event_index": 31,
       "official_source_url": "https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/13",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Germany"
     },
     {
       "competition": "2. Bundesliga",
@@ -3273,7 +4530,8 @@
       "kickoff_utc": "2026-11-28T12:00:00Z",
       "official_event_index": 32,
       "official_source_url": "https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/13",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Germany"
     },
     {
       "competition": "2. Bundesliga",
@@ -3285,7 +4543,8 @@
       "kickoff_utc": "2026-11-28T12:00:00Z",
       "official_event_index": 32,
       "official_source_url": "https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/13",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Germany"
     },
     {
       "competition": "2. Bundesliga",
@@ -3297,7 +4556,8 @@
       "kickoff_utc": "2026-11-28T12:00:00Z",
       "official_event_index": 33,
       "official_source_url": "https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/13",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Germany"
     },
     {
       "competition": "2. Bundesliga",
@@ -3309,7 +4569,8 @@
       "kickoff_utc": "2026-11-28T12:00:00Z",
       "official_event_index": 33,
       "official_source_url": "https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/13",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Germany"
     },
     {
       "competition": "2. Bundesliga",
@@ -3321,7 +4582,8 @@
       "kickoff_utc": "2026-11-28T12:00:00Z",
       "official_event_index": 34,
       "official_source_url": "https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/13",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Germany"
     },
     {
       "competition": "2. Bundesliga",
@@ -3333,7 +4595,8 @@
       "kickoff_utc": "2026-11-28T12:00:00Z",
       "official_event_index": 34,
       "official_source_url": "https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/13",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Germany"
     },
     {
       "competition": "2. Bundesliga",
@@ -3345,7 +4608,8 @@
       "kickoff_utc": "2026-11-28T19:30:00Z",
       "official_event_index": 35,
       "official_source_url": "https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/13",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Germany"
     },
     {
       "competition": "2. Bundesliga",
@@ -3357,7 +4621,8 @@
       "kickoff_utc": "2026-11-28T19:30:00Z",
       "official_event_index": 35,
       "official_source_url": "https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/13",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Germany"
     },
     {
       "competition": "2. Bundesliga",
@@ -3369,7 +4634,8 @@
       "kickoff_utc": "2026-11-28T19:30:00Z",
       "official_event_index": 35,
       "official_source_url": "https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/13",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Germany"
     },
     {
       "competition": "2. Bundesliga",
@@ -3381,7 +4647,8 @@
       "kickoff_utc": "2026-11-28T19:30:00Z",
       "official_event_index": 35,
       "official_source_url": "https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/13",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Germany"
     },
     {
       "competition": "Segunda División",
@@ -3393,7 +4660,8 @@
       "kickoff_utc": "2026-11-27T19:30:00Z",
       "official_event_index": 36,
       "official_source_url": "https://www.laliga.com/donde-ver-laliga-hypermotion",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Spain"
     },
     {
       "competition": "Segunda División",
@@ -3405,7 +4673,8 @@
       "kickoff_utc": "2026-11-27T19:30:00Z",
       "official_event_index": 36,
       "official_source_url": "https://www.laliga.com/donde-ver-laliga-hypermotion",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Spain"
     },
     {
       "competition": "Segunda División",
@@ -3417,7 +4686,8 @@
       "kickoff_utc": "2026-11-27T19:30:00Z",
       "official_event_index": 36,
       "official_source_url": "https://www.laliga.com/donde-ver-laliga-hypermotion",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Spain"
     },
     {
       "competition": "Segunda División",
@@ -3429,7 +4699,8 @@
       "kickoff_utc": "2026-11-27T19:30:00Z",
       "official_event_index": 36,
       "official_source_url": "https://www.laliga.com/donde-ver-laliga-hypermotion",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Spain"
     },
     {
       "competition": "Segunda División",
@@ -3441,7 +4712,8 @@
       "kickoff_utc": "2026-11-28T13:00:00Z",
       "official_event_index": 37,
       "official_source_url": "https://www.laliga.com/donde-ver-laliga-hypermotion",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Spain"
     },
     {
       "competition": "Segunda División",
@@ -3453,7 +4725,8 @@
       "kickoff_utc": "2026-11-28T13:00:00Z",
       "official_event_index": 37,
       "official_source_url": "https://www.laliga.com/donde-ver-laliga-hypermotion",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Spain"
     },
     {
       "competition": "Segunda División",
@@ -3465,7 +4738,8 @@
       "kickoff_utc": "2026-11-28T15:15:00Z",
       "official_event_index": 38,
       "official_source_url": "https://www.laliga.com/donde-ver-laliga-hypermotion",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Spain"
     },
     {
       "competition": "Segunda División",
@@ -3477,7 +4751,8 @@
       "kickoff_utc": "2026-11-28T15:15:00Z",
       "official_event_index": 38,
       "official_source_url": "https://www.laliga.com/donde-ver-laliga-hypermotion",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Spain"
     },
     {
       "competition": "Segunda División",
@@ -3489,7 +4764,8 @@
       "kickoff_utc": "2026-11-28T15:15:00Z",
       "official_event_index": 38,
       "official_source_url": "https://www.laliga.com/donde-ver-laliga-hypermotion",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Spain"
     },
     {
       "competition": "Segunda División",
@@ -3501,7 +4777,8 @@
       "kickoff_utc": "2026-11-28T15:15:00Z",
       "official_event_index": 38,
       "official_source_url": "https://www.laliga.com/donde-ver-laliga-hypermotion",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Spain"
     },
     {
       "competition": "Segunda División",
@@ -3513,7 +4790,8 @@
       "kickoff_utc": "2026-11-28T15:15:00Z",
       "official_event_index": 39,
       "official_source_url": "https://www.laliga.com/donde-ver-laliga-hypermotion",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Spain"
     },
     {
       "competition": "Segunda División",
@@ -3525,7 +4803,8 @@
       "kickoff_utc": "2026-11-28T15:15:00Z",
       "official_event_index": 39,
       "official_source_url": "https://www.laliga.com/donde-ver-laliga-hypermotion",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Spain"
     },
     {
       "competition": "Segunda División",
@@ -3537,7 +4816,8 @@
       "kickoff_utc": "2026-11-28T15:15:00Z",
       "official_event_index": 39,
       "official_source_url": "https://www.laliga.com/donde-ver-laliga-hypermotion",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Spain"
     },
     {
       "competition": "Segunda División",
@@ -3549,7 +4829,8 @@
       "kickoff_utc": "2026-11-28T15:15:00Z",
       "official_event_index": 39,
       "official_source_url": "https://www.laliga.com/donde-ver-laliga-hypermotion",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Spain"
     },
     {
       "competition": "Segunda División",
@@ -3561,7 +4842,8 @@
       "kickoff_utc": "2026-11-28T17:30:00Z",
       "official_event_index": 40,
       "official_source_url": "https://www.laliga.com/donde-ver-laliga-hypermotion",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Spain"
     },
     {
       "competition": "Segunda División",
@@ -3573,7 +4855,8 @@
       "kickoff_utc": "2026-11-28T17:30:00Z",
       "official_event_index": 40,
       "official_source_url": "https://www.laliga.com/donde-ver-laliga-hypermotion",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Spain"
     },
     {
       "competition": "Segunda División",
@@ -3585,7 +4868,8 @@
       "kickoff_utc": "2026-11-28T17:30:00Z",
       "official_event_index": 40,
       "official_source_url": "https://www.laliga.com/donde-ver-laliga-hypermotion",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Spain"
     },
     {
       "competition": "Segunda División",
@@ -3597,7 +4881,8 @@
       "kickoff_utc": "2026-11-28T17:30:00Z",
       "official_event_index": 40,
       "official_source_url": "https://www.laliga.com/donde-ver-laliga-hypermotion",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Spain"
     },
     {
       "competition": "Segunda División",
@@ -3609,7 +4894,8 @@
       "kickoff_utc": "2026-11-28T20:00:00Z",
       "official_event_index": 41,
       "official_source_url": "https://www.laliga.com/donde-ver-laliga-hypermotion",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Spain"
     },
     {
       "competition": "Segunda División",
@@ -3621,7 +4907,8 @@
       "kickoff_utc": "2026-11-28T20:00:00Z",
       "official_event_index": 41,
       "official_source_url": "https://www.laliga.com/donde-ver-laliga-hypermotion",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Spain"
     },
     {
       "competition": "Segunda División",
@@ -3633,7 +4920,8 @@
       "kickoff_utc": "2026-11-28T20:00:00Z",
       "official_event_index": 41,
       "official_source_url": "https://www.laliga.com/donde-ver-laliga-hypermotion",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Spain"
     },
     {
       "competition": "Segunda División",
@@ -3645,7 +4933,8 @@
       "kickoff_utc": "2026-11-28T20:00:00Z",
       "official_event_index": 41,
       "official_source_url": "https://www.laliga.com/donde-ver-laliga-hypermotion",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Spain"
     },
     {
       "competition": "Ligue 1",
@@ -3657,7 +4946,8 @@
       "kickoff_utc": "2026-11-27T19:45:00Z",
       "official_event_index": 42,
       "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "France"
     },
     {
       "competition": "Ligue 1",
@@ -3669,7 +4959,8 @@
       "kickoff_utc": "2026-11-27T19:45:00Z",
       "official_event_index": 42,
       "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "France"
     },
     {
       "competition": "Ligue 1",
@@ -3681,7 +4972,8 @@
       "kickoff_utc": "2026-11-27T19:45:00Z",
       "official_event_index": 42,
       "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "France"
     },
     {
       "competition": "Ligue 1",
@@ -3693,7 +4985,8 @@
       "kickoff_utc": "2026-11-27T19:45:00Z",
       "official_event_index": 42,
       "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "France"
     },
     {
       "competition": "Ligue 1",
@@ -3705,7 +4998,8 @@
       "kickoff_utc": "2026-11-27T19:45:00Z",
       "official_event_index": 42,
       "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "France"
     },
     {
       "competition": "Ligue 1",
@@ -3717,7 +5011,8 @@
       "kickoff_utc": "2026-11-27T19:45:00Z",
       "official_event_index": 42,
       "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "France"
     },
     {
       "competition": "Ligue 1",
@@ -3729,7 +5024,8 @@
       "kickoff_utc": "2026-11-28T16:15:00Z",
       "official_event_index": 43,
       "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "France"
     },
     {
       "competition": "Ligue 1",
@@ -3741,7 +5037,8 @@
       "kickoff_utc": "2026-11-28T16:15:00Z",
       "official_event_index": 43,
       "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "France"
     },
     {
       "competition": "Ligue 1",
@@ -3753,7 +5050,8 @@
       "kickoff_utc": "2026-11-28T16:15:00Z",
       "official_event_index": 43,
       "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "France"
     },
     {
       "competition": "Ligue 1",
@@ -3765,7 +5063,8 @@
       "kickoff_utc": "2026-11-28T16:15:00Z",
       "official_event_index": 43,
       "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "France"
     },
     {
       "competition": "Ligue 1",
@@ -3777,7 +5076,8 @@
       "kickoff_utc": "2026-11-28T16:15:00Z",
       "official_event_index": 43,
       "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "France"
     },
     {
       "competition": "Ligue 1",
@@ -3789,7 +5089,8 @@
       "kickoff_utc": "2026-11-28T16:15:00Z",
       "official_event_index": 43,
       "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "France"
     },
     {
       "competition": "Ligue 1",
@@ -3801,7 +5102,8 @@
       "kickoff_utc": "2026-11-28T19:45:00Z",
       "official_event_index": 44,
       "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "France"
     },
     {
       "competition": "Ligue 1",
@@ -3813,7 +5115,8 @@
       "kickoff_utc": "2026-11-28T19:45:00Z",
       "official_event_index": 44,
       "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "France"
     },
     {
       "competition": "Ligue 1",
@@ -3825,7 +5128,8 @@
       "kickoff_utc": "2026-11-28T19:45:00Z",
       "official_event_index": 44,
       "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "France"
     },
     {
       "competition": "Ligue 1",
@@ -3837,7 +5141,8 @@
       "kickoff_utc": "2026-11-28T19:45:00Z",
       "official_event_index": 44,
       "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "France"
     },
     {
       "competition": "Ligue 1",
@@ -3849,7 +5154,8 @@
       "kickoff_utc": "2026-11-28T19:45:00Z",
       "official_event_index": 44,
       "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "France"
     },
     {
       "competition": "Ligue 1",
@@ -3861,7 +5167,8 @@
       "kickoff_utc": "2026-11-28T19:45:00Z",
       "official_event_index": 44,
       "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "France"
     },
     {
       "competition": "Ligue 1",
@@ -3873,7 +5180,8 @@
       "kickoff_utc": "2026-11-28T19:45:00Z",
       "official_event_index": 45,
       "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "France"
     },
     {
       "competition": "Ligue 1",
@@ -3885,7 +5193,8 @@
       "kickoff_utc": "2026-11-28T19:45:00Z",
       "official_event_index": 45,
       "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "France"
     },
     {
       "competition": "Ligue 1",
@@ -3897,7 +5206,8 @@
       "kickoff_utc": "2026-11-28T19:45:00Z",
       "official_event_index": 45,
       "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "France"
     },
     {
       "competition": "Ligue 1",
@@ -3909,7 +5219,8 @@
       "kickoff_utc": "2026-11-28T19:45:00Z",
       "official_event_index": 45,
       "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "France"
     },
     {
       "competition": "Ligue 1",
@@ -3921,7 +5232,8 @@
       "kickoff_utc": "2026-11-28T19:45:00Z",
       "official_event_index": 45,
       "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "France"
     },
     {
       "competition": "Ligue 1",
@@ -3933,7 +5245,8 @@
       "kickoff_utc": "2026-11-28T19:45:00Z",
       "official_event_index": 45,
       "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "France"
     },
     {
       "competition": "Ligue 1",
@@ -3945,7 +5258,8 @@
       "kickoff_utc": "2026-11-28T19:45:00Z",
       "official_event_index": 46,
       "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "France"
     },
     {
       "competition": "Ligue 1",
@@ -3957,7 +5271,8 @@
       "kickoff_utc": "2026-11-28T19:45:00Z",
       "official_event_index": 46,
       "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "France"
     },
     {
       "competition": "Ligue 1",
@@ -3969,7 +5284,8 @@
       "kickoff_utc": "2026-11-28T19:45:00Z",
       "official_event_index": 46,
       "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "France"
     },
     {
       "competition": "Ligue 1",
@@ -3981,7 +5297,8 @@
       "kickoff_utc": "2026-11-28T19:45:00Z",
       "official_event_index": 46,
       "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "France"
     },
     {
       "competition": "Ligue 1",
@@ -3993,7 +5310,8 @@
       "kickoff_utc": "2026-11-28T19:45:00Z",
       "official_event_index": 46,
       "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "France"
     },
     {
       "competition": "Ligue 1",
@@ -4005,7 +5323,8 @@
       "kickoff_utc": "2026-11-28T19:45:00Z",
       "official_event_index": 46,
       "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "France"
     },
     {
       "competition": "Ligue 1",
@@ -4017,7 +5336,8 @@
       "kickoff_utc": "2026-11-28T19:45:00Z",
       "official_event_index": 47,
       "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "France"
     },
     {
       "competition": "Ligue 1",
@@ -4029,7 +5349,8 @@
       "kickoff_utc": "2026-11-28T19:45:00Z",
       "official_event_index": 47,
       "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "France"
     },
     {
       "competition": "Ligue 1",
@@ -4041,7 +5362,8 @@
       "kickoff_utc": "2026-11-28T19:45:00Z",
       "official_event_index": 47,
       "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "France"
     },
     {
       "competition": "Ligue 1",
@@ -4053,7 +5375,8 @@
       "kickoff_utc": "2026-11-28T19:45:00Z",
       "official_event_index": 47,
       "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "France"
     },
     {
       "competition": "Ligue 1",
@@ -4065,7 +5388,8 @@
       "kickoff_utc": "2026-11-28T19:45:00Z",
       "official_event_index": 47,
       "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "France"
     },
     {
       "competition": "Ligue 1",
@@ -4077,7 +5401,8 @@
       "kickoff_utc": "2026-11-28T19:45:00Z",
       "official_event_index": 47,
       "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "France"
     },
     {
       "competition": "Premiership",
@@ -4089,7 +5414,8 @@
       "kickoff_utc": "2026-11-28T15:00:00Z",
       "official_event_index": 48,
       "official_source_url": "https://spfl.co.uk/league/premiership",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Scotland"
     },
     {
       "competition": "Premiership",
@@ -4101,7 +5427,8 @@
       "kickoff_utc": "2026-11-28T15:00:00Z",
       "official_event_index": 48,
       "official_source_url": "https://spfl.co.uk/league/premiership",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Scotland"
     },
     {
       "competition": "Premiership",
@@ -4113,7 +5440,8 @@
       "kickoff_utc": "2026-11-28T15:00:00Z",
       "official_event_index": 48,
       "official_source_url": "https://spfl.co.uk/league/premiership",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Scotland"
     },
     {
       "competition": "Premiership",
@@ -4125,7 +5453,8 @@
       "kickoff_utc": "2026-11-28T15:00:00Z",
       "official_event_index": 48,
       "official_source_url": "https://spfl.co.uk/league/premiership",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Scotland"
     },
     {
       "competition": "Premiership",
@@ -4137,7 +5466,8 @@
       "kickoff_utc": "2026-11-28T15:00:00Z",
       "official_event_index": 49,
       "official_source_url": "https://spfl.co.uk/league/premiership",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Scotland"
     },
     {
       "competition": "Premiership",
@@ -4149,7 +5479,8 @@
       "kickoff_utc": "2026-11-28T15:00:00Z",
       "official_event_index": 49,
       "official_source_url": "https://spfl.co.uk/league/premiership",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Scotland"
     },
     {
       "competition": "Premiership",
@@ -4161,7 +5492,8 @@
       "kickoff_utc": "2026-11-28T15:00:00Z",
       "official_event_index": 49,
       "official_source_url": "https://spfl.co.uk/league/premiership",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Scotland"
     },
     {
       "competition": "Premiership",
@@ -4173,7 +5505,8 @@
       "kickoff_utc": "2026-11-28T15:00:00Z",
       "official_event_index": 49,
       "official_source_url": "https://spfl.co.uk/league/premiership",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Scotland"
     },
     {
       "competition": "Premiership",
@@ -4185,7 +5518,8 @@
       "kickoff_utc": "2026-11-28T15:00:00Z",
       "official_event_index": 50,
       "official_source_url": "https://spfl.co.uk/league/premiership",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Scotland"
     },
     {
       "competition": "Premiership",
@@ -4197,7 +5531,8 @@
       "kickoff_utc": "2026-11-28T15:00:00Z",
       "official_event_index": 50,
       "official_source_url": "https://spfl.co.uk/league/premiership",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Scotland"
     },
     {
       "competition": "Premiership",
@@ -4209,7 +5544,8 @@
       "kickoff_utc": "2026-11-28T15:00:00Z",
       "official_event_index": 50,
       "official_source_url": "https://spfl.co.uk/league/premiership",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Scotland"
     },
     {
       "competition": "Premiership",
@@ -4221,7 +5557,8 @@
       "kickoff_utc": "2026-11-28T15:00:00Z",
       "official_event_index": 50,
       "official_source_url": "https://spfl.co.uk/league/premiership",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Scotland"
     },
     {
       "competition": "Premiership",
@@ -4233,7 +5570,8 @@
       "kickoff_utc": "2026-11-28T15:00:00Z",
       "official_event_index": 51,
       "official_source_url": "https://spfl.co.uk/league/premiership",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Scotland"
     },
     {
       "competition": "Premiership",
@@ -4245,7 +5583,8 @@
       "kickoff_utc": "2026-11-28T15:00:00Z",
       "official_event_index": 51,
       "official_source_url": "https://spfl.co.uk/league/premiership",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Scotland"
     },
     {
       "competition": "Premiership",
@@ -4257,7 +5596,8 @@
       "kickoff_utc": "2026-11-28T15:00:00Z",
       "official_event_index": 51,
       "official_source_url": "https://spfl.co.uk/league/premiership",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Scotland"
     },
     {
       "competition": "Premiership",
@@ -4269,7 +5609,8 @@
       "kickoff_utc": "2026-11-28T15:00:00Z",
       "official_event_index": 51,
       "official_source_url": "https://spfl.co.uk/league/premiership",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Scotland"
     },
     {
       "competition": "Premiership",
@@ -4281,7 +5622,8 @@
       "kickoff_utc": "2026-11-28T17:45:00Z",
       "official_event_index": 52,
       "official_source_url": "https://spfl.co.uk/league/premiership",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Scotland"
     },
     {
       "competition": "Premiership",
@@ -4293,7 +5635,8 @@
       "kickoff_utc": "2026-11-28T17:45:00Z",
       "official_event_index": 52,
       "official_source_url": "https://spfl.co.uk/league/premiership",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Scotland"
     },
     {
       "competition": "Premiership",
@@ -4305,7 +5648,8 @@
       "kickoff_utc": "2026-11-28T17:45:00Z",
       "official_event_index": 52,
       "official_source_url": "https://spfl.co.uk/league/premiership",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Scotland"
     },
     {
       "competition": "Premiership",
@@ -4317,7 +5661,8 @@
       "kickoff_utc": "2026-11-28T17:45:00Z",
       "official_event_index": 52,
       "official_source_url": "https://spfl.co.uk/league/premiership",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Scotland"
     },
     {
       "competition": "Premiership",
@@ -4329,7 +5674,8 @@
       "kickoff_utc": "2026-11-29T15:00:00Z",
       "official_event_index": 53,
       "official_source_url": "https://spfl.co.uk/league/premiership",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Scotland"
     },
     {
       "competition": "Premiership",
@@ -4341,7 +5687,8 @@
       "kickoff_utc": "2026-11-29T15:00:00Z",
       "official_event_index": 53,
       "official_source_url": "https://spfl.co.uk/league/premiership",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Scotland"
     },
     {
       "competition": "Primeira Liga",
@@ -4353,7 +5700,8 @@
       "kickoff_utc": "2026-11-27T20:15:00Z",
       "official_event_index": 54,
       "official_source_url": "https://www.ligaportugal.pt/noticias/28531/horarios-definidos-ate-a-12.a-jornada",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Portugal"
     },
     {
       "competition": "Primeira Liga",
@@ -4365,7 +5713,8 @@
       "kickoff_utc": "2026-11-27T20:15:00Z",
       "official_event_index": 54,
       "official_source_url": "https://www.ligaportugal.pt/noticias/28531/horarios-definidos-ate-a-12.a-jornada",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Portugal"
     },
     {
       "competition": "Primeira Liga",
@@ -4377,7 +5726,8 @@
       "kickoff_utc": "2026-11-27T20:15:00Z",
       "official_event_index": 54,
       "official_source_url": "https://www.ligaportugal.pt/noticias/28531/horarios-definidos-ate-a-12.a-jornada",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Portugal"
     },
     {
       "competition": "Primeira Liga",
@@ -4389,7 +5739,8 @@
       "kickoff_utc": "2026-11-27T20:15:00Z",
       "official_event_index": 54,
       "official_source_url": "https://www.ligaportugal.pt/noticias/28531/horarios-definidos-ate-a-12.a-jornada",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Portugal"
     },
     {
       "competition": "Primeira Liga",
@@ -4401,7 +5752,8 @@
       "kickoff_utc": "2026-11-28T15:30:00Z",
       "official_event_index": 55,
       "official_source_url": "https://www.ligaportugal.pt/noticias/28531/horarios-definidos-ate-a-12.a-jornada",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Portugal"
     },
     {
       "competition": "Primeira Liga",
@@ -4413,7 +5765,8 @@
       "kickoff_utc": "2026-11-28T15:30:00Z",
       "official_event_index": 55,
       "official_source_url": "https://www.ligaportugal.pt/noticias/28531/horarios-definidos-ate-a-12.a-jornada",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Portugal"
     },
     {
       "competition": "Primeira Liga",
@@ -4425,7 +5778,8 @@
       "kickoff_utc": "2026-11-28T15:30:00Z",
       "official_event_index": 55,
       "official_source_url": "https://www.ligaportugal.pt/noticias/28531/horarios-definidos-ate-a-12.a-jornada",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Portugal"
     },
     {
       "competition": "Primeira Liga",
@@ -4437,7 +5791,8 @@
       "kickoff_utc": "2026-11-28T15:30:00Z",
       "official_event_index": 55,
       "official_source_url": "https://www.ligaportugal.pt/noticias/28531/horarios-definidos-ate-a-12.a-jornada",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Portugal"
     },
     {
       "competition": "Primeira Liga",
@@ -4449,7 +5804,8 @@
       "kickoff_utc": "2026-11-28T15:30:00Z",
       "official_event_index": 56,
       "official_source_url": "https://www.ligaportugal.pt/noticias/28531/horarios-definidos-ate-a-12.a-jornada",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Portugal"
     },
     {
       "competition": "Primeira Liga",
@@ -4461,7 +5817,8 @@
       "kickoff_utc": "2026-11-28T15:30:00Z",
       "official_event_index": 56,
       "official_source_url": "https://www.ligaportugal.pt/noticias/28531/horarios-definidos-ate-a-12.a-jornada",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Portugal"
     },
     {
       "competition": "Primeira Liga",
@@ -4473,7 +5830,8 @@
       "kickoff_utc": "2026-11-28T15:30:00Z",
       "official_event_index": 56,
       "official_source_url": "https://www.ligaportugal.pt/noticias/28531/horarios-definidos-ate-a-12.a-jornada",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Portugal"
     },
     {
       "competition": "Primeira Liga",
@@ -4485,7 +5843,8 @@
       "kickoff_utc": "2026-11-28T15:30:00Z",
       "official_event_index": 56,
       "official_source_url": "https://www.ligaportugal.pt/noticias/28531/horarios-definidos-ate-a-12.a-jornada",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Portugal"
     },
     {
       "competition": "Primeira Liga",
@@ -4497,7 +5856,8 @@
       "kickoff_utc": "2026-11-28T18:00:00Z",
       "official_event_index": 57,
       "official_source_url": "https://www.ligaportugal.pt/noticias/28531/horarios-definidos-ate-a-12.a-jornada",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Portugal"
     },
     {
       "competition": "Primeira Liga",
@@ -4509,7 +5869,8 @@
       "kickoff_utc": "2026-11-28T18:00:00Z",
       "official_event_index": 57,
       "official_source_url": "https://www.ligaportugal.pt/noticias/28531/horarios-definidos-ate-a-12.a-jornada",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Portugal"
     },
     {
       "competition": "Primeira Liga",
@@ -4521,7 +5882,8 @@
       "kickoff_utc": "2026-11-28T18:00:00Z",
       "official_event_index": 57,
       "official_source_url": "https://www.ligaportugal.pt/noticias/28531/horarios-definidos-ate-a-12.a-jornada",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Portugal"
     },
     {
       "competition": "Primeira Liga",
@@ -4533,7 +5895,8 @@
       "kickoff_utc": "2026-11-28T18:00:00Z",
       "official_event_index": 57,
       "official_source_url": "https://www.ligaportugal.pt/noticias/28531/horarios-definidos-ate-a-12.a-jornada",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Portugal"
     },
     {
       "competition": "Primeira Liga",
@@ -4545,7 +5908,8 @@
       "kickoff_utc": "2026-11-28T20:30:00Z",
       "official_event_index": 58,
       "official_source_url": "https://www.ligaportugal.pt/noticias/28531/horarios-definidos-ate-a-12.a-jornada",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Portugal"
     },
     {
       "competition": "Primeira Liga",
@@ -4557,7 +5921,8 @@
       "kickoff_utc": "2026-11-28T20:30:00Z",
       "official_event_index": 58,
       "official_source_url": "https://www.ligaportugal.pt/noticias/28531/horarios-definidos-ate-a-12.a-jornada",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Portugal"
     },
     {
       "competition": "Primeira Liga",
@@ -4569,7 +5934,8 @@
       "kickoff_utc": "2026-11-28T20:30:00Z",
       "official_event_index": 58,
       "official_source_url": "https://www.ligaportugal.pt/noticias/28531/horarios-definidos-ate-a-12.a-jornada",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Portugal"
     },
     {
       "competition": "Primeira Liga",
@@ -4581,7 +5947,8 @@
       "kickoff_utc": "2026-11-28T20:30:00Z",
       "official_event_index": 58,
       "official_source_url": "https://www.ligaportugal.pt/noticias/28531/horarios-definidos-ate-a-12.a-jornada",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Portugal"
     },
     {
       "competition": "Primeira Liga",
@@ -4593,7 +5960,8 @@
       "kickoff_utc": "2026-11-29T18:00:00Z",
       "official_event_index": 59,
       "official_source_url": "https://www.ligaportugal.pt/noticias/28531/horarios-definidos-ate-a-12.a-jornada",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Portugal"
     },
     {
       "competition": "Primeira Liga",
@@ -4605,7 +5973,1256 @@
       "kickoff_utc": "2026-11-29T18:00:00Z",
       "official_event_index": 59,
       "official_source_url": "https://www.ligaportugal.pt/noticias/28531/horarios-definidos-ate-a-12.a-jornada",
-      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "region": "Portugal"
+    },
+    {
+      "competition": "Serie B",
+      "region": "Italy",
+      "canonical_display_name": "Ascoli",
+      "provider": "datasportsapi",
+      "provider_team_id": "132995",
+      "provider_name": "Ascoli",
+      "event_id": "1221756",
+      "kickoff_utc": "2026-11-28T14:00:00Z",
+      "official_event_index": 60,
+      "official_source_url": "https://www.legab.it/seriebkt/calendario",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "Serie B",
+      "region": "Italy",
+      "canonical_display_name": "Virtus Entella",
+      "provider": "datasportsapi",
+      "provider_team_id": "179696",
+      "provider_name": "Virtus Entella",
+      "event_id": "1221756",
+      "kickoff_utc": "2026-11-28T14:00:00Z",
+      "official_event_index": 60,
+      "official_source_url": "https://www.legab.it/seriebkt/calendario",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "Serie B",
+      "region": "Italy",
+      "canonical_display_name": "Ascoli",
+      "provider": "highlightly",
+      "provider_team_id": "432241",
+      "provider_name": "Ascoli",
+      "event_id": "1362982808",
+      "kickoff_utc": "2026-11-28T14:00:00Z",
+      "official_event_index": 60,
+      "official_source_url": "https://www.legab.it/seriebkt/calendario",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "Serie B",
+      "region": "Italy",
+      "canonical_display_name": "Virtus Entella",
+      "provider": "highlightly",
+      "provider_team_id": "449261",
+      "provider_name": "Virtus Entella",
+      "event_id": "1362982808",
+      "kickoff_utc": "2026-11-28T14:00:00Z",
+      "official_event_index": 60,
+      "official_source_url": "https://www.legab.it/seriebkt/calendario",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "Serie B",
+      "region": "Italy",
+      "canonical_display_name": "Carrarese",
+      "provider": "datasportsapi",
+      "provider_team_id": "172694",
+      "provider_name": "Carrarese",
+      "event_id": "1221757",
+      "kickoff_utc": "2026-11-28T14:00:00Z",
+      "official_event_index": 61,
+      "official_source_url": "https://www.legab.it/seriebkt/calendario",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "Serie B",
+      "region": "Italy",
+      "canonical_display_name": "Juve Stabia",
+      "provider": "datasportsapi",
+      "provider_team_id": "177551",
+      "provider_name": "Juve Stabia",
+      "event_id": "1221757",
+      "kickoff_utc": "2026-11-28T14:00:00Z",
+      "official_event_index": 61,
+      "official_source_url": "https://www.legab.it/seriebkt/calendario",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "Serie B",
+      "region": "Italy",
+      "canonical_display_name": "Carrarese",
+      "provider": "highlightly",
+      "provider_team_id": "1346215",
+      "provider_name": "Carrarese",
+      "event_id": "1362983659",
+      "kickoff_utc": "2026-11-28T14:00:00Z",
+      "official_event_index": 61,
+      "official_source_url": "https://www.legab.it/seriebkt/calendario",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "Serie B",
+      "region": "Italy",
+      "canonical_display_name": "Juve Stabia",
+      "provider": "highlightly",
+      "provider_team_id": "735197",
+      "provider_name": "Juve Stabia",
+      "event_id": "1362983659",
+      "kickoff_utc": "2026-11-28T14:00:00Z",
+      "official_event_index": 61,
+      "official_source_url": "https://www.legab.it/seriebkt/calendario",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "Serie B",
+      "region": "Italy",
+      "canonical_display_name": "Empoli",
+      "provider": "datasportsapi",
+      "provider_team_id": "133298",
+      "provider_name": "Empoli",
+      "event_id": "1221755",
+      "kickoff_utc": "2026-11-28T14:00:00Z",
+      "official_event_index": 62,
+      "official_source_url": "https://www.legab.it/seriebkt/calendario",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "Serie B",
+      "region": "Italy",
+      "canonical_display_name": "Hellas Verona",
+      "provider": "datasportsapi",
+      "provider_team_id": "38179",
+      "provider_name": "Hellas Verona",
+      "event_id": "1221755",
+      "kickoff_utc": "2026-11-28T14:00:00Z",
+      "official_event_index": 62,
+      "official_source_url": "https://www.legab.it/seriebkt/calendario",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "Serie B",
+      "region": "Italy",
+      "canonical_display_name": "Empoli",
+      "provider": "highlightly",
+      "provider_team_id": "435645",
+      "provider_name": "Empoli",
+      "event_id": "1362985361",
+      "kickoff_utc": "2026-11-28T14:00:00Z",
+      "official_event_index": 62,
+      "official_source_url": "https://www.legab.it/seriebkt/calendario",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "Serie B",
+      "region": "Italy",
+      "canonical_display_name": "Hellas Verona",
+      "provider": "highlightly",
+      "provider_team_id": "429688",
+      "provider_name": "Verona",
+      "event_id": "1362985361",
+      "kickoff_utc": "2026-11-28T14:00:00Z",
+      "official_event_index": 62,
+      "official_source_url": "https://www.legab.it/seriebkt/calendario",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "Serie B",
+      "region": "Italy",
+      "canonical_display_name": "L.R. Vicenza",
+      "provider": "datasportsapi",
+      "provider_team_id": "132646",
+      "provider_name": "L.R. Vicenza",
+      "event_id": "1221758",
+      "kickoff_utc": "2026-11-28T16:15:00Z",
+      "official_event_index": 63,
+      "official_source_url": "https://www.legab.it/seriebkt/calendario",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "Serie B",
+      "region": "Italy",
+      "canonical_display_name": "Cesena",
+      "provider": "datasportsapi",
+      "provider_team_id": "132725",
+      "provider_name": "Cesena",
+      "event_id": "1221758",
+      "kickoff_utc": "2026-11-28T16:15:00Z",
+      "official_event_index": 63,
+      "official_source_url": "https://www.legab.it/seriebkt/calendario",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "Serie B",
+      "region": "Italy",
+      "canonical_display_name": "L.R. Vicenza",
+      "provider": "highlightly",
+      "provider_team_id": "1348768",
+      "provider_name": "Vicenza Virtus",
+      "event_id": "1362986212",
+      "kickoff_utc": "2026-11-28T16:15:00Z",
+      "official_event_index": 63,
+      "official_source_url": "https://www.legab.it/seriebkt/calendario",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "Serie B",
+      "region": "Italy",
+      "canonical_display_name": "Cesena",
+      "provider": "highlightly",
+      "provider_team_id": "433943",
+      "provider_name": "Cesena",
+      "event_id": "1362986212",
+      "kickoff_utc": "2026-11-28T16:15:00Z",
+      "official_event_index": 63,
+      "official_source_url": "https://www.legab.it/seriebkt/calendario",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "Serie B",
+      "region": "Italy",
+      "canonical_display_name": "Palermo",
+      "provider": "datasportsapi",
+      "provider_team_id": "17001",
+      "provider_name": "Palermo",
+      "event_id": "1221759",
+      "kickoff_utc": "2026-11-28T18:30:00Z",
+      "official_event_index": 64,
+      "official_source_url": "https://www.legab.it/seriebkt/calendario",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "Serie B",
+      "region": "Italy",
+      "canonical_display_name": "Benevento",
+      "provider": "datasportsapi",
+      "provider_team_id": "269472",
+      "provider_name": "Benevento",
+      "event_id": "1221759",
+      "kickoff_utc": "2026-11-28T18:30:00Z",
+      "official_event_index": 64,
+      "official_source_url": "https://www.legab.it/seriebkt/calendario",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "Serie B",
+      "region": "Italy",
+      "canonical_display_name": "Palermo",
+      "provider": "highlightly",
+      "provider_team_id": "445006",
+      "provider_name": "Palermo",
+      "event_id": "1362987914",
+      "kickoff_utc": "2026-11-28T18:30:00Z",
+      "official_event_index": 64,
+      "official_source_url": "https://www.legab.it/seriebkt/calendario",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "Serie B",
+      "region": "Italy",
+      "canonical_display_name": "Benevento",
+      "provider": "highlightly",
+      "provider_team_id": "431390",
+      "provider_name": "Benevento",
+      "event_id": "1362987914",
+      "kickoff_utc": "2026-11-28T18:30:00Z",
+      "official_event_index": 64,
+      "official_source_url": "https://www.legab.it/seriebkt/calendario",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "Serie B",
+      "region": "Italy",
+      "canonical_display_name": "Modena",
+      "provider": "datasportsapi",
+      "provider_team_id": "73323",
+      "provider_name": "Modena",
+      "event_id": "1221760",
+      "kickoff_utc": "2026-11-29T14:00:00Z",
+      "official_event_index": 65,
+      "official_source_url": "https://www.legab.it/seriebkt/calendario",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "Serie B",
+      "region": "Italy",
+      "canonical_display_name": "Padova",
+      "provider": "datasportsapi",
+      "provider_team_id": "38169",
+      "provider_name": "Padova",
+      "event_id": "1221760",
+      "kickoff_utc": "2026-11-29T14:00:00Z",
+      "official_event_index": 65,
+      "official_source_url": "https://www.legab.it/seriebkt/calendario",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "UEFA Europa League",
+      "region": "Europe",
+      "canonical_display_name": "AC Sparta Praha",
+      "provider": "datasportsapi",
+      "provider_team_id": "112235",
+      "provider_name": "AC Sparta Praha",
+      "event_id": "669867",
+      "kickoff_utc": "2026-11-26T20:00:00Z",
+      "official_event_index": 66,
+      "official_source_url": "https://www.uefa.com/uefaeuropaleague/news/02a8-2174cafa5bb6-82bbc20c9b92-1000--2026-27-uefa-europa-league-all-the-league-phase-fixtures-and-re/",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "UEFA Europa League",
+      "region": "Europe",
+      "canonical_display_name": "AZ Alkmaar",
+      "provider": "datasportsapi",
+      "provider_team_id": "133215",
+      "provider_name": "AZ Alkmaar",
+      "event_id": "669867",
+      "kickoff_utc": "2026-11-26T20:00:00Z",
+      "official_event_index": 66,
+      "official_source_url": "https://www.uefa.com/uefaeuropaleague/news/02a8-2174cafa5bb6-82bbc20c9b92-1000--2026-27-uefa-europa-league-all-the-league-phase-fixtures-and-re/",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "UEFA Europa League",
+      "region": "Europe",
+      "canonical_display_name": "Crystal Palace",
+      "provider": "datasportsapi",
+      "provider_team_id": "168293",
+      "provider_name": "Crystal Palace",
+      "event_id": "247025",
+      "kickoff_utc": "2026-11-26T20:00:00Z",
+      "official_event_index": 67,
+      "official_source_url": "https://www.uefa.com/uefaeuropaleague/news/02a8-2174cafa5bb6-82bbc20c9b92-1000--2026-27-uefa-europa-league-all-the-league-phase-fixtures-and-re/",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "UEFA Europa League",
+      "region": "Europe",
+      "canonical_display_name": "Real Sociedad",
+      "provider": "datasportsapi",
+      "provider_team_id": "4434",
+      "provider_name": "Real Sociedad",
+      "event_id": "247025",
+      "kickoff_utc": "2026-11-26T20:00:00Z",
+      "official_event_index": 67,
+      "official_source_url": "https://www.uefa.com/uefaeuropaleague/news/02a8-2174cafa5bb6-82bbc20c9b92-1000--2026-27-uefa-europa-league-all-the-league-phase-fixtures-and-re/",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "UEFA Europa League",
+      "region": "Europe",
+      "canonical_display_name": "Ferencváros TC",
+      "provider": "datasportsapi",
+      "provider_team_id": "43491",
+      "provider_name": "Ferencváros TC",
+      "event_id": "669868",
+      "kickoff_utc": "2026-11-26T20:00:00Z",
+      "official_event_index": 68,
+      "official_source_url": "https://www.uefa.com/uefaeuropaleague/news/02a8-2174cafa5bb6-82bbc20c9b92-1000--2026-27-uefa-europa-league-all-the-league-phase-fixtures-and-re/",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "UEFA Europa League",
+      "region": "Europe",
+      "canonical_display_name": "NK Celje",
+      "provider": "datasportsapi",
+      "provider_team_id": "132887",
+      "provider_name": "NK Celje",
+      "event_id": "669868",
+      "kickoff_utc": "2026-11-26T20:00:00Z",
+      "official_event_index": 68,
+      "official_source_url": "https://www.uefa.com/uefaeuropaleague/news/02a8-2174cafa5bb6-82bbc20c9b92-1000--2026-27-uefa-europa-league-all-the-league-phase-fixtures-and-re/",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "UEFA Europa League",
+      "region": "Europe",
+      "canonical_display_name": "Juventus",
+      "provider": "datasportsapi",
+      "provider_team_id": "16914",
+      "provider_name": "Juventus",
+      "event_id": "247113",
+      "kickoff_utc": "2026-11-26T20:00:00Z",
+      "official_event_index": 69,
+      "official_source_url": "https://www.uefa.com/uefaeuropaleague/news/02a8-2174cafa5bb6-82bbc20c9b92-1000--2026-27-uefa-europa-league-all-the-league-phase-fixtures-and-re/",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "UEFA Europa League",
+      "region": "Europe",
+      "canonical_display_name": "Omonia Nicosia",
+      "provider": "datasportsapi",
+      "provider_team_id": "195267",
+      "provider_name": "Omonia Nicosia",
+      "event_id": "247113",
+      "kickoff_utc": "2026-11-26T20:00:00Z",
+      "official_event_index": 69,
+      "official_source_url": "https://www.uefa.com/uefaeuropaleague/news/02a8-2174cafa5bb6-82bbc20c9b92-1000--2026-27-uefa-europa-league-all-the-league-phase-fixtures-and-re/",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "UEFA Europa League",
+      "region": "Europe",
+      "canonical_display_name": "NEC Nijmegen",
+      "provider": "datasportsapi",
+      "provider_team_id": "112239",
+      "provider_name": "NEC Nijmegen",
+      "event_id": "247415",
+      "kickoff_utc": "2026-11-26T20:00:00Z",
+      "official_event_index": 70,
+      "official_source_url": "https://www.uefa.com/uefaeuropaleague/news/02a8-2174cafa5bb6-82bbc20c9b92-1000--2026-27-uefa-europa-league-all-the-league-phase-fixtures-and-re/",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "UEFA Europa League",
+      "region": "Europe",
+      "canonical_display_name": "Stade Rennais",
+      "provider": "datasportsapi",
+      "provider_team_id": "169940",
+      "provider_name": "Stade Rennais",
+      "event_id": "247415",
+      "kickoff_utc": "2026-11-26T20:00:00Z",
+      "official_event_index": 70,
+      "official_source_url": "https://www.uefa.com/uefaeuropaleague/news/02a8-2174cafa5bb6-82bbc20c9b92-1000--2026-27-uefa-europa-league-all-the-league-phase-fixtures-and-re/",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "UEFA Europa League",
+      "region": "Europe",
+      "canonical_display_name": "OFI Crete",
+      "provider": "datasportsapi",
+      "provider_team_id": "195266",
+      "provider_name": "OFI Crete",
+      "event_id": "669869",
+      "kickoff_utc": "2026-11-26T20:00:00Z",
+      "official_event_index": 71,
+      "official_source_url": "https://www.uefa.com/uefaeuropaleague/news/02a8-2174cafa5bb6-82bbc20c9b92-1000--2026-27-uefa-europa-league-all-the-league-phase-fixtures-and-re/",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "UEFA Europa League",
+      "region": "Europe",
+      "canonical_display_name": "RSC Anderlecht",
+      "provider": "datasportsapi",
+      "provider_team_id": "43482",
+      "provider_name": "RSC Anderlecht",
+      "event_id": "669869",
+      "kickoff_utc": "2026-11-26T20:00:00Z",
+      "official_event_index": 71,
+      "official_source_url": "https://www.uefa.com/uefaeuropaleague/news/02a8-2174cafa5bb6-82bbc20c9b92-1000--2026-27-uefa-europa-league-all-the-league-phase-fixtures-and-re/",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "UEFA Conference League",
+      "region": "Europe",
+      "canonical_display_name": "FC Nordsjælland",
+      "provider": "datasportsapi",
+      "provider_team_id": "43507",
+      "provider_name": "FC Nordsjælland",
+      "event_id": "622162",
+      "kickoff_utc": "2026-11-26T20:00:00Z",
+      "official_event_index": 72,
+      "official_source_url": "https://www.uefa.com/uefaconferenceleague/news/02a8-2174cb200f25-b94693ddff4e-1000--2026-27-conference-league-all-the-league-phase-fixtures/",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "UEFA Conference League",
+      "region": "Europe",
+      "canonical_display_name": "Panathinaikos FC",
+      "provider": "datasportsapi",
+      "provider_team_id": "43520",
+      "provider_name": "Panathinaikos FC",
+      "event_id": "622162",
+      "kickoff_utc": "2026-11-26T20:00:00Z",
+      "official_event_index": 72,
+      "official_source_url": "https://www.uefa.com/uefaconferenceleague/news/02a8-2174cb200f25-b94693ddff4e-1000--2026-27-conference-league-all-the-league-phase-fixtures/",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "UEFA Conference League",
+      "region": "Europe",
+      "canonical_display_name": "FK Borac Banja Luka",
+      "provider": "datasportsapi",
+      "provider_team_id": "195272",
+      "provider_name": "FK Borac Banja Luka",
+      "event_id": "247102",
+      "kickoff_utc": "2026-11-26T20:00:00Z",
+      "official_event_index": 73,
+      "official_source_url": "https://www.uefa.com/uefaconferenceleague/news/02a8-2174cb200f25-b94693ddff4e-1000--2026-27-conference-league-all-the-league-phase-fixtures/",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "UEFA Conference League",
+      "region": "Europe",
+      "canonical_display_name": "Atalanta",
+      "provider": "datasportsapi",
+      "provider_team_id": "195273",
+      "provider_name": "Atalanta",
+      "event_id": "247102",
+      "kickoff_utc": "2026-11-26T20:00:00Z",
+      "official_event_index": 73,
+      "official_source_url": "https://www.uefa.com/uefaconferenceleague/news/02a8-2174cb200f25-b94693ddff4e-1000--2026-27-conference-league-all-the-league-phase-fixtures/",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "UEFA Conference League",
+      "region": "Europe",
+      "canonical_display_name": "HNK Hajduk Split",
+      "provider": "datasportsapi",
+      "provider_team_id": "179699",
+      "provider_name": "HNK Hajduk Split",
+      "event_id": "670415",
+      "kickoff_utc": "2026-11-26T20:00:00Z",
+      "official_event_index": 74,
+      "official_source_url": "https://www.uefa.com/uefaconferenceleague/news/02a8-2174cb200f25-b94693ddff4e-1000--2026-27-conference-league-all-the-league-phase-fixtures/",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "UEFA Conference League",
+      "region": "Europe",
+      "canonical_display_name": "Sint-Truidense VV",
+      "provider": "datasportsapi",
+      "provider_team_id": "16865",
+      "provider_name": "Sint-Truidense VV",
+      "event_id": "670415",
+      "kickoff_utc": "2026-11-26T20:00:00Z",
+      "official_event_index": 74,
+      "official_source_url": "https://www.uefa.com/uefaconferenceleague/news/02a8-2174cb200f25-b94693ddff4e-1000--2026-27-conference-league-all-the-league-phase-fixtures/",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "UEFA Conference League",
+      "region": "Europe",
+      "canonical_display_name": "Inter Club d'Escaldes",
+      "provider": "datasportsapi",
+      "provider_team_id": "195269",
+      "provider_name": "Inter Club d'Escaldes",
+      "event_id": "670416",
+      "kickoff_utc": "2026-11-26T20:00:00Z",
+      "official_event_index": 75,
+      "official_source_url": "https://www.uefa.com/uefaconferenceleague/news/02a8-2174cb200f25-b94693ddff4e-1000--2026-27-conference-league-all-the-league-phase-fixtures/",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "UEFA Conference League",
+      "region": "Europe",
+      "canonical_display_name": "FC København",
+      "provider": "datasportsapi",
+      "provider_team_id": "3703",
+      "provider_name": "FC København",
+      "event_id": "670416",
+      "kickoff_utc": "2026-11-26T20:00:00Z",
+      "official_event_index": 75,
+      "official_source_url": "https://www.uefa.com/uefaconferenceleague/news/02a8-2174cb200f25-b94693ddff4e-1000--2026-27-conference-league-all-the-league-phase-fixtures/",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "UEFA Conference League",
+      "region": "Europe",
+      "canonical_display_name": "KAA Gent",
+      "provider": "datasportsapi",
+      "provider_team_id": "176429",
+      "provider_name": "KAA Gent",
+      "event_id": "670417",
+      "kickoff_utc": "2026-11-26T20:00:00Z",
+      "official_event_index": 76,
+      "official_source_url": "https://www.uefa.com/uefaconferenceleague/news/02a8-2174cb200f25-b94693ddff4e-1000--2026-27-conference-league-all-the-league-phase-fixtures/",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "UEFA Conference League",
+      "region": "Europe",
+      "canonical_display_name": "FK Crvena zvezda",
+      "provider": "datasportsapi",
+      "provider_team_id": "112234",
+      "provider_name": "FK Crvena zvezda",
+      "event_id": "670417",
+      "kickoff_utc": "2026-11-26T20:00:00Z",
+      "official_event_index": 76,
+      "official_source_url": "https://www.uefa.com/uefaconferenceleague/news/02a8-2174cb200f25-b94693ddff4e-1000--2026-27-conference-league-all-the-league-phase-fixtures/",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "UEFA Conference League",
+      "region": "Europe",
+      "canonical_display_name": "CSKA Sofia",
+      "provider": "datasportsapi",
+      "provider_team_id": "177656",
+      "provider_name": "CSKA Sofia",
+      "event_id": "670414",
+      "kickoff_utc": "2026-11-26T20:00:00Z",
+      "official_event_index": 77,
+      "official_source_url": "https://www.uefa.com/uefaconferenceleague/news/02a8-2174cb200f25-b94693ddff4e-1000--2026-27-conference-league-all-the-league-phase-fixtures/",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "UEFA Conference League",
+      "region": "Europe",
+      "canonical_display_name": "Trabzonspor",
+      "provider": "datasportsapi",
+      "provider_team_id": "132686",
+      "provider_name": "Trabzonspor",
+      "event_id": "670414",
+      "kickoff_utc": "2026-11-26T20:00:00Z",
+      "official_event_index": 77,
+      "official_source_url": "https://www.uefa.com/uefaconferenceleague/news/02a8-2174cb200f25-b94693ddff4e-1000--2026-27-conference-league-all-the-league-phase-fixtures/",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "Eredivisie",
+      "region": "Netherlands",
+      "canonical_display_name": "FC Groningen",
+      "provider": "highlightly",
+      "provider_team_id": "172686",
+      "provider_name": "Groningen",
+      "event_id": "1320955322",
+      "kickoff_utc": "2026-11-27T19:00:00Z",
+      "official_event_index": 78,
+      "official_source_url": "https://www.knvb.nl/competities/eredivisie/programma",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "Eredivisie",
+      "region": "Netherlands",
+      "canonical_display_name": "Willem II",
+      "provider": "highlightly",
+      "provider_team_id": "166729",
+      "provider_name": "Willem II",
+      "event_id": "1320955322",
+      "kickoff_utc": "2026-11-27T19:00:00Z",
+      "official_event_index": 78,
+      "official_source_url": "https://www.knvb.nl/competities/eredivisie/programma",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "Eredivisie",
+      "region": "Netherlands",
+      "canonical_display_name": "FC Groningen",
+      "provider": "football_data",
+      "provider_team_id": "677",
+      "provider_name": "FC Groningen",
+      "event_id": "558820",
+      "kickoff_utc": "2026-11-27T19:00:00Z",
+      "official_event_index": 78,
+      "official_source_url": "https://www.knvb.nl/competities/eredivisie/programma",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "Eredivisie",
+      "region": "Netherlands",
+      "canonical_display_name": "Willem II",
+      "provider": "football_data",
+      "provider_team_id": "672",
+      "provider_name": "Willem II Tilburg",
+      "event_id": "558820",
+      "kickoff_utc": "2026-11-27T19:00:00Z",
+      "official_event_index": 78,
+      "official_source_url": "https://www.knvb.nl/competities/eredivisie/programma",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "Eredivisie",
+      "region": "Netherlands",
+      "canonical_display_name": "Excelsior",
+      "provider": "highlightly",
+      "provider_team_id": "167580",
+      "provider_name": "Excelsior",
+      "event_id": "1320953620",
+      "kickoff_utc": "2026-11-28T15:30:00Z",
+      "official_event_index": 79,
+      "official_source_url": "https://www.knvb.nl/competities/eredivisie/programma",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "Eredivisie",
+      "region": "Netherlands",
+      "canonical_display_name": "Telstar",
+      "provider": "highlightly",
+      "provider_team_id": "364161",
+      "provider_name": "Telstar",
+      "event_id": "1320953620",
+      "kickoff_utc": "2026-11-28T15:30:00Z",
+      "official_event_index": 79,
+      "official_source_url": "https://www.knvb.nl/competities/eredivisie/programma",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "Eredivisie",
+      "region": "Netherlands",
+      "canonical_display_name": "Excelsior",
+      "provider": "football_data",
+      "provider_team_id": "670",
+      "provider_name": "SBV Excelsior",
+      "event_id": "558825",
+      "kickoff_utc": "2026-11-28T15:30:00Z",
+      "official_event_index": 79,
+      "official_source_url": "https://www.knvb.nl/competities/eredivisie/programma",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "Eredivisie",
+      "region": "Netherlands",
+      "canonical_display_name": "Telstar",
+      "provider": "football_data",
+      "provider_team_id": "1912",
+      "provider_name": "Telstar 1963",
+      "event_id": "558825",
+      "kickoff_utc": "2026-11-28T15:30:00Z",
+      "official_event_index": 79,
+      "official_source_url": "https://www.knvb.nl/competities/eredivisie/programma",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "Eredivisie",
+      "region": "Netherlands",
+      "canonical_display_name": "PSV",
+      "provider": "highlightly",
+      "provider_team_id": "168431",
+      "provider_name": "PSV Eindhoven",
+      "event_id": "1320957024",
+      "kickoff_utc": "2026-11-28T17:45:00Z",
+      "official_event_index": 80,
+      "official_source_url": "https://www.knvb.nl/competities/eredivisie/programma",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "Eredivisie",
+      "region": "Netherlands",
+      "canonical_display_name": "Go Ahead Eagles",
+      "provider": "highlightly",
+      "provider_team_id": "349694",
+      "provider_name": "GO Ahead Eagles",
+      "event_id": "1320957024",
+      "kickoff_utc": "2026-11-28T17:45:00Z",
+      "official_event_index": 80,
+      "official_source_url": "https://www.knvb.nl/competities/eredivisie/programma",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "Eredivisie",
+      "region": "Netherlands",
+      "canonical_display_name": "PSV",
+      "provider": "football_data",
+      "provider_team_id": "674",
+      "provider_name": "PSV",
+      "event_id": "558826",
+      "kickoff_utc": "2026-11-28T17:45:00Z",
+      "official_event_index": 80,
+      "official_source_url": "https://www.knvb.nl/competities/eredivisie/programma",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "Eredivisie",
+      "region": "Netherlands",
+      "canonical_display_name": "Go Ahead Eagles",
+      "provider": "football_data",
+      "provider_team_id": "718",
+      "provider_name": "Go Ahead Eagles",
+      "event_id": "558826",
+      "kickoff_utc": "2026-11-28T17:45:00Z",
+      "official_event_index": 80,
+      "official_source_url": "https://www.knvb.nl/competities/eredivisie/programma",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "Eredivisie",
+      "region": "Netherlands",
+      "canonical_display_name": "SC Cambuur-Leeuwarden",
+      "provider": "highlightly",
+      "provider_team_id": "358204",
+      "provider_name": "Cambuur",
+      "event_id": "1320951918",
+      "kickoff_utc": "2026-11-28T20:00:00Z",
+      "official_event_index": 81,
+      "official_source_url": "https://www.knvb.nl/competities/eredivisie/programma",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "Eredivisie",
+      "region": "Netherlands",
+      "canonical_display_name": "Sparta Rotterdam",
+      "provider": "highlightly",
+      "provider_team_id": "363310",
+      "provider_name": "Sparta Rotterdam",
+      "event_id": "1320951918",
+      "kickoff_utc": "2026-11-28T20:00:00Z",
+      "official_event_index": 81,
+      "official_source_url": "https://www.knvb.nl/competities/eredivisie/programma",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "Eredivisie",
+      "region": "Netherlands",
+      "canonical_display_name": "SC Cambuur-Leeuwarden",
+      "provider": "football_data",
+      "provider_team_id": "1909",
+      "provider_name": "SC Cambuur-Leeuwarden",
+      "event_id": "558819",
+      "kickoff_utc": "2026-11-28T20:00:00Z",
+      "official_event_index": 81,
+      "official_source_url": "https://www.knvb.nl/competities/eredivisie/programma",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "Eredivisie",
+      "region": "Netherlands",
+      "canonical_display_name": "Sparta Rotterdam",
+      "provider": "football_data",
+      "provider_team_id": "6806",
+      "provider_name": "Sparta Rotterdam",
+      "event_id": "558819",
+      "kickoff_utc": "2026-11-28T20:00:00Z",
+      "official_event_index": 81,
+      "official_source_url": "https://www.knvb.nl/competities/eredivisie/programma",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "Eredivisie",
+      "region": "Netherlands",
+      "canonical_display_name": "ADO Den Haag",
+      "provider": "football_data",
+      "provider_team_id": "680",
+      "provider_name": "ADO Den Haag",
+      "event_id": "558827",
+      "kickoff_utc": "2026-11-29T11:15:00Z",
+      "official_event_index": 82,
+      "official_source_url": "https://www.knvb.nl/competities/eredivisie/programma",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "Eredivisie",
+      "region": "Netherlands",
+      "canonical_display_name": "FC Utrecht",
+      "provider": "football_data",
+      "provider_team_id": "676",
+      "provider_name": "FC Utrecht",
+      "event_id": "558827",
+      "kickoff_utc": "2026-11-29T11:15:00Z",
+      "official_event_index": 82,
+      "official_source_url": "https://www.knvb.nl/competities/eredivisie/programma",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "Eredivisie",
+      "region": "Netherlands",
+      "canonical_display_name": "Feyenoord Rotterdam",
+      "provider": "football_data",
+      "provider_team_id": "675",
+      "provider_name": "Feyenoord Rotterdam",
+      "event_id": "558824",
+      "kickoff_utc": "2026-11-29T13:30:00Z",
+      "official_event_index": 83,
+      "official_source_url": "https://www.knvb.nl/competities/eredivisie/programma",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "Eredivisie",
+      "region": "Netherlands",
+      "canonical_display_name": "AFC Ajax",
+      "provider": "football_data",
+      "provider_team_id": "678",
+      "provider_name": "AFC Ajax",
+      "event_id": "558824",
+      "kickoff_utc": "2026-11-29T13:30:00Z",
+      "official_event_index": 83,
+      "official_source_url": "https://www.knvb.nl/competities/eredivisie/programma",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "Saudi Pro League",
+      "region": "Saudi Arabia",
+      "canonical_display_name": "Al-Kholood",
+      "provider": "datasportsapi",
+      "provider_team_id": "231369",
+      "provider_name": "Al-Kholood",
+      "event_id": "1085949",
+      "kickoff_utc": "2026-11-27T12:15:00Z",
+      "official_event_index": 84,
+      "official_source_url": "https://www.spl.com.sa/en/fixtures-results",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "Saudi Pro League",
+      "region": "Saudi Arabia",
+      "canonical_display_name": "Al-Khaleej",
+      "provider": "datasportsapi",
+      "provider_team_id": "224377",
+      "provider_name": "Al-Khaleej",
+      "event_id": "1085949",
+      "kickoff_utc": "2026-11-27T12:15:00Z",
+      "official_event_index": 84,
+      "official_source_url": "https://www.spl.com.sa/en/fixtures-results",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "Saudi Pro League",
+      "region": "Saudi Arabia",
+      "canonical_display_name": "Al-Qadsiah",
+      "provider": "datasportsapi",
+      "provider_team_id": "199769",
+      "provider_name": "Al-Qadsiah",
+      "event_id": "1085950",
+      "kickoff_utc": "2026-11-27T14:20:00Z",
+      "official_event_index": 85,
+      "official_source_url": "https://www.spl.com.sa/en/fixtures-results",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "Saudi Pro League",
+      "region": "Saudi Arabia",
+      "canonical_display_name": "Al-Fayha",
+      "provider": "datasportsapi",
+      "provider_team_id": "195275",
+      "provider_name": "Al-Fayha",
+      "event_id": "1085950",
+      "kickoff_utc": "2026-11-27T14:20:00Z",
+      "official_event_index": 85,
+      "official_source_url": "https://www.spl.com.sa/en/fixtures-results",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "Saudi Pro League",
+      "region": "Saudi Arabia",
+      "canonical_display_name": "Al-Ittihad",
+      "provider": "datasportsapi",
+      "provider_team_id": "81685",
+      "provider_name": "Al-Ittihad",
+      "event_id": "1085951",
+      "kickoff_utc": "2026-11-27T17:30:00Z",
+      "official_event_index": 86,
+      "official_source_url": "https://www.spl.com.sa/en/fixtures-results",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "Saudi Pro League",
+      "region": "Saudi Arabia",
+      "canonical_display_name": "NEOM SC",
+      "provider": "datasportsapi",
+      "provider_team_id": "199768",
+      "provider_name": "Neom SC",
+      "event_id": "1085951",
+      "kickoff_utc": "2026-11-27T17:30:00Z",
+      "official_event_index": 86,
+      "official_source_url": "https://www.spl.com.sa/en/fixtures-results",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "Saudi Pro League",
+      "region": "Saudi Arabia",
+      "canonical_display_name": "Al-Hazem",
+      "provider": "datasportsapi",
+      "provider_team_id": "219557",
+      "provider_name": "Al-Hazem",
+      "event_id": "1085952",
+      "kickoff_utc": "2026-11-28T12:15:00Z",
+      "official_event_index": 87,
+      "official_source_url": "https://www.spl.com.sa/en/fixtures-results",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "Saudi Pro League",
+      "region": "Saudi Arabia",
+      "canonical_display_name": "Al-Nassr",
+      "provider": "datasportsapi",
+      "provider_team_id": "112244",
+      "provider_name": "Al-Nassr",
+      "event_id": "1085952",
+      "kickoff_utc": "2026-11-28T12:15:00Z",
+      "official_event_index": 87,
+      "official_source_url": "https://www.spl.com.sa/en/fixtures-results",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "Saudi Pro League",
+      "region": "Saudi Arabia",
+      "canonical_display_name": "Al-Ettifaq",
+      "provider": "datasportsapi",
+      "provider_team_id": "225105",
+      "provider_name": "Al-Ettifaq",
+      "event_id": "1084837",
+      "kickoff_utc": "2026-11-28T14:20:00Z",
+      "official_event_index": 88,
+      "official_source_url": "https://www.spl.com.sa/en/fixtures-results",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "Saudi Pro League",
+      "region": "Saudi Arabia",
+      "canonical_display_name": "Al-Hilal",
+      "provider": "datasportsapi",
+      "provider_team_id": "48558",
+      "provider_name": "Al-Hilal",
+      "event_id": "1084837",
+      "kickoff_utc": "2026-11-28T14:20:00Z",
+      "official_event_index": 88,
+      "official_source_url": "https://www.spl.com.sa/en/fixtures-results",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "Saudi Pro League",
+      "region": "Saudi Arabia",
+      "canonical_display_name": "Al-Ahli",
+      "provider": "datasportsapi",
+      "provider_team_id": "231366",
+      "provider_name": "Al-Ahli",
+      "event_id": "1085953",
+      "kickoff_utc": "2026-11-28T17:30:00Z",
+      "official_event_index": 89,
+      "official_source_url": "https://www.spl.com.sa/en/fixtures-results",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "Saudi Pro League",
+      "region": "Saudi Arabia",
+      "canonical_display_name": "Al-Taawoun",
+      "provider": "datasportsapi",
+      "provider_team_id": "224423",
+      "provider_name": "Al-Taawoun",
+      "event_id": "1085953",
+      "kickoff_utc": "2026-11-28T17:30:00Z",
+      "official_event_index": 89,
+      "official_source_url": "https://www.spl.com.sa/en/fixtures-results",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
+    },
+    {
+      "competition": "Süper Lig",
+      "region": "Türkiye",
+      "canonical_display_name": "Corendon Alanyaspor",
+      "provider": "datasportsapi",
+      "provider_team_id": "172689",
+      "provider_name": "Alanyaspor",
+      "event_id": "661774",
+      "kickoff_utc": "2026-11-27T17:00:00Z",
+      "official_event_index": 90,
+      "official_source_url": "https://www.tff.org/default.aspx?ftxtID=2966&pageID=600",
+      "evidence_audit": "data/verification/official_fixture_audit_turkey_2026-11-26.json"
+    },
+    {
+      "competition": "Süper Lig",
+      "region": "Türkiye",
+      "canonical_display_name": "Tümosan Konyaspor",
+      "provider": "datasportsapi",
+      "provider_team_id": "250300",
+      "provider_name": "Konyaspor",
+      "event_id": "661774",
+      "kickoff_utc": "2026-11-27T17:00:00Z",
+      "official_event_index": 90,
+      "official_source_url": "https://www.tff.org/default.aspx?ftxtID=2966&pageID=600",
+      "evidence_audit": "data/verification/official_fixture_audit_turkey_2026-11-26.json"
+    },
+    {
+      "competition": "Süper Lig",
+      "region": "Türkiye",
+      "canonical_display_name": "Corendon Alanyaspor",
+      "provider": "highlightly",
+      "provider_team_id": "848380",
+      "provider_name": "Alanyaspor",
+      "event_id": "1348389009",
+      "kickoff_utc": "2026-11-27T17:00:00Z",
+      "official_event_index": 90,
+      "official_source_url": "https://www.tff.org/default.aspx?ftxtID=2966&pageID=600",
+      "evidence_audit": "data/verification/official_fixture_audit_turkey_2026-11-26.json"
+    },
+    {
+      "competition": "Süper Lig",
+      "region": "Türkiye",
+      "canonical_display_name": "Tümosan Konyaspor",
+      "provider": "highlightly",
+      "provider_team_id": "517341",
+      "provider_name": "Konyaspor",
+      "event_id": "1348389009",
+      "kickoff_utc": "2026-11-27T17:00:00Z",
+      "official_event_index": 90,
+      "official_source_url": "https://www.tff.org/default.aspx?ftxtID=2966&pageID=600",
+      "evidence_audit": "data/verification/official_fixture_audit_turkey_2026-11-26.json"
+    },
+    {
+      "competition": "Süper Lig",
+      "region": "Türkiye",
+      "canonical_display_name": "Çaykur Rizespor A.Ş.",
+      "provider": "datasportsapi",
+      "provider_team_id": "73344",
+      "provider_name": "Çaykur Rizespor",
+      "event_id": "661775",
+      "kickoff_utc": "2026-11-27T17:00:00Z",
+      "official_event_index": 91,
+      "official_source_url": "https://www.tff.org/default.aspx?ftxtID=2966&pageID=600",
+      "evidence_audit": "data/verification/official_fixture_audit_turkey_2026-11-26.json"
+    },
+    {
+      "competition": "Süper Lig",
+      "region": "Türkiye",
+      "canonical_display_name": "Kasımpaşa A.Ş.",
+      "provider": "datasportsapi",
+      "provider_team_id": "250301",
+      "provider_name": "Kasımpaşa",
+      "event_id": "661775",
+      "kickoff_utc": "2026-11-27T17:00:00Z",
+      "official_event_index": 91,
+      "official_source_url": "https://www.tff.org/default.aspx?ftxtID=2966&pageID=600",
+      "evidence_audit": "data/verification/official_fixture_audit_turkey_2026-11-26.json"
+    },
+    {
+      "competition": "Süper Lig",
+      "region": "Türkiye",
+      "canonical_display_name": "Çaykur Rizespor A.Ş.",
+      "provider": "highlightly",
+      "provider_team_id": "857741",
+      "provider_name": "Rizespor",
+      "event_id": "1348394966",
+      "kickoff_utc": "2026-11-27T17:00:00Z",
+      "official_event_index": 91,
+      "official_source_url": "https://www.tff.org/default.aspx?ftxtID=2966&pageID=600",
+      "evidence_audit": "data/verification/official_fixture_audit_turkey_2026-11-26.json"
+    },
+    {
+      "competition": "Süper Lig",
+      "region": "Türkiye",
+      "canonical_display_name": "Kasımpaşa A.Ş.",
+      "provider": "highlightly",
+      "provider_team_id": "855188",
+      "provider_name": "Kasımpaşa",
+      "event_id": "1348394966",
+      "kickoff_utc": "2026-11-27T17:00:00Z",
+      "official_event_index": 91,
+      "official_source_url": "https://www.tff.org/default.aspx?ftxtID=2966&pageID=600",
+      "evidence_audit": "data/verification/official_fixture_audit_turkey_2026-11-26.json"
+    },
+    {
+      "competition": "Süper Lig",
+      "region": "Türkiye",
+      "canonical_display_name": "Samsunspor A.Ş.",
+      "provider": "datasportsapi",
+      "provider_team_id": "269470",
+      "provider_name": "Samsunspor",
+      "event_id": "661776",
+      "kickoff_utc": "2026-11-28T13:00:00Z",
+      "official_event_index": 92,
+      "official_source_url": "https://www.tff.org/default.aspx?ftxtID=2966&pageID=600",
+      "evidence_audit": "data/verification/official_fixture_audit_turkey_2026-11-26.json"
+    },
+    {
+      "competition": "Süper Lig",
+      "region": "Türkiye",
+      "canonical_display_name": "Gençlerbirliği",
+      "provider": "datasportsapi",
+      "provider_team_id": "172690",
+      "provider_name": "Gençlerbirliği",
+      "event_id": "661776",
+      "kickoff_utc": "2026-11-28T13:00:00Z",
+      "official_event_index": 92,
+      "official_source_url": "https://www.tff.org/default.aspx?ftxtID=2966&pageID=600",
+      "evidence_audit": "data/verification/official_fixture_audit_turkey_2026-11-26.json"
+    },
+    {
+      "competition": "Süper Lig",
+      "region": "Türkiye",
+      "canonical_display_name": "Gaziantep Futbol Kulübü A.Ş.",
+      "provider": "datasportsapi",
+      "provider_team_id": "73341",
+      "provider_name": "Gaziantep FK",
+      "event_id": "661777",
+      "kickoff_utc": "2026-11-28T16:00:00Z",
+      "official_event_index": 93,
+      "official_source_url": "https://www.tff.org/default.aspx?ftxtID=2966&pageID=600",
+      "evidence_audit": "data/verification/official_fixture_audit_turkey_2026-11-26.json"
+    },
+    {
+      "competition": "Süper Lig",
+      "region": "Türkiye",
+      "canonical_display_name": "Amed Sportif Faaliyetler",
+      "provider": "datasportsapi",
+      "provider_team_id": "81679",
+      "provider_name": "Amedspor",
+      "event_id": "661777",
+      "kickoff_utc": "2026-11-28T16:00:00Z",
+      "official_event_index": 93,
+      "official_source_url": "https://www.tff.org/default.aspx?ftxtID=2966&pageID=600",
+      "evidence_audit": "data/verification/official_fixture_audit_turkey_2026-11-26.json"
+    },
+    {
+      "competition": "Süper Lig",
+      "region": "Türkiye",
+      "canonical_display_name": "Gaziantep Futbol Kulübü A.Ş.",
+      "provider": "highlightly",
+      "provider_team_id": "3041407",
+      "provider_name": "Gazişehir Gaziantep",
+      "event_id": "1348393264",
+      "kickoff_utc": "2026-11-28T16:00:00Z",
+      "official_event_index": 93,
+      "official_source_url": "https://www.tff.org/default.aspx?ftxtID=2966&pageID=600",
+      "evidence_audit": "data/verification/official_fixture_audit_turkey_2026-11-26.json"
+    },
+    {
+      "competition": "Süper Lig",
+      "region": "Türkiye",
+      "canonical_display_name": "Amed Sportif Faaliyetler",
+      "provider": "highlightly",
+      "provider_team_id": "3046513",
+      "provider_name": "Amed",
+      "event_id": "1348393264",
+      "kickoff_utc": "2026-11-28T16:00:00Z",
+      "official_event_index": 93,
+      "official_source_url": "https://www.tff.org/default.aspx?ftxtID=2966&pageID=600",
+      "evidence_audit": "data/verification/official_fixture_audit_turkey_2026-11-26.json"
+    },
+    {
+      "competition": "Süper Lig",
+      "region": "Türkiye",
+      "canonical_display_name": "Arca Çorum FK",
+      "provider": "datasportsapi",
+      "provider_team_id": "275997",
+      "provider_name": "Çorum FK",
+      "event_id": "661778",
+      "kickoff_utc": "2026-11-29T10:30:00Z",
+      "official_event_index": 94,
+      "official_source_url": "https://www.tff.org/default.aspx?ftxtID=2966&pageID=600",
+      "evidence_audit": "data/verification/official_fixture_audit_turkey_2026-11-26.json"
+    },
+    {
+      "competition": "Süper Lig",
+      "region": "Türkiye",
+      "canonical_display_name": "Kocaelispor",
+      "provider": "datasportsapi",
+      "provider_team_id": "177549",
+      "provider_name": "Kocaelispor",
+      "event_id": "661778",
+      "kickoff_utc": "2026-11-29T10:30:00Z",
+      "official_event_index": 94,
+      "official_source_url": "https://www.tff.org/default.aspx?ftxtID=2966&pageID=600",
+      "evidence_audit": "data/verification/official_fixture_audit_turkey_2026-11-26.json"
+    },
+    {
+      "competition": "Süper Lig",
+      "region": "Türkiye",
+      "canonical_display_name": "Eyüpspor",
+      "provider": "datasportsapi",
+      "provider_team_id": "267097",
+      "provider_name": "Eyüpspor",
+      "event_id": "661779",
+      "kickoff_utc": "2026-11-29T13:00:00Z",
+      "official_event_index": 95,
+      "official_source_url": "https://www.tff.org/default.aspx?ftxtID=2966&pageID=600",
+      "evidence_audit": "data/verification/official_fixture_audit_turkey_2026-11-26.json"
+    },
+    {
+      "competition": "Süper Lig",
+      "region": "Türkiye",
+      "canonical_display_name": "İstanbul Başakşehir FK",
+      "provider": "datasportsapi",
+      "provider_team_id": "177548",
+      "provider_name": "Başakşehir FK",
+      "event_id": "661779",
+      "kickoff_utc": "2026-11-29T13:00:00Z",
+      "official_event_index": 95,
+      "official_source_url": "https://www.tff.org/default.aspx?ftxtID=2966&pageID=600",
+      "evidence_audit": "data/verification/official_fixture_audit_turkey_2026-11-26.json"
     }
   ],
   "decision": "VERIFIED_FOR_SEASON_SCOPED_ALIAS_REGISTER_ONLY",
