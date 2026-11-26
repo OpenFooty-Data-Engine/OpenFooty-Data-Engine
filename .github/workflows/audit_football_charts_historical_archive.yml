@@ -29,6 +29,8 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install OpenFooty package
+        run: python -m pip install -e .
       - name: Download pinned 2026.10 historical CSV
         run: |
           mkdir -p data/quarantine/football-charts-historical
