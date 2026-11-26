@@ -35,7 +35,7 @@ A broader comparison used an explicit competition-scoped alias dictionary derive
 | La Liga | 129 | 64 | 64 | 64 | 0 |
 | **Total** | **526** | **241** | **241** | **241** | **0** |
 
-No duplicate ordered-pair keys were found in either source for these completed rows. Each OpenFootball completed row found exactly one Open-Matchday row on the same date with the same ordered home/away teams after aliases, and all 241 full-time scores agreed.
+The complete 241-row candidate detail is retained in `diagnostics/open_matchday_openfootball_roster_alias_241_reconciliation_2026-11-26.json`. No duplicate ordered-pair keys were found in either source for these completed rows. Each OpenFootball completed row found exactly one Open-Matchday row on the same date with the same ordered home/away teams after aliases, and all 241 full-time scores agreed.
 
 Examples include Brighton & Hove Albion → Brighton, TSG Hoffenheim → TSG 1899 Hoffenheim, Racing Club de Lens → RC Lens, Sporting Clube de Portugal → Sporting CP, and Real Racing Club de Santander → R. Racing Club.
 
