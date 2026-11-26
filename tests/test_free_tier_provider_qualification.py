@@ -1,8 +1,10 @@
+import json
 from datetime import datetime, timedelta, timezone
 
 from openfooty.free_tier_provider_qualification import (
     date_window, football_data_date_windows, load_target_definitions,
-    normalize_fixture, parse_utc, target_for_competition,
+    REQUEST_ALLOCATION, normalize_fixture, parse_utc, provider_date_windows,
+    qualify_datasportsapi, qualify_highlightly, target_for_competition,
 )
 
 TARGETS = load_target_definitions()
@@ -101,3 +103,71 @@ def test_football_data_queries_use_separate_windows_below_ten_day_limit():
     windows = football_data_date_windows()
     assert [name for name, _, _ in windows] == ["upcoming", "recent"]
     assert all((end - start).days < 10 for _, start, end in windows)
+
+def test_provider_windows_reserve_recent_history_after_upcoming():
+    today = datetime.now(timezone.utc).date()
+    windows = provider_date_windows(today)
+    assert [name for name, _ in windows] == ["upcoming", "recent"]
+    assert windows[0][1][0] == today
+    assert windows[0][1][-1] == today + timedelta(days=7)
+    assert windows[1][1][0] == today - timedelta(days=7)
+    assert windows[1][1][-1] == today - timedelta(days=1)
+    assert REQUEST_ALLOCATION["datasportsapi"] == {"upcoming": 30, "recent": 15}
+    assert REQUEST_ALLOCATION["highlightly"] == {"upcoming": 30, "recent": 15}
+    assert sum(REQUEST_ALLOCATION["datasportsapi"].values()) == 45
+    assert sum(REQUEST_ALLOCATION["highlightly"].values()) == 45
+    assert sum(REQUEST_ALLOCATION["football_data"].values()) == 3
+
+
+class _FakeResponse:
+    status = 200
+    headers = {"Content-Type": "application/json"}
+
+    def __init__(self, body):
+        self.body = body
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, exc_type, exc, traceback):
+        return False
+
+    def read(self):
+        return self.body
+
+
+def test_datasportsapi_uses_reserved_recent_window_without_live_requests(
+    monkeypatch, tmp_path
+):
+    calls = []
+    monkeypatch.setenv("DATASPORTSAPI_API_KEY", "test-key")
+    monkeypatch.setattr(
+        "openfooty.free_tier_provider_qualification.DATASPORTS_GAP", 0
+    )
+
+    def fake_opener(request, timeout):
+        calls.append(request.full_url)
+        return _FakeResponse(json.dumps({"data": [], "meta": {"complete": True}}).encode())
+
+    result = qualify_datasportsapi(tmp_path, TARGETS, opener=fake_opener)
+    assert result["requests_by_window"] == {"upcoming": 8, "recent": 7}
+    assert result["requests_attempted"] == 15
+    assert len(calls) == 15
+    assert any("date=" in url and "2026-" in url for url in calls)
+
+
+def test_highlightly_uses_reserved_recent_window_without_live_requests(
+    monkeypatch, tmp_path
+):
+    calls = []
+    monkeypatch.setenv("HIGHLIGHTLY_API_KEY", "test-key")
+
+    def fake_opener(request, timeout):
+        calls.append(request.full_url)
+        body = {"data": [], "pagination": {"totalCount": 0}, "plan": {"tier": "BASIC"}}
+        return _FakeResponse(json.dumps(body).encode())
+
+    result = qualify_highlightly(tmp_path, TARGETS, opener=fake_opener)
+    assert result["requests_by_window"] == {"upcoming": 8, "recent": 7}
+    assert result["requests_attempted"] == 15
+    assert len(calls) == 15
