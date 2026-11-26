@@ -92,14 +92,24 @@ openfooty collect-openfootball-text
 
 The run report preserves repository commit, file URL, retrieval time, parser version and fixture/result counts. The parser leaves missing scores empty and kickoff timezones unspecified. It does not provide the match statistics required by Layer 7. See [Football.TXT qualification](docs/OPENFOOTBALL_TEXT_QUALIFICATION.md).
 
-## Fixture source replacement status — 25 November 2026
+## Fixture source replacement status — 26 November 2026
 
-**OpenLigaDB is retired for new network collection.** Its source switch is OFF. Preserve all previously retained raw observations, provider IDs, hashes and correction overlays unchanged; do not use the manual collector command for new retrieval. The natural 25 November scheduled run confirmed `SKIPPED_SOURCE_SWITCH_OFF` with zero provider requests.
+**OpenLigaDB is retired for new network collection.** Its retrieval switch remains OFF. Preserve retained observations, provider IDs, hashes and correction overlays unchanged; do not use the manual collector for new retrieval.
 
-The direct ESPN public scoreboard is the active replacement candidate and remains **quarantine-only**. The current `main` scheduled run covered five competitions (Premier League, Ligue 1, Primeira Liga, Spanish Segunda and Italian Serie B): 35 date-scoped requests, 59 fixtures and 59 unique provider event IDs. This is a successful collection sample, not full-season or full-lifecycle certification.
+**ESPN direct public scoreboard** is the selected current-season fixture-discovery candidate and remains quarantine-only pending the full acceptance gates. The first post-expansion natural scheduled run covered seven competitions with 49 scoreboard requests and returned 72 fixtures / 72 unique ESPN event IDs: 6 completed, 2 live, 59 scheduled and 5 unknown lifecycle statuses. The five unknown statuses remain explicit. This is a successful collection artifact, not full fixture-source qualification.
 
-PR [#659](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/659) proposes expanding ESPN to seven competitions by adding Bundesliga and UEFA Champions League. Its bounded official-schedule evidence is 57/57 ordered pairings and 57/57 exact published kickoff instants across the seven sampled competitions. The seven-day request budget is 49, below the 50-request ceiling. The expanded branch is still under CI and documentation review; do not treat the seven-competition schedule as accepted until the first natural scheduled artifact is inspected.
+A separate official schedule reconciliation compared 47 Open-Matchday fixtures across five competitions with official league/federation publications: 47/47 ordered pairings and 47/47 kickoff instants agreed. This validates that bounded Open-Matchday schedule sample; it does not establish ESPN's independent upstream origin. The separate Open-Matchday↔ESPN comparison is aggregator consistency evidence only.
 
-OpenFootball remains a secondary reference only where fresh and record-accurate. Aggregators and mirrors are not counted as independent upstream origins. Unknown kickoff, lifecycle, identity and result fields remain unknown; no silent correction or imputation is allowed.
+**Open-Matchday** is enabled for bounded scheduled quarantine collection of 17 allowlisted 2026/27 target competition files. It reads the publisher's public GitHub CSV/metadata files, preserves raw payloads and hashes, and does not call upstream providers. It remains a multi-origin aggregator: its row-level upstream lineage, exact lifecycle status and timezone are not uniformly established. The source's published clock convention is fixed CET-1 (UTC+1); preserve source date/time and do not derive UTC without record-level validation. No canonical promotion or model readiness follows from collection.
 
-See [Issue #654](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/issues/654) for the source-replacement acceptance gates and [Layer 4 completion checklist](docs/LAYER4_COMPLETION_CHECKLIST.md) for current status.
+**OpenFootball** remains a secondary reference only where fresh and record-accurate. Its 2026/27 results freshness and kickoff/timezone gaps remain material. Football.TXT is also stale and remains candidate quarantine.
+
+**Other fixture candidates:**
+- football-data.org's free tier documents 12 competitions, including the five top domestic leagues and UEFA Champions League, with fixtures and delayed schedules at 10 requests/minute. Match retrieval requires a registered API token; anonymous access is limited to catalogue resources. Its one-application key and attribution conditions are recorded in Issue #654. No account or credential has been created, and no adapter is active.
+- API Ninjas is rejected because its free terms prohibit storage and use to operate a competing software/database/service.
+- OpenScores is not used for future-fixture discovery.
+- Do not count aggregators or mirrors as independent upstream origins.
+
+**Acceptance remains open:** inspect natural scheduled artifacts; validate at least 30 upcoming fixtures across five competitions and at least 30 completed results; preserve exact denominators for ordered pairing, kickoff and score agreement; verify lifecycle transitions, pagination, freshness and stable identities; and establish two genuinely independent upstream origins. Unknown fields remain null. No imputation or silent correction is allowed.
+
+See [Issue #654](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/issues/654) for the evidence and remaining gates, and [Layer 4 completion checklist](docs/LAYER4_COMPLETION_CHECKLIST.md) for detailed status.
