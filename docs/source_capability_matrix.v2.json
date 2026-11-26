@@ -4848,7 +4848,7 @@
     "matrix_covers_all_configured_sources": true,
     "advertised_and_observed_capabilities_separated": true,
     "implementation_access_freshness_provenance_and_model_use_recorded": true,
-    "automated_schema_and_config_reconciliation_tests": "Live qualification evidence recorded for DataSportsAPI, Highlightly and football-data.org; schema validation and CI checks are running in PR #757.",
+    "automated_schema_and_config_reconciliation_tests": "Live qualification evidence recorded for DataSportsAPI, Highlightly and football-data.org; schema validation, pytest and Ruff passed in PR #757 and post-merge main checks passed.",
     "review_of_each_evidence_reference": "COMPLETED: all repository paths resolve and linked tracking issues were inspected on 2026-11-20; source-specific qualification gaps remain open as recorded in the evidence review.",
     "live_provider_requests": true,
     "production_ingestion_or_model_use": false
