@@ -3,7 +3,12 @@ from datetime import date, datetime, timezone
 
 import pytest
 
-from openfooty.adapters.espn import collect_window, normalize_event
+from openfooty.adapters.espn import (
+    QUALIFIED_LEAGUES,
+    collect_window,
+    compare_snapshots,
+    normalize_event,
+)
 
 
 def _controls(path):
@@ -138,6 +143,9 @@ def test_collect_window_deduplicates_and_writes_quarantine_report(tmp_path):
     assert result["request_count"] == 7
     report = json.loads((tmp_path / "espn_fixtures.json").read_text())
     assert report["storage_boundary"] == "quarantine_only"
+    assert report["snapshot_diff"]["baseline"] is False
+    assert report["snapshot_diff"]["baseline_established"] is True
+    assert report["snapshot_diff"]["comparison_performed"] is False
     assert report["competition_count"] == 7
     assert report["canonical_ingestion"] is False
     assert report["prediction_use"] is False
@@ -167,6 +175,9 @@ def test_compare_snapshots_flags_added_missing_kickoff_status_and_identity_chang
     from openfooty.adapters.espn import compare_snapshots
 
     previous = {
+        "season": "2026/27",
+        "window": {"days": 7},
+        "competitions": [{"slug": slug} for slug in QUALIFIED_LEAGUES],
         "fixtures": [
             {
                 "source_event_id": "same",
@@ -208,6 +219,10 @@ def test_compare_snapshots_flags_added_missing_kickoff_status_and_identity_chang
     ]
 
     diff = compare_snapshots(previous, current)
+    assert diff["baseline"] is True
+    assert diff["baseline_established"] is False
+    assert diff["comparison_performed"] is True
+    assert diff["baseline_reason"] == "compatible_snapshot_scope"
     assert diff["counts"] == {
         "added": 1,
         "missing_from_current_window": 1,
@@ -275,3 +290,60 @@ def test_collect_window_enforces_total_request_budget(tmp_path):
             retrieved_at=datetime(2026, 11, 23, 20, 0, tzinfo=timezone.utc),
             control_path=controls,
         )
+
+
+
+def test_compare_snapshots_scope_change_establishes_new_baseline_without_diff():
+    previous = {
+        "season": "2026/27",
+        "window": {"days": 7},
+        "competitions": [{"slug": slug} for slug in list(QUALIFIED_LEAGUES)[:5]],
+        "fixtures": [
+            {
+                "source_event_id": "old",
+                "kickoff_utc": "2026-11-28T15:00:00Z",
+                "status_type": "STATUS_SCHEDULED",
+                "status": "scheduled",
+                "home_team_id": "1",
+                "away_team_id": "2",
+            }
+        ],
+    }
+    current = [
+        {
+            "source_event_id": "new",
+            "kickoff_utc": "2026-11-29T15:00:00Z",
+            "status_type": "STATUS_SCHEDULED",
+            "status": "scheduled",
+            "home_team_id": "3",
+            "away_team_id": "4",
+        }
+    ]
+
+    diff = compare_snapshots(previous, current)
+
+    assert diff["baseline"] is False
+    assert diff["baseline_established"] is True
+    assert diff["comparison_performed"] is False
+    assert diff["baseline_reason"] == "competition_scope_changed"
+    assert diff["counts"] is None
+    assert diff["added_event_ids"] == []
+    assert diff["missing_event_ids_not_cancellation"] == []
+    assert diff["missing_means_cancelled"] is False
+
+
+def test_compare_snapshots_window_change_establishes_new_baseline():
+    previous = {
+        "season": "2026/27",
+        "window": {"days": 5},
+        "competitions": [{"slug": slug} for slug in QUALIFIED_LEAGUES],
+        "fixtures": [],
+    }
+
+    diff = compare_snapshots(previous, [])
+
+    assert diff["baseline"] is False
+    assert diff["baseline_established"] is True
+    assert diff["comparison_performed"] is False
+    assert diff["baseline_reason"] == "window_scope_changed"
+    assert diff["counts"] is None
