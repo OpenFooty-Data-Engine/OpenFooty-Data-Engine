@@ -185,7 +185,6 @@ def test_nested_filename_only_index_entries_are_resolved(tmp_path: Path) -> None
     # The probe stops after these two custom pages; it still records the partial index inventory.
     report = discover(
         tmp_path / "out",
-        leagues if False else None,
         now=datetime(2026, 11, 26, tzinfo=timezone.utc),
         opener=FakeOpener(responses),
         source_controls_path=config,
