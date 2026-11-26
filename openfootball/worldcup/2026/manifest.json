@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "report_type": "openfootball_worldcup_2026_results_audit",
-  "retrieved_at_utc": "2026-11-26T11:03:05.624856+00:00",
-  "run_id": "45806945583",
+  "retrieved_at_utc": "2026-11-26T11:13:12.311047+00:00",
+  "run_id": "45808543115",
   "source": {
     "source_id": "openfootball_worldcup_2026",
     "source_family_id": "openfootball",
@@ -39,7 +39,32 @@
         "license_verified": true
       }
     ],
-    "independence_note": "This is the OpenFootball source family. It is not independent corroboration for OpenFootball football.json or other OpenFootball regional repositories."
+    "independence_note": "This is the OpenFootball source family. It is not independent corroboration for OpenFootball football.json or other OpenFootball regional repositories.",
+    "source_permissions": {
+      "source_id": "openfootball_worldcup_2026",
+      "source_enabled": true,
+      "global_enabled": true,
+      "status": "QUARANTINE_ONLY",
+      "rights_status": "CC0_1_0_REPOSITORY_LICENSE_VERIFIED",
+      "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. This source is separately licensed CC0 1.0. Source switches gate new network retrieval only; they do not block offline use. Record-level quality and model qualification remain separate gates. Public redistribution and commercial deployment remain separate project decisions.",
+      "activity_permissions": {
+        "discovery": true,
+        "technical_evaluation": true,
+        "quarantine_retention": true,
+        "collection_retention": true,
+        "canonical_ingestion": true,
+        "analytics": true,
+        "training": true,
+        "evaluation": true,
+        "prediction": true,
+        "redistribution": false,
+        "commercial_use": false
+      },
+      "model_readiness": {
+        "training": false,
+        "prediction": false
+      }
+    }
   },
   "summary": {
     "matches_parsed": 104,
