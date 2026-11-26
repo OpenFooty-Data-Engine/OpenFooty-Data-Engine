@@ -504,27 +504,111 @@
           "saudi_pro_league": "Covered separately by the SportsEvents24 quarantine source; not enabled in the ESPN adapter."
         },
         "raw_payloads_retained": false,
-        "note": "Seven competition samples passed bounded independent official schedule checks. This is not a whole-season completeness or lifecycle certification. The adapter's seven-day request budget is 49 (7 competitions × 7 calendar dates), below the 50-request hard cap."
+        "note": "Seven competition samples passed bounded independent official schedule checks. This is not a whole-season completeness or lifecycle certification. The adapter's seven-day request budget is 49 (7 competitions × 7 calendar dates), below the 50-request hard cap.",
+        "candidate_uefa_secondary_probe": {
+          "run_id": "45810026492",
+          "report": "diagnostics/espn/uefa_secondary_samples_2026-11-26_run_45810026492.json",
+          "raw_archive": "source-archive/espn/uefa-secondary/matchday-samples-2026-27/",
+          "official_reference": "data/reference/uefa_secondary_matchdays_2026-27.json",
+          "season": "2026/27",
+          "matchdays": [
+            {
+              "competition": "UEFA Europa League",
+              "slug": "uefa.europa",
+              "matchday": 6,
+              "date": "2026-12-10",
+              "official": 18,
+              "provider": 18,
+              "pairings": 18,
+              "kickoff_utc": 18
+            },
+            {
+              "competition": "UEFA Europa League",
+              "slug": "uefa.europa",
+              "matchday": 7,
+              "date": "2027-01-21",
+              "official": 18,
+              "provider": 18,
+              "pairings": 18,
+              "kickoff_utc": 18
+            },
+            {
+              "competition": "UEFA Conference League",
+              "slug": "uefa.europa.conf",
+              "matchday": 5,
+              "date": "2026-12-10",
+              "official": 18,
+              "provider": 18,
+              "pairings": 18,
+              "kickoff_utc": 18
+            },
+            {
+              "competition": "UEFA Conference League",
+              "slug": "uefa.europa.conf",
+              "matchday": 6,
+              "date": "2026-12-17",
+              "official": 18,
+              "provider": 18,
+              "pairings": 18,
+              "kickoff_utc": 18
+            }
+          ],
+          "totals": {
+            "official_fixtures": 72,
+            "provider_events": 72,
+            "ordered_pairings_matched": 72,
+            "kickoff_utc_matches": 72,
+            "time_valid_true": 72,
+            "scheduled_status_matches": 72,
+            "explicit_competition_scoped_aliases": 58,
+            "normalized_exact_matches": 14,
+            "provider_only_events": 0,
+            "duplicate_event_ids": 0,
+            "duplicate_natural_keys": 0,
+            "requests": 4,
+            "http_200": 4
+          },
+          "team_identity": "58 exact competition-scoped ESPN displayName-to-UEFA name aliases and 14 normalized-exact matches; no fuzzy matching or home/away reversal.",
+          "raw_response_sha256": {
+            "uefa.europa|2026-12-10": "435790f7f9e323bcd769e98d4754bd59c49877dfd2379b01d115347a4404b732",
+            "uefa.europa|2027-01-21": "0fab04614d8d0a43f12cfb3cadf2321990ad3f058099163c7aa42f9260908e92",
+            "uefa.europa.conf|2026-12-10": "8ab95e821552087d0b42939cd4ce617d69c7ccdbd8565aa0e67c72059648b9fe",
+            "uefa.europa.conf|2026-12-17": "6aac8522088988a17f58673dac719123f10332140d80158ae77b6d0efd6eff41"
+          },
+          "official_sources": [
+            "https://www.uefa.com/uefaeuropaleague/news/02a8-2174cafa5bb6-82bbc20c9b92-1000--2026-27-europa-league-all-the-league-phase-fixtures-and-results/",
+            "https://www.uefa.com/uefaconferenceleague/news/02a8-2174cb200f25-b94693ddff4e-1000--2026-27-conference-league-all-the-league-phase-fixtures/"
+          ],
+          "decision": "CANDIDATE_ONLY; production adapter allowlist unchanged."
+        }
       },
       "implementation": {
         "adapter": "src/openfooty/adapters/espn.py; daily quarantine collector with cross-run snapshot comparison",
-        "qualification": "Public ESPN scoreboard samples independently compared with official league schedules in seven competitions; adapter expansion is committed on the priority branch but tests have not yet been executed.",
+        "qualification": "Seven production competition slugs have bounded official schedule evidence; two additional candidate slugs (Europa League and Conference League) passed a 72-fixture, four-matchday official probe across 2026/27. Candidate slugs remain outside the production adapter allowlist pending broader round/season and lifecycle validation.",
         "canonical_ingestion": false,
-        "status": "QUARANTINE_ONLY"
+        "status": "QUARANTINE_ONLY",
+        "candidate_probe": {
+          "module": "src/openfooty/espn_uefa_secondary_probe.py",
+          "workflow": ".github/workflows/probe_espn_uefa_secondary.yml",
+          "reference": "data/reference/uefa_secondary_matchdays_2026-27.json",
+          "requests_per_run": 4,
+          "raw_storage": "Private source-archive branch and diagnostics-reports branch"
+        }
       },
       "access_restrictions": [
-        "Only the seven checked competition slugs are configured; other competitions are rejected by the adapter.",
+        "The production adapter still allows only the seven previously qualified competition slugs; uefa.europa and uefa.europa.conf remain candidate-only and are not enabled for production collection.",
         "Postponed/cancelled/suspended/delayed status values have not yet been observed in a real event sample.",
         "The first natural scheduled seven-competition artifact must establish all 49 requests, unique event IDs, duplicate natural keys and a baseline before further promotion.",
-        "Bundesliga and UEFA Champions League validation is bounded to the published samples (8 and 9 fixtures respectively), not a full-season certification."
+        "The 36-fixture UEFA secondary sample is one future matchday only; it does not certify other rounds, seasons, or lifecycle transitions.",
+        "Bundesliga and UEFA Champions League validation is bounded to published samples (8 and 9 fixtures respectively), not a full-season certification."
       ],
       "freshness": {
-        "status": "LIVE_SAMPLE_MATCHES_OFFICIAL_IN_SEVEN_COMPETITIONS",
-        "evidence": "57 fixtures across Premier League (10), Ligue 1 (5), Primeira Liga (4), Spanish Segunda (11), Italian Serie B (10), Bundesliga (8) and UEFA Champions League (9) matched official ordered pairings and published kickoff instants."
+        "status": "Live sample matches official schedules in seven production competition slugs (57 fixtures) plus four candidate UEFA secondary matchdays (72/72 fixtures and kickoff instants).",
+        "evidence": "57 fixtures across Premier League (10), Ligue 1 (5), Primeira Liga (4), Spanish Segunda (11), Italian Serie B (10), Bundesliga (8) and UEFA Champions League (9) matched official ordered pairings and published kickoff instants. Candidate UEFA secondary probe: 36/36 ordered pairings and UTC kickoffs matched, all timeValid=true and scheduled; 2 raw responses retained. Expanded candidate probe run 45810026492: 72/72 ordered pairings and UTC kickoffs across four matchdays, all timeValid=true and scheduled; four raw responses retained."
       },
       "provenance": {
         "status": "SOURCE_EVENT_ID_AND_SCOREBOARD_URL_PRESERVED",
-        "evidence": "Adapter preserves ESPN event ID, league slug, request URL, UTC kickoff, team IDs, venue, status type and retrieval timestamp."
+        "evidence": "Adapter preserves ESPN event ID, league slug, request URL, UTC kickoff, team IDs, venue, status type and retrieval timestamp. Candidate UEFA secondary raw scoreboard payloads and SHA-256 hashes are archived under source-archive/espn/uefa-secondary/2026-12-10/; report is in diagnostics-reports. Four candidate UEFA secondary raw scoreboard payloads and SHA-256 hashes are archived under source-archive/espn/uefa-secondary/matchday-samples-2026-27/; report is in diagnostics-reports."
       },
       "model_use": {
         "training": "PERMITTED_PRIVATE_INTERNAL_USE",
@@ -537,7 +621,8 @@
         "Verify unique source event IDs and no duplicate natural fixture keys.",
         "Inspect the next daily artifact for additions, missing-from-window rows, kickoff changes, status changes and team-identity changes; missing rows are not cancellations.",
         "Verify real postponed, cancelled, suspended and delayed status semantics before claiming lifecycle coverage.",
-        "Expand official schedule validation before adding any further competition slug."
+        "Repeat Europa League and Conference League comparisons across additional matchdays and another season where available.",
+        "Only after repeat evidence should either candidate slug be added to the production adapter allowlist."
       ],
       "evidence_refs": [
         "config/source_controls.json",
@@ -552,7 +637,13 @@
         "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
         "https://ligaportugal.pt/backoffice/assets/Comunicado_Oficial_n_58_Marcacao_de_jogos_das_Jornadas_6_a_12_da_Liga_Portugal_Betclic_85394259b8.pdf",
         "https://products.bundesliga.com/fixtures",
-        "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase/"
+        "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase/",
+        "diagnostics/espn/uefa_secondary_2026-11-26_run_45808696307.json",
+        "data/reference/uefa_secondary_2026-12-10.json",
+        "https://www.uefa.com/uefaeuropaleague/news/02a8-2174cafa5bb6-82bbc20c9b92-1000--2026-27-europa-league-all-the-league-phase-fixtures-and-results/",
+        "https://www.uefa.com/uefaconferenceleague/news/02a8-2174cb200f25-b94693ddff4e-1000--2026-27-conference-league-league-phase-fixtures/",
+        "diagnostics/espn/uefa_secondary_samples_2026-11-26_run_45810026492.json",
+        "data/reference/uefa_secondary_matchdays_2026-27.json"
       ]
     },
     {

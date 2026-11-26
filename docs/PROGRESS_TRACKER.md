@@ -1645,3 +1645,14 @@ No model weights, last-ten window, 60/40 recency split or no-imputation policy c
 - Raw files and manifest are retained on `source-archive` at `openfootball/worldcup/2026/`; dated report: `diagnostics/openfootball-worldcup/worldcup_2026_2026-11-26_run_45806945583.json` on `diagnostics-reports`.
 - Source is now registered as `openfootball_worldcup_2026` with its own enabled quarantine switch and permission snapshot. It remains **CANDIDATE_ONLY** and is not in the production adapter allowlist. It is one OpenFootball source family, not independent corroboration for other OpenFootball feeds; no canonical ingestion, training or prediction is enabled.
 
+
+
+## 26 November 2026 — ESPN UEFA secondary competition candidate probe
+
+- The expanded four-matchday ESPN probe run [#45810026492](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/45810026492) passed against UEFA's official 2026/27 schedules.
+- Exactly four date-scoped ESPN requests returned HTTP 200 and 72 events: Europa League Matchdays 6 and 7 (36 fixtures) plus Conference League Matchdays 5 and 6 (36 fixtures).
+- 72/72 ordered home/away pairings matched; 72/72 UTC kickoffs matched after converting UEFA CET; 72/72 had `timeValid=true` and `STATUS_SCHEDULED`/pre-match. Zero provider-only events, duplicate event IDs or duplicate natural keys.
+- Identity reconciliation used 14 normalized-exact pairings and 58 explicit competition-scoped ESPN display-name aliases. Raw provider team names/IDs remain preserved; no fuzzy matching or team-pair reversal.
+- Four raw JSON responses and hashes are retained at `source-archive/espn/uefa-secondary/matchday-samples-2026-27/`; report: `diagnostics/espn/uefa_secondary_samples_2026-11-26_run_45810026492.json` on `diagnostics-reports`.
+- Both slugs remain **CANDIDATE_ONLY** and are not in the production ESPN adapter allowlist. Four matchday snapshots do not establish full-season coverage or lifecycle transitions. No canonical ingestion, training or prediction is enabled.
+
