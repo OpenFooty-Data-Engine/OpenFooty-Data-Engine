@@ -250,21 +250,23 @@ def audit_archive(
                 expected_result = "H" if home_goals > away_goals else "A" if away_goals > home_goals else "D"
                 if result != expected_result:
                     reasons.append("result_code_disagrees")
+            if not (row.get("ht_result") or "").strip():
+                missing_half_time_scores += 1
+            elif _score(row.get("ht_result", "")) is None:
+                reasons.append("malformed_half_time_score")
+
             if reasons:
                 score_conflict_count += 1
                 if len(score_conflicts) < 30:
                     score_conflicts.append(
-                        {"line": line_number, "league": league, "season": season, "home": home, "away": away, "reasons": reasons}
-                    )
-
-            if not (row.get("ht_result") or "").strip():
-                missing_half_time_scores += 1
-            elif _score(row.get("ht_result", "")) is None:
-                score_conflict_count += 1
-                if len(score_conflicts) < 30:
-                    score_conflicts.append(
-                        {"line": line_number, "league": league, "season": season, "home": home, "away": away,
-                         "reasons": ["malformed_half_time_score"]}
+                        {
+                            "line": line_number,
+                            "league": league,
+                            "season": season,
+                            "home": home,
+                            "away": away,
+                            "reasons": reasons,
+                        }
                     )
 
             goal_times, malformed = _goal_times(row.get("all_goal_times", ""))
