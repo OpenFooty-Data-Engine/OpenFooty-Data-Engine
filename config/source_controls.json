@@ -1663,6 +1663,153 @@
         "training": false,
         "prediction": false
       }
+    },
+    "datasportsapi": {
+      "enabled": true,
+      "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
+      "notes": "Free-tier qualification only. 100 requests/day and 10/minute are enforced with a 45-request local cap and 6.1-second spacing. Upcoming fixtures are probed through the UTC date summary endpoint. Keep observations quarantined until target coverage, identities, timestamps, lifecycle, pagination and independent official reconciliation pass.",
+      "status": "QUARANTINE_ONLY",
+      "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. Source switches gate new network retrieval; quality/readiness gates remain separate. Do not bypass technical access controls. Public redistribution and commercial use remain separate.",
+      "source_register": {
+        "source_family": "DataSportsAPI football REST API",
+        "publisher_operator": "DataSportsAPI",
+        "canonical_source_url": "https://datasportsapi.com/docs/fixtures/list/",
+        "data_categories": [
+          "fixtures",
+          "kickoff_timestamps",
+          "match_status",
+          "results"
+        ],
+        "competitions_covered": [
+          "OpenFooty 2026/27 target competition inventory; actual access to be measured"
+        ],
+        "access_method": "Owner-supplied free-tier API credential stored only as a GitHub Actions secret; bounded read-only qualification probe.",
+        "public_access_evidence": [
+          "https://datasportsapi.com/docs/fixtures/list/"
+        ],
+        "retrieval_date": null,
+        "reviewer": null,
+        "review_date": "2026-11-26",
+        "next_review_trigger": "Inspect raw qualification artifacts, quota headers, target competition mapping, fixture volume, native IDs, UTC timestamps, lifecycle states and official schedule/result reconciliation before any source promotion.",
+        "raw_evidence_location": null,
+        "retrieval_timestamp_utc": null,
+        "payload_sha256": null
+      },
+      "model_readiness": {
+        "training": false,
+        "prediction": false
+      },
+      "activity_permissions": {
+        "discovery": true,
+        "technical_evaluation": true,
+        "quarantine_retention": true,
+        "collection_retention": false,
+        "canonical_ingestion": false,
+        "analytics": false,
+        "training": false,
+        "evaluation": false,
+        "prediction": false,
+        "redistribution": false,
+        "commercial_use": false
+      }
+    },
+    "highlightly": {
+      "enabled": true,
+      "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
+      "notes": "Free-tier qualification only. The Basic plan advertises 100 requests/day; this workflow uses a 45-request local cap. The matches endpoint may paginate and may report that some results are hidden on the Free plan. Preserve plan messages and do not infer complete coverage from returned rows.",
+      "status": "QUARANTINE_ONLY",
+      "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. Source switches gate new network retrieval; quality/readiness gates remain separate. Do not bypass technical access controls. Public redistribution and commercial use remain separate.",
+      "source_register": {
+        "source_family": "Highlightly football REST API",
+        "publisher_operator": "Highlightly",
+        "canonical_source_url": "https://highlightly.net/football-api/documentation/",
+        "data_categories": [
+          "fixtures",
+          "kickoff_timestamps",
+          "match_status",
+          "results"
+        ],
+        "competitions_covered": [
+          "OpenFooty 2026/27 target competition inventory; actual access to be measured"
+        ],
+        "access_method": "Owner-supplied free-tier API credential stored only as a GitHub Actions secret; bounded read-only qualification probe.",
+        "public_access_evidence": [
+          "https://highlightly.net/football-api/documentation/"
+        ],
+        "retrieval_date": null,
+        "reviewer": null,
+        "review_date": "2026-11-26",
+        "next_review_trigger": "Inspect raw qualification artifacts, quota headers, target competition mapping, fixture volume, native IDs, UTC timestamps, lifecycle states and official schedule/result reconciliation before any source promotion.",
+        "raw_evidence_location": null,
+        "retrieval_timestamp_utc": null,
+        "payload_sha256": null
+      },
+      "model_readiness": {
+        "training": false,
+        "prediction": false
+      },
+      "activity_permissions": {
+        "discovery": true,
+        "technical_evaluation": true,
+        "quarantine_retention": true,
+        "collection_retention": false,
+        "canonical_ingestion": false,
+        "analytics": false,
+        "training": false,
+        "evaluation": false,
+        "prediction": false,
+        "redistribution": false,
+        "commercial_use": false
+      }
+    },
+    "football-data-org": {
+      "enabled": true,
+      "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
+      "notes": "Free-tier qualification only. Free plan covers up to 12 competitions and 10 calls/minute. The token is supplied by the owner through GitHub Actions secrets. The qualification probe checks the catalogue and a bounded 21-day match window; no paid features are requested.",
+      "status": "QUARANTINE_ONLY",
+      "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. Source switches gate new network retrieval; quality/readiness gates remain separate. Do not bypass technical access controls. Public redistribution and commercial use remain separate.",
+      "source_register": {
+        "source_family": "football-data.org football REST API",
+        "publisher_operator": "football-data.org",
+        "canonical_source_url": "https://www.football-data.org/documentation/api",
+        "data_categories": [
+          "fixtures",
+          "kickoff_timestamps",
+          "match_status",
+          "results"
+        ],
+        "competitions_covered": [
+          "OpenFooty 2026/27 target competition inventory; actual access to be measured"
+        ],
+        "access_method": "Owner-supplied free-tier API credential stored only as a GitHub Actions secret; bounded read-only qualification probe.",
+        "public_access_evidence": [
+          "https://www.football-data.org/documentation/api"
+        ],
+        "retrieval_date": null,
+        "reviewer": null,
+        "review_date": "2026-11-26",
+        "next_review_trigger": "Inspect raw qualification artifacts, quota headers, target competition mapping, fixture volume, native IDs, UTC timestamps, lifecycle states and official schedule/result reconciliation before any source promotion.",
+        "raw_evidence_location": null,
+        "retrieval_timestamp_utc": null,
+        "payload_sha256": null
+      },
+      "model_readiness": {
+        "training": false,
+        "prediction": false
+      },
+      "activity_permissions": {
+        "discovery": true,
+        "technical_evaluation": true,
+        "quarantine_retention": true,
+        "collection_retention": false,
+        "canonical_ingestion": false,
+        "analytics": false,
+        "training": false,
+        "evaluation": false,
+        "prediction": false,
+        "redistribution": false,
+        "commercial_use": false
+      }
     }
   },
   "global": {

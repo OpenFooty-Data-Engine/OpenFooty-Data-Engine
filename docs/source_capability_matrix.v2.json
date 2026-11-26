@@ -4,7 +4,7 @@
   "title": "OpenFooty source capability and activity permission matrix v2",
   "generated_at_utc": "2026-11-26",
   "baseline_ref": "main",
-  "baseline_commit": "1a6f11af232ffb1599e27754e9bff0ccf19e480a",
+  "baseline_commit": "16c9b9a32e6c19f4f2503a0ca84bdff7d3b882e6",
   "purpose": "Separate advertised capabilities from observed evidence, implementation state, access restrictions, freshness, provenance and record-level quality. Public accessibility = blanket permission for intended private internal project use; source switches gate network retrieval only, while lifecycle labels and model_readiness are informational.",
   "interpretation": {
     "advertised": "Capability described by the source or its documentation; not independently proven.",
@@ -403,6 +403,81 @@
       ]
     },
     {
+      "source_id": "datasportsapi",
+      "source_type": "football_fixture_summary_api",
+      "advertised_capabilities": [
+        "football fixtures",
+        "UTC kickoff timestamps",
+        "match lifecycle/status",
+        "completed scores",
+        "league and team IDs"
+      ],
+      "observed_evidence": {
+        "qualification_status": "NOT_YET_RUN",
+        "live_requests": "NOT_YET_PERFORMED",
+        "free_tier_documentation": {
+          "daily_quota": 100,
+          "requests_per_minute": 10,
+          "fixture_summary_endpoint": "/v2/fixtures/summary"
+        },
+        "retrieval_date": "2026-11-26"
+      },
+      "implementation": {
+        "adapter": "src/openfooty/free_tier_provider_qualification.py",
+        "qualification": "Bounded 21-day fixture-summary probe with cursor pagination, 45-request cap and 6.1-second request spacing.",
+        "canonical_ingestion": false,
+        "status": "IMPLEMENTED_NOT_LIVE_QUALIFIED"
+      },
+      "access_restrictions": [
+        "Respect documented 100 requests/day and 10 requests/minute limits; no retries around 401/403/429.",
+        "Terms permit use in own products and analysis but prohibit raw feed resale; public redistribution and commercial deployment require separate review.",
+        "All records remain quarantined until fixture identity, UTC time, lifecycle, freshness and official reconciliation pass."
+      ],
+      "freshness": {
+        "status": "NOT_YET_MEASURED"
+      },
+      "provenance": {
+        "status": "PUBLISHER_DOCUMENTATION_REVIEWED; LIVE_RESPONSES_NOT_YET_CAPTURED"
+      },
+      "model_use": {
+        "training": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "evaluation": "PERMITTED_INTERNAL_EVALUATION",
+        "prediction": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "reason": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. Source switches gate new network retrieval; quality/readiness gates remain separate. Do not bypass technical access controls. Public redistribution and commercial use remain separate."
+      },
+      "next_evidence": [
+        "Run the bounded 2026/27 21-day probe using the owner-supplied GitHub Actions secret.",
+        "Measure target competition coverage, daily fixture volume, cursor completeness, native fixture/league/team IDs and UTC kickoff validity.",
+        "Reconcile at least 30 upcoming fixtures across five competitions and 30 completed scores with official sources.",
+        "Verify unique contribution against ESPN and Football Charts; exclude duplicates and unresolved identity/time rows from the 90/day target."
+      ],
+      "evidence_refs": [
+        "https://datasportsapi.com/docs/fixtures/list/",
+        "https://datasportsapi.com/docs/fixtures/summary/",
+        "https://datasportsapi.com/docs/limits/",
+        "https://datasportsapi.com/terms"
+      ],
+      "control": {
+        "enabled": true,
+        "status": "QUARANTINE_ONLY",
+        "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
+        "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. Source switches gate new network retrieval; quality/readiness gates remain separate. Do not bypass technical access controls. Public redistribution and commercial use remain separate.",
+        "activity_permissions": {
+          "discovery": true,
+          "technical_evaluation": true,
+          "quarantine_retention": true,
+          "collection_retention": false,
+          "canonical_ingestion": false,
+          "analytics": false,
+          "training": false,
+          "evaluation": false,
+          "prediction": false,
+          "redistribution": false,
+          "commercial_use": false
+        }
+      }
+    },
+    {
       "source_id": "espn",
       "source_type": "public_scoreboard_api",
       "control": {
@@ -759,6 +834,107 @@
       ]
     },
     {
+      "source_id": "football-charts-free-api",
+      "source_type": "public_fixture_api",
+      "control": {
+        "enabled": true,
+        "status": "QUARANTINE_ONLY",
+        "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_RESEARCH_ONLY",
+        "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal research and quarantine retention. Provider free-tier terms are personal/research only; public apps/sites/bots/channels used by other people require the commercial plan. This source is not approved for public production, redistribution or commercial use under the free tier. Do not use provider model probabilities. No canonical ingestion, analytics, training or prediction is enabled.",
+        "activity_permissions": {
+          "discovery": true,
+          "technical_evaluation": true,
+          "quarantine_retention": true,
+          "collection_retention": false,
+          "canonical_ingestion": false,
+          "analytics": false,
+          "training": false,
+          "evaluation": false,
+          "prediction": false,
+          "redistribution": false,
+          "commercial_use": false
+        }
+      },
+      "advertised_capabilities": [
+        "upcoming_fixtures",
+        "match_date",
+        "source_time",
+        "match_status",
+        "league_catalogue",
+        "season_availability",
+        "provider_model_probabilities"
+      ],
+      "observed_evidence": {
+        "catalogue_run_id": "45752628502",
+        "catalogue_report": "diagnostics/football-charts/api_discovery_2026-11-26_run_45752628502.json",
+        "catalogue_records": 98,
+        "catalogue_countries": 44,
+        "exact_domestic_target_mappings": 15,
+        "current_season_targets": 15,
+        "previous_season_targets": 15,
+        "ambiguous_target_mappings": 0,
+        "missing_targets": [
+          "UEFA Champions League",
+          "UEFA Europa League",
+          "UEFA Conference League",
+          "FIFA World Cup",
+          "Africa Cup of Nations"
+        ],
+        "fixture_observations": "No fixture endpoint observations collected yet; first natural scheduled probe pending."
+      },
+      "implementation": {
+        "canonical_ingestion": false,
+        "adapter": "src/openfooty/football_charts_fixture_probe.py",
+        "qualification": "Scheduled daily quarantine-only probe; no canonical fixture mapping or model use.",
+        "storage": "Private source-archive branch and diagnostics-reports branch.",
+        "status": "SCHEDULED_QUARANTINE_PROBE",
+        "workflow": ".github/workflows/football_charts_fixture_quarantine.yml",
+        "schedule_utc": "06:15 daily",
+        "requests_per_run": 15,
+        "inter_request_delay_seconds": 4,
+        "retries": 0
+      },
+      "access_restrictions": [
+        "No-key REST limit: 25 requests/day per IP and 20 requests/minute; collector uses at most 15 calls/day.",
+        "Free tier is personal/research only; not approved for public apps, sites, bots or channels.",
+        "No player data or free per-match xG/shots/passes/possession/cards; advanced per-match statistics require paid access.",
+        "Fixture endpoint has no verified kickoff timezone or kickoff_utc; do not infer UTC.",
+        "Provider model probabilities are not used."
+      ],
+      "freshness": {
+        "status": "Catalogue current-season and previous-season availability verified on 2026-11-26; fixture freshness pending first scheduled run.",
+        "provider_refresh_utc": "Approximately 06:00 UTC",
+        "collector_schedule_utc": "06:15 UTC daily",
+        "fixture_horizon": "A few days ahead according to provider description; exact observed horizon pending."
+      },
+      "provenance": {
+        "status": "Public provider API and OpenAPI schema archived; per-fixture upstream origin has not been independently established.",
+        "api_base": "https://api.football-charts.com/api/v1",
+        "catalogue_sha256": "e6d71a79acecf2de00a64f3fb924d3417251101d0a4840d3b1d4126a2e4d8242",
+        "openapi_sha256": "9e8b88c1b641f0d851cc8bfa5c51e2ecb39e8b1f9b12f19f4e4ed6a2c1eebc63",
+        "raw_catalogue_location": "source-archive/football-charts/api-discovery/2026-11-26/"
+      },
+      "model_use": {
+        "training": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "evaluation": "PERMITTED_INTERNAL_EVALUATION",
+        "prediction": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "reason": "Public accessibility grants private internal use permission under the project policy and the provider free tier permits personal/research use. This is permission only: source status remains QUARANTINE_ONLY, model_readiness is false, canonical ingestion is false, and no training or prediction operation is enabled until the data qualification gates pass. Provider model probabilities are excluded."
+      },
+      "next_evidence": [
+        "First natural scheduled fixture probe and actual seven-calendar-date fixture counts.",
+        "Strict 90-fixtures-per-source-calendar-date threshold and separate seven-day pool threshold.",
+        "Duplicate identity, lifecycle status, missing-field and freshness audits.",
+        "Independent official fixture and kickoff-time/timezone reconciliation before canonical fixture use.",
+        "Confirm whether private free-tier research use remains appropriate if app deployment scope changes."
+      ],
+      "evidence_refs": [
+        "https://www.football-charts.com/developers",
+        "https://api.football-charts.com/api/v1/openapi.json",
+        "diagnostics/football-charts/api_discovery_2026-11-26_run_45752628502.json",
+        "docs/FOOTBALL_CHARTS_FIXTURE_PROBE.md"
+      ]
+    },
+    {
       "source_id": "football-data-co-uk",
       "source_type": "website_and_downloadable_data",
       "control": {
@@ -878,6 +1054,266 @@
         "https://www.football-data.co.uk/mmz4281/2627/I2.csv",
         "https://www.football-data.co.uk/mmz4281/2627/F2.csv"
       ]
+    },
+    {
+      "source_id": "football-data-org",
+      "source_type": "football_fixture_results_api",
+      "advertised_capabilities": [
+        "competition catalogue",
+        "football fixtures and schedules",
+        "delayed scores and results",
+        "league tables",
+        "competition and match IDs"
+      ],
+      "observed_evidence": {
+        "qualification_status": "NOT_YET_RUN",
+        "live_requests": "NOT_YET_PERFORMED",
+        "free_tier_documentation": {
+          "monthly_price_eur": 0,
+          "competition_limit": 12,
+          "calls_per_minute": 10,
+          "fixtures": true,
+          "delayed_scores": true
+        },
+        "retrieval_date": "2026-11-26"
+      },
+      "implementation": {
+        "adapter": "src/openfooty/free_tier_provider_qualification.py",
+        "qualification": "Bounded competition catalogue and 21-day match-window probe; capped at three requests and throttled to 6.1 seconds.",
+        "canonical_ingestion": false,
+        "status": "IMPLEMENTED_NOT_LIVE_QUALIFIED"
+      },
+      "access_restrictions": [
+        "Free tier covers at most 12 competitions; cannot meet the 20-competition requirement alone.",
+        "Respect the documented 10 requests/minute limit; no retries around 401/403/429.",
+        "All records remain quarantined until fixture identity, UTC time, lifecycle, freshness and official reconciliation pass."
+      ],
+      "freshness": {
+        "status": "NOT_YET_MEASURED"
+      },
+      "provenance": {
+        "status": "PUBLISHER_DOCUMENTATION_REVIEWED; LIVE_RESPONSES_NOT_YET_CAPTURED"
+      },
+      "model_use": {
+        "training": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "evaluation": "PERMITTED_INTERNAL_EVALUATION",
+        "prediction": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "reason": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. Source switches gate new network retrieval; quality/readiness gates remain separate. Do not bypass technical access controls. Public redistribution and commercial use remain separate."
+      },
+      "next_evidence": [
+        "Run the bounded 2026/27 catalogue and 21-day match-window probe using FOOTBALL_DATA_API_TOKEN from GitHub Actions secrets.",
+        "Identify which of the 20 target competitions are actually accessible on the free tier; distinguish advertised from observed coverage.",
+        "Verify native competition/match/team IDs, UTC kickoff values, status semantics and match-list completeness.",
+        "Reconcile at least 30 upcoming fixtures across five competitions and 30 completed scores with official sources; measure unique contribution against ESPN and Football Charts."
+      ],
+      "evidence_refs": [
+        "https://www.football-data.org/pricing",
+        "https://www.football-data.org/documentation/quickstart",
+        "https://www.football-data.org/documentation/api",
+        "https://docs.football-data.org/general/v4/match.html"
+      ],
+      "control": {
+        "enabled": true,
+        "status": "QUARANTINE_ONLY",
+        "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
+        "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. Source switches gate new network retrieval; quality/readiness gates remain separate. Do not bypass technical access controls. Public redistribution and commercial use remain separate.",
+        "activity_permissions": {
+          "discovery": true,
+          "technical_evaluation": true,
+          "quarantine_retention": true,
+          "collection_retention": false,
+          "canonical_ingestion": false,
+          "analytics": false,
+          "training": false,
+          "evaluation": false,
+          "prediction": false,
+          "redistribution": false,
+          "commercial_use": false
+        }
+      }
+    },
+    {
+      "source_id": "fpl",
+      "source_type": "official_public_api",
+      "control": {
+        "enabled": true,
+        "status": "QUARANTINE_ONLY",
+        "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
+        "approved_use_scope": "Public accessibility = blanket permission for private internal collection, retention, analytics, research, training, evaluation and prediction. This source is limited to private internal use; public redistribution and commercial use are separate decisions. Do not bypass technical access controls. Record-level freshness, completeness and feature-quality gates remain mandatory.",
+        "activity_permissions": {
+          "discovery": true,
+          "technical_evaluation": true,
+          "quarantine_retention": true,
+          "collection_retention": true,
+          "canonical_ingestion": false,
+          "analytics": true,
+          "training": true,
+          "evaluation": true,
+          "prediction": true,
+          "redistribution": false,
+          "commercial_use": false
+        }
+      },
+      "advertised_capabilities": [
+        "player_ids",
+        "team_ids",
+        "position_type",
+        "availability_status",
+        "chance_of_playing",
+        "news_added_timestamps",
+        "season_minutes",
+        "season_starts"
+      ],
+      "observed_evidence": {
+        "audit_date": "2026-11-25",
+        "endpoint": "https://fantasy.premierleague.com/api/bootstrap-static/",
+        "retrieval_run_id": 45640394674,
+        "aggregate_artifact_id": 15035317065,
+        "retrieved_at_utc": "2026-11-25T15:01:17Z",
+        "teams": 20,
+        "player_records": 674,
+        "unique_player_ids": 674,
+        "status_counts": {
+          "a": 481,
+          "d": 14,
+          "i": 67,
+          "s": 5,
+          "n": 1,
+          "u": 106
+        },
+        "records_with_news_added_timestamp": 390,
+        "records_missing_news_added_timestamp": 284,
+        "future_news_added_timestamps": 0,
+        "unknown_status_codes": {},
+        "limitations": [
+          "Only one live snapshot has been audited; repeated prospective stability is not yet proven.",
+          "The FPL status field is not an independently verified injury report and may include selection/non-selection semantics.",
+          "No official Premier League injury-news publication comparison has been completed.",
+          "Season-to-date minutes and starts are not last-ten player-importance measures.",
+          "Coverage is Premier League only."
+        ]
+      },
+      "implementation": {
+        "adapter": "src/openfooty/adapters/fpl_availability.py",
+        "workflow": ".github/workflows/collect-fpl-availability.yml",
+        "canonical_ingestion": false,
+        "collection": "Daily minimal-field snapshot to a dedicated private archive branch; aggregate-only workflow diagnostics.",
+        "status": "PENDING_FIRST_SCHEDULED_SNAPSHOT"
+      },
+      "access_restrictions": [
+        "Anonymous public bootstrap-static endpoint only; no login, key or access-control bypass.",
+        "Persist only player ID, team ID/name, position type, status, chance values, news_added timestamp, season minutes and starts.",
+        "Exclude player names, free-text news, birth dates, prices, fantasy points, ownership, transfers, photos and raw provider payloads.",
+        "Missing timestamps/chances/minutes/starts remain missing; unknown status codes remain visible.",
+        "Private internal use only; no public redistribution or commercial use."
+      ],
+      "freshness": {
+        "status": "ONE_LIVE_SNAPSHOT_VERIFIED; DAILY_PRIVATE_ARCHIVE_PENDING",
+        "evidence": "Audit run 45640394674 retrieved 20 teams and 674 unique player IDs at 2026-11-25T15:01:17Z; 284 records lacked news_added and 0 were future-dated."
+      },
+      "provenance": {
+        "status": "OFFICIAL_FPL_PUBLIC_API; SOURCE_LINEAGE_DIRECT_TO_PUBLISHER",
+        "evidence": "Public anonymous bootstrap-static endpoint operated by Fantasy Premier League / Premier League. No third-party mirror is used."
+      },
+      "model_use": {
+        "training": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "evaluation": "PERMITTED_INTERNAL_EVALUATION",
+        "prediction": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "reason": "Public accessibility = blanket permission for private internal use. This is permission only; record-level freshness, completeness and validated player-impact features determine actual model eligibility. The 5% player-availability component is not activated."
+      },
+      "next_evidence": [
+        "Verify first scheduled minimal-field snapshot and private archive branch write.",
+        "Compare status changes with official Premier League injury-news publications.",
+        "Measure update freshness and missing-news timestamp rates across repeated snapshots.",
+        "Validate player/team identity and season-minute/start semantics.",
+        "Design a defensible team-impact aggregation using player importance; do not use season totals as a last-ten proxy.",
+        "Keep player availability out of prediction inputs until feature and temporal gates pass."
+      ],
+      "evidence_refs": [
+        "https://fantasy.premierleague.com/api/bootstrap-static/",
+        "https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/45640394674",
+        "https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/issues/673",
+        "https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/682"
+      ]
+    },
+    {
+      "source_id": "highlightly",
+      "source_type": "football_fixture_api",
+      "advertised_capabilities": [
+        "football fixtures",
+        "live scores",
+        "match lifecycle/status",
+        "match statistics",
+        "lineups",
+        "player data",
+        "league and team IDs"
+      ],
+      "observed_evidence": {
+        "qualification_status": "NOT_YET_RUN",
+        "live_requests": "NOT_YET_PERFORMED",
+        "free_tier_documentation": {
+          "daily_quota": 100,
+          "football_coverage_advertised": "950+ leagues",
+          "matches_endpoint": "/matches",
+          "pagination": "limit/offset",
+          "plan_metadata": "response includes plan.tier and plan.message"
+        },
+        "retrieval_date": "2026-11-26"
+      },
+      "implementation": {
+        "adapter": "src/openfooty/free_tier_provider_qualification.py",
+        "qualification": "Bounded 21-day date-filtered matches probe with pagination, 45-request cap and raw response hashes.",
+        "canonical_ingestion": false,
+        "status": "IMPLEMENTED_NOT_LIVE_QUALIFIED"
+      },
+      "access_restrictions": [
+        "Free-tier responses may hide some results; preserve plan metadata and do not infer completeness from a successful response.",
+        "Respect the documented 100 requests/day quota; local qualification cap is 45 requests.",
+        "All records remain quarantined until fixture identity, UTC time, lifecycle, freshness and official reconciliation pass."
+      ],
+      "freshness": {
+        "status": "NOT_YET_MEASURED"
+      },
+      "provenance": {
+        "status": "PUBLISHER_DOCUMENTATION_REVIEWED; LIVE_RESPONSES_NOT_YET_CAPTURED"
+      },
+      "model_use": {
+        "training": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "evaluation": "PERMITTED_INTERNAL_EVALUATION",
+        "prediction": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "reason": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. Source switches gate new network retrieval; quality/readiness gates remain separate. Do not bypass technical access controls. Public redistribution and commercial use remain separate."
+      },
+      "next_evidence": [
+        "Run the bounded 2026/27 21-day probe using HIGHLIGHTLY_API_KEY from GitHub Actions secrets.",
+        "Record observed plan tier, plan messages, quota headers and pagination completeness.",
+        "Measure target competition coverage, daily fixture volume, native IDs, kickoff UTC validity and lifecycle statuses.",
+        "Reconcile at least 30 upcoming fixtures across five competitions and 30 completed scores with official sources; compare unique contribution against ESPN and Football Charts."
+      ],
+      "evidence_refs": [
+        "https://highlightly.net/football-api/documentation/",
+        "https://highlightly.net/football-api/documentation/matches/",
+        "https://highlightly.net/football-api/documentation/getting-started/pagination/",
+        "https://highlightly.net/football-api/"
+      ],
+      "control": {
+        "enabled": true,
+        "status": "QUARANTINE_ONLY",
+        "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
+        "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. Source switches gate new network retrieval; quality/readiness gates remain separate. Do not bypass technical access controls. Public redistribution and commercial use remain separate.",
+        "activity_permissions": {
+          "discovery": true,
+          "technical_evaluation": true,
+          "quarantine_retention": true,
+          "collection_retention": false,
+          "canonical_ingestion": false,
+          "analytics": false,
+          "training": false,
+          "evaluation": false,
+          "prediction": false,
+          "redistribution": false,
+          "commercial_use": false
+        }
+      }
     },
     {
       "source_id": "lega_b_serie_b",
@@ -2179,6 +2615,125 @@
       ]
     },
     {
+      "source_id": "openfootball_worldcup_2026",
+      "source_type": "public_domain_repository",
+      "control": {
+        "enabled": true,
+        "status": "QUARANTINE_ONLY",
+        "rights_status": "CC0_1_0_REPOSITORY_LICENSE_VERIFIED",
+        "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. This source is separately licensed CC0 1.0. Source switches gate new network retrieval only; they do not block offline use. Record-level quality and model qualification remain separate gates. Public redistribution and commercial deployment remain separate project decisions.",
+        "activity_permissions": {
+          "discovery": true,
+          "technical_evaluation": true,
+          "quarantine_retention": true,
+          "collection_retention": true,
+          "canonical_ingestion": true,
+          "analytics": true,
+          "training": true,
+          "evaluation": true,
+          "prediction": true,
+          "redistribution": false,
+          "commercial_use": false
+        }
+      },
+      "advertised_capabilities": [
+        "completed FIFA World Cup fixtures",
+        "completed match results",
+        "match numbers",
+        "teams",
+        "venues",
+        "kickoff times",
+        "half-time scores",
+        "extra-time flags",
+        "penalty shootout scores"
+      ],
+      "observed_evidence": {
+        "repository": "https://github.com/openfootball/worldcup",
+        "pinned_revision": "25260b1d629c74ade80b5724b0b7e21cd1104458",
+        "license": "CC0-1.0",
+        "retrieval_run": "45806945583",
+        "permanent_report": "diagnostics/openfootball-worldcup/worldcup_2026_2026-11-26_run_45806945583.json",
+        "source_archive": "source-archive:openfootball/worldcup/2026/",
+        "match_rows": 104,
+        "group_stage_rows": 72,
+        "knockout_rows": 32,
+        "team_count": 48,
+        "date_range": [
+          "2026-06-11",
+          "2026-07-19"
+        ],
+        "unique_match_keys": 104,
+        "duplicate_match_key_groups": 0,
+        "missing_or_invalid_scores": 0,
+        "knockout_match_numbers": "73-104, complete and unique",
+        "extra_time_matches": 9,
+        "penalty_shootout_matches": 4,
+        "official_selected_sample": {
+          "checked": 6,
+          "agreed": 6,
+          "scope": "Round of 32, round of 16, semi-final, bronze final and final"
+        },
+        "file_sha256": {
+          "group_stage": "508fffdd09d0f0d8daed38a8e2323120a8205cf4cfe8af5660b675cf49c413d3",
+          "knockout": "03631f10fff8a3a9c485d866c98fb099f8d2612e97a034c64c28c7d189dd5949",
+          "license": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673"
+        },
+        "decision": "CANDIDATE_ONLY"
+      },
+      "implementation": {
+        "canonical_ingestion": false,
+        "adapter": "src/openfooty/worldcup_2026_audit.py",
+        "qualification": "Pinned CC0 2026 tournament audit; candidate only; six selected official checks.",
+        "storage": "Private source-archive branch and diagnostics-reports branch.",
+        "status": "CANDIDATE_ONLY",
+        "workflow": ".github/workflows/audit_openfootball_worldcup_2026.yml",
+        "retrieval": "Pinned GitHub raw files; three GET requests per audit; source-control preflight required."
+      },
+      "access_restrictions": [
+        "Completed 2026 tournament edition only; not a future-fixture feed.",
+        "Six selected FIFA official checks are a bounded sample, not full 104-match validation.",
+        "OpenFootball is one source family; do not count other OpenFootball repositories as independent corroboration.",
+        "Preserve full-time/extra-time score and penalty-shootout score as separate fields."
+      ],
+      "freshness": {
+        "status": "Pinned 2026 edition complete; source files last changed 2026-08-11 and 2026-07-29.",
+        "provider_refresh_utc": "No live refresh; tournament is completed.",
+        "collection_schedule": "Manual/push-triggered pinned audit only."
+      },
+      "provenance": {
+        "status": "Pinned public GitHub source; CC0 1.0 verified; exact file hashes retained.",
+        "repository": "https://github.com/openfootball/worldcup",
+        "revision": "25260b1d629c74ade80b5724b0b7e21cd1104458",
+        "source_family": "openfootball",
+        "group_stage_sha256": "508fffdd09d0f0d8daed38a8e2323120a8205cf4cfe8af5660b675cf49c413d3",
+        "knockout_sha256": "03631f10fff8a3a9c485d866c98fb099f8d2612e97a034c64c28c7d189dd5949",
+        "license_sha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673",
+        "raw_evidence_location": "source-archive:openfootball/worldcup/2026/"
+      },
+      "model_use": {
+        "training": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "evaluation": "PERMITTED_INTERNAL_EVALUATION",
+        "prediction": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "reason": "Public accessibility grants private internal use under the project policy and the dataset is CC0 1.0. This is permission only: the source remains CANDIDATE_ONLY, no canonical ingestion is active, model readiness is false, and the selected official sample is not full tournament validation."
+      },
+      "next_evidence": [
+        "Expand independent FIFA official result checks across all knockout rounds and a stratified group-stage sample.",
+        "Complete full 104-match official schedule/result reconciliation if a reliable FIFA match-results table can be archived.",
+        "Keep the source family non-independent from other OpenFootball datasets.",
+        "Do not enable model use until competition-specific features and chronology are separately qualified."
+      ],
+      "evidence_refs": [
+        "https://github.com/openfootball/worldcup/tree/25260b1d629c74ade80b5724b0b7e21cd1104458/2026--canada-usa-mexico",
+        "https://github.com/openfootball/worldcup/blob/25260b1d629c74ade80b5724b0b7e21cd1104458/LICENSE.md",
+        "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/match-schedule-fixtures-results-teams-stadiums",
+        "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/germany-paraguay-review-highlights",
+        "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/switzerland-colombia-match-report-highlights",
+        "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/france-england-report-highlights-bronze-final",
+        "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/spain-argentina-final-report-highlights",
+        "diagnostics/openfootball-worldcup/worldcup_2026_2026-11-26_run_45806945583.json"
+      ]
+    },
+    {
       "source_id": "openligadb",
       "source_type": "independently_maintained_community_match_database",
       "control": {
@@ -2403,6 +2958,256 @@
       "evidence_refs": [
         "config/source_controls.json",
         "diagnostics/openfooty_cycle5_source_screen_2026-11-18.json"
+      ]
+    },
+    {
+      "source_id": "openplay_event_dataset",
+      "source_type": "historical_event_dataset",
+      "control": {
+        "enabled": false,
+        "status": "TECHNICAL_TEST_ONLY",
+        "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
+        "approved_use_scope": "Public accessibility = blanket permission for private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project-owner rule. Source lifecycle labels and activity-permission flags do not create private-use permission vetoes. Technical access controls must not be bypassed. This historical 2025/26 dataset is not a future-fixture feed. Record-level identity, completeness, event-score, freshness and leakage checks remain mandatory. Public redistribution and commercial use remain separate.",
+        "activity_permissions": {
+          "discovery": true,
+          "technical_evaluation": true,
+          "quarantine_retention": true,
+          "collection_retention": true,
+          "canonical_ingestion": true,
+          "analytics": true,
+          "training": true,
+          "evaluation": true,
+          "prediction": true,
+          "redistribution": false,
+          "commercial_use": false
+        }
+      },
+      "advertised_capabilities": [
+        "historical_matches",
+        "event_data",
+        "shot_data",
+        "shot_xg",
+        "player_match_stats",
+        "team_match_stats",
+        "lineups",
+        "formations",
+        "cards",
+        "competition_season_coverage"
+      ],
+      "observed_evidence": {
+        "qualification_date": "2026-11-24",
+        "coverage": {
+          "rows": 165,
+          "competitions": 22,
+          "in_scope_rows": 119,
+          "total_in_scope_matches": 26575,
+          "with_events": 26536,
+          "event_gaps_in_scope": 39,
+          "weighted_event_coverage_pct": 99.853,
+          "known_gaps_total": 1606,
+          "known_gaps_in_scope": 39,
+          "known_gaps_out_of_scope": 1567
+        },
+        "latest_major_league_seasons": [
+          {
+            "competition": "Premier League",
+            "season": "2025/26",
+            "matches": 380,
+            "events": 380,
+            "gaps": 0,
+            "data_issue_matches": 0
+          },
+          {
+            "competition": "La Liga",
+            "season": "2025/26",
+            "matches": 380,
+            "events": 380,
+            "gaps": 0,
+            "data_issue_matches": 0
+          },
+          {
+            "competition": "Bundesliga",
+            "season": "2025/26",
+            "matches": 306,
+            "events": 306,
+            "gaps": 0,
+            "data_issue_matches": 0
+          },
+          {
+            "competition": "Serie A",
+            "season": "2025/26",
+            "matches": 380,
+            "events": 380,
+            "gaps": 0,
+            "data_issue_matches": 0
+          },
+          {
+            "competition": "Ligue 1",
+            "season": "2025/26",
+            "matches": 306,
+            "events": 306,
+            "gaps": 0,
+            "data_issue_matches": 1
+          }
+        ],
+        "other_recent_competitions": [
+          {
+            "competition": "Africa Cup of Nations",
+            "season": "2025",
+            "matches": 52,
+            "events": 52,
+            "gaps": 0
+          },
+          {
+            "competition": "FIFA Club World Cup",
+            "season": "2025",
+            "matches": 63,
+            "events": 63,
+            "gaps": 0
+          },
+          {
+            "competition": "FIFA World Cup",
+            "season": "2026",
+            "matches": 104,
+            "events": 104,
+            "gaps": 0
+          }
+        ],
+        "data_issues": {
+          "rows": 69,
+          "unique_matches": 58,
+          "lineup_incomplete": 43,
+          "score_differs_from_events": 12,
+          "confirmed_event_score_mismatches": 11,
+          "false_positive_score_flags": 1,
+          "few_events": 14
+        },
+        "count_discrepancy": {
+          "coverage_and_readme_event_matches": 26536,
+          "release_description_and_dictionary_event_matches": 26547,
+          "difference": 11
+        },
+        "sample_critical_issues": [
+          {
+            "match": "Man City 4-1 Wolves",
+            "date": "2021-03-02",
+            "official_score": "4-1",
+            "event_score": "1-0"
+          },
+          {
+            "match": "Holstein Kiel 2-2 Bochum",
+            "date": "2025-02-09",
+            "official_score": "2-2",
+            "event_score": "0-0",
+            "event_count": 22,
+            "season_median_events": 1568
+          },
+          {
+            "match": "West Ham 0-1 Dinamo Zagreb",
+            "date": "2021-12-09",
+            "official_score": "0-1",
+            "event_score": "0-0",
+            "event_count": 9,
+            "season_median_events": 1604
+          }
+        ],
+        "data_dictionary_counts": {
+          "events": "41.6 million",
+          "shots": 669404,
+          "player_match_stats": 775994,
+          "team_match_stats": 53094,
+          "lineups": 1068162,
+          "formations": 245468,
+          "cards": 115499,
+          "teams": 422,
+          "players": 20782
+        },
+        "raw_parquet_downloaded": true,
+        "checksums_verified": "Selected assets only: matches.parquet, data_issues.csv, checksums.json, SHA256SUMS.txt and eight affected event files; not the full release.",
+        "score_reconciliation": {
+          "date": "2026-11-24",
+          "checked_rows": 12,
+          "official_results_verified": 12,
+          "confirmed_event_score_mismatches": 11,
+          "false_positive_issue_flags": 1,
+          "false_positive_match_id": "1834511",
+          "false_positive_official_result": "1-1",
+          "false_positive_reported_event_score": "1-1",
+          "false_positive_data_issues_detail": "official 0-2, events 1-1",
+          "evidence_file": "diagnostics/openplay_event_score_reconciliation_2026-11-24.json",
+          "raw_parquet_event_files_inspected": true,
+          "raw_parquet_audit_run_id": "45698905229",
+          "raw_parquet_audit_artifact_id": "15062620503",
+          "match_table_official_scores_matching_independent_evidence": 11,
+          "event_scores_matching_independent_official": 1
+        },
+        "raw_parquet_audit": {
+          "date": "2026-11-25",
+          "workflow_run_id": "45698905229",
+          "artifact_id": "15062620503",
+          "issue_rows_inspected": 12,
+          "event_files_hash_verified": 8,
+          "match_rows_found": 12,
+          "match_identity_matches": 12,
+          "event_row_counts_match_match_table": 12,
+          "goal_event_counts_match_match_table": 12,
+          "independent_official_scores_matching_match_table": 11,
+          "event_scores_matching_independent_official": 1,
+          "source_consistency_pass": false,
+          "false_positive_match_id": "1834511",
+          "false_positive_official_result": "1-1",
+          "false_positive_match_table_score": "0-2",
+          "false_positive_event_score": "1-1",
+          "confirmed_event_score_mismatches": 11,
+          "raw_observations_modified": false,
+          "canonical_ingestion": false,
+          "training": false,
+          "prediction": false
+        }
+      },
+      "implementation": {
+        "adapter": "Bounded OpenPlay release-integrity and raw event-payload audit tooling; no production feature adapter enabled.",
+        "qualification": "Selected release assets hash-verified; 12 score/event discrepancy rows reconciled against match and event Parquet payloads; source consistency remains failed for known data issues.",
+        "canonical_ingestion": false,
+        "status": "TECHNICAL_TEST_ONLY"
+      },
+      "access_restrictions": [
+        "No Parquet data file was downloaded; no full-file hash or schema validation performed.",
+        "The separate checksums.json and SHA256SUMS.txt assets were not retrieved in this pass.",
+        "39 in-scope matches lack event data; 58 unique matches carry one or more data-issue flags.",
+        "Of 12 score-difference flags, 11 are corroborated as event-score discrepancies; one Union Berlin–Bochum flag is false positive because the official result and reported event score are 1-1."
+      ],
+      "freshness": {
+        "status": "HISTORICAL_2025_26_SNAPSHOT_NO_2026_27_LIVE_FEED",
+        "evidence": "Five major leagues have 100% event coverage for 2025/26. No 2026/27 live fixture feed is established."
+      },
+      "provenance": {
+        "status": "PUBLIC_RELEASE_WITH_PUBLISHER_DECLARED_CC_BY_4_0",
+        "evidence": "Release README declares CC BY 4.0 and attribution. Underlying upstream match-page lineage is not fully identified. Private internal use is permitted by project policy; public redistribution/commercial use remain separate."
+      },
+      "model_use": {
+        "training": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "evaluation": "PERMITTED_INTERNAL_EVALUATION",
+        "prediction": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "reason": "Public-access project rule grants private internal use. Source remains TECHNICAL_TEST_ONLY and disabled for automated retrieval until Parquet integrity and record-level quality checks pass."
+      },
+      "next_evidence": [
+        "Verify the remaining release assets and full dataset counts; selected-file hashes do not establish whole-release integrity",
+        "Implement record-level filters for all 69 data-issue rows and 39 in-scope event gaps",
+        "Resolve the 26,536 versus 26,547 event-match count discrepancy",
+        "Validate event ID collisions, own-goal semantics, lineup completeness and event-derived feature families",
+        "Keep the 11 confirmed event-score mismatches excluded from event-derived goal features and quarantine the Union Berlin–Bochum match-table score"
+      ],
+      "evidence_refs": [
+        "https://github.com/nlbair/openplay",
+        "https://github.com/nlbair/openplay/releases/tag/data-v0.1.0",
+        "https://github.com/nlbair/openplay/releases/download/data-v0.1.0/coverage.csv",
+        "https://github.com/nlbair/openplay/releases/download/data-v0.1.0/known_gaps.csv",
+        "https://github.com/nlbair/openplay/releases/download/data-v0.1.0/data_issues.csv",
+        "https://raw.githubusercontent.com/nlbair/openplay/main/DATA_DICTIONARY.md",
+        "https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/45698905229",
+        "diagnostics/openplay_event_payload_audit_2026-11-25.json",
+        "diagnostics/openplay_event_payload_audit_2026-11-25.md"
       ]
     },
     {
@@ -3247,6 +4052,133 @@
       ]
     },
     {
+      "source_id": "strikerapi",
+      "source_type": "credentialed_free_tier_aggregator_api",
+      "control": {
+        "enabled": true,
+        "status": "QUARANTINE_ONLY",
+        "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
+        "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. No per-source lifecycle or permission label blocks private use. Source switches gate new network retrieval only; record-level identity, freshness, completeness, lifecycle, leakage and feature-quality checks determine usable data. Do not bypass authentication or technical access controls. Public redistribution and commercial use remain separate.",
+        "activity_permissions": {
+          "discovery": true,
+          "technical_evaluation": true,
+          "quarantine_retention": true,
+          "collection_retention": true,
+          "canonical_ingestion": true,
+          "analytics": true,
+          "training": true,
+          "evaluation": true,
+          "prediction": true,
+          "redistribution": false,
+          "commercial_use": false
+        }
+      },
+      "advertised_capabilities": [
+        "fixtures",
+        "results",
+        "lineups",
+        "player_match_statistics",
+        "team_match_statistics",
+        "match_events",
+        "shots",
+        "shot_locations",
+        "xg",
+        "standings",
+        "ratings"
+      ],
+      "observed_evidence": {
+        "qualification_date": "2026-11-25",
+        "documentation_reviewed": [
+          "https://strikerapi.com/docs/list-games",
+          "https://strikerapi.com/docs/atlas",
+          "https://strikerapi.com/docs/timing-and-rights"
+        ],
+        "free_tier_monthly_credits": 500,
+        "credit_card_required": false,
+        "list_games_credits_per_request": 2,
+        "target_competition_overlap_count": 12,
+        "target_competitions": [
+          "Premier League",
+          "Championship",
+          "La Liga",
+          "Serie A",
+          "Bundesliga",
+          "Ligue 1",
+          "UEFA Champions League",
+          "UEFA Europa League",
+          "UEFA Conference League",
+          "Eredivisie",
+          "Primeira Liga",
+          "Scottish Premiership"
+        ],
+        "provider_documentation_claims_fixtures_results": "available",
+        "provider_documentation_claims_lineups_box_scores": "partial",
+        "provider_documentation_claims_match_events": "partial",
+        "upstream_record_lineage_disclosed": false,
+        "record_revision_history_available": false,
+        "live_api_requests": 0,
+        "account_or_api_key_created": false,
+        "pr_number": 693,
+        "merge_commit_sha": "187c55e92efdff97975bbe97447feeda60554545",
+        "ci_run_id": 45677216713,
+        "pytest_passed": 878,
+        "ruff_passed": true
+      },
+      "implementation": {
+        "adapter": "src/openfooty/adapters/strikerapi.py",
+        "workflow": ".github/workflows/strikerapi-free-tier-qualification.yml",
+        "tests": "tests/test_strikerapi_adapter.py",
+        "storage": "Qualification artifact with raw response pages and SHA-256 hashes; no canonical writes",
+        "manual_only": true,
+        "expected_initial_credits_before_pagination": 48,
+        "monthly_credit_cap": 500,
+        "per_run_credit_cap": 200,
+        "canonical_ingestion": false,
+        "status": "MERGED_CI_PASS_LIVE_CREDENTIAL_PENDING",
+        "pr_url": "https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/693",
+        "merge_commit_sha": "187c55e92efdff97975bbe97447feeda60554545"
+      },
+      "access_restrictions": [
+        "API key required in STRIKERAPI_API_KEY GitHub Actions secret; never commit or print it.",
+        "No paid plan, wallet or credit purchase.",
+        "No scheduled collection; manual workflow only.",
+        "Provider is an aggregator and is not counted as independent corroboration because per-record upstream lineage is undisclosed.",
+        "Lineups, box scores, match events and statistics are partial according to the provider atlas; qualify fields per competition.",
+        "No canonical ingestion, training or prediction until record-level checks pass."
+      ],
+      "freshness": {
+        "status": "DOCUMENTATION_ONLY_LIVE_SAMPLE_PENDING",
+        "evidence": "Provider changelog shows daily refresh for the Premier League; first OpenFooty retrieval and cross-competition freshness measurement are pending."
+      },
+      "provenance": {
+        "status": "AGGREGATOR_UPSTREAM_LINEAGE_UNDISCLOSED",
+        "evidence": "Provider says it combines public sources and archives with its own models but does not publish a source list per dataset."
+      },
+      "model_use": {
+        "training": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "evaluation": "PERMITTED_INTERNAL_EVALUATION",
+        "prediction": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "reason": "Project public-accessibility rule covers private internal use; actual feature eligibility remains subject to record-level identity, freshness, completeness and leakage checks."
+      },
+      "next_evidence": [
+        "Add STRIKERAPI_API_KEY as a GitHub Actions secret; do not place it in source code or chat.",
+        "Run one bounded 30-day results / 30-day fixtures qualification and inspect raw page hashes, pagination and monthly ledger.",
+        "Reconcile ordered pairings, kickoff instants and scores against official schedules/results; compute exact denominators by competition.",
+        "Inspect daily freshness and mutable-record behavior; preserve every retrieval payload for historical comparison.",
+        "Only after fixture/result acceptance, qualify detailed match statistics, lineups, events, shots and xG separately by competition and field."
+      ],
+      "evidence_refs": [
+        "config/source_controls.json",
+        "src/openfooty/adapters/strikerapi.py",
+        "tests/test_strikerapi_adapter.py",
+        ".github/workflows/strikerapi-free-tier-qualification.yml",
+        "docs/STRIKERAPI_FREE_TIER_QUALIFICATION.md",
+        "https://strikerapi.com/docs/list-games",
+        "https://strikerapi.com/docs/atlas",
+        "https://strikerapi.com/docs/timing-and-rights"
+      ]
+    },
+    {
       "source_id": "thesportsdb",
       "source_type": "community_sports_data_api",
       "control": {
@@ -3679,707 +4611,6 @@
       ]
     },
     {
-      "source_id": "openplay_event_dataset",
-      "source_type": "historical_event_dataset",
-      "control": {
-        "enabled": false,
-        "status": "TECHNICAL_TEST_ONLY",
-        "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
-        "approved_use_scope": "Public accessibility = blanket permission for private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project-owner rule. Source lifecycle labels and activity-permission flags do not create private-use permission vetoes. Technical access controls must not be bypassed. This historical 2025/26 dataset is not a future-fixture feed. Record-level identity, completeness, event-score, freshness and leakage checks remain mandatory. Public redistribution and commercial use remain separate.",
-        "activity_permissions": {
-          "discovery": true,
-          "technical_evaluation": true,
-          "quarantine_retention": true,
-          "collection_retention": true,
-          "canonical_ingestion": true,
-          "analytics": true,
-          "training": true,
-          "evaluation": true,
-          "prediction": true,
-          "redistribution": false,
-          "commercial_use": false
-        }
-      },
-      "advertised_capabilities": [
-        "historical_matches",
-        "event_data",
-        "shot_data",
-        "shot_xg",
-        "player_match_stats",
-        "team_match_stats",
-        "lineups",
-        "formations",
-        "cards",
-        "competition_season_coverage"
-      ],
-      "observed_evidence": {
-        "qualification_date": "2026-11-24",
-        "coverage": {
-          "rows": 165,
-          "competitions": 22,
-          "in_scope_rows": 119,
-          "total_in_scope_matches": 26575,
-          "with_events": 26536,
-          "event_gaps_in_scope": 39,
-          "weighted_event_coverage_pct": 99.853,
-          "known_gaps_total": 1606,
-          "known_gaps_in_scope": 39,
-          "known_gaps_out_of_scope": 1567
-        },
-        "latest_major_league_seasons": [
-          {
-            "competition": "Premier League",
-            "season": "2025/26",
-            "matches": 380,
-            "events": 380,
-            "gaps": 0,
-            "data_issue_matches": 0
-          },
-          {
-            "competition": "La Liga",
-            "season": "2025/26",
-            "matches": 380,
-            "events": 380,
-            "gaps": 0,
-            "data_issue_matches": 0
-          },
-          {
-            "competition": "Bundesliga",
-            "season": "2025/26",
-            "matches": 306,
-            "events": 306,
-            "gaps": 0,
-            "data_issue_matches": 0
-          },
-          {
-            "competition": "Serie A",
-            "season": "2025/26",
-            "matches": 380,
-            "events": 380,
-            "gaps": 0,
-            "data_issue_matches": 0
-          },
-          {
-            "competition": "Ligue 1",
-            "season": "2025/26",
-            "matches": 306,
-            "events": 306,
-            "gaps": 0,
-            "data_issue_matches": 1
-          }
-        ],
-        "other_recent_competitions": [
-          {
-            "competition": "Africa Cup of Nations",
-            "season": "2025",
-            "matches": 52,
-            "events": 52,
-            "gaps": 0
-          },
-          {
-            "competition": "FIFA Club World Cup",
-            "season": "2025",
-            "matches": 63,
-            "events": 63,
-            "gaps": 0
-          },
-          {
-            "competition": "FIFA World Cup",
-            "season": "2026",
-            "matches": 104,
-            "events": 104,
-            "gaps": 0
-          }
-        ],
-        "data_issues": {
-          "rows": 69,
-          "unique_matches": 58,
-          "lineup_incomplete": 43,
-          "score_differs_from_events": 12,
-          "confirmed_event_score_mismatches": 11,
-          "false_positive_score_flags": 1,
-          "few_events": 14
-        },
-        "count_discrepancy": {
-          "coverage_and_readme_event_matches": 26536,
-          "release_description_and_dictionary_event_matches": 26547,
-          "difference": 11
-        },
-        "sample_critical_issues": [
-          {
-            "match": "Man City 4-1 Wolves",
-            "date": "2021-03-02",
-            "official_score": "4-1",
-            "event_score": "1-0"
-          },
-          {
-            "match": "Holstein Kiel 2-2 Bochum",
-            "date": "2025-02-09",
-            "official_score": "2-2",
-            "event_score": "0-0",
-            "event_count": 22,
-            "season_median_events": 1568
-          },
-          {
-            "match": "West Ham 0-1 Dinamo Zagreb",
-            "date": "2021-12-09",
-            "official_score": "0-1",
-            "event_score": "0-0",
-            "event_count": 9,
-            "season_median_events": 1604
-          }
-        ],
-        "data_dictionary_counts": {
-          "events": "41.6 million",
-          "shots": 669404,
-          "player_match_stats": 775994,
-          "team_match_stats": 53094,
-          "lineups": 1068162,
-          "formations": 245468,
-          "cards": 115499,
-          "teams": 422,
-          "players": 20782
-        },
-        "raw_parquet_downloaded": true,
-        "checksums_verified": "Selected assets only: matches.parquet, data_issues.csv, checksums.json, SHA256SUMS.txt and eight affected event files; not the full release.",
-        "score_reconciliation": {
-          "date": "2026-11-24",
-          "checked_rows": 12,
-          "official_results_verified": 12,
-          "confirmed_event_score_mismatches": 11,
-          "false_positive_issue_flags": 1,
-          "false_positive_match_id": "1834511",
-          "false_positive_official_result": "1-1",
-          "false_positive_reported_event_score": "1-1",
-          "false_positive_data_issues_detail": "official 0-2, events 1-1",
-          "evidence_file": "diagnostics/openplay_event_score_reconciliation_2026-11-24.json",
-          "raw_parquet_event_files_inspected": true,
-          "raw_parquet_audit_run_id": "45698905229",
-          "raw_parquet_audit_artifact_id": "15062620503",
-          "match_table_official_scores_matching_independent_evidence": 11,
-          "event_scores_matching_independent_official": 1
-        },
-        "raw_parquet_audit": {
-          "date": "2026-11-25",
-          "workflow_run_id": "45698905229",
-          "artifact_id": "15062620503",
-          "issue_rows_inspected": 12,
-          "event_files_hash_verified": 8,
-          "match_rows_found": 12,
-          "match_identity_matches": 12,
-          "event_row_counts_match_match_table": 12,
-          "goal_event_counts_match_match_table": 12,
-          "independent_official_scores_matching_match_table": 11,
-          "event_scores_matching_independent_official": 1,
-          "source_consistency_pass": false,
-          "false_positive_match_id": "1834511",
-          "false_positive_official_result": "1-1",
-          "false_positive_match_table_score": "0-2",
-          "false_positive_event_score": "1-1",
-          "confirmed_event_score_mismatches": 11,
-          "raw_observations_modified": false,
-          "canonical_ingestion": false,
-          "training": false,
-          "prediction": false
-        }
-      },
-      "implementation": {
-        "adapter": "Bounded OpenPlay release-integrity and raw event-payload audit tooling; no production feature adapter enabled.",
-        "qualification": "Selected release assets hash-verified; 12 score/event discrepancy rows reconciled against match and event Parquet payloads; source consistency remains failed for known data issues.",
-        "canonical_ingestion": false,
-        "status": "TECHNICAL_TEST_ONLY"
-      },
-      "access_restrictions": [
-        "No Parquet data file was downloaded; no full-file hash or schema validation performed.",
-        "The separate checksums.json and SHA256SUMS.txt assets were not retrieved in this pass.",
-        "39 in-scope matches lack event data; 58 unique matches carry one or more data-issue flags.",
-        "Of 12 score-difference flags, 11 are corroborated as event-score discrepancies; one Union Berlin–Bochum flag is false positive because the official result and reported event score are 1-1."
-      ],
-      "freshness": {
-        "status": "HISTORICAL_2025_26_SNAPSHOT_NO_2026_27_LIVE_FEED",
-        "evidence": "Five major leagues have 100% event coverage for 2025/26. No 2026/27 live fixture feed is established."
-      },
-      "provenance": {
-        "status": "PUBLIC_RELEASE_WITH_PUBLISHER_DECLARED_CC_BY_4_0",
-        "evidence": "Release README declares CC BY 4.0 and attribution. Underlying upstream match-page lineage is not fully identified. Private internal use is permitted by project policy; public redistribution/commercial use remain separate."
-      },
-      "model_use": {
-        "training": "PERMITTED_PRIVATE_INTERNAL_USE",
-        "evaluation": "PERMITTED_INTERNAL_EVALUATION",
-        "prediction": "PERMITTED_PRIVATE_INTERNAL_USE",
-        "reason": "Public-access project rule grants private internal use. Source remains TECHNICAL_TEST_ONLY and disabled for automated retrieval until Parquet integrity and record-level quality checks pass."
-      },
-      "next_evidence": [
-        "Verify the remaining release assets and full dataset counts; selected-file hashes do not establish whole-release integrity",
-        "Implement record-level filters for all 69 data-issue rows and 39 in-scope event gaps",
-        "Resolve the 26,536 versus 26,547 event-match count discrepancy",
-        "Validate event ID collisions, own-goal semantics, lineup completeness and event-derived feature families",
-        "Keep the 11 confirmed event-score mismatches excluded from event-derived goal features and quarantine the Union Berlin–Bochum match-table score"
-      ],
-      "evidence_refs": [
-        "https://github.com/nlbair/openplay",
-        "https://github.com/nlbair/openplay/releases/tag/data-v0.1.0",
-        "https://github.com/nlbair/openplay/releases/download/data-v0.1.0/coverage.csv",
-        "https://github.com/nlbair/openplay/releases/download/data-v0.1.0/known_gaps.csv",
-        "https://github.com/nlbair/openplay/releases/download/data-v0.1.0/data_issues.csv",
-        "https://raw.githubusercontent.com/nlbair/openplay/main/DATA_DICTIONARY.md",
-        "https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/45698905229",
-        "diagnostics/openplay_event_payload_audit_2026-11-25.json",
-        "diagnostics/openplay_event_payload_audit_2026-11-25.md"
-      ]
-    },
-    {
-      "source_id": "fpl",
-      "source_type": "official_public_api",
-      "control": {
-        "enabled": true,
-        "status": "QUARANTINE_ONLY",
-        "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
-        "approved_use_scope": "Public accessibility = blanket permission for private internal collection, retention, analytics, research, training, evaluation and prediction. This source is limited to private internal use; public redistribution and commercial use are separate decisions. Do not bypass technical access controls. Record-level freshness, completeness and feature-quality gates remain mandatory.",
-        "activity_permissions": {
-          "discovery": true,
-          "technical_evaluation": true,
-          "quarantine_retention": true,
-          "collection_retention": true,
-          "canonical_ingestion": false,
-          "analytics": true,
-          "training": true,
-          "evaluation": true,
-          "prediction": true,
-          "redistribution": false,
-          "commercial_use": false
-        }
-      },
-      "advertised_capabilities": [
-        "player_ids",
-        "team_ids",
-        "position_type",
-        "availability_status",
-        "chance_of_playing",
-        "news_added_timestamps",
-        "season_minutes",
-        "season_starts"
-      ],
-      "observed_evidence": {
-        "audit_date": "2026-11-25",
-        "endpoint": "https://fantasy.premierleague.com/api/bootstrap-static/",
-        "retrieval_run_id": 45640394674,
-        "aggregate_artifact_id": 15035317065,
-        "retrieved_at_utc": "2026-11-25T15:01:17Z",
-        "teams": 20,
-        "player_records": 674,
-        "unique_player_ids": 674,
-        "status_counts": {
-          "a": 481,
-          "d": 14,
-          "i": 67,
-          "s": 5,
-          "n": 1,
-          "u": 106
-        },
-        "records_with_news_added_timestamp": 390,
-        "records_missing_news_added_timestamp": 284,
-        "future_news_added_timestamps": 0,
-        "unknown_status_codes": {},
-        "limitations": [
-          "Only one live snapshot has been audited; repeated prospective stability is not yet proven.",
-          "The FPL status field is not an independently verified injury report and may include selection/non-selection semantics.",
-          "No official Premier League injury-news publication comparison has been completed.",
-          "Season-to-date minutes and starts are not last-ten player-importance measures.",
-          "Coverage is Premier League only."
-        ]
-      },
-      "implementation": {
-        "adapter": "src/openfooty/adapters/fpl_availability.py",
-        "workflow": ".github/workflows/collect-fpl-availability.yml",
-        "canonical_ingestion": false,
-        "collection": "Daily minimal-field snapshot to a dedicated private archive branch; aggregate-only workflow diagnostics.",
-        "status": "PENDING_FIRST_SCHEDULED_SNAPSHOT"
-      },
-      "access_restrictions": [
-        "Anonymous public bootstrap-static endpoint only; no login, key or access-control bypass.",
-        "Persist only player ID, team ID/name, position type, status, chance values, news_added timestamp, season minutes and starts.",
-        "Exclude player names, free-text news, birth dates, prices, fantasy points, ownership, transfers, photos and raw provider payloads.",
-        "Missing timestamps/chances/minutes/starts remain missing; unknown status codes remain visible.",
-        "Private internal use only; no public redistribution or commercial use."
-      ],
-      "freshness": {
-        "status": "ONE_LIVE_SNAPSHOT_VERIFIED; DAILY_PRIVATE_ARCHIVE_PENDING",
-        "evidence": "Audit run 45640394674 retrieved 20 teams and 674 unique player IDs at 2026-11-25T15:01:17Z; 284 records lacked news_added and 0 were future-dated."
-      },
-      "provenance": {
-        "status": "OFFICIAL_FPL_PUBLIC_API; SOURCE_LINEAGE_DIRECT_TO_PUBLISHER",
-        "evidence": "Public anonymous bootstrap-static endpoint operated by Fantasy Premier League / Premier League. No third-party mirror is used."
-      },
-      "model_use": {
-        "training": "PERMITTED_PRIVATE_INTERNAL_USE",
-        "evaluation": "PERMITTED_INTERNAL_EVALUATION",
-        "prediction": "PERMITTED_PRIVATE_INTERNAL_USE",
-        "reason": "Public accessibility = blanket permission for private internal use. This is permission only; record-level freshness, completeness and validated player-impact features determine actual model eligibility. The 5% player-availability component is not activated."
-      },
-      "next_evidence": [
-        "Verify first scheduled minimal-field snapshot and private archive branch write.",
-        "Compare status changes with official Premier League injury-news publications.",
-        "Measure update freshness and missing-news timestamp rates across repeated snapshots.",
-        "Validate player/team identity and season-minute/start semantics.",
-        "Design a defensible team-impact aggregation using player importance; do not use season totals as a last-ten proxy.",
-        "Keep player availability out of prediction inputs until feature and temporal gates pass."
-      ],
-      "evidence_refs": [
-        "https://fantasy.premierleague.com/api/bootstrap-static/",
-        "https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/45640394674",
-        "https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/issues/673",
-        "https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/682"
-      ]
-    },
-    {
-      "source_id": "strikerapi",
-      "source_type": "credentialed_free_tier_aggregator_api",
-      "control": {
-        "enabled": true,
-        "status": "QUARANTINE_ONLY",
-        "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
-        "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. No per-source lifecycle or permission label blocks private use. Source switches gate new network retrieval only; record-level identity, freshness, completeness, lifecycle, leakage and feature-quality checks determine usable data. Do not bypass authentication or technical access controls. Public redistribution and commercial use remain separate.",
-        "activity_permissions": {
-          "discovery": true,
-          "technical_evaluation": true,
-          "quarantine_retention": true,
-          "collection_retention": true,
-          "canonical_ingestion": true,
-          "analytics": true,
-          "training": true,
-          "evaluation": true,
-          "prediction": true,
-          "redistribution": false,
-          "commercial_use": false
-        }
-      },
-      "advertised_capabilities": [
-        "fixtures",
-        "results",
-        "lineups",
-        "player_match_statistics",
-        "team_match_statistics",
-        "match_events",
-        "shots",
-        "shot_locations",
-        "xg",
-        "standings",
-        "ratings"
-      ],
-      "observed_evidence": {
-        "qualification_date": "2026-11-25",
-        "documentation_reviewed": [
-          "https://strikerapi.com/docs/list-games",
-          "https://strikerapi.com/docs/atlas",
-          "https://strikerapi.com/docs/timing-and-rights"
-        ],
-        "free_tier_monthly_credits": 500,
-        "credit_card_required": false,
-        "list_games_credits_per_request": 2,
-        "target_competition_overlap_count": 12,
-        "target_competitions": [
-          "Premier League",
-          "Championship",
-          "La Liga",
-          "Serie A",
-          "Bundesliga",
-          "Ligue 1",
-          "UEFA Champions League",
-          "UEFA Europa League",
-          "UEFA Conference League",
-          "Eredivisie",
-          "Primeira Liga",
-          "Scottish Premiership"
-        ],
-        "provider_documentation_claims_fixtures_results": "available",
-        "provider_documentation_claims_lineups_box_scores": "partial",
-        "provider_documentation_claims_match_events": "partial",
-        "upstream_record_lineage_disclosed": false,
-        "record_revision_history_available": false,
-        "live_api_requests": 0,
-        "account_or_api_key_created": false,
-        "pr_number": 693,
-        "merge_commit_sha": "187c55e92efdff97975bbe97447feeda60554545",
-        "ci_run_id": 45677216713,
-        "pytest_passed": 878,
-        "ruff_passed": true
-      },
-      "implementation": {
-        "adapter": "src/openfooty/adapters/strikerapi.py",
-        "workflow": ".github/workflows/strikerapi-free-tier-qualification.yml",
-        "tests": "tests/test_strikerapi_adapter.py",
-        "storage": "Qualification artifact with raw response pages and SHA-256 hashes; no canonical writes",
-        "manual_only": true,
-        "expected_initial_credits_before_pagination": 48,
-        "monthly_credit_cap": 500,
-        "per_run_credit_cap": 200,
-        "canonical_ingestion": false,
-        "status": "MERGED_CI_PASS_LIVE_CREDENTIAL_PENDING",
-        "pr_url": "https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/693",
-        "merge_commit_sha": "187c55e92efdff97975bbe97447feeda60554545"
-      },
-      "access_restrictions": [
-        "API key required in STRIKERAPI_API_KEY GitHub Actions secret; never commit or print it.",
-        "No paid plan, wallet or credit purchase.",
-        "No scheduled collection; manual workflow only.",
-        "Provider is an aggregator and is not counted as independent corroboration because per-record upstream lineage is undisclosed.",
-        "Lineups, box scores, match events and statistics are partial according to the provider atlas; qualify fields per competition.",
-        "No canonical ingestion, training or prediction until record-level checks pass."
-      ],
-      "freshness": {
-        "status": "DOCUMENTATION_ONLY_LIVE_SAMPLE_PENDING",
-        "evidence": "Provider changelog shows daily refresh for the Premier League; first OpenFooty retrieval and cross-competition freshness measurement are pending."
-      },
-      "provenance": {
-        "status": "AGGREGATOR_UPSTREAM_LINEAGE_UNDISCLOSED",
-        "evidence": "Provider says it combines public sources and archives with its own models but does not publish a source list per dataset."
-      },
-      "model_use": {
-        "training": "PERMITTED_PRIVATE_INTERNAL_USE",
-        "evaluation": "PERMITTED_INTERNAL_EVALUATION",
-        "prediction": "PERMITTED_PRIVATE_INTERNAL_USE",
-        "reason": "Project public-accessibility rule covers private internal use; actual feature eligibility remains subject to record-level identity, freshness, completeness and leakage checks."
-      },
-      "next_evidence": [
-        "Add STRIKERAPI_API_KEY as a GitHub Actions secret; do not place it in source code or chat.",
-        "Run one bounded 30-day results / 30-day fixtures qualification and inspect raw page hashes, pagination and monthly ledger.",
-        "Reconcile ordered pairings, kickoff instants and scores against official schedules/results; compute exact denominators by competition.",
-        "Inspect daily freshness and mutable-record behavior; preserve every retrieval payload for historical comparison.",
-        "Only after fixture/result acceptance, qualify detailed match statistics, lineups, events, shots and xG separately by competition and field."
-      ],
-      "evidence_refs": [
-        "config/source_controls.json",
-        "src/openfooty/adapters/strikerapi.py",
-        "tests/test_strikerapi_adapter.py",
-        ".github/workflows/strikerapi-free-tier-qualification.yml",
-        "docs/STRIKERAPI_FREE_TIER_QUALIFICATION.md",
-        "https://strikerapi.com/docs/list-games",
-        "https://strikerapi.com/docs/atlas",
-        "https://strikerapi.com/docs/timing-and-rights"
-      ]
-    },
-    {
-      "source_id": "football-charts-free-api",
-      "source_type": "public_fixture_api",
-      "control": {
-        "enabled": true,
-        "status": "QUARANTINE_ONLY",
-        "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_RESEARCH_ONLY",
-        "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal research and quarantine retention. Provider free-tier terms are personal/research only; public apps/sites/bots/channels used by other people require the commercial plan. This source is not approved for public production, redistribution or commercial use under the free tier. Do not use provider model probabilities. No canonical ingestion, analytics, training or prediction is enabled.",
-        "activity_permissions": {
-          "discovery": true,
-          "technical_evaluation": true,
-          "quarantine_retention": true,
-          "collection_retention": false,
-          "canonical_ingestion": false,
-          "analytics": false,
-          "training": false,
-          "evaluation": false,
-          "prediction": false,
-          "redistribution": false,
-          "commercial_use": false
-        }
-      },
-      "advertised_capabilities": [
-        "upcoming_fixtures",
-        "match_date",
-        "source_time",
-        "match_status",
-        "league_catalogue",
-        "season_availability",
-        "provider_model_probabilities"
-      ],
-      "observed_evidence": {
-        "catalogue_run_id": "45752628502",
-        "catalogue_report": "diagnostics/football-charts/api_discovery_2026-11-26_run_45752628502.json",
-        "catalogue_records": 98,
-        "catalogue_countries": 44,
-        "exact_domestic_target_mappings": 15,
-        "current_season_targets": 15,
-        "previous_season_targets": 15,
-        "ambiguous_target_mappings": 0,
-        "missing_targets": [
-          "UEFA Champions League",
-          "UEFA Europa League",
-          "UEFA Conference League",
-          "FIFA World Cup",
-          "Africa Cup of Nations"
-        ],
-        "fixture_observations": "No fixture endpoint observations collected yet; first natural scheduled probe pending."
-      },
-      "implementation": {
-        "canonical_ingestion": false,
-        "adapter": "src/openfooty/football_charts_fixture_probe.py",
-        "qualification": "Scheduled daily quarantine-only probe; no canonical fixture mapping or model use.",
-        "storage": "Private source-archive branch and diagnostics-reports branch.",
-        "status": "SCHEDULED_QUARANTINE_PROBE",
-        "workflow": ".github/workflows/football_charts_fixture_quarantine.yml",
-        "schedule_utc": "06:15 daily",
-        "requests_per_run": 15,
-        "inter_request_delay_seconds": 4,
-        "retries": 0
-      },
-      "access_restrictions": [
-        "No-key REST limit: 25 requests/day per IP and 20 requests/minute; collector uses at most 15 calls/day.",
-        "Free tier is personal/research only; not approved for public apps, sites, bots or channels.",
-        "No player data or free per-match xG/shots/passes/possession/cards; advanced per-match statistics require paid access.",
-        "Fixture endpoint has no verified kickoff timezone or kickoff_utc; do not infer UTC.",
-        "Provider model probabilities are not used."
-      ],
-      "freshness": {
-        "status": "Catalogue current-season and previous-season availability verified on 2026-11-26; fixture freshness pending first scheduled run.",
-        "provider_refresh_utc": "Approximately 06:00 UTC",
-        "collector_schedule_utc": "06:15 UTC daily",
-        "fixture_horizon": "A few days ahead according to provider description; exact observed horizon pending."
-      },
-      "provenance": {
-        "status": "Public provider API and OpenAPI schema archived; per-fixture upstream origin has not been independently established.",
-        "api_base": "https://api.football-charts.com/api/v1",
-        "catalogue_sha256": "e6d71a79acecf2de00a64f3fb924d3417251101d0a4840d3b1d4126a2e4d8242",
-        "openapi_sha256": "9e8b88c1b641f0d851cc8bfa5c51e2ecb39e8b1f9b12f19f4e4ed6a2c1eebc63",
-        "raw_catalogue_location": "source-archive/football-charts/api-discovery/2026-11-26/"
-      },
-      "model_use": {
-        "training": "PERMITTED_PRIVATE_INTERNAL_USE",
-        "evaluation": "PERMITTED_INTERNAL_EVALUATION",
-        "prediction": "PERMITTED_PRIVATE_INTERNAL_USE",
-        "reason": "Public accessibility grants private internal use permission under the project policy and the provider free tier permits personal/research use. This is permission only: source status remains QUARANTINE_ONLY, model_readiness is false, canonical ingestion is false, and no training or prediction operation is enabled until the data qualification gates pass. Provider model probabilities are excluded."
-      },
-      "next_evidence": [
-        "First natural scheduled fixture probe and actual seven-calendar-date fixture counts.",
-        "Strict 90-fixtures-per-source-calendar-date threshold and separate seven-day pool threshold.",
-        "Duplicate identity, lifecycle status, missing-field and freshness audits.",
-        "Independent official fixture and kickoff-time/timezone reconciliation before canonical fixture use.",
-        "Confirm whether private free-tier research use remains appropriate if app deployment scope changes."
-      ],
-      "evidence_refs": [
-        "https://www.football-charts.com/developers",
-        "https://api.football-charts.com/api/v1/openapi.json",
-        "diagnostics/football-charts/api_discovery_2026-11-26_run_45752628502.json",
-        "docs/FOOTBALL_CHARTS_FIXTURE_PROBE.md"
-      ]
-    },
-    {
-      "source_id": "openfootball_worldcup_2026",
-      "source_type": "public_domain_repository",
-      "control": {
-        "enabled": true,
-        "status": "QUARANTINE_ONLY",
-        "rights_status": "CC0_1_0_REPOSITORY_LICENSE_VERIFIED",
-        "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. This source is separately licensed CC0 1.0. Source switches gate new network retrieval only; they do not block offline use. Record-level quality and model qualification remain separate gates. Public redistribution and commercial deployment remain separate project decisions.",
-        "activity_permissions": {
-          "discovery": true,
-          "technical_evaluation": true,
-          "quarantine_retention": true,
-          "collection_retention": true,
-          "canonical_ingestion": true,
-          "analytics": true,
-          "training": true,
-          "evaluation": true,
-          "prediction": true,
-          "redistribution": false,
-          "commercial_use": false
-        }
-      },
-      "advertised_capabilities": [
-        "completed FIFA World Cup fixtures",
-        "completed match results",
-        "match numbers",
-        "teams",
-        "venues",
-        "kickoff times",
-        "half-time scores",
-        "extra-time flags",
-        "penalty shootout scores"
-      ],
-      "observed_evidence": {
-        "repository": "https://github.com/openfootball/worldcup",
-        "pinned_revision": "25260b1d629c74ade80b5724b0b7e21cd1104458",
-        "license": "CC0-1.0",
-        "retrieval_run": "45806945583",
-        "permanent_report": "diagnostics/openfootball-worldcup/worldcup_2026_2026-11-26_run_45806945583.json",
-        "source_archive": "source-archive:openfootball/worldcup/2026/",
-        "match_rows": 104,
-        "group_stage_rows": 72,
-        "knockout_rows": 32,
-        "team_count": 48,
-        "date_range": [
-          "2026-06-11",
-          "2026-07-19"
-        ],
-        "unique_match_keys": 104,
-        "duplicate_match_key_groups": 0,
-        "missing_or_invalid_scores": 0,
-        "knockout_match_numbers": "73-104, complete and unique",
-        "extra_time_matches": 9,
-        "penalty_shootout_matches": 4,
-        "official_selected_sample": {
-          "checked": 6,
-          "agreed": 6,
-          "scope": "Round of 32, round of 16, semi-final, bronze final and final"
-        },
-        "file_sha256": {
-          "group_stage": "508fffdd09d0f0d8daed38a8e2323120a8205cf4cfe8af5660b675cf49c413d3",
-          "knockout": "03631f10fff8a3a9c485d866c98fb099f8d2612e97a034c64c28c7d189dd5949",
-          "license": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673"
-        },
-        "decision": "CANDIDATE_ONLY"
-      },
-      "implementation": {
-        "canonical_ingestion": false,
-        "adapter": "src/openfooty/worldcup_2026_audit.py",
-        "qualification": "Pinned CC0 2026 tournament audit; candidate only; six selected official checks.",
-        "storage": "Private source-archive branch and diagnostics-reports branch.",
-        "status": "CANDIDATE_ONLY",
-        "workflow": ".github/workflows/audit_openfootball_worldcup_2026.yml",
-        "retrieval": "Pinned GitHub raw files; three GET requests per audit; source-control preflight required."
-      },
-      "access_restrictions": [
-        "Completed 2026 tournament edition only; not a future-fixture feed.",
-        "Six selected FIFA official checks are a bounded sample, not full 104-match validation.",
-        "OpenFootball is one source family; do not count other OpenFootball repositories as independent corroboration.",
-        "Preserve full-time/extra-time score and penalty-shootout score as separate fields."
-      ],
-      "freshness": {
-        "status": "Pinned 2026 edition complete; source files last changed 2026-08-11 and 2026-07-29.",
-        "provider_refresh_utc": "No live refresh; tournament is completed.",
-        "collection_schedule": "Manual/push-triggered pinned audit only."
-      },
-      "provenance": {
-        "status": "Pinned public GitHub source; CC0 1.0 verified; exact file hashes retained.",
-        "repository": "https://github.com/openfootball/worldcup",
-        "revision": "25260b1d629c74ade80b5724b0b7e21cd1104458",
-        "source_family": "openfootball",
-        "group_stage_sha256": "508fffdd09d0f0d8daed38a8e2323120a8205cf4cfe8af5660b675cf49c413d3",
-        "knockout_sha256": "03631f10fff8a3a9c485d866c98fb099f8d2612e97a034c64c28c7d189dd5949",
-        "license_sha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673",
-        "raw_evidence_location": "source-archive:openfootball/worldcup/2026/"
-      },
-      "model_use": {
-        "training": "PERMITTED_PRIVATE_INTERNAL_USE",
-        "evaluation": "PERMITTED_INTERNAL_EVALUATION",
-        "prediction": "PERMITTED_PRIVATE_INTERNAL_USE",
-        "reason": "Public accessibility grants private internal use under the project policy and the dataset is CC0 1.0. This is permission only: the source remains CANDIDATE_ONLY, no canonical ingestion is active, model readiness is false, and the selected official sample is not full tournament validation."
-      },
-      "next_evidence": [
-        "Expand independent FIFA official result checks across all knockout rounds and a stratified group-stage sample.",
-        "Complete full 104-match official schedule/result reconciliation if a reliable FIFA match-results table can be archived.",
-        "Keep the source family non-independent from other OpenFootball datasets.",
-        "Do not enable model use until competition-specific features and chronology are separately qualified."
-      ],
-      "evidence_refs": [
-        "https://github.com/openfootball/worldcup/tree/25260b1d629c74ade80b5724b0b7e21cd1104458/2026--canada-usa-mexico",
-        "https://github.com/openfootball/worldcup/blob/25260b1d629c74ade80b5724b0b7e21cd1104458/LICENSE.md",
-        "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/match-schedule-fixtures-results-teams-stadiums",
-        "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/germany-paraguay-review-highlights",
-        "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/switzerland-colombia-match-report-highlights",
-        "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/france-england-report-highlights-bronze-final",
-        "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/spain-argentina-final-report-highlights",
-        "diagnostics/openfootball-worldcup/worldcup_2026_2026-11-26_run_45806945583.json"
-      ]
-    },
-    {
       "source_id": "xgtables_understat_archive",
       "source_type": "public_historical_dataset_archive",
       "control": {
@@ -4512,7 +4743,7 @@
     "matrix_covers_all_configured_sources": true,
     "advertised_and_observed_capabilities_separated": true,
     "implementation_access_freshness_provenance_and_model_use_recorded": true,
-    "automated_schema_and_config_reconciliation_tests": "PASSED: Draft 2020-12 schemas validate the source capability matrix and runtime source controls; strict JSON parsing rejects duplicate keys; configured-source equality, required-field/type checks and control-state reconciliation pass. Verified in main Actions run 44736176336 (203 tests; Ruff passed).",
+    "automated_schema_and_config_reconciliation_tests": "Updated for three new free-tier provider records; validation pending the current pull-request CI run.",
     "review_of_each_evidence_reference": "COMPLETED: all repository paths resolve and linked tracking issues were inspected on 2026-11-20; source-specific qualification gaps remain open as recorded in the evidence review.",
     "live_provider_requests": false,
     "production_ingestion_or_model_use": false
