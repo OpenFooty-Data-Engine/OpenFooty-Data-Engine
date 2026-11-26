@@ -168,3 +168,38 @@ def test_manual_alias_candidate_review_matches_expanded_official_register():
         assert row["official_fixture_label"] is None
         assert row["official_source_url"] is None
         assert row["linked_or_merged"] is False
+
+
+
+def test_final_candidate_resolution_audit_has_complete_raw_provenance():
+    root = Path(__file__).parents[1]
+    audit = json.loads(
+        (
+            root
+            / "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+        ).read_text(encoding="utf-8")
+    )
+
+    assert audit["summary"]["officially_verified_unique_fixtures"] == 14
+    assert audit["summary"]["target_competitions"] == 6
+    assert audit["summary"]["provider_observations"] == 31
+    assert audit["summary"]["provider_observations_with_raw_response_provenance"] == 31
+    assert audit["summary"]["kickoff_conflicts"] == 0
+    assert audit["summary"]["unmatched_selected_fixtures"] == 0
+    assert audit["summary"]["automatic_fuzzy_links_created"] == 0
+    assert audit["summary"]["canonical_team_ids_assigned"] == 0
+    assert len(audit["raw_response_manifest"]) == 5
+
+    for fixture in audit["fixtures"]:
+        assert fixture[3].endswith("Z")
+        assert fixture[6] in range(len(audit["official_sources"]))
+        assert len(fixture[7]) >= 2
+        for observation in fixture[7]:
+            manifest_index = observation[8]
+            assert manifest_index in range(len(audit["raw_response_manifest"]))
+            manifest = audit["raw_response_manifest"][manifest_index]
+            assert manifest[0] == observation[0]
+            assert manifest[1]
+            assert manifest[2].startswith("https://")
+            assert manifest[3].endswith("Z")
+            assert len(manifest[4]) == 64
