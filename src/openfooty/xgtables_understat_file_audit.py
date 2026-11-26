@@ -241,10 +241,17 @@ def audit_league(
     }
     required_fixture_fields = all(
         fixture_columns[field]
-        for field in ("fixture_id", "date", "home_team", "away_team", "home_score", "away_score")
+        for field in (
+            "fixture_id", "date", "home_team", "away_team",
+            "home_score", "away_score", "home_xg", "away_xg"
+        )
     )
     required_shot_fields = all(
-        shot_columns[field] for field in ("shot_match_id", "shot_id", "minute", "x", "y", "xg")
+        shot_columns[field]
+        for field in (
+            "shot_match_id", "shot_id", "minute", "player", "team",
+            "x", "y", "xg", "result", "situation", "shot_type"
+        )
     )
     return {
         "league_code": league,
@@ -292,6 +299,7 @@ def audit_league(
         "checks": {
             "fixture_rows_match_index": len(fixtures) == expected_fixtures,
             "shot_rows_match_index": len(shots) == expected_shots,
+            "shot_map_count_matches_index": len(fixture_id_set.intersection(set(shot_match_ids))) == expected_maps,
             "fixture_schema_recognised": required_fixture_fields,
             "shot_schema_recognised": required_shot_fields,
             "fixture_ids_unique": duplicate_fixture_ids == 0,
@@ -360,7 +368,7 @@ def audit_dataset(
             "index_sha256_actual": index_metadata.get("sha256"),
             "index_http_status": index_metadata.get("http_status"),
             "index_response_size_bytes": index_metadata.get("size_bytes"),
-            "request_count": 1 + len(file_metadata),
+            "request_count": 1 + sum(item.get("url") is not None for item in file_metadata.values()),
             "file_responses": file_metadata,
             "source_permissions": source_permission_snapshot(SOURCE_ID),
         },
@@ -373,7 +381,7 @@ def audit_dataset(
         "summary": {
             "target_leagues_found_in_index": len(leagues),
             "missing_index_entries": missing_index_entries,
-            "file_downloads_attempted": len(file_metadata),
+            "file_downloads_attempted": sum(item.get("url") is not None for item in file_metadata.values()),
             "file_downloads_http_200": sum(item.get("http_status") == 200 for item in file_metadata.values()),
             "fixture_rows": total_fixtures,
             "shot_rows": total_shots,
