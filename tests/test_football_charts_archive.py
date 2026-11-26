@@ -96,7 +96,8 @@ def test_audit_keeps_missing_and_conflicting_goal_times_separate(tmp_path: Path)
         ],
     )
     report = audit_archive(path)
-    assert report["goal_time_quality"]["missing_goal_time_rows"] == 1
+    assert report["goal_time_quality"]["blank_goal_time_rows"] == 1
+    assert report["goal_time_quality"]["blank_goal_time_rows_with_goals"] == 1
     assert report["goal_time_quality"]["goal_time_count_mismatch_rows"] == 1
     assert report["goal_time_quality"]["eligible_for_model_features"] is False
     assert report["integrity"]["score_integrity_pass"] is True
