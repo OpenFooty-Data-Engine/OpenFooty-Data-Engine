@@ -58,7 +58,14 @@ jobs:
           cp -R data/quarantine/football-charts-fixtures/. "$DEST/"
           git -C source-archive config user.name "github-actions[bot]"
           git -C source-archive config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git -C source-archive add "football-charts/fixtures/$DATE"
+          # The repository-wide .gitignore excludes raw/; force-add this private archive.
+          git -C source-archive add "football-charts/fixtures/$DATE/probe_report.json" "football-charts/fixtures/$DATE/probe_report.md"
+          git -C source-archive add -f "football-charts/fixtures/$DATE/raw"
+          expected="$(python -c 'import json; print(json.load(open("data/quarantine/football-charts-fixtures/probe_report.json"))["source"]["requests_succeeded"])')"
+          staged_payloads="$(git -C source-archive ls-files --stage -- "football-charts/fixtures/$DATE/raw" | grep -v 'headers' | wc -l)"
+          staged_headers="$(git -C source-archive ls-files --stage -- "football-charts/fixtures/$DATE/raw" | grep 'headers' | wc -l)"
+          test "$staged_payloads" -eq "$expected"
+          test "$staged_headers" -eq "$expected"
           if ! git -C source-archive diff --cached --quiet; then
             git -C source-archive commit -m "data: archive Football Charts fixture observations $DATE"
             git -C source-archive push origin source-archive
