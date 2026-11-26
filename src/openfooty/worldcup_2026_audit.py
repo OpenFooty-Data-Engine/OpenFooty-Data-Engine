@@ -55,6 +55,12 @@ def _away_name(tail: str) -> str:
     return " ".join(value.split()).strip()
 
 
+def _penalties_agree(actual_home: int | None, actual_away: int | None, expected: list[int] | None) -> bool:
+    if expected is None:
+        return actual_home is None and actual_away is None
+    return [actual_home, actual_away] == expected
+
+
 def parse_matches(content: str, *, stage: str, source_url: str) -> list[dict[str, Any]]:
     """Parse match rows while retaining source-native metadata and missingness."""
     if stage not in {"group_stage", "knockout"}:
@@ -195,8 +201,8 @@ def audit_worldcup(
             score_ok = (row["home_score"], row["away_score"]) == (
                 expected["home_score"], expected["away_score"]
             )
-            penalties_ok = (
-                [row["penalties_home"], row["penalties_away"]] == expected["penalties"]
+            penalties_ok = _penalties_agree(
+                row["penalties_home"], row["penalties_away"], expected["penalties"]
             )
         else:
             score_ok = False
