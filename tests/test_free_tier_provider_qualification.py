@@ -1,11 +1,11 @@
 from datetime import datetime, timedelta, timezone
 
 from openfooty.free_tier_provider_qualification import (
-    date_window, football_data_date_windows, load_targets, normalize_fixture, parse_utc,
-    target_for_competition,
+    date_window, football_data_date_windows, load_target_definitions, load_targets,
+    normalize_fixture, parse_utc, target_for_competition,
 )
 
-TARGETS = load_targets()
+TARGETS = load_target_definitions()
 
 
 def test_parse_utc_requires_timezone_and_normalizes():
@@ -15,10 +15,34 @@ def test_parse_utc_requires_timezone_and_normalizes():
     assert parse_utc(None) is None
 
 
-def test_target_mapping_is_exact_after_normalization():
-    assert target_for_competition("Primera División", TARGETS) == "La Liga"
-    assert target_for_competition("UEFA Europa Conference League", TARGETS) == "UEFA Conference League"
-    assert target_for_competition("Premier League 2", TARGETS) is None
+def test_target_mapping_requires_competition_region_for_ambiguous_names():
+    assert target_for_competition("Primera División", TARGETS) is None
+    assert target_for_competition("Primera División", TARGETS, country="Spain") == "La Liga"
+    assert target_for_competition("Primera División", TARGETS, country="Paraguay") is None
+    assert target_for_competition("Premier League", TARGETS, country="England") == "Premier League"
+    assert target_for_competition("Premier League", TARGETS, country="Libya") is None
+    assert target_for_competition("LaLiga 2", TARGETS, country="Spain") == "Segunda División"
+    assert target_for_competition("UEFA Europa Conference League", TARGETS, country="Europe") == "UEFA Conference League"
+    assert target_for_competition("Premier League 2", TARGETS, country="England") is None
+
+
+def test_datasports_competition_mapping_uses_native_competition_id():
+    assert target_for_competition("Premier League", TARGETS, provider="datasportsapi",
+                                  provider_competition_id="195828") == "Premier League"
+    assert target_for_competition("Premier League", TARGETS, provider="datasportsapi",
+                                  provider_competition_id="195839") is None
+    assert target_for_competition("Primera División", TARGETS, provider="datasportsapi",
+                                  provider_competition_id="49137") is None
+
+
+def test_highlightly_preserves_competition_country():
+    row = normalize_fixture("highlightly", {
+        "id": 456, "league": {"id": 99, "name": "Premier League"},
+        "country": {"name": "England"},
+        "homeTeam": {"id": 3, "name": "Home"}, "awayTeam": {"id": 4, "name": "Away"},
+        "date": "2026-11-28T20:00:00.000Z", "state": {"description": "Unknown"},
+    })
+    assert row["competition_country"] == "England"
 
 
 def test_datasports_observation_preserves_ids_and_null_scores():
@@ -37,7 +61,7 @@ def test_datasports_observation_preserves_ids_and_null_scores():
 
 def test_highlightly_observation_preserves_unknown_status_and_null_score():
     row = normalize_fixture("highlightly", {
-        "id": 456, "league": {"id": 99, "name": "Ligue 1"},
+        "id": 456, "league": {"id": 99, "name": "Ligue 1"}, "country": {"name": "France"},
         "homeTeam": {"id": 3, "name": "Home"}, "awayTeam": {"id": 4, "name": "Away"},
         "date": "2026-11-28T20:00:00.000Z",
         "state": {"description": "Unknown", "score": {"current": None}},
