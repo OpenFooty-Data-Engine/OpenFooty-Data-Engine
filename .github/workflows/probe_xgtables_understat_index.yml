@@ -8,7 +8,6 @@ on:
       - ".github/workflows/probe_xgtables_understat_index.yml"
       - "src/openfooty/xgtables_understat_index_probe.py"
       - "tests/test_xgtables_understat_index_probe.py"
-      - "config/source_controls.json"
 
 permissions:
   contents: write
