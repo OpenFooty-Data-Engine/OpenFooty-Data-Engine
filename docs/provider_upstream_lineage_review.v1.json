@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "review_id": "provider-upstream-lineage-review-2026-11-26",
+  "reviewed_on_utc_date": "2026-11-26",
+  "providers": [
+    {
+      "provider": "datasportsapi",
+      "operator": "Noventra Software Ltd",
+      "public_disclosure": "The company describes DataSportsAPI as its product and says its IDs are issued by DataSportsAPI and remain stable. The fixture documentation refers generically to 'the source' for some fields, but the public materials reviewed do not name the upstream feed supplier(s).",
+      "upstream_lineage_status": "NOT_DISCLOSED_PER_RECORD",
+      "match_record_source_field": "No per-record upstream source identity is documented in the public fixture model and endpoint references reviewed.",
+      "provider_native_identity": "DataSportsAPI fixture, league and team IDs are provider-issued identifiers; they are not upstream-source identifiers.",
+      "evidence": [
+        {
+          "url": "https://datasportsapi.com/about/",
+          "purpose": "Identifies operator and describes provider-issued permanent IDs."
+        },
+        {
+          "url": "https://datasportsapi.com/docs/reference/",
+          "purpose": "Documents the fixture object and uses generic source references without naming upstream supplier identity."
+        },
+        {
+          "url": "https://datasportsapi.com/docs/fixtures/",
+          "purpose": "Documents fixture endpoints and data behaviour."
+        }
+      ]
+    },
+    {
+      "provider": "highlightly",
+      "operator": "Highlightly",
+      "public_disclosure": "Terms state that service data is sourced from publicly available data, authorised data feeds and official developer APIs; they also state that data is fed automatically from different feeds and may involve manual processing.",
+      "upstream_lineage_status": "MIXED_INPUTS_DISCLOSED_NO_PER_MATCH_LINEAGE",
+      "match_record_source_field": "The public matches API reference does not document per-match upstream source identity. A source field is documented for highlight/video records, describing the clip origin (for example YouTube, Twitter, Reddit or ESPN), not the provenance of the underlying match record.",
+      "provider_native_identity": "Highlightly match, league and team IDs identify entities within Highlightly; they do not identify upstream feed suppliers.",
+      "evidence": [
+        {
+          "url": "https://highlightly.net/terms/",
+          "purpose": "Sections 2.2 and 6 disclose broad source categories, multiple feeds, possible manual processing and data-use restrictions."
+        },
+        {
+          "url": "https://highlightly.net/football-api/documentation/",
+          "purpose": "Documents matches and highlights; the source field is described for highlight/video records."
+        }
+      ]
+    },
+    {
+      "provider": "football_data",
+      "operator": "Freitag Web Tec UG / football-data.org",
+      "public_disclosure": "The operator's About page says the service has different upstreams, performs manual data checking each day and uses automatic QA services.",
+      "upstream_lineage_status": "MULTIPLE_UPSTREAMS_DISCLOSED_NO_PER_MATCH_MAPPING",
+      "match_record_source_field": "The public API resource documentation reviewed does not document an upstream-source identity per match or per field. The provider-wide attribution requirement identifies football-data.org as the API provider, not the upstream origin.",
+      "provider_native_identity": "football-data.org match, competition and team IDs identify entities within its API and do not identify its upstream feed suppliers.",
+      "evidence": [
+        {
+          "url": "https://www.football-data.org/about",
+          "purpose": "Discloses multiple upstreams, daily manual checking and automated QA."
+        },
+        {
+          "url": "https://docs.football-data.org/general/v4/resources.html",
+          "purpose": "Documents API resources and match representations."
+        },
+        {
+          "url": "https://www.football-data.org/documentation/faq",
+          "purpose": "Requires provider-wide attribution in consuming applications."
+        }
+      ]
+    }
+  ],
+  "project_assessment": {
+    "provider_level_retrieval_provenance": "CAPTURED",
+    "per_record_upstream_lineage": "NOT_ESTABLISHED_FOR_ANY_REVIEWED_PROVIDER",
+    "provider_independence": "NOT_ESTABLISHED",
+    "cross_provider_agreement_as_independence_evidence": "INSUFFICIENT",
+    "source_qualification": "PROVISIONAL_QUARANTINE_ONLY",
+    "promotion_authorized": false,
+    "prediction_readiness_authorized": false
+  },
+  "required_follow_up": [
+    "Request written provider-level descriptions of upstream feed sources and, where available, per-record or per-field lineage metadata before relying on provider independence.",
+    "Do not assume different API vendors are independent when they may share upstream feeds.",
+    "Keep provider-native IDs, response hashes, retrieval timestamps and source URLs; add upstream-source identifiers only when actually supplied and verifiable.",
+    "Keep observations quarantined until source rights, integrity, coverage and lineage gates are independently satisfied."
+  ]
+}
