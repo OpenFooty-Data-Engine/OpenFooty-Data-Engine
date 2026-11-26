@@ -16,6 +16,8 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
+from . import source_control
+
 USER_AGENT = "OpenFooty-Data-Engine/0.1 (+https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine)"
 PAST_DAYS, FUTURE_DAYS = 14, 7
 DATASPORTS_CAP, HIGHLIGHTLY_CAP, FOOTBALL_DATA_CAP = 45, 45, 3
@@ -112,11 +114,17 @@ def safe_headers(headers):
 
 
 class Client:
-    def __init__(self, provider, out, cap, opener=urlopen, gap=0):
+    def __init__(self, provider, out, cap, opener=urlopen, gap=0, source_id=None):
         self.provider, self.out, self.cap, self.opener, self.gap = provider, out, cap, opener, gap
+        self.source_id = source_id or ("football-data-org" if provider == "football_data" else provider)
         self.calls, self.last, self.responses, self.stop_reason = 0, None, [], None
 
     def get(self, name, url, headers):
+        try:
+            source_control.require_source_operation(self.source_id, "qualification")
+        except source_control.SourceControlError as exc:
+            self.stop_reason = exc.status
+            return None
         if self.calls >= self.cap:
             self.stop_reason = "LOCAL_REQUEST_CAP_REACHED"
             return None
