@@ -130,6 +130,8 @@ def test_team_name_variants_are_candidates_not_automatic_links(tmp_path):
     candidate = result["manual_review_candidates"][0]
     assert candidate["status"] == "MANUAL_REVIEW_ONLY_NOT_LINKED"
     assert candidate["reason"] == "REVIEW_BOTH_TEAM_NAMES_SIMILAR"
+    assert candidate["target_season"] == "2026-27"
+    assert all(row["target_season"] == "2026-27" for row in candidate["records"])
 
 
 def test_unrelated_team_names_do_not_become_alias_candidates(tmp_path):

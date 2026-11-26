@@ -195,6 +195,7 @@ def reconcile_artifact(archive_path: str | Path, targets_path: str | Path) -> di
                     continue
                 provider_counts[provider] += 1
                 provenance = _provenance(provider, row, index)
+                provenance["target_season"] = report.get("summary", {}).get("target_season")
                 if not row.get("identity_valid") or not row.get("time_valid"):
                     invalid_target_rows[provider] += 1
                     continue
