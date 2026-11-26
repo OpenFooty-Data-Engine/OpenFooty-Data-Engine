@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from openfooty.worldcup_2026_audit import audit_worldcup, parse_matches, render_markdown
+from openfooty.worldcup_2026_audit import audit_worldcup, parse_matches, render_markdown, _penalties_agree
 
 
 def test_parse_full_month_date_and_group_match() -> None:
@@ -78,3 +78,10 @@ Sun Jun 28
     assert report["summary"]["duplicate_match_key_groups"] == 1
     assert report["integrity"]["pass"] is False
     assert "CANDIDATE_ONLY" in render_markdown(report)
+
+
+def test_official_validation_accepts_no_penalty_when_both_sides_have_none() -> None:
+    assert _penalties_agree(None, None, None) is True
+    assert _penalties_agree(3, 4, None) is False
+    assert _penalties_agree(3, 4, [3, 4]) is True
+    assert _penalties_agree(3, 4, [4, 3]) is False
