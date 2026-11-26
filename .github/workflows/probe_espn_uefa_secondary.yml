@@ -1,4 +1,4 @@
-name: Probe ESPN UEFA secondary competition fixtures
+name: Probe ESPN UEFA secondary four-matchday fixture samples
 
 on:
   workflow_dispatch:
@@ -7,7 +7,7 @@ on:
     paths:
       - ".github/workflows/probe_espn_uefa_secondary.yml"
       - "src/openfooty/espn_uefa_secondary_probe.py"
-      - "data/reference/uefa_secondary_2026-12-10.json"
+      - "data/reference/uefa_secondary_matchdays_2026-27.json"
       - "tests/test_espn_uefa_secondary_probe.py"
 
 permissions:
@@ -53,11 +53,14 @@ jobs:
       - name: Commit raw ESPN response evidence
         if: success()
         run: |
-          mkdir -p source-archive/espn/uefa-secondary/2026-12-10
-          cp data/quarantine/espn-uefa-secondary/uefa_europa_20261210.json source-archive/espn/uefa-secondary/2026-12-10/
-          cp data/quarantine/espn-uefa-secondary/uefa_europa_conf_20261210.json source-archive/espn/uefa-secondary/2026-12-10/
-          cp data/quarantine/espn-uefa-secondary/report.json source-archive/espn/uefa-secondary/2026-12-10/manifest.json
-          cp data/reference/uefa_secondary_2026-12-10.json source-archive/espn/uefa-secondary/2026-12-10/official-reference.json
+          mkdir -p source-archive/espn/uefa-secondary/matchday-samples-2026-27
+          cp data/quarantine/espn-uefa-secondary/uefa_europa_20261210.json source-archive/espn/uefa-secondary/matchday-samples-2026-27/
+          cp data/quarantine/espn-uefa-secondary/uefa_europa_20270121.json source-archive/espn/uefa-secondary/matchday-samples-2026-27/
+          cp data/quarantine/espn-uefa-secondary/uefa_europa_conf_20261210.json source-archive/espn/uefa-secondary/matchday-samples-2026-27/
+          cp data/quarantine/espn-uefa-secondary/uefa_europa_conf_20261217.json source-archive/espn/uefa-secondary/matchday-samples-2026-27/
+          cp data/reference/uefa_secondary_matchdays_2026-27.json source-archive/espn/uefa-secondary/matchday-samples-2026-27/official-reference.json
+          cp data/quarantine/espn-uefa-secondary/report.json source-archive/espn/uefa-secondary/matchday-samples-2026-27/manifest.json
+          cp data/reference/uefa_secondary_matchdays_2026-27.json source-archive/espn/uefa-secondary/matchday-samples-2026-27/official-reference.json
           git -C source-archive config user.name "github-actions[bot]"
           git -C source-archive config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git -C source-archive add espn/uefa-secondary/2026-12-10
@@ -77,7 +80,7 @@ jobs:
         run: |
           report_date="$(date -u +%F)"
           mkdir -p diagnostics-reports/diagnostics/espn
-          cp data/quarantine/espn-uefa-secondary/report.json "diagnostics-reports/diagnostics/espn/uefa_secondary_${report_date}_run_${GITHUB_RUN_ID}.json"
+          cp data/quarantine/espn-uefa-secondary/report.json "diagnostics-reports/diagnostics/espn/uefa_secondary_samples_${report_date}_run_${GITHUB_RUN_ID}.json"
           cp data/quarantine/espn-uefa-secondary/report.md "diagnostics-reports/diagnostics/espn/uefa_secondary_${report_date}_run_${GITHUB_RUN_ID}.md"
           git -C diagnostics-reports config user.name "github-actions[bot]"
           git -C diagnostics-reports config user.email "41898282+github-actions[bot]@users.noreply.github.com"
