@@ -2,7 +2,7 @@
   "schema_version": 2,
   "milestone": "P1",
   "title": "OpenFooty source capability and activity permission matrix v2",
-  "generated_at_utc": "2026-11-26T18:26:00Z",
+  "generated_at_utc": "2026-11-26",
   "baseline_ref": "main",
   "baseline_commit": "16c9b9a32e6c19f4f2503a0ca84bdff7d3b882e6",
   "purpose": "Separate advertised capabilities from observed evidence, implementation state, access restrictions, freshness, provenance and record-level quality. Public accessibility = blanket permission for intended private internal project use; source switches gate network retrieval only, while lifecycle labels and model_readiness are informational.",
@@ -907,7 +907,21 @@
           "Africa Cup of Nations"
         ],
         "fixture_observations": "No fixture endpoint observations collected yet; first natural scheduled probe pending.",
-        "fixture_volume_policy": "No minimum daily or weekly fixture count; report actual competition activity."
+        "fixture_volume_policy": "No minimum daily or weekly fixture count; report actual competition activity.",
+        "first_natural_fixture_probe": {
+          "workflow_run_id": 45775326885,
+          "schedule_type": "NATURAL_SCHEDULED_RUN",
+          "status": "SUCCESS",
+          "domestic_league_calls": 15,
+          "successful_calls": 15,
+          "unique_scheduled_fixtures": 221,
+          "fixtures_within_next_seven_calendar_dates": 130,
+          "busiest_source_calendar_date_count": 57,
+          "kickoff_utc_field_present": false,
+          "timezone_semantics": "UNVERIFIED",
+          "provider_model_probabilities_excluded": true,
+          "qualification": "CANDIDATE_ONLY_QUARANTINE; exact UTC kickoff reconciliation is blocked by missing timezone semantics."
+        }
       },
       "implementation": {
         "canonical_ingestion": false,
@@ -948,8 +962,9 @@
         "reason": "Public accessibility grants private internal use permission under the project policy and the provider free tier permits personal/research use. This is permission only: source status remains QUARANTINE_ONLY, model_readiness is false, canonical ingestion is false, and no training or prediction operation is enabled until the data qualification gates pass. Provider model probabilities are excluded."
       },
       "next_evidence": [
+        "Resolve the source-calendar date/time timezone semantics and independently reconcile ordered pairings and exact kickoff instants.",
+        "Repeat natural scheduled runs and measure actual published fixtures by competition/date; no minimum fixture volume is required.",
         "Measure actual published fixture counts by competition and date; no minimum fixture volume is required.",
-        "First natural scheduled fixture probe and actual seven-calendar-date fixture counts.",
         "Duplicate identity, lifecycle status, missing-field and freshness audits.",
         "Independent official fixture and kickoff-time/timezone reconciliation before canonical fixture use.",
         "Confirm whether private free-tier research use remains appropriate if app deployment scope changes."
@@ -4833,9 +4848,9 @@
     "matrix_covers_all_configured_sources": true,
     "advertised_and_observed_capabilities_separated": true,
     "implementation_access_freshness_provenance_and_model_use_recorded": true,
-    "automated_schema_and_config_reconciliation_tests": "Updated for three new free-tier provider records; validation pending the current pull-request CI run.",
+    "automated_schema_and_config_reconciliation_tests": "Live qualification evidence recorded for DataSportsAPI, Highlightly and football-data.org; schema validation and CI checks are running in PR #757.",
     "review_of_each_evidence_reference": "COMPLETED: all repository paths resolve and linked tracking issues were inspected on 2026-11-20; source-specific qualification gaps remain open as recorded in the evidence review.",
-    "live_provider_requests": false,
+    "live_provider_requests": true,
     "production_ingestion_or_model_use": false
   }
 }
