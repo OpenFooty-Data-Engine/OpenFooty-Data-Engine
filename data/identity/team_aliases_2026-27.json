@@ -9,7 +9,12 @@
       "Bundesliga",
       "Serie A",
       "La Liga",
-      "Championship"
+      "Championship",
+      "2. Bundesliga",
+      "Segunda División",
+      "Ligue 1",
+      "Premiership",
+      "Primeira Liga"
     ],
     "applies_only_to_season": "2026-27",
     "raw_provider_observations": "unchanged",
@@ -17,13 +22,17 @@
     "automatic_fuzzy_matching": "not authorized",
     "engine_consumption": "NOT_YET_IMPLEMENTED",
     "promotion_rule": "A future reconciliation change must consume only explicitly accepted entries from this register, retain provider-native IDs and provenance, and preserve exact kickoff checks.",
-    "reviewed_fixture_count": 30,
-    "alias_count": 65,
+    "reviewed_fixture_count": 60,
+    "alias_count": 185,
     "alias_counts_by_provider": {
-      "datasportsapi": 9,
-      "highlightly": 14,
-      "football_data": 42
-    }
+      "football_data": 66,
+      "highlightly": 62,
+      "datasportsapi": 57
+    },
+    "manual_review_candidate_pairs_total": 68,
+    "manual_review_candidate_pairs_with_official_context": 22,
+    "manual_review_candidate_pairs_remaining": 46,
+    "expansion_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
   },
   "verified_events": [
     {
@@ -1295,6 +1304,1086 @@
         "timezone": "Europe/London",
         "event_context": "same_event_and_exact_utc_kickoff"
       }
+    },
+    {
+      "target_competition": "2. Bundesliga",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-27T17:30:00Z",
+      "official_fixture_label": "1. FC Heidenheim v 1. FC Nürnberg",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "1221774",
+          "provider_competition_id": "132906",
+          "provider_season_id": null,
+          "home_team_id": "168263",
+          "home_team": "1. FC Heidenheim",
+          "away_team_id": "168265",
+          "away_team": "1. FC Nürnberg"
+        },
+        {
+          "provider": "highlightly",
+          "provider_event_id": "1341385279",
+          "provider_competition_id": "68013",
+          "provider_season_id": "2026",
+          "home_team_id": "153964",
+          "home_team": "FC Heidenheim",
+          "away_team_id": "146305",
+          "away_team": "FC Nurnberg"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "DFB Datencenter / DFL",
+        "url": "https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/13",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-27 18:30 Europe/Berlin",
+        "timezone": "Europe/Berlin",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "2. Bundesliga",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-27T17:30:00Z",
+      "official_fixture_label": "VfL Bochum v SV Darmstadt 98",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "1221775",
+          "provider_competition_id": "132906",
+          "provider_season_id": null,
+          "home_team_id": "287437",
+          "home_team": "VfL Bochum 1848",
+          "away_team_id": "212429",
+          "away_team": "Darmstadt 98"
+        },
+        {
+          "provider": "highlightly",
+          "provider_event_id": "1341382726",
+          "provider_competition_id": "68013",
+          "provider_season_id": "2026",
+          "home_team_id": "150560",
+          "home_team": "VfL Bochum",
+          "away_team_id": "154815",
+          "away_team": "SV Darmstadt 98"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "DFB Datencenter / DFL",
+        "url": "https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/13",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-27 18:30 Europe/Berlin",
+        "timezone": "Europe/Berlin",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "2. Bundesliga",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T12:00:00Z",
+      "official_fixture_label": "Hertha BSC v Karlsruher SC",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "1221777",
+          "provider_competition_id": "132906",
+          "provider_season_id": null,
+          "home_team_id": "32970",
+          "home_team": "Hertha BSC",
+          "away_team_id": "172698",
+          "away_team": "Karlsruher SC"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "DFB Datencenter / DFL",
+        "url": "https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/13",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-28 13:00 Europe/Berlin",
+        "timezone": "Europe/Berlin",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "2. Bundesliga",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T12:00:00Z",
+      "official_fixture_label": "SG Dynamo Dresden v FC St. Pauli",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "1221776",
+          "provider_competition_id": "132906",
+          "provider_season_id": null,
+          "home_team_id": "16978",
+          "home_team": "SG Dynamo Dresden",
+          "away_team_id": "211692",
+          "away_team": "FC St. Pauli"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "DFB Datencenter / DFL",
+        "url": "https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/13",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-28 13:00 Europe/Berlin",
+        "timezone": "Europe/Berlin",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "2. Bundesliga",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T12:00:00Z",
+      "official_fixture_label": "Holstein Kiel v 1. FC Kaiserslautern",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "1221778",
+          "provider_competition_id": "132906",
+          "provider_season_id": null,
+          "home_team_id": "247616",
+          "home_team": "Holstein Kiel",
+          "away_team_id": "10547",
+          "away_team": "1. FC Kaiserslautern"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "DFB Datencenter / DFL",
+        "url": "https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/13",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-28 13:00 Europe/Berlin",
+        "timezone": "Europe/Berlin",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "2. Bundesliga",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T19:30:00Z",
+      "official_fixture_label": "VfL Osnabrück v Hannover 96",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "1221779",
+          "provider_competition_id": "132906",
+          "provider_season_id": null,
+          "home_team_id": "168266",
+          "home_team": "VfL Osnabrück",
+          "away_team_id": "204836",
+          "away_team": "Hannover 96"
+        },
+        {
+          "provider": "highlightly",
+          "provider_event_id": "1341389534",
+          "provider_competition_id": "68013",
+          "provider_season_id": "2026",
+          "home_team_id": "1127508",
+          "home_team": "VfL Osnabrück",
+          "away_team_id": "142050",
+          "away_team": "Hannover 96"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "DFB Datencenter / DFL",
+        "url": "https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/13",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-28 20:30 Europe/Berlin",
+        "timezone": "Europe/Berlin",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Segunda División",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-27T19:30:00Z",
+      "official_fixture_label": "CD Leganés v CE Sabadell",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "932728",
+          "provider_competition_id": "172802",
+          "provider_season_id": null,
+          "home_team_id": "73342",
+          "home_team": "Leganés",
+          "away_team_id": "255393",
+          "away_team": "CE Sabadell"
+        },
+        {
+          "provider": "highlightly",
+          "provider_event_id": "1336107377",
+          "provider_competition_id": "120775",
+          "provider_season_id": "2026",
+          "home_team_id": "457771",
+          "home_team": "Leganes",
+          "away_team_id": "8164427",
+          "away_team": "Sabadell"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "LALIGA",
+        "url": "https://www.laliga.com/donde-ver-laliga-hypermotion",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-27 20:30 Europe/Madrid",
+        "timezone": "Europe/Madrid",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Segunda División",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T13:00:00Z",
+      "official_fixture_label": "UD Las Palmas v FC Andorra",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "1221732",
+          "provider_competition_id": "172802",
+          "provider_season_id": null,
+          "home_team_id": "73338",
+          "home_team": "UD Las Palmas",
+          "away_team_id": "14697",
+          "away_team": "FC Andorra"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "LALIGA",
+        "url": "https://www.laliga.com/donde-ver-laliga-hypermotion",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-28 14:00 Europe/Madrid",
+        "timezone": "Europe/Madrid",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Segunda División",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T15:15:00Z",
+      "official_fixture_label": "Albacete BP v CD Tenerife",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "1221734",
+          "provider_competition_id": "172802",
+          "provider_season_id": null,
+          "home_team_id": "4428",
+          "home_team": "Albacete Balompié",
+          "away_team_id": "14758",
+          "away_team": "CD Tenerife"
+        },
+        {
+          "provider": "highlightly",
+          "provider_event_id": "1336101420",
+          "provider_competition_id": "120775",
+          "provider_season_id": "2026",
+          "home_team_id": "615206",
+          "home_team": "Albacete",
+          "away_team_id": "612653",
+          "away_team": "Tenerife"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "LALIGA",
+        "url": "https://www.laliga.com/donde-ver-laliga-hypermotion",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-28 16:15 Europe/Madrid",
+        "timezone": "Europe/Madrid",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Segunda División",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T15:15:00Z",
+      "official_fixture_label": "CD Eldense v Girona FC",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "1221733",
+          "provider_competition_id": "172802",
+          "provider_season_id": null,
+          "home_team_id": "257299",
+          "home_team": "CD Eldense",
+          "away_team_id": "4442",
+          "away_team": "Girona FC"
+        },
+        {
+          "provider": "highlightly",
+          "provider_event_id": "1336104824",
+          "provider_competition_id": "120775",
+          "provider_season_id": "2026",
+          "home_team_id": "8248676",
+          "home_team": "Eldense",
+          "away_team_id": "466281",
+          "away_team": "Girona"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "LALIGA",
+        "url": "https://www.laliga.com/donde-ver-laliga-hypermotion",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-28 16:15 Europe/Madrid",
+        "timezone": "Europe/Madrid",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Segunda División",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T17:30:00Z",
+      "official_fixture_label": "SD Eibar v Burgos CF",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "1221735",
+          "provider_competition_id": "172802",
+          "provider_season_id": null,
+          "home_team_id": "91709",
+          "home_team": "Eibar",
+          "away_team_id": "132678",
+          "away_team": "Burgos Club de Fútbol"
+        },
+        {
+          "provider": "highlightly",
+          "provider_event_id": "1336103973",
+          "provider_competition_id": "120775",
+          "provider_season_id": "2026",
+          "home_team_id": "464579",
+          "home_team": "Eibar",
+          "away_team_id": "8153364",
+          "away_team": "Burgos"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "LALIGA",
+        "url": "https://www.laliga.com/donde-ver-laliga-hypermotion",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-28 18:30 Europe/Madrid",
+        "timezone": "Europe/Madrid",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Segunda División",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T20:00:00Z",
+      "official_fixture_label": "Real Valladolid CF v Real Sociedad B",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "1221736",
+          "provider_competition_id": "172802",
+          "provider_season_id": null,
+          "home_team_id": "172697",
+          "home_team": "Real Valladolid",
+          "away_team_id": "132707",
+          "away_team": "Real Sociedad B"
+        },
+        {
+          "provider": "highlightly",
+          "provider_event_id": "1336109930",
+          "provider_competition_id": "120775",
+          "provider_season_id": "2026",
+          "home_team_id": "613504",
+          "home_team": "Valladolid",
+          "away_team_id": "8157619",
+          "away_team": "Real Sociedad B"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "LALIGA",
+        "url": "https://www.laliga.com/donde-ver-laliga-hypermotion",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-28 21:00 Europe/Madrid",
+        "timezone": "Europe/Madrid",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Ligue 1",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-27T19:45:00Z",
+      "official_fixture_label": "Stade Brestois 29 v Paris FC",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "237667",
+          "provider_competition_id": "195793",
+          "provider_season_id": null,
+          "home_team_id": "38211",
+          "home_team": "Stade Brestois",
+          "away_team_id": "17016",
+          "away_team": "Paris FC"
+        },
+        {
+          "provider": "highlightly",
+          "provider_event_id": "1321459114",
+          "provider_competition_id": "52695",
+          "provider_season_id": "2026",
+          "home_team_id": "90990",
+          "home_team": "Stade Brestois 29",
+          "away_team_id": "97798",
+          "away_team": "Paris FC"
+        },
+        {
+          "provider": "football_data",
+          "provider_event_id": "559616",
+          "provider_competition_id": "2015",
+          "provider_season_id": "2497",
+          "home_team_id": "512",
+          "home_team": "Stade Brestois 29",
+          "away_team_id": "1045",
+          "away_team": "Paris FC"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "Ligue 1 / LFP",
+        "url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-27 20:45 Europe/Paris",
+        "timezone": "Europe/Paris",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Ligue 1",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T16:15:00Z",
+      "official_fixture_label": "Angers SCO v RC Lens",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "237552",
+          "provider_competition_id": "195793",
+          "provider_season_id": null,
+          "home_team_id": "212428",
+          "home_team": "Angers",
+          "away_team_id": "14775",
+          "away_team": "RC Lens"
+        },
+        {
+          "provider": "highlightly",
+          "provider_event_id": "1321457412",
+          "provider_competition_id": "52695",
+          "provider_season_id": "2026",
+          "home_team_id": "66311",
+          "home_team": "Angers",
+          "away_team_id": "99500",
+          "away_team": "Lens"
+        },
+        {
+          "provider": "football_data",
+          "provider_event_id": "559612",
+          "provider_competition_id": "2015",
+          "provider_season_id": "2497",
+          "home_team_id": "532",
+          "home_team": "Angers SCO",
+          "away_team_id": "546",
+          "away_team": "Racing Club de Lens"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "Ligue 1 / LFP",
+        "url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-28 17:15 Europe/Paris",
+        "timezone": "Europe/Paris",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Ligue 1",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T19:45:00Z",
+      "official_fixture_label": "Le Havre AC v RC Strasbourg Alsace",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "237817",
+          "provider_competition_id": "195793",
+          "provider_season_id": null,
+          "home_team_id": "10568",
+          "home_team": "Le Havre",
+          "away_team_id": "130347",
+          "away_team": "RC Strasbourg"
+        },
+        {
+          "provider": "highlightly",
+          "provider_event_id": "1321459965",
+          "provider_competition_id": "52695",
+          "provider_season_id": "2026",
+          "home_team_id": "95245",
+          "home_team": "LE Havre AC",
+          "away_team_id": "81629",
+          "away_team": "Strasbourg"
+        },
+        {
+          "provider": "football_data",
+          "provider_event_id": "559613",
+          "provider_competition_id": "2015",
+          "provider_season_id": "2497",
+          "home_team_id": "533",
+          "home_team": "Le Havre AC",
+          "away_team_id": "576",
+          "away_team": "RC Strasbourg Alsace"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "Ligue 1 / LFP",
+        "url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-28 20:45 Europe/Paris",
+        "timezone": "Europe/Paris",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Ligue 1",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T19:45:00Z",
+      "official_fixture_label": "Le Mans FC v LOSC Lille",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "237583",
+          "provider_competition_id": "195793",
+          "provider_season_id": null,
+          "home_team_id": "38192",
+          "home_team": "Le Mans",
+          "away_team_id": "130340",
+          "away_team": "LOSC Lille"
+        },
+        {
+          "provider": "highlightly",
+          "provider_event_id": "1321460816",
+          "provider_competition_id": "52695",
+          "provider_season_id": "2026",
+          "home_team_id": "1105382",
+          "home_team": "Le Mans",
+          "away_team_id": "68013",
+          "away_team": "Lille"
+        },
+        {
+          "provider": "football_data",
+          "provider_event_id": "559617",
+          "provider_competition_id": "2015",
+          "provider_season_id": "2497",
+          "home_team_id": "535",
+          "home_team": "Le Mans FC",
+          "away_team_id": "521",
+          "away_team": "Lille OSC"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "Ligue 1 / LFP",
+        "url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-28 20:45 Europe/Paris",
+        "timezone": "Europe/Paris",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Ligue 1",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T19:45:00Z",
+      "official_fixture_label": "OGC Nice v ES Troyes AC",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "237766",
+          "provider_competition_id": "195793",
+          "provider_season_id": null,
+          "home_team_id": "132723",
+          "home_team": "OGC Nice",
+          "away_team_id": "237508",
+          "away_team": "Troyes"
+        },
+        {
+          "provider": "highlightly",
+          "provider_event_id": "1321462518",
+          "provider_competition_id": "52695",
+          "provider_season_id": "2026",
+          "home_team_id": "72268",
+          "home_team": "Nice",
+          "away_team_id": "94394",
+          "away_team": "Estac Troyes"
+        },
+        {
+          "provider": "football_data",
+          "provider_event_id": "559620",
+          "provider_competition_id": "2015",
+          "provider_season_id": "2497",
+          "home_team_id": "522",
+          "home_team": "OGC Nice",
+          "away_team_id": "531",
+          "away_team": "ES Troyes AC"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "Ligue 1 / LFP",
+        "url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-28 20:45 Europe/Paris",
+        "timezone": "Europe/Paris",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Ligue 1",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T19:45:00Z",
+      "official_fixture_label": "Paris Saint-Germain FC v FC Lorient",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "237690",
+          "provider_competition_id": "195793",
+          "provider_season_id": null,
+          "home_team_id": "179693",
+          "home_team": "Paris Saint-Germain",
+          "away_team_id": "169938",
+          "away_team": "Lorient"
+        },
+        {
+          "provider": "highlightly",
+          "provider_event_id": "1321463369",
+          "provider_competition_id": "52695",
+          "provider_season_id": "2026",
+          "home_team_id": "73119",
+          "home_team": "Paris Saint Germain",
+          "away_team_id": "83331",
+          "away_team": "Lorient"
+        },
+        {
+          "provider": "football_data",
+          "provider_event_id": "559614",
+          "provider_competition_id": "2015",
+          "provider_season_id": "2497",
+          "home_team_id": "524",
+          "home_team": "Paris Saint-Germain FC",
+          "away_team_id": "525",
+          "away_team": "FC Lorient"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "Ligue 1 / LFP",
+        "url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-28 20:45 Europe/Paris",
+        "timezone": "Europe/Paris",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Premiership",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_fixture_label": "Aberdeen v Dundee FC",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "657939",
+          "provider_competition_id": "130128",
+          "provider_season_id": null,
+          "home_team_id": "130241",
+          "home_team": "Aberdeen",
+          "away_team_id": "16881",
+          "away_team": "Dundee FC"
+        },
+        {
+          "provider": "highlightly",
+          "provider_event_id": "1324762696",
+          "provider_competition_id": "153113",
+          "provider_season_id": "2026",
+          "home_team_id": "215236",
+          "home_team": "Aberdeen",
+          "away_team_id": "216087",
+          "away_team": "Dundee"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "Scottish Professional Football League",
+        "url": "https://spfl.co.uk/league/premiership",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-28 15:00 Europe/London",
+        "timezone": "Europe/London",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Premiership",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_fixture_label": "Dundee United v St. Johnstone",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "657940",
+          "provider_competition_id": "130128",
+          "provider_season_id": null,
+          "home_team_id": "137769",
+          "home_team": "Dundee United",
+          "away_team_id": "17303",
+          "away_team": "St. Johnstone"
+        },
+        {
+          "provider": "highlightly",
+          "provider_event_id": "1324763547",
+          "provider_competition_id": "153113",
+          "provider_season_id": "2026",
+          "home_team_id": "1180270",
+          "home_team": "Dundee Utd",
+          "away_team_id": "220342",
+          "away_team": "ST Johnstone"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "Scottish Professional Football League",
+        "url": "https://spfl.co.uk/league/premiership",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-28 15:00 Europe/London",
+        "timezone": "Europe/London",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Premiership",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_fixture_label": "Rangers v Falkirk FC",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "657941",
+          "provider_competition_id": "130128",
+          "provider_season_id": null,
+          "home_team_id": "177876",
+          "home_team": "Rangers",
+          "away_team_id": "16889",
+          "away_team": "Falkirk FC"
+        },
+        {
+          "provider": "highlightly",
+          "provider_event_id": "1324766100",
+          "provider_competition_id": "153113",
+          "provider_season_id": "2026",
+          "home_team_id": "219491",
+          "home_team": "Rangers FC",
+          "away_team_id": "1182823",
+          "away_team": "Falkirk"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "Scottish Professional Football League",
+        "url": "https://spfl.co.uk/league/premiership",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-28 15:00 Europe/London",
+        "timezone": "Europe/London",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Premiership",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_fixture_label": "St. Mirren v Kilmarnock",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "657942",
+          "provider_competition_id": "130128",
+          "provider_season_id": null,
+          "home_team_id": "17270",
+          "home_team": "St. Mirren",
+          "away_team_id": "254532",
+          "away_team": "Kilmarnock"
+        },
+        {
+          "provider": "highlightly",
+          "provider_event_id": "1324766951",
+          "provider_competition_id": "153113",
+          "provider_season_id": "2026",
+          "home_team_id": "214385",
+          "home_team": "St. Mirren",
+          "away_team_id": "213534",
+          "away_team": "Kilmarnock"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "Scottish Professional Football League",
+        "url": "https://spfl.co.uk/league/premiership",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-28 15:00 Europe/London",
+        "timezone": "Europe/London",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Premiership",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T17:45:00Z",
+      "official_fixture_label": "Motherwell v Hibernian",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "657943",
+          "provider_competition_id": "130128",
+          "provider_season_id": null,
+          "home_team_id": "137770",
+          "home_team": "Motherwell",
+          "away_team_id": "176623",
+          "away_team": "Hibernian"
+        },
+        {
+          "provider": "highlightly",
+          "provider_event_id": "1324765249",
+          "provider_competition_id": "153113",
+          "provider_season_id": "2026",
+          "home_team_id": "218640",
+          "home_team": "Motherwell",
+          "away_team_id": "212683",
+          "away_team": "Hibernian"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "Scottish Professional Football League",
+        "url": "https://spfl.co.uk/league/premiership",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-28 17:45 Europe/London",
+        "timezone": "Europe/London",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Premiership",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-29T15:00:00Z",
+      "official_fixture_label": "Heart of Midlothian v Celtic",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "657944",
+          "provider_competition_id": "130128",
+          "provider_season_id": null,
+          "home_team_id": "49185",
+          "home_team": "Heart of Midlothian",
+          "away_team_id": "16950",
+          "away_team": "Celtic"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "Scottish Professional Football League",
+        "url": "https://spfl.co.uk/league/premiership",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-29 15:00 Europe/London",
+        "timezone": "Europe/London",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Primeira Liga",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-27T20:15:00Z",
+      "official_fixture_label": "CS Marítimo v CD Nacional",
+      "provider_observations": [
+        {
+          "provider": "highlightly",
+          "provider_event_id": "1340794685",
+          "provider_competition_id": "80778",
+          "provider_season_id": "2026",
+          "home_team_id": "182898",
+          "home_team": "Marítimo",
+          "away_team_id": "192259",
+          "away_team": "Nacional"
+        },
+        {
+          "provider": "football_data",
+          "provider_event_id": "567361",
+          "provider_competition_id": "2017",
+          "provider_season_id": "2526",
+          "home_team_id": "5575",
+          "home_team": "CS Marítimo",
+          "away_team_id": "5529",
+          "away_team": "CD Nacional"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "Liga Portugal",
+        "url": "https://www.ligaportugal.pt/noticias/28531/horarios-definidos-ate-a-12.a-jornada",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-27 20:15 Europe/Lisbon",
+        "timezone": "Europe/Lisbon",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Primeira Liga",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T15:30:00Z",
+      "official_fixture_label": "FC Arouca v Rio Ave FC",
+      "provider_observations": [
+        {
+          "provider": "highlightly",
+          "provider_event_id": "1340790430",
+          "provider_competition_id": "80778",
+          "provider_season_id": "2026",
+          "home_team_id": "205024",
+          "home_team": "Arouca",
+          "away_team_id": "193110",
+          "away_team": "Rio Ave FC"
+        },
+        {
+          "provider": "football_data",
+          "provider_event_id": "567362",
+          "provider_competition_id": "2017",
+          "provider_season_id": "2526",
+          "home_team_id": "712",
+          "home_team": "FC Arouca",
+          "away_team_id": "496",
+          "away_team": "Rio Ave FC"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "Liga Portugal",
+        "url": "https://www.ligaportugal.pt/noticias/28531/horarios-definidos-ate-a-12.a-jornada",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-28 15:30 Europe/Lisbon",
+        "timezone": "Europe/Lisbon",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Primeira Liga",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T15:30:00Z",
+      "official_fixture_label": "Moreirense FC v CD Santa Clara",
+      "provider_observations": [
+        {
+          "provider": "highlightly",
+          "provider_event_id": "1340795536",
+          "provider_competition_id": "80778",
+          "provider_season_id": "2026",
+          "home_team_id": "183749",
+          "home_team": "Moreirense",
+          "away_team_id": "193961",
+          "away_team": "Santa Clara"
+        },
+        {
+          "provider": "football_data",
+          "provider_event_id": "567357",
+          "provider_competition_id": "2017",
+          "provider_season_id": "2526",
+          "home_team_id": "583",
+          "home_team": "Moreirense FC",
+          "away_team_id": "5530",
+          "away_team": "CD Santa Clara"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "Liga Portugal",
+        "url": "https://www.ligaportugal.pt/noticias/28531/horarios-definidos-ate-a-12.a-jornada",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-28 15:30 Europe/Lisbon",
+        "timezone": "Europe/Lisbon",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Primeira Liga",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T18:00:00Z",
+      "official_fixture_label": "Académico de Viseu FC v FC Alverca",
+      "provider_observations": [
+        {
+          "provider": "highlightly",
+          "provider_event_id": "1340789579",
+          "provider_competition_id": "80778",
+          "provider_season_id": "2026",
+          "home_team_id": "203322",
+          "home_team": "Académico Viseu",
+          "away_team_id": "4020908",
+          "away_team": "Alverca"
+        },
+        {
+          "provider": "football_data",
+          "provider_event_id": "567364",
+          "provider_competition_id": "2017",
+          "provider_season_id": "2526",
+          "home_team_id": "5527",
+          "home_team": "Académico de Viseu FC",
+          "away_team_id": "7822",
+          "away_team": "FC Alverca"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "Liga Portugal",
+        "url": "https://www.ligaportugal.pt/noticias/28531/horarios-definidos-ate-a-12.a-jornada",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-28 18:00 Europe/Lisbon",
+        "timezone": "Europe/Lisbon",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Primeira Liga",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T20:30:00Z",
+      "official_fixture_label": "Vitória SC v CF Estrela Amadora",
+      "provider_observations": [
+        {
+          "provider": "highlightly",
+          "provider_event_id": "1340796387",
+          "provider_competition_id": "80778",
+          "provider_season_id": "2026",
+          "home_team_id": "191408",
+          "home_team": "Guimaraes",
+          "away_team_id": "12876414",
+          "away_team": "Estrela da Amadora"
+        },
+        {
+          "provider": "football_data",
+          "provider_event_id": "567356",
+          "provider_competition_id": "2017",
+          "provider_season_id": "2526",
+          "home_team_id": "5543",
+          "home_team": "Vitória SC",
+          "away_team_id": "9136",
+          "away_team": "CF Estrela Amadora"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "Liga Portugal",
+        "url": "https://www.ligaportugal.pt/noticias/28531/horarios-definidos-ate-a-12.a-jornada",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-28 20:30 Europe/Lisbon",
+        "timezone": "Europe/Lisbon",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Primeira Liga",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-29T18:00:00Z",
+      "official_fixture_label": "Gil Vicente FC v GD Estoril Praia",
+      "provider_observations": [
+        {
+          "provider": "football_data",
+          "provider_event_id": "567363",
+          "provider_competition_id": "2017",
+          "provider_season_id": "2526",
+          "home_team_id": "5533",
+          "home_team": "Gil Vicente FC",
+          "away_team_id": "582",
+          "away_team": "GD Estoril Praia"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "Liga Portugal",
+        "url": "https://www.ligaportugal.pt/noticias/28531/horarios-definidos-ate-a-12.a-jornada",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-29 18:00 Europe/Lisbon",
+        "timezone": "Europe/Lisbon",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
     }
   ],
   "aliases": [
@@ -2077,6 +3166,1446 @@
       "official_event_index": 29,
       "official_source_url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
       "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "2. Bundesliga",
+      "canonical_display_name": "1. FC Heidenheim",
+      "provider": "datasportsapi",
+      "provider_team_id": "168263",
+      "provider_name": "1. FC Heidenheim",
+      "event_id": "1221774",
+      "kickoff_utc": "2026-11-27T17:30:00Z",
+      "official_event_index": 30,
+      "official_source_url": "https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/13",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "2. Bundesliga",
+      "canonical_display_name": "1. FC Nürnberg",
+      "provider": "datasportsapi",
+      "provider_team_id": "168265",
+      "provider_name": "1. FC Nürnberg",
+      "event_id": "1221774",
+      "kickoff_utc": "2026-11-27T17:30:00Z",
+      "official_event_index": 30,
+      "official_source_url": "https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/13",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "2. Bundesliga",
+      "canonical_display_name": "1. FC Heidenheim",
+      "provider": "highlightly",
+      "provider_team_id": "153964",
+      "provider_name": "FC Heidenheim",
+      "event_id": "1341385279",
+      "kickoff_utc": "2026-11-27T17:30:00Z",
+      "official_event_index": 30,
+      "official_source_url": "https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/13",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "2. Bundesliga",
+      "canonical_display_name": "1. FC Nürnberg",
+      "provider": "highlightly",
+      "provider_team_id": "146305",
+      "provider_name": "FC Nurnberg",
+      "event_id": "1341385279",
+      "kickoff_utc": "2026-11-27T17:30:00Z",
+      "official_event_index": 30,
+      "official_source_url": "https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/13",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "2. Bundesliga",
+      "canonical_display_name": "VfL Bochum",
+      "provider": "datasportsapi",
+      "provider_team_id": "287437",
+      "provider_name": "VfL Bochum 1848",
+      "event_id": "1221775",
+      "kickoff_utc": "2026-11-27T17:30:00Z",
+      "official_event_index": 31,
+      "official_source_url": "https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/13",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "2. Bundesliga",
+      "canonical_display_name": "SV Darmstadt 98",
+      "provider": "datasportsapi",
+      "provider_team_id": "212429",
+      "provider_name": "Darmstadt 98",
+      "event_id": "1221775",
+      "kickoff_utc": "2026-11-27T17:30:00Z",
+      "official_event_index": 31,
+      "official_source_url": "https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/13",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "2. Bundesliga",
+      "canonical_display_name": "VfL Bochum",
+      "provider": "highlightly",
+      "provider_team_id": "150560",
+      "provider_name": "VfL Bochum",
+      "event_id": "1341382726",
+      "kickoff_utc": "2026-11-27T17:30:00Z",
+      "official_event_index": 31,
+      "official_source_url": "https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/13",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "2. Bundesliga",
+      "canonical_display_name": "SV Darmstadt 98",
+      "provider": "highlightly",
+      "provider_team_id": "154815",
+      "provider_name": "SV Darmstadt 98",
+      "event_id": "1341382726",
+      "kickoff_utc": "2026-11-27T17:30:00Z",
+      "official_event_index": 31,
+      "official_source_url": "https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/13",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "2. Bundesliga",
+      "canonical_display_name": "Hertha BSC",
+      "provider": "datasportsapi",
+      "provider_team_id": "32970",
+      "provider_name": "Hertha BSC",
+      "event_id": "1221777",
+      "kickoff_utc": "2026-11-28T12:00:00Z",
+      "official_event_index": 32,
+      "official_source_url": "https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/13",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "2. Bundesliga",
+      "canonical_display_name": "Karlsruher SC",
+      "provider": "datasportsapi",
+      "provider_team_id": "172698",
+      "provider_name": "Karlsruher SC",
+      "event_id": "1221777",
+      "kickoff_utc": "2026-11-28T12:00:00Z",
+      "official_event_index": 32,
+      "official_source_url": "https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/13",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "2. Bundesliga",
+      "canonical_display_name": "SG Dynamo Dresden",
+      "provider": "datasportsapi",
+      "provider_team_id": "16978",
+      "provider_name": "SG Dynamo Dresden",
+      "event_id": "1221776",
+      "kickoff_utc": "2026-11-28T12:00:00Z",
+      "official_event_index": 33,
+      "official_source_url": "https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/13",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "2. Bundesliga",
+      "canonical_display_name": "FC St. Pauli",
+      "provider": "datasportsapi",
+      "provider_team_id": "211692",
+      "provider_name": "FC St. Pauli",
+      "event_id": "1221776",
+      "kickoff_utc": "2026-11-28T12:00:00Z",
+      "official_event_index": 33,
+      "official_source_url": "https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/13",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "2. Bundesliga",
+      "canonical_display_name": "Holstein Kiel",
+      "provider": "datasportsapi",
+      "provider_team_id": "247616",
+      "provider_name": "Holstein Kiel",
+      "event_id": "1221778",
+      "kickoff_utc": "2026-11-28T12:00:00Z",
+      "official_event_index": 34,
+      "official_source_url": "https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/13",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "2. Bundesliga",
+      "canonical_display_name": "1. FC Kaiserslautern",
+      "provider": "datasportsapi",
+      "provider_team_id": "10547",
+      "provider_name": "1. FC Kaiserslautern",
+      "event_id": "1221778",
+      "kickoff_utc": "2026-11-28T12:00:00Z",
+      "official_event_index": 34,
+      "official_source_url": "https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/13",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "2. Bundesliga",
+      "canonical_display_name": "VfL Osnabrück",
+      "provider": "datasportsapi",
+      "provider_team_id": "168266",
+      "provider_name": "VfL Osnabrück",
+      "event_id": "1221779",
+      "kickoff_utc": "2026-11-28T19:30:00Z",
+      "official_event_index": 35,
+      "official_source_url": "https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/13",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "2. Bundesliga",
+      "canonical_display_name": "Hannover 96",
+      "provider": "datasportsapi",
+      "provider_team_id": "204836",
+      "provider_name": "Hannover 96",
+      "event_id": "1221779",
+      "kickoff_utc": "2026-11-28T19:30:00Z",
+      "official_event_index": 35,
+      "official_source_url": "https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/13",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "2. Bundesliga",
+      "canonical_display_name": "VfL Osnabrück",
+      "provider": "highlightly",
+      "provider_team_id": "1127508",
+      "provider_name": "VfL Osnabrück",
+      "event_id": "1341389534",
+      "kickoff_utc": "2026-11-28T19:30:00Z",
+      "official_event_index": 35,
+      "official_source_url": "https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/13",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "2. Bundesliga",
+      "canonical_display_name": "Hannover 96",
+      "provider": "highlightly",
+      "provider_team_id": "142050",
+      "provider_name": "Hannover 96",
+      "event_id": "1341389534",
+      "kickoff_utc": "2026-11-28T19:30:00Z",
+      "official_event_index": 35,
+      "official_source_url": "https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/13",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Segunda División",
+      "canonical_display_name": "CD Leganés",
+      "provider": "datasportsapi",
+      "provider_team_id": "73342",
+      "provider_name": "Leganés",
+      "event_id": "932728",
+      "kickoff_utc": "2026-11-27T19:30:00Z",
+      "official_event_index": 36,
+      "official_source_url": "https://www.laliga.com/donde-ver-laliga-hypermotion",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Segunda División",
+      "canonical_display_name": "CE Sabadell",
+      "provider": "datasportsapi",
+      "provider_team_id": "255393",
+      "provider_name": "CE Sabadell",
+      "event_id": "932728",
+      "kickoff_utc": "2026-11-27T19:30:00Z",
+      "official_event_index": 36,
+      "official_source_url": "https://www.laliga.com/donde-ver-laliga-hypermotion",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Segunda División",
+      "canonical_display_name": "CD Leganés",
+      "provider": "highlightly",
+      "provider_team_id": "457771",
+      "provider_name": "Leganes",
+      "event_id": "1336107377",
+      "kickoff_utc": "2026-11-27T19:30:00Z",
+      "official_event_index": 36,
+      "official_source_url": "https://www.laliga.com/donde-ver-laliga-hypermotion",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Segunda División",
+      "canonical_display_name": "CE Sabadell",
+      "provider": "highlightly",
+      "provider_team_id": "8164427",
+      "provider_name": "Sabadell",
+      "event_id": "1336107377",
+      "kickoff_utc": "2026-11-27T19:30:00Z",
+      "official_event_index": 36,
+      "official_source_url": "https://www.laliga.com/donde-ver-laliga-hypermotion",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Segunda División",
+      "canonical_display_name": "UD Las Palmas",
+      "provider": "datasportsapi",
+      "provider_team_id": "73338",
+      "provider_name": "UD Las Palmas",
+      "event_id": "1221732",
+      "kickoff_utc": "2026-11-28T13:00:00Z",
+      "official_event_index": 37,
+      "official_source_url": "https://www.laliga.com/donde-ver-laliga-hypermotion",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Segunda División",
+      "canonical_display_name": "FC Andorra",
+      "provider": "datasportsapi",
+      "provider_team_id": "14697",
+      "provider_name": "FC Andorra",
+      "event_id": "1221732",
+      "kickoff_utc": "2026-11-28T13:00:00Z",
+      "official_event_index": 37,
+      "official_source_url": "https://www.laliga.com/donde-ver-laliga-hypermotion",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Segunda División",
+      "canonical_display_name": "Albacete BP",
+      "provider": "datasportsapi",
+      "provider_team_id": "4428",
+      "provider_name": "Albacete Balompié",
+      "event_id": "1221734",
+      "kickoff_utc": "2026-11-28T15:15:00Z",
+      "official_event_index": 38,
+      "official_source_url": "https://www.laliga.com/donde-ver-laliga-hypermotion",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Segunda División",
+      "canonical_display_name": "CD Tenerife",
+      "provider": "datasportsapi",
+      "provider_team_id": "14758",
+      "provider_name": "CD Tenerife",
+      "event_id": "1221734",
+      "kickoff_utc": "2026-11-28T15:15:00Z",
+      "official_event_index": 38,
+      "official_source_url": "https://www.laliga.com/donde-ver-laliga-hypermotion",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Segunda División",
+      "canonical_display_name": "Albacete BP",
+      "provider": "highlightly",
+      "provider_team_id": "615206",
+      "provider_name": "Albacete",
+      "event_id": "1336101420",
+      "kickoff_utc": "2026-11-28T15:15:00Z",
+      "official_event_index": 38,
+      "official_source_url": "https://www.laliga.com/donde-ver-laliga-hypermotion",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Segunda División",
+      "canonical_display_name": "CD Tenerife",
+      "provider": "highlightly",
+      "provider_team_id": "612653",
+      "provider_name": "Tenerife",
+      "event_id": "1336101420",
+      "kickoff_utc": "2026-11-28T15:15:00Z",
+      "official_event_index": 38,
+      "official_source_url": "https://www.laliga.com/donde-ver-laliga-hypermotion",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Segunda División",
+      "canonical_display_name": "CD Eldense",
+      "provider": "datasportsapi",
+      "provider_team_id": "257299",
+      "provider_name": "CD Eldense",
+      "event_id": "1221733",
+      "kickoff_utc": "2026-11-28T15:15:00Z",
+      "official_event_index": 39,
+      "official_source_url": "https://www.laliga.com/donde-ver-laliga-hypermotion",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Segunda División",
+      "canonical_display_name": "Girona FC",
+      "provider": "datasportsapi",
+      "provider_team_id": "4442",
+      "provider_name": "Girona FC",
+      "event_id": "1221733",
+      "kickoff_utc": "2026-11-28T15:15:00Z",
+      "official_event_index": 39,
+      "official_source_url": "https://www.laliga.com/donde-ver-laliga-hypermotion",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Segunda División",
+      "canonical_display_name": "CD Eldense",
+      "provider": "highlightly",
+      "provider_team_id": "8248676",
+      "provider_name": "Eldense",
+      "event_id": "1336104824",
+      "kickoff_utc": "2026-11-28T15:15:00Z",
+      "official_event_index": 39,
+      "official_source_url": "https://www.laliga.com/donde-ver-laliga-hypermotion",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Segunda División",
+      "canonical_display_name": "Girona FC",
+      "provider": "highlightly",
+      "provider_team_id": "466281",
+      "provider_name": "Girona",
+      "event_id": "1336104824",
+      "kickoff_utc": "2026-11-28T15:15:00Z",
+      "official_event_index": 39,
+      "official_source_url": "https://www.laliga.com/donde-ver-laliga-hypermotion",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Segunda División",
+      "canonical_display_name": "SD Eibar",
+      "provider": "datasportsapi",
+      "provider_team_id": "91709",
+      "provider_name": "Eibar",
+      "event_id": "1221735",
+      "kickoff_utc": "2026-11-28T17:30:00Z",
+      "official_event_index": 40,
+      "official_source_url": "https://www.laliga.com/donde-ver-laliga-hypermotion",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Segunda División",
+      "canonical_display_name": "Burgos CF",
+      "provider": "datasportsapi",
+      "provider_team_id": "132678",
+      "provider_name": "Burgos Club de Fútbol",
+      "event_id": "1221735",
+      "kickoff_utc": "2026-11-28T17:30:00Z",
+      "official_event_index": 40,
+      "official_source_url": "https://www.laliga.com/donde-ver-laliga-hypermotion",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Segunda División",
+      "canonical_display_name": "SD Eibar",
+      "provider": "highlightly",
+      "provider_team_id": "464579",
+      "provider_name": "Eibar",
+      "event_id": "1336103973",
+      "kickoff_utc": "2026-11-28T17:30:00Z",
+      "official_event_index": 40,
+      "official_source_url": "https://www.laliga.com/donde-ver-laliga-hypermotion",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Segunda División",
+      "canonical_display_name": "Burgos CF",
+      "provider": "highlightly",
+      "provider_team_id": "8153364",
+      "provider_name": "Burgos",
+      "event_id": "1336103973",
+      "kickoff_utc": "2026-11-28T17:30:00Z",
+      "official_event_index": 40,
+      "official_source_url": "https://www.laliga.com/donde-ver-laliga-hypermotion",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Segunda División",
+      "canonical_display_name": "Real Valladolid CF",
+      "provider": "datasportsapi",
+      "provider_team_id": "172697",
+      "provider_name": "Real Valladolid",
+      "event_id": "1221736",
+      "kickoff_utc": "2026-11-28T20:00:00Z",
+      "official_event_index": 41,
+      "official_source_url": "https://www.laliga.com/donde-ver-laliga-hypermotion",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Segunda División",
+      "canonical_display_name": "Real Sociedad B",
+      "provider": "datasportsapi",
+      "provider_team_id": "132707",
+      "provider_name": "Real Sociedad B",
+      "event_id": "1221736",
+      "kickoff_utc": "2026-11-28T20:00:00Z",
+      "official_event_index": 41,
+      "official_source_url": "https://www.laliga.com/donde-ver-laliga-hypermotion",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Segunda División",
+      "canonical_display_name": "Real Valladolid CF",
+      "provider": "highlightly",
+      "provider_team_id": "613504",
+      "provider_name": "Valladolid",
+      "event_id": "1336109930",
+      "kickoff_utc": "2026-11-28T20:00:00Z",
+      "official_event_index": 41,
+      "official_source_url": "https://www.laliga.com/donde-ver-laliga-hypermotion",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Segunda División",
+      "canonical_display_name": "Real Sociedad B",
+      "provider": "highlightly",
+      "provider_team_id": "8157619",
+      "provider_name": "Real Sociedad B",
+      "event_id": "1336109930",
+      "kickoff_utc": "2026-11-28T20:00:00Z",
+      "official_event_index": 41,
+      "official_source_url": "https://www.laliga.com/donde-ver-laliga-hypermotion",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Ligue 1",
+      "canonical_display_name": "Stade Brestois 29",
+      "provider": "datasportsapi",
+      "provider_team_id": "38211",
+      "provider_name": "Stade Brestois",
+      "event_id": "237667",
+      "kickoff_utc": "2026-11-27T19:45:00Z",
+      "official_event_index": 42,
+      "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Ligue 1",
+      "canonical_display_name": "Paris FC",
+      "provider": "datasportsapi",
+      "provider_team_id": "17016",
+      "provider_name": "Paris FC",
+      "event_id": "237667",
+      "kickoff_utc": "2026-11-27T19:45:00Z",
+      "official_event_index": 42,
+      "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Ligue 1",
+      "canonical_display_name": "Stade Brestois 29",
+      "provider": "highlightly",
+      "provider_team_id": "90990",
+      "provider_name": "Stade Brestois 29",
+      "event_id": "1321459114",
+      "kickoff_utc": "2026-11-27T19:45:00Z",
+      "official_event_index": 42,
+      "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Ligue 1",
+      "canonical_display_name": "Paris FC",
+      "provider": "highlightly",
+      "provider_team_id": "97798",
+      "provider_name": "Paris FC",
+      "event_id": "1321459114",
+      "kickoff_utc": "2026-11-27T19:45:00Z",
+      "official_event_index": 42,
+      "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Ligue 1",
+      "canonical_display_name": "Stade Brestois 29",
+      "provider": "football_data",
+      "provider_team_id": "512",
+      "provider_name": "Stade Brestois 29",
+      "event_id": "559616",
+      "kickoff_utc": "2026-11-27T19:45:00Z",
+      "official_event_index": 42,
+      "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Ligue 1",
+      "canonical_display_name": "Paris FC",
+      "provider": "football_data",
+      "provider_team_id": "1045",
+      "provider_name": "Paris FC",
+      "event_id": "559616",
+      "kickoff_utc": "2026-11-27T19:45:00Z",
+      "official_event_index": 42,
+      "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Ligue 1",
+      "canonical_display_name": "Angers SCO",
+      "provider": "datasportsapi",
+      "provider_team_id": "212428",
+      "provider_name": "Angers",
+      "event_id": "237552",
+      "kickoff_utc": "2026-11-28T16:15:00Z",
+      "official_event_index": 43,
+      "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Ligue 1",
+      "canonical_display_name": "RC Lens",
+      "provider": "datasportsapi",
+      "provider_team_id": "14775",
+      "provider_name": "RC Lens",
+      "event_id": "237552",
+      "kickoff_utc": "2026-11-28T16:15:00Z",
+      "official_event_index": 43,
+      "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Ligue 1",
+      "canonical_display_name": "Angers SCO",
+      "provider": "highlightly",
+      "provider_team_id": "66311",
+      "provider_name": "Angers",
+      "event_id": "1321457412",
+      "kickoff_utc": "2026-11-28T16:15:00Z",
+      "official_event_index": 43,
+      "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Ligue 1",
+      "canonical_display_name": "RC Lens",
+      "provider": "highlightly",
+      "provider_team_id": "99500",
+      "provider_name": "Lens",
+      "event_id": "1321457412",
+      "kickoff_utc": "2026-11-28T16:15:00Z",
+      "official_event_index": 43,
+      "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Ligue 1",
+      "canonical_display_name": "Angers SCO",
+      "provider": "football_data",
+      "provider_team_id": "532",
+      "provider_name": "Angers SCO",
+      "event_id": "559612",
+      "kickoff_utc": "2026-11-28T16:15:00Z",
+      "official_event_index": 43,
+      "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Ligue 1",
+      "canonical_display_name": "RC Lens",
+      "provider": "football_data",
+      "provider_team_id": "546",
+      "provider_name": "Racing Club de Lens",
+      "event_id": "559612",
+      "kickoff_utc": "2026-11-28T16:15:00Z",
+      "official_event_index": 43,
+      "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Ligue 1",
+      "canonical_display_name": "Le Havre AC",
+      "provider": "datasportsapi",
+      "provider_team_id": "10568",
+      "provider_name": "Le Havre",
+      "event_id": "237817",
+      "kickoff_utc": "2026-11-28T19:45:00Z",
+      "official_event_index": 44,
+      "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Ligue 1",
+      "canonical_display_name": "RC Strasbourg Alsace",
+      "provider": "datasportsapi",
+      "provider_team_id": "130347",
+      "provider_name": "RC Strasbourg",
+      "event_id": "237817",
+      "kickoff_utc": "2026-11-28T19:45:00Z",
+      "official_event_index": 44,
+      "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Ligue 1",
+      "canonical_display_name": "Le Havre AC",
+      "provider": "highlightly",
+      "provider_team_id": "95245",
+      "provider_name": "LE Havre AC",
+      "event_id": "1321459965",
+      "kickoff_utc": "2026-11-28T19:45:00Z",
+      "official_event_index": 44,
+      "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Ligue 1",
+      "canonical_display_name": "RC Strasbourg Alsace",
+      "provider": "highlightly",
+      "provider_team_id": "81629",
+      "provider_name": "Strasbourg",
+      "event_id": "1321459965",
+      "kickoff_utc": "2026-11-28T19:45:00Z",
+      "official_event_index": 44,
+      "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Ligue 1",
+      "canonical_display_name": "Le Havre AC",
+      "provider": "football_data",
+      "provider_team_id": "533",
+      "provider_name": "Le Havre AC",
+      "event_id": "559613",
+      "kickoff_utc": "2026-11-28T19:45:00Z",
+      "official_event_index": 44,
+      "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Ligue 1",
+      "canonical_display_name": "RC Strasbourg Alsace",
+      "provider": "football_data",
+      "provider_team_id": "576",
+      "provider_name": "RC Strasbourg Alsace",
+      "event_id": "559613",
+      "kickoff_utc": "2026-11-28T19:45:00Z",
+      "official_event_index": 44,
+      "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Ligue 1",
+      "canonical_display_name": "Le Mans FC",
+      "provider": "datasportsapi",
+      "provider_team_id": "38192",
+      "provider_name": "Le Mans",
+      "event_id": "237583",
+      "kickoff_utc": "2026-11-28T19:45:00Z",
+      "official_event_index": 45,
+      "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Ligue 1",
+      "canonical_display_name": "LOSC Lille",
+      "provider": "datasportsapi",
+      "provider_team_id": "130340",
+      "provider_name": "LOSC Lille",
+      "event_id": "237583",
+      "kickoff_utc": "2026-11-28T19:45:00Z",
+      "official_event_index": 45,
+      "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Ligue 1",
+      "canonical_display_name": "Le Mans FC",
+      "provider": "highlightly",
+      "provider_team_id": "1105382",
+      "provider_name": "Le Mans",
+      "event_id": "1321460816",
+      "kickoff_utc": "2026-11-28T19:45:00Z",
+      "official_event_index": 45,
+      "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Ligue 1",
+      "canonical_display_name": "LOSC Lille",
+      "provider": "highlightly",
+      "provider_team_id": "68013",
+      "provider_name": "Lille",
+      "event_id": "1321460816",
+      "kickoff_utc": "2026-11-28T19:45:00Z",
+      "official_event_index": 45,
+      "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Ligue 1",
+      "canonical_display_name": "Le Mans FC",
+      "provider": "football_data",
+      "provider_team_id": "535",
+      "provider_name": "Le Mans FC",
+      "event_id": "559617",
+      "kickoff_utc": "2026-11-28T19:45:00Z",
+      "official_event_index": 45,
+      "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Ligue 1",
+      "canonical_display_name": "LOSC Lille",
+      "provider": "football_data",
+      "provider_team_id": "521",
+      "provider_name": "Lille OSC",
+      "event_id": "559617",
+      "kickoff_utc": "2026-11-28T19:45:00Z",
+      "official_event_index": 45,
+      "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Ligue 1",
+      "canonical_display_name": "OGC Nice",
+      "provider": "datasportsapi",
+      "provider_team_id": "132723",
+      "provider_name": "OGC Nice",
+      "event_id": "237766",
+      "kickoff_utc": "2026-11-28T19:45:00Z",
+      "official_event_index": 46,
+      "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Ligue 1",
+      "canonical_display_name": "ES Troyes AC",
+      "provider": "datasportsapi",
+      "provider_team_id": "237508",
+      "provider_name": "Troyes",
+      "event_id": "237766",
+      "kickoff_utc": "2026-11-28T19:45:00Z",
+      "official_event_index": 46,
+      "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Ligue 1",
+      "canonical_display_name": "OGC Nice",
+      "provider": "highlightly",
+      "provider_team_id": "72268",
+      "provider_name": "Nice",
+      "event_id": "1321462518",
+      "kickoff_utc": "2026-11-28T19:45:00Z",
+      "official_event_index": 46,
+      "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Ligue 1",
+      "canonical_display_name": "ES Troyes AC",
+      "provider": "highlightly",
+      "provider_team_id": "94394",
+      "provider_name": "Estac Troyes",
+      "event_id": "1321462518",
+      "kickoff_utc": "2026-11-28T19:45:00Z",
+      "official_event_index": 46,
+      "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Ligue 1",
+      "canonical_display_name": "OGC Nice",
+      "provider": "football_data",
+      "provider_team_id": "522",
+      "provider_name": "OGC Nice",
+      "event_id": "559620",
+      "kickoff_utc": "2026-11-28T19:45:00Z",
+      "official_event_index": 46,
+      "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Ligue 1",
+      "canonical_display_name": "ES Troyes AC",
+      "provider": "football_data",
+      "provider_team_id": "531",
+      "provider_name": "ES Troyes AC",
+      "event_id": "559620",
+      "kickoff_utc": "2026-11-28T19:45:00Z",
+      "official_event_index": 46,
+      "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Ligue 1",
+      "canonical_display_name": "Paris Saint-Germain FC",
+      "provider": "datasportsapi",
+      "provider_team_id": "179693",
+      "provider_name": "Paris Saint-Germain",
+      "event_id": "237690",
+      "kickoff_utc": "2026-11-28T19:45:00Z",
+      "official_event_index": 47,
+      "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Ligue 1",
+      "canonical_display_name": "FC Lorient",
+      "provider": "datasportsapi",
+      "provider_team_id": "169938",
+      "provider_name": "Lorient",
+      "event_id": "237690",
+      "kickoff_utc": "2026-11-28T19:45:00Z",
+      "official_event_index": 47,
+      "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Ligue 1",
+      "canonical_display_name": "Paris Saint-Germain FC",
+      "provider": "highlightly",
+      "provider_team_id": "73119",
+      "provider_name": "Paris Saint Germain",
+      "event_id": "1321463369",
+      "kickoff_utc": "2026-11-28T19:45:00Z",
+      "official_event_index": 47,
+      "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Ligue 1",
+      "canonical_display_name": "FC Lorient",
+      "provider": "highlightly",
+      "provider_team_id": "83331",
+      "provider_name": "Lorient",
+      "event_id": "1321463369",
+      "kickoff_utc": "2026-11-28T19:45:00Z",
+      "official_event_index": 47,
+      "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Ligue 1",
+      "canonical_display_name": "Paris Saint-Germain FC",
+      "provider": "football_data",
+      "provider_team_id": "524",
+      "provider_name": "Paris Saint-Germain FC",
+      "event_id": "559614",
+      "kickoff_utc": "2026-11-28T19:45:00Z",
+      "official_event_index": 47,
+      "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Ligue 1",
+      "canonical_display_name": "FC Lorient",
+      "provider": "football_data",
+      "provider_team_id": "525",
+      "provider_name": "FC Lorient",
+      "event_id": "559614",
+      "kickoff_utc": "2026-11-28T19:45:00Z",
+      "official_event_index": 47,
+      "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Premiership",
+      "canonical_display_name": "Aberdeen",
+      "provider": "datasportsapi",
+      "provider_team_id": "130241",
+      "provider_name": "Aberdeen",
+      "event_id": "657939",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_event_index": 48,
+      "official_source_url": "https://spfl.co.uk/league/premiership",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Premiership",
+      "canonical_display_name": "Dundee FC",
+      "provider": "datasportsapi",
+      "provider_team_id": "16881",
+      "provider_name": "Dundee FC",
+      "event_id": "657939",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_event_index": 48,
+      "official_source_url": "https://spfl.co.uk/league/premiership",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Premiership",
+      "canonical_display_name": "Aberdeen",
+      "provider": "highlightly",
+      "provider_team_id": "215236",
+      "provider_name": "Aberdeen",
+      "event_id": "1324762696",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_event_index": 48,
+      "official_source_url": "https://spfl.co.uk/league/premiership",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Premiership",
+      "canonical_display_name": "Dundee FC",
+      "provider": "highlightly",
+      "provider_team_id": "216087",
+      "provider_name": "Dundee",
+      "event_id": "1324762696",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_event_index": 48,
+      "official_source_url": "https://spfl.co.uk/league/premiership",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Premiership",
+      "canonical_display_name": "Dundee United",
+      "provider": "datasportsapi",
+      "provider_team_id": "137769",
+      "provider_name": "Dundee United",
+      "event_id": "657940",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_event_index": 49,
+      "official_source_url": "https://spfl.co.uk/league/premiership",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Premiership",
+      "canonical_display_name": "St. Johnstone",
+      "provider": "datasportsapi",
+      "provider_team_id": "17303",
+      "provider_name": "St. Johnstone",
+      "event_id": "657940",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_event_index": 49,
+      "official_source_url": "https://spfl.co.uk/league/premiership",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Premiership",
+      "canonical_display_name": "Dundee United",
+      "provider": "highlightly",
+      "provider_team_id": "1180270",
+      "provider_name": "Dundee Utd",
+      "event_id": "1324763547",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_event_index": 49,
+      "official_source_url": "https://spfl.co.uk/league/premiership",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Premiership",
+      "canonical_display_name": "St. Johnstone",
+      "provider": "highlightly",
+      "provider_team_id": "220342",
+      "provider_name": "ST Johnstone",
+      "event_id": "1324763547",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_event_index": 49,
+      "official_source_url": "https://spfl.co.uk/league/premiership",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Premiership",
+      "canonical_display_name": "Rangers",
+      "provider": "datasportsapi",
+      "provider_team_id": "177876",
+      "provider_name": "Rangers",
+      "event_id": "657941",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_event_index": 50,
+      "official_source_url": "https://spfl.co.uk/league/premiership",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Premiership",
+      "canonical_display_name": "Falkirk FC",
+      "provider": "datasportsapi",
+      "provider_team_id": "16889",
+      "provider_name": "Falkirk FC",
+      "event_id": "657941",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_event_index": 50,
+      "official_source_url": "https://spfl.co.uk/league/premiership",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Premiership",
+      "canonical_display_name": "Rangers",
+      "provider": "highlightly",
+      "provider_team_id": "219491",
+      "provider_name": "Rangers FC",
+      "event_id": "1324766100",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_event_index": 50,
+      "official_source_url": "https://spfl.co.uk/league/premiership",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Premiership",
+      "canonical_display_name": "Falkirk FC",
+      "provider": "highlightly",
+      "provider_team_id": "1182823",
+      "provider_name": "Falkirk",
+      "event_id": "1324766100",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_event_index": 50,
+      "official_source_url": "https://spfl.co.uk/league/premiership",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Premiership",
+      "canonical_display_name": "St. Mirren",
+      "provider": "datasportsapi",
+      "provider_team_id": "17270",
+      "provider_name": "St. Mirren",
+      "event_id": "657942",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_event_index": 51,
+      "official_source_url": "https://spfl.co.uk/league/premiership",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Premiership",
+      "canonical_display_name": "Kilmarnock",
+      "provider": "datasportsapi",
+      "provider_team_id": "254532",
+      "provider_name": "Kilmarnock",
+      "event_id": "657942",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_event_index": 51,
+      "official_source_url": "https://spfl.co.uk/league/premiership",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Premiership",
+      "canonical_display_name": "St. Mirren",
+      "provider": "highlightly",
+      "provider_team_id": "214385",
+      "provider_name": "St. Mirren",
+      "event_id": "1324766951",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_event_index": 51,
+      "official_source_url": "https://spfl.co.uk/league/premiership",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Premiership",
+      "canonical_display_name": "Kilmarnock",
+      "provider": "highlightly",
+      "provider_team_id": "213534",
+      "provider_name": "Kilmarnock",
+      "event_id": "1324766951",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_event_index": 51,
+      "official_source_url": "https://spfl.co.uk/league/premiership",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Premiership",
+      "canonical_display_name": "Motherwell",
+      "provider": "datasportsapi",
+      "provider_team_id": "137770",
+      "provider_name": "Motherwell",
+      "event_id": "657943",
+      "kickoff_utc": "2026-11-28T17:45:00Z",
+      "official_event_index": 52,
+      "official_source_url": "https://spfl.co.uk/league/premiership",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Premiership",
+      "canonical_display_name": "Hibernian",
+      "provider": "datasportsapi",
+      "provider_team_id": "176623",
+      "provider_name": "Hibernian",
+      "event_id": "657943",
+      "kickoff_utc": "2026-11-28T17:45:00Z",
+      "official_event_index": 52,
+      "official_source_url": "https://spfl.co.uk/league/premiership",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Premiership",
+      "canonical_display_name": "Motherwell",
+      "provider": "highlightly",
+      "provider_team_id": "218640",
+      "provider_name": "Motherwell",
+      "event_id": "1324765249",
+      "kickoff_utc": "2026-11-28T17:45:00Z",
+      "official_event_index": 52,
+      "official_source_url": "https://spfl.co.uk/league/premiership",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Premiership",
+      "canonical_display_name": "Hibernian",
+      "provider": "highlightly",
+      "provider_team_id": "212683",
+      "provider_name": "Hibernian",
+      "event_id": "1324765249",
+      "kickoff_utc": "2026-11-28T17:45:00Z",
+      "official_event_index": 52,
+      "official_source_url": "https://spfl.co.uk/league/premiership",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Premiership",
+      "canonical_display_name": "Heart of Midlothian",
+      "provider": "datasportsapi",
+      "provider_team_id": "49185",
+      "provider_name": "Heart of Midlothian",
+      "event_id": "657944",
+      "kickoff_utc": "2026-11-29T15:00:00Z",
+      "official_event_index": 53,
+      "official_source_url": "https://spfl.co.uk/league/premiership",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Premiership",
+      "canonical_display_name": "Celtic",
+      "provider": "datasportsapi",
+      "provider_team_id": "16950",
+      "provider_name": "Celtic",
+      "event_id": "657944",
+      "kickoff_utc": "2026-11-29T15:00:00Z",
+      "official_event_index": 53,
+      "official_source_url": "https://spfl.co.uk/league/premiership",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Primeira Liga",
+      "canonical_display_name": "CS Marítimo",
+      "provider": "highlightly",
+      "provider_team_id": "182898",
+      "provider_name": "Marítimo",
+      "event_id": "1340794685",
+      "kickoff_utc": "2026-11-27T20:15:00Z",
+      "official_event_index": 54,
+      "official_source_url": "https://www.ligaportugal.pt/noticias/28531/horarios-definidos-ate-a-12.a-jornada",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Primeira Liga",
+      "canonical_display_name": "CD Nacional",
+      "provider": "highlightly",
+      "provider_team_id": "192259",
+      "provider_name": "Nacional",
+      "event_id": "1340794685",
+      "kickoff_utc": "2026-11-27T20:15:00Z",
+      "official_event_index": 54,
+      "official_source_url": "https://www.ligaportugal.pt/noticias/28531/horarios-definidos-ate-a-12.a-jornada",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Primeira Liga",
+      "canonical_display_name": "CS Marítimo",
+      "provider": "football_data",
+      "provider_team_id": "5575",
+      "provider_name": "CS Marítimo",
+      "event_id": "567361",
+      "kickoff_utc": "2026-11-27T20:15:00Z",
+      "official_event_index": 54,
+      "official_source_url": "https://www.ligaportugal.pt/noticias/28531/horarios-definidos-ate-a-12.a-jornada",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Primeira Liga",
+      "canonical_display_name": "CD Nacional",
+      "provider": "football_data",
+      "provider_team_id": "5529",
+      "provider_name": "CD Nacional",
+      "event_id": "567361",
+      "kickoff_utc": "2026-11-27T20:15:00Z",
+      "official_event_index": 54,
+      "official_source_url": "https://www.ligaportugal.pt/noticias/28531/horarios-definidos-ate-a-12.a-jornada",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Primeira Liga",
+      "canonical_display_name": "FC Arouca",
+      "provider": "highlightly",
+      "provider_team_id": "205024",
+      "provider_name": "Arouca",
+      "event_id": "1340790430",
+      "kickoff_utc": "2026-11-28T15:30:00Z",
+      "official_event_index": 55,
+      "official_source_url": "https://www.ligaportugal.pt/noticias/28531/horarios-definidos-ate-a-12.a-jornada",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Primeira Liga",
+      "canonical_display_name": "Rio Ave FC",
+      "provider": "highlightly",
+      "provider_team_id": "193110",
+      "provider_name": "Rio Ave FC",
+      "event_id": "1340790430",
+      "kickoff_utc": "2026-11-28T15:30:00Z",
+      "official_event_index": 55,
+      "official_source_url": "https://www.ligaportugal.pt/noticias/28531/horarios-definidos-ate-a-12.a-jornada",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Primeira Liga",
+      "canonical_display_name": "FC Arouca",
+      "provider": "football_data",
+      "provider_team_id": "712",
+      "provider_name": "FC Arouca",
+      "event_id": "567362",
+      "kickoff_utc": "2026-11-28T15:30:00Z",
+      "official_event_index": 55,
+      "official_source_url": "https://www.ligaportugal.pt/noticias/28531/horarios-definidos-ate-a-12.a-jornada",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Primeira Liga",
+      "canonical_display_name": "Rio Ave FC",
+      "provider": "football_data",
+      "provider_team_id": "496",
+      "provider_name": "Rio Ave FC",
+      "event_id": "567362",
+      "kickoff_utc": "2026-11-28T15:30:00Z",
+      "official_event_index": 55,
+      "official_source_url": "https://www.ligaportugal.pt/noticias/28531/horarios-definidos-ate-a-12.a-jornada",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Primeira Liga",
+      "canonical_display_name": "Moreirense FC",
+      "provider": "highlightly",
+      "provider_team_id": "183749",
+      "provider_name": "Moreirense",
+      "event_id": "1340795536",
+      "kickoff_utc": "2026-11-28T15:30:00Z",
+      "official_event_index": 56,
+      "official_source_url": "https://www.ligaportugal.pt/noticias/28531/horarios-definidos-ate-a-12.a-jornada",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Primeira Liga",
+      "canonical_display_name": "CD Santa Clara",
+      "provider": "highlightly",
+      "provider_team_id": "193961",
+      "provider_name": "Santa Clara",
+      "event_id": "1340795536",
+      "kickoff_utc": "2026-11-28T15:30:00Z",
+      "official_event_index": 56,
+      "official_source_url": "https://www.ligaportugal.pt/noticias/28531/horarios-definidos-ate-a-12.a-jornada",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Primeira Liga",
+      "canonical_display_name": "Moreirense FC",
+      "provider": "football_data",
+      "provider_team_id": "583",
+      "provider_name": "Moreirense FC",
+      "event_id": "567357",
+      "kickoff_utc": "2026-11-28T15:30:00Z",
+      "official_event_index": 56,
+      "official_source_url": "https://www.ligaportugal.pt/noticias/28531/horarios-definidos-ate-a-12.a-jornada",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Primeira Liga",
+      "canonical_display_name": "CD Santa Clara",
+      "provider": "football_data",
+      "provider_team_id": "5530",
+      "provider_name": "CD Santa Clara",
+      "event_id": "567357",
+      "kickoff_utc": "2026-11-28T15:30:00Z",
+      "official_event_index": 56,
+      "official_source_url": "https://www.ligaportugal.pt/noticias/28531/horarios-definidos-ate-a-12.a-jornada",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Primeira Liga",
+      "canonical_display_name": "Académico de Viseu FC",
+      "provider": "highlightly",
+      "provider_team_id": "203322",
+      "provider_name": "Académico Viseu",
+      "event_id": "1340789579",
+      "kickoff_utc": "2026-11-28T18:00:00Z",
+      "official_event_index": 57,
+      "official_source_url": "https://www.ligaportugal.pt/noticias/28531/horarios-definidos-ate-a-12.a-jornada",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Primeira Liga",
+      "canonical_display_name": "FC Alverca",
+      "provider": "highlightly",
+      "provider_team_id": "4020908",
+      "provider_name": "Alverca",
+      "event_id": "1340789579",
+      "kickoff_utc": "2026-11-28T18:00:00Z",
+      "official_event_index": 57,
+      "official_source_url": "https://www.ligaportugal.pt/noticias/28531/horarios-definidos-ate-a-12.a-jornada",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Primeira Liga",
+      "canonical_display_name": "Académico de Viseu FC",
+      "provider": "football_data",
+      "provider_team_id": "5527",
+      "provider_name": "Académico de Viseu FC",
+      "event_id": "567364",
+      "kickoff_utc": "2026-11-28T18:00:00Z",
+      "official_event_index": 57,
+      "official_source_url": "https://www.ligaportugal.pt/noticias/28531/horarios-definidos-ate-a-12.a-jornada",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Primeira Liga",
+      "canonical_display_name": "FC Alverca",
+      "provider": "football_data",
+      "provider_team_id": "7822",
+      "provider_name": "FC Alverca",
+      "event_id": "567364",
+      "kickoff_utc": "2026-11-28T18:00:00Z",
+      "official_event_index": 57,
+      "official_source_url": "https://www.ligaportugal.pt/noticias/28531/horarios-definidos-ate-a-12.a-jornada",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Primeira Liga",
+      "canonical_display_name": "Vitória SC",
+      "provider": "highlightly",
+      "provider_team_id": "191408",
+      "provider_name": "Guimaraes",
+      "event_id": "1340796387",
+      "kickoff_utc": "2026-11-28T20:30:00Z",
+      "official_event_index": 58,
+      "official_source_url": "https://www.ligaportugal.pt/noticias/28531/horarios-definidos-ate-a-12.a-jornada",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Primeira Liga",
+      "canonical_display_name": "CF Estrela Amadora",
+      "provider": "highlightly",
+      "provider_team_id": "12876414",
+      "provider_name": "Estrela da Amadora",
+      "event_id": "1340796387",
+      "kickoff_utc": "2026-11-28T20:30:00Z",
+      "official_event_index": 58,
+      "official_source_url": "https://www.ligaportugal.pt/noticias/28531/horarios-definidos-ate-a-12.a-jornada",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Primeira Liga",
+      "canonical_display_name": "Vitória SC",
+      "provider": "football_data",
+      "provider_team_id": "5543",
+      "provider_name": "Vitória SC",
+      "event_id": "567356",
+      "kickoff_utc": "2026-11-28T20:30:00Z",
+      "official_event_index": 58,
+      "official_source_url": "https://www.ligaportugal.pt/noticias/28531/horarios-definidos-ate-a-12.a-jornada",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Primeira Liga",
+      "canonical_display_name": "CF Estrela Amadora",
+      "provider": "football_data",
+      "provider_team_id": "9136",
+      "provider_name": "CF Estrela Amadora",
+      "event_id": "567356",
+      "kickoff_utc": "2026-11-28T20:30:00Z",
+      "official_event_index": 58,
+      "official_source_url": "https://www.ligaportugal.pt/noticias/28531/horarios-definidos-ate-a-12.a-jornada",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Primeira Liga",
+      "canonical_display_name": "Gil Vicente FC",
+      "provider": "football_data",
+      "provider_team_id": "5533",
+      "provider_name": "Gil Vicente FC",
+      "event_id": "567363",
+      "kickoff_utc": "2026-11-29T18:00:00Z",
+      "official_event_index": 59,
+      "official_source_url": "https://www.ligaportugal.pt/noticias/28531/horarios-definidos-ate-a-12.a-jornada",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
+    },
+    {
+      "competition": "Primeira Liga",
+      "canonical_display_name": "GD Estoril Praia",
+      "provider": "football_data",
+      "provider_team_id": "582",
+      "provider_name": "GD Estoril Praia",
+      "event_id": "567363",
+      "kickoff_utc": "2026-11-29T18:00:00Z",
+      "official_event_index": 59,
+      "official_source_url": "https://www.ligaportugal.pt/noticias/28531/horarios-definidos-ate-a-12.a-jornada",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json"
     }
   ],
   "decision": "VERIFIED_FOR_SEASON_SCOPED_ALIAS_REGISTER_ONLY",
