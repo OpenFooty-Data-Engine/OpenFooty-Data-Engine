@@ -748,14 +748,17 @@ def main() -> None:
             "job_status": os.environ.get("JOB_STATUS", "unknown"),
             "parser_version": __version__,
         }
-        evidence = [
-            "openfootball_collection_progress.json",
-            "openfootball_fixture_change_report.json",
-            "current_season_coverage.json",
-            "openligadb_collection_report.json",
-            "openligadb_collection_progress.json",
-            "openligadb_roster_audit.json",
-        ]
+        evidence = ["current_season_coverage.json"]
+        if openfootball_enabled:
+            evidence.append("openfootball_collection_progress.json")
+            if os.environ.get("OPENFOOTBALL_OUTCOME", "unknown").lower() == "success":
+                evidence.append("openfootball_fixture_change_report.json")
+        if openligadb_enabled:
+            evidence.extend([
+                "openligadb_collection_report.json",
+                "openligadb_collection_progress.json",
+                "openligadb_roster_audit.json",
+            ])
         report = build_run_report(
             metadata=metadata,
             source_controls=controls,
