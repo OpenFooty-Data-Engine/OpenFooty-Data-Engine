@@ -1,9 +1,6 @@
-from openfooty.free_tier_provider_qualification import normalize_fixture, parse_utc, target_for_competition
+from openfooty.free_tier_provider_qualification import load_targets, normalize_fixture, parse_utc, target_for_competition
 
-TARGETS = ["Premier League", "LaLiga", "Segunda División", "Bundesliga", "2. Bundesliga",
-           "Serie A", "Serie B", "Ligue 1", "Ligue 2", "UEFA Champions League",
-           "UEFA Europa League", "UEFA Conference League", "Eredivisie", "Primeira Liga",
-           "Premiership", "Süper Lig"]
+TARGETS = load_targets()
 
 
 def test_parse_utc_requires_timezone_and_normalizes():
@@ -14,7 +11,7 @@ def test_parse_utc_requires_timezone_and_normalizes():
 
 
 def test_target_mapping_is_exact_after_normalization():
-    assert target_for_competition("Primera División", TARGETS) == "LaLiga"
+    assert target_for_competition("Primera División", TARGETS) == "La Liga"
     assert target_for_competition("UEFA Europa Conference League", TARGETS) == "UEFA Conference League"
     assert target_for_competition("Premier League 2", TARGETS) is None
 
