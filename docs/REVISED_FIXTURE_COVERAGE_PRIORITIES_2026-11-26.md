@@ -36,6 +36,7 @@ Five official fixture audits now cover **110 unique fixtures across 16 of the 20
 2. Expansion 1: 30 fixtures across 2. Bundesliga, Segunda División, Ligue 1, Scottish Premiership and Primeira Liga.
 3. Expansion 2: 30 fixtures across Serie B, UEFA Europa League, UEFA Conference League, Eredivisie and Saudi Pro League.
 4. Türkiye supplement: six TFF fixtures for Süper Lig.
+5. Final candidate-resolution sample: 14 fixtures across Bundesliga, Championship, La Liga, Ligue 1, Premier League and Serie A; 31 provider observations; zero kickoff conflicts.
 
 The season-scoped alias register now contains 110 official event contexts and 343 provider-team aliases across those 16 competitions:
 - DataSportsAPI: 145 aliases
@@ -44,9 +45,10 @@ The season-scoped alias register now contains 110 official event contexts and 34
 
 The register records 218 provider observations in total, including one legacy observation from an earlier five-event review. It is evidence-only and is not consumed by the reconciliation engine.
 
-The 68 conservative manual alias candidates have been checked against the official event contexts:
-- 26 pairs have matching official context across 21 fixtures.
-- 42 pairs remain pending official evidence and unlinked.
+The 68 conservative manual alias candidates have now all been checked against the official event contexts:
+- 68 pairs have matching official context across 51 unique fixtures.
+- 0 pairs remain pending official evidence.
+- No automatic links, merges or canonical IDs were created.
 
 The full candidate-level status is preserved in [manual_alias_candidate_review_2026-11-26.json](../data/identity/manual_alias_candidate_review_2026-11-26.json). The final 17 pairs were supported by [official fixture audit expansion 3](../data/verification/official_fixture_audit_expansion_3_2026-11-27.json).
 
