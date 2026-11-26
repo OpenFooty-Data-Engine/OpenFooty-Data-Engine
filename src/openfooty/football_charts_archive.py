@@ -179,7 +179,6 @@ def audit_archive(
     missing_half_time_scores = 0
     malformed_goal_time_count = 0
     date_values: list[str] = []
-    league_names: set[str] = set()
     countries: set[str] = set()
     seasons: set[str] = set()
 
@@ -201,7 +200,6 @@ def audit_archive(
             kickoff_utc = (row.get("kickoff_utc") or "").strip()
             home = (row.get("home_team") or "").strip()
             away = (row.get("away_team") or "").strip()
-            league_names.add(league_name)
             countries.add(country)
             seasons.add(season)
             if match_date:
@@ -370,8 +368,9 @@ def audit_archive(
             "first_goal_time_mismatch_examples": first_goal_mismatch_examples,
             "eligible_for_model_features": False,
             "note": (
-                "Missing goal times are not goalless. Stoppage-time minutes use continuous minute numbering; "
-                "use the half-time score, not a minute <=45 cut, for half boundaries."
+                "A blank goal-time list alone does not establish a goalless match; compare it with total_goals. "
+                "Stoppage-time minutes use continuous minute numbering; use the half-time score, not a minute <=45 cut, "
+                "for half boundaries."
             ),
         },
         "target_competition_coverage": targets,
