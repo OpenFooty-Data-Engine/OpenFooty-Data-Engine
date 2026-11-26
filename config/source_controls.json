@@ -1548,6 +1548,78 @@
         "redistribution": false,
         "commercial_use": false
       }
+    },
+    "xgtables-public-data": {
+      "enabled": true,
+      "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_RESEARCH_ONLY_LICENSE_UNSPECIFIED",
+      "notes": "Enabled for bounded public-page/index discovery and private quarantine retention only. Historical Understat CSV archive documentation states no scraper, account, API key or download limit; attribution is required. Exact redistribution/commercial rights are not established. Historical Understat xG model differs from current-season data and must not be compared directly. Current 2026/27 data uses Sportmonks xG, FotMob shot locations with Opta upstream, and SteamWatch odds (odds excluded). No bulk data has been downloaded or qualified yet.",
+      "status": "QUARANTINE_ONLY",
+      "approved_use_scope": "Public accessibility = blanket permission for private internal research and quarantine retention under the project policy. Do not redistribute or commercially deploy these files until the applicable upstream terms are verified. Credit Understat for historical figures and xGTables for its published data presentation. Current 2026/27 xG is Sportmonks-derived and shot locations are FotMob/Opta-derived; these are not independent of those providers. No public app, canonical ingestion, analytics, training or prediction is approved at this stage.",
+      "source_register": {
+        "source_family": "xGTables public football data and Understat historical archive",
+        "publisher_operator": "xGTables / Neil Mac / Sharp Side Soccer",
+        "canonical_source_url": "https://www.xgtables.io",
+        "data_categories": [
+          "fixtures",
+          "completed_results",
+          "scheduled_fixtures",
+          "team_xg",
+          "team_xga",
+          "expected_points",
+          "shots",
+          "shot_coordinates",
+          "shot_outcomes",
+          "players",
+          "player_appearances",
+          "standings",
+          "ppda",
+          "deep_passes",
+          "player_xg",
+          "player_xa",
+          "xg_chain",
+          "xg_buildup"
+        ],
+        "competitions_covered": [
+          "Premier League",
+          "La Liga",
+          "Serie A",
+          "Bundesliga",
+          "Ligue 1",
+          "UEFA Champions League",
+          "UEFA Europa League",
+          "UEFA Conference League"
+        ],
+        "access_method": "Public static HTML/CSV/JSON downloads; no scraper, account or API key required. Historical archive documentation states no download limit. Discovery only at this stage; no data files downloaded.",
+        "public_access_evidence": [
+          "https://www.xgtables.io/understat-data/",
+          "https://www.xgtables.io/understat-archive/",
+          "https://www.xgtables.io/data/",
+          "https://www.xgtables.io/sources/"
+        ],
+        "retrieval_date": "2026-11-26",
+        "reviewer": null,
+        "review_date": "2026-11-26",
+        "next_review_trigger": "Retrieve history/index.json and current data directory; verify exact 2025/26 file URLs, per-file SHA-256, match identity/chronology, duplicates, missingness, official samples, source model provenance and redistribution terms.",
+        "raw_evidence_location": "Discovery workflow pending; public source pages listed in public_access_evidence.",
+        "retrieval_timestamp_utc": "2026-11-26"
+      },
+      "model_readiness": {
+        "training": false,
+        "prediction": false
+      },
+      "activity_permissions": {
+        "discovery": true,
+        "technical_evaluation": true,
+        "quarantine_retention": true,
+        "collection_retention": false,
+        "canonical_ingestion": false,
+        "analytics": false,
+        "training": false,
+        "evaluation": false,
+        "prediction": false,
+        "redistribution": false,
+        "commercial_use": false
+      }
     }
   },
   "global": {
