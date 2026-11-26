@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from openfooty.espn_uefa_secondary_probe import _kickoff_utc, _team_key, audit_payloads
+from openfooty.espn_uefa_secondary_probe import _canonical_team_key, _kickoff_utc, _team_key, audit_payloads
 
 
 def _event(event_id: str, home: str, away: str, kickoff: str) -> dict:
@@ -87,3 +87,10 @@ def test_probe_fails_when_kickoff_or_status_disagrees() -> None:
     assert report["summary"]["ordered_pairings_matched"] == 1
     assert report["summary"]["kickoff_utc_matches"] == 0
     assert report["qualification"]["status"] == "QUARANTINE_ONLY"
+
+
+def test_explicit_team_aliases_are_competition_scoped() -> None:
+    assert _canonical_team_key("AGF", "uefa.europa.conf") == (_team_key("Aarhus"), True)
+    assert _canonical_team_key("Lillestrom", "uefa.europa") == (_team_key("Lillestrøm"), True)
+    assert _canonical_team_key("TSG Hoffenheim", "uefa.europa") == (_team_key("Hoffenheim"), True)
+    assert _canonical_team_key("TSG Hoffenheim", "uefa.europa.conf") == (_team_key("TSG Hoffenheim"), False)
