@@ -2,9 +2,9 @@
   "schema_version": 2,
   "milestone": "P1",
   "title": "OpenFooty source capability and activity permission matrix v2",
-  "generated_at_utc": "2026-11-25",
+  "generated_at_utc": "2026-11-26",
   "baseline_ref": "main",
-  "baseline_commit": "11e6a1e72bce162ad757e70bb8e11a884205c866",
+  "baseline_commit": "1a6f11af232ffb1599e27754e9bff0ccf19e480a",
   "purpose": "Separate advertised capabilities from observed evidence, implementation state, access restrictions, freshness, provenance and record-level quality. Public accessibility = blanket permission for intended private internal project use; source switches gate network retrieval only, while lifecycle labels and model_readiness are informational.",
   "interpretation": {
     "advertised": "Capability described by the source or its documentation; not independently proven.",
@@ -4066,6 +4066,107 @@
         "https://strikerapi.com/docs/list-games",
         "https://strikerapi.com/docs/atlas",
         "https://strikerapi.com/docs/timing-and-rights"
+      ]
+    },
+    {
+      "source_id": "football-charts-free-api",
+      "source_type": "public_fixture_api",
+      "control": {
+        "enabled": true,
+        "status": "QUARANTINE_ONLY",
+        "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_RESEARCH_ONLY",
+        "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal research and quarantine retention. Provider free-tier terms are personal/research only; public apps/sites/bots/channels used by other people require the commercial plan. This source is not approved for public production, redistribution or commercial use under the free tier. Do not use provider model probabilities. No canonical ingestion, analytics, training or prediction is enabled.",
+        "activity_permissions": {
+          "discovery": true,
+          "technical_evaluation": true,
+          "quarantine_retention": true,
+          "collection_retention": false,
+          "canonical_ingestion": false,
+          "analytics": false,
+          "training": false,
+          "evaluation": false,
+          "prediction": false,
+          "redistribution": false,
+          "commercial_use": false
+        }
+      },
+      "advertised_capabilities": [
+        "upcoming_fixtures",
+        "match_date",
+        "source_time",
+        "match_status",
+        "league_catalogue",
+        "season_availability",
+        "provider_model_probabilities"
+      ],
+      "observed_evidence": {
+        "catalogue_run_id": "45752628502",
+        "catalogue_report": "diagnostics/football-charts/api_discovery_2026-11-26_run_45752628502.json",
+        "catalogue_records": 98,
+        "catalogue_countries": 44,
+        "exact_domestic_target_mappings": 15,
+        "current_season_targets": 15,
+        "previous_season_targets": 15,
+        "ambiguous_target_mappings": 0,
+        "missing_targets": [
+          "UEFA Champions League",
+          "UEFA Europa League",
+          "UEFA Conference League",
+          "FIFA World Cup",
+          "Africa Cup of Nations"
+        ],
+        "fixture_observations": "No fixture endpoint observations collected yet; first natural scheduled probe pending."
+      },
+      "implementation": {
+        "canonical_ingestion": false,
+        "adapter": "src/openfooty/football_charts_fixture_probe.py",
+        "qualification": "Scheduled daily quarantine-only probe; no canonical fixture mapping or model use.",
+        "storage": "Private source-archive branch and diagnostics-reports branch.",
+        "status": "SCHEDULED_QUARANTINE_PROBE",
+        "workflow": ".github/workflows/football_charts_fixture_quarantine.yml",
+        "schedule_utc": "06:15 daily",
+        "requests_per_run": 15,
+        "inter_request_delay_seconds": 4,
+        "retries": 0
+      },
+      "access_restrictions": [
+        "No-key REST limit: 25 requests/day per IP and 20 requests/minute; collector uses at most 15 calls/day.",
+        "Free tier is personal/research only; not approved for public apps, sites, bots or channels.",
+        "No player data or free per-match xG/shots/passes/possession/cards; advanced per-match statistics require paid access.",
+        "Fixture endpoint has no verified kickoff timezone or kickoff_utc; do not infer UTC.",
+        "Provider model probabilities are not used."
+      ],
+      "freshness": {
+        "status": "Catalogue current-season and previous-season availability verified on 2026-11-26; fixture freshness pending first scheduled run.",
+        "provider_refresh_utc": "Approximately 06:00 UTC",
+        "collector_schedule_utc": "06:15 UTC daily",
+        "fixture_horizon": "A few days ahead according to provider description; exact observed horizon pending."
+      },
+      "provenance": {
+        "status": "Public provider API and OpenAPI schema archived; per-fixture upstream origin has not been independently established.",
+        "api_base": "https://api.football-charts.com/api/v1",
+        "catalogue_sha256": "e6d71a79acecf2de00a64f3fb924d3417251101d0a4840d3b1d4126a2e4d8242",
+        "openapi_sha256": "9e8b88c1b641f0d851cc8bfa5c51e2ecb39e8b1f9b12f19f4e4ed6a2c1eebc63",
+        "raw_catalogue_location": "source-archive/football-charts/api-discovery/2026-11-26/"
+      },
+      "model_use": {
+        "training": "NOT_ENABLED",
+        "evaluation": "NOT_ENABLED",
+        "prediction": "NOT_ENABLED",
+        "reason": "Provider model probabilities are excluded; fixture timezone and official identity reconciliation are not qualified."
+      },
+      "next_evidence": [
+        "First natural scheduled fixture probe and actual seven-calendar-date fixture counts.",
+        "Strict 90-fixtures-per-source-calendar-date threshold and separate seven-day pool threshold.",
+        "Duplicate identity, lifecycle status, missing-field and freshness audits.",
+        "Independent official fixture and kickoff-time/timezone reconciliation before canonical fixture use.",
+        "Confirm whether private free-tier research use remains appropriate if app deployment scope changes."
+      ],
+      "evidence_refs": [
+        "https://www.football-charts.com/developers",
+        "https://api.football-charts.com/api/v1/openapi.json",
+        "diagnostics/football-charts/api_discovery_2026-11-26_run_45752628502.json",
+        "docs/FOOTBALL_CHARTS_FIXTURE_PROBE.md"
       ]
     }
   ],
