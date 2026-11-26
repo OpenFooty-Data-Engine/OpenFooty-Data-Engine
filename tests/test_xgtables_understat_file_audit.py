@@ -25,12 +25,12 @@ def _sample_dataset():
     raw_files = {}
     metadata = {}
     fixture_csv = (
-        "match_id,date,home_team,away_team,home_goals,away_goals,home_xg,away_xg,totals_unreliable\\n"
-        "1,2025-08-15,Alpha FC,Beta FC,1,0,0.8,0.2,false\\n"
+        "match_id,date,home_team,away_team,home_goals,away_goals,home_xg,away_xg,totals_unreliable\n"
+        "1,2025-08-15,Alpha FC,Beta FC,1,0,0.8,0.2,false\n"
     )
     shot_csv = (
-        "match_id,shot_id,minute,player,team,x,y,xg,result,situation,shot_type,assist,last_action\\n"
-        "1,1,20,Player One,Alpha FC,50,50,0.1,Goal,OpenPlay,RightFoot,Player Two,Pass\\n"
+        "match_id,shot_id,minute,player,team,x,y,xg,result,situation,shot_type,assist,last_action\n"
+        "1,1,20,Player One,Alpha FC,50,50,0.1,Goal,OpenPlay,RightFoot,Player Two,Pass\n"
     )
     for league in TARGET_LEAGUES:
         index["seasons"].append({
@@ -87,9 +87,9 @@ def test_archive_audit_flags_orphan_and_duplicate_shots() -> None:
     for league in TARGET_LEAGUES:
         key = f"{league}|shots.csv"
         raw_files[key] = (
-            "match_id,shot_id,minute,player,team,x,y,xg,result,situation,shot_type,assist,last_action\\n"
-            "999,1,20,Player One,Alpha FC,50,50,0.1,Goal,OpenPlay,RightFoot,Player Two,Pass\\n"
-            "999,1,21,Player Two,Alpha FC,51,51,0.2,Saved,OpenPlay,LeftFoot,Player One,Pass\\n"
+            "match_id,shot_id,minute,player,team,x,y,xg,result,situation,shot_type,assist,last_action\n"
+            "999,1,20,Player One,Alpha FC,50,50,0.1,Goal,OpenPlay,RightFoot,Player Two,Pass\n"
+            "999,1,21,Player Two,Alpha FC,51,51,0.2,Saved,OpenPlay,LeftFoot,Player One,Pass\n"
         ).encode()
         metadata[key]["size_bytes"] = len(raw_files[key])
         metadata[key]["sha256"] = hashlib.sha256(raw_files[key]).hexdigest()
