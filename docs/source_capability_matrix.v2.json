@@ -4862,11 +4862,10 @@
     "matrix_covers_all_configured_sources": true,
     "advertised_and_observed_capabilities_separated": true,
     "implementation_access_freshness_provenance_and_model_use_recorded": true,
-    "automated_schema_and_config_reconciliation_tests": "Live qualification evidence recorded for DataSportsAPI, Highlightly and football-data.org; schema validation, pytest and Ruff passed in PR #757 and post-merge main checks passed.",
+    "automated_schema_and_config_reconciliation_tests": "Schema validation, pytest and Ruff passed in PR #757 and post-merge checks; integrated row-level artifact reconciliation and the 20-competition activity matrix passed in workflow run #45878728295 (artifact #15146496505).",
     "review_of_each_evidence_reference": "COMPLETED: all repository paths resolve and linked tracking issues were inspected on 2026-11-20; source-specific qualification gaps remain open as recorded in the evidence review.",
     "live_provider_requests": true,
-    "production_ingestion_or_model_use": false,
-    "artifact_reconciliation_and_20_competition_activity_matrix": "PASS: integrated into qualification workflow; generated in run #45878728295 and uploaded in artifact #15146496505."
+    "production_ingestion_or_model_use": false
   },
   "reconciliation_evidence": {
     "latest_quota_limited_snapshot": {
