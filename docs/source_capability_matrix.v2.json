@@ -4235,13 +4235,6 @@
         },
         "decision": "CANDIDATE_ONLY"
       },
-      "limitations": [
-        "Six selected FIFA official checks are not full 104-match independent validation.",
-        "This is the OpenFootball source family, not independent corroboration for football.json or other OpenFootball regional repositories.",
-        "The 2026 tournament is completed; this is not a future-fixture feed.",
-        "No AFCON or UEFA club competition coverage is supplied.",
-        "No canonical ingestion, training or prediction is enabled."
-      ],
       "implementation": {
         "canonical_ingestion": false,
         "adapter": "src/openfooty/worldcup_2026_audit.py",
