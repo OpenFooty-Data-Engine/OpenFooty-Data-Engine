@@ -118,6 +118,61 @@ def test_report_has_v2_schema_and_preserves_null_counts(tmp_path):
     assert report["evidence"][0]["sha256"]
 
 
+def test_summary_aggregates_only_active_collection_steps(tmp_path):
+    report = _report(
+        tmp_path,
+        steps=[
+            {
+                "step_id": "openfootball",
+                "source_id": "openfootball",
+                "operation": "collection",
+                "status": "success",
+                "records_observed": 3529,
+                "fixture_records_observed": 2916,
+            },
+            {
+                "step_id": "openligadb",
+                "source_id": "openligadb",
+                "operation": "collection",
+                "status": "skipped",
+                "records_observed": None,
+            },
+            {
+                "step_id": "coverage",
+                "operation": "reporting",
+                "status": "success",
+                "records_observed": 9999,
+            },
+        ],
+    )
+    assert report["summary"]["records_observed"] == 3529
+    assert report["summary"]["fixture_records_observed"] == 2916
+    assert report["summary"]["provider_requests_attempted"] is None
+
+
+def test_summary_stays_null_when_an_active_collection_step_omits_a_count(tmp_path):
+    report = _report(
+        tmp_path,
+        steps=[
+            {
+                "step_id": "openfootball",
+                "source_id": "openfootball",
+                "operation": "collection",
+                "status": "success",
+                "records_observed": 3529,
+            },
+            {
+                "step_id": "second-source",
+                "source_id": "second-source",
+                "operation": "collection",
+                "status": "success",
+                "records_observed": None,
+            },
+        ],
+    )
+    assert report["summary"]["records_observed"] is None
+
+
 def test_report_exposes_source_metadata_without_treating_legacy_flags_as_gates(tmp_path):
     report = _report(tmp_path)
     by_id = {source["source_id"]: source for source in report["sources"]}
@@ -165,6 +220,43 @@ def test_report_writer_creates_json_and_markdown(tmp_path):
     assert markdown_path.is_file()
     assert json.loads(json_path.read_text(encoding="utf-8"))["report_id"] == "12345"
     assert "## Source operational metadata (informational)" in markdown_path.read_text(encoding="utf-8")
+
+
+def test_cli_run_report_omits_evidence_for_disabled_source(tmp_path):
+    data_dir = tmp_path / "data"
+    data_dir.mkdir()
+    for name in (
+        "openfootball_collection_progress.json",
+        "openfootball_fixture_change_report.json",
+        "current_season_coverage.json",
+    ):
+        (data_dir / name).write_text("{}", encoding="utf-8")
+    output = tmp_path / "reports"
+    env = os.environ.copy()
+    env.update({
+        "GITHUB_RUN_ID": "local-disabled",
+        "GITHUB_RUN_ATTEMPT": "1",
+        "GITHUB_WORKFLOW": "unit-test",
+        "GITHUB_EVENT_NAME": "pull_request",
+        "GITHUB_SHA": "abc123",
+        "GITHUB_REF": "refs/heads/test",
+        "JOB_STATUS": "success",
+        "OPENFOOTBALL_ENABLED": "true",
+        "OPENFOOTBALL_OUTCOME": "success",
+        "OPENLIGADB_ENABLED": "false",
+        "OPENLIGADB_OUTCOME": "skipped",
+        "COVERAGE_OUTCOME": "success",
+    })
+    result = subprocess.run(
+        [sys.executable, "-m", "openfooty.cli", "run-report",
+         "--data-dir", str(data_dir), "--output-dir", str(output)],
+        check=False, capture_output=True, text=True, env=env,
+    )
+    assert result.returncode == 0, result.stderr
+    manifest = json.loads((output / "run_local-disabled.json").read_text(encoding="utf-8"))
+    evidence_paths = {item["path"] for item in manifest["evidence"]}
+    assert not any(path.startswith("openligadb_") for path in evidence_paths)
+    assert manifest["summary"]["evidence_files_missing"] == 0
 
 
 def test_cli_run_report_writes_manifest_and_markdown(tmp_path):

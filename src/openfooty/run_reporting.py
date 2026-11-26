@@ -38,13 +38,25 @@ def _reported_count(item: dict[str, Any], key: str) -> int | None:
     return None if value is None else max(0, int(value))
 
 
+def _collection_steps(steps: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Exclude reporting steps and skipped sources from collection totals."""
+    return [
+        step for step in steps
+        if step.get("operation") == "collection"
+        and str(step.get("status", "")).lower() != "skipped"
+    ]
+
+
 def _aggregate_count(steps: list[dict[str, Any]], key: str) -> int | None:
-    values = [step[key] for step in steps]
+    values = [step[key] for step in _collection_steps(steps)]
     return sum(values) if values and all(value is not None for value in values) else None
 
 
 def _aggregate_reported_count(steps: list[dict[str, Any]], key: str) -> int | None:
-    values = [step[key] for step in steps if step[key] is not None]
+    values = [
+        step[key] for step in _collection_steps(steps)
+        if step[key] is not None
+    ]
     return sum(values) if values else None
 
 
