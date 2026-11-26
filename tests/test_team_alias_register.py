@@ -13,12 +13,12 @@ def test_season_scoped_team_alias_register_has_official_event_provenance():
 
     assert register["decision"] == "VERIFIED_FOR_SEASON_SCOPED_ALIAS_REGISTER_ONLY"
     assert register["target_season"] == "2026-27"
-    assert register["scope"]["reviewed_fixture_count"] == 96
-    assert register["scope"]["alias_count"] == 281
-    assert register["scope"]["provider_observation_count"] == 187
-    assert register["scope"]["official_audit_count"] == 4
-    assert len(register["verified_events"]) == 96
-    assert len(register["aliases"]) == 281
+    assert register["scope"]["reviewed_fixture_count"] == 110
+    assert register["scope"]["alias_count"] == 343
+    assert register["scope"]["provider_observation_count"] == 218
+    assert register["scope"]["official_audit_count"] == 5
+    assert len(register["verified_events"]) == 110
+    assert len(register["aliases"]) == 343
     assert set(register["scope"]["target_competitions"]) == {
         "Premier League",
         "Championship",
@@ -41,15 +41,16 @@ def test_season_scoped_team_alias_register_has_official_event_provenance():
     assert register["scope"]["region_by_competition"]["UEFA Europa League"] == "Europe"
 
     expected_alias_counts = {
-        "datasportsapi": 117,
-        "highlightly": 86,
-        "football_data": 78,
+        "datasportsapi": 145,
+        "highlightly": 92,
+        "football_data": 106,
     }
     assert register["scope"]["alias_counts_by_provider"] == expected_alias_counts
     assert dict(Counter(a["provider"] for a in register["aliases"])) == expected_alias_counts
     assert register["scope"]["manual_review_candidate_pairs_total"] == 68
-    assert register["scope"]["manual_review_candidate_pairs_with_official_context"] == 51
-    assert register["scope"]["manual_review_candidate_pairs_remaining"] == 17
+    assert register["scope"]["manual_review_candidate_pairs_with_official_context"] == 68
+    assert register["scope"]["manual_review_candidate_pairs_remaining"] == 0
+    assert register["scope"]["manual_review_candidate_pairs_confirmed_unique_event_contexts"] == 51
 
     event_keys = set()
     observation_count = 0
@@ -75,12 +76,12 @@ def test_season_scoped_team_alias_register_has_official_event_provenance():
             assert observation["away_team_id"]
             assert observation["away_team"]
 
-    assert observation_count == 187
+    assert observation_count == 218
 
     alias_keys = set()
     for alias in register["aliases"]:
         index = alias["official_event_index"]
-        assert index in range(96)
+        assert index in range(110)
         event = register["verified_events"][index]
         assert alias["competition"] == event["target_competition"]
         assert alias["region"] == event["region"]
@@ -97,8 +98,10 @@ def test_season_scoped_team_alias_register_has_official_event_provenance():
             expected_audit = "data/verification/official_fixture_audit_expansion_2026-11-26.json"
         elif index < 90:
             expected_audit = "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
-        else:
+        elif index < 96:
             expected_audit = "data/verification/official_fixture_audit_turkey_2026-11-26.json"
+        else:
+            expected_audit = "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
         assert alias["evidence_audit"] == expected_audit
 
         key = (alias["competition"], alias["provider"], alias["provider_team_id"])
@@ -124,10 +127,10 @@ def test_manual_alias_candidate_review_matches_expanded_official_register():
     )
 
     assert review["summary"]["candidate_pairs"] == 68
-    assert review["summary"]["official_context_confirmed"] == 51
-    assert review["summary"]["pending_official_event_evidence"] == 17
-    assert review["summary"]["confirmed_unique_event_contexts"] == 37
-    assert review["reassessment"]["official_event_contexts_reviewed"] == 96
+    assert review["summary"]["official_context_confirmed"] == 68
+    assert review["summary"]["pending_official_event_evidence"] == 0
+    assert review["summary"]["confirmed_unique_event_contexts"] == 51
+    assert review["reassessment"]["official_event_contexts_reviewed"] == 110
     assert review["reassessment"]["no_new_provider_requests"] is True
 
     confirmed = [
@@ -140,9 +143,9 @@ def test_manual_alias_candidate_review_matches_expanded_official_register():
         for row in review["candidate_pairs"]
         if row["status"] == "PENDING_OFFICIAL_EVENT_EVIDENCE"
     ]
-    assert len(confirmed) == 51
-    assert len(pending) == 17
-    assert len({row["official_event_index"] for row in confirmed}) == 37
+    assert len(confirmed) == 68
+    assert len(pending) == 0
+    assert len({row["official_event_index"] for row in confirmed}) == 51
 
     for row in confirmed:
         index = row["official_event_index"]
@@ -165,3 +168,38 @@ def test_manual_alias_candidate_review_matches_expanded_official_register():
         assert row["official_fixture_label"] is None
         assert row["official_source_url"] is None
         assert row["linked_or_merged"] is False
+
+
+
+def test_final_candidate_resolution_audit_has_complete_raw_provenance():
+    root = Path(__file__).parents[1]
+    audit = json.loads(
+        (
+            root
+            / "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+        ).read_text(encoding="utf-8")
+    )
+
+    assert audit["summary"]["officially_verified_unique_fixtures"] == 14
+    assert audit["summary"]["target_competitions"] == 6
+    assert audit["summary"]["provider_observations"] == 31
+    assert audit["summary"]["provider_observations_with_raw_response_provenance"] == 31
+    assert audit["summary"]["kickoff_conflicts"] == 0
+    assert audit["summary"]["unmatched_selected_fixtures"] == 0
+    assert audit["summary"]["automatic_fuzzy_links_created"] == 0
+    assert audit["summary"]["canonical_team_ids_assigned"] == 0
+    assert len(audit["raw_response_manifest"]) == 5
+
+    for fixture in audit["fixtures"]:
+        assert fixture[3].endswith("Z")
+        assert fixture[6] in range(len(audit["official_sources"]))
+        assert len(fixture[7]) >= 2
+        for observation in fixture[7]:
+            manifest_index = observation[8]
+            assert manifest_index in range(len(audit["raw_response_manifest"]))
+            manifest = audit["raw_response_manifest"][manifest_index]
+            assert manifest[0] == observation[0]
+            assert manifest[1]
+            assert manifest[2].startswith("https://")
+            assert manifest[3].endswith("Z")
+            assert len(manifest[4]) == 64
