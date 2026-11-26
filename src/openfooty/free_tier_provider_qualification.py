@@ -1,0 +1,366 @@
+"""Quarantine-only live qualification for free football API tiers."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import time
+import tomllib
+import unicodedata
+from collections import Counter
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+from urllib.error import HTTPError, URLError
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
+
+USER_AGENT = "OpenFooty-Data-Engine/0.1 (+https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine)"
+PAST_DAYS, FUTURE_DAYS = 14, 7
+DATASPORTS_CAP, HIGHLIGHTLY_CAP, FOOTBALL_DATA_CAP = 45, 45, 3
+DATASPORTS_GAP = FOOTBALL_DATA_GAP = 6.1
+TIMEOUT = 25
+ALIASES = {
+    "primera division": "LaLiga", "la liga": "LaLiga",
+    "segunda division": "Segunda División", "2 bundesliga": "2. Bundesliga",
+    "uefa europa conference league": "UEFA Conference League",
+    "uefa conference league": "UEFA Conference League",
+    "scottish premiership": "Premiership", "super lig": "Süper Lig",
+}
+
+
+def name_key(value):
+    value = unicodedata.normalize("NFKD", str(value or ""))
+    value = "".join(ch for ch in value if not unicodedata.combining(ch))
+    return re.sub(r"[^a-z0-9]+", " ", value.casefold()).strip()
+
+
+def load_targets():
+    path = Path(__file__).resolve().parents[2] / "config" / "target_competitions.toml"
+    with path.open("rb") as handle:
+        return [str(row["name"]) for row in tomllib.load(handle).get("competitions", [])]
+
+
+def target_for_competition(name, targets):
+    key = name_key(name)
+    alias = ALIASES.get(key)
+    if alias:
+        return alias if alias in targets else None
+    return {name_key(item): item for item in targets}.get(key)
+
+
+def parse_utc(value):
+    if not isinstance(value, str) or not value.strip():
+        return None
+    try:
+        parsed = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if parsed.tzinfo is None or parsed.utcoffset() is None:
+        return None
+    return parsed.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
+
+
+def normalize_fixture(provider, row):
+    if provider == "datasportsapi":
+        league, home, away = row.get("league") or {}, row.get("home") or {}, row.get("away") or {}
+        kickoff, event_id, status = row.get("startTime"), row.get("id"), row.get("status")
+        home_score, away_score = row.get("homeScore"), row.get("awayScore")
+    elif provider == "highlightly":
+        league, home, away = row.get("league") or {}, row.get("homeTeam") or {}, row.get("awayTeam") or {}
+        kickoff, event_id, status = row.get("date"), row.get("id"), row.get("state")
+        score = status.get("score") if isinstance(status, dict) else {}
+        score_text = score.get("current") if isinstance(score, dict) else None
+        home_score = away_score = None
+        if isinstance(score_text, str) and " - " in score_text:
+            home_score, away_score = score_text.split(" - ", 1)
+    elif provider == "football_data":
+        league, home, away = row.get("competition") or {}, row.get("homeTeam") or {}, row.get("awayTeam") or {}
+        kickoff, event_id, status = row.get("utcDate"), row.get("id"), row.get("status")
+        full_time = (row.get("score") or {}).get("fullTime") or {}
+        home_score, away_score = full_time.get("home"), full_time.get("away")
+    else:
+        raise ValueError(f"Unknown provider: {provider}")
+    kickoff_utc = parse_utc(kickoff)
+    home_id, away_id = home.get("id"), away.get("id")
+    return {
+        "provider": provider,
+        "provider_event_id": str(event_id) if event_id is not None else None,
+        "competition_name": league.get("name"),
+        "home_team_id": str(home_id) if home_id is not None else None,
+        "home_team": home.get("name"),
+        "away_team_id": str(away_id) if away_id is not None else None,
+        "away_team": away.get("name"),
+        "kickoff_raw": kickoff,
+        "kickoff_utc": kickoff_utc,
+        "lifecycle_raw": status,
+        "home_score": home_score,
+        "away_score": away_score,
+        "identity_valid": bool(event_id is not None and home_id is not None and home.get("name")
+                                and away_id is not None and away.get("name")),
+        "time_valid": kickoff_utc is not None,
+    }
+
+
+def safe_headers(headers):
+    allowed = {"content-type", "date", "retry-after", "x-ratelimit-requests-limit",
+               "x-ratelimit-requests-remaining", "x-requestsavailable",
+               "x-requestcounter-reset", "x-requests-available"}
+    return {str(k).lower(): str(v) for k, v in (headers.items() if headers else [])
+            if str(k).lower() in allowed}
+
+
+class Client:
+    def __init__(self, provider, out, cap, opener=urlopen, gap=0):
+        self.provider, self.out, self.cap, self.opener, self.gap = provider, out, cap, opener, gap
+        self.calls, self.last, self.responses, self.stop_reason = 0, None, [], None
+
+    def get(self, name, url, headers):
+        if self.calls >= self.cap:
+            self.stop_reason = "LOCAL_REQUEST_CAP_REACHED"
+            return None
+        if self.last is not None and self.gap:
+            delay = self.gap - (time.monotonic() - self.last)
+            if delay > 0:
+                time.sleep(delay)
+        self.last = time.monotonic()
+        self.calls += 1
+        req = Request(url, headers={"Accept": "application/json", "User-Agent": USER_AGENT, **headers})
+        status, body, response_headers, error = None, b"", {}, None
+        try:
+            with self.opener(req, timeout=TIMEOUT) as response:
+                status, body = response.status, response.read()
+                response_headers = safe_headers(response.headers)
+        except HTTPError as exc:
+            status, body, response_headers = exc.code, exc.read(), safe_headers(exc.headers)
+            error = f"HTTP_{exc.code}"
+        except (URLError, TimeoutError, OSError) as exc:
+            error = type(exc).__name__
+        raw_file = digest = None
+        if body:
+            raw_file = f"{name}.raw"
+            (self.out / raw_file).write_bytes(body)
+            digest = hashlib.sha256(body).hexdigest()
+        entry = {
+            "name": name, "url": url, "http_status": status,
+            "retrieved_at_utc": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+            "body_bytes": len(body), "sha256": digest, "raw_file": raw_file,
+            "response_headers": response_headers, "transport_error": error,
+        }
+        payload = None
+        if status == 200 and body:
+            try:
+                payload = json.loads(body.decode("utf-8"))
+            except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+                entry["validation_error"] = type(exc).__name__
+        self.responses.append(entry)
+        if status in {401, 403, 429}:
+            self.stop_reason = f"STOPPED_HTTP_{status}_NO_RETRY"
+        elif status != 200 or payload is None:
+            self.stop_reason = error or f"HTTP_{status}_OR_INVALID_JSON"
+        return payload
+
+
+def date_window():
+    today = datetime.now(timezone.utc).date()
+    return [today + timedelta(days=n) for n in range(-PAST_DAYS, FUTURE_DAYS + 1)]
+
+
+def finish(client, records, targets, **extra):
+    for row in records:
+        row["target_competition"] = target_for_competition(row.get("competition_name"), targets)
+    ids = [r["provider_event_id"] for r in records if r.get("provider_event_id")]
+    days = Counter(r["kickoff_utc"][:10] for r in records if r.get("kickoff_utc"))
+    target_seen = sorted({r["target_competition"] for r in records if r.get("target_competition")})
+    return {
+        "provider": client.provider, "status": "CAPTURED" if client.responses else "FAILED",
+        "requests_attempted": client.calls, "request_cap": client.cap,
+        "responses": client.responses, "stop_reason": client.stop_reason,
+        "record_count": len(records), "unique_event_ids": len(set(ids)),
+        "duplicate_event_ids": len(ids) - len(set(ids)),
+        "identity_valid_records": sum(r["identity_valid"] for r in records),
+        "time_valid_records": sum(r["time_valid"] for r in records),
+        "target_competitions_observed": target_seen,
+        "target_competitions_observed_count": len(target_seen),
+        "fixtures_by_utc_date": dict(sorted(days.items())), "records": records, **extra,
+    }
+
+
+def qualify_datasportsapi(out, targets, opener=urlopen):
+    key = os.environ.get("DATASPORTSAPI_API_KEY", "").strip()
+    if not key:
+        return {"provider": "datasportsapi", "status": "SKIPPED_SECRET_MISSING", "requests_attempted": 0}
+    c, records, incomplete = Client("datasportsapi", out, DATASPORTS_CAP, opener, DATASPORTS_GAP), [], []
+    for day in date_window():
+        cursor, seen, page = None, set(), 0
+        while True:
+            params = {"date": day.isoformat(), "sport": "football"}
+            if cursor:
+                params["cursor"] = cursor
+            url = "https://api.datasportsapi.com/v2/fixtures/summary?" + urlencode(params)
+            payload = c.get(f"datasports_{day.isoformat()}_p{page}", url,
+                            {"Authorization": f"Bearer {key}"})
+            if payload is None:
+                break
+            rows, meta = payload.get("data"), payload.get("meta") or {}
+            if not isinstance(rows, list):
+                c.stop_reason = "INVALID_DATA_ARRAY"
+                break
+            records.extend(normalize_fixture("datasportsapi", r) for r in rows if isinstance(r, dict))
+            if meta.get("complete") is False:
+                incomplete.append(day.isoformat())
+            cursor = meta.get("nextCursor")
+            if not cursor:
+                break
+            if cursor in seen:
+                c.stop_reason = "CURSOR_LOOP"
+                break
+            seen.add(cursor)
+            page += 1
+            if c.calls >= c.cap:
+                c.stop_reason = "LOCAL_REQUEST_CAP_REACHED"
+                break
+        if c.stop_reason:
+            break
+    return finish(c, records, targets, pagination_incomplete_dates=incomplete,
+                  rate_limit_policy="10/minute; 6.1-second spacing; 45-request cap; no retry on 401/403/429")
+
+
+def qualify_highlightly(out, targets, opener=urlopen):
+    key = os.environ.get("HIGHLIGHTLY_API_KEY", "").strip()
+    if not key:
+        return {"provider": "highlightly", "status": "SKIPPED_SECRET_MISSING", "requests_attempted": 0}
+    c, records, tiers, messages = Client("highlightly", out, HIGHLIGHTLY_CAP, opener), [], set(), set()
+    for day in date_window():
+        offset = 0
+        while True:
+            url = "https://soccer.highlightly.net/matches?" + urlencode(
+                {"date": day.isoformat(), "limit": 100, "offset": offset})
+            payload = c.get(f"highlightly_{day.isoformat()}_o{offset}", url,
+                            {"x-rapidapi-key": key})
+            if payload is None:
+                break
+            rows, pagination, plan = payload.get("data"), payload.get("pagination") or {}, payload.get("plan") or {}
+            if not isinstance(rows, list):
+                c.stop_reason = "INVALID_DATA_ARRAY"
+                break
+            if plan.get("tier"):
+                tiers.add(str(plan["tier"]))
+            if plan.get("message"):
+                messages.add(str(plan["message"]))
+            records.extend(normalize_fixture("highlightly", r) for r in rows if isinstance(r, dict))
+            total = int(pagination.get("totalCount") or len(rows))
+            next_offset = offset + len(rows)
+            if not rows or next_offset >= total:
+                break
+            if next_offset <= offset:
+                c.stop_reason = "INVALID_PAGINATION"
+                break
+            offset = next_offset
+            if c.calls >= c.cap:
+                c.stop_reason = "LOCAL_REQUEST_CAP_REACHED"
+                break
+        if c.stop_reason:
+            break
+    return finish(c, records, targets, plan_tiers_observed=sorted(tiers), plan_messages=sorted(messages),
+                  rate_limit_policy="45-request local cap within documented 100/day Basic quota; no retries")
+
+
+def qualify_football_data(out, targets, opener=urlopen):
+    token = os.environ.get("FOOTBALL_DATA_API_TOKEN", "").strip()
+    if not token:
+        return {"provider": "football_data", "status": "SKIPPED_SECRET_MISSING", "requests_attempted": 0}
+    c = Client("football_data", out, FOOTBALL_DATA_CAP, opener, FOOTBALL_DATA_GAP)
+    headers = {"X-Auth-Token": token}
+    catalogue_payload = c.get("football_data_competitions",
+                              "https://api.football-data.org/v4/competitions", headers)
+    catalogue = catalogue_payload.get("competitions", []) if isinstance(catalogue_payload, dict) else []
+    mapped = [comp for comp in catalogue if isinstance(comp, dict)
+              and target_for_competition(comp.get("name"), targets)
+              and (not (comp.get("currentSeason") or {}).get("startDate")
+                   or str(comp["currentSeason"]["startDate"]).startswith("2026"))]
+    records, truncated = [], None
+    if mapped and not c.stop_reason:
+        start = (datetime.now(timezone.utc).date() - timedelta(days=PAST_DAYS)).isoformat()
+        end = (datetime.now(timezone.utc).date() + timedelta(days=FUTURE_DAYS)).isoformat()
+        codes = sorted({str(comp["code"]) for comp in mapped if comp.get("code")})
+        if codes:
+            url = "https://api.football-data.org/v4/matches?" + urlencode(
+                {"competitions": ",".join(codes), "dateFrom": start, "dateTo": end, "limit": 500})
+            match_payload = c.get("football_data_matches_window", url, headers)
+            if isinstance(match_payload, dict) and isinstance(match_payload.get("matches"), list):
+                records = [normalize_fixture("football_data", r) for r in match_payload["matches"]
+                           if isinstance(r, dict)]
+                count = (match_payload.get("resultSet") or {}).get("count")
+                truncated = isinstance(count, int) and count > len(records)
+    return finish(c, records, targets,
+                  catalogue_competition_count=len(catalogue),
+                  mapped_target_competitions=sorted({target_for_competition(x.get("name"), targets) for x in mapped}),
+                  catalogue_entries=[{"id": x.get("id"), "code": x.get("code"), "name": x.get("name"),
+                                      "plan": x.get("plan"), "current_season": x.get("currentSeason")}
+                                     for x in catalogue if isinstance(x, dict)],
+                  pagination_truncated=truncated,
+                  rate_limit_policy="10/minute; 6.1-second spacing; maximum 3 calls; no retry on 401/403/429")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-dir", default="data/qualification/free-tier-providers")
+    out = Path(parser.parse_args().output_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    targets = load_targets()
+    providers = {
+        "datasportsapi": qualify_datasportsapi(out, targets),
+        "highlightly": qualify_highlightly(out, targets),
+        "football_data": qualify_football_data(out, targets),
+    }
+    records = [r for p in providers.values() for r in p.get("records", [])]
+    daily = Counter(r["kickoff_utc"][:10] for r in records
+                    if r.get("kickoff_utc") and r.get("identity_valid") and r.get("time_valid"))
+    report = {
+        "report_version": "1",
+        "generated_at_utc": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+        "window": {"past_days": PAST_DAYS, "future_days": FUTURE_DAYS},
+        "summary": {
+            "target_season": "2026-27", "configured_target_competitions": len(targets),
+            "provider_requests_attempted": {k: v.get("requests_attempted", 0) for k, v in providers.items()},
+            "quarantine_observations": len(records),
+            "identity_and_time_valid_observations": sum(bool(r.get("identity_valid") and r.get("time_valid")) for r in records),
+            "provisional_union_by_utc_date": dict(sorted(daily.items())),
+            "decision": "QUARANTINE_ONLY_NOT_PROMOTED",
+            "model_changes": False,
+            "union_warning": "Provider-native IDs differ; these counts are not cross-provider deduplicated unique fixtures.",
+        },
+        "providers": providers,
+    }
+    (out / "qualification_report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    lines = [
+        "# Free-tier provider qualification", "",
+        f"Generated: {report['generated_at_utc']}", "",
+        f"- Configured target competitions: {len(targets)}",
+        f"- Quarantine observations: {len(records)}",
+        f"- Identity/time-valid observations: {report['summary']['identity_and_time_valid_observations']}",
+        "- Decision: **QUARANTINE_ONLY_NOT_PROMOTED**",
+        "- No canonical ingestion, model activation, training or prediction changes.", "",
+        "| Provider | Status | Requests | Records | Unique IDs | Identity valid | Time valid | Target comps |",
+        "|---|---|---:|---:|---:|---:|---:|---:|",
+    ]
+    for name, p in providers.items():
+        lines.append(f"| {name} | {p.get('status')} | {p.get('requests_attempted', 0)} | {p.get('record_count', 0)} | "
+                     f"{p.get('unique_event_ids', 0)} | {p.get('identity_valid_records', 0)} | "
+                     f"{p.get('time_valid_records', 0)} | {p.get('target_competitions_observed_count', 0)} |")
+    lines += ["", "Daily union is provisional, not deduplicated across provider IDs. Match exact competition, "
+              "home/away identity and UTC kickoff, then reconcile with official schedules before counting "
+              "toward the 90-fixture/day target.", "",
+              "Raw response bodies are accompanied by SHA-256 hashes and retrieval timestamps. "
+              "Authentication headers and secrets are not persisted."]
+    (out / "qualification_report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(json.dumps({"decision": report["summary"]["decision"],
+                      "requests": report["summary"]["provider_requests_attempted"],
+                      "observations": len(records),
+                      "report": str(out / "qualification_report.json")}, indent=2))
+
+
+if __name__ == "__main__":
+    main()
