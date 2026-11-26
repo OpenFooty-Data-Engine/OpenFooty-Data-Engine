@@ -1,0 +1,88 @@
+name: Probe ESPN UEFA secondary competition fixtures
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/probe_espn_uefa_secondary.yml"
+      - "src/openfooty/espn_uefa_secondary_probe.py"
+      - "data/reference/uefa_secondary_2026-12-10.json"
+      - "tests/test_espn_uefa_secondary_probe.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: espn-uefa-secondary-probe
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install OpenFooty
+        run: python -m pip install -e .
+      - name: Fetch ESPN UEL and UECL matchday scoreboards and audit against official UEFA schedules
+        run: |
+          python -m openfooty.espn_uefa_secondary_probe --output-dir data/quarantine/espn-uefa-secondary
+      - name: Upload raw responses and audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: espn-uefa-secondary-probe-${{ github.run_id }}
+          path: data/quarantine/espn-uefa-secondary/
+          if-no-files-found: error
+          retention-days: 90
+      - name: Archive raw ESPN responses to private source-archive
+        if: success()
+        uses: actions/checkout@v4
+        with:
+          ref: source-archive
+          path: source-archive
+          fetch-depth: 0
+      - name: Commit raw ESPN response evidence
+        if: success()
+        run: |
+          mkdir -p source-archive/espn/uefa-secondary/2026-12-10
+          cp data/quarantine/espn-uefa-secondary/uefa_europa_20261210.json source-archive/espn/uefa-secondary/2026-12-10/
+          cp data/quarantine/espn-uefa-secondary/uefa_europa_conf_20261210.json source-archive/espn/uefa-secondary/2026-12-10/
+          cp data/quarantine/espn-uefa-secondary/report.json source-archive/espn/uefa-secondary/2026-12-10/manifest.json
+          cp data/reference/uefa_secondary_2026-12-10.json source-archive/espn/uefa-secondary/2026-12-10/official-reference.json
+          git -C source-archive config user.name "github-actions[bot]"
+          git -C source-archive config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C source-archive add espn/uefa-secondary/2026-12-10
+          if ! git -C source-archive diff --cached --quiet; then
+            git -C source-archive commit -m "archive: ESPN UEFA secondary competition fixtures"
+            git -C source-archive push origin HEAD:source-archive
+          fi
+      - name: Publish dated diagnostics
+        if: success()
+        uses: actions/checkout@v4
+        with:
+          ref: diagnostics-reports
+          path: diagnostics-reports
+          fetch-depth: 0
+      - name: Commit dated diagnostic report
+        if: success()
+        run: |
+          report_date="$(date -u +%F)"
+          mkdir -p diagnostics-reports/diagnostics/espn
+          cp data/quarantine/espn-uefa-secondary/report.json "diagnostics-reports/diagnostics/espn/uefa_secondary_${report_date}_run_${GITHUB_RUN_ID}.json"
+          cp data/quarantine/espn-uefa-secondary/report.md "diagnostics-reports/diagnostics/espn/uefa_secondary_${report_date}_run_${GITHUB_RUN_ID}.md"
+          git -C diagnostics-reports config user.name "github-actions[bot]"
+          git -C diagnostics-reports config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C diagnostics-reports add diagnostics/espn
+          if ! git -C diagnostics-reports diff --cached --quiet; then
+            git -C diagnostics-reports commit -m "diagnostics: publish ESPN UEFA secondary probe"
+            git -C diagnostics-reports push origin HEAD:diagnostics-reports
+          fi
