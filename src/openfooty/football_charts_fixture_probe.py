@@ -193,16 +193,8 @@ def probe_fixtures(
                 "duplicate_fixture_rows": 0,
                 "kickoff_utc_present_count": 0,
                 "model_predictions_present_count": 0,
-                "fixture_volume_reference": {
-                    "seven_day_pool_threshold": 90,
-                    "seven_day_pool_met": False,
-                    "daily_threshold": 90,
-                    "peak_single_day_count": 0,
-                    "days_meeting_daily_threshold": [],
-                    "all_7_days_meet_daily_threshold": False,
-                    "any_day_meets_daily_threshold": False,
-                    "per_day_counts_next_7": {},
-                },
+                "peak_single_day_count": 0,
+                "per_day_counts_next_7": {},
             },
             "league_results": {},
             "qualification": {
@@ -430,9 +422,6 @@ def probe_fixtures(
         for offset in range(7)
     }
     peak_single_day_count = max(seven_day_counts.values(), default=0)
-    days_meeting_daily_threshold = [
-        day for day, count in seven_day_counts.items() if count >= 90
-    ]
     if stopped_reason == "RATE_LIMITED":
         qualification_status = "RATE_LIMITED"
     elif stopped_reason:
@@ -498,16 +487,8 @@ def probe_fixtures(
             "scheduled_fixtures": scheduled_fixtures,
             "fixtures_within_7_calendar_days": within_7_days,
             "fixtures_within_30_calendar_days": within_30_days,
-            "fixture_volume_reference": {
-                "seven_day_pool_threshold": 90,
-                "seven_day_pool_met": within_7_days >= 90,
-                "daily_threshold": 90,
-                "peak_single_day_count": peak_single_day_count,
-                "days_meeting_daily_threshold": days_meeting_daily_threshold,
-                "all_7_days_meet_daily_threshold": len(days_meeting_daily_threshold) == 7,
-                "any_day_meets_daily_threshold": bool(days_meeting_daily_threshold),
-                "per_day_counts_next_7": seven_day_counts,
-            },
+            "peak_single_day_count": peak_single_day_count,
+            "per_day_counts_next_7": seven_day_counts,
             "per_day_counts": dict(sorted(per_day_counts.items())),
             "per_day_counts_next_7": seven_day_counts,
             "peak_single_day_count": peak_single_day_count,
@@ -559,10 +540,8 @@ def render_markdown(report: dict[str, Any]) -> str:
         f"- Successful league responses: {summary['league_count_successful']}/{summary['league_count_requested']}",
         f"- Total fixtures: {summary['total_fixtures']}",
         f"- Fixtures in next seven source-calendar dates: {summary['fixtures_within_7_calendar_days']}",
-        f"- 90-fixture seven-day pool reference met: {summary['fixture_volume_reference']['seven_day_pool_met']}",
-        f"- Peak single-day count in the seven-date window: {summary['fixture_volume_reference']['peak_single_day_count']}",
-        f"- Dates with at least 90 fixtures: {len(summary['fixture_volume_reference']['days_meeting_daily_threshold'])}/7",
-        f"- All seven dates reach 90 fixtures: {summary['fixture_volume_reference']['all_7_days_meet_daily_threshold']}",
+        f"- Peak single-day count in the seven-date window: {summary['peak_single_day_count']}",
+        f"- Dates with published fixtures in the seven-date window: {sum(count > 0 for count in summary['per_day_counts_next_7'].values())}/7",
         f"- Scheduled fixtures: {summary['scheduled_fixtures']}",
         f"- Duplicate fixture rows: {summary['duplicate_fixture_rows']}",
         f"- Kickoff UTC present: {summary['kickoff_utc_present_count']}",
@@ -590,7 +569,7 @@ def render_markdown(report: dict[str, Any]) -> str:
             "- Provider model probabilities are not imported.",
             "- This is private quarantine collection only; no canonical ingestion, training or prediction.",
             "- The free tier is personal/research only, not for public apps/sites/bots/channels.",
-            "- Both the 90-fixture seven-day pool benchmark and the strict 90-per-source-calendar-date benchmark are reported separately.",
+            "- Fixture volume is descriptive only; no minimum daily or weekly fixture count is required.",
             "",
         ]
     )
