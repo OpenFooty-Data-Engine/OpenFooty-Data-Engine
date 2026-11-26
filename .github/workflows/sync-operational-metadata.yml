@@ -36,7 +36,21 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Check optional PostgreSQL metadata configuration
+        id: metadata_db
+        env:
+          OPENFOOTY_DATABASE_URL: ${{ secrets.OPENFOOTY_DATABASE_URL }}
+        run: |
+          if [ -n "$OPENFOOTY_DATABASE_URL" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+            echo "PostgreSQL metadata store is configured."
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::OPENFOOTY_DATABASE_URL is not configured; optional PostgreSQL metadata sync will be skipped."
+            echo "The GitHub-published run report remains the durable source of truth."
+          fi
       - name: Install database adapter
+        if: steps.metadata_db.outputs.enabled == 'true'
         run: python -m pip install -e ".[database]"
       - name: Identify source collection run
         id: source
@@ -56,6 +70,7 @@ jobs:
           esac
           echo "run_id=$source_run_id" >> "$GITHUB_OUTPUT"
       - name: Download collection-run report artifact
+        if: steps.metadata_db.outputs.enabled == 'true'
         uses: actions/download-artifact@v4
         with:
           name: openfooty-csv-${{ steps.source.outputs.run_id }}
@@ -63,6 +78,7 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: ${{ runner.temp }}/openfooty-source-run
       - name: Locate and validate machine-readable report
+        if: steps.metadata_db.outputs.enabled == 'true'
         id: report
         env:
           SOURCE_RUN_ID: ${{ steps.source.outputs.run_id }}
@@ -77,16 +93,13 @@ jobs:
           echo "path=$report_path" >> "$GITHUB_OUTPUT"
           echo "Found and validated collection report for run $SOURCE_RUN_ID."
       - name: Store collection summary and diagnostics in PostgreSQL
+        if: steps.metadata_db.outputs.enabled == 'true'
         env:
           OPENFOOTY_DATABASE_URL: ${{ secrets.OPENFOOTY_DATABASE_URL }}
           REPORT_PATH: ${{ steps.report.outputs.path }}
           SOURCE_RUN_ID: ${{ steps.source.outputs.run_id }}
         run: |
           set -euo pipefail
-          if [ -z "$OPENFOOTY_DATABASE_URL" ]; then
-            echo "OPENFOOTY_DATABASE_URL is missing from repository Actions secrets." >&2
-            exit 1
-          fi
           python -m openfooty.metadata_sync \
             --report "$REPORT_PATH" \
             --storage-uri "https://github.com/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN_ID"
