@@ -424,7 +424,7 @@
       },
       "implementation": {
         "adapter": "src/openfooty/free_tier_provider_qualification.py",
-        "qualification": "Bounded 21-day fixture-summary probe with cursor pagination, 45-request cap and 6.1-second request spacing.",
+        "qualification": "Bounded 15-day fixture-summary probe (seven historical days plus today and seven future days), upcoming-first, with cursor pagination, 45-request cap and 6.1-second request spacing.",
         "canonical_ingestion": false,
         "status": "IMPLEMENTED_NOT_LIVE_QUALIFIED"
       },
@@ -446,7 +446,7 @@
         "reason": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. Source switches gate new network retrieval; quality/readiness gates remain separate. Do not bypass technical access controls. Public redistribution and commercial use remain separate."
       },
       "next_evidence": [
-        "Run the bounded 2026/27 21-day probe using the owner-supplied GitHub Actions secret.",
+        "Run the bounded 2026/27 15-day probe (seven-day Free history window plus upcoming fixtures) using the owner-supplied GitHub Actions secret.",
         "Measure target competition coverage, daily fixture volume, cursor completeness, native fixture/league/team IDs and UTC kickoff validity.",
         "Reconcile at least 30 upcoming fixtures across five competitions and 30 completed scores with official sources.",
         "Verify unique contribution against ESPN and Football Charts; exclude duplicates and unresolved identity/time rows from the 90/day target."
@@ -1079,7 +1079,7 @@
       },
       "implementation": {
         "adapter": "src/openfooty/free_tier_provider_qualification.py",
-        "qualification": "Bounded competition catalogue and 21-day match-window probe; capped at three requests and throttled to 6.1 seconds.",
+        "qualification": "Bounded competition catalogue plus two non-overlapping match windows (today through seven future days; seven recent days), each within the API's 10-day query maximum; capped at three calls.",
         "canonical_ingestion": false,
         "status": "IMPLEMENTED_NOT_LIVE_QUALIFIED"
       },
@@ -1101,7 +1101,7 @@
         "reason": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. Source switches gate new network retrieval; quality/readiness gates remain separate. Do not bypass technical access controls. Public redistribution and commercial use remain separate."
       },
       "next_evidence": [
-        "Run the bounded 2026/27 catalogue and 21-day match-window probe using FOOTBALL_DATA_API_TOKEN from GitHub Actions secrets.",
+        "Run the bounded 2026/27 competition catalogue and split upcoming/recent match-window probes using FOOTBALL_DATA_API_TOKEN from GitHub Actions secrets.",
         "Identify which of the 20 target competitions are actually accessible on the free tier; distinguish advertised from observed coverage.",
         "Verify native competition/match/team IDs, UTC kickoff values, status semantics and match-list completeness.",
         "Reconcile at least 30 upcoming fixtures across five competitions and 30 completed scores with official sources; measure unique contribution against ESPN and Football Charts."
@@ -1262,7 +1262,7 @@
       },
       "implementation": {
         "adapter": "src/openfooty/free_tier_provider_qualification.py",
-        "qualification": "Bounded 21-day date-filtered matches probe with pagination, 45-request cap and raw response hashes.",
+        "qualification": "Bounded 15-day date-filtered matches probe, upcoming-first, with pagination, 45-request cap and raw response hashes.",
         "canonical_ingestion": false,
         "status": "IMPLEMENTED_NOT_LIVE_QUALIFIED"
       },
@@ -1284,7 +1284,7 @@
         "reason": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. Source switches gate new network retrieval; quality/readiness gates remain separate. Do not bypass technical access controls. Public redistribution and commercial use remain separate."
       },
       "next_evidence": [
-        "Run the bounded 2026/27 21-day probe using HIGHLIGHTLY_API_KEY from GitHub Actions secrets.",
+        "Run the bounded 2026/27 15-day probe in upcoming-first order using HIGHLIGHTLY_API_KEY from GitHub Actions secrets.",
         "Record observed plan tier, plan messages, quota headers and pagination completeness.",
         "Measure target competition coverage, daily fixture volume, native IDs, kickoff UTC validity and lifecycle statuses.",
         "Reconcile at least 30 upcoming fixtures across five competitions and 30 completed scores with official sources; compare unique contribution against ESPN and Football Charts."
