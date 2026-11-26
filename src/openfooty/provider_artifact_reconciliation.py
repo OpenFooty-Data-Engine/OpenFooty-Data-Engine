@@ -2,6 +2,7 @@
 from __future__ import annotations
 import argparse
 import hashlib
+from difflib import SequenceMatcher
 import json
 import re
 import tomllib
@@ -102,6 +103,73 @@ def _provenance(provider: str, row: dict[str, Any], index: dict[str, dict[str, A
         ),
     }
 
+def _manual_review_candidates(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Suggest possible name aliases without linking or merging any provider rows."""
+    candidates = []
+    seen_pairs = set()
+    for index, left in enumerate(rows):
+        left_home = name_key(left.get("home_team"))
+        left_away = name_key(left.get("away_team"))
+        left_kickoff = parse_utc(left.get("kickoff_utc"))
+        if not left_home or not left_away or left_kickoff is None:
+            continue
+        for right in rows[index + 1:]:
+            if left.get("provider") == right.get("provider"):
+                continue
+            if left.get("target_competition") != right.get("target_competition"):
+                continue
+            right_kickoff = parse_utc(right.get("kickoff_utc"))
+            if right_kickoff is None:
+                continue
+            delta_minutes = abs((left_kickoff - right_kickoff).total_seconds()) / 60
+            if delta_minutes > 24 * 60:
+                continue
+            right_home = name_key(right.get("home_team"))
+            right_away = name_key(right.get("away_team"))
+            if not right_home or not right_away:
+                continue
+            if left_home == right_home and left_away == right_away:
+                continue
+            home_similarity = SequenceMatcher(None, left_home, right_home).ratio()
+            away_similarity = SequenceMatcher(None, left_away, right_away).ratio()
+            if left_home == right_away and left_away == right_home:
+                reason = "REVIEW_HOME_AWAY_ORDER"
+            elif left_home == right_home and away_similarity >= 0.65:
+                reason = "REVIEW_ONE_TEAM_NAME_VARIANT"
+            elif left_away == right_away and home_similarity >= 0.65:
+                reason = "REVIEW_ONE_TEAM_NAME_VARIANT"
+            elif home_similarity >= 0.78 and away_similarity >= 0.78:
+                reason = "REVIEW_BOTH_TEAM_NAMES_SIMILAR"
+            else:
+                continue
+            pair_key = tuple(sorted((
+                f"{left.get('provider')}:{left.get('provider_event_id')}",
+                f"{right.get('provider')}:{right.get('provider_event_id')}",
+            )))
+            if pair_key in seen_pairs:
+                continue
+            seen_pairs.add(pair_key)
+            candidates.append({
+                "status": "MANUAL_REVIEW_ONLY_NOT_LINKED",
+                "reason": reason,
+                "target_competition": left.get("target_competition"),
+                "target_season": left.get("target_season"),
+                "home_name_similarity": round(home_similarity, 4),
+                "away_name_similarity": round(away_similarity, 4),
+                "kickoff_delta_minutes": round(delta_minutes, 2),
+                "records": [left, right],
+            })
+    return sorted(
+        candidates,
+        key=lambda item: (
+            item["target_competition"] or "",
+            item["records"][0].get("kickoff_utc") or "",
+            item["records"][0].get("provider") or "",
+            item["records"][1].get("provider") or "",
+        ),
+    )
+
+
 def reconcile_artifact(archive_path: str | Path, targets_path: str | Path) -> dict[str, Any]:
     """Reconcile exact ordered identities only; never infer aliases or promote data."""
     archive_path, targets_path = Path(archive_path), Path(targets_path)
@@ -171,6 +239,7 @@ def reconcile_artifact(archive_path: str | Path, targets_path: str | Path) -> di
         })
 
     status_counts = Counter(case["status"] for case in cases)
+    manual_review_candidates = _manual_review_candidates(selected)
     source_activity: dict[str, Counter[str]] = {row["name"]: Counter() for row in targets}
     for row in selected:
         source_activity[str(row["target_competition"])][str(row["provider"])] += 1
@@ -212,6 +281,8 @@ def reconcile_artifact(archive_path: str | Path, targets_path: str | Path) -> di
         "kickoff_conflict_groups": status_counts["KICKOFF_CONFLICT"],
         "ambiguous_duplicate_groups": status_counts["AMBIGUOUS_DUPLICATE_IDENTITY"],
         "source_only_groups": status_counts["SOURCE_ONLY"],
+        "manual_review_candidate_pairs": len(manual_review_candidates),
+        "manual_review_candidates": manual_review_candidates,
         "competition_activity": competition_matrix,
         "cases": cases,
         "matching_policy": (
@@ -240,7 +311,8 @@ def render_markdown(report: dict[str, Any]) -> str:
         f"- Exact cross-provider match groups: {report['exact_cross_provider_match_groups']}",
         f"- Kickoff conflict groups: {report['kickoff_conflict_groups']}",
         f"- Ambiguous duplicate groups: {report['ambiguous_duplicate_groups']}",
-        f"- Source-only groups: {report['source_only_groups']}", "",
+        f"- Source-only groups: {report['source_only_groups']}",
+        f"- Manual-review team-name candidates (not linked): {report['manual_review_candidate_pairs']}", "",
         "## Provider observations", "",
         "| Provider | Future target observations |", "|---|---:|",
     ]
@@ -256,6 +328,21 @@ def render_markdown(report: dict[str, Any]) -> str:
             f"| {row['name']} | {row['region']} | {row['activity_status']} | "
             f"{row['provider_count']} | {row['target_observation_count']} | "
             f"{row['exact_cross_provider_match_groups']} |"
+        )
+    lines += [
+        "", "## Manual-review alias candidates", "",
+        "These are suggestions only. They are not identity links and do not change exact-match counts.",
+        "",
+        "| Competition | Provider A | Fixture A | Provider B | Fixture B | Kickoff delta (min) | Review reason |",
+        "|---|---|---|---|---|---:|---|",
+    ]
+    for candidate in report["manual_review_candidates"]:
+        left, right = candidate["records"]
+        lines.append(
+            f"| {candidate['target_competition']} | {left['provider']} | "
+            f"{left['home_team']} – {left['away_team']} | {right['provider']} | "
+            f"{right['home_team']} – {right['away_team']} | "
+            f"{candidate['kickoff_delta_minutes']} | {candidate['reason']} |"
         )
     lines += [
         "", "## Interpretation", "", report["matching_policy"], "",
