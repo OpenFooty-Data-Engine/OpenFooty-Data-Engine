@@ -188,6 +188,11 @@ def probe_fixtures(
                 "league_count_not_attempted": len(leagues),
                 "total_fixtures": 0,
                 "fixtures_within_7_calendar_days": 0,
+                "fixtures_within_30_calendar_days": 0,
+                "scheduled_fixtures": 0,
+                "duplicate_fixture_rows": 0,
+                "kickoff_utc_present_count": 0,
+                "model_predictions_present_count": 0,
                 "fixture_volume_reference": {
                     "threshold": 90,
                     "scope": "candidate fixture pool in the next seven source-calendar dates; not 90 per day",
