@@ -449,7 +449,12 @@
           "requests_per_minute": 10,
           "fixture_summary_endpoint": "/v2/fixtures/summary"
         },
-        "retrieval_date": "2026-11-26"
+        "retrieval_date": "2026-11-26",
+        "official_fixture_sample": {
+          "unique_fixture_observations": 30,
+          "official_event_and_exact_utc_kickoff_matches": 30,
+          "audit": "data/verification/official_fixture_audit_2026-11-26.json"
+        }
       },
       "implementation": {
         "adapter": "src/openfooty/free_tier_provider_qualification.py",
@@ -466,7 +471,7 @@
         "status": "NOT_YET_MEASURED"
       },
       "provenance": {
-        "status": "PUBLISHER_DOCUMENTATION_REVIEWED; LIVE_RESPONSES_NOT_YET_CAPTURED"
+        "status": "PROVIDER_LEVEL_RETRIEVAL_PROVENANCE_CAPTURED; PER_RECORD_UPSTREAM_LINEAGE_NOT_DISCLOSED"
       },
       "model_use": {
         "training": "PERMITTED_PRIVATE_INTERNAL_USE",
@@ -1154,7 +1159,18 @@
           "fixtures": true,
           "delayed_scores": true
         },
-        "retrieval_date": "2026-11-26"
+        "retrieval_date": "2026-11-26",
+        "official_fixture_sample": {
+          "unique_fixture_observations": 29,
+          "official_event_and_exact_utc_kickoff_matches": 29,
+          "audit": "data/verification/official_fixture_audit_2026-11-26.json"
+        },
+        "official_result_sample": {
+          "completed_result_observations": 30,
+          "official_final_score_matches": 30,
+          "score_conflicts": 0,
+          "audit": "data/verification/official_result_audit_2026-11-26.json"
+        }
       },
       "implementation": {
         "adapter": "src/openfooty/free_tier_provider_qualification.py",
@@ -1171,7 +1187,7 @@
         "status": "NOT_YET_MEASURED"
       },
       "provenance": {
-        "status": "PUBLISHER_DOCUMENTATION_REVIEWED; LIVE_RESPONSES_NOT_YET_CAPTURED"
+        "status": "PROVIDER_LEVEL_RETRIEVAL_PROVENANCE_CAPTURED; MULTIPLE_UPSTREAMS_DISCLOSED; PER_MATCH_MAPPING_NOT_DOCUMENTED"
       },
       "model_use": {
         "training": "PERMITTED_PRIVATE_INTERNAL_USE",
@@ -1373,7 +1389,12 @@
           "pagination": "limit/offset",
           "plan_metadata": "response includes plan.tier and plan.message"
         },
-        "retrieval_date": "2026-11-26"
+        "retrieval_date": "2026-11-26",
+        "official_fixture_sample": {
+          "unique_fixture_observations": 19,
+          "official_event_and_exact_utc_kickoff_matches": 19,
+          "audit": "data/verification/official_fixture_audit_2026-11-26.json"
+        }
       },
       "implementation": {
         "adapter": "src/openfooty/free_tier_provider_qualification.py",
@@ -1390,7 +1411,7 @@
         "status": "NOT_YET_MEASURED"
       },
       "provenance": {
-        "status": "PUBLISHER_DOCUMENTATION_REVIEWED; LIVE_RESPONSES_NOT_YET_CAPTURED"
+        "status": "PROVIDER_LEVEL_RETRIEVAL_PROVENANCE_CAPTURED; MIXED_FEEDS_DISCLOSED; PER_MATCH_UPSTREAM_LINEAGE_NOT_DOCUMENTED"
       },
       "model_use": {
         "training": "PERMITTED_PRIVATE_INTERNAL_USE",
@@ -4920,7 +4941,49 @@
       "source_only_groups": 206,
       "method": "Manual offline exact-key pass over retained region-qualified observations: target competition, target season, ordered team names after Unicode/punctuation normalization and exact UTC kickoff; no alias inference or tolerance.",
       "qualification": "PROVISIONAL_RECONCILIATION_NOT_OFFICIAL_VERIFICATION",
-      "note": "Four Serie B kickoff conflicts were subsequently checked against the official Lega B calendar; see diagnostics/serie_b_matchday14_kickoff_adjudication_2026-11-26.json. The raw conflicts remain preserved."
+      "note": "Four Serie B kickoff conflicts were subsequently checked against the official Lega B calendar; see diagnostics/serie_b_matchday14_kickoff_adjudication_2026-11-26.json. The raw conflicts remain preserved.",
+      "official_fixture_corroboration": {
+        "audit": "data/verification/official_fixture_audit_2026-11-26.json",
+        "pull_request": 767,
+        "unique_fixtures": 30,
+        "target_competitions": 5,
+        "fixtures_per_competition": 6,
+        "provider_observations": {
+          "datasportsapi": 30,
+          "highlightly": 19,
+          "football_data": 29
+        },
+        "provider_observations_with_raw_response_provenance": 78,
+        "exact_ordered_event_and_utc_kickoff_matches": 30,
+        "kickoff_conflicts": 0,
+        "interpretation": "Stratified official fixture corroboration sample only; not a full 20-competition census and not proof of provider independence."
+      },
+      "official_result_corroboration": {
+        "audit": "data/verification/official_result_audit_2026-11-26.json",
+        "pull_request": 768,
+        "unique_results": 30,
+        "target_competitions": 5,
+        "results_per_competition": 6,
+        "provider_observations": {
+          "football_data": 30
+        },
+        "provider_observations_with_raw_response_provenance": 30,
+        "exact_official_final_score_matches": 30,
+        "score_conflicts": 0,
+        "limitation": "This selected historical-result sample contains football-data.org only; DataSportsAPI and Highlightly historical-result accuracy remain unqualified."
+      },
+      "upstream_lineage_review": {
+        "audit": "docs/provider_upstream_lineage_review.v1.json",
+        "pull_request": 769,
+        "provider_status": {
+          "datasportsapi": "NOT_DISCLOSED_PER_RECORD",
+          "highlightly": "MIXED_INPUTS_DISCLOSED_NO_PER_MATCH_LINEAGE",
+          "football_data": "MULTIPLE_UPSTREAMS_DISCLOSED_NO_PER_MATCH_MAPPING"
+        },
+        "provider_independence": "NOT_ESTABLISHED",
+        "promotion_authorized": false,
+        "prediction_readiness_authorized": false
+      }
     }
   }
 }

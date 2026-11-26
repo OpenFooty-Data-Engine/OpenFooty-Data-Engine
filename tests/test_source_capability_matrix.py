@@ -249,3 +249,32 @@ def test_openfootball_football_txt_is_separate_quarantine_only_matrix_entry():
     json_source = controls["sources"]["openfootball"]
     assert "football.json" in json_source["source_register"]["source_family"]
     assert "Football.TXT" not in json_source["source_register"]["source_family"]
+
+
+def test_official_validation_and_upstream_lineage_evidence_are_reflected_in_matrix():
+    matrix = load_strict_json(MATRIX_PATH)
+    evidence = matrix["reconciliation_evidence"]["region_qualified_reconciliation_snapshot"]
+
+    upcoming = evidence["official_fixture_corroboration"]
+    assert upcoming["unique_fixtures"] == 30
+    assert upcoming["provider_observations"] == {
+        "datasportsapi": 30, "highlightly": 19, "football_data": 29
+    }
+    assert upcoming["provider_observations_with_raw_response_provenance"] == 78
+    assert upcoming["kickoff_conflicts"] == 0
+
+    results = evidence["official_result_corroboration"]
+    assert results["unique_results"] == 30
+    assert results["provider_observations"] == {"football_data": 30}
+    assert results["score_conflicts"] == 0
+
+    lineage = evidence["upstream_lineage_review"]
+    assert lineage["provider_independence"] == "NOT_ESTABLISHED"
+    assert lineage["promotion_authorized"] is False
+    assert lineage["prediction_readiness_authorized"] is False
+
+    by_id = {row["source_id"]: row for row in matrix["sources"]}
+    assert "PER_RECORD_UPSTREAM_LINEAGE_NOT_DISCLOSED" in by_id["datasportsapi"]["provenance"]["status"]
+    assert "PER_MATCH_UPSTREAM_LINEAGE_NOT_DOCUMENTED" in by_id["highlightly"]["provenance"]["status"]
+    assert "PER_MATCH_MAPPING_NOT_DOCUMENTED" in by_id["football-data-org"]["provenance"]["status"]
+    assert by_id["football-data-org"]["observed_evidence"]["official_result_sample"]["official_final_score_matches"] == 30
