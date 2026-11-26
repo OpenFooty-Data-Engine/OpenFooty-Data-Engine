@@ -4168,6 +4168,84 @@
         "diagnostics/football-charts/api_discovery_2026-11-26_run_45752628502.json",
         "docs/FOOTBALL_CHARTS_FIXTURE_PROBE.md"
       ]
+    },
+    {
+      "source_id": "openfootball_worldcup_2026",
+      "source_type": "public_domain_repository",
+      "control": {
+        "enabled": true,
+        "status": "QUARANTINE_ONLY",
+        "rights_status": "CC0_1_0_REPOSITORY_LICENSE_VERIFIED",
+        "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. CC0 1.0 applies. Source switches gate new network retrieval only; record-level quality and model qualification remain separate. Public redistribution and commercial deployment remain separate project decisions.",
+        "activity_permissions": {
+          "discovery": true,
+          "technical_evaluation": true,
+          "quarantine_retention": true,
+          "collection_retention": true,
+          "canonical_ingestion": true,
+          "analytics": true,
+          "training": true,
+          "evaluation": true,
+          "prediction": true,
+          "redistribution": false,
+          "commercial_use": false
+        },
+        "model_readiness": {
+          "training": false,
+          "prediction": false
+        }
+      },
+      "advertised_capabilities": [
+        "completed FIFA World Cup fixtures",
+        "completed match results",
+        "match numbers",
+        "teams",
+        "venues",
+        "kickoff times",
+        "half-time scores",
+        "extra-time flags",
+        "penalty shootout scores"
+      ],
+      "observed_evidence": {
+        "repository": "https://github.com/openfootball/worldcup",
+        "pinned_revision": "25260b1d629c74ade80b5724b0b7e21cd1104458",
+        "license": "CC0-1.0",
+        "retrieval_run": "45806945583",
+        "permanent_report": "diagnostics/openfootball-worldcup/worldcup_2026_2026-11-26_run_45806945583.json",
+        "source_archive": "source-archive:openfootball/worldcup/2026/",
+        "match_rows": 104,
+        "group_stage_rows": 72,
+        "knockout_rows": 32,
+        "team_count": 48,
+        "date_range": [
+          "2026-06-11",
+          "2026-07-19"
+        ],
+        "unique_match_keys": 104,
+        "duplicate_match_key_groups": 0,
+        "missing_or_invalid_scores": 0,
+        "knockout_match_numbers": "73-104, complete and unique",
+        "extra_time_matches": 9,
+        "penalty_shootout_matches": 4,
+        "official_selected_sample": {
+          "checked": 6,
+          "agreed": 6,
+          "scope": "Round of 32, round of 16, semi-final, bronze final and final"
+        },
+        "file_sha256": {
+          "group_stage": "508fffdd09d0f0d8daed38a8e2323120a8205cf4cfe8af5660b675cf49c413d3",
+          "knockout": "03631f10fff8a3a9c485d866c98fb099f8d2612e97a034c64c28c7d189dd5949",
+          "license": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673"
+        },
+        "decision": "CANDIDATE_ONLY"
+      },
+      "limitations": [
+        "Six selected FIFA official checks are not full 104-match independent validation.",
+        "This is the OpenFootball source family, not independent corroboration for football.json or other OpenFootball regional repositories.",
+        "The 2026 tournament is completed; this is not a future-fixture feed.",
+        "No AFCON or UEFA club competition coverage is supplied.",
+        "No canonical ingestion, training or prediction is enabled."
+      ]
     }
   ],
   "global_safety_rules": [
