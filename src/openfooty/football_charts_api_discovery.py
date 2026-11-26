@@ -47,7 +47,7 @@ def _normalise(value: str) -> str:
 
 def _text(value: Any) -> str:
     if isinstance(value, dict):
-        for key in ("name", "title", "label", "code"):
+        for key in ("name", "title", "label", "code", "season"):
             if isinstance(value.get(key), str):
                 return value[key].strip()
         return ""
@@ -65,7 +65,7 @@ def _field(record: dict[str, Any], keys: tuple[str, ...]) -> str:
 def _extract_records(payload: Any) -> list[dict[str, Any]]:
     if isinstance(payload, list):
         direct = [item for item in payload if isinstance(item, dict)]
-        if direct and any(_field(item, ("code", "slug", "league_code", "league")) for item in direct):
+        if direct and any(_field(item, ("code", "slug", "league_code", "league_id", "id", "league")) for item in direct):
             return direct
         for item in payload:
             found = _extract_records(item)
@@ -162,8 +162,8 @@ def audit_discovery(
 
     canonical_records = []
     for record in records:
-        code = _field(record, ("code", "slug", "league_code", "league", "id"))
-        name = _field(record, ("name", "league_name", "title", "competition_name"))
+        code = _field(record, ("code", "slug", "league_code", "league_id", "id", "league"))
+        name = _field(record, ("name", "league_name", "title", "competition_name", "league"))
         country = _field(record, ("country", "country_name", "region"))
         seasons = _season_values(record)
         canonical_records.append(
