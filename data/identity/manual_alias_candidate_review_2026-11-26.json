@@ -1,0 +1,1538 @@
+{
+  "schema_version": 1,
+  "generated_from": {
+    "workflow_run_id": 45877780398,
+    "artifact_id": 15145726727,
+    "generated_at_utc": "2026-11-26T18:45:33.249062Z",
+    "generator_source": "src/openfooty/provider_artifact_reconciliation.py"
+  },
+  "scope": {
+    "target_season": "2026-27",
+    "candidate_generator": "_manual_review_candidates",
+    "candidates_are_suggestions_only": true,
+    "automatic_fuzzy_linking_authorized": false
+  },
+  "summary": {
+    "candidate_pairs": 68,
+    "official_context_confirmed": 26,
+    "pending_official_event_evidence": 42,
+    "confirmed_unique_event_contexts": 21,
+    "confirmed_by_competition": {
+      "2. Bundesliga": 2,
+      "Bundesliga": 3,
+      "Ligue 1": 10,
+      "Premier League": 1,
+      "Premiership": 3,
+      "Primeira Liga": 4,
+      "Segunda División": 3
+    },
+    "pending_by_competition": {
+      "Bundesliga": 7,
+      "Championship": 15,
+      "La Liga": 6,
+      "Ligue 1": 1,
+      "Premier League": 12,
+      "Serie A": 1
+    },
+    "automatic_links_created": 0,
+    "canonical_ids_assigned": 0
+  },
+  "candidate_pairs": [
+    {
+      "candidate_id": "alias-candidate-001",
+      "competition": "2. Bundesliga",
+      "kickoff_utc": "2026-11-27T17:30:00Z",
+      "left": {
+        "provider": "datasportsapi",
+        "event_id": "1221774"
+      },
+      "right": {
+        "provider": "highlightly",
+        "event_id": "1341385279"
+      },
+      "generator_reason": "REVIEW_BOTH_TEAM_NAMES_SIMILAR",
+      "home_name_similarity": 0.9286,
+      "away_name_similarity": 0.9167,
+      "status": "OFFICIAL_CONTEXT_CONFIRMED_SEASON_SCOPED_REGISTER_ONLY",
+      "official_event_index": 30,
+      "official_fixture_label": "1. FC Heidenheim v 1. FC Nürnberg",
+      "official_source_url": "https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/13",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-002",
+      "competition": "2. Bundesliga",
+      "kickoff_utc": "2026-11-27T17:30:00Z",
+      "left": {
+        "provider": "datasportsapi",
+        "event_id": "1221775"
+      },
+      "right": {
+        "provider": "highlightly",
+        "event_id": "1341382726"
+      },
+      "generator_reason": "REVIEW_BOTH_TEAM_NAMES_SIMILAR",
+      "home_name_similarity": 0.8,
+      "away_name_similarity": 0.8889,
+      "status": "OFFICIAL_CONTEXT_CONFIRMED_SEASON_SCOPED_REGISTER_ONLY",
+      "official_event_index": 31,
+      "official_fixture_label": "VfL Bochum v SV Darmstadt 98",
+      "official_source_url": "https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/13",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-003",
+      "competition": "Bundesliga",
+      "kickoff_utc": "2026-11-27T19:30:00Z",
+      "left": {
+        "provider": "datasportsapi",
+        "event_id": "236287"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "565869"
+      },
+      "generator_reason": "REVIEW_ONE_TEAM_NAME_VARIANT",
+      "home_name_similarity": 1,
+      "away_name_similarity": 0.8372,
+      "status": "PENDING_OFFICIAL_EVENT_EVIDENCE",
+      "official_event_index": null,
+      "official_fixture_label": null,
+      "official_source_url": null,
+      "evidence_audit": null,
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-004",
+      "competition": "Bundesliga",
+      "kickoff_utc": "2026-11-27T19:30:00Z",
+      "left": {
+        "provider": "datasportsapi",
+        "event_id": "236287"
+      },
+      "right": {
+        "provider": "highlightly",
+        "event_id": "1340527471"
+      },
+      "generator_reason": "REVIEW_BOTH_TEAM_NAMES_SIMILAR",
+      "home_name_similarity": 0.8966,
+      "away_name_similarity": 0.8372,
+      "status": "OFFICIAL_CONTEXT_CONFIRMED_SEASON_SCOPED_REGISTER_ONLY",
+      "official_event_index": 6,
+      "official_fixture_label": "SV Werder Bremen v Borussia Mönchengladbach",
+      "official_source_url": "https://products.bundesliga.com/fixtures",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-005",
+      "competition": "Bundesliga",
+      "kickoff_utc": "2026-11-27T19:30:00Z",
+      "left": {
+        "provider": "highlightly",
+        "event_id": "1340527471"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "565869"
+      },
+      "generator_reason": "REVIEW_ONE_TEAM_NAME_VARIANT",
+      "home_name_similarity": 0.8966,
+      "away_name_similarity": 1,
+      "status": "PENDING_OFFICIAL_EVENT_EVIDENCE",
+      "official_event_index": null,
+      "official_fixture_label": null,
+      "official_source_url": null,
+      "evidence_audit": null,
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-006",
+      "competition": "Bundesliga",
+      "kickoff_utc": "2026-11-28T14:30:00Z",
+      "left": {
+        "provider": "datasportsapi",
+        "event_id": "236163"
+      },
+      "right": {
+        "provider": "highlightly",
+        "event_id": "1340526620"
+      },
+      "generator_reason": "REVIEW_BOTH_TEAM_NAMES_SIMILAR",
+      "home_name_similarity": 0.875,
+      "away_name_similarity": 0.8966,
+      "status": "OFFICIAL_CONTEXT_CONFIRMED_SEASON_SCOPED_REGISTER_ONLY",
+      "official_event_index": 9,
+      "official_fixture_label": "1. FC Köln v SV Elversberg",
+      "official_source_url": "https://products.bundesliga.com/fixtures",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-007",
+      "competition": "Bundesliga",
+      "kickoff_utc": "2026-11-28T14:30:00Z",
+      "left": {
+        "provider": "datasportsapi",
+        "event_id": "236229"
+      },
+      "right": {
+        "provider": "highlightly",
+        "event_id": "1340525769"
+      },
+      "generator_reason": "REVIEW_ONE_TEAM_NAME_VARIANT",
+      "home_name_similarity": 1,
+      "away_name_similarity": 0.8,
+      "status": "PENDING_OFFICIAL_EVENT_EVIDENCE",
+      "official_event_index": null,
+      "official_fixture_label": null,
+      "official_source_url": null,
+      "evidence_audit": null,
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-008",
+      "competition": "Bundesliga",
+      "kickoff_utc": "2026-11-28T14:30:00Z",
+      "left": {
+        "provider": "datasportsapi",
+        "event_id": "236357"
+      },
+      "right": {
+        "provider": "highlightly",
+        "event_id": "1340524918"
+      },
+      "generator_reason": "REVIEW_BOTH_TEAM_NAMES_SIMILAR",
+      "home_name_similarity": 0.9231,
+      "away_name_similarity": 0.8276,
+      "status": "PENDING_OFFICIAL_EVENT_EVIDENCE",
+      "official_event_index": null,
+      "official_fixture_label": null,
+      "official_source_url": null,
+      "evidence_audit": null,
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-009",
+      "competition": "Bundesliga",
+      "kickoff_utc": "2026-11-28T14:30:00Z",
+      "left": {
+        "provider": "highlightly",
+        "event_id": "1340526620"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "565866"
+      },
+      "generator_reason": "REVIEW_BOTH_TEAM_NAMES_SIMILAR",
+      "home_name_similarity": 0.875,
+      "away_name_similarity": 0.8966,
+      "status": "OFFICIAL_CONTEXT_CONFIRMED_SEASON_SCOPED_REGISTER_ONLY",
+      "official_event_index": 9,
+      "official_fixture_label": "1. FC Köln v SV Elversberg",
+      "official_source_url": "https://products.bundesliga.com/fixtures",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-010",
+      "competition": "Bundesliga",
+      "kickoff_utc": "2026-11-28T14:30:00Z",
+      "left": {
+        "provider": "highlightly",
+        "event_id": "1340525769"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "565874"
+      },
+      "generator_reason": "REVIEW_ONE_TEAM_NAME_VARIANT",
+      "home_name_similarity": 1,
+      "away_name_similarity": 0.8,
+      "status": "PENDING_OFFICIAL_EVENT_EVIDENCE",
+      "official_event_index": null,
+      "official_fixture_label": null,
+      "official_source_url": null,
+      "evidence_audit": null,
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-011",
+      "competition": "Bundesliga",
+      "kickoff_utc": "2026-11-28T14:30:00Z",
+      "left": {
+        "provider": "highlightly",
+        "event_id": "1340524918"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "565867"
+      },
+      "generator_reason": "REVIEW_BOTH_TEAM_NAMES_SIMILAR",
+      "home_name_similarity": 0.9231,
+      "away_name_similarity": 0.8276,
+      "status": "PENDING_OFFICIAL_EVENT_EVIDENCE",
+      "official_event_index": null,
+      "official_fixture_label": null,
+      "official_source_url": null,
+      "evidence_audit": null,
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-012",
+      "competition": "Bundesliga",
+      "kickoff_utc": "2026-11-29T16:30:00Z",
+      "left": {
+        "provider": "datasportsapi",
+        "event_id": "236337"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "565871"
+      },
+      "generator_reason": "REVIEW_ONE_TEAM_NAME_VARIANT",
+      "home_name_similarity": 0.8485,
+      "away_name_similarity": 1,
+      "status": "PENDING_OFFICIAL_EVENT_EVIDENCE",
+      "official_event_index": null,
+      "official_fixture_label": null,
+      "official_source_url": null,
+      "evidence_audit": null,
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-013",
+      "competition": "Championship",
+      "kickoff_utc": "2026-11-27T20:00:00Z",
+      "left": {
+        "provider": "datasportsapi",
+        "event_id": "1221666"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "561968"
+      },
+      "generator_reason": "REVIEW_BOTH_TEAM_NAMES_SIMILAR",
+      "home_name_similarity": 0.88,
+      "away_name_similarity": 0.8966,
+      "status": "PENDING_OFFICIAL_EVENT_EVIDENCE",
+      "official_event_index": null,
+      "official_fixture_label": null,
+      "official_source_url": null,
+      "evidence_audit": null,
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-014",
+      "competition": "Championship",
+      "kickoff_utc": "2026-11-27T20:00:00Z",
+      "left": {
+        "provider": "highlightly",
+        "event_id": "1330363978"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "561968"
+      },
+      "generator_reason": "REVIEW_BOTH_TEAM_NAMES_SIMILAR",
+      "home_name_similarity": 0.88,
+      "away_name_similarity": 0.8966,
+      "status": "PENDING_OFFICIAL_EVENT_EVIDENCE",
+      "official_event_index": null,
+      "official_fixture_label": null,
+      "official_source_url": null,
+      "evidence_audit": null,
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-015",
+      "competition": "Championship",
+      "kickoff_utc": "2026-11-28T12:30:00Z",
+      "left": {
+        "provider": "datasportsapi",
+        "event_id": "1221668"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "561973"
+      },
+      "generator_reason": "REVIEW_BOTH_TEAM_NAMES_SIMILAR",
+      "home_name_similarity": 0.9189,
+      "away_name_similarity": 0.8889,
+      "status": "PENDING_OFFICIAL_EVENT_EVIDENCE",
+      "official_event_index": null,
+      "official_fixture_label": null,
+      "official_source_url": null,
+      "evidence_audit": null,
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-016",
+      "competition": "Championship",
+      "kickoff_utc": "2026-11-28T12:30:00Z",
+      "left": {
+        "provider": "datasportsapi",
+        "event_id": "1221669"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "561969"
+      },
+      "generator_reason": "REVIEW_BOTH_TEAM_NAMES_SIMILAR",
+      "home_name_similarity": 0.9143,
+      "away_name_similarity": 0.9189,
+      "status": "PENDING_OFFICIAL_EVENT_EVIDENCE",
+      "official_event_index": null,
+      "official_fixture_label": null,
+      "official_source_url": null,
+      "evidence_audit": null,
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-017",
+      "competition": "Championship",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "left": {
+        "provider": "datasportsapi",
+        "event_id": "1221670"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "561974"
+      },
+      "generator_reason": "REVIEW_BOTH_TEAM_NAMES_SIMILAR",
+      "home_name_similarity": 0.9091,
+      "away_name_similarity": 0.8696,
+      "status": "PENDING_OFFICIAL_EVENT_EVIDENCE",
+      "official_event_index": null,
+      "official_fixture_label": null,
+      "official_source_url": null,
+      "evidence_audit": null,
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-018",
+      "competition": "Championship",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "left": {
+        "provider": "datasportsapi",
+        "event_id": "1221671"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "561967"
+      },
+      "generator_reason": "REVIEW_BOTH_TEAM_NAMES_SIMILAR",
+      "home_name_similarity": 0.8421,
+      "away_name_similarity": 0.8235,
+      "status": "PENDING_OFFICIAL_EVENT_EVIDENCE",
+      "official_event_index": null,
+      "official_fixture_label": null,
+      "official_source_url": null,
+      "evidence_audit": null,
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-019",
+      "competition": "Championship",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "left": {
+        "provider": "datasportsapi",
+        "event_id": "1221673"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "561966"
+      },
+      "generator_reason": "REVIEW_BOTH_TEAM_NAMES_SIMILAR",
+      "home_name_similarity": 0.9268,
+      "away_name_similarity": 0.9143,
+      "status": "PENDING_OFFICIAL_EVENT_EVIDENCE",
+      "official_event_index": null,
+      "official_fixture_label": null,
+      "official_source_url": null,
+      "evidence_audit": null,
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-020",
+      "competition": "Championship",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "left": {
+        "provider": "datasportsapi",
+        "event_id": "1221674"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "561971"
+      },
+      "generator_reason": "REVIEW_BOTH_TEAM_NAMES_SIMILAR",
+      "home_name_similarity": 0.8889,
+      "away_name_similarity": 0.8235,
+      "status": "PENDING_OFFICIAL_EVENT_EVIDENCE",
+      "official_event_index": null,
+      "official_fixture_label": null,
+      "official_source_url": null,
+      "evidence_audit": null,
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-021",
+      "competition": "Championship",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "left": {
+        "provider": "datasportsapi",
+        "event_id": "1221675"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "561970"
+      },
+      "generator_reason": "REVIEW_BOTH_TEAM_NAMES_SIMILAR",
+      "home_name_similarity": 0.9091,
+      "away_name_similarity": 0.9143,
+      "status": "PENDING_OFFICIAL_EVENT_EVIDENCE",
+      "official_event_index": null,
+      "official_fixture_label": null,
+      "official_source_url": null,
+      "evidence_audit": null,
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-022",
+      "competition": "Championship",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "left": {
+        "provider": "datasportsapi",
+        "event_id": "1221676"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "561975"
+      },
+      "generator_reason": "REVIEW_BOTH_TEAM_NAMES_SIMILAR",
+      "home_name_similarity": 0.9302,
+      "away_name_similarity": 0.8889,
+      "status": "PENDING_OFFICIAL_EVENT_EVIDENCE",
+      "official_event_index": null,
+      "official_fixture_label": null,
+      "official_source_url": null,
+      "evidence_audit": null,
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-023",
+      "competition": "Championship",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "left": {
+        "provider": "datasportsapi",
+        "event_id": "1221670"
+      },
+      "right": {
+        "provider": "highlightly",
+        "event_id": "1330366531"
+      },
+      "generator_reason": "REVIEW_ONE_TEAM_NAME_VARIANT",
+      "home_name_similarity": 0.6957,
+      "away_name_similarity": 1,
+      "status": "PENDING_OFFICIAL_EVENT_EVIDENCE",
+      "official_event_index": null,
+      "official_fixture_label": null,
+      "official_source_url": null,
+      "evidence_audit": null,
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-024",
+      "competition": "Championship",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "left": {
+        "provider": "datasportsapi",
+        "event_id": "1221672"
+      },
+      "right": {
+        "provider": "highlightly",
+        "event_id": "1330367382"
+      },
+      "generator_reason": "REVIEW_ONE_TEAM_NAME_VARIANT",
+      "home_name_similarity": 1,
+      "away_name_similarity": 0.8696,
+      "status": "PENDING_OFFICIAL_EVENT_EVIDENCE",
+      "official_event_index": null,
+      "official_fixture_label": null,
+      "official_source_url": null,
+      "evidence_audit": null,
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-025",
+      "competition": "Championship",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "left": {
+        "provider": "highlightly",
+        "event_id": "1330367382"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "561965"
+      },
+      "generator_reason": "REVIEW_ONE_TEAM_NAME_VARIANT",
+      "home_name_similarity": 0.7778,
+      "away_name_similarity": 1,
+      "status": "PENDING_OFFICIAL_EVENT_EVIDENCE",
+      "official_event_index": null,
+      "official_fixture_label": null,
+      "official_source_url": null,
+      "evidence_audit": null,
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-026",
+      "competition": "Championship",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "left": {
+        "provider": "highlightly",
+        "event_id": "1330361425"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "561967"
+      },
+      "generator_reason": "REVIEW_BOTH_TEAM_NAMES_SIMILAR",
+      "home_name_similarity": 0.8421,
+      "away_name_similarity": 0.8235,
+      "status": "PENDING_OFFICIAL_EVENT_EVIDENCE",
+      "official_event_index": null,
+      "official_fixture_label": null,
+      "official_source_url": null,
+      "evidence_audit": null,
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-027",
+      "competition": "Championship",
+      "kickoff_utc": "2026-11-29T12:00:00Z",
+      "left": {
+        "provider": "datasportsapi",
+        "event_id": "1221677"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "561976"
+      },
+      "generator_reason": "REVIEW_BOTH_TEAM_NAMES_SIMILAR",
+      "home_name_similarity": 0.8571,
+      "away_name_similarity": 0.8889,
+      "status": "PENDING_OFFICIAL_EVENT_EVIDENCE",
+      "official_event_index": null,
+      "official_fixture_label": null,
+      "official_source_url": null,
+      "evidence_audit": null,
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-028",
+      "competition": "La Liga",
+      "kickoff_utc": "2026-11-27T20:00:00Z",
+      "left": {
+        "provider": "datasportsapi",
+        "event_id": "237411"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "564765"
+      },
+      "generator_reason": "REVIEW_ONE_TEAM_NAME_VARIANT",
+      "home_name_similarity": 1,
+      "away_name_similarity": 0.7111,
+      "status": "PENDING_OFFICIAL_EVENT_EVIDENCE",
+      "official_event_index": null,
+      "official_fixture_label": null,
+      "official_source_url": null,
+      "evidence_audit": null,
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-029",
+      "competition": "La Liga",
+      "kickoff_utc": "2026-11-28T15:15:00Z",
+      "left": {
+        "provider": "datasportsapi",
+        "event_id": "237431"
+      },
+      "right": {
+        "provider": "highlightly",
+        "event_id": "1336469903"
+      },
+      "generator_reason": "REVIEW_ONE_TEAM_NAME_VARIANT",
+      "home_name_similarity": 0.8,
+      "away_name_similarity": 1,
+      "status": "PENDING_OFFICIAL_EVENT_EVIDENCE",
+      "official_event_index": null,
+      "official_fixture_label": null,
+      "official_source_url": null,
+      "evidence_audit": null,
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-030",
+      "competition": "La Liga",
+      "kickoff_utc": "2026-11-28T15:15:00Z",
+      "left": {
+        "provider": "highlightly",
+        "event_id": "1336469903"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "564767"
+      },
+      "generator_reason": "REVIEW_ONE_TEAM_NAME_VARIANT",
+      "home_name_similarity": 0.8,
+      "away_name_similarity": 1,
+      "status": "PENDING_OFFICIAL_EVENT_EVIDENCE",
+      "official_event_index": null,
+      "official_fixture_label": null,
+      "official_source_url": null,
+      "evidence_audit": null,
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-031",
+      "competition": "La Liga",
+      "kickoff_utc": "2026-11-28T20:00:00Z",
+      "left": {
+        "provider": "datasportsapi",
+        "event_id": "237090"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "564762"
+      },
+      "generator_reason": "REVIEW_ONE_TEAM_NAME_VARIANT",
+      "home_name_similarity": 0.88,
+      "away_name_similarity": 1,
+      "status": "PENDING_OFFICIAL_EVENT_EVIDENCE",
+      "official_event_index": null,
+      "official_fixture_label": null,
+      "official_source_url": null,
+      "evidence_audit": null,
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-032",
+      "competition": "La Liga",
+      "kickoff_utc": "2026-11-29T13:00:00Z",
+      "left": {
+        "provider": "datasportsapi",
+        "event_id": "237364"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "564761"
+      },
+      "generator_reason": "REVIEW_BOTH_TEAM_NAMES_SIMILAR",
+      "home_name_similarity": 0.8421,
+      "away_name_similarity": 0.8235,
+      "status": "PENDING_OFFICIAL_EVENT_EVIDENCE",
+      "official_event_index": null,
+      "official_fixture_label": null,
+      "official_source_url": null,
+      "evidence_audit": null,
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-033",
+      "competition": "La Liga",
+      "kickoff_utc": "2026-11-29T15:15:00Z",
+      "left": {
+        "provider": "datasportsapi",
+        "event_id": "237252"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "564766"
+      },
+      "generator_reason": "REVIEW_ONE_TEAM_NAME_VARIANT",
+      "home_name_similarity": 0.8372,
+      "away_name_similarity": 1,
+      "status": "PENDING_OFFICIAL_EVENT_EVIDENCE",
+      "official_event_index": null,
+      "official_fixture_label": null,
+      "official_source_url": null,
+      "evidence_audit": null,
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-034",
+      "competition": "Ligue 1",
+      "kickoff_utc": "2026-11-27T19:45:00Z",
+      "left": {
+        "provider": "datasportsapi",
+        "event_id": "237667"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "559616"
+      },
+      "generator_reason": "REVIEW_ONE_TEAM_NAME_VARIANT",
+      "home_name_similarity": 0.9032,
+      "away_name_similarity": 1,
+      "status": "OFFICIAL_CONTEXT_CONFIRMED_SEASON_SCOPED_REGISTER_ONLY",
+      "official_event_index": 42,
+      "official_fixture_label": "Stade Brestois 29 v Paris FC",
+      "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-035",
+      "competition": "Ligue 1",
+      "kickoff_utc": "2026-11-27T19:45:00Z",
+      "left": {
+        "provider": "datasportsapi",
+        "event_id": "237667"
+      },
+      "right": {
+        "provider": "highlightly",
+        "event_id": "1321459114"
+      },
+      "generator_reason": "REVIEW_ONE_TEAM_NAME_VARIANT",
+      "home_name_similarity": 0.9032,
+      "away_name_similarity": 1,
+      "status": "OFFICIAL_CONTEXT_CONFIRMED_SEASON_SCOPED_REGISTER_ONLY",
+      "official_event_index": 42,
+      "official_fixture_label": "Stade Brestois 29 v Paris FC",
+      "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-036",
+      "competition": "Ligue 1",
+      "kickoff_utc": "2026-11-28T16:15:00Z",
+      "left": {
+        "provider": "datasportsapi",
+        "event_id": "237552"
+      },
+      "right": {
+        "provider": "highlightly",
+        "event_id": "1321457412"
+      },
+      "generator_reason": "REVIEW_ONE_TEAM_NAME_VARIANT",
+      "home_name_similarity": 1,
+      "away_name_similarity": 0.7273,
+      "status": "OFFICIAL_CONTEXT_CONFIRMED_SEASON_SCOPED_REGISTER_ONLY",
+      "official_event_index": 43,
+      "official_fixture_label": "Angers SCO v RC Lens",
+      "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-037",
+      "competition": "Ligue 1",
+      "kickoff_utc": "2026-11-28T19:45:00Z",
+      "left": {
+        "provider": "datasportsapi",
+        "event_id": "237690"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "559614"
+      },
+      "generator_reason": "REVIEW_BOTH_TEAM_NAMES_SIMILAR",
+      "home_name_similarity": 0.9268,
+      "away_name_similarity": 0.8235,
+      "status": "OFFICIAL_CONTEXT_CONFIRMED_SEASON_SCOPED_REGISTER_ONLY",
+      "official_event_index": 47,
+      "official_fixture_label": "Paris Saint-Germain FC v FC Lorient",
+      "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-038",
+      "competition": "Ligue 1",
+      "kickoff_utc": "2026-11-28T19:45:00Z",
+      "left": {
+        "provider": "datasportsapi",
+        "event_id": "237766"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "559620"
+      },
+      "generator_reason": "REVIEW_ONE_TEAM_NAME_VARIANT",
+      "home_name_similarity": 1,
+      "away_name_similarity": 0.6667,
+      "status": "OFFICIAL_CONTEXT_CONFIRMED_SEASON_SCOPED_REGISTER_ONLY",
+      "official_event_index": 46,
+      "official_fixture_label": "OGC Nice v ES Troyes AC",
+      "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-039",
+      "competition": "Ligue 1",
+      "kickoff_utc": "2026-11-28T19:45:00Z",
+      "left": {
+        "provider": "datasportsapi",
+        "event_id": "237817"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "559613"
+      },
+      "generator_reason": "REVIEW_BOTH_TEAM_NAMES_SIMILAR",
+      "home_name_similarity": 0.8421,
+      "away_name_similarity": 0.7879,
+      "status": "OFFICIAL_CONTEXT_CONFIRMED_SEASON_SCOPED_REGISTER_ONLY",
+      "official_event_index": 44,
+      "official_fixture_label": "Le Havre AC v RC Strasbourg Alsace",
+      "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-040",
+      "competition": "Ligue 1",
+      "kickoff_utc": "2026-11-28T19:45:00Z",
+      "left": {
+        "provider": "datasportsapi",
+        "event_id": "237583"
+      },
+      "right": {
+        "provider": "highlightly",
+        "event_id": "1321460816"
+      },
+      "generator_reason": "REVIEW_ONE_TEAM_NAME_VARIANT",
+      "home_name_similarity": 1,
+      "away_name_similarity": 0.6667,
+      "status": "OFFICIAL_CONTEXT_CONFIRMED_SEASON_SCOPED_REGISTER_ONLY",
+      "official_event_index": 45,
+      "official_fixture_label": "Le Mans FC v LOSC Lille",
+      "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-041",
+      "competition": "Ligue 1",
+      "kickoff_utc": "2026-11-28T19:45:00Z",
+      "left": {
+        "provider": "datasportsapi",
+        "event_id": "237817"
+      },
+      "right": {
+        "provider": "highlightly",
+        "event_id": "1321459965"
+      },
+      "generator_reason": "REVIEW_BOTH_TEAM_NAMES_SIMILAR",
+      "home_name_similarity": 0.8421,
+      "away_name_similarity": 0.8696,
+      "status": "OFFICIAL_CONTEXT_CONFIRMED_SEASON_SCOPED_REGISTER_ONLY",
+      "official_event_index": 44,
+      "official_fixture_label": "Le Havre AC v RC Strasbourg Alsace",
+      "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-042",
+      "competition": "Ligue 1",
+      "kickoff_utc": "2026-11-28T19:45:00Z",
+      "left": {
+        "provider": "highlightly",
+        "event_id": "1321463369"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "559614"
+      },
+      "generator_reason": "REVIEW_BOTH_TEAM_NAMES_SIMILAR",
+      "home_name_similarity": 0.9268,
+      "away_name_similarity": 0.8235,
+      "status": "OFFICIAL_CONTEXT_CONFIRMED_SEASON_SCOPED_REGISTER_ONLY",
+      "official_event_index": 47,
+      "official_fixture_label": "Paris Saint-Germain FC v FC Lorient",
+      "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-043",
+      "competition": "Ligue 1",
+      "kickoff_utc": "2026-11-28T19:45:00Z",
+      "left": {
+        "provider": "highlightly",
+        "event_id": "1321459965"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "559613"
+      },
+      "generator_reason": "REVIEW_ONE_TEAM_NAME_VARIANT",
+      "home_name_similarity": 1,
+      "away_name_similarity": 0.6667,
+      "status": "OFFICIAL_CONTEXT_CONFIRMED_SEASON_SCOPED_REGISTER_ONLY",
+      "official_event_index": 44,
+      "official_fixture_label": "Le Havre AC v RC Strasbourg Alsace",
+      "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-044",
+      "competition": "Ligue 1",
+      "kickoff_utc": "2026-11-29T19:45:00Z",
+      "left": {
+        "provider": "datasportsapi",
+        "event_id": "237611"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "559615"
+      },
+      "generator_reason": "REVIEW_ONE_TEAM_NAME_VARIANT",
+      "home_name_similarity": 1,
+      "away_name_similarity": 0.8571,
+      "status": "PENDING_OFFICIAL_EVENT_EVIDENCE",
+      "official_event_index": null,
+      "official_fixture_label": null,
+      "official_source_url": null,
+      "evidence_audit": null,
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-045",
+      "competition": "Premier League",
+      "kickoff_utc": "2026-11-27T20:00:00Z",
+      "left": {
+        "provider": "datasportsapi",
+        "event_id": "235430"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "560658"
+      },
+      "generator_reason": "REVIEW_BOTH_TEAM_NAMES_SIMILAR",
+      "home_name_similarity": 0.9189,
+      "away_name_similarity": 0.8235,
+      "status": "PENDING_OFFICIAL_EVENT_EVIDENCE",
+      "official_event_index": null,
+      "official_fixture_label": null,
+      "official_source_url": null,
+      "evidence_audit": null,
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-046",
+      "competition": "Premier League",
+      "kickoff_utc": "2026-11-27T20:00:00Z",
+      "left": {
+        "provider": "highlightly",
+        "event_id": "1325420519"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "560658"
+      },
+      "generator_reason": "REVIEW_BOTH_TEAM_NAMES_SIMILAR",
+      "home_name_similarity": 0.9189,
+      "away_name_similarity": 0.8235,
+      "status": "PENDING_OFFICIAL_EVENT_EVIDENCE",
+      "official_event_index": null,
+      "official_fixture_label": null,
+      "official_source_url": null,
+      "evidence_audit": null,
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-047",
+      "competition": "Premier League",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "left": {
+        "provider": "datasportsapi",
+        "event_id": "235362"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "560655"
+      },
+      "generator_reason": "REVIEW_BOTH_TEAM_NAMES_SIMILAR",
+      "home_name_similarity": 0.9189,
+      "away_name_similarity": 0.8571,
+      "status": "PENDING_OFFICIAL_EVENT_EVIDENCE",
+      "official_event_index": null,
+      "official_fixture_label": null,
+      "official_source_url": null,
+      "evidence_audit": null,
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-048",
+      "competition": "Premier League",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "left": {
+        "provider": "datasportsapi",
+        "event_id": "235471"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "560652"
+      },
+      "generator_reason": "REVIEW_BOTH_TEAM_NAMES_SIMILAR",
+      "home_name_similarity": 0.8889,
+      "away_name_similarity": 0.8966,
+      "status": "PENDING_OFFICIAL_EVENT_EVIDENCE",
+      "official_event_index": null,
+      "official_fixture_label": null,
+      "official_source_url": null,
+      "evidence_audit": null,
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-049",
+      "competition": "Premier League",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "left": {
+        "provider": "highlightly",
+        "event_id": "1325419668"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "560655"
+      },
+      "generator_reason": "REVIEW_BOTH_TEAM_NAMES_SIMILAR",
+      "home_name_similarity": 0.9189,
+      "away_name_similarity": 0.8571,
+      "status": "PENDING_OFFICIAL_EVENT_EVIDENCE",
+      "official_event_index": null,
+      "official_fixture_label": null,
+      "official_source_url": null,
+      "evidence_audit": null,
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-050",
+      "competition": "Premier League",
+      "kickoff_utc": "2026-11-28T17:30:00Z",
+      "left": {
+        "provider": "datasportsapi",
+        "event_id": "235453"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "560653"
+      },
+      "generator_reason": "REVIEW_BOTH_TEAM_NAMES_SIMILAR",
+      "home_name_similarity": 0.8889,
+      "away_name_similarity": 0.88,
+      "status": "PENDING_OFFICIAL_EVENT_EVIDENCE",
+      "official_event_index": null,
+      "official_fixture_label": null,
+      "official_source_url": null,
+      "evidence_audit": null,
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-051",
+      "competition": "Premier League",
+      "kickoff_utc": "2026-11-28T17:30:00Z",
+      "left": {
+        "provider": "datasportsapi",
+        "event_id": "235453"
+      },
+      "right": {
+        "provider": "highlightly",
+        "event_id": "1325417966"
+      },
+      "generator_reason": "REVIEW_ONE_TEAM_NAME_VARIANT",
+      "home_name_similarity": 0.7368,
+      "away_name_similarity": 1,
+      "status": "PENDING_OFFICIAL_EVENT_EVIDENCE",
+      "official_event_index": null,
+      "official_fixture_label": null,
+      "official_source_url": null,
+      "evidence_audit": null,
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-052",
+      "competition": "Premier League",
+      "kickoff_utc": "2026-11-29T12:00:00Z",
+      "left": {
+        "provider": "datasportsapi",
+        "event_id": "235408"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "560656"
+      },
+      "generator_reason": "REVIEW_ONE_TEAM_NAME_VARIANT",
+      "home_name_similarity": 0.8235,
+      "away_name_similarity": 1,
+      "status": "OFFICIAL_CONTEXT_CONFIRMED_SEASON_SCOPED_REGISTER_ONLY",
+      "official_event_index": 4,
+      "official_fixture_label": "Everton v Liverpool",
+      "official_source_url": "https://www.premierleague.com/en/news/4725574",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-053",
+      "competition": "Premier League",
+      "kickoff_utc": "2026-11-29T14:05:00Z",
+      "left": {
+        "provider": "datasportsapi",
+        "event_id": "211526"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "560659"
+      },
+      "generator_reason": "REVIEW_BOTH_TEAM_NAMES_SIMILAR",
+      "home_name_similarity": 0.9302,
+      "away_name_similarity": 0.9143,
+      "status": "PENDING_OFFICIAL_EVENT_EVIDENCE",
+      "official_event_index": null,
+      "official_fixture_label": null,
+      "official_source_url": null,
+      "evidence_audit": null,
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-054",
+      "competition": "Premier League",
+      "kickoff_utc": "2026-11-29T14:05:00Z",
+      "left": {
+        "provider": "datasportsapi",
+        "event_id": "235385"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "560661"
+      },
+      "generator_reason": "REVIEW_BOTH_TEAM_NAMES_SIMILAR",
+      "home_name_similarity": 0.9032,
+      "away_name_similarity": 0.8182,
+      "status": "PENDING_OFFICIAL_EVENT_EVIDENCE",
+      "official_event_index": null,
+      "official_fixture_label": null,
+      "official_source_url": null,
+      "evidence_audit": null,
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-055",
+      "competition": "Premier League",
+      "kickoff_utc": "2026-11-29T14:05:00Z",
+      "left": {
+        "provider": "datasportsapi",
+        "event_id": "235525"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "560657"
+      },
+      "generator_reason": "REVIEW_BOTH_TEAM_NAMES_SIMILAR",
+      "home_name_similarity": 0.8,
+      "away_name_similarity": 0.8462,
+      "status": "PENDING_OFFICIAL_EVENT_EVIDENCE",
+      "official_event_index": null,
+      "official_fixture_label": null,
+      "official_source_url": null,
+      "evidence_audit": null,
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-056",
+      "competition": "Premier League",
+      "kickoff_utc": "2026-11-29T14:05:00Z",
+      "left": {
+        "provider": "datasportsapi",
+        "event_id": "235548"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "560660"
+      },
+      "generator_reason": "REVIEW_BOTH_TEAM_NAMES_SIMILAR",
+      "home_name_similarity": 0.8333,
+      "away_name_similarity": 0.9189,
+      "status": "PENDING_OFFICIAL_EVENT_EVIDENCE",
+      "official_event_index": null,
+      "official_fixture_label": null,
+      "official_source_url": null,
+      "evidence_audit": null,
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-057",
+      "competition": "Premier League",
+      "kickoff_utc": "2026-11-29T16:30:00Z",
+      "left": {
+        "provider": "datasportsapi",
+        "event_id": "201330"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "560654"
+      },
+      "generator_reason": "REVIEW_BOTH_TEAM_NAMES_SIMILAR",
+      "home_name_similarity": 0.8235,
+      "away_name_similarity": 0.9091,
+      "status": "PENDING_OFFICIAL_EVENT_EVIDENCE",
+      "official_event_index": null,
+      "official_fixture_label": null,
+      "official_source_url": null,
+      "evidence_audit": null,
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-058",
+      "competition": "Premiership",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "left": {
+        "provider": "datasportsapi",
+        "event_id": "657939"
+      },
+      "right": {
+        "provider": "highlightly",
+        "event_id": "1324762696"
+      },
+      "generator_reason": "REVIEW_ONE_TEAM_NAME_VARIANT",
+      "home_name_similarity": 1,
+      "away_name_similarity": 0.8,
+      "status": "OFFICIAL_CONTEXT_CONFIRMED_SEASON_SCOPED_REGISTER_ONLY",
+      "official_event_index": 48,
+      "official_fixture_label": "Aberdeen v Dundee FC",
+      "official_source_url": "https://spfl.co.uk/league/premiership",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-059",
+      "competition": "Premiership",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "left": {
+        "provider": "datasportsapi",
+        "event_id": "657940"
+      },
+      "right": {
+        "provider": "highlightly",
+        "event_id": "1324763547"
+      },
+      "generator_reason": "REVIEW_ONE_TEAM_NAME_VARIANT",
+      "home_name_similarity": 0.8696,
+      "away_name_similarity": 1,
+      "status": "OFFICIAL_CONTEXT_CONFIRMED_SEASON_SCOPED_REGISTER_ONLY",
+      "official_event_index": 49,
+      "official_fixture_label": "Dundee United v St. Johnstone",
+      "official_source_url": "https://spfl.co.uk/league/premiership",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-060",
+      "competition": "Premiership",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "left": {
+        "provider": "datasportsapi",
+        "event_id": "657941"
+      },
+      "right": {
+        "provider": "highlightly",
+        "event_id": "1324766100"
+      },
+      "generator_reason": "REVIEW_BOTH_TEAM_NAMES_SIMILAR",
+      "home_name_similarity": 0.8235,
+      "away_name_similarity": 0.8235,
+      "status": "OFFICIAL_CONTEXT_CONFIRMED_SEASON_SCOPED_REGISTER_ONLY",
+      "official_event_index": 50,
+      "official_fixture_label": "Rangers v Falkirk FC",
+      "official_source_url": "https://spfl.co.uk/league/premiership",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-061",
+      "competition": "Primeira Liga",
+      "kickoff_utc": "2026-11-27T20:15:00Z",
+      "left": {
+        "provider": "highlightly",
+        "event_id": "1340794685"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "567361"
+      },
+      "generator_reason": "REVIEW_BOTH_TEAM_NAMES_SIMILAR",
+      "home_name_similarity": 0.8421,
+      "away_name_similarity": 0.8421,
+      "status": "OFFICIAL_CONTEXT_CONFIRMED_SEASON_SCOPED_REGISTER_ONLY",
+      "official_event_index": 54,
+      "official_fixture_label": "CS Marítimo v CD Nacional",
+      "official_source_url": "https://www.ligaportugal.pt/noticias/28531/horarios-definidos-ate-a-12.a-jornada",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-062",
+      "competition": "Primeira Liga",
+      "kickoff_utc": "2026-11-28T15:30:00Z",
+      "left": {
+        "provider": "highlightly",
+        "event_id": "1340795536"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "567357"
+      },
+      "generator_reason": "REVIEW_BOTH_TEAM_NAMES_SIMILAR",
+      "home_name_similarity": 0.8696,
+      "away_name_similarity": 0.88,
+      "status": "OFFICIAL_CONTEXT_CONFIRMED_SEASON_SCOPED_REGISTER_ONLY",
+      "official_event_index": 56,
+      "official_fixture_label": "Moreirense FC v CD Santa Clara",
+      "official_source_url": "https://www.ligaportugal.pt/noticias/28531/horarios-definidos-ate-a-12.a-jornada",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-063",
+      "competition": "Primeira Liga",
+      "kickoff_utc": "2026-11-28T15:30:00Z",
+      "left": {
+        "provider": "highlightly",
+        "event_id": "1340790430"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "567362"
+      },
+      "generator_reason": "REVIEW_ONE_TEAM_NAME_VARIANT",
+      "home_name_similarity": 0.8,
+      "away_name_similarity": 1,
+      "status": "OFFICIAL_CONTEXT_CONFIRMED_SEASON_SCOPED_REGISTER_ONLY",
+      "official_event_index": 55,
+      "official_fixture_label": "FC Arouca v Rio Ave FC",
+      "official_source_url": "https://www.ligaportugal.pt/noticias/28531/horarios-definidos-ate-a-12.a-jornada",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-064",
+      "competition": "Primeira Liga",
+      "kickoff_utc": "2026-11-28T18:00:00Z",
+      "left": {
+        "provider": "highlightly",
+        "event_id": "1340789579"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "567364"
+      },
+      "generator_reason": "REVIEW_BOTH_TEAM_NAMES_SIMILAR",
+      "home_name_similarity": 0.8333,
+      "away_name_similarity": 0.8235,
+      "status": "OFFICIAL_CONTEXT_CONFIRMED_SEASON_SCOPED_REGISTER_ONLY",
+      "official_event_index": 57,
+      "official_fixture_label": "Académico de Viseu FC v FC Alverca",
+      "official_source_url": "https://www.ligaportugal.pt/noticias/28531/horarios-definidos-ate-a-12.a-jornada",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-065",
+      "competition": "Segunda División",
+      "kickoff_utc": "2026-11-27T19:30:00Z",
+      "left": {
+        "provider": "datasportsapi",
+        "event_id": "932728"
+      },
+      "right": {
+        "provider": "highlightly",
+        "event_id": "1336107377"
+      },
+      "generator_reason": "REVIEW_ONE_TEAM_NAME_VARIANT",
+      "home_name_similarity": 1,
+      "away_name_similarity": 0.8421,
+      "status": "OFFICIAL_CONTEXT_CONFIRMED_SEASON_SCOPED_REGISTER_ONLY",
+      "official_event_index": 36,
+      "official_fixture_label": "CD Leganés v CE Sabadell",
+      "official_source_url": "https://www.laliga.com/donde-ver-laliga-hypermotion",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-066",
+      "competition": "Segunda División",
+      "kickoff_utc": "2026-11-28T15:15:00Z",
+      "left": {
+        "provider": "datasportsapi",
+        "event_id": "1221733"
+      },
+      "right": {
+        "provider": "highlightly",
+        "event_id": "1336104824"
+      },
+      "generator_reason": "REVIEW_BOTH_TEAM_NAMES_SIMILAR",
+      "home_name_similarity": 0.8235,
+      "away_name_similarity": 0.8,
+      "status": "OFFICIAL_CONTEXT_CONFIRMED_SEASON_SCOPED_REGISTER_ONLY",
+      "official_event_index": 39,
+      "official_fixture_label": "CD Eldense v Girona FC",
+      "official_source_url": "https://www.laliga.com/donde-ver-laliga-hypermotion",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-067",
+      "competition": "Segunda División",
+      "kickoff_utc": "2026-11-28T20:00:00Z",
+      "left": {
+        "provider": "datasportsapi",
+        "event_id": "1221736"
+      },
+      "right": {
+        "provider": "highlightly",
+        "event_id": "1336109930"
+      },
+      "generator_reason": "REVIEW_ONE_TEAM_NAME_VARIANT",
+      "home_name_similarity": 0.8,
+      "away_name_similarity": 1,
+      "status": "OFFICIAL_CONTEXT_CONFIRMED_SEASON_SCOPED_REGISTER_ONLY",
+      "official_event_index": 41,
+      "official_fixture_label": "Real Valladolid CF v Real Sociedad B",
+      "official_source_url": "https://www.laliga.com/donde-ver-laliga-hypermotion",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-068",
+      "competition": "Serie A",
+      "kickoff_utc": "2026-11-29T17:00:00Z",
+      "left": {
+        "provider": "datasportsapi",
+        "event_id": "236628"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "558512"
+      },
+      "generator_reason": "REVIEW_ONE_TEAM_NAME_VARIANT",
+      "home_name_similarity": 1,
+      "away_name_similarity": 0.7692,
+      "status": "PENDING_OFFICIAL_EVENT_EVIDENCE",
+      "official_event_index": null,
+      "official_fixture_label": null,
+      "official_source_url": null,
+      "evidence_audit": null,
+      "linked_or_merged": false
+    }
+  ]
+}
