@@ -119,7 +119,7 @@ def test_official_schedule_probe_matches_four_distinct_matchdays() -> None:
     assert report["qualification"]["status"] == "CANDIDATE_ONLY"
 
 
-def test_probe_fails_when_kickoff_or_status_disagrees() -> None:
+def test_probe_fails_when_time_valid_is_false() -> None:
     reference = _reference()
     payloads = {
         "uefa.europa|2026-12-10": {"events": [_event("uel-6", "Besiktas", "NEC Nijmegen", "2026-12-10T18:45:00Z")]},
