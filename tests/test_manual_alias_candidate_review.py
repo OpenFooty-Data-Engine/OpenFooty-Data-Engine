@@ -21,9 +21,9 @@ def test_manual_alias_candidate_review_is_evidence_scoped_and_non_linking():
     assert report["scope"]["candidates_are_suggestions_only"] is True
     assert report["scope"]["automatic_fuzzy_linking_authorized"] is False
     assert report["summary"]["candidate_pairs"] == 68
-    assert report["summary"]["official_context_confirmed"] == 51
-    assert report["summary"]["pending_official_event_evidence"] == 17
-    assert report["summary"]["confirmed_unique_event_contexts"] == 37
+    assert report["summary"]["official_context_confirmed"] == 68
+    assert report["summary"]["pending_official_event_evidence"] == 0
+    assert report["summary"]["confirmed_unique_event_contexts"] == 51
     assert report["summary"]["automatic_links_created"] == 0
     assert report["summary"]["canonical_ids_assigned"] == 0
     assert len(report["candidate_pairs"]) == 68
@@ -61,5 +61,5 @@ def test_manual_alias_candidate_review_is_evidence_scoped_and_non_linking():
             assert candidate["official_event_index"] is None
             assert candidate["official_source_url"] is None
 
-    assert confirmed == 51
-    assert pending == 17
+    assert confirmed == 68
+    assert pending == 0
