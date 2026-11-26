@@ -169,8 +169,10 @@ def audit_archive(
     goal_time_mismatch_examples: list[dict[str, Any]] = []
     first_goal_mismatch_examples: list[dict[str, Any]] = []
 
-    missing_goal_times = 0
+    blank_goal_time_rows = 0
+    blank_goal_time_rows_with_goals = 0
     goal_time_mismatches = 0
+    first_goal_time_missing_count = 0
     first_goal_mismatches = 0
     kickoff_missing = 0
     kickoff_date_mismatch_count = 0
@@ -275,7 +277,9 @@ def audit_archive(
                 if len(malformed_goal_times) < 20:
                     malformed_goal_times.append({"line": line_number, "value": row.get("all_goal_times", "")})
             if not (row.get("all_goal_times") or "").strip():
-                missing_goal_times += 1
+                blank_goal_time_rows += 1
+                if total_goals is not None and total_goals > 0:
+                    blank_goal_time_rows_with_goals += 1
             elif total_goals is not None and len(goal_times) != total_goals:
                 goal_time_mismatches += 1
                 if len(goal_time_mismatch_examples) < 20:
@@ -285,7 +289,9 @@ def audit_archive(
                     )
 
             first_goal = _integer(row.get("first_goal_time", ""))
-            if goal_times and first_goal is not None and first_goal != min(goal_times):
+            if goal_times and first_goal is None:
+                first_goal_time_missing_count += 1
+            elif goal_times and first_goal != min(goal_times):
                 first_goal_mismatches += 1
                 if len(first_goal_mismatch_examples) < 20:
                     first_goal_mismatch_examples.append(
@@ -330,9 +336,9 @@ def audit_archive(
         "file": {"name": path.name, "size_bytes": len(raw), "sha256": digest},
         "summary": {
             "rows": row_count,
-            "league_count": len(league_names),
-            "country_count": len(countries),
-            "season_count": len(seasons),
+            "league_count": len(league_counts),
+            "country_count": len([country for country in countries if country]),
+            "season_count": len([season for season in seasons if season]),
             "first_match_date": min(date_values) if date_values else None,
             "last_match_date": max(date_values) if date_values else None,
             "league_rows": [
@@ -353,9 +359,11 @@ def audit_archive(
             "duplicate_examples": duplicate_examples,
         },
         "goal_time_quality": {
-            "missing_goal_time_rows": missing_goal_times,
+            "blank_goal_time_rows": blank_goal_time_rows,
+            "blank_goal_time_rows_with_goals": blank_goal_time_rows_with_goals,
             "goal_time_count_mismatch_rows": goal_time_mismatches,
             "malformed_goal_time_rows": malformed_goal_time_count,
+            "first_goal_time_missing_rows": first_goal_time_missing_count,
             "first_goal_time_mismatch_rows": first_goal_mismatches,
             "goal_time_mismatch_examples": goal_time_mismatch_examples,
             "malformed_goal_time_examples": malformed_goal_times,
@@ -421,9 +429,11 @@ def render_markdown(report: dict[str, Any]) -> str:
         "",
         "## Goal-time quality (not model eligible)",
         "",
-        f"- Missing goal-time rows: {goal_times['missing_goal_time_rows']}",
+        f"- Blank goal-time rows (includes goalless matches): {goal_times['blank_goal_time_rows']}",
+        f"- Blank goal-time rows despite goals scored: {goal_times['blank_goal_time_rows_with_goals']}",
         f"- Goal-time count mismatches: {goal_times['goal_time_count_mismatch_rows']}",
         f"- Malformed goal-time rows: {goal_times['malformed_goal_time_rows']}",
+        f"- Missing first-goal-time values with a goal-time list: {goal_times['first_goal_time_missing_rows']}",
         f"- First-goal-time mismatches: {goal_times['first_goal_time_mismatch_rows']}",
         "",
         "## Target competition coverage",
