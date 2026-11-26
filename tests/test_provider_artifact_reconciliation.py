@@ -108,3 +108,44 @@ def test_unknown_competition_activity_is_not_called_inactive(tmp_path):
     assert row["activity_status"] == "WAITING_FOR_FINALS_DRAW_AND_MATCH_SCHEDULE"
     assert row["target_observation_count"] == 0
     assert "no minimum" in render_markdown(report)
+
+
+def test_team_name_variants_are_candidates_not_automatic_links(tmp_path):
+    artifact, targets = _artifact(tmp_path)
+    updated_artifact = tmp_path / "team-alias-candidate.zip"
+    with zipfile.ZipFile(artifact, "r") as source:
+        report = json.loads(source.read("qualification_report.json"))
+        row = report["providers"]["highlightly"]["records"][0]
+        row["home_team"] = "Club A FC"
+        row["away_team"] = "Club B FC"
+        with zipfile.ZipFile(updated_artifact, "w") as destination:
+            for item in source.infolist():
+                if item.filename == "qualification_report.json":
+                    continue
+                destination.writestr(item, source.read(item.filename))
+            destination.writestr("qualification_report.json", json.dumps(report))
+    result = reconcile_artifact(updated_artifact, targets)
+    assert result["exact_cross_provider_match_groups"] == 0
+    assert result["manual_review_candidate_pairs"] == 1
+    candidate = result["manual_review_candidates"][0]
+    assert candidate["status"] == "MANUAL_REVIEW_ONLY_NOT_LINKED"
+    assert candidate["reason"] == "REVIEW_BOTH_TEAM_NAMES_SIMILAR"
+
+
+def test_unrelated_team_names_do_not_become_alias_candidates(tmp_path):
+    artifact, targets = _artifact(tmp_path)
+    updated_artifact = tmp_path / "unrelated-teams.zip"
+    with zipfile.ZipFile(artifact, "r") as source:
+        report = json.loads(source.read("qualification_report.json"))
+        row = report["providers"]["highlightly"]["records"][0]
+        row["home_team"] = "Completely Different Home"
+        row["away_team"] = "Completely Different Away"
+        with zipfile.ZipFile(updated_artifact, "w") as destination:
+            for item in source.infolist():
+                if item.filename == "qualification_report.json":
+                    continue
+                destination.writestr(item, source.read(item.filename))
+            destination.writestr("qualification_report.json", json.dumps(report))
+    result = reconcile_artifact(updated_artifact, targets)
+    assert result["exact_cross_provider_match_groups"] == 0
+    assert result["manual_review_candidate_pairs"] == 0
