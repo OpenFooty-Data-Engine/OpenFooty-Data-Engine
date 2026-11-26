@@ -58,7 +58,35 @@ jobs:
           cp -R data/quarantine/football-charts-fixtures/. "$DEST/"
           git -C source-archive config user.name "github-actions[bot]"
           git -C source-archive config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git -C source-archive add "football-charts/fixtures/$DATE"
+          # The repository-wide .gitignore excludes raw/; force-add this
+          # private source archive explicitly so payloads and response headers
+          # survive beyond the 90-day Actions artifact retention window.
+          git -C source-archive add "football-charts/fixtures/$DATE/probe_report.json" "football-charts/fixtures/$DATE/probe_report.md"
+          git -C source-archive add -f "football-charts/fixtures/$DATE/raw"
+          expected="$(python -c 'import json; print(json.load(open("data/quarantine/football-charts-fixtures/probe_report.json"))["source"]["requests_succeeded"])')"
+          payloads="$(git -C source-archive ls-files --stage -- "football-charts/fixtures/$DATE/raw/*.json" | grep -v '\.headers\.json
+      - name: Publish dated report to diagnostics branch
+        if: always() && hashFiles('data/quarantine/football-charts-fixtures/probe_report.json') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          DATE="$(date -u +%F)"
+          git clone --depth 1 --branch diagnostics-reports "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" diagnostics-reports
+          DEST="diagnostics-reports/diagnostics/football-charts"
+          mkdir -p "$DEST"
+          cp data/quarantine/football-charts-fixtures/probe_report.json "$DEST/fixtures_${DATE}_run_${GITHUB_RUN_ID}.json"
+          cp data/quarantine/football-charts-fixtures/probe_report.md "$DEST/fixtures_${DATE}_run_${GITHUB_RUN_ID}.md"
+          git -C diagnostics-reports config user.name "github-actions[bot]"
+          git -C diagnostics-reports config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C diagnostics-reports add "diagnostics/football-charts/fixtures_${DATE}_run_${GITHUB_RUN_ID}.json" "diagnostics/football-charts/fixtures_${DATE}_run_${GITHUB_RUN_ID}.md"
+          if ! git -C diagnostics-reports diff --cached --quiet; then
+            git -C diagnostics-reports commit -m "diagnostics: Football Charts fixture probe $DATE run $GITHUB_RUN_ID"
+            git -C diagnostics-reports push origin diagnostics-reports
+          fi
+ | wc -l)"
+          headers="$(git -C source-archive ls-files --stage -- "football-charts/fixtures/$DATE/raw/*.headers.json" | wc -l)"
+          test "$payloads" -eq "$expected"
+          test "$headers" -eq "$expected"
           if ! git -C source-archive diff --cached --quiet; then
             git -C source-archive commit -m "data: archive Football Charts fixture observations $DATE"
             git -C source-archive push origin source-archive
