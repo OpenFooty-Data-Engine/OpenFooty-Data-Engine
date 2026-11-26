@@ -13,7 +13,7 @@ The official-fixture review now covers **60 upcoming fixtures across 10 target c
 
 The original 30-fixture sample covered the Premier League, Championship, Bundesliga, Serie A and La Liga (78 provider observations). The expansion adds six fixtures each in 2. Bundesliga, Segunda División, Ligue 1, Scottish Premiership and Primeira Liga (60 provider observations). Across both samples, 60 unique event contexts were checked against official competition schedules for ordered home/away context and exact UTC kickoff; no kickoff conflicts were found.
 
-The retained offline reconciliation report produced 68 conservative manual-review candidate pairs. The new official sample provides official event context for **22 candidate pairs across 20 unique fixtures**. **46 candidate pairs remain unresolved** and are not linked by this register.
+The retained offline reconciliation report produced 68 conservative manual-review candidate pairs. The new official sample provides official event context for **26 candidate pairs across 21 unique fixtures**. **42 candidate pairs remain unresolved** and are not linked by this register.
 
 Decision: VERIFIED_FOR_SEASON_SCOPED_ALIAS_REGISTER_ONLY. The evidence supports these provider-name variants only for the exact provider team IDs, competition and 2026/27 season. It does not create canonical team IDs, establish provider independence, promote source observations or make any record prediction-ready.
 
@@ -45,7 +45,7 @@ Each alias record retains its provider-native team ID, provider name, provider e
 - Raw source rows and hashes remain unchanged.
 - Official fixture agreement does not establish independent provider upstream lineage.
 - No canonical team IDs, automatic alias linking, prediction readiness or source promotion is authorized.
-- The 46 unreviewed candidate pairs remain unlinked.
+- The 42 unreviewed candidate pairs remain unlinked.
 
 ## Evidence basis
 
