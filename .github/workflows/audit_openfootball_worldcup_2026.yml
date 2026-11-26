@@ -31,6 +31,14 @@ jobs:
           python-version: "3.12"
       - name: Install OpenFooty
         run: python -m pip install -e .
+      - name: Check source switch and quarantine permission before network access
+        run: |
+          python - <<'PY'
+          from openfooty.source_control import require_source_operation, source_permission_snapshot
+          import json
+          require_source_operation("openfootball_worldcup_2026", "quarantine_collection")
+          print(json.dumps(source_permission_snapshot("openfootball_worldcup_2026"), indent=2))
+          PY
       - name: Download pinned World Cup files and CC0 notice
         run: |
           mkdir -p data/quarantine/openfootball-worldcup-2026
