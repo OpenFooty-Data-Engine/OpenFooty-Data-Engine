@@ -1,4 +1,9 @@
-from openfooty.free_tier_provider_qualification import load_targets, normalize_fixture, parse_utc, target_for_competition
+from datetime import datetime, timedelta, timezone
+
+from openfooty.free_tier_provider_qualification import (
+    date_window, football_data_date_windows, load_targets, normalize_fixture, parse_utc,
+    target_for_competition,
+)
 
 TARGETS = load_targets()
 
@@ -55,3 +60,20 @@ def test_football_data_observation_preserves_status_and_score():
     assert row["provider_season_id"] == "733"
     assert row["lifecycle_raw"] == "FINISHED"
     assert row["home_score"] == 2 and row["away_score"] == 1
+
+
+
+def test_provider_date_window_prioritizes_upcoming_and_stays_within_free_history():
+    today = datetime.now(timezone.utc).date()
+    window = date_window()
+    assert len(window) == 15
+    assert window[0] == today
+    assert window[7] == today + timedelta(days=7)
+    assert window[8] == today - timedelta(days=7)
+    assert window[-1] == today - timedelta(days=1)
+
+
+def test_football_data_queries_use_separate_windows_below_ten_day_limit():
+    windows = football_data_date_windows()
+    assert [name for name, _, _ in windows] == ["upcoming", "recent"]
+    assert all((end - start).days < 10 for _, start, end in windows)

@@ -19,7 +19,7 @@ from urllib.request import Request, urlopen
 from . import source_control
 
 USER_AGENT = "OpenFooty-Data-Engine/0.1 (+https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine)"
-PAST_DAYS, FUTURE_DAYS = 14, 7
+PAST_DAYS, FUTURE_DAYS = 7, 7
 DATASPORTS_CAP, HIGHLIGHTLY_CAP, FOOTBALL_DATA_CAP = 45, 45, 3
 DATASPORTS_GAP = FOOTBALL_DATA_GAP = 6.1
 TIMEOUT = 25
@@ -179,8 +179,20 @@ class Client:
 
 
 def date_window():
+    """Query today and upcoming dates first; then the Free-tier history window."""
     today = datetime.now(timezone.utc).date()
-    return [today + timedelta(days=n) for n in range(-PAST_DAYS, FUTURE_DAYS + 1)]
+    upcoming = [today + timedelta(days=n) for n in range(FUTURE_DAYS + 1)]
+    recent = [today - timedelta(days=n) for n in range(PAST_DAYS, 0, -1)]
+    return upcoming + recent
+
+
+def football_data_date_windows():
+    """Keep each football-data.org request window below its 10-day maximum."""
+    today = datetime.now(timezone.utc).date()
+    return [
+        ("upcoming", today, today + timedelta(days=FUTURE_DAYS)),
+        ("recent", today - timedelta(days=PAST_DAYS), today - timedelta(days=1)),
+    ]
 
 
 def finish(client, records, targets, **extra):
@@ -296,28 +308,32 @@ def qualify_football_data(out, targets, opener=urlopen):
               and target_for_competition(comp.get("name"), targets)
               and (not (comp.get("currentSeason") or {}).get("startDate")
                    or str(comp["currentSeason"]["startDate"]).startswith("2026"))]
-    records, truncated = [], None
+    records, truncated, query_windows = [], {}, {}
     if mapped and not c.stop_reason:
-        start = (datetime.now(timezone.utc).date() - timedelta(days=PAST_DAYS)).isoformat()
-        end = (datetime.now(timezone.utc).date() + timedelta(days=FUTURE_DAYS)).isoformat()
         codes = sorted({str(comp["code"]) for comp in mapped if comp.get("code")})
-        if codes:
+        for label, start_day, end_day in football_data_date_windows():
+            if not codes or c.stop_reason:
+                break
+            query_windows[label] = {"date_from": start_day.isoformat(), "date_to": end_day.isoformat()}
             url = "https://api.football-data.org/v4/matches?" + urlencode(
-                {"competitions": ",".join(codes), "dateFrom": start, "dateTo": end, "limit": 500})
-            match_payload = c.get("football_data_matches_window", url, headers)
+                {"competitions": ",".join(codes), "dateFrom": start_day.isoformat(),
+                 "dateTo": end_day.isoformat(), "limit": 500})
+            match_payload = c.get(f"football_data_matches_{label}", url, headers)
             if isinstance(match_payload, dict) and isinstance(match_payload.get("matches"), list):
-                records = [normalize_fixture("football_data", r) for r in match_payload["matches"]
-                           if isinstance(r, dict)]
+                window_records = [normalize_fixture("football_data", r)
+                                  for r in match_payload["matches"] if isinstance(r, dict)]
+                records.extend(window_records)
                 count = (match_payload.get("resultSet") or {}).get("count")
-                truncated = isinstance(count, int) and count > len(records)
+                truncated[label] = isinstance(count, int) and count > len(window_records)
     return finish(c, records, targets,
                   catalogue_competition_count=len(catalogue),
                   mapped_target_competitions=sorted({target_for_competition(x.get("name"), targets) for x in mapped}),
                   catalogue_entries=[{"id": x.get("id"), "code": x.get("code"), "name": x.get("name"),
                                       "plan": x.get("plan"), "current_season": x.get("currentSeason")}
                                      for x in catalogue if isinstance(x, dict)],
+                  query_windows=query_windows,
                   pagination_truncated=truncated,
-                  rate_limit_policy="10/minute; 6.1-second spacing; maximum 3 calls; no retry on 401/403/429")
+                  rate_limit_policy="10/minute; 6.1-second spacing; maximum 3 calls; each match window <= 8 days; no retry on 401/403/429")
 
 
 def main():
@@ -337,7 +353,7 @@ def main():
     report = {
         "report_version": "1",
         "generated_at_utc": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
-        "window": {"past_days": PAST_DAYS, "future_days": FUTURE_DAYS},
+        "window": {"past_days": PAST_DAYS, "future_days": FUTURE_DAYS, "query_order": "upcoming_first", "football_data_max_window_days": 8},
         "summary": {
             "target_season": "2026-27", "configured_target_competitions": len(targets),
             "provider_requests_attempted": {k: v.get("requests_attempted", 0) for k, v in providers.items()},
