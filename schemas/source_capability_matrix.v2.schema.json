@@ -341,6 +341,20 @@
           "type": "boolean"
         }
       }
+    },
+    "reconciliation_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "latest_quota_limited_snapshot": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "region_qualified_reconciliation_snapshot": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
     }
   }
 }
