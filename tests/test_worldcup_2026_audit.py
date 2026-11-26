@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import json
 from pathlib import Path
 
 from openfooty.worldcup_2026_audit import audit_worldcup, parse_matches, render_markdown
