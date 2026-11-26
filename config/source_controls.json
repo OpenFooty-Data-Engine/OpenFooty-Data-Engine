@@ -1548,6 +1548,60 @@
         "redistribution": false,
         "commercial_use": false
       }
+    },
+    "openfootball_worldcup_2026": {
+      "enabled": true,
+      "rights_status": "CC0_1_0_REPOSITORY_LICENSE_VERIFIED",
+      "status": "QUARANTINE_ONLY",
+      "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. This source is separately licensed CC0 1.0. Source switches gate new network retrieval only; they do not block offline use. Record-level quality and model qualification remain separate gates. Public redistribution and commercial deployment remain separate project decisions.",
+      "notes": "Dedicated source ID for the completed 2026 FIFA World Cup dataset in openfootball/worldcup. Pinned revision 25260b1d629c74ade80b5724b0b7e21cd1104458. CC0 1.0 verified. Live audit 26 November 2026: 104 matches (72 group + 32 knockout), 48 teams, zero duplicate match keys, zero missing scores, all knockout match numbers 73-104 present; six selected FIFA official score/penalty checks agree 6/6. The six-row official sample is not full tournament-wide validation. This is the OpenFootball source family, not independent corroboration of football.json or other OpenFootball feeds. Keep as a candidate historical World Cup edition; no production fixture ingestion, training or prediction is activated.",
+      "source_register": {
+        "source_family": "OpenFootball World Cup Football.TXT",
+        "publisher_operator": "OpenFootball project contributors",
+        "canonical_source_url": "https://github.com/openfootball/worldcup",
+        "data_categories": [
+          "fixtures",
+          "results",
+          "teams",
+          "match_rounds",
+          "kickoff_times",
+          "venues",
+          "extra_time",
+          "penalty_shootouts"
+        ],
+        "competitions_covered": [
+          "2026 FIFA World Cup"
+        ],
+        "access_method": "Public raw GitHub files pinned to commit 25260b1d629c74ade80b5724b0b7e21cd1104458; no authentication or API key",
+        "public_access_evidence": [
+          "https://github.com/openfootball/worldcup",
+          "https://github.com/openfootball/worldcup/blob/25260b1d629c74ade80b5724b0b7e21cd1104458/LICENSE.md"
+        ],
+        "retrieval_date": "2026-11-26",
+        "reviewer": null,
+        "review_date": "2026-11-26",
+        "next_review_trigger": "Source revision change, parser change, official tournament correction, or any promotion request",
+        "raw_evidence_location": "source-archive branch: openfootball/worldcup/2026/",
+        "retrieval_timestamp_utc": "2026-11-26T11:03:20Z",
+        "payload_sha256": "group 508fffdd09d0f0d8daed38a8e2323120a8205cf4cfe8af5660b675cf49c413d3; knockout 03631f10fff8a3a9c485d866c98fb099f8d2612e97a034c64c28c7d189dd5949"
+      },
+      "activity_permissions": {
+        "discovery": true,
+        "technical_evaluation": true,
+        "quarantine_retention": true,
+        "collection_retention": true,
+        "canonical_ingestion": true,
+        "analytics": true,
+        "training": true,
+        "evaluation": true,
+        "prediction": true,
+        "redistribution": false,
+        "commercial_use": false
+      },
+      "model_readiness": {
+        "training": false,
+        "prediction": false
+      }
     }
   },
   "global": {
