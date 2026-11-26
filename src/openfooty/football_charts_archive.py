@@ -161,7 +161,9 @@ def audit_archive(
     target_seasons: dict[str, set[str]] = {target: set() for target in TARGETS}
     seen_keys: set[tuple[str, ...]] = set()
     duplicate_examples: list[dict[str, Any]] = []
+    duplicate_key_count = 0
     score_conflicts: list[dict[str, Any]] = []
+    score_conflict_count = 0
     kickoff_date_mismatches: list[dict[str, Any]] = []
     malformed_goal_times: list[dict[str, Any]] = []
     goal_time_mismatch_examples: list[dict[str, Any]] = []
@@ -224,6 +226,7 @@ def audit_archive(
             key = (_normalise(league), season, identity_time, _normalise(home), _normalise(away))
             if all(key):
                 if key in seen_keys:
+                    duplicate_key_count += 1
                     if len(duplicate_examples) < 20:
                         duplicate_examples.append(
                             {"line": line_number, "league": league, "season": season, "home": home, "away": away}
@@ -248,6 +251,7 @@ def audit_archive(
                 if result != expected_result:
                     reasons.append("result_code_disagrees")
             if reasons:
+                score_conflict_count += 1
                 if len(score_conflicts) < 30:
                     score_conflicts.append(
                         {"line": line_number, "league": league, "season": season, "home": home, "away": away, "reasons": reasons}
@@ -256,6 +260,7 @@ def audit_archive(
             if not (row.get("ht_result") or "").strip():
                 missing_half_time_scores += 1
             elif _score(row.get("ht_result", "")) is None:
+                score_conflict_count += 1
                 if len(score_conflicts) < 30:
                     score_conflicts.append(
                         {"line": line_number, "league": league, "season": season, "home": home, "away": away,
@@ -298,9 +303,7 @@ def audit_archive(
         }
         for target in TARGETS
     }
-    duplicate_count = len(duplicate_examples)
-    score_conflict_count = len(score_conflicts)
-    score_integrity = duplicate_count == 0 and score_conflict_count == 0
+    score_integrity = duplicate_key_count == 0 and score_conflict_count == 0
     report = {
         "schema_version": 1,
         "report_type": "football_charts_historical_results_archive_audit",
@@ -337,7 +340,7 @@ def audit_archive(
             "season_rows": dict(sorted(season_counts.items())),
         },
         "integrity": {
-            "duplicate_match_keys": duplicate_count,
+            "duplicate_match_keys": duplicate_key_count,
             "score_conflict_count": score_conflict_count,
             "score_conflicts": score_conflicts,
             "kickoff_missing_or_invalid_count": kickoff_missing,
