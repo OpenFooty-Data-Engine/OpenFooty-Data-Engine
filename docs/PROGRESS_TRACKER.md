@@ -1569,3 +1569,39 @@ A code-and-artifact review confirms that the original weight contract remains un
 - The unified feature record still forces `prediction_ready=false`, leaves scores/probabilities null, and reports `WEIGHTED_SCORING_NOT_IMPLEMENTED` and `PREDICTION_AND_TRAINING_USE_DISABLED`.
 
 Machine-readable evidence: `diagnostics/model_feature_readiness_review_2026-11-26.json`. This review did not generate predictions or modify weights. Next gates are refreshed, lineage-qualified tactical history; ten-match metric completeness; out-of-sample tactical compatibility validation; and repeated, timestamped availability observations with a calibrated team-impact formula.
+
+
+## 26 November 2026 — Football Charts historical archive and free API qualification
+
+Two distinct Football Charts resources have now been audited; they are not interchangeable and have different rights/coverage boundaries.
+
+### Historical CSV archive (CC BY 4.0)
+
+- Pinned release 2026.10 at revision 58fb2c95c88635843e68639cad13d20d6f4b315d; 76,991 rows, 92 leagues, 42 countries, seven season labels, 2023-02-17 through 2026-07-05.
+- Exact mapping: 14/20 target competitions, 13,810 rows. Segunda División and the three UEFA competitions, World Cup and AFCON are absent.
+- Target-only integrity: zero duplicate-key groups, zero row-level score conflicts and zero missing kickoff UTC values. Ten target rows lack half-time scores.
+- Target goal-time quality: four parseable goal-count mismatches, seven blank goal-time lists despite goals, and 13 first-goal-time/minimum-list mismatches. Goal-time fields remain excluded.
+- Whole-file integrity: two duplicate-key groups outside the target set (one exact duplicate and one conflicting score pair); zero row-level score conflicts; five missing/invalid kickoff UTC; 85 missing half-time scores.
+- Whole-file goal-time quality: 78 parseable count mismatches, seven Not found sentinels, 57 blank lists despite goals, and 62 first-goal-time/minimum-list mismatches. The source card claims 83 count mismatches and 71,149 rows with goal times; the pinned file contains 78 parseable mismatches and 71,142 valid lists plus seven Not found sentinels. The discrepancy is preserved, not forced to match.
+- Corrected report: diagnostics/football-charts/historical_archive_2026-11-26_run_45753083850.json and .md on diagnostics-reports. This supersedes the initial parser report from run 45752134113.
+- Raw CSV, source README, manifest and hashes are preserved under football-charts/2026.10/ on the private source-archive branch.
+- Status remains QUARANTINE_ONLY pending stratified official-result sampling and source-lineage review. No canonical ingestion.
+
+### Free REST API catalogue
+
+- Corrected no-key discovery run 45752628502 made exactly two requests and published diagnostics/football-charts/api_discovery_2026-11-26_run_45752628502.json and .md.
+- Actual catalogue: 98 leagues across 44 countries; 15/15 domestic target competitions exactly mapped; all 15 have 2026/27 and 2025/26 season entries; zero ambiguous mappings.
+- Five missing targets: UEFA Champions League, UEFA Europa League, UEFA Conference League, FIFA World Cup and AFCON.
+- No-key REST allowance: 25 requests/day/IP and 20/minute. Free-key allowance is 100/day before email confirmation and 200/day after. Free use is personal/research only, not a public app/site/bot/channel. No player data or free per-match xG/shots/passes/possession/cards.
+- The API is candidate-only for private research. Provider model probabilities are not used. No canonical ingestion, training or prediction.
+
+### Scheduled fixture quarantine probe (PR #726)
+
+- PR #726 adds a source-control-gated daily probe of the 15 verified domestic league fixture endpoints at 06:15 UTC, after the provider's approximately 06:00 UTC refresh.
+- Budget: at most 15 no-key calls/day, four-second spacing, no retries; stop on 429, 401/403, redirects or upstream 5xx.
+- It records raw responses and hashes, status/date coverage, duplicates, missing fields, model-prediction-field presence and counts in the next seven source-calendar dates. The 90-fixture reference is measured as a seven-day pool, not 90 per day.
+- The endpoint does not expose a verified timezone or kickoff_utc; no UTC conversion or canonical fixture creation is permitted until official reconciliation. Provider model probabilities are ignored.
+- The free API is not approved for a public app under its free tier. The source switch is enabled for private quarantine collection only; disabling it prevents network calls.
+- First natural scheduled run is pending; no fixture sample has yet been collected by this workflow.
+
+No model weights, ten-match/60:40 recency split, imputation policy, or prediction gate changed. The frozen 139-match baseline and 102 unmatched-row question remain untouched. No model training or prediction was run.

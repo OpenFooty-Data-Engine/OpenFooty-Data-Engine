@@ -13,7 +13,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: football-charts-historical-archive
+  group: football-charts-source-archive-publish
   cancel-in-progress: false
 
 jobs:

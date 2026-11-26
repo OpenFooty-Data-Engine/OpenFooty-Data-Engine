@@ -38,7 +38,7 @@ Goal-time audit findings for the whole file:
 - 62 rows where `first_goal_time` differs from the minimum of `all_goal_times`.
 - Five rows have missing/invalid kickoff UTC; zero kickoff-date mismatches; 85 rows lack half-time scores.
 
-For the 13,810 target-competition rows, the audit finds six parseable goal-time-count mismatches, seven blank goal-time lists despite goals, 13 first-goal-time/minimum-list mismatches and ten missing half-time scores. Goal-time fields are not eligible for model features.
+For the 13,810 target-competition rows, the corrected audit finds **four** parseable goal-time-count mismatches, seven blank goal-time lists despite goals, 13 first-goal-time/minimum-list mismatches and ten missing half-time scores. There are no target-subset duplicate-key groups, row-level score conflicts or missing kickoff UTC values. Goal-time fields are not eligible for model features.
 
 The pinned dataset card claims 71,149 rows carry goal minutes and 83 count mismatches. The actual file contains 71,142 parseable lists plus seven `Not found` sentinels, and the strict audit finds 78 parseable count mismatches. The difference from the published claims remains unresolved; the audit does not force the observed counts to match the card.
 
@@ -46,7 +46,7 @@ The pinned dataset card claims 71,149 rows carry goal minutes and 83 count misma
 
 Historical results backfill and independent cross-check only. The source may be a useful results candidate for the 14 covered target competitions after stratified official-result validation and source-lineage review. Do not use the goal-time fields. Keep the duplicate/conflicting rows preserved in raw quarantine; do not silently deduplicate or choose a score.
 
-The first raw retrieval and source README are stored in the private `source-archive` branch. Dated JSON/Markdown audits are published to `diagnostics-reports`. The corrected audit distinguishes whole-file integrity from target-subset integrity. The source remains quarantined: no canonical ingestion, feature promotion, training or prediction is enabled.
+The first raw retrieval and source README are stored in the private `source-archive` branch under `football-charts/2026.10/`. The corrected report is `diagnostics/football-charts/historical_archive_2026-11-26_run_45753083850.md` (and JSON counterpart) on `diagnostics-reports`. It supersedes the initial report from run `45752134113`, whose parser counted `Not found` sentinels as goal-count mismatches and did not distinguish conflicting duplicate groups. The corrected audit distinguishes whole-file integrity from target-subset integrity. The source remains quarantined: no canonical ingestion, feature promotion, training or prediction is enabled.
 
 ## Audit rules
 

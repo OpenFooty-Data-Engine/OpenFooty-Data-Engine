@@ -182,3 +182,25 @@ The permanent row-level audit `diagnostics/official_completed_result_sample_vali
 This 35-match sample supersedes the later one-row-per-competition five-match spot-check as the primary official-results validation evidence. It is not a statistical estimate for the full datasets and does not resolve the 102 unmatched OpenFootball rows or establish complete upstream lineage.
 
 Issue #712 now links this existing permanent evidence. The frozen 139/102 baseline and the exploratory 241-row alias report remain unchanged; the original 139-row membership and exact alias dictionary are still not reconstructed.
+
+
+## Football Charts candidate qualification — 26 November 2026
+
+### Historical archive
+
+- Pinned 2026.10 CSV: 76,991 rows, 92 leagues, 42 countries; CC BY 4.0 with attribution.
+- 14/20 target competitions and 13,810 target rows. Target subset has zero duplicate groups, zero row-level score conflicts and zero missing kickoff UTC; it has four parseable goal-time count mismatches, seven blank goal-time lists despite goals, 13 first-goal-time mismatches and ten missing half-time scores.
+- Whole file has two duplicate groups outside the target set, including one conflicting score pair. Global goal-time findings: 78 parseable count mismatches, seven Not found sentinels, 57 blank lists despite goals, 62 first-goal-time mismatches, 85 missing half-time scores and five missing/invalid kickoff UTC rows.
+- Corrected report run 45753083850 supersedes initial run 45752134113. The source remains quarantined pending official sample and lineage review.
+
+### Free REST API catalogue
+
+- No-key discovery run 45752628502: 98 league records across 44 countries; 15/15 domestic targets exactly mapped, each with 2026/27 and 2025/26 season entries; 0/5 cup/international targets.
+- The no-key API allows 25 requests/day/IP and 20/minute. The free tier is personal/research only, not a public app; no player data or free advanced per-match statistics.
+- Permanent report: diagnostics/football-charts/api_discovery_2026-11-26_run_45752628502.md on diagnostics-reports. Raw responses are on source-archive.
+
+### Next collection layer
+
+PR #726 adds a daily 06:15 UTC, source-control-gated quarantine probe for the 15 domestic fixture endpoints: at most 15 calls/day, four-second spacing, no retries, stop on rate limits or access restrictions. It measures both the seven-source-calendar-date pool and the strict 90-fixtures-per-source-calendar-date target, records raw hashes and missingness, and ignores provider model probabilities. The endpoint has no verified timezone/kickoff_utc, so no canonical fixture or prediction use is permitted. First natural scheduled run is pending.
+
+The 139/102 frozen results baseline, model weights, 60:40 recency split, missing-data policy and prediction gate remain unchanged. No canonical ingestion, training or prediction was enabled by this work.
