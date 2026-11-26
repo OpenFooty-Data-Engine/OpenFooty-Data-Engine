@@ -83,7 +83,7 @@ def _index_and_files():
             },
         })
         for filename, body in _fixture_files().items():
-            files[f"{league}/{filename}"] = body
+            files[f"{league}/2025/{filename}"] = body
     return index, files
 
 
