@@ -148,10 +148,24 @@ def audit_archive(
     source_revision: str = SOURCE_REVISION,
     run_id: str | None = None,
     retrieved_at_utc: str | None = None,
+    source_readme_path: str | Path | None = None,
 ) -> dict[str, Any]:
     path = Path(csv_path)
     raw = path.read_bytes()
     digest = hashlib.sha256(raw).hexdigest()
+    source_readme = None
+    if source_readme_path is not None:
+        readme_path = Path(source_readme_path)
+        readme_bytes = readme_path.read_bytes()
+        source_readme = {
+            "name": readme_path.name,
+            "size_bytes": len(readme_bytes),
+            "sha256": hashlib.sha256(readme_bytes).hexdigest(),
+            "url": (
+                "https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing/"
+                f"resolve/{source_revision}/README.md"
+            ),
+        }
     retrieved_at = retrieved_at_utc or datetime.now(timezone.utc).isoformat()
 
     row_count = 0
@@ -322,7 +336,11 @@ def audit_archive(
             "dataset_release": "2026.10",
             "revision": source_revision,
             "url": SOURCE_FILE_URL,
-            "dataset_card": "https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing",
+            "dataset_card": (
+                "https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing/"
+                f"blob/{source_revision}/README.md"
+            ),
+            "source_card_file": source_readme,
             "doi": "10.5281/zenodo.22295583",
             "license": "CC BY 4.0",
             "attribution": "Data by football-charts.com",
@@ -469,9 +487,15 @@ def main() -> int:
     parser.add_argument("--output-markdown", required=True)
     parser.add_argument("--source-revision", default=SOURCE_REVISION)
     parser.add_argument("--run-id", default=None)
+    parser.add_argument("--source-readme", default=None)
     args = parser.parse_args()
 
-    report = audit_archive(args.input, source_revision=args.source_revision, run_id=args.run_id)
+    report = audit_archive(
+        args.input,
+        source_revision=args.source_revision,
+        run_id=args.run_id,
+        source_readme_path=args.source_readme,
+    )
     json_path = Path(args.output_json)
     markdown_path = Path(args.output_markdown)
     json_path.parent.mkdir(parents=True, exist_ok=True)
