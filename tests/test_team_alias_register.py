@@ -12,7 +12,7 @@ def test_season_scoped_team_alias_register_has_official_event_provenance():
     )
 
     assert register["decision"] == "VERIFIED_FOR_SEASON_SCOPED_ALIAS_REGISTER_ONLY"
-    assert register["scope"]["target_season"] == "2026-27"
+    assert register["target_season"] == "2026-27"
     assert register["scope"]["reviewed_fixture_count"] == 60
     assert register["scope"]["alias_count"] == 185
     assert len(register["verified_events"]) == 60
