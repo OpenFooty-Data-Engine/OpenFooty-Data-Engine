@@ -66,7 +66,12 @@ def target_for_competition(
 ):
     """Map only with sufficient geographic identity or an explicit native ID."""
     if provider == "datasportsapi":
-        return DATASPORTS_COMPETITION_IDS.get(str(provider_competition_id or ""))
+        mapped = DATASPORTS_COMPETITION_IDS.get(str(provider_competition_id or ""))
+        available = {
+            item["name"] if isinstance(item, dict) else str(item)
+            for item in targets
+        }
+        return mapped if mapped in available else None
     definitions = [
         item if isinstance(item, dict) else {"name": str(item), "region": None}
         for item in targets
