@@ -34,11 +34,11 @@ jobs:
       - name: Fetch public API catalogue and OpenAPI document (two requests only)
         run: |
           mkdir -p data/quarantine/football-charts-api
-          curl --fail --silent --show-error --location --connect-timeout 20 --max-time 90 \
+          curl --fail --silent --show-error --connect-timeout 20 --max-time 90 \
             --dump-header data/quarantine/football-charts-api/leagues.headers \
             "https://api.football-charts.com/api/v1/leagues/" \
             --output data/quarantine/football-charts-api/leagues.json
-          curl --fail --silent --show-error --location --connect-timeout 20 --max-time 90 \
+          curl --fail --silent --show-error --connect-timeout 20 --max-time 90 \
             --dump-header data/quarantine/football-charts-api/openapi.headers \
             "https://api.football-charts.com/api/v1/openapi.json" \
             --output data/quarantine/football-charts-api/openapi.json
