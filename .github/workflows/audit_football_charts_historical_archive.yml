@@ -1,0 +1,115 @@
+name: Audit Football Charts historical results archive
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/audit_football_charts_historical_archive.yml"
+      - "src/openfooty/football_charts_archive.py"
+      - "tests/test_football_charts_archive.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: football-charts-historical-archive
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install OpenFooty package
+        run: python -m pip install -e .
+      - name: Download pinned 2026.10 historical CSV
+        run: |
+          mkdir -p data/quarantine/football-charts-historical
+          curl --fail --location --retry 3 --retry-all-errors --connect-timeout 30 --max-time 600 \
+            "https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing/resolve/58fb2c95c88635843e68639cad13d20d6f4b315d/football_charts_matches.csv" \
+            --output data/quarantine/football-charts-historical/football_charts_matches.csv
+          curl --fail --location --retry 3 --retry-all-errors --connect-timeout 30 --max-time 120 \
+            "https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing/resolve/58fb2c95c88635843e68639cad13d20d6f4b315d/README.md" \
+            --output data/quarantine/football-charts-historical/SOURCE_README.md
+          test "$(stat -c %s data/quarantine/football-charts-historical/football_charts_matches.csv)" -gt 1000000
+          test -s data/quarantine/football-charts-historical/SOURCE_README.md
+      - name: Audit schema, match identity, scores, coverage and missingness
+        run: |
+          python -m openfooty.football_charts_archive \
+            --input data/quarantine/football-charts-historical/football_charts_matches.csv \
+            --source-revision 58fb2c95c88635843e68639cad13d20d6f4b315d \
+            --run-id "$GITHUB_RUN_ID" \
+            --source-readme data/quarantine/football-charts-historical/SOURCE_README.md \
+            --output-json data/quarantine/football-charts-historical/audit.json \
+            --output-markdown data/quarantine/football-charts-historical/audit.md
+      - name: Upload immutable source and audit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: football-charts-historical-archive-${{ github.run_id }}
+          path: data/quarantine/football-charts-historical/
+          if-no-files-found: error
+          retention-days: 90
+      - name: Persist pinned raw archive to private source-archive branch
+        if: success()
+        uses: actions/checkout@v4
+        with:
+          ref: source-archive
+          path: source-archive
+          fetch-depth: 0
+      - name: Commit raw archive and manifest
+        if: success()
+        run: |
+          mkdir -p source-archive/football-charts/2026.10
+          cp data/quarantine/football-charts-historical/football_charts_matches.csv source-archive/football-charts/2026.10/
+          cp data/quarantine/football-charts-historical/SOURCE_README.md source-archive/football-charts/2026.10/
+          cp data/quarantine/football-charts-historical/audit.json source-archive/football-charts/2026.10/manifest.json
+          cat > source-archive/football-charts/2026.10/README.md <<'EOF'
+          # Football Charts historical results archive — 2026.10
+
+          Source: https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing
+          Pinned revision: 58fb2c95c88635843e68639cad13d20d6f4b315d
+          File: football_charts_matches.csv
+          Licence: CC BY 4.0
+          Attribution: Data by football-charts.com
+
+          This is a private quarantine archive. It is not canonical data and is not enabled for model training or prediction.
+          See SOURCE_README.md for the pinned source data dictionary and license. See manifest.json for the retrieval timestamp, SHA-256, integrity audit, target competition coverage and known limitations.
+          EOF
+          git -C source-archive config user.name "github-actions[bot]"
+          git -C source-archive config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C source-archive add football-charts/2026.10
+          if ! git -C source-archive diff --cached --quiet; then
+            git -C source-archive commit -m "archive: pin Football Charts historical results 2026.10"
+            git -C source-archive push origin HEAD:source-archive
+          fi
+      - name: Persist dated audit report to diagnostics-reports branch
+        if: always() && hashFiles('data/quarantine/football-charts-historical/audit.json') != ''
+        uses: actions/checkout@v4
+        with:
+          ref: diagnostics-reports
+          path: diagnostics-reports
+          fetch-depth: 0
+      - name: Commit dated audit report
+        if: always() && hashFiles('data/quarantine/football-charts-historical/audit.json') != ''
+        run: |
+          report_date="$(date -u +%F)"
+          mkdir -p "diagnostics-reports/diagnostics/football-charts"
+          cp data/quarantine/football-charts-historical/audit.json "diagnostics-reports/diagnostics/football-charts/historical_archive_${report_date}_run_${GITHUB_RUN_ID}.json"
+          cp data/quarantine/football-charts-historical/audit.md "diagnostics-reports/diagnostics/football-charts/historical_archive_${report_date}_run_${GITHUB_RUN_ID}.md"
+          git -C diagnostics-reports config user.name "github-actions[bot]"
+          git -C diagnostics-reports config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C diagnostics-reports add diagnostics/football-charts
+          if ! git -C diagnostics-reports diff --cached --quiet; then
+            git -C diagnostics-reports commit -m "diagnostics: publish Football Charts historical archive audit ${report_date}"
+            git -C diagnostics-reports push origin HEAD:diagnostics-reports
+          fi
