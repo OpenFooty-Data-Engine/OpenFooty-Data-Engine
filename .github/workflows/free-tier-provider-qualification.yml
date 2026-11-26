@@ -1,0 +1,55 @@
+name: Qualify free-tier football providers
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/openfooty/free_tier_provider_qualification.py"
+      - "tests/test_free_tier_provider_qualification.py"
+      - ".github/workflows/free-tier-provider-qualification.yml"
+      - "config/target_competitions.toml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: free-tier-provider-qualification
+  cancel-in-progress: false
+
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install OpenFooty
+        run: python -m pip install -e ".[dev]"
+      - name: Run offline adapter tests
+        run: pytest -q tests/test_free_tier_provider_qualification.py
+      - name: Run bounded provider qualification
+        env:
+          DATASPORTSAPI_API_KEY: \${{ secrets.DATASPORTSAPI_API_KEY }}
+          HIGHLIGHTLY_API_KEY: \${{ secrets.HIGHLIGHTLY_API_KEY }}
+          FOOTBALL_DATA_API_TOKEN: \${{ secrets.FOOTBALL_DATA_API_TOKEN }}
+        run: |
+          python -m openfooty.free_tier_provider_qualification --output-dir data/qualification/free-tier-providers
+      - name: Publish concise qualification summary
+        if: always()
+        run: |
+          if [ -s data/qualification/free-tier-providers/qualification_report.md ]; then
+            cat data/qualification/free-tier-providers/qualification_report.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No qualification report was produced; inspect preceding job logs." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload raw responses, hashes and qualification reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: free-tier-provider-qualification-\${{ github.run_id }}
+          path: data/qualification/free-tier-providers/
+          if-no-files-found: warn
+          retention-days: 90
