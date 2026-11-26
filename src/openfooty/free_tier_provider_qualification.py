@@ -21,6 +21,11 @@ from . import source_control
 USER_AGENT = "OpenFooty-Data-Engine/0.1 (+https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine)"
 PAST_DAYS, FUTURE_DAYS = 7, 7
 DATASPORTS_CAP, HIGHLIGHTLY_CAP, FOOTBALL_DATA_CAP = 45, 45, 3
+REQUEST_ALLOCATION = {
+    "datasportsapi": {"upcoming": 30, "recent": 15},
+    "highlightly": {"upcoming": 30, "recent": 15},
+    "football_data": {"catalogue": 1, "upcoming": 1, "recent": 1},
+}
 DATASPORTS_GAP = FOOTBALL_DATA_GAP = 6.1
 TIMEOUT = 25
 ALIASES = {
@@ -225,12 +230,17 @@ class Client:
         return payload
 
 
-def date_window():
-    """Query today and upcoming dates first; then the Free-tier history window."""
-    today = datetime.now(timezone.utc).date()
+def provider_date_windows(today=None):
+    """Return upcoming dates first, followed by the bounded recent-results window."""
+    today = today or datetime.now(timezone.utc).date()
     upcoming = [today + timedelta(days=n) for n in range(FUTURE_DAYS + 1)]
     recent = [today - timedelta(days=n) for n in range(PAST_DAYS, 0, -1)]
-    return upcoming + recent
+    return [("upcoming", upcoming), ("recent", recent)]
+
+
+def date_window():
+    """Flatten the provider windows while retaining upcoming-first ordering."""
+    return [day for _, days in provider_date_windows() for day in days]
 
 
 def football_data_date_windows():
@@ -272,39 +282,59 @@ def qualify_datasportsapi(out, targets, opener=urlopen):
     if not key:
         return {"provider": "datasportsapi", "status": "SKIPPED_SECRET_MISSING", "requests_attempted": 0}
     c, records, incomplete = Client("datasportsapi", out, DATASPORTS_CAP, opener, DATASPORTS_GAP), [], []
-    for day in date_window():
-        cursor, seen, page = None, set(), 0
-        while True:
-            params = {"date": day.isoformat(), "sport": "football"}
-            if cursor:
-                params["cursor"] = cursor
-            url = "https://api.datasportsapi.com/v2/fixtures/summary?" + urlencode(params)
-            payload = c.get(f"datasports_{day.isoformat()}_p{page}", url,
-                            {"Authorization": f"Bearer {key}"})
-            if payload is None:
+    requests_by_window = {"upcoming": 0, "recent": 0}
+    for label, days in provider_date_windows():
+        window_start_calls = c.calls
+        window_cap = REQUEST_ALLOCATION["datasportsapi"][label]
+        for day in days:
+            if c.calls - window_start_calls >= window_cap:
                 break
-            rows, meta = payload.get("data"), payload.get("meta") or {}
-            if not isinstance(rows, list):
-                c.stop_reason = "INVALID_DATA_ARRAY"
+            cursor, seen, page = None, set(), 0
+            while True:
+                if c.calls - window_start_calls >= window_cap:
+                    if cursor:
+                        incomplete.append(day.isoformat())
+                    break
+                params = {"date": day.isoformat(), "sport": "football"}
+                if cursor:
+                    params["cursor"] = cursor
+                url = "https://api.datasportsapi.com/v2/fixtures/summary?" + urlencode(params)
+                payload = c.get(f"datasports_{day.isoformat()}_p{page}", url,
+                                {"Authorization": f"Bearer {key}"})
+                if payload is None:
+                    break
+                rows, meta = payload.get("data"), payload.get("meta") or {}
+                if not isinstance(rows, list):
+                    c.stop_reason = "INVALID_DATA_ARRAY"
+                    break
+                records.extend(normalize_fixture("datasportsapi", r) for r in rows if isinstance(r, dict))
+                if meta.get("complete") is False:
+                    incomplete.append(day.isoformat())
+                cursor = meta.get("nextCursor")
+                if not cursor:
+                    break
+                if cursor in seen:
+                    c.stop_reason = "CURSOR_LOOP"
+                    break
+                seen.add(cursor)
+                page += 1
+                if c.calls >= c.cap:
+                    c.stop_reason = "LOCAL_REQUEST_CAP_REACHED"
+                    break
+            if c.stop_reason:
                 break
-            records.extend(normalize_fixture("datasportsapi", r) for r in rows if isinstance(r, dict))
-            if meta.get("complete") is False:
-                incomplete.append(day.isoformat())
-            cursor = meta.get("nextCursor")
-            if not cursor:
+            if c.calls - window_start_calls >= window_cap:
                 break
-            if cursor in seen:
-                c.stop_reason = "CURSOR_LOOP"
-                break
-            seen.add(cursor)
-            page += 1
-            if c.calls >= c.cap:
-                c.stop_reason = "LOCAL_REQUEST_CAP_REACHED"
-                break
+        requests_by_window[label] = c.calls - window_start_calls
         if c.stop_reason:
             break
-    return finish(c, records, targets, pagination_incomplete_dates=incomplete,
-                  rate_limit_policy="10/minute; 6.1-second spacing; 45-request cap; no retry on 401/403/429")
+    return finish(
+        c, records, targets,
+        pagination_incomplete_dates=sorted(set(incomplete)),
+        requests_by_window=requests_by_window,
+        request_allocation=REQUEST_ALLOCATION["datasportsapi"],
+        rate_limit_policy="10/minute; 6.1-second spacing; 45-request total cap split 30 upcoming / 15 recent; no retry on 401/403/429",
+    )
 
 
 def qualify_highlightly(out, targets, opener=urlopen):
@@ -312,39 +342,64 @@ def qualify_highlightly(out, targets, opener=urlopen):
     if not key:
         return {"provider": "highlightly", "status": "SKIPPED_SECRET_MISSING", "requests_attempted": 0}
     c, records, tiers, messages = Client("highlightly", out, HIGHLIGHTLY_CAP, opener), [], set(), set()
-    for day in date_window():
-        offset = 0
-        while True:
-            url = "https://soccer.highlightly.net/matches?" + urlencode(
-                {"date": day.isoformat(), "limit": 100, "offset": offset})
-            payload = c.get(f"highlightly_{day.isoformat()}_o{offset}", url,
-                            {"x-rapidapi-key": key})
-            if payload is None:
+    requests_by_window = {"upcoming": 0, "recent": 0}
+    incomplete = []
+    for label, days in provider_date_windows():
+        window_start_calls = c.calls
+        window_cap = REQUEST_ALLOCATION["highlightly"][label]
+        for day in days:
+            if c.calls - window_start_calls >= window_cap:
                 break
-            rows, pagination, plan = payload.get("data"), payload.get("pagination") or {}, payload.get("plan") or {}
-            if not isinstance(rows, list):
-                c.stop_reason = "INVALID_DATA_ARRAY"
+            offset = 0
+            while True:
+                if c.calls - window_start_calls >= window_cap:
+                    incomplete.append(day.isoformat())
+                    break
+                url = "https://soccer.highlightly.net/matches?" + urlencode(
+                    {"date": day.isoformat(), "limit": 100, "offset": offset})
+                payload = c.get(f"highlightly_{day.isoformat()}_o{offset}", url,
+                                {"x-rapidapi-key": key})
+                if payload is None:
+                    break
+                rows, pagination, plan = payload.get("data"), payload.get("pagination") or {}, payload.get("plan") or {}
+                if not isinstance(rows, list):
+                    c.stop_reason = "INVALID_DATA_ARRAY"
+                    break
+                if plan.get("tier"):
+                    tiers.add(str(plan["tier"]))
+                if plan.get("message"):
+                    messages.add(str(plan["message"]))
+                records.extend(normalize_fixture("highlightly", r) for r in rows if isinstance(r, dict))
+                total = int(pagination.get("totalCount") or len(rows))
+                next_offset = offset + len(rows)
+                if not rows or next_offset >= total:
+                    break
+                if next_offset <= offset:
+                    c.stop_reason = "INVALID_PAGINATION"
+                    break
+                if c.calls - window_start_calls >= window_cap:
+                    incomplete.append(day.isoformat())
+                    break
+                offset = next_offset
+                if c.calls >= c.cap:
+                    c.stop_reason = "LOCAL_REQUEST_CAP_REACHED"
+                    break
+            if c.stop_reason:
                 break
-            if plan.get("tier"):
-                tiers.add(str(plan["tier"]))
-            if plan.get("message"):
-                messages.add(str(plan["message"]))
-            records.extend(normalize_fixture("highlightly", r) for r in rows if isinstance(r, dict))
-            total = int(pagination.get("totalCount") or len(rows))
-            next_offset = offset + len(rows)
-            if not rows or next_offset >= total:
+            if c.calls - window_start_calls >= window_cap:
                 break
-            if next_offset <= offset:
-                c.stop_reason = "INVALID_PAGINATION"
-                break
-            offset = next_offset
-            if c.calls >= c.cap:
-                c.stop_reason = "LOCAL_REQUEST_CAP_REACHED"
-                break
+        requests_by_window[label] = c.calls - window_start_calls
         if c.stop_reason:
             break
-    return finish(c, records, targets, plan_tiers_observed=sorted(tiers), plan_messages=sorted(messages),
-                  rate_limit_policy="45-request local cap within documented 100/day Basic quota; no retries")
+    return finish(
+        c, records, targets,
+        plan_tiers_observed=sorted(tiers),
+        plan_messages=sorted(messages),
+        pagination_incomplete_dates=sorted(set(incomplete)),
+        requests_by_window=requests_by_window,
+        request_allocation=REQUEST_ALLOCATION["highlightly"],
+        rate_limit_policy="45-request total cap split 30 upcoming / 15 recent within documented 100/day Basic quota; no retries",
+    )
 
 
 def qualify_football_data(out, targets, opener=urlopen):
