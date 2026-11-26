@@ -1,0 +1,107 @@
+name: Audit Football Charts free API coverage
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/audit_football_charts_api_discovery.yml"
+      - "src/openfooty/football_charts_api_discovery.py"
+      - "tests/test_football_charts_api_discovery.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: football-charts-api-discovery
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install OpenFooty package
+        run: python -m pip install -e .
+      - name: Fetch public API catalogue and OpenAPI document (two requests only)
+        run: |
+          mkdir -p data/quarantine/football-charts-api
+          curl --fail --silent --show-error --connect-timeout 20 --max-time 90 \
+            --dump-header data/quarantine/football-charts-api/leagues.headers \
+            "https://api.football-charts.com/api/v1/leagues/" \
+            --output data/quarantine/football-charts-api/leagues.json
+          curl --fail --silent --show-error --connect-timeout 20 --max-time 90 \
+            --dump-header data/quarantine/football-charts-api/openapi.headers \
+            "https://api.football-charts.com/api/v1/openapi.json" \
+            --output data/quarantine/football-charts-api/openapi.json
+      - name: Audit catalogue and exact 20-competition mapping
+        run: |
+          python -m openfooty.football_charts_api_discovery \
+            --leagues-json data/quarantine/football-charts-api/leagues.json \
+            --openapi-json data/quarantine/football-charts-api/openapi.json \
+            --leagues-headers data/quarantine/football-charts-api/leagues.headers \
+            --openapi-headers data/quarantine/football-charts-api/openapi.headers \
+            --run-id "$GITHUB_RUN_ID" \
+            --output-json data/quarantine/football-charts-api/discovery.json \
+            --output-markdown data/quarantine/football-charts-api/discovery.md
+      - name: Upload raw API responses and discovery report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: football-charts-api-discovery-${{ github.run_id }}
+          path: data/quarantine/football-charts-api/
+          if-no-files-found: error
+          retention-days: 90
+      - name: Archive raw discovery responses to private source-archive branch
+        if: success()
+        uses: actions/checkout@v4
+        with:
+          ref: source-archive
+          path: source-archive
+          fetch-depth: 0
+      - name: Commit source discovery evidence
+        if: success()
+        run: |
+          report_date="$(date -u +%F)"
+          mkdir -p "source-archive/football-charts/api-discovery/${report_date}"
+          cp data/quarantine/football-charts-api/leagues.json "source-archive/football-charts/api-discovery/${report_date}/"
+          cp data/quarantine/football-charts-api/openapi.json "source-archive/football-charts/api-discovery/${report_date}/"
+          cp data/quarantine/football-charts-api/leagues.headers "source-archive/football-charts/api-discovery/${report_date}/"
+          cp data/quarantine/football-charts-api/openapi.headers "source-archive/football-charts/api-discovery/${report_date}/"
+          cp data/quarantine/football-charts-api/discovery.json "source-archive/football-charts/api-discovery/${report_date}/manifest.json"
+          git -C source-archive config user.name "github-actions[bot]"
+          git -C source-archive config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C source-archive add "football-charts/api-discovery/${report_date}"
+          if ! git -C source-archive diff --cached --quiet; then
+            git -C source-archive commit -m "archive: Football Charts API coverage discovery ${report_date}"
+            git -C source-archive push origin HEAD:source-archive
+          fi
+      - name: Publish dated discovery report to diagnostics-reports branch
+        if: always() && hashFiles('data/quarantine/football-charts-api/discovery.json') != ''
+        uses: actions/checkout@v4
+        with:
+          ref: diagnostics-reports
+          path: diagnostics-reports
+          fetch-depth: 0
+      - name: Commit dated discovery report
+        if: always() && hashFiles('data/quarantine/football-charts-api/discovery.json') != ''
+        run: |
+          report_date="$(date -u +%F)"
+          mkdir -p diagnostics-reports/diagnostics/football-charts
+          cp data/quarantine/football-charts-api/discovery.json "diagnostics-reports/diagnostics/football-charts/api_discovery_${report_date}_run_${GITHUB_RUN_ID}.json"
+          cp data/quarantine/football-charts-api/discovery.md "diagnostics-reports/diagnostics/football-charts/api_discovery_${report_date}_run_${GITHUB_RUN_ID}.md"
+          git -C diagnostics-reports config user.name "github-actions[bot]"
+          git -C diagnostics-reports config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C diagnostics-reports add diagnostics/football-charts
+          if ! git -C diagnostics-reports diff --cached --quiet; then
+            git -C diagnostics-reports commit -m "diagnostics: publish Football Charts API discovery ${report_date}"
+            git -C diagnostics-reports push origin HEAD:diagnostics-reports
+          fi
