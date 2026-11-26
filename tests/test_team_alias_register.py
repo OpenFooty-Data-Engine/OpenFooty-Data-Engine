@@ -39,7 +39,7 @@ def test_team_alias_register_is_season_scoped_and_evidence_backed():
         evidence = event["official_evidence"]
         assert evidence["url"].startswith("https://")
         assert evidence["event_context"] == "same_event_and_exact_utc_kickoff"
-        assert evidence["retrieved_at_utc"].endswith("Z")
+        assert evidence["retrieved_on_utc_date"] == "2026-11-26"
         for observation in event["provider_observations"]:
             assert observation["provider_event_id"]
             assert observation["home_team_id"]
