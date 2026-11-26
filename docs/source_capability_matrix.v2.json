@@ -4150,10 +4150,10 @@
         "raw_catalogue_location": "source-archive/football-charts/api-discovery/2026-11-26/"
       },
       "model_use": {
-        "training": "NOT_ENABLED",
-        "evaluation": "NOT_ENABLED",
-        "prediction": "NOT_ENABLED",
-        "reason": "Provider model probabilities are excluded; fixture timezone and official identity reconciliation are not qualified."
+        "training": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "evaluation": "PERMITTED_INTERNAL_EVALUATION",
+        "prediction": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "reason": "Public accessibility grants private internal use permission under the project policy and the provider free tier permits personal/research use. This is permission only: source status remains QUARANTINE_ONLY, model_readiness is false, canonical ingestion is false, and no training or prediction operation is enabled until the data qualification gates pass. Provider model probabilities are excluded."
       },
       "next_evidence": [
         "First natural scheduled fixture probe and actual seven-calendar-date fixture counts.",
