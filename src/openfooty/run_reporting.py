@@ -189,9 +189,10 @@ def build_run_report(
             "A step marked skipped is not a successful empty collection.",
             "Request and record counts remain null when step-level instrumentation did not report them; missing counts are never converted to zero.",
             "OpenLigaDB request counts represent logical endpoint calls; retries internal to its HTTP fetcher are not counted separately.",
-            "Public accessibility alone is not permission. Each activity requires an explicit source-specific permission, applicable lifecycle status and upstream rights evidence.",
-            "A source switch controls new network retrieval; it does not grant collection, retention, canonical-ingestion, model-use or redistribution permission.",
-            "Historical v1 reports may contain a superseded blanket-permission field and must not be treated as current authorization.",
+            "Project policy: public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. Public redistribution and commercial use remain separate.",
+            "The activity_permissions and model_readiness fields are retained as source metadata for compatibility and audit. They are informational and do not gate private internal use; record-level quality, freshness, identity, chronology and feature-readiness checks still apply.",
+            "A source switch controls new network retrieval only; it does not block offline use of retained public observations. Never bypass logins, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits or other technical access restrictions.",
+            "Historical reports may contain superseded policy wording; use the current project policy and dated source evidence.",
         ],
     }
 
@@ -244,22 +245,19 @@ def render_run_markdown(report: dict[str, Any]) -> str:
         f"- Evidence files: {summary['evidence_files_available']} available, "
         f"{summary['evidence_files_missing']} missing",
         "",
-        "## Source permissions",
+        "## Source operational metadata (informational)",
         "",
-        "| Source | Enabled | Status | Collect | Canonical | Analytics | Training | Evaluation | Prediction | Redistribution | Rights status |",
-        "|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---|",
+        "Retrieval switches and lifecycle labels describe collection operations. Legacy activity-permission flags do not restrict private internal use under the project policy.",
+        "",
+        "| Source | Retrieval enabled | Lifecycle status | Training readiness | Prediction readiness | Rights/provenance metadata |",
+        "|---|---:|---|---:|---:|---|",
     ])
     for source in report["sources"]:
-        permissions = source["activity_permissions"]
+        readiness = source["model_readiness"]
         lines.append(
             f"| {source['source_id']} | {'yes' if source['enabled'] else 'no'} | "
-            f"{source['status']} | {'yes' if permissions['collection_retention'] else 'no'} | "
-            f"{'yes' if permissions['canonical_ingestion'] else 'no'} | "
-            f"{'yes' if permissions['analytics'] else 'no'} | "
-            f"{'yes' if permissions['training'] and source['model_readiness']['training'] else 'no'} | "
-            f"{'yes' if permissions['evaluation'] else 'no'} | "
-            f"{'yes' if permissions['prediction'] and source['model_readiness']['prediction'] else 'no'} | "
-            f"{'yes' if permissions['redistribution'] else 'no'} | {source['rights_status']} |"
+            f"{source['status']} | {'yes' if readiness['training'] else 'no'} | "
+            f"{'yes' if readiness['prediction'] else 'no'} | {source['rights_status']} |"
         )
     lines.extend(["", "## Evidence files", ""])
     if report["evidence"]:
