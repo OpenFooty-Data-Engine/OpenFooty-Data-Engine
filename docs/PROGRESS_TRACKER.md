@@ -1605,3 +1605,33 @@ Two distinct Football Charts resources have now been audited; they are not inter
 - First natural scheduled run is pending; no fixture sample has yet been collected by this workflow.
 
 No model weights, ten-match/60:40 recency split, imputation policy, or prediction gate changed. The frozen 139-match baseline and 102 unmatched-row question remain untouched. No model training or prediction was run.
+
+
+## 26 November 2026 — Football Charts results and fixture evidence update
+
+This section supersedes the earlier “first natural scheduled run is pending” statements for the Football Charts no-key catalogue and fixture probe. It does not supersede any source-quality hold.
+
+### No-key catalogue and daily fixture probe
+
+- Catalogue discovery run [#45754228952](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/45754228952) succeeded with exactly two public no-key requests. It returned 98 catalogue records and 15/15 exact country+competition mappings for the domestic targets, all with 2026/27 and 2025/26 season entries. The three UEFA club competitions, FIFA World Cup and AFCON are absent.
+- Daily fixture quarantine probe run [#45775326885](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/45775326885) succeeded: 15/15 endpoints returned HTTP 200; 221 unique scheduled fixture rows; zero duplicate keys; 130 fixtures within the next seven source-calendar dates and 221 within 30 dates. The 90-fixture seven-day pool threshold is met, but the separate daily threshold is not: peak date count 57, no day reaches 90.
+- The raw endpoint returns no verified timezone or `kickoff_utc` for 221/221 rows. Provider probability fields were present on 157 rows and excluded from all OpenFooty use.
+- Official schedule reconciliation run [#45802281497](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/45802281497) succeeded against 47 official schedule rows: 44 exact ordered-pair matches, three missing, zero ambiguous; all 44 matched kickoffs agreed after the bounded competition timezone conversion. Missing: 1. FC Köln–SV 07 Elversberg; Vitória SC–Estrela Amadora; RC Deportivo–FC Barcelona. This validates only the matched sample and does not establish source-wide timezone semantics.
+- Decision: Football Charts REST remains a private quarantine fixture candidate. Its free tier is personal/research only, not approved for a public app. No canonical fixture ingestion, training or prediction is enabled.
+
+### Pinned historical results archive correction
+
+- Corrected schema-v2 audit run [#45754228925](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/45754228925) succeeded. It pins Football Charts release 2026.10 at revision `58fb2c95c88635843e68639cad13d20d6f4b315d`, with CSV SHA-256 `08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10` and declared CC BY 4.0 attribution.
+- The archive contains 76,991 rows across 92 leagues/42 countries (2023-02-17 to 2026-07-05). It covers 14/20 project targets with 13,810 target rows; six targets are absent: Segunda División, UCL, UEL, UECL, FIFA World Cup and AFCON.
+- Target-only integrity passes the current structural score gate: zero duplicate-key groups, zero row-level score conflicts and zero invalid/missing kickoff UTC; ten target rows lack half-time scores. Whole-file integrity remains FAIL because of two duplicate-key groups outside target scope (one exact, one conflicting), five missing/invalid kickoff UTC and 85 missing half-time scores.
+- Goal-time fields remain excluded. The source card and CSV disagree on goal-time counts; the report retains both published and observed counts without coercion. Target goal-time defects include four count mismatches, seven blank lists despite goals and 13 first-goal/minimum-list mismatches.
+- Decision: historical CSV remains QUARANTINE_ONLY pending stratified official result sampling and source-lineage review. No canonical ingestion, training or prediction.
+
+Permanent evidence:
+- `diagnostics/football-charts/api_discovery_2026-11-26_run_45754228952.json`
+- `diagnostics/football-charts/historical_archive_2026-11-26_run_45754228925.json`
+- `diagnostics/football-charts/official_schedule_reconciliation_2026-11-26.json`
+- `diagnostics/football-charts/fixtures_2026-11-26_run_45775326885.json`
+- Raw source evidence is retained on the private `source-archive` branch; dated diagnostics are retained on `diagnostics-reports`.
+
+No model weights, last-ten window, 60/40 recency split or no-imputation policy changed. Prediction and training remain disabled pending feature and calibration gates.
