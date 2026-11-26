@@ -1,0 +1,95 @@
+name: Audit OpenFootball FIFA World Cup 2026 results
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/audit_openfootball_worldcup_2026.yml"
+      - "src/openfooty/worldcup_2026_audit.py"
+      - "tests/test_worldcup_2026_audit.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: openfootball-worldcup-2026-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install OpenFooty
+        run: python -m pip install -e .
+      - name: Download pinned World Cup files and CC0 notice
+        run: |
+          mkdir -p data/quarantine/openfootball-worldcup-2026
+          base="https://raw.githubusercontent.com/openfootball/worldcup/25260b1d629c74ade80b5724b0b7e21cd1104458"
+          curl --fail --silent --show-error --connect-timeout 20 --max-time 90 "$base/2026--canada-usa-mexico/cup.txt" -o data/quarantine/openfootball-worldcup-2026/cup.txt
+          curl --fail --silent --show-error --connect-timeout 20 --max-time 90 "$base/2026--canada-usa-mexico/cup_finals.txt" -o data/quarantine/openfootball-worldcup-2026/cup_finals.txt
+          curl --fail --silent --show-error --connect-timeout 20 --max-time 90 "$base/LICENSE.md" -o data/quarantine/openfootball-worldcup-2026/LICENSE.md
+      - name: Audit 104 match rows and six FIFA official samples
+        run: |
+          python -m openfooty.worldcup_2026_audit \
+            --group-file data/quarantine/openfootball-worldcup-2026/cup.txt \
+            --knockout-file data/quarantine/openfootball-worldcup-2026/cup_finals.txt \
+            --license-file data/quarantine/openfootball-worldcup-2026/LICENSE.md \
+            --run-id "$GITHUB_RUN_ID" \
+            --output-json data/quarantine/openfootball-worldcup-2026/audit.json \
+            --output-markdown data/quarantine/openfootball-worldcup-2026/audit.md
+      - name: Upload immutable audit evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: openfootball-worldcup-2026-audit-${{ github.run_id }}
+          path: data/quarantine/openfootball-worldcup-2026/
+          if-no-files-found: error
+          retention-days: 90
+      - name: Archive pinned raw files to private source-archive branch
+        uses: actions/checkout@v4
+        with:
+          ref: source-archive
+          path: source-archive
+          fetch-depth: 0
+      - name: Commit raw files and audit manifest
+        run: |
+          mkdir -p source-archive/openfootball/worldcup/2026
+          cp data/quarantine/openfootball-worldcup-2026/cup.txt source-archive/openfootball/worldcup/2026/
+          cp data/quarantine/openfootball-worldcup-2026/cup_finals.txt source-archive/openfootball/worldcup/2026/
+          cp data/quarantine/openfootball-worldcup-2026/LICENSE.md source-archive/openfootball/worldcup/2026/
+          cp data/quarantine/openfootball-worldcup-2026/audit.json source-archive/openfootball/worldcup/2026/manifest.json
+          git -C source-archive config user.name "github-actions[bot]"
+          git -C source-archive config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C source-archive add openfootball/worldcup/2026
+          if ! git -C source-archive diff --cached --quiet; then
+            git -C source-archive commit -m "archive: OpenFootball World Cup 2026 CC0 results"
+            git -C source-archive push origin HEAD:source-archive
+          fi
+      - name: Publish dated diagnostics
+        uses: actions/checkout@v4
+        with:
+          ref: diagnostics-reports
+          path: diagnostics-reports
+          fetch-depth: 0
+      - name: Commit dated report
+        run: |
+          report_date="$(date -u +%F)"
+          mkdir -p diagnostics-reports/diagnostics/openfootball-worldcup
+          cp data/quarantine/openfootball-worldcup-2026/audit.json "diagnostics-reports/diagnostics/openfootball-worldcup/worldcup_2026_${report_date}_run_${GITHUB_RUN_ID}.json"
+          cp data/quarantine/openfootball-worldcup-2026/audit.md "diagnostics-reports/diagnostics/openfootball-worldcup/worldcup_2026_${report_date}_run_${GITHUB_RUN_ID}.md"
+          git -C diagnostics-reports config user.name "github-actions[bot]"
+          git -C diagnostics-reports config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C diagnostics-reports add diagnostics/openfootball-worldcup
+          if ! git -C diagnostics-reports diff --cached --quiet; then
+            git -C diagnostics-reports commit -m "diagnostics: publish OpenFootball World Cup 2026 audit"
+            git -C diagnostics-reports push origin HEAD:diagnostics-reports
+          fi
