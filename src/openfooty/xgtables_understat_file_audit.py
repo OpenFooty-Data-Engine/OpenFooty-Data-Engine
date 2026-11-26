@@ -27,21 +27,75 @@ def _first(row: dict[str, str], *keys: str) -> str:
     return ""
 
 
-def _valid_details_zip(raw: bytes) -> bool:
+DETAILS_CSV_REQUIRED_COLUMNS = {
+    "club-shot-breakdowns.csv": ("club", "dimension", "category", "shots"),
+    "formations.csv": ("team", "formation", "minutes"),
+    "match-events.csv": ("fixture_id", "understat_id", "minute", "event_type", "team_side"),
+    "match-statistics.csv": ("fixture_id", "understat_id", "home_shots", "away_shots"),
+    "player-match-histories.csv": ("fixture_id", "understat_id", "profile_id", "date", "position", "time"),
+    "player-positions.csv": ("player_id", "player", "position"),
+    "player-profile-breakdowns.csv": ("player_id", "dimension", "category"),
+    "player-shot-breakdowns.csv": ("player_id", "dimension", "category", "shots"),
+    "team-match-logs.csv": ("fixture_id", "understat_id", "date", "club", "side"),
+    "team-tactical-breakdowns.csv": ("club", "dimension", "category", "matches_at_capture"),
+}
+DETAILS_REQUIRED_MEMBERS = frozenset({"README.txt", *DETAILS_CSV_REQUIRED_COLUMNS})
+
+
+def _audit_details_zip(raw: bytes) -> dict[str, Any]:
+    metrics: dict[str, Any] = {}
+    errors: list[str] = []
     try:
         with zipfile.ZipFile(io.BytesIO(raw)) as archive:
             if archive.testzip() is not None:
-                return False
-            json_members = [name for name in archive.namelist() if name.lower().endswith(".json")]
-            if not json_members:
-                return False
-            for name in json_members:
-                payload = json.loads(archive.read(name).decode("utf-8-sig"))
-                if not isinstance(payload, dict):
-                    return False
-            return True
-    except (OSError, UnicodeDecodeError, json.JSONDecodeError, zipfile.BadZipFile):
-        return False
+                return {"valid": False, "member_count": len(archive.namelist()), "files": {}, "errors": ["zip_crc_failure"]}
+            names = set(archive.namelist())
+            missing_members = sorted(DETAILS_REQUIRED_MEMBERS - names)
+            if missing_members:
+                errors.append("missing_required_members")
+            for filename, required_columns in DETAILS_CSV_REQUIRED_COLUMNS.items():
+                if filename not in names:
+                    continue
+                try:
+                    text = archive.read(filename).decode("utf-8-sig")
+                    reader = csv.DictReader(io.StringIO(text))
+                    columns = reader.fieldnames or []
+                    missing_columns = sorted(set(required_columns) - set(columns))
+                    rows = 0
+                    missing_by_column: Counter[str] = Counter()
+                    for row in reader:
+                        rows += 1
+                        for column in columns:
+                            value = row.get(column)
+                            if value is None or not str(value).strip():
+                                missing_by_column[column] += 1
+                    if not columns or missing_columns:
+                        errors.append(f"invalid_csv_schema:{filename}")
+                    if filename in {
+                        "match-events.csv",
+                        "match-statistics.csv",
+                        "player-match-histories.csv",
+                        "team-match-logs.csv",
+                    } and rows == 0:
+                        errors.append(f"empty_core_csv:{filename}")
+                    metrics[filename] = {
+                        "rows": rows,
+                        "columns": columns,
+                        "missing_cells": sum(missing_by_column.values()),
+                        "missing_by_column": dict(missing_by_column),
+                        "missing_required_columns": missing_columns,
+                    }
+                except (UnicodeDecodeError, csv.Error) as exc:
+                    errors.append(f"csv_parse_error:{filename}:{type(exc).__name__}")
+            return {
+                "valid": not errors,
+                "member_count": len(names),
+                "missing_members": missing_members,
+                "files": metrics,
+                "errors": errors,
+            }
+    except (OSError, zipfile.BadZipFile):
+        return {"valid": False, "member_count": 0, "missing_members": sorted(DETAILS_REQUIRED_MEMBERS), "files": {}, "errors": ["invalid_zip"]}
 
 
 def audit_dataset(
@@ -183,7 +237,8 @@ def audit_dataset(
         fixture_rows += len(fixtures)
         shot_rows += len(shots)
 
-        details_valid = _valid_details_zip(raw_files.get(keys[2], b""))
+        details_audit = _audit_details_zip(raw_files.get(keys[2], b""))
+        details_valid = details_audit["valid"]
         if not details_valid:
             file_hashes_and_sizes_valid = False
 
@@ -204,6 +259,7 @@ def audit_dataset(
             "expected_shot_maps": expected_maps,
             "counts_match_index": counts_match,
             "details_zip_valid": details_valid,
+            "details_zip": details_audit,
             "files": league_files,
         }
 
