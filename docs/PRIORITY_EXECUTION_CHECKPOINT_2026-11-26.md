@@ -204,3 +204,45 @@ Issue #712 now links this existing permanent evidence. The frozen 139/102 baseli
 PR #726 adds a daily 06:15 UTC, source-control-gated quarantine probe for the 15 domestic fixture endpoints: at most 15 calls/day, four-second spacing, no retries, stop on rate limits or access restrictions. It measures both the seven-source-calendar-date pool and the strict 90-fixtures-per-source-calendar-date target, records raw hashes and missingness, and ignores provider model probabilities. The endpoint has no verified timezone/kickoff_utc, so no canonical fixture or prediction use is permitted. First natural scheduled run is pending.
 
 The 139/102 frozen results baseline, model weights, 60:40 recency split, missing-data policy and prediction gate remain unchanged. No canonical ingestion, training or prediction was enabled by this work.
+
+
+## Additional continuation evidence — 26 November 2026, 12:51 EAT
+
+### 1. Layer 11 reporting repair
+
+PR [#727](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/727) merged as `05b4f135851483f749fd22a7b5fded3518b84d5a`. It changes collection totals to aggregate only active collection steps, excluding reporting-only and skipped steps. Active-source missing counts remain null; no zero is fabricated. Evidence paths for a disabled source are no longer counted as missing. PR tests and Ruff passed; post-merge main run [#45798831494](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/45798831494) passed. The next natural collection run is still required to verify the new report against scheduled production evidence.
+
+The motivating natural run [#45721787817](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/45721787817) actually observed 3,529 OpenFootball records (2,916 fixtures, 441 results, 156 teams) across eight successful files. The old aggregate incorrectly reported `records_observed=null` because it included the skipped OpenLigaDB and reporting-only coverage steps.
+
+### 2. Football Charts — historical results and fixture candidate
+
+**Historical CSV, separate from the hosted API:**
+- Pinned 2026.10 file: 76,991 rows, 92 leagues, 42 countries; CC BY 4.0 with attribution to football-charts.com.
+- SHA-256: `08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10`.
+- Actual target coverage is **14/20**, not 15/20; the 2025/26 target subset has no duplicate-key groups or full-time score conflicts. The archive is historical only and does not include 2026/27 results.
+- Whole-file duplicate groups include one conflicting pair outside the target competitions. Goal-time documentation remains discrepant: 78 parseable score/count mismatches plus seven `Not found` sentinels (85 affected rows). Goal-time features remain excluded.
+- This is not yet approved for canonical ingestion: the independent official-score sample for this exact CSV is still pending. The 35/35 official sample already in the repository validates Open-Matchday, not this CSV.
+- Tracking: [Issue #160](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/issues/160). Permanent audit: `diagnostics/football-charts/historical_archive_2026-11-26_run_45753083850.json` on `diagnostics-reports`; raw pinned CSV and card are on `source-archive` under `football-charts/2026.10/`.
+
+**Hosted no-key REST API, separate from the CC BY dataset:**
+- Successful catalogue discovery found 98 league records in 44 countries and exactly mapped 15/15 domestic targets, each listing 2025/26 and 2026/27; none of the five cup/international targets is present.
+- The 26 November scheduled fixture probe [#45775326885](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/45775326885) returned 221 unique scheduled fixtures from 15/15 league calls, with 130 in the next seven calendar dates. Peak single-day volume was 57; the strict 90-per-day threshold is not met. The response returned no explicit `kickoff_utc`; timezone remains unresolved. Provider model probabilities were present on 157 rows and were excluded.
+- The API free tier is personal/research only, not a public app/site/bot/channel; it has no player data and no free advanced per-match statistics. It remains candidate-only and is not a substitute for the separately licensed CC BY static dataset.
+
+### 3. Other fixture-source decisions
+
+- SportScore's documented keyless widget standings endpoint returned a 20-team table without season identity; its team schedule endpoint marked a 10 April 2026 match as `upcoming` on 26 November 2026. It is rejected for current fixture discovery. No undocumented REST route or technical workaround was used. Tracking: [Issue #654](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/issues/654).
+- The OpenFootball Europe Football.TXT candidate run [#45798831396](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/45798831396) parsed five CC0 files (Ligue 1, Eredivisie, Primeira Liga, Scottish Premiership and Süper Lig): 1,422 fixtures and 248 results. All five source files were 50–65 days old, latest results were 67–80 days old, and 1,074 fixtures had unknown lifecycle status. Keep in quarantine; do not treat unknown statuses as scheduled.
+
+### 4. Tactical-source replacement status
+
+- xGTables' documented Understat historical download paths returned an anti-bot/access challenge during the bounded retrieval attempt. Retrieval stopped; no alternative client, proxy, browser workaround or bypass was attempted. No archive file was downloaded or hashed.
+- Sportmonks base plans include fixture statistics and lineups/formations, but its free plan covers only Danish Superliga and Scottish Premiership. xG is a paid add-on and does not include shot-level xG or a live xG timeline. No paid plan or trial was initiated.
+- StatsBomb Open Data is limited-match historical research data (the inspected Bundesliga 2023/24 file contains 34 matches), not a full 2025/26 + 2026/27 replacement.
+- No tactical source is promoted. Current-season event timelines, shot coordinates/xG, formations and tactical compatibility remain unavailable. Tracking: [Issue #714](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/issues/714).
+
+### 5. Frozen baseline and model boundaries
+
+The 139-row Open-Matchday/OpenFootball baseline remains unreconstructed. Replaying the exact pinned source blobs gives 100 matches after generic normalization; applying the later exploratory Premier League/La Liga alias pairs gives 150, not 139. The frozen report has aggregate counts only, no row-level membership or original alias dictionary. No alias map was manufactured to force the count; the 102 rows remain unclassified. Tracking: [Issue #712](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/issues/712).
+
+No source was promoted. No canonical ingestion, weighted scoring, missing-component renormalization, imputation, training or prediction was enabled. The original weights and latest-five 60% / preceding-five 40% split remain unchanged.
