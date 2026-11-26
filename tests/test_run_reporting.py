@@ -34,7 +34,7 @@ def source_config(*, enabled=True, status="DOWNSTREAM_USE_APPROVED",
         "enabled": enabled,
         "status": status,
         "rights_status": rights_status,
-        "approved_use_scope": approved or "Only explicitly approved activities are permitted.",
+        "approved_use_scope": approved or "Public accessibility = blanket permission for private internal use; public redistribution and commercial use remain separate.",
         "activity_permissions": permissions(
             discovery=True, collection_retention=True, canonical_ingestion=True,
             analytics=True, training=True, evaluation=True, prediction=True
@@ -56,7 +56,7 @@ def _report(tmp_path, *, job_status="success", steps=None):
             "openligadb": source_config(
                 enabled=True,
                 rights_status="ODBL_1_0_DATA_LICENSE_AND_API_FAIR_USE_TERMS_REVIEWED",
-                approved="Internal model use under ODbL; API fair-use conditions apply.",
+                approved="Public accessibility = blanket permission for private internal use; ODbL attribution/share-alike obligations apply to public redistribution.",
             ),
         },
     }
@@ -118,7 +118,7 @@ def test_report_has_v2_schema_and_preserves_null_counts(tmp_path):
     assert report["evidence"][0]["sha256"]
 
 
-def test_report_exposes_source_specific_rights_and_activity_permissions(tmp_path):
+def test_report_exposes_source_metadata_without_treating_legacy_flags_as_gates(tmp_path):
     report = _report(tmp_path)
     by_id = {source["source_id"]: source for source in report["sources"]}
     assert by_id["openfootball"]["rights_status"] == "CC0_1_0_LICENSE_VERIFIED"
@@ -126,17 +126,18 @@ def test_report_exposes_source_specific_rights_and_activity_permissions(tmp_path
     assert by_id["openfootball"]["model_readiness"]["prediction"] is True
     assert by_id["openligadb"]["enabled"] is True
     assert by_id["openligadb"]["activity_permissions"]["collection_retention"] is True
-    assert by_id["openligadb"]["approved_use_scope"].startswith("Internal model use")
+    assert by_id["openligadb"]["approved_use_scope"].startswith("Public accessibility = blanket permission")
 
 
-def test_markdown_includes_activity_permissions_and_policy_limitations(tmp_path):
+def test_markdown_states_private_use_policy_and_labels_source_metadata_informational(tmp_path):
     report = _report(tmp_path)
     markdown = render_run_markdown(report)
-    assert "## Source permissions" in markdown
+    assert "## Source operational metadata (informational)" in markdown
     assert "OpenLigaDB request counts" in markdown
     assert "openligadb" in markdown
     assert "ODBL_1_0_DATA_LICENSE" in markdown
-    assert "Public accessibility alone is not permission" in markdown
+    assert "public accessibility = blanket permission for private internal" in markdown.lower()
+    assert "informational and do not gate private internal use" in markdown
     assert "PUBLIC_ACCESSIBILITY_BLANKET_PERMISSION" not in markdown
 
 
@@ -163,7 +164,7 @@ def test_report_writer_creates_json_and_markdown(tmp_path):
     assert json_path.is_file()
     assert markdown_path.is_file()
     assert json.loads(json_path.read_text(encoding="utf-8"))["report_id"] == "12345"
-    assert "## Source permissions" in markdown_path.read_text(encoding="utf-8")
+    assert "## Source operational metadata (informational)" in markdown_path.read_text(encoding="utf-8")
 
 
 def test_cli_run_report_writes_manifest_and_markdown(tmp_path):
