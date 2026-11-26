@@ -1,0 +1,84 @@
+name: Football Charts daily fixture quarantine probe
+
+on:
+  schedule:
+    - cron: "15 6 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: football-charts-source-archive-publish
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install project
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .
+
+      - name: Run bounded no-key fixture probe
+        run: |
+          python -m openfooty.football_charts_fixture_probe \
+            --output-dir data/quarantine/football-charts-fixtures \
+            --run-id "$GITHUB_RUN_ID"
+
+      - name: Upload raw responses and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: football-charts-fixtures-${{ github.run_id }}
+          path: data/quarantine/football-charts-fixtures/
+          if-no-files-found: warn
+          retention-days: 90
+
+      - name: Publish raw observations to private source archive
+        if: success() && hashFiles('data/quarantine/football-charts-fixtures/probe_report.json') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          DATE="$(date -u +%F)"
+          git clone --depth 1 --branch source-archive "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" source-archive
+          DEST="source-archive/football-charts/fixtures/$DATE"
+          mkdir -p "$DEST"
+          cp -R data/quarantine/football-charts-fixtures/. "$DEST/"
+          git -C source-archive config user.name "github-actions[bot]"
+          git -C source-archive config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C source-archive add "football-charts/fixtures/$DATE"
+          if ! git -C source-archive diff --cached --quiet; then
+            git -C source-archive commit -m "data: archive Football Charts fixture observations $DATE"
+            git -C source-archive push origin source-archive
+          fi
+
+      - name: Publish dated report to diagnostics branch
+        if: always() && hashFiles('data/quarantine/football-charts-fixtures/probe_report.json') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          DATE="$(date -u +%F)"
+          git clone --depth 1 --branch diagnostics-reports "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" diagnostics-reports
+          DEST="diagnostics-reports/diagnostics/football-charts"
+          mkdir -p "$DEST"
+          cp data/quarantine/football-charts-fixtures/probe_report.json "$DEST/fixtures_${DATE}_run_${GITHUB_RUN_ID}.json"
+          cp data/quarantine/football-charts-fixtures/probe_report.md "$DEST/fixtures_${DATE}_run_${GITHUB_RUN_ID}.md"
+          git -C diagnostics-reports config user.name "github-actions[bot]"
+          git -C diagnostics-reports config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C diagnostics-reports add "diagnostics/football-charts/fixtures_${DATE}_run_${GITHUB_RUN_ID}.json" "diagnostics/football-charts/fixtures_${DATE}_run_${GITHUB_RUN_ID}.md"
+          if ! git -C diagnostics-reports diff --cached --quiet; then
+            git -C diagnostics-reports commit -m "diagnostics: Football Charts fixture probe $DATE run $GITHUB_RUN_ID"
+            git -C diagnostics-reports push origin diagnostics-reports
+          fi
