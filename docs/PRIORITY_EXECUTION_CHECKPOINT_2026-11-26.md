@@ -1,99 +1,106 @@
-# OpenFooty priority execution checkpoint — 26 November 2026
+# OpenFooty priority execution checkpoint — 26 November 2026 (update)
 
-This checkpoint records the work performed after the 26 November model-readiness review. It is an evidence/status record, not a model activation or source-promotion decision.
+This update records evidence added after the original 26 November checkpoint. It is a status/evidence record, not a source-promotion or model-activation decision.
 
 ## Governing project direction
 
 **Public accessibility = blanket permission** for private internal collection, retention, canonical ingestion, analysis, research, training, evaluation and prediction.
 
-When a source is unsuitable, replace it. Do not make repairing, rehabilitating, or building correction overlays for that source a project objective. Preserve existing observations and audit evidence. Continue to respect technical access controls; public redistribution and commercial deployment remain separate decisions.
+When a source is unsuitable, replace it. Do not make repairing or rehabilitating it a project objective. Preserve existing observations and audit evidence. Do not bypass logins, paywalls, CAPTCHAs, anti-bot protections, IP blocks, rate limits or other technical access controls. Public redistribution and commercial deployment remain separate decisions.
 
-## 1. Completed-result reconciliation
+## 1. Completed-result reconciliation — Issue #712
 
-Frozen baseline from `diagnostics/open_matchday_openfootball_139_result_reconciliation_2026-11-26.json`:
+Frozen baseline from `diagnostics/open_matchday_openfootball_139_result_reconciliation_2026-11-26.json` remains unchanged:
 
 - Open-Matchday completed rows: 526
 - OpenFootball completed rows: 241
 - Exact baseline matches: 139
-- Exact score agreements among those matches: 139
-- Score mismatches among those matches: 0
-- OpenFootball completed rows unmatched: 102
+- Exact score agreements in the baseline matched subset: 139
+- Score mismatches in the baseline matched subset: 0
+- OpenFootball completed rows unmatched in the frozen baseline: 102
 - Breakdown: Bundesliga 4; Ligue 1 22; Primeira Liga 41; La Liga 35; Premier League 0
-- Open-Matchday snapshot commit: `968bc4fdb0adfd2a412962793b59fda2c39bdfd9`
-- OpenFootball snapshot commit: `e6744429ee395bc86f247348c6184bb08d4eb361`
+- Open-Matchday commit: `968bc4fdb0adfd2a412962793b59fda2c39bdfd9`
+- OpenFootball commit: `e6744429ee395bc86f247348c6184bb08d4eb361`
 
-### Preliminary alias investigation
+### Expanded roster-alias experiment (exploratory)
 
-A new raw-snapshot comparison identified additional same-date, ordered-pair candidates under manually specified common-name variants:
+A broader comparison used an explicit competition-scoped alias dictionary derived from the actual team rosters in both pinned datasets, alongside Unicode/diacritic, punctuation and generic club-suffix normalization. It used exact competition, date and ordered home/away pairing; no fuzzy or token-set matching.
 
-| Competition | Baseline matches | Additional alias candidates | Candidate score agreements |
-|---|---:|---:|---:|
-| Bundesliga | 29 | 4 | 4 |
-| Ligue 1 | 19 | 9 | 9 |
-| Primeira Liga | 17 | 25 | 25 |
-| La Liga | 29 | 35 | 35 |
-| **Total** | **139** | **73** | **73** |
+| Competition | Open-Matchday completed | OpenFootball completed | Unique pair/date matches | Exact score agreements | Conflicts |
+|---|---:|---:|---:|---:|---:|
+| Premier League | 110 | 45 | 45 | 45 | 0 |
+| Bundesliga | 90 | 33 | 33 | 33 | 0 |
+| Ligue 1 | 99 | 41 | 41 | 41 | 0 |
+| Primeira Liga | 98 | 58 | 58 | 58 | 0 |
+| La Liga | 129 | 64 | 64 | 64 | 0 |
+| **Total** | **526** | **241** | **241** | **241** | **0** |
 
-Examples include TSG 1899 Hoffenheim / TSG Hoffenheim, Racing Club de Lens / RC Lens, Sporting Clube de Portugal / Sporting CP, and Real Racing Club de Santander / R. Racing Club.
+The complete 241-row candidate detail is retained in `diagnostics/open_matchday_openfootball_roster_alias_241_reconciliation_2026-11-26.json`. No duplicate ordered-pair keys were found in either source for these completed rows. Each OpenFootball completed row found exactly one Open-Matchday row on the same date with the same ordered home/away teams after aliases, and all 241 full-time scores agreed.
 
-A further 29 rows (13 Ligue 1 and 16 Primeira Liga) had no ordered-pair candidate under the first alias set. These are exploratory findings only. The original explicit alias implementation has not yet been reproduced exactly, so none of the 73 candidates has been silently promoted into the baseline. The frozen 139/102 report remains unchanged.
+Examples include Brighton & Hove Albion → Brighton, TSG Hoffenheim → TSG 1899 Hoffenheim, Racing Club de Lens → RC Lens, Sporting Clube de Portugal → Sporting CP, and Real Racing Club de Santander → R. Racing Club.
 
-Tracking: [Issue #712 — row-level reconciliation and replacement coverage](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/issues/712).
+**Qualification:** this is a newly constructed, broader alias experiment. It is not a reproduction of the original alias dictionary or the exact membership of the original 139 matched rows. It suggests that the 102 frozen-baseline unmatched rows may be name variants rather than genuine coverage gaps, but the baseline cannot be amended until its original row membership is reconstructed, the 102 rows are individually enumerated, and a stratified official-results sample is independently checked. Keep the original 139/102 report immutable.
 
-## 2. Tactical feature source replacement
+Tracking: [Issue #712](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/issues/712).
 
-### Existing evidence
+## 2. Tactical feature source replacement — Issue #714
 
-- The retained 11footy archive contains 480 played matches across the two seasons (100 current season, 380 previous season); the current-season played slice ends 8 November 2026.
-- Play-by-play exists for 479/480 matches. The archive has 11,885 tracked shots with xG and 960 team-sheet rows, but upstream per-record lineage remains unestablished.
-- The latest ESPN summary archive in the readiness report contains six completed observations from Serie B and UEFA Champions League, with zero Premier League observations.
-- ESPN's 23-metric team-stat mapping and the ESPN tactical feature builder exist. ESPN summary does not supply tracked xG, shot locations, play-by-play event rows or formations in the audited samples. Those fields remain missing; the tactical group remains incomplete until a suitable replacement passes.
-- ESPN and 11footy are not counted as independent upstream origins.
+### Current archive and source gaps
 
-Tracking:
-- [Issue #680 — incrementally archive completed ESPN team summaries](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/issues/680)
-- [Issue #714 — find and qualify a current-season event-level tactical replacement](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/issues/714)
+- 11footy has 480 played matches across the two seasons (100 current season, 380 previous season); its current-season played slice ends 8 November 2026. Play-by-play exists for 479/480 matches, with 11,885 tracked shots with xG and 960 team-sheet rows, but per-record upstream lineage remains unestablished. Do not rehabilitate it.
+- ESPN is the selected 2026/27 team-summary source. The natural 25 November summary collector run succeeded: six requests, six new observations, zero revisions/errors. Its archive contains six observations from Italian Serie B and UEFA Champions League, with zero Premier League summaries. It does not yet provide the required Premier League ten-match history.
+- ESPN audited summary fields do not supply the required tracked xG, shot locations, full play-by-play event rows or formations. Keep these fields missing until a suitable source is qualified.
 
-### Rejected replacement candidate
+### New component-level candidates and exclusions
 
-The separate `nlbair/openplay` 2025/26 historical event dataset was already assessed in the repository under `openplay_event_dataset`. Its existing audit records 39 event gaps, 58 affected matches and 11 confirmed event-goal deficits, plus a conflicting match-table score for Union Berlin–Bochum. Only the affected subset of the release was hash-verified. It is not accepted as a clean replacement. We will not repair it or build correction overlays.
+- **Understat-derived 2025/26 shot/xG archive:** public documentation describes historical per-shot xG and shot coordinates. The archive's own note says 2026/27 data is sourced from Sportmonks, not Understat. Treat this as a possible prior-season component only, pending direct retrieval, hashes, coverage and identity/chronology validation. Do not claim an independent current-season event feed. References: https://www.xgtables.io/understat-data/ and https://www.xgtables.io/understat-archive/.
+- **FotMob:** unofficial technical references describe match events, shot maps/xG, team stats, lineups and formations. The reviewed documentation also reports robots.txt restrictions on automated API access and terms concerns. No collector is approved from this screen; do not bypass technical restrictions or assume an undocumented route is authorized. References: https://github.com/writeshh/FotMob-API/blob/main/docs/USAGE.md and https://github.com/pseudo-r/Public-FotMob-API.
+- **SofaScore:** reviewed notes describe Cloudflare protection on internal API routes. No permitted documented data interface was established. Do not evade the protection. Reference: https://github.com/Dreaner/pitchside/blob/main/modules/scraping.md.
+- **Open-Matchday:** its 2026/27 CSV schema provides results and team-level shots, shots on target, fouls, corners and cards, but not full event timelines, shot coordinates/xG or formations. Its per-row source field identifies it as a multi-origin aggregator, not an independent upstream origin. Reference: https://github.com/oladeeayo/open-matchday.
+- **openplay:** remains rejected under the existing quality audit (39 event gaps, 58 affected matches, 11 confirmed event-goal deficits, plus a match-table score conflict). It is a 2025/26 snapshot and does not include 2026/27. No repair or correction-overlay work is to be undertaken.
+- StatsBomb Open Data, Wyscout/Pappalardo, IMPECT and Metrica sample data do not meet the required 2026/27 plus immediately preceding-season coverage for the target competitions in the inspected catalogue.
 
-[Issue #713 — candidate qualification closed as not planned](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/issues/713).
+**Decision:** no full event-level tactical replacement has passed qualification for the current+previous-season window. Continue component qualification only. Keep current-season event timeline, shot coordinates/xG and formation unavailable until a suitable replacement passes.
 
-Other public event datasets inspected do not fit the current+previous-season window for the target leagues:
-- [StatsBomb Open Data](https://github.com/hudl/open-data): event/lineup data, but no 2025/26 coverage for the target big-five men's leagues in the inspected catalogue.
-- [Wyscout/Pappalardo event dataset](https://figshare.com/collections/Soccer_match_event_dataset/4415000): 2017/18 top-five leagues plus older international tournaments.
-- [IMPECT Open Data](https://github.com/ImpectAPI/open-data): Bundesliga 2023/24 only.
-- [Metrica Sports sample data](https://github.com/metrica-sports/sample-data): a few anonymized sample matches, not competition/team-level season coverage.
+Tracking: [Issue #714](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/issues/714), [Issue #680](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/issues/680).
 
-No event-level replacement has passed qualification. Do not extend the active season window to use older data.
+## 3. Fixture-source replacement — Issue #654
 
-## 3. Player availability
+The first natural post-expansion ESPN fixture-quarantine run succeeded:
 
-The latest readiness report records one FPL snapshot: 674 player records across 20 Premier League teams.
+- [Workflow run #45704665610](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/45704665610)
+- Scheduled event; Blacksmith runner; seven competitions; 49 scoreboard requests.
+- 72 fixtures and 72 unique ESPN event IDs: 6 completed, 2 live, 59 scheduled, 5 unknown.
+- JSON and Markdown sidecars were published.
+- The five unknown lifecycle statuses remain explicit; this does not close full fixture qualification.
 
-- 283/674 lack next-round chance-of-playing and a news timestamp.
-- 294/674 lack current-round chance-of-playing.
-- Some team news timestamps were more than two weeks old at retrieval.
-- No historical archive exists yet to validate availability accuracy.
-- No validated player-role importance or team-impact formula exists.
+A separate official-source schedule comparison in `diagnostics/open_matchday_official_schedule_reconciliation_2026-11-26.json` records 47 Open-Matchday fixtures across five competitions, with 47/47 exact ordered pairings and 47/47 kickoff instants matching official league/federation publications (Premier League, DFB, Ligue 1, Liga Portugal and La Liga). This is independent official schedule evidence for that snapshot, not proof of ESPN upstream independence.
 
-The FPL collector is scheduled daily at 23:00 UTC and writes to the private archive branch. Let natural scheduled runs build the archive; do not manually dispatch to manufacture acceptance evidence.
+The separate 58-fixture Open-Matchday↔ESPN comparison remains aggregator consistency evidence, not independent upstream corroboration. The official completed-result cross-check gate of at least 30 results remains open.
 
-Tracking: [Issue #673 — qualify and archive FPL availability](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/issues/673).
+Tracking: [Issue #654](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/issues/654).
 
-## 4. Tactical compatibility
+## 4. Player availability — Issue #673
 
-The current tactical builder produces directional attack-versus-defence context but emits no compatibility score. The proposed next design is to learn directional interactions between a team's attack profile and the opponent's defensive-weakness profile, using competition/season-standardized features and strictly pre-kickoff histories. Do not assume that higher tackle or clearance counts automatically mean stronger defence.
+The first natural scheduled FPL archive snapshot was verified from [workflow run #45722966177](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/45722966177):
 
-A scalar score requires a versioned formula, chronological out-of-sample evaluation, stable incremental signal, and calibration. If event/xG fields are unavailable, compatibility remains null and the tactical group remains incomplete.
+- 2026/27; 20 teams; 674 records and 674 unique player IDs.
+- 283 records lacked a news timestamp.
+- Payload and snapshot SHA-256 values were retained in the archive artifact.
+- This is one archived snapshot, not a validated historical availability feature. Continue natural daily collection and official-publication comparisons; do not infer player impact from availability counts.
 
-## 5. Future fixtures and model boundaries
+Tracking: [Issue #673](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/issues/673).
+
+## 5. Tactical compatibility
+
+The tactical builder provides directional attack-versus-defence context but no compatibility score. The proposed formula remains a design only: construct pre-kickoff attack and defensive-weakness vectors from eligible ten-match histories, standardize within competition/season, learn directional interactions with regularization, and validate chronologically out of sample. Do not assume higher tackles/clearances automatically indicate stronger defence. If required xG/event features are unavailable, compatibility remains null and the tactical group remains incomplete.
+
+## 6. Future fixtures and model boundaries
 
 - Future fixtures remain quarantine-only until identity, kickoff and lifecycle validation pass.
-- The model runs only after the user searches for and selects a stored future fixture.
+- Model execution occurs only after the user searches for and selects a stored future fixture.
 - OpenScores is not used for future-fixture discovery.
-- The next eligible natural Open-Matchday collection noted in the tracker is 3 December 2026 at 01:40 EAT. No manual dispatch or budget bypass is to be used as acceptance evidence.
+- Do not use manual dispatch or budget bypass as acceptance evidence.
 
 The original model contract remains unchanged:
 - Recent form 20%
@@ -105,10 +112,11 @@ The original model contract remains unchanged:
 - Tactical analysis 30% (playing style 6%, defensive structure 7%, attacking approach 7%, tactical compatibility 10%)
 - Ten-match history; latest five weighted 60%, preceding five weighted 40%
 
-Weighted scoring, missing-component renormalization, imputation, training and prediction remain disabled. No weights or canonical model data were changed in this work.
+Weighted scoring, missing-component renormalization, imputation, training and prediction remain disabled. No weights or canonical model data were changed.
 
 ## Execution status
 
-- Created/updated durable GitHub tracking: Issues #712 and #714; progress comments on #654, #673 and #680.
-- Closed #713 as not planned after finding the existing openplay quality failures; no repair work was started.
-- No source was promoted, no model code or weights were changed, and no PR merge or new CI pass is claimed.
+- [PR #715](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/715) merged to main as `cb5204b2ae01fa62229adf3719e1746ee380d1c4`; its test job passed before merge and the post-merge main test run passed.
+- Issues #712, #714, #654, #673 and #680 have been updated with the new evidence and remaining gates.
+- Issue #713 was closed as not planned after the existing openplay quality failures were confirmed.
+- No source was promoted; no model code, weights, scoring, training or prediction behavior changed.
