@@ -35,6 +35,7 @@ def _team_key(value: str) -> str:
     value = "".join(char for char in value if not unicodedata.combining(char))
     value = value.casefold()
     value = re.sub(r"[^a-z0-9]+", " ", value)
+    value = re.sub(r"\b(?:[a-z]\s+)+[a-z]\b", lambda match: match.group(0).replace(" ", ""), value)
     return " ".join(value.split())
 
 
