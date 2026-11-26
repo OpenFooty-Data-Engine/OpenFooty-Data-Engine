@@ -6,6 +6,7 @@ An independent football data collection system. It gathers publicly accessible f
 
 - [Project Guidelines](PROJECT_GUIDELINES.md) — mission, target competitions, data requirements, source qualification, architecture, and completion rules.
 - [Layer Progress Tracker](docs/PROGRESS_TRACKER.md) — evidence-based status for all 12 development layers and immediate priorities.
+- [Public accessibility collection policy](docs/PUBLIC_ACCESSIBILITY_COLLECTION_POLICY.md) — governing private-use rule and operational safeguards.
 
 ## Binding data scope
 
@@ -18,7 +19,8 @@ OpenFooty actively collects and uses only the current season and immediately pre
 - Broad top-competition coverage, enabled only when a source is validated.
 - Preserve source URL, retrieval time, source name, parser version, and source record identity.
 - Missing values remain empty; never silently impute.
-- Respect robots.txt, terms, access rules, rate limits, and attribution. No login-wall bypass, CAPTCHA circumvention, anti-bot evasion, or access-control circumvention.
+- Respect technical access boundaries, rate limits and proportionate request budgets. Never bypass logins, paywalls, CAPTCHAs, anti-bot controls, IP blocks or other access restrictions.
+- Public accessibility is the project-owner's blanket permission assumption for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. This does not establish public redistribution or commercial rights, and it does not waive record-level data-quality gates.
 - CSV as the portable data layer: stable schemas, UTF-8, ISO-8601 timestamps, atomic writes, deduplication, and validation.
 
 ## Architecture
@@ -72,7 +74,7 @@ Canonical promotion is a separate command:
 openfooty promote-staged-openfootball
 ```
 
-It verifies retained raw-payload hashes, explicit source identity, batch-level canonical-ingestion permission and natural-key conflicts before writing. OpenFootball currently has collection permission only, so promotion is expected to fail closed with zero canonical writes. No source permission is implied by technical collection. See [OpenFootball staging and promotion](docs/OPENFOOTBALL_STAGING_AND_PROMOTION.md) and [Collection Operations](docs/COLLECTION_OPERATIONS.md).
+It verifies retained raw-payload hashes, explicit source identity, complete-batch data integrity and natural-key conflicts before writing. Under the governing project policy, public-access evidence supplies blanket private-use permission, including canonical ingestion; legacy activity-permission and lifecycle fields are informational and are not private-use vetoes. Promotion can still fail closed for missing or invalid hashes, unknown source identities, malformed observations, duplicate/conflicting natural keys, or other record-level integrity failures. It does not make records prediction-ready: feature completeness, freshness, chronology, leakage and model qualification remain separate gates. See [OpenFootball staging and promotion](docs/OPENFOOTBALL_STAGING_AND_PROMOTION.md) and [Collection Operations](docs/COLLECTION_OPERATIONS.md).
 
 The CSV repository continues to support canonical datasets and derived calculations, but those are no longer written directly by the OpenFootball collector.
 
