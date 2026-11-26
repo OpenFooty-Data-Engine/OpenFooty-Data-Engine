@@ -1635,3 +1635,13 @@ Permanent evidence:
 - Raw source evidence is retained on the private `source-archive` branch; dated diagnostics are retained on `diagnostics-reports`.
 
 No model weights, last-ten window, 60/40 recency split or no-imputation policy changed. Prediction and training remain disabled pending feature and calibration gates.
+
+
+## 26 November 2026 — FIFA World Cup 2026 candidate source
+
+- PR #732 added the pinned OpenFootball World Cup 2026 audit; PR #733 fixed a null-penalty comparison defect found in the first live run. Both merged after tests/Ruff and the corrected post-merge run [#45806945583](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/45806945583) passed.
+- The pinned CC0 1.0 snapshot contains 104 matches (72 group stage + 32 knockout), 48 teams, 11 June–19 July 2026; 104 unique ordered date/team keys; zero duplicates; zero missing scores; and complete knockout match numbers 73–104. Nine extra-time matches and four penalty shootouts are retained separately.
+- Six selected matches spanning the round of 32, round of 16, semi-final, bronze final and final match FIFA official score/penalty publications 6/6. This is a bounded sample, not full 104-match validation.
+- Raw files and manifest are retained on `source-archive` at `openfootball/worldcup/2026/`; dated report: `diagnostics/openfootball-worldcup/worldcup_2026_2026-11-26_run_45806945583.json` on `diagnostics-reports`.
+- Source is now registered as `openfootball_worldcup_2026` with its own enabled quarantine switch and permission snapshot. It remains **CANDIDATE_ONLY** and is not in the production adapter allowlist. It is one OpenFootball source family, not independent corroboration for other OpenFootball feeds; no canonical ingestion, training or prediction is enabled.
+
