@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-11-26T18:52:00Z",
+  "qualification_run_id": 45877780398,
+  "qualification_artifact_id": 15145726727,
+  "competition": "Serie B",
+  "target_season": "2026-27",
+  "adjudication_type": "official_schedule_overlay",
+  "source_observations": {
+    "datasportsapi": {
+      "response_url": "https://api.datasportsapi.com/v2/fixtures/summary?date=2026-11-29&sport=football",
+      "retrieved_at_utc": "2026-11-26T18:44:25.003320Z",
+      "response_sha256": "5d60d4e256ef7b544bf40283ba6b8414dd845e1615e590f172d48b91610fa2bc",
+      "raw_file": "datasports_2026-11-29_p0.raw",
+      "http_status": 200
+    },
+    "highlightly": {
+      "response_url": "https://soccer.highlightly.net/matches?date=2026-11-28&limit=100&offset=300",
+      "retrieved_at_utc": "2026-11-26T18:45:18.635570Z",
+      "response_sha256": "be0dca2198b55c02ee8b857ac76d01bb6a6fdadd2cc13c910867ce96dded1fe9",
+      "raw_file": "highlightly_2026-11-28_o300.raw",
+      "http_status": 200
+    },
+    "official_liga_b_calendar": "https://www.legab.it/seriebkt"
+  },
+  "timezone_basis": {
+    "official_schedule_timezone": "Europe/Rome",
+    "local_offset_on_2026_11_29": "UTC+01:00 (CET)",
+    "conversion_rule": "official local kickoff minus one hour equals UTC"
+  },
+  "fixtures": [
+    {
+      "home": "Modena",
+      "away": "Padova",
+      "datasportsapi": {
+        "event_id": "1221760",
+        "home_team_id": "73323",
+        "away_team_id": "38169",
+        "kickoff_utc": "2026-11-29T14:00:00Z"
+      },
+      "highlightly": {
+        "event_id": "1362987063",
+        "home_team_id": "765833",
+        "away_team_id": "741154",
+        "kickoff_utc": "2026-11-28T14:00:00Z"
+      },
+      "official": {
+        "local_date": "2026-11-29",
+        "local_time": "15:00",
+        "kickoff_utc": "2026-11-29T14:00:00Z",
+        "source_url": "https://www.legab.it/seriebkt/calendario/2026-2027/stagione-regolare/modena"
+      },
+      "adjudication": "DATASPORTSAPI_MATCHES_OFFICIAL; HIGHLIGHTLY_DATE_CONFLICT"
+    },
+    {
+      "home": "Südtirol",
+      "away": "Mantova",
+      "datasportsapi": {
+        "event_id": "1221761",
+        "home_team_id": "73330",
+        "away_team_id": "179697",
+        "kickoff_utc": "2026-11-29T14:00:00Z"
+      },
+      "highlightly": {
+        "event_id": "1362989616",
+        "home_team_id": "1343662",
+        "away_team_id": "1441527",
+        "kickoff_utc": "2026-11-28T14:00:00Z"
+      },
+      "official": {
+        "local_date": "2026-11-29",
+        "local_time": "15:00",
+        "kickoff_utc": "2026-11-29T14:00:00Z",
+        "source_url": "https://www.legab.it/seriebkt/calendario/2026-2027/stagione-regolare/sudtirol"
+      },
+      "adjudication": "DATASPORTSAPI_MATCHES_OFFICIAL; HIGHLIGHTLY_DATE_CONFLICT"
+    },
+    {
+      "home": "Sampdoria",
+      "away": "Cremonese",
+      "datasportsapi": {
+        "event_id": "1221762",
+        "home_team_id": "257300",
+        "away_team_id": "48559",
+        "kickoff_utc": "2026-11-29T16:15:00Z"
+      },
+      "highlightly": {
+        "event_id": "1362988765",
+        "home_team_id": "424582",
+        "away_team_id": "443304",
+        "kickoff_utc": "2026-11-28T14:00:00Z"
+      },
+      "official": {
+        "local_date": "2026-11-29",
+        "local_time": "17:15",
+        "kickoff_utc": "2026-11-29T16:15:00Z",
+        "source_url": "https://www.legab.it/seriebkt/calendario/2026-2027/stagione-regolare/sampdoria"
+      },
+      "adjudication": "DATASPORTSAPI_MATCHES_OFFICIAL; HIGHLIGHTLY_DATE_AND_TIME_CONFLICT"
+    },
+    {
+      "home": "Arezzo",
+      "away": "Pisa",
+      "datasportsapi": {
+        "event_id": "1221763",
+        "home_team_id": "38210",
+        "away_team_id": "237021",
+        "kickoff_utc": "2026-11-29T18:30:00Z"
+      },
+      "highlightly": {
+        "event_id": "1362981957",
+        "home_team_id": "746260",
+        "away_team_id": "682435",
+        "kickoff_utc": "2026-11-28T14:00:00Z"
+      },
+      "official": {
+        "local_date": "2026-11-29",
+        "local_time": "19:30",
+        "kickoff_utc": "2026-11-29T18:30:00Z",
+        "source_url": "https://www.legab.it/seriebkt/calendario/2026-2027/stagione-regolare/arezzo"
+      },
+      "adjudication": "DATASPORTSAPI_MATCHES_OFFICIAL; HIGHLIGHTLY_DATE_AND_TIME_CONFLICT"
+    }
+  ],
+  "decision": {
+    "datasportsapi_official_schedule_sample": "4/4 ordered pairings and exact kickoff instants match the official Lega B calendar after Europe/Rome conversion.",
+    "highlightly_official_schedule_sample": "0/4 exact dates; all four observations place the fixtures on 28 November rather than the official 29 November.",
+    "raw_observations_modified": false,
+    "canonical_promotion_authorized": false,
+    "source_wide_promotion_authorized": false,
+    "prediction_use_authorized": false,
+    "scope": "Four-match, one-round Serie B schedule adjudication only. This does not qualify either provider across other competitions or dates."
+  }
+}
