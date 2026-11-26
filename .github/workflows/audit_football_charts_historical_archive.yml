@@ -101,5 +101,7 @@ jobs:
           git -C diagnostics-reports config user.name "github-actions[bot]"
           git -C diagnostics-reports config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git -C diagnostics-reports add diagnostics/football-charts
-          git -C diagnostics-reports commit -m "diagnostics: publish Football Charts historical archive audit ${report_date}" || exit 0
-          git -C diagnostics-reports push origin HEAD:diagnostics-reports
+          if ! git -C diagnostics-reports diff --cached --quiet; then
+            git -C diagnostics-reports commit -m "diagnostics: publish Football Charts historical archive audit ${report_date}"
+            git -C diagnostics-reports push origin HEAD:diagnostics-reports
+          fi
