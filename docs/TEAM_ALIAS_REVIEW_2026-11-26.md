@@ -1,64 +1,55 @@
-# Season-scoped provider team-alias review — 26 November 2026
+# Season-scoped provider team-alias review — 27 November 2026
 
 ## Decision
 
-The 2026/27 season-scoped register now covers **96 official event contexts across 16 active target competitions**, with **281 unique provider-team aliases**.
+The 2026/27 season-scoped register now covers **110 official event contexts across 16 active target competitions**, with **343 unique provider-team aliases** and **218 provider observations**.
 
 | Provider | Verified provider-team aliases |
 |---|---:|
-| DataSportsAPI | 117 |
-| Highlightly | 86 |
-| football-data.org | 78 |
-| **Total** | **281** |
+| DataSportsAPI | 145 |
+| Highlightly | 92 |
+| football-data.org | 106 |
+| **Total** | **343** |
 
-The register retains **187 provider observations**. The four official fixture audit files contain 186 observations; the register also preserves one legacy provider observation from the earlier five-event review.
+The register's 218 provider observations comprise the 187 observations in the first four official fixture audits plus 31 observations in the fifth audit.
 
-The 96 event contexts comprise:
+The 110 event contexts comprise:
 - Original official sample: 30 fixtures across five competitions.
 - Second sample: 30 fixtures across five additional competitions.
 - Third sample: 30 fixtures across five additional competitions.
 - Türkiye Süper Lig supplement: six fixtures.
+- Final candidate-resolution sample: 14 fixtures across six competitions.
 
 The 16 covered competitions are Premier League, Championship, Bundesliga, Serie A, La Liga, 2. Bundesliga, Segunda División, Ligue 1, Scottish Premiership, Primeira Liga, Serie B, UEFA Europa League, UEFA Conference League, Eredivisie, Saudi Pro League and Süper Lig (Türkiye).
 
 ## Manual candidate review
 
-The offline reconciliation candidate generator surfaced 68 possible cross-provider name-variant pairs. The review was reassessed on 27 November against the expanded 96-event official register. A pair is confirmed only when both provider-native event IDs appear in the same official event context, with the same target competition and exact UTC kickoff.
+The offline reconciliation candidate generator surfaced 68 possible cross-provider name-variant pairs. All 68 now have official event context across **51 unique fixture contexts**.
 
-- **51 pairs** have matching official context, across 37 unique fixture contexts. These are accepted only for the season-scoped alias register.
-- **17 pairs** still lack matching official event evidence:
-  - Bundesliga: 1
-  - Championship: 9
-  - La Liga: 1
-  - Ligue 1: 1
-  - Premier League: 4
-  - Serie A: 1
+Confirmation requires both provider-native event IDs to appear in the same official event-register entry, with the same target competition and exact UTC kickoff. Similarity scores alone are never sufficient.
 
-The 25 newly confirmed pairs were not newly collected. They were already represented in the four official fixture audits and the 96-event alias register; the earlier candidate-review summary had not been refreshed after those audit expansions. No additional provider requests were made.
+The final 17 pairs were confirmed using 14 additional official fixture contexts across Bundesliga, Championship, La Liga, Ligue 1, Premier League and Serie A. The fifth audit contains 31 provider observations with raw-response provenance and zero kickoff conflicts.
 
-The full pair-level classification, similarity signals, provider event IDs, official event indexes and source URLs are in [the manual alias candidate review JSON](../data/identity/manual_alias_candidate_review_2026-11-26.json). No candidate was automatically linked or merged. The 17 pending pairs remain unlinked.
+- **68/68 pairs** have matching official context for this season-scoped evidence register.
+- **0 pairs** remain pending official event evidence.
+- **0 automatic links or merges** were created.
+- **0 canonical team IDs** were assigned.
+
+The complete pair-level decisions, provider event IDs, official event indexes and source URLs are in [the manual alias candidate review JSON](../data/identity/manual_alias_candidate_review_2026-11-26.json).
+
 ## Official event evidence
 
-The register's event indexes point to four immutable audit records:
+The register's event indexes point to five immutable audit records:
 
 1. [Original official fixture audit](../data/verification/official_fixture_audit_2026-11-26.json) — Premier League, Championship, Bundesliga, Serie A and La Liga.
 2. [Official fixture audit expansion](../data/verification/official_fixture_audit_expansion_2026-11-26.json) — 2. Bundesliga, Segunda División, Ligue 1, Scottish Premiership and Primeira Liga.
 3. [Official fixture audit expansion 2](../data/verification/official_fixture_audit_expansion_2_2026-11-26.json) — Serie B, UEFA Europa League, UEFA Conference League, Eredivisie and Saudi Pro League.
 4. [Türkiye Süper Lig official fixture audit](../data/verification/official_fixture_audit_turkey_2026-11-26.json) — six TFF Matchweek 13 fixtures.
-
-Official publishers include:
-- [Premier League](https://www.premierleague.com/en/news/4725574) and [EFL](https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/)
-- [DFL / Bundesliga](https://products.bundesliga.com/fixtures) and [DFB Datencenter](https://datencenter.dfb.de/datencenter/2-bundesliga/2026-2027/13)
-- [Lega Serie A](https://en.legaseriea.it/serie-a/news/the-referees-for-the-13th-round-x6016) and [Lega B](https://www.legab.it/seriebkt/calendario)
-- [LALIGA](https://www.laliga.com/en-GB/laliga-easports) and [LALIGA Hypermotion](https://www.laliga.com/donde-ver-laliga-hypermotion)
-- [Ligue 1 / LFP](https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027)
-- [SPFL](https://spfl.co.uk/league/premiership) and [Liga Portugal](https://www.ligaportugal.pt/noticias/28531/horarios-definidos-ate-a-12.a-jornada)
-- [UEFA Europa League](https://www.uefa.com/uefaeuropaleague/news/02a8-2174cafa5bb6-82bbc20c9b92-1000--2026-27-uefa-europa-league-all-the-league-phase-fixtures-and-re/) and [UEFA Conference League](https://www.uefa.com/uefaconferenceleague/news/02a8-2174cb200f25-b94693ddff4e-1000--2026-27-conference-league-all-the-league-phase-fixtures/)
-- [KNVB](https://www.knvb.nl/competities/eredivisie/programma), [Saudi Pro League](https://www.spl.com.sa/en/fixtures-results) and [TFF](https://www.tff.org/default.aspx?ftxtID=2966&pageID=600)
+5. [Final candidate-resolution fixture audit](../data/verification/official_fixture_audit_expansion_3_2026-11-27.json) — 14 fixtures across Bundesliga, Championship, La Liga, Ligue 1, Premier League and Serie A; 31 provider observations; zero kickoff conflicts.
 
 ## Region-qualified scope
 
-The register now stores an explicit region for every competition. In particular, Süper Lig is scoped to Türkiye and is not conflated with similarly named amateur or lower-division competitions. UEFA competitions are scoped to Europe; the domestic leagues retain their respective country/region.
+The register stores an explicit region for every competition. Süper Lig is scoped to Türkiye; UEFA competitions are scoped to Europe; domestic competitions retain their country/region.
 
 Each alias record retains provider-native team ID, provider name, provider event ID, target competition, region, exact UTC kickoff, official fixture index, official source URL and supporting audit path.
 
@@ -72,7 +63,7 @@ Each alias record retains provider-native team ID, provider name, provider event
 - Raw source rows and hashes remain unchanged.
 - Official fixture agreement does not establish independent provider upstream lineage.
 - No canonical team IDs, automatic alias linking, prediction readiness or source promotion is authorized.
-- The 42 unreviewed candidate pairs remain unlinked.
+- All 68 candidate pairs are confirmed only for this season-scoped evidence register; no operational linking has been enabled.
 
 ## Capture-window status
 
@@ -80,6 +71,6 @@ The official activity review accounts for all 20 target competitions. Sixteen ha
 
 ## Evidence basis
 
-All fixture audits use the retained region-qualified provider artifact generated at 2026-11-26T18:45:33.249062Z: [GitHub Actions run #45877780398](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/45877780398), artifact ID 15145726727. The JSON audits preserve the artifact SHA-256, provider-native IDs, raw response manifests, source URLs, retrieval timestamps and response hashes. No new provider calls were made for this alias-register expansion.
+The first four audits use the retained region-qualified provider artifact generated at 2026-11-26T18:45:33.249062Z: [GitHub Actions run #45877780398](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/45877780398), artifact ID 15145726727. The fifth audit uses the same retained artifact and records the selected raw response files, URLs, retrieval timestamps and SHA-256 hashes in its own manifest. No new provider requests were made for the fifth audit.
 
 Machine-readable register: [data/identity/team_aliases_2026-27.json](../data/identity/team_aliases_2026-27.json).
