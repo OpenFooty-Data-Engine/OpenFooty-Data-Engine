@@ -1,8 +1,6 @@
 from __future__ import annotations
 
 from openfooty.espn_uefa_secondary_probe import _kickoff_utc, _team_key, audit_payloads
-from pathlib import Path
-import json
 
 
 def _event(event_id: str, home: str, away: str, kickoff: str) -> dict:
