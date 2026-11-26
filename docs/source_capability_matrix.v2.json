@@ -2,7 +2,7 @@
   "schema_version": 2,
   "milestone": "P1",
   "title": "OpenFooty source capability and activity permission matrix v2",
-  "generated_at_utc": "2026-11-26T18:49:07Z",
+  "generated_at_utc": "2026-11-26",
   "baseline_ref": "main",
   "baseline_commit": "16c9b9a32e6c19f4f2503a0ca84bdff7d3b882e6",
   "purpose": "Separate advertised capabilities from observed evidence, implementation state, access restrictions, freshness, provenance and record-level quality. Public accessibility = blanket permission for intended private internal project use; source switches gate network retrieval only, while lifecycle labels and model_readiness are informational.",
@@ -4858,58 +4858,60 @@
     "production_ingestion_or_model_use": false,
     "artifact_reconciliation_and_20_competition_activity_matrix": "PASS: integrated into qualification workflow; generated in run #45878728295 and uploaded in artifact #15146496505."
   },
-  "latest_quota_limited_snapshot": {
-    "workflow_run_id": 45878728295,
-    "artifact_id": 15146496505,
-    "generated_at_utc": "2026-11-26T18:49:07.279216Z",
-    "workflow_conclusion": "success",
-    "total_raw_observations": 1231,
-    "future_target_observations": 119,
-    "provider_future_target_observations": {
-      "datasportsapi": 30,
-      "highlightly": 0,
-      "football_data": 89
+  "reconciliation_evidence": {
+    "latest_quota_limited_snapshot": {
+      "workflow_run_id": 45878728295,
+      "artifact_id": 15146496505,
+      "generated_at_utc": "2026-11-26T18:49:07.279216Z",
+      "workflow_conclusion": "success",
+      "total_raw_observations": 1231,
+      "future_target_observations": 119,
+      "provider_future_target_observations": {
+        "datasportsapi": 30,
+        "highlightly": 0,
+        "football_data": 89
+      },
+      "provider_requests_attempted": {
+        "datasportsapi": 11,
+        "highlightly": 1,
+        "football_data": 3
+      },
+      "stop_reasons": {
+        "datasportsapi": "STOPPED_HTTP_429_NO_RETRY",
+        "highlightly": "STOPPED_HTTP_429_NO_RETRY",
+        "football_data": "CAPTURED"
+      },
+      "automated_reconciliation": {
+        "status": "SUCCESS",
+        "selected_identity_time_valid_observations": 119,
+        "exact_identity_groups": 119,
+        "exact_cross_provider_match_groups": 0,
+        "kickoff_conflict_groups": 0,
+        "source_only_groups": 119,
+        "interpretation": "Highlightly returned zero observations after HTTP 429 and DataSportsAPI stopped after 11 requests due HTTP 429. Zero shared groups in this quota-limited run must not be interpreted as evidence that providers disagree."
+      },
+      "activity_matrix_future_competitions_observed": 13,
+      "all_observations_quarantine_only": true
     },
-    "provider_requests_attempted": {
-      "datasportsapi": 11,
-      "highlightly": 1,
-      "football_data": 3
-    },
-    "stop_reasons": {
-      "datasportsapi": "STOPPED_HTTP_429_NO_RETRY",
-      "highlightly": "STOPPED_HTTP_429_NO_RETRY",
-      "football_data": "CAPTURED"
-    },
-    "automated_reconciliation": {
-      "status": "SUCCESS",
-      "selected_identity_time_valid_observations": 119,
-      "exact_identity_groups": 119,
-      "exact_cross_provider_match_groups": 0,
-      "kickoff_conflict_groups": 0,
-      "source_only_groups": 119,
-      "interpretation": "Highlightly returned zero observations after HTTP 429 and DataSportsAPI stopped after 11 requests due HTTP 429. Zero shared groups in this quota-limited run must not be interpreted as evidence that providers disagree."
-    },
-    "activity_matrix_future_competitions_observed": 13,
-    "all_observations_quarantine_only": true
-  },
-  "region_qualified_reconciliation_snapshot": {
-    "workflow_run_id": 45877780398,
-    "artifact_id": 15145726727,
-    "qualification_generated_at_utc": "2026-11-26T18:45:33.249062Z",
-    "future_target_observations": {
-      "datasportsapi": 115,
-      "highlightly": 64,
-      "football_data": 89
-    },
-    "total_future_target_observations": 268,
-    "exact_ordered_identity_groups": 236,
-    "exact_cross_provider_match_groups": 26,
-    "shared_by_two_providers": 24,
-    "shared_by_three_providers": 2,
-    "kickoff_conflict_groups": 4,
-    "source_only_groups": 206,
-    "method": "Manual offline exact-key pass over retained region-qualified observations: target competition, target season, ordered team names after Unicode/punctuation normalization and exact UTC kickoff; no alias inference or tolerance.",
-    "qualification": "PROVISIONAL_RECONCILIATION_NOT_OFFICIAL_VERIFICATION",
-    "note": "Four Serie B kickoff conflicts were subsequently checked against the official Lega B calendar; see diagnostics/serie_b_matchday14_kickoff_adjudication_2026-11-26.json. The raw conflicts remain preserved."
+    "region_qualified_reconciliation_snapshot": {
+      "workflow_run_id": 45877780398,
+      "artifact_id": 15145726727,
+      "qualification_generated_at_utc": "2026-11-26T18:45:33.249062Z",
+      "future_target_observations": {
+        "datasportsapi": 115,
+        "highlightly": 64,
+        "football_data": 89
+      },
+      "total_future_target_observations": 268,
+      "exact_ordered_identity_groups": 236,
+      "exact_cross_provider_match_groups": 26,
+      "shared_by_two_providers": 24,
+      "shared_by_three_providers": 2,
+      "kickoff_conflict_groups": 4,
+      "source_only_groups": 206,
+      "method": "Manual offline exact-key pass over retained region-qualified observations: target competition, target season, ordered team names after Unicode/punctuation normalization and exact UTC kickoff; no alias inference or tolerance.",
+      "qualification": "PROVISIONAL_RECONCILIATION_NOT_OFFICIAL_VERIFICATION",
+      "note": "Four Serie B kickoff conflicts were subsequently checked against the official Lega B calendar; see diagnostics/serie_b_matchday14_kickoff_adjudication_2026-11-26.json. The raw conflicts remain preserved."
+    }
   }
 }
