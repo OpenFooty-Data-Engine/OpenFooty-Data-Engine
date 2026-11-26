@@ -5,29 +5,53 @@
 - Publisher: Football Charts / Damir Devetak.
 - Dataset: *Football Match Results and Goal Timing*, release 2026.10.
 - Immutable dataset revision: `58fb2c95c88635843e68639cad13d20d6f4b315d`.
-- Source file: `football_charts_matches.csv` (published as a 9.8 MB UTF-8 CSV).
-- Coverage described by the dataset card: 76,991 completed matches, 92 leagues, 42 countries, 2023-02-17 through 2026-07-05.
+- Source file: `football_charts_matches.csv` (9,800,279 bytes; SHA-256 `08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10`).
+- Actual file: 76,991 completed matches, 92 leagues, 42 countries, seven season labels, 2023-02-17 through 2026-07-05.
+- The pinned README says "93 leagues" in its opening paragraph and "92 leagues" in its contents section; the CSV contains 92.
 - Licence: CC BY 4.0. Required attribution: **Data by football-charts.com**.
 - Fields: league/country/season, UTC kickoff/date, home/away teams, half-time/full-time scores, numeric goals/result, first-goal minute and all goal minutes.
 
-## Intended use
+## Target coverage
 
-Historical results backfill and independent cross-check only. The dataset is a static snapshot and cannot supply 2026/27 current-season fixtures/results. It is not a player, lineup, xG, event-timeline or tracking source.
+The exact country/league-name audit maps **14 of 20** target competitions and 13,810 match rows:
 
-The first retrieval is stored in the private `source-archive` branch and audited into a dated report on `diagnostics-reports`. It remains quarantined until the score/identity audit, exact 20-competition coverage mapping and stratified official-result validation are reviewed. No canonical ingestion, feature promotion, training or prediction is enabled by the collector.
+- Present: Premier League, Championship, La Liga, Bundesliga, 2. Bundesliga, Serie A, Serie B, Ligue 1, Ligue 2, Eredivisie, Primeira Liga, Scottish Premiership, Süper Lig and Saudi Pro League.
+- Absent: Segunda División, UEFA Champions League, UEFA Europa League, UEFA Conference League, FIFA World Cup and Africa Cup of Nations.
+- Primeira Liga has 2025/26 only in this snapshot; the other mapped competitions have three season labels (2023/24–2025/26).
+- The snapshot is historical only and cannot supply 2026/27 current-season fixtures/results.
 
-## Known limitations
+## First integrity findings
 
-- Goal-time fields are missing on a material minority of rows; blank does not mean goalless.
-- The dataset card reports 83 rows with goal-minute-count/FT-score disagreement in release 2026.10.
-- Stoppage-time goals use continuous minute numbering (e.g. 47, not 45+2); half-time score is authoritative for half boundaries.
-- Play-off ties decided after extra time or penalties are excluded.
-- Publisher describes an independent daily pipeline compiled from public match reports and daily score-agreement checks, but does not expose exact upstream match-report lineage for every row.
+The whole 92-league file has two duplicate-key groups, both outside the 20 target competitions:
+
+1. An exact duplicate of Bourg-en-Bresse vs Le Puy-en-Velay in France National (2025/26).
+2. A conflicting duplicate for Werder Bremen II vs Hamburger SV II in Regionalliga North (2025/26): one row says 1–1 and another says 2–1.
+
+The target-only subset has no duplicate-key groups, no row-level score conflicts and no missing kickoff UTC values. It has 10 missing half-time scores. This target-subset result is not an official-source validation and does not qualify the source for canonical ingestion.
+
+Goal-time audit findings for the whole file:
+
+- 5,842 blank goal-time lists, including 57 rows where the full-time score records goals.
+- Seven `Not found` sentinels, all on rows with goals.
+- 71,142 parseable goal-time lists.
+- 78 parseable goal-time-count/full-time-score mismatches.
+- 62 rows where `first_goal_time` differs from the minimum of `all_goal_times`.
+- Five rows have missing/invalid kickoff UTC; zero kickoff-date mismatches; 85 rows lack half-time scores.
+
+For the 13,810 target-competition rows, the audit finds six parseable goal-time-count mismatches, seven blank goal-time lists despite goals, 13 first-goal-time/minimum-list mismatches and ten missing half-time scores. Goal-time fields are not eligible for model features.
+
+The pinned dataset card claims 71,149 rows carry goal minutes and 83 count mismatches. The actual file contains 71,142 parseable lists plus seven `Not found` sentinels, and the strict audit finds 78 parseable count mismatches. The difference from the published claims remains unresolved; the audit does not force the observed counts to match the card.
+
+## Intended use and qualification boundary
+
+Historical results backfill and independent cross-check only. The source may be a useful results candidate for the 14 covered target competitions after stratified official-result validation and source-lineage review. Do not use the goal-time fields. Keep the duplicate/conflicting rows preserved in raw quarantine; do not silently deduplicate or choose a score.
+
+The first raw retrieval and source README are stored in the private `source-archive` branch. Dated JSON/Markdown audits are published to `diagnostics-reports`. The corrected audit distinguishes whole-file integrity from target-subset integrity. The source remains quarantined: no canonical ingestion, feature promotion, training or prediction is enabled.
 
 ## Audit rules
 
-- Preserve the exact downloaded bytes and SHA-256.
-- Validate CSV schema, match identity keys, numeric score fields, result codes, kickoff UTC/date agreement, duplicate keys and missingness.
-- Keep goal-time integrity separate from score integrity; never impute missing goal times.
-- Report exact target competition coverage; do not infer a missing competition from a similar name.
+- Preserve exact downloaded bytes, pinned source revision, source README and SHA-256.
+- Validate schema, match identity, duplicate groups, conflicting duplicate scores, score/result consistency, kickoff UTC/date agreement and missingness.
+- Keep blank and `Not found` goal-time values distinct; never impute missing times.
+- Report exact target coverage and target-only quality; do not infer a missing competition from a similar name.
 - Do not use this snapshot to reconstruct the frozen 2026/27 139/102 comparison baseline.
