@@ -487,8 +487,6 @@ def probe_fixtures(
             "scheduled_fixtures": scheduled_fixtures,
             "fixtures_within_7_calendar_days": within_7_days,
             "fixtures_within_30_calendar_days": within_30_days,
-            "peak_single_day_count": peak_single_day_count,
-            "per_day_counts_next_7": seven_day_counts,
             "per_day_counts": dict(sorted(per_day_counts.items())),
             "per_day_counts_next_7": seven_day_counts,
             "peak_single_day_count": peak_single_day_count,
