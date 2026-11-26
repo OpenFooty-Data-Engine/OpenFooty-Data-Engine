@@ -166,3 +166,19 @@ Sources:
 - The 241-row roster-alias report remains exploratory; it does not replace the frozen 139/102 baseline.
 - Understat/xGTables is a historical candidate only, not a current-season source.
 - No source promotion, canonical ingestion, feature activation, model-weight change, scoring, training or prediction behavior changed.
+
+
+## Official completed-result verification — strengthened evidence
+
+The permanent row-level audit `diagnostics/official_completed_result_sample_validation_2026-11-26.json` provides the primary independent official-score sample for Issue #712:
+
+- Premier League: 3/3 exact ordered pairings and full-time scores.
+- Bundesliga: 7/7.
+- Ligue 1: 7/7.
+- Primeira Liga: 8/8.
+- La Liga: 10/10.
+- **Total: 35/35 exact score agreements; zero mismatches and zero missing rows in this selected sample.**
+
+This 35-match sample supersedes the later one-row-per-competition five-match spot-check as the primary official-results validation evidence. It is not a statistical estimate for the full datasets and does not resolve the 102 unmatched OpenFootball rows or establish complete upstream lineage.
+
+Issue #712 now links this existing permanent evidence. The frozen 139/102 baseline and the exploratory 241-row alias report remain unchanged; the original 139-row membership and exact alias dictionary are still not reconstructed.
