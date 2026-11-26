@@ -63,6 +63,8 @@ def audit_dataset(
     missing_shot_keys = 0
     duplicate_fixture_ids = 0
     duplicate_fixture_keys = 0
+    missing_fixture_ids = 0
+    missing_fixture_keys = 0
     fixtures_without_shot_map = 0
     count_mismatched_leagues = []
     league_details: dict[str, Any] = {}
@@ -134,8 +136,11 @@ def audit_dataset(
         ]
         fixture_ids = set(fixture_ids_all)
         fixture_ids.discard("")
+        missing_fixture_ids += sum(1 for value in fixture_ids_all if not value)
         duplicate_fixture_ids += sum(
-            count - 1 for count in Counter(fixture_ids_all).values() if count > 1
+            count - 1
+            for count in Counter(value for value in fixture_ids_all if value).values()
+            if count > 1
         )
         fixture_keys = [
             (
@@ -145,9 +150,11 @@ def audit_dataset(
             )
             for row in fixtures
         ]
+        missing_fixture_keys += sum(1 for key in fixture_keys if not all(key))
         duplicate_fixture_keys += sum(
-            count - 1 for count in Counter(fixture_keys).values()
-            if count > 1 and all(fixture_keys[0])
+            count - 1
+            for key, count in Counter(fixture_keys).items()
+            if count > 1 and all(key)
         )
 
         shot_keys = [
@@ -210,6 +217,8 @@ def audit_dataset(
         and missing_shot_keys == 0
         and duplicate_fixture_ids == 0
         and duplicate_fixture_keys == 0
+        and missing_fixture_ids == 0
+        and missing_fixture_keys == 0
         and fixture_rows > 0
         and shot_rows > 0
     )
@@ -238,6 +247,8 @@ def audit_dataset(
             "missing_shot_keys": missing_shot_keys,
             "duplicate_fixture_ids": duplicate_fixture_ids,
             "duplicate_fixture_keys": duplicate_fixture_keys,
+            "missing_fixture_ids": missing_fixture_ids,
+            "missing_fixture_keys": missing_fixture_keys,
             "fixtures_without_shot_map": fixtures_without_shot_map,
             "count_mismatched_leagues": count_mismatched_leagues,
             "file_hashes_and_sizes_valid": file_hashes_and_sizes_valid,
