@@ -433,8 +433,17 @@ def qualify_football_data(out, targets, opener=urlopen):
                 records.extend(window_records)
                 count = (match_payload.get("resultSet") or {}).get("count")
                 truncated[label] = isinstance(count, int) and count > len(window_records)
-    return finish(c, records, targets,
-                  catalogue_competition_count=len(catalogue),
+    response_names = {entry["name"] for entry in c.responses}
+    requests_by_window = {
+        "catalogue": int("football_data_competitions" in response_names),
+        "upcoming": int("football_data_matches_upcoming" in response_names),
+        "recent": int("football_data_matches_recent" in response_names),
+    }
+    return finish(
+        c, records, targets,
+        requests_by_window=requests_by_window,
+        request_allocation=REQUEST_ALLOCATION["football_data"],
+        catalogue_competition_count=len(catalogue),
                   mapped_target_competitions=sorted({
                       target_for_competition(x.get("name"), targets,
                                              country=(x.get("area") or {}).get("name"))
