@@ -3,7 +3,8 @@ from datetime import datetime, timedelta, timezone
 
 from openfooty.free_tier_provider_qualification import (
     date_window, football_data_date_windows, load_target_definitions,
-    REQUEST_ALLOCATION, normalize_fixture, parse_utc, provider_date_windows,
+    REQUEST_ALLOCATION, classify_observation_window, has_complete_score_pair,
+    lifecycle_evidence_key, normalize_fixture, parse_utc, provider_date_windows,
     qualify_datasportsapi, qualify_highlightly, target_for_competition,
 )
 
@@ -171,3 +172,37 @@ def test_highlightly_uses_reserved_recent_window_without_live_requests(
     assert result["requests_by_window"] == {"upcoming": 8, "recent": 7}
     assert result["requests_attempted"] == 15
     assert len(calls) == 15
+
+def test_recent_score_pair_diagnostics_do_not_infer_finality():
+    today = datetime(2026, 11, 27).date()
+    completed = {
+        "kickoff_utc": "2026-11-26T19:00:00Z",
+        "home_score": 2,
+        "away_score": 1,
+        "lifecycle_raw": "FINISHED",
+        "identity_valid": True,
+        "time_valid": True,
+    }
+    scheduled_with_score = {
+        "kickoff_utc": "2026-11-28T19:00:00Z",
+        "home_score": 0,
+        "away_score": 0,
+        "lifecycle_raw": "SCHEDULED",
+        "identity_valid": True,
+        "time_valid": True,
+    }
+    missing_score = {
+        "kickoff_utc": "2026-11-26T20:00:00Z",
+        "home_score": None,
+        "away_score": None,
+        "lifecycle_raw": {"state": "unknown"},
+    }
+
+    assert classify_observation_window(completed, today) == "recent"
+    assert classify_observation_window(scheduled_with_score, today) == "upcoming"
+    assert classify_observation_window(missing_score, today) == "recent"
+    assert has_complete_score_pair(completed) is True
+    assert has_complete_score_pair(scheduled_with_score) is True
+    assert has_complete_score_pair(missing_score) is False
+    assert lifecycle_evidence_key(completed) == '"FINISHED"'
+    assert lifecycle_evidence_key(missing_score) == '{"state": "unknown"}'

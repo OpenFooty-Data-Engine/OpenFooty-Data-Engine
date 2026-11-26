@@ -165,6 +165,29 @@ def normalize_fixture(provider, row):
     }
 
 
+def classify_observation_window(record, today):
+    """Classify by UTC kickoff date only; never infer lifecycle from score presence."""
+    kickoff = record.get("kickoff_utc")
+    if not kickoff:
+        return "invalid_time"
+    day = datetime.fromisoformat(kickoff.replace("Z", "+00:00")).date()
+    if today - timedelta(days=PAST_DAYS) <= day < today:
+        return "recent"
+    if today <= day <= today + timedelta(days=FUTURE_DAYS):
+        return "upcoming"
+    return "outside_window"
+
+
+def has_complete_score_pair(record):
+    """Return whether both score fields are present; this does not imply a final result."""
+    return record.get("home_score") is not None and record.get("away_score") is not None
+
+
+def lifecycle_evidence_key(record):
+    """Serialize provider-native lifecycle evidence without interpreting it."""
+    return json.dumps(record.get("lifecycle_raw"), sort_keys=True, ensure_ascii=False)
+
+
 def safe_headers(headers):
     allowed = {"content-type", "date", "retry-after", "x-ratelimit-requests-limit",
                "x-ratelimit-requests-remaining", "x-requestsavailable",
@@ -469,8 +492,32 @@ def main():
         "football_data": qualify_football_data(out, targets),
     }
     records = [r for p in providers.values() for r in p.get("records", [])]
+    today = datetime.now(timezone.utc).date()
     daily = Counter(r["kickoff_utc"][:10] for r in records
                     if r.get("kickoff_utc") and r.get("identity_valid") and r.get("time_valid"))
+    window_counts = {}
+    score_pair_counts = {}
+    recent_competitions = {}
+    lifecycle_evidence = {}
+    for provider_name in providers:
+        provider_rows = [r for r in records if r.get("provider") == provider_name]
+        by_window = Counter(classify_observation_window(r, today) for r in provider_rows)
+        window_counts[provider_name] = dict(sorted(by_window.items()))
+        recent_rows = [r for r in provider_rows
+                       if classify_observation_window(r, today) == "recent"]
+        score_pair_counts[provider_name] = {
+            "recent": sum(has_complete_score_pair(r) for r in recent_rows),
+            "recent_identity_and_time_valid": sum(
+                has_complete_score_pair(r) and r.get("identity_valid") and r.get("time_valid")
+                for r in recent_rows
+            ),
+        }
+        recent_competitions[provider_name] = sorted({
+            r["target_competition"] for r in recent_rows if r.get("target_competition")
+        })
+        lifecycle_evidence[provider_name] = dict(sorted(Counter(
+            lifecycle_evidence_key(r) for r in recent_rows
+        ).items()))
     report = {
         "report_version": "1",
         "generated_at_utc": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
@@ -480,6 +527,11 @@ def main():
             "provider_requests_attempted": {k: v.get("requests_attempted", 0) for k, v in providers.items()},
             "quarantine_observations": len(records),
             "identity_and_time_valid_observations": sum(bool(r.get("identity_valid") and r.get("time_valid")) for r in records),
+            "observations_by_provider_and_window": window_counts,
+            "recent_score_pair_observations_by_provider": score_pair_counts,
+            "recent_target_competitions_by_provider": recent_competitions,
+            "recent_provider_lifecycle_evidence_counts": lifecycle_evidence,
+            "score_pair_warning": "A present score pair is not proof of a completed/final result; inspect provider-native lifecycle evidence and independently verify official results.",
             "provisional_union_by_utc_date": dict(sorted(daily.items())),
             "decision": "QUARANTINE_ONLY_NOT_PROMOTED",
             "model_changes": False,
@@ -496,7 +548,8 @@ def main():
         f"- Identity/time-valid observations: {report['summary']['identity_and_time_valid_observations']}",
         "- Decision: **QUARANTINE_ONLY_NOT_PROMOTED**",
         "- No canonical ingestion, model activation, training or prediction changes.",
-        "- Request allocation: DataSportsAPI 30 upcoming / 15 recent; Highlightly 30 upcoming / 15 recent; football-data.org 1 catalogue + 1 upcoming + 1 recent.", "",
+        "- Request allocation: DataSportsAPI 30 upcoming / 15 recent; Highlightly 30 upcoming / 15 recent; football-data.org 1 catalogue + 1 upcoming + 1 recent.",
+        "- Recent score-pair counts indicate field presence only, not finality or score accuracy.", "",
         "| Provider | Status | Requests | Records | Unique IDs | Identity valid | Time valid | Target comps |",
         "|---|---|---:|---:|---:|---:|---:|---:|",
     ]
