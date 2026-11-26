@@ -36,16 +36,32 @@ jobs:
       - name: Install project
         run: python -m pip install -e .
 
-      - name: Download previous successful quarantine snapshot
+      - name: Download previous compatible scheduled quarantine snapshot
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mkdir -p data/quarantine/espn/previous
-          PREVIOUS_RUN_ID="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/layer4-espn-fixture-quarantine.yml/runs?branch=main&status=success&per_page=10" --jq '.workflow_runs[0].id // empty')"
+          PREVIOUS_RUN_ID="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/layer4-espn-fixture-quarantine.yml/runs?branch=main&status=success&per_page=20" --jq '[.workflow_runs[] | select(.event == "schedule")][0].id // empty' || true)"
           if [ -n "$PREVIOUS_RUN_ID" ]; then
-            gh run download "$PREVIOUS_RUN_ID" --name "espn-layer4-fixtures-$PREVIOUS_RUN_ID" --dir data/quarantine/espn/previous || true
+            PREVIOUS_ARTIFACT_NAME="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$PREVIOUS_RUN_ID/artifacts?per_page=100" --jq '[.artifacts[] | select(.name | startswith("espn-layer4-fixtures-"))] | sort_by(.created_at) | last | .name // empty' || true)"
+            if [ -n "$PREVIOUS_ARTIFACT_NAME" ]; then
+              if gh run download "$PREVIOUS_RUN_ID" --name "$PREVIOUS_ARTIFACT_NAME" --dir data/quarantine/espn/previous; then
+                if [ -f data/quarantine/espn/previous/espn_fixtures.json ]; then
+                  echo "Previous scheduled snapshot retrieved: run $PREVIOUS_RUN_ID, artifact $PREVIOUS_ARTIFACT_NAME"
+                else
+                  echo "::warning::Previous artifact did not contain espn_fixtures.json; this run will establish a new baseline."
+                  rm -f data/quarantine/espn/previous/espn_fixtures.json
+                fi
+              else
+                echo "::warning::Previous ESPN artifact download failed; this run will establish a new baseline."
+                rm -f data/quarantine/espn/previous/espn_fixtures.json
+              fi
+            else
+              echo "::warning::No attempt-suffixed ESPN fixture artifact found for run $PREVIOUS_RUN_ID; this run will establish a new baseline."
+            fi
+          else
+            echo "::notice::No previous successful scheduled ESPN run was found; this run will establish a new baseline."
           fi
-
       - name: Collect qualified ESPN fixtures to quarantine
         id: collect
         env:
@@ -109,6 +125,15 @@ jobs:
               ),
               "report_file": "espn_fixtures.json",
               "generated_at_utc": report.get("generated_at_utc"),
+              "snapshot_diff": {
+                  "baseline": diff.get("baseline", False),
+                  "baseline_established": diff.get("baseline_established", False),
+                  "comparison_performed": diff.get("comparison_performed", False),
+                  "baseline_reason": diff.get("baseline_reason"),
+                  "previous_competition_slugs": diff.get("previous_competition_slugs", []),
+                  "current_competition_slugs": diff.get("current_competition_slugs", []),
+                  "counts": diff.get("counts"),
+              },
           }
           output_dir = report_path.parent
           (output_dir / "espn_workflow_run.json").write_text(
@@ -130,8 +155,11 @@ jobs:
               f"- Requests: {report.get('request_count')}",
               f"- Fixtures: {report.get('fixture_count')}",
               f"- Unique provider event IDs: {report.get('unique_source_event_ids')}",
-              f"- Snapshot baseline: `{diff.get('baseline')}`",
-              f"- Snapshot changes: `{json.dumps(diff.get('counts', {}), sort_keys=True)}`",
+              f"- Snapshot baseline available: `{diff.get('baseline', False)}`",
+              f"- Snapshot baseline established this run: `{diff.get('baseline_established', False)}`",
+              f"- Snapshot comparison performed: `{diff.get('comparison_performed', False)}`",
+              f"- Snapshot baseline reason: `{diff.get('baseline_reason')}`",
+              f"- Snapshot changes: `{json.dumps(diff.get('counts') or {}, sort_keys=True)}`",
               f"- Status counts: `{json.dumps(report.get('status_counts', {}), sort_keys=True)}`",
               "- Storage boundary: `quarantine_only`",
               "- Canonical ingestion, training and prediction use: **false**",
