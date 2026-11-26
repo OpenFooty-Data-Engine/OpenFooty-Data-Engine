@@ -1,7 +1,10 @@
-import json\nfrom datetime import datetime, timedelta, timezone\n
+import json
+from datetime import datetime, timedelta, timezone
+
 from openfooty.free_tier_provider_qualification import (
     date_window, football_data_date_windows, load_target_definitions,
-    REQUEST_ALLOCATION, normalize_fixture, parse_utc, provider_date_windows,\n    qualify_datasportsapi, qualify_highlightly, target_for_competition,
+    REQUEST_ALLOCATION, normalize_fixture, parse_utc, provider_date_windows,
+    qualify_datasportsapi, qualify_highlightly, target_for_competition,
 )
 
 TARGETS = load_target_definitions()
