@@ -135,6 +135,24 @@ def _walk_index_files(value: Any, path: tuple[str, ...] = ()):
         direct = _file_record(value)
         if direct:
             yield direct
+        elif value.casefold().endswith((".csv", ".zip", ".json")):
+            joined = "/".join(path + (value,))
+            league_slug = next(
+                (
+                    slug for slug in HISTORICAL_LEAGUES
+                    if re.search(rf"(?:^|[/_-]){re.escape(slug)}(?:$|[/_-])", joined)
+                ),
+                None,
+            )
+            year_match = re.search(r"(?<!\\d)(20\\d{2})(?!\\d)", joined)
+            if league_slug and year_match:
+                filename = Path(value).name
+                yield {
+                    "league_slug": league_slug,
+                    "start_year": year_match.group(1),
+                    "filename": filename,
+                    "url": f"{BASE_URL}/history/{league_slug}/{year_match.group(1)}/{filename}",
+                }
 
 
 def _parse_page(body: bytes) -> tuple[list[dict[str, str]], str]:
