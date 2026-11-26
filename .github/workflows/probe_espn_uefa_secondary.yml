@@ -57,6 +57,7 @@ jobs:
           cp data/quarantine/espn-uefa-secondary/uefa_europa_20261210.json source-archive/espn/uefa-secondary/2026-12-10/
           cp data/quarantine/espn-uefa-secondary/uefa_europa_conf_20261210.json source-archive/espn/uefa-secondary/2026-12-10/
           cp data/quarantine/espn-uefa-secondary/report.json source-archive/espn/uefa-secondary/2026-12-10/manifest.json
+          cp data/reference/uefa_secondary_2026-12-10.json source-archive/espn/uefa-secondary/2026-12-10/official-reference.json
           git -C source-archive config user.name "github-actions[bot]"
           git -C source-archive config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git -C source-archive add espn/uefa-secondary/2026-12-10
