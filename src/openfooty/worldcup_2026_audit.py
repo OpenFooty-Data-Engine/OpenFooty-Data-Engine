@@ -10,6 +10,8 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from .source_control import source_permission_snapshot
+
 REPOSITORY = "openfootball/worldcup"
 REVISION = "25260b1d629c74ade80b5724b0b7e21cd1104458"
 BASE = f"https://raw.githubusercontent.com/{REPOSITORY}/{REVISION}"
@@ -275,6 +277,7 @@ def audit_worldcup(
                 },
             ],
             "independence_note": "This is the OpenFootball source family. It is not independent corroboration for OpenFootball football.json or other OpenFootball regional repositories.",
+            "source_permissions": source_permission_snapshot("openfootball_worldcup_2026"),
         },
         "summary": {
             "matches_parsed": len(matches),
