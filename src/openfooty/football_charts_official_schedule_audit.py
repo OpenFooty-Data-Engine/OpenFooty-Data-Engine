@@ -37,6 +37,8 @@ GENERIC_TEAM_TOKENS = {
     "cp",
     "fc",
     "fsv",
+    "aj",
+    "losc",
     "m",
     "ogc",
     "ol",
@@ -56,7 +58,7 @@ GENERIC_TEAM_TOKENS = {
 # They are not a general team identity registry and are not used for the frozen
 # Open-Matchday/OpenFootball 139-row reconciliation.
 TEAM_ALIASES = {
-    "nott m forest": "nottingham",
+    "nott forest": "nottingham",
     "man utd": "manchester utd",
     "man city": "manchester city",
     "spurs": "tottenham",
@@ -82,7 +84,6 @@ TEAM_ALIASES = {
     "deportivo alaves": "alaves",
     "celta": "celta vigo",
     "borussia dortmund": "dortmund",
-    "tsg hoffenheim": "hoffenheim",
 }
 
 
