@@ -78,13 +78,19 @@ def test_exact_cross_provider_pairing_retains_row_level_provenance(tmp_path):
 
 def test_kickoff_difference_is_not_auto_rescheduled(tmp_path):
     artifact, targets = _artifact(tmp_path)
-    with zipfile.ZipFile(artifact, "a") as archive:
-        report = json.loads(archive.read("qualification_report.json"))
+    updated_artifact = tmp_path / "kickoff-conflict.zip"
+    with zipfile.ZipFile(artifact, "r") as source:
+        report = json.loads(source.read("qualification_report.json"))
         row = report["providers"]["highlightly"]["records"][0]
         row["kickoff_utc"] = "2026-11-28T18:00:00Z"
         row["kickoff_raw"] = row["kickoff_utc"]
-        archive.writestr("qualification_report.json", json.dumps(report))
-    result = reconcile_artifact(artifact, targets)
+        with zipfile.ZipFile(updated_artifact, "w") as destination:
+            for item in source.infolist():
+                if item.filename == "qualification_report.json":
+                    continue
+                destination.writestr(item, source.read(item.filename))
+            destination.writestr("qualification_report.json", json.dumps(report))
+    result = reconcile_artifact(updated_artifact, targets)
     assert result["kickoff_conflict_groups"] == 1
     assert result["cases"][0]["status"] == "KICKOFF_CONFLICT"
 
