@@ -440,8 +440,8 @@ def main():
                      f"{p.get('unique_event_ids', 0)} | {p.get('identity_valid_records', 0)} | "
                      f"{p.get('time_valid_records', 0)} | {p.get('target_competitions_observed_count', 0)} |")
     lines += ["", "Daily union is provisional, not deduplicated across provider IDs. Match exact competition, "
-              "home/away identity and UTC kickoff, then reconcile with official schedules before counting "
-              "toward the 90-fixture/day target.", "",
+              "home/away identity and UTC kickoff, then reconcile with official schedules before treating "
+              "records as corroborated fixtures.", "",
               "Raw response bodies are accompanied by SHA-256 hashes and retrieval timestamps. "
               "Authentication headers and secrets are not persisted."]
     (out / "qualification_report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
