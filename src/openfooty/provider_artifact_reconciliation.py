@@ -1,0 +1,294 @@
+"""Offline, provenance-preserving reconciliation of free-tier provider artifacts."""
+from __future__ import annotations
+import argparse
+import hashlib
+import json
+import re
+import tomllib
+import unicodedata
+import zipfile
+from collections import Counter, defaultdict
+from datetime import datetime, time, timedelta, timezone
+from pathlib import Path
+from typing import Any
+
+def name_key(value: object) -> str:
+    if not isinstance(value, str):
+        return ""
+    folded = unicodedata.normalize("NFKD", value.casefold())
+    unaccented = "".join(ch for ch in folded if not unicodedata.combining(ch))
+    return re.sub(r"[^a-z0-9]+", " ", unaccented).strip()
+
+def parse_utc(value: object) -> datetime | None:
+    if not isinstance(value, str) or not value.strip():
+        return None
+    try:
+        parsed = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if parsed.tzinfo is None or parsed.utcoffset() is None:
+        return None
+    return parsed.astimezone(timezone.utc)
+
+def _target_rows(path: Path) -> list[dict[str, str]]:
+    with path.open("rb") as handle:
+        config = tomllib.load(handle)
+    return [{
+        "competition_id": str(row["competition_id"]),
+        "name": str(row["name"]),
+        "region": str(row["region"]),
+        "layer4_fixture_status": str(row.get("layer4_fixture_status", "")),
+    } for row in config.get("competitions", [])]
+
+def _raw_rows(provider: str, payload: object) -> list[dict[str, Any]]:
+    if not isinstance(payload, dict):
+        return []
+    rows = payload.get("matches") if provider == "football_data" else payload.get("data")
+    return [row for row in rows if isinstance(row, dict)] if isinstance(rows, list) else []
+
+def _response_index(archive: zipfile.ZipFile, provider_data: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    provider = str(provider_data.get("provider"))
+    index: dict[str, dict[str, Any]] = {}
+    for response in provider_data.get("responses", []):
+        if not isinstance(response, dict):
+            continue
+        raw_file = response.get("raw_file")
+        if not isinstance(raw_file, str) or raw_file not in archive.namelist():
+            continue
+        try:
+            payload = json.loads(archive.read(raw_file))
+        except (UnicodeDecodeError, json.JSONDecodeError):
+            continue
+        for row in _raw_rows(provider, payload):
+            native_id = row.get("id")
+            if native_id is None:
+                continue
+            row_bytes = json.dumps(row, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+            index[str(native_id)] = {
+                "source_url": response.get("url"),
+                "retrieved_at_utc": response.get("retrieved_at_utc"),
+                "response_http_status": response.get("http_status"),
+                "response_sha256": response.get("sha256"),
+                "raw_file": raw_file,
+                "raw_record_sha256": hashlib.sha256(row_bytes).hexdigest(),
+            }
+    return index
+
+def _provenance(provider: str, row: dict[str, Any], index: dict[str, dict[str, Any]]) -> dict[str, Any]:
+    response = index.get(str(row.get("provider_event_id") or ""), {})
+    return {
+        "provider": provider,
+        "provider_event_id": row.get("provider_event_id"),
+        "provider_competition_id": row.get("provider_competition_id"),
+        "provider_season_id": row.get("provider_season_id"),
+        "competition_name": row.get("competition_name"),
+        "competition_country": row.get("competition_country"),
+        "target_competition": row.get("target_competition"),
+        "home_team_id": row.get("home_team_id"),
+        "home_team": row.get("home_team"),
+        "away_team_id": row.get("away_team_id"),
+        "away_team": row.get("away_team"),
+        "kickoff_raw": row.get("kickoff_raw"),
+        "kickoff_utc": row.get("kickoff_utc"),
+        "lifecycle_raw": row.get("lifecycle_raw"),
+        "home_score": row.get("home_score"),
+        "away_score": row.get("away_score"),
+        "identity_valid": row.get("identity_valid"),
+        "time_valid": row.get("time_valid"),
+        **response,
+        "record_provenance_complete": bool(
+            response.get("source_url") and response.get("retrieved_at_utc")
+            and response.get("response_sha256") and response.get("raw_record_sha256")
+        ),
+    }
+
+def reconcile_artifact(archive_path: str | Path, targets_path: str | Path) -> dict[str, Any]:
+    """Reconcile exact ordered identities only; never infer aliases or promote data."""
+    archive_path, targets_path = Path(archive_path), Path(targets_path)
+    with zipfile.ZipFile(archive_path) as archive:
+        report = json.loads(archive.read("qualification_report.json"))
+        generated = parse_utc(report.get("generated_at_utc"))
+        if generated is None:
+            raise ValueError("qualification_report.generated_at_utc must be timezone-aware")
+        window_end = datetime.combine(generated.date() + timedelta(days=8), time.min, tzinfo=timezone.utc)
+        targets = _target_rows(targets_path)
+        selected: list[dict[str, Any]] = []
+        provider_counts: Counter[str] = Counter()
+        invalid_target_rows: Counter[str] = Counter()
+        for provider, provider_data in (report.get("providers") or {}).items():
+            if not isinstance(provider_data, dict):
+                continue
+            index = _response_index(archive, provider_data)
+            for row in provider_data.get("records", []):
+                if not isinstance(row, dict) or not row.get("target_competition"):
+                    continue
+                kickoff = parse_utc(row.get("kickoff_utc"))
+                if kickoff is None or not (generated < kickoff < window_end):
+                    continue
+                provider_counts[provider] += 1
+                provenance = _provenance(provider, row, index)
+                if not row.get("identity_valid") or not row.get("time_valid"):
+                    invalid_target_rows[provider] += 1
+                    continue
+                selected.append(provenance)
+
+    groups: dict[tuple[str, str, str, str], list[dict[str, Any]]] = defaultdict(list)
+    for row in selected:
+        identity = (
+            str(row["target_competition"]),
+            str(report["summary"].get("target_season", "")),
+            name_key(row.get("home_team")),
+            name_key(row.get("away_team")),
+        )
+        groups[identity].append(row)
+
+    cases = []
+    for identity, rows in sorted(groups.items()):
+        by_provider: dict[str, list[dict[str, Any]]] = defaultdict(list)
+        for row in rows:
+            by_provider[str(row["provider"])].append(row)
+        sources = sorted(by_provider)
+        kickoffs = {parse_utc(row.get("kickoff_utc")) for row in rows}
+        if any(len(provider_rows) > 1 for provider_rows in by_provider.values()):
+            status = "AMBIGUOUS_DUPLICATE_IDENTITY"
+            reason = "one_or_more_providers_returned_multiple_rows_for_same_ordered_pairing"
+        elif len(sources) == 1:
+            status = "SOURCE_ONLY"
+            reason = "ordered_pairing_observed_in_one_provider_only"
+        elif len(kickoffs) > 1:
+            status = "KICKOFF_CONFLICT"
+            reason = "same_normalized_ordered_pairing_has_different_utc_instants"
+        else:
+            status = "EXACT_CROSS_PROVIDER_MATCH"
+            reason = "competition_season_ordered_team_names_and_exact_utc_instant_match"
+        cases.append({
+            "status": status, "reason": reason,
+            "identity_key": {
+                "target_competition": identity[0], "target_season": identity[1],
+                "home_team_normalized": identity[2], "away_team_normalized": identity[3],
+            },
+            "providers": sources, "records": rows,
+        })
+
+    status_counts = Counter(case["status"] for case in cases)
+    source_activity: dict[str, Counter[str]] = {row["name"]: Counter() for row in targets}
+    for row in selected:
+        source_activity[str(row["target_competition"])][str(row["provider"])] += 1
+    exact_by_competition: Counter[str] = Counter(
+        case["identity_key"]["target_competition"]
+        for case in cases if case["status"] == "EXACT_CROSS_PROVIDER_MATCH"
+    )
+    competition_matrix = []
+    for target in targets:
+        activity = source_activity[target["name"]]
+        competition_matrix.append({
+            **target,
+            "activity_status": (
+                "OBSERVED_IN_WINDOW" if activity
+                else target["layer4_fixture_status"] or "NO_TARGET_OBSERVATIONS_IN_WINDOW"
+            ),
+            "provider_observation_counts": dict(sorted(activity.items())),
+            "provider_count": len(activity),
+            "target_observation_count": sum(activity.values()),
+            "exact_cross_provider_match_groups": exact_by_competition[target["name"]],
+            "fixture_volume_is_acceptance_threshold": False,
+        })
+
+    return {
+        "report_version": "1",
+        "generated_at_utc": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+        "source_artifact": archive_path.name,
+        "source_qualification_generated_at_utc": generated.isoformat().replace("+00:00", "Z"),
+        "window_start_exclusive_utc": generated.isoformat().replace("+00:00", "Z"),
+        "window_end_exclusive_utc": window_end.isoformat().replace("+00:00", "Z"),
+        "target_season": report.get("summary", {}).get("target_season"),
+        "configured_target_competitions": len(targets),
+        "provider_future_target_observation_counts": dict(sorted(provider_counts.items())),
+        "selected_identity_time_valid_observations": len(selected),
+        "excluded_invalid_target_observations": dict(sorted(invalid_target_rows.items())),
+        "exact_identity_group_count": len(cases),
+        "status_counts": dict(sorted(status_counts.items())),
+        "exact_cross_provider_match_groups": status_counts["EXACT_CROSS_PROVIDER_MATCH"],
+        "kickoff_conflict_groups": status_counts["KICKOFF_CONFLICT"],
+        "ambiguous_duplicate_groups": status_counts["AMBIGUOUS_DUPLICATE_IDENTITY"],
+        "source_only_groups": status_counts["SOURCE_ONLY"],
+        "competition_activity": competition_matrix,
+        "cases": cases,
+        "matching_policy": (
+            "Exact normalized target competition, season, ordered home/away names and exact UTC instant. "
+            "No fuzzy matching, alias inference, kickoff tolerance, reschedule inference or source ranking."
+        ),
+        "canonical_promotion_authorized": False,
+        "prediction_use_authorized": False,
+        "limitations": [
+            "Name variants and aliases remain unmatched until an explicit, reviewed, season-scoped crosswalk is supplied.",
+            "A cross-provider exact match is corroboration, not proof that either source is independently authoritative.",
+            "No-observation status describes this bounded window only; it does not establish that a competition is inactive or unsupported.",
+            "Source response hashes and per-record hashes are retained as provenance; all rows remain quarantine-only.",
+        ],
+    }
+
+def render_markdown(report: dict[str, Any]) -> str:
+    lines = [
+        "# Free-tier provider fixture reconciliation", "",
+        f"- Source artifact: {report['source_artifact']}",
+        f"- Qualification snapshot: {report['source_qualification_generated_at_utc']}",
+        f"- Future window: {report['window_start_exclusive_utc']} to {report['window_end_exclusive_utc']} (end exclusive)",
+        f"- Configured target competitions: {report['configured_target_competitions']}",
+        f"- Selected identity/time-valid observations: {report['selected_identity_time_valid_observations']}",
+        f"- Exact identity groups: {report['exact_identity_group_count']}",
+        f"- Exact cross-provider match groups: {report['exact_cross_provider_match_groups']}",
+        f"- Kickoff conflict groups: {report['kickoff_conflict_groups']}",
+        f"- Ambiguous duplicate groups: {report['ambiguous_duplicate_groups']}",
+        f"- Source-only groups: {report['source_only_groups']}", "",
+        "## Provider observations", "",
+        "| Provider | Future target observations |", "|---|---:|",
+    ]
+    for provider, count in report["provider_future_target_observation_counts"].items():
+        lines.append(f"| {provider} | {count} |")
+    lines += [
+        "", "## Competition activity", "",
+        "| Competition | Region | Activity in window | Providers | Observations | Exact shared groups |",
+        "|---|---|---|---:|---:|---:|",
+    ]
+    for row in report["competition_activity"]:
+        lines.append(
+            f"| {row['name']} | {row['region']} | {row['activity_status']} | "
+            f"{row['provider_count']} | {row['target_observation_count']} | "
+            f"{row['exact_cross_provider_match_groups']} |"
+        )
+    lines += [
+        "", "## Interpretation", "", report["matching_policy"], "",
+        "- Fixture counts are descriptive only; no minimum daily, weekly or per-competition count is required.",
+        "- Unmatched aliases remain unresolved; no fuzzy identity mapping is performed.",
+        "- Cross-provider matches are corroboration candidates, not official verification or source-independence proof.",
+        "- No-observation rows are not automatically classified as inactive or unsupported.",
+        "- Canonical promotion and prediction use are not authorized by this report.",
+    ]
+    return "\n".join(lines) + "\n"
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("artifact_zip")
+    parser.add_argument("--targets", default="config/target_competitions.toml")
+    parser.add_argument("--output-dir", default="diagnostics/provider-fixture-reconciliation")
+    args = parser.parse_args()
+    output_dir = Path(args.output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    report = reconcile_artifact(args.artifact_zip, args.targets)
+    (output_dir / "provider_fixture_reconciliation.json").write_text(
+        json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+    (output_dir / "provider_fixture_reconciliation.md").write_text(
+        render_markdown(report), encoding="utf-8"
+    )
+    print(json.dumps({
+        "observations": report["selected_identity_time_valid_observations"],
+        "exact_groups": report["exact_identity_group_count"],
+        "exact_cross_provider_matches": report["exact_cross_provider_match_groups"],
+        "status_counts": report["status_counts"],
+        "output_dir": str(output_dir),
+    }, indent=2))
+
+if __name__ == "__main__":
+    main()
