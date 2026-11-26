@@ -48,8 +48,8 @@ def test_season_scoped_team_alias_register_has_official_event_provenance():
     assert register["scope"]["alias_counts_by_provider"] == expected_alias_counts
     assert dict(Counter(a["provider"] for a in register["aliases"])) == expected_alias_counts
     assert register["scope"]["manual_review_candidate_pairs_total"] == 68
-    assert register["scope"]["manual_review_candidate_pairs_with_official_context"] == 26
-    assert register["scope"]["manual_review_candidate_pairs_remaining"] == 42
+    assert register["scope"]["manual_review_candidate_pairs_with_official_context"] == 51
+    assert register["scope"]["manual_review_candidate_pairs_remaining"] == 17
 
     event_keys = set()
     observation_count = 0
@@ -106,3 +106,62 @@ def test_season_scoped_team_alias_register_has_official_event_provenance():
         alias_keys.add(key)
 
     assert register["scope"]["engine_consumption"] == "NOT_YET_IMPLEMENTED"
+
+
+
+def test_manual_alias_candidate_review_matches_expanded_official_register():
+    root = Path(__file__).parents[1]
+    register = json.loads(
+        (root / "data/identity/team_aliases_2026-27.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    review = json.loads(
+        (
+            root
+            / "data/identity/manual_alias_candidate_review_2026-11-26.json"
+        ).read_text(encoding="utf-8")
+    )
+
+    assert review["summary"]["candidate_pairs"] == 68
+    assert review["summary"]["official_context_confirmed"] == 51
+    assert review["summary"]["pending_official_event_evidence"] == 17
+    assert review["summary"]["confirmed_unique_event_contexts"] == 37
+    assert review["reassessment"]["official_event_contexts_reviewed"] == 96
+    assert review["reassessment"]["no_new_provider_requests"] is True
+
+    confirmed = [
+        row
+        for row in review["candidate_pairs"]
+        if row["status"] == "OFFICIAL_CONTEXT_CONFIRMED_SEASON_SCOPED_REGISTER_ONLY"
+    ]
+    pending = [
+        row
+        for row in review["candidate_pairs"]
+        if row["status"] == "PENDING_OFFICIAL_EVENT_EVIDENCE"
+    ]
+    assert len(confirmed) == 51
+    assert len(pending) == 17
+    assert len({row["official_event_index"] for row in confirmed}) == 37
+
+    for row in confirmed:
+        index = row["official_event_index"]
+        assert 0 <= index < len(register["verified_events"])
+        event = register["verified_events"][index]
+        assert event["target_competition"] == row["competition"]
+        assert event["kickoff_utc"] == row["kickoff_utc"]
+        assert event["official_fixture_label"] == row["official_fixture_label"]
+        assert event["official_evidence"]["url"] == row["official_source_url"]
+        event_observations = {
+            (observation["provider"], observation["provider_event_id"])
+            for observation in event["provider_observations"]
+        }
+        assert (row["left"]["provider"], row["left"]["event_id"]) in event_observations
+        assert (row["right"]["provider"], row["right"]["event_id"]) in event_observations
+        assert row["linked_or_merged"] is False
+
+    for row in pending:
+        assert row["official_event_index"] is None
+        assert row["official_fixture_label"] is None
+        assert row["official_source_url"] is None
+        assert row["linked_or_merged"] is False
