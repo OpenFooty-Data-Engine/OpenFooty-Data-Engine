@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import hashlib
 import io
-import json
 import zipfile
 
 from openfooty.xgtables_understat_file_audit import (
