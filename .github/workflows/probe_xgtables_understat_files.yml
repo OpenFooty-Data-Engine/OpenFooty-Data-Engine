@@ -42,7 +42,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: xgtables-understat-files-\${{ github.run_id }}
+          name: xgtables-understat-files-${{ github.run_id }}
           path: data/quarantine/xgtables-understat-files/
           if-no-files-found: warn
           retention-days: 90
@@ -58,7 +58,7 @@ jobs:
         run: |
           report_date="$(date -u +%F)"
           source_dir="data/quarantine/xgtables-understat-files"
-          archive_dir="source-archive/xgtables/understat/files/2025/\${report_date}/"
+          archive_dir="source-archive/xgtables/understat/files/2025/${report_date}/"
           mkdir -p "$archive_dir"
           if [ -d "$source_dir/raw" ]; then
             cp -R "$source_dir/raw" "$archive_dir/"
@@ -70,9 +70,9 @@ jobs:
           done
           git -C source-archive config user.name "github-actions[bot]"
           git -C source-archive config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git -C source-archive add "xgtables/understat/files/2025/\${report_date}"
+          git -C source-archive add "xgtables/understat/files/2025/${report_date}"
           if ! git -C source-archive diff --cached --quiet; then
-            git -C source-archive commit -m "archive: xGTables Understat files \${report_date}"
+            git -C source-archive commit -m "archive: xGTables Understat files ${report_date}"
             git -C source-archive push origin HEAD:source-archive
           fi
       - name: Publish dated diagnostic report
@@ -89,8 +89,8 @@ jobs:
           source_dir="data/quarantine/xgtables-understat-files"
           if [ -f "$source_dir/report.json" ]; then
             mkdir -p diagnostics-reports/diagnostics/xgtables
-            cp "$source_dir/report.json" "diagnostics-reports/diagnostics/xgtables/understat_files_\${report_date}_run_\${GITHUB_RUN_ID}.json"
-            cp "$source_dir/report.md" "diagnostics-reports/diagnostics/xgtables/understat_files_\${report_date}_run_\${GITHUB_RUN_ID}.md"
+            cp "$source_dir/report.json" "diagnostics-reports/diagnostics/xgtables/understat_files_${report_date}_run_${GITHUB_RUN_ID}.json"
+            cp "$source_dir/report.md" "diagnostics-reports/diagnostics/xgtables/understat_files_${report_date}_run_${GITHUB_RUN_ID}.md"
             git -C diagnostics-reports config user.name "github-actions[bot]"
             git -C diagnostics-reports config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git -C diagnostics-reports add diagnostics/xgtables
