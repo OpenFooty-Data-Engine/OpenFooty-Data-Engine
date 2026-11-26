@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "report_type": "xgtables_understat_archive_index_probe",
+  "retrieved_at_utc": "2026-11-26T11:26:47.579285+00:00",
+  "source": {
+    "source_id": "xgtables_understat_archive",
+    "source_family": "understat",
+    "publisher": "xGTables",
+    "underlying_data_source": "Understat",
+    "index_url": "https://www.xgtables.io/history/index.json",
+    "request_count": 1,
+    "http_status": 200,
+    "response_size_bytes": 19490,
+    "response_sha256": "069180b493837dda7dcd83e7f353790e4338bc500461418d66918680cc0d835f",
+    "content_type": "application/json",
+    "etag": "\"dn4ocfnv2tq8-f1e\"",
+    "last_modified": "Wed, 25 Nov 2026 23:18:35 GMT",
+    "http_date": "Thu, 26 Nov 2026 11:26:47 GMT",
+    "source_permissions": {
+      "source_id": "xgtables_understat_archive",
+      "source_enabled": true,
+      "global_enabled": true,
+      "status": "QUARANTINE_ONLY",
+      "rights_status": "PUBLICLY_ACCESSIBLE_PRIVATE_INTERNAL_USE_ONLY_NO_EXPLICIT_REUSE_LICENSE_IDENTIFIED",
+      "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. The reviewed xGTables pages disclose public download access and attribution to Understat but no explicit reuse licence. Public redistribution and commercial deployment remain separate project decisions. Source switches gate new network retrieval only; offline use is not blocked. Record-level quality, provenance and model qualification remain separate gates.",
+      "activity_permissions": {
+        "discovery": true,
+        "technical_evaluation": true,
+        "quarantine_retention": true,
+        "collection_retention": true,
+        "canonical_ingestion": true,
+        "analytics": true,
+        "training": true,
+        "evaluation": true,
+        "prediction": true,
+        "redistribution": false,
+        "commercial_use": false
+      },
+      "model_readiness": {
+        "training": false,
+        "prediction": false
+      }
+    },
+    "access_note": "Publisher documents public CSV/JSON downloads without account or API key. No explicit reuse licence was identified in the reviewed documentation; private internal use follows the project's public-access policy, while redistribution/commercial use remain separate."
+  },
+  "index_summary": {
+    "schema_type": "object",
+    "top_level_keys": [
+      "provider",
+      "seasons",
+      "series"
+    ],
+    "top_level_record_count": 3,
+    "history_path_count": 321,
+    "target_path_count": 30,
+    "target_leagues_found": 5,
+    "target_paths": [
+      "bundesliga/2025/appearances.csv",
+      "bundesliga/2025/details.zip",
+      "bundesliga/2025/fixtures.csv",
+      "bundesliga/2025/players.csv",
+      "bundesliga/2025/shots.csv",
+      "bundesliga/2025/standings.csv",
+      "epl/2025/appearances.csv",
+      "epl/2025/details.zip",
+      "epl/2025/fixtures.csv",
+      "epl/2025/players.csv",
+      "epl/2025/shots.csv",
+      "epl/2025/standings.csv",
+      "la-liga/2025/appearances.csv",
+      "la-liga/2025/details.zip",
+      "la-liga/2025/fixtures.csv",
+      "la-liga/2025/players.csv",
+      "la-liga/2025/shots.csv",
+      "la-liga/2025/standings.csv",
+      "ligue-1/2025/appearances.csv",
+      "ligue-1/2025/details.zip",
+      "ligue-1/2025/fixtures.csv",
+      "ligue-1/2025/players.csv",
+      "ligue-1/2025/shots.csv",
+      "ligue-1/2025/standings.csv",
+      "serie-a/2025/appearances.csv",
+      "serie-a/2025/details.zip",
+      "serie-a/2025/fixtures.csv",
+      "serie-a/2025/players.csv",
+      "serie-a/2025/shots.csv",
+      "serie-a/2025/standings.csv"
+    ],
+    "coverage_by_league": {
+      "epl": {
+        "competition": "Premier League",
+        "path_count": 6,
+        "paths": [
+          "epl/2025/appearances.csv",
+          "epl/2025/details.zip",
+          "epl/2025/fixtures.csv",
+          "epl/2025/players.csv",
+          "epl/2025/shots.csv",
+          "epl/2025/standings.csv"
+        ],
+        "fixtures_path_found": true,
+        "shots_path_found": true
+      },
+      "la-liga": {
+        "competition": "La Liga",
+        "path_count": 6,
+        "paths": [
+          "la-liga/2025/appearances.csv",
+          "la-liga/2025/details.zip",
+          "la-liga/2025/fixtures.csv",
+          "la-liga/2025/players.csv",
+          "la-liga/2025/shots.csv",
+          "la-liga/2025/standings.csv"
+        ],
+        "fixtures_path_found": true,
+        "shots_path_found": true
+      },
+      "serie-a": {
+        "competition": "Serie A",
+        "path_count": 6,
+        "paths": [
+          "serie-a/2025/appearances.csv",
+          "serie-a/2025/details.zip",
+          "serie-a/2025/fixtures.csv",
+          "serie-a/2025/players.csv",
+          "serie-a/2025/shots.csv",
+          "serie-a/2025/standings.csv"
+        ],
+        "fixtures_path_found": true,
+        "shots_path_found": true
+      },
+      "bundesliga": {
+        "competition": "Bundesliga",
+        "path_count": 6,
+        "paths": [
+          "bundesliga/2025/appearances.csv",
+          "bundesliga/2025/details.zip",
+          "bundesliga/2025/fixtures.csv",
+          "bundesliga/2025/players.csv",
+          "bundesliga/2025/shots.csv",
+          "bundesliga/2025/standings.csv"
+        ],
+        "fixtures_path_found": true,
+        "shots_path_found": true
+      },
+      "ligue-1": {
+        "competition": "Ligue 1",
+        "path_count": 6,
+        "paths": [
+          "ligue-1/2025/appearances.csv",
+          "ligue-1/2025/details.zip",
+          "ligue-1/2025/fixtures.csv",
+          "ligue-1/2025/players.csv",
+          "ligue-1/2025/shots.csv",
+          "ligue-1/2025/standings.csv"
+        ],
+        "fixtures_path_found": true,
+        "shots_path_found": true
+      }
+    },
+    "schema_recognised": true
+  },
+  "retrieval": {
+    "raw_index_saved": true,
+    "historical_data_files_downloaded": false,
+    "retry_count": 0,
+    "anti_bot_or_access_controls_bypassed": false,
+    "error": null
+  },
+  "publisher_claims": {
+    "historical_period": "2017/18–2025/26",
+    "total_league_seasons": 45,
+    "total_matches": 16111,
+    "total_shot_maps": 16110,
+    "total_shots": 405363,
+    "target_2025_26_matches": {
+      "epl": 380,
+      "la-liga": 380,
+      "serie-a": 380,
+      "bundesliga": 306,
+      "ligue-1": 306
+    },
+    "target_2025_26_shots": {
+      "epl": 9524,
+      "la-liga": 9500,
+      "serie-a": 9373,
+      "bundesliga": 8124,
+      "ligue-1": 7617
+    },
+    "known_gaps": [
+      "Holstein Kiel v Bochum (Understat match 27930) has no shot map.",
+      "Three match totals are flagged totals_unreliable.",
+      "Historical Understat xG model differs from 2026/27 Sportmonks xG; do not compare directly.",
+      "UEFA Champions League, Europa League and Conference League are not in the Understat archive."
+    ],
+    "attribution": "Credit Understat as the source of the historical xG and shot figures."
+  },
+  "qualification": {
+    "status": "CANDIDATE_ONLY",
+    "canonical_ingestion": false,
+    "training_enabled": false,
+    "prediction_enabled": false,
+    "decision": "INDEX_FETCHED_TARGET_PATHS_FOUND",
+    "reason": "This one-request probe only discovers the archive index. Exact data file URLs, per-file SHA-256, actual row counts, match identity, chronology, missingness and independent official validation are still required."
+  }
+}
