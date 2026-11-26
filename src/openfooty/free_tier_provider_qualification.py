@@ -24,11 +24,23 @@ DATASPORTS_CAP, HIGHLIGHTLY_CAP, FOOTBALL_DATA_CAP = 45, 45, 3
 DATASPORTS_GAP = FOOTBALL_DATA_GAP = 6.1
 TIMEOUT = 25
 ALIASES = {
-    "primera division": "La Liga",
-    "segunda division": "Segunda División", "2 bundesliga": "2. Bundesliga",
+    "laliga": "La Liga",
+    "laliga 2": "Segunda División",
+    "segunda division": "Segunda División",
+    "2 bundesliga": "2. Bundesliga",
     "uefa europa conference league": "UEFA Conference League",
     "uefa conference league": "UEFA Conference League",
-    "scottish premiership": "Premiership", "super lig": "Süper Lig",
+    "scottish premiership": "Premiership",
+    "super lig": "Süper Lig",
+}
+DATASPORTS_COMPETITION_IDS = {
+    "195828": "Premier League", "168200": "Championship",
+    "4408": "La Liga", "172802": "Segunda División",
+    "195937": "Bundesliga", "132906": "2. Bundesliga",
+    "195910": "Serie A", "195923": "Serie B",
+    "195793": "Ligue 1", "43443": "UEFA Europa League",
+    "38322": "UEFA Conference League", "130128": "Premiership",
+    "195250": "Saudi Pro League",
 }
 
 
@@ -38,18 +50,48 @@ def name_key(value):
     return re.sub(r"[^a-z0-9]+", " ", value.casefold()).strip()
 
 
-def load_targets():
+def load_target_definitions():
     path = Path(__file__).resolve().parents[2] / "config" / "target_competitions.toml"
     with path.open("rb") as handle:
-        return [str(row["name"]) for row in tomllib.load(handle).get("competitions", [])]
+        rows = tomllib.load(handle).get("competitions", [])
+    return [{"name": str(row["name"]), "region": str(row["region"])} for row in rows]
 
 
-def target_for_competition(name, targets):
+def load_targets():
+    return [row["name"] for row in load_target_definitions()]
+
+
+def target_for_competition(
+    name, targets, *, country=None, provider=None, provider_competition_id=None
+):
+    """Map only with sufficient geographic identity or an explicit native ID."""
+    if provider == "datasportsapi":
+        mapped = DATASPORTS_COMPETITION_IDS.get(str(provider_competition_id or ""))
+        available = {
+            item["name"] if isinstance(item, dict) else str(item)
+            for item in targets
+        }
+        return mapped if mapped in available else None
+    definitions = [
+        item if isinstance(item, dict) else {"name": str(item), "region": None}
+        for item in targets
+    ]
+    country_key = name_key(country)
+    if not country_key:
+        return None
     key = name_key(name)
+    if key == "primera division":
+        if country_key != name_key("Spain"):
+            return None
+        key = name_key("La Liga")
     alias = ALIASES.get(key)
     if alias:
-        return alias if alias in targets else None
-    return {name_key(item): item for item in targets}.get(key)
+        key = name_key(alias)
+    for item in definitions:
+        if (name_key(item["name"]) == key and item.get("region")
+                and name_key(item["region"]) == country_key):
+            return item["name"]
+    return None
 
 
 def parse_utc(value):
@@ -71,6 +113,8 @@ def normalize_fixture(provider, row):
         home_score, away_score = row.get("homeScore"), row.get("awayScore")
         season_info = row.get("season") or league.get("season")
         season_id = season_info.get("id") if isinstance(season_info, dict) else season_info
+        competition_country = ((league.get("country") or {}).get("name")
+                               if isinstance(league.get("country"), dict) else league.get("country"))
     elif provider == "highlightly":
         league, home, away = row.get("league") or {}, row.get("homeTeam") or {}, row.get("awayTeam") or {}
         kickoff, event_id, status = row.get("date"), row.get("id"), row.get("state")
@@ -81,6 +125,7 @@ def normalize_fixture(provider, row):
             home_score, away_score = score_text.split(" - ", 1)
         season_info = row.get("season") or league.get("season")
         season_id = season_info.get("id") if isinstance(season_info, dict) else season_info
+        competition_country = (row.get("country") or {}).get("name")
     elif provider == "football_data":
         league, home, away = row.get("competition") or {}, row.get("homeTeam") or {}, row.get("awayTeam") or {}
         kickoff, event_id, status = row.get("utcDate"), row.get("id"), row.get("status")
@@ -88,6 +133,7 @@ def normalize_fixture(provider, row):
         home_score, away_score = full_time.get("home"), full_time.get("away")
         season_info = row.get("season") or {}
         season_id = season_info.get("id") if isinstance(season_info, dict) else season_info
+        competition_country = (row.get("area") or {}).get("name")
     else:
         raise ValueError(f"Unknown provider: {provider}")
     kickoff_utc = parse_utc(kickoff)
@@ -96,6 +142,7 @@ def normalize_fixture(provider, row):
         "provider": provider,
         "provider_event_id": str(event_id) if event_id is not None else None,
         "competition_name": league.get("name"),
+        "competition_country": competition_country,
         "provider_competition_id": str(league.get("id")) if league.get("id") is not None else None,
         "provider_season_id": str(season_id) if season_id is not None else None,
         "home_team_id": str(home_id) if home_id is not None else None,
@@ -197,7 +244,12 @@ def football_data_date_windows():
 
 def finish(client, records, targets, **extra):
     for row in records:
-        row["target_competition"] = target_for_competition(row.get("competition_name"), targets)
+        row["target_competition"] = target_for_competition(
+            row.get("competition_name"), targets,
+            country=row.get("competition_country"),
+            provider=client.provider,
+            provider_competition_id=row.get("provider_competition_id"),
+        )
     ids = [r["provider_event_id"] for r in records if r.get("provider_event_id")]
     days = Counter(r["kickoff_utc"][:10] for r in records if r.get("kickoff_utc"))
     target_seen = sorted({r["target_competition"] for r in records if r.get("target_competition")})
@@ -305,7 +357,8 @@ def qualify_football_data(out, targets, opener=urlopen):
                               "https://api.football-data.org/v4/competitions", headers)
     catalogue = catalogue_payload.get("competitions", []) if isinstance(catalogue_payload, dict) else []
     mapped = [comp for comp in catalogue if isinstance(comp, dict)
-              and target_for_competition(comp.get("name"), targets)
+              and target_for_competition(comp.get("name"), targets,
+                                         country=(comp.get("area") or {}).get("name"))
               and (not (comp.get("currentSeason") or {}).get("startDate")
                    or str(comp["currentSeason"]["startDate"]).startswith("2026"))]
     records, truncated, query_windows = [], {}, {}
@@ -327,7 +380,11 @@ def qualify_football_data(out, targets, opener=urlopen):
                 truncated[label] = isinstance(count, int) and count > len(window_records)
     return finish(c, records, targets,
                   catalogue_competition_count=len(catalogue),
-                  mapped_target_competitions=sorted({target_for_competition(x.get("name"), targets) for x in mapped}),
+                  mapped_target_competitions=sorted({
+                      target_for_competition(x.get("name"), targets,
+                                             country=(x.get("area") or {}).get("name"))
+                      for x in mapped
+                  }),
                   catalogue_entries=[{"id": x.get("id"), "code": x.get("code"), "name": x.get("name"),
                                       "plan": x.get("plan"), "current_season": x.get("currentSeason")}
                                      for x in catalogue if isinstance(x, dict)],
@@ -341,7 +398,7 @@ def main():
     parser.add_argument("--output-dir", default="data/qualification/free-tier-providers")
     out = Path(parser.parse_args().output_dir)
     out.mkdir(parents=True, exist_ok=True)
-    targets = load_targets()
+    targets = load_target_definitions()
     providers = {
         "datasportsapi": qualify_datasportsapi(out, targets),
         "highlightly": qualify_highlightly(out, targets),
