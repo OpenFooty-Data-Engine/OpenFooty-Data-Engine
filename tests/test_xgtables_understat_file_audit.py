@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import io
 import json
 import zipfile
@@ -51,9 +52,13 @@ def _sample_dataset():
                 "url": f"https://example.test/{league}/2025/{filename}",
                 "http_status": 200,
                 "size_bytes": len(body),
-                "sha256": "a" * 64,
+                "sha256": hashlib.sha256(body).hexdigest(),
             }
-    index_metadata = {"http_status": 200, "sha256": INDEX_SHA256, "size_bytes": 100}
+    index_metadata = {
+        "http_status": 200,
+        "sha256": INDEX_SHA256,
+        "size_bytes": 100,
+    }
     return index, raw_files, metadata, index_metadata
 
 
@@ -72,6 +77,7 @@ def test_five_league_archive_file_audit_passes_structural_checks() -> None:
     assert report["summary"]["fixture_rows"] == 5
     assert report["summary"]["shot_rows"] == 5
     assert report["summary"]["fixtures_without_shot_map"] == 0
+    assert report["summary"]["file_hashes_and_sizes_valid"] is True
     assert report["qualification"]["status"] == "CANDIDATE_ONLY"
     assert report["qualification"]["canonical_ingestion"] is False
 
@@ -85,6 +91,8 @@ def test_archive_audit_flags_orphan_and_duplicate_shots() -> None:
             "999,1,20,Player One,Alpha FC,50,50,0.1,Goal,OpenPlay,RightFoot,Player Two,Pass\n"
             "999,1,21,Player Two,Alpha FC,51,51,0.2,Saved,OpenPlay,LeftFoot,Player One,Pass\n"
         ).encode()
+        metadata[key]["size_bytes"] = len(raw_files[key])
+        metadata[key]["sha256"] = hashlib.sha256(raw_files[key]).hexdigest()
     report = audit_dataset(index, raw_files, metadata, index_metadata)
     assert report["summary"]["orphan_shot_rows"] == 10
     assert report["summary"]["duplicate_shot_keys"] == 5
@@ -97,3 +105,22 @@ def test_changed_index_hash_blocks_candidate_qualification() -> None:
     report = audit_dataset(index, raw_files, metadata, index_metadata)
     assert report["qualification"]["status"] == "QUARANTINE_ONLY"
     assert report["summary"]["all_files_http_200"] is False
+
+
+def test_mismatched_file_hash_blocks_candidate_qualification() -> None:
+    index, raw_files, metadata, index_metadata = _sample_dataset()
+    metadata[f"{TARGET_LEAGUES[0]}|fixtures.csv"]["sha256"] = "0" * 64
+    report = audit_dataset(index, raw_files, metadata, index_metadata)
+    assert report["qualification"]["status"] == "QUARANTINE_ONLY"
+    assert report["summary"]["file_hashes_and_sizes_valid"] is False
+
+
+def test_corrupt_details_zip_blocks_candidate_qualification() -> None:
+    index, raw_files, metadata, index_metadata = _sample_dataset()
+    key = f"{TARGET_LEAGUES[0]}|details.zip"
+    raw_files[key] = b"not a zip file"
+    metadata[key]["size_bytes"] = len(raw_files[key])
+    metadata[key]["sha256"] = hashlib.sha256(raw_files[key]).hexdigest()
+    report = audit_dataset(index, raw_files, metadata, index_metadata)
+    assert report["qualification"]["status"] == "QUARANTINE_ONLY"
+    assert report["leagues"][TARGET_LEAGUES[0]]["details_zip_valid"] is False
