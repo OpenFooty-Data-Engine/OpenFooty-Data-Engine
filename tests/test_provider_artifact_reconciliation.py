@@ -1,0 +1,104 @@
+import json
+import zipfile
+from pathlib import Path
+
+from openfooty.provider_artifact_reconciliation import name_key, parse_utc, reconcile_artifact, render_markdown
+
+
+def _artifact(tmp_path: Path):
+    report = {
+        "generated_at_utc": "2026-11-26T16:00:00Z",
+        "summary": {"target_season": "2026-27"},
+        "providers": {
+            "datasportsapi": {
+                "provider": "datasportsapi",
+                "responses": [{
+                    "raw_file": "dsa.raw", "url": "https://api.example/fixtures?date=2026-11-27",
+                    "retrieved_at_utc": "2026-11-26T16:00:01Z", "http_status": 200, "sha256": "a" * 64,
+                }],
+                "records": [{
+                    "provider_event_id": "1", "provider_competition_id": "9", "provider_season_id": None,
+                    "competition_name": "Premier League", "competition_country": None,
+                    "target_competition": "Premier League", "home_team_id": "10", "home_team": "Club A",
+                    "away_team_id": "11", "away_team": "Club B", "kickoff_raw": "2026-11-27T18:00:00Z",
+                    "kickoff_utc": "2026-11-27T18:00:00Z", "lifecycle_raw": "notstarted",
+                    "home_score": None, "away_score": None, "identity_valid": True, "time_valid": True,
+                }],
+            },
+            "highlightly": {
+                "provider": "highlightly",
+                "responses": [{
+                    "raw_file": "hl.raw", "url": "https://api.example/matches?date=2026-11-27",
+                    "retrieved_at_utc": "2026-11-26T16:00:02Z", "http_status": 200, "sha256": "b" * 64,
+                }],
+                "records": [{
+                    "provider_event_id": "2", "provider_competition_id": "90", "provider_season_id": "2026",
+                    "competition_name": "Premier League", "competition_country": "England",
+                    "target_competition": "Premier League", "home_team_id": "20", "home_team": "Club A",
+                    "away_team_id": "21", "away_team": "Club B", "kickoff_raw": "2026-11-27T18:00:00Z",
+                    "kickoff_utc": "2026-11-27T18:00:00Z", "lifecycle_raw": {"description": "Not started"},
+                    "home_score": None, "away_score": None, "identity_valid": True, "time_valid": True,
+                }],
+            },
+        },
+    }
+    path = tmp_path / "artifact.zip"
+    with zipfile.ZipFile(path, "w") as archive:
+        archive.writestr("qualification_report.json", json.dumps(report))
+        archive.writestr("dsa.raw", json.dumps({"data": [{"id": 1}]}))
+        archive.writestr("hl.raw", json.dumps({"data": [{"id": 2}]}))
+    targets = tmp_path / "targets.toml"
+    targets.write_text(
+        '[[competitions]]\ncompetition_id="eng-pl"\nname="Premier League"\nregion="England"\nseason_id="eng-pl:2026-27"\n',
+        encoding="utf-8",
+    )
+    return path, targets
+
+
+def test_name_key_normalizes_unicode_and_punctuation():
+    assert name_key("Mönchengladbach") == "monchengladbach"
+
+
+def test_parse_utc_rejects_naive_timestamp():
+    assert parse_utc("2026-11-27T18:00:00") is None
+
+
+def test_exact_cross_provider_pairing_retains_row_level_provenance(tmp_path):
+    artifact, targets = _artifact(tmp_path)
+    report = reconcile_artifact(artifact, targets)
+    assert report["selected_identity_time_valid_observations"] == 2
+    assert report["exact_cross_provider_match_groups"] == 1
+    case = report["cases"][0]
+    assert case["status"] == "EXACT_CROSS_PROVIDER_MATCH"
+    assert {row["provider_event_id"] for row in case["records"]} == {"1", "2"}
+    assert all(row["record_provenance_complete"] for row in case["records"])
+    assert report["canonical_promotion_authorized"] is False
+    assert report["prediction_use_authorized"] is False
+
+
+def test_kickoff_difference_is_not_auto_rescheduled(tmp_path):
+    artifact, targets = _artifact(tmp_path)
+    with zipfile.ZipFile(artifact, "a") as archive:
+        report = json.loads(archive.read("qualification_report.json"))
+        row = report["providers"]["highlightly"]["records"][0]
+        row["kickoff_utc"] = "2026-11-28T18:00:00Z"
+        row["kickoff_raw"] = row["kickoff_utc"]
+        archive.writestr("qualification_report.json", json.dumps(report))
+    result = reconcile_artifact(artifact, targets)
+    assert result["kickoff_conflict_groups"] == 1
+    assert result["cases"][0]["status"] == "KICKOFF_CONFLICT"
+
+
+def test_unknown_competition_activity_is_not_called_inactive(tmp_path):
+    artifact, targets = _artifact(tmp_path)
+    with targets.open("a", encoding="utf-8") as handle:
+        handle.write(
+            '\n[[competitions]]\ncompetition_id="afcon"\nname="Africa Cup of Nations"\n'
+            'region="Africa"\nseason_id="afcon:2027"\n'
+            'layer4_fixture_status="WAITING_FOR_FINALS_DRAW_AND_MATCH_SCHEDULE"\n'
+        )
+    report = reconcile_artifact(artifact, targets)
+    row = next(item for item in report["competition_activity"] if item["name"] == "Africa Cup of Nations")
+    assert row["activity_status"] == "WAITING_FOR_FINALS_DRAW_AND_MATCH_SCHEDULE"
+    assert row["target_observation_count"] == 0
+    assert "no minimum" in render_markdown(report)

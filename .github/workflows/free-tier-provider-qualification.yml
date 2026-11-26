@@ -6,6 +6,8 @@ on:
     paths:
       - "src/openfooty/free_tier_provider_qualification.py"
       - "tests/test_free_tier_provider_qualification.py"
+      - "src/openfooty/provider_artifact_reconciliation.py"
+      - "scripts/reconcile_free_tier_provider_artifact.py"
       - ".github/workflows/free-tier-provider-qualification.yml"
       - "config/target_competitions.toml"
       - "config/source_controls.json"
@@ -38,13 +40,33 @@ jobs:
           FOOTBALL_DATA_API_TOKEN: ${{ secrets.FOOTBALL_DATA_API_TOKEN }}
         run: |
           python -m openfooty.free_tier_provider_qualification --output-dir data/qualification/free-tier-providers
-      - name: Publish concise qualification summary
+      - name: Reconcile retained provider artifact and build 20-competition activity matrix
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZIP_DEFLATED, ZipFile
+
+          output = Path("data/qualification/free-tier-providers")
+          bundle = output / "qualification_bundle.zip"
+          with ZipFile(bundle, "w", compression=ZIP_DEFLATED) as archive:
+              for path in sorted(output.iterdir()):
+                  if path.is_file() and (path.suffix == ".raw" or path.name == "qualification_report.json"):
+                      archive.write(path, arcname=path.name)
+          PY
+          python scripts/reconcile_free_tier_provider_artifact.py \
+            data/qualification/free-tier-providers/qualification_bundle.zip \
+            --targets config/target_competitions.toml \
+            --output-dir data/qualification/free-tier-providers/reconciliation
+      - name: Publish concise qualification and reconciliation summaries
         if: always()
         run: |
           if [ -s data/qualification/free-tier-providers/qualification_report.md ]; then
             cat data/qualification/free-tier-providers/qualification_report.md >> "$GITHUB_STEP_SUMMARY"
           else
             echo "No qualification report was produced; inspect preceding job logs." >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ -s data/qualification/free-tier-providers/reconciliation/provider_fixture_reconciliation.md ]; then
+            cat data/qualification/free-tier-providers/reconciliation/provider_fixture_reconciliation.md >> "$GITHUB_STEP_SUMMARY"
           fi
       - name: Upload raw responses, hashes and qualification reports
         if: always()
