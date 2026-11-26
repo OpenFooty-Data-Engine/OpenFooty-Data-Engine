@@ -61,7 +61,10 @@ def audit_dataset(
     orphan_shot_rows = 0
     duplicate_shot_keys = 0
     missing_shot_keys = 0
+    duplicate_fixture_ids = 0
+    duplicate_fixture_keys = 0
     fixtures_without_shot_map = 0
+    count_mismatched_leagues = []
     league_details: dict[str, Any] = {}
     file_hashes_and_sizes_valid = True
 
@@ -73,6 +76,16 @@ def audit_dataset(
         file_hashes_and_sizes_valid = False
 
     for league in TARGET_LEAGUES:
+        season_entries = [
+            item for item in index.get("seasons", [])
+            if isinstance(item, dict)
+            and str(item.get("season", "")) == "2025"
+            and str(item.get("league", "")) == league
+        ]
+        season_entry = season_entries[0] if len(season_entries) == 1 else {}
+        expected_fixtures = int(season_entry.get("fixtures", -1))
+        expected_maps = int(season_entry.get("maps", -1))
+        expected_shots = int(season_entry.get("shots", -1))
         keys = (
             f"{league}|fixtures.csv",
             f"{league}|shots.csv",
@@ -115,11 +128,28 @@ def audit_dataset(
         except (UnicodeDecodeError, csv.Error):
             file_hashes_and_sizes_valid = False
 
-        fixture_ids = {
+        fixture_ids_all = [
             _first(row, "fixture_id", "match_id", "understat_id")
             for row in fixtures
-        }
+        ]
+        fixture_ids = set(fixture_ids_all)
         fixture_ids.discard("")
+        duplicate_fixture_ids += sum(
+            count - 1 for count in Counter(fixture_ids_all).values() if count > 1
+        )
+        fixture_keys = [
+            (
+                _first(row, "date", "match_date"),
+                _first(row, "home_team", "home"),
+                _first(row, "away_team", "away"),
+            )
+            for row in fixtures
+        ]
+        duplicate_fixture_keys += sum(
+            count - 1 for count in Counter(fixture_keys).values()
+            if count > 1 and all(fixture_keys[0])
+        )
+
         shot_keys = [
             (
                 _first(row, "fixture_id", "match_id", "understat_id"),
@@ -150,10 +180,22 @@ def audit_dataset(
         if not details_valid:
             file_hashes_and_sizes_valid = False
 
+        counts_match = (
+            len(fixtures) == expected_fixtures
+            and len(shots) == expected_shots
+            and len(shot_fixture_ids) == expected_maps
+        )
+        if not counts_match:
+            count_mismatched_leagues.append(league)
         league_details[league] = {
             "fixture_rows": len(fixtures),
+            "expected_fixture_rows": expected_fixtures,
             "shot_rows": len(shots),
+            "expected_shot_rows": expected_shots,
             "unique_fixture_ids": len(fixture_ids),
+            "shot_map_fixture_ids": len(shot_fixture_ids),
+            "expected_shot_maps": expected_maps,
+            "counts_match_index": counts_match,
             "details_zip_valid": details_valid,
             "files": league_files,
         }
@@ -162,9 +204,14 @@ def audit_dataset(
     candidate = (
         all_files_http_200
         and file_hashes_and_sizes_valid
+        and not count_mismatched_leagues
         and orphan_shot_rows == 0
         and duplicate_shot_keys == 0
         and missing_shot_keys == 0
+        and duplicate_fixture_ids == 0
+        and duplicate_fixture_keys == 0
+        and fixture_rows > 0
+        and shot_rows > 0
     )
     target_leagues_found = {
         str(item.get("league", ""))
@@ -175,7 +222,7 @@ def audit_dataset(
     }
 
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "report_type": "xgtables_understat_file_audit",
         "summary": {
             "target_leagues_found_in_index": len(target_leagues_found),
@@ -189,7 +236,10 @@ def audit_dataset(
             "orphan_shot_rows": orphan_shot_rows,
             "duplicate_shot_keys": duplicate_shot_keys,
             "missing_shot_keys": missing_shot_keys,
+            "duplicate_fixture_ids": duplicate_fixture_ids,
+            "duplicate_fixture_keys": duplicate_fixture_keys,
             "fixtures_without_shot_map": fixtures_without_shot_map,
+            "count_mismatched_leagues": count_mismatched_leagues,
             "file_hashes_and_sizes_valid": file_hashes_and_sizes_valid,
         },
         "leagues": league_details,
