@@ -201,6 +201,6 @@ Issue #712 now links this existing permanent evidence. The frozen 139/102 baseli
 
 ### Next collection layer
 
-PR #726 adds a daily 06:15 UTC, source-control-gated quarantine probe for the 15 domestic fixture endpoints: at most 15 calls/day, four-second spacing, no retries, stop on rate limits or access restrictions. It measures the seven-source-calendar-date pool against the 90-fixture reference, records raw hashes and missingness, and ignores provider model probabilities. The endpoint has no verified timezone/kickoff_utc, so no canonical fixture or prediction use is permitted. First natural scheduled run is pending.
+PR #726 adds a daily 06:15 UTC, source-control-gated quarantine probe for the 15 domestic fixture endpoints: at most 15 calls/day, four-second spacing, no retries, stop on rate limits or access restrictions. It measures both the seven-source-calendar-date pool and the strict 90-fixtures-per-source-calendar-date target, records raw hashes and missingness, and ignores provider model probabilities. The endpoint has no verified timezone/kickoff_utc, so no canonical fixture or prediction use is permitted. First natural scheduled run is pending.
 
 The 139/102 frozen results baseline, model weights, 60:40 recency split, missing-data policy and prediction gate remain unchanged. No canonical ingestion, training or prediction was enabled by this work.
