@@ -18,11 +18,19 @@ def test_team_alias_register_is_season_scoped_and_evidence_backed():
     assert len(register["verified_events"]) == 60
     assert len(register["aliases"]) == 185
     assert set(register["scope"]["target_competitions"]) == {
-        "Premier League", "Championship", "Bundesliga", "Serie A", "La Liga",
-        "2. Bundesliga", "Segunda División", "Ligue 1", "Premiership", "Primeira Liga"
+        "Premier League",
+        "Championship",
+        "Bundesliga",
+        "Serie A",
+        "La Liga",
+        "2. Bundesliga",
+        "Segunda División",
+        "Ligue 1",
+        "Premiership",
+        "Primeira Liga",
     }
 
-    expected_alias_counts = {"datasportsapi": 57, "highlightly": 62, "football_data": 66}
+    expected_alias_counts = {\n        "datasportsapi": 57,\n        "highlightly": 62,\n        "football_data": 66,\n    }
     assert register["scope"]["alias_counts_by_provider"] == expected_alias_counts
     assert dict(Counter(a["provider"] for a in register["aliases"])) == expected_alias_counts
     assert register["scope"]["manual_review_candidate_pairs_total"] == 68
@@ -34,7 +42,7 @@ def test_team_alias_register_is_season_scoped_and_evidence_backed():
         assert event["target_season"] == register["target_season"]
         assert event["kickoff_utc"].endswith("Z")
         assert len(event["provider_observations"]) >= 1
-        event_key = (event["target_competition"], event["kickoff_utc"], event["official_fixture_label"])
+        event_key = (\n            event["target_competition"],\n            event["kickoff_utc"],\n            event["official_fixture_label"],\n        )
         assert event_key not in event_keys
         event_keys.add(event_key)
         evidence = event["official_evidence"]
