@@ -1556,3 +1556,16 @@ A 35-match sample across five top divisions was checked against official league 
 - Per-row upstream tags were retained: `fixturedl` for Premier League, Ligue 1, Primeira Liga and La Liga; `openligadb` for Bundesliga. Tags do not independently prove upstream origin.
 
 The machine-readable row-level evidence is `diagnostics/official_completed_result_sample_validation_2026-11-26.json`. This is a bounded official-score sample only, not validation of all 526 completed rows. The 102 unmatched OpenFootball completed rows remain unresolved. No raw records were changed or promoted into canonical model data.
+
+
+## 26 November 2026 — Model feature readiness review
+
+A code-and-artifact review confirms that the original weight contract remains unchanged (20/10/10/10/15/5/30; tactical subweights 6/7/7/10; ten-match window with latest five weighted 60% and preceding five 40%). Weights are not applied, normalized or renormalized, and imputation remains disabled.
+
+- Tactical compatibility still has no score, validated/calibrated flag or formula version. The unified feature record rejects unvalidated compatibility scores and requires complete metric coverage for both teams across the other tactical groups.
+- 11footy has 480 played matches in its two-season archive (100 current season, 380 previous season), but current-season played history ends 8 November. Play-by-play exists for 479/480 matches; feed statistics have two missing woodwork values; per-record upstream lineage is not established. The archive reports zero prediction-ready fixtures.
+- The latest ESPN summary archive contains six completed-match observations across Serie B and UEFA Champions League (eight and four team rows respectively), with zero errors and no Premier League observations. It cannot currently replace a ten-match EPL tactical history.
+- The latest FPL snapshot has 674 player records across 20 teams. Next-round availability probability and news timestamp are missing for 283/674 records; current-round availability probability is missing for 294/674. Some team news timestamps are old. No team-impact score, validated role-importance formula or calibration exists.
+- The unified feature record still forces `prediction_ready=false`, leaves scores/probabilities null, and reports `WEIGHTED_SCORING_NOT_IMPLEMENTED` and `PREDICTION_AND_TRAINING_USE_DISABLED`.
+
+Machine-readable evidence: `diagnostics/model_feature_readiness_review_2026-11-26.json`. This review did not generate predictions or modify weights. Next gates are refreshed, lineage-qualified tactical history; ten-match metric completeness; out-of-sample tactical compatibility validation; and repeated, timestamped availability observations with a calibrated team-impact formula.

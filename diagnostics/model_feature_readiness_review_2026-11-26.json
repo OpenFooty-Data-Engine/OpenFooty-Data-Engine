@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "report_type": "model_feature_readiness_review",
+  "review_date": "2026-11-26",
+  "decision": "NOT_PREDICTION_READY; KEEP_WEIGHTED_SCORING_TRAINING_AND_PREDICTION_DISABLED",
+  "model_contract": {
+    "weight_config_id": "openfooty-original-model-weights-v1",
+    "model_weights_percent": {
+      "recent_form": 20,
+      "goals_scored": 10,
+      "goals_conceded": 10,
+      "home_away": 10,
+      "strength_of_schedule": 15,
+      "player_availability": 5,
+      "tactical_analysis": 30
+    },
+    "tactical_subweights_percent": {
+      "playing_style": 6,
+      "defensive_structure": 7,
+      "attacking_approach": 7,
+      "tactical_compatibility": 10
+    },
+    "history_window_matches": 10,
+    "latest_five_weight": 0.6,
+    "preceding_five_weight": 0.4,
+    "weight_config_policy": {
+      "apply_weights": false,
+      "normalize_features": false,
+      "renormalize_missing_components": false,
+      "impute_missing_values": false,
+      "emit_prediction": false,
+      "allow_training_rows": false
+    }
+  },
+  "tactical_readiness": {
+    "feature_builder": "src/openfooty/tactical_features.py",
+    "compatibility_score": null,
+    "compatibility_validated": false,
+    "compatibility_calibrated": false,
+    "formula_version": null,
+    "compatibility_status": "NOT_CALCULATED_PENDING_VALIDATION_AND_CALIBRATION",
+    "feature_record_gate": "A non-null compatibility score is rejected unless validation, calibration and formula version are present; tactical component also requires complete metric coverage for both teams across playing style, defensive structure and attacking approach.",
+    "elevenfooty_archive": {
+      "release_tag": "11footy-2026-11-10",
+      "archive_sha256": "1611ac251fbb98f1abe4ea1a4e7b5f8dcd77906f7a6c1b57f62108d7b1c08d7f",
+      "retrieved_at_utc": "2026-11-24T00:47:47Z",
+      "audit_workflow_run_id": 45607663382,
+      "audit_artifact_id": 15018312949,
+      "current_season_played_matches": 100,
+      "current_season_scheduled_matches": 280,
+      "current_season_latest_played_kickoff_utc": "2026-11-08T16:30:00Z",
+      "previous_season_played_matches": 380,
+      "total_played_matches": 480,
+      "matches_with_any_events": 480,
+      "matches_with_play_by_play": 479,
+      "play_by_play_missing_match_ids": [
+        "57959"
+      ],
+      "team_statistics_feed_rows": 960,
+      "feed_missing_woodwork_values": 2,
+      "tracked_shot_rows": 11885,
+      "tracked_shot_rows_with_xg": 11885,
+      "team_sheet_rows": 960,
+      "team_sheet_rows_with_11_starters": 960,
+      "future_prediction_ready_rows": 0,
+      "upstream_per_record_lineage_established": false
+    },
+    "espn_latest_summary_archive": {
+      "workflow_run_id": 45704739932,
+      "artifact_id": 15065620097,
+      "generated_at_utc": "2026-11-25T21:29:05.777225Z",
+      "completed_fixture_observations": 6,
+      "requests_attempted": 6,
+      "errors": [],
+      "competition_count": 2,
+      "team_rows_by_competition": {
+        "ita.2": 8,
+        "uefa.champions": 4
+      },
+      "missing_core_metric_team_rows": 0,
+      "premier_league_observations": 0,
+      "canonical_ingestion": false,
+      "training_use": false,
+      "prediction_use": false
+    },
+    "blockers": [
+      "Current-season 11footy played-match history stops at 2026-11-08.",
+      "The six latest ESPN summary observations are from Serie B and UEFA Champions League, not Premier League, and do not provide a ten-match Premier League tactical history.",
+      "11footy upstream per-record lineage remains unproven.",
+      "Tactical compatibility has no validated or calibrated interaction formula."
+    ]
+  },
+  "availability_readiness": {
+    "source_id": "fpl",
+    "scope": "Premier League only",
+    "latest_snapshot_run_id": 45722966177,
+    "latest_snapshot_artifact_id": 15072837059,
+    "retrieved_at_utc": "2026-11-25T23:39:02.706670Z",
+    "payload_sha256": "bf6d861b8d515d71369ede9a8f62e7c778ae72d6dabaf3a7769c003126e5b9f0",
+    "player_records": 674,
+    "teams": 20,
+    "event_count": 38,
+    "source_status_counts": {
+      "a": 483,
+      "d": 13,
+      "i": 66,
+      "n": 1,
+      "s": 5,
+      "u": 106
+    },
+    "missing_chance_next_round": 283,
+    "missing_chance_this_round": 294,
+    "missing_news_timestamp": 283,
+    "missing_minutes": 0,
+    "missing_starts": 0,
+    "latest_team_news_timestamp_range_utc": [
+      "2026-11-05T21:30:08.441541Z",
+      "2026-11-25T16:00:05.519144Z"
+    ],
+    "archive_snapshot_count": 1,
+    "team_impact_score": null,
+    "team_impact_validated": false,
+    "team_impact_calibrated": false,
+    "team_impact_formula_version": null,
+    "team_impact_status": "NOT_CALCULATED_PENDING_VALIDATED_ROLE_IMPORTANCE",
+    "prediction_use": false,
+    "training_use": false,
+    "canonical_ingestion": false,
+    "blockers": [
+      "283 of 674 player records have no next-round availability probability and no news timestamp.",
+      "294 of 674 player records have no current-round availability probability.",
+      "Some team news timestamps are more than two weeks old at retrieval.",
+      "A single snapshot cannot validate historical availability accuracy or role-importance impact.",
+      "No calibrated player-role importance or team-impact aggregation formula exists."
+    ]
+  },
+  "unified_feature_record_readiness": {
+    "source_file": "src/openfooty/model_feature_record.py",
+    "weighted_scoring_implemented": false,
+    "prediction_ready": false,
+    "prediction_score": null,
+    "prediction_probabilities": null,
+    "weights_applied": false,
+    "normalization_applied": false,
+    "missing_component_renormalization_applied": false,
+    "training_use": false,
+    "required_blockers": [
+      "WEIGHTED_SCORING_NOT_IMPLEMENTED",
+      "PREDICTION_AND_TRAINING_USE_DISABLED"
+    ],
+    "note": "Component completeness is fixture-specific; this review did not create a target fixture feature record or calculate any score."
+  },
+  "next_gates": [
+    "Refresh current-season played-match history and establish per-record upstream lineage before relying on 11footy for current tactical context.",
+    "Validate ten pre-kickoff matches per team with complete and consistent tactical metric coverage, preserving event/feed/report layers and duplicate signatures.",
+    "Design a tactical compatibility interaction formula from available attack-versus-defence features, then test stability and historical association out of sample before assigning a score or formula version.",
+    "Collect repeated pre-kickoff FPL snapshots and validate chance/status freshness; design player-role importance only with evidence and evaluate team-impact calibration.",
+    "Keep all original weights and the latest-five 60% / preceding-five 40% split unchanged; do not apply them until all components are complete and validated."
+  ],
+  "limitations": [
+    "This is a source/code readiness review, not a prediction run or empirical model-performance evaluation.",
+    "No tactical compatibility score or player-availability impact score was produced.",
+    "No training, prediction, canonical ingestion or raw data mutation occurred."
+  ]
+}
