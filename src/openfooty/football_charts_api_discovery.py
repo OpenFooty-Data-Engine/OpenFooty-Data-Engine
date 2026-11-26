@@ -120,15 +120,20 @@ def _season_values(record: dict[str, Any]) -> list[str]:
 def _response_meta(path: str | Path, headers_path: str | Path | None) -> dict[str, Any]:
     body = Path(path).read_bytes()
     headers: dict[str, str] = {}
+    http_status = None
     if headers_path and Path(headers_path).exists():
         for line in Path(headers_path).read_text(encoding="utf-8", errors="replace").splitlines():
-            if ":" in line and not line.startswith("HTTP/"):
+            if line.startswith("HTTP/"):
+                parts = line.split()
+                http_status = parts[1] if len(parts) > 1 else None
+            elif ":" in line:
                 key, value = line.split(":", 1)
                 headers[key.strip().casefold()] = value.strip()
     return {
         "file": Path(path).name,
         "size_bytes": len(body),
         "sha256": hashlib.sha256(body).hexdigest(),
+        "http_status": http_status,
         "http_content_type": headers.get("content-type"),
         "etag": headers.get("etag"),
         "last_modified": headers.get("last-modified"),
