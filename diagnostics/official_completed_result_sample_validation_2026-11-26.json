@@ -1,0 +1,658 @@
+{
+  "schema_version": 1,
+  "report_type": "official_completed_result_sample_validation",
+  "review_date": "2026-11-26",
+  "season": "2026/27",
+  "sample_definition": "A 35-match recent completed-result sample from five top-division competitions, matched to official league result publications by exact date and ordered home/away pairing in the Open-Matchday results CSV at the recorded publisher commit.",
+  "source_snapshot": {
+    "publisher_repository": "https://github.com/oladeeayo/open-matchday",
+    "publisher_commit": "968bc4fdb0adfd2a412962793b59fda2c39bdfd9",
+    "open_matchday_result_blob_sha256": {
+      "eng.1": "b52df12bd1aef4ad80550086bf0ac3e58cceaf89",
+      "ger.1": "3d96ab45593397fae3f9e134cb4ab03fdf2c9196",
+      "fra.1": "bd77738b3dfad32421c9c9f6c5add121b2f784a1",
+      "por.1": "c3c753627433fd9c29e375008e517d07b3c02f4f",
+      "esp.1": "95f642573e200efa6c36083a8af951ab489d5715"
+    }
+  },
+  "summary": {
+    "competition_count": 5,
+    "official_rows_checked": 35,
+    "exact_pairing_matches": 35,
+    "score_agreements": 35,
+    "score_mismatches": 0,
+    "missing_rows": 0
+  },
+  "competitions": {
+    "eng.1": {
+      "competition_name": "Premier League",
+      "official_rows_checked": 3,
+      "exact_matches": 3,
+      "score_mismatches": 0,
+      "missing_rows": 0,
+      "open_matchday_upstream_tags": {
+        "fixturedl": 3
+      },
+      "official_source_url": "https://www.premierleague.com/en/news/4766023/what-we-learned-from-saturdays-matches"
+    },
+    "ger.1": {
+      "competition_name": "Bundesliga",
+      "official_rows_checked": 7,
+      "exact_matches": 7,
+      "score_mismatches": 0,
+      "missing_rows": 0,
+      "open_matchday_upstream_tags": {
+        "openligadb": 7
+      },
+      "official_source_url": "https://datencenter.dfb.de/de/competitions/bundesliga/seasons/2026-2027/matchday/10"
+    },
+    "fra.1": {
+      "competition_name": "Ligue 1",
+      "official_rows_checked": 7,
+      "exact_matches": 7,
+      "score_mismatches": 0,
+      "missing_rows": 0,
+      "open_matchday_upstream_tags": {
+        "fixturedl": 7
+      },
+      "official_source_url": "https://ligue1.com/fr/articles/l1_article_6089-j11-le-psg-et-le-pfc-au-sommet-le-mans-renverse-l-om-l1-2627"
+    },
+    "por.1": {
+      "competition_name": "Primeira Liga",
+      "official_rows_checked": 8,
+      "exact_matches": 8,
+      "score_mismatches": 0,
+      "missing_rows": 0,
+      "open_matchday_upstream_tags": {
+        "fixturedl": 8
+      },
+      "official_source_url": "https://www.ligaportugal.pt/videos?tags=flash-highlight-lp-betclic-26-27"
+    },
+    "esp.1": {
+      "competition_name": "La Liga",
+      "official_rows_checked": 10,
+      "exact_matches": 10,
+      "score_mismatches": 0,
+      "missing_rows": 0,
+      "open_matchday_upstream_tags": {
+        "fixturedl": 10
+      },
+      "official_source_url": "https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-13"
+    }
+  },
+  "method": {
+    "fixture_identity": "Exact competition, calendar date, ordered home team and away team after Unicode diacritic and punctuation normalization only; no fuzzy matching or team-pair reversal.",
+    "score_comparison": "Compare official full-time home and away goals independently against Open-Matchday ft_home and ft_away.",
+    "lineage": "Retain the Open-Matchday per-row source tag. It is fixturedl for four competitions and openligadb for Bundesliga. These are upstream labels in the publisher CSV, not proof of independent origin on their own."
+  },
+  "rows": [
+    {
+      "date": "2026-11-21",
+      "home": "Man City",
+      "away": "Fulham",
+      "official_full_time": {
+        "home": 1,
+        "away": 1
+      },
+      "open_matchday_full_time": {
+        "home": 1,
+        "away": 1
+      },
+      "open_matchday_row_source": "fixturedl",
+      "competition_id": "eng.1",
+      "official_source_url": "https://www.premierleague.com/en/news/4766023/what-we-learned-from-saturdays-matches"
+    },
+    {
+      "date": "2026-11-21",
+      "home": "Newcastle",
+      "away": "Arsenal",
+      "official_full_time": {
+        "home": 2,
+        "away": 2
+      },
+      "open_matchday_full_time": {
+        "home": 2,
+        "away": 2
+      },
+      "open_matchday_row_source": "fixturedl",
+      "competition_id": "eng.1",
+      "official_source_url": "https://www.premierleague.com/en/news/4766023/what-we-learned-from-saturdays-matches"
+    },
+    {
+      "date": "2026-11-21",
+      "home": "Aston Villa",
+      "away": "Sunderland",
+      "official_full_time": {
+        "home": 0,
+        "away": 0
+      },
+      "open_matchday_full_time": {
+        "home": 0,
+        "away": 0
+      },
+      "open_matchday_row_source": "fixturedl",
+      "competition_id": "eng.1",
+      "official_source_url": "https://www.premierleague.com/en/news/4766023/what-we-learned-from-saturdays-matches"
+    },
+    {
+      "date": "2026-11-20",
+      "home": "FC Bayern München",
+      "away": "1. FC Köln",
+      "official_full_time": {
+        "home": 1,
+        "away": 1
+      },
+      "open_matchday_full_time": {
+        "home": 1,
+        "away": 1
+      },
+      "open_matchday_row_source": "openligadb",
+      "competition_id": "ger.1",
+      "official_source_url": "https://datencenter.dfb.de/de/competitions/bundesliga/seasons/2026-2027/matchday/10"
+    },
+    {
+      "date": "2026-11-21",
+      "home": "Eintracht Frankfurt",
+      "away": "TSG Hoffenheim",
+      "official_full_time": {
+        "home": 1,
+        "away": 0
+      },
+      "open_matchday_full_time": {
+        "home": 1,
+        "away": 0
+      },
+      "open_matchday_row_source": "openligadb",
+      "competition_id": "ger.1",
+      "official_source_url": "https://datencenter.dfb.de/de/competitions/bundesliga/seasons/2026-2027/matchday/10"
+    },
+    {
+      "date": "2026-11-21",
+      "home": "1. FC Union Berlin",
+      "away": "RB Leipzig",
+      "official_full_time": {
+        "home": 1,
+        "away": 5
+      },
+      "open_matchday_full_time": {
+        "home": 1,
+        "away": 5
+      },
+      "open_matchday_row_source": "openligadb",
+      "competition_id": "ger.1",
+      "official_source_url": "https://datencenter.dfb.de/de/competitions/bundesliga/seasons/2026-2027/matchday/10"
+    },
+    {
+      "date": "2026-11-21",
+      "home": "Borussia Mönchengladbach",
+      "away": "Borussia Dortmund",
+      "official_full_time": {
+        "home": 0,
+        "away": 1
+      },
+      "open_matchday_full_time": {
+        "home": 0,
+        "away": 1
+      },
+      "open_matchday_row_source": "openligadb",
+      "competition_id": "ger.1",
+      "official_source_url": "https://datencenter.dfb.de/de/competitions/bundesliga/seasons/2026-2027/matchday/10"
+    },
+    {
+      "date": "2026-11-21",
+      "home": "FC Schalke 04",
+      "away": "VfB Stuttgart",
+      "official_full_time": {
+        "home": 0,
+        "away": 0
+      },
+      "open_matchday_full_time": {
+        "home": 0,
+        "away": 0
+      },
+      "open_matchday_row_source": "openligadb",
+      "competition_id": "ger.1",
+      "official_source_url": "https://datencenter.dfb.de/de/competitions/bundesliga/seasons/2026-2027/matchday/10"
+    },
+    {
+      "date": "2026-11-22",
+      "home": "FC Augsburg",
+      "away": "1. FSV Mainz 05",
+      "official_full_time": {
+        "home": 3,
+        "away": 1
+      },
+      "open_matchday_full_time": {
+        "home": 3,
+        "away": 1
+      },
+      "open_matchday_row_source": "openligadb",
+      "competition_id": "ger.1",
+      "official_source_url": "https://datencenter.dfb.de/de/competitions/bundesliga/seasons/2026-2027/matchday/10"
+    },
+    {
+      "date": "2026-11-22",
+      "home": "SV Werder Bremen",
+      "away": "Hamburger SV",
+      "official_full_time": {
+        "home": 4,
+        "away": 0
+      },
+      "open_matchday_full_time": {
+        "home": 4,
+        "away": 0
+      },
+      "open_matchday_row_source": "openligadb",
+      "competition_id": "ger.1",
+      "official_source_url": "https://datencenter.dfb.de/de/competitions/bundesliga/seasons/2026-2027/matchday/10"
+    },
+    {
+      "date": "2026-11-21",
+      "home": "OGC Nice",
+      "away": "Paris Saint-Germain",
+      "official_full_time": {
+        "home": 2,
+        "away": 3
+      },
+      "open_matchday_full_time": {
+        "home": 2,
+        "away": 3
+      },
+      "open_matchday_row_source": "fixturedl",
+      "competition_id": "fra.1",
+      "official_source_url": "https://ligue1.com/fr/articles/l1_article_6089-j11-le-psg-et-le-pfc-au-sommet-le-mans-renverse-l-om-l1-2627"
+    },
+    {
+      "date": "2026-11-22",
+      "home": "Paris FC",
+      "away": "Angers SCO",
+      "official_full_time": {
+        "home": 4,
+        "away": 0
+      },
+      "open_matchday_full_time": {
+        "home": 4,
+        "away": 0
+      },
+      "open_matchday_row_source": "fixturedl",
+      "competition_id": "fra.1",
+      "official_source_url": "https://ligue1.com/fr/articles/l1_article_6089-j11-le-psg-et-le-pfc-au-sommet-le-mans-renverse-l-om-l1-2627"
+    },
+    {
+      "date": "2026-11-21",
+      "home": "LOSC Lille",
+      "away": "Olympique Lyonnais",
+      "official_full_time": {
+        "home": 0,
+        "away": 1
+      },
+      "open_matchday_full_time": {
+        "home": 0,
+        "away": 1
+      },
+      "open_matchday_row_source": "fixturedl",
+      "competition_id": "fra.1",
+      "official_source_url": "https://ligue1.com/fr/articles/l1_article_6089-j11-le-psg-et-le-pfc-au-sommet-le-mans-renverse-l-om-l1-2627"
+    },
+    {
+      "date": "2026-11-22",
+      "home": "Olympique de Marseille",
+      "away": "Le Mans FC",
+      "official_full_time": {
+        "home": 2,
+        "away": 3
+      },
+      "open_matchday_full_time": {
+        "home": 2,
+        "away": 3
+      },
+      "open_matchday_row_source": "fixturedl",
+      "competition_id": "fra.1",
+      "official_source_url": "https://ligue1.com/fr/articles/l1_article_6089-j11-le-psg-et-le-pfc-au-sommet-le-mans-renverse-l-om-l1-2627"
+    },
+    {
+      "date": "2026-11-21",
+      "home": "RC Lens",
+      "away": "Toulouse FC",
+      "official_full_time": {
+        "home": 1,
+        "away": 1
+      },
+      "open_matchday_full_time": {
+        "home": 1,
+        "away": 1
+      },
+      "open_matchday_row_source": "fixturedl",
+      "competition_id": "fra.1",
+      "official_source_url": "https://ligue1.com/fr/articles/l1_article_6089-j11-le-psg-et-le-pfc-au-sommet-le-mans-renverse-l-om-l1-2627"
+    },
+    {
+      "date": "2026-11-21",
+      "home": "RC Strasbourg Alsace",
+      "away": "Stade Brestois 29",
+      "official_full_time": {
+        "home": 0,
+        "away": 1
+      },
+      "open_matchday_full_time": {
+        "home": 0,
+        "away": 1
+      },
+      "open_matchday_row_source": "fixturedl",
+      "competition_id": "fra.1",
+      "official_source_url": "https://ligue1.com/fr/articles/l1_article_6089-j11-le-psg-et-le-pfc-au-sommet-le-mans-renverse-l-om-l1-2627"
+    },
+    {
+      "date": "2026-11-22",
+      "home": "FC Lorient",
+      "away": "Stade Rennais FC",
+      "official_full_time": {
+        "home": 1,
+        "away": 1
+      },
+      "open_matchday_full_time": {
+        "home": 1,
+        "away": 1
+      },
+      "open_matchday_row_source": "fixturedl",
+      "competition_id": "fra.1",
+      "official_source_url": "https://ligue1.com/fr/articles/l1_article_6089-j11-le-psg-et-le-pfc-au-sommet-le-mans-renverse-l-om-l1-2627"
+    },
+    {
+      "date": "2026-11-08",
+      "home": "Estrela Amadora",
+      "away": "SL Benfica",
+      "official_full_time": {
+        "home": 2,
+        "away": 3
+      },
+      "open_matchday_full_time": {
+        "home": 2,
+        "away": 3
+      },
+      "open_matchday_row_source": "fixturedl",
+      "competition_id": "por.1",
+      "official_source_url": "https://www.ligaportugal.pt/videos?tags=flash-highlight-lp-betclic-26-27"
+    },
+    {
+      "date": "2026-11-08",
+      "home": "Rio Ave FC",
+      "away": "SC Braga",
+      "official_full_time": {
+        "home": 0,
+        "away": 1
+      },
+      "open_matchday_full_time": {
+        "home": 0,
+        "away": 1
+      },
+      "open_matchday_row_source": "fixturedl",
+      "competition_id": "por.1",
+      "official_source_url": "https://www.ligaportugal.pt/videos?tags=flash-highlight-lp-betclic-26-27"
+    },
+    {
+      "date": "2026-11-08",
+      "home": "Vitória SC",
+      "away": "FC Porto",
+      "official_full_time": {
+        "home": 1,
+        "away": 2
+      },
+      "open_matchday_full_time": {
+        "home": 1,
+        "away": 2
+      },
+      "open_matchday_row_source": "fixturedl",
+      "competition_id": "por.1",
+      "official_source_url": "https://www.ligaportugal.pt/videos?tags=flash-highlight-lp-betclic-26-27"
+    },
+    {
+      "date": "2026-11-08",
+      "home": "CD Nacional",
+      "away": "Académico",
+      "official_full_time": {
+        "home": 1,
+        "away": 0
+      },
+      "open_matchday_full_time": {
+        "home": 1,
+        "away": 0
+      },
+      "open_matchday_row_source": "fixturedl",
+      "competition_id": "por.1",
+      "official_source_url": "https://www.ligaportugal.pt/videos?tags=flash-highlight-lp-betclic-26-27"
+    },
+    {
+      "date": "2026-11-08",
+      "home": "Santa Clara",
+      "away": "Gil Vicente FC",
+      "official_full_time": {
+        "home": 1,
+        "away": 2
+      },
+      "open_matchday_full_time": {
+        "home": 1,
+        "away": 2
+      },
+      "open_matchday_row_source": "fixturedl",
+      "competition_id": "por.1",
+      "official_source_url": "https://www.ligaportugal.pt/videos?tags=flash-highlight-lp-betclic-26-27"
+    },
+    {
+      "date": "2026-11-07",
+      "home": "Sporting CP",
+      "away": "Moreirense FC",
+      "official_full_time": {
+        "home": 1,
+        "away": 0
+      },
+      "open_matchday_full_time": {
+        "home": 1,
+        "away": 0
+      },
+      "open_matchday_row_source": "fixturedl",
+      "competition_id": "por.1",
+      "official_source_url": "https://www.ligaportugal.pt/videos?tags=flash-highlight-lp-betclic-26-27"
+    },
+    {
+      "date": "2026-11-07",
+      "home": "FC Alverca",
+      "away": "Casa Pia AC",
+      "official_full_time": {
+        "home": 1,
+        "away": 1
+      },
+      "open_matchday_full_time": {
+        "home": 1,
+        "away": 1
+      },
+      "open_matchday_row_source": "fixturedl",
+      "competition_id": "por.1",
+      "official_source_url": "https://www.ligaportugal.pt/videos?tags=flash-highlight-lp-betclic-26-27"
+    },
+    {
+      "date": "2026-11-06",
+      "home": "FC Famalicão",
+      "away": "FC Arouca",
+      "official_full_time": {
+        "home": 1,
+        "away": 0
+      },
+      "open_matchday_full_time": {
+        "home": 1,
+        "away": 0
+      },
+      "open_matchday_row_source": "fixturedl",
+      "competition_id": "por.1",
+      "official_source_url": "https://www.ligaportugal.pt/videos?tags=flash-highlight-lp-betclic-26-27"
+    },
+    {
+      "date": "2026-11-20",
+      "home": "Athletic Club",
+      "away": "RCD Espanyol de Barcelona",
+      "official_full_time": {
+        "home": 0,
+        "away": 1
+      },
+      "open_matchday_full_time": {
+        "home": 0,
+        "away": 1
+      },
+      "open_matchday_row_source": "fixturedl",
+      "competition_id": "esp.1",
+      "official_source_url": "https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-13"
+    },
+    {
+      "date": "2026-11-21",
+      "home": "Deportivo Alavés",
+      "away": "RC Deportivo",
+      "official_full_time": {
+        "home": 3,
+        "away": 1
+      },
+      "open_matchday_full_time": {
+        "home": 3,
+        "away": 1
+      },
+      "open_matchday_row_source": "fixturedl",
+      "competition_id": "esp.1",
+      "official_source_url": "https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-13"
+    },
+    {
+      "date": "2026-11-21",
+      "home": "Rayo Vallecano",
+      "away": "Valencia CF",
+      "official_full_time": {
+        "home": 0,
+        "away": 1
+      },
+      "open_matchday_full_time": {
+        "home": 0,
+        "away": 1
+      },
+      "open_matchday_row_source": "fixturedl",
+      "competition_id": "esp.1",
+      "official_source_url": "https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-13"
+    },
+    {
+      "date": "2026-11-21",
+      "home": "Sevilla FC",
+      "away": "Real Betis",
+      "official_full_time": {
+        "home": 1,
+        "away": 1
+      },
+      "open_matchday_full_time": {
+        "home": 1,
+        "away": 1
+      },
+      "open_matchday_row_source": "fixturedl",
+      "competition_id": "esp.1",
+      "official_source_url": "https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-13"
+    },
+    {
+      "date": "2026-11-21",
+      "home": "Real Madrid",
+      "away": "Celta",
+      "official_full_time": {
+        "home": 2,
+        "away": 1
+      },
+      "open_matchday_full_time": {
+        "home": 2,
+        "away": 1
+      },
+      "open_matchday_row_source": "fixturedl",
+      "competition_id": "esp.1",
+      "official_source_url": "https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-13"
+    },
+    {
+      "date": "2026-11-22",
+      "home": "FC Barcelona",
+      "away": "Villarreal CF",
+      "official_full_time": {
+        "home": 3,
+        "away": 2
+      },
+      "open_matchday_full_time": {
+        "home": 3,
+        "away": 2
+      },
+      "open_matchday_row_source": "fixturedl",
+      "competition_id": "esp.1",
+      "official_source_url": "https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-13"
+    },
+    {
+      "date": "2026-11-22",
+      "home": "R. Racing Club",
+      "away": "Real Sociedad",
+      "official_full_time": {
+        "home": 3,
+        "away": 2
+      },
+      "open_matchday_full_time": {
+        "home": 3,
+        "away": 2
+      },
+      "open_matchday_row_source": "fixturedl",
+      "competition_id": "esp.1",
+      "official_source_url": "https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-13"
+    },
+    {
+      "date": "2026-11-22",
+      "home": "CA Osasuna",
+      "away": "Málaga CF",
+      "official_full_time": {
+        "home": 1,
+        "away": 0
+      },
+      "open_matchday_full_time": {
+        "home": 1,
+        "away": 0
+      },
+      "open_matchday_row_source": "fixturedl",
+      "competition_id": "esp.1",
+      "official_source_url": "https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-13"
+    },
+    {
+      "date": "2026-11-22",
+      "home": "Getafe CF",
+      "away": "Atlético de Madrid",
+      "official_full_time": {
+        "home": 0,
+        "away": 3
+      },
+      "open_matchday_full_time": {
+        "home": 0,
+        "away": 3
+      },
+      "open_matchday_row_source": "fixturedl",
+      "competition_id": "esp.1",
+      "official_source_url": "https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-13"
+    },
+    {
+      "date": "2026-11-23",
+      "home": "Levante UD",
+      "away": "Elche CF",
+      "official_full_time": {
+        "home": 1,
+        "away": 1
+      },
+      "open_matchday_full_time": {
+        "home": 1,
+        "away": 1
+      },
+      "open_matchday_row_source": "fixturedl",
+      "competition_id": "esp.1",
+      "official_source_url": "https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-13"
+    }
+  ],
+  "limitations": [
+    "This is a 35-match sample, not a full validation of all 526 completed rows or every competition.",
+    "The official league pages are independent verification references for these selected results; the Open-Matchday CSV remains a mixed-upstream aggregation.",
+    "The earlier OpenFootball comparison still has 102 unmatched completed rows; this report does not resolve them.",
+    "No raw result rows were edited and no records were promoted into canonical model data.",
+    "This validates final scores only, not match statistics, event timelines, tactical feature quality, or source lineage beyond the published row tags."
+  ],
+  "decision": "PASS_FOR_35_MATCH_OFFICIAL_SCORE_SAMPLE_ONLY; KEEP_FULL_SOURCE_QUALIFICATION_AND_MODEL_READINESS_GATES_OPEN"
+}
