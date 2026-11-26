@@ -124,3 +124,25 @@ def test_corrupt_details_zip_blocks_candidate_qualification() -> None:
     report = audit_dataset(index, raw_files, metadata, index_metadata)
     assert report["qualification"]["status"] == "QUARANTINE_ONLY"
     assert report["leagues"][TARGET_LEAGUES[0]]["details_zip_valid"] is False
+
+
+def test_index_row_count_mismatch_blocks_candidate_qualification() -> None:
+    index, raw_files, metadata, index_metadata = _sample_dataset()
+    index["seasons"][0]["shots"] = 2
+    report = audit_dataset(index, raw_files, metadata, index_metadata)
+    assert report["qualification"]["status"] == "QUARANTINE_ONLY"
+    assert TARGET_LEAGUES[0] in report["summary"]["count_mismatched_leagues"]
+
+
+def test_missing_fixture_identity_blocks_candidate_qualification() -> None:
+    index, raw_files, metadata, index_metadata = _sample_dataset()
+    key = f"{TARGET_LEAGUES[0]}|fixtures.csv"
+    raw_files[key] = (
+        "match_id,date,home_team,away_team,home_goals,away_goals,home_xg,away_xg,totals_unreliable\n"
+        ",2025-08-15,Alpha FC,Beta FC,1,0,0.8,0.2,false\n"
+    ).encode()
+    metadata[key]["size_bytes"] = len(raw_files[key])
+    metadata[key]["sha256"] = hashlib.sha256(raw_files[key]).hexdigest()
+    report = audit_dataset(index, raw_files, metadata, index_metadata)
+    assert report["qualification"]["status"] == "QUARANTINE_ONLY"
+    assert report["summary"]["missing_fixture_ids"] == 1
