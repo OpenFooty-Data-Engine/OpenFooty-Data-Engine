@@ -1,0 +1,603 @@
+{
+  "schema_version": 1,
+  "report_type": "xgtables_understat_archive_file_retrieval",
+  "retrieved_at_utc": "2026-11-26T11:52:45.007408+00:00",
+  "source": {
+    "source_id": "xgtables_understat_archive",
+    "publisher": "xGTables",
+    "underlying_data_source": "Understat",
+    "index_url": "https://www.xgtables.io/history/index.json",
+    "archive_base_url": "https://www.xgtables.io/history/",
+    "source_permissions": {
+      "source_id": "xgtables_understat_archive",
+      "source_enabled": true,
+      "global_enabled": true,
+      "status": "QUARANTINE_ONLY",
+      "rights_status": "PUBLICLY_ACCESSIBLE_PRIVATE_INTERNAL_USE_ONLY_NO_EXPLICIT_REUSE_LICENSE_IDENTIFIED",
+      "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. The reviewed xGTables pages disclose public download access and attribution to Understat but no explicit reuse licence. Public redistribution and commercial deployment remain separate project decisions. Source switches gate new network retrieval only; offline use is not blocked. Record-level quality, provenance and model qualification remain separate gates.",
+      "activity_permissions": {
+        "discovery": true,
+        "technical_evaluation": true,
+        "quarantine_retention": true,
+        "collection_retention": true,
+        "canonical_ingestion": true,
+        "analytics": true,
+        "training": true,
+        "evaluation": true,
+        "prediction": true,
+        "redistribution": false,
+        "commercial_use": false
+      },
+      "model_readiness": {
+        "training": false,
+        "prediction": false
+      }
+    }
+  },
+  "retrieval": {
+    "request_count": 16,
+    "maximum_requests": 16,
+    "files_expected": 15,
+    "files_saved": 15,
+    "total_saved_bytes": 10413242,
+    "retry_count": 0,
+    "blocked_status_stops_without_retry": true,
+    "anti_bot_or_access_controls_bypassed": false,
+    "stop_reason": null,
+    "failures": []
+  },
+  "index": {
+    "http_status": 200,
+    "size_bytes": 19490,
+    "sha256": "069180b493837dda7dcd83e7f353790e4338bc500461418d66918680cc0d835f",
+    "pinned_sha256": "069180b493837dda7dcd83e7f353790e4338bc500461418d66918680cc0d835f",
+    "hash_matches": true,
+    "summary": {
+      "schema_type": "object",
+      "top_level_keys": [
+        "provider",
+        "seasons",
+        "series"
+      ],
+      "top_level_record_count": 3,
+      "history_path_count": 321,
+      "target_path_count": 30,
+      "target_leagues_found": 5,
+      "target_paths": [
+        "bundesliga/2025/appearances.csv",
+        "bundesliga/2025/details.zip",
+        "bundesliga/2025/fixtures.csv",
+        "bundesliga/2025/players.csv",
+        "bundesliga/2025/shots.csv",
+        "bundesliga/2025/standings.csv",
+        "epl/2025/appearances.csv",
+        "epl/2025/details.zip",
+        "epl/2025/fixtures.csv",
+        "epl/2025/players.csv",
+        "epl/2025/shots.csv",
+        "epl/2025/standings.csv",
+        "la-liga/2025/appearances.csv",
+        "la-liga/2025/details.zip",
+        "la-liga/2025/fixtures.csv",
+        "la-liga/2025/players.csv",
+        "la-liga/2025/shots.csv",
+        "la-liga/2025/standings.csv",
+        "ligue-1/2025/appearances.csv",
+        "ligue-1/2025/details.zip",
+        "ligue-1/2025/fixtures.csv",
+        "ligue-1/2025/players.csv",
+        "ligue-1/2025/shots.csv",
+        "ligue-1/2025/standings.csv",
+        "serie-a/2025/appearances.csv",
+        "serie-a/2025/details.zip",
+        "serie-a/2025/fixtures.csv",
+        "serie-a/2025/players.csv",
+        "serie-a/2025/shots.csv",
+        "serie-a/2025/standings.csv"
+      ],
+      "coverage_by_league": {
+        "epl": {
+          "competition": "Premier League",
+          "path_count": 6,
+          "paths": [
+            "epl/2025/appearances.csv",
+            "epl/2025/details.zip",
+            "epl/2025/fixtures.csv",
+            "epl/2025/players.csv",
+            "epl/2025/shots.csv",
+            "epl/2025/standings.csv"
+          ],
+          "fixtures_path_found": true,
+          "shots_path_found": true
+        },
+        "la-liga": {
+          "competition": "La Liga",
+          "path_count": 6,
+          "paths": [
+            "la-liga/2025/appearances.csv",
+            "la-liga/2025/details.zip",
+            "la-liga/2025/fixtures.csv",
+            "la-liga/2025/players.csv",
+            "la-liga/2025/shots.csv",
+            "la-liga/2025/standings.csv"
+          ],
+          "fixtures_path_found": true,
+          "shots_path_found": true
+        },
+        "serie-a": {
+          "competition": "Serie A",
+          "path_count": 6,
+          "paths": [
+            "serie-a/2025/appearances.csv",
+            "serie-a/2025/details.zip",
+            "serie-a/2025/fixtures.csv",
+            "serie-a/2025/players.csv",
+            "serie-a/2025/shots.csv",
+            "serie-a/2025/standings.csv"
+          ],
+          "fixtures_path_found": true,
+          "shots_path_found": true
+        },
+        "bundesliga": {
+          "competition": "Bundesliga",
+          "path_count": 6,
+          "paths": [
+            "bundesliga/2025/appearances.csv",
+            "bundesliga/2025/details.zip",
+            "bundesliga/2025/fixtures.csv",
+            "bundesliga/2025/players.csv",
+            "bundesliga/2025/shots.csv",
+            "bundesliga/2025/standings.csv"
+          ],
+          "fixtures_path_found": true,
+          "shots_path_found": true
+        },
+        "ligue-1": {
+          "competition": "Ligue 1",
+          "path_count": 6,
+          "paths": [
+            "ligue-1/2025/appearances.csv",
+            "ligue-1/2025/details.zip",
+            "ligue-1/2025/fixtures.csv",
+            "ligue-1/2025/players.csv",
+            "ligue-1/2025/shots.csv",
+            "ligue-1/2025/standings.csv"
+          ],
+          "fixtures_path_found": true,
+          "shots_path_found": true
+        }
+      },
+      "schema_recognised": true
+    }
+  },
+  "file_metadata": {
+    "epl|fixtures.csv": {
+      "url": "https://www.xgtables.io/history/epl/2025/fixtures.csv",
+      "final_url": "https://www.xgtables.io/history/epl/2025/fixtures.csv",
+      "http_status": 200,
+      "size_bytes": 51172,
+      "sha256": "e5f5ff3fc28667791f5bc8bc3e18699fd229ec6743219f21f29ba15ce2f7f37f",
+      "content_type": "text/csv; charset=utf-8",
+      "content_length": "51172",
+      "etag": "\"dn4ocfnv2tq8-13hg\"",
+      "last_modified": "Wed, 25 Nov 2026 23:18:35 GMT",
+      "date": "Thu, 26 Nov 2026 11:52:45 GMT",
+      "error": null
+    },
+    "epl|shots.csv": {
+      "url": "https://www.xgtables.io/history/epl/2025/shots.csv",
+      "final_url": "https://www.xgtables.io/history/epl/2025/shots.csv",
+      "http_status": 200,
+      "size_bytes": 1562258,
+      "sha256": "d92fb9cedc4aa48590ae4a97dd7cf83ee66f51b974b68801fd3e6f15c87c2d08",
+      "content_type": "text/csv; charset=utf-8",
+      "content_length": "1562258",
+      "etag": "\"dn4ocfnv2tq8-xhg2\"",
+      "last_modified": "Wed, 25 Nov 2026 23:18:35 GMT",
+      "date": "Thu, 26 Nov 2026 11:52:45 GMT",
+      "error": null
+    },
+    "epl|details.zip": {
+      "url": "https://www.xgtables.io/history/epl/2025/details.zip",
+      "final_url": "https://www.xgtables.io/history/epl/2025/details.zip",
+      "http_status": 200,
+      "size_bytes": 559426,
+      "sha256": "739ae5269e18ab6e1ae49ad18a23f3888191c069754fe63ebed53ef415031c9e",
+      "content_type": "application/zip",
+      "content_length": "559426",
+      "etag": "\"dn4ocfnv2tq8-bznm\"",
+      "last_modified": "Wed, 25 Nov 2026 23:18:35 GMT",
+      "date": "Thu, 26 Nov 2026 11:52:46 GMT",
+      "error": null
+    },
+    "la-liga|fixtures.csv": {
+      "url": "https://www.xgtables.io/history/la-liga/2025/fixtures.csv",
+      "final_url": "https://www.xgtables.io/history/la-liga/2025/fixtures.csv",
+      "http_status": 200,
+      "size_bytes": 51538,
+      "sha256": "cf00d4a4298c756303d3f916fd16fa9eded16bd2dd49e24577a8c1141f4805e8",
+      "content_type": "text/csv; charset=utf-8",
+      "content_length": "51538",
+      "etag": "\"dn4ocfnv2tq8-13rm\"",
+      "last_modified": "Wed, 25 Nov 2026 23:18:35 GMT",
+      "date": "Thu, 26 Nov 2026 11:52:46 GMT",
+      "error": null
+    },
+    "la-liga|shots.csv": {
+      "url": "https://www.xgtables.io/history/la-liga/2025/shots.csv",
+      "final_url": "https://www.xgtables.io/history/la-liga/2025/shots.csv",
+      "http_status": 200,
+      "size_bytes": 1601405,
+      "sha256": "84ffc98f9400191f6ae313d8f7cdeb975aa1ab2477a5e952f50aaf71d1be3192",
+      "content_type": "text/csv; charset=utf-8",
+      "content_length": "1601405",
+      "etag": "\"dn4ocfnv2tq8-ybnh\"",
+      "last_modified": "Wed, 25 Nov 2026 23:18:35 GMT",
+      "date": "Thu, 26 Nov 2026 11:52:46 GMT",
+      "error": null
+    },
+    "la-liga|details.zip": {
+      "url": "https://www.xgtables.io/history/la-liga/2025/details.zip",
+      "final_url": "https://www.xgtables.io/history/la-liga/2025/details.zip",
+      "http_status": 200,
+      "size_bytes": 590187,
+      "sha256": "18ea8bbc87756f4272b43f6a654d1d94e640f0d865b4748dccac987bbb57819c",
+      "content_type": "application/zip",
+      "content_length": "590187",
+      "etag": "\"dn4ocfnv2tq8-cne3\"",
+      "last_modified": "Wed, 25 Nov 2026 23:18:35 GMT",
+      "date": "Thu, 26 Nov 2026 11:52:47 GMT",
+      "error": null
+    },
+    "serie-a|fixtures.csv": {
+      "url": "https://www.xgtables.io/history/serie-a/2025/fixtures.csv",
+      "final_url": "https://www.xgtables.io/history/serie-a/2025/fixtures.csv",
+      "http_status": 200,
+      "size_bytes": 49922,
+      "sha256": "4dd056f19b29585764b26498e468a36a366073d4c562104771574cad834e1373",
+      "content_type": "text/csv; charset=utf-8",
+      "content_length": "49922",
+      "etag": "\"dn4ocfnv2tq8-12iq\"",
+      "last_modified": "Wed, 25 Nov 2026 23:18:35 GMT",
+      "date": "Thu, 26 Nov 2026 11:52:47 GMT",
+      "error": null
+    },
+    "serie-a|shots.csv": {
+      "url": "https://www.xgtables.io/history/serie-a/2025/shots.csv",
+      "final_url": "https://www.xgtables.io/history/serie-a/2025/shots.csv",
+      "http_status": 200,
+      "size_bytes": 1598034,
+      "sha256": "35cfa73e461a9fb9aa05306ee2b568402969af5775c1b5c75a63c6750744daf0",
+      "content_type": "text/csv; charset=utf-8",
+      "content_length": "1598034",
+      "etag": "\"dn4ocfnv2tq8-y91u\"",
+      "last_modified": "Wed, 25 Nov 2026 23:18:35 GMT",
+      "date": "Thu, 26 Nov 2026 11:52:47 GMT",
+      "error": null
+    },
+    "serie-a|details.zip": {
+      "url": "https://www.xgtables.io/history/serie-a/2025/details.zip",
+      "final_url": "https://www.xgtables.io/history/serie-a/2025/details.zip",
+      "http_status": 200,
+      "size_bytes": 581186,
+      "sha256": "e91616c31e94cd68a137f988e4d90702c844a1ac5d7324a93085a84421c61b26",
+      "content_type": "application/zip",
+      "content_length": "581186",
+      "etag": "\"dn4ocfnv2tq8-cgg2\"",
+      "last_modified": "Wed, 25 Nov 2026 23:18:35 GMT",
+      "date": "Thu, 26 Nov 2026 11:52:48 GMT",
+      "error": null
+    },
+    "bundesliga|fixtures.csv": {
+      "url": "https://www.xgtables.io/history/bundesliga/2025/fixtures.csv",
+      "final_url": "https://www.xgtables.io/history/bundesliga/2025/fixtures.csv",
+      "http_status": 200,
+      "size_bytes": 44621,
+      "sha256": "75a4bc902324ca5cb9fa7f209117da8c084e20fd636debe298a70ba71fa40ea2",
+      "content_type": "text/csv; charset=utf-8",
+      "content_length": "44621",
+      "etag": "\"dn4ocfnv2tq8-yfh\"",
+      "last_modified": "Wed, 25 Nov 2026 23:18:35 GMT",
+      "date": "Thu, 26 Nov 2026 11:52:48 GMT",
+      "error": null
+    },
+    "bundesliga|shots.csv": {
+      "url": "https://www.xgtables.io/history/bundesliga/2025/shots.csv",
+      "final_url": "https://www.xgtables.io/history/bundesliga/2025/shots.csv",
+      "http_status": 200,
+      "size_bytes": 1401357,
+      "sha256": "879d10fdc94c747e58272f6ac2d9e7e338f0c2b2fcaa11d285566e7e8485af85",
+      "content_type": "text/csv; charset=utf-8",
+      "content_length": "1401357",
+      "etag": "\"dn4ocfnv2tq8-u1al\"",
+      "last_modified": "Wed, 25 Nov 2026 23:18:35 GMT",
+      "date": "Thu, 26 Nov 2026 11:52:48 GMT",
+      "error": null
+    },
+    "bundesliga|details.zip": {
+      "url": "https://www.xgtables.io/history/bundesliga/2025/details.zip",
+      "final_url": "https://www.xgtables.io/history/bundesliga/2025/details.zip",
+      "http_status": 200,
+      "size_bytes": 499736,
+      "sha256": "78c4dae90d9d11bc403434a05f6249a97f31b1be15da48db531ed8d51cbad613",
+      "content_type": "application/zip",
+      "content_length": "499736",
+      "etag": "\"dn4ocfnv2tq8-aplk\"",
+      "last_modified": "Wed, 25 Nov 2026 23:18:35 GMT",
+      "date": "Thu, 26 Nov 2026 11:52:48 GMT",
+      "error": null
+    },
+    "ligue-1|fixtures.csv": {
+      "url": "https://www.xgtables.io/history/ligue-1/2025/fixtures.csv",
+      "final_url": "https://www.xgtables.io/history/ligue-1/2025/fixtures.csv",
+      "http_status": 200,
+      "size_bytes": 40155,
+      "sha256": "6cd4d898ef71412db7b3341489b4463443d2b6aaf73df7f7630edded344a7c90",
+      "content_type": "text/csv; charset=utf-8",
+      "content_length": "40155",
+      "etag": "\"dn4ocfnv2tq8-uzf\"",
+      "last_modified": "Wed, 25 Nov 2026 23:18:35 GMT",
+      "date": "Thu, 26 Nov 2026 11:52:49 GMT",
+      "error": null
+    },
+    "ligue-1|shots.csv": {
+      "url": "https://www.xgtables.io/history/ligue-1/2025/shots.csv",
+      "final_url": "https://www.xgtables.io/history/ligue-1/2025/shots.csv",
+      "http_status": 200,
+      "size_bytes": 1293235,
+      "sha256": "ed302361e608ad8eb69005b848687fd3b8312cb4c0d7e4f7a8d1f070c4fca6ea",
+      "content_type": "text/csv; charset=utf-8",
+      "content_length": "1293235",
+      "etag": "\"dn4ocfnv2tq8-rpv7\"",
+      "last_modified": "Wed, 25 Nov 2026 23:18:35 GMT",
+      "date": "Thu, 26 Nov 2026 11:52:49 GMT",
+      "error": null
+    },
+    "ligue-1|details.zip": {
+      "url": "https://www.xgtables.io/history/ligue-1/2025/details.zip",
+      "final_url": "https://www.xgtables.io/history/ligue-1/2025/details.zip",
+      "http_status": 200,
+      "size_bytes": 489010,
+      "sha256": "39e870a5d5b8e403100edf895697aa9219fea758a3ac249e892f90fe3ae5ec35",
+      "content_type": "application/zip",
+      "content_length": "489010",
+      "etag": "\"dn4ocfnv2tq8-ahbm\"",
+      "last_modified": "Wed, 25 Nov 2026 23:18:35 GMT",
+      "date": "Thu, 26 Nov 2026 11:52:49 GMT",
+      "error": null
+    }
+  },
+  "audit": {
+    "schema_version": 2,
+    "report_type": "xgtables_understat_file_audit",
+    "summary": {
+      "target_leagues_found_in_index": 5,
+      "file_downloads_attempted": 15,
+      "file_downloads_http_200": 15,
+      "all_files_http_200": true,
+      "index_sha256": "069180b493837dda7dcd83e7f353790e4338bc500461418d66918680cc0d835f",
+      "index_sha256_valid": true,
+      "fixture_rows": 1752,
+      "shot_rows": 44138,
+      "orphan_shot_rows": 0,
+      "duplicate_shot_keys": 0,
+      "missing_shot_keys": 0,
+      "duplicate_fixture_ids": 0,
+      "duplicate_fixture_keys": 0,
+      "missing_fixture_ids": 0,
+      "missing_fixture_keys": 0,
+      "fixtures_without_shot_map": 0,
+      "count_mismatched_leagues": [],
+      "file_hashes_and_sizes_valid": false
+    },
+    "leagues": {
+      "epl": {
+        "fixture_rows": 380,
+        "expected_fixture_rows": 380,
+        "shot_rows": 9524,
+        "expected_shot_rows": 9524,
+        "unique_fixture_ids": 380,
+        "shot_map_fixture_ids": 380,
+        "expected_shot_maps": 380,
+        "counts_match_index": true,
+        "details_zip_valid": false,
+        "files": {
+          "epl|fixtures.csv": {
+            "http_status": 200,
+            "size_bytes": 51172,
+            "sha256": "e5f5ff3fc28667791f5bc8bc3e18699fd229ec6743219f21f29ba15ce2f7f37f",
+            "expected_sha256": "e5f5ff3fc28667791f5bc8bc3e18699fd229ec6743219f21f29ba15ce2f7f37f",
+            "hash_matches": true,
+            "size_matches": true
+          },
+          "epl|shots.csv": {
+            "http_status": 200,
+            "size_bytes": 1562258,
+            "sha256": "d92fb9cedc4aa48590ae4a97dd7cf83ee66f51b974b68801fd3e6f15c87c2d08",
+            "expected_sha256": "d92fb9cedc4aa48590ae4a97dd7cf83ee66f51b974b68801fd3e6f15c87c2d08",
+            "hash_matches": true,
+            "size_matches": true
+          },
+          "epl|details.zip": {
+            "http_status": 200,
+            "size_bytes": 559426,
+            "sha256": "739ae5269e18ab6e1ae49ad18a23f3888191c069754fe63ebed53ef415031c9e",
+            "expected_sha256": "739ae5269e18ab6e1ae49ad18a23f3888191c069754fe63ebed53ef415031c9e",
+            "hash_matches": true,
+            "size_matches": true
+          }
+        }
+      },
+      "la-liga": {
+        "fixture_rows": 380,
+        "expected_fixture_rows": 380,
+        "shot_rows": 9500,
+        "expected_shot_rows": 9500,
+        "unique_fixture_ids": 380,
+        "shot_map_fixture_ids": 380,
+        "expected_shot_maps": 380,
+        "counts_match_index": true,
+        "details_zip_valid": false,
+        "files": {
+          "la-liga|fixtures.csv": {
+            "http_status": 200,
+            "size_bytes": 51538,
+            "sha256": "cf00d4a4298c756303d3f916fd16fa9eded16bd2dd49e24577a8c1141f4805e8",
+            "expected_sha256": "cf00d4a4298c756303d3f916fd16fa9eded16bd2dd49e24577a8c1141f4805e8",
+            "hash_matches": true,
+            "size_matches": true
+          },
+          "la-liga|shots.csv": {
+            "http_status": 200,
+            "size_bytes": 1601405,
+            "sha256": "84ffc98f9400191f6ae313d8f7cdeb975aa1ab2477a5e952f50aaf71d1be3192",
+            "expected_sha256": "84ffc98f9400191f6ae313d8f7cdeb975aa1ab2477a5e952f50aaf71d1be3192",
+            "hash_matches": true,
+            "size_matches": true
+          },
+          "la-liga|details.zip": {
+            "http_status": 200,
+            "size_bytes": 590187,
+            "sha256": "18ea8bbc87756f4272b43f6a654d1d94e640f0d865b4748dccac987bbb57819c",
+            "expected_sha256": "18ea8bbc87756f4272b43f6a654d1d94e640f0d865b4748dccac987bbb57819c",
+            "hash_matches": true,
+            "size_matches": true
+          }
+        }
+      },
+      "serie-a": {
+        "fixture_rows": 380,
+        "expected_fixture_rows": 380,
+        "shot_rows": 9373,
+        "expected_shot_rows": 9373,
+        "unique_fixture_ids": 380,
+        "shot_map_fixture_ids": 380,
+        "expected_shot_maps": 380,
+        "counts_match_index": true,
+        "details_zip_valid": false,
+        "files": {
+          "serie-a|fixtures.csv": {
+            "http_status": 200,
+            "size_bytes": 49922,
+            "sha256": "4dd056f19b29585764b26498e468a36a366073d4c562104771574cad834e1373",
+            "expected_sha256": "4dd056f19b29585764b26498e468a36a366073d4c562104771574cad834e1373",
+            "hash_matches": true,
+            "size_matches": true
+          },
+          "serie-a|shots.csv": {
+            "http_status": 200,
+            "size_bytes": 1598034,
+            "sha256": "35cfa73e461a9fb9aa05306ee2b568402969af5775c1b5c75a63c6750744daf0",
+            "expected_sha256": "35cfa73e461a9fb9aa05306ee2b568402969af5775c1b5c75a63c6750744daf0",
+            "hash_matches": true,
+            "size_matches": true
+          },
+          "serie-a|details.zip": {
+            "http_status": 200,
+            "size_bytes": 581186,
+            "sha256": "e91616c31e94cd68a137f988e4d90702c844a1ac5d7324a93085a84421c61b26",
+            "expected_sha256": "e91616c31e94cd68a137f988e4d90702c844a1ac5d7324a93085a84421c61b26",
+            "hash_matches": true,
+            "size_matches": true
+          }
+        }
+      },
+      "bundesliga": {
+        "fixture_rows": 306,
+        "expected_fixture_rows": 306,
+        "shot_rows": 8124,
+        "expected_shot_rows": 8124,
+        "unique_fixture_ids": 306,
+        "shot_map_fixture_ids": 306,
+        "expected_shot_maps": 306,
+        "counts_match_index": true,
+        "details_zip_valid": false,
+        "files": {
+          "bundesliga|fixtures.csv": {
+            "http_status": 200,
+            "size_bytes": 44621,
+            "sha256": "75a4bc902324ca5cb9fa7f209117da8c084e20fd636debe298a70ba71fa40ea2",
+            "expected_sha256": "75a4bc902324ca5cb9fa7f209117da8c084e20fd636debe298a70ba71fa40ea2",
+            "hash_matches": true,
+            "size_matches": true
+          },
+          "bundesliga|shots.csv": {
+            "http_status": 200,
+            "size_bytes": 1401357,
+            "sha256": "879d10fdc94c747e58272f6ac2d9e7e338f0c2b2fcaa11d285566e7e8485af85",
+            "expected_sha256": "879d10fdc94c747e58272f6ac2d9e7e338f0c2b2fcaa11d285566e7e8485af85",
+            "hash_matches": true,
+            "size_matches": true
+          },
+          "bundesliga|details.zip": {
+            "http_status": 200,
+            "size_bytes": 499736,
+            "sha256": "78c4dae90d9d11bc403434a05f6249a97f31b1be15da48db531ed8d51cbad613",
+            "expected_sha256": "78c4dae90d9d11bc403434a05f6249a97f31b1be15da48db531ed8d51cbad613",
+            "hash_matches": true,
+            "size_matches": true
+          }
+        }
+      },
+      "ligue-1": {
+        "fixture_rows": 306,
+        "expected_fixture_rows": 306,
+        "shot_rows": 7617,
+        "expected_shot_rows": 7617,
+        "unique_fixture_ids": 306,
+        "shot_map_fixture_ids": 306,
+        "expected_shot_maps": 306,
+        "counts_match_index": true,
+        "details_zip_valid": false,
+        "files": {
+          "ligue-1|fixtures.csv": {
+            "http_status": 200,
+            "size_bytes": 40155,
+            "sha256": "6cd4d898ef71412db7b3341489b4463443d2b6aaf73df7f7630edded344a7c90",
+            "expected_sha256": "6cd4d898ef71412db7b3341489b4463443d2b6aaf73df7f7630edded344a7c90",
+            "hash_matches": true,
+            "size_matches": true
+          },
+          "ligue-1|shots.csv": {
+            "http_status": 200,
+            "size_bytes": 1293235,
+            "sha256": "ed302361e608ad8eb69005b848687fd3b8312cb4c0d7e4f7a8d1f070c4fca6ea",
+            "expected_sha256": "ed302361e608ad8eb69005b848687fd3b8312cb4c0d7e4f7a8d1f070c4fca6ea",
+            "hash_matches": true,
+            "size_matches": true
+          },
+          "ligue-1|details.zip": {
+            "http_status": 200,
+            "size_bytes": 489010,
+            "sha256": "39e870a5d5b8e403100edf895697aa9219fea758a3ac249e892f90fe3ae5ec35",
+            "expected_sha256": "39e870a5d5b8e403100edf895697aa9219fea758a3ac249e892f90fe3ae5ec35",
+            "hash_matches": true,
+            "size_matches": true
+          }
+        }
+      }
+    },
+    "qualification": {
+      "status": "QUARANTINE_ONLY",
+      "canonical_ingestion": false,
+      "training": false,
+      "prediction": false
+    },
+    "limitations": [
+      "Structural audit only; independent official validation remains required.",
+      "No source observations are promoted or used for training or prediction.",
+      "Historical Understat xG is a different model from current-season Sportmonks xG."
+    ]
+  },
+  "qualification": {
+    "status": "QUARANTINE_ONLY",
+    "canonical_ingestion": false,
+    "training": false,
+    "prediction": false
+  },
+  "limitations": [
+    "This is a private source-file retrieval and structural audit, not official validation.",
+    "A CANDIDATE_ONLY result does not authorize feature promotion or model use.",
+    "Historical Understat xG is not directly comparable with 2026/27 Sportmonks xG."
+  ]
+}
