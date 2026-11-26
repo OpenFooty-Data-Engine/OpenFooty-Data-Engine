@@ -1,8 +1,8 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "report_type": "football_charts_historical_results_archive_audit",
-  "retrieved_at_utc": "2026-11-26T03:57:39.752451+00:00",
-  "run_id": "45752134113",
+  "retrieved_at_utc": "2026-11-26T04:06:35.898668+00:00",
+  "run_id": "45753083850",
   "source": {
     "source_id": "football-charts-historical-results",
     "publisher": "Football Charts / Damir Devetak",
@@ -20,6 +20,12 @@
     "doi": "10.5281/zenodo.22295583",
     "license": "CC BY 4.0",
     "attribution": "Data by football-charts.com",
+    "published_card_claims": {
+      "rows_with_goal_times": 71149,
+      "goal_time_count_mismatch_rows": 83,
+      "league_count_intro_text": 93,
+      "league_count_contents_text": 92
+    },
     "lineage_note": "Publisher describes an independent daily results pipeline compiled from public match reports and daily score-agreement checks; exact upstream source for every row is not supplied."
   },
   "file": {
@@ -34,6 +40,9 @@
     "season_count": 7,
     "first_match_date": "2023-02-17",
     "last_match_date": "2026-07-05",
+    "target_competition_count": 14,
+    "target_competition_total": 20,
+    "target_match_rows": 13810,
     "league_rows": [
       {
         "league_code": "algir1",
@@ -600,35 +609,94 @@
   },
   "integrity": {
     "duplicate_match_keys": 2,
+    "duplicate_key_group_count": 2,
+    "duplicate_row_count": 2,
+    "exact_duplicate_group_count": 1,
+    "conflicting_duplicate_group_count": 1,
+    "score_conflict_duplicate_group_count": 1,
+    "target_duplicate_group_count": 0,
+    "target_duplicate_row_count": 0,
+    "target_score_conflict_duplicate_group_count": 0,
     "score_conflict_count": 0,
-    "score_conflicts": [],
+    "target_score_conflict_count": 0,
     "kickoff_missing_or_invalid_count": 5,
     "kickoff_utc_date_mismatch_count": 0,
     "kickoff_utc_date_mismatch_examples": [],
     "missing_half_time_score_count": 85,
     "score_integrity_pass": false,
+    "target_score_integrity_pass": true,
+    "score_conflicts": [],
     "duplicate_examples": [
       {
-        "line": 21175,
-        "league": "france3",
+        "league_code": "france3",
+        "league_name": "National",
+        "country": "France",
         "season": "2025-2026",
         "home": "Bourg en Bresse",
-        "away": "Le Puy-en-Velay"
+        "away": "Le Puy-en-Velay",
+        "target_competition": null,
+        "row_lines": [
+          21169,
+          21175
+        ],
+        "classification": "EXACT_DUPLICATE",
+        "score_conflict": false,
+        "score_variants": [
+          {
+            "ft_result": "1:0",
+            "home_goals": "1",
+            "away_goals": "0",
+            "total_goals": "1",
+            "result": "H"
+          }
+        ]
       },
       {
-        "line": 25163,
-        "league": "germany-north",
+        "league_code": "germany-north",
+        "league_name": "Regionalliga North",
+        "country": "Germany",
         "season": "2025-2026",
         "home": "Werder Bremen II",
-        "away": "Hamburger SV II"
+        "away": "Hamburger SV II",
+        "target_competition": null,
+        "row_lines": [
+          25160,
+          25163
+        ],
+        "classification": "CONFLICTING_DUPLICATE",
+        "score_conflict": true,
+        "score_variants": [
+          {
+            "ft_result": "1:1",
+            "home_goals": "1",
+            "away_goals": "1",
+            "total_goals": "2",
+            "result": "D"
+          },
+          {
+            "ft_result": "2:1",
+            "home_goals": "2",
+            "away_goals": "1",
+            "total_goals": "3",
+            "result": "H"
+          }
+        ]
       }
     ]
   },
   "goal_time_quality": {
     "blank_goal_time_rows": 5842,
     "blank_goal_time_rows_with_goals": 57,
-    "goal_time_count_mismatch_rows": 85,
-    "malformed_goal_time_rows": 7,
+    "not_found_goal_time_rows": 7,
+    "not_found_goal_time_rows_with_goals": 7,
+    "valid_goal_time_list_rows": 71142,
+    "goal_time_count_mismatch_rows": 78,
+    "published_card_goal_time_rows": 71149,
+    "published_card_count_mismatch_rows": 83,
+    "valid_list_count_delta_vs_published": -7,
+    "count_mismatch_delta_vs_published": -5,
+    "count_mismatches_plus_not_found_rows": 85,
+    "malformed_goal_time_rows": 0,
     "first_goal_time_missing_rows": 0,
     "first_goal_time_mismatch_rows": 62,
     "goal_time_mismatch_examples": [
@@ -637,6 +705,7 @@
         "league": "czech3a",
         "home": "Bohemians 1905 B",
         "away": "Plzen B",
+        "target_competition": null,
         "total_goals": 4,
         "goal_time_count": 3
       },
@@ -645,6 +714,7 @@
         "league": "czech3a",
         "home": "Bohemians 1905 B",
         "away": "Motorlet Prague",
+        "target_competition": null,
         "total_goals": 7,
         "goal_time_count": 6
       },
@@ -653,6 +723,7 @@
         "league": "czech3a",
         "home": "Domazlice",
         "away": "Motorlet Prague",
+        "target_competition": null,
         "total_goals": 4,
         "goal_time_count": 3
       },
@@ -661,6 +732,7 @@
         "league": "eng1",
         "home": "Barnsley",
         "away": "Portsmouth",
+        "target_competition": null,
         "total_goals": 5,
         "goal_time_count": 4
       },
@@ -669,6 +741,7 @@
         "league": "france2",
         "home": "Auxerre",
         "away": "Rodez",
+        "target_competition": "Ligue 2",
         "total_goals": 4,
         "goal_time_count": 3
       },
@@ -677,6 +750,7 @@
         "league": "germany3",
         "home": "Ingolstadt",
         "away": "VfL Osnabruck",
+        "target_competition": null,
         "total_goals": 6,
         "goal_time_count": 5
       },
@@ -685,6 +759,7 @@
         "league": "germany-north",
         "home": "Meppen",
         "away": "St. Pauli II",
+        "target_competition": null,
         "total_goals": 7,
         "goal_time_count": 6
       },
@@ -693,6 +768,7 @@
         "league": "greece2",
         "home": "PAE Chania",
         "away": "Panachaiki",
+        "target_competition": null,
         "total_goals": 5,
         "goal_time_count": 4
       },
@@ -701,6 +777,7 @@
         "league": "holland1",
         "home": "Nijmegen",
         "away": "G.A. Eagles",
+        "target_competition": "Eredivisie",
         "total_goals": 2,
         "goal_time_count": 1
       },
@@ -709,6 +786,7 @@
         "league": "hungary2",
         "home": "Kozarmisleny SE",
         "away": "Vasas",
+        "target_competition": null,
         "total_goals": 6,
         "goal_time_count": 5
       },
@@ -717,6 +795,7 @@
         "league": "india1",
         "home": "Mumbai City",
         "away": "Punjab",
+        "target_competition": null,
         "total_goals": 3,
         "goal_time_count": 2
       },
@@ -725,6 +804,7 @@
         "league": "ireland2",
         "home": "Galway",
         "away": "Kerry",
+        "target_competition": null,
         "total_goals": 10,
         "goal_time_count": 9
       },
@@ -733,6 +813,7 @@
         "league": "ireland2",
         "home": "Waterford",
         "away": "Athlone",
+        "target_competition": null,
         "total_goals": 3,
         "goal_time_count": 2
       },
@@ -741,6 +822,7 @@
         "league": "italy1",
         "home": "Napoli",
         "away": "Udinese",
+        "target_competition": "Serie A",
         "total_goals": 5,
         "goal_time_count": 4
       },
@@ -749,6 +831,7 @@
         "league": "italy1",
         "home": "Parma",
         "away": "Cagliari",
+        "target_competition": "Serie A",
         "total_goals": 5,
         "goal_time_count": 4
       },
@@ -757,6 +840,7 @@
         "league": "italy19",
         "home": "Empoli U19",
         "away": "Monza U19",
+        "target_competition": null,
         "total_goals": 4,
         "goal_time_count": 3
       },
@@ -765,6 +849,7 @@
         "league": "italy19",
         "home": "Inter U20",
         "away": "Cesena U20",
+        "target_competition": null,
         "total_goals": 5,
         "goal_time_count": 4
       },
@@ -773,6 +858,7 @@
         "league": "italy19",
         "home": "Juventus U20",
         "away": "Sassuolo U20",
+        "target_competition": null,
         "total_goals": 4,
         "goal_time_count": 5
       },
@@ -781,6 +867,7 @@
         "league": "italy19",
         "home": "Atalanta U20",
         "away": "Verona U20",
+        "target_competition": null,
         "total_goals": 4,
         "goal_time_count": 5
       },
@@ -789,144 +876,247 @@
         "league": "italy19",
         "home": "Parma U20",
         "away": "AS Roma U20",
+        "target_competition": null,
         "total_goals": 4,
         "goal_time_count": 5
       }
     ],
-    "malformed_goal_time_examples": [
+    "not_found_goal_time_examples": [
       {
         "line": 34416,
-        "value": "Not found"
+        "league": "italy19",
+        "home": "Genoa U20",
+        "away": "Cagliari U20",
+        "total_goals": 4
       },
       {
         "line": 34423,
-        "value": "Not found"
+        "league": "italy19",
+        "home": "Lecce U20",
+        "away": "AS Roma U20",
+        "total_goals": 3
       },
       {
         "line": 34455,
-        "value": "Not found"
+        "league": "italy19",
+        "home": "Juventus U20",
+        "away": "Cagliari U20",
+        "total_goals": 4
       },
       {
         "line": 34456,
-        "value": "Not found"
+        "league": "italy19",
+        "home": "Cremonese U20",
+        "away": "Monza U20",
+        "total_goals": 1
       },
       {
         "line": 34458,
-        "value": "Not found"
+        "league": "italy19",
+        "home": "Bologna U20",
+        "away": "Sassuolo U20",
+        "total_goals": 5
       },
       {
         "line": 34462,
-        "value": "Not found"
+        "league": "italy19",
+        "home": "Lecce U20",
+        "away": "Frosinone U20",
+        "total_goals": 6
       },
       {
         "line": 34511,
-        "value": "Not found"
+        "league": "italy19",
+        "home": "Bologna U20",
+        "away": "Verona U20",
+        "total_goals": 1
       }
     ],
+    "malformed_goal_time_examples": [],
     "first_goal_time_mismatch_examples": [
       {
         "line": 355,
+        "league": "algir1",
+        "home": "USM Alger",
+        "away": "Paradou",
+        "target_competition": null,
         "first_goal_time": 56,
         "minimum_goal_time": 54
       },
       {
         "line": 1566,
+        "league": "austria1",
+        "home": "LASK",
+        "away": "SK Rapid",
+        "target_competition": null,
         "first_goal_time": 58,
         "minimum_goal_time": 55
       },
       {
         "line": 3261,
+        "league": "belgium1",
+        "home": "KV Mechelen",
+        "away": "Kortrijk",
+        "target_competition": null,
         "first_goal_time": 49,
         "minimum_goal_time": 48
       },
       {
         "line": 4007,
+        "league": "brazil1",
+        "home": "Cuiaba",
+        "away": "Goias",
+        "target_competition": null,
         "first_goal_time": 54,
         "minimum_goal_time": 47
       },
       {
         "line": 4562,
+        "league": "brazil1",
+        "home": "Mirassol",
+        "away": "Corinthians",
+        "target_competition": null,
         "first_goal_time": 53,
         "minimum_goal_time": 50
       },
       {
         "line": 5209,
+        "league": "brazil2",
+        "home": "Chapecoense-SC",
+        "away": "Tombense",
+        "target_competition": null,
         "first_goal_time": 53,
         "minimum_goal_time": 48
       },
       {
         "line": 5211,
+        "league": "brazil2",
+        "home": "Mirassol",
+        "away": "Sport Recife",
+        "target_competition": null,
         "first_goal_time": 50,
         "minimum_goal_time": 46
       },
       {
         "line": 5967,
+        "league": "brazil2",
+        "home": "Avai",
+        "away": "Athletic Club",
+        "target_competition": null,
         "first_goal_time": 50,
         "minimum_goal_time": 48
       },
       {
         "line": 8552,
+        "league": "china",
+        "home": "Meizhou Hakka",
+        "away": "Chengdu Rongcheng",
+        "target_competition": null,
         "first_goal_time": 50,
         "minimum_goal_time": 49
       },
       {
         "line": 9448,
+        "league": "czech1",
+        "home": "Slavia Prague",
+        "away": "FK Pardubice",
+        "target_competition": null,
         "first_goal_time": 50,
         "minimum_goal_time": 49
       },
       {
         "line": 10809,
+        "league": "czech3a",
+        "home": "Hostoun",
+        "away": "Plzen B",
+        "target_competition": null,
         "first_goal_time": 48,
         "minimum_goal_time": 47
       },
       {
         "line": 12691,
+        "league": "denmark2",
+        "home": "Fredericia",
+        "away": "Naestved",
+        "target_competition": null,
         "first_goal_time": 48,
         "minimum_goal_time": 46
       },
       {
         "line": 16788,
+        "league": "eng2",
+        "home": "Crawley",
+        "away": "Bristol Rovers",
+        "target_competition": null,
         "first_goal_time": 54,
         "minimum_goal_time": 52
       },
       {
         "line": 17122,
+        "league": "eng2",
+        "home": "Fleetwood",
+        "away": "Barnet",
+        "target_competition": null,
         "first_goal_time": 48,
         "minimum_goal_time": 47
       },
       {
         "line": 17540,
+        "league": "estonia",
+        "home": "Levadia",
+        "away": "Flora",
+        "target_competition": null,
         "first_goal_time": 51,
         "minimum_goal_time": 49
       },
       {
         "line": 17741,
+        "league": "finland1",
+        "home": "KTP",
+        "away": "Mariehamn",
+        "target_competition": null,
         "first_goal_time": 48,
         "minimum_goal_time": 47
       },
       {
         "line": 17833,
+        "league": "finland1",
+        "home": "VPS",
+        "away": "SJK",
+        "target_competition": null,
         "first_goal_time": 47,
         "minimum_goal_time": 46
       },
       {
         "line": 18908,
+        "league": "france1",
+        "home": "Lyon",
+        "away": "Auxerre",
+        "target_competition": "Ligue 1",
         "first_goal_time": 50,
         "minimum_goal_time": 47
       },
       {
         "line": 19153,
+        "league": "france1",
+        "home": "Lorient",
+        "away": "Rennes",
+        "target_competition": "Ligue 1",
         "first_goal_time": 49,
         "minimum_goal_time": 47
       },
       {
         "line": 19182,
+        "league": "france1",
+        "home": "Toulouse",
+        "away": "Nantes",
+        "target_competition": "Ligue 1",
         "first_goal_time": 49,
         "minimum_goal_time": 47
       }
     ],
     "eligible_for_model_features": false,
-    "note": "A blank goal-time list alone does not establish a goalless match; compare it with total_goals. Stoppage-time minutes use continuous minute numbering; use the half-time score, not a minute <=45 cut, for half boundaries."
+    "note": "Blank and 'Not found' values are missing observations, not evidence of a goalless match. The source card claims 71,149 rows with goal times and 83 count mismatches; the pinned CSV contains 71,142 parseable lists, 7 'Not found' sentinels, and 78 parseable count mismatches. The source-card count discrepancy remains unresolved. Stoppage-time minutes use continuous minute numbering; use ht_result, not a minute <=45 cut, for half boundaries."
   },
   "target_competition_coverage": {
     "Premier League": {
@@ -936,7 +1126,13 @@
         "2023-2024",
         "2024-2025",
         "2025-2026"
-      ]
+      ],
+      "quality": {
+        "blank_goal_time_rows": 54,
+        "first_goal_time_mismatch_rows": 1,
+        "rows": 1140,
+        "valid_goal_time_list_rows": 1086
+      }
     },
     "Championship": {
       "covered": true,
@@ -945,7 +1141,14 @@
         "2023-2024",
         "2024-2025",
         "2025-2026"
-      ]
+      ],
+      "quality": {
+        "blank_goal_time_rows": 117,
+        "blank_goal_time_rows_with_goals": 1,
+        "missing_half_time_score_rows": 2,
+        "rows": 1662,
+        "valid_goal_time_list_rows": 1545
+      }
     },
     "La Liga": {
       "covered": true,
@@ -954,12 +1157,18 @@
         "2023-2024",
         "2024-2025",
         "2025-2026"
-      ]
+      ],
+      "quality": {
+        "blank_goal_time_rows": 67,
+        "rows": 1140,
+        "valid_goal_time_list_rows": 1073
+      }
     },
     "Segunda División": {
       "covered": false,
       "rows": 0,
-      "seasons": []
+      "seasons": [],
+      "quality": {}
     },
     "Bundesliga": {
       "covered": true,
@@ -968,7 +1177,14 @@
         "2023-2024",
         "2024-2025",
         "2025-2026"
-      ]
+      ],
+      "quality": {
+        "blank_goal_time_rows": 49,
+        "blank_goal_time_rows_with_goals": 1,
+        "missing_half_time_score_rows": 1,
+        "rows": 919,
+        "valid_goal_time_list_rows": 870
+      }
     },
     "2. Bundesliga": {
       "covered": true,
@@ -977,7 +1193,13 @@
         "2023-2024",
         "2024-2025",
         "2025-2026"
-      ]
+      ],
+      "quality": {
+        "blank_goal_time_rows": 52,
+        "first_goal_time_mismatch_rows": 3,
+        "rows": 921,
+        "valid_goal_time_list_rows": 869
+      }
     },
     "Serie A": {
       "covered": true,
@@ -986,7 +1208,14 @@
         "2023-2024",
         "2024-2025",
         "2025-2026"
-      ]
+      ],
+      "quality": {
+        "blank_goal_time_rows": 94,
+        "first_goal_time_mismatch_rows": 1,
+        "goal_time_count_mismatch_rows": 2,
+        "rows": 1140,
+        "valid_goal_time_list_rows": 1046
+      }
     },
     "Serie B": {
       "covered": true,
@@ -995,7 +1224,15 @@
         "2023-2024",
         "2024-2025",
         "2025-2026"
-      ]
+      ],
+      "quality": {
+        "blank_goal_time_rows": 108,
+        "blank_goal_time_rows_with_goals": 1,
+        "first_goal_time_mismatch_rows": 1,
+        "missing_half_time_score_rows": 1,
+        "rows": 1150,
+        "valid_goal_time_list_rows": 1042
+      }
     },
     "Ligue 1": {
       "covered": true,
@@ -1004,7 +1241,14 @@
         "2023-2024",
         "2024-2025",
         "2025-2026"
-      ]
+      ],
+      "quality": {
+        "blank_goal_time_rows": 66,
+        "first_goal_time_mismatch_rows": 3,
+        "missing_half_time_score_rows": 1,
+        "rows": 921,
+        "valid_goal_time_list_rows": 855
+      }
     },
     "Ligue 2": {
       "covered": true,
@@ -1013,22 +1257,33 @@
         "2023-2024",
         "2024-2025",
         "2025-2026"
-      ]
+      ],
+      "quality": {
+        "blank_goal_time_rows": 98,
+        "blank_goal_time_rows_with_goals": 1,
+        "goal_time_count_mismatch_rows": 1,
+        "missing_half_time_score_rows": 2,
+        "rows": 995,
+        "valid_goal_time_list_rows": 897
+      }
     },
     "UEFA Champions League": {
       "covered": false,
       "rows": 0,
-      "seasons": []
+      "seasons": [],
+      "quality": {}
     },
     "UEFA Europa League": {
       "covered": false,
       "rows": 0,
-      "seasons": []
+      "seasons": [],
+      "quality": {}
     },
     "UEFA Conference League": {
       "covered": false,
       "rows": 0,
-      "seasons": []
+      "seasons": [],
+      "quality": {}
     },
     "Eredivisie": {
       "covered": true,
@@ -1037,14 +1292,26 @@
         "2023-2024",
         "2024-2025",
         "2025-2026"
-      ]
+      ],
+      "quality": {
+        "blank_goal_time_rows": 37,
+        "first_goal_time_mismatch_rows": 1,
+        "goal_time_count_mismatch_rows": 1,
+        "rows": 930,
+        "valid_goal_time_list_rows": 893
+      }
     },
     "Primeira Liga": {
       "covered": true,
       "rows": 308,
       "seasons": [
         "2025-2026"
-      ]
+      ],
+      "quality": {
+        "blank_goal_time_rows": 21,
+        "rows": 308,
+        "valid_goal_time_list_rows": 287
+      }
     },
     "Premiership": {
       "covered": true,
@@ -1053,7 +1320,12 @@
         "2023-2024",
         "2024-2025",
         "2025-2026"
-      ]
+      ],
+      "quality": {
+        "blank_goal_time_rows": 41,
+        "rows": 630,
+        "valid_goal_time_list_rows": 589
+      }
     },
     "Süper Lig": {
       "covered": true,
@@ -1062,7 +1334,15 @@
         "2023-2024",
         "2024-2025",
         "2025-2026"
-      ]
+      ],
+      "quality": {
+        "blank_goal_time_rows": 83,
+        "blank_goal_time_rows_with_goals": 2,
+        "first_goal_time_mismatch_rows": 1,
+        "missing_half_time_score_rows": 2,
+        "rows": 1028,
+        "valid_goal_time_list_rows": 945
+      }
     },
     "Saudi Pro League": {
       "covered": true,
@@ -1071,32 +1351,48 @@
         "2023-2024",
         "2024-2025",
         "2025-2026"
-      ]
+      ],
+      "quality": {
+        "blank_goal_time_rows": 53,
+        "blank_goal_time_rows_with_goals": 1,
+        "first_goal_time_mismatch_rows": 2,
+        "missing_half_time_score_rows": 1,
+        "rows": 926,
+        "valid_goal_time_list_rows": 873
+      }
     },
     "FIFA World Cup": {
       "covered": false,
       "rows": 0,
-      "seasons": []
+      "seasons": [],
+      "quality": {}
     },
     "Africa Cup of Nations": {
       "covered": false,
       "rows": 0,
-      "seasons": []
+      "seasons": [],
+      "quality": {}
     }
   },
   "qualification": {
     "status": "QUARANTINE_ONLY",
     "score_integrity": "FAIL",
+    "target_score_integrity": "PASS",
     "historical_results_canonical_ingestion": false,
     "training_enabled": false,
     "prediction_enabled": false,
-    "reason": "Pinned historical snapshot requires independent official sampling, target coverage review, and source-lineage assessment before canonical ingestion."
+    "reason": "The target subset has no duplicate-key groups or row-level score conflicts, but official result sampling, source-lineage assessment and the goal-time documentation discrepancies remain unresolved. The full 92-league file also contains duplicate groups, including one conflicting score pair outside the 20 target competitions."
   },
   "known_limitations": [
     "Snapshot covers completed seasons through 2026-07-05; it is not a 2026/27 live source.",
+    "Only 14 of the 20 target competitions are present; Segunda División and the five cup/international targets are absent.",
     "No player records, lineups, xG, event timelines or tracking data are included.",
-    "Goal-time fields are incomplete and have known score-count conflicts; do not use them as model features.",
-    "Play-off ties decided after extra time or penalties are excluded from the described dataset.",
+    "The full dataset has two duplicate-key groups: one exact duplicate and one conflicting score group; both are outside the 20 target competitions.",
+    "The dataset card says 93 leagues in its introduction and 92 in its contents; the CSV contains 92.",
+    "The dataset card claims 83 goal-time count mismatches; the strict audit finds 78 parseable mismatches plus 7 'Not found' sentinels, a discrepancy requiring source clarification.",
+    "Goal-time lists are incomplete; 57 blank rows still have goals scored, and first_goal_time differs from the minimum all_goal_times value in 62 rows.",
+    "Five rows have missing or invalid kickoff UTC; 85 rows have no half-time score.",
+    "Play-off ties decided after extra time or penalties are excluded.",
     "Exact per-row upstream match-report lineage is not supplied in the dataset card."
   ]
 }
