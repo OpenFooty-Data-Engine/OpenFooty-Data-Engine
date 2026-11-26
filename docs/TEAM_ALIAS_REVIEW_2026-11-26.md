@@ -23,19 +23,20 @@ The 16 covered competitions are Premier League, Championship, Bundesliga, Serie 
 
 ## Manual candidate review
 
-The offline reconciliation candidate generator surfaced 68 possible cross-provider name-variant pairs. Comparing both provider event IDs against the 96 official event contexts gives:
+The offline reconciliation candidate generator surfaced 68 possible cross-provider name-variant pairs. The review was reassessed on 27 November against the expanded 96-event official register. A pair is confirmed only when both provider-native event IDs appear in the same official event context, with the same target competition and exact UTC kickoff.
 
-- **26 pairs** with the same official event context, across 21 unique fixtures. These are accepted only for the season-scoped alias register.
-- **42 pairs** still pending official event evidence:
-  - Bundesliga: 7
-  - Championship: 15
-  - La Liga: 6
+- **51 pairs** have matching official context, across 37 unique fixture contexts. These are accepted only for the season-scoped alias register.
+- **17 pairs** still lack matching official event evidence:
+  - Bundesliga: 1
+  - Championship: 9
+  - La Liga: 1
   - Ligue 1: 1
-  - Premier League: 12
+  - Premier League: 4
   - Serie A: 1
 
-The full pair-level classification, similarity signals, provider event IDs and official event references are in [the manual alias candidate review JSON](../data/identity/manual_alias_candidate_review_2026-11-26.json). No candidate was automatically linked or merged. The 42 pending pairs remain unlinked.
+The 25 newly confirmed pairs were not newly collected. They were already represented in the four official fixture audits and the 96-event alias register; the earlier candidate-review summary had not been refreshed after those audit expansions. No additional provider requests were made.
 
+The full pair-level classification, similarity signals, provider event IDs, official event indexes and source URLs are in [the manual alias candidate review JSON](../data/identity/manual_alias_candidate_review_2026-11-26.json). No candidate was automatically linked or merged. The 17 pending pairs remain unlinked.
 ## Official event evidence
 
 The register's event indexes point to four immutable audit records:
