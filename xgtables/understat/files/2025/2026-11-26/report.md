@@ -1,41 +1,26 @@
-# xGTables Understat archive file retrieval
+# xGTables Understat archive file retrieval — re-audited
 
-- Retrieved: 2026-11-26T11:52:45.007408+00:00
-- Qualification: **QUARANTINE_ONLY**
-- Requests: 16/16 (no retries)
-- Files saved: 15/15
-- Total saved bytes: 10413242
-- Stop reason: none
-- Index SHA-256: 069180b493837dda7dcd83e7f353790e4338bc500461418d66918680cc0d835f
+- Original retrieval: 2026-11-26T11:52:45.007408+00:00
+- Re-audited: 2026-11-26T12:02:39.520180+00:00
+- Qualification: **CANDIDATE_ONLY**
+- Provider requests during re-audit: 0
+- Raw files saved: 15/15
+- Fixtures: 1752
+- Shots: 44138
+- Match events: 22254
+- Match-statistics coverage: 1440/1752 (82.19%)
+- Team-match-log coverage: 3504/3504 (100.0%)
+- Formations rows: 159
+- Team tactical breakdown rows: 33
+- Player-match history rows: 51924
+- Player-profile breakdown rows: 0
 
-| Competition | Fixtures | Expected | Shots | Expected | Maps | Expected | Details ZIP |
-|---|---:|---:|---:|---:|---:|---:|---|
-| epl | 380 | 380 | 9524 | 9524 | 380 | 380 | False |
-| la-liga | 380 | 380 | 9500 | 9500 | 380 | 380 | False |
-| serie-a | 380 | 380 | 9373 | 9373 | 380 | 380 | False |
-| bundesliga | 306 | 306 | 8124 | 8124 | 306 | 306 | False |
-| ligue-1 | 306 | 306 | 7617 | 7617 | 306 | 306 | False |
+| Competition | Fixtures | Shots | Match events | Match stats | Stats coverage | Formations | Tactical rows | Team logs | Player histories |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| epl | 380 | 9524 | 4207 | 290 | 76.32% | 159 | 0 | 760 | 10901 |
+| la-liga | 380 | 9500 | 5011 | 308 | 81.05% | 0 | 33 | 760 | 11321 |
+| serie-a | 380 | 9373 | 4946 | 322 | 84.74% | 0 | 0 | 760 | 11292 |
+| bundesliga | 306 | 8124 | 4171 | 261 | 85.29% | 0 | 0 | 612 | 9271 |
+| ligue-1 | 306 | 7617 | 3919 | 259 | 84.64% | 0 | 0 | 612 | 9139 |
 
-## Integrity summary
-
-- target_leagues_found_in_index: 5
-- file_downloads_attempted: 15
-- file_downloads_http_200: 15
-- all_files_http_200: True
-- index_sha256: 069180b493837dda7dcd83e7f353790e4338bc500461418d66918680cc0d835f
-- index_sha256_valid: True
-- fixture_rows: 1752
-- shot_rows: 44138
-- orphan_shot_rows: 0
-- duplicate_shot_keys: 0
-- missing_shot_keys: 0
-- duplicate_fixture_ids: 0
-- duplicate_fixture_keys: 0
-- missing_fixture_ids: 0
-- missing_fixture_keys: 0
-- fixtures_without_shot_map: 0
-- count_mismatched_leagues: []
-- file_hashes_and_sizes_valid: False
-
-No canonical ingestion, training or prediction is enabled.
-Missing and conflicting observations remain explicit; no repair or imputation is performed.
+The archive remains a historical research candidate only. No model features are activated.
