@@ -5,12 +5,8 @@ on:
   push:
     branches: [main]
     paths:
-      - ".github/workflows/probe_xgtables_understat_files.yml"
       - "src/openfooty/xgtables_understat_archive_download.py"
-      - "src/openfooty/xgtables_understat_file_audit.py"
       - "src/openfooty/xgtables_understat_index_probe.py"
-      - "tests/test_xgtables_understat_archive_download.py"
-      - "tests/test_xgtables_understat_file_audit.py"
 
 permissions:
   contents: write
@@ -71,6 +67,9 @@ jobs:
           git -C source-archive config user.name "github-actions[bot]"
           git -C source-archive config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git -C source-archive add "xgtables/understat/files/2025/${report_date}"
+          if [ -d "$archive_dir/raw" ]; then
+            git -C source-archive add -f "xgtables/understat/files/2025/${report_date}/raw"
+          fi
           if ! git -C source-archive diff --cached --quiet; then
             git -C source-archive commit -m "archive: xGTables Understat files ${report_date}"
             git -C source-archive push origin HEAD:source-archive
