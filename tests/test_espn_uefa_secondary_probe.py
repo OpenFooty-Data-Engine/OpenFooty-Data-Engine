@@ -122,7 +122,7 @@ def test_official_schedule_probe_matches_four_distinct_matchdays() -> None:
 def test_probe_fails_when_time_valid_is_false() -> None:
     reference = _reference()
     payloads = {
-        "uefa.europa|2026-12-10": {"events": [_event("uel-6", "Besiktas", "NEC Nijmegen", "2026-12-10T18:45:00Z")]},
+        "uefa.europa|2026-12-10": {"events": [_event("uel-6", "Besiktas", "NEC Nijmegen", "2026-12-10T17:45:00Z")]},
         "uefa.europa|2027-01-21": {"events": [_event("uel-7", "Besiktas", "Union St.-Gilloise", "2027-01-21T17:45:00Z")]},
         "uefa.europa.conf|2026-12-10": {"events": [_event("uecl-5", "Kairat Almaty", "CSU Craiova", "2026-12-10T15:30:00Z")]},
         "uefa.europa.conf|2026-12-17": {"events": [_event("uecl-6", "Ajax Amsterdam", "Getafe", "2026-12-17T20:00:00Z")]},
