@@ -30,7 +30,7 @@ def test_team_alias_register_is_season_scoped_and_evidence_backed():
         assert event["target_season"] == register["target_season"]
         assert event["kickoff_utc"].endswith("Z")
         assert len(event["provider_observations"]) >= 2
-        event_key = (event["target_competition"], event["kickoff_utc"])
+        event_key = (event["target_competition"], event["kickoff_utc"], event["official_fixture_label"])
         assert event_key not in event_keys
         event_keys.add(event_key)
         evidence = event["official_evidence"]
