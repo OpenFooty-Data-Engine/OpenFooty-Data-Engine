@@ -24,6 +24,7 @@ def test_datasports_observation_preserves_ids_and_null_scores():
         "homeScore": None, "awayScore": None,
     })
     assert row["provider_event_id"] == "123"
+    assert row["provider_competition_id"] == "9"
     assert row["home_team_id"] == "1" and row["away_team_id"] == "2"
     assert row["kickoff_utc"] == "2026-11-27T18:30:00Z"
     assert row["home_score"] is None and row["identity_valid"] and row["time_valid"]
@@ -46,8 +47,11 @@ def test_football_data_observation_preserves_status_and_score():
         "id": 789, "competition": {"id": 2021, "name": "Premier League"},
         "homeTeam": {"id": 10, "name": "Home"}, "awayTeam": {"id": 11, "name": "Away"},
         "utcDate": "2026-11-25T19:45:00Z", "status": "FINISHED",
+        "season": {"id": 733, "startDate": "2026-08-01"},
         "score": {"fullTime": {"home": 2, "away": 1}},
     })
     assert row["provider_event_id"] == "789"
+    assert row["provider_competition_id"] == "2021"
+    assert row["provider_season_id"] == "733"
     assert row["lifecycle_raw"] == "FINISHED"
     assert row["home_score"] == 2 and row["away_score"] == 1
