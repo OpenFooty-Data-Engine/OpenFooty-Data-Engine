@@ -4378,6 +4378,123 @@
         "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/spain-argentina-final-report-highlights",
         "diagnostics/openfootball-worldcup/worldcup_2026_2026-11-26_run_45806945583.json"
       ]
+    },
+    {
+      "source_id": "xgtables_understat_archive",
+      "source_type": "public_historical_dataset_archive",
+      "control": {
+        "enabled": true,
+        "status": "QUARANTINE_ONLY",
+        "rights_status": "PUBLICLY_ACCESSIBLE_PRIVATE_INTERNAL_USE_ONLY_NO_EXPLICIT_REUSE_LICENSE_IDENTIFIED",
+        "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. The reviewed xGTables pages disclose public download access and attribution to Understat but no explicit reuse licence. Public redistribution and commercial deployment remain separate project decisions. Source switches gate new network retrieval only; offline use is not blocked. Record-level quality, provenance and model qualification remain separate gates.",
+        "activity_permissions": {
+          "discovery": true,
+          "technical_evaluation": true,
+          "quarantine_retention": true,
+          "collection_retention": true,
+          "canonical_ingestion": true,
+          "analytics": true,
+          "training": true,
+          "evaluation": true,
+          "prediction": true,
+          "redistribution": false,
+          "commercial_use": false
+        }
+      },
+      "advertised_capabilities": [
+        "completed fixtures",
+        "full-time scores",
+        "team expected goals",
+        "shot-level events",
+        "shot coordinates",
+        "shot xG",
+        "shot situation",
+        "shot type",
+        "assisting player",
+        "last action",
+        "player match appearances"
+      ],
+      "observed_evidence": {
+        "status": "PUBLISHER_DOCUMENTATION_ONLY_NOT_YET_RETRIEVED",
+        "publisher_claims": {
+          "historical_seasons": "2017/18–2025/26",
+          "league_seasons": 45,
+          "total_matches": 16111,
+          "shot_maps": 16110,
+          "shots": 405363,
+          "target_2025_26_matches": {
+            "epl": 380,
+            "la_liga": 380,
+            "serie_a": 380,
+            "bundesliga": 306,
+            "ligue_1": 306
+          },
+          "target_2025_26_shots": {
+            "epl": 9524,
+            "la_liga": 9500,
+            "serie_a": 9373,
+            "bundesliga": 8124,
+            "ligue_1": 7617
+          }
+        },
+        "known_gaps": [
+          "Holstein Kiel v Bochum (Understat match 27930) has no shot map.",
+          "Three match totals are flagged totals_unreliable.",
+          "Historical xG model differs from 2026/27 Sportmonks xG.",
+          "UEFA Champions League, Europa League and Conference League are not in this archive."
+        ],
+        "direct_file_retrieval": "Not yet completed; initial direct URL attempt failed. A one-request index probe is being added."
+      },
+      "implementation": {
+        "canonical_ingestion": false,
+        "adapter": "src/openfooty/xgtables_understat_index_probe.py",
+        "workflow": ".github/workflows/probe_xgtables_understat_index.yml",
+        "status": "CANDIDATE_ONLY",
+        "qualification": "Index discovery only; no data files downloaded or parsed yet.",
+        "retrieval": "One source-controlled GET to documented /history/index.json; no retries or access-control bypass."
+      },
+      "access_restrictions": [
+        "No explicit reuse licence identified in reviewed xGTables documentation; private internal use follows the project's public-access policy; redistribution and commercial use remain separate decisions.",
+        "The historical Understat xG model differs from the 2026/27 Sportmonks model and must not be directly compared.",
+        "Only five domestic leagues; no UEFA Champions League, Europa League or Conference League.",
+        "No confirmed formation or full event-timeline coverage."
+      ],
+      "freshness": {
+        "status": "Static historical archive ending 2025/26.",
+        "last_dataset_update_utc": "2026-11-24T23:18:00Z",
+        "current_season_source": "2026/27 tables and fixture downloads use Sportmonks; shot locations use FotMob/Opta."
+      },
+      "provenance": {
+        "publisher": "xGTables",
+        "upstream_source": "Understat",
+        "source_family": "understat",
+        "index_url": "https://www.xgtables.io/history/index.json",
+        "public_docs": "https://www.xgtables.io/understat-data/",
+        "attribution": "Credit Understat as the source of the historical xG and shot figures.",
+        "license": "No explicit reuse licence identified in reviewed documentation.",
+        "status": "Public xGTables archive documentation identifies Understat as the upstream source; no explicit reuse licence was identified in the reviewed documentation."
+      },
+      "model_use": {
+        "training": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "evaluation": "PERMITTED_INTERNAL_EVALUATION",
+        "prediction": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "reason": "These values record private-use permission only under the project's public-access policy. The archive remains CANDIDATE_ONLY until raw files, hashes, identity, chronology, missingness and official validation pass. Model readiness remains false; historical Understat xG must remain separate from 2026/27 Sportmonks xG."
+      },
+      "next_evidence": [
+        "Fetch the documented /history/index.json once under source-control gate and record HTTP status, raw bytes and SHA-256.",
+        "Resolve exact 2025/26 fixtures.csv and shots.csv URLs for all five target leagues from the index.",
+        "Download raw files without retries or access-control bypass; record per-file SHA-256, row counts and schema.",
+        "Validate fixture identity, chronology, duplicate IDs, score agreement, shot-to-fixture joins, missingness and all 2025/26 coverage.",
+        "Verify the one known missing shot map and three totals_unreliable flags remain explicit.",
+        "Run stratified official match/result checks and preserve source-specific xG model identifiers.",
+        "Do not activate current-season tactical features or compare historical Understat xG directly with Sportmonks xG."
+      ],
+      "evidence_refs": [
+        "https://www.xgtables.io/understat-data/",
+        "https://www.xgtables.io/understat-archive/",
+        "https://www.xgtables.io/sources/",
+        "https://www.xgtables.io/history/index.json"
+      ]
     }
   ],
   "global_safety_rules": [

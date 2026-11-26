@@ -1602,6 +1602,67 @@
         "training": false,
         "prediction": false
       }
+    },
+    "xgtables_understat_archive": {
+      "enabled": true,
+      "status": "QUARANTINE_ONLY",
+      "rights_status": "PUBLICLY_ACCESSIBLE_PRIVATE_INTERNAL_USE_ONLY_NO_EXPLICIT_REUSE_LICENSE_IDENTIFIED",
+      "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. The reviewed xGTables pages disclose public download access and attribution to Understat but no explicit reuse licence. Public redistribution and commercial deployment remain separate project decisions. Source switches gate new network retrieval only; offline use is not blocked. Record-level quality, provenance and model qualification remain separate gates.",
+      "notes": "Candidate historical event-level source: xGTables republishes Understat 2017/18–2025/26 fixtures, shots, xG and player match data for five domestic leagues. 2025/26 advertised coverage: 1,752 fixtures and 44,138 shots across Premier League, La Liga, Serie A, Bundesliga and Ligue 1. Known limitations: one missing shot map (Holstein Kiel–Bochum, Understat match 27930), three unreliable match totals, historical xG model differs from 2026/27, no UEFA club competitions, and no confirmed formation/event-timeline coverage. This is a candidate for prior-season shot-based features only; no source promotion until raw index and per-file hashes, identity, chronology, missingness and official samples are verified.",
+      "source_register": {
+        "source_family": "understat",
+        "publisher_operator": "xGTables (redistributor of Understat historical data)",
+        "canonical_source_url": "https://www.xgtables.io/understat-data/",
+        "data_categories": [
+          "fixtures",
+          "completed_results",
+          "shot_events",
+          "shot_coordinates",
+          "shot_xg",
+          "shot_situation",
+          "shot_type",
+          "assists",
+          "player_match_appearances"
+        ],
+        "competitions_covered": [
+          "Premier League",
+          "La Liga",
+          "Serie A",
+          "Bundesliga",
+          "Ligue 1"
+        ],
+        "access_method": "Public CSV and JSON archive directory; no account or API key according to publisher documentation",
+        "public_access_evidence": [
+          "https://www.xgtables.io/understat-data/",
+          "https://www.xgtables.io/understat-archive/",
+          "https://www.xgtables.io/sources/",
+          "https://www.xgtables.io/history/index.json"
+        ],
+        "retrieval_date": "2026-11-26",
+        "reviewer": null,
+        "review_date": "2026-11-26",
+        "next_review_trigger": "Index schema or file retrieval, source revision change, takedown request, or any component-promotion request",
+        "raw_evidence_location": null,
+        "retrieval_timestamp_utc": null,
+        "payload_sha256": null
+      },
+      "activity_permissions": {
+        "discovery": true,
+        "technical_evaluation": true,
+        "quarantine_retention": true,
+        "collection_retention": true,
+        "canonical_ingestion": true,
+        "analytics": true,
+        "training": true,
+        "evaluation": true,
+        "prediction": true,
+        "redistribution": false,
+        "commercial_use": false
+      },
+      "model_readiness": {
+        "training": false,
+        "prediction": false
+      }
     }
   },
   "global": {

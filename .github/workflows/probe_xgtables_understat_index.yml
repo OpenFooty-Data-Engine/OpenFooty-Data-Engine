@@ -1,0 +1,93 @@
+name: Probe xGTables Understat archive index
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/probe_xgtables_understat_index.yml"
+      - "src/openfooty/xgtables_understat_index_probe.py"
+      - "tests/test_xgtables_understat_index_probe.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: xgtables-understat-index-probe
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install OpenFooty
+        run: python -m pip install -e .
+      - name: Check source switch and quarantine permission before network access
+        run: |
+          python - <<'PY'
+          from openfooty.source_control import require_source_operation, source_permission_snapshot
+          import json
+          require_source_operation("xgtables_understat_archive", "quarantine_collection")
+          print(json.dumps(source_permission_snapshot("xgtables_understat_archive"), indent=2))
+          PY
+      - name: Fetch the documented public archive index once
+        run: |
+          python -m openfooty.xgtables_understat_index_probe --output-dir data/quarantine/xgtables-understat-index
+      - name: Upload raw index and diagnostic report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xgtables-understat-index-${{ github.run_id }}
+          path: data/quarantine/xgtables-understat-index/
+          if-no-files-found: error
+          retention-days: 90
+      - name: Archive index evidence to private source-archive
+        if: always()
+        uses: actions/checkout@v4
+        with:
+          ref: source-archive
+          path: source-archive
+          fetch-depth: 0
+      - name: Commit index and report
+        if: always()
+        run: |
+          report_date="$(date -u +%F)"
+          mkdir -p "source-archive/xgtables/understat/index/${report_date}"
+          cp data/quarantine/xgtables-understat-index/* "source-archive/xgtables/understat/index/${report_date}/"
+          git -C source-archive config user.name "github-actions[bot]"
+          git -C source-archive config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C source-archive add "xgtables/understat/index/${report_date}"
+          if ! git -C source-archive diff --cached --quiet; then
+            git -C source-archive commit -m "archive: xGTables Understat index probe ${report_date}"
+            git -C source-archive push origin HEAD:source-archive
+          fi
+      - name: Publish dated diagnostic report
+        if: always()
+        uses: actions/checkout@v4
+        with:
+          ref: diagnostics-reports
+          path: diagnostics-reports
+          fetch-depth: 0
+      - name: Commit dated report
+        if: always()
+        run: |
+          report_date="$(date -u +%F)"
+          mkdir -p diagnostics-reports/diagnostics/xgtables
+          cp data/quarantine/xgtables-understat-index/report.json "diagnostics-reports/diagnostics/xgtables/understat_index_${report_date}_run_${GITHUB_RUN_ID}.json"
+          cp data/quarantine/xgtables-understat-index/report.md "diagnostics-reports/diagnostics/xgtables/understat_index_${report_date}_run_${GITHUB_RUN_ID}.md"
+          git -C diagnostics-reports config user.name "github-actions[bot]"
+          git -C diagnostics-reports config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C diagnostics-reports add diagnostics/xgtables
+          if ! git -C diagnostics-reports diff --cached --quiet; then
+            git -C diagnostics-reports commit -m "diagnostics: publish xGTables Understat index probe"
+            git -C diagnostics-reports push origin HEAD:diagnostics-reports
+          fi
