@@ -26,3 +26,13 @@ The workflow:
 - uploads the full diagnostic artifact.
 
 No minimum fixture count applies. Daily fixture counts describe actual competition activity only.
+
+## Recent-result evidence diagnostics
+
+Each qualification report now separates recent and upcoming observations by provider using UTC kickoff dates. It also records:
+- recent rows with both score fields present;
+- the subset with valid native identity and UTC time;
+- target competitions represented in each provider's recent window;
+- counts of the exact provider-native lifecycle values.
+
+A score pair is only a field-presence diagnostic. It is not treated as proof that a match is completed or final, and it says nothing about score accuracy. Provider-native lifecycle evidence must be inspected and each score must be independently checked against official results. No lifecycle values are normalized into a shared finality state by this diagnostic.
