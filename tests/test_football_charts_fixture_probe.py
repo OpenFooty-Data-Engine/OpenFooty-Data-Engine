@@ -212,3 +212,26 @@ def test_invalid_json_stops_and_preserves_raw_response(tmp_path: Path) -> None:
     assert report["qualification"]["status"] == "PARTIAL"
     assert report["source"]["stop_reason"] == "INVALID_JSON"
     assert (tmp_path / "out" / "raw" / "premier.json").read_bytes() == b"not-json"
+
+
+def test_fixture_volume_is_reported_without_a_minimum_threshold(tmp_path: Path) -> None:
+    config = _controls(tmp_path / "source_controls.json", enabled=True)
+    opener = FakeOpener(
+        [FakeResponse({"count": 1, "matches": [_match("arsenal-chelsea", match_date="2026-11-28")]})]
+    )
+    report = probe_fixtures(
+        tmp_path / "out",
+        leagues=({"code": "premier", "target": "Premier League", "country": "England"},),
+        now=datetime(2026, 11, 26, 6, 15, tzinfo=timezone.utc),
+        opener=opener,
+        sleep_fn=lambda _: None,
+        source_controls_path=config,
+    )
+    summary = report["summary"]
+    assert summary["fixtures_within_7_calendar_days"] == 1
+    assert summary["per_day_counts_next_7"]["2026-11-28"] == 1
+    assert summary["peak_single_day_count"] == 1
+    assert "fixture_volume_reference" not in summary
+    markdown = render_markdown(report)
+    assert "no minimum daily or weekly fixture count is required" in markdown
+    assert "90-fixture" not in markdown
