@@ -465,7 +465,7 @@ def main():
     report = {
         "report_version": "1",
         "generated_at_utc": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
-        "window": {"past_days": PAST_DAYS, "future_days": FUTURE_DAYS, "query_order": "upcoming_first", "football_data_max_window_days": 8},
+        "window": {"past_days": PAST_DAYS, "future_days": FUTURE_DAYS, "query_order": "upcoming_first", "provider_request_allocation": REQUEST_ALLOCATION, "football_data_max_window_days": 8},
         "summary": {
             "target_season": "2026-27", "configured_target_competitions": len(targets),
             "provider_requests_attempted": {k: v.get("requests_attempted", 0) for k, v in providers.items()},
@@ -486,7 +486,8 @@ def main():
         f"- Quarantine observations: {len(records)}",
         f"- Identity/time-valid observations: {report['summary']['identity_and_time_valid_observations']}",
         "- Decision: **QUARANTINE_ONLY_NOT_PROMOTED**",
-        "- No canonical ingestion, model activation, training or prediction changes.", "",
+        "- No canonical ingestion, model activation, training or prediction changes.",
+        "- Request allocation: DataSportsAPI 30 upcoming / 15 recent; Highlightly 30 upcoming / 15 recent; football-data.org 1 catalogue + 1 upcoming + 1 recent.", "",
         "| Provider | Status | Requests | Records | Unique IDs | Identity valid | Time valid | Target comps |",
         "|---|---|---:|---:|---:|---:|---:|---:|",
     ]
