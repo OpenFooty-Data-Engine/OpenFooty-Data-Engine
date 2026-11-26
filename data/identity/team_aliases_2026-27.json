@@ -1,0 +1,292 @@
+{
+  "schema_version": 1,
+  "target_season": "2026-27",
+  "generated_at_utc": "2026-11-26T21:00:00+03:00",
+  "purpose": "Official-event-context-backed provider team-name alias register for manual, season-scoped reconciliation.",
+  "scope": {
+    "target_competitions": [
+      "Premier League",
+      "Bundesliga",
+      "Championship",
+      "La Liga"
+    ],
+    "applies_only_to_season": "2026-27",
+    "raw_provider_observations": "unchanged",
+    "canonical_team_ids": "not assigned by this register",
+    "automatic_fuzzy_matching": "not authorized",
+    "engine_consumption": "NOT_YET_IMPLEMENTED",
+    "promotion_rule": "A future reconciliation change must consume only explicitly accepted entries from this register, retain provider-native IDs and provenance, and preserve exact kickoff checks."
+  },
+  "verified_events": [
+    {
+      "target_competition": "Premier League",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-29T14:05:00Z",
+      "official_fixture_label": "Brighton v Newcastle United",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_competition_id": "195828",
+          "provider_event_id": "211526",
+          "home_team_id": "130348",
+          "home_team": "Brighton & Hove Albion",
+          "away_team_id": "133311",
+          "away_team": "Newcastle United"
+        },
+        {
+          "provider": "football_data",
+          "provider_competition_id": "2021",
+          "provider_season_id": "2502",
+          "provider_event_id": "560659",
+          "home_team_id": "397",
+          "home_team": "Brighton & Hove Albion FC",
+          "away_team_id": "67",
+          "away_team": "Newcastle United FC"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "Premier League",
+        "url": "https://www.premierleague.com/en/news/4725574",
+        "retrieved_at_utc": "2026-11-26T18:00:00Z",
+        "published_schedule": "Sunday 29 November, 14:05 GMT",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Bundesliga",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-27T19:30:00Z",
+      "official_fixture_label": "SV Werder Bremen v Borussia Mönchengladbach",
+      "provider_observations": [
+        {
+          "provider": "highlightly",
+          "provider_competition_id": "67162",
+          "provider_season_id": "2026",
+          "provider_event_id": "1340527471",
+          "home_team_id": "138646",
+          "home_team": "Werder Bremen",
+          "away_team_id": "139497",
+          "away_team": "Borussia Mönchengladbach"
+        },
+        {
+          "provider": "football_data",
+          "provider_competition_id": "2002",
+          "provider_season_id": "2522",
+          "provider_event_id": "565869",
+          "home_team_id": "12",
+          "home_team": "SV Werder Bremen",
+          "away_team_id": "18",
+          "away_team": "Borussia Mönchengladbach"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "DFL / Bundesliga",
+        "url": "https://www.bundesliga.com/en/bundesliga/matchday/2026-2027/11/sv-werder-bremen-vs-borussia-moenchengladbach/liveticker/",
+        "retrieved_at_utc": "2026-11-26T18:00:00Z",
+        "published_schedule": "Friday 27 November, 20:30 CET / 19:30 UTC",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Championship",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-27T20:00:00Z",
+      "official_fixture_label": "Southampton v Middlesbrough",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_competition_id": "168200",
+          "provider_event_id": "1221666",
+          "home_team_id": "18637",
+          "home_team": "Southampton",
+          "away_team_id": "16951",
+          "away_team": "Middlesbrough"
+        },
+        {
+          "provider": "highlightly",
+          "provider_competition_id": "34824",
+          "provider_season_id": "2026",
+          "provider_event_id": "1330363978",
+          "home_team_id": "35675",
+          "home_team": "Southampton",
+          "away_team_id": "60354",
+          "away_team": "Middlesbrough"
+        },
+        {
+          "provider": "football_data",
+          "provider_competition_id": "2016",
+          "provider_season_id": "2509",
+          "provider_event_id": "561968",
+          "home_team_id": "340",
+          "home_team": "Southampton FC",
+          "away_team_id": "343",
+          "away_team": "Middlesbrough FC"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "English Football League",
+        "url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
+        "retrieved_at_utc": "2026-11-26T18:00:00Z",
+        "published_schedule": "Friday 27 November, 20:00 GMT",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "La Liga",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T20:00:00Z",
+      "official_fixture_label": "Real Madrid v Deportivo Alavés",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_competition_id": "4408",
+          "provider_event_id": "237090",
+          "home_team_id": "4368",
+          "home_team": "Real Madrid",
+          "away_team_id": "4443",
+          "away_team": "Deportivo Alavés"
+        },
+        {
+          "provider": "football_data",
+          "provider_competition_id": "2014",
+          "provider_season_id": "2518",
+          "provider_event_id": "564762",
+          "home_team_id": "86",
+          "home_team": "Real Madrid CF",
+          "away_team_id": "263",
+          "away_team": "Deportivo Alavés"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "LALIGA",
+        "url": "https://www.laliga.com/iframes/external-consumer-broadcast",
+        "retrieved_at_utc": "2026-11-26T18:00:00Z",
+        "published_schedule": "Saturday 28 November, 21:00 CET / 20:00 UTC",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "La Liga",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T15:15:00Z",
+      "official_fixture_label": "Málaga CF v Athletic Club",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_competition_id": "4408",
+          "provider_event_id": "237431",
+          "home_team_id": "191880",
+          "home_team": "Málaga CF",
+          "away_team_id": "4448",
+          "away_team": "Athletic Club"
+        },
+        {
+          "provider": "highlightly",
+          "provider_competition_id": "119924",
+          "provider_season_id": "2026",
+          "provider_event_id": "1336469903",
+          "home_team_id": "456069",
+          "home_team": "Malaga",
+          "away_team_id": "452665",
+          "away_team": "Athletic Club"
+        },
+        {
+          "provider": "football_data",
+          "provider_competition_id": "2014",
+          "provider_season_id": "2518",
+          "provider_event_id": "564767",
+          "home_team_id": "84",
+          "home_team": "Málaga CF",
+          "away_team_id": "77",
+          "away_team": "Athletic Club"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "LALIGA",
+        "url": "https://www.laliga.com/iframes/external-consumer-broadcast",
+        "retrieved_at_utc": "2026-11-26T18:00:00Z",
+        "published_schedule": "Saturday 28 November, 16:15 CET / 15:15 UTC",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    }
+  ],
+  "aliases": [
+    {
+      "competition": "Premier League",
+      "canonical_display_name": "Brighton & Hove Albion",
+      "provider": "football_data",
+      "provider_team_id": "397",
+      "provider_name": "Brighton & Hove Albion FC",
+      "event_id": "560659",
+      "kickoff_utc": "2026-11-29T14:05:00Z",
+      "official_event_index": 0
+    },
+    {
+      "competition": "Premier League",
+      "canonical_display_name": "Newcastle United",
+      "provider": "football_data",
+      "provider_team_id": "67",
+      "provider_name": "Newcastle United FC",
+      "event_id": "560659",
+      "kickoff_utc": "2026-11-29T14:05:00Z",
+      "official_event_index": 0
+    },
+    {
+      "competition": "Bundesliga",
+      "canonical_display_name": "SV Werder Bremen",
+      "provider": "highlightly",
+      "provider_team_id": "138646",
+      "provider_name": "Werder Bremen",
+      "event_id": "1340527471",
+      "kickoff_utc": "2026-11-27T19:30:00Z",
+      "official_event_index": 1
+    },
+    {
+      "competition": "Championship",
+      "canonical_display_name": "Southampton",
+      "provider": "football_data",
+      "provider_team_id": "340",
+      "provider_name": "Southampton FC",
+      "event_id": "561968",
+      "kickoff_utc": "2026-11-27T20:00:00Z",
+      "official_event_index": 2
+    },
+    {
+      "competition": "Championship",
+      "canonical_display_name": "Middlesbrough",
+      "provider": "football_data",
+      "provider_team_id": "343",
+      "provider_name": "Middlesbrough FC",
+      "event_id": "561968",
+      "kickoff_utc": "2026-11-27T20:00:00Z",
+      "official_event_index": 2
+    },
+    {
+      "competition": "La Liga",
+      "canonical_display_name": "Real Madrid",
+      "provider": "football_data",
+      "provider_team_id": "86",
+      "provider_name": "Real Madrid CF",
+      "event_id": "564762",
+      "kickoff_utc": "2026-11-28T20:00:00Z",
+      "official_event_index": 3
+    },
+    {
+      "competition": "La Liga",
+      "canonical_display_name": "Málaga CF",
+      "provider": "highlightly",
+      "provider_team_id": "456069",
+      "provider_name": "Malaga",
+      "event_id": "1336469903",
+      "kickoff_utc": "2026-11-28T15:15:00Z",
+      "official_event_index": 4
+    }
+  ],
+  "decision": "VERIFIED_FOR_SEASON_SCOPED_ALIAS_REGISTER_ONLY",
+  "limitations": [
+    "Official fixture evidence confirms same-event context and published kickoff; it does not prove provider upstream independence.",
+    "This packet does not assign canonical team IDs or authorize prediction readiness.",
+    "Aliases are valid only for the named provider team IDs, competition and 2026-27 season; do not generalize across seasons or competitions.",
+    "No provider observation is rewritten. Alias use must preserve original names, IDs, source URLs, retrieval timestamps and hashes."
+  ]
+}
