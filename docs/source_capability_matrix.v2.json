@@ -4,7 +4,7 @@
   "title": "OpenFooty source capability and activity permission matrix v2",
   "generated_at_utc": "2026-11-26",
   "baseline_ref": "main",
-  "baseline_commit": "1a6f11af232ffb1599e27754e9bff0ccf19e480a",
+  "baseline_commit": "f46aa57caefd882743612f0ccd6bfb4718010bba",
   "purpose": "Separate advertised capabilities from observed evidence, implementation state, access restrictions, freshness, provenance and record-level quality. Public accessibility = blanket permission for intended private internal project use; source switches gate network retrieval only, while lifecycle labels and model_readiness are informational.",
   "interpretation": {
     "advertised": "Capability described by the source or its documentation; not independently proven.",
@@ -4167,6 +4167,161 @@
         "https://api.football-charts.com/api/v1/openapi.json",
         "diagnostics/football-charts/api_discovery_2026-11-26_run_45752628502.json",
         "docs/FOOTBALL_CHARTS_FIXTURE_PROBE.md"
+      ]
+    },
+    {
+      "source_id": "xgtables-public-data",
+      "source_type": "public_data_archive",
+      "control": {
+        "enabled": true,
+        "status": "QUARANTINE_ONLY",
+        "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_RESEARCH_ONLY_LICENSE_UNSPECIFIED",
+        "approved_use_scope": "Public accessibility = blanket permission for private internal research and quarantine retention under the project policy. Do not redistribute or commercially deploy these files until the applicable upstream terms are verified. Credit Understat for historical figures and xGTables for its published data presentation. Current 2026/27 xG is Sportmonks-derived and shot locations are FotMob/Opta-derived; these are not independent of those providers. No public app, canonical ingestion, analytics, training or prediction is approved at this stage.",
+        "activity_permissions": {
+          "discovery": true,
+          "technical_evaluation": true,
+          "quarantine_retention": true,
+          "collection_retention": false,
+          "canonical_ingestion": false,
+          "analytics": false,
+          "training": false,
+          "evaluation": false,
+          "prediction": false,
+          "redistribution": false,
+          "commercial_use": false
+        }
+      },
+      "advertised_capabilities": [
+        "historical_understat_xg",
+        "match_results",
+        "shot_maps",
+        "shot_coordinates",
+        "player_appearances",
+        "player_xg_xa",
+        "team_xg_xga_xpts",
+        "ppda_and_deep_passes",
+        "current_2026_27_fixture_exports"
+      ],
+      "observed_evidence": {
+        "historical_archive_publisher_claims": {
+          "league_seasons": 45,
+          "matches": 16111,
+          "shot_maps": 16110,
+          "shots": 405363,
+          "competitions": [
+            "Premier League",
+            "La Liga",
+            "Serie A",
+            "Bundesliga",
+            "Ligue 1"
+          ],
+          "seasons": "2017/18–2025/26",
+          "source_model": "Understat",
+          "automated_index": "https://www.xgtables.io/history/index.json",
+          "documented_path_pattern": "/history/<league>/<start year>/<file>",
+          "documented_files": [
+            "fixtures.csv",
+            "standings.csv",
+            "players.csv",
+            "shots.csv",
+            "appearances.csv"
+          ]
+        },
+        "target_2025_26_publisher_claims": {
+          "Premier League": {
+            "matches": 380,
+            "shots": 9524
+          },
+          "La Liga": {
+            "matches": 380,
+            "shots": 9500
+          },
+          "Serie A": {
+            "matches": 380,
+            "shots": 9373
+          },
+          "Bundesliga": {
+            "matches": 306,
+            "shots": 8124
+          },
+          "Ligue 1": {
+            "matches": 306,
+            "shots": 7617
+          }
+        },
+        "current_2026_27_publisher_claims": {
+          "competitions": [
+            "Premier League",
+            "La Liga",
+            "Serie A",
+            "Bundesliga",
+            "Ligue 1",
+            "UEFA Champions League",
+            "UEFA Europa League",
+            "UEFA Conference League"
+          ],
+          "xg_source": "Sportmonks",
+          "shot_location_source": "FotMob; Opta is upstream",
+          "odds_source": "SteamWatch; excluded",
+          "last_dataset_update": "2026-11-24 23:18 GMT"
+        },
+        "known_archive_gaps": [
+          "One missing shot map: Holstein Kiel vs Bochum, Understat match 27930.",
+          "Three match totals are flagged as unreliable by the publisher."
+        ],
+        "retrieval_status": "No index or data file downloaded yet; all counts above are publisher claims, not independently verified."
+      },
+      "implementation": {
+        "canonical_ingestion": false,
+        "adapter": "src/openfooty/xgtables_source_discovery.py",
+        "qualification": "Bounded public-page and index discovery only; bulk downloads and feature qualification are separate later gates.",
+        "storage": "Private source-archive branch and diagnostics-reports branch.",
+        "status": "DISCOVERY_WORKFLOW_PENDING",
+        "workflow": ".github/workflows/xgtables_source_discovery.yml",
+        "request_budget": "Five public page/index requests; no account, API key or retries."
+      },
+      "access_restrictions": [
+        "Historical Understat archive documentation says no scraper, account, API key or download limit is required.",
+        "Historical figures require attribution to Understat when published.",
+        "Exact redistribution and commercial rights for the compiled archive are not established; private research only until reviewed.",
+        "Current-season 2026/27 xG is Sportmonks-derived and shot locations are FotMob/Opta-derived; not an independent Sportmonks xG source.",
+        "Odds are sourced from SteamWatch and are excluded.",
+        "Do not compare Understat historical xG directly with the current-season Sportmonks xG model."
+      ],
+      "freshness": {
+        "status": "Historical archive is a static 2017/18–2025/26 snapshot; current 2026/27 data pages are updated daily. Exact downloaded file freshness pending.",
+        "historical_seasons": "2017/18–2025/26",
+        "current_season": "2026/27",
+        "last_publisher_update": "2026-11-24 23:18 GMT"
+      },
+      "provenance": {
+        "status": "Historical xG/shot locations attributed to Understat; current-season xG from Sportmonks and shot locations from FotMob with Opta upstream. xGTables states it is not affiliated with Understat. Per-file hashes and row-level lineage not yet verified.",
+        "historical_source": "Understat",
+        "current_xg_source": "Sportmonks",
+        "current_shot_location_source": "FotMob / Opta",
+        "odds_source": "SteamWatch (excluded)"
+      },
+      "model_use": {
+        "training": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "evaluation": "PERMITTED_INTERNAL_EVALUATION",
+        "prediction": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "reason": "Public pages allow private internal research under project policy. Permission is not qualification: model_readiness is false, canonical ingestion is false, no files have been audited, and no training or prediction operation is enabled. Understat and Sportmonks xG models must remain separate."
+      },
+      "next_evidence": [
+        "Retrieve and hash the exact history/index.json and public data/source documentation pages.",
+        "Resolve exact 2025/26 CSV URLs for the five historical target leagues and record per-file size/SHA-256.",
+        "Audit fixtures, standings, players, shots and appearances for schema, match identity, chronology, duplicates, missingness and cross-file joins.",
+        "Independently validate stratified official completed results and sampled shot-map totals.",
+        "Preserve the known missing shot map and three unreliable match totals; do not repair or impute.",
+        "Keep Understat and Sportmonks xG models separate and test only within-model features.",
+        "Confirm redistribution/commercial terms before any public deployment."
+      ],
+      "evidence_refs": [
+        "https://www.xgtables.io/understat-data/",
+        "https://www.xgtables.io/understat-archive/",
+        "https://www.xgtables.io/data/",
+        "https://www.xgtables.io/sources/",
+        "https://www.xgtables.io/history/index.json"
       ]
     }
   ],
