@@ -2,10 +2,10 @@ from __future__ import annotations
 
 import hashlib
 import io
-import json
 import zipfile
 
 from openfooty.xgtables_understat_file_audit import (
+    DETAILS_CSV_REQUIRED_COLUMNS,
     INDEX_SHA256,
     TARGET_FILES,
     TARGET_LEAGUES,
@@ -15,8 +15,24 @@ from openfooty.xgtables_understat_file_audit import (
 
 def _zip_bytes() -> bytes:
     buffer = io.BytesIO()
+    core_files = {
+        "match-events.csv",
+        "match-statistics.csv",
+        "player-match-histories.csv",
+        "team-match-logs.csv",
+    }
     with zipfile.ZipFile(buffer, "w") as archive:
-        archive.writestr("match-1.json", json.dumps({"events": [], "lineups": []}))
+        archive.writestr(
+            "README.txt",
+            "Understat archive. fixture_id is the xGTables fixture link key.\n",
+        )
+        for filename, columns in DETAILS_CSV_REQUIRED_COLUMNS.items():
+            header = ",".join(columns)
+            if filename in core_files:
+                row = ",".join("1" for _ in columns)
+                archive.writestr(filename, f"{header}\n{row}\n")
+            else:
+                archive.writestr(filename, f"{header}\n")
     return buffer.getvalue()
 
 
@@ -146,3 +162,12 @@ def test_missing_fixture_identity_blocks_candidate_qualification() -> None:
     report = audit_dataset(index, raw_files, metadata, index_metadata)
     assert report["qualification"]["status"] == "QUARANTINE_ONLY"
     assert report["summary"]["missing_fixture_ids"] == 1
+
+
+def test_empty_optional_formation_file_is_reported_not_treated_as_zip_corruption() -> None:
+    index, raw_files, metadata, index_metadata = _sample_dataset()
+    report = audit_dataset(index, raw_files, metadata, index_metadata)
+    assert report["qualification"]["status"] == "CANDIDATE_ONLY"
+    details = report["leagues"][TARGET_LEAGUES[0]]["details_zip"]
+    assert details["valid"] is True
+    assert details["files"]["formations.csv"]["rows"] == 0

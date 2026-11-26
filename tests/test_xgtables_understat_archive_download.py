@@ -15,7 +15,11 @@ from openfooty.xgtables_understat_archive_download import (
     INDEX_URL,
     collect,
 )
-from openfooty.xgtables_understat_file_audit import TARGET_FILES, TARGET_LEAGUES
+from openfooty.xgtables_understat_file_audit import (
+    DETAILS_CSV_REQUIRED_COLUMNS,
+    TARGET_FILES,
+    TARGET_LEAGUES,
+)
 
 
 class FakeResponse:
@@ -46,8 +50,21 @@ class FakeResponse:
 
 def _zip_bytes() -> bytes:
     buffer = io.BytesIO()
+    core_files = {
+        "match-events.csv",
+        "match-statistics.csv",
+        "player-match-histories.csv",
+        "team-match-logs.csv",
+    }
     with zipfile.ZipFile(buffer, "w") as archive:
-        archive.writestr("match-1.json", json.dumps({"events": [], "lineups": []}))
+        archive.writestr("README.txt", "Understat archive\n")
+        for filename, columns in DETAILS_CSV_REQUIRED_COLUMNS.items():
+            header = ",".join(columns)
+            if filename in core_files:
+                row = ",".join("1" for _ in columns)
+                archive.writestr(filename, f"{header}\n{row}\n")
+            else:
+                archive.writestr(filename, f"{header}\n")
     return buffer.getvalue()
 
 
