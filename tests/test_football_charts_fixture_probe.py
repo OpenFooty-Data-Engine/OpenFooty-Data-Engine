@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 from datetime import datetime, timezone
 from email.message import Message
+from io import BytesIO
 from pathlib import Path
 from urllib.error import HTTPError
 
@@ -137,7 +138,7 @@ def test_rate_limit_stops_without_retry_or_further_requests(tmp_path: Path) -> N
         429,
         "Too Many Requests",
         headers,
-        None,
+        BytesIO(b'{"detail":"rate limited"}'),
     )
     opener = FakeOpener(
         [
