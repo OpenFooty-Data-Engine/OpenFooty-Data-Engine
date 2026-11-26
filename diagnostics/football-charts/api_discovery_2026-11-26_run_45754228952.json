@@ -1,0 +1,1286 @@
+{
+  "schema_version": 1,
+  "report_type": "football_charts_free_api_coverage_discovery",
+  "retrieved_at_utc": "2026-11-26T04:17:49.632021+00:00",
+  "run_id": "45754228952",
+  "source": {
+    "source_id": "football-charts-free-api",
+    "publisher": "Football Charts / Damir Devetak",
+    "base_url": "https://api.football-charts.com/api/v1",
+    "league_catalogue_url": "https://api.football-charts.com/api/v1/leagues/",
+    "openapi_url": "https://api.football-charts.com/api/v1/openapi.json",
+    "api_key_used": false,
+    "request_count": 2,
+    "no_key_daily_limit_per_ip": 25,
+    "daily_limit_headroom_estimate_after_this_run": 23,
+    "daily_limit_headroom_caveat": "The 25/day limit is per shared IP; other callers may consume part of it.",
+    "free_key_unconfirmed_daily_limit": 100,
+    "free_key_confirmed_daily_limit": 200,
+    "published_league_count": 98,
+    "published_country_count": 44,
+    "free_tier_use": "Personal/research projects with attribution; not public apps/sites/bots/channels.",
+    "attribution": "Data by football-charts.com",
+    "refresh_cadence": "Daily, approximately 06:00 UTC",
+    "live_scores": false,
+    "player_data": false,
+    "free_api_per_match_advanced_stats": false,
+    "paid_stats_note": "Per-match xG/shots/passes/possession/cards require a paid plan."
+  },
+  "responses": {
+    "league_catalogue": {
+      "file": "leagues.json",
+      "size_bytes": 18424,
+      "sha256": "e6d71a79acecf2de00a64f3fb924d3417251101d0a4840d3b1d4126a2e4d8242",
+      "http_status": "200",
+      "http_content_type": "application/json",
+      "etag": null,
+      "last_modified": null,
+      "http_date": "Thu, 26 Nov 2026 04:17:49 GMT"
+    },
+    "openapi": {
+      "file": "openapi.json",
+      "size_bytes": 36406,
+      "sha256": "5bbcbff79ccd555002fa03d8bd3dfd3d75a31f174731ad4d1b2bbad1901e04ba",
+      "http_status": "200",
+      "http_content_type": "application/json",
+      "etag": null,
+      "last_modified": null,
+      "http_date": "Thu, 26 Nov 2026 04:17:49 GMT"
+    }
+  },
+  "catalogue": {
+    "record_count": 98,
+    "schema_recognised": true,
+    "records": [
+      {
+        "code": "algir1",
+        "name": "Ligue 1",
+        "country": "Algeria",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "australia",
+        "name": "A-League",
+        "country": "Australia",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "austria1",
+        "name": "Bundesliga",
+        "country": "Austria",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "austria2",
+        "name": "2. Liga",
+        "country": "Austria",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "azer",
+        "name": "Premier League",
+        "country": "Azerbaijan",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "belgium1",
+        "name": "Jupiler Pro League",
+        "country": "Belgium",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "belgium2",
+        "name": "Challenger Pro League",
+        "country": "Belgium",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "brazil1",
+        "name": "Serie A",
+        "country": "Brazil",
+        "seasons": [
+          "2025",
+          "2026"
+        ]
+      },
+      {
+        "code": "brazil2",
+        "name": "Serie B",
+        "country": "Brazil",
+        "seasons": [
+          "2025",
+          "2026"
+        ]
+      },
+      {
+        "code": "bulgaria1",
+        "name": "efbet League",
+        "country": "Bulgaria",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "cha",
+        "name": "Championship",
+        "country": "England",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "china",
+        "name": "Super League",
+        "country": "China",
+        "seasons": [
+          "2025",
+          "2026"
+        ]
+      },
+      {
+        "code": "czech1",
+        "name": "Chance Liga",
+        "country": "Czech Republic",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "czech2",
+        "name": "ChNL",
+        "country": "Czech Republic",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "czech3a",
+        "name": "3. CFL - Group A",
+        "country": "Czech Republic",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "czech3b",
+        "name": "3. CFL - Group B",
+        "country": "Czech Republic",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "denmark1",
+        "name": "Superliga",
+        "country": "Denmark",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "denmark2",
+        "name": "1st Division",
+        "country": "Denmark",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "develop21",
+        "name": "Professional Development League",
+        "country": "England",
+        "seasons": [
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "egypt",
+        "name": "Premier League",
+        "country": "Egypt",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "eng1",
+        "name": "League One",
+        "country": "England",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "eng2",
+        "name": "League Two",
+        "country": "England",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "estonia",
+        "name": "Meistriliiga",
+        "country": "Estonia",
+        "seasons": [
+          "2025",
+          "2026"
+        ]
+      },
+      {
+        "code": "finland1",
+        "name": "Veikkausliiga",
+        "country": "Finland",
+        "seasons": [
+          "2025",
+          "2026"
+        ]
+      },
+      {
+        "code": "finland2",
+        "name": "Ykkosliiga",
+        "country": "Finland",
+        "seasons": [
+          "2025",
+          "2026"
+        ]
+      },
+      {
+        "code": "france1",
+        "name": "Ligue 1",
+        "country": "France",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "france2",
+        "name": "Ligue 2",
+        "country": "France",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "france3",
+        "name": "Ligue 3",
+        "country": "France",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "germany-north",
+        "name": "Regionalliga North",
+        "country": "Germany",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "germany1",
+        "name": "Bundesliga",
+        "country": "Germany",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "germany2",
+        "name": "2. Bundesliga",
+        "country": "Germany",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "germany3",
+        "name": "3. Liga",
+        "country": "Germany",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "greece1",
+        "name": "Super League",
+        "country": "Greece",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "greece2",
+        "name": "Super League 2",
+        "country": "Greece",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "holland1",
+        "name": "Eredivisie",
+        "country": "Netherlands",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "holland2",
+        "name": "Eerste Divisie",
+        "country": "Netherlands",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "holland3",
+        "name": "Tweede Divisie",
+        "country": "Netherlands",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "hungary1",
+        "name": "NB I.",
+        "country": "Hungary",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "hungary2",
+        "name": "NB II.",
+        "country": "Hungary",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "india1",
+        "name": "ISL",
+        "country": "India",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "ireland1",
+        "name": "Premier Division",
+        "country": "Ireland",
+        "seasons": [
+          "2025",
+          "2026"
+        ]
+      },
+      {
+        "code": "ireland2",
+        "name": "Division 1",
+        "country": "Ireland",
+        "seasons": [
+          "2025",
+          "2026"
+        ]
+      },
+      {
+        "code": "italy1",
+        "name": "Serie A",
+        "country": "Italy",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "italy19",
+        "name": "Primavera 1",
+        "country": "Italy",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "italy2",
+        "name": "Serie B",
+        "country": "Italy",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "italy3a",
+        "name": "Serie C - Group A",
+        "country": "Italy",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "italy3b",
+        "name": "Serie C - Group B",
+        "country": "Italy",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "japan1",
+        "name": "J1 League",
+        "country": "Japan",
+        "seasons": [
+          "2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "japan2",
+        "name": "J2 League",
+        "country": "Japan",
+        "seasons": [
+          "2024",
+          "2025"
+        ]
+      },
+      {
+        "code": "korea1",
+        "name": "K League 1",
+        "country": "South Korea",
+        "seasons": [
+          "2025",
+          "2026"
+        ]
+      },
+      {
+        "code": "korea2",
+        "name": "K League 2",
+        "country": "South Korea",
+        "seasons": [
+          "2025",
+          "2026"
+        ]
+      },
+      {
+        "code": "kuwait",
+        "name": "Premier League",
+        "country": "Kuwait",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "latvia",
+        "name": "Virsliga",
+        "country": "Latvia",
+        "seasons": [
+          "2025",
+          "2026"
+        ]
+      },
+      {
+        "code": "lithuania",
+        "name": "TOPLYGA",
+        "country": "Lithuania",
+        "seasons": [
+          "2025",
+          "2026"
+        ]
+      },
+      {
+        "code": "morocco",
+        "name": "Botola Pro",
+        "country": "Morocco",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "national",
+        "name": "National League",
+        "country": "England",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "north",
+        "name": "National League North",
+        "country": "England",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "norway",
+        "name": "Eliteserien",
+        "country": "Norway",
+        "seasons": [
+          "2025",
+          "2026"
+        ]
+      },
+      {
+        "code": "poland1",
+        "name": "Ekstraklasa",
+        "country": "Poland",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "poland2",
+        "name": "Division 1",
+        "country": "Poland",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "portugal1",
+        "name": "Liga Portugal",
+        "country": "Portugal",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "portugal2",
+        "name": "Liga Portugal 2",
+        "country": "Portugal",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "premier",
+        "name": "Premier League",
+        "country": "England",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "primera1",
+        "name": "Primera RFEF - Group 1",
+        "country": "Spain",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "primera2",
+        "name": "Primera RFEF - Group 2",
+        "country": "Spain",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "romania1",
+        "name": "Superliga",
+        "country": "Romania",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "russia",
+        "name": "Premier League",
+        "country": "Russia",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "saudi1",
+        "name": "Saudi Professional League",
+        "country": "Saudi Arabia",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "saudi2",
+        "name": "Division 1",
+        "country": "Saudi Arabia",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "scot-champ",
+        "name": "Championship",
+        "country": "Scotland",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "scot-premier",
+        "name": "Premiership",
+        "country": "Scotland",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "scot1",
+        "name": "League One",
+        "country": "Scotland",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "scot2",
+        "name": "League Two",
+        "country": "Scotland",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "segunda1",
+        "name": "Segunda RFEF - Group 1",
+        "country": "Spain",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "segunda2",
+        "name": "Segunda RFEF - Group 2",
+        "country": "Spain",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "segunda3",
+        "name": "Segunda RFEF - Group 3",
+        "country": "Spain",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "segunda4",
+        "name": "Segunda RFEF - Group 4",
+        "country": "Spain",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "segunda5",
+        "name": "Segunda RFEF - Group 5",
+        "country": "Spain",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "serbia1",
+        "name": "Mozzart Bet Super Liga",
+        "country": "Serbia",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "slovakia1",
+        "name": "Nike liga",
+        "country": "Slovakia",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "slovakia2",
+        "name": "2. liga",
+        "country": "Slovakia",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "slovenia1",
+        "name": "Prva liga",
+        "country": "Slovenia",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "south",
+        "name": "National League South",
+        "country": "England",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "spain1",
+        "name": "LaLiga",
+        "country": "Spain",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "spain2",
+        "name": "LaLiga2",
+        "country": "Spain",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "sweden1",
+        "name": "Allsvenskan",
+        "country": "Sweden",
+        "seasons": [
+          "2025",
+          "2026"
+        ]
+      },
+      {
+        "code": "sweden2",
+        "name": "Superettan",
+        "country": "Sweden",
+        "seasons": [
+          "2025",
+          "2026"
+        ]
+      },
+      {
+        "code": "swiss1",
+        "name": "Super League",
+        "country": "Switzerland",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "swiss2",
+        "name": "Challenge League",
+        "country": "Switzerland",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "thai1",
+        "name": "Thai League 1",
+        "country": "Thailand",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "turkey1",
+        "name": "Super Lig",
+        "country": "Turkey",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "turkey2",
+        "name": "1. Lig",
+        "country": "Turkey",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "usa1",
+        "name": "MLS",
+        "country": "USA",
+        "seasons": [
+          "2025",
+          "2026"
+        ]
+      },
+      {
+        "code": "wbelgium1",
+        "name": "Super League Women",
+        "country": "Belgium",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "wengland1",
+        "name": "WSL",
+        "country": "England",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "wfrance1",
+        "name": "Premiere Ligue Women",
+        "country": "France",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "wgermany1",
+        "name": "Bundesliga Women",
+        "country": "Germany",
+        "seasons": [
+          "2025-2026",
+          "2026-2027"
+        ]
+      },
+      {
+        "code": "wsweden",
+        "name": "Allsvenskan Women",
+        "country": "Sweden",
+        "seasons": [
+          "2025",
+          "2026"
+        ]
+      }
+    ],
+    "openapi_documented_paths": {
+      "/leagues/": true,
+      "/leagues/{league}/table/": true,
+      "/leagues/{league}/results/": true,
+      "/leagues/{league}/fixtures/": true
+    }
+  },
+  "target_competition_coverage": {
+    "Premier League": {
+      "covered": true,
+      "mapping_status": "EXACT_NAME_AND_COUNTRY",
+      "ambiguous": false,
+      "matches": [
+        {
+          "code": "premier",
+          "name": "Premier League",
+          "country": "England",
+          "seasons": [
+            "2025-2026",
+            "2026-2027"
+          ]
+        }
+      ],
+      "current_season_available": true,
+      "previous_season_available": true
+    },
+    "Championship": {
+      "covered": true,
+      "mapping_status": "EXACT_NAME_AND_COUNTRY",
+      "ambiguous": false,
+      "matches": [
+        {
+          "code": "cha",
+          "name": "Championship",
+          "country": "England",
+          "seasons": [
+            "2025-2026",
+            "2026-2027"
+          ]
+        }
+      ],
+      "current_season_available": true,
+      "previous_season_available": true
+    },
+    "La Liga": {
+      "covered": true,
+      "mapping_status": "EXACT_NAME_AND_COUNTRY",
+      "ambiguous": false,
+      "matches": [
+        {
+          "code": "spain1",
+          "name": "LaLiga",
+          "country": "Spain",
+          "seasons": [
+            "2025-2026",
+            "2026-2027"
+          ]
+        }
+      ],
+      "current_season_available": true,
+      "previous_season_available": true
+    },
+    "Segunda División": {
+      "covered": true,
+      "mapping_status": "EXACT_NAME_AND_COUNTRY",
+      "ambiguous": false,
+      "matches": [
+        {
+          "code": "spain2",
+          "name": "LaLiga2",
+          "country": "Spain",
+          "seasons": [
+            "2025-2026",
+            "2026-2027"
+          ]
+        }
+      ],
+      "current_season_available": true,
+      "previous_season_available": true
+    },
+    "Bundesliga": {
+      "covered": true,
+      "mapping_status": "EXACT_NAME_AND_COUNTRY",
+      "ambiguous": false,
+      "matches": [
+        {
+          "code": "germany1",
+          "name": "Bundesliga",
+          "country": "Germany",
+          "seasons": [
+            "2025-2026",
+            "2026-2027"
+          ]
+        }
+      ],
+      "current_season_available": true,
+      "previous_season_available": true
+    },
+    "2. Bundesliga": {
+      "covered": true,
+      "mapping_status": "EXACT_NAME_AND_COUNTRY",
+      "ambiguous": false,
+      "matches": [
+        {
+          "code": "germany2",
+          "name": "2. Bundesliga",
+          "country": "Germany",
+          "seasons": [
+            "2025-2026",
+            "2026-2027"
+          ]
+        }
+      ],
+      "current_season_available": true,
+      "previous_season_available": true
+    },
+    "Serie A": {
+      "covered": true,
+      "mapping_status": "EXACT_NAME_AND_COUNTRY",
+      "ambiguous": false,
+      "matches": [
+        {
+          "code": "italy1",
+          "name": "Serie A",
+          "country": "Italy",
+          "seasons": [
+            "2025-2026",
+            "2026-2027"
+          ]
+        }
+      ],
+      "current_season_available": true,
+      "previous_season_available": true
+    },
+    "Serie B": {
+      "covered": true,
+      "mapping_status": "EXACT_NAME_AND_COUNTRY",
+      "ambiguous": false,
+      "matches": [
+        {
+          "code": "italy2",
+          "name": "Serie B",
+          "country": "Italy",
+          "seasons": [
+            "2025-2026",
+            "2026-2027"
+          ]
+        }
+      ],
+      "current_season_available": true,
+      "previous_season_available": true
+    },
+    "Ligue 1": {
+      "covered": true,
+      "mapping_status": "EXACT_NAME_AND_COUNTRY",
+      "ambiguous": false,
+      "matches": [
+        {
+          "code": "france1",
+          "name": "Ligue 1",
+          "country": "France",
+          "seasons": [
+            "2025-2026",
+            "2026-2027"
+          ]
+        }
+      ],
+      "current_season_available": true,
+      "previous_season_available": true
+    },
+    "Ligue 2": {
+      "covered": true,
+      "mapping_status": "EXACT_NAME_AND_COUNTRY",
+      "ambiguous": false,
+      "matches": [
+        {
+          "code": "france2",
+          "name": "Ligue 2",
+          "country": "France",
+          "seasons": [
+            "2025-2026",
+            "2026-2027"
+          ]
+        }
+      ],
+      "current_season_available": true,
+      "previous_season_available": true
+    },
+    "UEFA Champions League": {
+      "covered": false,
+      "mapping_status": "NOT_FOUND",
+      "ambiguous": false,
+      "matches": [],
+      "current_season_available": null,
+      "previous_season_available": null
+    },
+    "UEFA Europa League": {
+      "covered": false,
+      "mapping_status": "NOT_FOUND",
+      "ambiguous": false,
+      "matches": [],
+      "current_season_available": null,
+      "previous_season_available": null
+    },
+    "UEFA Conference League": {
+      "covered": false,
+      "mapping_status": "NOT_FOUND",
+      "ambiguous": false,
+      "matches": [],
+      "current_season_available": null,
+      "previous_season_available": null
+    },
+    "Eredivisie": {
+      "covered": true,
+      "mapping_status": "EXACT_NAME_AND_COUNTRY",
+      "ambiguous": false,
+      "matches": [
+        {
+          "code": "holland1",
+          "name": "Eredivisie",
+          "country": "Netherlands",
+          "seasons": [
+            "2025-2026",
+            "2026-2027"
+          ]
+        }
+      ],
+      "current_season_available": true,
+      "previous_season_available": true
+    },
+    "Primeira Liga": {
+      "covered": true,
+      "mapping_status": "EXACT_NAME_AND_COUNTRY",
+      "ambiguous": false,
+      "matches": [
+        {
+          "code": "portugal1",
+          "name": "Liga Portugal",
+          "country": "Portugal",
+          "seasons": [
+            "2025-2026",
+            "2026-2027"
+          ]
+        }
+      ],
+      "current_season_available": true,
+      "previous_season_available": true
+    },
+    "Premiership": {
+      "covered": true,
+      "mapping_status": "EXACT_NAME_AND_COUNTRY",
+      "ambiguous": false,
+      "matches": [
+        {
+          "code": "scot-premier",
+          "name": "Premiership",
+          "country": "Scotland",
+          "seasons": [
+            "2025-2026",
+            "2026-2027"
+          ]
+        }
+      ],
+      "current_season_available": true,
+      "previous_season_available": true
+    },
+    "Süper Lig": {
+      "covered": true,
+      "mapping_status": "EXACT_NAME_AND_COUNTRY",
+      "ambiguous": false,
+      "matches": [
+        {
+          "code": "turkey1",
+          "name": "Super Lig",
+          "country": "Turkey",
+          "seasons": [
+            "2025-2026",
+            "2026-2027"
+          ]
+        }
+      ],
+      "current_season_available": true,
+      "previous_season_available": true
+    },
+    "Saudi Pro League": {
+      "covered": true,
+      "mapping_status": "EXACT_NAME_AND_COUNTRY",
+      "ambiguous": false,
+      "matches": [
+        {
+          "code": "saudi1",
+          "name": "Saudi Professional League",
+          "country": "Saudi Arabia",
+          "seasons": [
+            "2025-2026",
+            "2026-2027"
+          ]
+        }
+      ],
+      "current_season_available": true,
+      "previous_season_available": true
+    },
+    "FIFA World Cup": {
+      "covered": false,
+      "mapping_status": "NOT_FOUND",
+      "ambiguous": false,
+      "matches": [],
+      "current_season_available": null,
+      "previous_season_available": null
+    },
+    "Africa Cup of Nations": {
+      "covered": false,
+      "mapping_status": "NOT_FOUND",
+      "ambiguous": false,
+      "matches": [],
+      "current_season_available": null,
+      "previous_season_available": null
+    }
+  },
+  "summary": {
+    "target_count": 20,
+    "targets_found": 15,
+    "targets_exactly_mapped": 15,
+    "targets_name_only_country_unverified": 0,
+    "targets_with_current_season": 15,
+    "targets_not_found": [
+      "UEFA Champions League",
+      "UEFA Europa League",
+      "UEFA Conference League",
+      "FIFA World Cup",
+      "Africa Cup of Nations"
+    ],
+    "ambiguous_targets": []
+  },
+  "qualification": {
+    "status": "CANDIDATE_ONLY",
+    "canonical_ingestion": false,
+    "training_enabled": false,
+    "prediction_enabled": false,
+    "reason": "Catalogue discovery only. Exact target coverage, current-season availability, fixture/result identity, freshness, score agreement and lifecycle semantics require separate bounded validation before any source integration."
+  },
+  "known_limits": [
+    "Free API tier is for personal/research projects with attribution; public apps/sites/bots/channels require a commercial plan.",
+    "No live scores or in-play data; data refreshes daily.",
+    "No player data.",
+    "Free API results do not include the paid per-match xG/shots/passes/possession/cards fields.",
+    "The publisher's model probabilities are not independent labels and are not imported.",
+    "This discovery makes only two no-key requests and does not collect fixtures, results or standings."
+  ]
+}
