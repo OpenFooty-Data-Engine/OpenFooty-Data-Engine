@@ -120,3 +120,49 @@ Weighted scoring, missing-component renormalization, imputation, training and pr
 - Issues #712, #714, #654, #673 and #680 have been updated with the new evidence and remaining gates.
 - Issue #713 was closed as not planned after the existing openplay quality failures were confirmed.
 - No source was promoted; no model code, weights, scoring, training or prediction behavior changed.
+
+
+## Follow-up evidence added later on 26 November 2026
+
+### Completed-results official spot check — Issue #712
+
+A bounded one-row-per-competition spot check compared the pinned result snapshots with official league/competition publications:
+
+| Competition | Match | Snapshot score | Official source |
+|---|---|---:|---|
+| Premier League | Arsenal–Coventry (21 Aug 2026) | 3–0 | https://draft.premierleague.com/en/entry/40573/event/1 |
+| Bundesliga | Bayern München–VfB Stuttgart (28 Aug 2026) | 5–1 | https://www.bundesliga.com/en/bundesliga/news/bayern-munich-vfb-stuttgart-match-report-highlights-matchday-1-38853 |
+| Ligue 1 | Marseille–Strasbourg (21 Aug 2026) | 4–0 | https://ligue1.com/en/articles/l1_article_5715- |
+| Liga Portugal | Estoril Praia–FC Famalicão (7 Aug 2026) | 1–1 | https://www.ligaportugal.pt/backoffice/assets/Estoril_Praia_Maritimo_Jornada_11_821d27f198.pdf |
+| La Liga | Deportivo Alavés–Getafe (15 Aug 2026) | 3–0 | https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-1 |
+
+All five sampled scorelines agree. This is a small spot check, not a statistical estimate of full-dataset accuracy and not proof of independent upstream provenance. The original 139-row membership and exact alias dictionary remain unrecovered; the frozen 139/102 baseline remains unchanged. Tracking: [Issue #712](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/issues/712).
+
+### Understat historical tactical component — Issue #714
+
+The xGTables Understat archive documentation describes a potential 2025/26 historical-only shot/xG component across the five target domestic leagues:
+
+| Competition | Matches | Shots |
+|---|---:|---:|
+| Premier League | 380 | 9,524 |
+| La Liga | 380 | 9,500 |
+| Serie A | 380 | 9,373 |
+| Bundesliga | 306 | 8,124 |
+| Ligue 1 | 306 | 7,617 |
+
+The documented shot schema includes match/shot identifiers, side, minute, player, outcome, normalized x/y coordinates, Understat xG, situation, shot type, assist and last action. Match rows include identifiers, date, teams, score and team xG. The archive states 45 league seasons, 16,111 matches, 16,110 shot maps and 405,363 shots overall. It documents one missing shot map (Holstein Kiel–Bochum, Understat match 27930) and three unreliable match totals.
+
+The archive identifies 2017/18–2025/26 as Understat data and explicitly says the xG model differs from the current season. 2026/27 data is from Sportmonks, with shot locations from FotMob/Opta. Therefore this is not an independent current-season replacement.
+
+Sources:
+- https://www.xgtables.io/understat-data/
+- https://www.xgtables.io/understat-archive/
+- https://www.xgtables.io/sources/
+
+**Qualification remains pending:** direct retrieval, per-file SHA-256 capture, actual five-league row/shot coverage checks, duplicate and identity/chronology checks, missingness validation and independent sampled verification. No ingestion or feature promotion is permitted until these checks pass. Tracking: [Issue #714](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/issues/714).
+
+### Execution boundaries
+
+- The 241-row roster-alias report remains exploratory; it does not replace the frozen 139/102 baseline.
+- Understat/xGTables is a historical candidate only, not a current-season source.
+- No source promotion, canonical ingestion, feature activation, model-weight change, scoring, training or prediction behavior changed.
