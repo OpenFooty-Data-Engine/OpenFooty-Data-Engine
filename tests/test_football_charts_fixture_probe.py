@@ -126,6 +126,10 @@ def test_probe_counts_fixtures_but_never_uses_provider_probabilities(tmp_path: P
     assert sleeps == [4]
     assert "home_win" not in json.dumps(report)
     assert (tmp_path / "out" / "raw" / "premier.json").exists()
+    headers_path = tmp_path / "out" / "raw" / "premier.headers.json"
+    assert headers_path.exists()
+    headers = json.loads(headers_path.read_text(encoding="utf-8"))
+    assert headers["http_status"] == 200
     assert "timezone is unknown" in render_markdown(report).lower()
 
 
