@@ -1,0 +1,73 @@
+name: Reconcile Football Charts fixtures against official schedules
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/reconcile_football_charts_official_schedule.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: football-charts-official-schedule-reconciliation
+  cancel-in-progress: false
+
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Check out private source archive
+        uses: actions/checkout@v4
+        with:
+          ref: source-archive
+          path: source-archive
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install OpenFooty package
+        run: python -m pip install -e .
+
+      - name: Reconcile 47 official fixtures against pinned API responses
+        run: |
+          python -m openfooty.football_charts_official_schedule_audit \
+            --raw-dir source-archive/football-charts/fixtures/2026-11-26/raw \
+            --official-overlay data/corrections/open_matchday_official_kickoff_overlay_2026-11-26.json \
+            --probe-report source-archive/football-charts/fixtures/2026-11-26/probe_report.json \
+            --output-json data/quarantine/football-charts-official-schedule/reconciliation.json \
+            --output-markdown data/quarantine/football-charts-official-schedule/reconciliation.md
+
+      - name: Upload official reconciliation report
+        uses: actions/upload-artifact@v4
+        with:
+          name: football-charts-official-schedule-reconciliation-2026-11-26
+          path: data/quarantine/football-charts-official-schedule/
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Publish permanent reconciliation report
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git clone --depth 1 --branch diagnostics-reports "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" diagnostics-reports
+          DEST="diagnostics-reports/diagnostics/football-charts"
+          mkdir -p "$DEST"
+          cp data/quarantine/football-charts-official-schedule/reconciliation.json "$DEST/official_schedule_reconciliation_2026-11-26.json"
+          cp data/quarantine/football-charts-official-schedule/reconciliation.md "$DEST/official_schedule_reconciliation_2026-11-26.md"
+          git -C diagnostics-reports config user.name "github-actions[bot]"
+          git -C diagnostics-reports config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C diagnostics-reports add "diagnostics/football-charts/official_schedule_reconciliation_2026-11-26.json" "diagnostics/football-charts/official_schedule_reconciliation_2026-11-26.md"
+          if ! git -C diagnostics-reports diff --cached --quiet; then
+            git -C diagnostics-reports commit -m "diagnostics: Football Charts official schedule reconciliation 2026-11-26"
+            git -C diagnostics-reports push origin diagnostics-reports
+          fi
