@@ -76,19 +76,6 @@ class _PageParser(HTMLParser):
             self._active_text = []
 
 
-def _walk_strings(value: Any):
-    if isinstance(value, str):
-        yield value
-    elif isinstance(value, dict):
-        for key, item in value.items():
-            if isinstance(key, str):
-                yield key
-            yield from _walk_strings(item)
-    elif isinstance(value, list):
-        for item in value:
-            yield from _walk_strings(item)
-
-
 def _file_record(value: str) -> dict[str, str] | None:
     candidate = value.strip()
     if not candidate:
@@ -107,6 +94,47 @@ def _file_record(value: str) -> dict[str, str] | None:
         "filename": filename,
         "url": absolute,
     }
+
+
+def _walk_index_files(value: Any, path: tuple[str, ...] = ()):
+    if isinstance(value, dict):
+        for key, item in value.items():
+            next_path = path + (str(key),)
+            if isinstance(item, str):
+                direct = _file_record(item)
+                if direct:
+                    yield direct
+                    continue
+                if item.casefold().endswith((".csv", ".zip", ".json")):
+                    joined = "/".join(next_path + (item,))
+                    league_slug = next(
+                        (
+                            slug for slug in HISTORICAL_LEAGUES
+                            if re.search(
+                                rf"(?:^|[/_-]){re.escape(slug)}(?:$|[/_-])",
+                                joined,
+                            )
+                        ),
+                        None,
+                    )
+                    year_match = re.search(r"(?<!\\d)(20\\d{2})(?!\\d)", joined)
+                    if league_slug and year_match:
+                        filename = Path(item).name
+                        yield {
+                            "league_slug": league_slug,
+                            "start_year": year_match.group(1),
+                            "filename": filename,
+                            "url": f"{BASE_URL}/history/{league_slug}/{year_match.group(1)}/{filename}",
+                        }
+            else:
+                yield from _walk_index_files(item, next_path)
+    elif isinstance(value, list):
+        for item in value:
+            yield from _walk_index_files(item, path)
+    elif isinstance(value, str):
+        direct = _file_record(value)
+        if direct:
+            yield direct
 
 
 def _parse_page(body: bytes) -> tuple[list[dict[str, str]], str]:
@@ -151,8 +179,30 @@ def discover(
             "source_switch": {"enabled": False, "status": error.status, "message": str(error)},
             "source": {"source_id": SOURCE_ID, "request_count": 0, "requests_attempted": 0, "requests_succeeded": 0, "retry_count": 0, "api_key_used": False},
             "responses": {},
-            "historical_archive": {"index_status": "NOT_FETCHED", "target_2025_26_files": [], "coverage_complete": False},
-            "current_season": {"current_data_pages": [], "current_download_links": []},
+            "historical_archive": {
+                "index_status": "NOT_FETCHED",
+                "index_sha256": None,
+                "index_top_level_type": None,
+                "index_top_level_keys": [],
+                "historical_file_path_count": 0,
+                "historical_file_types": [],
+                "files_by_league_2025_26": {name: [] for name in HISTORICAL_LEAGUES.values()},
+                "target_2025_26_files": [],
+                "missing_expected_files": {name: list(EXPECTED_HISTORICAL_FILES) for name in HISTORICAL_LEAGUES.values()},
+                "five_file_sets_complete": False,
+                "publisher_claims": {},
+                "known_gaps_reported_by_publisher": [],
+                "historical_index_url": f"{BASE_URL}/history/index.json",
+            },
+            "current_season": {
+                "data_index_status": None,
+                "current_data_pages": [],
+                "current_download_links": [],
+                "current_json_directory_url": None,
+                "data_dictionary_url": None,
+                "source_claims": {},
+                "data_index_text_contains_fixtures_results_scheduled": False,
+            },
             "qualification": {"status": error.status, "data_downloaded": False, "canonical_ingestion": False, "training_enabled": False, "prediction_enabled": False, "reason": "Source switch/preflight prevented network retrieval; no request was sent."},
         }
 
@@ -260,9 +310,8 @@ def discover(
     historical_file_records: list[dict[str, str]] = []
     if index_data is not None:
         seen_urls: set[str] = set()
-        for value in _walk_strings(index_data):
-            record = _file_record(value)
-            if record and record["url"] not in seen_urls:
+        for record in _walk_index_files(index_data):
+            if record["url"] not in seen_urls:
                 historical_file_records.append(record)
                 seen_urls.add(record["url"])
 
