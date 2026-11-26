@@ -69,7 +69,14 @@ def test_audit_reports_score_integrity_and_exact_target_coverage(tmp_path: Path)
             ),
         ],
     )
-    report = audit_archive(path, retrieved_at_utc="2026-11-26T00:00:00Z")
+    source_readme = tmp_path / "SOURCE_README.md"
+    source_readme.write_text("# pinned source card\\n", encoding="utf-8")
+    report = audit_archive(
+        path,
+        retrieved_at_utc="2026-11-26T00:00:00Z",
+        source_readme_path=source_readme,
+    )
+    assert report["source"]["source_card_file"]["sha256"]
     assert report["summary"]["rows"] == 2
     assert report["integrity"]["score_integrity_pass"] is True
     assert report["target_competition_coverage"]["Premier League"]["rows"] == 1
