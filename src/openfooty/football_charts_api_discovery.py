@@ -210,7 +210,17 @@ def audit_discovery(
     retrieved = retrieved_at_utc or datetime.now(timezone.utc).isoformat()
     current_coverage = sum(
         1 for value in target_coverage.values()
-        if value["covered"] and value["current_season_available"] is True
+        if value["mapping_status"] == "EXACT_NAME_AND_COUNTRY"
+        and not value["ambiguous"]
+        and value["current_season_available"] is True
+    )
+    exact_targets = sum(
+        1 for value in target_coverage.values()
+        if value["mapping_status"] == "EXACT_NAME_AND_COUNTRY" and not value["ambiguous"]
+    )
+    name_only_targets = sum(
+        1 for value in target_coverage.values()
+        if value["mapping_status"] == "NAME_ONLY_COUNTRY_UNVERIFIED"
     )
     report = {
         "schema_version": 1,
@@ -226,8 +236,12 @@ def audit_discovery(
             "api_key_used": False,
             "request_count": 2,
             "no_key_daily_limit_per_ip": 25,
-            "daily_limit_headroom_after_this_run": 23,
-            "free_key_daily_limit": 200,
+            "daily_limit_headroom_estimate_after_this_run": 23,
+            "daily_limit_headroom_caveat": "The 25/day limit is per shared IP; other callers may consume part of it."
+            "free_key_unconfirmed_daily_limit": 100,
+            "free_key_confirmed_daily_limit": 200,
+            "published_league_count": 98,
+            "published_country_count": 44,
             "free_tier_use": "Personal/research projects with attribution; not public apps/sites/bots/channels.",
             "attribution": "Data by football-charts.com",
             "refresh_cadence": "Daily, approximately 06:00 UTC",
@@ -239,7 +253,7 @@ def audit_discovery(
         "responses": {"league_catalogue": league_meta, "openapi": openapi_meta},
         "catalogue": {
             "record_count": len(canonical_records),
-            "schema_recognised": bool(canonical_records),
+            "schema_recognised": any(record["code"] and record["name"] for record in canonical_records),
             "records": canonical_records,
             "openapi_documented_paths": documented_paths,
         },
@@ -247,6 +261,8 @@ def audit_discovery(
         "summary": {
             "target_count": len(TARGETS),
             "targets_found": sum(1 for value in target_coverage.values() if value["covered"]),
+            "targets_exactly_mapped": exact_targets,
+            "targets_name_only_country_unverified": name_only_targets,
             "targets_with_current_season": current_coverage,
             "targets_not_found": [
                 target for target, value in target_coverage.items() if not value["covered"]
@@ -314,7 +330,7 @@ def render_markdown(report: dict[str, Any]) -> str:
             "",
             "## Operating limits",
             "",
-            "- No API key used; two requests total, within the 25/day/IP no-key allowance.",
+            "- No API key used; two requests total, within the 25/day/IP no-key allowance (shared-IP headroom is only an estimate).",
             "- Daily refresh, not live scores; no player data.",
             "- Free tier is personal/research with attribution, not for a public app/site/bot/channel.",
             "- Per-match advanced statistics require a paid plan and are not used here.",
