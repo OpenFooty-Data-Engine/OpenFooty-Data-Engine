@@ -1541,3 +1541,18 @@ A bounded seven-day comparison was completed using the retained 11footy parser a
 - The machine-readable row-level evidence is `diagnostics/espn_11footy_epl_fixture_reconciliation_2026-11-25.json`.
 
 This is a positive bounded sample, not full source qualification: it covers only ten fixtures in one competition and one week; 11footy upstream per-record lineage remains unproven. The 11footy archive still has 270 future scheduled rows, ten past-dated scheduled rows at retrieval, and zero prediction-ready rows. Its current-season played slice ends 8 November, so it is stale for later pre-match history. ESPN remains quarantine-only. No canonical promotion, training or prediction was performed.
+
+
+## 26 November 2026 — Official completed-result sample validation
+
+A 35-match sample across five top divisions was checked against official league result publications and the Open-Matchday results CSV at publisher commit `968bc4fdb0adfd2a412962793b59fda2c39bdfd9`:
+
+- Premier League: 3/3 exact ordered pairings and full-time scores.
+- Bundesliga: 7/7.
+- Ligue 1: 7/7.
+- Primeira Liga: 8/8.
+- La Liga: 10/10.
+- Total: 35/35 exact score agreements; zero mismatches and zero missing rows in this selected sample.
+- Per-row upstream tags were retained: `fixturedl` for Premier League, Ligue 1, Primeira Liga and La Liga; `openligadb` for Bundesliga. Tags do not independently prove upstream origin.
+
+The machine-readable row-level evidence is `diagnostics/official_completed_result_sample_validation_2026-11-26.json`. This is a bounded official-score sample only, not validation of all 526 completed rows. The 102 unmatched OpenFootball completed rows remain unresolved. No raw records were changed or promoted into canonical model data.
