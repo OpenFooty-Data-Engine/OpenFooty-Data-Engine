@@ -7,27 +7,256 @@
     "target_competitions": [
       "Premier League",
       "Bundesliga",
-      "Championship",
-      "La Liga"
+      "Serie A",
+      "La Liga",
+      "Championship"
     ],
     "applies_only_to_season": "2026-27",
     "raw_provider_observations": "unchanged",
     "canonical_team_ids": "not assigned by this register",
     "automatic_fuzzy_matching": "not authorized",
     "engine_consumption": "NOT_YET_IMPLEMENTED",
-    "promotion_rule": "A future reconciliation change must consume only explicitly accepted entries from this register, retain provider-native IDs and provenance, and preserve exact kickoff checks."
+    "promotion_rule": "A future reconciliation change must consume only explicitly accepted entries from this register, retain provider-native IDs and provenance, and preserve exact kickoff checks.",
+    "reviewed_fixture_count": 30,
+    "alias_count": 65,
+    "alias_counts_by_provider": {
+      "datasportsapi": 9,
+      "highlightly": 14,
+      "football_data": 42
+    }
   },
   "verified_events": [
     {
       "target_competition": "Premier League",
       "target_season": "2026-27",
-      "kickoff_utc": "2026-11-29T14:05:00Z",
-      "official_fixture_label": "Brighton v Newcastle United",
+      "kickoff_utc": "2026-11-27T20:00:00Z",
+      "official_fixture_label": "Nottingham Forest v Chelsea",
       "provider_observations": [
         {
           "provider": "datasportsapi",
+          "provider_event_id": "235430",
           "provider_competition_id": "195828",
+          "provider_season_id": null,
+          "home_team_id": "17000",
+          "home_team": "Nottingham Forest",
+          "away_team_id": "169936",
+          "away_team": "Chelsea"
+        },
+        {
+          "provider": "highlightly",
+          "provider_event_id": "1325420519",
+          "provider_competition_id": "33973",
+          "provider_season_id": "2026",
+          "home_team_id": "56099",
+          "home_team": "Nottingham Forest",
+          "away_team_id": "42483",
+          "away_team": "Chelsea"
+        },
+        {
+          "provider": "football_data",
+          "provider_event_id": "560658",
+          "provider_competition_id": "2021",
+          "provider_season_id": "2502",
+          "home_team_id": "351",
+          "home_team": "Nottingham Forest FC",
+          "away_team_id": "61",
+          "away_team": "Chelsea FC"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "Premier League",
+        "url": "https://www.premierleague.com/en/news/4725574",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-27 20:00 Europe/London",
+        "timezone": "Europe/London",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Premier League",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_fixture_label": "Leeds United v Coventry City",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "235471",
+          "provider_competition_id": "195828",
+          "provider_season_id": null,
+          "home_team_id": "130341",
+          "home_team": "Leeds United",
+          "away_team_id": "16904",
+          "away_team": "Coventry City"
+        },
+        {
+          "provider": "highlightly",
+          "provider_event_id": "1325418817",
+          "provider_competition_id": "33973",
+          "provider_season_id": "2026",
+          "home_team_id": "54397",
+          "home_team": "Leeds",
+          "away_team_id": "1146230",
+          "away_team": "Coventry"
+        },
+        {
+          "provider": "football_data",
+          "provider_event_id": "560652",
+          "provider_competition_id": "2021",
+          "provider_season_id": "2502",
+          "home_team_id": "341",
+          "home_team": "Leeds United FC",
+          "away_team_id": "1076",
+          "away_team": "Coventry City FC"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "Premier League",
+        "url": "https://www.premierleague.com/en/news/4725574",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-28 15:00 Europe/London",
+        "timezone": "Europe/London",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Premier League",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_fixture_label": "Manchester United v Brentford",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "235362",
+          "provider_competition_id": "195828",
+          "provider_season_id": null,
+          "home_team_id": "48564",
+          "home_team": "Manchester United",
+          "away_team_id": "169939",
+          "away_team": "Brentford"
+        },
+        {
+          "provider": "highlightly",
+          "provider_event_id": "1325419668",
+          "provider_competition_id": "33973",
+          "provider_season_id": "2026",
+          "home_team_id": "28867",
+          "home_team": "Manchester United",
+          "away_team_id": "47589",
+          "away_team": "Brentford"
+        },
+        {
+          "provider": "football_data",
+          "provider_event_id": "560655",
+          "provider_competition_id": "2021",
+          "provider_season_id": "2502",
+          "home_team_id": "66",
+          "home_team": "Manchester United FC",
+          "away_team_id": "402",
+          "away_team": "Brentford FC"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "Premier League",
+        "url": "https://www.premierleague.com/en/news/4725574",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-28 15:00 Europe/London",
+        "timezone": "Europe/London",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Premier League",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T17:30:00Z",
+      "official_fixture_label": "Ipswich Town v Aston Villa",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "235453",
+          "provider_competition_id": "195828",
+          "provider_season_id": null,
+          "home_team_id": "130349",
+          "home_team": "Ipswich Town",
+          "away_team_id": "56763",
+          "away_team": "Aston Villa"
+        },
+        {
+          "provider": "highlightly",
+          "provider_event_id": "1325417966",
+          "provider_competition_id": "33973",
+          "provider_season_id": "2026",
+          "home_team_id": "49291",
+          "home_team": "Ipswich",
+          "away_team_id": "56950",
+          "away_team": "Aston Villa"
+        },
+        {
+          "provider": "football_data",
+          "provider_event_id": "560653",
+          "provider_competition_id": "2021",
+          "provider_season_id": "2502",
+          "home_team_id": "349",
+          "home_team": "Ipswich Town FC",
+          "away_team_id": "58",
+          "away_team": "Aston Villa FC"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "Premier League",
+        "url": "https://www.premierleague.com/en/news/4725574",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-28 17:30 Europe/London",
+        "timezone": "Europe/London",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Premier League",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-29T12:00:00Z",
+      "official_fixture_label": "Everton v Liverpool",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "235408",
+          "provider_competition_id": "195828",
+          "provider_season_id": null,
+          "home_team_id": "16882",
+          "home_team": "Everton",
+          "away_team_id": "57363",
+          "away_team": "Liverpool FC"
+        },
+        {
+          "provider": "football_data",
+          "provider_event_id": "560656",
+          "provider_competition_id": "2021",
+          "provider_season_id": "2502",
+          "home_team_id": "62",
+          "home_team": "Everton FC",
+          "away_team_id": "64",
+          "away_team": "Liverpool FC"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "Premier League",
+        "url": "https://www.premierleague.com/en/news/4725574",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-29 12:00 Europe/London",
+        "timezone": "Europe/London",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Premier League",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-29T14:05:00Z",
+      "official_fixture_label": "Brighton & Hove Albion v Newcastle United",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
           "provider_event_id": "211526",
+          "provider_competition_id": "195828",
+          "provider_season_id": null,
           "home_team_id": "130348",
           "home_team": "Brighton & Hove Albion",
           "away_team_id": "133311",
@@ -35,9 +264,9 @@
         },
         {
           "provider": "football_data",
+          "provider_event_id": "560659",
           "provider_competition_id": "2021",
           "provider_season_id": "2502",
-          "provider_event_id": "560659",
           "home_team_id": "397",
           "home_team": "Brighton & Hove Albion FC",
           "away_team_id": "67",
@@ -48,7 +277,8 @@
         "publisher": "Premier League",
         "url": "https://www.premierleague.com/en/news/4725574",
         "retrieved_on_utc_date": "2026-11-26",
-        "published_schedule": "Sunday 29 November, 14:05 GMT",
+        "published_schedule": "2026-11-29 14:05 Europe/London",
+        "timezone": "Europe/London",
         "event_context": "same_event_and_exact_utc_kickoff"
       }
     },
@@ -59,10 +289,20 @@
       "official_fixture_label": "SV Werder Bremen v Borussia Mönchengladbach",
       "provider_observations": [
         {
+          "provider": "datasportsapi",
+          "provider_event_id": "236287",
+          "provider_competition_id": "195937",
+          "provider_season_id": null,
+          "home_team_id": "16886",
+          "home_team": "SV Werder Bremen",
+          "away_team_id": "169937",
+          "away_team": "Borussia M'gladbach"
+        },
+        {
           "provider": "highlightly",
+          "provider_event_id": "1340527471",
           "provider_competition_id": "67162",
           "provider_season_id": "2026",
-          "provider_event_id": "1340527471",
           "home_team_id": "138646",
           "home_team": "Werder Bremen",
           "away_team_id": "139497",
@@ -70,9 +310,9 @@
         },
         {
           "provider": "football_data",
+          "provider_event_id": "565869",
           "provider_competition_id": "2002",
           "provider_season_id": "2522",
-          "provider_event_id": "565869",
           "home_team_id": "12",
           "home_team": "SV Werder Bremen",
           "away_team_id": "18",
@@ -81,87 +321,578 @@
       ],
       "official_evidence": {
         "publisher": "DFL / Bundesliga",
-        "url": "https://www.bundesliga.com/en/bundesliga/matchday/2026-2027/11/sv-werder-bremen-vs-borussia-moenchengladbach/liveticker/",
+        "url": "https://products.bundesliga.com/fixtures",
         "retrieved_on_utc_date": "2026-11-26",
-        "published_schedule": "Friday 27 November, 20:30 CET / 19:30 UTC",
+        "published_schedule": "2026-11-27 20:30 Europe/Berlin",
+        "timezone": "Europe/Berlin",
         "event_context": "same_event_and_exact_utc_kickoff"
       }
     },
     {
-      "target_competition": "Championship",
+      "target_competition": "Bundesliga",
       "target_season": "2026-27",
-      "kickoff_utc": "2026-11-27T20:00:00Z",
-      "official_fixture_label": "Southampton v Middlesbrough",
+      "kickoff_utc": "2026-11-28T14:30:00Z",
+      "official_fixture_label": "1. FSV Mainz 05 v 1. FC Union Berlin",
       "provider_observations": [
         {
           "provider": "datasportsapi",
-          "provider_competition_id": "168200",
-          "provider_event_id": "1221666",
-          "home_team_id": "18637",
-          "home_team": "Southampton",
-          "away_team_id": "16951",
-          "away_team": "Middlesbrough"
+          "provider_event_id": "236357",
+          "provider_competition_id": "195937",
+          "provider_season_id": null,
+          "home_team_id": "10546",
+          "home_team": "1. FSV Mainz 05",
+          "away_team_id": "16969",
+          "away_team": "1. FC Union Berlin"
         },
         {
           "provider": "highlightly",
-          "provider_competition_id": "34824",
+          "provider_event_id": "1340524918",
+          "provider_competition_id": "67162",
           "provider_season_id": "2026",
-          "provider_event_id": "1330363978",
-          "home_team_id": "35675",
-          "home_team": "Southampton",
-          "away_team_id": "60354",
-          "away_team": "Middlesbrough"
+          "home_team_id": "140348",
+          "home_team": "FSV Mainz 05",
+          "away_team_id": "155666",
+          "away_team": "Union Berlin"
         },
         {
           "provider": "football_data",
-          "provider_competition_id": "2016",
-          "provider_season_id": "2509",
-          "provider_event_id": "561968",
-          "home_team_id": "340",
-          "home_team": "Southampton FC",
-          "away_team_id": "343",
-          "away_team": "Middlesbrough FC"
+          "provider_event_id": "565867",
+          "provider_competition_id": "2002",
+          "provider_season_id": "2522",
+          "home_team_id": "15",
+          "home_team": "1. FSV Mainz 05",
+          "away_team_id": "28",
+          "away_team": "1. FC Union Berlin"
         }
       ],
       "official_evidence": {
-        "publisher": "English Football League",
-        "url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
+        "publisher": "DFL / Bundesliga",
+        "url": "https://products.bundesliga.com/fixtures",
         "retrieved_on_utc_date": "2026-11-26",
-        "published_schedule": "Friday 27 November, 20:00 GMT",
+        "published_schedule": "2026-11-28 15:30 Europe/Berlin",
+        "timezone": "Europe/Berlin",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Bundesliga",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T14:30:00Z",
+      "official_fixture_label": "Hamburger SV v FC Bayern München",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "236229",
+          "provider_competition_id": "195937",
+          "provider_season_id": null,
+          "home_team_id": "130339",
+          "home_team": "Hamburger SV",
+          "away_team_id": "4441",
+          "away_team": "FC Bayern München"
+        },
+        {
+          "provider": "highlightly",
+          "provider_event_id": "1340525769",
+          "provider_competition_id": "67162",
+          "provider_season_id": "2026",
+          "home_team_id": "149709",
+          "home_team": "Hamburger SV",
+          "away_team_id": "134391",
+          "away_team": "Bayern Munich"
+        },
+        {
+          "provider": "football_data",
+          "provider_event_id": "565874",
+          "provider_competition_id": "2002",
+          "provider_season_id": "2522",
+          "home_team_id": "7",
+          "home_team": "Hamburger SV",
+          "away_team_id": "5",
+          "away_team": "FC Bayern München"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "DFL / Bundesliga",
+        "url": "https://products.bundesliga.com/fixtures",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-28 15:30 Europe/Berlin",
+        "timezone": "Europe/Berlin",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Bundesliga",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T14:30:00Z",
+      "official_fixture_label": "1. FC Köln v SV Elversberg",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "236163",
+          "provider_competition_id": "195937",
+          "provider_season_id": null,
+          "home_team_id": "14677",
+          "home_team": "1. FC Köln",
+          "away_team_id": "133279",
+          "away_team": "SV 07 Elversberg"
+        },
+        {
+          "provider": "highlightly",
+          "provider_event_id": "1340526620",
+          "provider_competition_id": "67162",
+          "provider_season_id": "2026",
+          "home_team_id": "164176",
+          "home_team": "FC Koln",
+          "away_team_id": "1413444",
+          "away_team": "SV Elversberg"
+        },
+        {
+          "provider": "football_data",
+          "provider_event_id": "565866",
+          "provider_competition_id": "2002",
+          "provider_season_id": "2522",
+          "home_team_id": "1",
+          "home_team": "1. FC Köln",
+          "away_team_id": "719",
+          "away_team": "SV 07 Elversberg"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "DFL / Bundesliga",
+        "url": "https://products.bundesliga.com/fixtures",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-28 15:30 Europe/Berlin",
+        "timezone": "Europe/Berlin",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Bundesliga",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T14:30:00Z",
+      "official_fixture_label": "SC Paderborn 07 v FC Schalke 04",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "236425",
+          "provider_competition_id": "195937",
+          "provider_season_id": null,
+          "home_team_id": "130328",
+          "home_team": "SC Paderborn 07",
+          "away_team_id": "177565",
+          "away_team": "FC Schalke 04"
+        },
+        {
+          "provider": "highlightly",
+          "provider_event_id": "1340528322",
+          "provider_competition_id": "67162",
+          "provider_season_id": "2026",
+          "home_team_id": "158219",
+          "home_team": "SC Paderborn 07",
+          "away_team_id": "148858",
+          "away_team": "FC Schalke 04"
+        },
+        {
+          "provider": "football_data",
+          "provider_event_id": "565868",
+          "provider_competition_id": "2002",
+          "provider_season_id": "2522",
+          "home_team_id": "29",
+          "home_team": "SC Paderborn 07",
+          "away_team_id": "6",
+          "away_team": "FC Schalke 04"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "DFL / Bundesliga",
+        "url": "https://products.bundesliga.com/fixtures",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-28 15:30 Europe/Berlin",
+        "timezone": "Europe/Berlin",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Bundesliga",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T17:30:00Z",
+      "official_fixture_label": "VfB Stuttgart v Eintracht Frankfurt",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "236314",
+          "provider_competition_id": "195937",
+          "provider_season_id": null,
+          "home_team_id": "200404",
+          "home_team": "VfB Stuttgart",
+          "away_team_id": "130338",
+          "away_team": "Eintracht Frankfurt"
+        },
+        {
+          "provider": "highlightly",
+          "provider_event_id": "1340522365",
+          "provider_competition_id": "67162",
+          "provider_season_id": "2026",
+          "home_team_id": "147156",
+          "home_team": "VfB Stuttgart",
+          "away_team_id": "144603",
+          "away_team": "Eintracht Frankfurt"
+        },
+        {
+          "provider": "football_data",
+          "provider_event_id": "565870",
+          "provider_competition_id": "2002",
+          "provider_season_id": "2522",
+          "home_team_id": "10",
+          "home_team": "VfB Stuttgart",
+          "away_team_id": "19",
+          "away_team": "Eintracht Frankfurt"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "DFL / Bundesliga",
+        "url": "https://products.bundesliga.com/fixtures",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-28 18:30 Europe/Berlin",
+        "timezone": "Europe/Berlin",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Serie A",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-27T19:45:00Z",
+      "official_fixture_label": "Venezia v Bologna",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "236975",
+          "provider_competition_id": "195910",
+          "provider_season_id": null,
+          "home_team_id": "172693",
+          "home_team": "Venezia",
+          "away_team_id": "14756",
+          "away_team": "Bologna"
+        },
+        {
+          "provider": "highlightly",
+          "provider_event_id": "1319234600",
+          "provider_competition_id": "115669",
+          "provider_season_id": "2026",
+          "home_team_id": "440751",
+          "home_team": "Venezia",
+          "away_team_id": "426284",
+          "away_team": "Bologna"
+        },
+        {
+          "provider": "football_data",
+          "provider_event_id": "558515",
+          "provider_competition_id": "2019",
+          "provider_season_id": "2494",
+          "home_team_id": "454",
+          "home_team": "Venezia FC",
+          "away_team_id": "103",
+          "away_team": "Bologna FC 1909"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "Lega Serie A",
+        "url": "https://en.legaseriea.it/serie-a/news/the-referees-for-the-13th-round-x6016",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-27 20:45 Europe/Rome",
+        "timezone": "Europe/Rome",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Serie A",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T14:00:00Z",
+      "official_fixture_label": "Frosinone v Parma",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "236992",
+          "provider_competition_id": "195910",
+          "provider_season_id": null,
+          "home_team_id": "177550",
+          "home_team": "Frosinone",
+          "away_team_id": "236615",
+          "away_team": "Parma"
+        },
+        {
+          "provider": "highlightly",
+          "provider_event_id": "1319229494",
+          "provider_competition_id": "115669",
+          "provider_season_id": "2026",
+          "home_team_id": "436496",
+          "home_team": "Frosinone",
+          "away_team_id": "445857",
+          "away_team": "Parma"
+        },
+        {
+          "provider": "football_data",
+          "provider_event_id": "558513",
+          "provider_competition_id": "2019",
+          "provider_season_id": "2494",
+          "home_team_id": "470",
+          "home_team": "Frosinone Calcio",
+          "away_team_id": "112",
+          "away_team": "Parma Calcio 1913"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "Lega Serie A",
+        "url": "https://en.legaseriea.it/serie-a/news/the-referees-for-the-13th-round-x6016",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-28 15:00 Europe/Rome",
+        "timezone": "Europe/Rome",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Serie A",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T17:00:00Z",
+      "official_fixture_label": "Torino v Lazio",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "236882",
+          "provider_competition_id": "195910",
+          "provider_season_id": null,
+          "home_team_id": "38187",
+          "home_team": "Torino",
+          "away_team_id": "91699",
+          "away_team": "Lazio"
+        },
+        {
+          "provider": "highlightly",
+          "provider_event_id": "1319232898",
+          "provider_competition_id": "115669",
+          "provider_season_id": "2026",
+          "home_team_id": "428837",
+          "home_team": "Torino",
+          "away_team_id": "415221",
+          "away_team": "Lazio"
+        },
+        {
+          "provider": "football_data",
+          "provider_event_id": "558514",
+          "provider_competition_id": "2019",
+          "provider_season_id": "2494",
+          "home_team_id": "586",
+          "home_team": "Torino FC",
+          "away_team_id": "110",
+          "away_team": "SS Lazio"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "Lega Serie A",
+        "url": "https://en.legaseriea.it/serie-a/news/the-referees-for-the-13th-round-x6016",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-28 18:00 Europe/Rome",
+        "timezone": "Europe/Rome",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Serie A",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T19:45:00Z",
+      "official_fixture_label": "Inter v Genoa",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "236665",
+          "provider_competition_id": "195910",
+          "provider_season_id": null,
+          "home_team_id": "202884",
+          "home_team": "Inter",
+          "away_team_id": "133028",
+          "away_team": "Genoa"
+        },
+        {
+          "provider": "highlightly",
+          "provider_event_id": "1319230345",
+          "provider_competition_id": "115669",
+          "provider_season_id": "2026",
+          "home_team_id": "430539",
+          "home_team": "Inter",
+          "away_team_id": "422029",
+          "away_team": "Genoa"
+        },
+        {
+          "provider": "football_data",
+          "provider_event_id": "558518",
+          "provider_competition_id": "2019",
+          "provider_season_id": "2494",
+          "home_team_id": "108",
+          "home_team": "FC Internazionale Milano",
+          "away_team_id": "107",
+          "away_team": "Genoa CFC"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "Lega Serie A",
+        "url": "https://en.legaseriea.it/serie-a/news/the-referees-for-the-13th-round-x6016",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-28 20:45 Europe/Rome",
+        "timezone": "Europe/Rome",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Serie A",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-29T11:30:00Z",
+      "official_fixture_label": "Udinese v Fiorentina",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "236905",
+          "provider_competition_id": "195910",
+          "provider_season_id": null,
+          "home_team_id": "73333",
+          "home_team": "Udinese",
+          "away_team_id": "219829",
+          "away_team": "Fiorentina"
+        },
+        {
+          "provider": "football_data",
+          "provider_event_id": "558517",
+          "provider_competition_id": "2019",
+          "provider_season_id": "2494",
+          "home_team_id": "115",
+          "home_team": "Udinese Calcio",
+          "away_team_id": "99",
+          "away_team": "ACF Fiorentina"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "Lega Serie A",
+        "url": "https://en.legaseriea.it/serie-a/news/the-referees-for-the-13th-round-x6016",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-29 12:30 Europe/Rome",
+        "timezone": "Europe/Rome",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Serie A",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-29T14:00:00Z",
+      "official_fixture_label": "Sassuolo v Napoli",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "236700",
+          "provider_competition_id": "195910",
+          "provider_season_id": null,
+          "home_team_id": "38168",
+          "home_team": "Sassuolo",
+          "away_team_id": "38209",
+          "away_team": "SSC Napoli"
+        },
+        {
+          "provider": "football_data",
+          "provider_event_id": "558509",
+          "provider_competition_id": "2019",
+          "provider_season_id": "2494",
+          "home_team_id": "471",
+          "home_team": "US Sassuolo Calcio",
+          "away_team_id": "113",
+          "away_team": "SSC Napoli"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "Lega Serie A",
+        "url": "https://en.legaseriea.it/serie-a/news/the-referees-for-the-13th-round-x6016",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-29 15:00 Europe/Rome",
+        "timezone": "Europe/Rome",
         "event_context": "same_event_and_exact_utc_kickoff"
       }
     },
     {
       "target_competition": "La Liga",
       "target_season": "2026-27",
-      "kickoff_utc": "2026-11-28T20:00:00Z",
-      "official_fixture_label": "Real Madrid v Deportivo Alavés",
+      "kickoff_utc": "2026-11-27T20:00:00Z",
+      "official_fixture_label": "Levante UD v Real Racing Club",
       "provider_observations": [
         {
           "provider": "datasportsapi",
+          "provider_event_id": "237411",
           "provider_competition_id": "4408",
-          "provider_event_id": "237090",
-          "home_team_id": "4368",
-          "home_team": "Real Madrid",
-          "away_team_id": "4443",
-          "away_team": "Deportivo Alavés"
+          "provider_season_id": null,
+          "home_team_id": "4429",
+          "home_team": "Levante UD",
+          "away_team_id": "124311",
+          "away_team": "Real Racing Club"
+        },
+        {
+          "provider": "highlightly",
+          "provider_event_id": "1336469052",
+          "provider_competition_id": "119924",
+          "provider_season_id": "2026",
+          "home_team_id": "459473",
+          "home_team": "Levante",
+          "away_team_id": "3970699",
+          "away_team": "Racing Santander"
         },
         {
           "provider": "football_data",
+          "provider_event_id": "564765",
           "provider_competition_id": "2014",
           "provider_season_id": "2518",
-          "provider_event_id": "564762",
-          "home_team_id": "86",
-          "home_team": "Real Madrid CF",
-          "away_team_id": "263",
-          "away_team": "Deportivo Alavés"
+          "home_team_id": "88",
+          "home_team": "Levante UD",
+          "away_team_id": "5335",
+          "away_team": "Real Racing Club de Santander"
         }
       ],
       "official_evidence": {
         "publisher": "LALIGA",
-        "url": "https://www.laliga.com/iframes/external-consumer-broadcast",
+        "url": "https://www.laliga.com/en-GB/laliga-easports",
         "retrieved_on_utc_date": "2026-11-26",
-        "published_schedule": "Saturday 28 November, 21:00 CET / 20:00 UTC",
+        "published_schedule": "2026-11-27 21:00 Europe/Madrid",
+        "timezone": "Europe/Madrid",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "La Liga",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T13:00:00Z",
+      "official_fixture_label": "Real Betis v Rayo Vallecano",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "237163",
+          "provider_competition_id": "4408",
+          "provider_season_id": null,
+          "home_team_id": "4444",
+          "home_team": "Real Betis",
+          "away_team_id": "4432",
+          "away_team": "Rayo Vallecano"
+        },
+        {
+          "provider": "football_data",
+          "provider_event_id": "564760",
+          "provider_competition_id": "2014",
+          "provider_season_id": "2518",
+          "home_team_id": "90",
+          "home_team": "Real Betis Balompié",
+          "away_team_id": "87",
+          "away_team": "Rayo Vallecano de Madrid"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "LALIGA",
+        "url": "https://www.laliga.com/en-GB/laliga-easports",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-28 14:00 Europe/Madrid",
+        "timezone": "Europe/Madrid",
         "event_context": "same_event_and_exact_utc_kickoff"
       }
     },
@@ -173,8 +904,9 @@
       "provider_observations": [
         {
           "provider": "datasportsapi",
-          "provider_competition_id": "4408",
           "provider_event_id": "237431",
+          "provider_competition_id": "4408",
+          "provider_season_id": null,
           "home_team_id": "191880",
           "home_team": "Málaga CF",
           "away_team_id": "4448",
@@ -182,9 +914,9 @@
         },
         {
           "provider": "highlightly",
+          "provider_event_id": "1336469903",
           "provider_competition_id": "119924",
           "provider_season_id": "2026",
-          "provider_event_id": "1336469903",
           "home_team_id": "456069",
           "home_team": "Malaga",
           "away_team_id": "452665",
@@ -192,9 +924,9 @@
         },
         {
           "provider": "football_data",
+          "provider_event_id": "564767",
           "provider_competition_id": "2014",
           "provider_season_id": "2518",
-          "provider_event_id": "564767",
           "home_team_id": "84",
           "home_team": "Málaga CF",
           "away_team_id": "77",
@@ -203,9 +935,364 @@
       ],
       "official_evidence": {
         "publisher": "LALIGA",
-        "url": "https://www.laliga.com/iframes/external-consumer-broadcast",
+        "url": "https://www.laliga.com/en-GB/laliga-easports",
         "retrieved_on_utc_date": "2026-11-26",
-        "published_schedule": "Saturday 28 November, 16:15 CET / 15:15 UTC",
+        "published_schedule": "2026-11-28 16:15 Europe/Madrid",
+        "timezone": "Europe/Madrid",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "La Liga",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T17:30:00Z",
+      "official_fixture_label": "Elche CF v Atlético de Madrid",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "237224",
+          "provider_competition_id": "4408",
+          "provider_season_id": null,
+          "home_team_id": "4439",
+          "home_team": "Elche",
+          "away_team_id": "4419",
+          "away_team": "Atlético Madrid"
+        },
+        {
+          "provider": "highlightly",
+          "provider_event_id": "1336467350",
+          "provider_competition_id": "119924",
+          "provider_season_id": "2026",
+          "home_team_id": "679031",
+          "home_team": "Elche",
+          "away_team_id": "451814",
+          "away_team": "Atlético Madrid"
+        },
+        {
+          "provider": "football_data",
+          "provider_event_id": "564759",
+          "provider_competition_id": "2014",
+          "provider_season_id": "2518",
+          "home_team_id": "285",
+          "home_team": "Elche CF",
+          "away_team_id": "78",
+          "away_team": "Club Atlético de Madrid"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "LALIGA",
+        "url": "https://www.laliga.com/en-GB/laliga-easports",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-28 18:30 Europe/Madrid",
+        "timezone": "Europe/Madrid",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "La Liga",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T20:00:00Z",
+      "official_fixture_label": "Real Madrid v Deportivo Alavés",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "237090",
+          "provider_competition_id": "4408",
+          "provider_season_id": null,
+          "home_team_id": "4368",
+          "home_team": "Real Madrid",
+          "away_team_id": "4443",
+          "away_team": "Deportivo Alavés"
+        },
+        {
+          "provider": "highlightly",
+          "provider_event_id": "1336470754",
+          "provider_competition_id": "119924",
+          "provider_season_id": "2026",
+          "home_team_id": "461175",
+          "home_team": "Real Madrid",
+          "away_team_id": "462026",
+          "away_team": "Alavés"
+        },
+        {
+          "provider": "football_data",
+          "provider_event_id": "564762",
+          "provider_competition_id": "2014",
+          "provider_season_id": "2518",
+          "home_team_id": "86",
+          "home_team": "Real Madrid CF",
+          "away_team_id": "263",
+          "away_team": "Deportivo Alavés"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "LALIGA",
+        "url": "https://www.laliga.com/en-GB/laliga-easports",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-28 21:00 Europe/Madrid",
+        "timezone": "Europe/Madrid",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "La Liga",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-29T13:00:00Z",
+      "official_fixture_label": "Valencia CF v CA Osasuna",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "237364",
+          "provider_competition_id": "4408",
+          "provider_season_id": null,
+          "home_team_id": "4433",
+          "home_team": "Valencia",
+          "away_team_id": "4435",
+          "away_team": "Osasuna"
+        },
+        {
+          "provider": "football_data",
+          "provider_event_id": "564761",
+          "provider_competition_id": "2014",
+          "provider_season_id": "2518",
+          "home_team_id": "95",
+          "home_team": "Valencia CF",
+          "away_team_id": "79",
+          "away_team": "CA Osasuna"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "LALIGA",
+        "url": "https://www.laliga.com/en-GB/laliga-easports",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-29 14:00 Europe/Madrid",
+        "timezone": "Europe/Madrid",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Championship",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-27T20:00:00Z",
+      "official_fixture_label": "Southampton v Middlesbrough",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "1221666",
+          "provider_competition_id": "168200",
+          "provider_season_id": null,
+          "home_team_id": "18637",
+          "home_team": "Southampton",
+          "away_team_id": "16951",
+          "away_team": "Middlesbrough"
+        },
+        {
+          "provider": "highlightly",
+          "provider_event_id": "1330363978",
+          "provider_competition_id": "34824",
+          "provider_season_id": "2026",
+          "home_team_id": "35675",
+          "home_team": "Southampton",
+          "away_team_id": "60354",
+          "away_team": "Middlesbrough"
+        },
+        {
+          "provider": "football_data",
+          "provider_event_id": "561968",
+          "provider_competition_id": "2016",
+          "provider_season_id": "2509",
+          "home_team_id": "340",
+          "home_team": "Southampton FC",
+          "away_team_id": "343",
+          "away_team": "Middlesbrough FC"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "English Football League",
+        "url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-27 20:00 Europe/London",
+        "timezone": "Europe/London",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Championship",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T12:30:00Z",
+      "official_fixture_label": "Blackburn Rovers v Charlton Athletic",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "1221669",
+          "provider_competition_id": "168200",
+          "provider_season_id": null,
+          "home_team_id": "130265",
+          "home_team": "Blackburn Rovers",
+          "away_team_id": "16974",
+          "away_team": "Charlton Athletic"
+        },
+        {
+          "provider": "football_data",
+          "provider_event_id": "561969",
+          "provider_competition_id": "2016",
+          "provider_season_id": "2509",
+          "home_team_id": "59",
+          "home_team": "Blackburn Rovers FC",
+          "away_team_id": "348",
+          "away_team": "Charlton Athletic FC"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "English Football League",
+        "url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-28 12:30 Europe/London",
+        "timezone": "Europe/London",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Championship",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T12:30:00Z",
+      "official_fixture_label": "Lincoln City v Wolverhampton Wanderers",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "1221667",
+          "provider_competition_id": "168200",
+          "provider_season_id": null,
+          "home_team_id": "10571",
+          "home_team": "Lincoln City",
+          "away_team_id": "201967",
+          "away_team": "Wolverhampton"
+        },
+        {
+          "provider": "football_data",
+          "provider_event_id": "561972",
+          "provider_competition_id": "2016",
+          "provider_season_id": "2509",
+          "home_team_id": "1126",
+          "home_team": "Lincoln City FC",
+          "away_team_id": "76",
+          "away_team": "Wolverhampton Wanderers FC"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "English Football League",
+        "url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-28 12:30 Europe/London",
+        "timezone": "Europe/London",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Championship",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T12:30:00Z",
+      "official_fixture_label": "Preston North End v Norwich City",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "1221668",
+          "provider_competition_id": "168200",
+          "provider_season_id": null,
+          "home_team_id": "16859",
+          "home_team": "Preston North End",
+          "away_team_id": "130285",
+          "away_team": "Norwich City"
+        },
+        {
+          "provider": "football_data",
+          "provider_event_id": "561973",
+          "provider_competition_id": "2016",
+          "provider_season_id": "2509",
+          "home_team_id": "1081",
+          "home_team": "Preston North End FC",
+          "away_team_id": "68",
+          "away_team": "Norwich City FC"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "English Football League",
+        "url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-28 12:30 Europe/London",
+        "timezone": "Europe/London",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Championship",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_fixture_label": "Birmingham City v Bolton Wanderers",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "1221675",
+          "provider_competition_id": "168200",
+          "provider_season_id": null,
+          "home_team_id": "130295",
+          "home_team": "Birmingham City",
+          "away_team_id": "130286",
+          "away_team": "Bolton Wanderers"
+        },
+        {
+          "provider": "football_data",
+          "provider_event_id": "561970",
+          "provider_competition_id": "2016",
+          "provider_season_id": "2509",
+          "home_team_id": "332",
+          "home_team": "Birmingham City FC",
+          "away_team_id": "60",
+          "away_team": "Bolton Wanderers FC"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "English Football League",
+        "url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-28 15:00 Europe/London",
+        "timezone": "Europe/London",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Championship",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_fixture_label": "Derby County v Watford",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "1221674",
+          "provider_competition_id": "168200",
+          "provider_season_id": null,
+          "home_team_id": "130273",
+          "home_team": "Derby County",
+          "away_team_id": "130297",
+          "away_team": "Watford"
+        },
+        {
+          "provider": "football_data",
+          "provider_event_id": "561971",
+          "provider_competition_id": "2016",
+          "provider_season_id": "2509",
+          "home_team_id": "342",
+          "home_team": "Derby County FC",
+          "away_team_id": "346",
+          "away_team": "Watford FC"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "English Football League",
+        "url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
+        "retrieved_on_utc_date": "2026-11-26",
+        "published_schedule": "2026-11-28 15:00 Europe/London",
+        "timezone": "Europe/London",
         "event_context": "same_event_and_exact_utc_kickoff"
       }
     }
@@ -219,7 +1306,9 @@
       "provider_name": "Brighton & Hove Albion FC",
       "event_id": "560659",
       "kickoff_utc": "2026-11-29T14:05:00Z",
-      "official_event_index": 0
+      "official_event_index": 5,
+      "official_source_url": "https://www.premierleague.com/en/news/4725574",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
     },
     {
       "competition": "Premier League",
@@ -229,7 +1318,9 @@
       "provider_name": "Newcastle United FC",
       "event_id": "560659",
       "kickoff_utc": "2026-11-29T14:05:00Z",
-      "official_event_index": 0
+      "official_event_index": 5,
+      "official_source_url": "https://www.premierleague.com/en/news/4725574",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
     },
     {
       "competition": "Bundesliga",
@@ -239,7 +1330,9 @@
       "provider_name": "Werder Bremen",
       "event_id": "1340527471",
       "kickoff_utc": "2026-11-27T19:30:00Z",
-      "official_event_index": 1
+      "official_event_index": 6,
+      "official_source_url": "https://products.bundesliga.com/fixtures",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
     },
     {
       "competition": "Championship",
@@ -249,7 +1342,9 @@
       "provider_name": "Southampton FC",
       "event_id": "561968",
       "kickoff_utc": "2026-11-27T20:00:00Z",
-      "official_event_index": 2
+      "official_event_index": 24,
+      "official_source_url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
     },
     {
       "competition": "Championship",
@@ -259,7 +1354,9 @@
       "provider_name": "Middlesbrough FC",
       "event_id": "561968",
       "kickoff_utc": "2026-11-27T20:00:00Z",
-      "official_event_index": 2
+      "official_event_index": 24,
+      "official_source_url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
     },
     {
       "competition": "La Liga",
@@ -269,7 +1366,9 @@
       "provider_name": "Real Madrid CF",
       "event_id": "564762",
       "kickoff_utc": "2026-11-28T20:00:00Z",
-      "official_event_index": 3
+      "official_event_index": 22,
+      "official_source_url": "https://www.laliga.com/en-GB/laliga-easports",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
     },
     {
       "competition": "La Liga",
@@ -279,14 +1378,713 @@
       "provider_name": "Malaga",
       "event_id": "1336469903",
       "kickoff_utc": "2026-11-28T15:15:00Z",
-      "official_event_index": 4
+      "official_event_index": 20,
+      "official_source_url": "https://www.laliga.com/en-GB/laliga-easports",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "Premier League",
+      "canonical_display_name": "Nottingham Forest",
+      "provider": "football_data",
+      "provider_team_id": "351",
+      "provider_name": "Nottingham Forest FC",
+      "event_id": "560658",
+      "kickoff_utc": "2026-11-27T20:00:00Z",
+      "official_event_index": 0,
+      "official_source_url": "https://www.premierleague.com/en/news/4725574",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "Premier League",
+      "canonical_display_name": "Chelsea",
+      "provider": "football_data",
+      "provider_team_id": "61",
+      "provider_name": "Chelsea FC",
+      "event_id": "560658",
+      "kickoff_utc": "2026-11-27T20:00:00Z",
+      "official_event_index": 0,
+      "official_source_url": "https://www.premierleague.com/en/news/4725574",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "Premier League",
+      "canonical_display_name": "Leeds United",
+      "provider": "highlightly",
+      "provider_team_id": "54397",
+      "provider_name": "Leeds",
+      "event_id": "1325418817",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_event_index": 1,
+      "official_source_url": "https://www.premierleague.com/en/news/4725574",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "Premier League",
+      "canonical_display_name": "Coventry City",
+      "provider": "highlightly",
+      "provider_team_id": "1146230",
+      "provider_name": "Coventry",
+      "event_id": "1325418817",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_event_index": 1,
+      "official_source_url": "https://www.premierleague.com/en/news/4725574",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "Premier League",
+      "canonical_display_name": "Leeds United",
+      "provider": "football_data",
+      "provider_team_id": "341",
+      "provider_name": "Leeds United FC",
+      "event_id": "560652",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_event_index": 1,
+      "official_source_url": "https://www.premierleague.com/en/news/4725574",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "Premier League",
+      "canonical_display_name": "Coventry City",
+      "provider": "football_data",
+      "provider_team_id": "1076",
+      "provider_name": "Coventry City FC",
+      "event_id": "560652",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_event_index": 1,
+      "official_source_url": "https://www.premierleague.com/en/news/4725574",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "Premier League",
+      "canonical_display_name": "Manchester United",
+      "provider": "football_data",
+      "provider_team_id": "66",
+      "provider_name": "Manchester United FC",
+      "event_id": "560655",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_event_index": 2,
+      "official_source_url": "https://www.premierleague.com/en/news/4725574",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "Premier League",
+      "canonical_display_name": "Brentford",
+      "provider": "football_data",
+      "provider_team_id": "402",
+      "provider_name": "Brentford FC",
+      "event_id": "560655",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_event_index": 2,
+      "official_source_url": "https://www.premierleague.com/en/news/4725574",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "Premier League",
+      "canonical_display_name": "Ipswich Town",
+      "provider": "highlightly",
+      "provider_team_id": "49291",
+      "provider_name": "Ipswich",
+      "event_id": "1325417966",
+      "kickoff_utc": "2026-11-28T17:30:00Z",
+      "official_event_index": 3,
+      "official_source_url": "https://www.premierleague.com/en/news/4725574",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "Premier League",
+      "canonical_display_name": "Ipswich Town",
+      "provider": "football_data",
+      "provider_team_id": "349",
+      "provider_name": "Ipswich Town FC",
+      "event_id": "560653",
+      "kickoff_utc": "2026-11-28T17:30:00Z",
+      "official_event_index": 3,
+      "official_source_url": "https://www.premierleague.com/en/news/4725574",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "Premier League",
+      "canonical_display_name": "Aston Villa",
+      "provider": "football_data",
+      "provider_team_id": "58",
+      "provider_name": "Aston Villa FC",
+      "event_id": "560653",
+      "kickoff_utc": "2026-11-28T17:30:00Z",
+      "official_event_index": 3,
+      "official_source_url": "https://www.premierleague.com/en/news/4725574",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "Premier League",
+      "canonical_display_name": "Liverpool",
+      "provider": "datasportsapi",
+      "provider_team_id": "57363",
+      "provider_name": "Liverpool FC",
+      "event_id": "235408",
+      "kickoff_utc": "2026-11-29T12:00:00Z",
+      "official_event_index": 4,
+      "official_source_url": "https://www.premierleague.com/en/news/4725574",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "Premier League",
+      "canonical_display_name": "Everton",
+      "provider": "football_data",
+      "provider_team_id": "62",
+      "provider_name": "Everton FC",
+      "event_id": "560656",
+      "kickoff_utc": "2026-11-29T12:00:00Z",
+      "official_event_index": 4,
+      "official_source_url": "https://www.premierleague.com/en/news/4725574",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "Premier League",
+      "canonical_display_name": "Liverpool",
+      "provider": "football_data",
+      "provider_team_id": "64",
+      "provider_name": "Liverpool FC",
+      "event_id": "560656",
+      "kickoff_utc": "2026-11-29T12:00:00Z",
+      "official_event_index": 4,
+      "official_source_url": "https://www.premierleague.com/en/news/4725574",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "Bundesliga",
+      "canonical_display_name": "Borussia Mönchengladbach",
+      "provider": "datasportsapi",
+      "provider_team_id": "169937",
+      "provider_name": "Borussia M'gladbach",
+      "event_id": "236287",
+      "kickoff_utc": "2026-11-27T19:30:00Z",
+      "official_event_index": 6,
+      "official_source_url": "https://products.bundesliga.com/fixtures",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "Bundesliga",
+      "canonical_display_name": "1. FSV Mainz 05",
+      "provider": "highlightly",
+      "provider_team_id": "140348",
+      "provider_name": "FSV Mainz 05",
+      "event_id": "1340524918",
+      "kickoff_utc": "2026-11-28T14:30:00Z",
+      "official_event_index": 7,
+      "official_source_url": "https://products.bundesliga.com/fixtures",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "Bundesliga",
+      "canonical_display_name": "1. FC Union Berlin",
+      "provider": "highlightly",
+      "provider_team_id": "155666",
+      "provider_name": "Union Berlin",
+      "event_id": "1340524918",
+      "kickoff_utc": "2026-11-28T14:30:00Z",
+      "official_event_index": 7,
+      "official_source_url": "https://products.bundesliga.com/fixtures",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "Bundesliga",
+      "canonical_display_name": "FC Bayern München",
+      "provider": "highlightly",
+      "provider_team_id": "134391",
+      "provider_name": "Bayern Munich",
+      "event_id": "1340525769",
+      "kickoff_utc": "2026-11-28T14:30:00Z",
+      "official_event_index": 8,
+      "official_source_url": "https://products.bundesliga.com/fixtures",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "Bundesliga",
+      "canonical_display_name": "SV Elversberg",
+      "provider": "datasportsapi",
+      "provider_team_id": "133279",
+      "provider_name": "SV 07 Elversberg",
+      "event_id": "236163",
+      "kickoff_utc": "2026-11-28T14:30:00Z",
+      "official_event_index": 9,
+      "official_source_url": "https://products.bundesliga.com/fixtures",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "Bundesliga",
+      "canonical_display_name": "1. FC Köln",
+      "provider": "highlightly",
+      "provider_team_id": "164176",
+      "provider_name": "FC Koln",
+      "event_id": "1340526620",
+      "kickoff_utc": "2026-11-28T14:30:00Z",
+      "official_event_index": 9,
+      "official_source_url": "https://products.bundesliga.com/fixtures",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "Bundesliga",
+      "canonical_display_name": "SV Elversberg",
+      "provider": "football_data",
+      "provider_team_id": "719",
+      "provider_name": "SV 07 Elversberg",
+      "event_id": "565866",
+      "kickoff_utc": "2026-11-28T14:30:00Z",
+      "official_event_index": 9,
+      "official_source_url": "https://products.bundesliga.com/fixtures",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "Serie A",
+      "canonical_display_name": "Venezia",
+      "provider": "football_data",
+      "provider_team_id": "454",
+      "provider_name": "Venezia FC",
+      "event_id": "558515",
+      "kickoff_utc": "2026-11-27T19:45:00Z",
+      "official_event_index": 12,
+      "official_source_url": "https://en.legaseriea.it/serie-a/news/the-referees-for-the-13th-round-x6016",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "Serie A",
+      "canonical_display_name": "Bologna",
+      "provider": "football_data",
+      "provider_team_id": "103",
+      "provider_name": "Bologna FC 1909",
+      "event_id": "558515",
+      "kickoff_utc": "2026-11-27T19:45:00Z",
+      "official_event_index": 12,
+      "official_source_url": "https://en.legaseriea.it/serie-a/news/the-referees-for-the-13th-round-x6016",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "Serie A",
+      "canonical_display_name": "Frosinone",
+      "provider": "football_data",
+      "provider_team_id": "470",
+      "provider_name": "Frosinone Calcio",
+      "event_id": "558513",
+      "kickoff_utc": "2026-11-28T14:00:00Z",
+      "official_event_index": 13,
+      "official_source_url": "https://en.legaseriea.it/serie-a/news/the-referees-for-the-13th-round-x6016",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "Serie A",
+      "canonical_display_name": "Parma",
+      "provider": "football_data",
+      "provider_team_id": "112",
+      "provider_name": "Parma Calcio 1913",
+      "event_id": "558513",
+      "kickoff_utc": "2026-11-28T14:00:00Z",
+      "official_event_index": 13,
+      "official_source_url": "https://en.legaseriea.it/serie-a/news/the-referees-for-the-13th-round-x6016",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "Serie A",
+      "canonical_display_name": "Torino",
+      "provider": "football_data",
+      "provider_team_id": "586",
+      "provider_name": "Torino FC",
+      "event_id": "558514",
+      "kickoff_utc": "2026-11-28T17:00:00Z",
+      "official_event_index": 14,
+      "official_source_url": "https://en.legaseriea.it/serie-a/news/the-referees-for-the-13th-round-x6016",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "Serie A",
+      "canonical_display_name": "Lazio",
+      "provider": "football_data",
+      "provider_team_id": "110",
+      "provider_name": "SS Lazio",
+      "event_id": "558514",
+      "kickoff_utc": "2026-11-28T17:00:00Z",
+      "official_event_index": 14,
+      "official_source_url": "https://en.legaseriea.it/serie-a/news/the-referees-for-the-13th-round-x6016",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "Serie A",
+      "canonical_display_name": "Inter",
+      "provider": "football_data",
+      "provider_team_id": "108",
+      "provider_name": "FC Internazionale Milano",
+      "event_id": "558518",
+      "kickoff_utc": "2026-11-28T19:45:00Z",
+      "official_event_index": 15,
+      "official_source_url": "https://en.legaseriea.it/serie-a/news/the-referees-for-the-13th-round-x6016",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "Serie A",
+      "canonical_display_name": "Genoa",
+      "provider": "football_data",
+      "provider_team_id": "107",
+      "provider_name": "Genoa CFC",
+      "event_id": "558518",
+      "kickoff_utc": "2026-11-28T19:45:00Z",
+      "official_event_index": 15,
+      "official_source_url": "https://en.legaseriea.it/serie-a/news/the-referees-for-the-13th-round-x6016",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "Serie A",
+      "canonical_display_name": "Udinese",
+      "provider": "football_data",
+      "provider_team_id": "115",
+      "provider_name": "Udinese Calcio",
+      "event_id": "558517",
+      "kickoff_utc": "2026-11-29T11:30:00Z",
+      "official_event_index": 16,
+      "official_source_url": "https://en.legaseriea.it/serie-a/news/the-referees-for-the-13th-round-x6016",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "Serie A",
+      "canonical_display_name": "Fiorentina",
+      "provider": "football_data",
+      "provider_team_id": "99",
+      "provider_name": "ACF Fiorentina",
+      "event_id": "558517",
+      "kickoff_utc": "2026-11-29T11:30:00Z",
+      "official_event_index": 16,
+      "official_source_url": "https://en.legaseriea.it/serie-a/news/the-referees-for-the-13th-round-x6016",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "Serie A",
+      "canonical_display_name": "Napoli",
+      "provider": "datasportsapi",
+      "provider_team_id": "38209",
+      "provider_name": "SSC Napoli",
+      "event_id": "236700",
+      "kickoff_utc": "2026-11-29T14:00:00Z",
+      "official_event_index": 17,
+      "official_source_url": "https://en.legaseriea.it/serie-a/news/the-referees-for-the-13th-round-x6016",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "Serie A",
+      "canonical_display_name": "Sassuolo",
+      "provider": "football_data",
+      "provider_team_id": "471",
+      "provider_name": "US Sassuolo Calcio",
+      "event_id": "558509",
+      "kickoff_utc": "2026-11-29T14:00:00Z",
+      "official_event_index": 17,
+      "official_source_url": "https://en.legaseriea.it/serie-a/news/the-referees-for-the-13th-round-x6016",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "Serie A",
+      "canonical_display_name": "Napoli",
+      "provider": "football_data",
+      "provider_team_id": "113",
+      "provider_name": "SSC Napoli",
+      "event_id": "558509",
+      "kickoff_utc": "2026-11-29T14:00:00Z",
+      "official_event_index": 17,
+      "official_source_url": "https://en.legaseriea.it/serie-a/news/the-referees-for-the-13th-round-x6016",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "La Liga",
+      "canonical_display_name": "Levante UD",
+      "provider": "highlightly",
+      "provider_team_id": "459473",
+      "provider_name": "Levante",
+      "event_id": "1336469052",
+      "kickoff_utc": "2026-11-27T20:00:00Z",
+      "official_event_index": 18,
+      "official_source_url": "https://www.laliga.com/en-GB/laliga-easports",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "La Liga",
+      "canonical_display_name": "Real Racing Club",
+      "provider": "highlightly",
+      "provider_team_id": "3970699",
+      "provider_name": "Racing Santander",
+      "event_id": "1336469052",
+      "kickoff_utc": "2026-11-27T20:00:00Z",
+      "official_event_index": 18,
+      "official_source_url": "https://www.laliga.com/en-GB/laliga-easports",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "La Liga",
+      "canonical_display_name": "Real Racing Club",
+      "provider": "football_data",
+      "provider_team_id": "5335",
+      "provider_name": "Real Racing Club de Santander",
+      "event_id": "564765",
+      "kickoff_utc": "2026-11-27T20:00:00Z",
+      "official_event_index": 18,
+      "official_source_url": "https://www.laliga.com/en-GB/laliga-easports",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "La Liga",
+      "canonical_display_name": "Real Betis",
+      "provider": "football_data",
+      "provider_team_id": "90",
+      "provider_name": "Real Betis Balompié",
+      "event_id": "564760",
+      "kickoff_utc": "2026-11-28T13:00:00Z",
+      "official_event_index": 19,
+      "official_source_url": "https://www.laliga.com/en-GB/laliga-easports",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "La Liga",
+      "canonical_display_name": "Rayo Vallecano",
+      "provider": "football_data",
+      "provider_team_id": "87",
+      "provider_name": "Rayo Vallecano de Madrid",
+      "event_id": "564760",
+      "kickoff_utc": "2026-11-28T13:00:00Z",
+      "official_event_index": 19,
+      "official_source_url": "https://www.laliga.com/en-GB/laliga-easports",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "La Liga",
+      "canonical_display_name": "Elche CF",
+      "provider": "datasportsapi",
+      "provider_team_id": "4439",
+      "provider_name": "Elche",
+      "event_id": "237224",
+      "kickoff_utc": "2026-11-28T17:30:00Z",
+      "official_event_index": 21,
+      "official_source_url": "https://www.laliga.com/en-GB/laliga-easports",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "La Liga",
+      "canonical_display_name": "Atlético de Madrid",
+      "provider": "datasportsapi",
+      "provider_team_id": "4419",
+      "provider_name": "Atlético Madrid",
+      "event_id": "237224",
+      "kickoff_utc": "2026-11-28T17:30:00Z",
+      "official_event_index": 21,
+      "official_source_url": "https://www.laliga.com/en-GB/laliga-easports",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "La Liga",
+      "canonical_display_name": "Elche CF",
+      "provider": "highlightly",
+      "provider_team_id": "679031",
+      "provider_name": "Elche",
+      "event_id": "1336467350",
+      "kickoff_utc": "2026-11-28T17:30:00Z",
+      "official_event_index": 21,
+      "official_source_url": "https://www.laliga.com/en-GB/laliga-easports",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "La Liga",
+      "canonical_display_name": "Atlético de Madrid",
+      "provider": "highlightly",
+      "provider_team_id": "451814",
+      "provider_name": "Atlético Madrid",
+      "event_id": "1336467350",
+      "kickoff_utc": "2026-11-28T17:30:00Z",
+      "official_event_index": 21,
+      "official_source_url": "https://www.laliga.com/en-GB/laliga-easports",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "La Liga",
+      "canonical_display_name": "Atlético de Madrid",
+      "provider": "football_data",
+      "provider_team_id": "78",
+      "provider_name": "Club Atlético de Madrid",
+      "event_id": "564759",
+      "kickoff_utc": "2026-11-28T17:30:00Z",
+      "official_event_index": 21,
+      "official_source_url": "https://www.laliga.com/en-GB/laliga-easports",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "La Liga",
+      "canonical_display_name": "Deportivo Alavés",
+      "provider": "highlightly",
+      "provider_team_id": "462026",
+      "provider_name": "Alavés",
+      "event_id": "1336470754",
+      "kickoff_utc": "2026-11-28T20:00:00Z",
+      "official_event_index": 22,
+      "official_source_url": "https://www.laliga.com/en-GB/laliga-easports",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "La Liga",
+      "canonical_display_name": "Valencia CF",
+      "provider": "datasportsapi",
+      "provider_team_id": "4433",
+      "provider_name": "Valencia",
+      "event_id": "237364",
+      "kickoff_utc": "2026-11-29T13:00:00Z",
+      "official_event_index": 23,
+      "official_source_url": "https://www.laliga.com/en-GB/laliga-easports",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "La Liga",
+      "canonical_display_name": "CA Osasuna",
+      "provider": "datasportsapi",
+      "provider_team_id": "4435",
+      "provider_name": "Osasuna",
+      "event_id": "237364",
+      "kickoff_utc": "2026-11-29T13:00:00Z",
+      "official_event_index": 23,
+      "official_source_url": "https://www.laliga.com/en-GB/laliga-easports",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "Championship",
+      "canonical_display_name": "Blackburn Rovers",
+      "provider": "football_data",
+      "provider_team_id": "59",
+      "provider_name": "Blackburn Rovers FC",
+      "event_id": "561969",
+      "kickoff_utc": "2026-11-28T12:30:00Z",
+      "official_event_index": 25,
+      "official_source_url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "Championship",
+      "canonical_display_name": "Charlton Athletic",
+      "provider": "football_data",
+      "provider_team_id": "348",
+      "provider_name": "Charlton Athletic FC",
+      "event_id": "561969",
+      "kickoff_utc": "2026-11-28T12:30:00Z",
+      "official_event_index": 25,
+      "official_source_url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "Championship",
+      "canonical_display_name": "Wolverhampton Wanderers",
+      "provider": "datasportsapi",
+      "provider_team_id": "201967",
+      "provider_name": "Wolverhampton",
+      "event_id": "1221667",
+      "kickoff_utc": "2026-11-28T12:30:00Z",
+      "official_event_index": 26,
+      "official_source_url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "Championship",
+      "canonical_display_name": "Lincoln City",
+      "provider": "football_data",
+      "provider_team_id": "1126",
+      "provider_name": "Lincoln City FC",
+      "event_id": "561972",
+      "kickoff_utc": "2026-11-28T12:30:00Z",
+      "official_event_index": 26,
+      "official_source_url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "Championship",
+      "canonical_display_name": "Wolverhampton Wanderers",
+      "provider": "football_data",
+      "provider_team_id": "76",
+      "provider_name": "Wolverhampton Wanderers FC",
+      "event_id": "561972",
+      "kickoff_utc": "2026-11-28T12:30:00Z",
+      "official_event_index": 26,
+      "official_source_url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "Championship",
+      "canonical_display_name": "Preston North End",
+      "provider": "football_data",
+      "provider_team_id": "1081",
+      "provider_name": "Preston North End FC",
+      "event_id": "561973",
+      "kickoff_utc": "2026-11-28T12:30:00Z",
+      "official_event_index": 27,
+      "official_source_url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "Championship",
+      "canonical_display_name": "Norwich City",
+      "provider": "football_data",
+      "provider_team_id": "68",
+      "provider_name": "Norwich City FC",
+      "event_id": "561973",
+      "kickoff_utc": "2026-11-28T12:30:00Z",
+      "official_event_index": 27,
+      "official_source_url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "Championship",
+      "canonical_display_name": "Birmingham City",
+      "provider": "football_data",
+      "provider_team_id": "332",
+      "provider_name": "Birmingham City FC",
+      "event_id": "561970",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_event_index": 28,
+      "official_source_url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "Championship",
+      "canonical_display_name": "Bolton Wanderers",
+      "provider": "football_data",
+      "provider_team_id": "60",
+      "provider_name": "Bolton Wanderers FC",
+      "event_id": "561970",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_event_index": 28,
+      "official_source_url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "Championship",
+      "canonical_display_name": "Derby County",
+      "provider": "football_data",
+      "provider_team_id": "342",
+      "provider_name": "Derby County FC",
+      "event_id": "561971",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_event_index": 29,
+      "official_source_url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
+    },
+    {
+      "competition": "Championship",
+      "canonical_display_name": "Watford",
+      "provider": "football_data",
+      "provider_team_id": "346",
+      "provider_name": "Watford FC",
+      "event_id": "561971",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_event_index": 29,
+      "official_source_url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json"
     }
   ],
   "decision": "VERIFIED_FOR_SEASON_SCOPED_ALIAS_REGISTER_ONLY",
   "limitations": [
-    "Official fixture evidence confirms same-event context and published kickoff; it does not prove provider upstream independence.",
-    "This packet does not assign canonical team IDs or authorize prediction readiness.",
-    "Aliases are valid only for the named provider team IDs, competition and 2026-27 season; do not generalize across seasons or competitions.",
-    "No provider observation is rewritten. Alias use must preserve original names, IDs, source URLs, retrieval timestamps and hashes."
+    "The register contains 30 officially corroborated fixture contexts across five competitions and 65 unique provider-team-name aliases for the 2026-27 season.",
+    "Aliases are restricted to the exact provider team IDs, target competition and season recorded. Do not generalize to other seasons or provider IDs.",
+    "Official schedule evidence verifies event context and kickoff, not independent provider upstream lineage.",
+    "The register is evidence-only. The reconciliation engine does not consume it; no canonical IDs, fuzzy auto-linking, provider promotion or prediction readiness is authorized.",
+    "No raw provider observation is rewritten. Preserve original names, IDs, source URLs, retrieval timestamps and hashes."
   ]
 }
