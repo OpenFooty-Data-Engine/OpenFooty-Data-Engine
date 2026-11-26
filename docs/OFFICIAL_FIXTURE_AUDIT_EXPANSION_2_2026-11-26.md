@@ -30,7 +30,7 @@ Across the three official fixture samples, OpenFooty now has **90 unique fixture
 
 ### Serie B
 
-Official source: [Lega B / Lega Nazionale Professionisti B — Serie BKT calendar](https://www.legab.it/seriebkt). Timezone: Europe/Rome (CET, UTC+1).
+Official source: [Lega B / Lega Nazionale Professionisti B — Serie BKT calendar](https://www.legab.it/seriebkt/calendario). Timezone: Europe/Rome (CET, UTC+1).
 
 | Local kickoff | UTC kickoff | Official fixture | Provider event IDs |
 |---|---|---|---|
