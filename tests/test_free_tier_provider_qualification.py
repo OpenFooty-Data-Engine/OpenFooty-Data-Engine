@@ -116,6 +116,7 @@ def test_provider_windows_reserve_recent_history_after_upcoming():
     assert REQUEST_ALLOCATION["highlightly"] == {"upcoming": 30, "recent": 15}
     assert sum(REQUEST_ALLOCATION["datasportsapi"].values()) == 45
     assert sum(REQUEST_ALLOCATION["highlightly"].values()) == 45
+    assert sum(REQUEST_ALLOCATION["football_data"].values()) == 3
 
 
 class _FakeResponse:
