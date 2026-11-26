@@ -28,16 +28,16 @@
     "automatic_fuzzy_matching": "not authorized",
     "engine_consumption": "NOT_YET_IMPLEMENTED",
     "promotion_rule": "A future reconciliation change must consume only explicitly accepted entries from this register, retain provider-native IDs and provenance, and preserve exact kickoff checks.",
-    "reviewed_fixture_count": 96,
-    "alias_count": 281,
+    "reviewed_fixture_count": 110,
+    "alias_count": 343,
     "alias_counts_by_provider": {
-      "football_data": 78,
-      "highlightly": 86,
-      "datasportsapi": 117
+      "football_data": 106,
+      "highlightly": 92,
+      "datasportsapi": 145
     },
     "manual_review_candidate_pairs_total": 68,
-    "manual_review_candidate_pairs_with_official_context": 51,
-    "manual_review_candidate_pairs_remaining": 17,
+    "manual_review_candidate_pairs_with_official_context": 68,
+    "manual_review_candidate_pairs_remaining": 0,
     "expansion_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
     "region_by_competition": {
       "Premier League": "England",
@@ -57,15 +57,16 @@
       "Saudi Pro League": "Saudi Arabia",
       "Süper Lig": "Türkiye"
     },
-    "provider_observation_count": 187,
+    "provider_observation_count": 218,
     "expansion_audits": [
       "data/verification/official_fixture_audit_2026-11-26.json",
       "data/verification/official_fixture_audit_expansion_2026-11-26.json",
       "data/verification/official_fixture_audit_expansion_2_2026-11-26.json",
-      "data/verification/official_fixture_audit_turkey_2026-11-26.json"
+      "data/verification/official_fixture_audit_turkey_2026-11-26.json",
+      "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
     ],
-    "official_audit_count": 4,
-    "manual_review_candidate_pairs_confirmed_unique_event_contexts": 37,
+    "official_audit_count": 5,
+    "manual_review_candidate_pairs_confirmed_unique_event_contexts": 51,
     "manual_review_candidate_pairs_reassessed_on_utc_date": "2026-11-27"
   },
   "verified_events": [
@@ -3568,6 +3569,554 @@
         "retrieved_on_utc_date": "2026-11-26",
         "published_schedule": "2026-11-29 16:00 Europe/Istanbul",
         "timezone": "Europe/Istanbul",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Bundesliga",
+      "region": "Germany",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-29T16:30:00Z",
+      "official_fixture_label": "TSG Hoffenheim v FC Augsburg",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "236337",
+          "provider_competition_id": "195937",
+          "provider_season_id": null,
+          "home_team_id": "16920",
+          "home_team": "TSG Hoffenheim",
+          "away_team_id": "130345",
+          "away_team": "FC Augsburg"
+        },
+        {
+          "provider": "football_data",
+          "provider_event_id": "565871",
+          "provider_competition_id": "2002",
+          "provider_season_id": "2522",
+          "home_team_id": "2",
+          "home_team": "TSG 1899 Hoffenheim",
+          "away_team_id": "16",
+          "away_team": "FC Augsburg"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "DFL / Bundesliga",
+        "url": "https://products.bundesliga.com/fixtures",
+        "retrieved_on_utc_date": "2026-11-27",
+        "published_schedule": "2026-11-29 17:30 Europe/Berlin",
+        "timezone": "Europe/Berlin",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Championship",
+      "region": "England",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_fixture_label": "West Ham United v Stoke City",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "1221670",
+          "provider_competition_id": "168200",
+          "provider_season_id": null,
+          "home_team_id": "17012",
+          "home_team": "West Ham United",
+          "away_team_id": "16959",
+          "away_team": "Stoke City"
+        },
+        {
+          "provider": "highlightly",
+          "provider_event_id": "1330366531",
+          "provider_competition_id": "34824",
+          "provider_season_id": "2026",
+          "home_team_id": "41632",
+          "home_team": "West Ham",
+          "away_team_id": "64609",
+          "away_team": "Stoke City"
+        },
+        {
+          "provider": "football_data",
+          "provider_event_id": "561974",
+          "provider_competition_id": "2016",
+          "provider_season_id": "2509",
+          "home_team_id": "563",
+          "home_team": "West Ham United FC",
+          "away_team_id": "70",
+          "away_team": "Stoke City FC"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "The English Football League",
+        "url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
+        "retrieved_on_utc_date": "2026-11-27",
+        "published_schedule": "2026-11-28 15:00 Europe/London",
+        "timezone": "Europe/London",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Championship",
+      "region": "England",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_fixture_label": "Millwall v Burnley",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "1221671",
+          "provider_competition_id": "168200",
+          "provider_season_id": null,
+          "home_team_id": "130251",
+          "home_team": "Millwall",
+          "away_team_id": "11",
+          "away_team": "Burnley"
+        },
+        {
+          "provider": "highlightly",
+          "provider_event_id": "1330361425",
+          "provider_competition_id": "34824",
+          "provider_season_id": "2026",
+          "home_team_id": "50142",
+          "home_team": "Millwall",
+          "away_team_id": "38228",
+          "away_team": "Burnley"
+        },
+        {
+          "provider": "football_data",
+          "provider_event_id": "561967",
+          "provider_competition_id": "2016",
+          "provider_season_id": "2509",
+          "home_team_id": "384",
+          "home_team": "Millwall FC",
+          "away_team_id": "328",
+          "away_team": "Burnley FC"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "The English Football League",
+        "url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
+        "retrieved_on_utc_date": "2026-11-27",
+        "published_schedule": "2026-11-28 15:00 Europe/London",
+        "timezone": "Europe/London",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Championship",
+      "region": "England",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_fixture_label": "Queens Park Rangers v Sheffield United",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "1221673",
+          "provider_competition_id": "168200",
+          "provider_season_id": null,
+          "home_team_id": "130249",
+          "home_team": "Queens Park Rangers",
+          "away_team_id": "225548",
+          "away_team": "Sheffield United"
+        },
+        {
+          "provider": "football_data",
+          "provider_event_id": "561966",
+          "provider_competition_id": "2016",
+          "provider_season_id": "2509",
+          "home_team_id": "69",
+          "home_team": "Queens Park Rangers FC",
+          "away_team_id": "356",
+          "away_team": "Sheffield United FC"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "The English Football League",
+        "url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
+        "retrieved_on_utc_date": "2026-11-27",
+        "published_schedule": "2026-11-28 15:00 Europe/London",
+        "timezone": "Europe/London",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Championship",
+      "region": "England",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_fixture_label": "West Bromwich Albion v Bristol City",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "1221676",
+          "provider_competition_id": "168200",
+          "provider_season_id": null,
+          "home_team_id": "169919",
+          "home_team": "West Bromwich Albion",
+          "away_team_id": "169918",
+          "away_team": "Bristol City"
+        },
+        {
+          "provider": "football_data",
+          "provider_event_id": "561975",
+          "provider_competition_id": "2016",
+          "provider_season_id": "2509",
+          "home_team_id": "74",
+          "home_team": "West Bromwich Albion FC",
+          "away_team_id": "387",
+          "away_team": "Bristol City FC"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "The English Football League",
+        "url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
+        "retrieved_on_utc_date": "2026-11-27",
+        "published_schedule": "2026-11-28 15:00 Europe/London",
+        "timezone": "Europe/London",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Championship",
+      "region": "England",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_fixture_label": "Wrexham v Portsmouth",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "1221672",
+          "provider_competition_id": "168200",
+          "provider_season_id": null,
+          "home_team_id": "80018",
+          "home_team": "Wrexham",
+          "away_team_id": "16949",
+          "away_team": "Portsmouth"
+        },
+        {
+          "provider": "highlightly",
+          "provider_event_id": "1330367382",
+          "provider_competition_id": "34824",
+          "provider_season_id": "2026",
+          "home_team_id": "1564071",
+          "home_team": "Wrexham",
+          "away_team_id": "1153889",
+          "away_team": "Portsmouth FC"
+        },
+        {
+          "provider": "football_data",
+          "provider_event_id": "561965",
+          "provider_competition_id": "2016",
+          "provider_season_id": "2509",
+          "home_team_id": "404",
+          "home_team": "Wrexham AFC",
+          "away_team_id": "325",
+          "away_team": "Portsmouth FC"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "The English Football League",
+        "url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
+        "retrieved_on_utc_date": "2026-11-27",
+        "published_schedule": "2026-11-28 15:00 Europe/London",
+        "timezone": "Europe/London",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Championship",
+      "region": "England",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-29T12:00:00Z",
+      "official_fixture_label": "Swansea City v Cardiff City",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "1221677",
+          "provider_competition_id": "168200",
+          "provider_season_id": null,
+          "home_team_id": "130293",
+          "home_team": "Swansea City",
+          "away_team_id": "130266",
+          "away_team": "Cardiff City"
+        },
+        {
+          "provider": "football_data",
+          "provider_event_id": "561976",
+          "provider_competition_id": "2016",
+          "provider_season_id": "2509",
+          "home_team_id": "72",
+          "home_team": "Swansea City AFC",
+          "away_team_id": "715",
+          "away_team": "Cardiff City FC"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "The English Football League",
+        "url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
+        "retrieved_on_utc_date": "2026-11-27",
+        "published_schedule": "2026-11-29 12:00 Europe/London",
+        "timezone": "Europe/London",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "La Liga",
+      "region": "Spain",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-29T15:15:00Z",
+      "official_fixture_label": "RC Deportivo v FC Barcelona",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "237252",
+          "provider_competition_id": "4408",
+          "provider_season_id": null,
+          "home_team_id": "133029",
+          "home_team": "Deportivo de A Coruña",
+          "away_team_id": "4427",
+          "away_team": "FC Barcelona"
+        },
+        {
+          "provider": "football_data",
+          "provider_event_id": "564766",
+          "provider_competition_id": "2014",
+          "provider_season_id": "2518",
+          "home_team_id": "560",
+          "home_team": "RC Deportivo La Coruña",
+          "away_team_id": "81",
+          "away_team": "FC Barcelona"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "LALIGA",
+        "url": "https://www.laliga.com/laliga-easports/resultados/2026-27/jornada-14",
+        "retrieved_on_utc_date": "2026-11-27",
+        "published_schedule": "2026-11-29 16:15 Europe/Madrid",
+        "timezone": "Europe/Madrid",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Ligue 1",
+      "region": "France",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-29T19:45:00Z",
+      "official_fixture_label": "Olympique Lyonnais v AS Monaco",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "237611",
+          "provider_competition_id": "195793",
+          "provider_season_id": null,
+          "home_team_id": "112236",
+          "home_team": "Olympique Lyonnais",
+          "away_team_id": "4430",
+          "away_team": "AS Monaco"
+        },
+        {
+          "provider": "football_data",
+          "provider_event_id": "559615",
+          "provider_competition_id": "2015",
+          "provider_season_id": "2497",
+          "home_team_id": "523",
+          "home_team": "Olympique Lyonnais",
+          "away_team_id": "548",
+          "away_team": "AS Monaco FC"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "LFP / Ligue 1",
+        "url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+        "retrieved_on_utc_date": "2026-11-27",
+        "published_schedule": "2026-11-29 20:45 Europe/Paris",
+        "timezone": "Europe/Paris",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Premier League",
+      "region": "England",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-29T14:05:00Z",
+      "official_fixture_label": "Crystal Palace v Hull City",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "235385",
+          "provider_competition_id": "195828",
+          "provider_season_id": null,
+          "home_team_id": "168293",
+          "home_team": "Crystal Palace",
+          "away_team_id": "73345",
+          "away_team": "Hull City"
+        },
+        {
+          "provider": "football_data",
+          "provider_event_id": "560661",
+          "provider_competition_id": "2021",
+          "provider_season_id": "2502",
+          "home_team_id": "354",
+          "home_team": "Crystal Palace FC",
+          "away_team_id": "322",
+          "away_team": "Hull City AFC"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "Premier League",
+        "url": "https://www.premierleague.com/en/news/4725574",
+        "retrieved_on_utc_date": "2026-11-27",
+        "published_schedule": "2026-11-29 14:05 Europe/London",
+        "timezone": "Europe/London",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Premier League",
+      "region": "England",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-29T14:05:00Z",
+      "official_fixture_label": "Fulham v AFC Bournemouth",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "235525",
+          "provider_competition_id": "195828",
+          "provider_season_id": null,
+          "home_team_id": "201328",
+          "home_team": "Fulham",
+          "away_team_id": "133287",
+          "away_team": "Bournemouth"
+        },
+        {
+          "provider": "football_data",
+          "provider_event_id": "560657",
+          "provider_competition_id": "2021",
+          "provider_season_id": "2502",
+          "home_team_id": "63",
+          "home_team": "Fulham FC",
+          "away_team_id": "1044",
+          "away_team": "AFC Bournemouth"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "Premier League",
+        "url": "https://www.premierleague.com/en/news/4725574",
+        "retrieved_on_utc_date": "2026-11-27",
+        "published_schedule": "2026-11-29 14:05 Europe/London",
+        "timezone": "Europe/London",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Premier League",
+      "region": "England",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-29T14:05:00Z",
+      "official_fixture_label": "Sunderland v Tottenham Hotspur",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "235548",
+          "provider_competition_id": "195828",
+          "provider_season_id": null,
+          "home_team_id": "17040",
+          "home_team": "Sunderland",
+          "away_team_id": "38217",
+          "away_team": "Tottenham Hotspur"
+        },
+        {
+          "provider": "football_data",
+          "provider_event_id": "560660",
+          "provider_competition_id": "2021",
+          "provider_season_id": "2502",
+          "home_team_id": "71",
+          "home_team": "Sunderland AFC",
+          "away_team_id": "73",
+          "away_team": "Tottenham Hotspur FC"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "Premier League",
+        "url": "https://www.premierleague.com/en/news/4725574",
+        "retrieved_on_utc_date": "2026-11-27",
+        "published_schedule": "2026-11-29 14:05 Europe/London",
+        "timezone": "Europe/London",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Premier League",
+      "region": "England",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-29T16:30:00Z",
+      "official_fixture_label": "Arsenal v Manchester City",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "201330",
+          "provider_competition_id": "195828",
+          "provider_season_id": null,
+          "home_team_id": "3758",
+          "home_team": "Arsenal",
+          "away_team_id": "4438",
+          "away_team": "Manchester City"
+        },
+        {
+          "provider": "football_data",
+          "provider_event_id": "560654",
+          "provider_competition_id": "2021",
+          "provider_season_id": "2502",
+          "home_team_id": "57",
+          "home_team": "Arsenal FC",
+          "away_team_id": "65",
+          "away_team": "Manchester City FC"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "Premier League",
+        "url": "https://www.premierleague.com/en/news/4725574",
+        "retrieved_on_utc_date": "2026-11-27",
+        "published_schedule": "2026-11-29 16:30 Europe/London",
+        "timezone": "Europe/London",
+        "event_context": "same_event_and_exact_utc_kickoff"
+      }
+    },
+    {
+      "target_competition": "Serie A",
+      "region": "Italy",
+      "target_season": "2026-27",
+      "kickoff_utc": "2026-11-29T17:00:00Z",
+      "official_fixture_label": "Roma v Monza",
+      "provider_observations": [
+        {
+          "provider": "datasportsapi",
+          "provider_event_id": "236628",
+          "provider_competition_id": "195910",
+          "provider_season_id": null,
+          "home_team_id": "112257",
+          "home_team": "AS Roma",
+          "away_team_id": "49176",
+          "away_team": "Monza"
+        },
+        {
+          "provider": "football_data",
+          "provider_event_id": "558512",
+          "provider_competition_id": "2019",
+          "provider_season_id": "2494",
+          "home_team_id": "100",
+          "home_team": "AS Roma",
+          "away_team_id": "5911",
+          "away_team": "AC Monza"
+        }
+      ],
+      "official_evidence": {
+        "publisher": "Lega Serie A",
+        "url": "https://en.legaseriea.it/serie-a/news/the-referees-for-the-13th-round-x6016",
+        "retrieved_on_utc_date": "2026-11-27",
+        "published_schedule": "2026-11-29 18:00 Europe/Rome",
+        "timezone": "Europe/Rome",
         "event_context": "same_event_and_exact_utc_kickoff"
       }
     }
@@ -7225,6 +7774,812 @@
       "official_event_index": 95,
       "official_source_url": "https://www.tff.org/default.aspx?ftxtID=2966&pageID=600",
       "evidence_audit": "data/verification/official_fixture_audit_turkey_2026-11-26.json"
+    },
+    {
+      "competition": "Bundesliga",
+      "region": "Germany",
+      "canonical_display_name": "TSG Hoffenheim",
+      "provider": "datasportsapi",
+      "provider_team_id": "16920",
+      "provider_name": "TSG Hoffenheim",
+      "event_id": "236337",
+      "kickoff_utc": "2026-11-29T16:30:00Z",
+      "official_event_index": 96,
+      "official_source_url": "https://products.bundesliga.com/fixtures",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "Bundesliga",
+      "region": "Germany",
+      "canonical_display_name": "FC Augsburg",
+      "provider": "datasportsapi",
+      "provider_team_id": "130345",
+      "provider_name": "FC Augsburg",
+      "event_id": "236337",
+      "kickoff_utc": "2026-11-29T16:30:00Z",
+      "official_event_index": 96,
+      "official_source_url": "https://products.bundesliga.com/fixtures",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "Bundesliga",
+      "region": "Germany",
+      "canonical_display_name": "TSG Hoffenheim",
+      "provider": "football_data",
+      "provider_team_id": "2",
+      "provider_name": "TSG 1899 Hoffenheim",
+      "event_id": "565871",
+      "kickoff_utc": "2026-11-29T16:30:00Z",
+      "official_event_index": 96,
+      "official_source_url": "https://products.bundesliga.com/fixtures",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "Bundesliga",
+      "region": "Germany",
+      "canonical_display_name": "FC Augsburg",
+      "provider": "football_data",
+      "provider_team_id": "16",
+      "provider_name": "FC Augsburg",
+      "event_id": "565871",
+      "kickoff_utc": "2026-11-29T16:30:00Z",
+      "official_event_index": 96,
+      "official_source_url": "https://products.bundesliga.com/fixtures",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "Championship",
+      "region": "England",
+      "canonical_display_name": "West Ham United",
+      "provider": "datasportsapi",
+      "provider_team_id": "17012",
+      "provider_name": "West Ham United",
+      "event_id": "1221670",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_event_index": 97,
+      "official_source_url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "Championship",
+      "region": "England",
+      "canonical_display_name": "Stoke City",
+      "provider": "datasportsapi",
+      "provider_team_id": "16959",
+      "provider_name": "Stoke City",
+      "event_id": "1221670",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_event_index": 97,
+      "official_source_url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "Championship",
+      "region": "England",
+      "canonical_display_name": "West Ham United",
+      "provider": "highlightly",
+      "provider_team_id": "41632",
+      "provider_name": "West Ham",
+      "event_id": "1330366531",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_event_index": 97,
+      "official_source_url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "Championship",
+      "region": "England",
+      "canonical_display_name": "Stoke City",
+      "provider": "highlightly",
+      "provider_team_id": "64609",
+      "provider_name": "Stoke City",
+      "event_id": "1330366531",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_event_index": 97,
+      "official_source_url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "Championship",
+      "region": "England",
+      "canonical_display_name": "West Ham United",
+      "provider": "football_data",
+      "provider_team_id": "563",
+      "provider_name": "West Ham United FC",
+      "event_id": "561974",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_event_index": 97,
+      "official_source_url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "Championship",
+      "region": "England",
+      "canonical_display_name": "Stoke City",
+      "provider": "football_data",
+      "provider_team_id": "70",
+      "provider_name": "Stoke City FC",
+      "event_id": "561974",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_event_index": 97,
+      "official_source_url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "Championship",
+      "region": "England",
+      "canonical_display_name": "Millwall",
+      "provider": "datasportsapi",
+      "provider_team_id": "130251",
+      "provider_name": "Millwall",
+      "event_id": "1221671",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_event_index": 98,
+      "official_source_url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "Championship",
+      "region": "England",
+      "canonical_display_name": "Burnley",
+      "provider": "datasportsapi",
+      "provider_team_id": "11",
+      "provider_name": "Burnley",
+      "event_id": "1221671",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_event_index": 98,
+      "official_source_url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "Championship",
+      "region": "England",
+      "canonical_display_name": "Millwall",
+      "provider": "highlightly",
+      "provider_team_id": "50142",
+      "provider_name": "Millwall",
+      "event_id": "1330361425",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_event_index": 98,
+      "official_source_url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "Championship",
+      "region": "England",
+      "canonical_display_name": "Burnley",
+      "provider": "highlightly",
+      "provider_team_id": "38228",
+      "provider_name": "Burnley",
+      "event_id": "1330361425",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_event_index": 98,
+      "official_source_url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "Championship",
+      "region": "England",
+      "canonical_display_name": "Millwall",
+      "provider": "football_data",
+      "provider_team_id": "384",
+      "provider_name": "Millwall FC",
+      "event_id": "561967",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_event_index": 98,
+      "official_source_url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "Championship",
+      "region": "England",
+      "canonical_display_name": "Burnley",
+      "provider": "football_data",
+      "provider_team_id": "328",
+      "provider_name": "Burnley FC",
+      "event_id": "561967",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_event_index": 98,
+      "official_source_url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "Championship",
+      "region": "England",
+      "canonical_display_name": "Queens Park Rangers",
+      "provider": "datasportsapi",
+      "provider_team_id": "130249",
+      "provider_name": "Queens Park Rangers",
+      "event_id": "1221673",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_event_index": 99,
+      "official_source_url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "Championship",
+      "region": "England",
+      "canonical_display_name": "Sheffield United",
+      "provider": "datasportsapi",
+      "provider_team_id": "225548",
+      "provider_name": "Sheffield United",
+      "event_id": "1221673",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_event_index": 99,
+      "official_source_url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "Championship",
+      "region": "England",
+      "canonical_display_name": "Queens Park Rangers",
+      "provider": "football_data",
+      "provider_team_id": "69",
+      "provider_name": "Queens Park Rangers FC",
+      "event_id": "561966",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_event_index": 99,
+      "official_source_url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "Championship",
+      "region": "England",
+      "canonical_display_name": "Sheffield United",
+      "provider": "football_data",
+      "provider_team_id": "356",
+      "provider_name": "Sheffield United FC",
+      "event_id": "561966",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_event_index": 99,
+      "official_source_url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "Championship",
+      "region": "England",
+      "canonical_display_name": "West Bromwich Albion",
+      "provider": "datasportsapi",
+      "provider_team_id": "169919",
+      "provider_name": "West Bromwich Albion",
+      "event_id": "1221676",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_event_index": 100,
+      "official_source_url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "Championship",
+      "region": "England",
+      "canonical_display_name": "Bristol City",
+      "provider": "datasportsapi",
+      "provider_team_id": "169918",
+      "provider_name": "Bristol City",
+      "event_id": "1221676",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_event_index": 100,
+      "official_source_url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "Championship",
+      "region": "England",
+      "canonical_display_name": "West Bromwich Albion",
+      "provider": "football_data",
+      "provider_team_id": "74",
+      "provider_name": "West Bromwich Albion FC",
+      "event_id": "561975",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_event_index": 100,
+      "official_source_url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "Championship",
+      "region": "England",
+      "canonical_display_name": "Bristol City",
+      "provider": "football_data",
+      "provider_team_id": "387",
+      "provider_name": "Bristol City FC",
+      "event_id": "561975",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_event_index": 100,
+      "official_source_url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "Championship",
+      "region": "England",
+      "canonical_display_name": "Wrexham",
+      "provider": "datasportsapi",
+      "provider_team_id": "80018",
+      "provider_name": "Wrexham",
+      "event_id": "1221672",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_event_index": 101,
+      "official_source_url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "Championship",
+      "region": "England",
+      "canonical_display_name": "Portsmouth",
+      "provider": "datasportsapi",
+      "provider_team_id": "16949",
+      "provider_name": "Portsmouth",
+      "event_id": "1221672",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_event_index": 101,
+      "official_source_url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "Championship",
+      "region": "England",
+      "canonical_display_name": "Wrexham",
+      "provider": "highlightly",
+      "provider_team_id": "1564071",
+      "provider_name": "Wrexham",
+      "event_id": "1330367382",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_event_index": 101,
+      "official_source_url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "Championship",
+      "region": "England",
+      "canonical_display_name": "Portsmouth",
+      "provider": "highlightly",
+      "provider_team_id": "1153889",
+      "provider_name": "Portsmouth FC",
+      "event_id": "1330367382",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_event_index": 101,
+      "official_source_url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "Championship",
+      "region": "England",
+      "canonical_display_name": "Wrexham",
+      "provider": "football_data",
+      "provider_team_id": "404",
+      "provider_name": "Wrexham AFC",
+      "event_id": "561965",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_event_index": 101,
+      "official_source_url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "Championship",
+      "region": "England",
+      "canonical_display_name": "Portsmouth",
+      "provider": "football_data",
+      "provider_team_id": "325",
+      "provider_name": "Portsmouth FC",
+      "event_id": "561965",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "official_event_index": 101,
+      "official_source_url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "Championship",
+      "region": "England",
+      "canonical_display_name": "Swansea City",
+      "provider": "datasportsapi",
+      "provider_team_id": "130293",
+      "provider_name": "Swansea City",
+      "event_id": "1221677",
+      "kickoff_utc": "2026-11-29T12:00:00Z",
+      "official_event_index": 102,
+      "official_source_url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "Championship",
+      "region": "England",
+      "canonical_display_name": "Cardiff City",
+      "provider": "datasportsapi",
+      "provider_team_id": "130266",
+      "provider_name": "Cardiff City",
+      "event_id": "1221677",
+      "kickoff_utc": "2026-11-29T12:00:00Z",
+      "official_event_index": 102,
+      "official_source_url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "Championship",
+      "region": "England",
+      "canonical_display_name": "Swansea City",
+      "provider": "football_data",
+      "provider_team_id": "72",
+      "provider_name": "Swansea City AFC",
+      "event_id": "561976",
+      "kickoff_utc": "2026-11-29T12:00:00Z",
+      "official_event_index": 102,
+      "official_source_url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "Championship",
+      "region": "England",
+      "canonical_display_name": "Cardiff City",
+      "provider": "football_data",
+      "provider_team_id": "715",
+      "provider_name": "Cardiff City FC",
+      "event_id": "561976",
+      "kickoff_utc": "2026-11-29T12:00:00Z",
+      "official_event_index": 102,
+      "official_source_url": "https://www.efl.com/news/2026/november/26/referee-appointments--27-november---6-december/",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "La Liga",
+      "region": "Spain",
+      "canonical_display_name": "RC Deportivo",
+      "provider": "datasportsapi",
+      "provider_team_id": "133029",
+      "provider_name": "Deportivo de A Coruña",
+      "event_id": "237252",
+      "kickoff_utc": "2026-11-29T15:15:00Z",
+      "official_event_index": 103,
+      "official_source_url": "https://www.laliga.com/laliga-easports/resultados/2026-27/jornada-14",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "La Liga",
+      "region": "Spain",
+      "canonical_display_name": "FC Barcelona",
+      "provider": "datasportsapi",
+      "provider_team_id": "4427",
+      "provider_name": "FC Barcelona",
+      "event_id": "237252",
+      "kickoff_utc": "2026-11-29T15:15:00Z",
+      "official_event_index": 103,
+      "official_source_url": "https://www.laliga.com/laliga-easports/resultados/2026-27/jornada-14",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "La Liga",
+      "region": "Spain",
+      "canonical_display_name": "RC Deportivo",
+      "provider": "football_data",
+      "provider_team_id": "560",
+      "provider_name": "RC Deportivo La Coruña",
+      "event_id": "564766",
+      "kickoff_utc": "2026-11-29T15:15:00Z",
+      "official_event_index": 103,
+      "official_source_url": "https://www.laliga.com/laliga-easports/resultados/2026-27/jornada-14",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "La Liga",
+      "region": "Spain",
+      "canonical_display_name": "FC Barcelona",
+      "provider": "football_data",
+      "provider_team_id": "81",
+      "provider_name": "FC Barcelona",
+      "event_id": "564766",
+      "kickoff_utc": "2026-11-29T15:15:00Z",
+      "official_event_index": 103,
+      "official_source_url": "https://www.laliga.com/laliga-easports/resultados/2026-27/jornada-14",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "Ligue 1",
+      "region": "France",
+      "canonical_display_name": "Olympique Lyonnais",
+      "provider": "datasportsapi",
+      "provider_team_id": "112236",
+      "provider_name": "Olympique Lyonnais",
+      "event_id": "237611",
+      "kickoff_utc": "2026-11-29T19:45:00Z",
+      "official_event_index": 104,
+      "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "Ligue 1",
+      "region": "France",
+      "canonical_display_name": "AS Monaco",
+      "provider": "datasportsapi",
+      "provider_team_id": "4430",
+      "provider_name": "AS Monaco",
+      "event_id": "237611",
+      "kickoff_utc": "2026-11-29T19:45:00Z",
+      "official_event_index": 104,
+      "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "Ligue 1",
+      "region": "France",
+      "canonical_display_name": "Olympique Lyonnais",
+      "provider": "football_data",
+      "provider_team_id": "523",
+      "provider_name": "Olympique Lyonnais",
+      "event_id": "559615",
+      "kickoff_utc": "2026-11-29T19:45:00Z",
+      "official_event_index": 104,
+      "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "Ligue 1",
+      "region": "France",
+      "canonical_display_name": "AS Monaco",
+      "provider": "football_data",
+      "provider_team_id": "548",
+      "provider_name": "AS Monaco FC",
+      "event_id": "559615",
+      "kickoff_utc": "2026-11-29T19:45:00Z",
+      "official_event_index": 104,
+      "official_source_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "Premier League",
+      "region": "England",
+      "canonical_display_name": "Crystal Palace",
+      "provider": "datasportsapi",
+      "provider_team_id": "168293",
+      "provider_name": "Crystal Palace",
+      "event_id": "235385",
+      "kickoff_utc": "2026-11-29T14:05:00Z",
+      "official_event_index": 105,
+      "official_source_url": "https://www.premierleague.com/en/news/4725574",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "Premier League",
+      "region": "England",
+      "canonical_display_name": "Hull City",
+      "provider": "datasportsapi",
+      "provider_team_id": "73345",
+      "provider_name": "Hull City",
+      "event_id": "235385",
+      "kickoff_utc": "2026-11-29T14:05:00Z",
+      "official_event_index": 105,
+      "official_source_url": "https://www.premierleague.com/en/news/4725574",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "Premier League",
+      "region": "England",
+      "canonical_display_name": "Crystal Palace",
+      "provider": "football_data",
+      "provider_team_id": "354",
+      "provider_name": "Crystal Palace FC",
+      "event_id": "560661",
+      "kickoff_utc": "2026-11-29T14:05:00Z",
+      "official_event_index": 105,
+      "official_source_url": "https://www.premierleague.com/en/news/4725574",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "Premier League",
+      "region": "England",
+      "canonical_display_name": "Hull City",
+      "provider": "football_data",
+      "provider_team_id": "322",
+      "provider_name": "Hull City AFC",
+      "event_id": "560661",
+      "kickoff_utc": "2026-11-29T14:05:00Z",
+      "official_event_index": 105,
+      "official_source_url": "https://www.premierleague.com/en/news/4725574",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "Premier League",
+      "region": "England",
+      "canonical_display_name": "Fulham",
+      "provider": "datasportsapi",
+      "provider_team_id": "201328",
+      "provider_name": "Fulham",
+      "event_id": "235525",
+      "kickoff_utc": "2026-11-29T14:05:00Z",
+      "official_event_index": 106,
+      "official_source_url": "https://www.premierleague.com/en/news/4725574",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "Premier League",
+      "region": "England",
+      "canonical_display_name": "AFC Bournemouth",
+      "provider": "datasportsapi",
+      "provider_team_id": "133287",
+      "provider_name": "Bournemouth",
+      "event_id": "235525",
+      "kickoff_utc": "2026-11-29T14:05:00Z",
+      "official_event_index": 106,
+      "official_source_url": "https://www.premierleague.com/en/news/4725574",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "Premier League",
+      "region": "England",
+      "canonical_display_name": "Fulham",
+      "provider": "football_data",
+      "provider_team_id": "63",
+      "provider_name": "Fulham FC",
+      "event_id": "560657",
+      "kickoff_utc": "2026-11-29T14:05:00Z",
+      "official_event_index": 106,
+      "official_source_url": "https://www.premierleague.com/en/news/4725574",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "Premier League",
+      "region": "England",
+      "canonical_display_name": "AFC Bournemouth",
+      "provider": "football_data",
+      "provider_team_id": "1044",
+      "provider_name": "AFC Bournemouth",
+      "event_id": "560657",
+      "kickoff_utc": "2026-11-29T14:05:00Z",
+      "official_event_index": 106,
+      "official_source_url": "https://www.premierleague.com/en/news/4725574",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "Premier League",
+      "region": "England",
+      "canonical_display_name": "Sunderland",
+      "provider": "datasportsapi",
+      "provider_team_id": "17040",
+      "provider_name": "Sunderland",
+      "event_id": "235548",
+      "kickoff_utc": "2026-11-29T14:05:00Z",
+      "official_event_index": 107,
+      "official_source_url": "https://www.premierleague.com/en/news/4725574",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "Premier League",
+      "region": "England",
+      "canonical_display_name": "Tottenham Hotspur",
+      "provider": "datasportsapi",
+      "provider_team_id": "38217",
+      "provider_name": "Tottenham Hotspur",
+      "event_id": "235548",
+      "kickoff_utc": "2026-11-29T14:05:00Z",
+      "official_event_index": 107,
+      "official_source_url": "https://www.premierleague.com/en/news/4725574",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "Premier League",
+      "region": "England",
+      "canonical_display_name": "Sunderland",
+      "provider": "football_data",
+      "provider_team_id": "71",
+      "provider_name": "Sunderland AFC",
+      "event_id": "560660",
+      "kickoff_utc": "2026-11-29T14:05:00Z",
+      "official_event_index": 107,
+      "official_source_url": "https://www.premierleague.com/en/news/4725574",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "Premier League",
+      "region": "England",
+      "canonical_display_name": "Tottenham Hotspur",
+      "provider": "football_data",
+      "provider_team_id": "73",
+      "provider_name": "Tottenham Hotspur FC",
+      "event_id": "560660",
+      "kickoff_utc": "2026-11-29T14:05:00Z",
+      "official_event_index": 107,
+      "official_source_url": "https://www.premierleague.com/en/news/4725574",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "Premier League",
+      "region": "England",
+      "canonical_display_name": "Arsenal",
+      "provider": "datasportsapi",
+      "provider_team_id": "3758",
+      "provider_name": "Arsenal",
+      "event_id": "201330",
+      "kickoff_utc": "2026-11-29T16:30:00Z",
+      "official_event_index": 108,
+      "official_source_url": "https://www.premierleague.com/en/news/4725574",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "Premier League",
+      "region": "England",
+      "canonical_display_name": "Manchester City",
+      "provider": "datasportsapi",
+      "provider_team_id": "4438",
+      "provider_name": "Manchester City",
+      "event_id": "201330",
+      "kickoff_utc": "2026-11-29T16:30:00Z",
+      "official_event_index": 108,
+      "official_source_url": "https://www.premierleague.com/en/news/4725574",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "Premier League",
+      "region": "England",
+      "canonical_display_name": "Arsenal",
+      "provider": "football_data",
+      "provider_team_id": "57",
+      "provider_name": "Arsenal FC",
+      "event_id": "560654",
+      "kickoff_utc": "2026-11-29T16:30:00Z",
+      "official_event_index": 108,
+      "official_source_url": "https://www.premierleague.com/en/news/4725574",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "Premier League",
+      "region": "England",
+      "canonical_display_name": "Manchester City",
+      "provider": "football_data",
+      "provider_team_id": "65",
+      "provider_name": "Manchester City FC",
+      "event_id": "560654",
+      "kickoff_utc": "2026-11-29T16:30:00Z",
+      "official_event_index": 108,
+      "official_source_url": "https://www.premierleague.com/en/news/4725574",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "Serie A",
+      "region": "Italy",
+      "canonical_display_name": "Roma",
+      "provider": "datasportsapi",
+      "provider_team_id": "112257",
+      "provider_name": "AS Roma",
+      "event_id": "236628",
+      "kickoff_utc": "2026-11-29T17:00:00Z",
+      "official_event_index": 109,
+      "official_source_url": "https://en.legaseriea.it/serie-a/news/the-referees-for-the-13th-round-x6016",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "Serie A",
+      "region": "Italy",
+      "canonical_display_name": "Monza",
+      "provider": "datasportsapi",
+      "provider_team_id": "49176",
+      "provider_name": "Monza",
+      "event_id": "236628",
+      "kickoff_utc": "2026-11-29T17:00:00Z",
+      "official_event_index": 109,
+      "official_source_url": "https://en.legaseriea.it/serie-a/news/the-referees-for-the-13th-round-x6016",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "Serie A",
+      "region": "Italy",
+      "canonical_display_name": "Roma",
+      "provider": "football_data",
+      "provider_team_id": "100",
+      "provider_name": "AS Roma",
+      "event_id": "558512",
+      "kickoff_utc": "2026-11-29T17:00:00Z",
+      "official_event_index": 109,
+      "official_source_url": "https://en.legaseriea.it/serie-a/news/the-referees-for-the-13th-round-x6016",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+    },
+    {
+      "competition": "Serie A",
+      "region": "Italy",
+      "canonical_display_name": "Monza",
+      "provider": "football_data",
+      "provider_team_id": "5911",
+      "provider_name": "AC Monza",
+      "event_id": "558512",
+      "kickoff_utc": "2026-11-29T17:00:00Z",
+      "official_event_index": 109,
+      "official_source_url": "https://en.legaseriea.it/serie-a/news/the-referees-for-the-13th-round-x6016",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
     }
   ],
   "decision": "VERIFIED_FOR_SEASON_SCOPED_ALIAS_REGISTER_ONLY",
