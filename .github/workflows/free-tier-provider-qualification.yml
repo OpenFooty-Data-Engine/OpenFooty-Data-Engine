@@ -32,9 +32,9 @@ jobs:
         run: pytest -q tests/test_free_tier_provider_qualification.py
       - name: Run bounded provider qualification
         env:
-          DATASPORTSAPI_API_KEY: \${{ secrets.DATASPORTSAPI_API_KEY }}
-          HIGHLIGHTLY_API_KEY: \${{ secrets.HIGHLIGHTLY_API_KEY }}
-          FOOTBALL_DATA_API_TOKEN: \${{ secrets.FOOTBALL_DATA_API_TOKEN }}
+          DATASPORTSAPI_API_KEY: ${{ secrets.DATASPORTSAPI_API_KEY }}
+          HIGHLIGHTLY_API_KEY: ${{ secrets.HIGHLIGHTLY_API_KEY }}
+          FOOTBALL_DATA_API_TOKEN: ${{ secrets.FOOTBALL_DATA_API_TOKEN }}
         run: |
           python -m openfooty.free_tier_provider_qualification --output-dir data/qualification/free-tier-providers
       - name: Publish concise qualification summary
@@ -49,7 +49,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: free-tier-provider-qualification-\${{ github.run_id }}
+          name: free-tier-provider-qualification-${{ github.run_id }}
           path: data/qualification/free-tier-providers/
           if-no-files-found: warn
           retention-days: 90
