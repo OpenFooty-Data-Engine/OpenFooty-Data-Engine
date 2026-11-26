@@ -1,16 +1,8 @@
 name: Qualify free-tier football providers
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "src/openfooty/free_tier_provider_qualification.py"
-      - "tests/test_free_tier_provider_qualification.py"
-      - "src/openfooty/provider_artifact_reconciliation.py"
-      - "scripts/reconcile_free_tier_provider_artifact.py"
-      - ".github/workflows/free-tier-provider-qualification.yml"
-      - "config/target_competitions.toml"
-      - "config/source_controls.json"
+  schedule:
+    - cron: "17 3 * * *"
   workflow_dispatch:
 
 permissions:
