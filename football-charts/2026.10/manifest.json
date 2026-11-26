@@ -1,0 +1,1102 @@
+{
+  "schema_version": 1,
+  "report_type": "football_charts_historical_results_archive_audit",
+  "retrieved_at_utc": "2026-11-26T03:57:39.752451+00:00",
+  "run_id": "45752134113",
+  "source": {
+    "source_id": "football-charts-historical-results",
+    "publisher": "Football Charts / Damir Devetak",
+    "dataset": "Football Match Results and Goal Timing",
+    "dataset_release": "2026.10",
+    "revision": "58fb2c95c88635843e68639cad13d20d6f4b315d",
+    "url": "https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing/resolve/58fb2c95c88635843e68639cad13d20d6f4b315d/football_charts_matches.csv",
+    "dataset_card": "https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing/blob/58fb2c95c88635843e68639cad13d20d6f4b315d/README.md",
+    "source_card_file": {
+      "name": "SOURCE_README.md",
+      "size_bytes": 4642,
+      "sha256": "d6aec4756453c700cb6a6262b2436cfe1fcb9308f65dc09f91f14c6a9ae00e6d",
+      "url": "https://huggingface.co/datasets/Damir81/football-charts-results-goal-timing/resolve/58fb2c95c88635843e68639cad13d20d6f4b315d/README.md"
+    },
+    "doi": "10.5281/zenodo.22295583",
+    "license": "CC BY 4.0",
+    "attribution": "Data by football-charts.com",
+    "lineage_note": "Publisher describes an independent daily results pipeline compiled from public match reports and daily score-agreement checks; exact upstream source for every row is not supplied."
+  },
+  "file": {
+    "name": "football_charts_matches.csv",
+    "size_bytes": 9800279,
+    "sha256": "08d1a0863d703550fe6e7fb1ef9faed4ea3cea95c664012373b1a1e1f159be10"
+  },
+  "summary": {
+    "rows": 76991,
+    "league_count": 92,
+    "country_count": 42,
+    "season_count": 7,
+    "first_match_date": "2023-02-17",
+    "last_match_date": "2026-07-05",
+    "league_rows": [
+      {
+        "league_code": "algir1",
+        "league_name": "Ligue 1",
+        "country": "Algeria",
+        "rows": 720
+      },
+      {
+        "league_code": "australia",
+        "league_name": "A-League",
+        "country": "Australia",
+        "rows": 492
+      },
+      {
+        "league_code": "austria1",
+        "league_name": "Bundesliga",
+        "country": "Austria",
+        "rows": 459
+      },
+      {
+        "league_code": "austria2",
+        "league_name": "2. Liga",
+        "country": "Austria",
+        "rows": 703
+      },
+      {
+        "league_code": "azer",
+        "league_name": "Premier League",
+        "country": "Azerbaijan",
+        "rows": 560
+      },
+      {
+        "league_code": "belgium1",
+        "league_name": "Jupiler Pro League",
+        "country": "Belgium",
+        "rows": 799
+      },
+      {
+        "league_code": "brazil1",
+        "league_name": "Serie A Betano",
+        "country": "Brazil",
+        "rows": 1135
+      },
+      {
+        "league_code": "brazil2",
+        "league_name": "Serie B Superbet",
+        "country": "Brazil",
+        "rows": 1133
+      },
+      {
+        "league_code": "bulgaria1",
+        "league_name": "Parva liga",
+        "country": "Bulgaria",
+        "rows": 773
+      },
+      {
+        "league_code": "cha",
+        "league_name": "Championship",
+        "country": "England",
+        "rows": 1662
+      },
+      {
+        "league_code": "china",
+        "league_name": "Super League",
+        "country": "China",
+        "rows": 720
+      },
+      {
+        "league_code": "czech1",
+        "league_name": "Chance Liga",
+        "country": "Czech Republic",
+        "rows": 758
+      },
+      {
+        "league_code": "czech2",
+        "league_name": "ChNL",
+        "country": "Czech Republic",
+        "rows": 720
+      },
+      {
+        "league_code": "czech3a",
+        "league_name": "3. CFL - Group A",
+        "country": "Czech Republic",
+        "rows": 752
+      },
+      {
+        "league_code": "czech3b",
+        "league_name": "3. CFL - Group B",
+        "country": "Czech Republic",
+        "rows": 784
+      },
+      {
+        "league_code": "denmark1",
+        "league_name": "Superliga",
+        "country": "Denmark",
+        "rows": 456
+      },
+      {
+        "league_code": "denmark2",
+        "league_name": "1st Division",
+        "country": "Denmark",
+        "rows": 456
+      },
+      {
+        "league_code": "egypt",
+        "league_name": "Premier League",
+        "country": "Egypt",
+        "rows": 781
+      },
+      {
+        "league_code": "eng1",
+        "league_name": "League One",
+        "country": "England",
+        "rows": 1661
+      },
+      {
+        "league_code": "eng2",
+        "league_name": "League Two",
+        "country": "England",
+        "rows": 1660
+      },
+      {
+        "league_code": "estonia",
+        "league_name": "Meistriliiga",
+        "country": "Estonia",
+        "rows": 540
+      },
+      {
+        "league_code": "finland1",
+        "league_name": "Veikkausliiga",
+        "country": "Finland",
+        "rows": 396
+      },
+      {
+        "league_code": "finland2",
+        "league_name": "Ykkonen",
+        "country": "Finland",
+        "rows": 402
+      },
+      {
+        "league_code": "france1",
+        "league_name": "Ligue 1",
+        "country": "France",
+        "rows": 921
+      },
+      {
+        "league_code": "france2",
+        "league_name": "Ligue 2",
+        "country": "France",
+        "rows": 995
+      },
+      {
+        "league_code": "france3",
+        "league_name": "National",
+        "country": "France",
+        "rows": 851
+      },
+      {
+        "league_code": "germany-north",
+        "league_name": "Regionalliga North",
+        "country": "Germany",
+        "rows": 929
+      },
+      {
+        "league_code": "germany1",
+        "league_name": "Bundesliga",
+        "country": "Germany",
+        "rows": 919
+      },
+      {
+        "league_code": "germany2",
+        "league_name": "2. Bundesliga",
+        "country": "Germany",
+        "rows": 921
+      },
+      {
+        "league_code": "germany3",
+        "league_name": "3. Liga",
+        "country": "Germany",
+        "rows": 1140
+      },
+      {
+        "league_code": "greece1",
+        "league_name": "Super League",
+        "country": "Greece",
+        "rows": 610
+      },
+      {
+        "league_code": "greece2",
+        "league_name": "Super League 2",
+        "country": "Greece",
+        "rows": 709
+      },
+      {
+        "league_code": "holland1",
+        "league_name": "Eredivisie",
+        "country": "Netherlands",
+        "rows": 930
+      },
+      {
+        "league_code": "holland2",
+        "league_name": "Eerste Divisie",
+        "country": "Netherlands",
+        "rows": 1150
+      },
+      {
+        "league_code": "holland3",
+        "league_name": "Tweede Divisie",
+        "country": "Netherlands",
+        "rows": 932
+      },
+      {
+        "league_code": "hungary1",
+        "league_name": "NB I.",
+        "country": "Hungary",
+        "rows": 594
+      },
+      {
+        "league_code": "hungary2",
+        "league_name": "Merkantil Bank Liga",
+        "country": "Hungary",
+        "rows": 786
+      },
+      {
+        "league_code": "india1",
+        "league_name": "ISL",
+        "country": "India",
+        "rows": 379
+      },
+      {
+        "league_code": "ireland1",
+        "league_name": "Premier Division",
+        "country": "Ireland",
+        "rows": 540
+      },
+      {
+        "league_code": "ireland2",
+        "league_name": "Division 1",
+        "country": "Ireland",
+        "rows": 539
+      },
+      {
+        "league_code": "italy1",
+        "league_name": "Serie A",
+        "country": "Italy",
+        "rows": 1140
+      },
+      {
+        "league_code": "italy19",
+        "league_name": "Primavera 1",
+        "country": "Italy",
+        "rows": 1068
+      },
+      {
+        "league_code": "italy2",
+        "league_name": "Serie B",
+        "country": "Italy",
+        "rows": 1150
+      },
+      {
+        "league_code": "italy3a",
+        "league_name": "Serie C - Group A",
+        "country": "Italy",
+        "rows": 1140
+      },
+      {
+        "league_code": "italy3b",
+        "league_name": "Serie C - Group B",
+        "country": "Italy",
+        "rows": 1117
+      },
+      {
+        "league_code": "japan1",
+        "league_name": "J1 League",
+        "country": "Japan",
+        "rows": 873
+      },
+      {
+        "league_code": "japan2",
+        "league_name": "J2 League",
+        "country": "Japan",
+        "rows": 1222
+      },
+      {
+        "league_code": "korea1",
+        "league_name": "K League 1",
+        "country": "South Korea",
+        "rows": 594
+      },
+      {
+        "league_code": "korea2",
+        "league_name": "K League 2",
+        "country": "South Korea",
+        "rows": 741
+      },
+      {
+        "league_code": "kuwait",
+        "league_name": "Premier League",
+        "country": "Kuwait",
+        "rows": 278
+      },
+      {
+        "league_code": "latvia",
+        "league_name": "Virsliga",
+        "country": "Latvia",
+        "rows": 546
+      },
+      {
+        "league_code": "lithuania",
+        "league_name": "A Lyga",
+        "country": "Lithuania",
+        "rows": 540
+      },
+      {
+        "league_code": "morocco",
+        "league_name": "Botola Pro",
+        "country": "Morocco",
+        "rows": 728
+      },
+      {
+        "league_code": "national",
+        "league_name": "National League",
+        "country": "England",
+        "rows": 1658
+      },
+      {
+        "league_code": "north",
+        "league_name": "National League North",
+        "country": "England",
+        "rows": 1664
+      },
+      {
+        "league_code": "norway",
+        "league_name": "Eliteserien",
+        "country": "Norway",
+        "rows": 720
+      },
+      {
+        "league_code": "poland1",
+        "league_name": "Ekstraklasa",
+        "country": "Poland",
+        "rows": 927
+      },
+      {
+        "league_code": "poland2",
+        "league_name": "Division 1",
+        "country": "Poland",
+        "rows": 939
+      },
+      {
+        "league_code": "portugal1",
+        "league_name": "Liga Portugal",
+        "country": "Portugal",
+        "rows": 308
+      },
+      {
+        "league_code": "portugal2",
+        "league_name": "Liga Portugal 2",
+        "country": "Portugal",
+        "rows": 922
+      },
+      {
+        "league_code": "premier",
+        "league_name": "Premier League",
+        "country": "England",
+        "rows": 1140
+      },
+      {
+        "league_code": "primera1",
+        "league_name": "Primera RFEF - Group 1",
+        "country": "Spain",
+        "rows": 1158
+      },
+      {
+        "league_code": "primera2",
+        "league_name": "Primera RFEF - Group 2",
+        "country": "Spain",
+        "rows": 1140
+      },
+      {
+        "league_code": "romania1",
+        "league_name": "Liga 1",
+        "country": "Romania",
+        "rows": 827
+      },
+      {
+        "league_code": "russia",
+        "league_name": "Premier League",
+        "country": "Russia",
+        "rows": 724
+      },
+      {
+        "league_code": "saudi1",
+        "league_name": "Saudi Professional League",
+        "country": "Saudi Arabia",
+        "rows": 926
+      },
+      {
+        "league_code": "saudi2",
+        "league_name": "Division 1",
+        "country": "Saudi Arabia",
+        "rows": 919
+      },
+      {
+        "league_code": "scot-champ",
+        "league_name": "Championship",
+        "country": "Scotland",
+        "rows": 549
+      },
+      {
+        "league_code": "scot-premier",
+        "league_name": "Premiership",
+        "country": "Scotland",
+        "rows": 630
+      },
+      {
+        "league_code": "scot1",
+        "league_name": "League One",
+        "country": "Scotland",
+        "rows": 550
+      },
+      {
+        "league_code": "scot2",
+        "league_name": "League Two",
+        "country": "Scotland",
+        "rows": 548
+      },
+      {
+        "league_code": "segunda1",
+        "league_name": "Segunda Division B - Group 1",
+        "country": "Spain",
+        "rows": 918
+      },
+      {
+        "league_code": "segunda2",
+        "league_name": "Segunda Division B - Group 2",
+        "country": "Spain",
+        "rows": 918
+      },
+      {
+        "league_code": "segunda3",
+        "league_name": "Segunda Division B - Group 3",
+        "country": "Spain",
+        "rows": 918
+      },
+      {
+        "league_code": "segunda4",
+        "league_name": "Segunda Division B - Group 4",
+        "country": "Spain",
+        "rows": 935
+      },
+      {
+        "league_code": "segunda5",
+        "league_name": "Segunda Division B - Group 5",
+        "country": "Spain",
+        "rows": 918
+      },
+      {
+        "league_code": "serbia1",
+        "league_name": "Serbia",
+        "country": "Serbia",
+        "rows": 777
+      },
+      {
+        "league_code": "slovenia1",
+        "league_name": "Prva liga",
+        "country": "Slovenia",
+        "rows": 524
+      },
+      {
+        "league_code": "south",
+        "league_name": "National League South",
+        "country": "England",
+        "rows": 1655
+      },
+      {
+        "league_code": "spain1",
+        "league_name": "La Liga",
+        "country": "Spain",
+        "rows": 1140
+      },
+      {
+        "league_code": "spain2",
+        "league_name": "La Liga2",
+        "country": "Spain",
+        "rows": 1433
+      },
+      {
+        "league_code": "sweden1",
+        "league_name": "Allsvenskan",
+        "country": "Sweden",
+        "rows": 720
+      },
+      {
+        "league_code": "sweden2",
+        "league_name": "Superettan",
+        "country": "Sweden",
+        "rows": 720
+      },
+      {
+        "league_code": "swiss1",
+        "league_name": "Super League",
+        "country": "Switzerland",
+        "rows": 625
+      },
+      {
+        "league_code": "swiss2",
+        "league_name": "Challenge League",
+        "country": "Switzerland",
+        "rows": 546
+      },
+      {
+        "league_code": "thai1",
+        "league_name": "Thai League 1",
+        "country": "Thailand",
+        "rows": 720
+      },
+      {
+        "league_code": "turkey1",
+        "league_name": "Super Lig",
+        "country": "Turkey",
+        "rows": 1028
+      },
+      {
+        "league_code": "turkey2",
+        "league_name": "1. Lig",
+        "country": "Turkey",
+        "rows": 1070
+      },
+      {
+        "league_code": "wbelgium1",
+        "league_name": "Super League Women",
+        "country": "Belgium",
+        "rows": 282
+      },
+      {
+        "league_code": "wfrance1",
+        "league_name": "Division 1 Women",
+        "country": "France",
+        "rows": 399
+      },
+      {
+        "league_code": "wgermany1",
+        "league_name": "Frauen-Bundesliga",
+        "country": "Germany",
+        "rows": 446
+      },
+      {
+        "league_code": "wsweden",
+        "league_name": "Allsvenskan Women",
+        "country": "Sweden",
+        "rows": 546
+      }
+    ],
+    "season_rows": {
+      "2023": 3957,
+      "2023-2024": 21132,
+      "2024": 4256,
+      "2024-2025": 20887,
+      "2025": 4301,
+      "2025-2026": 22345,
+      "2026": 113
+    }
+  },
+  "integrity": {
+    "duplicate_match_keys": 2,
+    "score_conflict_count": 0,
+    "score_conflicts": [],
+    "kickoff_missing_or_invalid_count": 5,
+    "kickoff_utc_date_mismatch_count": 0,
+    "kickoff_utc_date_mismatch_examples": [],
+    "missing_half_time_score_count": 85,
+    "score_integrity_pass": false,
+    "duplicate_examples": [
+      {
+        "line": 21175,
+        "league": "france3",
+        "season": "2025-2026",
+        "home": "Bourg en Bresse",
+        "away": "Le Puy-en-Velay"
+      },
+      {
+        "line": 25163,
+        "league": "germany-north",
+        "season": "2025-2026",
+        "home": "Werder Bremen II",
+        "away": "Hamburger SV II"
+      }
+    ]
+  },
+  "goal_time_quality": {
+    "blank_goal_time_rows": 5842,
+    "blank_goal_time_rows_with_goals": 57,
+    "goal_time_count_mismatch_rows": 85,
+    "malformed_goal_time_rows": 7,
+    "first_goal_time_missing_rows": 0,
+    "first_goal_time_mismatch_rows": 62,
+    "goal_time_mismatch_examples": [
+      {
+        "line": 10651,
+        "league": "czech3a",
+        "home": "Bohemians 1905 B",
+        "away": "Plzen B",
+        "total_goals": 4,
+        "goal_time_count": 3
+      },
+      {
+        "line": 10794,
+        "league": "czech3a",
+        "home": "Bohemians 1905 B",
+        "away": "Motorlet Prague",
+        "total_goals": 7,
+        "goal_time_count": 6
+      },
+      {
+        "line": 11073,
+        "league": "czech3a",
+        "home": "Domazlice",
+        "away": "Motorlet Prague",
+        "total_goals": 4,
+        "goal_time_count": 3
+      },
+      {
+        "line": 13953,
+        "league": "eng1",
+        "home": "Barnsley",
+        "away": "Portsmouth",
+        "total_goals": 5,
+        "goal_time_count": 4
+      },
+      {
+        "line": 19525,
+        "league": "france2",
+        "home": "Auxerre",
+        "away": "Rodez",
+        "total_goals": 4,
+        "goal_time_count": 3
+      },
+      {
+        "line": 23660,
+        "league": "germany3",
+        "home": "Ingolstadt",
+        "away": "VfL Osnabruck",
+        "total_goals": 6,
+        "goal_time_count": 5
+      },
+      {
+        "line": 24472,
+        "league": "germany-north",
+        "home": "Meppen",
+        "away": "St. Pauli II",
+        "total_goals": 7,
+        "goal_time_count": 6
+      },
+      {
+        "line": 25860,
+        "league": "greece2",
+        "home": "PAE Chania",
+        "away": "Panachaiki",
+        "total_goals": 5,
+        "goal_time_count": 4
+      },
+      {
+        "line": 26630,
+        "league": "holland1",
+        "home": "Nijmegen",
+        "away": "G.A. Eagles",
+        "total_goals": 2,
+        "goal_time_count": 1
+      },
+      {
+        "line": 30469,
+        "league": "hungary2",
+        "home": "Kozarmisleny SE",
+        "away": "Vasas",
+        "total_goals": 6,
+        "goal_time_count": 5
+      },
+      {
+        "line": 30939,
+        "league": "india1",
+        "home": "Mumbai City",
+        "away": "Punjab",
+        "total_goals": 3,
+        "goal_time_count": 2
+      },
+      {
+        "line": 31846,
+        "league": "ireland2",
+        "home": "Galway",
+        "away": "Kerry",
+        "total_goals": 10,
+        "goal_time_count": 9
+      },
+      {
+        "line": 31973,
+        "league": "ireland2",
+        "home": "Waterford",
+        "away": "Athlone",
+        "total_goals": 3,
+        "goal_time_count": 2
+      },
+      {
+        "line": 32424,
+        "league": "italy1",
+        "home": "Napoli",
+        "away": "Udinese",
+        "total_goals": 5,
+        "goal_time_count": 4
+      },
+      {
+        "line": 32808,
+        "league": "italy1",
+        "home": "Parma",
+        "away": "Cagliari",
+        "total_goals": 5,
+        "goal_time_count": 4
+      },
+      {
+        "line": 33569,
+        "league": "italy19",
+        "home": "Empoli U19",
+        "away": "Monza U19",
+        "total_goals": 4,
+        "goal_time_count": 3
+      },
+      {
+        "line": 33928,
+        "league": "italy19",
+        "home": "Inter U20",
+        "away": "Cesena U20",
+        "total_goals": 5,
+        "goal_time_count": 4
+      },
+      {
+        "line": 34197,
+        "league": "italy19",
+        "home": "Juventus U20",
+        "away": "Sassuolo U20",
+        "total_goals": 4,
+        "goal_time_count": 5
+      },
+      {
+        "line": 34203,
+        "league": "italy19",
+        "home": "Atalanta U20",
+        "away": "Verona U20",
+        "total_goals": 4,
+        "goal_time_count": 5
+      },
+      {
+        "line": 34204,
+        "league": "italy19",
+        "home": "Parma U20",
+        "away": "AS Roma U20",
+        "total_goals": 4,
+        "goal_time_count": 5
+      }
+    ],
+    "malformed_goal_time_examples": [
+      {
+        "line": 34416,
+        "value": "Not found"
+      },
+      {
+        "line": 34423,
+        "value": "Not found"
+      },
+      {
+        "line": 34455,
+        "value": "Not found"
+      },
+      {
+        "line": 34456,
+        "value": "Not found"
+      },
+      {
+        "line": 34458,
+        "value": "Not found"
+      },
+      {
+        "line": 34462,
+        "value": "Not found"
+      },
+      {
+        "line": 34511,
+        "value": "Not found"
+      }
+    ],
+    "first_goal_time_mismatch_examples": [
+      {
+        "line": 355,
+        "first_goal_time": 56,
+        "minimum_goal_time": 54
+      },
+      {
+        "line": 1566,
+        "first_goal_time": 58,
+        "minimum_goal_time": 55
+      },
+      {
+        "line": 3261,
+        "first_goal_time": 49,
+        "minimum_goal_time": 48
+      },
+      {
+        "line": 4007,
+        "first_goal_time": 54,
+        "minimum_goal_time": 47
+      },
+      {
+        "line": 4562,
+        "first_goal_time": 53,
+        "minimum_goal_time": 50
+      },
+      {
+        "line": 5209,
+        "first_goal_time": 53,
+        "minimum_goal_time": 48
+      },
+      {
+        "line": 5211,
+        "first_goal_time": 50,
+        "minimum_goal_time": 46
+      },
+      {
+        "line": 5967,
+        "first_goal_time": 50,
+        "minimum_goal_time": 48
+      },
+      {
+        "line": 8552,
+        "first_goal_time": 50,
+        "minimum_goal_time": 49
+      },
+      {
+        "line": 9448,
+        "first_goal_time": 50,
+        "minimum_goal_time": 49
+      },
+      {
+        "line": 10809,
+        "first_goal_time": 48,
+        "minimum_goal_time": 47
+      },
+      {
+        "line": 12691,
+        "first_goal_time": 48,
+        "minimum_goal_time": 46
+      },
+      {
+        "line": 16788,
+        "first_goal_time": 54,
+        "minimum_goal_time": 52
+      },
+      {
+        "line": 17122,
+        "first_goal_time": 48,
+        "minimum_goal_time": 47
+      },
+      {
+        "line": 17540,
+        "first_goal_time": 51,
+        "minimum_goal_time": 49
+      },
+      {
+        "line": 17741,
+        "first_goal_time": 48,
+        "minimum_goal_time": 47
+      },
+      {
+        "line": 17833,
+        "first_goal_time": 47,
+        "minimum_goal_time": 46
+      },
+      {
+        "line": 18908,
+        "first_goal_time": 50,
+        "minimum_goal_time": 47
+      },
+      {
+        "line": 19153,
+        "first_goal_time": 49,
+        "minimum_goal_time": 47
+      },
+      {
+        "line": 19182,
+        "first_goal_time": 49,
+        "minimum_goal_time": 47
+      }
+    ],
+    "eligible_for_model_features": false,
+    "note": "A blank goal-time list alone does not establish a goalless match; compare it with total_goals. Stoppage-time minutes use continuous minute numbering; use the half-time score, not a minute <=45 cut, for half boundaries."
+  },
+  "target_competition_coverage": {
+    "Premier League": {
+      "covered": true,
+      "rows": 1140,
+      "seasons": [
+        "2023-2024",
+        "2024-2025",
+        "2025-2026"
+      ]
+    },
+    "Championship": {
+      "covered": true,
+      "rows": 1662,
+      "seasons": [
+        "2023-2024",
+        "2024-2025",
+        "2025-2026"
+      ]
+    },
+    "La Liga": {
+      "covered": true,
+      "rows": 1140,
+      "seasons": [
+        "2023-2024",
+        "2024-2025",
+        "2025-2026"
+      ]
+    },
+    "Segunda División": {
+      "covered": false,
+      "rows": 0,
+      "seasons": []
+    },
+    "Bundesliga": {
+      "covered": true,
+      "rows": 919,
+      "seasons": [
+        "2023-2024",
+        "2024-2025",
+        "2025-2026"
+      ]
+    },
+    "2. Bundesliga": {
+      "covered": true,
+      "rows": 921,
+      "seasons": [
+        "2023-2024",
+        "2024-2025",
+        "2025-2026"
+      ]
+    },
+    "Serie A": {
+      "covered": true,
+      "rows": 1140,
+      "seasons": [
+        "2023-2024",
+        "2024-2025",
+        "2025-2026"
+      ]
+    },
+    "Serie B": {
+      "covered": true,
+      "rows": 1150,
+      "seasons": [
+        "2023-2024",
+        "2024-2025",
+        "2025-2026"
+      ]
+    },
+    "Ligue 1": {
+      "covered": true,
+      "rows": 921,
+      "seasons": [
+        "2023-2024",
+        "2024-2025",
+        "2025-2026"
+      ]
+    },
+    "Ligue 2": {
+      "covered": true,
+      "rows": 995,
+      "seasons": [
+        "2023-2024",
+        "2024-2025",
+        "2025-2026"
+      ]
+    },
+    "UEFA Champions League": {
+      "covered": false,
+      "rows": 0,
+      "seasons": []
+    },
+    "UEFA Europa League": {
+      "covered": false,
+      "rows": 0,
+      "seasons": []
+    },
+    "UEFA Conference League": {
+      "covered": false,
+      "rows": 0,
+      "seasons": []
+    },
+    "Eredivisie": {
+      "covered": true,
+      "rows": 930,
+      "seasons": [
+        "2023-2024",
+        "2024-2025",
+        "2025-2026"
+      ]
+    },
+    "Primeira Liga": {
+      "covered": true,
+      "rows": 308,
+      "seasons": [
+        "2025-2026"
+      ]
+    },
+    "Premiership": {
+      "covered": true,
+      "rows": 630,
+      "seasons": [
+        "2023-2024",
+        "2024-2025",
+        "2025-2026"
+      ]
+    },
+    "Süper Lig": {
+      "covered": true,
+      "rows": 1028,
+      "seasons": [
+        "2023-2024",
+        "2024-2025",
+        "2025-2026"
+      ]
+    },
+    "Saudi Pro League": {
+      "covered": true,
+      "rows": 926,
+      "seasons": [
+        "2023-2024",
+        "2024-2025",
+        "2025-2026"
+      ]
+    },
+    "FIFA World Cup": {
+      "covered": false,
+      "rows": 0,
+      "seasons": []
+    },
+    "Africa Cup of Nations": {
+      "covered": false,
+      "rows": 0,
+      "seasons": []
+    }
+  },
+  "qualification": {
+    "status": "QUARANTINE_ONLY",
+    "score_integrity": "FAIL",
+    "historical_results_canonical_ingestion": false,
+    "training_enabled": false,
+    "prediction_enabled": false,
+    "reason": "Pinned historical snapshot requires independent official sampling, target coverage review, and source-lineage assessment before canonical ingestion."
+  },
+  "known_limitations": [
+    "Snapshot covers completed seasons through 2026-07-05; it is not a 2026/27 live source.",
+    "No player records, lineups, xG, event timelines or tracking data are included.",
+    "Goal-time fields are incomplete and have known score-count conflicts; do not use them as model features.",
+    "Play-off ties decided after extra time or penalties are excluded from the described dataset.",
+    "Exact per-row upstream match-report lineage is not supplied in the dataset card."
+  ]
+}
