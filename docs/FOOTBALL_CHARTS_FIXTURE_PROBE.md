@@ -24,7 +24,7 @@ The catalogue does not contain UEFA Champions League, UEFA Europa League, UEFA C
 ## What the probe measures
 
 - Per-competition response status, fixture count, status counts, source calendar-date range and counts in the next seven and 30 source-calendar dates.
-- The aggregate seven-date fixture pool and its 90-fixture reference threshold (the report explicitly does not call this 90 fixtures per day).
+- The aggregate seven-date fixture pool and a separate strict daily-volume check: peak fixtures per source-calendar date, dates meeting 90/day, and whether all seven dates reach 90. A 90-fixture seven-day pool is never treated as 90 fixtures per day.
 - Duplicate source fixture keys, missing team/date/time/status fields, and whether `kickoff_utc` is present.
 - Presence of provider `model_predictions` without copying or using their values.
 - Raw response byte size, SHA-256, HTTP status, ETag, Last-Modified, Date and Retry-After headers.
