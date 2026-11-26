@@ -34,8 +34,8 @@ def test_team_alias_register_is_season_scoped_and_evidence_backed():
     assert register["scope"]["alias_counts_by_provider"] == expected_alias_counts
     assert dict(Counter(a["provider"] for a in register["aliases"])) == expected_alias_counts
     assert register["scope"]["manual_review_candidate_pairs_total"] == 68
-    assert register["scope"]["manual_review_candidate_pairs_with_official_context"] == 22
-    assert register["scope"]["manual_review_candidate_pairs_remaining"] == 46
+    assert register["scope"]["manual_review_candidate_pairs_with_official_context"] == 26
+    assert register["scope"]["manual_review_candidate_pairs_remaining"] == 42
 
     event_keys = set()
     for index, event in enumerate(register["verified_events"]):
