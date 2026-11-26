@@ -22,7 +22,7 @@ DATASPORTS_CAP, HIGHLIGHTLY_CAP, FOOTBALL_DATA_CAP = 45, 45, 3
 DATASPORTS_GAP = FOOTBALL_DATA_GAP = 6.1
 TIMEOUT = 25
 ALIASES = {
-    "primera division": "LaLiga", "la liga": "LaLiga",
+    "primera division": "La Liga",
     "segunda division": "Segunda División", "2 bundesliga": "2. Bundesliga",
     "uefa europa conference league": "UEFA Conference League",
     "uefa conference league": "UEFA Conference League",
@@ -174,7 +174,7 @@ def finish(client, records, targets, **extra):
     days = Counter(r["kickoff_utc"][:10] for r in records if r.get("kickoff_utc"))
     target_seen = sorted({r["target_competition"] for r in records if r.get("target_competition")})
     return {
-        "provider": client.provider, "status": "CAPTURED" if client.responses else "FAILED",
+        "provider": client.provider, "status": "CAPTURED" if client.responses and not client.stop_reason else "PARTIAL" if client.responses else "FAILED",
         "requests_attempted": client.calls, "request_cap": client.cap,
         "responses": client.responses, "stop_reason": client.stop_reason,
         "record_count": len(records), "unique_event_ids": len(set(ids)),
