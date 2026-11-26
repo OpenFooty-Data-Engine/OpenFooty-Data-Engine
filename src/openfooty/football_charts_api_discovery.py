@@ -242,7 +242,7 @@ def audit_discovery(
             "request_count": 2,
             "no_key_daily_limit_per_ip": 25,
             "daily_limit_headroom_estimate_after_this_run": 23,
-            "daily_limit_headroom_caveat": "The 25/day limit is per shared IP; other callers may consume part of it."
+            "daily_limit_headroom_caveat": "The 25/day limit is per shared IP; other callers may consume part of it.",
             "free_key_unconfirmed_daily_limit": 100,
             "free_key_confirmed_daily_limit": 200,
             "published_league_count": 98,
