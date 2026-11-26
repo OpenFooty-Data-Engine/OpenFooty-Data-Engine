@@ -413,14 +413,14 @@
         "league and team IDs"
       ],
       "observed_evidence": {
-        "qualification_status": "PARTIAL_LIVE_QUALIFICATION",
-        "live_workflow_run_id": 45863010777,
-        "artifact_id": 15139371589,
+        "qualification_status": "PARTIAL_REGION_QUALIFIED_LIVE_CAPTURE",
+        "live_workflow_run_id": 45877780398,
+        "artifact_id": 15145726727,
         "requests_attempted": 45,
-        "record_count": 8378,
-        "unique_provider_event_ids": 8378,
-        "basic_identity_valid_records": 8378,
-        "timezone_aware_kickoff_records": 8378,
+        "record_count": 8430,
+        "unique_provider_event_ids": 8430,
+        "basic_identity_valid_records": 8430,
+        "timezone_aware_kickoff_records": 8430,
         "target_competitions_observed": 13,
         "target_competition_names": [
           "2. Bundesliga",
@@ -437,10 +437,13 @@
           "UEFA Conference League",
           "UEFA Europa League"
         ],
-        "future_target_observations_in_bounded_artifact": 138,
+        "future_target_observations_in_bounded_artifact": 115,
+        "future_target_competitions_observed": 13,
         "local_request_cap_reached": true,
-        "future_window_completeness": "INCOMPLETE; captured only through 2026-11-29",
-        "qualification_caveat": "Native ID and timestamp presence checks are not independent official schedule verification; all records remain quarantined.",
+        "stop_reason": "LOCAL_REQUEST_CAP_REACHED",
+        "future_window_completeness": "PARTIAL; request cap reached before all date windows/pages were collected",
+        "competition_identity_rule": "Explicit DataSportsAPI native competition ID crosswalk; generic names without a known ID remain unmapped",
+        "qualification_caveat": "Basic native-ID and timezone-aware timestamp presence checks are not independent official schedule verification. All observations remain quarantined.",
         "free_tier_documentation": {
           "daily_quota": 100,
           "requests_per_minute": 10,
@@ -450,7 +453,7 @@
       },
       "implementation": {
         "adapter": "src/openfooty/free_tier_provider_qualification.py",
-        "qualification": "Bounded 15-day fixture-summary probe (seven historical days plus today and seven future days), upcoming-first, with cursor pagination, 45-request cap used in the first live qualification; completeness remains partial and 6.1-second request spacing.",
+        "qualification": "Region-qualified bounded fixture-summary probe; upcoming-first cursor pagination; local 45-request cap; country not consistently present, so unknown competition IDs remain unmapped.",
         "canonical_ingestion": false,
         "status": "PARTIAL_LIVE_QUALIFICATION"
       },
@@ -472,16 +475,20 @@
         "reason": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. Source switches gate new network retrieval; quality/readiness gates remain separate. Do not bypass technical access controls. Public redistribution and commercial use remain separate."
       },
       "next_evidence": [
-        "Complete upcoming-window pagination within the documented 100-request/day and 10-request/minute limits; do not exceed limits or retry access/rate-limit errors.",
-        "Reconcile competition-scoped team identities, lifecycle values and UTC kickoff instants against independent official schedules.",
-        "Measure the provider's incremental unique contribution after cross-provider deduplication.",
-        "Retain all rows in quarantine until independent sample verification and source-lineage checks pass."
+        "Complete upcoming-window pagination within the documented free quota, without exceeding daily or per-minute limits.",
+        "Continue the explicit native competition-ID crosswalk only when backed by independent schedule/team evidence; unknown IDs remain unmapped.",
+        "Review cross-provider alias and kickoff-conflict groups against official schedules; do not infer reschedules.",
+        "Retain all observations in quarantine until stratified independent validation and lineage checks pass."
       ],
       "evidence_refs": [
         "https://datasportsapi.com/docs/fixtures/list/",
         "https://datasportsapi.com/docs/fixtures/summary/",
         "https://datasportsapi.com/docs/limits/",
-        "https://datasportsapi.com/terms"
+        "https://datasportsapi.com/terms",
+        "https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/45877780398",
+        "https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/45878728295",
+        "https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/blob/main/docs/PROVIDER_COMPETITION_IDENTITY_CROSSWALK_2026-11-26.md",
+        "https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/blob/main/docs/SERIE_B_MATCHDAY14_KICKOFF_ADJUDICATION_2026-11-26.md"
       ],
       "control": {
         "enabled": true,
@@ -1108,9 +1115,9 @@
         "competition and match IDs"
       ],
       "observed_evidence": {
-        "qualification_status": "CAPTURED_QUARANTINE_ONLY",
-        "live_workflow_run_id": 45863010777,
-        "artifact_id": 15139371589,
+        "qualification_status": "CAPTURED_REGION_QUALIFIED_QUARANTINE_ONLY",
+        "live_workflow_run_id": 45877780398,
+        "artifact_id": 15145726727,
         "catalogue_entries_returned": 13,
         "catalogue_targets_mapped": 10,
         "requests_attempted": 3,
@@ -1131,13 +1138,15 @@
           "UEFA Champions League"
         ],
         "future_target_observations_in_bounded_artifact": 89,
+        "future_target_competitions_observed": 8,
         "upcoming_window_http_status": 200,
         "recent_window_http_status": 200,
         "pagination_truncated": {
           "upcoming": false,
           "recent": false
         },
-        "qualification_caveat": "Only nine target competitions had observations in the tested windows. Native ID and timestamp presence checks are not independent official schedule verification; all records remain quarantined.",
+        "competition_identity_rule": "Competition area/country must match configured target region",
+        "qualification_caveat": "Only nine targets had any observations across both windows; eight had future observations. Basic ID/time presence checks are not independent official validation. All observations remain quarantined.",
         "free_tier_documentation": {
           "monthly_price_eur": 0,
           "competition_limit": 12,
@@ -1173,14 +1182,16 @@
       "next_evidence": [
         "Reconcile ordered team identities, exact UTC kickoff instants and lifecycle values against independent official schedules/results.",
         "Measure incremental unique contribution after cross-provider deduplication.",
-        "Record competitions with no fixtures in the query window separately from catalogue or provider coverage gaps.",
+        "Distinguish catalogue availability from actual fixtures in the bounded future window.",
         "Retain all rows in quarantine until independent sample verification and source-lineage checks pass."
       ],
       "evidence_refs": [
         "https://www.football-data.org/pricing",
         "https://www.football-data.org/documentation/quickstart",
         "https://www.football-data.org/documentation/api",
-        "https://docs.football-data.org/general/v4/match.html"
+        "https://docs.football-data.org/general/v4/match.html",
+        "https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/45877780398",
+        "https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/45878728295"
       ],
       "control": {
         "enabled": true,
@@ -1319,21 +1330,22 @@
         "league and team IDs"
       ],
       "observed_evidence": {
-        "qualification_status": "PARTIAL_LIVE_QUALIFICATION",
-        "live_workflow_run_id": 45863010777,
-        "artifact_id": 15139371589,
+        "qualification_status": "PARTIAL_REGION_QUALIFIED_LIVE_CAPTURE",
+        "live_workflow_run_id": 45877780398,
+        "artifact_id": 15145726727,
         "observed_plan_tier": "BASIC",
         "observed_plan_message": "All data available with current plan.",
         "observed_quota_headers": {
           "daily_limit": 100,
-          "remaining_on_first_response": 53
+          "remaining_on_first_response": 53,
+          "remaining_at_last_successful_response": 0
         },
-        "requests_attempted": 45,
-        "record_count": 4052,
-        "unique_provider_event_ids": 4052,
-        "basic_identity_valid_records": 4052,
-        "timezone_aware_kickoff_records": 4052,
-        "target_competitions_observed": 17,
+        "requests_attempted": 10,
+        "record_count": 800,
+        "unique_provider_event_ids": 800,
+        "basic_identity_valid_records": 800,
+        "timezone_aware_kickoff_records": 800,
+        "target_competitions_observed": 12,
         "target_competition_names": [
           "2. Bundesliga",
           "Bundesliga",
@@ -1341,21 +1353,19 @@
           "Eredivisie",
           "La Liga",
           "Ligue 1",
-          "Ligue 2",
           "Premier League",
           "Premiership",
           "Primeira Liga",
           "Segunda División",
           "Serie A",
-          "Serie B",
-          "Süper Lig",
-          "UEFA Conference League",
-          "UEFA Europa League"
+          "Serie B"
         ],
-        "future_target_observations_in_bounded_artifact": 483,
-        "local_request_cap_reached": true,
-        "future_window_completeness": "PAGINATION/DATE-WINDOW COMPLETENESS NOT FULLY PROVEN",
-        "qualification_caveat": "Native ID and timestamp presence checks are not independent official schedule verification; all records remain quarantined.",
+        "future_target_observations_in_bounded_artifact": 64,
+        "future_target_competitions_observed": 12,
+        "stop_reason": "STOPPED_HTTP_429_NO_RETRY",
+        "future_window_completeness": "PARTIAL; HTTP 429 stopped pagination on 2026-11-28; no retry",
+        "competition_identity_rule": "Competition name must match configured target and provider country must match target region",
+        "qualification_caveat": "Basic native-ID and timezone-aware timestamp presence checks are not independent official schedule verification. All observations remain quarantined.",
         "free_tier_documentation": {
           "daily_quota": 100,
           "football_coverage_advertised": "950+ leagues",
@@ -1367,7 +1377,7 @@
       },
       "implementation": {
         "adapter": "src/openfooty/free_tier_provider_qualification.py",
-        "qualification": "Bounded 15-day date-filtered matches probe, upcoming-first, with pagination, 45-request cap used in the first live qualification; completeness remains partial and raw response hashes.",
+        "qualification": "Region-qualified bounded date-filtered matches probe, upcoming-first, with limit/offset pagination; stopped on HTTP 429 without retry after observed remaining quota reached zero.",
         "canonical_ingestion": false,
         "status": "PARTIAL_LIVE_QUALIFICATION"
       },
@@ -1389,16 +1399,20 @@
         "reason": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. Source switches gate new network retrieval; quality/readiness gates remain separate. Do not bypass technical access controls. Public redistribution and commercial use remain separate."
       },
       "next_evidence": [
-        "Complete date/offset pagination for the requested future window within the observed Basic-tier daily quota; avoid repeated calls that exceed provider limits.",
-        "Verify competition-scoped team identity, lifecycle semantics and UTC kickoff values against independent official schedules.",
-        "Measure the provider's incremental unique contribution after cross-provider deduplication.",
-        "Retain all rows in quarantine until independent sample verification and source-lineage checks pass."
+        "Resume pagination only after the provider's daily quota resets; do not retry HTTP 429 or exceed the free-tier quota.",
+        "Verify competition-scoped team identity, lifecycle semantics and exact UTC kickoff values against independent official schedules.",
+        "Measure incremental unique contribution after cross-provider deduplication.",
+        "Retain all rows in quarantine until independent sample verification and lineage checks pass."
       ],
       "evidence_refs": [
         "https://highlightly.net/football-api/documentation/",
         "https://highlightly.net/football-api/documentation/matches/",
         "https://highlightly.net/football-api/documentation/getting-started/pagination/",
-        "https://highlightly.net/football-api/"
+        "https://highlightly.net/football-api/",
+        "https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/45877780398",
+        "https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/45878728295",
+        "https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/blob/main/docs/PROVIDER_COMPETITION_IDENTITY_CROSSWALK_2026-11-26.md",
+        "https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/blob/main/docs/SERIE_B_MATCHDAY14_KICKOFF_ADJUDICATION_2026-11-26.md"
       ],
       "control": {
         "enabled": true,
@@ -4848,9 +4862,65 @@
     "matrix_covers_all_configured_sources": true,
     "advertised_and_observed_capabilities_separated": true,
     "implementation_access_freshness_provenance_and_model_use_recorded": true,
-    "automated_schema_and_config_reconciliation_tests": "Live qualification evidence recorded for DataSportsAPI, Highlightly and football-data.org; schema validation, pytest and Ruff passed in PR #757 and post-merge main checks passed.",
+    "automated_schema_and_config_reconciliation_tests": "Schema validation, pytest and Ruff passed in PR #757 and post-merge checks; integrated row-level artifact reconciliation and the 20-competition activity matrix passed in workflow run #45878728295 (artifact #15146496505).",
     "review_of_each_evidence_reference": "COMPLETED: all repository paths resolve and linked tracking issues were inspected on 2026-11-20; source-specific qualification gaps remain open as recorded in the evidence review.",
     "live_provider_requests": true,
     "production_ingestion_or_model_use": false
+  },
+  "reconciliation_evidence": {
+    "latest_quota_limited_snapshot": {
+      "workflow_run_id": 45878728295,
+      "artifact_id": 15146496505,
+      "generated_at_utc": "2026-11-26T18:49:07.279216Z",
+      "workflow_conclusion": "success",
+      "total_raw_observations": 1231,
+      "future_target_observations": 119,
+      "provider_future_target_observations": {
+        "datasportsapi": 30,
+        "highlightly": 0,
+        "football_data": 89
+      },
+      "provider_requests_attempted": {
+        "datasportsapi": 11,
+        "highlightly": 1,
+        "football_data": 3
+      },
+      "stop_reasons": {
+        "datasportsapi": "STOPPED_HTTP_429_NO_RETRY",
+        "highlightly": "STOPPED_HTTP_429_NO_RETRY",
+        "football_data": "CAPTURED"
+      },
+      "automated_reconciliation": {
+        "status": "SUCCESS",
+        "selected_identity_time_valid_observations": 119,
+        "exact_identity_groups": 119,
+        "exact_cross_provider_match_groups": 0,
+        "kickoff_conflict_groups": 0,
+        "source_only_groups": 119,
+        "interpretation": "Highlightly returned zero observations after HTTP 429 and DataSportsAPI stopped after 11 requests due HTTP 429. Zero shared groups in this quota-limited run must not be interpreted as evidence that providers disagree."
+      },
+      "activity_matrix_future_competitions_observed": 13,
+      "all_observations_quarantine_only": true
+    },
+    "region_qualified_reconciliation_snapshot": {
+      "workflow_run_id": 45877780398,
+      "artifact_id": 15145726727,
+      "qualification_generated_at_utc": "2026-11-26T18:45:33.249062Z",
+      "future_target_observations": {
+        "datasportsapi": 115,
+        "highlightly": 64,
+        "football_data": 89
+      },
+      "total_future_target_observations": 268,
+      "exact_ordered_identity_groups": 236,
+      "exact_cross_provider_match_groups": 26,
+      "shared_by_two_providers": 24,
+      "shared_by_three_providers": 2,
+      "kickoff_conflict_groups": 4,
+      "source_only_groups": 206,
+      "method": "Manual offline exact-key pass over retained region-qualified observations: target competition, target season, ordered team names after Unicode/punctuation normalization and exact UTC kickoff; no alias inference or tolerance.",
+      "qualification": "PROVISIONAL_RECONCILIATION_NOT_OFFICIAL_VERIFICATION",
+      "note": "Four Serie B kickoff conflicts were subsequently checked against the official Lega B calendar; see diagnostics/serie_b_matchday14_kickoff_adjudication_2026-11-26.json. The raw conflicts remain preserved."
+    }
   }
 }
