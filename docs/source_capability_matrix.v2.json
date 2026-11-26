@@ -4176,7 +4176,7 @@
         "enabled": true,
         "status": "QUARANTINE_ONLY",
         "rights_status": "CC0_1_0_REPOSITORY_LICENSE_VERIFIED",
-        "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. CC0 1.0 applies. Source switches gate new network retrieval only; record-level quality and model qualification remain separate. Public redistribution and commercial deployment remain separate project decisions.",
+        "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. This source is separately licensed CC0 1.0. Source switches gate new network retrieval only; they do not block offline use. Record-level quality and model qualification remain separate gates. Public redistribution and commercial deployment remain separate project decisions.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -4189,10 +4189,6 @@
           "prediction": true,
           "redistribution": false,
           "commercial_use": false
-        },
-        "model_readiness": {
-          "training": false,
-          "prediction": false
         }
       },
       "advertised_capabilities": [
@@ -4245,6 +4241,58 @@
         "The 2026 tournament is completed; this is not a future-fixture feed.",
         "No AFCON or UEFA club competition coverage is supplied.",
         "No canonical ingestion, training or prediction is enabled."
+      ],
+      "implementation": {
+        "canonical_ingestion": false,
+        "adapter": "src/openfooty/worldcup_2026_audit.py",
+        "qualification": "Pinned CC0 2026 tournament audit; candidate only; six selected official checks.",
+        "storage": "Private source-archive branch and diagnostics-reports branch.",
+        "status": "CANDIDATE_ONLY",
+        "workflow": ".github/workflows/audit_openfootball_worldcup_2026.yml",
+        "retrieval": "Pinned GitHub raw files; three GET requests per audit; source-control preflight required."
+      },
+      "access_restrictions": [
+        "Completed 2026 tournament edition only; not a future-fixture feed.",
+        "Six selected FIFA official checks are a bounded sample, not full 104-match validation.",
+        "OpenFootball is one source family; do not count other OpenFootball repositories as independent corroboration.",
+        "Preserve full-time/extra-time score and penalty-shootout score as separate fields."
+      ],
+      "freshness": {
+        "status": "Pinned 2026 edition complete; source files last changed 2026-08-11 and 2026-07-29.",
+        "provider_refresh_utc": "No live refresh; tournament is completed.",
+        "collection_schedule": "Manual/push-triggered pinned audit only."
+      },
+      "provenance": {
+        "status": "Pinned public GitHub source; CC0 1.0 verified; exact file hashes retained.",
+        "repository": "https://github.com/openfootball/worldcup",
+        "revision": "25260b1d629c74ade80b5724b0b7e21cd1104458",
+        "source_family": "openfootball",
+        "group_stage_sha256": "508fffdd09d0f0d8daed38a8e2323120a8205cf4cfe8af5660b675cf49c413d3",
+        "knockout_sha256": "03631f10fff8a3a9c485d866c98fb099f8d2612e97a034c64c28c7d189dd5949",
+        "license_sha256": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673",
+        "raw_evidence_location": "source-archive:openfootball/worldcup/2026/"
+      },
+      "model_use": {
+        "training": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "evaluation": "PERMITTED_INTERNAL_EVALUATION",
+        "prediction": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "reason": "Public accessibility grants private internal use under the project policy and the dataset is CC0 1.0. This is permission only: the source remains CANDIDATE_ONLY, no canonical ingestion is active, model readiness is false, and the selected official sample is not full tournament validation."
+      },
+      "next_evidence": [
+        "Expand independent FIFA official result checks across all knockout rounds and a stratified group-stage sample.",
+        "Complete full 104-match official schedule/result reconciliation if a reliable FIFA match-results table can be archived.",
+        "Keep the source family non-independent from other OpenFootball datasets.",
+        "Do not enable model use until competition-specific features and chronology are separately qualified."
+      ],
+      "evidence_refs": [
+        "https://github.com/openfootball/worldcup/tree/25260b1d629c74ade80b5724b0b7e21cd1104458/2026--canada-usa-mexico",
+        "https://github.com/openfootball/worldcup/blob/25260b1d629c74ade80b5724b0b7e21cd1104458/LICENSE.md",
+        "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/match-schedule-fixtures-results-teams-stadiums",
+        "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/germany-paraguay-review-highlights",
+        "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/switzerland-colombia-match-report-highlights",
+        "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/france-england-report-highlights-bronze-final",
+        "https://www.fifa.com/en/tournaments/mens/worldcup/canadamexicousa2026/articles/spain-argentina-final-report-highlights",
+        "diagnostics/openfootball-worldcup/worldcup_2026_2026-11-26_run_45806945583.json"
       ]
     }
   ],
