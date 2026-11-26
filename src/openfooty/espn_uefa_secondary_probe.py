@@ -1,4 +1,4 @@
-"""Bounded ESPN probe for UEFA Europa and Conference League official Matchday fixtures."""
+"""Bounded ESPN probe for UEFA Europa and Conference League official matchdays."""
 
 from __future__ import annotations
 
@@ -17,12 +17,13 @@ from .source_control import require_source_operation, source_permission_snapshot
 
 SOURCE_ID = "espn"
 API_ROOT = "https://site.api.espn.com/apis/site/v2/sports/soccer"
-REFERENCE_PATH = Path("data/reference/uefa_secondary_2026-12-10.json")
+REFERENCE_PATH = Path("data/reference/uefa_secondary_matchdays_2026-27.json")
 LEAGUES = {
     "uefa.europa": "UEFA Europa League",
     "uefa.europa.conf": "UEFA Conference League",
 }
 TIMEOUT_SECONDS = 25
+USER_AGENT = "OpenFooty-Data-Engine/0.1 (+https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine)"
 TEAM_ALIASES = {
     "uefa.europa": {
         "TSG Hoffenheim": "Hoffenheim",
@@ -68,9 +69,6 @@ TEAM_ALIASES = {
 }
 
 
-USER_AGENT = "OpenFooty-Data-Engine/0.1 (+https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine)"
-
-
 def _sha256(value: bytes) -> str:
     return hashlib.sha256(value).hexdigest()
 
@@ -96,7 +94,7 @@ def _kickoff_utc(date_value: str, local_time: str, timezone_name: str) -> str:
     return local.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
 
 
-def _normalise_event(event: dict, league_slug: str) -> dict:
+def _normalise_event(event: dict, league_slug: str, request_url: str) -> dict:
     competition = (event.get("competitions") or [{}])[0]
     competitors = competition.get("competitors") or []
     home = next((row for row in competitors if row.get("homeAway") == "home"), None)
@@ -127,15 +125,18 @@ def _normalise_event(event: dict, league_slug: str) -> dict:
         "status_type": str(status.get("name") or "UNKNOWN").upper(),
         "status_state": str(status.get("state") or "unknown").lower(),
         "status_completed": status.get("completed"),
-        "source_url": f"{API_ROOT}/{league_slug}/scoreboard?dates=20261210",
+        "request_url": request_url,
     }
 
 
-def _fetch(league_slug: str, *, opener=urlopen) -> tuple[dict, bytes, dict]:
+def _fetch(league_slug: str, date_value: str, *, opener=urlopen) -> tuple[dict, bytes, dict]:
     if league_slug not in LEAGUES:
         raise ValueError(f"Unsupported candidate slug: {league_slug}")
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date_value):
+        raise ValueError(f"Invalid request date: {date_value}")
     require_source_operation(SOURCE_ID, "quarantine_collection")
-    url = f"{API_ROOT}/{league_slug}/scoreboard?dates=20261210&limit=100"
+    date_token = date_value.replace("-", "")
+    url = f"{API_ROOT}/{league_slug}/scoreboard?dates={date_token}&limit=100"
     request = Request(url, headers={"Accept": "application/json", "User-Agent": USER_AGENT})
     try:
         with opener(request, timeout=TIMEOUT_SECONDS) as response:
@@ -175,91 +176,111 @@ def audit_payloads(
     retrieved = retrieved_at_utc or datetime.now(timezone.utc).isoformat()
     events = []
     errors = []
-    for slug in LEAGUES:
-        payload = payloads.get(slug)
-        if not isinstance(payload, dict):
-            errors.append(f"Missing payload for {slug}")
-            continue
-        for event in payload.get("events") or []:
-            events.append(_normalise_event(event, slug))
-
-    event_ids = [row["source_event_id"] for row in events]
-    duplicate_ids = sorted({value for value in event_ids if event_ids.count(value) > 1})
-    natural_keys = [
-        (row["competition_slug"], row["kickoff_utc"], row["home_team_id"], row["away_team_id"])
-        for row in events
-    ]
-    duplicate_natural_keys = sorted({key for key in natural_keys if natural_keys.count(key) > 1})
-
     comparisons = []
     expected_count = 0
     for competition in reference["competitions"]:
         slug = competition["slug"]
-        league_events = [row for row in events if row["competition_slug"] == slug]
-        for expected in competition["fixtures"]:
-            expected_count += 1
-            expected_key = (
-                _team_key(expected["home"]),
-                _team_key(expected["away"]),
+        for matchday in competition["matchdays"]:
+            request_key = f"{slug}|{matchday['date']}"
+            payload = payloads.get(request_key)
+            if not isinstance(payload, dict):
+                errors.append(f"Missing payload for {request_key}")
+                continue
+            response = (response_metadata or {}).get(request_key, {})
+            request_url = response.get("url") or (
+                f"{API_ROOT}/{slug}/scoreboard?dates={matchday['date'].replace('-', '')}&limit=100"
             )
-            found = [
-                row for row in league_events
-                if (
-                    _canonical_team_key(row["home_team"], slug)[0],
-                    _canonical_team_key(row["away_team"], slug)[0],
-                ) == expected_key
+            league_events = [
+                _normalise_event(event, slug, request_url)
+                for event in payload.get("events") or []
             ]
-            unique = len(found) == 1
-            expected_utc = _kickoff_utc(
-                expected["date"], expected["kickoff_local"], reference["timezone"]
-            )
-            if unique:
-                row = found[0]
-                kickoff_agrees = row["kickoff_utc"] == expected_utc
-                time_valid = row["time_valid"] is True
-                scheduled = row["status_type"] == "STATUS_SCHEDULED" and row["status_state"] == "pre"
-            else:
-                kickoff_agrees = False
-                time_valid = False
-                scheduled = False
-            comparisons.append(
-                {
-                    "competition_slug": slug,
-                    "competition_name": competition["name"],
-                    "date": expected["date"],
-                    "home": expected["home"],
-                    "away": expected["away"],
-                    "official_kickoff_local": expected["kickoff_local"],
-                    "official_kickoff_timezone": reference["timezone"],
-                    "official_kickoff_utc": expected_utc,
-                    "match_found_unique": unique,
-                    "provider_event_id": found[0]["source_event_id"] if unique else None,
-                    "provider_home": found[0]["home_team"] if unique else None,
-                    "provider_away": found[0]["away_team"] if unique else None,
-                    "home_alias_used": _canonical_team_key(found[0]["home_team"], slug)[1] if unique else False,
-                    "away_alias_used": _canonical_team_key(found[0]["away_team"], slug)[1] if unique else False,
-                    "identity_method": (
-                        "EXPLICIT_COMPETITION_SCOPED_ALIAS"
-                        if unique and (
-                            _canonical_team_key(found[0]["home_team"], slug)[1]
-                            or _canonical_team_key(found[0]["away_team"], slug)[1]
-                        )
-                        else "NORMALIZED_EXACT"
-                        if unique else "UNMATCHED"
-                    ),
-                    "provider_kickoff_utc": found[0]["kickoff_utc"] if unique else None,
-                    "kickoff_agrees": kickoff_agrees,
-                    "time_valid_true": time_valid,
-                    "status_scheduled": scheduled,
-                }
-            )
+            for row in league_events:
+                row["request_date"] = matchday["date"]
+                row["matchday"] = matchday["matchday"]
+            events.extend(league_events)
 
+            for expected in matchday["fixtures"]:
+                expected_count += 1
+                expected_key = (
+                    _team_key(expected["home"]),
+                    _team_key(expected["away"]),
+                )
+                found = [
+                    row for row in league_events
+                    if (
+                        _canonical_team_key(row["home_team"], slug)[0],
+                        _canonical_team_key(row["away_team"], slug)[0],
+                    ) == expected_key
+                ]
+                unique = len(found) == 1
+                expected_utc = _kickoff_utc(
+                    expected["date"], expected["kickoff_local"], reference["timezone"]
+                )
+                if unique:
+                    row = found[0]
+                    kickoff_agrees = row["kickoff_utc"] == expected_utc
+                    time_valid = row["time_valid"] is True
+                    scheduled = row["status_type"] == "STATUS_SCHEDULED" and row["status_state"] == "pre"
+                    home_alias = _canonical_team_key(row["home_team"], slug)[1]
+                    away_alias = _canonical_team_key(row["away_team"], slug)[1]
+                    identity_method = (
+                        "EXPLICIT_COMPETITION_SCOPED_ALIAS"
+                        if home_alias or away_alias
+                        else "NORMALIZED_EXACT"
+                    )
+                else:
+                    row = None
+                    kickoff_agrees = False
+                    time_valid = False
+                    scheduled = False
+                    home_alias = False
+                    away_alias = False
+                    identity_method = "UNMATCHED"
+                comparisons.append(
+                    {
+                        "competition_slug": slug,
+                        "competition_name": competition["name"],
+                        "matchday": matchday["matchday"],
+                        "date": expected["date"],
+                        "home": expected["home"],
+                        "away": expected["away"],
+                        "official_kickoff_local": expected["kickoff_local"],
+                        "official_kickoff_timezone": reference["timezone"],
+                        "official_kickoff_utc": expected_utc,
+                        "match_found_unique": unique,
+                        "provider_event_id": row["source_event_id"] if row else None,
+                        "provider_home": row["home_team"] if row else None,
+                        "provider_away": row["away_team"] if row else None,
+                        "home_alias_used": home_alias,
+                        "away_alias_used": away_alias,
+                        "identity_method": identity_method,
+                        "provider_kickoff_utc": row["kickoff_utc"] if row else None,
+                        "kickoff_agrees": kickoff_agrees,
+                        "time_valid_true": time_valid,
+                        "status_scheduled": scheduled,
+                    }
+                )
+
+    event_ids = [row["source_event_id"] for row in events]
+    duplicate_ids = sorted({value for value in event_ids if event_ids.count(value) > 1})
+    natural_keys = [
+        (
+            row["competition_slug"],
+            row["kickoff_utc"],
+            row["home_team_id"],
+            row["away_team_id"],
+        )
+        for row in events
+    ]
+    duplicate_natural_keys = sorted({key for key in natural_keys if natural_keys.count(key) > 1})
     matched_ids = {
         row["provider_event_id"] for row in comparisons if row["provider_event_id"] is not None
     }
     provider_only = [
         {
             "competition_slug": row["competition_slug"],
+            "matchday": row["matchday"],
+            "request_date": row["request_date"],
             "source_event_id": row["source_event_id"],
             "home": row["home_team"],
             "away": row["away_team"],
@@ -273,6 +294,38 @@ def audit_payloads(
     time_valid_count = sum(row["time_valid_true"] for row in comparisons)
     scheduled_count = sum(row["status_scheduled"] for row in comparisons)
     response_metadata = response_metadata or {}
+    coverage_by_competition = {}
+    coverage_by_matchday = {}
+    for competition in reference["competitions"]:
+        slug = competition["slug"]
+        official_count = sum(len(day["fixtures"]) for day in competition["matchdays"])
+        provider_count = sum(row["competition_slug"] == slug for row in events)
+        matched_count = sum(
+            row["competition_slug"] == slug and row["match_found_unique"] for row in comparisons
+        )
+        coverage_by_competition[slug] = {
+            "official": official_count,
+            "provider": provider_count,
+            "matched": matched_count,
+        }
+        for day in competition["matchdays"]:
+            key = f"{slug}|{day['date']}"
+            coverage_by_matchday[key] = {
+                "competition": competition["name"],
+                "matchday": day["matchday"],
+                "date": day["date"],
+                "official": len(day["fixtures"]),
+                "provider": sum(
+                    row["competition_slug"] == slug and row["request_date"] == day["date"]
+                    for row in events
+                ),
+                "matched": sum(
+                    row["competition_slug"] == slug
+                    and row["date"] == day["date"]
+                    and row["match_found_unique"]
+                    for row in comparisons
+                ),
+            }
     report_pass = (
         not errors
         and len(events) == expected_count
@@ -292,24 +345,29 @@ def audit_payloads(
             "source_id": SOURCE_ID,
             "candidate_competitions": LEAGUES,
             "team_aliases": TEAM_ALIASES,
-            "alias_policy": "Exact competition-scoped ESPN displayName-to-UEFA official name aliases only; no fuzzy matching or team-pair reversal.",
+            "alias_policy": "Exact competition-scoped ESPN displayName-to-UEFA official name aliases only; no fuzzy matching or home/away reversal.",
             "api_root": API_ROOT,
-            "request_count": len(response_metadata) if response_metadata else len(LEAGUES),
+            "request_count": len(response_metadata),
             "responses": response_metadata,
             "source_permissions": source_permission_snapshot(SOURCE_ID),
         },
         "official_reference": {
             "path": str(REFERENCE_PATH),
-            "date": reference["date"],
             "timezone": reference["timezone"],
             "competitions": [
                 {
                     "slug": item["slug"],
                     "name": item["name"],
-                    "matchday": item["matchday"],
-                    "fixture_count": len(item["fixtures"]),
                     "official_source_url": item["official_source_url"],
                     "published_date": item["published_date"],
+                    "matchdays": [
+                        {
+                            "matchday": day["matchday"],
+                            "date": day["date"],
+                            "fixture_count": len(day["fixtures"]),
+                        }
+                        for day in item["matchdays"]
+                    ],
                 }
                 for item in reference["competitions"]
             ],
@@ -330,17 +388,8 @@ def audit_payloads(
             "provider_only_events": len(provider_only),
             "duplicate_event_ids": len(duplicate_ids),
             "duplicate_natural_keys": len(duplicate_natural_keys),
-            "coverage_by_competition": {
-                competition["slug"]: {
-                    "official": len(competition["fixtures"]),
-                    "provider": sum(row["competition_slug"] == competition["slug"] for row in events),
-                    "matched": sum(
-                        row["competition_slug"] == competition["slug"] and row["match_found_unique"]
-                        for row in comparisons
-                    ),
-                }
-                for competition in reference["competitions"]
-            },
+            "coverage_by_competition": coverage_by_competition,
+            "coverage_by_matchday": coverage_by_matchday,
         },
         "comparisons": comparisons,
         "provider_only_events": provider_only,
@@ -352,9 +401,7 @@ def audit_payloads(
             "canonical_ingestion": False,
             "training_enabled": False,
             "prediction_enabled": False,
-            "reason": (
-                "Bounded official 36-fixture schedule comparison. Even a full pass qualifies only this matchday sample; broader rounds, seasons and lifecycle states require separate validation."
-            ),
+            "reason": "Four date-scoped official matchday samples; even a full pass qualifies only these 72 fixtures. Broader rounds, seasons and lifecycle states require separate validation.",
         },
     }
 
@@ -362,7 +409,7 @@ def audit_payloads(
 def render_markdown(report: dict) -> str:
     summary = report["summary"]
     lines = [
-        "# ESPN UEFA secondary competitions — official fixture probe",
+        "# ESPN UEFA secondary competitions — official fixture probes",
         "",
         f"- Retrieved: {report['retrieved_at_utc']}",
         f"- Official fixtures: {summary['official_fixtures_expected']}",
@@ -371,26 +418,21 @@ def render_markdown(report: dict) -> str:
         f"- UTC kickoffs: {summary['kickoff_utc_matches']}/{summary['official_fixtures_expected']}",
         f"- timeValid=true: {summary['time_valid_true']}/{summary['official_fixtures_expected']}",
         f"- Scheduled status: {summary['scheduled_status_matches']}/{summary['official_fixtures_expected']}",
+        f"- Explicit aliases: {summary['explicit_alias_matches']}; normalized exact: {summary['normalized_exact_matches']}",
         f"- Qualification: **{report['qualification']['status']}**",
         "",
-        "| Competition | Official | ESPN | Matched |",
-        "|---|---:|---:|---:|",
+        "| Competition | Matchday | Date | Official | ESPN | Matched |",
+        "|---|---:|---|---:|---:|---:|",
     ]
-    for slug, values in summary["coverage_by_competition"].items():
+    for key, values in summary["coverage_by_matchday"].items():
         lines.append(
-            f"| {slug} | {values['official']} | {values['provider']} | {values['matched']} |"
-        )
-    lines.extend(["", "## Fixture comparisons", "", "| Competition | Home | Away | Official UTC | ESPN UTC | Pair | Kickoff |", "|---|---|---|---|---|---:|---:|"])
-    for row in report["comparisons"]:
-        lines.append(
-            f"| {row['competition_slug']} | {row['home']} | {row['away']} | "
-            f"{row['official_kickoff_utc']} | {row['provider_kickoff_utc'] or '—'} | "
-            f"{row['match_found_unique']} | {row['kickoff_agrees']} |"
+            f"| {values['competition']} | {values['matchday']} | {values['date']} | "
+            f"{values['official']} | {values['provider']} | {values['matched']} |"
         )
     lines.extend(
         [
             "",
-            "No canonical ingestion, training or prediction is enabled. A pass is limited to the 36-fixture 10 December 2026 sample.",
+            "No canonical ingestion, training or prediction is enabled. A pass is limited to the four matchday samples.",
             "",
         ]
     )
@@ -403,12 +445,16 @@ def collect(output_dir: str | Path, reference_path: str | Path = REFERENCE_PATH)
     output.mkdir(parents=True, exist_ok=True)
     payloads = {}
     metadata = {}
-    for slug in LEAGUES:
-        payload, raw, response = _fetch(slug)
-        payloads[slug] = payload
-        metadata[slug] = response
-        filename = slug.replace(".", "_") + "_20261210.json"
-        (output / filename).write_bytes(raw)
+    for competition in reference["competitions"]:
+        slug = competition["slug"]
+        for matchday in competition["matchdays"]:
+            date_value = matchday["date"]
+            key = f"{slug}|{date_value}"
+            payload, raw, response = _fetch(slug, date_value)
+            payloads[key] = payload
+            metadata[key] = response
+            filename = f"{slug.replace('.', '_')}_{date_value.replace('-', '')}.json"
+            (output / filename).write_bytes(raw)
     report = audit_payloads(payloads, reference, metadata)
     (output / "report.json").write_text(
         json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
