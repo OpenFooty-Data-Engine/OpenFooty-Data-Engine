@@ -23,6 +23,51 @@ LEAGUES = {
     "uefa.europa.conf": "UEFA Conference League",
 }
 TIMEOUT_SECONDS = 25
+TEAM_ALIASES = {
+    "uefa.europa": {
+        "TSG Hoffenheim": "Hoffenheim",
+        "SK Sturm Graz": "Sturm Graz",
+        "Hapoel Be'er": "Hapoel Beer-Sheva",
+        "Jagiellonia Bialystok": "Jagiellonia",
+        "Celta Vigo": "Celta",
+        "Omonia Nicosia": "Omonia",
+        "Stade Rennais": "Rennes",
+        "Dinamo Zagreb": "GNK Dinamo",
+        "NK Celje": "Celje",
+        "AC Milan": "Milan",
+        "AFC Bournemouth": "Bournemouth",
+        "Bayer Leverkusen": "Leverkusen",
+        "Union St.-Gilloise": "Union SG",
+        "RB Salzburg": "Salzburg",
+        "Sparta Prague": "Sparta Praha",
+        "Lillestrom": "Lillestrøm",
+    },
+    "uefa.europa.conf": {
+        "CSU Craiova": "Universitatea Craiova",
+        "F.C. København": "Copenhagen",
+        "FC Lugano": "Lugano",
+        "Inter D'Escaldes": "Inter Escaldes",
+        "Iberia 1999": "Iberia Tbilisi",
+        "Red Star Belgrade": "Crvena Zvezda",
+        "FC Midtjylland": "Midtjylland",
+        "Riga FC": "Riga",
+        "SC Freiburg": "Freiburg",
+        "SK Brann": "Brann",
+        "AGF": "Aarhus",
+        "FC Twente": "Twente",
+        "Brighton & Hove Albion": "Brighton",
+        "AS Monaco": "Monaco",
+        "FC Thun": "Thun",
+        "KAA Gent": "Gent",
+        "FC Nordsjælland": "Nordsjælland",
+        "Heart of Midlothian": "Hearts",
+        "Borac Banja Luka": "Borac",
+        "Mjällby AIF": "Mjällby",
+        "Ajax Amsterdam": "Ajax",
+    },
+}
+
+
 USER_AGENT = "OpenFooty-Data-Engine/0.1 (+https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine)"
 
 
@@ -37,6 +82,11 @@ def _team_key(value: str) -> str:
     value = re.sub(r"[^a-z0-9]+", " ", value)
     value = re.sub(r"\b(?:[a-z]\s+)+[a-z]\b", lambda match: match.group(0).replace(" ", ""), value)
     return " ".join(value.split())
+
+
+def _canonical_team_key(value: str, league_slug: str) -> tuple[str, bool]:
+    alias = TEAM_ALIASES.get(league_slug, {}).get(value)
+    return _team_key(alias or value), alias is not None
 
 
 def _kickoff_utc(date_value: str, local_time: str, timezone_name: str) -> str:
@@ -154,7 +204,10 @@ def audit_payloads(
             )
             found = [
                 row for row in league_events
-                if (_team_key(row["home_team"]), _team_key(row["away_team"])) == expected_key
+                if (
+                    _canonical_team_key(row["home_team"], slug)[0],
+                    _canonical_team_key(row["away_team"], slug)[0],
+                ) == expected_key
             ]
             unique = len(found) == 1
             expected_utc = _kickoff_utc(
@@ -183,6 +236,17 @@ def audit_payloads(
                     "provider_event_id": found[0]["source_event_id"] if unique else None,
                     "provider_home": found[0]["home_team"] if unique else None,
                     "provider_away": found[0]["away_team"] if unique else None,
+                    "home_alias_used": _canonical_team_key(found[0]["home_team"], slug)[1] if unique else False,
+                    "away_alias_used": _canonical_team_key(found[0]["away_team"], slug)[1] if unique else False,
+                    "identity_method": (
+                        "EXPLICIT_COMPETITION_SCOPED_ALIAS"
+                        if unique and (
+                            _canonical_team_key(found[0]["home_team"], slug)[1]
+                            or _canonical_team_key(found[0]["away_team"], slug)[1]
+                        )
+                        else "NORMALIZED_EXACT"
+                        if unique else "UNMATCHED"
+                    ),
                     "provider_kickoff_utc": found[0]["kickoff_utc"] if unique else None,
                     "kickoff_agrees": kickoff_agrees,
                     "time_valid_true": time_valid,
@@ -227,6 +291,8 @@ def audit_payloads(
         "source": {
             "source_id": SOURCE_ID,
             "candidate_competitions": LEAGUES,
+            "team_aliases": TEAM_ALIASES,
+            "alias_policy": "Exact competition-scoped ESPN displayName-to-UEFA official name aliases only; no fuzzy matching or team-pair reversal.",
             "api_root": API_ROOT,
             "request_count": len(response_metadata) if response_metadata else len(LEAGUES),
             "responses": response_metadata,
@@ -255,6 +321,12 @@ def audit_payloads(
             "kickoff_utc_matches": kickoff_matches,
             "time_valid_true": time_valid_count,
             "scheduled_status_matches": scheduled_count,
+            "explicit_alias_matches": sum(
+                row["identity_method"] == "EXPLICIT_COMPETITION_SCOPED_ALIAS" for row in comparisons
+            ),
+            "normalized_exact_matches": sum(
+                row["identity_method"] == "NORMALIZED_EXACT" for row in comparisons
+            ),
             "provider_only_events": len(provider_only),
             "duplicate_event_ids": len(duplicate_ids),
             "duplicate_natural_keys": len(duplicate_natural_keys),
