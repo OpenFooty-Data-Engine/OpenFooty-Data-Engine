@@ -4380,13 +4380,14 @@
         "index_url": "https://www.xgtables.io/history/index.json",
         "public_docs": "https://www.xgtables.io/understat-data/",
         "attribution": "Credit Understat as the source of the historical xG and shot figures.",
-        "license": "No explicit reuse licence identified in reviewed documentation."
+        "license": "No explicit reuse licence identified in reviewed documentation.",
+        "status": "Public xGTables archive documentation identifies Understat as the upstream source; no explicit reuse licence was identified in the reviewed documentation."
       },
       "model_use": {
-        "training": "PERMITTED_PRIVATE_INTERNAL_USE_NOT_YET_QUALIFIED",
-        "evaluation": "PERMITTED_PRIVATE_INTERNAL_USE_NOT_YET_QUALIFIED",
-        "prediction": "PERMITTED_PRIVATE_INTERNAL_USE_NOT_YET_QUALIFIED",
-        "reason": "Public accessibility grants private internal use under the project policy, but this archive remains candidate-only until raw files, hashes, identity, chronology, missingness and official validation pass. Historical xG model must remain separate from 2026/27 Sportmonks xG."
+        "training": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "evaluation": "PERMITTED_INTERNAL_EVALUATION",
+        "prediction": "PERMITTED_PRIVATE_INTERNAL_USE",
+        "reason": "These values record private-use permission only under the project's public-access policy. The archive remains CANDIDATE_ONLY until raw files, hashes, identity, chronology, missingness and official validation pass. Model readiness remains false; historical Understat xG must remain separate from 2026/27 Sportmonks xG."
       },
       "next_evidence": [
         "Fetch the documented /history/index.json once under source-control gate and record HTTP status, raw bytes and SHA-256.",
