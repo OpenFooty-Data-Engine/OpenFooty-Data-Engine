@@ -35,6 +35,22 @@ Official publishers across the 10 competitions:
 
 Each alias record retains its provider-native team ID, provider name, provider event ID, target competition, exact UTC kickoff, official fixture index, official source URL and link to the supporting fixture audit. The expanded register has 60 verified event contexts, 138 provider observations and 185 unique provider-team aliases.
 
+
+## Manual candidate review
+
+The offline reconciliation candidate generator surfaced 68 possible cross-provider name-variant pairs. Comparing both provider event IDs against the 60 official event contexts gives:
+
+- **26 pairs** with the same official event context, across 21 unique fixtures. These are accepted only for the season-scoped alias register.
+- **42 pairs** still pending official event evidence:
+  - Bundesliga: 7
+  - Championship: 15
+  - La Liga: 6
+  - Ligue 1: 1
+  - Premier League: 12
+  - Serie A: 1
+
+The full pair-level classification, similarity signals, provider event IDs and official event references are in [the manual alias candidate review JSON](../data/identity/manual_alias_candidate_review_2026-11-26.json). No candidate was automatically linked or merged. The 42 pending pairs remain unlinked.
+
 ## Review rules
 
 - Scope is exactly 2026/27 and the listed competition/provider team IDs.
