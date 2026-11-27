@@ -79,6 +79,7 @@ def load_recent_target_fixtures(report_path: str | Path, *, max_fixtures: int = 
 
 
 def _walk_stat_entries(value: object, fields: Counter, team_ids: set[str]) -> int:
+    """Count source-native statistics in both legacy lists and nested periods/groups/items."""
     count = 0
     if isinstance(value, list):
         for item in value:
@@ -90,17 +91,72 @@ def _walk_stat_entries(value: object, fields: Counter, team_ids: set[str]) -> in
         team = value.get("team")
         if isinstance(team, dict) and team.get("id") is not None:
             team_ids.add(str(team["id"]))
-        if "value" in value and ("type" in value or "name" in value):
+
+        # DataSportsAPI's current response shape stores each metric on an item
+        # with provider-native key/name/kind and home/away value objects.
+        is_side_metric = (
+            ("home" in value or "away" in value)
+            and (value.get("key") is not None or value.get("name") is not None)
+        )
+        if is_side_metric:
+            metric_key = value.get("key") or value.get("name")
+            fields[str(metric_key)] += 1
+            count += 1
+        elif "value" in value and ("type" in value or "name" in value):
             kind = value.get("type", value.get("name"))
             if isinstance(kind, dict):
                 kind = kind.get("name", kind.get("id"))
             if kind is not None:
                 fields[str(kind)] += 1
                 count += 1
-        for key in ("data", "statistics", "stats", "items", "home", "away"):
+
+        for key in (
+            "data", "statistics", "stats", "periods", "groups",
+            "items", "home", "away",
+        ):
             if key in value:
                 count += _walk_stat_entries(value[key], fields, team_ids)
     return count
+
+
+def _extract_stat_observations(data: object) -> list[dict]:
+    """Preserve DataSportsAPI's native period/group/metric and home/away value structure."""
+    if not isinstance(data, dict):
+        return []
+    observations = []
+    periods = data.get("periods")
+    if not isinstance(periods, list):
+        return observations
+    for period in periods:
+        if not isinstance(period, dict):
+            continue
+        period_name = period.get("period")
+        groups = period.get("groups")
+        if not isinstance(groups, list):
+            continue
+        for group in groups:
+            if not isinstance(group, dict):
+                continue
+            items = group.get("items")
+            if not isinstance(items, list):
+                continue
+            for item in items:
+                if not isinstance(item, dict):
+                    continue
+                if "home" not in item and "away" not in item:
+                    continue
+                observations.append({
+                    "period": period_name,
+                    "group_key": group.get("key"),
+                    "group_name": group.get("name"),
+                    "metric_key": item.get("key"),
+                    "metric_name": item.get("name"),
+                    "kind": item.get("kind"),
+                    "higher_is": item.get("higherIs"),
+                    "home": item.get("home"),
+                    "away": item.get("away"),
+                })
+    return observations
 
 
 def collect_fixture_statistics(
@@ -142,6 +198,7 @@ def collect_fixture_statistics(
         "limitations": [
             "One latest finished fixture per competition is sampled from the qualification report's recent seven-day window.",
             "Provider statistics are not official validation; field definitions and source provenance remain separate.",
+            "Provider-native metric names, kinds, periods, home/away values and display strings are preserved; no official metric-definition validation is implied.",
             "No canonical ingestion, feature scoring, model activation, training or prediction is performed.",
         ],
     }
@@ -206,13 +263,23 @@ def collect_fixture_statistics(
         meta = payload.get("meta") if isinstance(payload, dict) else {}
         fields, team_ids = Counter(), set()
         stat_rows = _walk_stat_entries(data, fields, team_ids)
+        statistic_observations = _extract_stat_observations(data)
+        period_count = len(data.get("periods", [])) if isinstance(data, dict) and isinstance(data.get("periods"), list) else 0
+        group_count = sum(
+            len(period.get("groups", []))
+            for period in data.get("periods", [])
+            if isinstance(period, dict) and isinstance(period.get("groups"), list)
+        ) if isinstance(data, dict) and isinstance(data.get("periods"), list) else 0
         report["fixture_statistics"].append({
             **fixture,
             "status": "OBSERVED" if stat_rows else "NO_STATISTIC_ENTRIES",
             "data_items": len(data) if isinstance(data, list) else (1 if data is not None else 0),
+            "periods_observed": period_count,
+            "statistic_groups_observed": group_count,
             "statistic_entries": stat_rows,
             "unique_statistic_fields": len(fields),
             "statistic_field_counts": dict(sorted(fields.items())),
+            "statistic_observations": statistic_observations,
             "team_ids_in_statistics": sorted(team_ids),
             "source": (meta or {}).get("source"),
         })
