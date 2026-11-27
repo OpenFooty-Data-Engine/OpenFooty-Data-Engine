@@ -14,7 +14,7 @@ This is an operational project review, not legal advice. It separates public dis
 |---|---|---|---|---|---|---|
 | DataSportsAPI | Quarantine only | Assessment required | Held | Assessment required | Held | Not established |
 | Highlightly | Quarantine only pending free-plan review | Assessment required | Assessment required | Assessment required | Assessment required | Not established |
-| football-data.org | Quarantine only | Assessment required | Held | Assessment required | Held | Not established |
+| football-data.org | Quarantine only | Bounded quarantine collection for one registered app, attribution and cancellation purge | Held | Held | Held | Not established |\n| Football Charts free API | Quarantine only | Bounded personal/research quarantine collection | Held | Held | Held | Not established |
 
 ### DataSportsAPI
 
@@ -47,7 +47,7 @@ The published [registration terms](https://www.football-data.org/client/register
 - Section 9.1 says that after cancellation the customer may not reference API-derived football data on their own site or service.
 - The reviewed terms do not clearly grant independent public dataset redistribution, durable archival after cancellation or model-training rights.
 
-**Required gate:** confirm current terms and application scope; keep keys in secret storage; implement attribution; clarify retention and downstream use before canonical ingestion.
+**Limited permission:** bounded quarantine collection/retention is allowed only for the single registered application while the account is active, with visible attribution and cancellation-time purge. Canonical ingestion, analytics, training, prediction and redistribution remain held.
 
 ## Upstream lineage
 
@@ -74,3 +74,15 @@ I have not silently corrected or treated these phrases as permission. The conser
 2. Resolve the revised guideline's status definitions and approval contradictions.
 3. If the user authorizes provider contact, request written, activity-specific clarification; no provider contact has been made.
 4. Continue offline validation, provenance checks and official-source comparisons without promoting sources.
+
+### Football Charts free REST API
+
+The source register records a free tier limited to personal/research use; public apps/sites/bots/channels used by other people require a commercial plan. The documented no-key limit is 25 requests/day/IP and 20/minute; the project's collector is capped at 15 sequential requests/day with four-second spacing and stops on 429 without retry. The fixture payload has no confirmed timezone/kickoff_utc, and provider model_predictions are not imported into model features.
+
+**Limited permission:** bounded quarantine collection/retention for private personal research only. No public deployment, canonical ingestion, model use, redistribution or commercial use is approved.
+
+Evidence: [Developer documentation](https://www.football-charts.com/developers), [OpenAPI](https://api.football-charts.com/api/v1/openapi.json), [API league catalogue](https://api.football-charts.com/api/v1/leagues/).
+
+## Runtime enforcement
+
+The accompanying source-control change removes the public-access blanket bypass. `public_access_evidence` supports discovery only. The `qualification` operation now requires the separate `quarantine_collection` permission; `quarantine_retention` is only for already-collected local records. DataSportsAPI and Highlightly are blocked from new quarantine collection; football-data.org and Football Charts may perform only their bounded, source-specific quarantine collection. Canonical ingestion and downstream/model activities remain blocked.
