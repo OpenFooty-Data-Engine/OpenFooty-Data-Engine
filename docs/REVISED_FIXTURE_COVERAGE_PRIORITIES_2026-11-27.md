@@ -112,3 +112,23 @@ This update supersedes the earlier Layer 6–8 status and priority ordering abov
 7. **Keep prediction gated.** No prediction-ready feature record is established. Preserve the agreed model weights and ten-match 60/40 recency split; no imputation, silent history-window extension, missing-component weight renormalization, training or prediction.
 
 No source promotion, canonical ingestion, training or prediction activation follows from these samples.
+
+
+## Superseding standings validation update — 27 November 2026, 08:15 UTC
+
+Merged PR [#808](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/808) adds a 52-row DataSportsAPI standings comparison across three more competitions:
+
+- 2. Bundesliga: **18/18 exact**.
+- LaLiga Hypermotion: **19/22 exact**; three rows remain conflicts (Albacete BP, R. Sociedad B rank only, and AD Ceuta FC).
+- UEFA Conference League: **12/12 exact** for the 12 positions visible in the official table snapshot; the other 24 rows were not compared.
+
+The official table pages did not expose exact as-of timestamps. The direct Bundesliga 2 page rendering was stale, so the current official search-indexed table snapshot was used. The three LaLiga Hypermotion conflicts are preserved without correction pending timestamped adjudication. The machine-readable evidence is in `data/verification/datasportsapi_standings_official_expansion_2026-11-27.json`.
+
+This expands Layer 6 evidence beyond the 42 same-day official comparisons recorded in PR #801. Keep the two evidence sets separate because the newer 52-row comparison does not have publisher-exposed as-of timestamps. The 27 November feature snapshot still has no source-published standings as-of timestamp.
+
+### Revised Layer 6 follow-up
+
+1. Obtain timestamped official table evidence for the three LaLiga Hypermotion conflicts; do not resolve them by provider preference or by silently overwriting raw rows.
+2. Extend official comparisons to the remaining current-season tables, especially Championship, Ligue 1, Serie B, Scottish Premiership and Saudi Pro League.
+3. Expand UEFA competition table validation beyond the 12 Conference League positions currently visible in the official snapshot.
+4. Preserve the distinction between table-row arithmetic consistency, official row agreement, source freshness and provider upstream independence.
