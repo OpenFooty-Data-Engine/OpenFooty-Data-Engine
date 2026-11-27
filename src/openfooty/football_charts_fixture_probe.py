@@ -83,6 +83,28 @@ def _response_meta(
     }
 
 
+def _derive_kickoff_utc(match_date_value: Any, time_value: Any) -> str | None:
+    """Derive UTC only under Football Charts' documented API-wide UTC contract.
+
+    The original source fields remain untouched in the raw payload. This normalized
+    value is an interpretation of the provider's published contract, not a
+    provider-supplied kickoff_utc field.
+    """
+    if not isinstance(match_date_value, str) or not isinstance(time_value, str):
+        return None
+    try:
+        match_day = date.fromisoformat(match_date_value)
+        if len(time_value) == 5:
+            match_time = datetime.strptime(time_value, "%H:%M").time()
+        elif len(time_value) == 8:
+            match_time = datetime.strptime(time_value, "%H:%M:%S").time()
+        else:
+            return None
+    except ValueError:
+        return None
+    return datetime.combine(match_day, match_time, tzinfo=timezone.utc).isoformat().replace("+00:00", "Z")
+
+
 def _match_summary(
     match: dict[str, Any],
     *,
@@ -105,6 +127,7 @@ def _match_summary(
     home = match.get("home_team")
     away = match.get("away_team")
     time_value = match.get("time")
+    derived_kickoff_utc = _derive_kickoff_utc(match_date_value, time_value)
     key = (
         str(slug).strip()
         if isinstance(slug, str) and slug.strip()
@@ -132,6 +155,7 @@ def _match_summary(
         "away_team_present": isinstance(away, str) and bool(away.strip()),
         "time_present": isinstance(time_value, str) and bool(time_value.strip()),
         "kickoff_utc_present": bool(match.get("kickoff_utc")),
+        "kickoff_utc_derived_from_documented_contract": derived_kickoff_utc,
         "model_predictions_present": bool(match.get("model_predictions")),
         "missing_fields": missing_fields,
     }
@@ -222,6 +246,7 @@ def probe_fixtures(
     within_7_days = 0
     within_30_days = 0
     kickoff_utc_present = 0
+    kickoff_utc_derived_count = 0
     model_predictions_present = 0
     global_missing_fields: Counter[str] = Counter()
     per_day_counts: Counter[str] = Counter()
@@ -340,6 +365,7 @@ def probe_fixtures(
         league_within_30 = 0
         league_scheduled = 0
         league_kickoff_utc = 0
+        league_kickoff_utc_derived = 0
         league_predictions = 0
         league_missing_fields: Counter[str] = Counter()
         league_keys: set[str] = set()
@@ -369,6 +395,9 @@ def probe_fixtures(
             if summary["kickoff_utc_present"]:
                 league_kickoff_utc += 1
                 kickoff_utc_present += 1
+            if summary["kickoff_utc_derived_from_documented_contract"]:
+                league_kickoff_utc_derived += 1
+                kickoff_utc_derived_count += 1
             if summary["model_predictions_present"]:
                 league_predictions += 1
                 model_predictions_present += 1
@@ -402,9 +431,12 @@ def probe_fixtures(
             "duplicate_fixture_rows": league_duplicate_rows,
             "missing_field_counts": dict(sorted(league_missing_fields.items())),
             "kickoff_utc_present_count": league_kickoff_utc,
+            "kickoff_utc_derived_from_documented_contract_count": league_kickoff_utc_derived,
+            "timezone_contract": "DOCUMENTED_UTC",
+            "timezone_empirical_validation": "PENDING_CROSS_COMPETITION_CHECKS",
             "model_predictions_present_count": league_predictions,
             "provider_model_predictions_used": False,
-            "timezone_unresolved": True,
+            "timezone_unresolved": False,
             "source_url": payload.get("source_url"),
             "attribution": payload.get("attribution"),
             "response": meta,
@@ -474,7 +506,7 @@ def probe_fixtures(
             "from_source_calendar_date": retrieval_date.isoformat(),
             "through_source_calendar_date": date_end.isoformat(),
             "days_in_window": 7,
-            "timezone": "UNKNOWN; source match_date/time are retained without UTC conversion.",
+            "timezone": "UTC per provider OpenAPI contract; original match_date/time values remain preserved.",
         },
         "summary": {
             "league_count_requested": len(leagues),
@@ -492,6 +524,8 @@ def probe_fixtures(
             "peak_single_day_count": peak_single_day_count,
             "kickoff_utc_present_count": kickoff_utc_present,
             "kickoff_utc_missing_count": total_fixtures - kickoff_utc_present,
+            "kickoff_utc_derived_from_documented_contract_count": kickoff_utc_derived_count,
+            "kickoff_utc_derived_unavailable_count": total_fixtures - kickoff_utc_derived_count,
             "model_predictions_present_count": model_predictions_present,
             "provider_model_predictions_used": False,
             "missing_field_counts": dict(sorted(global_missing_fields.items())),
@@ -504,10 +538,13 @@ def probe_fixtures(
             "training_enabled": False,
             "prediction_enabled": False,
             "timezone_verified": False,
+            "timezone_contract_documented": True,
+            "timezone_empirically_verified_for_all_rows": False,
             "provider_model_predictions_used": False,
             "reason": (
-                "Candidate fixture discovery only. The endpoint does not provide a verified kickoff UTC/timezone; "
-                "the source covers 15 domestic targets but not five cup/international targets. Provider model "
+                "Candidate fixture discovery only. The provider OpenAPI documents API dates and times as UTC; "
+                "cross-competition and date-boundary empirical checks remain incomplete. The source covers 15 "
+                "domestic targets but not five cup/international targets. Provider model "
                 "probabilities are excluded. Official schedule reconciliation and lifecycle/freshness checks are "
                 "required before any canonical fixture use."
             ),
@@ -515,7 +552,7 @@ def probe_fixtures(
         "known_limits": [
             "No-key API allowance is 25 requests/day per IP and 20/minute; this collector uses at most 15 calls with four-second spacing and no retries.",
             "The 25/day limit is per shared IP; other callers may reduce available headroom.",
-            "The fixture payload exposes match_date and time but no verified timezone or kickoff_utc; do not derive UTC.",
+            "The fixture payload exposes match_date and time but no provider-supplied kickoff_utc; normalized UTC is derived only under the documented API-wide UTC contract, while original values are preserved.",
             "The provider refreshes daily and does not provide live scores.",
             "The free tier is personal/research only; a public app/site/bot/channel requires the commercial plan.",
             "No player data or free per-match xG/shots/passes/possession/cards are provided.",
@@ -542,7 +579,8 @@ def render_markdown(report: dict[str, Any]) -> str:
         f"- Dates with published fixtures in the seven-date window: {sum(count > 0 for count in summary['per_day_counts_next_7'].values())}/7",
         f"- Scheduled fixtures: {summary['scheduled_fixtures']}",
         f"- Duplicate fixture rows: {summary['duplicate_fixture_rows']}",
-        f"- Kickoff UTC present: {summary['kickoff_utc_present_count']}",
+        f"- Provider-supplied kickoff_utc present: {summary['kickoff_utc_present_count']}",
+        f"- Kickoff UTC derived under documented contract: {summary['kickoff_utc_derived_from_documented_contract_count']}",
         f"- Provider model predictions present (not used): {summary['model_predictions_present_count']}",
         "",
         "## Per-competition results",
@@ -563,7 +601,7 @@ def render_markdown(report: dict[str, Any]) -> str:
             "",
             "## Quality and operating boundary",
             "",
-            "- Source date/time are retained as supplied; timezone is unknown and no UTC conversion is made.",
+            "- Source match_date/time are retained unchanged; normalized kickoff UTC is derived under the provider's published UTC contract. Cross-competition empirical checks remain pending.",
             "- Provider model probabilities are not imported.",
             "- This is private quarantine collection only; no canonical ingestion, training or prediction.",
             "- The free tier is personal/research only, not for public apps/sites/bots/channels.",
