@@ -15,6 +15,8 @@ def test_source_activity_matrix_keeps_rights_and_lineage_separate():
     assert matrix["decision_summary"]["providers_approved_for_canonical_ingestion"] == 0
     assert matrix["decision_summary"]["providers_approved_for_model_training_or_prediction"] == 0
     assert matrix["decision_summary"]["provider_api_calls_made_during_review"] == 0
+    assert matrix["global_decisions"]["additional_manual_provider_api_calls_now"] is False
+    assert matrix["global_decisions"]["scheduled_provider_workflow"] == "UNCHANGED_PENDING_USER_DECISION"
     assert len(matrix["policy_basis"]["unresolved_text_ambiguities"]) >= 5
     for source in matrix["sources"]:
         assert source["existing_observations"].startswith("QUARANTINE_ONLY")
