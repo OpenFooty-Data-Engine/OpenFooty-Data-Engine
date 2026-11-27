@@ -37,3 +37,20 @@ def test_feature_data_quality_contracts_preserve_model_and_missingness_rules():
     assert round(sum(weights["tactical_components"].values()), 2) == 0.30
     assert spec["model_contract"]["missing_component_policy"].startswith("NOT_READY")
     assert all(value.startswith("NOT_COMPLETE") for value in spec["layer_acceptance"].values())
+
+
+def test_public_accessibility_blanket_private_use_is_not_a_quality_gate():
+    root = Path(__file__).parents[1]
+    spec = json.loads(
+        (root / "data/feature_data_quality_contracts_2026-11-27.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    controls = spec["common_controls"]
+    assert controls["public_accessibility_is_blanket_private_use_permission"] is True
+    assert controls["source_activity_metadata_is_informational"] is True
+    assert controls["source_switches_gate_new_network_retrieval_only"] is True
+    assert controls["require_activity_specific_rights_for_collection"] is False
+    assert controls["require_downstream_use_approval_for_model_features"] is False
+    assert "Public accessibility supplies blanket permission" in spec["gates"]["private_use_permission"]
+    assert "record-level" in spec["gates"]["model_feature_use"]
