@@ -266,3 +266,8 @@ The initial top-11 Premier League standings check has been expanded using the sa
 ## Layer 7 addendum — official FPL match totals, 27 November 2026
 
 The official Fantasy Premier League match-detail page independently cross-checks two additional Newcastle United–Arsenal match totals against DataSportsAPI: six yellow cards and three goalkeeper saves. These are total-only comparisons; home/away allocation is not inferred from the player list. The addendum remains separate from the prior scalar denominator until a consolidated de-duplicated audit is prepared. See [audit](verification/DATASPORTSAPI_NEWCASTLE_ARSENAL_FPL_STATISTICS_ADDENDUM_2026-11-27.md).
+
+
+## Layer 7 — St. Pauli/Bochum official card audit, 27 November 2026
+
+The official Bundesliga timeline lists five yellow cards for St. Pauli–Bochum. The DataSportsAPI match total is five, but team split differs: provider 3–2 vs official 4–1. Record one exact match-total value and two team-split conflicts; do not overwrite the raw values. Official Bundesliga xGoals and provider expectedGoals are not treated as comparable without methodology evidence. See [audit](verification/DATASPORTSAPI_ST_PAULI_BOCHUM_YELLOW_CARD_AUDIT_2026-11-27.md).
