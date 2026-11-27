@@ -256,3 +256,8 @@ No source promotion, canonical ingestion, feature activation, training, predicti
 ## Additional Layer 6 evidence — Premier League partial table, 27 November 2026
 
 A bounded official Premier League Matchweek 11 table excerpt exposes positions 1–11 and position/played/goal-difference/points. DataSportsAPI matches all 11 positions and 44 scalar values. Positions 12–20 and wins/draws/losses/goals-for/goals-against were not compared; the official page has no exact as-of timestamp. This is a partial, undated official comparison only, not full-table or timestamp-locked certification. See [audit](verification/DATASPORTSAPI_PREMIER_LEAGUE_STANDINGS_PARTIAL_2026-11-27.md).
+
+
+## Superseding Layer 6 Premier League evidence — 27 November 2026
+
+The initial top-11 Premier League standings check has been expanded using the same official Matchweek 11 reporting page, which exposes all 20 rows. The DataSportsAPI table matches 20/20 positions and 80/80 values across position, played, goal difference and points. The official page does not expose an exact as-of timestamp, and W/D/L and GF/GA were not visible in the excerpt. This is a full-table field-limited comparison, not a timestamp-locked certification. See [full audit](verification/DATASPORTSAPI_PREMIER_LEAGUE_STANDINGS_FULL_2026-11-27.md).
