@@ -85,3 +85,12 @@ The retained 11footy EPL archive contains 480 played matches across the current 
 - The DataSportsAPI feature snapshot pilot is capped at 40 calls/day. Its first run stopped after one HTTP 400 from a reversed league-ID mapping; PR 796 contains the correction. No feature snapshot data is claimed until its corrected artifact is reviewed.
 
 The full report and machine-readable audit are in FEATURE_LAYERS_6_8_COVERAGE_AUDIT_2026-11-27.md and data/verification/feature_layers_6_8_coverage_audit_2026-11-27.json.
+
+
+## DataSportsAPI standings and squad observations — 27 November 2026
+
+The corrected feature snapshot run (45955383797) completed 40 requests: 13 season lookups, 13 current-season standings tables and 14 sampled team squads. All 13 standings responses were HTTP 200 and provider-labelled upstream. Current table row counts ranged from 12 to 36 teams. Official same-day comparison: Bundesliga 18/18 and Serie A 20/20 exact; LaLiga top four 4/4 exact. Full details are in DATASPORTSAPI_STANDINGS_OFFICIAL_AUDIT_2026-11-27.md.
+
+The 14 sampled squads contained 403 players, 34 listed injuries (29 out, 5 dayToDay) and one suspension entry. All 34 injury records had updatedAt and expectedReturn fields; three updatedAt values were older than 30 days. The suspension's until date is 27 November, so its active state beyond that date is not inferred. These snapshots are not full team coverage and do not create a player-to-team impact score.
+
+The DataSportsAPI fixture-statistics collector selected 11 recent completed fixtures from the qualification artifact but its first workflow run skipped due to missing environment-key loading; zero provider requests were sent. PR 800 fixes this. No Layer 7 fixture-statistics observations are claimed until the corrected run is inspected.

@@ -36,7 +36,15 @@
 
 ## DataSportsAPI feature-snapshot pilot
 
-The first run (GitHub Actions run 45954871259) stopped after one HTTP 400 because the collector reversed the numeric league-ID/name mapping. It made no retry and sent no standings or squad requests. The raw error and hash are preserved in artifact 15178242269. PR 796 corrects the mapping and adds a regression test. The corrected run remains capped at 40 calls; combined with the fixture collector's 45-call cap, the conservative local daily budget is 85.
+The first run (45954871259) stopped after one HTTP 400 because the collector reversed the numeric league-ID/name mapping. PR 796 corrected the mapping. The corrected run (45955383797) completed 40 calls: 13 season lookups, 13 standings snapshots and 14 squad snapshots. It observed 403 players, 34 listed injuries (29 out, 5 dayToDay) and one suspension entry. Injury updatedAt ages: 17 within 7 days, 11 within 8–14 days, 3 within 15–30 days and 3 over 30 days. No rate-limit quota headers were returned. The sample is one team per competition, not full squad coverage.
+
+## Official standings validation
+
+The 27 November DataSportsAPI standings snapshot was compared with official tables. Bundesliga matched 18/18 rows and Serie A 20/20 rows exactly across position, played, W/D/L, goals for/against, goal difference and points. LaLiga's current official page matched the top four rows (4/4); a full 20-row page crawled three days earlier also matched but is excluded from the same-day denominator. Same-day total: 42/42 exact, zero conflicts. See DATASPORTSAPI_STANDINGS_OFFICIAL_AUDIT_2026-11-27.md.
+
+## Fixture statistics status
+
+The first statistics workflow downloaded the qualification artifact and selected 11 recent finished fixtures across 11 competitions, but skipped because the collector did not load DATASPORTSAPI_API_KEY from the environment. It sent zero provider requests. PR 800 fixes this and adds an environment-key regression test. No statistics observations are claimed yet.
 
 ## Decisions
 
