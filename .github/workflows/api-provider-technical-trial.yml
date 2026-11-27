@@ -31,17 +31,18 @@ jobs:
       - name: Compile provider client and qualification runner
         run: python -m compileall -q src/openfooty/provider_api_trials.py scripts/qualify_api_trials.py
       - name: Run bounded provider trial
+        if: github.event_name == 'workflow_dispatch'
         env:
           API_NINJAS_API_KEY: ${{ secrets.API_NINJAS_API_KEY }}
           API_FOOTBALL_API_KEY: ${{ secrets.API_FOOTBALL_API_KEY }}
         run: |
-          args=(--providers api_football)
+          args=()
           if [ -n "${{ inputs.match_date }}" ]; then
             args+=(--date "${{ inputs.match_date }}")
           fi
           python scripts/qualify_api_trials.py "${args[@]}"
       - name: Upload sanitized qualification report
-        if: always()
+        if: always() && github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v4
         with:
           name: api-provider-trial-${{ github.run_id }}
