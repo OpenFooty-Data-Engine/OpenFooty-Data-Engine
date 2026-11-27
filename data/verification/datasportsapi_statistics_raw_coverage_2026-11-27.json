@@ -1,0 +1,647 @@
+{
+  "schema_version": 1,
+  "audit_id": "datasportsapi-statistics-raw-coverage-2026-11-27",
+  "generated_at_utc": "2026-11-27T07:12:58.669566Z",
+  "decision": "PASS_RAW_SCHEMA_AND_COVERAGE_ACCOUNTING_ONLY",
+  "source_artifact": {
+    "workflow_run_id": 45956895120,
+    "artifact_id": 15178948035,
+    "artifact_sha256": "sha256:ab82c084cabbb1930b29e19f0c7481c6223fe60c7c3f2ab885357d0b3b7eba",
+    "qualification_run_id": 45939359065,
+    "qualification_artifact_id": 15172465291
+  },
+  "summary": {
+    "fixtures": 11,
+    "competitions": 11,
+    "http_200_responses": 11,
+    "raw_payload_hashes_verified": 11,
+    "periods_per_fixture": [
+      "all",
+      "period1",
+      "period2"
+    ],
+    "groups_per_fixture": 21,
+    "metric_items": 1433,
+    "unique_metric_keys": 50,
+    "home_values_present": 1433,
+    "away_values_present": 1433,
+    "fixtures_with_metric_entries": 11
+  },
+  "fixture_rows": [
+    {
+      "competition": "2. Bundesliga",
+      "provider_event_id": "1059328",
+      "home_team": "FC St. Pauli",
+      "away_team": "VfL Bochum 1848",
+      "kickoff_utc": "2026-11-21T19:30:00Z",
+      "retrieved_at_utc": "2026-11-27T07:12:59.560845Z",
+      "raw_file": "raw/fixture_statistics_1059328.raw",
+      "sha256": "77633ad606a171b4a8fa37ad9b57359dab035b198201e32ef2c738e47fb16b2b",
+      "metric_items": 135,
+      "unique_metric_keys": 47,
+      "periods": [
+        "all",
+        "period1",
+        "period2"
+      ],
+      "groups": 21,
+      "home_values_present": 135,
+      "away_values_present": 135,
+      "http_status": 200,
+      "raw_hash_verified": true
+    },
+    {
+      "competition": "Bundesliga",
+      "provider_event_id": "236438",
+      "home_team": "FC Schalke 04",
+      "away_team": "VfB Stuttgart",
+      "kickoff_utc": "2026-11-21T17:30:00Z",
+      "retrieved_at_utc": "2026-11-27T07:13:05.620113Z",
+      "raw_file": "raw/fixture_statistics_236438.raw",
+      "sha256": "ae352710e1886908424daf65cbaf22c4eb67d906c93c5cd436381e31dbfdf191",
+      "metric_items": 129,
+      "unique_metric_keys": 45,
+      "periods": [
+        "all",
+        "period1",
+        "period2"
+      ],
+      "groups": 21,
+      "home_values_present": 129,
+      "away_values_present": 129,
+      "http_status": 200,
+      "raw_hash_verified": true
+    },
+    {
+      "competition": "Championship",
+      "provider_event_id": "1064958",
+      "home_team": "Bolton Wanderers",
+      "away_team": "Portsmouth",
+      "kickoff_utc": "2026-11-21T15:00:00Z",
+      "retrieved_at_utc": "2026-11-27T07:13:11.371608Z",
+      "raw_file": "raw/fixture_statistics_1064958.raw",
+      "sha256": "b20265db4dfd0767b48d203181e4b479cd4c5bf0582b7610b35d58c1fe6a8995",
+      "metric_items": 129,
+      "unique_metric_keys": 45,
+      "periods": [
+        "all",
+        "period1",
+        "period2"
+      ],
+      "groups": 21,
+      "home_values_present": 129,
+      "away_values_present": 129,
+      "http_status": 200,
+      "raw_hash_verified": true
+    },
+    {
+      "competition": "La Liga",
+      "provider_event_id": "237089",
+      "home_team": "Real Madrid",
+      "away_team": "Celta Vigo",
+      "kickoff_utc": "2026-11-21T20:00:00Z",
+      "retrieved_at_utc": "2026-11-27T07:13:17.340640Z",
+      "raw_file": "raw/fixture_statistics_237089.raw",
+      "sha256": "0d37c7973eb6f96d8cc3277ba3adba25b3bdea48a9c58743f76bdf70aeb486f0",
+      "metric_items": 128,
+      "unique_metric_keys": 44,
+      "periods": [
+        "all",
+        "period1",
+        "period2"
+      ],
+      "groups": 21,
+      "home_values_present": 128,
+      "away_values_present": 128,
+      "http_status": 200,
+      "raw_hash_verified": true
+    },
+    {
+      "competition": "Ligue 1",
+      "provider_event_id": "237551",
+      "home_team": "RC Lens",
+      "away_team": "Toulouse",
+      "kickoff_utc": "2026-11-21T19:45:00Z",
+      "retrieved_at_utc": "2026-11-27T07:13:23.677274Z",
+      "raw_file": "raw/fixture_statistics_237551.raw",
+      "sha256": "a0f8a6b2742534ca840571fd2e4bec2d167d48594698afb8d4f87d152d1c4bbc",
+      "metric_items": 133,
+      "unique_metric_keys": 47,
+      "periods": [
+        "all",
+        "period1",
+        "period2"
+      ],
+      "groups": 21,
+      "home_values_present": 133,
+      "away_values_present": 133,
+      "http_status": 200,
+      "raw_hash_verified": true
+    },
+    {
+      "competition": "Premier League",
+      "provider_event_id": "201329",
+      "home_team": "Newcastle United",
+      "away_team": "Arsenal",
+      "kickoff_utc": "2026-11-21T17:30:00Z",
+      "retrieved_at_utc": "2026-11-27T07:13:29.550275Z",
+      "raw_file": "raw/fixture_statistics_201329.raw",
+      "sha256": "01add73f6c99aee97f677259b77d7a012da9ad8e7d921e58cd77145709dd05e9",
+      "metric_items": 140,
+      "unique_metric_keys": 48,
+      "periods": [
+        "all",
+        "period1",
+        "period2"
+      ],
+      "groups": 21,
+      "home_values_present": 140,
+      "away_values_present": 140,
+      "http_status": 200,
+      "raw_hash_verified": true
+    },
+    {
+      "competition": "Premiership",
+      "provider_event_id": "657936",
+      "home_team": "Motherwell",
+      "away_team": "Rangers",
+      "kickoff_utc": "2026-11-21T20:00:00Z",
+      "retrieved_at_utc": "2026-11-27T07:13:35.736246Z",
+      "raw_file": "raw/fixture_statistics_657936.raw",
+      "sha256": "180f503306a56b323d8589e3ab72146e21262750103e9b5f58dbf314f6d68f7c",
+      "metric_items": 129,
+      "unique_metric_keys": 45,
+      "periods": [
+        "all",
+        "period1",
+        "period2"
+      ],
+      "groups": 21,
+      "home_values_present": 129,
+      "away_values_present": 129,
+      "http_status": 200,
+      "raw_hash_verified": true
+    },
+    {
+      "competition": "Saudi Pro League",
+      "provider_event_id": "1085943",
+      "home_team": "Al-Ahli",
+      "away_team": "Al-Nassr",
+      "kickoff_utc": "2026-11-20T17:30:00Z",
+      "retrieved_at_utc": "2026-11-27T07:13:41.750067Z",
+      "raw_file": "raw/fixture_statistics_1085943.raw",
+      "sha256": "e594a639433747da52448b9e14b933fa545aecbc9241df683f17a6ff43212beb",
+      "metric_items": 134,
+      "unique_metric_keys": 46,
+      "periods": [
+        "all",
+        "period1",
+        "period2"
+      ],
+      "groups": 21,
+      "home_values_present": 134,
+      "away_values_present": 134,
+      "http_status": 200,
+      "raw_hash_verified": true
+    },
+    {
+      "competition": "Segunda División",
+      "provider_event_id": "1065000",
+      "home_team": "CD Tenerife",
+      "away_team": "Mallorca",
+      "kickoff_utc": "2026-11-21T20:00:00Z",
+      "retrieved_at_utc": "2026-11-27T07:13:48.066316Z",
+      "raw_file": "raw/fixture_statistics_1065000.raw",
+      "sha256": "55750fedfb1f842f863db25e89924c4b73e13c6d5b3ad57fa8e22149de2c6150",
+      "metric_items": 118,
+      "unique_metric_keys": 40,
+      "periods": [
+        "all",
+        "period1",
+        "period2"
+      ],
+      "groups": 21,
+      "home_values_present": 118,
+      "away_values_present": 118,
+      "http_status": 200,
+      "raw_hash_verified": true
+    },
+    {
+      "competition": "Serie A",
+      "provider_event_id": "236699",
+      "home_team": "SSC Napoli",
+      "away_team": "Torino",
+      "kickoff_utc": "2026-11-21T19:45:00Z",
+      "retrieved_at_utc": "2026-11-27T07:13:53.968965Z",
+      "raw_file": "raw/fixture_statistics_236699.raw",
+      "sha256": "f6bfea1878659ca7f552c96f0b327b1ed594e5eaa478f4ae316c2a6aa8e0fd14",
+      "metric_items": 133,
+      "unique_metric_keys": 47,
+      "periods": [
+        "all",
+        "period1",
+        "period2"
+      ],
+      "groups": 21,
+      "home_values_present": 133,
+      "away_values_present": 133,
+      "http_status": 200,
+      "raw_hash_verified": true
+    },
+    {
+      "competition": "Serie B",
+      "provider_event_id": "1065024",
+      "home_team": "Empoli",
+      "away_team": "Pisa",
+      "kickoff_utc": "2026-11-21T18:30:00Z",
+      "retrieved_at_utc": "2026-11-27T07:14:00.186499Z",
+      "raw_file": "raw/fixture_statistics_1065024.raw",
+      "sha256": "eea88c0846879ec32ee7713fa058a269fffa507422a29992756dcb249bb5569f",
+      "metric_items": 125,
+      "unique_metric_keys": 43,
+      "periods": [
+        "all",
+        "period1",
+        "period2"
+      ],
+      "groups": 21,
+      "home_values_present": 125,
+      "away_values_present": 125,
+      "http_status": 200,
+      "raw_hash_verified": true
+    }
+  ],
+  "field_coverage": [
+    {
+      "key": "accurateCrosses",
+      "name": "Crosses",
+      "kind": "ratio",
+      "fixtures_present": 11,
+      "fixtures_total": 11
+    },
+    {
+      "key": "accurateLongBalls",
+      "name": "Long balls",
+      "kind": "ratio",
+      "fixtures_present": 11,
+      "fixtures_total": 11
+    },
+    {
+      "key": "accuratePasses",
+      "name": "Accurate passes",
+      "kind": "value",
+      "fixtures_present": 11,
+      "fixtures_total": 11
+    },
+    {
+      "key": "accurateThroughBalls",
+      "name": "Through balls",
+      "kind": "value",
+      "fixtures_present": 5,
+      "fixtures_total": 11
+    },
+    {
+      "key": "aerialDuelsWon",
+      "name": "Aerial duels",
+      "kind": "ratio",
+      "fixtures_present": 11,
+      "fixtures_total": 11
+    },
+    {
+      "key": "averageRating",
+      "name": "Average rating",
+      "kind": "value",
+      "fixtures_present": 11,
+      "fixtures_total": 11
+    },
+    {
+      "key": "ballPossession",
+      "name": "Ball possession",
+      "kind": "value",
+      "fixtures_present": 11,
+      "fixtures_total": 11
+    },
+    {
+      "key": "bigChances",
+      "name": "Big chances",
+      "kind": "value",
+      "fixtures_present": 11,
+      "fixtures_total": 11
+    },
+    {
+      "key": "bigChancesMissed",
+      "name": "Big chances missed",
+      "kind": "value",
+      "fixtures_present": 11,
+      "fixtures_total": 11
+    },
+    {
+      "key": "bigChancesScored",
+      "name": "Big chances scored",
+      "kind": "value",
+      "fixtures_present": 7,
+      "fixtures_total": 11
+    },
+    {
+      "key": "clearances",
+      "name": "Clearances",
+      "kind": "value",
+      "fixtures_present": 11,
+      "fixtures_total": 11
+    },
+    {
+      "key": "cornerKicks",
+      "name": "Corner kicks",
+      "kind": "value",
+      "fixtures_present": 11,
+      "fixtures_total": 11
+    },
+    {
+      "key": "dispossessed",
+      "name": "Dispossessed",
+      "kind": "value",
+      "fixtures_present": 11,
+      "fixtures_total": 11
+    },
+    {
+      "key": "diveSaves",
+      "name": "Big saves",
+      "kind": "value",
+      "fixtures_present": 9,
+      "fixtures_total": 11
+    },
+    {
+      "key": "duelsWonPercentage",
+      "name": "Duels",
+      "kind": "value",
+      "fixtures_present": 11,
+      "fixtures_total": 11
+    },
+    {
+      "key": "errorsLeadingToGoal",
+      "name": "Errors lead to a goal",
+      "kind": "value",
+      "fixtures_present": 4,
+      "fixtures_total": 11
+    },
+    {
+      "key": "errorsLeadingToShot",
+      "name": "Errors lead to a shot",
+      "kind": "value",
+      "fixtures_present": 7,
+      "fixtures_total": 11
+    },
+    {
+      "key": "expectedGoals",
+      "name": "Expected goals",
+      "kind": "value",
+      "fixtures_present": 11,
+      "fixtures_total": 11
+    },
+    {
+      "key": "expectedGoalsOnTarget",
+      "name": "Expected goals on target",
+      "kind": "value",
+      "fixtures_present": 10,
+      "fixtures_total": 11
+    },
+    {
+      "key": "finalThirdEntries",
+      "name": "Final third entries",
+      "kind": "value",
+      "fixtures_present": 11,
+      "fixtures_total": 11
+    },
+    {
+      "key": "finalThirdPhaseStatistic",
+      "name": "Final third phase",
+      "kind": "ratio",
+      "fixtures_present": 11,
+      "fixtures_total": 11
+    },
+    {
+      "key": "fouledFinalThird",
+      "name": "Fouled in final third",
+      "kind": "value",
+      "fixtures_present": 11,
+      "fixtures_total": 11
+    },
+    {
+      "key": "fouls",
+      "name": "Fouls",
+      "kind": "value",
+      "fixtures_present": 11,
+      "fixtures_total": 11
+    },
+    {
+      "key": "freeKicks",
+      "name": "Free kicks",
+      "kind": "value",
+      "fixtures_present": 11,
+      "fixtures_total": 11
+    },
+    {
+      "key": "goalKicks",
+      "name": "Goal kicks",
+      "kind": "value",
+      "fixtures_present": 11,
+      "fixtures_total": 11
+    },
+    {
+      "key": "goalsPrevented",
+      "name": "Goals prevented",
+      "kind": "value",
+      "fixtures_present": 10,
+      "fixtures_total": 11
+    },
+    {
+      "key": "groundDuelsWon",
+      "name": "Ground duels",
+      "kind": "ratio",
+      "fixtures_present": 11,
+      "fixtures_total": 11
+    },
+    {
+      "key": "highClaims",
+      "name": "High claims",
+      "kind": "value",
+      "fixtures_present": 8,
+      "fixtures_total": 11
+    },
+    {
+      "key": "hitWoodwork",
+      "name": "Hit woodwork",
+      "kind": "value",
+      "fixtures_present": 7,
+      "fixtures_total": 11
+    },
+    {
+      "key": "interceptions",
+      "name": "Interceptions",
+      "kind": "value",
+      "fixtures_present": 11,
+      "fixtures_total": 11
+    },
+    {
+      "key": "kilometersCovered",
+      "name": "Distance covered",
+      "kind": "value",
+      "fixtures_present": 1,
+      "fixtures_total": 11
+    },
+    {
+      "key": "kilometersCoveredOutfieldPlayers",
+      "name": "Distance covered by outfield players",
+      "kind": "value",
+      "fixtures_present": 8,
+      "fixtures_total": 11
+    },
+    {
+      "key": "numberOfSprints",
+      "name": "Number of sprints",
+      "kind": "value",
+      "fixtures_present": 9,
+      "fixtures_total": 11
+    },
+    {
+      "key": "offsides",
+      "name": "Offsides",
+      "kind": "value",
+      "fixtures_present": 10,
+      "fixtures_total": 11
+    },
+    {
+      "key": "passes",
+      "name": "Passes",
+      "kind": "value",
+      "fixtures_present": 11,
+      "fixtures_total": 11
+    },
+    {
+      "key": "punches",
+      "name": "Punches",
+      "kind": "value",
+      "fixtures_present": 6,
+      "fixtures_total": 11
+    },
+    {
+      "key": "recoveries",
+      "name": "Recoveries",
+      "kind": "value",
+      "fixtures_present": 11,
+      "fixtures_total": 11
+    },
+    {
+      "key": "saves",
+      "name": "Total saves",
+      "kind": "value",
+      "fixtures_present": 11,
+      "fixtures_total": 11
+    },
+    {
+      "key": "shotsBlocked",
+      "name": "Blocked shots",
+      "kind": "value",
+      "fixtures_present": 11,
+      "fixtures_total": 11
+    },
+    {
+      "key": "shotsInsideBox",
+      "name": "Shots inside box",
+      "kind": "value",
+      "fixtures_present": 11,
+      "fixtures_total": 11
+    },
+    {
+      "key": "shotsOffGoal",
+      "name": "Shots off target",
+      "kind": "value",
+      "fixtures_present": 11,
+      "fixtures_total": 11
+    },
+    {
+      "key": "shotsOnGoal",
+      "name": "Shots on target",
+      "kind": "value",
+      "fixtures_present": 11,
+      "fixtures_total": 11
+    },
+    {
+      "key": "shotsOutsideBox",
+      "name": "Shots outside box",
+      "kind": "value",
+      "fixtures_present": 11,
+      "fixtures_total": 11
+    },
+    {
+      "key": "successfulDribbles",
+      "name": "Dribbles",
+      "kind": "ratio",
+      "fixtures_present": 11,
+      "fixtures_total": 11
+    },
+    {
+      "key": "tackles",
+      "name": "Total tackles",
+      "kind": "value",
+      "fixtures_present": 11,
+      "fixtures_total": 11
+    },
+    {
+      "key": "tacklesWon",
+      "name": "Tackles won",
+      "kind": "ratio",
+      "fixtures_present": 11,
+      "fixtures_total": 11
+    },
+    {
+      "key": "throwIns",
+      "name": "Throw-ins",
+      "kind": "value",
+      "fixtures_present": 11,
+      "fixtures_total": 11
+    },
+    {
+      "key": "totalShots",
+      "name": "Total shots",
+      "kind": "value",
+      "fixtures_present": 11,
+      "fixtures_total": 11
+    },
+    {
+      "key": "touchesInPenaltyArea",
+      "name": "Touches in penalty area",
+      "kind": "value",
+      "fixtures_present": 11,
+      "fixtures_total": 11
+    },
+    {
+      "key": "yellowCards",
+      "name": "Yellow cards",
+      "kind": "value",
+      "fixtures_present": 11,
+      "fixtures_total": 11
+    }
+  ],
+  "report_reconciliation": {
+    "legacy_report_summary": {
+      "fixtures_with_statistic_entries": 0,
+      "statistic_entries": 0,
+      "unique_statistic_fields": []
+    },
+    "reason": "The qualification-era report summary was produced before the nested periods[].groups[].items[] parser correction. The raw response bodies contain the entries counted in this audit; the historical report is not overwritten.",
+    "parser_fix_pr": "https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/804"
+  },
+  "limitations": [
+    "This audit measures raw schema and field presence only; it does not validate metric accuracy against official match reports.",
+    "A field present in a payload is not automatically comparable across providers or competitions; metric definitions and units remain source-native.",
+    "This 11-fixture sample is one snapshot and does not establish season coverage, freshness or prediction readiness.",
+    "The 11 raw payloads are retained in the source Actions artifact; this committed audit preserves their filenames, SHA-256 hashes and retrieval timestamps."
+  ],
+  "model_readiness": {
+    "canonical_ingestion": false,
+    "analytics_feature_ready": false,
+    "training": false,
+    "prediction": false
+  }
+}
