@@ -693,6 +693,45 @@
             "https://www.uefa.com/uefaconferenceleague/news/02a8-2174cb200f25-b94693ddff4e-1000--2026-27-conference-league-all-the-league-phase-fixtures/"
           ],
           "decision": "CANDIDATE_ONLY; production adapter allowlist unchanged."
+        },
+        "natural_collection_run_2026_11_25": {
+          "run_id": 45704665610,
+          "job_id": 139523442640,
+          "job_name": "collect",
+          "job_conclusion": "success",
+          "commit_sha": "3d7507e8f58ffa1022436f8cba9750e5d11cdfeb",
+          "runner_name": "blacksmith-2vcpu-ubuntu-2604-tkgh2p463l4xagh2",
+          "requests": 49,
+          "fixtures": 72,
+          "unique_event_ids": 72,
+          "status_counts": {
+            "completed": 6,
+            "live": 2,
+            "scheduled": 59,
+            "unknown": 5
+          },
+          "snapshot_comparison": {
+            "previous_snapshot_available": true,
+            "added": 19,
+            "missing_from_current_window": 6,
+            "status_changed": 4,
+            "kickoff_changed": 0,
+            "time_valid_changed": 0,
+            "identity_changed": 0,
+            "missing_rows_are_not_cancellations": true
+          },
+          "artifact": {
+            "id": 15064821538,
+            "size_bytes": 7418,
+            "zip_sha256": "69ec322b1e59ec574d3d0428fc94433c74d2b76fddd0364d65869c408d0f4d1c",
+            "retention_days": 90,
+            "expires_at": "2027-02-23T21:28:28Z"
+          },
+          "raw_payloads_retained": false,
+          "canonical_ingestion": false,
+          "training": false,
+          "prediction": false,
+          "qualification_scope": "successful natural quarantine collection only; not full-season or lifecycle qualification"
         }
       },
       "implementation": {
@@ -711,7 +750,7 @@
       "access_restrictions": [
         "The production adapter still allows only the seven previously qualified competition slugs; uefa.europa and uefa.europa.conf remain candidate-only and are not enabled for production collection.",
         "Postponed/cancelled/suspended/delayed status values have not yet been observed in a real event sample.",
-        "The first natural scheduled seven-competition artifact must establish all 49 requests, unique event IDs, duplicate natural keys and a baseline before further promotion.",
+        "First natural post-expansion run #45704665610 verified 49 requests, 72 unique event IDs and a real comparison with the previous snapshot (19 added, 6 missing-from-window, 4 status changes, zero kickoff/time-validity/identity changes). This is not full-season or lifecycle qualification; later natural runs and durable publication remain unverified.",
         "The 36-fixture UEFA secondary sample is one future matchday only; it does not certify other rounds, seasons, or lifecycle transitions.",
         "Bundesliga and UEFA Champions League validation is bounded to published samples (8 and 9 fixtures respectively), not a full-season certification."
       ],
@@ -721,7 +760,7 @@
       },
       "provenance": {
         "status": "SOURCE_EVENT_ID_AND_SCOREBOARD_URL_PRESERVED",
-        "evidence": "Adapter preserves ESPN event ID, league slug, request URL, UTC kickoff, team IDs, venue, status type and retrieval timestamp. Candidate UEFA secondary raw scoreboard payloads and SHA-256 hashes are archived under source-archive/espn/uefa-secondary/2026-12-10/; report is in diagnostics-reports. Four candidate UEFA secondary raw scoreboard payloads and SHA-256 hashes are archived under source-archive/espn/uefa-secondary/matchday-samples-2026-27/; report is in diagnostics-reports."
+        "evidence": "Adapter preserves ESPN event ID, league slug, request URL, UTC kickoff, team IDs, venue, status type and retrieval timestamp. Candidate UEFA secondary raw scoreboard payloads and SHA-256 hashes are archived under source-archive/espn/uefa-secondary/2026-12-10/; report is in diagnostics-reports. Four candidate UEFA secondary raw scoreboard payloads and SHA-256 hashes are archived under source-archive/espn/uefa-secondary/matchday-samples-2026-27/; report is in diagnostics-reports. Natural run #45704665610 preserved ESPN event IDs, request URLs and normalized status/kickoff fields in its 90-day artifact; full raw HTTP response bodies were not retained."
       },
       "model_use": {
         "training": "PERMITTED_PRIVATE_INTERNAL_USE",
@@ -730,7 +769,7 @@
         "reason": "Private use is covered by the blanket project rule; source switches gate retrieval only and record-level quality determines usable rows."
       },
       "next_evidence": [
-        "Run the first natural scheduled seven-competition quarantine artifact and confirm all 49 requests completed.",
+        "Inspect the next natural scheduled seven-competition run after the normal delivery lag; verify run ID, head SHA, Blacksmith runner, 49 requests, unique event IDs, snapshot changes and durable diagnostics publication. Do not dispatch.",
         "Verify unique source event IDs and no duplicate natural fixture keys.",
         "Inspect the next daily artifact for additions, missing-from-window rows, kickoff changes, status changes and team-identity changes; missing rows are not cancellations.",
         "Verify real postponed, cancelled, suspended and delayed status semantics before claiming lifecycle coverage.",
