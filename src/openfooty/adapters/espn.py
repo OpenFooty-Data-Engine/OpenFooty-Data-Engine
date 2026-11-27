@@ -256,6 +256,7 @@ def compare_snapshots(
         "current_fixture_count": len(current),
         "previous_scope": previous_scope,
         "current_scope": current_scope,
+        "scope_mismatches": [],
         "added_event_ids": added,
         "missing_event_ids_not_cancellation": missing,
         "kickoff_changed": kickoff_changed,
