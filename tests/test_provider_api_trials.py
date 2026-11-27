@@ -1,0 +1,149 @@
+from __future__ import annotations
+
+import json
+from io import BytesIO
+from urllib.error import HTTPError
+
+import pytest
+
+from openfooty.provider_api_trials import (
+    APIFootballClient,
+    APINinjasClient,
+    ProviderAPIError,
+    RequestBudget,
+)
+
+
+class FakeResponse:
+    status = 200
+
+    def __init__(self, payload):
+        self.body = json.dumps(payload).encode()
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args):
+        return False
+
+    def read(self):
+        return self.body
+
+
+def test_api_ninjas_uses_documented_header_and_endpoint():
+    seen = {}
+
+    def opener(request, timeout):
+        seen["url"] = request.full_url
+        seen["headers"] = request.headers
+        seen["timeout"] = timeout
+        return FakeResponse([{"game_id": "epl-20261127-ars-che"}])
+
+    client = APINinjasClient(
+        api_key="test-key",
+        budget=RequestBudget(2),
+        opener=opener,
+    )
+    result = client.matches(league="epl", season=2026)
+
+    assert result[0]["game_id"] == "epl-20261127-ars-che"
+    assert seen["url"].endswith("/soccermatches?league=epl&season=2026")
+    assert seen["headers"]["X-api-key"] == "test-key"
+    assert client.evidence[0].response_sha256
+    assert client.evidence[0].remaining_budget == 1
+
+
+def test_api_football_uses_v3_header_and_response_envelope():
+    seen = {}
+
+    def opener(request, timeout):
+        seen["url"] = request.full_url
+        seen["headers"] = request.headers
+        return FakeResponse({"response": [{"league": {"id": 39}}], "errors": []})
+
+    client = APIFootballClient(
+        api_key="test-key",
+        budget=RequestBudget(2),
+        opener=opener,
+    )
+    result = client.leagues(season=2026)
+
+    assert result["response"][0]["league"]["id"] == 39
+    assert seen["url"].endswith("/leagues?season=2026")
+    assert seen["headers"]["X-apisports-key"] == "test-key"
+
+
+def test_budget_stops_before_extra_request():
+    client = APINinjasClient(
+        api_key="test-key",
+        budget=RequestBudget(1),
+        opener=lambda request, timeout: FakeResponse([]),
+    )
+    client.matches(league="epl")
+    with pytest.raises(ProviderAPIError, match="budget exhausted"):
+        client.matches(league="epl")
+
+
+def test_http_429_is_not_retried():
+    calls = 0
+
+    def opener(request, timeout):
+        nonlocal calls
+        calls += 1
+        raise HTTPError(request.full_url, 429, "Too Many Requests", {}, BytesIO(b"slow down"))
+
+    client = APIFootballClient(
+        api_key="test-key",
+        budget=RequestBudget(5),
+        opener=opener,
+    )
+    with pytest.raises(ProviderAPIError, match="without retry") as error:
+        client.fixtures(league=39, season=2026)
+    assert error.value.status_code == 429
+    assert calls == 1
+
+
+def test_missing_key_fails_before_network():
+    with pytest.raises(ProviderAPIError, match="API key is missing"):
+        APIFootballClient(api_key="", budget=RequestBudget(1))
+
+def test_api_ninjas_error_payload_is_not_treated_as_empty_success():
+    client = APINinjasClient(
+        api_key="test-key",
+        budget=RequestBudget(1),
+        opener=lambda request, timeout: FakeResponse({"error": "invalid league"}),
+    )
+    with pytest.raises(ProviderAPIError, match="invalid league"):
+        client.matches(league="not-a-league")
+
+def test_api_football_status_endpoint():
+    seen = {}
+
+    def opener(request, timeout):
+        seen["url"] = request.full_url
+        return FakeResponse({
+            "response": {
+                "subscription": {"plan": "Free", "active": True},
+                "requests": {"current": 4, "limit_day": 100},
+            },
+            "errors": [],
+        })
+
+    client = APIFootballClient(api_key="test-key", budget=RequestBudget(1), opener=opener)
+    result = client.status()
+
+    assert seen["url"].endswith("/status")
+    assert result["response"]["subscription"]["plan"] == "Free"
+
+def test_api_football_rate_limit_payload_stops_as_429():
+    client = APIFootballClient(
+        api_key="test-key",
+        budget=RequestBudget(2),
+        opener=lambda request, timeout: FakeResponse({
+            "response": [],
+            "errors": {"rateLimit": "Too many requests"},
+        }),
+    )
+    with pytest.raises(ProviderAPIError) as error:
+        client.leagues(season=2024)
+    assert error.value.status_code == 429
