@@ -1,0 +1,114 @@
+import json
+from io import BytesIO
+from urllib.error import HTTPError
+
+from openfooty.datasportsapi_feature_snapshots import collect_feature_snapshots, load_team_targets
+
+
+class FakeResponse:
+    def __init__(self, payload, *, status=200, headers=None):
+        self.body = json.dumps(payload).encode("utf-8")
+        self.status = status
+        self.headers = headers or {"Content-Type": "application/json"}
+
+    def read(self):
+        return self.body
+
+    def close(self):
+        return None
+
+
+def _team(competition, team_id):
+    return {
+        "competition": competition, "provider_team_id": str(team_id),
+        "provider_name": f"Provider {team_id}", "canonical_display_name": f"Team {team_id}",
+        "event_id": "fixture-1", "kickoff_utc": "2026-11-29T12:00:00Z", "evidence_audit": "audit.json",
+    }
+
+
+def test_load_team_targets_selects_one_unique_team_per_competition(tmp_path):
+    path = tmp_path / "aliases.json"
+    path.write_text(json.dumps({"aliases": [
+        {"provider": "datasportsapi", "competition": "Premier League", "provider_team_id": "1",
+         "provider_name": "One", "canonical_display_name": "One", "event_id": "a", "kickoff_utc": "2026-11-29T12:00:00Z"},
+        {"provider": "datasportsapi", "competition": "Premier League", "provider_team_id": "1",
+         "provider_name": "One FC", "canonical_display_name": "One", "event_id": "b", "kickoff_utc": "2026-11-30T12:00:00Z"},
+        {"provider": "datasportsapi", "competition": "Premier League", "provider_team_id": "2",
+         "provider_name": "Two", "canonical_display_name": "Two", "event_id": "c", "kickoff_utc": "2026-12-01T12:00:00Z"},
+        {"provider": "datasportsapi", "competition": "La Liga", "provider_team_id": "3",
+         "provider_name": "Three", "canonical_display_name": "Three", "event_id": "d", "kickoff_utc": "2026-11-29T12:00:00Z"},
+        {"provider": "highlightly", "competition": "La Liga", "provider_team_id": "99"},
+    ]}), encoding="utf-8")
+    rows = load_team_targets(path)
+    assert len(rows) == 2
+    assert {row["competition"] for row in rows} == {"Premier League", "La Liga"}
+    assert len({row["provider_team_id"] for row in rows}) == 2
+
+
+def test_collects_season_standings_and_squad_with_raw_hashes(tmp_path):
+    calls, sleeps = [], []
+
+    def opener(request, timeout):
+        url = request.full_url
+        calls.append(url)
+        if url.endswith("/seasons"):
+            return FakeResponse({"data": [{"id": 200386, "name": "Premier League 26/27",
+                                           "startYear": 2026, "endYear": 2027}]})
+        if "/standings?" in url:
+            return FakeResponse({"data": [{"position": 1, "team": {"id": 1}, "points": 10}],
+                                 "meta": {"source": "upstream", "overall": True, "count": 1}})
+        return FakeResponse({"data": [
+            {"id": 10, "name": "Player One", "injury": {"status": "out", "updatedAt": "2026-11-27T04:00:00Z"},
+             "suspensions": []},
+            {"id": 11, "name": "Player Two", "injury": None, "suspensions": []},
+        ], "meta": {"count": 2}})
+
+    result = collect_feature_snapshots(
+        tmp_path, "test-key", league_ids={"Premier League": "195828"},
+        team_targets=[_team("Premier League", 1), _team("Premier League", 2)],
+        opener=opener, sleep_fn=lambda seconds: sleeps.append(seconds),
+        now_fn=lambda: __import__("datetime").datetime(2026, 11, 27, 4, 0,
+                                                        tzinfo=__import__("datetime").timezone.utc),
+    )
+    assert result["status"] == "COMPLETED"
+    assert result["requests_attempted"] == 4
+    assert result["requests_by_endpoint"] == {"seasons": 1, "standings": 1, "squad": 2}
+    assert len(calls) == 4
+    assert sleeps == [6.1, 6.1, 6.1]
+    assert result["standings_snapshots"][0]["standing_rows"] == 1
+    assert result["squad_snapshots"][0]["players_with_listed_injury"] == 1
+    assert result["squad_snapshots"][0]["players_without_listed_injury"] == 1
+    assert len(result["raw_response_manifest"]) == 4
+    assert all(len(row["sha256"]) == 64 for row in result["raw_response_manifest"])
+    assert (tmp_path / "report.json").exists()
+    assert (tmp_path / "snapshots.json").exists()
+
+
+def test_rate_limit_stops_without_retry(tmp_path):
+    calls = []
+
+    def opener(request, timeout):
+        calls.append(request.full_url)
+        raise HTTPError(request.full_url, 429, "Too Many Requests", {}, BytesIO(b'{"error":"quota"}'))
+
+    result = collect_feature_snapshots(
+        tmp_path, "test-key", league_ids={"Premier League": "195828"},
+        team_targets=[_team("Premier League", 1)], opener=opener, sleep_fn=lambda seconds: None,
+    )
+    assert result["requests_attempted"] == 1
+    assert result["stop_reason"] == "HTTP_429_NO_RETRY"
+    assert len(calls) == 1
+    assert result["status"] == "PARTIAL_STOPPED"
+
+
+def test_missing_api_key_sends_no_requests(tmp_path):
+    called = []
+
+    def opener(request, timeout):
+        called.append(request.full_url)
+        raise AssertionError("No request should be sent without a key")
+
+    result = collect_feature_snapshots(tmp_path, "", opener=opener)
+    assert result["status"] == "SKIPPED_SECRET_MISSING"
+    assert result["requests_attempted"] == 0
+    assert called == []
