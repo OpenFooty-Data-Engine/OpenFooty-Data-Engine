@@ -21,13 +21,13 @@
 - **Frozen reconciliation:** Issue #712's original 139-row alias dictionary and exact row membership were not recoverable from tracked repository artifacts. The 241-row exploratory roster-alias comparison remains separate; the frozen 139/102 baseline is unchanged. Do not fabricate an alias map to reproduce the count.
 - **Model boundary:** no feature promotion, canonical result promotion, training, weighted scoring or prediction activation. Original weights and the last-ten 60/40 recency split remain unchanged.
 
-## 26 November 2026 — Open-matchday collector enabled under blanket private-use rule
+## 26 November 2026 — Open-matchday remains HELD/OFF (user instruction)
 
-- Open-matchday's existing collector was already implemented for 17 allowlisted 2026/27 competition files. It fetches only public GitHub CSV/metadata files, does not call upstream providers, preserves raw payloads and SHA-256 hashes, and leaves native fixture IDs, status and kickoff UTC null when the source does not provide them.
-- The source's public-access evidence is sufficient for the project owner's blanket private-use rule. The previous OFF switch was an operational retrieval setting, not a permission veto. The switch is now ON for the bounded scheduled quarantine collector; the `TECHNICAL_TEST_ONLY` lifecycle label and model-readiness flags remain informational.
-- The collector still writes quarantine snapshots only. No canonical ingestion, feature activation, training or prediction is triggered. Public redistribution and commercial use remain separate.
-- Kickoff convention remains a material quality limitation: publisher documents fixed CET-1 (UTC+1), while fixture files do not supply a timezone ID. Preserve source date/time and do not derive UTC until independently validated.
-- **Next eligible natural Open-matchday collection:** Thursday 3 December 2026 at 01:40 EAT (Wednesday 2 December 22:40 UTC). The 26 November and 30 November EAT scheduled occurrences fall in UTC ISO week 48, whose two-run budget was already exhausted by the 23 November attempts; both will be budget-skipped. Verify the 3 December run and artifact; do not manually dispatch as acceptance evidence.
+- PR #706 merged on 25 November 2026 and enabled the bounded collector. The user then explicitly reiterated at 26 November 00:37 UTC: keep Open-matchday HELD, keep the collection switch OFF, and verify only the natural 3 December 01:40 EAT run. That later instruction controls.
+- The source switch must remain OFF. Do not call any Open-matchday fixture CSV endpoints, manually dispatch the workflow, or bypass its weekly request budget. Preserve all historical raw payloads, hashes, correction overlays and reports.
+- The historical 47/47 official schedule reconciliation and 139/139 completed-score agreement remain bounded consistency evidence only. The separate 58/58 sample is ESPN-linked aggregator consistency. Open-matchday has no per-fixture upstream lineage and is not an independent source.
+- The existing Monday/Thursday schedule remains unchanged. The 26 November and 30 November EAT occurrences fall in ISO week 48, whose two-run budget was already exhausted; both should be budget-skipped. The next natural run is 3 December 2026 at 01:40 EAT (2 December 22:40 UTC), and is verification-only: confirm HELD/OFF and zero fixture CSV requests. No manual dispatch or budget bypass.
+
 
 ## 26 November 2026 — latest priority progress
 - **Completed-score cross-check:** 139 completed results matched between Open-matchday and the separate OpenFootball/Football.TXT dataset across five competitions; 139/139 full-time scores agreed. The matched Open-matchday result rows expose per-row source tags (110 fixturedl, 29 openligadb). OpenFootball's files were last committed 22 September, and 102 OpenFootball completed rows did not match under the strict key and remain unresolved. This is historical consistency evidence, not live freshness or complete upstream independence.
