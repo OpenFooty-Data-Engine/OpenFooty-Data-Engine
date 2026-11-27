@@ -1,6 +1,35 @@
 {
   "archive_type": "espn_private_team_summary_archive",
   "metric_coverage_by_competition": {
+    "esp.2": {
+      "metrics": {
+        "accuratePasses": 2,
+        "blockedShots": 2,
+        "crossPct": 2,
+        "effectiveClearance": 2,
+        "effectiveTackles": 2,
+        "foulsCommitted": 2,
+        "longballPct": 2,
+        "offsides": 2,
+        "passPct": 2,
+        "penaltyKickGoals": 2,
+        "penaltyKickShots": 2,
+        "possessionPct": 2,
+        "redCards": 2,
+        "saves": 2,
+        "shotPct": 2,
+        "shotsOnTarget": 2,
+        "tacklePct": 2,
+        "totalClearance": 2,
+        "totalPasses": 2,
+        "totalShots": 2,
+        "totalTackles": 2,
+        "wonCorners": 2,
+        "yellowCards": 2
+      },
+      "missing_core_metric_team_rows": 0,
+      "team_rows": 2
+    },
     "ita.2": {
       "metrics": {
         "accuratePasses": 8,
@@ -66,6 +95,21 @@
     }
   },
   "observations": {
+    "2026/27/esp.2/401883102": {
+      "competition_slug": "esp.2",
+      "first_retrieved_at_utc": "2026-11-27T21:27:49.961074Z",
+      "kickoff_utc": "2026-11-27T19:30:00Z",
+      "last_checked_at_utc": "2026-11-27T21:27:49.961074Z",
+      "last_source_response_sha256": "8466a71edf177e7122275f2f67de4d91bd90679f924d161113f730c3533a6171",
+      "match_result_sha256": "da1e06fe70927f37d94704b4d5c72685e58c6d9c4e5253356644c82ffbcc0ea8",
+      "path": "observations/2026/27/esp.2/401883102.json",
+      "record_sha256": "8b45a3733852c4220137ba28cd5094cdf1706567a9daa589b33fd1b89c0c42e6",
+      "revision_count": 0,
+      "season_year": 2026,
+      "source_event_id": "401883102",
+      "source_response_sha256": "8466a71edf177e7122275f2f67de4d91bd90679f924d161113f730c3533a6171",
+      "team_stats_sha256": "338ef6983ae25c57fc1ae2191f2162d400e3f8cb4b91d3bd1c225488c6468a57"
+    },
     "2026/27/ita.2/401899531": {
       "competition_slug": "ita.2",
       "first_retrieved_at_utc": "2026-11-25T21:29:07.754205Z",
@@ -158,6 +202,7 @@
     }
   },
   "revisions": {
+    "2026/27/esp.2/401883102": [],
     "2026/27/ita.2/401899531": [],
     "2026/27/ita.2/401899533": [],
     "2026/27/ita.2/401899534": [],
@@ -166,5 +211,5 @@
     "2026/27/uefa.champions/401915378": []
   },
   "schema_version": 1,
-  "updated_at_utc": "2026-11-25T21:29:05.777225Z"
+  "updated_at_utc": "2026-11-27T21:27:49.818400Z"
 }
