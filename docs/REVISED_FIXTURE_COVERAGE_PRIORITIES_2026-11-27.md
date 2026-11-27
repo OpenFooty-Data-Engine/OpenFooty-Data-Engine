@@ -1,5 +1,13 @@
 # OpenFooty-Data-Engine — revised priorities, 27 November 2026
 
+## ESPN source replacement and collection reliability
+
+- The seven-competition ESPN quarantine adapter already includes Bundesliga `ger.1` and UEFA Champions League `uefa.champions`. Official published-sample checks total 57/57 ordered pairings and 57/57 kickoff instants; Bundesliga 8/8 and UCL 9/9. These are bounded samples, not full-season or lifecycle qualification.
+- Natural ESPN run [#45704665610](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/45704665610) succeeded on Blacksmith with 49 requests, 72 fixtures and 72 unique event IDs. Its previous snapshot was five competitions, so the reported diff is cross-scope and is not accepted as a seven-competition baseline. The next natural run after the scope-aware fix must compare like-for-like seven-competition snapshots.
+- The workflow artifact is retained for 90 days. Append-only publication to `diagnostics-reports` and robust lookup of the previous attempt-suffixed artifact are pending PR review/merge and later natural-run verification.
+- Open-matchday is owner-directed `HELD` / switch `OFF`; no fixture CSV calls. Preserve retained snapshots and overlays; do not revisit Issue #115.
+- Blacksmith has been observed on the natural ESPN runner, but the remaining Free quota is not visible from GitHub and requires dashboard confirmation. No paid CI plan, overage, upgrade or GitHub billing-zero claim is made.
+
 ## Latest verified snapshot
 
 Scheduled qualification run: [#45939359065](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/45939359065), artifact `15172465291`, retrieved 27 November 2026.
