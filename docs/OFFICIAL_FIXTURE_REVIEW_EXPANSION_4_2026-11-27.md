@@ -45,9 +45,9 @@ All listed kickoff values are UTC. Official source schedules were published in t
 - **2. Bundesliga:** [DFL/Bundesliga Matchday 13](https://www.bundesliga.com/en/2bundesliga/news/second-division-matchday-13-highlights-heidenheim-nuremberg-hertha-berlin-40129), Europe/Berlin.
 - **Bundesliga:** [DFL official fixture export](https://products.bundesliga.com/fixtures), Europe/Berlin; includes local CET and UTC kickoff columns.
 - **Eredivisie:** [KNVB official programme](https://www.knvb.nl/competities/eredivisie/programma), Europe/Amsterdam.
-- **La Liga:** [LALIGA official results/schedule](https://www.laliga.com/es-EG/laliga-easports/resultados), Europe/Madrid; [Barcelona–Atlético official match page](https://www.laliga.com/en-ES/match/temporada-2026-2027-laliga-ea-sports-fc-barcelona-atletico-de-madrid-23).
+- **La Liga:** [LALIGA official results/schedule](https://www.laliga.com/laliga-easports/resultados), Europe/Madrid; [Barcelona–Atlético official match page](https://iaas-public-front-pro.laliga.com/en-US/match/temporada-2026-2027-laliga-ea-sports-fc-barcelona-atletico-de-madrid-23).
 - **Premier League:** [official 2026/27 fixtures](https://www.premierleague.com/en/news/4675097/all-380-fixtures-for-2026-27) and [December fixture amendments](https://www.premierleague.com/en/news/4743152/fixture-amendments-for-premier-league-matches-in-december), Europe/London.
-- **Segunda División:** [LALIGA official Las Palmas–Andorra match page](https://www.laliga.com/en-GB/match/temporada-2026-2027-laliga-hypermotion-ud-las-palmas-fc-andorra-16), Europe/Madrid.
+- **Segunda División:** [LALIGA official Las Palmas–Andorra match page](https://www.laliga.com/laliga-hypermotion/resultados), UTC for LALIGA-published schedule times.
 - **Serie A:** [Lega Serie A Matchday 13 referee appointments](https://www.legaseriea.it/serie-a/news/le-designazioni-arbitrali-della-13a), Europe/Rome.
 
 ## Provenance and safeguards
