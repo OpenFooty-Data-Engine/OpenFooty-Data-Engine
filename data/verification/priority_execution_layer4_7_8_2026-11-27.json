@@ -50,7 +50,7 @@
       },
       "kickoff_utc_present": 0,
       "kickoff_utc_missing": 253,
-      "timezone_semantics": "UNKNOWN; source match_date/time retained without UTC conversion",
+      "timezone_semantics": "Three official-club fixture checks support UTC semantics for those sampled rows; global endpoint timezone contract remains unverified. Original source match_date/time values are preserved and no bulk conversion is made.",
       "provider_model_predictions_present": 221,
       "provider_model_predictions_used": false,
       "missing_catalogue_targets": [
@@ -77,7 +77,41 @@
         "turkey1": "425e1840a61f331fdf93685a5cb94db35f476d4504388f43e53da7bf1ef81549",
         "saudi1": "85d6daefec4a63cbe88fd858d6e7bfc518666a093fc229112ee8bd0c2ba03983"
       },
-      "status": "CANDIDATE_ONLY"
+      "status": "CANDIDATE_ONLY",
+      "official_sample_timezone_validation": {
+        "status": "PARTIALLY_SUPPORTED_NOT_GLOBALLY_VERIFIED",
+        "sample_count": 3,
+        "samples": [
+          {
+            "fixture": "Southampton vs Middlesbrough",
+            "competition": "Championship",
+            "football_charts_source_time": "20:00",
+            "official_local_time": "20:00 GMT",
+            "iana_zone": "Europe/London",
+            "expected_utc": "20:00Z",
+            "official_source": "https://www.southamptonfc.com/en/news/article/match-pack-saints-vs-middlesbrough-nov"
+          },
+          {
+            "fixture": "FC Groningen vs Willem II",
+            "competition": "Eredivisie",
+            "football_charts_source_time": "19:00",
+            "official_local_time": "20:00 CET",
+            "iana_zone": "Europe/Amsterdam",
+            "expected_utc": "19:00Z",
+            "official_source": "https://www.fcgroningen.nl/wedstrijd/fc-groningen-vs-willem-ii-4/"
+          },
+          {
+            "fixture": "Venezia FC vs Bologna",
+            "competition": "Serie A",
+            "football_charts_source_time": "19:45",
+            "official_local_time": "20:45 CET",
+            "iana_zone": "Europe/Rome",
+            "expected_utc": "19:45Z",
+            "official_source": "https://www.veneziafc.it/news/date-e-orari-dalla-13-alla-19-giornata-di-serie-a"
+          }
+        ],
+        "limitation": "The three checks support UTC interpretation for the sampled competitions/dates only. They do not establish an API-wide timezone contract; preserve original source values and validate more competitions before bulk UTC conversion."
+      }
     },
     "provider_comparison": {
       "qualification_run_id": 45939359065,
