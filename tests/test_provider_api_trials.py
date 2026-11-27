@@ -115,3 +115,22 @@ def test_api_ninjas_error_payload_is_not_treated_as_empty_success():
     )
     with pytest.raises(ProviderAPIError, match="invalid league"):
         client.matches(league="not-a-league")
+
+def test_api_football_status_endpoint():
+    seen = {}
+
+    def opener(request, timeout):
+        seen["url"] = request.full_url
+        return FakeResponse({
+            "response": {
+                "subscription": {"plan": "Free", "active": True},
+                "requests": {"current": 4, "limit_day": 100},
+            },
+            "errors": [],
+        })
+
+    client = APIFootballClient(api_key="test-key", budget=RequestBudget(1), opener=opener)
+    result = client.status()
+
+    assert seen["url"].endswith("/status")
+    assert result["response"]["subscription"]["plan"] == "Free"
