@@ -1,4 +1,4 @@
-"""Run a small, non-persistent API Ninjas/API-Football qualification probe."""
+"""Run bounded, non-persistent API Ninjas/API-Football qualification probes."""
 from __future__ import annotations
 
 import argparse
@@ -32,7 +32,7 @@ def _api_ninjas_probe(target_date: str) -> dict[str, Any]:
     key = os.getenv("API_NINJAS_API_KEY")
     if not key:
         return {"status": "skipped_missing_secret", "requests_attempted": 0}
-    client = APINinjasClient(api_key=key, budget=RequestBudget(20), timeout=20)
+    client = APINinjasClient(api_key=key, budget=RequestBudget(21), timeout=20)
     by_competition: dict[str, Any] = {}
     errors: list[str] = []
     for league in client.TARGET_COMPETITIONS:
@@ -66,61 +66,101 @@ def _api_ninjas_probe(target_date: str) -> dict[str, Any]:
     }
 
 
-def _api_football_probe(target_date: str) -> dict[str, Any]:
+def _api_football_probe() -> dict[str, Any]:
     key = os.getenv("API_FOOTBALL_API_KEY") or os.getenv("APISPORTS_API_KEY")
     if not key:
         return {"status": "skipped_missing_secret", "requests_attempted": 0}
-    client = APIFootballClient(api_key=key, budget=RequestBudget(5), timeout=20)
-    try:
-        leagues_payload = client.leagues(season=2026)
-        fixtures_payload = client.fixtures(date=target_date, timezone="UTC")
-    except ProviderAPIError as exc:
-        return {
-            "status": "failed",
-            "error": str(exc),
-            "http_status": exc.status_code,
-            "requests_attempted": client.requests_attempted,
-            "request_evidence": [item.__dict__ for item in client.evidence],
-        }
 
-    leagues = _rows(leagues_payload)
-    fixtures = _rows(fixtures_payload)
-    competition_ids = {
-        str((row.get("league") or {}).get("id"))
-        for row in leagues
-        if isinstance(row.get("league"), dict) and row["league"].get("id") is not None
-    }
-    fixtures_by_league = Counter(
-        str((row.get("league") or {}).get("id", "unknown"))
-        for row in fixtures
-        if isinstance(row.get("league"), dict)
-    )
-    scheduled = sum(
-        str(((row.get("fixture") or {}).get("status") or {}).get("short") or "").upper()
-        in {"NS", "TBD"}
-        for row in fixtures
-    )
-    return {
-        "status": "completed",
-        "target_date_utc": target_date,
-        "season_requested": 2026,
-        "league_records": len(leagues),
-        "unique_league_ids": len(competition_ids),
-        "fixture_records": len(fixtures),
-        "scheduled_fixtures": scheduled,
-        "fixture_counts_by_league_id": dict(fixtures_by_league),
-        "coverage_by_league": [
+    client = APIFootballClient(api_key=key, budget=RequestBudget(5), timeout=20)
+    season_catalogues: dict[str, Any] = {}
+    season_errors: dict[str, str] = {}
+    raw_leagues_by_season: dict[int, list[dict[str, Any]]] = {}
+
+    # The live account explicitly rejected 2026 and named 2022–2024 as
+    # accessible free-plan seasons. Verify each year with one bounded call.
+    for season in (2024, 2023, 2022):
+        try:
+            payload = client.leagues(season=season)
+        except ProviderAPIError as exc:
+            season_errors[str(season)] = str(exc)
+            continue
+
+        rows = _rows(payload)
+        raw_leagues_by_season[season] = rows
+        season_catalogues[str(season)] = [
             {
                 "league_id": (row.get("league") or {}).get("id"),
                 "league_name": (row.get("league") or {}).get("name"),
                 "country": (row.get("country") or {}).get("name"),
-                "season": row.get("seasons", [{}])[0].get("year")
-                if row.get("seasons") else None,
-                "coverage": row.get("seasons", [{}])[0].get("coverage")
-                if row.get("seasons") else None,
+                "season": next(
+                    (
+                        item.get("year")
+                        for item in row.get("seasons", [])
+                        if isinstance(item, dict) and item.get("year") == season
+                    ),
+                    season,
+                ),
+                "coverage": next(
+                    (
+                        item.get("coverage")
+                        for item in row.get("seasons", [])
+                        if isinstance(item, dict) and item.get("year") == season
+                    ),
+                    None,
+                ),
             }
-            for row in leagues
-        ],
+            for row in rows
+        ]
+
+    accessible_seasons = [int(year) for year, rows in season_catalogues.items() if rows]
+    fixture_sample: dict[str, Any] = {"status": "not_attempted"}
+    if accessible_seasons and client.budget.used < client.budget.maximum:
+        sample_season = max(accessible_seasons)
+        sample_leagues = raw_leagues_by_season[sample_season]
+        sample_league = next(
+            (
+                (row.get("league") or {}).get("id")
+                for row in sample_leagues
+                if isinstance(row.get("league"), dict)
+                and (row.get("league") or {}).get("id") is not None
+            ),
+            None,
+        )
+        if sample_league is not None:
+            try:
+                fixture_payload = client.fixtures(league=sample_league, season=sample_season)
+                fixtures = _rows(fixture_payload)
+                statuses = Counter(
+                    str(((row.get("fixture") or {}).get("status") or {}).get("short") or "unknown")
+                    for row in fixtures
+                )
+                fixture_sample = {
+                    "status": "completed",
+                    "league_id": sample_league,
+                    "season": sample_season,
+                    "fixture_records": len(fixtures),
+                    "status_counts": dict(statuses),
+                    "sample_fixture_ids": [
+                        (row.get("fixture") or {}).get("id")
+                        for row in fixtures[:5]
+                    ],
+                }
+            except ProviderAPIError as exc:
+                fixture_sample = {"status": "failed", "error": str(exc)}
+
+    total_leagues = sum(len(rows) for rows in season_catalogues.values())
+    return {
+        "status": "completed" if season_catalogues else "failed",
+        "seasons_requested": [2024, 2023, 2022],
+        "seasons_with_catalogue": accessible_seasons,
+        "league_records_by_season": {
+            year: len(rows) for year, rows in season_catalogues.items()
+        },
+        "season_catalogues": season_catalogues,
+        "season_errors": season_errors,
+        "historical_fixture_sample": fixture_sample,
+        "current_2026_season_access": "denied_by_account" if "2026" in season_errors else "not_tested",
+        "total_league_records_across_seasons": total_leagues,
         "requests_attempted": client.requests_attempted,
         "request_evidence": [item.__dict__ for item in client.evidence],
     }
@@ -131,30 +171,39 @@ def main() -> int:
     parser.add_argument(
         "--date",
         default=(datetime.now(timezone.utc).date() + timedelta(days=1)).isoformat(),
-        help="Calendar date to probe; API Ninjas interprets it in each league's home timezone.",
+        help="Calendar date for API Ninjas; provider interprets it in league home timezone.",
+    )
+    parser.add_argument(
+        "--providers",
+        nargs="+",
+        choices=("api_ninjas", "api_football"),
+        default=("api_ninjas", "api_football"),
     )
     parser.add_argument("--output", default="diagnostics/api_provider_trial.json")
     args = parser.parse_args()
     date.fromisoformat(args.date)
 
-    report = {
+    report: dict[str, Any] = {
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
-        "scope": "single-date, non-persistent technical qualification only",
-        "api_ninjas": _api_ninjas_probe(args.date),
-        "api_football": _api_football_probe(args.date),
-        "promotion": {
-            "canonical_ingestion": False,
-            "production_provider_priority_changed": False,
-            "prediction_use_enabled": False,
-        },
+        "scope": "bounded, non-persistent technical qualification only",
     }
+    if "api_ninjas" in args.providers:
+        report["api_ninjas"] = _api_ninjas_probe(args.date)
+    if "api_football" in args.providers:
+        report["api_football"] = _api_football_probe()
+    report["promotion"] = {
+        "canonical_ingestion": False,
+        "production_provider_priority_changed": False,
+        "prediction_use_enabled": False,
+    }
+
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2, sort_keys=True))
     return 0 if any(
-        report[name]["status"] in {"completed", "completed_with_errors"}
-        for name in ("api_ninjas", "api_football")
+        report.get(name, {}).get("status") in {"completed", "completed_with_errors"}
+        for name in args.providers
     ) else 2
 
 
