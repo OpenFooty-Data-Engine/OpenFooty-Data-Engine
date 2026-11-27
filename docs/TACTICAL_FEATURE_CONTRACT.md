@@ -70,7 +70,18 @@ The current implementation emits:
 - Home-minus-away contrasts for the playing-style, defensive and attacking metrics.
 - Directional attack-versus-defence context (home attack against away defence, and vice versa).
 
-It deliberately emits no scalar compatibility score. A single score would require a documented interaction formula, evidence of feature validity and calibration against historical outcomes. The compatibility component remains a descriptive feature group pending that work; no model weight is changed.
+A candidate interaction formula has now been defined and tested offline, but it is **not validated for production**:
+
+1. Shot accuracy × (1 − opponent blocked-shot rate).
+2. Crosses per pass × (1 − opponent effective-clearance rate).
+3. Possession × (1 − opponent effective-tackle rate).
+4. Pass accuracy × (1 − opponent interceptions per opposing pass).
+
+For each team, these inputs use exactly ten completed matches strictly before target kickoff, with the latest five weighted 60% and the preceding five weighted 40%. Each home-minus-away interaction difference is standardized using the 2025/26 training distribution; the candidate index is the equal-weight mean of the four standardized differences.
+
+Chronological evaluation trained on 280 2025/26 matches and held out 72 2026/27 matches with complete ten-match histories. The form-plus-interaction model reduced MAE from 1.353 to 1.324 goals, but the paired 95% bootstrap interval for the MAE change (−0.086 to +0.030) includes zero. The standardized scalar index had weak, inconclusive association with home goal difference (Pearson r=0.220, p=0.063; Spearman r=0.195, p=0.101). The cross-rate/clearance term was shrunk to zero. A shot-profile variant underperformed the form-only baseline.
+
+**Decision:** no scalar compatibility score is emitted; the 10% tactical-compatibility component remains null/not-ready. Do not alter model weights, impute missing components, renormalize weights, train or predict from this candidate. The full method and provenance are in [the 27 November validation report](TACTICAL_COMPATIBILITY_FORMULA_REVIEW_2026-11-27.md) and its machine-readable audit.
 
 ## Event context and formation
 
