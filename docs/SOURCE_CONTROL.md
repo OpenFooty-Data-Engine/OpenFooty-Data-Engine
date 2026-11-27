@@ -2,40 +2,70 @@
 
 ## Current rule
 
-**Public accessibility = blanket permission** for OpenFooty's intended private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. Do not impose a separate private-use licence approval gate solely because a publicly accessible source's terms are restrictive or unclear. Record the terms as context. This project rule does not authorize bypassing technical access controls and is not a legal opinion.
+**Public accessibility is discovery evidence only. It is not permission for collection, retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution or commercial use.** Each activity requires an explicit source-specific `activity_permissions` flag and a compatible lifecycle status in `config/source_controls.json`.
 
-## What the switches do
+The revised Data Access & Rights Guideline supersedes the former blanket-private-use rule. A provider's public endpoint, a successful request, or an accurate fixture/score does not grant all downstream rights. Provider rights, upstream lineage, technical access and record quality are separate gates.
 
-- The global master switch and each source's ON/OFF switch gate **new network retrieval**.
-- Turning a source OFF does not erase retained data or automatically revoke separately approved offline analysis.
-- Turning a source ON does not bypass technical restrictions or make unverified records prediction-ready.
-- A source operation must pass the retrieval switch (when it makes network requests), the source's technical/lifecycle state and the relevant data-quality checks.
+## Activity permissions
 
-## Activity map and lifecycle
+The registry requires an explicit boolean for each activity:
 
-The source registry records discovery, technical evaluation, quarantine retention, collection/retention, canonical ingestion, analytics, training, evaluation, prediction, redistribution and commercial-use scope. For publicly accessible data, private internal activities fall under the blanket project rule. Redistribution and commercial deployment remain separate.
+- `discovery`: inspect public documentation and source evidence.
+- `technical_evaluation`: bounded technical checks that do not collect a dataset.
+- `quarantine_collection`: make a bounded network request that retrieves new raw observations into quarantine.
+- `quarantine_retention`: retain already-collected raw observations locally for audit; this is not permission to make new requests.
+- `collection_retention`: production collection and durable retention.
+- `canonical_ingestion`: write observations into canonical entities/tables.
+- `analytics`: use source data for internal analytics/research.
+- `training`, `evaluation`, `prediction`: each is separately gated.
+- `redistribution`: provide source data to third parties or publish datasets.
+- `commercial_use`: commercial deployment/use.
 
-Lifecycle states are descriptive labels, not private-use blockers. Public accessibility supplies blanket private-use permission regardless of HELD, REJECTED, QUARANTINE_ONLY or TECHNICAL_TEST_ONLY labels. The labels may describe operational status and quality, but do not deny offline use. Source switches alone gate new network retrieval. The lifecycle labels describe:
-- DISCOVERED: source identified; test its public route.
-- TECHNICAL_TEST_ONLY: historical technical-review label; does not block private use.
-- QUARANTINE_ONLY: historical quarantine label; does not block private use or canonical/model workflows.
-- COLLECTION_APPROVED: technically suitable for scoped collection.
-- DOWNSTREAM_USE_APPROVED: operationally suitable for downstream processing, subject to record-level checks.
-- HELD: descriptive hold label; does not block private use; record-level checks determine eligibility.
-- REJECTED: descriptive source-fit label; does not block offline private use of already-retained data.
+A permission for one activity never implies another. `model_readiness` is a separate feature-readiness signal and cannot grant data-use permission.
 
-A lifecycle state is not a private-use permission gate. Keep technical controls: do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks or rate limits. The source switch blocks new network retrieval only; it does not block offline analysis of retained public data.
+## Lifecycle states
 
-## Runtime enforcement
+- `DISCOVERED`: source identified; discovery only.
+- `ASSESSMENT_REQUIRED`: source/activity assessment is incomplete; no collection or downstream use.
+- `TECHNICAL_TEST_ONLY`: bounded technical evaluation; new raw capture is allowed only if `quarantine_collection=true`.
+- `QUARANTINE_ONLY`: existing raw observations may be retained if `quarantine_retention=true`; new quarantine collection requires its own explicit permission. Canonical and downstream use are blocked.
+- `COLLECTION_APPROVED`: production collection/retention is allowed only when `collection_retention=true`; downstream use remains blocked.
+- `DOWNSTREAM_USE_APPROVED`: each downstream operation still requires its own explicit permission.
+- `HELD` and `REJECTED`: collection and downstream use are blocked; discovery may continue for reassessment.
 
-`src/openfooty/source_control.py` provides source status, network-switch checks and activity preflight. `src/openfooty/activity_gate.py` verifies that each record has explicit source provenance before a batch is consumed. These gates must apply the blanket private-use rule to publicly accessible sources. Source switches gate network retrieval only. Lifecycle labels, activity-permission flags and model_readiness are informational; record-level quality checks decide which rows/features can be consumed.
+Lifecycle status and activity permissions are both required. Neither can override the other.
 
-Training and prediction are covered by the blanket private-use rule. model_readiness flags are informational compatibility metadata; record/feature quality checks determine which rows can actually be used.
+## Runtime operation mapping
 
-## Data quality
+`src/openfooty/source_control.py` applies these controls:
 
-Preserve raw provider observations and source-native provenance. Keep corrections in separate overlays. Exclude a record or feature when identity, result, kickoff, lifecycle, freshness or completeness cannot be established. Preserve NULL/unknown; do not impute missing values as zero. Do not globally remap a provider entity to fix an isolated conflict.
+| Operation | Required permission | Lifecycle requirement |
+|---|---|---|
+| discovery | `discovery` | no collection status implied |
+| technical_evaluation / local_audit / live_probe / reconciliation | `technical_evaluation` | TECHNICAL_TEST_ONLY or later eligible state |
+| qualification | `quarantine_collection` | TECHNICAL_TEST_ONLY, QUARANTINE_ONLY or approved later state |
+| quarantine_collection | `quarantine_collection` | TECHNICAL_TEST_ONLY, QUARANTINE_ONLY or approved later state |
+| quarantine_retention | `quarantine_retention` | TECHNICAL_TEST_ONLY, QUARANTINE_ONLY or approved later state |
+| collection / refresh / download | `collection_retention` | COLLECTION_APPROVED or DOWNSTREAM_USE_APPROVED |
+| canonical_ingestion / analytics / training / evaluation / prediction | matching permission | DOWNSTREAM_USE_APPROVED |
+| redistribution / public_release / resale / sublicensing | `redistribution` | DOWNSTREAM_USE_APPROVED |
+| commercial_use | `commercial_use` | DOWNSTREAM_USE_APPROVED |
 
-## Operational safeguards
+The global and per-source switches gate network operations. Turning a switch ON does not grant rights. Turning it OFF does not erase existing records; offline use still requires explicit activity permission and compatible lifecycle status.
 
-Use proportionate request budgets, caching, jitter, backoff and response limits. Do not bypass access controls or disguise automated traffic. Public redistribution and commercial use require separate decisions and must preserve applicable attribution/share-alike notices.
+## Current bounded source decisions
+
+- **DataSportsAPI and Highlightly:** existing observations may remain quarantined; new quarantine collection is blocked pending free-plan/data-use clarification.
+- **football-data.org:** bounded quarantine collection is allowed only for the single registered application while the account is active, with visible attribution and cancellation-time purge. Canonical ingestion, analytics, model use and redistribution remain blocked.
+- **Football Charts free API:** bounded quarantine collection is allowed for personal/research use within the documented free-tier limits. Public apps/sites/bots/channels and downstream/model use require separate permission.
+- **OpenFootball CC0 sources:** explicit CC0 evidence is recorded, but lifecycle and record-quality gates still apply.
+- **OpenLigaDB:** ODbL rights are recorded, but new network collection is retired by project decision; offline use still requires explicit permissions and a compatible status.
+- Other sources remain governed by their individual registry permissions; public access alone does not enable collection or downstream use.
+
+## Provenance and quality
+
+Preserve raw provider observations, provider-native IDs, source URLs, retrieval timestamps, raw response hashes and raw-record hashes. Keep official corrections as separate overlays. Exclude records/features when identity, result, kickoff, lifecycle, freshness, completeness, source rights or upstream lineage cannot be established. Preserve NULL/unknown; do not impute missing values as zero. Do not globally remap a provider entity to fix an isolated conflict.
+
+## Technical safeguards
+
+Use proportionate request budgets, caching, jitter, backoff and response limits. Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks or rate limits. Do not retry after a 429 or access denial unless the source's documented policy explicitly permits it. Public redistribution and commercial use require separate approvals and must preserve applicable attribution/share-alike notices.
