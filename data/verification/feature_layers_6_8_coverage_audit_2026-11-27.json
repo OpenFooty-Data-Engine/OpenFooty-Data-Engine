@@ -127,7 +127,8 @@
       "Use feed team-statistics only; report layer lacks advanced defensive fields.",
       "Keep tracked and commentary shot layers separate; do not treat missing tracked shots as zero xG.",
       "Keep play_by_play and summary event layers separate.",
-      "The 27 November DataSportsAPI fixture-statistics artifact contains 1,433 nested metric items across 11 fixtures and 50 provider keys. The original parser reported zero; PR 803 fixes the nested shape. Official field definitions remain unvalidated."
+      "The 27 November DataSportsAPI fixture-statistics artifact contains 1,433 nested metric items across 11 fixtures and 50 provider keys. The original parser reported zero; PR 803 fixes the nested shape. Official field definitions remain unvalidated.",
+      "One Premier League fixture has official field-level checks for totalShots and shotsOnGoal: 12/12 home/away scalar values exact across first half, second half and derived full-match totals. This does not validate other metrics or fixtures."
     ]
   },
   "layer_8_player_information_and_availability": {
@@ -308,6 +309,33 @@
     "parser_fix_status": "CI_PASSED_NATURAL_RUN_VALIDATION_PENDING",
     "official_metric_definition_validation": "PENDING",
     "cross_provider_metric_comparability": "NOT_ESTABLISHED",
+    "feature_activation": false
+  },
+  "datasportsapi_official_statistics_validation": {
+    "audit_file": "data/verification/datasportsapi_official_match_statistics_audit_2026-11-27.json",
+    "official_source": "https://www.premierleague.com/en/matchweek/2026_11/blog/saturday?tab=reporting",
+    "fixture": {
+      "provider_event_id": "201329",
+      "competition": "Premier League",
+      "home": "Newcastle United",
+      "away": "Arsenal",
+      "score": "2-2",
+      "kickoff_utc": "2026-11-21T17:30:00Z"
+    },
+    "metric_keys": [
+      "totalShots",
+      "shotsOnGoal"
+    ],
+    "periods": [
+      "period1",
+      "period2",
+      "all"
+    ],
+    "scalar_values_compared": 12,
+    "exact_scalar_matches": 12,
+    "conflicts": 0,
+    "full_match_official_values": "DERIVED_FROM_PUBLISHED_FIRST_AND_SECOND_HALF_COUNTS",
+    "scope": "SINGLE_FIXTURE_TWO_METRIC_FAMILIES_ONLY",
     "feature_activation": false
   }
 }
