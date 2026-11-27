@@ -32,10 +32,10 @@ def _api_ninjas_probe(target_date: str) -> dict[str, Any]:
     key = os.getenv("API_NINJAS_API_KEY")
     if not key:
         return {"status": "skipped_missing_secret", "requests_attempted": 0}
-    client = APINinjasClient(api_key=key, budget=RequestBudget(8), timeout=20)
+    client = APINinjasClient(api_key=key, budget=RequestBudget(20), timeout=20)
     by_competition: dict[str, Any] = {}
     errors: list[str] = []
-    for league in client.DOCUMENTED_FREE_COMPETITIONS:
+    for league in client.TARGET_COMPETITIONS:
         try:
             payload = client.matches(league=league, date=target_date)
             rows = _rows(payload)
@@ -56,7 +56,7 @@ def _api_ninjas_probe(target_date: str) -> dict[str, Any]:
     return {
         "status": "completed_with_errors" if errors else "completed",
         "target_date_provider_local_calendar": target_date,
-        "competitions_requested": len(client.DOCUMENTED_FREE_COMPETITIONS),
+        "competitions_requested": len(client.TARGET_COMPETITIONS),\n        "documented_free_faq_competitions": list(client.DOCUMENTED_FREE_COMPETITIONS),
         "competitions_returned": len(by_competition),
         "by_competition": by_competition,
         "errors": errors,
