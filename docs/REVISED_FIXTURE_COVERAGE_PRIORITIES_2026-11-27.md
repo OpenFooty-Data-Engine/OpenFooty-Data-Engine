@@ -28,9 +28,9 @@ Scheduled qualification run: [#45939359065](https://github.com/OpenFooty-Data-En
 - The original 24-fixture audit is retained in run artifact 15172465291; the six-fixture expansion is stored in `data/verification/official_result_audit_expansion_datasports_highlightly_2026-11-27.json`.
 - This is a sample, not a full provider accuracy audit and not evidence of upstream independence or data-use rights.
 
-### 3. Activity-specific rights and lineage — PR #788 pending
+### 3. Activity-specific rights and lineage — merged PR #788
 
-- The source activity matrix separates discovery, technical testing, existing quarantined observations, new collection/retention, canonical ingestion, analytics, redistribution and model use.
+- Merged PR #788 adds the source activity matrix separating discovery, technical testing, existing quarantined observations, new collection/retention, canonical ingestion, analytics, redistribution and model use.
 - DataSportsAPI: explicit public data-use terms not located in the reviewed official material.
 - Highlightly: terms permit storage/transfer/distribution for applications but restrict API-access resale/proxying and systematic extraction of a substantial database to create a competing service; free/Basic plan terms need confirmation.
 - football-data.org: published terms limit an API key to one application, require attribution and describe deletion/restrictions after cancellation; long-term archival and model-use rights remain unclear.
