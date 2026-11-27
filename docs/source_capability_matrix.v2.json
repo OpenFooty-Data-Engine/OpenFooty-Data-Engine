@@ -1584,10 +1584,10 @@
       "source_id": "open-matchday",
       "source_type": "aggregated_dataset",
       "control": {
-        "enabled": true,
-        "status": "TECHNICAL_TEST_ONLY",
+        "enabled": false,
+        "status": "HELD",
         "rights_status": "PUBLIC_ACCESSIBLE_MIXED_SOURCE_COMPILATION_UPSTREAM_LINEAGE_UNVERIFIED",
-        "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. No per-source operation allowlist or HELD/REJECTED/QUARANTINE_ONLY/TECHNICAL_TEST_ONLY lifecycle label blocks private use. Source switches gate new network retrieval only; they do not block offline use of retained data. Activity-permission and model_readiness flags are informational, not private-use gates. Do not bypass technical access controls. Public redistribution and commercial use remain separate. Public GitHub release; mixed-source compilation. Per-row upstream lineage, native fixture IDs, timezone identifier and explicit status are not provided in fixture CSVs. The existing scheduled collector is bounded to 17 allowlisted 2026/27 competition files and stores only raw/normalized quarantine evidence. No direct upstream provider requests.",
+        "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. No per-source operation allowlist or HELD/REJECTED/QUARANTINE_ONLY/TECHNICAL_TEST_ONLY lifecycle label blocks private use. Source switches gate new network retrieval only; they do not block offline use of retained data. Activity-permission and model_readiness flags are informational, not private-use gates. Do not bypass technical access controls. Public redistribution and commercial use remain separate. Public GitHub release; mixed-source compilation. Per-row upstream lineage, native fixture IDs, timezone identifier and explicit status are not provided in fixture CSVs. The existing scheduled collector is bounded to 17 allowlisted 2026/27 competition files and stores only raw/normalized quarantine evidence. No direct upstream provider requests.\n\nOperational hold: the user explicitly requires this source HELD with its network switch OFF. No new fixture CSV retrieval is allowed; verify only the natural 3 December 2026 01:40 EAT run to confirm the switch-off and budget guard.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
@@ -1607,7 +1607,7 @@
         "daily_build_claim"
       ],
       "observed_evidence": {
-        "status": "BOUNDED_58_FIXTURE_RECONCILIATION_COMPLETED; NOT_INDEPENDENT_SOURCE_QUALIFICATION",
+        "status": "HISTORICAL_BOUNDED_RECONCILIATION_ONLY; USER_DIRECTED_HOLD; NOT_INDEPENDENT_SOURCE_QUALIFICATION",
         "latest_probe_2026_11_20": {
           "run_id": "44780602638",
           "requests_attempted": 2,
@@ -1735,7 +1735,7 @@
         },
         "quarantine_allowlist": {
           "configured_target_competition_count": 17,
-          "actual_expanded_capture_status": "PENDING_NEXT_SCHEDULED_COLLECTION",
+          "actual_expanded_capture_status": "HELD_BY_USER_DIRECTION; NO_NEW_COLLECTION",
           "next_eligible_collection_utc": "2026-12-02T22:40:00Z",
           "metadata_snapshots_required": [
             "LEAGUE_INDEX.md",
@@ -1788,7 +1788,12 @@
           "scheduled_occurrences_skipped_before_reset_utc": [
             "2026-11-25T22:40:00Z",
             "2026-11-29T22:40:00Z"
-          ]
+          ],
+          "next_natural_verification_utc": "2026-12-02T22:40:00Z",
+          "next_natural_verification_local": "2026-12-03T01:40:00+03:00",
+          "source_switch_off": true,
+          "no_manual_dispatch": true,
+          "no_budget_bypass": true
         },
         "prior_capture": {
           "workflow_runs": [
@@ -1981,10 +1986,10 @@
       },
       "implementation": {
         "adapter": "src/openfooty/open_matchday_quarantine.py",
-        "qualification": "Read-only fixture CSV qualification completed; quarantine adapter activated; no canonical ingestion or downstream model use.",
+        "qualification": "Historical read-only fixture CSV qualification and bounded reconciliations are retained as evidence. The adapter remains implemented but is HELD and its source switch is OFF; no new collection is allowed.",
         "canonical_ingestion": false,
         "storage": "data/quarantine/open-matchday; private GitHub Actions artifact retention 30 days",
-        "collection_schedule": "Twice weekly maximum (Monday and Thursday UTC); weekly cache budget blocks additional runs.",
+        "collection_schedule": "The existing Monday/Thursday UTC workflow schedule remains unchanged, but the source gate must skip all collection while the user-directed hold is active. The 3 December 2026 01:40 EAT natural run is verification-only.",
         "direct_upstream_requests": false,
         "quarantine_allowlist_target_competitions": 17,
         "publisher_metadata_snapshots": [
@@ -1996,18 +2001,18 @@
         "prediction_use": false,
         "partial_capture_behavior": "Per-file HTTP/transport/parse failures are recorded without discarding successful files; collection report and available raw/error evidence are written; command exits non-zero and workflow does not diff or advance the snapshot baseline.",
         "snapshot_baseline_guard": "Baseline is persisted only after a successful collection and successful offline diff.",
-        "status": "TECHNICAL_TEST_ONLY"
+        "status": "HELD"
       },
       "access_restrictions": [
-        "New network retrieval is enabled only for the existing 17 allowlisted 2026/27 fixture CSVs and publisher metadata.",
+        "USER-DIRECTED HOLD: source switch OFF. Do not call any Open-matchday fixture CSV endpoints; no manual dispatch or budget bypass. Preserve historical raw payloads, hashes and correction overlays.",
         "No login, paywall, CAPTCHA, anti-bot, IP-block or rate-limit bypass; no direct upstream provider requests.",
         "No public redistribution, resale, sublicensing or commercial deployment is authorized by the private-use rule.",
         "Fixture CSVs do not provide native fixture IDs, explicit status or timezone identifiers; preserve missing values as unknown.",
         "Keep the current collector's storage boundary at raw/normalized quarantine until record-level identity, kickoff, lifecycle, freshness and completeness checks pass."
       ],
       "freshness": {
-        "status": "47_FIXTURES_OFFICIALLY_RECONCILED_ACROSS_FIVE_COMPETITIONS; NATURAL_17_FILE_COLLECTION_PENDING",
-        "evidence": "The 25 November publisher commit was reconciled against five official league/federation schedule sources for 47 upcoming fixtures dated 27–30 November. All 47 ordered pairings and kickoff instants matched. The existing 17-file natural collection has not yet run with the source switch enabled.",
+        "status": "HELD/OFF; historical bounded official-schedule reconciliation only; no new collection accepted.",
+        "evidence": "Historical official schedule reconciliation covered 47 upcoming fixtures across five competitions with 47/47 ordered pairings and 47/47 official kickoff instants. A separate 58-fixture comparison is ESPN-linked aggregator consistency, not independent corroboration. The source switch is required to remain OFF; no live freshness or full-catalogue completeness claim is made.",
         "limitation": "This is a bounded four-day sample; it does not establish freshness/completeness for the full 17-competition catalogue or future rescheduling."
       },
       "provenance": {
@@ -2026,7 +2031,7 @@
         "reason": "Private use is covered by the blanket project rule; source switches gate retrieval only and record-level quality determines usable rows."
       },
       "next_evidence": [
-        "Verify the next eligible natural 17-file collection after the UTC ISO-week request budget resets: 2 December 2026 22:40 UTC / 3 December 01:40 EAT.",
+        "Verify only the natural 3 December 2026 01:40 EAT scheduled run (2 December 22:40 UTC): confirm the source gate reports HELD/OFF, zero fixture CSV requests are sent, and the budget guard is not bypassed. Do not manually dispatch.",
         "Obtain at least 30 completed results across five competitions from official result pages or genuinely independent origins with per-row source attribution; the 139/139 cross-dataset score check is historical consistency evidence only.",
         "Test fixture lifecycle changes, postponements, cancellations, abandoned matches and snapshot diff behavior.",
         "Keep rows outside the 47-record overlay unresolved and retain null native IDs/status where unavailable.",
