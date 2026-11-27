@@ -108,7 +108,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/verification/api_ninjas_team_identity_queue_2026-11-27.json docs/verification/API_NINJAS_TEAM_IDENTITY_QUEUE_2026-11-27.md
+          git add -f data/verification/api_ninjas_team_identity_queue_2026-11-27.json docs/verification/API_NINJAS_TEAM_IDENTITY_QUEUE_2026-11-27.md
           if ! git diff --cached --quiet; then
             git commit -m "data: publish API Ninjas team identity candidate queue"
             git push
