@@ -3,6 +3,7 @@ from io import BytesIO
 from urllib.error import HTTPError
 
 from openfooty.datasportsapi_feature_snapshots import collect_feature_snapshots, load_team_targets
+from openfooty.free_tier_provider_qualification import DATASPORTS_COMPETITION_IDS
 
 
 class FakeResponse:
@@ -128,8 +129,9 @@ def test_default_competition_mapping_uses_numeric_provider_league_ids(tmp_path):
         return FakeResponse({"data": []})
 
     result = collect_feature_snapshots(
-        tmp_path, "test-key", team_targets=[], opener=opener, max_requests=1, gap_seconds=0,
+        tmp_path, "test-key", team_targets=[], opener=opener, max_requests=13, gap_seconds=0,
     )
-    assert result["requests_attempted"] == 1
-    assert calls[0].endswith("/leagues/195828/seasons")
-    assert "Premier League" not in calls[0]
+    assert result["requests_attempted"] == 13
+    requested_ids = {url.split("/leagues/")[1].split("/")[0] for url in calls}
+    assert requested_ids == set(DATASPORTS_COMPETITION_IDS)
+    assert all(league_id.isdigit() for league_id in requested_ids)
