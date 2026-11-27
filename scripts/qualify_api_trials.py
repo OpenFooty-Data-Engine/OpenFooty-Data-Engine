@@ -56,7 +56,8 @@ def _api_ninjas_probe(target_date: str) -> dict[str, Any]:
     return {
         "status": "completed_with_errors" if errors else "completed",
         "target_date_provider_local_calendar": target_date,
-        "competitions_requested": len(client.TARGET_COMPETITIONS),\n        "documented_free_faq_competitions": list(client.DOCUMENTED_FREE_COMPETITIONS),
+        "competitions_requested": len(client.TARGET_COMPETITIONS),
+        "documented_free_faq_competitions": list(client.DOCUMENTED_FREE_COMPETITIONS),
         "competitions_returned": len(by_competition),
         "by_competition": by_competition,
         "errors": errors,
