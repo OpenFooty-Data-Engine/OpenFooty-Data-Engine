@@ -13,12 +13,12 @@ def test_season_scoped_team_alias_register_has_official_event_provenance():
 
     assert register["decision"] == "VERIFIED_FOR_SEASON_SCOPED_ALIAS_REGISTER_ONLY"
     assert register["target_season"] == "2026-27"
-    assert register["scope"]["reviewed_fixture_count"] == 110
-    assert register["scope"]["alias_count"] == 343
-    assert register["scope"]["provider_observation_count"] == 218
-    assert register["scope"]["official_audit_count"] == 5
-    assert len(register["verified_events"]) == 110
-    assert len(register["aliases"]) == 343
+    assert register["scope"]["reviewed_fixture_count"] == 122
+    assert register["scope"]["alias_count"] == 363
+    assert register["scope"]["provider_observation_count"] == 255
+    assert register["scope"]["official_audit_count"] == 6
+    assert len(register["verified_events"]) == 122
+    assert len(register["aliases"]) == 363
     assert set(register["scope"]["target_competitions"]) == {
         "Premier League",
         "Championship",
@@ -42,15 +42,15 @@ def test_season_scoped_team_alias_register_has_official_event_provenance():
 
     expected_alias_counts = {
         "datasportsapi": 145,
-        "highlightly": 92,
-        "football_data": 106,
+        "highlightly": 109,
+        "football_data": 109,
     }
     assert register["scope"]["alias_counts_by_provider"] == expected_alias_counts
     assert dict(Counter(a["provider"] for a in register["aliases"])) == expected_alias_counts
-    assert register["scope"]["manual_review_candidate_pairs_total"] == 68
-    assert register["scope"]["manual_review_candidate_pairs_with_official_context"] == 68
+    assert register["scope"]["manual_review_candidate_pairs_total"] == 93
+    assert register["scope"]["manual_review_candidate_pairs_with_official_context"] == 93
     assert register["scope"]["manual_review_candidate_pairs_remaining"] == 0
-    assert register["scope"]["manual_review_candidate_pairs_confirmed_unique_event_contexts"] == 51
+    assert register["scope"]["manual_review_candidate_pairs_confirmed_unique_event_contexts"] == 68
 
     event_keys = set()
     observation_count = 0
@@ -76,12 +76,12 @@ def test_season_scoped_team_alias_register_has_official_event_provenance():
             assert observation["away_team_id"]
             assert observation["away_team"]
 
-    assert observation_count == 218
+    assert observation_count == 255
 
     alias_keys = set()
     for alias in register["aliases"]:
         index = alias["official_event_index"]
-        assert index in range(110)
+        assert index in range(122)
         event = register["verified_events"][index]
         assert alias["competition"] == event["target_competition"]
         assert alias["region"] == event["region"]
@@ -92,7 +92,9 @@ def test_season_scoped_team_alias_register_has_official_event_provenance():
             if row["provider"] == alias["provider"]
         }
 
-        if index < 30:
+        if alias["evidence_audit"] == "data/verification/official_fixture_audit_expansion_4_2026-11-27.json":
+            expected_audit = "data/verification/official_fixture_audit_expansion_4_2026-11-27.json"
+        elif index < 30:
             expected_audit = "data/verification/official_fixture_audit_2026-11-26.json"
         elif index < 60:
             expected_audit = "data/verification/official_fixture_audit_expansion_2026-11-26.json"
@@ -100,8 +102,10 @@ def test_season_scoped_team_alias_register_has_official_event_provenance():
             expected_audit = "data/verification/official_fixture_audit_expansion_2_2026-11-26.json"
         elif index < 96:
             expected_audit = "data/verification/official_fixture_audit_turkey_2026-11-26.json"
-        else:
+        elif index < 110:
             expected_audit = "data/verification/official_fixture_audit_expansion_3_2026-11-27.json"
+        else:
+            expected_audit = "data/verification/official_fixture_audit_expansion_4_2026-11-27.json"
         assert alias["evidence_audit"] == expected_audit
 
         key = (alias["competition"], alias["provider"], alias["provider_team_id"])
