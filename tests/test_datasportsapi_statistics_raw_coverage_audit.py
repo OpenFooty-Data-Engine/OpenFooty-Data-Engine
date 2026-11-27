@@ -9,6 +9,7 @@ def test_datasportsapi_raw_statistics_coverage_audit_is_provenance_complete():
             encoding="utf-8"
         )
     )
+    assert audit["source_artifact"]["artifact_sha256"] == "sha256:ab82c084cabbb1930b29e19f0c7481c6223fe60c7b3c0f2ab885357d0b3b7eba"
     assert audit["decision"] == "PASS_RAW_SCHEMA_AND_COVERAGE_ACCOUNTING_ONLY"
     assert audit["summary"] == {
         "fixtures": 11,
