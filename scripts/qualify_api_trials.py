@@ -351,6 +351,10 @@ def main() -> int:
         help="Calendar date for API Ninjas; provider interprets it in league home timezone.",
     )
     parser.add_argument(
+        "--date-count", type=int, choices=(1, 2, 3), default=1,
+        help="Number of consecutive calendar dates to query (maximum 3; up to 63 requests).",
+    )
+    parser.add_argument(
         "--providers",
         nargs="+",
         choices=("api_ninjas", "api_football"),
