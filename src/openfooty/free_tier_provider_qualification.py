@@ -304,59 +304,95 @@ def qualify_datasportsapi(out, targets, opener=urlopen):
     key = os.environ.get("DATASPORTSAPI_API_KEY", "").strip()
     if not key:
         return {"provider": "datasportsapi", "status": "SKIPPED_SECRET_MISSING", "requests_attempted": 0}
-    c, records, incomplete = Client("datasportsapi", out, DATASPORTS_CAP, opener, DATASPORTS_GAP), [], []
+    c, records = Client("datasportsapi", out, DATASPORTS_CAP, opener, DATASPORTS_GAP), []
     requests_by_window = {"upcoming": 0, "recent": 0}
+    date_coverage = {}
+    incomplete, unqueried = [], []
     for label, days in provider_date_windows():
         window_start_calls = c.calls
         window_cap = REQUEST_ALLOCATION["datasportsapi"][label]
-        for day in days:
-            if c.calls - window_start_calls >= window_cap:
-                break
-            cursor, seen, page = None, set(), 0
-            while True:
+        states = {
+            day: {"cursor": None, "seen": set(), "page": 0, "attempts": 0,
+                  "record_count": 0, "done": False, "complete": False}
+            for day in days
+        }
+        # Round-robin one page per date before requesting second pages. This
+        # prevents a busy early date from consuming the whole window budget.
+        while c.calls - window_start_calls < window_cap and any(
+            not state["done"] for state in states.values()
+        ):
+            progressed = False
+            for day in days:
+                state = states[day]
+                if state["done"]:
+                    continue
                 if c.calls - window_start_calls >= window_cap:
-                    if cursor:
-                        incomplete.append(day.isoformat())
                     break
                 params = {"date": day.isoformat(), "sport": "football"}
-                if cursor:
-                    params["cursor"] = cursor
+                if state["cursor"]:
+                    params["cursor"] = state["cursor"]
                 url = "https://api.datasportsapi.com/v2/fixtures/summary?" + urlencode(params)
-                payload = c.get(f"datasports_{day.isoformat()}_p{page}", url,
-                                {"Authorization": f"Bearer {key}"})
+                payload = c.get(
+                    f"datasports_{day.isoformat()}_p{state['page']}", url,
+                    {"Authorization": f"Bearer {key}"},
+                )
+                state["attempts"] += 1
+                progressed = True
                 if payload is None:
-                    break
+                    state["done"] = True
+                    if c.stop_reason:
+                        break
+                    continue
                 rows, meta = payload.get("data"), payload.get("meta") or {}
                 if not isinstance(rows, list):
                     c.stop_reason = "INVALID_DATA_ARRAY"
+                    state["done"] = True
                     break
-                records.extend(normalize_fixture("datasportsapi", r) for r in rows if isinstance(r, dict))
-                if meta.get("complete") is False:
-                    incomplete.append(day.isoformat())
-                cursor = meta.get("nextCursor")
-                if not cursor:
+                normalized = [
+                    normalize_fixture("datasportsapi", row)
+                    for row in rows if isinstance(row, dict)
+                ]
+                records.extend(normalized)
+                state["record_count"] += len(normalized)
+                next_cursor = meta.get("nextCursor")
+                if next_cursor:
+                    if next_cursor in state["seen"]:
+                        c.stop_reason = "CURSOR_LOOP"
+                        state["done"] = True
+                        break
+                    state["seen"].add(next_cursor)
+                    state["cursor"] = next_cursor
+                    state["page"] += 1
+                else:
+                    state["done"] = True
+                    state["complete"] = meta.get("complete") is not False
+                if c.stop_reason:
                     break
-                if cursor in seen:
-                    c.stop_reason = "CURSOR_LOOP"
-                    break
-                seen.add(cursor)
-                page += 1
-                if c.calls >= c.cap:
-                    c.stop_reason = "LOCAL_REQUEST_CAP_REACHED"
-                    break
-            if c.stop_reason:
-                break
-            if c.calls - window_start_calls >= window_cap:
+            if c.stop_reason or not progressed:
                 break
         requests_by_window[label] = c.calls - window_start_calls
+        for day, state in states.items():
+            date_key = day.isoformat()
+            if state["attempts"] == 0:
+                unqueried.append(date_key)
+            if not state["complete"]:
+                incomplete.append(date_key)
+            date_coverage[date_key] = {
+                "window": label,
+                "requests": state["attempts"],
+                "records": state["record_count"],
+                "complete": state["complete"],
+            }
         if c.stop_reason:
             break
     return finish(
         c, records, targets,
         pagination_incomplete_dates=sorted(set(incomplete)),
+        unqueried_dates=sorted(set(unqueried)),
+        date_coverage=dict(sorted(date_coverage.items())),
         requests_by_window=requests_by_window,
         request_allocation=REQUEST_ALLOCATION["datasportsapi"],
-        rate_limit_policy="10/minute; 6.1-second spacing; 45-request total cap split 30 upcoming / 15 recent; no retry on 401/403/429",
+        rate_limit_policy="10/minute; 6.1-second spacing; 45-request total cap split 30 upcoming / 15 recent; round-robin date pagination; no retry on 401/403/429",
     )
 
 
@@ -364,54 +400,90 @@ def qualify_highlightly(out, targets, opener=urlopen):
     key = os.environ.get("HIGHLIGHTLY_API_KEY", "").strip()
     if not key:
         return {"provider": "highlightly", "status": "SKIPPED_SECRET_MISSING", "requests_attempted": 0}
-    c, records, tiers, messages = Client("highlightly", out, HIGHLIGHTLY_CAP, opener), [], set(), set()
+    c = Client("highlightly", out, HIGHLIGHTLY_CAP, opener)
+    records, tiers, messages = [], set(), set()
     requests_by_window = {"upcoming": 0, "recent": 0}
-    incomplete = []
+    date_coverage = {}
+    incomplete, unqueried = [], []
     for label, days in provider_date_windows():
         window_start_calls = c.calls
         window_cap = REQUEST_ALLOCATION["highlightly"][label]
-        for day in days:
-            if c.calls - window_start_calls >= window_cap:
-                break
-            offset = 0
-            while True:
+        states = {
+            day: {"offset": 0, "attempts": 0, "record_count": 0,
+                  "done": False, "complete": False}
+            for day in days
+        }
+        # Round-robin one page per date before requesting later pages so that
+        # each date receives an initial observation within the reserved budget.
+        while c.calls - window_start_calls < window_cap and any(
+            not state["done"] for state in states.values()
+        ):
+            progressed = False
+            for day in days:
+                state = states[day]
+                if state["done"]:
+                    continue
                 if c.calls - window_start_calls >= window_cap:
-                    incomplete.append(day.isoformat())
                     break
                 url = "https://soccer.highlightly.net/matches?" + urlencode(
-                    {"date": day.isoformat(), "limit": 100, "offset": offset})
-                payload = c.get(f"highlightly_{day.isoformat()}_o{offset}", url,
-                                {"x-rapidapi-key": key})
+                    {"date": day.isoformat(), "limit": 100, "offset": state["offset"]}
+                )
+                payload = c.get(
+                    f"highlightly_{day.isoformat()}_o{state['offset']}", url,
+                    {"x-rapidapi-key": key},
+                )
+                state["attempts"] += 1
+                progressed = True
                 if payload is None:
-                    break
-                rows, pagination, plan = payload.get("data"), payload.get("pagination") or {}, payload.get("plan") or {}
+                    state["done"] = True
+                    if c.stop_reason:
+                        break
+                    continue
+                rows = payload.get("data")
+                pagination = payload.get("pagination") or {}
+                plan = payload.get("plan") or {}
                 if not isinstance(rows, list):
                     c.stop_reason = "INVALID_DATA_ARRAY"
+                    state["done"] = True
                     break
                 if plan.get("tier"):
                     tiers.add(str(plan["tier"]))
                 if plan.get("message"):
                     messages.add(str(plan["message"]))
-                records.extend(normalize_fixture("highlightly", r) for r in rows if isinstance(r, dict))
+                normalized = [
+                    normalize_fixture("highlightly", row)
+                    for row in rows if isinstance(row, dict)
+                ]
+                records.extend(normalized)
+                state["record_count"] += len(normalized)
                 total = int(pagination.get("totalCount") or len(rows))
-                next_offset = offset + len(rows)
+                next_offset = state["offset"] + len(rows)
                 if not rows or next_offset >= total:
-                    break
-                if next_offset <= offset:
+                    state["done"] = True
+                    state["complete"] = True
+                elif next_offset <= state["offset"]:
                     c.stop_reason = "INVALID_PAGINATION"
+                    state["done"] = True
                     break
-                if c.calls - window_start_calls >= window_cap:
-                    incomplete.append(day.isoformat())
+                else:
+                    state["offset"] = next_offset
+                if c.stop_reason:
                     break
-                offset = next_offset
-                if c.calls >= c.cap:
-                    c.stop_reason = "LOCAL_REQUEST_CAP_REACHED"
-                    break
-            if c.stop_reason:
-                break
-            if c.calls - window_start_calls >= window_cap:
+            if c.stop_reason or not progressed:
                 break
         requests_by_window[label] = c.calls - window_start_calls
+        for day, state in states.items():
+            date_key = day.isoformat()
+            if state["attempts"] == 0:
+                unqueried.append(date_key)
+            if not state["complete"]:
+                incomplete.append(date_key)
+            date_coverage[date_key] = {
+                "window": label,
+                "requests": state["attempts"],
+                "records": state["record_count"],
+                "complete": state["complete"],
+            }
         if c.stop_reason:
             break
     return finish(
@@ -419,9 +491,11 @@ def qualify_highlightly(out, targets, opener=urlopen):
         plan_tiers_observed=sorted(tiers),
         plan_messages=sorted(messages),
         pagination_incomplete_dates=sorted(set(incomplete)),
+        unqueried_dates=sorted(set(unqueried)),
+        date_coverage=dict(sorted(date_coverage.items())),
         requests_by_window=requests_by_window,
         request_allocation=REQUEST_ALLOCATION["highlightly"],
-        rate_limit_policy="45-request total cap split 30 upcoming / 15 recent within documented 100/day Basic quota; no retries",
+        rate_limit_policy="45-request total cap split 30 upcoming / 15 recent within documented 100/day Basic quota; round-robin date pagination; no retries",
     )
 
 
