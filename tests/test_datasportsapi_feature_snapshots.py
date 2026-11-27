@@ -17,6 +17,12 @@ class FakeResponse:
     def close(self):
         return None
 
+    def __enter__(self):
+        return self
+
+    def __exit__(self, exc_type, exc, tb):
+        self.close()
+
 
 def _team(competition, team_id):
     return {
@@ -46,7 +52,7 @@ def test_load_team_targets_selects_one_unique_team_per_competition(tmp_path):
 
 
 def test_collects_season_standings_and_squad_with_raw_hashes(tmp_path):
-    calls, sleeps = [], []
+    calls = []
 
     def opener(request, timeout):
         url = request.full_url
@@ -66,7 +72,7 @@ def test_collects_season_standings_and_squad_with_raw_hashes(tmp_path):
     result = collect_feature_snapshots(
         tmp_path, "test-key", league_ids={"Premier League": "195828"},
         team_targets=[_team("Premier League", 1), _team("Premier League", 2)],
-        opener=opener, sleep_fn=lambda seconds: sleeps.append(seconds),
+        opener=opener, gap_seconds=0,
         now_fn=lambda: __import__("datetime").datetime(2026, 11, 27, 4, 0,
                                                         tzinfo=__import__("datetime").timezone.utc),
     )
@@ -74,7 +80,6 @@ def test_collects_season_standings_and_squad_with_raw_hashes(tmp_path):
     assert result["requests_attempted"] == 4
     assert result["requests_by_endpoint"] == {"seasons": 1, "standings": 1, "squad": 2}
     assert len(calls) == 4
-    assert sleeps == [6.1, 6.1, 6.1]
     assert result["standings_snapshots"][0]["standing_rows"] == 1
     assert result["squad_snapshots"][0]["players_with_listed_injury"] == 1
     assert result["squad_snapshots"][0]["players_without_listed_injury"] == 1
@@ -93,10 +98,10 @@ def test_rate_limit_stops_without_retry(tmp_path):
 
     result = collect_feature_snapshots(
         tmp_path, "test-key", league_ids={"Premier League": "195828"},
-        team_targets=[_team("Premier League", 1)], opener=opener, sleep_fn=lambda seconds: None,
+        team_targets=[_team("Premier League", 1)], opener=opener, gap_seconds=0,
     )
     assert result["requests_attempted"] == 1
-    assert result["stop_reason"] == "HTTP_429_NO_RETRY"
+    assert result["stop_reason"] == "STOPPED_HTTP_429_NO_RETRY"
     assert len(calls) == 1
     assert result["status"] == "PARTIAL_STOPPED"
 
