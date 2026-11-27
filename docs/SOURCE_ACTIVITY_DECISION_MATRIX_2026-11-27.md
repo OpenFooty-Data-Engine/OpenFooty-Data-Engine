@@ -6,7 +6,7 @@
 
 This is an operational project review, not legal advice. It separates public discovery, technical evaluation, raw observation retention, canonical ingestion, internal analytics, redistribution and model use. A successful API call or an accurate score does not grant all of those permissions.
 
-**Current control:** existing run artifacts remain quarantined. No new provider API calls, canonical ingestion, public dataset release, training or prediction use are approved by this review.
+**Current control:** existing run artifacts remain quarantined. No additional manual/ad hoc provider calls, canonical ingestion, public dataset release, training or prediction use are approved by this review. This review does not alter the already-configured daily scheduled workflow; any pause or change to that schedule remains a separate project decision.
 
 ## Provider decisions
 
