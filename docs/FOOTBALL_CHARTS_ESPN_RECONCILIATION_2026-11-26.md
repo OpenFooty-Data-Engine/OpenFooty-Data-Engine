@@ -42,7 +42,7 @@ Daily source-date counts in the seven-day window:
 
 The seven-day pool exceeds 90, but this does **not** satisfy the requirement for at least 90 fixtures per day. The feed covers 15 domestic targets and does not list the five cup/international targets.
 
-Fourteen rows have a mismatch between the date embedded in the source slug and the current `match_date`: six Segunda División rows and eight Saudi Pro League rows. These are preserved as unresolved metadata discrepancies; the slug date is not assumed to be the correct kickoff date or a previous schedule.
+Fourteen rows have a mismatch between the date embedded in the source slug and the current `match_date`: six Segunda División rows and eight Saudi Pro League rows. These are unresolved metadata discrepancies; they may reflect an unchanged slug after a schedule update, but the evidence does not establish that. Neither field is treated as the authoritative kickoff date, and no lifecycle change is inferred.
 
 The API response has source dates and clock strings but no verified timezone or `kickoff_utc`. No UTC values were derived. The 157 rows carrying provider model probabilities were excluded from this comparison and must never be imported as OpenFooty model features.
 
@@ -51,7 +51,7 @@ The API response has source dates and clock strings but no verified timezone or 
 The two artifacts share six domestic competitions: Premier League, Bundesliga, Segunda División, Serie B, Ligue 1 and Primeira Liga.
 
 - **20** ordered team pairs matched using accent/case/punctuation normalization only.
-- A separate, deliberately non-accepting name-similarity screen surfaced **47 candidate correspondences** (both home and away names had similarity ratios of at least 0.72 within the same competition).
+- A separate, deliberately non-accepting name-similarity screen surfaced **47 candidate correspondences** (both home and away names had similarity ratios of at least 0.72 within the same competition, after removing generic tokens such as `FC`, `CF`, `City`, `United` and `Real`). This broad normalization is only a candidate generator, not identity evidence.
 - The 47 candidates mapped to 47 distinct ESPN event IDs; no duplicate target assignment was observed.
 - Of the 47 candidates, 42 have the same source calendar date as ESPN's UTC calendar date and five differ. All five date differences are Serie B:
 
@@ -63,7 +63,7 @@ The two artifacts share six domestic competitions: Premier League, Bundesliga, S
 | Sudtirol v Mantova | 28 Nov | 29 Nov |
 | Arezzo v Pisa | 28 Nov | 29 Nov |
 
-These are **unresolved date discrepancies**, not confirmed kickoff conflicts: Football Charts timezone semantics are unknown. The candidate matches are not approved team aliases or fixture links. No canonical team IDs were assigned and no fuzzy links were created.
+These are **unresolved date discrepancies**, not confirmed kickoff conflicts: Football Charts timezone semantics are unknown. The candidate matches are not approved team aliases or fixture links. No Football Charts row in this comparison was independently validated against an official schedule. No canonical team IDs were assigned and no fuzzy links were created.
 
 ESPN itself returned 59 scheduled, six completed, two live and five unknown-status fixtures. The five unknown lifecycle values still require post-fix natural-run confirmation. Neither source's upstream lineage has been proven independent by this comparison.
 
