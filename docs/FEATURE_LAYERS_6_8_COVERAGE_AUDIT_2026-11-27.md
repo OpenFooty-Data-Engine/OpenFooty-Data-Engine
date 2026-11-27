@@ -118,3 +118,8 @@ The corrected parser is merged in PR [#804](https://github.com/OpenFooty-Data-En
 - No repeated timeline or official pre-kickoff validation exists. See [availability audit](../data/verification/datasportsapi_player_availability_snapshot_2026-11-27.json).
 
 Layer 6–8 remain partial. None of these audits authorizes canonical ingestion, feature activation, training or prediction.
+
+
+## Additional partial official standings comparison — Premier League, 27 November 2026
+
+The official Premier League Matchweek 11 reporting page exposes the top eleven rows and position, played, goal difference and points. All 11 positions and 44 scalar values match the DataSportsAPI snapshot exactly. The remaining nine rows and the other table fields are not claimed as checked. The official page does not expose a precise as-of timestamp, so this is not timestamp-locked. See [the audit](verification/DATASPORTSAPI_PREMIER_LEAGUE_STANDINGS_PARTIAL_2026-11-27.md) and [machine-readable evidence](../data/verification/datasportsapi_premier_league_standings_official_partial_2026-11-27.json).
