@@ -1,0 +1,1179 @@
+{
+  "schema_version": 1,
+  "audit_id": "datasportsapi-highlightly-official-result-audit-2026-11-27",
+  "generated_at_utc": "2026-11-27T10:35:00Z",
+  "decision": "PASS_FOR_SAMPLED_OFFICIAL_SCORE_VALIDATION_ONLY",
+  "source_artifact": {
+    "workflow_run_id": 45939359065,
+    "artifact_id": 15172465291,
+    "artifact_sha256": "sha256:7682feaebd0404eff008c8803f7dd73643a18dfb2b6fa292bbb74729fd914bb9"
+  },
+  "summary": {
+    "official_fixtures": 30,
+    "competitions": 5,
+    "provider_observations": 60,
+    "datasportsapi_score_pairs_checked": 30,
+    "datasportsapi_exact_score_matches": 30,
+    "datasportsapi_conflicts": 0,
+    "highlightly_score_pairs_checked": 30,
+    "highlightly_exact_score_matches": 30,
+    "highlightly_conflicts": 0,
+    "official_score_values_checked": 120,
+    "exact_goal_values": 120,
+    "official_kickoff_utc_verified": false,
+    "all_provider_rows_have_explicit_final_lifecycle": true
+  },
+  "official_sources": [
+    {
+      "competition": "Premier League",
+      "url": "https://www.premierleague.com/en/matchweek/2026_11/blog/saturday?tab=reporting",
+      "scope": "Seven 21 November matchweek results."
+    },
+    {
+      "competition": "Bundesliga",
+      "url": "https://www.bundesliga.com/en/bundesliga/matchday/2026-2027/10",
+      "scope": "Matchday 10 results, 20–22 November."
+    },
+    {
+      "competition": "Serie B",
+      "url": "https://www.legab.it/seriebkt/calendario/2026-2027/stagione-regolare/12",
+      "scope": "Round 12 results, 20–21 November."
+    },
+    {
+      "competition": "La Liga",
+      "url": "https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-13",
+      "scope": "Matchday 13 results; three selected fixtures."
+    },
+    {
+      "competition": "Premiership",
+      "url": [
+        "https://spfl.co.uk/league/premiership/results/754721",
+        "https://spfl.co.uk/league/premiership/results/1065950"
+      ],
+      "scope": "Two official SPFL results pages combined to cover five selected fixtures."
+    }
+  ],
+  "provider_response_pages": {
+    "dsa20": {
+      "file": "datasports_2026-11-20_p0.raw",
+      "sha256": "df547a0f0e8cb785edb9ba472a60d8a956bfd368dc1a4a6608fe34f92d1fa8a7",
+      "retrieved_at_utc": "2026-11-27T04:23:50.710533Z"
+    },
+    "dsa21": {
+      "file": "datasports_2026-11-21_p0.raw",
+      "sha256": "7a1396c2c5822653796d3f3b4495386425d812e8545794905e3dee889aa9e79f",
+      "retrieved_at_utc": "2026-11-27T04:24:53.487700Z"
+    },
+    "hl20": {
+      "file": "highlightly_2026-11-20_o0.raw",
+      "sha256": "d4d465f7b3fe36bace5ea765d21de0b91b9322ced43ff94497574d6cdf6f821b",
+      "retrieved_at_utc": "2026-11-27T04:25:26.256521Z"
+    },
+    "hl21o0": {
+      "file": "highlightly_2026-11-21_o0.raw",
+      "sha256": "61d3c947cde913c337c0f7a1104875f13f1a3bf49ffae86dfb6943e3bd472583",
+      "retrieved_at_utc": "2026-11-27T04:25:26.988664Z"
+    },
+    "hl21o100": {
+      "file": "highlightly_2026-11-21_o100.raw",
+      "sha256": "182248cace002442d7496cb9a5539086f0caffc94c29882da5e5891d1cf2eca8",
+      "retrieved_at_utc": "2026-11-27T04:25:27.211869Z"
+    },
+    "hl21o200": {
+      "file": "highlightly_2026-11-21_o200.raw",
+      "sha256": "7eae6dbbb5b8d3b092db9d211ae7e0d26cc0e1a46983e01ea74967c8e5b17024",
+      "retrieved_at_utc": "2026-11-27T04:25:27.476554Z"
+    },
+    "hl21o300": {
+      "file": "highlightly_2026-11-21_o300.raw",
+      "sha256": "0cee619526505ae2b6c59f5be4b7a039f35074dc94ad28b0a94c3cc4722d29de",
+      "retrieved_at_utc": "2026-11-27T04:25:27.730591Z"
+    },
+    "hl21o500": {
+      "file": "highlightly_2026-11-21_o500.raw",
+      "sha256": "e20af9e4f733ca5f5ab88e3c5df2a0c102baea8e655cd2c35f1a1dc18a62206d",
+      "retrieved_at_utc": "2026-11-27T04:25:28.318680Z"
+    }
+  },
+  "rows": [
+    {
+      "competition": "Premier League",
+      "home_team": "Manchester City",
+      "away_team": "Fulham",
+      "kickoff_utc": "2026-11-21T12:30:00Z",
+      "official_score": {
+        "home": 1,
+        "away": 1
+      },
+      "datasportsapi": {
+        "provider_event_id": "211675",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "lifecycle": "finished",
+        "raw_file": "datasports_2026-11-21_p0.raw",
+        "raw_sha256": "7a1396c2c5822653796d3f3b4495386425d812e8545794905e3dee889aa9e79f",
+        "retrieved_at_utc": "2026-11-27T04:24:53.487700Z"
+      },
+      "highlightly": {
+        "provider_event_id": "1325411158",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "lifecycle": "Finished",
+        "raw_file": "highlightly_2026-11-21_o500.raw",
+        "raw_sha256": "e20af9e4f733ca5f5ab88e3c5df2a0c102baea8e655cd2c35f1a1dc18a62206d",
+        "retrieved_at_utc": "2026-11-27T04:25:28.318680Z"
+      },
+      "official_source": "https://www.premierleague.com/en/matchweek/2026_11/blog/saturday?tab=reporting",
+      "datasportsapi_result": "EXACT_SCORE_MATCH",
+      "highlightly_result": "EXACT_SCORE_MATCH"
+    },
+    {
+      "competition": "Premier League",
+      "home_team": "Chelsea",
+      "away_team": "Leeds United",
+      "kickoff_utc": "2026-11-21T15:00:00Z",
+      "official_score": {
+        "home": 1,
+        "away": 4
+      },
+      "datasportsapi": {
+        "provider_event_id": "235429",
+        "score": {
+          "home": 1,
+          "away": 4
+        },
+        "lifecycle": "finished",
+        "raw_file": "datasports_2026-11-21_p0.raw",
+        "raw_sha256": "7a1396c2c5822653796d3f3b4495386425d812e8545794905e3dee889aa9e79f",
+        "retrieved_at_utc": "2026-11-27T04:24:53.487700Z"
+      },
+      "highlightly": {
+        "provider_event_id": "1325407754",
+        "score": {
+          "home": 1,
+          "away": 4
+        },
+        "lifecycle": "Finished",
+        "raw_file": "highlightly_2026-11-21_o200.raw",
+        "raw_sha256": "7eae6dbbb5b8d3b092db9d211ae7e0d26cc0e1a46983e01ea74967c8e5b17024",
+        "retrieved_at_utc": "2026-11-27T04:25:27.476554Z"
+      },
+      "official_source": "https://www.premierleague.com/en/matchweek/2026_11/blog/saturday?tab=reporting",
+      "datasportsapi_result": "EXACT_SCORE_MATCH",
+      "highlightly_result": "EXACT_SCORE_MATCH"
+    },
+    {
+      "competition": "Premier League",
+      "home_team": "Tottenham Hotspur",
+      "away_team": "Ipswich Town",
+      "kickoff_utc": "2026-11-21T15:00:00Z",
+      "official_score": {
+        "home": 2,
+        "away": 0
+      },
+      "datasportsapi": {
+        "provider_event_id": "235452",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "lifecycle": "finished",
+        "raw_file": "datasports_2026-11-21_p0.raw",
+        "raw_sha256": "7a1396c2c5822653796d3f3b4495386425d812e8545794905e3dee889aa9e79f",
+        "retrieved_at_utc": "2026-11-27T04:24:53.487700Z"
+      },
+      "highlightly": {
+        "provider_event_id": "1325412860",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "lifecycle": "Finished",
+        "raw_file": "highlightly_2026-11-21_o200.raw",
+        "raw_sha256": "7eae6dbbb5b8d3b092db9d211ae7e0d26cc0e1a46983e01ea74967c8e5b17024",
+        "retrieved_at_utc": "2026-11-27T04:25:27.476554Z"
+      },
+      "official_source": "https://www.premierleague.com/en/matchweek/2026_11/blog/saturday?tab=reporting",
+      "datasportsapi_result": "EXACT_SCORE_MATCH",
+      "highlightly_result": "EXACT_SCORE_MATCH"
+    },
+    {
+      "competition": "Premier League",
+      "home_team": "Bournemouth",
+      "away_team": "Nottingham Forest",
+      "kickoff_utc": "2026-11-21T15:00:00Z",
+      "official_score": {
+        "home": 2,
+        "away": 0
+      },
+      "datasportsapi": {
+        "provider_event_id": "235536",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "lifecycle": "finished",
+        "raw_file": "datasports_2026-11-21_p0.raw",
+        "raw_sha256": "7a1396c2c5822653796d3f3b4495386425d812e8545794905e3dee889aa9e79f",
+        "retrieved_at_utc": "2026-11-27T04:24:53.487700Z"
+      },
+      "highlightly": {
+        "provider_event_id": "1325406052",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "lifecycle": "Finished",
+        "raw_file": "highlightly_2026-11-21_o200.raw",
+        "raw_sha256": "7eae6dbbb5b8d3b092db9d211ae7e0d26cc0e1a46983e01ea74967c8e5b17024",
+        "retrieved_at_utc": "2026-11-27T04:25:27.476554Z"
+      },
+      "official_source": "https://www.premierleague.com/en/matchweek/2026_11/blog/saturday?tab=reporting",
+      "datasportsapi_result": "EXACT_SCORE_MATCH",
+      "highlightly_result": "EXACT_SCORE_MATCH"
+    },
+    {
+      "competition": "Premier League",
+      "home_team": "Aston Villa",
+      "away_team": "Sunderland",
+      "kickoff_utc": "2026-11-21T15:00:00Z",
+      "official_score": {
+        "home": 0,
+        "away": 0
+      },
+      "datasportsapi": {
+        "provider_event_id": "235547",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "lifecycle": "finished",
+        "raw_file": "datasports_2026-11-21_p0.raw",
+        "raw_sha256": "7a1396c2c5822653796d3f3b4495386425d812e8545794905e3dee889aa9e79f",
+        "retrieved_at_utc": "2026-11-27T04:24:53.487700Z"
+      },
+      "highlightly": {
+        "provider_event_id": "1325405201",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "lifecycle": "Finished",
+        "raw_file": "highlightly_2026-11-21_o300.raw",
+        "raw_sha256": "0cee619526505ae2b6c59f5be4b7a039f35074dc94ad28b0a94c3cc4722d29de",
+        "retrieved_at_utc": "2026-11-27T04:25:27.730591Z"
+      },
+      "official_source": "https://www.premierleague.com/en/matchweek/2026_11/blog/saturday?tab=reporting",
+      "datasportsapi_result": "EXACT_SCORE_MATCH",
+      "highlightly_result": "EXACT_SCORE_MATCH"
+    },
+    {
+      "competition": "Premier League",
+      "home_team": "Coventry City",
+      "away_team": "Crystal Palace",
+      "kickoff_utc": "2026-11-21T15:00:00Z",
+      "official_score": {
+        "home": 3,
+        "away": 2
+      },
+      "datasportsapi": {
+        "provider_event_id": "235566",
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "lifecycle": "finished",
+        "raw_file": "datasports_2026-11-21_p0.raw",
+        "raw_sha256": "7a1396c2c5822653796d3f3b4495386425d812e8545794905e3dee889aa9e79f",
+        "retrieved_at_utc": "2026-11-27T04:24:53.487700Z"
+      },
+      "highlightly": {
+        "provider_event_id": "1325408605",
+        "score": {
+          "home": 3,
+          "away": 2
+        },
+        "lifecycle": "Finished",
+        "raw_file": "highlightly_2026-11-21_o200.raw",
+        "raw_sha256": "7eae6dbbb5b8d3b092db9d211ae7e0d26cc0e1a46983e01ea74967c8e5b17024",
+        "retrieved_at_utc": "2026-11-27T04:25:27.476554Z"
+      },
+      "official_source": "https://www.premierleague.com/en/matchweek/2026_11/blog/saturday?tab=reporting",
+      "datasportsapi_result": "EXACT_SCORE_MATCH",
+      "highlightly_result": "EXACT_SCORE_MATCH"
+    },
+    {
+      "competition": "Premier League",
+      "home_team": "Newcastle United",
+      "away_team": "Arsenal",
+      "kickoff_utc": "2026-11-21T17:30:00Z",
+      "official_score": {
+        "home": 2,
+        "away": 2
+      },
+      "datasportsapi": {
+        "provider_event_id": "201329",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "lifecycle": "finished",
+        "raw_file": "datasports_2026-11-21_p0.raw",
+        "raw_sha256": "7a1396c2c5822653796d3f3b4495386425d812e8545794905e3dee889aa9e79f",
+        "retrieved_at_utc": "2026-11-27T04:24:53.487700Z"
+      },
+      "highlightly": {
+        "provider_event_id": "1325412009",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "lifecycle": "Finished",
+        "raw_file": "highlightly_2026-11-21_o100.raw",
+        "raw_sha256": "182248cace002442d7496cb9a5539086f0caffc94c29882da5e5891d1cf2eca8",
+        "retrieved_at_utc": "2026-11-27T04:25:27.211869Z"
+      },
+      "official_source": "https://www.premierleague.com/en/matchweek/2026_11/blog/saturday?tab=reporting",
+      "datasportsapi_result": "EXACT_SCORE_MATCH",
+      "highlightly_result": "EXACT_SCORE_MATCH"
+    },
+    {
+      "competition": "Bundesliga",
+      "home_team": "FC Bayern München",
+      "away_team": "1. FC Köln",
+      "kickoff_utc": "2026-11-20T19:30:00Z",
+      "official_score": {
+        "home": 1,
+        "away": 1
+      },
+      "datasportsapi": {
+        "provider_event_id": "236162",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "lifecycle": "finished",
+        "raw_file": "datasports_2026-11-20_p0.raw",
+        "raw_sha256": "df547a0f0e8cb785edb9ba472a60d8a956bfd368dc1a4a6608fe34f92d1fa8a7",
+        "retrieved_at_utc": "2026-11-27T04:23:50.710533Z"
+      },
+      "highlightly": {
+        "provider_event_id": "1340513855",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "lifecycle": "Finished",
+        "raw_file": "highlightly_2026-11-20_o0.raw",
+        "raw_sha256": "d4d465f7b3fe36bace5ea765d21de0b91b9322ced43ff94497574d6cdf6f821b",
+        "retrieved_at_utc": "2026-11-27T04:25:26.256521Z"
+      },
+      "official_source": "https://www.bundesliga.com/en/bundesliga/matchday/2026-2027/10",
+      "datasportsapi_result": "EXACT_SCORE_MATCH",
+      "highlightly_result": "EXACT_SCORE_MATCH"
+    },
+    {
+      "competition": "Bundesliga",
+      "home_team": "Bayer 04 Leverkusen",
+      "away_team": "SC Paderborn 07",
+      "kickoff_utc": "2026-11-21T14:30:00Z",
+      "official_score": {
+        "home": 4,
+        "away": 0
+      },
+      "datasportsapi": {
+        "provider_event_id": "236195",
+        "score": {
+          "home": 4,
+          "away": 0
+        },
+        "lifecycle": "finished",
+        "raw_file": "datasports_2026-11-21_p0.raw",
+        "raw_sha256": "7a1396c2c5822653796d3f3b4495386425d812e8545794905e3dee889aa9e79f",
+        "retrieved_at_utc": "2026-11-27T04:24:53.487700Z"
+      },
+      "highlightly": {
+        "provider_event_id": "1340514706",
+        "score": {
+          "home": 4,
+          "away": 0
+        },
+        "lifecycle": "Finished",
+        "raw_file": "highlightly_2026-11-21_o300.raw",
+        "raw_sha256": "0cee619526505ae2b6c59f5be4b7a039f35074dc94ad28b0a94c3cc4722d29de",
+        "retrieved_at_utc": "2026-11-27T04:25:27.730591Z"
+      },
+      "official_source": "https://www.bundesliga.com/en/bundesliga/matchday/2026-2027/10",
+      "datasportsapi_result": "EXACT_SCORE_MATCH",
+      "highlightly_result": "EXACT_SCORE_MATCH"
+    },
+    {
+      "competition": "Bundesliga",
+      "home_team": "Borussia M'gladbach",
+      "away_team": "Borussia Dortmund",
+      "kickoff_utc": "2026-11-21T14:30:00Z",
+      "official_score": {
+        "home": 0,
+        "away": 1
+      },
+      "datasportsapi": {
+        "provider_event_id": "236259",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "lifecycle": "finished",
+        "raw_file": "datasports_2026-11-21_p0.raw",
+        "raw_sha256": "7a1396c2c5822653796d3f3b4495386425d812e8545794905e3dee889aa9e79f",
+        "retrieved_at_utc": "2026-11-27T04:24:53.487700Z"
+      },
+      "highlightly": {
+        "provider_event_id": "1340518110",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "lifecycle": "Finished",
+        "raw_file": "highlightly_2026-11-21_o300.raw",
+        "raw_sha256": "0cee619526505ae2b6c59f5be4b7a039f35074dc94ad28b0a94c3cc4722d29de",
+        "retrieved_at_utc": "2026-11-27T04:25:27.730591Z"
+      },
+      "official_source": "https://www.bundesliga.com/en/bundesliga/matchday/2026-2027/10",
+      "datasportsapi_result": "EXACT_SCORE_MATCH",
+      "highlightly_result": "EXACT_SCORE_MATCH"
+    },
+    {
+      "competition": "Bundesliga",
+      "home_team": "Eintracht Frankfurt",
+      "away_team": "TSG Hoffenheim",
+      "kickoff_utc": "2026-11-21T14:30:00Z",
+      "official_score": {
+        "home": 1,
+        "away": 0
+      },
+      "datasportsapi": {
+        "provider_event_id": "236313",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "lifecycle": "finished",
+        "raw_file": "datasports_2026-11-21_p0.raw",
+        "raw_sha256": "7a1396c2c5822653796d3f3b4495386425d812e8545794905e3dee889aa9e79f",
+        "retrieved_at_utc": "2026-11-27T04:24:53.487700Z"
+      },
+      "highlightly": {
+        "provider_event_id": "1340515557",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "lifecycle": "Finished",
+        "raw_file": "highlightly_2026-11-21_o300.raw",
+        "raw_sha256": "0cee619526505ae2b6c59f5be4b7a039f35074dc94ad28b0a94c3cc4722d29de",
+        "retrieved_at_utc": "2026-11-27T04:25:27.730591Z"
+      },
+      "official_source": "https://www.bundesliga.com/en/bundesliga/matchday/2026-2027/10",
+      "datasportsapi_result": "EXACT_SCORE_MATCH",
+      "highlightly_result": "EXACT_SCORE_MATCH"
+    },
+    {
+      "competition": "Bundesliga",
+      "home_team": "1. FC Union Berlin",
+      "away_team": "RB Leipzig",
+      "kickoff_utc": "2026-11-21T14:30:00Z",
+      "official_score": {
+        "home": 1,
+        "away": 5
+      },
+      "datasportsapi": {
+        "provider_event_id": "236394",
+        "score": {
+          "home": 1,
+          "away": 5
+        },
+        "lifecycle": "finished",
+        "raw_file": "datasports_2026-11-21_p0.raw",
+        "raw_sha256": "7a1396c2c5822653796d3f3b4495386425d812e8545794905e3dee889aa9e79f",
+        "retrieved_at_utc": "2026-11-27T04:24:53.487700Z"
+      },
+      "highlightly": {
+        "provider_event_id": "1340517259",
+        "score": {
+          "home": 1,
+          "away": 5
+        },
+        "lifecycle": "Finished",
+        "raw_file": "highlightly_2026-11-21_o300.raw",
+        "raw_sha256": "0cee619526505ae2b6c59f5be4b7a039f35074dc94ad28b0a94c3cc4722d29de",
+        "retrieved_at_utc": "2026-11-27T04:25:27.730591Z"
+      },
+      "official_source": "https://www.bundesliga.com/en/bundesliga/matchday/2026-2027/10",
+      "datasportsapi_result": "EXACT_SCORE_MATCH",
+      "highlightly_result": "EXACT_SCORE_MATCH"
+    },
+    {
+      "competition": "Bundesliga",
+      "home_team": "SV 07 Elversberg",
+      "away_team": "SC Freiburg",
+      "kickoff_utc": "2026-11-21T14:30:00Z",
+      "official_score": {
+        "home": 0,
+        "away": 1
+      },
+      "datasportsapi": {
+        "provider_event_id": "236412",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "lifecycle": "finished",
+        "raw_file": "datasports_2026-11-21_p0.raw",
+        "raw_sha256": "7a1396c2c5822653796d3f3b4495386425d812e8545794905e3dee889aa9e79f",
+        "retrieved_at_utc": "2026-11-27T04:24:53.487700Z"
+      },
+      "highlightly": {
+        "provider_event_id": "1340520663",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "lifecycle": "Finished",
+        "raw_file": "highlightly_2026-11-21_o300.raw",
+        "raw_sha256": "0cee619526505ae2b6c59f5be4b7a039f35074dc94ad28b0a94c3cc4722d29de",
+        "retrieved_at_utc": "2026-11-27T04:25:27.730591Z"
+      },
+      "official_source": "https://www.bundesliga.com/en/bundesliga/matchday/2026-2027/10",
+      "datasportsapi_result": "EXACT_SCORE_MATCH",
+      "highlightly_result": "EXACT_SCORE_MATCH"
+    },
+    {
+      "competition": "Bundesliga",
+      "home_team": "FC Schalke 04",
+      "away_team": "VfB Stuttgart",
+      "kickoff_utc": "2026-11-21T17:30:00Z",
+      "official_score": {
+        "home": 0,
+        "away": 0
+      },
+      "datasportsapi": {
+        "provider_event_id": "236438",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "lifecycle": "finished",
+        "raw_file": "datasports_2026-11-21_p0.raw",
+        "raw_sha256": "7a1396c2c5822653796d3f3b4495386425d812e8545794905e3dee889aa9e79f",
+        "retrieved_at_utc": "2026-11-27T04:24:53.487700Z"
+      },
+      "highlightly": {
+        "provider_event_id": "1340519812",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "lifecycle": "Finished",
+        "raw_file": "highlightly_2026-11-21_o100.raw",
+        "raw_sha256": "182248cace002442d7496cb9a5539086f0caffc94c29882da5e5891d1cf2eca8",
+        "retrieved_at_utc": "2026-11-27T04:25:27.211869Z"
+      },
+      "official_source": "https://www.bundesliga.com/en/bundesliga/matchday/2026-2027/10",
+      "datasportsapi_result": "EXACT_SCORE_MATCH",
+      "highlightly_result": "EXACT_SCORE_MATCH"
+    },
+    {
+      "competition": "Serie B",
+      "home_team": "Hellas Verona",
+      "away_team": "Cesena",
+      "kickoff_utc": "2026-11-20T19:30:00Z",
+      "official_score": {
+        "home": 0,
+        "away": 2
+      },
+      "datasportsapi": {
+        "provider_event_id": "1066829",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "lifecycle": "finished",
+        "raw_file": "datasports_2026-11-20_p0.raw",
+        "raw_sha256": "df547a0f0e8cb785edb9ba472a60d8a956bfd368dc1a4a6608fe34f92d1fa8a7",
+        "retrieved_at_utc": "2026-11-27T04:23:50.710533Z"
+      },
+      "highlightly": {
+        "provider_event_id": "1362972596",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "lifecycle": "Finished",
+        "raw_file": "highlightly_2026-11-20_o0.raw",
+        "raw_sha256": "d4d465f7b3fe36bace5ea765d21de0b91b9322ced43ff94497574d6cdf6f821b",
+        "retrieved_at_utc": "2026-11-27T04:25:26.256521Z"
+      },
+      "official_source": "https://www.legab.it/seriebkt/calendario/2026-2027/stagione-regolare/12",
+      "datasportsapi_result": "EXACT_SCORE_MATCH",
+      "highlightly_result": "EXACT_SCORE_MATCH"
+    },
+    {
+      "competition": "Serie B",
+      "home_team": "Ascoli",
+      "away_team": "L.R. Vicenza",
+      "kickoff_utc": "2026-11-21T14:00:00Z",
+      "official_score": {
+        "home": 2,
+        "away": 2
+      },
+      "datasportsapi": {
+        "provider_event_id": "1065020",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "lifecycle": "finished",
+        "raw_file": "datasports_2026-11-21_p0.raw",
+        "raw_sha256": "7a1396c2c5822653796d3f3b4495386425d812e8545794905e3dee889aa9e79f",
+        "retrieved_at_utc": "2026-11-27T04:24:53.487700Z"
+      },
+      "highlightly": {
+        "provider_event_id": "1362965788",
+        "score": {
+          "home": 2,
+          "away": 2
+        },
+        "lifecycle": "Finished",
+        "raw_file": "highlightly_2026-11-21_o300.raw",
+        "raw_sha256": "0cee619526505ae2b6c59f5be4b7a039f35074dc94ad28b0a94c3cc4722d29de",
+        "retrieved_at_utc": "2026-11-27T04:25:27.730591Z"
+      },
+      "official_source": "https://www.legab.it/seriebkt/calendario/2026-2027/stagione-regolare/12",
+      "datasportsapi_result": "EXACT_SCORE_MATCH",
+      "highlightly_result": "EXACT_SCORE_MATCH"
+    },
+    {
+      "competition": "Serie B",
+      "home_team": "Carrarese",
+      "away_team": "Virtus Entella",
+      "kickoff_utc": "2026-11-21T14:00:00Z",
+      "official_score": {
+        "home": 1,
+        "away": 0
+      },
+      "datasportsapi": {
+        "provider_event_id": "1065022",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "lifecycle": "finished",
+        "raw_file": "datasports_2026-11-21_p0.raw",
+        "raw_sha256": "7a1396c2c5822653796d3f3b4495386425d812e8545794905e3dee889aa9e79f",
+        "retrieved_at_utc": "2026-11-27T04:24:53.487700Z"
+      },
+      "highlightly": {
+        "provider_event_id": "1362967490",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "lifecycle": "Finished",
+        "raw_file": "highlightly_2026-11-21_o300.raw",
+        "raw_sha256": "0cee619526505ae2b6c59f5be4b7a039f35074dc94ad28b0a94c3cc4722d29de",
+        "retrieved_at_utc": "2026-11-27T04:25:27.730591Z"
+      },
+      "official_source": "https://www.legab.it/seriebkt/calendario/2026-2027/stagione-regolare/12",
+      "datasportsapi_result": "EXACT_SCORE_MATCH",
+      "highlightly_result": "EXACT_SCORE_MATCH"
+    },
+    {
+      "competition": "Serie B",
+      "home_team": "Modena",
+      "away_team": "Juve Stabia",
+      "kickoff_utc": "2026-11-21T14:00:00Z",
+      "official_score": {
+        "home": 2,
+        "away": 0
+      },
+      "datasportsapi": {
+        "provider_event_id": "1065025",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "lifecycle": "finished",
+        "raw_file": "datasports_2026-11-21_p0.raw",
+        "raw_sha256": "7a1396c2c5822653796d3f3b4495386425d812e8545794905e3dee889aa9e79f",
+        "retrieved_at_utc": "2026-11-27T04:24:53.487700Z"
+      },
+      "highlightly": {
+        "provider_event_id": "1362970043",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "lifecycle": "Finished",
+        "raw_file": "highlightly_2026-11-21_o300.raw",
+        "raw_sha256": "0cee619526505ae2b6c59f5be4b7a039f35074dc94ad28b0a94c3cc4722d29de",
+        "retrieved_at_utc": "2026-11-27T04:25:27.730591Z"
+      },
+      "official_source": "https://www.legab.it/seriebkt/calendario/2026-2027/stagione-regolare/12",
+      "datasportsapi_result": "EXACT_SCORE_MATCH",
+      "highlightly_result": "EXACT_SCORE_MATCH"
+    },
+    {
+      "competition": "Serie B",
+      "home_team": "Sampdoria",
+      "away_team": "Benevento",
+      "kickoff_utc": "2026-11-21T14:00:00Z",
+      "official_score": {
+        "home": 3,
+        "away": 1
+      },
+      "datasportsapi": {
+        "provider_event_id": "1065026",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "lifecycle": "finished",
+        "raw_file": "datasports_2026-11-21_p0.raw",
+        "raw_sha256": "7a1396c2c5822653796d3f3b4495386425d812e8545794905e3dee889aa9e79f",
+        "retrieved_at_utc": "2026-11-27T04:24:53.487700Z"
+      },
+      "highlightly": {
+        "provider_event_id": "1362970894",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "lifecycle": "Finished",
+        "raw_file": "highlightly_2026-11-21_o300.raw",
+        "raw_sha256": "0cee619526505ae2b6c59f5be4b7a039f35074dc94ad28b0a94c3cc4722d29de",
+        "retrieved_at_utc": "2026-11-27T04:25:27.730591Z"
+      },
+      "official_source": "https://www.legab.it/seriebkt/calendario/2026-2027/stagione-regolare/12",
+      "datasportsapi_result": "EXACT_SCORE_MATCH",
+      "highlightly_result": "EXACT_SCORE_MATCH"
+    },
+    {
+      "competition": "Serie B",
+      "home_team": "Südtirol",
+      "away_team": "Cremonese",
+      "kickoff_utc": "2026-11-21T14:00:00Z",
+      "official_score": {
+        "home": 1,
+        "away": 0
+      },
+      "datasportsapi": {
+        "provider_event_id": "1065027",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "lifecycle": "finished",
+        "raw_file": "datasports_2026-11-21_p0.raw",
+        "raw_sha256": "7a1396c2c5822653796d3f3b4495386425d812e8545794905e3dee889aa9e79f",
+        "retrieved_at_utc": "2026-11-27T04:24:53.487700Z"
+      },
+      "highlightly": {
+        "provider_event_id": "1362971745",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "lifecycle": "Finished",
+        "raw_file": "highlightly_2026-11-21_o300.raw",
+        "raw_sha256": "0cee619526505ae2b6c59f5be4b7a039f35074dc94ad28b0a94c3cc4722d29de",
+        "retrieved_at_utc": "2026-11-27T04:25:27.730591Z"
+      },
+      "official_source": "https://www.legab.it/seriebkt/calendario/2026-2027/stagione-regolare/12",
+      "datasportsapi_result": "EXACT_SCORE_MATCH",
+      "highlightly_result": "EXACT_SCORE_MATCH"
+    },
+    {
+      "competition": "Serie B",
+      "home_team": "Catanzaro",
+      "away_team": "Palermo",
+      "kickoff_utc": "2026-11-21T16:15:00Z",
+      "official_score": {
+        "home": 3,
+        "away": 1
+      },
+      "datasportsapi": {
+        "provider_event_id": "1065023",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "lifecycle": "finished",
+        "raw_file": "datasports_2026-11-21_p0.raw",
+        "raw_sha256": "7a1396c2c5822653796d3f3b4495386425d812e8545794905e3dee889aa9e79f",
+        "retrieved_at_utc": "2026-11-27T04:24:53.487700Z"
+      },
+      "highlightly": {
+        "provider_event_id": "1362968341",
+        "score": {
+          "home": 3,
+          "away": 1
+        },
+        "lifecycle": "Finished",
+        "raw_file": "highlightly_2026-11-21_o100.raw",
+        "raw_sha256": "182248cace002442d7496cb9a5539086f0caffc94c29882da5e5891d1cf2eca8",
+        "retrieved_at_utc": "2026-11-27T04:25:27.211869Z"
+      },
+      "official_source": "https://www.legab.it/seriebkt/calendario/2026-2027/stagione-regolare/12",
+      "datasportsapi_result": "EXACT_SCORE_MATCH",
+      "highlightly_result": "EXACT_SCORE_MATCH"
+    },
+    {
+      "competition": "Serie B",
+      "home_team": "Empoli",
+      "away_team": "Pisa",
+      "kickoff_utc": "2026-11-21T18:30:00Z",
+      "official_score": {
+        "home": 0,
+        "away": 1
+      },
+      "datasportsapi": {
+        "provider_event_id": "1065024",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "lifecycle": "finished",
+        "raw_file": "datasports_2026-11-21_p0.raw",
+        "raw_sha256": "7a1396c2c5822653796d3f3b4495386425d812e8545794905e3dee889aa9e79f",
+        "retrieved_at_utc": "2026-11-27T04:24:53.487700Z"
+      },
+      "highlightly": {
+        "provider_event_id": "1362969192",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "lifecycle": "Finished",
+        "raw_file": "highlightly_2026-11-21_o0.raw",
+        "raw_sha256": "61d3c947cde913c337c0f7a1104875f13f1a3bf49ffae86dfb6943e3bd472583",
+        "retrieved_at_utc": "2026-11-27T04:25:26.988664Z"
+      },
+      "official_source": "https://www.legab.it/seriebkt/calendario/2026-2027/stagione-regolare/12",
+      "datasportsapi_result": "EXACT_SCORE_MATCH",
+      "highlightly_result": "EXACT_SCORE_MATCH"
+    },
+    {
+      "competition": "La Liga",
+      "home_team": "Rayo Vallecano",
+      "away_team": "Valencia",
+      "kickoff_utc": "2026-11-21T15:15:00Z",
+      "official_score": {
+        "home": 0,
+        "away": 1
+      },
+      "datasportsapi": {
+        "provider_event_id": "237396",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "lifecycle": "finished",
+        "raw_file": "datasports_2026-11-21_p0.raw",
+        "raw_sha256": "7a1396c2c5822653796d3f3b4495386425d812e8545794905e3dee889aa9e79f",
+        "retrieved_at_utc": "2026-11-27T04:24:53.487700Z"
+      },
+      "highlightly": {
+        "provider_event_id": "1336462244",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "lifecycle": "Finished",
+        "raw_file": "highlightly_2026-11-21_o200.raw",
+        "raw_sha256": "7eae6dbbb5b8d3b092db9d211ae7e0d26cc0e1a46983e01ea74967c8e5b17024",
+        "retrieved_at_utc": "2026-11-27T04:25:27.476554Z"
+      },
+      "official_source": "https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-13",
+      "datasportsapi_result": "EXACT_SCORE_MATCH",
+      "highlightly_result": "EXACT_SCORE_MATCH"
+    },
+    {
+      "competition": "La Liga",
+      "home_team": "Sevilla",
+      "away_team": "Real Betis",
+      "kickoff_utc": "2026-11-21T17:30:00Z",
+      "official_score": {
+        "home": 1,
+        "away": 1
+      },
+      "datasportsapi": {
+        "provider_event_id": "237126",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "lifecycle": "finished",
+        "raw_file": "datasports_2026-11-21_p0.raw",
+        "raw_sha256": "7a1396c2c5822653796d3f3b4495386425d812e8545794905e3dee889aa9e79f",
+        "retrieved_at_utc": "2026-11-27T04:24:53.487700Z"
+      },
+      "highlightly": {
+        "provider_event_id": "1336463946",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "lifecycle": "Finished",
+        "raw_file": "highlightly_2026-11-21_o100.raw",
+        "raw_sha256": "182248cace002442d7496cb9a5539086f0caffc94c29882da5e5891d1cf2eca8",
+        "retrieved_at_utc": "2026-11-27T04:25:27.211869Z"
+      },
+      "official_source": "https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-13",
+      "datasportsapi_result": "EXACT_SCORE_MATCH",
+      "highlightly_result": "EXACT_SCORE_MATCH"
+    },
+    {
+      "competition": "La Liga",
+      "home_team": "Real Madrid",
+      "away_team": "Celta Vigo",
+      "kickoff_utc": "2026-11-21T20:00:00Z",
+      "official_score": {
+        "home": 2,
+        "away": 1
+      },
+      "datasportsapi": {
+        "provider_event_id": "237089",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "lifecycle": "finished",
+        "raw_file": "datasports_2026-11-21_p0.raw",
+        "raw_sha256": "7a1396c2c5822653796d3f3b4495386425d812e8545794905e3dee889aa9e79f",
+        "retrieved_at_utc": "2026-11-27T04:24:53.487700Z"
+      },
+      "highlightly": {
+        "provider_event_id": "1336463095",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "lifecycle": "Finished",
+        "raw_file": "highlightly_2026-11-21_o0.raw",
+        "raw_sha256": "61d3c947cde913c337c0f7a1104875f13f1a3bf49ffae86dfb6943e3bd472583",
+        "retrieved_at_utc": "2026-11-27T04:25:26.988664Z"
+      },
+      "official_source": "https://www.laliga.com/en-GB/laliga-easports/results/2026-27/gameweek-13",
+      "datasportsapi_result": "EXACT_SCORE_MATCH",
+      "highlightly_result": "EXACT_SCORE_MATCH"
+    },
+    {
+      "competition": "Premiership",
+      "home_team": "Celtic",
+      "away_team": "St. Mirren",
+      "kickoff_utc": "2026-11-21T15:00:00Z",
+      "official_score": {
+        "home": 4,
+        "away": 1
+      },
+      "datasportsapi": {
+        "provider_event_id": "657931",
+        "score": {
+          "home": 4,
+          "away": 1
+        },
+        "lifecycle": "finished",
+        "raw_file": "datasports_2026-11-21_p0.raw",
+        "raw_sha256": "7a1396c2c5822653796d3f3b4495386425d812e8545794905e3dee889aa9e79f",
+        "retrieved_at_utc": "2026-11-27T04:24:53.487700Z"
+      },
+      "highlightly": {
+        "provider_event_id": "1324757590",
+        "score": {
+          "home": 4,
+          "away": 1
+        },
+        "lifecycle": "Finished",
+        "raw_file": "highlightly_2026-11-21_o300.raw",
+        "raw_sha256": "0cee619526505ae2b6c59f5be4b7a039f35074dc94ad28b0a94c3cc4722d29de",
+        "retrieved_at_utc": "2026-11-27T04:25:27.730591Z"
+      },
+      "official_source": [
+        "https://spfl.co.uk/league/premiership/results/754721",
+        "https://spfl.co.uk/league/premiership/results/1065950"
+      ],
+      "datasportsapi_result": "EXACT_SCORE_MATCH",
+      "highlightly_result": "EXACT_SCORE_MATCH"
+    },
+    {
+      "competition": "Premiership",
+      "home_team": "Falkirk FC",
+      "away_team": "St. Johnstone",
+      "kickoff_utc": "2026-11-21T15:00:00Z",
+      "official_score": {
+        "home": 2,
+        "away": 1
+      },
+      "datasportsapi": {
+        "provider_event_id": "657932",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "lifecycle": "finished",
+        "raw_file": "datasports_2026-11-21_p0.raw",
+        "raw_sha256": "7a1396c2c5822653796d3f3b4495386425d812e8545794905e3dee889aa9e79f",
+        "retrieved_at_utc": "2026-11-27T04:24:53.487700Z"
+      },
+      "highlightly": {
+        "provider_event_id": "1324759292",
+        "score": {
+          "home": 2,
+          "away": 1
+        },
+        "lifecycle": "Finished",
+        "raw_file": "highlightly_2026-11-21_o300.raw",
+        "raw_sha256": "0cee619526505ae2b6c59f5be4b7a039f35074dc94ad28b0a94c3cc4722d29de",
+        "retrieved_at_utc": "2026-11-27T04:25:27.730591Z"
+      },
+      "official_source": [
+        "https://spfl.co.uk/league/premiership/results/754721",
+        "https://spfl.co.uk/league/premiership/results/1065950"
+      ],
+      "datasportsapi_result": "EXACT_SCORE_MATCH",
+      "highlightly_result": "EXACT_SCORE_MATCH"
+    },
+    {
+      "competition": "Premiership",
+      "home_team": "Hibernian",
+      "away_team": "Dundee United",
+      "kickoff_utc": "2026-11-21T15:00:00Z",
+      "official_score": {
+        "home": 0,
+        "away": 4
+      },
+      "datasportsapi": {
+        "provider_event_id": "657933",
+        "score": {
+          "home": 0,
+          "away": 4
+        },
+        "lifecycle": "finished",
+        "raw_file": "datasports_2026-11-21_p0.raw",
+        "raw_sha256": "7a1396c2c5822653796d3f3b4495386425d812e8545794905e3dee889aa9e79f",
+        "retrieved_at_utc": "2026-11-27T04:24:53.487700Z"
+      },
+      "highlightly": {
+        "provider_event_id": "1324760143",
+        "score": {
+          "home": 0,
+          "away": 4
+        },
+        "lifecycle": "Finished",
+        "raw_file": "highlightly_2026-11-21_o300.raw",
+        "raw_sha256": "0cee619526505ae2b6c59f5be4b7a039f35074dc94ad28b0a94c3cc4722d29de",
+        "retrieved_at_utc": "2026-11-27T04:25:27.730591Z"
+      },
+      "official_source": [
+        "https://spfl.co.uk/league/premiership/results/754721",
+        "https://spfl.co.uk/league/premiership/results/1065950"
+      ],
+      "datasportsapi_result": "EXACT_SCORE_MATCH",
+      "highlightly_result": "EXACT_SCORE_MATCH"
+    },
+    {
+      "competition": "Premiership",
+      "home_team": "Dundee FC",
+      "away_team": "Heart of Midlothian",
+      "kickoff_utc": "2026-11-21T17:45:00Z",
+      "official_score": {
+        "home": 0,
+        "away": 8
+      },
+      "datasportsapi": {
+        "provider_event_id": "657935",
+        "score": {
+          "home": 0,
+          "away": 8
+        },
+        "lifecycle": "finished",
+        "raw_file": "datasports_2026-11-21_p0.raw",
+        "raw_sha256": "7a1396c2c5822653796d3f3b4495386425d812e8545794905e3dee889aa9e79f",
+        "retrieved_at_utc": "2026-11-27T04:24:53.487700Z"
+      },
+      "highlightly": {
+        "provider_event_id": "1324758441",
+        "score": {
+          "home": 0,
+          "away": 8
+        },
+        "lifecycle": "Finished",
+        "raw_file": "highlightly_2026-11-21_o100.raw",
+        "raw_sha256": "182248cace002442d7496cb9a5539086f0caffc94c29882da5e5891d1cf2eca8",
+        "retrieved_at_utc": "2026-11-27T04:25:27.211869Z"
+      },
+      "official_source": [
+        "https://spfl.co.uk/league/premiership/results/754721",
+        "https://spfl.co.uk/league/premiership/results/1065950"
+      ],
+      "datasportsapi_result": "EXACT_SCORE_MATCH",
+      "highlightly_result": "EXACT_SCORE_MATCH"
+    },
+    {
+      "competition": "Premiership",
+      "home_team": "Motherwell",
+      "away_team": "Rangers",
+      "kickoff_utc": "2026-11-21T20:00:00Z",
+      "official_score": {
+        "home": 1,
+        "away": 2
+      },
+      "datasportsapi": {
+        "provider_event_id": "657936",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "lifecycle": "finished",
+        "raw_file": "datasports_2026-11-21_p0.raw",
+        "raw_sha256": "7a1396c2c5822653796d3f3b4495386425d812e8545794905e3dee889aa9e79f",
+        "retrieved_at_utc": "2026-11-27T04:24:53.487700Z"
+      },
+      "highlightly": {
+        "provider_event_id": "1324761845",
+        "score": {
+          "home": 1,
+          "away": 2
+        },
+        "lifecycle": "Finished",
+        "raw_file": "highlightly_2026-11-21_o0.raw",
+        "raw_sha256": "61d3c947cde913c337c0f7a1104875f13f1a3bf49ffae86dfb6943e3bd472583",
+        "retrieved_at_utc": "2026-11-27T04:25:26.988664Z"
+      },
+      "official_source": [
+        "https://spfl.co.uk/league/premiership/results/754721",
+        "https://spfl.co.uk/league/premiership/results/1065950"
+      ],
+      "datasportsapi_result": "EXACT_SCORE_MATCH",
+      "highlightly_result": "EXACT_SCORE_MATCH"
+    }
+  ],
+  "limitations": [
+    "The audit checks ordered teams, competition, match date and score; official UTC kickoff time is not a validation dimension for all five source pages.",
+    "Provider-native IDs remain separate; this audit does not create canonical event links.",
+    "This is a 30-fixture stratified sample, not complete season score accuracy.",
+    "Successful score agreement does not establish independent upstream lineage or source independence.",
+    "Public-source validation does not authorize public redistribution or commercial deployment."
+  ],
+  "model_readiness": {
+    "canonical_ingestion": false,
+    "source_promotion": false,
+    "training": false,
+    "prediction": false,
+    "model_changes": false
+  }
+}
