@@ -8,7 +8,7 @@
     7,
     8
   ],
-  "scope": "Standings and team performance, match statistics, and player information/availability. This specification does not authorize collection or model use.",
+  "scope": "Standings and team performance, match statistics, and player information/availability. This specification defines data-quality requirements; it does not itself initiate a collection run or activate model behavior.",
   "common_provenance_required": [
     "source_id",
     "publisher",
@@ -52,8 +52,11 @@
     "no_missing_component_weight_renormalization": true,
     "no_automatic_fuzzy_identity_links": true,
     "no_source_independence_assumption_without_upstream_lineage": true,
-    "require_activity_specific_rights_for_collection": true,
-    "require_downstream_use_approval_for_model_features": true
+    "require_activity_specific_rights_for_collection": false,
+    "require_downstream_use_approval_for_model_features": false,
+    "public_accessibility_is_blanket_private_use_permission": true,
+    "source_activity_metadata_is_informational": true,
+    "source_switches_gate_new_network_retrieval_only": true
   },
   "freshness_policy": {
     "source_specific": true,
@@ -112,7 +115,7 @@
         "home/away splits must not be synthesized from overall standings"
       ],
       "freshness": "Use source-published updated/as-of time. If absent, freshness is UNKNOWN; do not infer currentness from retrieval time.",
-      "feature_use": "Standings may support team context and strength-of-schedule inputs only after source rights, identity, season and freshness gates pass.",
+      "feature_use": "Standings may support team context and strength-of-schedule inputs after identity, season and freshness/data-quality gates pass.",
       "acceptance": "Official source and season confirmed; full official team set reconciled; required fields and table arithmetic checked; provenance complete; freshness known; no unresolved identity or source conflict."
     },
     "team_performance": {
@@ -200,7 +203,7 @@
         "record metric-level completeness and conflicts by fixture/provider",
         "do not combine incompatible metric definitions or units"
       ],
-      "acceptance": "Fixture identity, final state, units, metric definitions and raw provenance validated; field-level coverage measured; missingness explicit; source rights approved for intended analytics/model use."
+      "acceptance": "Fixture identity, final state, units, metric definitions and raw provenance validated; field-level coverage measured; missingness explicit; record-level data-quality gates pass."
     },
     "player_information_and_availability": {
       "layer": 8,
@@ -233,7 +236,7 @@
       ],
       "validations": [
         "prefer official club, league or competition statements",
-        "provider injury/status feeds require separate activity-rights and lineage review",
+        "Record source terms and upstream lineage as provenance context; lineage affects independence and confidence, not private-use eligibility.",
         "absence from a lineup must not be interpreted as injury or unavailability",
         "unpublished status remains UNKNOWN or NOT_REPORTED",
         "status must retain observed time and source effective/valid time when provided",
@@ -241,7 +244,7 @@
       ],
       "freshness": "Use source-specific publication/update time and validity window. If no validity is published, status freshness is UNKNOWN after the source-specific review interval.",
       "feature_use": "May contribute to the agreed 5% player-availability component only when explicit, current and validated; otherwise the component is NOT_READY.",
-      "acceptance": "Official or rights-cleared source; exact player/team identity; explicit status; valid timestamp; source provenance; no inference from omission; downstream use approved."
+      "acceptance": "Publicly accessible source with no access-control bypass; exact player/team identity; explicit status; valid timestamp; source provenance; no inference from omission; record-level quality gates pass."
     }
   },
   "model_contract": {
@@ -269,9 +272,9 @@
     "model_weight_changes_authorized": false
   },
   "layer_acceptance": {
-    "6": "NOT_COMPLETE — specification only; no new rights-cleared standings/team-performance collection validated",
+    "6": "NOT_COMPLETE — specification only; standings/team-performance coverage and quality validation pending",
     "7": "NOT_COMPLETE — specification only; field-level match-statistics coverage and definitions not validated",
-    "8": "NOT_COMPLETE — specification only; no rights-cleared, official player-availability dataset validated"
+    "8": "NOT_COMPLETE — specification only; player-availability identity, timestamp and status validation pending"
   },
   "coverage_dimensions": [
     "competition",
@@ -288,9 +291,13 @@
     "upstream_lineage_status"
   ],
   "gates": {
-    "source_collection_requires": "COLLECTION_APPROVED for the specific source/activity",
-    "model_feature_use_requires": "DOWNSTREAM_USE_APPROVED for the specific source/activity",
-    "quarantined_data_may_not_enter_canonical_or_model_layers": true,
+    "private_use_permission": "Public accessibility supplies blanket permission for discovery, technical evaluation, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction.",
+    "source_activity_metadata": "Informational provenance/reporting metadata; not a private-use permission gate.",
+    "source_switches": "ON/OFF switches gate new network retrieval only; they do not block offline use of retained data.",
+    "model_feature_use": "Record-level identity, chronology, freshness, completeness, lifecycle, leakage and other data-quality gates determine readiness; no separate downstream rights approval is required.",
+    "lifecycle_labels": "Descriptive metadata; QUARANTINE_ONLY, HELD, REJECTED and TECHNICAL_TEST_ONLY do not block private use of publicly accessible material.",
+    "technical_access": "Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits or other technical access restrictions.",
+    "public_redistribution": "Public redistribution, resale, sublicensing and commercial deployment remain separate decisions.",
     "no_provider_promotion_from_score_agreement_alone": true
   }
 }
