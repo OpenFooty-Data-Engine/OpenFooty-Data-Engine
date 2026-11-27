@@ -146,10 +146,66 @@ def fetch_scoreboard(league_slug: str, match_date: date, *, opener=urlopen) -> d
 
 
 
-def compare_snapshots(previous_report: dict, current_fixtures: list[dict]) -> dict:
+def _snapshot_competition_slugs(report: dict) -> list[str] | None:
+    explicit = report.get("competition_slugs")
+    if isinstance(explicit, list) and all(isinstance(item, str) and item for item in explicit):
+        return list(explicit)
+    competitions = report.get("competitions")
+    if isinstance(competitions, list) and all(
+        isinstance(item, dict) and isinstance(item.get("slug"), str) and item.get("slug")
+        for item in competitions
+    ):
+        return [str(item["slug"]) for item in competitions]
+    return None
+
+
+def compare_snapshots(
+    previous_report: dict,
+    current_fixtures: list[dict],
+    *,
+    current_season: str | None = None,
+    current_competition_slugs: list[str] | None = None,
+    current_window_days: int | None = None,
+) -> dict:
     previous_fixtures = previous_report.get("fixtures")
     if not isinstance(previous_fixtures, list):
         raise ValueError("Previous ESPN snapshot must contain a fixtures list")
+
+    previous_competition_slugs = _snapshot_competition_slugs(previous_report)
+    previous_window_days = (previous_report.get("window") or {}).get("days")
+    current_scope = {
+        "season": current_season,
+        "competition_slugs": list(current_competition_slugs) if current_competition_slugs is not None else None,
+        "window_days": current_window_days,
+    }
+    previous_scope = {
+        "season": previous_report.get("season"),
+        "competition_slugs": previous_competition_slugs,
+        "window_days": previous_window_days,
+    }
+    scope_mismatches = []
+    if current_season is not None and previous_report.get("season") != current_season:
+        scope_mismatches.append("season")
+    if current_competition_slugs is not None and previous_competition_slugs != list(current_competition_slugs):
+        scope_mismatches.append("competition_slugs")
+    if current_window_days is not None and previous_window_days != current_window_days:
+        scope_mismatches.append("window_days")
+    if scope_mismatches:
+        return {
+            "baseline": True,
+            "previous_fixture_count": len(previous_fixtures),
+            "current_fixture_count": len(current_fixtures),
+            "previous_scope": previous_scope,
+            "current_scope": current_scope,
+            "scope_mismatches": scope_mismatches,
+            "reason": (
+                "Previous successful snapshot has a different or unknown season, competition, "
+                "or window scope; the current snapshot establishes a new baseline."
+            ),
+            "automatic_corrections": 0,
+            "missing_means_cancelled": False,
+        }
+
     previous = {str(item["source_event_id"]): item for item in previous_fixtures}
     current = {str(item["source_event_id"]): item for item in current_fixtures}
     previous_ids = set(previous)
@@ -198,6 +254,8 @@ def compare_snapshots(previous_report: dict, current_fixtures: list[dict]) -> di
         "baseline": False,
         "previous_fixture_count": len(previous),
         "current_fixture_count": len(current),
+        "previous_scope": previous_scope,
+        "current_scope": current_scope,
         "added_event_ids": added,
         "missing_event_ids_not_cancellation": missing,
         "kickoff_changed": kickoff_changed,
@@ -281,9 +339,14 @@ def collect_window(
         "season": "2026/27",
         "window": {"start_date": start_date.isoformat(), "days": days},
         "competition_count": len(QUALIFIED_LEAGUES),
+        "competition_slugs": list(QUALIFIED_LEAGUES),
         "request_count": len(requests),
         "fixture_count": len(fixtures),
         "unique_source_event_ids": len(set(ids)),
+        "duplicate_source_event_id_count": len(duplicate_ids),
+        "duplicate_natural_key_count": len(duplicate_natural_keys),
+        "unique_natural_key_count": len(set(natural_keys)),
+        "raw_payloads_retained": False,
         "status_counts": {
             status: sum(item["status"] == status for item in fixtures)
             for status in sorted({item["status"] for item in fixtures})
@@ -306,7 +369,13 @@ def collect_window(
     }
     if previous_file and Path(previous_file).is_file():
         previous_report = json.loads(Path(previous_file).read_text(encoding="utf-8"))
-        report["snapshot_diff"] = compare_snapshots(previous_report, fixtures)
+        report["snapshot_diff"] = compare_snapshots(
+            previous_report,
+            fixtures,
+            current_season="2026/27",
+            current_competition_slugs=list(QUALIFIED_LEAGUES),
+            current_window_days=days,
+        )
     else:
         report["snapshot_diff"] = {
             "baseline": True,
@@ -325,12 +394,15 @@ def collect_window(
         "request_count": len(requests),
         "fixture_count": len(fixtures),
         "unique_source_event_ids": len(set(ids)),
+        "duplicate_source_event_id_count": len(duplicate_ids),
+        "duplicate_natural_key_count": len(duplicate_natural_keys),
+        "unique_natural_key_count": len(set(natural_keys)),
         "status_counts": report["status_counts"],
         "output": str(path),
         "canonical_ingestion": False,
         "prediction_use": False,
         "training_use": False,
-        "snapshot_diff_counts": report["snapshot_diff"].get("counts", {}),
+        "snapshot_diff_counts": report["snapshot_diff"].get("counts") or {},
         "snapshot_baseline": report["snapshot_diff"].get("baseline", False),
     }
 
