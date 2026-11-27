@@ -114,6 +114,7 @@ def collect_fixture_statistics(
 ) -> dict:
     output = Path(output_dir)
     raw_dir = output / "raw"
+    api_key = (api_key if api_key is not None else os.environ.get("DATASPORTSAPI_API_KEY", "")).strip()
     raw_dir.mkdir(parents=True, exist_ok=True)
     report = {
         "schema_version": 1,

@@ -131,3 +131,23 @@ def test_rate_limit_stops_without_retry(tmp_path):
     assert result["stop_reason"] == "STOPPED_HTTP_429_NO_RETRY"
     assert len(calls) == 1
     assert result["status"] == "PARTIAL_STOPPED"
+
+
+
+def test_reads_api_key_from_existing_environment_secret(tmp_path, monkeypatch):
+    qualification_path = tmp_path / "qualification_report.json"
+    _qualification(qualification_path, [_record("Premier League", "101", "2026-11-26T12:00:00Z")])
+    monkeypatch.setenv("DATASPORTSAPI_API_KEY", "test-key-from-environment")
+    calls = []
+
+    def opener(request, timeout):
+        calls.append(request.full_url)
+        assert request.headers.get("Authorization") == "Bearer test-key-from-environment"
+        return FakeResponse({"data": [{"type": "Shots", "value": 10}]})
+
+    result = collect_fixture_statistics(
+        qualification_path, tmp_path / "out", opener=opener, gap_seconds=0,
+    )
+    assert result["status"] == "COMPLETED"
+    assert result["requests_attempted"] == 1
+    assert len(calls) == 1
