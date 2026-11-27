@@ -1,0 +1,267 @@
+{
+  "schema_version": 1,
+  "audit_id": "priority-execution-layer4-7-8-2026-11-27",
+  "review_date": "2026-11-27",
+  "scope": "Offline review of natural scheduled fixture artifacts, retained player-availability snapshots, and retained match-statistics evidence. No new provider calls were made for this review.",
+  "layer4": {
+    "football_charts": {
+      "workflow_run_id": 45958438700,
+      "artifact_id": 15179523589,
+      "artifact_sha256": "1dcefeedbebab60a43096880de9c67183e523b6f2b3afd3b7168bf1ab38bbb2d",
+      "retrieved_at_utc": "2026-11-27T07:26:27.561184Z",
+      "requests_attempted": 15,
+      "requests_succeeded": 15,
+      "league_responses_successful": 15,
+      "total_fixtures": 253,
+      "unique_fixture_keys": 253,
+      "duplicate_rows": 0,
+      "next_seven_source_calendar_dates": {
+        "from": "2026-11-27",
+        "through": "2026-12-03",
+        "fixtures": 134,
+        "per_day": {
+          "2026-11-27": 13,
+          "2026-11-28": 53,
+          "2026-11-29": 40,
+          "2026-11-30": 7,
+          "2026-12-01": 1,
+          "2026-12-02": 16,
+          "2026-12-03": 4
+        },
+        "dates_with_fixtures": 7,
+        "peak_single_day": 53,
+        "dates_reaching_90_fixtures": 0
+      },
+      "all_source_calendar_dates": {
+        "from": "2026-11-27",
+        "through": "2026-12-06",
+        "per_day": {
+          "2026-11-27": 13,
+          "2026-11-28": 53,
+          "2026-11-29": 40,
+          "2026-11-30": 7,
+          "2026-12-01": 1,
+          "2026-12-02": 16,
+          "2026-12-03": 4,
+          "2026-12-04": 18,
+          "2026-12-05": 69,
+          "2026-12-06": 32
+        }
+      },
+      "kickoff_utc_present": 0,
+      "kickoff_utc_missing": 253,
+      "timezone_semantics": "UNKNOWN; source match_date/time retained without UTC conversion",
+      "provider_model_predictions_present": 221,
+      "provider_model_predictions_used": false,
+      "missing_catalogue_targets": [
+        "UEFA Champions League",
+        "UEFA Europa League",
+        "UEFA Conference League",
+        "FIFA World Cup",
+        "Africa Cup of Nations"
+      ],
+      "raw_response_sha256": {
+        "premier": "49bb0ffe4911e6609bcc4f5b652f9921728ef5d3f8ef82be8f6321deb2430757",
+        "cha": "0e568a0915fe0d43b3ee02793365cda54750def06f0de97de2775bb008afe29b",
+        "spain1": "cc0674d5ca8515486d47201ebfcf315be375505dd6853d7e9f4b3ef102b5a8ce",
+        "spain2": "ce2204fd4c1d2f3fb7e42032b0a444ff81f115b759c4e2c56009830777fc86fe",
+        "germany1": "421f7368a8ac49d5cf7a12e771a7b463c375053e21bf7e176df5c1b60280f3d5",
+        "germany2": "b8de77758b56608203b072995033c603e5165d6005d93acbebf7017da7f7d2cc",
+        "italy1": "d47df843414201421e522f9f78fb8a9e897e0e61d2d2f1a392eb8906f3ebde70",
+        "italy2": "6878ee35fdcba7b68e9ab1353566d2fd4ec144e64e93cc60ea9c9ddb168b7280",
+        "france1": "a26c330790bfe9d4013fc4c71276889e7f9dcc3a3ce7619003ca558863327809",
+        "france2": "d5640ed75f7572206b3d484c6ac800899f44486b74ad875a990c1ac5fe513a94",
+        "holland1": "a533748e849bcb1e90e9b290b58a182ff6244512477172760339956e37caa24f",
+        "portugal1": "830649bc299da78ef12380af8533849322471a648aa9d38e798323a79ba9ae0d",
+        "scot-premier": "f9593b8360577df76198ba17814272db42fdd2769ce601742737591aa465999f",
+        "turkey1": "425e1840a61f331fdf93685a5cb94db35f476d4504388f43e53da7bf1ef81549",
+        "saudi1": "85d6daefec4a63cbe88fd858d6e7bfc518666a093fc229112ee8bd0c2ba03983"
+      },
+      "status": "CANDIDATE_ONLY"
+    },
+    "provider_comparison": {
+      "qualification_run_id": 45939359065,
+      "artifact_id": 15172465291,
+      "artifact_sha256": "7682feaebd0404eff008c8803f7dd73643a18dfb2b6fa292bbb74729fd914bb9",
+      "window": {
+        "from": "2026-11-27",
+        "through": "2026-12-03"
+      },
+      "provider_future_target_observations": {
+        "datasportsapi": 64,
+        "highlightly": 150,
+        "football-data.org": 90
+      },
+      "provider_target_competitions": {
+        "datasportsapi": 11,
+        "highlightly": 13,
+        "football-data.org": 9
+      },
+      "conservative_competition_and_ordered_team_date_matches": {
+        "datasportsapi": 20,
+        "highlightly": 86,
+        "football-data.org": 13
+      },
+      "matched_provider_time_strings_equal_to_football_charts_hhmm": {
+        "datasportsapi": 20,
+        "highlightly": 86,
+        "football-data.org": 13
+      },
+      "unique_football_charts_fixtures_matched_by_at_least_one_provider": 87,
+      "football_charts_next_seven_date_fixtures": 134,
+      "football_charts_next_seven_date_fixtures_without_match_in_these_artifacts": 47,
+      "source_count_per_matched_fixture": {
+        "matched_by_one_provider": 59,
+        "matched_by_two_providers": 24,
+        "matched_by_all_three_providers": 4
+      },
+      "method": "Exact source date, ordered home/away team names after Unicode/punctuation normalization and removal of common FC/AFC/CF tokens, plus explicit competition mapping. No fuzzy matching or inferred alias links. Compared Football Charts HH:MM with provider UTC timestamp HH:MM.",
+      "limitation": "This is an exploratory offline overlap check. Provider artifacts have different pagination/competition coverage; the 47 unmatched rows are not proven provider omissions. Identical HH:MM strings are consistent with UTC on matched rows but do not establish Football Charts timezone semantics. Per-record upstream lineage is not established."
+    }
+  },
+  "layer8": {
+    "datasportsapi_squad_snapshot": {
+      "workflow_run_id": 45955383797,
+      "artifact_id": 15179070900,
+      "retrieved_window_utc": "2026-11-27T07:02:10Z/2026-11-27T07:03:29Z",
+      "teams_sampled": 14,
+      "competitions_sampled": 14,
+      "unique_players": 403,
+      "injury_records": 34,
+      "injury_status_counts": {
+        "out": 29,
+        "dayToDay": 5
+      },
+      "suspension_records": 1,
+      "injury_updated_at_age": {
+        "older_than_7_days": 17,
+        "older_than_14_days": 6,
+        "older_than_30_days": 3,
+        "oldest_days": 78.46
+      },
+      "players_without_injury_object": 369,
+      "interpretation": "No injury object means UNKNOWN/NOT_REPORTED, not available. One suspension ended 2026-11-27; no active status beyond that date is inferred. One snapshot does not establish a history or full-team coverage.",
+      "status": "SINGLE_SNAPSHOT_ONLY"
+    },
+    "fpl_snapshot": {
+      "workflow_run_id": 45912518009,
+      "artifact_id": 15160283727,
+      "retrieved_at_utc": "2026-11-26T23:42:40.265763Z",
+      "snapshots_retained": 2,
+      "teams": 20,
+      "player_records": 674,
+      "unique_player_ids": 674,
+      "latest_snapshot_missing_news_timestamps": 283,
+      "scope": "Premier League only",
+      "status": "REPEATED_SNAPSHOT_ARCHIVE_STARTED_NOT_QUALIFIED"
+    },
+    "sportmonks_sidelined": {
+      "documentation": "https://docs.sportmonks.com/v3/tutorials-and-guides/tutorials/includes/sidelined",
+      "advertised_fields": [
+        "injury/suspension category",
+        "player",
+        "start/end dates",
+        "games missed",
+        "type",
+        "historical sidelined history"
+      ],
+      "current_engine_registry_entry": false,
+      "integration_status": "NOT_INTEGRATED"
+    }
+  },
+  "layer7": {
+    "datasportsapi_statistics_snapshot": {
+      "workflow_run_id": 45956895120,
+      "artifact_id": 15178948035,
+      "artifact_sha256": "ab82c084cabbb1930b29e19f0c7481c6223fe60c7b3c0f2ab885357d0b3b7eba",
+      "selected_fixtures": 11,
+      "raw_payloads": 11,
+      "raw_metric_items": 1433,
+      "provider_native_metric_keys": 50,
+      "periods": [
+        "all",
+        "period1",
+        "period2"
+      ],
+      "groups": [
+        "matchOverview",
+        "shots",
+        "attack",
+        "passes",
+        "duels",
+        "defending",
+        "goalkeeping"
+      ],
+      "all_payload_hashes_verified": true
+    },
+    "official_validation": {
+      "consolidated_baseline_fixtures": 3,
+      "consolidated_baseline_competitions": 3,
+      "scalar_comparisons": 40,
+      "exact_matches": 34,
+      "conflicts": 6,
+      "separate_tenerife_mallorca_audit": {
+        "scalar_comparisons": 5,
+        "exact_matches": 4,
+        "conflicts": 1
+      },
+      "separate_st_pauli_yellow_card_audit": "Match total exact; official team split 4 home/1 away conflicts with provider 3 home/2 away.",
+      "separate_newcastle_fpl_addendum": "Two additional exact match-total checks; not merged into the 40-value denominator."
+    },
+    "bigballsdata_candidate": {
+      "documentation": "https://bigballsdata.com/football-api",
+      "authentication": "Bearer API key required",
+      "free_tier": "1,000 requests/day advertised; current season only",
+      "free_statistics_endpoints": [
+        "/v1/stored/matches/:id/stats",
+        "/v1/matches/:id/statistics",
+        "/v1/stored/matches/:id/lineups",
+        "/v1/players/:id/stats?sport=football"
+      ],
+      "freshness_observed_in_documentation": {
+        "team_match_stats_last_ingested": "2026-09-16",
+        "player_season_stats_last_ingested": "2026-09-15"
+      },
+      "expected_goals_field": "Solo plan or above",
+      "account_or_key_created": false,
+      "status": "CANDIDATE_ONLY_STALE_FRESHNESS_UNVERIFIED"
+    }
+  },
+  "next_natural_runs_utc": [
+    {
+      "workflow": "free-tier-provider-qualification.yml",
+      "schedule": "03:17 daily",
+      "next_expected": "2026-11-28T03:17:00Z"
+    },
+    {
+      "workflow": "collect-datasportsapi-feature-snapshots.yml",
+      "schedule": "04:00 daily",
+      "next_expected": "2026-11-28T04:00:00Z"
+    },
+    {
+      "workflow": "collect-datasportsapi-fixture-statistics.yml",
+      "schedule": "04:30 daily",
+      "next_expected": "2026-11-28T04:30:00Z"
+    },
+    {
+      "workflow": "football_charts_fixture_quarantine.yml",
+      "schedule": "06:15 daily",
+      "next_expected": "2026-11-28T06:15:00Z"
+    },
+    {
+      "workflow": "collect-fpl-availability.yml",
+      "schedule": "23:00 daily",
+      "next_expected": "2026-11-27T23:00:00Z"
+    }
+  ],
+  "decisions": {
+    "new_provider_qualified": false,
+    "canonical_ingestion_changed": false,
+    "model_features_activated": false,
+    "training_enabled": false,
+    "prediction_enabled": false,
+    "model_weights_changed": false,
+    "missing_values_imputed": false,
+    "manual_provider_dispatch_used": false
+  }
+}
