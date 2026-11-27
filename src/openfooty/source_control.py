@@ -1,4 +1,4 @@
-"""Source switches plus blanket private-use permission for publicly accessible data."""
+"""Fail-closed, activity-specific source switches and rights permissions."""
 from __future__ import annotations
 
 import json
@@ -14,10 +14,10 @@ NETWORK_OPERATIONS = {
 OPERATION_PERMISSION_KEYS = {
     "discovery": "discovery",
     "local_audit": "technical_evaluation",
-    "qualification": "technical_evaluation",
+    "qualification": "quarantine_collection",
     "technical_evaluation": "technical_evaluation",
     "collection": "collection_retention",
-    "quarantine_collection": "quarantine_retention",
+    "quarantine_collection": "quarantine_collection",
     "quarantine_retention": "quarantine_retention",
     "live_probe": "technical_evaluation",
     "refresh": "collection_retention",
@@ -37,15 +37,12 @@ OPERATION_PERMISSION_KEYS = {
 }
 COLLECTION_STATUSES = {"COLLECTION_APPROVED", "DOWNSTREAM_USE_APPROVED"}
 QUARANTINE_STATUSES = {
-    "QUARANTINE_ONLY", "COLLECTION_APPROVED", "DOWNSTREAM_USE_APPROVED",
+    "TECHNICAL_TEST_ONLY", "QUARANTINE_ONLY", "COLLECTION_APPROVED", "DOWNSTREAM_USE_APPROVED",
+}
+QUARANTINE_COLLECTION_STATUSES = {
+    "TECHNICAL_TEST_ONLY", "QUARANTINE_ONLY", "COLLECTION_APPROVED", "DOWNSTREAM_USE_APPROVED",
 }
 DOWNSTREAM_STATUSES = {"DOWNSTREAM_USE_APPROVED"}
-PRIVATE_INTERNAL_OPERATIONS = {
-    "discovery", "qualification", "technical_evaluation", "local_audit",
-    "live_probe", "refresh", "download", "reconciliation", "collection",
-    "quarantine_collection", "quarantine_retention", "canonical_ingestion",
-    "analytics", "noncommercial_research", "evaluation", "training", "prediction",
-}
 TECHNICAL_STATUSES = {
     "TECHNICAL_TEST_ONLY", "QUARANTINE_ONLY", "COLLECTION_APPROVED", "DOWNSTREAM_USE_APPROVED",
 }
@@ -54,7 +51,7 @@ VALID_SOURCE_STATUSES = {
     "COLLECTION_APPROVED", "DOWNSTREAM_USE_APPROVED", "HELD", "REJECTED",
 }
 REQUIRED_ACTIVITY_PERMISSIONS = {
-    "discovery", "technical_evaluation", "quarantine_retention", "collection_retention",
+    "discovery", "technical_evaluation", "quarantine_collection", "quarantine_retention", "collection_retention",
     "canonical_ingestion", "analytics", "training", "evaluation", "prediction",
     "redistribution", "commercial_use",
 }
@@ -157,24 +154,14 @@ def _operation_block(state: dict[str, Any], operation: str) -> tuple[str, str] |
             "SKIPPED_SOURCE_SWITCH_OFF",
             f"{state['source_id']} blocked because {reason}; {operation} was not run.",
         )
-    public_evidence = state.get("source_register", {}).get("public_access_evidence", [])
-    publicly_accessible = (
-        isinstance(public_evidence, list)
-        and any(isinstance(item, str) and item.strip() for item in public_evidence)
-    )
-    # Project rule: public accessibility is blanket permission for private internal
-    # activities. Lifecycle labels and model_readiness are informational; network
-    # switches above still gate new retrieval, and record-level quality gates remain.
-    if operation in PRIVATE_INTERNAL_OPERATIONS and publicly_accessible:
-        return None
     if state["activity_permissions"].get(permission_key) is not True:
         return (
             "SOURCE_ACTIVITY_NOT_APPROVED",
             f"{state['source_id']} is not approved for '{operation}'. "
-            f"No qualifying public-access evidence or explicit '{permission_key}' permission exists.",
+            f"An explicit '{permission_key}' permission is required; public accessibility alone grants no use right.",
         )
     status = state["status"]
-    if operation in {"local_audit", "qualification", "technical_evaluation", "live_probe", "reconciliation"} and status not in TECHNICAL_STATUSES:
+    if operation in {"local_audit", "technical_evaluation", "live_probe", "reconciliation"} and status not in TECHNICAL_STATUSES:
         return (
             "SOURCE_STATUS_NOT_APPROVED",
             f"{state['source_id']} status {status} does not permit technical evaluation.",
@@ -184,10 +171,15 @@ def _operation_block(state: dict[str, Any], operation: str) -> tuple[str, str] |
             "SOURCE_STATUS_NOT_APPROVED",
             f"{state['source_id']} status {status} does not permit production collection/retention.",
         )
-    if operation in {"quarantine_collection", "quarantine_retention"} and status not in QUARANTINE_STATUSES:
+    if operation in {"qualification", "quarantine_collection"} and status not in QUARANTINE_COLLECTION_STATUSES:
         return (
             "SOURCE_STATUS_NOT_APPROVED",
-            f"{state['source_id']} status {status} does not permit quarantine retention.",
+            f"{state['source_id']} status {status} does not permit bounded quarantine collection.",
+        )
+    if operation == "quarantine_retention" and status not in QUARANTINE_STATUSES:
+        return (
+            "SOURCE_STATUS_NOT_APPROVED",
+            f"{state['source_id']} status {status} does not permit retention of existing quarantine records.",
         )
     if operation in {
         "canonical_ingestion", "analytics", "noncommercial_research",
@@ -204,7 +196,7 @@ def _operation_block(state: dict[str, Any], operation: str) -> tuple[str, str] |
 def operation_is_allowed(
     source_id: str, operation: str, *, path: str | Path | None = None
 ) -> bool:
-    """Allow private internal use of public sources; keep network switches and external-use boundaries separate."""
+    """Check explicit source-specific activity permission and lifecycle status; public access is not permission."""
     state = source_status(source_id, path=path)
     return _operation_block(state, operation) is None
 
@@ -249,15 +241,6 @@ def source_permission_snapshot(source_id: str, *, path: str | Path | None = None
     """Return a truthful source-specific permission snapshot for audit/collection reports."""
     state = source_status(source_id, path=path)
     permissions = dict(state["activity_permissions"])
-    public_evidence = state.get("source_register", {}).get("public_access_evidence", [])
-    publicly_accessible = (
-        isinstance(public_evidence, list)
-        and any(isinstance(item, str) and item.strip() for item in public_evidence)
-    )
-    if publicly_accessible:
-        for operation in PRIVATE_INTERNAL_OPERATIONS:
-            permission_key = OPERATION_PERMISSION_KEYS[operation]
-            permissions[permission_key] = True
     return {
         "source_id": source_id,
         "source_enabled": state["source_enabled"],
