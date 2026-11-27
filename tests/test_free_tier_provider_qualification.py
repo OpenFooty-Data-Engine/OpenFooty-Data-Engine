@@ -206,3 +206,73 @@ def test_recent_score_pair_diagnostics_do_not_infer_finality():
     assert has_complete_score_pair(missing_score) is False
     assert lifecycle_evidence_key(completed) == '"FINISHED"'
     assert lifecycle_evidence_key(missing_score) == '{"state": "unknown"}'
+
+
+def test_datasportsapi_paginates_dates_round_robin(monkeypatch, tmp_path):
+    from urllib.parse import parse_qs, urlparse
+
+    calls = []
+    monkeypatch.setenv("DATASPORTSAPI_API_KEY", "test-key")
+    monkeypatch.setattr(
+        "openfooty.free_tier_provider_qualification.DATASPORTS_GAP", 0
+    )
+
+    def fake_opener(request, timeout):
+        calls.append(request.full_url)
+        query = parse_qs(urlparse(request.full_url).query)
+        has_cursor = "cursor" in query
+        body = {"data": [], "meta": {
+            "complete": has_cursor,
+            "nextCursor": None if has_cursor else f"next-{query['date'][0]}",
+        }}
+        return _FakeResponse(json.dumps(body).encode())
+
+    result = qualify_datasportsapi(tmp_path, TARGETS, opener=fake_opener)
+    today = datetime.now(timezone.utc).date()
+    upcoming = [
+        url for url in calls
+        if today <= datetime.fromisoformat(parse_qs(urlparse(url).query)["date"][0]).date()
+        <= today + timedelta(days=7)
+    ]
+    first_round_dates = [
+        parse_qs(urlparse(url).query)["date"][0] for url in upcoming[:8]
+    ]
+    assert first_round_dates == [
+        (today + timedelta(days=offset)).isoformat() for offset in range(8)
+    ]
+    assert result["requests_by_window"] == {"upcoming": 16, "recent": 14}
+    assert result["unqueried_dates"] == []
+    assert result["date_coverage"][today.isoformat()]["requests"] == 2
+
+
+def test_highlightly_paginates_dates_round_robin(monkeypatch, tmp_path):
+    from urllib.parse import parse_qs, urlparse
+
+    calls = []
+    monkeypatch.setenv("HIGHLIGHTLY_API_KEY", "test-key")
+
+    def fake_opener(request, timeout):
+        calls.append(request.full_url)
+        body = {
+            "data": [{}],
+            "pagination": {"totalCount": 2},
+            "plan": {"tier": "BASIC"},
+        }
+        return _FakeResponse(json.dumps(body).encode())
+
+    result = qualify_highlightly(tmp_path, TARGETS, opener=fake_opener)
+    today = datetime.now(timezone.utc).date()
+    upcoming = [
+        url for url in calls
+        if today <= datetime.fromisoformat(parse_qs(urlparse(url).query)["date"][0]).date()
+        <= today + timedelta(days=7)
+    ]
+    first_round_dates = [
+        parse_qs(urlparse(url).query)["date"][0] for url in upcoming[:8]
+    ]
+    assert first_round_dates == [
+        (today + timedelta(days=offset)).isoformat() for offset in range(8)
+    ]
+    assert result["requests_by_window"] == {"upcoming": 16, "recent": 14}
+    assert result["unqueried_dates"] == []
+    assert result["date_coverage"][today.isoformat()]["requests"] == 2
