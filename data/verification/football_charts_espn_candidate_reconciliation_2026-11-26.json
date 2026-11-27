@@ -88,7 +88,7 @@
     "strict_matches_same_calendar_date_as_espn_utc": 16,
     "strict_matches_with_different_calendar_dates": 4,
     "fuzzy_candidate_correspondences": 47,
-    "fuzzy_candidate_method": "Competition-scoped ordered home/away name comparison; SequenceMatcher ratio >= 0.72 independently for both teams after conservative punctuation/diacritic and common-token normalization. Candidate generation only; no links accepted.",
+    "fuzzy_candidate_method": "Competition-scoped ordered home/away name comparison; SequenceMatcher ratio >= 0.72 independently for both teams after lowercasing, diacritic/punctuation normalization and removal of generic tokens (fc, cf, sc, sv, afc, ac, as, us, cd, rc, real, club, city, united, de, the). Candidate generation only; no links accepted.",
     "fuzzy_candidate_espn_event_ids_unique": 47,
     "fuzzy_candidate_duplicate_espn_event_assignments": 0,
     "fuzzy_candidate_calendar_date_agreements": 42,
