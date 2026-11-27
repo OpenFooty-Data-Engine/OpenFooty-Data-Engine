@@ -31,7 +31,7 @@ class ProviderAPIError(RuntimeError):
 class RequestEvidence:
     provider: str
     url: str
-    retrieved_at_epoch: float
+    retrieved_at_utc: str
     http_status: int
     response_sha256: str
     response_bytes: int
@@ -121,7 +121,7 @@ class _JSONClient:
             self.evidence.append(RequestEvidence(
                 provider=self.provider,
                 url=url,
-                retrieved_at_epoch=time.time(),
+                retrieved_at_utc=datetime.now(timezone.utc).isoformat(),
                 http_status=int(exc.code),
                 response_sha256=hashlib.sha256(error_body).hexdigest(),
                 response_bytes=len(error_body),
