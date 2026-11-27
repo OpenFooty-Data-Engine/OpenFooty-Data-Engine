@@ -5,6 +5,7 @@
 - Official fixtures: 30 across five competitions (six per competition).
 - Provider observations: 55 (25 DataSportsAPI; 30 Highlightly).
 - Exact ordered pairing and UTC kickoff: all selected provider observations matched the official event context.
+- Team-name variants were reconciled with an audit-only, explicit alias normalizer; this did not create canonical links or alter the production identity register.
 - Official final-score conflicts: 0.
 - DataSportsAPI observations absent from this sample: 5 (recorded as missing coverage, not score disagreements).
 - Highlightly observations absent from this sample: 0.
