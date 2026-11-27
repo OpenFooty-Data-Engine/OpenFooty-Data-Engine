@@ -117,3 +117,19 @@ def test_missing_api_key_sends_no_requests(tmp_path):
     assert result["status"] == "SKIPPED_SECRET_MISSING"
     assert result["requests_attempted"] == 0
     assert called == []
+
+
+
+def test_default_competition_mapping_uses_numeric_provider_league_ids(tmp_path):
+    calls = []
+
+    def opener(request, timeout):
+        calls.append(request.full_url)
+        return FakeResponse({"data": []})
+
+    result = collect_feature_snapshots(
+        tmp_path, "test-key", team_targets=[], opener=opener, max_requests=1, gap_seconds=0,
+    )
+    assert result["requests_attempted"] == 1
+    assert calls[0].endswith("/leagues/195828/seasons")
+    assert "Premier League" not in calls[0]
