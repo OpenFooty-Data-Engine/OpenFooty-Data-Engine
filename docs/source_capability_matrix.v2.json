@@ -2,9 +2,9 @@
   "schema_version": 2,
   "milestone": "P1",
   "title": "OpenFooty source capability and activity permission matrix v2",
-  "generated_at_utc": "2026-11-26",
+  "generated_at_utc": "2026-11-27",
   "baseline_ref": "main",
-  "baseline_commit": "16c9b9a32e6c19f4f2503a0ca84bdff7d3b882e6",
+  "baseline_commit": "0e4d6b74fddc4532419b96e94b7c31968549d8a5",
   "purpose": "Separate advertised capabilities from observed evidence, implementation state, access restrictions, freshness, provenance and record-level quality. Public accessibility = blanket permission for intended private internal project use; source switches gate network retrieval only, while lifecycle labels and model_readiness are informational.",
   "interpretation": {
     "advertised": "Capability described by the source or its documentation; not independently proven.",
@@ -1584,8 +1584,8 @@
       "source_id": "open-matchday",
       "source_type": "aggregated_dataset",
       "control": {
-        "enabled": true,
-        "status": "TECHNICAL_TEST_ONLY",
+        "enabled": false,
+        "status": "HELD",
         "rights_status": "PUBLIC_ACCESSIBLE_MIXED_SOURCE_COMPILATION_UPSTREAM_LINEAGE_UNVERIFIED",
         "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. No per-source operation allowlist or HELD/REJECTED/QUARANTINE_ONLY/TECHNICAL_TEST_ONLY lifecycle label blocks private use. Source switches gate new network retrieval only; they do not block offline use of retained data. Activity-permission and model_readiness flags are informational, not private-use gates. Do not bypass technical access controls. Public redistribution and commercial use remain separate. Public GitHub release; mixed-source compilation. Per-row upstream lineage, native fixture IDs, timezone identifier and explicit status are not provided in fixture CSVs. The existing scheduled collector is bounded to 17 allowlisted 2026/27 competition files and stores only raw/normalized quarantine evidence. No direct upstream provider requests.",
         "activity_permissions": {
@@ -1977,11 +1977,29 @@
           "score_mismatches": 0,
           "unmatched_openfootball_completed_rows": 102,
           "decision": "BOUNDED_CROSS_DATASET_RESULT_CONSISTENCY; OPENFOOTBALL_SNAPSHOT_STALE_AFTER_2026_09_22"
+        },
+        "operational_decision_2026_11_27": {
+          "decision": "HELD_SWITCH_OFF",
+          "owner_direction": "Do not call Open-matchday fixture CSV endpoints; preserve retained history.",
+          "new_network_requests_authorized": false,
+          "retained_history_preserved": true,
+          "prior_official_schedule_sample": {
+            "fixtures": 47,
+            "ordered_pairings_matched": 47,
+            "kickoff_instants_matched": 47,
+            "scope": "bounded historical sample only"
+          },
+          "prior_result_consistency_sample": {
+            "matched_results": 139,
+            "score_agreements": 139,
+            "independence": "not established; mixed-source aggregator and stale OpenFootball comparison"
+          },
+          "independent_source_credit": false
         }
       },
       "implementation": {
         "adapter": "src/openfooty/open_matchday_quarantine.py",
-        "qualification": "Read-only fixture CSV qualification completed; quarantine adapter activated; no canonical ingestion or downstream model use.",
+        "qualification": "Historical technical and official-schedule samples are retained for offline review only. No new network collection is authorized; no source-independent corroboration or prediction-ready coverage is claimed.",
         "canonical_ingestion": false,
         "storage": "data/quarantine/open-matchday; private GitHub Actions artifact retention 30 days",
         "collection_schedule": "Twice weekly maximum (Monday and Thursday UTC); weekly cache budget blocks additional runs.",
@@ -1996,19 +2014,19 @@
         "prediction_use": false,
         "partial_capture_behavior": "Per-file HTTP/transport/parse failures are recorded without discarding successful files; collection report and available raw/error evidence are written; command exits non-zero and workflow does not diff or advance the snapshot baseline.",
         "snapshot_baseline_guard": "Baseline is persisted only after a successful collection and successful offline diff.",
-        "status": "TECHNICAL_TEST_ONLY"
+        "status": "HELD"
       },
       "access_restrictions": [
-        "New network retrieval is enabled only for the existing 17 allowlisted 2026/27 fixture CSVs and publisher metadata.",
+        "Owner-directed HOLD/OFF: no scheduled or manual fixture CSV requests. Preserve retained snapshots and overlays; only an explicit later owner instruction may reauthorize new retrieval.",
         "No login, paywall, CAPTCHA, anti-bot, IP-block or rate-limit bypass; no direct upstream provider requests.",
         "No public redistribution, resale, sublicensing or commercial deployment is authorized by the private-use rule.",
         "Fixture CSVs do not provide native fixture IDs, explicit status or timezone identifiers; preserve missing values as unknown.",
         "Keep the current collector's storage boundary at raw/normalized quarantine until record-level identity, kickoff, lifecycle, freshness and completeness checks pass."
       ],
       "freshness": {
-        "status": "47_FIXTURES_OFFICIALLY_RECONCILED_ACROSS_FIVE_COMPETITIONS; NATURAL_17_FILE_COLLECTION_PENDING",
+        "status": "HISTORICAL_SAMPLE_ONLY; NEW_RETRIEVAL_HELD",
         "evidence": "The 25 November publisher commit was reconciled against five official league/federation schedule sources for 47 upcoming fixtures dated 27–30 November. All 47 ordered pairings and kickoff instants matched. The existing 17-file natural collection has not yet run with the source switch enabled.",
-        "limitation": "This is a bounded four-day sample; it does not establish freshness/completeness for the full 17-competition catalogue or future rescheduling."
+        "limitation": "The last retained official comparison covered 47 fixtures in five competitions; it does not establish current publisher freshness or full 17-competition coverage."
       },
       "provenance": {
         "status": "FIXTURE_ROWS_NO_PER_ROW_LINEAGE; RESULT_ROWS_HAVE_SOURCE_TAGS; OFFICIAL_SCHEDULE_OVERLAY_FOR_47_FIXTURES; CROSS_DATASET_RESULT_CHECK_139_MATCHED",
@@ -2026,11 +2044,9 @@
         "reason": "Private use is covered by the blanket project rule; source switches gate retrieval only and record-level quality determines usable rows."
       },
       "next_evidence": [
-        "Verify the next eligible natural 17-file collection after the UTC ISO-week request budget resets: 2 December 2026 22:40 UTC / 3 December 01:40 EAT.",
-        "Obtain at least 30 completed results across five competitions from official result pages or genuinely independent origins with per-row source attribution; the 139/139 cross-dataset score check is historical consistency evidence only.",
-        "Test fixture lifecycle changes, postponements, cancellations, abandoned matches and snapshot diff behavior.",
-        "Keep rows outside the 47-record overlay unresolved and retain null native IDs/status where unavailable.",
-        "Do not activate model features until all record-level identity, chronology, freshness and completeness gates pass."
+        "Do not call Open-matchday fixture CSV endpoints or dispatch its collector while the source switch is OFF.",
+        "Preserve all retained raw snapshots, hashes, source declarations and official correction overlays unchanged.",
+        "If the owner later explicitly reauthorizes retrieval, recheck publisher metadata and source declarations before any bounded request; do not count this aggregator as an independent origin."
       ],
       "evidence_refs": [
         "docs/SOURCE_REGISTER.md",
