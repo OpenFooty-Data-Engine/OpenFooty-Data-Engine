@@ -1,0 +1,133 @@
+{
+  "report_id": "api_ninjas_multidate_2026-11-27",
+  "provider": "API Ninjas Football API",
+  "collected_at_utc": "2026-11-27T18:50:36Z",
+  "status": "completed",
+  "workflow": {
+    "name": "API provider technical trial",
+    "run_id": 46052427098,
+    "run_number": 21,
+    "url": "https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/46052427098"
+  },
+  "artifact": {
+    "id": 15224309620,
+    "name": "api-ninjas-multidate-trial-46052427098",
+    "sha256": "0f9d4e71291df3b7b82f0ff37e187ea55d6f66b4dc30a2ce945c0cf0d4ffe3f6",
+    "expires_at": "2026-12-27T18:50:59Z"
+  },
+  "query": {
+    "dates": [
+      "2026-11-28",
+      "2026-11-29",
+      "2026-11-30"
+    ],
+    "dates_completed": 3,
+    "competitions_per_date": 21,
+    "requests_attempted": 63,
+    "errors": 0,
+    "rate_limited": false
+  },
+  "results": {
+    "observations": 119,
+    "unique_provider_fixture_ids": 119,
+    "duplicate_provider_fixture_ids": 0,
+    "status_counts": {
+      "scheduled": 119
+    },
+    "by_date": {
+      "2026-11-28": {
+        "fixtures": 67,
+        "competitions_with_fixtures": 15,
+        "empty_competitions": [
+          "afcon",
+          "ligue2",
+          "ucl",
+          "uecl",
+          "uel",
+          "worldcup"
+        ]
+      },
+      "2026-11-29": {
+        "fixtures": 43,
+        "competitions_with_fixtures": 13,
+        "empty_competitions": [
+          "afcon",
+          "ligue2",
+          "mls",
+          "saudiproleague",
+          "ucl",
+          "uecl",
+          "uel",
+          "worldcup"
+        ]
+      },
+      "2026-11-30": {
+        "fixtures": 9,
+        "competitions_with_fixtures": 6,
+        "empty_competitions": [
+          "afcon",
+          "bundesliga",
+          "bundesliga2",
+          "championship",
+          "epl",
+          "eredivisie",
+          "ligue1",
+          "ligue2",
+          "mls",
+          "saudiproleague",
+          "scottishpremiership",
+          "ucl",
+          "uecl",
+          "uel",
+          "worldcup"
+        ]
+      }
+    },
+    "fixtures_by_competition": {
+      "afcon": 0,
+      "bundesliga": 8,
+      "bundesliga2": 7,
+      "championship": 11,
+      "epl": 9,
+      "eredivisie": 8,
+      "laliga": 9,
+      "laliga2": 10,
+      "ligue1": 8,
+      "ligue2": 0,
+      "mls": 6,
+      "primeiraliga": 8,
+      "saudiproleague": 3,
+      "scottishpremiership": 6,
+      "seriea": 9,
+      "serieb": 10,
+      "superlig": 7,
+      "ucl": 0,
+      "uecl": 0,
+      "uel": 0,
+      "worldcup": 0
+    }
+  },
+  "validation": {
+    "provider_fixture_id_present_for_all_observations": true,
+    "home_and_away_team_ids_missing": 0,
+    "missing_or_non_utc_kickoff_timestamps": 0,
+    "queried_date_vs_provider_date_mismatches": 0,
+    "duplicate_fixture_ids_across_date_queries": 0,
+    "independent_canonical_team_reconciliation": "pending",
+    "independent_provider_corroboration": "pending",
+    "fixture_lifecycle": "not established; requires repeated snapshots at separate collection times",
+    "daily_90_fixture_target_met": false
+  },
+  "decision": {
+    "candidate_status": "promising_unqualified",
+    "canonical_ingestion": false,
+    "production_provider_priority_changed": false,
+    "prediction_use_enabled": false,
+    "next_gates": [
+      "Reconcile all 119 fixtures and provider team IDs to canonical OpenFooty identities.",
+      "Independently corroborate a sample with a separate upstream provider.",
+      "Collect repeated snapshots and validate postponement, cancellation and kickoff-change lifecycle behavior.",
+      "Expand coverage across additional dates and measure unique daily fixture counts against the 90/day target."
+    ]
+  }
+}
