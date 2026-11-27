@@ -132,7 +132,9 @@ def build_change_report(older: dict[str, Any], newer: dict[str, Any]) -> dict[st
     }
 
 
-def load_latest_verified_pair(archive_dir: str | Path) -> tuple[dict[str, Any], dict[str, Any]]:
+def load_latest_verified_pair(
+    archive_dir: str | Path, *, season_label: str = "2026/27"
+) -> tuple[dict[str, Any], dict[str, Any]]:
     root = Path(archive_dir).resolve()
     index = load_archive_index(root)
     entries = sorted(
@@ -144,7 +146,8 @@ def load_latest_verified_pair(archive_dir: str | Path) -> tuple[dict[str, Any], 
         snapshot_path = _safe_path(root, str(entry.get("path") or ""))
         snapshot = json.loads(snapshot_path.read_text(encoding="utf-8"))
         _verify_snapshot(snapshot, entry)
-        verified.append(snapshot)
+        if snapshot.get("season_label") == season_label:
+            verified.append(snapshot)
     if len(verified) < 2:
         raise LookupError("At least two verified FPL snapshots are required")
     return verified[-2], verified[-1]
@@ -186,8 +189,11 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive-dir", required=True)
     parser.add_argument("--output-dir", default="diagnostics")
+    parser.add_argument("--season-label", default="2026/27")
     args = parser.parse_args()
-    older, newer = load_latest_verified_pair(args.archive_dir)
+    older, newer = load_latest_verified_pair(
+        args.archive_dir, season_label=args.season_label
+    )
     report = build_change_report(older, newer)
     json_path, md_path = write_report(report, args.output_dir)
     print(json.dumps({
