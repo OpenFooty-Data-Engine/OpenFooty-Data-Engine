@@ -61,7 +61,7 @@ region = "Germany"
 season_id = "de-bundesliga:2026-27"
 season_label = "2026/27"
 source_assessment_status = "CANDIDATE_REVIEWED_QUARANTINE"
-source_assessment = "OpenFootball current-season candidate; ESPN ger.1 now has an additional bounded 8/8 official pairing and kickoff sample and is proposed for quarantine collection in PR #659. OpenLigaDB is retired. Nine Matchday 24 date differences remain unverified because DFL's official page still says the round is not yet scheduled (2–4 March 2027 window only)."
+source_assessment = "OpenFootball current-season candidate; ESPN ger.1 is included in the seven-competition quarantine adapter after PR #659 merged. Its bounded official sample is 8/8 pairings and published kickoffs, not full-season/lifecycle qualification. OpenLigaDB is retired. Nine Matchday 24 date differences remain unverified because DFL has not confirmed exact dates and times (the published 2–4 March 2027 window is not an exact schedule)."
 evidence = ["docs/TARGET_SOURCE_COVERAGE_MATRIX_2026-11-18.md"]
 coverage_ids = ["de-bundesliga", "bl1"]
 
@@ -127,7 +127,7 @@ region = "Europe"
 season_id = "uefa-champions-league:2026-27"
 season_label = "2026/27"
 source_assessment_status = "QUARANTINE_CANDIDATE"
-source_assessment = "ESPN uefa.champions has a bounded 9/9 official pairing and kickoff sample and is proposed for quarantine collection in PR #659. OpenLigaDB is retired for new retrieval; retain its historical observations only."
+source_assessment = "ESPN uefa.champions is included in the seven-competition quarantine adapter after PR #659 merged. Its bounded official sample is 9/9 pairings and published kickoffs, not full-season/lifecycle qualification. OpenLigaDB is retired for new retrieval; retain its historical observations only."
 evidence = ["docs/TARGET_SOURCE_COVERAGE_MATRIX_2026-11-18.md"]
 coverage_ids = ["ucl"]
 

@@ -291,21 +291,23 @@ def test_openligadb_has_odbl_scope_and_model_use_permission():
     assert "share-alike" in source["approved_use_scope"]
 
 
-def test_open_matchday_public_access_grants_private_use_but_switch_off_blocks_new_collection():
+def test_open_matchday_is_held_switch_off_and_preserves_offline_private_access():
     from pathlib import Path
 
     controls = Path(__file__).resolve().parents[1] / "config" / "source_controls.json"
     source = json.loads(controls.read_text(encoding="utf-8"))["sources"]["open-matchday"]
-    assert source["status"] == "TECHNICAL_TEST_ONLY"  # informational lifecycle label
-    assert source["enabled"] is True  # explicit network-retrieval switch
+    assert source["status"] == "HELD"
+    assert source["enabled"] is False
     assert source["activity_permissions"]["training"] is True
     assert source["activity_permissions"]["prediction"] is True
     assert operation_is_allowed("open-matchday", "quarantine_retention", path=controls)
     assert operation_is_allowed("open-matchday", "canonical_ingestion", path=controls)
     assert operation_is_allowed("open-matchday", "training", path=controls)
     assert operation_is_allowed("open-matchday", "prediction", path=controls)
-    assert operation_is_allowed("open-matchday", "quarantine_collection", path=controls)
-    assert operation_is_allowed("open-matchday", "collection", path=controls)
+    assert not operation_is_allowed("open-matchday", "quarantine_collection", path=controls)
+    assert not operation_is_allowed("open-matchday", "collection", path=controls)
+    with pytest.raises(SourceControlError, match="SKIPPED_SOURCE_SWITCH_OFF"):
+        require_source_operation("open-matchday", "quarantine_collection", path=controls)
 
 
 def test_openfootball_football_txt_private_use_is_not_blocked_by_quarantine_label():

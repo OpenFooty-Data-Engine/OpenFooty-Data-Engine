@@ -283,10 +283,10 @@
       }
     },
     "open-matchday": {
-      "enabled": true,
+      "enabled": false,
       "rights_status": "PUBLIC_ACCESSIBLE_MIXED_SOURCE_COMPILATION_UPSTREAM_LINEAGE_UNVERIFIED",
-      "notes": "PUBLIC-ACCESS POLICY ALIGNED — 26 November 2026. The public repository/raw CSVs are available without authentication. Under the owner rule, public accessibility is blanket permission for private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction; the lifecycle label and model_readiness flags are informational, not permission vetoes. Network switch is ON for the existing bounded 17-competition scheduled collector, which writes only raw/normalized quarantine snapshots. No direct upstream-provider requests are made. Keep all source observations, raw payloads and hashes. The publisher compilation is mixed-source and has no per-row source attribution, native fixture IDs, explicit status or timezone identifier. Preserve source date/time and never infer UTC from the fixed CET-1 convention. Reconcile fixture identity, kickoff, freshness and lifecycle per row before feature use. Model readiness remains false; no model scoring/training/prediction is activated by this source-control change. Public redistribution and commercial use remain separate. Official schedule reconciliation completed 26 November 2026: 47 upcoming fixtures across Premier League, Bundesliga, Ligue 1, Primeira Liga and La Liga matched 47/47 ordered pairings and 47/47 official kickoff instants. A separate 47-row correction overlay records official timezone and UTC kickoff while preserving raw source values. The aggregator remains mixed-source with no per-row upstream lineage; do not count it as an independent source. The two-run ISO-week budget was exhausted by 23 November runs; next eligible natural collection is 3 December 2026 01:40 EAT (2 December 22:40 UTC); the 29 November 22:40 UTC occurrence remains inside exhausted ISO week 48. Completed-result CSVs have a per-row source tag: in the 139-result cross-dataset match, 110 matched rows came from fixturedl and 29 from openligadb. The fixture CSVs do not carry this row-level source tag. OpenFootball/Football.TXT matched 139 completed results across five competitions with 139/139 score agreement; its current-season files were last committed 22 September 2026, so this is historical consistency evidence, not a live feed.",
-      "status": "TECHNICAL_TEST_ONLY",
+      "notes": "OWNER-DIRECTED HOLD/OFF — 27 November 2026. Do not run this collector or call any Open-matchday fixture CSV endpoint. Preserve all previously retained snapshots, source declarations, hashes and correction overlays unchanged. The 47/47 official schedule reconciliation and 139/139 historical score agreement are bounded historical evidence only; they do not establish current freshness, per-fixture upstream lineage, native fixture IDs, explicit lifecycle status or timezone semantics. Open-matchday is a mixed-source aggregator and must not count as an independent source. The source switch is OFF; scheduled workflow invocations must skip before any fixture CSV request. The public-accessibility private-use rule does not override this explicit operational hold. Re-enable only after a new explicit owner instruction.",
+      "status": "HELD",
       "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. No per-source operation allowlist or HELD/REJECTED/QUARANTINE_ONLY/TECHNICAL_TEST_ONLY lifecycle label blocks private use. Source switches gate new network retrieval only; they do not block offline use of retained data. Activity-permission and model_readiness flags are informational, not private-use gates. Do not bypass technical access controls. Public redistribution and commercial use remain separate. Public GitHub release; mixed-source compilation. Per-row upstream lineage, native fixture IDs, timezone identifier and explicit status are not provided in fixture CSVs. The existing scheduled collector is bounded to 17 allowlisted 2026/27 competition files and stores only raw/normalized quarantine evidence. No direct upstream provider requests.",
       "source_register": {
         "source_family": "Open-matchday mixed-upstream aggregator",
@@ -341,7 +341,7 @@
         "retrieval_date": "2026-11-24",
         "reviewer": null,
         "review_date": "2026-11-24",
-        "next_review_trigger": "After each collection: compare the publisher commit, live LEAGUE_INDEX.md and DISCLAIMER.md; verify all 17 files and raw SHA-256 hashes; inspect per-file completeness and changes; reconcile candidate fixtures against official schedules and timezone semantics; preserve missing/changed rows without inferring lifecycle; review the 215 explicit 00:00 placeholders; reassess when the publisher changes schema, source declarations or access method.",
+        "next_review_trigger": "No new network requests until the owner explicitly reauthorizes them. If reauthorized, recheck the live publisher index/disclaimer and source declarations, freshness, per-file hashes, fixture identity, timezone semantics and official schedule reconciliation before any retrieval.",
         "raw_evidence_location": "diagnostics/open_matchday_17_competition_snapshot_audit_2026-11-24.json",
         "retrieval_timestamp_utc": null,
         "payload_sha256": null
@@ -1081,7 +1081,7 @@
     "espn": {
       "enabled": true,
       "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
-      "notes": "Public ESPN JSON scoreboard; no API key used. Seven competitions configured after bounded independent official-schedule reconciliation: Premier League (10/10), Ligue 1 (5/5), Primeira Liga (4/4), Spanish Segunda División (11/11), Italian Serie B (10/10), Bundesliga (8/8), and UEFA Champions League (9/9); total 57/57 ordered pairings and 57/57 kickoff instants across the recorded samples. Adapter writes a separate quarantine report only. Seven-day run budget: 49 date-scoped requests; hard cap 50. Explicit scheduled and full-time states observed; postponed/cancelled/suspended/delayed lifecycle coverage remains unverified. Source switch remains enabled for natural scheduled quarantine collection. No canonical ingestion or model integration is enabled by this adapter. Preserve raw provider IDs and uncertainty. Source capability matrix synchronized with this control record on 25 November 2026. Acceptance evidence must come from the natural scheduled workflow; do not manually dispatch a collector to simulate it.",
+      "notes": "Public ESPN JSON scoreboard; no API key used. Seven competitions configured after bounded independent official-schedule reconciliation: Premier League (10/10), Ligue 1 (5/5), Primeira Liga (4/4), Spanish Segunda División (11/11), Italian Serie B (10/10), Bundesliga (8/8), and UEFA Champions League (9/9); total 57/57 ordered pairings and 57/57 kickoff instants across the recorded samples. Adapter writes a separate quarantine report only. Seven-day run budget: 49 date-scoped requests; hard cap 50. Natural scheduled run 45704665610 completed 49 requests and returned 72 fixtures with 72 unique event IDs (6 completed, 2 live, 59 scheduled, 5 unknown). Its previous snapshot was the earlier five-competition run 45510064083, so the reported diff is cross-scope and is not accepted as a seven-competition baseline; scope-aware comparison and durable append-only publication are being added. The five unknown rows were UEFA second-half phases; PR 705 corrected their state-based live fallback, pending confirmation in a later natural run. Postponed/cancelled/suspended/delayed lifecycle coverage remains unverified. Source switch remains enabled for natural scheduled quarantine collection. No canonical ingestion, training or prediction is enabled. Preserve provider IDs, nulls and uncertainty. Full raw ESPN HTTP response bodies were not retained; the normalized 72-row snapshot and run metadata are in the 90-day artifact and the aggregate diagnostic file.",
       "status": "QUARANTINE_ONLY",
       "approved_use_scope": "Public accessibility = blanket permission for private internal collection, retention, analysis, training, evaluation and prediction under the project-owner rule. This source is enabled for private quarantine collection only at its current data-quality stage. Public redistribution and commercial use remain separate.",
       "source_register": {
@@ -1109,14 +1109,16 @@
           "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/scoreboard?dates=20261128",
           "https://site.api.espn.com/apis/site/v2/sports/soccer/por.1/scoreboard?dates=20261128",
           "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.2/scoreboard?dates=20261127",
-          "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.2/scoreboard?dates=20261124"
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.2/scoreboard?dates=20261124",
+          "https://products.bundesliga.com/fixtures",
+          "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase/"
         ],
-        "retrieval_date": "2026-11-24",
+        "retrieval_date": "2026-11-25",
         "reviewer": null,
-        "review_date": "2026-11-25",
-        "next_review_trigger": "Inspect the first natural scheduled seven-competition quarantine artifact for all 49 requests, unique event IDs and duplicate natural keys; then verify daily snapshot changes and independently observed lifecycle transitions before any broader data-scope promotion.",
-        "raw_evidence_location": null,
-        "retrieval_timestamp_utc": null,
+        "review_date": "2026-11-27",
+        "next_review_trigger": "Inspect the next natural scheduled seven-competition run after the scope-aware artifact restore is merged. Verify the actual prior artifact name/attempt, matching season/competition/window scope, 49 requests, unique event IDs and natural keys, duplicate guards, status transitions, snapshot changes and append-only diagnostics publication. Do not dispatch. Keep lifecycle, full-season and independent-origin qualification open.",
+        "raw_evidence_location": "diagnostics/espn/natural_run_2026-11-25_45704665610.json; GitHub Actions run 45704665610 artifact 15064821538 (90-day retention)",
+        "retrieval_timestamp_utc": "2026-11-25T21:28:44.488777Z",
         "payload_sha256": null
       },
       "model_readiness": {

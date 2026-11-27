@@ -139,6 +139,11 @@ def test_collect_window_deduplicates_and_writes_quarantine_report(tmp_path):
     report = json.loads((tmp_path / "espn_fixtures.json").read_text())
     assert report["storage_boundary"] == "quarantine_only"
     assert report["competition_count"] == 7
+    assert report["competition_slugs"] == ["eng.1", "fra.1", "por.1", "esp.2", "ita.2", "ger.1", "uefa.champions"]
+    assert report["duplicate_source_event_id_count"] == 0
+    assert report["duplicate_natural_key_count"] == 0
+    assert report["unique_natural_key_count"] == 1
+    assert report["raw_payloads_retained"] is False
     assert report["canonical_ingestion"] is False
     assert report["prediction_use"] is False
     assert report["source_permissions"]["activity_permissions"]["quarantine_retention"] is True
@@ -150,6 +155,27 @@ def test_collect_window_rejects_duplicate_event_ids(tmp_path):
     def fake_fetcher(slug, match_date):
         events = [_event(), _event()] if slug == "eng.1" else []
         return {"url": "https://example.invalid", "payload": {"events": events}}
+
+    controls = _controls(tmp_path / "controls.json")
+    with pytest.raises(ValueError, match="duplicate fixtures"):
+        collect_window(
+            tmp_path,
+            start_date=date(2026, 11, 28),
+            days=1,
+            fetcher=fake_fetcher,
+            retrieved_at=datetime(2026, 11, 23, 20, 0, tzinfo=timezone.utc),
+            control_path=controls,
+        )
+
+
+def test_collect_window_rejects_duplicate_natural_keys(tmp_path):
+    def fake_fetcher(slug, match_date):
+        if slug != "eng.1":
+            return {"url": "https://example.invalid", "payload": {"events": []}}
+        first = _event()
+        second = _event()
+        second["id"] = "different-provider-id"
+        return {"url": "https://example.invalid", "payload": {"events": [first, second]}}
 
     controls = _controls(tmp_path / "controls.json")
     with pytest.raises(ValueError, match="duplicate fixtures"):
@@ -228,6 +254,77 @@ def test_compare_snapshots_requires_previous_fixture_list():
         compare_snapshots({}, [])
 
 
+def test_compare_snapshots_establishes_baseline_when_competition_scope_changes():
+    from openfooty.adapters.espn import compare_snapshots
+
+    previous = {
+        "season": "2026/27",
+        "window": {"days": 7},
+        "competitions": [{"slug": slug} for slug in ("eng.1", "fra.1", "por.1", "esp.2", "ita.2")],
+        "fixtures": [{"source_event_id": "old"}],
+    }
+    current = [{"source_event_id": "new"}]
+    current_slugs = ["eng.1", "fra.1", "por.1", "esp.2", "ita.2", "ger.1", "uefa.champions"]
+
+    diff = compare_snapshots(
+        previous,
+        current,
+        current_season="2026/27",
+        current_competition_slugs=current_slugs,
+        current_window_days=7,
+    )
+
+    assert diff["baseline"] is True
+    assert diff["scope_mismatches"] == ["competition_slugs"]
+    assert diff["previous_scope"]["competition_slugs"] == ["eng.1", "fra.1", "por.1", "esp.2", "ita.2"]
+    assert diff["current_scope"]["competition_slugs"] == current_slugs
+    assert "establishes a new baseline" in diff["reason"]
+    assert "counts" not in diff
+    assert diff["missing_means_cancelled"] is False
+    assert diff["automatic_corrections"] == 0
+
+
+def test_compare_snapshots_compares_only_when_season_competitions_and_window_match():
+    from openfooty.adapters.espn import compare_snapshots
+
+    row = {
+        "source_event_id": "same",
+        "kickoff_utc": "2026-11-28T15:00:00Z",
+        "status_type": "STATUS_SCHEDULED",
+        "status": "scheduled",
+        "home_team_id": "357",
+        "away_team_id": "371",
+        "time_valid": True,
+    }
+    slugs = ["eng.1", "fra.1", "por.1", "esp.2", "ita.2", "ger.1", "uefa.champions"]
+    previous = {
+        "season": "2026/27",
+        "window": {"days": 7},
+        "competition_slugs": slugs,
+        "fixtures": [row],
+    }
+
+    diff = compare_snapshots(
+        previous,
+        [dict(row)],
+        current_season="2026/27",
+        current_competition_slugs=slugs,
+        current_window_days=7,
+    )
+
+    assert diff["baseline"] is False
+    assert diff["scope_mismatches"] == []
+    assert diff["counts"] == {
+        "added": 0,
+        "missing_from_current_window": 0,
+        "kickoff_changed": 0,
+        "status_changed": 0,
+        "time_valid_changed": 0,
+        "identity_changed": 0,
+    }
+    assert diff["missing_means_cancelled"] is False
+
+
 @pytest.mark.parametrize(
     ("slug", "name"),
     [("esp.2", "Spanish Segunda División"), ("ita.2", "Italian Serie B"), ("ger.1", "Bundesliga"), ("uefa.champions", "UEFA Champions League")],
@@ -275,3 +372,21 @@ def test_collect_window_enforces_total_request_budget(tmp_path):
             retrieved_at=datetime(2026, 11, 23, 20, 0, tzinfo=timezone.utc),
             control_path=controls,
         )
+
+def test_espn_workflow_uses_bounded_blacksmith_runner_and_durable_natural_run_publication():
+    from pathlib import Path
+
+    workflow = (
+        Path(__file__).resolve().parents[1]
+        / ".github"
+        / "workflows"
+        / "layer4-espn-fixture-quarantine.yml"
+    ).read_text(encoding="utf-8")
+    assert 'cron: "30 20 * * *"' in workflow
+    assert "OPENFOOTY_RUNNER_LABELS" in workflow
+    assert "contents: write" in workflow
+    assert "retention-days: 90" in workflow
+    assert "github.event_name == 'schedule'" in workflow
+    assert "diagnostics/espn/runs" in workflow
+    assert "git push origin diagnostics-reports" in workflow
+

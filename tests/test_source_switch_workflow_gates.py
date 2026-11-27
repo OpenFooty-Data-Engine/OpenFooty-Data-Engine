@@ -452,6 +452,15 @@ def test_collection_diagnostics_publish_append_only_to_dedicated_branch():
     assert "test ! -e \"$report_dir/run_$report_id.md\"" in workflow
     assert "retention-days: 90" in workflow
 
+def test_espn_snapshot_restore_discovers_attempt_suffixed_artifact_name():
+    workflow = _workflow("layer4-espn-fixture-quarantine.yml")
+    assert "actions/runs/$PREVIOUS_RUN_ID/artifacts?per_page=100" in workflow
+    assert "startswith(\"espn-layer4-fixtures-\")" in workflow
+    assert "sort_by(.created_at)" in workflow
+    assert 'gh run download "$PREVIOUS_RUN_ID" --name "$PREVIOUS_ARTIFACT_NAME"' in workflow
+    assert 'gh run download "$PREVIOUS_RUN_ID" --name "espn-layer4-fixtures-$PREVIOUS_RUN_ID"' not in workflow
+
+
 def test_live_provider_workflows_do_not_call_sources_from_pull_request_ci():
     for filename in (
         "qualify-openligadb.yml",

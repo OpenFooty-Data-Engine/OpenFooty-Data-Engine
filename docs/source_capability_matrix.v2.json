@@ -2,9 +2,9 @@
   "schema_version": 2,
   "milestone": "P1",
   "title": "OpenFooty source capability and activity permission matrix v2",
-  "generated_at_utc": "2026-11-26",
+  "generated_at_utc": "2026-11-27T06:44:26Z",
   "baseline_ref": "main",
-  "baseline_commit": "16c9b9a32e6c19f4f2503a0ca84bdff7d3b882e6",
+  "baseline_commit": "0e4d6b74fddc4532419b96e94b7c31968549d8a5",
   "purpose": "Separate advertised capabilities from observed evidence, implementation state, access restrictions, freshness, provenance and record-level quality. Public accessibility = blanket permission for intended private internal project use; source switches gate network retrieval only, while lifecycle labels and model_readiness are informational.",
   "interpretation": {
     "advertised": "Capability described by the source or its documentation; not independently proven.",
@@ -731,6 +731,60 @@
             "https://www.uefa.com/uefaconferenceleague/news/02a8-2174cb200f25-b94693ddff4e-1000--2026-27-conference-league-all-the-league-phase-fixtures/"
           ],
           "decision": "CANDIDATE_ONLY; production adapter allowlist unchanged."
+        },
+        "natural_collection_run_2026_11_25": {
+          "run_id": 45704665610,
+          "job_id": 139523442640,
+          "job_name": "collect",
+          "job_conclusion": "success",
+          "commit_sha": "3d7507e8f58ffa1022436f8cba9750e5d11cdfeb",
+          "runner_name": "blacksmith-2vcpu-ubuntu-2604-tkgh2p463l4xagh2",
+          "requests": 49,
+          "fixtures": 72,
+          "unique_event_ids": 72,
+          "status_counts": {
+            "completed": 6,
+            "live": 2,
+            "scheduled": 59,
+            "unknown": 5
+          },
+          "snapshot_comparison": {
+            "previous_snapshot_available": true,
+            "added": 19,
+            "missing_from_current_window": 6,
+            "status_changed": 4,
+            "kickoff_changed": 0,
+            "time_valid_changed": 0,
+            "identity_changed": 0,
+            "missing_rows_are_not_cancellations": true,
+            "previous_snapshot_scope_match": false,
+            "comparison_valid_for_expanded_scope": false,
+            "baseline_established_for_seven_competitions": false,
+            "note": "The prior artifact was a five-competition snapshot. The 19/6/4 change counts are preserved as a historical cross-scope comparison but are not accepted as a seven-competition baseline or same-scope change measure."
+          },
+          "artifact": {
+            "id": 15064821538,
+            "size_bytes": 7418,
+            "zip_sha256": "69ec322b1e59ec574d3d0428fc94433c74d2b76fddd0364d65869c408d0f4d1c",
+            "retention_days": 90,
+            "expires_at": "2027-02-23T21:28:28Z"
+          },
+          "raw_payloads_retained": false,
+          "canonical_ingestion": false,
+          "training": false,
+          "prediction": false,
+          "qualification_scope": "successful natural quarantine collection only; not full-season or lifecycle qualification",
+          "previous_snapshot_run_id": 45510064083,
+          "previous_snapshot_artifact_id": 14974193290,
+          "previous_snapshot_competition_count": 5,
+          "previous_snapshot_fixture_count": 59,
+          "duplicate_validation": {
+            "guard_passed": true,
+            "duplicate_event_ids_detected": false,
+            "duplicate_natural_keys_detected": false,
+            "explicit_counts_in_original_artifact": false,
+            "basis": "The collector raises and fails the run on either duplicate source event IDs or duplicate natural keys; the successful run therefore passed both guards, although the original report did not emit numeric duplicate counts."
+          }
         }
       },
       "implementation": {
@@ -744,12 +798,13 @@
           "reference": "data/reference/uefa_secondary_matchdays_2026-27.json",
           "requests_per_run": 4,
           "raw_storage": "Private source-archive branch and diagnostics-reports branch"
-        }
+        },
+        "snapshot_scope_validation": "Only compare snapshots when season, ordered competition-slug scope and window length match; otherwise mark the current snapshot as a new baseline."
       },
       "access_restrictions": [
         "The production adapter still allows only the seven previously qualified competition slugs; uefa.europa and uefa.europa.conf remain candidate-only and are not enabled for production collection.",
         "Postponed/cancelled/suspended/delayed status values have not yet been observed in a real event sample.",
-        "The first natural scheduled seven-competition artifact must establish all 49 requests, unique event IDs, duplicate natural keys and a baseline before further promotion.",
+        "Natural run #45704665610 completed 49 requests and 72 unique event IDs, but its prior snapshot covered only five competitions. Preserve its reported cross-scope counts as history; do not treat them as a seven-competition baseline or same-scope change measure. The next natural run after scope-aware snapshot and artifact-name fixes must produce a valid seven-competition comparison.",
         "The 36-fixture UEFA secondary sample is one future matchday only; it does not certify other rounds, seasons, or lifecycle transitions.",
         "Bundesliga and UEFA Champions League validation is bounded to published samples (8 and 9 fixtures respectively), not a full-season certification."
       ],
@@ -759,7 +814,7 @@
       },
       "provenance": {
         "status": "SOURCE_EVENT_ID_AND_SCOREBOARD_URL_PRESERVED",
-        "evidence": "Adapter preserves ESPN event ID, league slug, request URL, UTC kickoff, team IDs, venue, status type and retrieval timestamp. Candidate UEFA secondary raw scoreboard payloads and SHA-256 hashes are archived under source-archive/espn/uefa-secondary/2026-12-10/; report is in diagnostics-reports. Four candidate UEFA secondary raw scoreboard payloads and SHA-256 hashes are archived under source-archive/espn/uefa-secondary/matchday-samples-2026-27/; report is in diagnostics-reports."
+        "evidence": "Adapter preserves ESPN event ID, league slug, request URL, UTC kickoff, team IDs, venue, status type and retrieval timestamp. Candidate UEFA secondary raw scoreboard payloads and SHA-256 hashes are archived under source-archive/espn/uefa-secondary/2026-12-10/; report is in diagnostics-reports. Four candidate UEFA secondary raw scoreboard payloads and SHA-256 hashes are archived under source-archive/espn/uefa-secondary/matchday-samples-2026-27/; report is in diagnostics-reports. Natural run #45704665610 preserved ESPN event IDs, request URLs and normalized status/kickoff fields in its 90-day artifact; full raw HTTP response bodies were not retained."
       },
       "model_use": {
         "training": "PERMITTED_PRIVATE_INTERNAL_USE",
@@ -768,7 +823,7 @@
         "reason": "Private use is covered by the blanket project rule; source switches gate retrieval only and record-level quality determines usable rows."
       },
       "next_evidence": [
-        "Run the first natural scheduled seven-competition quarantine artifact and confirm all 49 requests completed.",
+        "Inspect the next natural scheduled seven-competition run after the scope-aware comparison and artifact-name restoration fixes; verify matching season, seven competition slugs and seven-day window, 49 requests, duplicate guards, 72-row lineage continuity, snapshot changes and append-only diagnostics publication. Do not dispatch.",
         "Verify unique source event IDs and no duplicate natural fixture keys.",
         "Inspect the next daily artifact for additions, missing-from-window rows, kickoff changes, status changes and team-identity changes; missing rows are not cancellations.",
         "Verify real postponed, cancelled, suspended and delayed status semantics before claiming lifecycle coverage.",
@@ -795,7 +850,8 @@
         "https://www.uefa.com/uefaconferenceleague/news/02a8-2174cb200f25-b94693ddff4e-1000--2026-27-conference-league-league-phase-fixtures/",
         "diagnostics/espn/uefa_secondary_samples_2026-11-26_run_45810026492.json",
         "data/reference/uefa_secondary_matchdays_2026-27.json"
-      ]
+      ],
+      "note": "Seven competition samples passed bounded independent official schedule checks. The 25 November natural run completed 49 requests and returned 72 fixtures / 72 unique event IDs. Its diff used a previous five-competition snapshot, so it is not a valid seven-competition baseline or same-scope comparison. The next natural run after scope-aware comparison and artifact-name restoration fixes must provide the first genuine seven-competition snapshot comparison. This is not a whole-season completeness or lifecycle certification. The seven-day request budget is 49, below the hard cap of 50."
     },
     {
       "source_id": "fifa-world-cup-2026",
@@ -1660,8 +1716,8 @@
       "source_id": "open-matchday",
       "source_type": "aggregated_dataset",
       "control": {
-        "enabled": true,
-        "status": "TECHNICAL_TEST_ONLY",
+        "enabled": false,
+        "status": "HELD",
         "rights_status": "PUBLIC_ACCESSIBLE_MIXED_SOURCE_COMPILATION_UPSTREAM_LINEAGE_UNVERIFIED",
         "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. No per-source operation allowlist or HELD/REJECTED/QUARANTINE_ONLY/TECHNICAL_TEST_ONLY lifecycle label blocks private use. Source switches gate new network retrieval only; they do not block offline use of retained data. Activity-permission and model_readiness flags are informational, not private-use gates. Do not bypass technical access controls. Public redistribution and commercial use remain separate. Public GitHub release; mixed-source compilation. Per-row upstream lineage, native fixture IDs, timezone identifier and explicit status are not provided in fixture CSVs. The existing scheduled collector is bounded to 17 allowlisted 2026/27 competition files and stores only raw/normalized quarantine evidence. No direct upstream provider requests.",
         "activity_permissions": {
@@ -2053,11 +2109,29 @@
           "score_mismatches": 0,
           "unmatched_openfootball_completed_rows": 102,
           "decision": "BOUNDED_CROSS_DATASET_RESULT_CONSISTENCY; OPENFOOTBALL_SNAPSHOT_STALE_AFTER_2026_09_22"
+        },
+        "operational_decision_2026_11_27": {
+          "decision": "HELD_SWITCH_OFF",
+          "owner_direction": "Do not call Open-matchday fixture CSV endpoints; preserve retained history.",
+          "new_network_requests_authorized": false,
+          "retained_history_preserved": true,
+          "prior_official_schedule_sample": {
+            "fixtures": 47,
+            "ordered_pairings_matched": 47,
+            "kickoff_instants_matched": 47,
+            "scope": "bounded historical sample only"
+          },
+          "prior_result_consistency_sample": {
+            "matched_results": 139,
+            "score_agreements": 139,
+            "independence": "not established; mixed-source aggregator and stale OpenFootball comparison"
+          },
+          "independent_source_credit": false
         }
       },
       "implementation": {
         "adapter": "src/openfooty/open_matchday_quarantine.py",
-        "qualification": "Read-only fixture CSV qualification completed; quarantine adapter activated; no canonical ingestion or downstream model use.",
+        "qualification": "Historical technical and official-schedule samples are retained for offline review only. No new network collection is authorized; no source-independent corroboration or prediction-ready coverage is claimed.",
         "canonical_ingestion": false,
         "storage": "data/quarantine/open-matchday; private GitHub Actions artifact retention 30 days",
         "collection_schedule": "Twice weekly maximum (Monday and Thursday UTC); weekly cache budget blocks additional runs.",
@@ -2072,19 +2146,19 @@
         "prediction_use": false,
         "partial_capture_behavior": "Per-file HTTP/transport/parse failures are recorded without discarding successful files; collection report and available raw/error evidence are written; command exits non-zero and workflow does not diff or advance the snapshot baseline.",
         "snapshot_baseline_guard": "Baseline is persisted only after a successful collection and successful offline diff.",
-        "status": "TECHNICAL_TEST_ONLY"
+        "status": "HELD"
       },
       "access_restrictions": [
-        "New network retrieval is enabled only for the existing 17 allowlisted 2026/27 fixture CSVs and publisher metadata.",
+        "Owner-directed HOLD/OFF: no scheduled or manual fixture CSV requests. Preserve retained snapshots and overlays; only an explicit later owner instruction may reauthorize new retrieval.",
         "No login, paywall, CAPTCHA, anti-bot, IP-block or rate-limit bypass; no direct upstream provider requests.",
         "No public redistribution, resale, sublicensing or commercial deployment is authorized by the private-use rule.",
         "Fixture CSVs do not provide native fixture IDs, explicit status or timezone identifiers; preserve missing values as unknown.",
         "Keep the current collector's storage boundary at raw/normalized quarantine until record-level identity, kickoff, lifecycle, freshness and completeness checks pass."
       ],
       "freshness": {
-        "status": "47_FIXTURES_OFFICIALLY_RECONCILED_ACROSS_FIVE_COMPETITIONS; NATURAL_17_FILE_COLLECTION_PENDING",
+        "status": "HISTORICAL_SAMPLE_ONLY; NEW_RETRIEVAL_HELD",
         "evidence": "The 25 November publisher commit was reconciled against five official league/federation schedule sources for 47 upcoming fixtures dated 27–30 November. All 47 ordered pairings and kickoff instants matched. The existing 17-file natural collection has not yet run with the source switch enabled.",
-        "limitation": "This is a bounded four-day sample; it does not establish freshness/completeness for the full 17-competition catalogue or future rescheduling."
+        "limitation": "The last retained official comparison covered 47 fixtures in five competitions; it does not establish current publisher freshness or full 17-competition coverage."
       },
       "provenance": {
         "status": "FIXTURE_ROWS_NO_PER_ROW_LINEAGE; RESULT_ROWS_HAVE_SOURCE_TAGS; OFFICIAL_SCHEDULE_OVERLAY_FOR_47_FIXTURES; CROSS_DATASET_RESULT_CHECK_139_MATCHED",
@@ -2102,11 +2176,9 @@
         "reason": "Private use is covered by the blanket project rule; source switches gate retrieval only and record-level quality determines usable rows."
       },
       "next_evidence": [
-        "Verify the next eligible natural 17-file collection after the UTC ISO-week request budget resets: 2 December 2026 22:40 UTC / 3 December 01:40 EAT.",
-        "Obtain at least 30 completed results across five competitions from official result pages or genuinely independent origins with per-row source attribution; the 139/139 cross-dataset score check is historical consistency evidence only.",
-        "Test fixture lifecycle changes, postponements, cancellations, abandoned matches and snapshot diff behavior.",
-        "Keep rows outside the 47-record overlay unresolved and retain null native IDs/status where unavailable.",
-        "Do not activate model features until all record-level identity, chronology, freshness and completeness gates pass."
+        "Do not call Open-matchday fixture CSV endpoints or dispatch its collector while the source switch is OFF.",
+        "Preserve all retained raw snapshots, hashes, source declarations and official correction overlays unchanged.",
+        "If the owner later explicitly reauthorizes retrieval, recheck publisher metadata and source declarations before any bounded request; do not count this aggregator as an independent origin."
       ],
       "evidence_refs": [
         "docs/SOURCE_REGISTER.md",

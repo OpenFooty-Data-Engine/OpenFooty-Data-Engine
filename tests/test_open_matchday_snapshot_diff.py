@@ -136,7 +136,7 @@ def test_source_and_season_are_validated():
 
 def test_private_use_permission_is_separate_from_collection_and_quality_state():
     report = compare_snapshots(None, snapshot([fixture()]))
-    assert report["source_permissions"]["status"] == "TECHNICAL_TEST_ONLY"
+    assert report["source_permissions"]["status"] == "HELD"
     assert report["source_permissions"]["activity_permissions"]["quarantine_retention"] is True
     assert report["source_permissions"]["activity_permissions"]["canonical_ingestion"] is True
     assert report["source_permissions"]["activity_permissions"]["training"] is True
