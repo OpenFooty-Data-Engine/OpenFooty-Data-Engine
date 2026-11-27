@@ -240,9 +240,9 @@ def test_datasportsapi_paginates_dates_round_robin(monkeypatch, tmp_path):
     assert first_round_dates == [
         (today + timedelta(days=offset)).isoformat() for offset in range(8)
     ]
-    assert result["requests_by_window"] == {"upcoming": 30, "recent": 15}
+    assert result["requests_by_window"] == {"upcoming": 16, "recent": 14}
     assert result["unqueried_dates"] == []
-    assert result["date_coverage"][today.isoformat()]["requests"] >= 1
+    assert result["date_coverage"][today.isoformat()]["requests"] == 2
 
 
 def test_highlightly_paginates_dates_round_robin(monkeypatch, tmp_path):
@@ -254,7 +254,6 @@ def test_highlightly_paginates_dates_round_robin(monkeypatch, tmp_path):
     def fake_opener(request, timeout):
         calls.append(request.full_url)
         query = parse_qs(urlparse(request.full_url).query)
-        offset = int(query["offset"][0])
         body = {
             "data": [{}],
             "pagination": {"totalCount": 2},
@@ -275,6 +274,6 @@ def test_highlightly_paginates_dates_round_robin(monkeypatch, tmp_path):
     assert first_round_dates == [
         (today + timedelta(days=offset)).isoformat() for offset in range(8)
     ]
-    assert result["requests_by_window"] == {"upcoming": 30, "recent": 15}
+    assert result["requests_by_window"] == {"upcoming": 16, "recent": 14}
     assert result["unqueried_dates"] == []
-    assert result["date_coverage"][today.isoformat()]["requests"] >= 1
+    assert result["date_coverage"][today.isoformat()]["requests"] == 2
