@@ -2,9 +2,9 @@
 
 ## Status
 
-<badge>Specified — not implemented or collection-approved</badge>
+<badge>Specified and partially implemented — not complete or collection-approved</badge>
 
-This specification defines the evidence and quality controls required before collecting or using standings/team performance, match statistics, or player availability. It does not authorize new provider calls or model use.
+This specification defines the evidence and quality controls required before collecting or using standings/team performance, match statistics, or player availability. Existing partial implementations include temporal_features.py, strength_of_schedule.py and model_feature_record.py for Layer 6; tactical_features.py and espn_tactical_features.py for Layer 7; and fpl_pre_match_availability.py for Premier League Layer 8. Their existence does not establish complete layer acceptance, source rights or production readiness. This specification does not authorize new provider calls or model use.
 
 ## Common record contract
 
@@ -67,6 +67,6 @@ The agreed tactical/performance window remains ten matches, latest five weighted
 - Model feature use requires `DOWNSTREAM_USE_APPROVED` for the specific source and activity.
 - `QUARANTINE_ONLY`, `ASSESSMENT_REQUIRED` and `HELD` data cannot enter canonical or model layers.
 - Score agreement does not establish upstream lineage or data rights.
-- Layer 6, 7 and 8 remain NOT_COMPLETE until implementation, official-source validation, field-level coverage, freshness, missingness, rights and regression tests all pass.
+- Layers 6, 7 and 8 remain NOT_COMPLETE: some feature and availability modules exist, but implementation coverage, official-source validation, field-level coverage, freshness, missingness, rights and regression tests have not all passed.
 
 The machine-readable version is `data/feature_data_quality_contracts_2026-11-27.json`.
