@@ -81,3 +81,8 @@ The retained DataSportsAPI statistics for Newcastle United 2–2 Arsenal were ch
 ## Additional official standings comparison — 27 November 2026
 
 A further 52 DataSportsAPI standings rows were compared against official DFL/Bundesliga, LALIGA and UEFA table snapshots: 2. Bundesliga 18/18 exact; LaLiga Hypermotion 19/22 exact with three row conflicts; UEFA Conference League 12/12 exact for the 12 official positions exposed in the available snapshot. Overall, 49/52 rows are exact. The LaLiga Hypermotion conflicts concern Albacete BP, R. Sociedad B (rank only) and AD Ceuta FC. The official pages did not expose exact as-of timestamps; all three conflicts remain unresolved and raw provider data is unchanged. See [the full comparison audit](../data/verification/datasportsapi_standings_official_expansion_2026-11-27.json).
+
+
+## Additional SPFL and Saudi standings checks — 27 November 2026
+
+A further 18 standings rows were compared against official sources: Scottish Premiership 12/12 exact for position, played, goal difference and points; Saudi Pro League top six 6/6 exact for position, points, played, W/D/L and goal difference. The SPFL page explicitly says it was updated 25 November 2026 at 21:51 UTC, so this is a recent pre-snapshot comparison rather than a timestamp-locked same-day check. The Saudi page did not expose an as-of timestamp and only six of 18 teams were visible. See [the audit](../data/verification/datasportsapi_standings_official_expansion_2_2026-11-27.json).
