@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "report_id": "football_charts_espn_fixture_candidate_reconciliation_2026-11-26",
+  "generated_on_utc_date": "2026-11-27",
+  "purpose": "Private research reconciliation of the 26 November Football Charts fixture probe against the retained 25 November ESPN quarantine artifact. This is not canonical identity promotion.",
+  "source_artifacts": [
+    {
+      "source_id": "football-charts-free-api",
+      "workflow_run_id": 45775326885,
+      "artifact_id": 15095403765,
+      "artifact_name": "football-charts-fixtures-45775326885",
+      "artifact_sha256": "19252430ec97b9e06c39265d87d19e0404e9a4c79a5a3d333149183770a9df8f",
+      "retrieved_at_utc": "2026-11-26T07:26:37.117970+00:00",
+      "commit_sha": "f46aa57caefd882743612f0ccd6bfb4718010bba"
+    },
+    {
+      "source_id": "espn",
+      "workflow_run_id": 45704665610,
+      "artifact_id": 15064821538,
+      "artifact_name": "espn-layer4-fixtures-45704665610-attempt-1",
+      "artifact_sha256": "69ec322b1e59ec574d3d0428fc94433c74d2b76fddd0364d65869c408d0f4d1c",
+      "retrieved_at_utc": "2026-11-25T21:28:44.488777Z",
+      "commit_sha": "3d7507e8f58ffa1022436f8cba9750e5d11cdfeb"
+    }
+  ],
+  "football_charts": {
+    "requests_attempted": 15,
+    "requests_succeeded": 15,
+    "competitions_queried": 15,
+    "fixture_rows": 221,
+    "unique_source_slugs": 221,
+    "duplicate_source_slugs": 0,
+    "scheduled_rows": 221,
+    "rows_with_home_and_away_names": 221,
+    "rows_with_source_date": 221,
+    "rows_with_source_time": 221,
+    "rows_with_verified_kickoff_utc": 0,
+    "timezone_semantics": "unknown; no UTC conversion performed",
+    "rows_in_2026-11-26_to_2026-12-02_window": 130,
+    "daily_counts": {
+      "2026-11-26": 0,
+      "2026-11-27": 13,
+      "2026-11-28": 57,
+      "2026-11-29": 36,
+      "2026-11-30": 7,
+      "2026-12-01": 1,
+      "2026-12-02": 16
+    },
+    "peak_daily_count": 57,
+    "days_meeting_90_fixture_target": 0,
+    "source_slug_date_vs_match_date_mismatches": 14,
+    "slug_date_mismatch_competitions": {
+      "Segunda División": 6,
+      "Saudi Pro League": 8
+    },
+    "provider_model_probability_rows_present_but_excluded": 157,
+    "target_domestic_competitions_covered": 15,
+    "target_cup_or_international_competitions_missing": [
+      "UEFA Champions League",
+      "UEFA Europa League",
+      "UEFA Conference League",
+      "FIFA World Cup",
+      "Africa Cup of Nations"
+    ]
+  },
+  "espn": {
+    "competitions_queried": 7,
+    "fixture_rows": 72,
+    "unique_source_event_ids": 72,
+    "status_counts": {
+      "completed": 6,
+      "live": 2,
+      "scheduled": 59,
+      "unknown": 5
+    },
+    "post_fix_natural_confirmation_for_unknown_statuses": false
+  },
+  "cross_source_comparison": {
+    "shared_competitions": [
+      "Premier League",
+      "Bundesliga",
+      "Segunda División",
+      "Serie B",
+      "Ligue 1",
+      "Primeira Liga"
+    ],
+    "strict_ordered_team_name_matches": 20,
+    "strict_matches_same_calendar_date_as_espn_utc": 16,
+    "strict_matches_with_different_calendar_dates": 4,
+    "fuzzy_candidate_correspondences": 47,
+    "fuzzy_candidate_method": "Competition-scoped ordered home/away name comparison; SequenceMatcher ratio >= 0.72 independently for both teams after lowercasing, diacritic/punctuation normalization and removal of generic tokens (fc, cf, sc, sv, afc, ac, as, us, cd, rc, real, club, city, united, de, the). Candidate generation only; no links accepted.",
+    "fuzzy_candidate_espn_event_ids_unique": 47,
+    "fuzzy_candidate_duplicate_espn_event_assignments": 0,
+    "fuzzy_candidate_calendar_date_agreements": 42,
+    "fuzzy_candidate_calendar_date_differences": [
+      {
+        "competition": "Serie B",
+        "football_charts_date": "2026-11-28",
+        "espn_kickoff_utc_date": "2026-11-29",
+        "home": "Modena",
+        "away": "Padova"
+      },
+      {
+        "competition": "Serie B",
+        "football_charts_date": "2026-11-28",
+        "espn_kickoff_utc_date": "2026-11-30",
+        "home": "Catanzaro",
+        "away": "US Avellino"
+      },
+      {
+        "competition": "Serie B",
+        "football_charts_date": "2026-11-28",
+        "espn_kickoff_utc_date": "2026-11-29",
+        "home": "Sampdoria",
+        "away": "Cremonese"
+      },
+      {
+        "competition": "Serie B",
+        "football_charts_date": "2026-11-28",
+        "espn_kickoff_utc_date": "2026-11-29",
+        "home": "Sudtirol",
+        "away": "Mantova"
+      },
+      {
+        "competition": "Serie B",
+        "football_charts_date": "2026-11-28",
+        "espn_kickoff_utc_date": "2026-11-29",
+        "home": "Arezzo",
+        "away": "Pisa"
+      }
+    ],
+    "date_comparison_caveat": "Football Charts does not expose a verified timezone. Calendar-date differences are unresolved source-date discrepancies, not confirmed kickoff conflicts or proof of rescheduling.",
+    "official_fixture_validation_of_football_charts_rows": 0,
+    "canonical_team_ids_assigned": 0,
+    "automatic_fuzzy_links_created": 0
+  },
+  "combined_target_inventory": {
+    "target_competition_count": 20,
+    "competition_names_observed_across_both_artifacts": 16,
+    "remaining_unrepresented_targets": [
+      "UEFA Europa League",
+      "UEFA Conference League",
+      "FIFA World Cup",
+      "Africa Cup of Nations"
+    ],
+    "note": "Observed competition names are not equivalent to identity-, timezone-, lifecycle- or prediction-validated coverage."
+  },
+  "decision": {
+    "football_charts_status": "QUARANTINE_ONLY",
+    "espn_status": "QUARANTINE_ONLY",
+    "canonical_ingestion": false,
+    "training_enabled": false,
+    "prediction_enabled": false,
+    "source_promotion": false,
+    "reason": "The Football Charts feed provides useful candidate discovery volume but no verified UTC kickoff, has 14 slug/date discrepancies and has not been officially reconciled. The cross-source name matches remain candidates; ESPN lifecycle and upstream independence are not fully qualified."
+  }
+}
