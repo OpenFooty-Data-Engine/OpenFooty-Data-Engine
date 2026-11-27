@@ -29,7 +29,7 @@ The retained DataSportsAPI response for Al-Ahli v Al-Nassr was compared with the
 - Provider retrieved: `2026-11-27T07:13:41.750067Z`
 - Raw-body SHA-256: `e594a639433747da52448b9e14b933fa545aecbc9241df683f17a6ff43212beb`
 - Source artifact: [workflow run #45956895120](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/45956895120), artifact `15178948035`
-- Artifact ZIP SHA-256: `ab82c084cabbb1930b29e19f0c7481c6223fe60c7c3f0ab885357d0b3b7eba`
+- Artifact ZIP SHA-256: `ab82c084cabbb1930b29e19f0c7481c6223fe60c7b3c0f2ab885357d0b3b7eba`
 
 The official page snapshot exposed possession, expected goals, big chances, shots on goal, passing accuracy, fouls, yellow cards and red cards. Its exact publisher as-of timestamp was not exposed.
 
