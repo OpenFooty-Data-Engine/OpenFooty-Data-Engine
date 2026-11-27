@@ -7,7 +7,11 @@ from io import BytesIO
 from pathlib import Path
 from urllib.error import HTTPError
 
-from openfooty.football_charts_fixture_probe import probe_fixtures, render_markdown
+from openfooty.football_charts_fixture_probe import (
+    _derive_kickoff_utc,
+    probe_fixtures,
+    render_markdown,
+)
 
 PERMISSIONS = {
     "discovery": True,
@@ -130,7 +134,7 @@ def test_probe_counts_fixtures_but_never_uses_provider_probabilities(tmp_path: P
     assert headers_path.exists()
     headers = json.loads(headers_path.read_text(encoding="utf-8"))
     assert headers["http_status"] == 200
-    assert "timezone is unknown" in render_markdown(report).lower()
+    assert "published utc contract" in render_markdown(report).lower()
 
 
 def test_rate_limit_stops_without_retry_or_further_requests(tmp_path: Path) -> None:
@@ -235,3 +239,36 @@ def test_fixture_volume_is_reported_without_a_minimum_threshold(tmp_path: Path) 
     markdown = render_markdown(report)
     assert "no minimum daily or weekly fixture count is required" in markdown
     assert "90-fixture" not in markdown
+
+
+
+def test_documented_utc_contract_derives_kickoff_and_preserves_invalid_values() -> None:
+    assert _derive_kickoff_utc("2026-11-28", "00:30") == "2026-11-28T00:30:00Z"
+    assert _derive_kickoff_utc("2026-11-28", "23:59:45") == "2026-11-28T23:59:45Z"
+    assert _derive_kickoff_utc("2026-11-28", "25:99") is None
+    assert _derive_kickoff_utc("not-a-date", "12:00") is None
+    assert _derive_kickoff_utc("2026-11-28", None) is None
+
+
+def test_probe_reports_documented_utc_derivation_separately_from_native_field(tmp_path: Path) -> None:
+    config = _controls(tmp_path / "source_controls.json", enabled=True)
+    valid = _match("utc-contract-valid", match_date="2026-11-28")
+    invalid = _match("utc-contract-invalid", match_date="2026-11-28")
+    invalid["time"] = "25:99"
+    opener = FakeOpener([FakeResponse({"count": 2, "matches": [valid, invalid]})])
+    report = probe_fixtures(
+        tmp_path / "out",
+        leagues=({"code": "premier", "target": "Premier League", "country": "England"},),
+        now=datetime(2026, 11, 27, 6, 15, tzinfo=timezone.utc),
+        opener=opener,
+        sleep_fn=lambda _: None,
+        source_controls_path=config,
+    )
+    assert report["summary"]["kickoff_utc_present_count"] == 0
+    assert report["summary"]["kickoff_utc_derived_from_documented_contract_count"] == 1
+    assert report["summary"]["kickoff_utc_derived_unavailable_count"] == 1
+    league = report["league_results"]["premier"]
+    assert league["timezone_contract"] == "DOCUMENTED_UTC"
+    assert league["timezone_empirical_validation"] == "PENDING_CROSS_COMPETITION_CHECKS"
+    assert report["qualification"]["timezone_contract_documented"] is True
+    assert report["qualification"]["timezone_empirically_verified_for_all_rows"] is False
