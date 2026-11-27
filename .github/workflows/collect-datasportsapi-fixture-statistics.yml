@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: datasportsapi-fixture-statistics
+  group: datasportsapi-feature-snapshot-archive
   cancel-in-progress: false
 
 jobs:
@@ -95,3 +95,36 @@ jobs:
           path: data/feature_snapshots/datasportsapi_statistics/
           if-no-files-found: warn
           retention-days: 90
+      - name: Archive append-only snapshot and raw response provenance
+        if: always()
+        env:
+          ARCHIVE_BRANCH: datasportsapi-feature-snapshot-archive
+          SNAPSHOT_CATEGORY: match-statistics
+          SOURCE_DIR: data/feature_snapshots/datasportsapi_statistics
+        run: |
+          set -euo pipefail
+          report="$SOURCE_DIR/report.json"
+          if [ ! -s "$report" ]; then
+            echo "No report to archive; the Actions artifact remains the run record."
+            exit 0
+          fi
+          snapshot_date="$(python -c 'import json,sys; print(json.load(open(sys.argv[1], encoding="utf-8"))["generated_at_utc"][:10])' "$report")"
+          archive_path="$RUNNER_TEMP/datasportsapi-feature-snapshot-archive"
+          if git ls-remote --exit-code --heads origin "$ARCHIVE_BRANCH" >/dev/null 2>&1; then
+            git fetch origin "$ARCHIVE_BRANCH"
+            git worktree add -B "$ARCHIVE_BRANCH" "$archive_path" "origin/$ARCHIVE_BRANCH"
+          else
+            git worktree add -b "$ARCHIVE_BRANCH" "$archive_path" HEAD
+          fi
+          target="$archive_path/$SNAPSHOT_CATEGORY/$snapshot_date/$GITHUB_RUN_ID"
+          if [ -e "$target" ]; then
+            echo "Refusing to overwrite existing archive path: $target"
+            exit 1
+          fi
+          mkdir -p "$target"
+          cp -a "$SOURCE_DIR/." "$target/"
+          git -C "$archive_path" add "$SNAPSHOT_CATEGORY/$snapshot_date/$GITHUB_RUN_ID"
+          git -C "$archive_path" config user.name "github-actions[bot]"
+          git -C "$archive_path" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C "$archive_path" commit -m "archive: $SNAPSHOT_CATEGORY $snapshot_date run $GITHUB_RUN_ID [skip ci]"
+          git -C "$archive_path" push origin "HEAD:$ARCHIVE_BRANCH"
