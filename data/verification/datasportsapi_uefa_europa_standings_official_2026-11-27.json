@@ -1,0 +1,600 @@
+{
+  "schema_version": 1,
+  "audit_id": "datasportsapi-uefa-europa-league-official-standings-2026-11-27",
+  "generated_at_utc": "2026-11-27T10:30:00Z",
+  "decision": "PASS_FOR_SAMPLED_OFFICIAL_ROWS_ONLY",
+  "summary": {
+    "rows_compared": 20,
+    "competitions": 1,
+    "exact_rows": 20,
+    "conflicts": 0,
+    "field_values_compared": 180,
+    "exact_field_values": 180,
+    "fields": [
+      "position",
+      "played",
+      "wins",
+      "draws",
+      "losses",
+      "goals_for",
+      "goals_against",
+      "goal_difference",
+      "points"
+    ],
+    "sample_scope": "Top eight and bottom twelve; middle sixteen not compared"
+  },
+  "source_artifact": {
+    "workflow_run_id": 45955383797,
+    "artifact_id": 15179070900,
+    "artifact_sha256": "sha256:b549c4b19057f14c448191afc6ebe2601925cc24ad463862e037b1efc335e80b",
+    "generated_at_utc": "2026-11-27T06:59:31.178112Z"
+  },
+  "official_sources": [
+    {
+      "publisher": "UEFA",
+      "url": "https://www.uefa.com/uefaeuropaleague/news/02a8-2174cafa5bb6-82bbc20c9b92-1000--2026-27-europa-league-all-the-league-phase-fixtures-and-re/",
+      "published_at": "2026-11-26",
+      "scope": "Official UEFA league-phase table after matchday 5; top-eight positions and rows 25–36 used."
+    },
+    {
+      "publisher": "UEFA",
+      "url": "https://www.uefa.com/uefaeuropaleague/news/02a9-219e607cbaee-b25232b1c986-1000--europa-league-league-phase-standings-how-teams-level-on-/",
+      "published_at": "2026-11-26",
+      "scope": "Official UEFA league-phase ranking/tie-break explanation; used as context for positions."
+    }
+  ],
+  "raw_response": {
+    "file": "raw/standings_UEFA Europa League_43442.raw",
+    "request_url": "https://api.datasportsapi.com/v2/leagues/43443/standings?season=43442&group=all",
+    "retrieved_at_utc": "2026-11-27T06:59:47Z",
+    "http_status": 200,
+    "sha256": ""
+  },
+  "rows": [
+    {
+      "official_position": 1,
+      "official_team": "Bournemouth",
+      "provider_team": "Bournemouth",
+      "provider_team_id": "133287",
+      "official_values": [
+        5,
+        5,
+        0,
+        0,
+        13,
+        3,
+        10,
+        15
+      ],
+      "provider_values": [
+        5,
+        5,
+        0,
+        0,
+        13,
+        3,
+        10,
+        15
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "official_position": 2,
+      "official_team": "Juventus",
+      "provider_team": "Juventus",
+      "provider_team_id": "16914",
+      "official_values": [
+        5,
+        4,
+        1,
+        0,
+        15,
+        5,
+        10,
+        13
+      ],
+      "provider_values": [
+        5,
+        4,
+        1,
+        0,
+        15,
+        5,
+        10,
+        13
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "official_position": 3,
+      "official_team": "Ferencváros",
+      "provider_team": "Ferencváros TC",
+      "provider_team_id": "43491",
+      "official_values": [
+        5,
+        4,
+        1,
+        0,
+        11,
+        3,
+        8,
+        13
+      ],
+      "provider_values": [
+        5,
+        4,
+        1,
+        0,
+        11,
+        3,
+        8,
+        13
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "official_position": 4,
+      "official_team": "Leverkusen",
+      "provider_team": "Bayer 04 Leverkusen",
+      "provider_team_id": "16922",
+      "official_values": [
+        5,
+        4,
+        0,
+        1,
+        10,
+        1,
+        9,
+        12
+      ],
+      "provider_values": [
+        5,
+        4,
+        0,
+        1,
+        10,
+        1,
+        9,
+        12
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "official_position": 5,
+      "official_team": "Benfica",
+      "provider_team": "Benfica",
+      "provider_team_id": "4123",
+      "official_values": [
+        5,
+        4,
+        0,
+        1,
+        13,
+        7,
+        6,
+        12
+      ],
+      "provider_values": [
+        5,
+        4,
+        0,
+        1,
+        13,
+        7,
+        6,
+        12
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "official_position": 6,
+      "official_team": "Union SG",
+      "provider_team": "Royale Union Saint-Gilloise",
+      "provider_team_id": "112240",
+      "official_values": [
+        5,
+        3,
+        2,
+        0,
+        12,
+        4,
+        8,
+        11
+      ],
+      "provider_values": [
+        5,
+        3,
+        2,
+        0,
+        12,
+        4,
+        8,
+        11
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "official_position": 7,
+      "official_team": "Beşiktaş",
+      "provider_team": "Beşiktaş JK",
+      "provider_team_id": "43487",
+      "official_values": [
+        5,
+        3,
+        1,
+        1,
+        13,
+        9,
+        4,
+        10
+      ],
+      "provider_values": [
+        5,
+        3,
+        1,
+        1,
+        13,
+        9,
+        4,
+        10
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "official_position": 8,
+      "official_team": "N.E.C.",
+      "provider_team": "NEC Nijmegen",
+      "provider_team_id": "112239",
+      "official_values": [
+        5,
+        3,
+        1,
+        1,
+        11,
+        10,
+        1,
+        10
+      ],
+      "provider_values": [
+        5,
+        3,
+        1,
+        1,
+        11,
+        10,
+        1,
+        10
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "official_position": 25,
+      "official_team": "Celtic",
+      "provider_team": "Celtic",
+      "provider_team_id": "16950",
+      "official_values": [
+        5,
+        2,
+        0,
+        3,
+        8,
+        12,
+        -4,
+        6
+      ],
+      "provider_values": [
+        5,
+        2,
+        0,
+        3,
+        8,
+        12,
+        -4,
+        6
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "official_position": 26,
+      "official_team": "Omonia",
+      "provider_team": "Omonia Nicosia",
+      "provider_team_id": "195267",
+      "official_values": [
+        5,
+        2,
+        0,
+        3,
+        7,
+        11,
+        -4,
+        6
+      ],
+      "provider_values": [
+        5,
+        2,
+        0,
+        3,
+        7,
+        11,
+        -4,
+        6
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "official_position": 27,
+      "official_team": "Real Sociedad",
+      "provider_team": "Real Sociedad",
+      "provider_team_id": "4434",
+      "official_values": [
+        5,
+        1,
+        2,
+        2,
+        10,
+        6,
+        4,
+        5
+      ],
+      "provider_values": [
+        5,
+        1,
+        2,
+        2,
+        10,
+        6,
+        4,
+        5
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "official_position": 28,
+      "official_team": "Celje",
+      "provider_team": "NK Celje",
+      "provider_team_id": "132887",
+      "official_values": [
+        5,
+        1,
+        2,
+        2,
+        5,
+        9,
+        -4,
+        5
+      ],
+      "provider_values": [
+        5,
+        1,
+        2,
+        2,
+        5,
+        9,
+        -4,
+        5
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "official_position": 29,
+      "official_team": "Sparta Praha",
+      "provider_team": "AC Sparta Praha",
+      "provider_team_id": "112235",
+      "official_values": [
+        5,
+        1,
+        1,
+        3,
+        8,
+        10,
+        -2,
+        4
+      ],
+      "provider_values": [
+        5,
+        1,
+        1,
+        3,
+        8,
+        10,
+        -2,
+        4
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "official_position": 30,
+      "official_team": "Jagiellonia",
+      "provider_team": "Jagiellonia Białystok",
+      "provider_team_id": "194683",
+      "official_values": [
+        5,
+        1,
+        1,
+        3,
+        5,
+        8,
+        -3,
+        4
+      ],
+      "provider_values": [
+        5,
+        1,
+        1,
+        3,
+        5,
+        8,
+        -3,
+        4
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "official_position": 31,
+      "official_team": "Sturm Graz",
+      "provider_team": "SK Sturm Graz",
+      "provider_team_id": "49221",
+      "official_values": [
+        5,
+        1,
+        1,
+        3,
+        4,
+        9,
+        -5,
+        4
+      ],
+      "provider_values": [
+        5,
+        1,
+        1,
+        3,
+        4,
+        9,
+        -5,
+        4
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "official_position": 32,
+      "official_team": "Celta",
+      "provider_team": "Celta Vigo",
+      "provider_team_id": "4437",
+      "official_values": [
+        5,
+        1,
+        0,
+        4,
+        5,
+        8,
+        -3,
+        3
+      ],
+      "provider_values": [
+        5,
+        1,
+        0,
+        4,
+        5,
+        8,
+        -3,
+        3
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "official_position": 33,
+      "official_team": "Lillestrøm",
+      "provider_team": "Lillestrøm SK",
+      "provider_team_id": "16842",
+      "official_values": [
+        5,
+        0,
+        2,
+        3,
+        2,
+        10,
+        -8,
+        2
+      ],
+      "provider_values": [
+        5,
+        0,
+        2,
+        3,
+        2,
+        10,
+        -8,
+        2
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "official_position": 34,
+      "official_team": "Lech Poznań",
+      "provider_team": "Lech Poznań",
+      "provider_team_id": "56750",
+      "official_values": [
+        5,
+        0,
+        2,
+        3,
+        4,
+        14,
+        -10,
+        2
+      ],
+      "provider_values": [
+        5,
+        0,
+        2,
+        3,
+        4,
+        14,
+        -10,
+        2
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "official_position": 35,
+      "official_team": "H. Beer-Sheva",
+      "provider_team": "Hapoel Be'er Sheva",
+      "provider_team_id": "112233",
+      "official_values": [
+        5,
+        0,
+        1,
+        4,
+        2,
+        10,
+        -8,
+        1
+      ],
+      "provider_values": [
+        5,
+        0,
+        1,
+        4,
+        2,
+        10,
+        -8,
+        1
+      ],
+      "comparison": "EXACT"
+    },
+    {
+      "official_position": 36,
+      "official_team": "Ararat-Armenia",
+      "provider_team": "FC Ararat-Armenia",
+      "provider_team_id": "168317",
+      "official_values": [
+        5,
+        0,
+        0,
+        5,
+        4,
+        16,
+        -12,
+        0
+      ],
+      "provider_values": [
+        5,
+        0,
+        0,
+        5,
+        4,
+        16,
+        -12,
+        0
+      ],
+      "comparison": "EXACT"
+    }
+  ],
+  "limitations": [
+    "Only the top eight and bottom twelve were independently compared; the middle sixteen rows are not included in the denominator.",
+    "Official UEFA page is dated 26 November 2026; provider snapshot was retrieved 27 November 2026. This is a recent official comparison, not an exact timestamp-locked snapshot.",
+    "This validates only standings fields for the sampled rows; it does not establish upstream independence or feature readiness."
+  ]
+}
