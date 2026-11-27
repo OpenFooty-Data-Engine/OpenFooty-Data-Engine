@@ -160,9 +160,19 @@ class APINinjasClient(_JSONClient):
 
     provider = "api_ninjas"
     DEFAULT_BASE_URL = "https://api.api-ninjas.com/v1"
+    # Eight leagues explicitly named in the provider's free-plan FAQ.
     DOCUMENTED_FREE_COMPETITIONS = (
         "epl", "laliga", "bundesliga", "seriea",
         "ligue1", "ucl", "uel", "mls",
+    )
+    # OpenFooty's 20 target competitions; the qualification probe tests these
+    # individually because the provider page is inconsistent about free-tier scope.
+    TARGET_COMPETITIONS = (
+        "epl", "championship", "laliga", "laliga2", "bundesliga",
+        "bundesliga2", "seriea", "serieb", "ligue1", "ligue2",
+        "ucl", "uel", "uecl", "eredivisie", "primeiraliga",
+        "scottishpremiership", "superlig", "saudiproleague",
+        "worldcup", "afcon",
     )
 
     def __init__(self, *, api_key: str | None = None, budget: RequestBudget, **kwargs: Any):
