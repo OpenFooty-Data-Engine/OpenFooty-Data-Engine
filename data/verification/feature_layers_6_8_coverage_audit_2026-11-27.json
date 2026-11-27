@@ -126,7 +126,8 @@
     "notes": [
       "Use feed team-statistics only; report layer lacks advanced defensive fields.",
       "Keep tracked and commentary shot layers separate; do not treat missing tracked shots as zero xG.",
-      "Keep play_by_play and summary event layers separate."
+      "Keep play_by_play and summary event layers separate.",
+      "The 27 November DataSportsAPI fixture-statistics artifact contains 1,433 nested metric items across 11 fixtures and 50 provider keys. The original parser reported zero; PR 803 fixes the nested shape. Official field definitions remain unvalidated."
     ]
   },
   "layer_8_player_information_and_availability": {
@@ -263,5 +264,50 @@
       "provider_requests_sent": 0,
       "fix_pr": 800
     }
+  },
+  "datasportsapi_match_statistics_snapshot": {
+    "workflow_run_id": 45956895120,
+    "artifact_id": 15178948035,
+    "artifact_sha256": "sha256:ab82c084cabbb1930b29e19f0c7481c6223fe60c7b3c0f2ab885357d0b3b7eba",
+    "generated_at_utc": "2026-11-27T07:14:00Z",
+    "requests_attempted": 11,
+    "http_200_responses": 11,
+    "selected_fixtures": 11,
+    "raw_metric_items": 1433,
+    "distinct_metric_keys": 50,
+    "distinct_key_name_pairs": 52,
+    "periods": [
+      "all",
+      "period1",
+      "period2"
+    ],
+    "groups": [
+      "matchOverview",
+      "shots",
+      "attack",
+      "passes",
+      "duels",
+      "defending",
+      "goalkeeping"
+    ],
+    "metric_key_fixture_coverage": {
+      "1": 1,
+      "4": 1,
+      "5": 1,
+      "6": 1,
+      "7": 3,
+      "8": 2,
+      "9": 2,
+      "10": 3,
+      "11": 36
+    },
+    "items_with_home_and_away_value_objects": 1433,
+    "items_with_non_null_numeric_home_and_away_values": 1433,
+    "original_report_parser_result": "INCORRECTLY_REPORTED_ZERO_DUE_TO_UNSUPPORTED_NESTED_SHAPE",
+    "parser_fix_pr": 803,
+    "parser_fix_status": "CI_PASSED_NATURAL_RUN_VALIDATION_PENDING",
+    "official_metric_definition_validation": "PENDING",
+    "cross_provider_metric_comparability": "NOT_ESTABLISHED",
+    "feature_activation": false
   }
 }
