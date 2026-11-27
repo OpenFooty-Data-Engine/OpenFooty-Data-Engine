@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "audit_id": "feature-layers-6-8-coverage-2026-11-27",
-  "generated_at_utc": "2026-11-27T06:45:00Z",
+  "generated_at_utc": "2026-11-27T06:56:00Z",
   "decision": "INTERNAL_ARCHIVE_COVERAGE_ONLY_NOT_PRODUCTION_VALIDATED",
   "source": {
     "source_id": "11footy",
@@ -125,19 +125,19 @@
       "teams": 20,
       "player_records": 674,
       "unique_player_ids": 674,
-      "status_counts": {
+      "missing_news_timestamps": 283,
+      "future_news_timestamps": 0,
+      "missing_minutes": 0,
+      "missing_starts": 0,
+      "overall_pass": true,
+      "latest_snapshot_raw_status_counts": {
         "a": 482,
         "d": 13,
         "i": 67,
         "n": 1,
         "s": 5,
         "u": 106
-      },
-      "missing_news_timestamps": 283,
-      "future_news_timestamps": 0,
-      "missing_minutes": 0,
-      "missing_starts": 0,
-      "overall_pass": true
+      }
     },
     "status": "NOT_READY_FOR_PLAYER_AVAILABILITY_IMPACT",
     "notes": [
@@ -158,5 +158,19 @@
     "player_availability_feature_activated": false,
     "model_weights_changed": false,
     "prediction_training_or_scoring_enabled": false
+  },
+  "datasportsapi_feature_snapshot_pilot": {
+    "workflow_run_id": 45954871259,
+    "artifact_id": 15178242269,
+    "artifact_sha256": "sha256:39df028014f2886c3374e60205369ad4368ccbc2eee6ee374a0843c49d411f42",
+    "requests_attempted": 1,
+    "endpoint": "/v2/leagues/Premiership/seasons",
+    "http_status": 400,
+    "stop_reason": "HTTP_400",
+    "retry_performed": false,
+    "standings_requests": 0,
+    "squad_requests": 0,
+    "fix_pr": 796,
+    "status": "MAPPING_FIX_PENDING"
   }
 }
