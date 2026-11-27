@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "audit_id": "datasportsapi-official-statistics-consolidated-2026-11-27",
+  "generated_at_utc": "2026-11-27T15:00:00Z",
+  "status": "PARTIAL_VALIDATION_WITH_RECORDED_CONFLICTS",
+  "scope": "Offline consolidation of already-retained official comparison reports; no provider calls.",
+  "source_artifact": {
+    "provider": "DataSportsAPI",
+    "workflow_run_id": 45956895120,
+    "artifact_id": 15178948035,
+    "artifact_sha256": "ab82c084cabbb1930b29e19f0c7481c6223fe60c7c3f2ab885357d0b3b7eba"
+  },
+  "summary": {
+    "unique_fixtures": 6,
+    "competitions": 6,
+    "comparison_records": 33,
+    "matched_comparison_records": 27,
+    "exact_comparison_records": 26,
+    "rounded_match_comparison_records": 1,
+    "conflicting_comparison_records": 6,
+    "scalar_values_compared": 61,
+    "exact_scalar_values": 50,
+    "rounded_match_scalar_values": 2,
+    "conflicting_scalar_values": 9,
+    "excluded_or_unscored_fields_not_in_denominator": true
+  },
+  "fixtures": [
+    {
+      "competition": "Premier League",
+      "fixture": "Newcastle United 2–2 Arsenal",
+      "provider_event_id": "201329",
+      "kickoff_utc": "2026-11-21T17:30:00Z",
+      "comparison_records": 8,
+      "matched_records": 8,
+      "exact_records": 8,
+      "rounded_match_records": 0,
+      "conflicting_records": 0,
+      "scalar_values": 14,
+      "exact_scalar_values": 14,
+      "rounded_match_scalar_values": 0,
+      "conflicting_scalar_values": 0,
+      "source_reports": [
+        "data/verification/datasportsapi_official_match_statistics_audit_2026-11-27.json",
+        "data/verification/datasportsapi_newcastle_arsenal_fpl_statistics_addendum_2026-11-27.json"
+      ],
+      "raw_file": "raw/fixture_statistics_201329.raw",
+      "raw_sha256": "01add73f6c99aee97f677259b77d7a012da9ad8e7d921e58cd77145709dd05e9",
+      "official_sources": [
+        "https://www.premierleague.com/en/matchweek/2026_11/blog/saturday?tab=reporting",
+        "https://fantasy.premierleague.com/en/entry/563720/event/11"
+      ],
+      "notes": [
+        "Six period-by-metric records for total shots and shots on target; home/away values compared across period1, period2 and all.",
+        "Two additional match-total records for yellow cards and saves; no team-side allocation inferred from player events."
+      ]
+    },
+    {
+      "competition": "La Liga",
+      "fixture": "Real Madrid 2–1 Celta Vigo",
+      "provider_event_id": "237089",
+      "kickoff_utc": "2026-11-21T20:00:00Z",
+      "comparison_records": 6,
+      "matched_records": 6,
+      "exact_records": 5,
+      "rounded_match_records": 1,
+      "conflicting_records": 0,
+      "scalar_values": 12,
+      "exact_scalar_values": 10,
+      "rounded_match_scalar_values": 2,
+      "conflicting_scalar_values": 0,
+      "source_reports": [
+        "data/verification/datasportsapi_official_match_statistics_expansion_2026-11-27.json"
+      ],
+      "raw_file": "raw/fixture_statistics_237089.raw",
+      "raw_sha256": "0d37c7973eb6f96d8cc3277ba3adba25b3bdea48a9c58743f76bdf70aeb486f0",
+      "official_sources": [
+        "https://www.laliga.com/en-NL/match/temporada-2026-2027-laliga-ea-sports-real-madrid-rc-celta-13"
+      ],
+      "notes": [
+        "Five metric families exact; possession matched only after rounding official one-decimal percentages to the provider's whole-percent display."
+      ]
+    },
+    {
+      "competition": "Serie A",
+      "fixture": "SSC Napoli 1–0 Torino",
+      "provider_event_id": "236699",
+      "kickoff_utc": "2026-11-21T19:45:00Z",
+      "comparison_records": 7,
+      "matched_records": 4,
+      "exact_records": 4,
+      "rounded_match_records": 0,
+      "conflicting_records": 3,
+      "scalar_values": 14,
+      "exact_scalar_values": 8,
+      "rounded_match_scalar_values": 0,
+      "conflicting_scalar_values": 6,
+      "source_reports": [
+        "data/verification/datasportsapi_official_match_statistics_expansion_2026-11-27.json"
+      ],
+      "raw_file": "raw/fixture_statistics_236699.raw",
+      "raw_sha256": "f6bfea1878659ca7f552c96f0b327b1ed594e5eaa478f4ae316c2a6aa8e0fd14",
+      "official_sources": [
+        "https://www.legaseriea.it/serie-a/match/dec209353af94fbf91dd6a654ce80f55/napoli-vs-torino/stats_club"
+      ],
+      "notes": [
+        "Shots on target, saves, corners and fouls exact; possession, xG and total shots conflict. All six conflicting side values retained."
+      ]
+    },
+    {
+      "competition": "Saudi Pro League",
+      "fixture": "Al-Ahli 3–1 Al-Nassr",
+      "provider_event_id": "1085943",
+      "kickoff_utc": "2026-11-20T17:30:00Z",
+      "comparison_records": 4,
+      "matched_records": 4,
+      "exact_records": 4,
+      "rounded_match_records": 0,
+      "conflicting_records": 0,
+      "scalar_values": 8,
+      "exact_scalar_values": 8,
+      "rounded_match_scalar_values": 0,
+      "conflicting_scalar_values": 0,
+      "source_reports": [
+        "data/verification/datasportsapi_al_ahli_al_nassr_official_statistics_2026-11-27.json"
+      ],
+      "raw_file": "raw/fixture_statistics_1085943.raw",
+      "raw_sha256": "e594a639433747da52448b9e14b933fa545aecbc9241df683f17a6ff43212beb",
+      "official_sources": [
+        "https://www.spl.com.sa/en/match/ed04c47b2d9e4684b1a27de38775df5b/ahl-vs-nas"
+      ],
+      "notes": [
+        "Possession, shots on target, fouls and yellow cards exact. xG, big chances, passing accuracy and fields absent from the official page are excluded."
+      ]
+    },
+    {
+      "competition": "2. Bundesliga",
+      "fixture": "FC St. Pauli 2–0 VfL Bochum 1848",
+      "provider_event_id": "1059328",
+      "kickoff_utc": "2026-11-21T19:30:00Z",
+      "comparison_records": 3,
+      "matched_records": 1,
+      "exact_records": 1,
+      "rounded_match_records": 0,
+      "conflicting_records": 2,
+      "scalar_values": 3,
+      "exact_scalar_values": 1,
+      "rounded_match_scalar_values": 0,
+      "conflicting_scalar_values": 2,
+      "source_reports": [
+        "data/verification/datasportsapi_st_pauli_bochum_yellow_card_audit_2026-11-27.json"
+      ],
+      "raw_file": "raw/fixture_statistics_1059328.raw",
+      "raw_sha256": "77633ad606a171b4a8fa37ad9b57359dab035b198201e32ef2c738e47fb16b2b",
+      "official_sources": [
+        "https://www.bundesliga.com/en/2bundesliga/matchday/2026-2027/12/fc-st-pauli-vs-vfl-bochum-1848/liveticker/"
+      ],
+      "notes": [
+        "Yellow-card match total exact at five; home/away allocation conflicts (provider 3/2; official 4/1). xG excluded because methodologies are undocumented as equivalent."
+      ]
+    },
+    {
+      "competition": "LaLiga Hypermotion",
+      "fixture": "CD Tenerife 0–0 RCD Mallorca",
+      "provider_event_id": "1065000",
+      "kickoff_utc": "2026-11-21T20:00:00Z",
+      "comparison_records": 5,
+      "matched_records": 4,
+      "exact_records": 4,
+      "rounded_match_records": 0,
+      "conflicting_records": 1,
+      "scalar_values": 10,
+      "exact_scalar_values": 9,
+      "rounded_match_scalar_values": 0,
+      "conflicting_scalar_values": 1,
+      "source_reports": [
+        "diagnostics/datasportsapi_tenerife_mallorca_official_stats_validation_2026-11-27.json"
+      ],
+      "raw_file": "raw/fixture_statistics_1065000.raw",
+      "raw_sha256": "55750fedfb1f842f863db25e89924c4b73e13c6d5b3ad57fa8e22149de2c6150",
+      "official_sources": [
+        "https://www.rcdmallorca.es/en/matches/season-2026-2027-laliga-hypermotion-15-cd-tenerife-vs-rcd-mallorca-3465"
+      ],
+      "notes": [
+        "Shots, shots on target, fouls and corners match; one home-side pass-count discrepancy (provider 373; official 372). Away passes match. 'Big chances' excluded because official label is 'Clear chances'."
+      ]
+    }
+  ],
+  "interpretation": {
+    "denominator_note": "A comparison record is one metric in one period/scope. A scalar value is one separately compared numeric value, normally one side of a home/away pair; match-total comparisons count one scalar each. The two measures are intentionally reported separately.",
+    "excluded_fields": [
+      "Expected goals where provider/official methodology is not established as equivalent, except no such xG field is included in the exact denominator.",
+      "Big chances / clear chances where label equivalence is not established.",
+      "Passing accuracy where provider counts and official percentage denominators are not comparable.",
+      "Any metric not exposed by the official source."
+    ],
+    "limitations": [
+      "Six fixtures across six competitions remain below Issue #834's ten-fixture target.",
+      "The audited fixtures do not establish broad accuracy across all 50 provider-native statistic keys or all competitions.",
+      "Official pages often lack an exact publisher as-of timestamp.",
+      "Provider agreement does not establish upstream independence.",
+      "No new provider requests were made; no raw payloads were changed.",
+      "This consolidation does not authorize canonical ingestion, feature activation, training, scoring or prediction."
+    ]
+  },
+  "model_readiness": {
+    "canonical_ingestion": false,
+    "analytics_feature_ready": false,
+    "training": false,
+    "scoring": false,
+    "prediction": false
+  }
+}
