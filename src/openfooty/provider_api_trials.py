@@ -168,7 +168,7 @@ class APINinjasClient(_JSONClient):
     TARGET_COMPETITIONS = (
         "epl", "championship", "laliga", "laliga2", "bundesliga",
         "bundesliga2", "seriea", "serieb", "ligue1", "ligue2",
-        "ucl", "uel", "uecl", "eredivisie", "primeiraliga",
+        "ucl", "uel", "uecl", "eredivisie", "primeiraliga", "mls",
         "scottishpremiership", "superlig", "saudiproleague",
         "worldcup", "afcon",
     )
