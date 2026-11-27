@@ -36,9 +36,47 @@
     "notes": [
       "Current season archive is stale after 8 November 2026.",
       "Position ties are retained; exact official tie-break ordering has not been independently adjudicated.",
-      "One league and one source only.",
-      "A 27 November DataSportsAPI snapshot adds 282 current-season standings rows across 13 competitions. Internal identity/played/WDL/GD checks pass; two four-point differences have explicit provider deduction notes. Official table reconciliation and source as-of freshness remain pending."
-    ]
+      "One league and one source only."
+    ],
+    "datasportsapi_current_season": {
+      "workflow_run_id": 45955383797,
+      "artifact_id": 15179070900,
+      "artifact_sha256": "sha256:39df028014f2886c3374e60205369ad4368ccbc2eee6ee374a0843c49d411f42",
+      "retrieved_at_utc": "2026-11-27T06:59:31.178112Z",
+      "mapped_competitions": 13,
+      "standings_snapshots_observed": 13,
+      "rows_by_competition": {
+        "2. Bundesliga": 18,
+        "Bundesliga": 18,
+        "Championship": 24,
+        "La Liga": 20,
+        "Ligue 1": 18,
+        "Premier League": 20,
+        "Premiership": 12,
+        "Saudi Pro League": 18,
+        "Segunda División": 22,
+        "Serie A": 20,
+        "Serie B": 20,
+        "UEFA Conference League": 36,
+        "UEFA Europa League": 36
+      },
+      "provider_meta_source": "upstream",
+      "overall_metadata": null,
+      "tie_break_metadata": null,
+      "status": "OBSERVED_OFFICIAL_SAMPLE_VALIDATED"
+    },
+    "official_validation": {
+      "audit_file": "data/verification/datasportsapi_standings_official_audit_2026-11-27.json",
+      "same_day_rows_compared": 42,
+      "same_day_exact_rows": 42,
+      "conflicts": 0,
+      "competitions": {
+        "Bundesliga": "18/18",
+        "Serie A": "20/20",
+        "La Liga": "4/4 current top four"
+      },
+      "older_laliga_full_table": "20/20 exact, three-day-old official page; excluded from same-day denominator"
+    }
   },
   "layer_7_match_statistics": {
     "team_statistics": {
@@ -89,7 +127,7 @@
       "Use feed team-statistics only; report layer lacks advanced defensive fields.",
       "Keep tracked and commentary shot layers separate; do not treat missing tracked shots as zero xG.",
       "Keep play_by_play and summary event layers separate.",
-      "A 27 November DataSportsAPI fixture-statistics artifact contains 1,433 nested metric items across 11 fixtures and 50 provider keys. The original parser reported zero; a parser fix and natural-run validation are pending. Official field definitions remain unvalidated."
+      "The 27 November DataSportsAPI fixture-statistics artifact contains 1,433 nested metric items across 11 fixtures and 50 provider keys. The original parser reported zero; PR 803 fixes the nested shape. Official field definitions remain unvalidated."
     ]
   },
   "layer_8_player_information_and_availability": {
@@ -145,9 +183,32 @@
     "notes": [
       "11footy absence rows are all unknown and inferred from a single source; they are not injury/suspension ground truth.",
       "FPL is Premier League only and has only two retained snapshots; 283/674 records lack news timestamps.",
-      "No validated player-importance-to-team-impact aggregation exists.",
-      "A 27 November DataSportsAPI snapshot contains 14 squads and 403 players; 34 explicit injury objects and one suspension entry have timestamps. Null injury fields are not AVAILABLE, and injury freshness/official corroboration/player impact remain unvalidated."
-    ]
+      "No validated player-importance-to-team-impact aggregation exists."
+    ],
+    "datasportsapi_squad_snapshots": {
+      "workflow_run_id": 45955383797,
+      "artifact_id": 15179070900,
+      "teams_sampled": 14,
+      "players_observed": 403,
+      "players_with_listed_injury": 34,
+      "injury_status_counts": {
+        "out": 29,
+        "dayToDay": 5
+      },
+      "injury_updated_at_age_buckets": {
+        "up_to_7_days": 17,
+        "8_to_14_days": 11,
+        "15_to_30_days": 3,
+        "over_30_days": 3
+      },
+      "injuries_missing_updated_at": 0,
+      "injuries_missing_expected_return": 0,
+      "expected_return_before_snapshot": 0,
+      "suspension_entries": 1,
+      "suspension_until_date": "2026-11-27",
+      "response_headers_included_rate_limit_quota": false,
+      "status": "SAMPLED_PROVIDER_OBSERVATIONS_NOT_FULL_TEAM_COVERAGE"
+    }
   },
   "project_policy": {
     "public_accessibility_is_blanket_private_use_permission": true,
@@ -163,67 +224,46 @@
     "prediction_training_or_scoring_enabled": false
   },
   "datasportsapi_feature_snapshot_pilot": {
-    "workflow_run_id": 45954871259,
-    "artifact_id": 15178242269,
-    "artifact_sha256": "sha256:39df028014f2886c3374e60205369ad4368ccbc2eee6ee374a0843c49d411f42",
-    "requests_attempted": 1,
-    "endpoint": "/v2/leagues/Premiership/seasons",
-    "http_status": 400,
-    "stop_reason": "HTTP_400",
-    "retry_performed": false,
-    "standings_requests": 0,
-    "squad_requests": 0,
-    "fix_pr": 796,
-    "status": "MAPPING_FIX_PENDING"
+    "first_attempt": {
+      "workflow_run_id": 45954871259,
+      "artifact_id": 15178242269,
+      "requests_attempted": 1,
+      "endpoint": "/v2/leagues/Premiership/seasons",
+      "http_status": 400,
+      "retry_performed": false,
+      "standings_requests": 0,
+      "squad_requests": 0,
+      "fix_pr": 796,
+      "status": "MAPPING_BUG"
+    },
+    "corrected_run": {
+      "workflow_run_id": 45955383797,
+      "artifact_id": 15179070900,
+      "artifact_sha256": "sha256:39df028014f2886c3374e60205369ad4368ccbc2eee6ee374a0843c49d411f42",
+      "requests_attempted": 40,
+      "requests_by_endpoint": {
+        "seasons": 13,
+        "standings": 13,
+        "squad": 14
+      },
+      "status": "COMPLETED",
+      "standings_observed": 13,
+      "squad_teams_observed": 14,
+      "players_observed": 403,
+      "players_with_listed_injury": 34,
+      "suspension_entries": 1
+    }
   },
-  "datasportsapi_current_season_snapshot": {
-    "workflow_run_id": 45955383797,
-    "artifact_id": 15179070900,
-    "artifact_sha256": "sha256:b549c4b19057f14c448191afc6ebe2601925cc24ad463862e037b1efc335e80b",
-    "generated_at_utc": "2026-11-27T07:03:30Z",
-    "requests_attempted": 40,
-    "requests_by_endpoint": {
-      "seasons": 13,
-      "standings": 13,
-      "squad": 14
-    },
-    "current_seasons_found": 13,
-    "standings_snapshots": 13,
-    "standings_rows": 282,
-    "standings_internal_checks": {
-      "duplicate_team_ids": 0,
-      "duplicate_ranks": 0,
-      "missing_required_fields": 0,
-      "played_wdl_mismatches": 0,
-      "goal_difference_mismatches": 0,
-      "rows_with_explicit_four_point_deduction": 2,
-      "unexplained_points_arithmetic_mismatches": 0,
-      "source_as_of_timestamp": "UNKNOWN"
-    },
-    "squad_snapshots": 14,
-    "player_records": 403,
-    "players_missing_id": 0,
-    "players_missing_name": 0,
-    "duplicate_player_ids": 0,
-    "listed_injury_records": 34,
-    "injury_status_counts": {
-      "out": 29,
-      "dayToDay": 5
-    },
-    "injury_records_with_updated_at": 34,
-    "injury_records_with_since": 34,
-    "injury_records_with_expected_return": 34,
-    "injury_updated_at_age_days": {
-      "over_7_days": 17,
-      "over_14_days": 6,
-      "over_30_days": 3
-    },
-    "suspension_entries": 1,
-    "suspension_entries_with_from_and_until": 1,
-    "players_without_listed_injury": 369,
-    "availability_interpretation": "NOT_REPORTED_OR_UNKNOWN_NOT_AVAILABLE",
-    "official_validation": "PENDING",
-    "feature_activation": false
+  "datasportsapi_fixture_statistics_pilot": {
+    "first_attempt": {
+      "workflow_run_id": 45956486656,
+      "artifact_id": 15178394413,
+      "status": "SKIPPED_SECRET_MISSING",
+      "selected_fixtures": 11,
+      "requests_attempted": 0,
+      "provider_requests_sent": 0,
+      "fix_pr": 800
+    }
   },
   "datasportsapi_match_statistics_snapshot": {
     "workflow_run_id": 45956895120,
@@ -264,7 +304,8 @@
     "items_with_home_and_away_value_objects": 1433,
     "items_with_non_null_numeric_home_and_away_values": 1433,
     "original_report_parser_result": "INCORRECTLY_REPORTED_ZERO_DUE_TO_UNSUPPORTED_NESTED_SHAPE",
-    "parser_fix_status": "PROPOSED_IN_THIS_CHANGE; NATURAL_RUN_VALIDATION_PENDING",
+    "parser_fix_pr": 803,
+    "parser_fix_status": "CI_PASSED_NATURAL_RUN_VALIDATION_PENDING",
     "official_metric_definition_validation": "PENDING",
     "cross_provider_metric_comparability": "NOT_ESTABLISHED",
     "feature_activation": false
