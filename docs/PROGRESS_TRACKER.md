@@ -1688,3 +1688,52 @@ No model weights, last-ten window, 60/40 recency split or no-imputation policy c
 - Four raw JSON responses and hashes are retained at `source-archive/espn/uefa-secondary/matchday-samples-2026-27/`; report: `diagnostics/espn/uefa_secondary_samples_2026-11-26_run_45810026492.json` on `diagnostics-reports`.
 - Both slugs remain **CANDIDATE_ONLY** and are not in the production ESPN adapter allowlist. Four matchday snapshots do not establish full-season coverage or lifecycle transitions. No canonical ingestion, training or prediction is enabled.
 
+
+
+---
+
+## 27 November 2026 — superseding execution and layer-status checkpoint
+
+This section supersedes earlier 27 November statements above where PR #798 is described as pending, DataSportsAPI/Highlightly result samples are below 30, or Premier League standings are only partially checked.
+
+### Merged work
+
+- **PR #798 — ESPN reliability** merged as `1078b3d3d80316b7880726d34299acf69cc779d5`. Scope-safe snapshot diffs require matching season, ordered competition scope and window; duplicate source IDs/natural keys are guarded; previous attempt-suffixed artifacts are discovered by their actual name; natural scheduled reports are published append-only to diagnostics-reports. Test/lint passed. The first post-merge natural publication and same-scope snapshot comparison still need observation.
+- **PR #827 — priority/result documentation refresh** merged as `c8512be11a7e89e9384831dc268aa42ae1d23e33`.
+- **PR #828 — Premier League partial standings audit** merged as `bd12a4a23b73565e55e0cd90da3d6326e7736083`; this first-pass top-11 sample is retained.
+- **PR #829 — full Premier League standings audit** merged as `624b429520ff4c31710c56cdf6878d96609d3244`. The official Premier League Matchweek 11 reporting excerpt exposes all 20 rows. DataSportsAPI matches 20/20 ordered positions and 80/80 values across position, played, goal difference and points. The official page does not expose an exact as-of timestamp, and W/D/L plus GF/GA were not compared. This is full-table but field-limited and undated.
+- **PRs #822/#823 — official completed-score validation** merged. The same 30 official fixtures across Premier League, Bundesliga, Serie B, La Liga and Scottish Premiership produced 30/30 exact score pairs for DataSportsAPI and 30/30 for Highlightly, with explicit final lifecycle states. This remains a bounded sample and does not establish upstream independence.
+- **PRs #824–#826 — standings expansions** merged: Serie B 20/20 rows and 180/180 values; Serie A 20/20 and 180/180; LALIGA 20/20 and 180/180. Official locale discrepancies are preserved. Existing samples for Bundesliga, 2. Bundesliga, UEFA Europa League, UEFA Conference League, Scottish Premiership, Saudi Pro League and LaLiga Hypermotion retain their separate full/partial and timestamp limitations.
+
+### 27 November provider qualification — natural scheduled run inspected
+
+Run [#45939359065](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/45939359065), artifact 15172465291, completed successfully on main:
+- DataSportsAPI: 45 requests, 8,274 records, 64 upcoming target observations; local request cap reached, with recent and upcoming pagination gaps.
+- Highlightly: 40 requests, 3,650 records, 150 upcoming target observations; stopped on HTTP 429 without retry, with recent pagination gaps.
+- football-data.org: three requests, 189 records, 90 upcoming target observations; no pagination truncation reported.
+- Upcoming total: 304 provider observations, not unique fixtures. Strict reconciliation: 277 identity/time groups, 25 multi-provider groups, 252 source-only groups and zero exact kickoff-conflict groups.
+- Recent target subset: DataSportsAPI 75 rows (66 explicitly finished with scores, nine postponed), Highlightly 105 explicitly finished with scores, football-data.org 99 FINISHED. 270 score-bearing observations formed 198 candidate event groups; 62 multi-provider groups agreed on scores. Candidate reconciliation does not create canonical identities or establish independent upstreams.
+
+The 27 November run predates the date-balanced pagination correction. The next acceptance point is the **28 November natural scheduled provider run**. Do not manually dispatch or exceed request budgets.
+
+### Layer 6–8 current status
+
+- **Layer 6 — Standings and team performance: IN PROGRESS.** Official table comparisons now span multiple competitions, including full tables for Serie A, Serie B, LALIGA and Premier League (the latter limited to four fields and without an official as-of timestamp). Other league and UEFA comparisons remain partial, undated or contain unresolved conflicts. No blanket 20-competition standings qualification is claimed.
+- **Layer 7 — Match statistics: IN PROGRESS.** Eleven retained DataSportsAPI fixture-statistics responses contain 1,433 metric items across 50 native keys; all 11 raw hashes verify. Direct official comparisons cover three fixtures/three competitions and 40 scalar values: 34 matches, six conflicts. Bundesliga xGoals and provider expectedGoals are not established as equivalent. Broader field/competition validation remains required.
+- **Layer 8 — Player information/availability: IN PROGRESS.** One DataSportsAPI snapshot covers 14 teams across 14 competitions and 403 players: 34 injury records and one suspension. Seventeen injury updates are older than seven days, six older than fourteen days. Players with no injury object remain unknown/not reported. The 27 November feature-snapshot workflow was push-triggered, not a natural scheduled run; the first natural follow-up is due 28 November. No repeated timeline, official pre-kickoff validation or player-impact score is established.
+
+### Remaining priority order
+
+1. Inspect the 28 November natural date-balanced fixture qualification run: per-date request allocation, recent/upcoming split, pagination gaps, unqueried dates, lifecycle evidence, hashes and artifact publication.
+2. Inspect the first natural 28 November standings/squad snapshot; compare it with 27 November only after verifying comparable collection scope and timestamps. Establish repeated availability history; retain unknown/stale values.
+3. Expand official match-statistics validation across competitions and metric families. Preserve the six Serie A conflicts; do not adjudicate without comparable definitions and source scope.
+4. Resolve the three LaLiga Hypermotion standings conflicts only with timestamped official evidence; extend official table checks to remaining active competitions.
+5. Refresh the 20-competition feature matrix with separate configured, observed, identity-valid, time-valid, officially checked and field-complete denominators.
+6. Continue per-record/per-field upstream-lineage and source-independence research. Score agreement does not prove independent origins.
+7. Keep prediction integration gated. Preserve the agreed weights and ten-match latest-five 60% / preceding-five 40% split. No imputation, silent history extension, missing-component weight renormalization, training or prediction until the selected stored future fixture has a complete, chronologically valid and calibrated feature record.
+
+### Current completion judgment
+
+Layers 4–12 remain in progress or partial; no layer is marked COMPLETE by these bounded audits. Layer 1–3 status is not re-certified by this checkpoint. No source promotion, canonical ingestion, model-feature activation, training, prediction or model-weight change follows from this work.
+
+The uploaded revised rights guideline contains conflicting statements about public visibility and private-use permission. The established owner rule remains public accessibility = blanket permission for private internal use; public redistribution/commercial use remain separate, and technical access controls must still be respected. The discrepancy is recorded for owner clarification rather than silently reconciled.
