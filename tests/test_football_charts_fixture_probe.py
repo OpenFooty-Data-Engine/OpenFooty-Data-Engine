@@ -134,7 +134,7 @@ def test_probe_counts_fixtures_but_never_uses_provider_probabilities(tmp_path: P
     assert headers_path.exists()
     headers = json.loads(headers_path.read_text(encoding="utf-8"))
     assert headers["http_status"] == 200
-    assert "timezone is unknown" in render_markdown(report).lower()
+    assert "documented utc contract" in render_markdown(report).lower()
 
 
 def test_rate_limit_stops_without_retry_or_further_requests(tmp_path: Path) -> None:
