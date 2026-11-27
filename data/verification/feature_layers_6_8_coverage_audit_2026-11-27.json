@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "audit_id": "feature-layers-6-8-coverage-2026-11-27",
+  "generated_at_utc": "2026-11-27T06:45:00Z",
+  "decision": "INTERNAL_ARCHIVE_COVERAGE_ONLY_NOT_PRODUCTION_VALIDATED",
+  "source": {
+    "source_id": "11footy",
+    "release_tag": "11footy-2026-11-10",
+    "archive_sha256": "1611ac251fbb98f1abe4ea1a4e7b5f8dcd77906f7a6c1b57f62108d7b1c08d7f",
+    "artifact_run_id": 44360660655,
+    "artifact_id": 14453619765,
+    "artifact_sha256": "sha256:acbd40680d65cff4898ae99eb7de80080f411b301b7f01e82695253846c4574d",
+    "latest_played_kickoff_utc": "2026-11-08T16:30:00Z",
+    "upstream_lineage": "UNRESOLVED",
+    "new_network_download_performed": false
+  },
+  "layer_6_standings": {
+    "rows": 960,
+    "season_2025_26": {
+      "snapshots": 38,
+      "teams_per_snapshot": 20,
+      "rows": 760
+    },
+    "season_2026_27": {
+      "snapshots": 10,
+      "teams_per_snapshot": 20,
+      "rows": 200
+    },
+    "duplicate_season_matchday_team_keys": 0,
+    "points_formula_conflicts": 0,
+    "matchdays_with_tied_positions": {
+      "season_269": 4,
+      "season_270": 3
+    },
+    "status": "INTERNAL_COVERAGE_AND_POINTS_CONSISTENCY_PASS_OFFICIAL_VALIDATION_PENDING",
+    "notes": [
+      "Current season archive is stale after 8 November 2026.",
+      "Position ties are retained; exact official tie-break ordering has not been independently adjudicated.",
+      "One league and one source only."
+    ]
+  },
+  "layer_7_match_statistics": {
+    "team_statistics": {
+      "feed_rows": 960,
+      "report_rows": 960,
+      "feed_match_coverage": 480,
+      "feed_duplicate_match_team_keys": 0,
+      "feed_null_rates_for_14_core_fields": 0,
+      "report_layer_advanced_field_null_rate": 1,
+      "fields": [
+        "shots",
+        "shots_on_target",
+        "shots_blocked",
+        "possession_percent",
+        "passes",
+        "accurate_passes",
+        "crosses",
+        "accurate_crosses",
+        "tackles",
+        "effective_tackles",
+        "interceptions",
+        "clearances",
+        "effective_clearances",
+        "saves"
+      ]
+    },
+    "shots": {
+      "tracked_rows": 11885,
+      "tracked_match_coverage": 468,
+      "tracked_xg_null_rate": 0,
+      "commentary_rows": 1318,
+      "commentary_match_coverage": 410,
+      "commentary_xg_null_rate": 1,
+      "matches_without_tracked_shot_rows": 12
+    },
+    "events": {
+      "rows": 41033,
+      "play_by_play_rows": 31486,
+      "summary_rows": 9547,
+      "match_coverage": 480
+    },
+    "team_sheets": {
+      "rows": 960,
+      "match_coverage": 480
+    },
+    "status": "INTERNAL_FEED_LAYER_COVERAGE_PASS_OFFICIAL_FIELD_VALIDATION_PENDING",
+    "notes": [
+      "Use feed team-statistics only; report layer lacks advanced defensive fields.",
+      "Keep tracked and commentary shot layers separate; do not treat missing tracked shots as zero xG.",
+      "Keep play_by_play and summary event layers separate."
+    ]
+  },
+  "layer_8_player_information_and_availability": {
+    "player_match_statistics": {
+      "rows": 19189,
+      "match_coverage": 480,
+      "missing_rate": {
+        "minutes_played": 0,
+        "goals": 0,
+        "assists": 0,
+        "shots": 0,
+        "shots_on_target": 0,
+        "key_passes": 0.261,
+        "saves": 0.897,
+        "shots_faced": 0.05
+      }
+    },
+    "player_absences": {
+      "rows": 323,
+      "kind_unknown": 323,
+      "certainty_inferred": 323,
+      "source_count_one": 323,
+      "basis": {
+        "team_sheets": 277,
+        "roster": 46
+      },
+      "status": "NOT_ACCEPTED_AS_INJURY_OR_SUSPENSION_LABELS"
+    },
+    "fpl_snapshot": {
+      "workflow_run_id": 45912518009,
+      "artifact_id": 15160283727,
+      "artifact_sha256": "sha256:b5465ff4b4c8d6467a3036f56485a9585d92c5beaa7123fb66fc84acae9bcfff",
+      "retrieved_at_utc": "2026-11-26T23:42:40.265763Z",
+      "snapshot_count": 2,
+      "teams": 20,
+      "player_records": 674,
+      "unique_player_ids": 674,
+      "status_counts": {
+        "a": 482,
+        "d": 13,
+        "i": 67,
+        "n": 1,
+        "s": 5,
+        "u": 106
+      },
+      "missing_news_timestamps": 283,
+      "future_news_timestamps": 0,
+      "missing_minutes": 0,
+      "missing_starts": 0,
+      "overall_pass": true
+    },
+    "status": "NOT_READY_FOR_PLAYER_AVAILABILITY_IMPACT",
+    "notes": [
+      "11footy absence rows are all unknown and inferred from a single source; they are not injury/suspension ground truth.",
+      "FPL is Premier League only and has only two retained snapshots; 283/674 records lack news timestamps.",
+      "No validated player-importance-to-team-impact aggregation exists."
+    ]
+  },
+  "project_policy": {
+    "public_accessibility_is_blanket_private_use_permission": true,
+    "source_activity_metadata_is_informational": true,
+    "source_switches_gate_new_network_retrieval_only": true,
+    "record_level_quality_gates_remain_mandatory": true
+  },
+  "production_decision": {
+    "standings_feature_activated": false,
+    "match_statistics_feature_activated": false,
+    "player_availability_feature_activated": false,
+    "model_weights_changed": false,
+    "prediction_training_or_scoring_enabled": false
+  }
+}
