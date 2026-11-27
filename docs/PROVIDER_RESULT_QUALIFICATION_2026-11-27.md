@@ -102,3 +102,34 @@ Official sources used:
 - No model weights changed.
 - This sample validates only the exact event contexts and scores tested.
 - Public visibility is not blanket permission. The revised Data Access & Rights Guideline governs each activity separately. Access controls and rate limits remain respected.
+
+
+---
+
+## Superseding result-validation update — 27 November 2026, 11:46 UTC
+
+The earlier 24-fixture paragraph above describes the first pass and is superseded by the expanded audit merged later on 27 November.
+
+- [PR #822](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/822) validates the same 30 official fixtures against DataSportsAPI and Highlightly across five competitions: Premier League, Bundesliga, Serie B, La Liga and Scottish Premiership.
+- DataSportsAPI: **30/30 exact official score pairs**, zero score conflicts.
+- Highlightly: **30/30 exact official score pairs**, zero score conflicts.
+- Both provider observations have explicit final lifecycle states in the selected rows. Official UTC kickoff was not verified for every official league source; this is a score-validation sample, not complete fixture-schedule certification.
+- [PR #823](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/823) records the result in the source capability matrix and adds a regression test that score-sample success does not promote a source or enable canonical ingestion.
+- The earlier 30/30 football-data.org sample is separate. The earlier nine-competition DataSportsAPI/Highlightly sample is also retained separately; do not add denominators without checking fixture overlap.
+
+### Current 27 November run and remaining limitations
+
+Natural run [#45939359065](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/45939359065), artifact 15172465291, completed with:
+- DataSportsAPI: 45 requests, 8,274 records, 64 upcoming target observations; local request cap reached and 28 November pagination incomplete.
+- Highlightly: 40 requests, 3,650 records, 150 upcoming target observations; HTTP 429 stop without retry and 22 November pagination incomplete.
+- football-data.org: three requests, 189 records, 90 upcoming target observations; no pagination truncation reported.
+- 304 upcoming target observations are not deduplicated unique fixtures. Strict reconciliation found 277 groups, 25 cross-provider groups, 252 source-only groups and zero exact kickoff-conflict groups.
+
+Recent target rows were filtered by explicit lifecycle before candidate reconciliation: DataSportsAPI 75 (66 finished with scores, nine postponed), Highlightly 105 finished with scores, and football-data.org 99 FINISHED. Across providers, 270 score-bearing target observations formed 198 candidate event groups; 62 groups had multiple providers and all 62 agreed on scores. This remains candidate reconciliation, not canonical identity or upstream-independence proof.
+
+### Next actions
+
+1. Inspect the 28 November natural date-balanced run; verify per-date allocation, unqueried dates, pagination, raw hashes, lifecycle and artifact publication. Do not manually dispatch.
+2. Expand official completed-result samples beyond the current bounded fixtures and competitions; keep missing provider observations separate from score conflicts.
+3. Keep upstream lineage and independence unresolved until per-record/per-field evidence exists.
+4. Keep all observations quarantined. No source promotion, canonical ingestion, training, prediction or model-weight change follows from score validation alone.
