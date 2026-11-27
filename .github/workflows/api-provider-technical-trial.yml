@@ -35,7 +35,7 @@ jobs:
           API_NINJAS_API_KEY: ${{ secrets.API_NINJAS_API_KEY }}
           API_FOOTBALL_API_KEY: ${{ secrets.API_FOOTBALL_API_KEY }}
         run: |
-          args=(--providers api_ninjas api_football)
+          args=(--providers api_football)
           if [ -n "${{ inputs.match_date }}" ]; then
             args+=(--date "${{ inputs.match_date }}")
           fi
