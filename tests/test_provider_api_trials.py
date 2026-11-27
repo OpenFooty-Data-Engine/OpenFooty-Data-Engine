@@ -188,3 +188,31 @@ def test_api_ninjas_multidate_probe_tracks_duplicate_ids_and_utc_kickoffs(monkey
     ]
     assert result["qualification_checks"]["missing_or_non_utc_kickoffs"] == 0
     assert result["qualification_checks"]["missing_home_or_away_team_ids"] == 0
+
+
+
+def test_api_ninjas_rate_limit_marks_date_partial_and_stops(monkeypatch):
+    monkeypatch.setenv("API_NINJAS_API_KEY", "test-key")
+
+    class FakeClient:
+        TARGET_COMPETITIONS = ("epl", "laliga")
+        DOCUMENTED_FREE_COMPETITIONS = ("epl",)
+
+        def __init__(self, *, api_key, budget, timeout):
+            self.requests_attempted = 0
+            self.evidence = []
+            self.budget = budget
+
+        def matches(self, *, league, date):
+            self.requests_attempted += 1
+            if league == "laliga":
+                raise ProviderAPIError("api_ninjas", "rate limited", status_code=429)
+            return []
+
+    monkeypatch.setattr(qualify_api_trials, "APINinjasClient", FakeClient)
+    result = qualify_api_trials._api_ninjas_probe(["2026-11-28", "2026-11-29"])
+
+    assert result["status"] == "rate_limited"
+    assert result["requests_attempted"] == 2
+    assert result["dates_attempted"] == ["2026-11-28"]
+    assert result["dates_completed"] == []

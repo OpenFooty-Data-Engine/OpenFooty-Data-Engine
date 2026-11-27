@@ -38,6 +38,7 @@ def _api_ninjas_probe(target_dates: list[str]) -> dict[str, Any]:
         timeout=20,
     )
     by_date: dict[str, Any] = {}
+    completed_dates: list[str] = []
     aggregate: dict[str, Counter[str]] = {
         league: Counter() for league in client.TARGET_COMPETITIONS
     }
@@ -60,7 +61,7 @@ def _api_ninjas_probe(target_dates: list[str]) -> dict[str, Any]:
                 for row in rows:
                     aggregate[league][str(row.get("status") or "unknown").casefold()] += 1
                     returned_date = row.get("date")
-                    if returned_date and returned_date != target_date:
+                    if returned_date != target_date:
                         date_mismatches += 1
                     kickoff = row.get("start_time")
                     try:
@@ -113,6 +114,7 @@ def _api_ninjas_probe(target_dates: list[str]) -> dict[str, Any]:
         by_date[target_date] = by_competition
         if rate_limited:
             break
+        completed_dates.append(target_date)
 
     ids = [item["game_id"] for item in observations]
     duplicate_ids = sorted(
@@ -128,7 +130,8 @@ def _api_ninjas_probe(target_dates: list[str]) -> dict[str, Any]:
             else "completed"
         ),
         "target_dates_provider_local_calendar": target_dates,
-        "dates_completed": list(by_date),
+        "dates_attempted": list(by_date),
+        "dates_completed": completed_dates,
         "competitions_requested_per_date": len(client.TARGET_COMPETITIONS),
         "documented_free_faq_competitions": list(client.DOCUMENTED_FREE_COMPETITIONS),
         "by_date": by_date,
