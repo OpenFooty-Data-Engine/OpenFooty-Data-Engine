@@ -1,0 +1,49 @@
+{
+  "report_id": "api_ninjas_espn_fixture_reconciliation_2026-11-27",
+  "inputs": {
+    "api_ninjas_run_id": 46052427098,
+    "api_ninjas_artifact_id": 15224309620,
+    "api_ninjas_artifact_sha256": "0f9d4e71291df3b7b82f0ff37e187ea55d6f66b4dc30a2ce945c0cf0d4ffe3f6",
+    "espn_run_id": 45704665610,
+    "espn_artifact_id": 15064821538,
+    "espn_artifact_sha256": "69ec322b1e59ec574d3d0428fc94433c74d2b76fddd0364d65869c408d0f4d1c"
+  },
+  "api_ninjas": {
+    "fixture_observations": 119,
+    "unique_fixture_ids": 119,
+    "distinct_team_ids": 238,
+    "team_id_name_conflicts": 0
+  },
+  "espn": {
+    "fixture_observations": 72
+  },
+  "comparison": {
+    "competitions": [
+      "epl/eng.1",
+      "bundesliga/ger.1",
+      "ligue1/fra.1",
+      "serieb/ita.2",
+      "primeiraliga/por.1"
+    ],
+    "exact_ordered_pairing_and_utc_kickoff_matches": 43,
+    "kickoff_conflicts": 0,
+    "api_ninjas_fixtures_not_represented_in_espn_sample": 76,
+    "team_ids_corroborated_by_exact_names_in_matched_fixtures": 86,
+    "team_ids_not_cross_checked_by_this_espn_sample": 152,
+    "by_competition": {
+      "epl": 9,
+      "bundesliga": 8,
+      "ligue1": 8,
+      "serieb": 10,
+      "primeiraliga": 8
+    }
+  },
+  "interpretation": {
+    "provider_to_provider_only": true,
+    "canonical_team_mappings_created": false,
+    "canonical_fixture_mappings_created": false,
+    "canonical_ingestion": false,
+    "prediction_use_enabled": false,
+    "daily_90_target_met": false
+  }
+}
