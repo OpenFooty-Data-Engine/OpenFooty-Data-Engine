@@ -1,6 +1,5 @@
 import json
 from io import BytesIO
-from pathlib import Path
 from urllib.error import HTTPError
 
 from openfooty.datasportsapi_fixture_statistics_snapshots import (
