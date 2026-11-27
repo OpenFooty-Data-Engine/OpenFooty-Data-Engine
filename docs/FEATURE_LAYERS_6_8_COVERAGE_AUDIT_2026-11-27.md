@@ -54,3 +54,20 @@ The first statistics workflow downloaded the qualification artifact and selected
 - Next evidence: official standings snapshots, official match-statistics comparisons, repeated pre-kickoff FPL snapshots, and independent multi-competition validation.
 
 Machine-readable detail: `data/verification/feature_layers_6_8_coverage_audit_2026-11-27.json`.
+
+
+## Layer 7 — corrected DataSportsAPI raw statistics interpretation
+
+The bounded statistics run [#45956895120](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/45956895120), artifact `15178948035`, returned HTTP 200 for all 11 selected fixtures. Its original summary incorrectly reported zero statistic entries because the parser did not traverse the nested `data.periods[].groups[].items[]` response shape. Offline inspection of the retained raw bodies found:
+
+- 1,433 provider-native metric items across 11 fixtures.
+- 50 distinct provider metric keys (52 key/name pairs), with three periods (`all`, `period1`, `period2`) and seven metric groups.
+- Metric-key fixture coverage: 36 keys occur in all 11 fixtures; the remaining 14 have partial fixture coverage, which remains explicit.
+- All 1,433 items have both home and away value objects and non-null numeric values in this sample. Display strings, ratio totals, provider keys/names, kinds, direction labels and periods are preserved as source-native fields.
+- This does not validate metric definitions against official match reports or establish that similarly named fields from other providers are comparable.
+
+PR #803 fixes the nested parser, adds a regression test for value and ratio metrics, and changes the statistics workflow to schedule/manual dispatch only so merging parser code does not trigger another live provider collection. The next natural run is the first acceptance check for the corrected report. The original raw artifact remains immutable.
+
+## Updated Layer 7 decision
+
+Layer 7 now has a bounded provider statistics sample and a parser correction in review. Official metric-definition/value validation and broader field-level coverage remain open. No feature activation or prediction use is enabled.
