@@ -216,6 +216,8 @@ def probe_fixtures(
                 "scheduled_fixtures": 0,
                 "duplicate_fixture_rows": 0,
                 "kickoff_utc_present_count": 0,
+                "kickoff_utc_derived_from_documented_contract_count": 0,
+                "kickoff_utc_derived_unavailable_count": 0,
                 "model_predictions_present_count": 0,
                 "peak_single_day_count": 0,
                 "per_day_counts_next_7": {},
@@ -226,6 +228,9 @@ def probe_fixtures(
                 "canonical_ingestion": False,
                 "training_enabled": False,
                 "prediction_enabled": False,
+                "timezone_verified": False,
+                "timezone_contract_documented": True,
+                "timezone_empirically_verified_for_all_rows": False,
                 "reason": "Source switch/preflight prevented network retrieval; no request was sent.",
             },
         }
