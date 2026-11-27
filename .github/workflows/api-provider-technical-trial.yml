@@ -1,0 +1,44 @@
+name: API provider technical trial
+
+on:
+  workflow_dispatch:
+    inputs:
+      match_date:
+        description: Calendar date to inspect (YYYY-MM-DD)
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install package
+        run: python -m pip install -e ".[dev]"
+      - name: Run offline adapter tests
+        run: pytest -q tests/test_provider_api_trials.py
+      - name: Run bounded provider trial
+        env:
+          API_NINJAS_API_KEY: ${{ secrets.API_NINJAS_API_KEY }}
+          API_FOOTBALL_API_KEY: ${{ secrets.API_FOOTBALL_API_KEY }}
+        run: |
+          args=()
+          if [ -n "${{ inputs.match_date }}" ]; then
+            args+=(--date "${{ inputs.match_date }}")
+          fi
+          python scripts/qualify_api_trials.py "${args[@]}"
+      - name: Upload sanitized qualification report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-provider-trial-${{ github.run_id }}
+          path: diagnostics/api_provider_trial.json
+          if-no-files-found: ignore
+          retention-days: 30
