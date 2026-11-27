@@ -63,7 +63,7 @@ jobs:
           snapshot_date="$(python -c 'import json,sys; print(json.load(open(sys.argv[1], encoding="utf-8"))["generated_at_utc"][:10])' "$report")"
           archive_path="$RUNNER_TEMP/datasportsapi-feature-snapshot-archive"
           if git ls-remote --exit-code --heads origin "$ARCHIVE_BRANCH" >/dev/null 2>&1; then
-            git fetch origin "$ARCHIVE_BRANCH"
+            git fetch origin "$ARCHIVE_BRANCH:refs/remotes/origin/$ARCHIVE_BRANCH"
             git worktree add -B "$ARCHIVE_BRANCH" "$archive_path" "origin/$ARCHIVE_BRANCH"
           else
             git worktree add -b "$ARCHIVE_BRANCH" "$archive_path" HEAD
