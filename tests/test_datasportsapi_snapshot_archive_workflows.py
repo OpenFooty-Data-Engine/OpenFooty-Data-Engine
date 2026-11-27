@@ -12,6 +12,7 @@ def test_datasportsapi_snapshot_workflows_archive_append_only_without_push_trigg
         assert "datasportsapi-feature-snapshot-archive" in workflow
         assert "git worktree add" in workflow
         assert 'push origin "HEAD:$ARCHIVE_BRANCH"' in workflow
+        assert 'fetch origin "$ARCHIVE_BRANCH:refs/remotes/origin/$ARCHIVE_BRANCH"' in workflow
         assert "if [ -e \"$target\" ]" in workflow
         assert "GITHUB_RUN_ID" in workflow
         assert "push:" not in workflow
