@@ -50,7 +50,7 @@
       },
       "kickoff_utc_present": 0,
       "kickoff_utc_missing": 253,
-      "timezone_semantics": "Three official-club fixture checks support UTC semantics for those sampled rows; global endpoint timezone contract remains unverified. Original source match_date/time values are preserved and no bulk conversion is made.",
+      "timezone_semantics": "The provider's public developer documentation states an API-wide UTC contract. PR #841 implemented derived UTC normalization for subsequent probes while preserving raw match_date/time. The 27 November artifact predates that code change; its 0/253 kickoff_utc count is provider-native-field coverage, not evidence that the documented UTC contract is absent. Three official-club checks support the interpretation for sampled fixtures; broader empirical checks remain open.",
       "provider_model_predictions_present": 221,
       "provider_model_predictions_used": false,
       "missing_catalogue_targets": [
@@ -111,7 +111,17 @@
           }
         ],
         "limitation": "The three checks support UTC interpretation for the sampled competitions/dates only. They do not establish an API-wide timezone contract; preserve original source values and validate more competitions before bulk UTC conversion."
-      }
+      },
+      "normalization_update": {
+        "api_wide_timezone_contract": "UTC documented in the provider's public developer documentation.",
+        "implementation_pr": 841,
+        "implementation_commit": "94e7208fd424f039157ff2c04eddc4879a580128",
+        "implementation": "The probe derives normalized kickoff_utc from match_date/time under the documented UTC contract, while preserving raw source values and distinguishing provider-native kickoff_utc from the derived field.",
+        "historical_2026_11_27_run": "The original 27 November artifact predates this normalization change; its zero kickoff_utc count refers to provider-native fields in that captured response and is not retroactively rewritten.",
+        "remaining_validation": "Cross-competition empirical checks and invalid/missing time handling remain under review; malformed values are not guessed."
+      },
+      "provider_native_kickoff_utc_present": 0,
+      "provider_native_kickoff_utc_missing": 253
     },
     "provider_comparison": {
       "qualification_run_id": 45939359065,
@@ -201,6 +211,39 @@
       ],
       "current_engine_registry_entry": false,
       "integration_status": "NOT_INTEGRATED"
+    },
+    "fpl_snapshot_comparison": {
+      "audit_file": "data/verification/fpl_availability_two_snapshot_comparison_2026-11-27.json",
+      "documentation": "docs/verification/FPL_AVAILABILITY_TWO_SNAPSHOT_COMPARISON_2026-11-27.md",
+      "workflow_run_id": null,
+      "snapshot_interval_seconds": 86545,
+      "player_records_matched": 674,
+      "player_records_added": 0,
+      "player_records_removed": 0,
+      "teams_in_each_snapshot": 20,
+      "player_records_with_tracked_changes": 6,
+      "status_code_changes": 6,
+      "next_round_chance_changes": 6,
+      "news_timestamp_changes": 3,
+      "season_minutes_changes": 0,
+      "season_starts_changes": 0,
+      "missing_news_timestamps_each_snapshot": 283,
+      "future_news_timestamps_each_snapshot": 0,
+      "validation_errors_each_snapshot": 0,
+      "status_transitions": {
+        "a -> d": 3,
+        "d -> a": 2,
+        "d -> i": 1
+      },
+      "next_round_chance_transitions": {
+        "100 -> 75": 3,
+        "75 -> 100": 2,
+        "75 -> 0": 1
+      },
+      "implementation_pr": 843,
+      "implementation_commit": "4ab5cb0310217529c7033c2c345e8fdbde68312d",
+      "next_natural_run_will_emit_comparison": true,
+      "scope": "Aggregate-only prospective Premier League evidence; no player names/IDs/free-text news, no official injury truth labels, no impact score."
     }
   },
   "layer7": {
@@ -240,7 +283,25 @@
         "conflicts": 1
       },
       "separate_st_pauli_yellow_card_audit": "Match total exact; official team split 4 home/1 away conflicts with provider 3 home/2 away.",
-      "separate_newcastle_fpl_addendum": "Two additional exact match-total checks; not merged into the 40-value denominator."
+      "separate_newcastle_fpl_addendum": "Two additional exact match-total checks; not merged into the 40-value denominator.",
+      "current_consolidated_audit": {
+        "audit_file": "data/verification/datasportsapi_official_statistics_consolidated_2026-11-27.json",
+        "documentation": "docs/verification/DATASPORTSAPI_OFFICIAL_STATISTICS_CONSOLIDATED_2026-11-27.md",
+        "unique_fixtures": 6,
+        "competitions": 6,
+        "comparison_records": 33,
+        "matched_comparison_records": 27,
+        "exact_comparison_records": 26,
+        "rounded_match_comparison_records": 1,
+        "conflicting_comparison_records": 6,
+        "scalar_values_compared": 61,
+        "exact_scalar_values": 50,
+        "rounded_match_scalar_values": 2,
+        "conflicting_scalar_values": 9,
+        "implementation_pr": 842,
+        "implementation_commit": "930723dc7b920aaeebcf129cdfaa423dbf20b664",
+        "acceptance_status": "IN_PROGRESS_BELOW_TEN_FIXTURE_TARGET"
+      }
     },
     "bigballsdata_candidate": {
       "documentation": "https://bigballsdata.com/football-api",
@@ -263,29 +324,36 @@
   },
   "next_natural_runs_utc": [
     {
+      "workflow": "espn-fixture-quarantine.yml",
+      "schedule": "20:30 UTC daily",
+      "next_expected": "2026-11-27T20:30:00Z",
+      "note": "Natural scheduled seven-competition fixture capture; do not manually dispatch for acceptance evidence."
+    },
+    {
+      "workflow": "collect-fpl-availability.yml",
+      "schedule": "23:00 UTC daily",
+      "next_expected": "2026-11-27T23:00:00Z",
+      "note": "After collection, verify and compare the latest two snapshots without extra source calls."
+    },
+    {
       "workflow": "free-tier-provider-qualification.yml",
-      "schedule": "03:17 daily",
+      "schedule": "03:17 UTC daily",
       "next_expected": "2026-11-28T03:17:00Z"
     },
     {
       "workflow": "collect-datasportsapi-feature-snapshots.yml",
-      "schedule": "04:00 daily",
+      "schedule": "04:00 UTC daily",
       "next_expected": "2026-11-28T04:00:00Z"
     },
     {
       "workflow": "collect-datasportsapi-fixture-statistics.yml",
-      "schedule": "04:30 daily",
+      "schedule": "04:30 UTC daily",
       "next_expected": "2026-11-28T04:30:00Z"
     },
     {
       "workflow": "football_charts_fixture_quarantine.yml",
-      "schedule": "06:15 daily",
+      "schedule": "06:15 UTC daily",
       "next_expected": "2026-11-28T06:15:00Z"
-    },
-    {
-      "workflow": "collect-fpl-availability.yml",
-      "schedule": "23:00 daily",
-      "next_expected": "2026-11-27T23:00:00Z"
     }
   ],
   "decisions": {
@@ -297,5 +365,24 @@
     "model_weights_changed": false,
     "missing_values_imputed": false,
     "manual_provider_dispatch_used": false
+  },
+  "review_update": {
+    "updated_at_utc": "2026-11-27T15:30:00Z",
+    "merged_prs": [
+      {
+        "number": 842,
+        "commit": "930723dc7b920aaeebcf129cdfaa423dbf20b664",
+        "scope": "Consolidated Layer 7 official statistics validation; tests and lint passed."
+      },
+      {
+        "number": 843,
+        "commit": "4ab5cb0310217529c7033c2c345e8fdbde68312d",
+        "scope": "Added verified FPL adjacent-snapshot comparison; tests and lint passed."
+      }
+    ],
+    "provider_calls_made_for_update": 0,
+    "source_schedules_changed": false,
+    "model_weights_changed": false,
+    "model_activation_changed": false
   }
 }
