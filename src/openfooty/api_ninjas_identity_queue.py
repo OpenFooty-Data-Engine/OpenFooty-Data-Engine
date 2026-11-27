@@ -46,7 +46,7 @@ def normalize_name(value: object) -> str:
 def _official_sides(label: object) -> tuple[str, str] | None:
     if not isinstance(label, str):
         return None
-    parts = re.split(r"\\s+v(?:s\\.?)?\\s+", label.strip(), maxsplit=1, flags=re.I)
+    parts = re.split(r"\s+v(?:s\.?)?\s+", label.strip(), maxsplit=1, flags=re.I)
     if len(parts) != 2 or not all(part.strip() for part in parts):
         return None
     return parts[0].strip(), parts[1].strip()
