@@ -1,6 +1,8 @@
 name: API Ninjas identity queue results
 
 on:
+  push:
+    branches: [work/api-ninjas-identity-queue-results-2026-11-27]
   pull_request:
     types: [opened, reopened]
     branches: [main]
