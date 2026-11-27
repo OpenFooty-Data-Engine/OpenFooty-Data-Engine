@@ -409,3 +409,16 @@ def test_cc0_quarantined_football_txt_retains_existing_data_but_does_not_collect
     assert operation_is_allowed("openfootball_football_txt", "quarantine_retention", path=controls)
     assert not operation_is_allowed("openfootball_football_txt", "qualification", path=controls)
     assert not operation_is_allowed("openfootball_football_txt", "canonical_ingestion", path=controls)
+
+
+def test_registry_does_not_encode_public_access_as_blanket_permission():
+    from pathlib import Path
+
+    controls = Path(__file__).resolve().parents[1] / "config" / "source_controls.json"
+    text = controls.read_text(encoding="utf-8")
+    assert "Public accessibility = blanket permission" not in text
+    assert "Activity-permission and model_readiness flags are informational, not private-use gates." not in text
+    payload = json.loads(text)
+    for source in payload["sources"].values():
+        assert "quarantine_collection" in source["activity_permissions"]
+        assert "Public accessibility = blanket permission" not in source["approved_use_scope"]
