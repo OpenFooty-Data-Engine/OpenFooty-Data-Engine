@@ -168,24 +168,25 @@ def test_matrix_schema_metadata_and_nested_field_types():
     assert isinstance(matrix["p1_acceptance"], dict)
 
 
-def test_open_matchday_public_access_enables_private_use_and_bounded_network_collection():
+def test_open_matchday_is_held_switch_off_but_retained_public_data_remains_available_offline():
     from openfooty.source_control import operation_is_allowed
 
     controls = load_strict_json(CONTROLS_PATH)
     source = controls["sources"]["open-matchday"]
-    assert source["enabled"] is True
-    assert source["status"] == "TECHNICAL_TEST_ONLY"  # informational lifecycle label
+    assert source["enabled"] is False
+    assert source["status"] == "HELD"
     assert source["activity_permissions"]["technical_evaluation"] is True
     assert source["activity_permissions"]["quarantine_retention"] is True
     assert source["activity_permissions"]["collection_retention"] is True
     assert source["activity_permissions"]["canonical_ingestion"] is True
     assert source["activity_permissions"]["training"] is True
     assert source["activity_permissions"]["prediction"] is True
-    assert operation_is_allowed("open-matchday", "collection", path=CONTROLS_PATH)
-    assert operation_is_allowed("open-matchday", "quarantine_collection", path=CONTROLS_PATH)
+    assert operation_is_allowed("open-matchday", "quarantine_retention", path=CONTROLS_PATH)
     assert operation_is_allowed("open-matchday", "canonical_ingestion", path=CONTROLS_PATH)
     assert operation_is_allowed("open-matchday", "training", path=CONTROLS_PATH)
     assert operation_is_allowed("open-matchday", "prediction", path=CONTROLS_PATH)
+    assert not operation_is_allowed("open-matchday", "collection", path=CONTROLS_PATH)
+    assert not operation_is_allowed("open-matchday", "quarantine_collection", path=CONTROLS_PATH)
     assert not operation_is_allowed("open-matchday", "redistribution", path=CONTROLS_PATH)
     assert not operation_is_allowed("open-matchday", "commercial_use", path=CONTROLS_PATH)
 
