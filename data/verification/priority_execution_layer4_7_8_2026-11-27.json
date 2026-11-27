@@ -324,41 +324,36 @@
   },
   "next_natural_runs_utc": [
     {
+      "workflow": "espn-fixture-quarantine.yml",
+      "schedule": "20:30 UTC daily",
+      "next_expected": "2026-11-27T20:30:00Z",
+      "note": "Natural scheduled seven-competition fixture capture; do not manually dispatch for acceptance evidence."
+    },
+    {
       "workflow": "collect-fpl-availability.yml",
-      "schedule": "23:00 daily",
+      "schedule": "23:00 UTC daily",
       "next_expected": "2026-11-27T23:00:00Z",
-      "note": "The post-collection workflow now verifies and compares the latest two snapshots without extra source calls."
+      "note": "After collection, verify and compare the latest two snapshots without extra source calls."
     },
     {
       "workflow": "free-tier-provider-qualification.yml",
-      "schedule": "03:17 daily",
+      "schedule": "03:17 UTC daily",
       "next_expected": "2026-11-28T03:17:00Z"
     },
     {
       "workflow": "collect-datasportsapi-feature-snapshots.yml",
-      "schedule": "04:00 daily",
+      "schedule": "04:00 UTC daily",
       "next_expected": "2026-11-28T04:00:00Z"
     },
     {
       "workflow": "collect-datasportsapi-fixture-statistics.yml",
-      "schedule": "04:30 daily",
+      "schedule": "04:30 UTC daily",
       "next_expected": "2026-11-28T04:30:00Z"
     },
     {
       "workflow": "football_charts_fixture_quarantine.yml",
-      "schedule": "06:15 daily",
+      "schedule": "06:15 UTC daily",
       "next_expected": "2026-11-28T06:15:00Z"
-    },
-    {
-      "workflow": "collect-fpl-availability.yml",
-      "schedule": "23:00 daily",
-      "next_expected": "2026-11-27T23:00:00Z"
-    },
-    {
-      "workflow": "espn-fixture-quarantine.yml",
-      "schedule": "20:30 daily",
-      "next_expected": "2026-11-27T20:30:00Z",
-      "note": "Natural scheduled seven-competition fixture capture; do not manually dispatch for acceptance evidence."
     }
   ],
   "decisions": {
