@@ -36,7 +36,15 @@
 
 ## DataSportsAPI feature-snapshot pilot
 
-The first run (GitHub Actions run 45954871259) stopped after one HTTP 400 because the collector reversed the numeric league-ID/name mapping. It made no retry and sent no standings or squad requests. The raw error and hash are preserved in artifact 15178242269. PR 796 corrects the mapping and adds a regression test. The corrected run remains capped at 40 calls; combined with the fixture collector's 45-call cap, the conservative local daily budget is 85.
+The first run (45954871259) stopped after one HTTP 400 because the collector reversed the numeric league-ID/name mapping. PR 796 corrected the mapping. The corrected run (45955383797) completed 40 calls: 13 season lookups, 13 standings snapshots and 14 squad snapshots. It observed 403 players, 34 listed injuries (29 out, 5 dayToDay) and one suspension entry. Injury updatedAt ages: 17 within 7 days, 11 within 8–14 days, 3 within 15–30 days and 3 over 30 days. No rate-limit quota headers were returned. The sample is one team per competition, not full squad coverage.
+
+## Official standings validation
+
+The 27 November DataSportsAPI standings snapshot was compared with official tables. Bundesliga matched 18/18 rows and Serie A 20/20 rows exactly across position, played, W/D/L, goals for/against, goal difference and points. LaLiga's current official page matched the top four rows (4/4); a full 20-row page crawled three days earlier also matched but is excluded from the same-day denominator. Same-day total: 42/42 exact, zero conflicts. See DATASPORTSAPI_STANDINGS_OFFICIAL_AUDIT_2026-11-27.md.
+
+## Fixture statistics status
+
+The first statistics workflow downloaded the qualification artifact and selected 11 recent finished fixtures across 11 competitions, but skipped because the collector did not load DATASPORTSAPI_API_KEY from the environment. It sent zero provider requests. PR 800 fixes this and adds an environment-key regression test. No statistics observations are claimed yet.
 
 ## Decisions
 
@@ -48,41 +56,18 @@ The first run (GitHub Actions run 45954871259) stopped after one HTTP 400 becaus
 Machine-readable detail: `data/verification/feature_layers_6_8_coverage_audit_2026-11-27.json`.
 
 
-## Corrected DataSportsAPI current-season snapshots — 27 November 2026
-
-The corrected feature-snapshot run [#45955383797](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/45955383797), artifact `15179070900`, completed within its 40-request cap: 13 season lookups, 13 standings requests and 14 squad requests. All 13 mapped current seasons and 13 standings snapshots were observed. Fourteen squad snapshots returned 403 player records.
-
-### Layer 6 — current standings snapshot
-
-- 282 rows across 13 competitions; provider team IDs and ranks are unique in every snapshot.
-- No missing required standings fields in the retained sample.
-- Played = wins + draws + losses for all 282 rows; goal difference = goals for − goals against for all 282 rows.
-- Two rows have points below the unadjusted 3×wins + draws total; both carry an explicit four-point federation-deduction note. After applying only those source-stated deductions, no unexplained points arithmetic difference remains.
-- These are internal consistency checks, not official standings validation. The provider response did not establish a source-published as-of timestamp in the retained summary; currentness/freshness remains UNKNOWN.
-
-### Layer 8 — current squad/availability snapshot
-
-- Fourteen squads; 403 players; all 403 have a provider player ID and name, with no duplicate player IDs within a squad.
-- Thirty-four players have a provider-listed injury object: 29 `out`, five `dayToDay`. All 34 include `updatedAt`, `since` and `expectedReturn` values.
-- Seventeen of those 34 injury update timestamps were more than seven days old at retrieval; six were more than 14 days old and three more than 30 days old. No universal TTL is assumed, so this is an age distribution, not an automatic stale/fresh decision.
-- One suspension entry includes both `from` and `until` dates.
-- The other 369 players have no injury listed by this source. They are NOT_REPORTED/UNKNOWN, not confirmed AVAILABLE. No player-to-team impact score is produced.
-
-## Layer 7 — corrected raw match-statistics interpretation
+## Layer 7 — corrected DataSportsAPI raw statistics interpretation
 
 The bounded statistics run [#45956895120](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/45956895120), artifact `15178948035`, returned HTTP 200 for all 11 selected fixtures. Its original summary incorrectly reported zero statistic entries because the parser did not traverse the nested `data.periods[].groups[].items[]` response shape. Offline inspection of the retained raw bodies found:
 
 - 1,433 provider-native metric items across 11 fixtures.
 - 50 distinct provider metric keys (52 key/name pairs), with three periods (`all`, `period1`, `period2`) and seven metric groups.
-- 36 metric keys appear in all 11 fixtures; the remaining 14 have partial fixture coverage, which must stay explicit.
+- Metric-key fixture coverage: 36 keys occur in all 11 fixtures; the remaining 14 have partial fixture coverage, which remains explicit.
 - All 1,433 items have both home and away value objects and non-null numeric values in this sample. Display strings, ratio totals, provider keys/names, kinds, direction labels and periods are preserved as source-native fields.
 - This does not validate metric definitions against official match reports or establish that similarly named fields from other providers are comparable.
 
-This PR fixes the nested parser, adds a regression test for value and ratio metrics, and changes the statistics workflow to schedule/manual dispatch only so merging parser code does not trigger another live provider collection. The next natural run is the first acceptance check for the corrected report. The original raw artifact remains immutable.
+PR #803 fixes the nested parser, adds a regression test for value and ratio metrics, and changes the statistics workflow to schedule/manual dispatch only so merging parser code does not trigger another live provider collection. The next natural run is the first acceptance check for the corrected report. The original raw artifact remains immutable.
 
-## Updated Layer 6–8 decision
+## Updated Layer 7 decision
 
-- Layer 6 has current provider standings observations and internal arithmetic/identity checks, but official table reconciliation and source freshness remain open.
-- Layer 7 has a bounded provider statistics sample and a parser correction; official metric-definition/value validation and broader field coverage remain open.
-- Layer 8 has a bounded squad snapshot with explicit provider-listed injury/suspension records, but source freshness, official status corroboration and player-impact validation remain open.
-- All three layers remain NOT_COMPLETE. No model feature, training, prediction or weight change is enabled.
+Layer 7 now has a bounded provider statistics sample and a parser correction in review. Official metric-definition/value validation and broader field-level coverage remain open. No feature activation or prediction use is enabled.
