@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "audit_id": "datasportsapi-al-ahli-al-nassr-official-statistics-2026-11-27",
+  "generated_at_utc": "2026-11-27T13:37:00Z",
+  "decision": "PASS_FOUR_METRIC_FAMILIES_ONLY",
+  "source_artifact": {"workflow_run_id": 45956895120, "artifact_id": 15178948035, "artifact_sha256": "ab82c084cabbb1930b29e19f0c7481c6223fe60c7c3f0ab885357d0b3b7eba"},
+  "fixture": {"competition": "Saudi Pro League", "provider_event_id": "1085943", "home_team": "Al-Ahli", "away_team": "Al-Nassr", "kickoff_utc": "2026-11-20T17:30:00Z", "provider_final_score": [3, 1], "raw_file": "raw/fixture_statistics_1085943.raw", "raw_sha256": "e594a639433747da52448b9e14b933fa545aecbc9241df683f17a6ff43212beb", "provider_retrieved_at_utc": "2026-11-27T07:13:41.750067Z"},
+  "official_source": {"publisher": "Saudi Pro League", "url": "https://www.spl.com.sa/en/match/ed04c47b2d9e4684b1a27de38775df5b/ahl-vs-nas", "source_type": "official_competition_match_page", "retrieved_on_utc_date": "2026-11-27", "publisher_as_of_timestamp": null, "evidence_scope": "Official match page exposes possession, expected goals, big chances, shots on goal, passing accuracy, fouls, yellow cards and red cards."},
+  "field_mappings": [
+    {"provider_key":"ballPossession","provider_name":"Ball possession","official_label":"Possession %","definition":"Team possession percentage; compared as displayed integer percentage.","comparison":"EXACT","official":{"home":48,"away":52},"provider":{"home":48,"away":52}},
+    {"provider_key":"shotsOnGoal","provider_name":"Shots on target","official_label":"Shots on Goal","definition":"Shots on goal; home/away values compared directly.","comparison":"EXACT","official":{"home":7,"away":4},"provider":{"home":7,"away":4}},
+    {"provider_key":"fouls","provider_name":"Fouls","official_label":"Fouls","definition":"Fouls committed; home/away values compared directly.","comparison":"EXACT","official":{"home":17,"away":14},"provider":{"home":17,"away":14}},
+    {"provider_key":"yellowCards","provider_name":"Yellow cards","official_label":"Yellow Cards","definition":"Yellow-card counts; home/away values compared directly.","comparison":"EXACT","official":{"home":6,"away":4},"provider":{"home":6,"away":4}}
+  ],
+  "excluded_fields": [
+    {"provider_key":"expectedGoals","provider":{"home":2.21,"away":2.41},"official":{"home":2.22,"away":2.46},"reason":"Official and provider xG methodologies are not documented as equivalent; do not count as exact matches or conflicts."},
+    {"provider_key":"bigChances","provider":{"home":2,"away":5},"official":{"home":2,"away":5},"reason":"Labels match, but source definitions are not documented sufficiently to establish semantic equivalence; retained as an unscored candidate."},
+    {"provider_key":"accuratePasses","provider":{"home":201,"away":230},"provider_total_passes":{"home":256,"away":283},"official":{"home_accuracy_percent":79,"away_accuracy_percent":83},"reason":"Official page exposes a percentage without its denominator/counting definition; provider values are counts. Derived provider ratios are not compared to the official percentages."},
+    {"provider_key":"totalShots","provider":{"home":11,"away":15},"reason":"No matching total-shots field was exposed in the official page snapshot."},
+    {"provider_key":"cornerKicks","provider":{"home":7,"away":6},"reason":"No matching corners field was exposed in the official page snapshot."},
+    {"provider_key":"saves","provider":{"home":3,"away":4},"reason":"No matching saves field was exposed in the official page snapshot."}
+  ],
+  "summary":{"fixtures_checked":1,"competitions":1,"metric_families_checked":4,"scalar_values_compared":8,"exact_scalar_matches":8,"conflicting_scalar_values":0,"excluded_candidate_metric_families":6},
+  "limitations":["One fixture and four metric families only; this does not certify all provider fields or competitions.","The official page did not expose a precise publisher as-of timestamp.","Only fields with sufficiently comparable definitions were scored.","Big chances, xG, passing accuracy, total shots, corners and saves are not included in the scored denominator for the reasons recorded above.","The provider raw response remains unchanged and quarantined; this audit does not activate canonical ingestion, model features, training or prediction."],
+  "model_readiness":{"canonical_ingestion":false,"analytics_feature_ready":false,"training":false,"prediction":false}
+}
