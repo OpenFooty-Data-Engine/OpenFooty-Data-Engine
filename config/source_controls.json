@@ -1667,7 +1667,7 @@
     "datasportsapi": {
       "enabled": true,
       "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
-      "notes": "Free-tier qualification only. 100 requests/day and 10/minute are enforced with a 45-request local cap and 6.1-second spacing. Upcoming fixtures are probed through the UTC date summary endpoint. Keep observations quarantined until target coverage, identities, timestamps, lifecycle, pagination and independent official reconciliation pass.",
+      "notes": "Free-tier fixture qualification plus bounded feature snapshots. The fixture collector remains capped at 45 requests/day; the feature snapshot pilot is capped at 40, for a combined conservative local budget of 85/day. Current first-party limits documentation states 1,000 requests/day on Free; earlier internal notes cited 100/day, so retain the conservative 85/day budget until response headers confirm the account quota. Maximum 10 requests/minute with 6.1-second spacing; no retries on 401/403/429.",
       "status": "QUARANTINE_ONLY",
       "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. Source switches gate new network retrieval; quality/readiness gates remain separate. Do not bypass technical access controls. Public redistribution and commercial use remain separate.",
       "source_register": {
@@ -1678,19 +1678,33 @@
           "fixtures",
           "kickoff_timestamps",
           "match_status",
-          "results"
+          "results",
+          "standings",
+          "team_statistics",
+          "match_statistics",
+          "team_squads",
+          "current_player_injury_status",
+          "suspensions",
+          "lineups"
         ],
         "competitions_covered": [
           "OpenFooty 2026/27 target competition inventory; actual access to be measured"
         ],
         "access_method": "Owner-supplied free-tier API credential stored only as a GitHub Actions secret; bounded read-only qualification probe.",
         "public_access_evidence": [
-          "https://datasportsapi.com/docs/fixtures/list/"
+          "https://datasportsapi.com/docs/fixtures/list/",
+          "https://datasportsapi.com/docs/leagues/seasons/",
+          "https://datasportsapi.com/docs/leagues/standings/",
+          "https://datasportsapi.com/docs/teams/squad/",
+          "https://datasportsapi.com/docs/teams/statistics/",
+          "https://datasportsapi.com/docs/fixtures/statistics/",
+          "https://datasportsapi.com/docs/fixtures/lineups/",
+          "https://datasportsapi.com/docs/limits/"
         ],
         "retrieval_date": null,
         "reviewer": null,
         "review_date": "2026-11-26",
-        "next_review_trigger": "Inspect raw qualification artifacts, quota headers, target competition mapping, fixture volume, native IDs, UTC timestamps, lifecycle states and official schedule/result reconciliation before any source promotion.",
+        "next_review_trigger": "Inspect raw fixture, standings and squad artifacts; verify current season IDs, standings source/overall/group metadata, injury/suspension fields, rate-limit headers, target coverage and official reconciliation. Do not infer fitness from null injury fields or promote sources from collection success.",
         "raw_evidence_location": null,
         "retrieval_timestamp_utc": null,
         "payload_sha256": null
