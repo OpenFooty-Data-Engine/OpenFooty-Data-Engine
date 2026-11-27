@@ -53,4 +53,4 @@ def test_public_accessibility_blanket_private_use_is_not_a_quality_gate():
     assert controls["require_activity_specific_rights_for_collection"] is False
     assert controls["require_downstream_use_approval_for_model_features"] is False
     assert "Public accessibility supplies blanket permission" in spec["gates"]["private_use_permission"]
-    assert "record-level" in spec["gates"]["model_feature_use"]
+    assert "record-level" in spec["gates"]["model_feature_use"].lower()
