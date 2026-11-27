@@ -210,3 +210,44 @@ No canonical source promotion, feature activation, training, prediction or model
 - Official UTC kickoff was not verified for every league source; this is a score-validation sample, not full schedule validation.
 
 The source capability matrix now records this sample separately for each provider. Both remain quarantined; the per-record/per-match upstream lineage and provider independence gates remain unresolved. The earlier football-data.org 30/30 sample remains separate.
+
+
+---
+
+## Superseding execution checkpoint — 27 November 2026, 11:46 UTC
+
+This checkpoint supersedes the earlier status statements above where they say the DataSportsAPI/Highlightly official result sample is still below 30, or omit the later Layer 6 and reliability merges.
+
+### Completed since the 10:35 UTC checkpoint
+
+- **Provider score validation — PRs #822 and #823 merged.** A 30-fixture official sample across Premier League, Bundesliga, Serie B, La Liga and Scottish Premiership produced 30/30 exact score matches for DataSportsAPI and 30/30 for Highlightly, with explicit final lifecycle states in the selected observations. This is a bounded sample, not full-season accuracy or upstream-independence proof. The earlier nine-competition sample remains a separate audit; do not add sample denominators without checking overlap.
+- **Standings — PRs #824, #825 and #826 merged.** Serie B: 20/20 rows and 180/180 field values exact against Lega B. Serie A: 20/20 and 180/180 exact against the official Italian-language Lega Serie A table; differing English-language variants are recorded separately. LALIGA EA SPORTS: 20/20 and 180/180 exact against the official Spanish-language main table; differing locale/parameter variants remain visible. These official pages do not expose exact as-of timestamps, so these are full-table comparisons, not timestamp-locked currentness certification.
+- **ESPN reliability — PR #798 merged** as `1078b3d3d80316b7880726d34299acf69cc779d5`. It adds scope-safe snapshot diffs, duplicate-ID/natural-key guards, attempt-suffixed previous-artifact discovery and append-only natural-run diagnostics publication. Its test/lint workflow passed. Open-Matchday remains retrieval-switch OFF; historical evidence is retained.
+
+### 27 November provider qualification run — verified artifact
+
+Natural scheduled run [#45939359065](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/45939359065), artifact `15172465291`, generated 04:25:44 UTC:
+
+| Provider | Requests | Records | Upcoming target observations | Pagination / stop |
+|---|---:|---:|---:|---|
+| DataSportsAPI | 45 | 8,274 | 64 | Local request cap; 28 Nov incomplete |
+| Highlightly | 40 | 3,650 | 150 | HTTP 429 stop without retry; 22 Nov incomplete |
+| football-data.org | 3 | 189 | 90 | No truncation reported |
+
+- 304 upcoming target observations are provider observations, not unique fixtures.
+- Strict upcoming reconciliation: 277 identity/time groups; 25 cross-provider groups; 252 source-only groups; zero exact kickoff-conflict groups.
+- Target recent rows: DataSportsAPI 75 (66 explicitly finished with scores; nine postponed), Highlightly 105 explicitly finished with scores, football-data.org 99 `FINISHED`.
+- These observations remain quarantined. No source promotion, canonical ingestion or model activation follows from the run.
+- The 27 November run predates the date-balanced pagination correction in PR #791. The first acceptance test is the **28 November natural scheduled run**; do not manually dispatch or exceed request budgets.
+
+### Revised immediate execution order
+
+1. **28 November natural-run acceptance:** verify date-balanced allocation, recent/upcoming request split, unqueried dates, pagination completion, raw hashes, lifecycle evidence and diagnostics publication. No manual provider dispatch.
+2. **Layer 7 official statistics validation:** expand beyond three fixtures/three competitions and 40 scalar comparisons (34 matches, six conflicts). Preserve metric-definition differences; do not treat xG values as equivalent without methodology evidence. Adjudicate the six Napoli–Torino conflicts only where official/provider definitions and time scope are demonstrably comparable.
+3. **Layer 6 remaining standings:** expand official comparisons beyond the current samples; obtain timestamped evidence for the three LaLiga Hypermotion conflicts. Keep full-table, partial-table, same-day and undated comparisons in separate denominators.
+4. **Layer 8 repeated availability:** collect repeated timestamped squad/availability snapshots through the existing scheduled workflow; corroborate only with official pre-kickoff evidence. Missing injury objects remain unknown, and stale records remain stale. No player-impact score yet.
+5. **20-competition feature matrix:** distinguish configured, observed, identity-valid, time-valid, officially checked and field-complete coverage. Never substitute provider row counts for reconciled fixtures.
+6. **Lineage and independence:** per-record/per-field upstream lineage remains unestablished for the three providers. Do not count cross-provider agreement as independent upstream corroboration.
+7. **Prediction gate:** preserve the agreed weights and 10-match latest-five 60% / preceding-five 40% split. No imputation, silent history extension, missing-component renormalization, training or prediction until the selected stored future fixture has a fully qualified feature record and chronological evaluation evidence.
+
+No source promotion, canonical ingestion, feature activation, training, prediction or model-weight change is authorized by this checkpoint.
