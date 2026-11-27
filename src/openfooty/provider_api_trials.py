@@ -116,8 +116,19 @@ class _JSONClient:
                 body = response.read()
                 status = getattr(response, "status", 200)
         except HTTPError as exc:
-            # Never retry 401/403/429; stop and expose the provider response.
-            detail = exc.read().decode("utf-8", errors="replace")[:500]
+            # Preserve a hash and status for failed HTTP responses; never retry.
+            error_body = exc.read()
+            self.evidence.append(RequestEvidence(
+                provider=self.provider,
+                url=url,
+                retrieved_at_epoch=time.time(),
+                http_status=int(exc.code),
+                response_sha256=hashlib.sha256(error_body).hexdigest(),
+                response_bytes=len(error_body),
+                request_number=request_number,
+                remaining_budget=remaining,
+            ))
+            detail = error_body.decode("utf-8", errors="replace")[:500]
             raise ProviderAPIError(
                 self.provider,
                 f"HTTP {exc.code}; request stopped without retry. {detail}",
@@ -166,17 +177,23 @@ class APINinjasClient(_JSONClient):
     def _headers(self) -> dict[str, str]:
         return {"X-Api-Key": self.api_key, "Accept": "application/json"}
 
+    def _checked(self, endpoint: str, params: Mapping[str, Any]) -> Any:
+        payload = self._request(endpoint, params)
+        if isinstance(payload, dict) and payload.get("error"):
+            raise ProviderAPIError(self.provider, str(payload["error"]))
+        return payload
+
     def matches(self, **params: Any) -> Any:
-        return self._request("soccermatches", params)
+        return self._checked("soccermatches", params)
 
     def standings(self, **params: Any) -> Any:
-        return self._request("soccerstandings", params)
+        return self._checked("soccerstandings", params)
 
     def clubs(self, **params: Any) -> Any:
-        return self._request("soccerclubs", params)
+        return self._checked("soccerclubs", params)
 
     def players(self, **params: Any) -> Any:
-        return self._request("soccerplayers", params)
+        return self._checked("soccerplayers", params)
 
 
 class APIFootballClient(_JSONClient):
