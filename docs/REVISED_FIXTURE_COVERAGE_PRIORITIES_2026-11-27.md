@@ -261,3 +261,8 @@ A bounded official Premier League Matchweek 11 table excerpt exposes positions 1
 ## Superseding Layer 6 Premier League evidence — 27 November 2026
 
 The initial top-11 Premier League standings check has been expanded using the same official Matchweek 11 reporting page, which exposes all 20 rows. The DataSportsAPI table matches 20/20 positions and 80/80 values across position, played, goal difference and points. The official page does not expose an exact as-of timestamp, and W/D/L and GF/GA were not visible in the excerpt. This is a full-table field-limited comparison, not a timestamp-locked certification. See [full audit](verification/DATASPORTSAPI_PREMIER_LEAGUE_STANDINGS_FULL_2026-11-27.md).
+
+
+## Layer 7 addendum — official FPL match totals, 27 November 2026
+
+The official Fantasy Premier League match-detail page independently cross-checks two additional Newcastle United–Arsenal match totals against DataSportsAPI: six yellow cards and three goalkeeper saves. These are total-only comparisons; home/away allocation is not inferred from the player list. The addendum remains separate from the prior scalar denominator until a consolidated de-duplicated audit is prepared. See [audit](verification/DATASPORTSAPI_NEWCASTLE_ARSENAL_FPL_STATISTICS_ADDENDUM_2026-11-27.md).

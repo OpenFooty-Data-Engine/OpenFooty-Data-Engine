@@ -128,3 +128,8 @@ The official Premier League Matchweek 11 reporting page exposes the top eleven r
 ## Superseding Premier League standings comparison — full table, 27 November 2026
 
 The official Premier League Matchweek 11 reporting excerpt exposes all 20 rows. DataSportsAPI matches all 20 positions and 80 scalar values across position, played, goal difference and points. This supersedes the earlier top-11/44-value partial comparison, while retaining that earlier audit as a historical first pass. The official page does not expose a precise as-of timestamp and does not show W/D/L or GF/GA in the excerpt. See [full-table audit](verification/DATASPORTSAPI_PREMIER_LEAGUE_STANDINGS_FULL_2026-11-27.md) and [machine-readable evidence](../data/verification/datasportsapi_premier_league_standings_official_full_2026-11-27.json).
+
+
+## Official FPL statistics addendum — Newcastle United 2–2 Arsenal, 27 November 2026
+
+The official Fantasy Premier League match-detail page provides two additional match-total checks against the retained DataSportsAPI response: yellow cards 6/6 and saves 3/3. The source lists player-level events, so the comparison intentionally uses match totals only and does not infer home/away allocation. This is one fixture and two extra metric families, not a competition expansion; it remains separate from the existing aggregate scalar denominator pending a consolidated de-duplicated audit. See [addendum](verification/DATASPORTSAPI_NEWCASTLE_ARSENAL_FPL_STATISTICS_ADDENDUM_2026-11-27.md) and [machine-readable evidence](../data/verification/datasportsapi_newcastle_arsenal_fpl_statistics_addendum_2026-11-27.json).
