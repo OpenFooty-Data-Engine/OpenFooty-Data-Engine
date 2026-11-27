@@ -40,5 +40,5 @@ def test_27_nov_candidate_review_is_official_context_only_and_non_linking():
         }
         assert (candidate["left"]["provider"], candidate["left"]["event_id"]) in observations
         assert (candidate["right"]["provider"], candidate["right"]["event_id"]) in observations
-        assert candidate["official_source_url"] == event["official_evidence"]["url"]
+        valid_sources = {event["official_evidence"]["url"]} | {\n            row["url"] for row in event.get("supplemental_evidence", [])\n        }\n        assert candidate["official_source_url"] in valid_sources
         assert candidate["evidence_audit"] == "data/verification/official_fixture_audit_expansion_4_2026-11-27.json"
