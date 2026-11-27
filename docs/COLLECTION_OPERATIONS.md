@@ -1,19 +1,19 @@
 # Collection Operations
 
-## Current source and schedule decision — 25 November 2026
+## Current source and schedule decision — 27 November 2026
 
 - OpenLigaDB is **retired for new collection**. The source switch is OFF. Both the combined collector and the dedicated OpenLigaDB workflow must skip all new OpenLigaDB requests. Preserve the existing provider observations, hashes and correction overlays unchanged.
-- ESPN's separate daily quarantine workflow is scheduled at `40 22 * * *` UTC (01:40 EAT). Its adapter now covers five qualified competitions. Inspect the natural artifact; do not manually dispatch or use an empty/partial run as proof of coverage.
+- ESPN's separate daily quarantine workflow is scheduled at `30 20 * * *` UTC (23:30 EAT). Its seven-competition adapter is capped at 49 requests per seven-day window under the 50-request ceiling. Inspect only natural artifacts; do not manually dispatch or use an empty/partial run as proof of coverage.
 - The combined daily workflow still collects OpenFootball and builds the coverage/run reports. Other narrow Saudi quarantine collectors retain their individual source gates and must be assessed on freshness and status quality.
-- On 24 November, GitHub delivered the five scheduled collection workflows 46–52 minutes after the intended 01:40 EAT time. On 25 November, the scheduled start has passed but the expected delivery window has not yet elapsed at the time of this checkpoint. Do not declare a missed run until the delay window has passed and the actual run history is inspected.
-- Daily collection and the authoritative test/lint gate are being migrated to CircleCI to reduce GitHub-hosted Actions minute consumption. Do not disable the GitHub schedules until CircleCI's real scheduled run, source artifacts and report publication have been verified. See [Issue #654](https://github.com/jacksonader003-ship-it/OpenFooty-Data-Engine/issues/654).
+- The combined daily collection is scheduled at 22:40 UTC / 01:40 EAT. Inspect it 46–52 minutes after the scheduled start; do not declare a missed run without checking the actual run history. If the private run list is inaccessible, report the run as unverified. Never manually dispatch or rerun it for acceptance evidence.
+- Blacksmith managed GitHub Actions runners are the selected CI path. The actual runner has been observed on a natural ESPN job; the Free quota balance still requires dashboard confirmation. Keep GitHub fallbacks and all schedules until natural collection and durable diagnostics are verified. CircleCI configuration remains inert and is not the migration target.
 
 ## Scheduled collection
 
 GitHub Actions workflow: `.github/workflows/collect-football-data.yml`
 
 - All scheduled collection and source-retrieval jobs are aligned to **01:40 East Africa Time (EAT, UTC+3)**. GitHub Actions cron is expressed in UTC, so the daily schedule is `40 22 * * *` (22:40 UTC on the previous calendar day).
-- The two weekly Open-matchday captures remain Monday and Thursday EAT; their UTC cron days are Sunday and Wednesday.
+- Open-matchday's existing Monday/Thursday schedule entries remain gated by its owner-directed HELD/OFF source switch. They must skip before any fixture CSV request; do not dispatch them.
 - The Football.TXT candidate capture and Wyscout metadata audit remain Monday EAT; the OpenLigaDB collector and qualification probe are now manual-only and source-switch gated (switch OFF).
 - GitHub may delay scheduled workflow delivery; the configured cron time is not proof that a run started or completed.
 - Uses the configured OpenFootball 2026/27 candidate catalogue.
@@ -25,8 +25,8 @@ GitHub Actions workflow: `.github/workflows/collect-football-data.yml`
 - Uploads the normalized CSV files and `collection_audit.json` as a workflow artifact retained for 90 days.
 - Runs an integrity audit for expected fixture counts, duplicate identifiers, fixture/team/result relationships, derived-stat consistency, required provenance, and timezone preservation. The collector exits unsuccessfully when audit errors are detected.
 - The freshness audit reports the latest completed-result date and past-dated fixtures without results per competition. It emits a warning when the latest result is more than 21 days old; this warning does not fail collection, but it prevents source promotion to `validated` or `active` without review.
-- Uses a concurrency group so scheduled and manually triggered runs do not overlap.
-- CI also performs a live OpenFootball source smoke test after unit tests and lint pass; the smoke-test CSV files and audit report are uploaded as a 90-day artifact.
+- Uses a concurrency group so scheduled and manually triggered runs do not overlap. The daily natural schedule remains 22:40 UTC / 01:40 EAT; the ESPN quarantine workflow has its own 20:30 UTC / 23:30 EAT schedule.
+- CI also performs a live OpenFootball source smoke test after unit tests and lint pass; the smoke-test CSV files and audit report are uploaded as a 90-day artifact. Fork PRs stay on GitHub-hosted `ubuntu-latest`; same-repository test/lint jobs use the configured `OPENFOOTY_RUNNER_LABELS` runner when available.
 
 ## First combined collection run — 2026-11-17
 
