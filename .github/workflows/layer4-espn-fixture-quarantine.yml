@@ -16,7 +16,7 @@ on:
         type: string
 
 permissions:
-  contents: read
+  contents: write
   actions: read
 
 jobs:
@@ -67,6 +67,7 @@ jobs:
           python -m openfooty.adapters.espn "${ARGS[@]}"
 
       - name: Build GitHub-readable ESPN run report
+        id: report
         if: always() && steps.collect.outcome == 'success'
         env:
           COMMIT_SHA: ${{ github.sha }}
@@ -145,6 +146,49 @@ jobs:
               handle.write(summary)
           print(json.dumps(metadata, indent=2))
           PY
+
+      - name: Publish append-only ESPN diagnostics to diagnostics-reports
+        if: always() && github.event_name == 'schedule' && github.ref == 'refs/heads/main' && steps.collect.outcome == 'success' && steps.report.outcome == 'success'
+        run: |
+          set -euo pipefail
+          report_date="$(python -c 'import json, datetime; value=json.load(open("data/quarantine/espn/espn_fixtures.json", encoding="utf-8"))["generated_at_utc"]; print(datetime.datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(datetime.timezone.utc).strftime("%Y/%m/%d"))')"
+          report_dir="diagnostics/espn/runs/$report_date"
+          report_stem="run_${GITHUB_RUN_ID}_attempt_${GITHUB_RUN_ATTEMPT}"
+          temp_dir="$(mktemp -d)"
+          cp data/quarantine/espn/espn_fixtures.json "$temp_dir/$report_stem.json"
+          cp data/quarantine/espn/espn_fixtures.md "$temp_dir/$report_stem.md"
+          cp data/quarantine/espn/espn_workflow_run.json "$temp_dir/$report_stem.meta.json"
+          set +e
+          git ls-remote --exit-code --heads origin diagnostics-reports >/dev/null
+          branch_status=$?
+          set -e
+          if [ "$branch_status" -eq 0 ]; then
+            git fetch origin diagnostics-reports
+            git checkout --force -B diagnostics-reports origin/diagnostics-reports
+          elif [ "$branch_status" -eq 2 ]; then
+            git checkout --orphan diagnostics-reports
+            git rm -rf . >/dev/null 2>&1 || true
+          else
+            echo "Unable to inspect diagnostics-reports branch (git ls-remote exit $branch_status)." >&2
+            exit "$branch_status"
+          fi
+          mkdir -p "$report_dir"
+          test ! -e "$report_dir/$report_stem.json"
+          test ! -e "$report_dir/$report_stem.md"
+          test ! -e "$report_dir/$report_stem.meta.json"
+          cp "$temp_dir/$report_stem.json" "$report_dir/"
+          cp "$temp_dir/$report_stem.md" "$report_dir/"
+          cp "$temp_dir/$report_stem.meta.json" "$report_dir/"
+          git add -- "$report_dir/$report_stem.json" "$report_dir/$report_stem.md" "$report_dir/$report_stem.meta.json"
+          if git diff --cached --quiet; then
+            echo "No new ESPN diagnostics files to publish."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "diagnostics: publish ESPN quarantine run $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT [skip ci]"
+          git push origin diagnostics-reports
+          echo "Published append-only ESPN diagnostics to $report_dir/$report_stem.*" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload ESPN quarantine evidence and run report
         if: always()
