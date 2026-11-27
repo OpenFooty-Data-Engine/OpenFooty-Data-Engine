@@ -168,26 +168,27 @@ def test_matrix_schema_metadata_and_nested_field_types():
     assert isinstance(matrix["p1_acceptance"], dict)
 
 
-def test_open_matchday_public_access_enables_private_use_and_bounded_network_collection():
-    from openfooty.source_control import operation_is_allowed
+def test_open_matchday_is_held_and_source_switch_blocks_new_collection():
+    from openfooty.source_control import (
+        SourceControlError,
+        operation_is_allowed,
+        require_source_operation,
+        source_status,
+    )
 
     controls = load_strict_json(CONTROLS_PATH)
     source = controls["sources"]["open-matchday"]
-    assert source["enabled"] is True
-    assert source["status"] == "TECHNICAL_TEST_ONLY"  # informational lifecycle label
-    assert source["activity_permissions"]["technical_evaluation"] is True
+    assert source["enabled"] is False
+    assert source["status"] == "HELD"
     assert source["activity_permissions"]["quarantine_retention"] is True
-    assert source["activity_permissions"]["collection_retention"] is True
-    assert source["activity_permissions"]["canonical_ingestion"] is True
     assert source["activity_permissions"]["training"] is True
-    assert source["activity_permissions"]["prediction"] is True
-    assert operation_is_allowed("open-matchday", "collection", path=CONTROLS_PATH)
-    assert operation_is_allowed("open-matchday", "quarantine_collection", path=CONTROLS_PATH)
-    assert operation_is_allowed("open-matchday", "canonical_ingestion", path=CONTROLS_PATH)
-    assert operation_is_allowed("open-matchday", "training", path=CONTROLS_PATH)
-    assert operation_is_allowed("open-matchday", "prediction", path=CONTROLS_PATH)
-    assert not operation_is_allowed("open-matchday", "redistribution", path=CONTROLS_PATH)
-    assert not operation_is_allowed("open-matchday", "commercial_use", path=CONTROLS_PATH)
+    assert operation_is_allowed("open-matchday", "quarantine_retention", path=CONTROLS_PATH)
+    assert not operation_is_allowed("open-matchday", "quarantine_collection", path=CONTROLS_PATH)
+    assert not operation_is_allowed("open-matchday", "collection", path=CONTROLS_PATH)
+    assert source_status("open-matchday", path=CONTROLS_PATH)["enabled"] is False
+    with pytest.raises(SourceControlError, match="source switch is OFF"):
+        require_source_operation("open-matchday", "quarantine_collection", path=CONTROLS_PATH)
+
 
 
 def test_held_and_discovered_sources_are_not_model_use_eligible():
