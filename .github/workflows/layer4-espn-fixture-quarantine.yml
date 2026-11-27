@@ -43,7 +43,15 @@ jobs:
           mkdir -p data/quarantine/espn/previous
           PREVIOUS_RUN_ID="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/layer4-espn-fixture-quarantine.yml/runs?branch=main&status=success&per_page=10" --jq '.workflow_runs[0].id // empty')"
           if [ -n "$PREVIOUS_RUN_ID" ]; then
-            gh run download "$PREVIOUS_RUN_ID" --name "espn-layer4-fixtures-$PREVIOUS_RUN_ID" --dir data/quarantine/espn/previous || true
+            PREVIOUS_ARTIFACT_NAME="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$PREVIOUS_RUN_ID/artifacts?per_page=100" --jq '[.artifacts[] | select(.expired == false) | select(.name | startswith("espn-layer4-fixtures-"))] | sort_by(.created_at) | reverse | .[0].name // empty')"
+            if [ -n "$PREVIOUS_ARTIFACT_NAME" ]; then
+              echo "Restoring previous successful ESPN snapshot from run $PREVIOUS_RUN_ID artifact $PREVIOUS_ARTIFACT_NAME"
+              gh run download "$PREVIOUS_RUN_ID" --name "$PREVIOUS_ARTIFACT_NAME" --dir data/quarantine/espn/previous
+            else
+              echo "No unexpired ESPN fixture artifact found in previous successful run $PREVIOUS_RUN_ID; current run will establish a baseline."
+            fi
+          else
+            echo "No previous successful ESPN run found; current run will establish a baseline."
           fi
 
       - name: Collect qualified ESPN fixtures to quarantine
@@ -81,14 +89,17 @@ jobs:
           COLLECT_OUTCOME: ${{ steps.collect.outcome }}
         run: |
           python - <<'PY'
+          import hashlib
           import json
           import os
           import platform
           from pathlib import Path
 
           report_path = Path("data/quarantine/espn/espn_fixtures.json")
-          report = json.loads(report_path.read_text(encoding="utf-8"))
+          report_bytes = report_path.read_bytes()
+          report = json.loads(report_bytes.decode("utf-8"))
           diff = report.get("snapshot_diff") or {}
+          report_sha256 = hashlib.sha256(report_bytes).hexdigest()
           metadata = {
               "schema_version": 1,
               "workflow": os.environ.get("GITHUB_WORKFLOW"),
@@ -109,6 +120,24 @@ jobs:
                   and os.environ["COLLECT_OUTCOME"] == "success"
               ),
               "report_file": "espn_fixtures.json",
+              "fixture_report_sha256": report_sha256,
+              "season": report.get("season"),
+              "competition_slugs": report.get("competition_slugs", []),
+              "competition_count": report.get("competition_count"),
+              "request_count": report.get("request_count"),
+              "fixture_count": report.get("fixture_count"),
+              "unique_source_event_ids": report.get("unique_source_event_ids"),
+              "duplicate_source_event_id_count": report.get("duplicate_source_event_id_count"),
+              "duplicate_natural_key_count": report.get("duplicate_natural_key_count"),
+              "status_counts": report.get("status_counts", {}),
+              "snapshot_baseline": diff.get("baseline"),
+              "snapshot_diff_counts": diff.get("counts"),
+              "snapshot_diff_reason": diff.get("reason"),
+              "raw_payloads_retained": report.get("raw_payloads_retained", False),
+              "storage_boundary": report.get("storage_boundary"),
+              "canonical_ingestion": report.get("canonical_ingestion"),
+              "training_use": report.get("training_use"),
+              "prediction_use": report.get("prediction_use"),
               "generated_at_utc": report.get("generated_at_utc"),
           }
           output_dir = report_path.parent
@@ -131,8 +160,13 @@ jobs:
               f"- Requests: {report.get('request_count')}",
               f"- Fixtures: {report.get('fixture_count')}",
               f"- Unique provider event IDs: {report.get('unique_source_event_ids')}",
+              f"- Duplicate provider event IDs: {report.get('duplicate_source_event_id_count')}",
+              f"- Duplicate natural keys: {report.get('duplicate_natural_key_count')}",
               f"- Snapshot baseline: `{diff.get('baseline')}`",
-              f"- Snapshot changes: `{json.dumps(diff.get('counts', {}), sort_keys=True)}`",
+              f"- Snapshot note: `{diff.get('reason') or 'Same-scope snapshot comparison.'}`",
+              f"- Snapshot changes: `{json.dumps(diff.get('counts') or {}, sort_keys=True)}`",
+              f"- Raw provider response bodies retained: `{report.get('raw_payloads_retained', False)}`",
+              f"- Fixture report SHA-256: `{report_sha256}`",
               f"- Status counts: `{json.dumps(report.get('status_counts', {}), sort_keys=True)}`",
               "- Storage boundary: `quarantine_only`",
               "- Canonical ingestion, training and prediction use: **false**",
