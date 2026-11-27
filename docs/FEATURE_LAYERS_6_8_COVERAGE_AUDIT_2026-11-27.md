@@ -86,3 +86,15 @@ A further 52 DataSportsAPI standings rows were compared against official DFL/Bun
 ## Additional SPFL and Saudi standings checks — 27 November 2026
 
 A further 18 standings rows were compared against official sources: Scottish Premiership 12/12 exact for position, played, goal difference and points; Saudi Pro League top six 6/6 exact for position, points, played, W/D/L and goal difference. The SPFL page explicitly says it was updated 25 November 2026 at 21:51 UTC, so this is a recent pre-snapshot comparison rather than a timestamp-locked same-day check. The Saudi page did not expose an as-of timestamp and only six of 18 teams were visible. See [the audit](../data/verification/datasportsapi_standings_official_expansion_2_2026-11-27.json).
+
+
+## Superseding Layer 7 raw-coverage and official-comparison update — 27 November 2026
+
+The prior raw coverage note is now superseded by the machine-readable raw audit and the two official comparison audits:
+
+- The 11 raw DataSportsAPI response bodies contain 1,433 metric items across 50 unique source-native keys. Each fixture has 21 groups (seven per period) and periods `all`, `period1`, and `period2`. All 11 raw body hashes match the manifest; all 1,433 items have non-null home and away numeric values.
+- PR [#814](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/814) records the per-fixture and per-field coverage, preserving the old report's zero-entry summary as historical evidence rather than overwriting it. See [raw coverage audit](../data/verification/datasportsapi_statistics_raw_coverage_2026-11-27.json).
+- PR [#815](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/815) adds official match-statistics comparisons for Real Madrid–Celta (LALIGA) and Napoli–Torino (Lega Serie A). LALIGA: 12/12 scalar values match across six fields, including documented whole-percent possession rounding. Serie A: 8/14 scalar values match; six conflicts remain in possession, xG and total shots. See [official comparison expansion](../data/verification/datasportsapi_official_match_statistics_expansion_2026-11-27.json).
+- Combined with Newcastle United–Arsenal's earlier 12/12 scalar check, the sample now covers three fixtures and three competitions, with 34/40 scalar values matching and six conflicts.
+
+The corrected parser is merged in PR [#804](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/804). The raw response artifact is immutable; corrected parsing and comparisons are overlays. Layer 7 remains **partial** because the sample is small and several provider/official differences remain. No model feature is prediction-ready solely because it is present in a raw response.

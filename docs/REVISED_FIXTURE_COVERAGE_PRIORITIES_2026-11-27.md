@@ -137,3 +137,30 @@ This expands Layer 6 evidence beyond the 42 same-day official comparisons record
 ## Additional standings validation update — 27 November 2026, 10:45 UTC
 
 Merged evidence PR [#812](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/812) adds 18/18 exact sampled rows across two more competitions: Scottish Premiership 12/12 for position/played/GD/points and Saudi Pro League top six 6/6 for position/points/played/W-D-L/GD. The SPFL table was explicitly updated 25 November 21:51 UTC, so it is a recent pre-snapshot comparison, not same-day timestamp-locked. The Saudi page's as-of time is unknown and only six of 18 teams were exposed. Keep these denominators separate from timestamp-locked audits.
+
+
+## Superseding Layer 6–7 execution update — 27 November 2026, 10:25 UTC
+
+### Layer 6 — standings
+
+- PR [#812](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/812) is merged: 18/18 sampled rows exact across Scottish Premiership (12/12 for position/played/GD/points) and Saudi Pro League (6/6 for position/points/played/W-D-L/GD).
+- The SPFL official table was updated 25 November 21:51 UTC; this is recent but not same-day timestamp-locked. The Saudi official page exposes only six of 18 teams and no as-of timestamp.
+- Keep this separate from the 42/42 same-day comparisons and the 49/52 additional comparisons with unexposed official as-of timestamps. The three LaLiga Hypermotion conflicts remain unresolved.
+
+### Layer 7 — raw field coverage and official comparisons
+
+- PR [#814](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/814) is merged. Re-parsing the 11 retained raw responses yields 1,433 metric items, 50 source-native keys, 21 groups per fixture across three periods, and 11/11 verified raw SHA-256 hashes. Each item has non-null home and away values in this bounded sample. The old report's zero-entry summary is retained as historical evidence; the new audit is a separate correction/accounting overlay.
+- PR [#815](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/815) is merged. Two additional official match-statistics checks cover LALIGA Real Madrid–Celta (12/12 scalar values match across six metric families, with explicit rounding for possession) and Lega Serie A Napoli–Torino (8/14 match; six conflicts in possession, xG and total shots).
+- Including the earlier Newcastle–Arsenal check, the current official sample is three fixtures across three competitions: 40 scalar comparisons, 34 matching and six conflicting. Conflicts remain visible; no provider values were overwritten.
+- Raw field presence is not the same as metric accuracy or prediction readiness. Layer 7 remains partial.
+
+### Immediate next priorities
+
+1. Inspect the next natural 28 November date-balanced provider qualification run. Verify per-date allocation, pagination completeness, unqueried dates, recent/upcoming split, raw hashes and lifecycle values. Do not manually dispatch to accelerate evidence.
+2. Expand official match-statistics validation across more competitions and metric families; adjudicate the six Serie A conflicts only with documented metric-definition/source evidence.
+3. Obtain timestamped official evidence for the three LaLiga Hypermotion standings conflicts and expand the remaining current-season tables.
+4. Build repeated player-availability timelines; retain unknowns as unknown and validate only with timestamped pre-kickoff official evidence.
+5. Refresh the 20-competition feature matrix with separate denominators for configured, observed, identity-valid, time-valid, official-verified and field-complete records.
+6. Keep upstream lineage and provider independence separate from score/metric agreement. Preserve all agreed model weights and the 10-match 60/40 form split; prediction remains gated.
+
+No canonical source promotion, feature activation, training, prediction or model-weight change follows from these audits.
