@@ -37,7 +37,12 @@ The 27 November scheduled probe completed all 15 no-key league requests successf
 
 The next-seven-date distribution was 13, 53, 40, 7, 1, 16 and 4 fixtures. The endpoint also returned five target competitions outside its catalogue: UEFA Champions League, UEFA Europa League, UEFA Conference League, FIFA World Cup and AFCON.
 
-The provider returns `match_date` and `time`, but does not document a timezone or provide `kickoff_utc`. The collector correctly retained those values without conversion. On this evidence Football Charts is a useful complementary candidate, not a canonical fixture source. Its free tier remains for private research/qualification, not public app deployment. Its model probabilities were not used.
+The provider returns `match_date` and `time`, but does not document a timezone or provide `kickoff_utc`. A separate official-club sample check now supports UTC semantics for three fixtures across three countries: Southampton–Middlesbrough (official 20:00 GMT; Football Charts 20:00), FC Groningen–Willem II (official 20:00 CET; Football Charts 19:00 UTC), and Venezia–Bologna (official 20:45 CET; Football Charts 19:45 UTC). This is useful timezone evidence, but three checks do not establish a global contract across all 15 competitions. Keep source values unchanged and do not assign UTC to unverified rows. On this evidence Football Charts remains a complementary candidate, not a canonical fixture source. Its free tier remains for private research/qualification, not public app deployment. Its model probabilities were not used.
+
+Official schedule evidence:
+- Southampton FC: https://www.southamptonfc.com/en/news/article/match-pack-saints-vs-middlesbrough-nov (20:00 GMT)
+- FC Groningen / Willem II: https://www.fcgroningen.nl/wedstrijd/fc-groningen-vs-willem-ii-4/ and https://www.willem-ii.nl/artikel/verkoopinformatie-fc-groningen-willem-ii (20:00 local CET)
+- Venezia FC: https://www.veneziafc.it/news/date-e-orari-dalla-13-alla-19-giornata-di-serie-a (20:45 local CET)
 
 Raw payloads and the dated report are retained by the workflow on the private `source-archive` and `diagnostics-reports` branches:
 - `source-archive/football-charts/fixtures/2026-11-27/`
@@ -60,7 +65,7 @@ The retained qualification report contained 64 DataSportsAPI, 150 Highlightly an
 
 Across the three sources, **87 distinct Football Charts fixtures** matched at least one retained provider artifact: 59 matched one provider, 24 matched two, and four matched all three. Forty-seven of the 134 Football Charts fixtures in the seven-date window did not match these particular provider artifacts.
 
-All 119 source-to-source comparisons had identical `HH:MM` strings. This is consistent with the Football Charts time field matching the providers' UTC timestamp clock values on the matched sample, but it does **not** prove the endpoint's timezone contract. No conversion or canonical kickoff assignment is made. The 47 unmatched rows are not proven omissions: provider pagination, competition coverage and retrieval windows differ.
+All 119 source-to-source comparisons had identical `HH:MM` strings. The three official-club checks independently support the UTC interpretation for those sample fixtures, but do not prove the endpoint's timezone contract across every league. No bulk conversion or canonical kickoff assignment is made. The 47 unmatched rows are not proven omissions: provider pagination, competition coverage and retrieval windows differ.
 
 The football-data.org source is already enabled for bounded private quarantine collection through its existing GitHub Actions secret; it returned 90 future target observations across nine target competitions in the 27 November natural qualification run. Its per-record upstream lineage remains unestablished, so it is not counted as a proven independent upstream origin.
 
