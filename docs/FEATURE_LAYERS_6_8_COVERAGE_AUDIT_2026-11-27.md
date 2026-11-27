@@ -31,8 +31,12 @@
 
 - Player match statistics: 19,189 rows across all 480 matches. Minutes, goals, assists, shots and shots-on-target are complete; key passes are 26.1% missing, saves 89.7% missing, and shots faced 5% missing.
 - 323 retained player-absence rows across the two seasons are all `kind=unknown`, `certainty=inferred`, and have one source each (277 inferred from team sheets; 46 from roster evidence). They are **not** injury or suspension ground truth.
-- FPL snapshot (Premier League only): two retained snapshots, 674 unique players across 20 teams. The 26 November snapshot has 283/674 missing news timestamps, zero future news timestamps, and no missing minutes/starts. Status counts: available 482, doubtful 13, injured 67, unavailable 1, suspended 5, unknown 106.
+- FPL snapshot (Premier League only): two retained snapshots, 674 unique players across 20 teams. The 26 November snapshot has 283/674 missing news timestamps, zero future news timestamps, and no missing minutes/starts. Latest-snapshot raw status-code counts: a=482, d=13, i=67, n=1, s=5, u=106.
 - **Status:** player availability impact is not ready. Two snapshots and incomplete news timestamps are insufficient to validate pre-kickoff status changes or team impact.
+
+## DataSportsAPI feature-snapshot pilot
+
+The first run (GitHub Actions run 45954871259) stopped after one HTTP 400 because the collector reversed the numeric league-ID/name mapping. It made no retry and sent no standings or squad requests. The raw error and hash are preserved in artifact 15178242269. PR 796 corrects the mapping and adds a regression test. The corrected run remains capped at 40 calls; combined with the fixture collector's 45-call cap, the conservative local daily budget is 85.
 
 ## Decisions
 
