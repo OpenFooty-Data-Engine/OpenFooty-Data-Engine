@@ -76,3 +76,39 @@ Scheduled qualification run: [#45939359065](https://github.com/OpenFooty-Data-En
 | 12 — Production readiness | Not complete; lineage confidence, coverage and record-level feature-readiness gates remain |
 
 No source promotion, canonical ingestion, model training, prediction activation or model-weight changes are authorized by these milestones.
+
+
+---
+
+## Superseding execution update — 27 November 2026, 08:10 UTC
+
+This update supersedes the earlier Layer 6–8 status and priority ordering above.
+
+### Newly merged evidence and reliability work
+
+- **Official completed scores:** PRs [#786](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/786) and [#792](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/792) are merged. The provider-specific audit contains 30/30 official score matches for DataSportsAPI and 30/30 for Highlightly across nine competitions. A separate 30-fixture sample across five competitions has 55 provider observations (25 DataSportsAPI, 30 Highlightly); five missing DataSportsAPI observations are recorded as missingness, not score disagreements. These remain bounded samples and do not establish upstream independence.
+- **Date-balanced pagination:** PR [#791](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/791) is merged. It round-robins each reserved upcoming/recent request window across dates before taking additional pages for high-volume dates. The 27 November qualification run [#45939359065](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/45939359065) predates that correction, so the 28 November natural run is the first acceptance check for date distribution. Do not manually dispatch a provider run just to accelerate evidence.
+- **Standings:** PR [#801](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/801) is merged. The 27 November DataSportsAPI snapshot contains 13 standings tables and 282 rows. Same-day official comparisons are 42/42 exact across Bundesliga (18/18), Serie A (20/20) and the current LaLiga top four (4/4). An older LaLiga full-table comparison is 20/20 but excluded from the same-day denominator. Two four-point arithmetic differences have explicit provider deduction notes. No other unexplained played/WDL/GD/points arithmetic conflict was found.
+- **Match-statistics parser:** PR [#804](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/804) is merged. It handles the actual nested `periods[].groups[].items[]` schema and preserves source-native metric keys, names, kinds, periods, direction labels and home/away display/value/total objects. The retained raw artifact contains 1,433 metric items and 50 distinct keys across 11 fixtures; the original report incorrectly counted zero before this parser correction.
+- **Official match-statistics check:** PR [#805](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/805) is merged. One Premier League match (Newcastle United 2–2 Arsenal) has 12/12 exact home/away scalar matches for `totalShots` and `shotsOnGoal` across first half, second half and derived full-match totals. This is one match and two metrics only.
+- **Request-budget protection:** PR [#806](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/806) is merged. The standings/squad snapshot workflow now runs on its daily schedule or explicit manual dispatch, not every code/config push. The statistics workflow was similarly changed in PR #804. No additional provider calls were triggered by these code-only merges.
+
+### Updated Layer 6–8 status
+
+| Layer | Evidence now available | Status |
+|---|---|---|
+| 6 — Standings/team performance | 13 current-season tables, 282 rows, internal arithmetic/identity checks, 42 same-day official row comparisons | **Partial** — ten additional tables still need official comparison; currentness/as-of freshness and wider competition coverage remain open |
+| 7 — Match statistics | 11 fixture responses; 1,433 metric items, 50 provider keys; one official fixture with two metric families checked 12/12 | **Partial** — broader official field validation and per-competition completeness remain open |
+| 8 — Player information/availability | 14 sampled squads, 403 players, 34 listed injury objects (29 out, 5 dayToDay), one suspension | **Partial** — repeated timestamped snapshots, official pre-kickoff corroboration and player-to-team impact remain unvalidated; 369 players without a listed injury are NOT_REPORTED/UNKNOWN, not AVAILABLE |
+
+### Revised next priorities
+
+1. **Expand official match-statistics validation.** Build a stratified, provenance-backed sample across more fixtures and competitions. Validate source-native definitions and values for shots, shots on target, possession, passes, corners, xG and selected defensive fields. Preserve missing fields as missing; do not equate provider labels without evidence.
+2. **Expand official standings validation.** Compare the remaining DataSportsAPI standings tables with same-day official tables, keeping older/stale official pages outside same-day denominators. Verify deductions and competition-specific ranking rules explicitly.
+3. **Build player-availability timelines.** Repeat squad/FPL snapshots, preserve injury `updatedAt`, `since`, `expectedReturn` and suspension windows, and compare only with official pre-kickoff evidence. No player-importance/team-impact score until the history is validated.
+4. **Accept date-balanced collection on the next natural run.** Inspect per-date requests, rows, pagination completion, unqueried dates, recent/upcoming allocation, raw hashes and lifecycle values. Keep the existing caps and no-retry rule.
+5. **Measure the 20-competition feature matrix.** Report configured, observed, identity-valid, time-valid, officially checked and field-complete coverage separately. Do not use provider row totals or an arbitrary minimum fixture count as coverage evidence.
+6. **Continue upstream lineage/source independence review.** Provider IDs, official score agreement and API labels do not prove independent upstream origin; keep that question separate from the project's private-use rule.
+7. **Keep prediction gated.** No prediction-ready feature record is established. Preserve the agreed model weights and ten-match 60/40 recency split; no imputation, silent history-window extension, missing-component weight renormalization, training or prediction.
+
+No source promotion, canonical ingestion, training or prediction activation follows from these samples.
