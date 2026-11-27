@@ -11,6 +11,24 @@ Scheduled qualification run: [#45939359065](https://github.com/OpenFooty-Data-En
 - Strict reconciliation: 277 identity/time groups; 25 cross-provider groups; 252 source-only groups; zero kickoff conflicts.
 - Competition activity: 14/20 target competitions had target observations; four had no target observations in this run window (UEFA Champions League, Europa League, Conference League and Türkiye Süper Lig); FIFA World Cup had no upcoming fixtures in the window; AFCON awaited the final draw/match schedule.
 
+## Collection reliability and result-validation updates
+
+### 1. Date-balanced provider pagination — merged PR #791
+
+- DataSportsAPI and Highlightly now allocate each reserved upcoming/recent request window round-robin across dates before taking additional pages for high-volume dates.
+- Reports now expose per-date request counts, record counts, completion state, pagination-incomplete dates and unqueried dates.
+- Request caps, upcoming-first order, rate-limit spacing and no-retry behavior are unchanged.
+- The next natural scheduled run must verify the new date distribution; no extra provider calls were made to force an early test.
+
+### 2. Official completed-result audit — merged PR #792
+
+- 30 unique official results across five competitions (six each: Premier League, Bundesliga, Serie A, La Liga and Scottish Premiership).
+- 55 provider observations: 25 DataSportsAPI and 30 Highlightly.
+- All selected provider observations matched ordered teams, exact UTC kickoff and official final score; zero score conflicts.
+- DataSportsAPI was absent for five selected fixtures; these are missing observations, not score disagreements. Highlightly supplied all 30.
+- Raw response filenames, request URLs, retrieval timestamps and SHA-256 values are preserved in `data/verification/official_provider_result_audit_2026-11-27.json.gz`; official source URLs are in `docs/verification/OFFICIAL_PROVIDER_RESULT_AUDIT_2026-11-27.md`.
+- This is bounded sample evidence only; it does not establish upstream independence or promote either provider.
+
 ## Completed evidence milestones
 
 ### 1. Official fixture identity review — merged PR #784
@@ -39,9 +57,9 @@ Scheduled qualification run: [#45939359065](https://github.com/OpenFooty-Data-En
 
 ## Next priorities
 
-1. **Complete technical and lineage assessment.** Keep public accessibility as blanket private-use permission; treat source terms/activity labels as provenance metadata, not permission vetoes. Continue to distinguish upstream independence and public redistribution/commercial use. Do not promote any provider on score agreement alone.
-2. **Specify and implement Layers 6–8 data contracts.** The new feature data quality specification defines standings/team performance, match statistics, player availability, freshness, provenance and missingness rules. It is not yet implementation or collection approval.
-3. **Assess official sources for each feature type.** Verify access terms, update cadence, exact metric definitions, source timestamps, coverage and upstream lineage before collection.
+1. **Broaden independent completed-result validation.** Expand provider-specific official score samples beyond the current 30-fixture/5-competition audit, measure missingness separately from score conflicts, and preserve raw response provenance.
+2. **Implement Layers 6–8 data contracts.** The feature data quality specification defines standings/team performance, match statistics, player availability, freshness, provenance and missingness rules. Public accessibility remains blanket private-use permission; implementation must preserve record-level quality gates.
+3. **Assess official sources and upstream lineage.** Verify public route availability, update cadence, exact metric definitions, source timestamps, coverage and upstream lineage. Source terms/activity labels are provenance context, not private-use permission vetoes.
 4. **Measure 20-competition coverage using unique reconciled fixtures and field-level completeness.** Do not use provider row counts or an arbitrary minimum fixtures-per-day target as coverage evidence.
 5. **Keep prediction gated.** No prediction-ready feature record is established by this work. Preserve all agreed weights; no missing-value imputation, silent window extension or weight renormalization.
 
