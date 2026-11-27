@@ -1,0 +1,134 @@
+import json
+from io import BytesIO
+from pathlib import Path
+from urllib.error import HTTPError
+
+from openfooty.datasportsapi_fixture_statistics_snapshots import (
+    collect_fixture_statistics,
+    load_recent_target_fixtures,
+)
+
+
+class FakeResponse:
+    def __init__(self, payload, *, status=200, headers=None):
+        self.body = json.dumps(payload).encode("utf-8")
+        self.status = status
+        self.headers = headers or {"Content-Type": "application/json"}
+
+    def read(self):
+        return self.body
+
+    def close(self):
+        return None
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, exc_type, exc, tb):
+        self.close()
+
+
+def _record(comp, event_id, kickoff, lifecycle="finished", home_score=1, away_score=0):
+    return {
+        "target_competition": comp,
+        "provider_event_id": str(event_id),
+        "provider_competition_id": "195828",
+        "provider_season_id": None,
+        "home_team_id": "1",
+        "home_team": "Home",
+        "away_team_id": "2",
+        "away_team": "Away",
+        "kickoff_utc": kickoff,
+        "lifecycle_raw": lifecycle,
+        "home_score": home_score,
+        "away_score": away_score,
+    }
+
+
+def _qualification(path, records):
+    path.write_text(json.dumps({
+        "generated_at_utc": "2026-11-27T04:00:00Z",
+        "providers": {"datasportsapi": {"records": records}},
+    }), encoding="utf-8")
+
+
+def test_recent_fixture_selection_is_finished_scored_fresh_and_one_per_competition(tmp_path):
+    path = tmp_path / "qualification_report.json"
+    _qualification(path, [
+        _record("Premier League", "old", "2026-11-20T03:59:00Z"),
+        _record("Premier League", "latest", "2026-11-21T12:00:00Z"),
+        _record("La Liga", "stale", "2026-11-19T12:00:00Z"),
+        _record("Serie A", "postponed", "2026-11-26T12:00:00Z", lifecycle="postponed"),
+        _record("Ligue 1", "no-score", "2026-11-25T12:00:00Z", home_score=None),
+        _record(None, "not-target", "2026-11-26T12:00:00Z"),
+        _record("Championship", "valid", "2026-11-20T04:00:00Z"),
+    ])
+    report, selected = load_recent_target_fixtures(path)
+    assert report["generated_at_utc"] == "2026-11-27T04:00:00Z"
+    assert {row["provider_event_id"] for row in selected} == {"latest", "valid"}
+    assert {row["competition"] for row in selected} == {"Premier League", "Championship"}
+
+
+def test_fixture_statistics_collection_preserves_fields_and_raw_hashes(tmp_path):
+    qualification_path = tmp_path / "qualification_report.json"
+    _qualification(qualification_path, [
+        _record("Premier League", "101", "2026-11-26T12:00:00Z"),
+        _record("La Liga", "202", "2026-11-25T12:00:00Z"),
+    ])
+    calls = []
+
+    def opener(request, timeout):
+        calls.append(request.full_url)
+        return FakeResponse({"data": [
+            {"team": {"id": 1}, "type": {"name": "Shots"}, "value": 12},
+            {"team": {"id": 2}, "type": {"name": "Shots"}, "value": 8},
+            {"team": {"id": 1}, "type": {"name": "Possession"}, "value": 55},
+        ], "meta": {"source": "upstream"}})
+
+    result = collect_fixture_statistics(
+        qualification_path, tmp_path / "out", "test-key", opener=opener, gap_seconds=0,
+    )
+    assert result["status"] == "COMPLETED"
+    assert result["requests_attempted"] == 2
+    assert len(calls) == 2
+    assert result["summary"]["fixtures_with_statistic_entries"] == 2
+    first = result["fixture_statistics"][0]
+    assert first["statistic_entries"] == 3
+    assert first["unique_statistic_fields"] == 2
+    assert first["statistic_field_counts"] == {"Possession": 1, "Shots": 2}
+    assert first["team_ids_in_statistics"] == ["1", "2"]
+    assert len(result["raw_response_manifest"]) == 2
+    assert all(len(row["sha256"]) == 64 for row in result["raw_response_manifest"])
+    assert (tmp_path / "out" / "report.json").exists()
+    assert (tmp_path / "out" / "snapshots.json").exists()
+
+
+def test_missing_qualification_artifact_sends_no_provider_requests(tmp_path):
+    called = []
+
+    def opener(request, timeout):
+        called.append(request.full_url)
+        raise AssertionError("No request should be sent without a qualification artifact")
+
+    result = collect_fixture_statistics(tmp_path / "missing.json", tmp_path / "out", "test-key", opener=opener)
+    assert result["status"] == "SKIPPED_NO_QUALIFICATION_ARTIFACT"
+    assert result["requests_attempted"] == 0
+    assert called == []
+
+
+def test_rate_limit_stops_without_retry(tmp_path):
+    qualification_path = tmp_path / "qualification_report.json"
+    _qualification(qualification_path, [_record("Premier League", "101", "2026-11-26T12:00:00Z")])
+    calls = []
+
+    def opener(request, timeout):
+        calls.append(request.full_url)
+        raise HTTPError(request.full_url, 429, "Too Many Requests", {}, BytesIO(b'{"error":"quota"}'))
+
+    result = collect_fixture_statistics(
+        qualification_path, tmp_path / "out", "test-key", opener=opener, gap_seconds=0,
+    )
+    assert result["requests_attempted"] == 1
+    assert result["stop_reason"] == "STOPPED_HTTP_429_NO_RETRY"
+    assert len(calls) == 1
+    assert result["status"] == "PARTIAL_STOPPED"
