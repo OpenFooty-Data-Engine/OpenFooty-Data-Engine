@@ -67,8 +67,8 @@ jobs:
             git worktree add -B "$ARCHIVE_BRANCH" "$archive_path" "origin/$ARCHIVE_BRANCH"
           else
             git worktree add --detach "$archive_path" HEAD
-    git -C "$archive_path" checkout --orphan "$ARCHIVE_BRANCH"
-    git -C "$archive_path" rm -rf . >/dev/null 2>&1 || true
+            git -C "$archive_path" checkout --orphan "$ARCHIVE_BRANCH"
+            git -C "$archive_path" rm -rf . >/dev/null 2>&1 || true
           fi
           target="$archive_path/$SNAPSHOT_CATEGORY/$snapshot_date/$GITHUB_RUN_ID"
           if [ -e "$target" ]; then
