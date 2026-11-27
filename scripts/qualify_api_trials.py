@@ -71,7 +71,12 @@ def _api_football_probe() -> dict[str, Any]:
     if not key:
         return {"status": "skipped_missing_secret", "requests_attempted": 0}
 
-    client = APIFootballClient(api_key=key, budget=RequestBudget(6), timeout=20)
+    client = APIFootballClient(
+        api_key=key,
+        budget=RequestBudget(6),
+        timeout=20,
+        minimum_interval=7.5,
+    )
     try:
         status_payload = client.status()
         status_response = status_payload.get("response") or {}
@@ -85,6 +90,14 @@ def _api_football_probe() -> dict[str, Any]:
         }
     except ProviderAPIError as exc:
         account_status = {"error": str(exc)}
+        if exc.status_code == 429:
+            return {
+                "status": "rate_limited",
+                "account_status": account_status,
+                "requests_attempted": client.requests_attempted,
+                "request_evidence": [item.__dict__ for item in client.evidence],
+                "current_2026_season_access": "denied_by_account",
+            }
 
     season_catalogues: dict[str, Any] = {}
     season_errors: dict[str, str] = {
@@ -100,6 +113,8 @@ def _api_football_probe() -> dict[str, Any]:
             payload = client.leagues(season=season)
         except ProviderAPIError as exc:
             season_errors[str(season)] = str(exc)
+            if exc.status_code == 429:
+                break
             continue
 
         rows = _rows(payload)
@@ -207,7 +222,11 @@ def _api_football_probe() -> dict[str, Any]:
                 fixture_sample = {"status": "failed", "error": str(exc)}
 
     return {
-        "status": "completed" if season_catalogues else "failed",
+        "status": (
+            "rate_limited"
+            if any("rateLimit" in error for error in season_errors.values())
+            else "completed" if season_catalogues else "failed"
+        ),
         "account_status": account_status,
         "seasons_requested": [2024, 2023, 2022],
         "seasons_with_catalogue": accessible_seasons,
