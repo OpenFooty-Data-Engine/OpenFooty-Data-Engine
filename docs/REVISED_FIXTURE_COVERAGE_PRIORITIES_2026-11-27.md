@@ -39,8 +39,8 @@ Scheduled qualification run: [#45939359065](https://github.com/OpenFooty-Data-En
 
 ## Next priorities
 
-1. **Resolve source rights and policy ambiguity.** Complete PR #788 checks; clarify the revised guideline's incomplete status definitions, redistribution scope, prediction/model-use gate and contradictory approval sentence. Do not promote any provider on score agreement alone.
-2. **Specify and implement Layers 6–8 data contracts.** The new feature data quality specification defines standings/team performance, match statistics, player availability, freshness, provenance and missingness rules. It is not yet implementation or collection approval.
+1. **Enforce activity-specific source rights at runtime.** PR #790 removes the public-access bypass and separates quarantine collection from retaining existing observations. Verify the scheduled workflow is blocked for DataSportsAPI/Highlightly and limited to approved quarantine capture for football-data.org/Football Charts. Do not promote any provider on score agreement alone.
+2. **Complete Layers 6–8.** The merged data-quality contract documents required checks. Audit and extend existing temporal/team, tactical/statistics and FPL availability modules; validate rights, official sources, freshness and field-level coverage before collection or model use.
 3. **Assess official sources for each feature type.** Verify access terms, update cadence, exact metric definitions, source timestamps, coverage and upstream lineage before collection.
 4. **Measure 20-competition coverage using unique reconciled fixtures and field-level completeness.** Do not use provider row counts or an arbitrary minimum fixtures-per-day target as coverage evidence.
 5. **Keep prediction gated.** No prediction-ready feature record is established by this work. Preserve all agreed weights; no missing-value imputation, silent window extension or weight renormalization.
@@ -49,9 +49,9 @@ Scheduled qualification run: [#45939359065](https://github.com/OpenFooty-Data-En
 
 | Layer | Current status |
 |---|---|
-| 6 — Standings and team performance | Not complete; data contract specified, implementation and rights-cleared validation pending |
-| 7 — Match statistics | Not complete; field-level definitions and coverage controls specified, collection pending |
-| 8 — Player information | Not complete; official status and identity requirements specified, collection pending |
+| 6 — Standings and team performance | Partial implementation exists (temporal features, strength of schedule, feature record); official standings validation and rights-cleared coverage incomplete |
+| 7 — Match statistics | Partial tactical/statistics modules exist; metric definitions, rights and field-level coverage incomplete |
+| 8 — Player information | Partial FPL availability module exists for EPL; source rights and official status evidence incomplete |
 | 9 — Identity and verification | Partial; 122 official event contexts, no automatic canonical links |
 | 10 — Automated collection | Daily scheduled qualification exists; source rights remain an open gate |
 | 11 — Diagnostics and reporting | Active; scheduled reports and provenance artifacts are generated |
