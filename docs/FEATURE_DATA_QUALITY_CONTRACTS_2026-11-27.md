@@ -2,7 +2,7 @@
 
 ## Status
 
-<badge>Specified — not implemented or collection-approved</badge>
+<badge>Specified — not implemented</badge>
 
 This specification defines the data-quality controls for standings/team performance, match statistics, and player availability. Public accessibility supplies blanket permission for private internal use; this specification does not itself initiate a collection run or activate model behavior.
 
