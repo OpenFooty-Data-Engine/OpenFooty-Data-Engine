@@ -251,3 +251,8 @@ Natural scheduled run [#45939359065](https://github.com/OpenFooty-Data-Engine/Op
 7. **Prediction gate:** preserve the agreed weights and 10-match latest-five 60% / preceding-five 40% split. No imputation, silent history extension, missing-component renormalization, training or prediction until the selected stored future fixture has a fully qualified feature record and chronological evaluation evidence.
 
 No source promotion, canonical ingestion, feature activation, training, prediction or model-weight change is authorized by this checkpoint.
+
+
+## Additional Layer 6 evidence — Premier League partial table, 27 November 2026
+
+A bounded official Premier League Matchweek 11 table excerpt exposes positions 1–11 and position/played/goal-difference/points. DataSportsAPI matches all 11 positions and 44 scalar values. Positions 12–20 and wins/draws/losses/goals-for/goals-against were not compared; the official page has no exact as-of timestamp. This is a partial, undated official comparison only, not full-table or timestamp-locked certification. See [audit](verification/DATASPORTSAPI_PREMIER_LEAGUE_STANDINGS_PARTIAL_2026-11-27.md).
