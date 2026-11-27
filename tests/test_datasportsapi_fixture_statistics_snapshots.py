@@ -151,3 +151,80 @@ def test_reads_api_key_from_existing_environment_secret(tmp_path, monkeypatch):
     assert result["status"] == "COMPLETED"
     assert result["requests_attempted"] == 1
     assert len(calls) == 1
+
+
+def test_nested_period_group_statistics_preserve_metric_semantics_and_home_away_values(tmp_path):
+    qualification_path = tmp_path / "qualification_report.json"
+    _qualification(qualification_path, [
+        _record("Premier League", "101", "2026-11-26T12:00:00Z"),
+    ])
+    calls = []
+
+    payload = {
+        "data": {
+            "periods": [
+                {
+                    "period": "all",
+                    "groups": [
+                        {
+                            "key": "shots",
+                            "name": "Shots",
+                            "items": [
+                                {
+                                    "key": "totalShots",
+                                    "name": "Total shots",
+                                    "kind": "value",
+                                    "higherIs": "better",
+                                    "home": {"display": "12", "value": 12, "total": None},
+                                    "away": {"display": "8", "value": 8, "total": None},
+                                },
+                                {
+                                    "key": "accurateLongBalls",
+                                    "name": "Long balls",
+                                    "kind": "ratio",
+                                    "higherIs": "better",
+                                    "home": {"display": "7/28 (25%)", "value": 7, "total": 28},
+                                    "away": {"display": "25/38 (66%)", "value": 25, "total": 38},
+                                },
+                            ],
+                        }
+                    ],
+                },
+                {"period": "period1", "groups": [{"key": "shots", "name": "Shots", "items": []}]},
+            ]
+        },
+        "meta": {"source": "upstream"},
+    }
+
+    def opener(request, timeout):
+        calls.append(request.full_url)
+        return FakeResponse(payload)
+
+    result = collect_fixture_statistics(
+        qualification_path, tmp_path / "out", "test-key", opener=opener, gap_seconds=0,
+    )
+    assert result["status"] == "COMPLETED"
+    assert len(calls) == 1
+    row = result["fixture_statistics"][0]
+    assert row["statistic_entries"] == 2
+    assert row["unique_statistic_fields"] == 2
+    assert row["statistic_field_counts"] == {"accurateLongBalls": 1, "totalShots": 1}
+    assert row["periods_observed"] == 2
+    assert row["statistic_groups_observed"] == 2
+    assert row["team_ids_in_statistics"] == []
+    assert row["statistic_observations"][0] == {
+        "period": "all",
+        "group_key": "shots",
+        "group_name": "Shots",
+        "metric_key": "totalShots",
+        "metric_name": "Total shots",
+        "kind": "value",
+        "higher_is": "better",
+        "home": {"display": "12", "value": 12, "total": None},
+        "away": {"display": "8", "value": 8, "total": None},
+    }
+    ratio = row["statistic_observations"][1]
+    assert ratio["kind"] == "ratio"
+    assert ratio["home"] == {"display": "7/28 (25%)", "value": 7, "total": 28}
+    assert ratio["away"] == {"display": "25/38 (66%)", "value": 25, "total": 38}
+    assert result["summary"]["unique_statistic_fields"] == ["accurateLongBalls", "totalShots"]
