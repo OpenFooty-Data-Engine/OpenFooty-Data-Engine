@@ -132,3 +132,8 @@ This expands Layer 6 evidence beyond the 42 same-day official comparisons record
 2. Extend official comparisons to the remaining current-season tables, especially Championship, Ligue 1, Serie B, Scottish Premiership and Saudi Pro League.
 3. Expand UEFA competition table validation beyond the 12 Conference League positions currently visible in the official snapshot.
 4. Preserve the distinction between table-row arithmetic consistency, official row agreement, source freshness and provider upstream independence.
+
+
+## Additional standings validation update — 27 November 2026, 10:45 UTC
+
+Merged evidence PR [#812](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/812) adds 18/18 exact sampled rows across two more competitions: Scottish Premiership 12/12 for position/played/GD/points and Saudi Pro League top six 6/6 for position/points/played/W-D-L/GD. The SPFL table was explicitly updated 25 November 21:51 UTC, so it is a recent pre-snapshot comparison, not same-day timestamp-locked. The Saudi page's as-of time is unknown and only six of 18 teams were exposed. Keep these denominators separate from timestamp-locked audits.

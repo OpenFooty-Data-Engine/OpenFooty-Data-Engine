@@ -37,7 +37,8 @@
       "Current season archive is stale after 8 November 2026.",
       "Position ties are retained; exact official tie-break ordering has not been independently adjudicated.",
       "One league and one source only.",
-      "Additional official comparison: 49/52 rows exact across 2. Bundesliga (18/18), LaLiga Hypermotion (19/22) and UEFA Conference League (12/12 selected positions). Three LaLiga rows remain time-adjudication conflicts."
+      "Additional official comparison: 49/52 rows exact across 2. Bundesliga (18/18), LaLiga Hypermotion (19/22) and UEFA Conference League (12/12 selected positions). Three LaLiga rows remain time-adjudication conflicts.",
+      "Additional official comparison: 18/18 sampled rows exact across Scottish Premiership (12/12 limited fields) and Saudi Pro League top six (6/6). SPFL source updated 25 Nov; Saudi as-of timestamp not exposed."
     ],
     "datasportsapi_current_season": {
       "workflow_run_id": 45955383797,
@@ -372,6 +373,43 @@
     ],
     "official_publisher_as_of_timestamp": "NOT_EXPOSED",
     "raw_data_changed": false,
+    "feature_activation": false
+  },
+  "datasportsapi_standings_official_expansion_2": {
+    "audit_file": "data/verification/datasportsapi_standings_official_expansion_2_2026-11-27.json",
+    "workflow_run_id": 45955383797,
+    "artifact_id": 15179070900,
+    "rows_compared": 18,
+    "exact_rows": 18,
+    "conflicts": 0,
+    "per_competition": {
+      "Premiership": {
+        "rows": 12,
+        "exact": 12,
+        "fields": [
+          "position",
+          "played",
+          "goal_difference",
+          "points"
+        ],
+        "publisher_updated_at": "2026-11-25T21:51:00Z"
+      },
+      "Saudi Pro League": {
+        "rows": 6,
+        "exact": 6,
+        "fields": [
+          "position",
+          "points",
+          "played",
+          "wins",
+          "draws",
+          "losses",
+          "goal_difference"
+        ],
+        "publisher_as_of": "NOT_EXPOSED",
+        "provider_table_rows": 18
+      }
+    },
     "feature_activation": false
   }
 }
