@@ -77,7 +77,7 @@ def collect_feature_snapshots(
     raw_dir = output / "raw"
     raw_dir.mkdir(parents=True, exist_ok=True)
     api_key = (api_key if api_key is not None else os.environ.get("DATASPORTSAPI_API_KEY", "")).strip()
-    league_ids = dict(league_ids or DATASPORTS_COMPETITION_IDS)
+    league_ids = dict(league_ids or {name: league_id for league_id, name in DATASPORTS_COMPETITION_IDS.items()})
     team_targets = list(team_targets if team_targets is not None else load_team_targets())
     report = {
         "schema_version": 1,

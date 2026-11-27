@@ -3,6 +3,7 @@ from io import BytesIO
 from urllib.error import HTTPError
 
 from openfooty.datasportsapi_feature_snapshots import collect_feature_snapshots, load_team_targets
+from openfooty.free_tier_provider_qualification import DATASPORTS_COMPETITION_IDS
 
 
 class FakeResponse:
@@ -117,3 +118,20 @@ def test_missing_api_key_sends_no_requests(tmp_path):
     assert result["status"] == "SKIPPED_SECRET_MISSING"
     assert result["requests_attempted"] == 0
     assert called == []
+
+
+
+def test_default_competition_mapping_uses_numeric_provider_league_ids(tmp_path):
+    calls = []
+
+    def opener(request, timeout):
+        calls.append(request.full_url)
+        return FakeResponse({"data": []})
+
+    result = collect_feature_snapshots(
+        tmp_path, "test-key", team_targets=[], opener=opener, max_requests=13, gap_seconds=0,
+    )
+    assert result["requests_attempted"] == 13
+    requested_ids = {url.split("/leagues/")[1].split("/")[0] for url in calls}
+    assert requested_ids == set(DATASPORTS_COMPETITION_IDS)
+    assert all(league_id.isdigit() for league_id in requested_ids)
