@@ -60,7 +60,7 @@ def _api_ninjas_probe(target_date: str) -> dict[str, Any]:
         "competitions_returned": len(by_competition),
         "by_competition": by_competition,
         "errors": errors,
-        "requests_attempted": len(client.evidence),
+        "requests_attempted": client.requests_attempted,
         "request_evidence": [item.__dict__ for item in client.evidence],
     }
 
@@ -78,7 +78,7 @@ def _api_football_probe(target_date: str) -> dict[str, Any]:
             "status": "failed",
             "error": str(exc),
             "http_status": exc.status_code,
-            "requests_attempted": len(client.evidence),
+            "requests_attempted": client.requests_attempted,
             "request_evidence": [item.__dict__ for item in client.evidence],
         }
 
@@ -120,7 +120,7 @@ def _api_football_probe(target_date: str) -> dict[str, Any]:
             }
             for row in leagues
         ],
-        "requests_attempted": len(client.evidence),
+        "requests_attempted": client.requests_attempted,
         "request_evidence": [item.__dict__ for item in client.evidence],
     }
 
