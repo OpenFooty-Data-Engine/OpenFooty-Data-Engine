@@ -98,3 +98,23 @@ The prior raw coverage note is now superseded by the machine-readable raw audit 
 - Combined with Newcastle United–Arsenal's earlier 12/12 scalar check, the sample now covers three fixtures and three competitions, with 34/40 scalar values matching and six conflicts.
 
 The corrected parser is merged in PR [#804](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/804). The raw response artifact is immutable; corrected parsing and comparisons are overlays. Layer 7 remains **partial** because the sample is small and several provider/official differences remain. No model feature is prediction-ready solely because it is present in a raw response.
+
+
+## Superseding Layer 6–8 evidence update — 27 November 2026
+
+### Layer 6 — standings
+
+- UEFA Europa League official table comparison: top eight plus bottom twelve, 20/20 sampled rows and 180/180 field values exact across nine fields. The middle sixteen rows were not checked; official table date is 26 November and provider snapshot date is 27 November. See [audit](../data/verification/datasportsapi_uefa_europa_standings_official_2026-11-27.json).
+
+### Layer 7 — statistics
+
+- Raw presence audit: 11 fixtures, 1,433 items, 50 source-native keys, 21 groups per fixture across three periods, 11/11 hashes verified.
+- Official directly comparable field checks: three fixtures across three competitions, 40 scalar comparisons, 34 matches and six conflicts. The separate Bundesliga xG comparison is excluded from this count because the official and provider models are not established as equivalent. See [xG comparability audit](../data/verification/datasportsapi_bundesliga_xg_definition_comparison_2026-11-27.json).
+
+### Layer 8 — player availability
+
+- One snapshot covers 14 teams/14 competitions and 403 unique players. 34 injury records (29 out, five dayToDay), one suspension; all 34 injury records contain since, expectedReturn and updatedAt.
+- 17 injury updates are older than seven days; six are older than fourteen days; oldest is 78.46 days. 369 players without injury objects are unknown/not reported, not available.
+- No repeated timeline or official pre-kickoff validation exists. See [availability audit](../data/verification/datasportsapi_player_availability_snapshot_2026-11-27.json).
+
+Layer 6–8 remain partial. None of these audits authorizes canonical ingestion, feature activation, training or prediction.
