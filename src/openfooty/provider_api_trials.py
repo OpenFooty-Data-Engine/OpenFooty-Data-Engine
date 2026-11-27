@@ -87,7 +87,7 @@ class _JSONClient:
         self._clock = clock
         self._sleeper = sleeper
         self._last_request_at: float | None = None
-        self.evidence: list[RequestEvidence] = []
+        self.evidence: list[RequestEvidence] = []\n        self.requests_attempted = 0
 
     def _headers(self) -> dict[str, str]:
         raise NotImplementedError
@@ -102,7 +102,7 @@ class _JSONClient:
         if query:
             url = f"{url}?{query}"
 
-        request_number, remaining = self.budget.reserve()
+        request_number, remaining = self.budget.reserve()\n        self.requests_attempted += 1
         if self._last_request_at is not None and self.minimum_interval:
             elapsed = self._clock() - self._last_request_at
             wait = self.minimum_interval - elapsed
