@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "spec_id": "feature-data-quality-contracts-2026-11-27",
-  "status": "SPECIFIED_NOT_IMPLEMENTED",
+  "status": "SPECIFIED_WITH_EXISTING_PARTIAL_IMPLEMENTATION_NOT_COMPLETE",
   "reviewed_on_utc_date": "2026-11-27",
   "target_layers": [
     6,
@@ -66,7 +66,7 @@
   "contracts": {
     "standings": {
       "layer": 6,
-      "status": "SPECIFIED_NOT_IMPLEMENTED",
+      "status": "SPECIFIED_WITH_PARTIAL_IMPLEMENTATION",
       "grain": "one row per team per competition, season and standings snapshot",
       "required_identity": [
         "competition_id",
@@ -117,7 +117,7 @@
     },
     "team_performance": {
       "layer": 6,
-      "status": "SPECIFIED_NOT_IMPLEMENTED",
+      "status": "SPECIFIED_WITH_PARTIAL_IMPLEMENTATION",
       "grain": "one team-side record per completed fixture",
       "required_identity": [
         "competition_id",
@@ -166,7 +166,7 @@
     },
     "match_statistics": {
       "layer": 7,
-      "status": "SPECIFIED_NOT_IMPLEMENTED",
+      "status": "SPECIFIED_WITH_PARTIAL_IMPLEMENTATION",
       "grain": "one fixture-side/statistic observation per team and match",
       "required_identity": [
         "competition_id",
@@ -204,7 +204,7 @@
     },
     "player_information_and_availability": {
       "layer": 8,
-      "status": "SPECIFIED_NOT_IMPLEMENTED",
+      "status": "SPECIFIED_WITH_PARTIAL_IMPLEMENTATION",
       "grain": "one player status observation per player/team/source/time",
       "required_identity": [
         "competition_id",
@@ -269,9 +269,9 @@
     "model_weight_changes_authorized": false
   },
   "layer_acceptance": {
-    "6": "NOT_COMPLETE — specification only; no new rights-cleared standings/team-performance collection validated",
-    "7": "NOT_COMPLETE — specification only; field-level match-statistics coverage and definitions not validated",
-    "8": "NOT_COMPLETE — specification only; no rights-cleared, official player-availability dataset validated"
+    "6": "PARTIAL IMPLEMENTATION — temporal_features.py, strength_of_schedule.py and model_feature_record.py exist; rights-cleared official standings/team-performance validation, source coverage and freshness gates remain incomplete.",
+    "7": "PARTIAL IMPLEMENTATION — tactical_features.py and espn_tactical_features.py exist; source rights, field-level metric definitions and competition coverage remain incomplete.",
+    "8": "PARTIAL IMPLEMENTATION — fpl_pre_match_availability.py exists for Premier League; FPL source rights, official status evidence and broad competition coverage remain incomplete."
   },
   "coverage_dimensions": [
     "competition",
