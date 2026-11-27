@@ -9,6 +9,7 @@ def test_official_statistics_expansion_preserves_exact_matches_and_conflicts():
             encoding="utf-8"
         )
     )
+    assert audit["source_artifact"]["artifact_sha256"] == "sha256:ab82c084cabbb1930b29e19f0c7481c6223fe60c7b3c0f2ab885357d0b3b7eba"
     assert audit["decision"] == "PASS_WITH_RECORDED_PROVIDER_CONFLICTS"
     assert audit["combined_summary"] == {
         "new_fixtures": 2,
