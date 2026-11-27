@@ -1,6 +1,9 @@
 name: API provider technical trial
 
 on:
+  push:
+    branches:
+      - docs/assistant-responsibilities-and-provider-trials
   workflow_dispatch:
     inputs:
       match_date:
