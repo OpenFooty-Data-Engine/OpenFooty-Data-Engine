@@ -45,4 +45,4 @@ A second exploratory version using xG per tracked shot, penalty-area shot share,
 
 The candidate does **not** demonstrate stable incremental value. It remains a research hypothesis, not a validated compatibility formula. Keep the agreed tactical-compatibility component (10%) inactive/null; do not produce a score, alter weights, renormalize missing components, train or predict from it. Repeat only after broader multi-competition, multi-source chronological samples and a fresh current-season feature archive are available.
 
-Machine-readable detail, including coefficients and provenance: `data/verification/tactical_compatibility_validation_2026-11-27.json.gz`.
+Machine-readable detail, including coefficients and provenance: `data/verification/tactical_compatibility_validation_2026-11-27.json`.
