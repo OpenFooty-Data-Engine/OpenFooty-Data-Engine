@@ -134,3 +134,16 @@ def test_api_football_status_endpoint():
 
     assert seen["url"].endswith("/status")
     assert result["response"]["subscription"]["plan"] == "Free"
+
+def test_api_football_rate_limit_payload_stops_as_429():
+    client = APIFootballClient(
+        api_key="test-key",
+        budget=RequestBudget(2),
+        opener=lambda request, timeout: FakeResponse({
+            "response": [],
+            "errors": {"rateLimit": "Too many requests"},
+        }),
+    )
+    with pytest.raises(ProviderAPIError) as error:
+        client.leagues(season=2024)
+    assert error.value.status_code == 429
