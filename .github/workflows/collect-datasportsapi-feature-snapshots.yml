@@ -34,7 +34,7 @@ jobs:
         run: pytest -q tests/test_datasportsapi_feature_snapshots.py
       - name: Collect bounded standings and squad snapshots
         env:
-          DATASPORTSAPI_API_KEY: \${{ secrets.DATASPORTSAPI_API_KEY }}
+          DATASPORTSAPI_API_KEY: ${{ secrets.DATASPORTSAPI_API_KEY }}
         run: |
           python -m openfooty.datasportsapi_feature_snapshots \
             --output-dir data/feature_snapshots/datasportsapi
@@ -50,7 +50,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: datasportsapi-feature-snapshots-\${{ github.run_id }}
+          name: datasportsapi-feature-snapshots-${{ github.run_id }}
           path: data/feature_snapshots/datasportsapi/
           if-no-files-found: warn
           retention-days: 90
