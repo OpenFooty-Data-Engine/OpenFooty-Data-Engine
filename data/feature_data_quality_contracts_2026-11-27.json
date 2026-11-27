@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "spec_id": "feature-data-quality-contracts-2026-11-27",
+  "status": "SPECIFIED_NOT_IMPLEMENTED",
+  "reviewed_on_utc_date": "2026-11-27",
+  "target_layers": [
+    6,
+    7,
+    8
+  ],
+  "scope": "Standings and team performance, match statistics, and player information/availability. This specification does not authorize collection or model use.",
+  "common_provenance_required": [
+    "source_id",
+    "publisher",
+    "source_url",
+    "provider_native_competition_id",
+    "provider_native_season_id",
+    "provider_native_entity_id",
+    "canonical_entity_id_only_after_exact_manual_or_official_validation",
+    "retrieved_at_utc",
+    "source_updated_at_utc_if_published",
+    "source_timezone_if_source_time_is_not_utc",
+    "raw_response_sha256",
+    "raw_record_sha256",
+    "schema_version",
+    "source_lifecycle_raw",
+    "source_activity_decision_id",
+    "rights_status_for_the_specific_activity"
+  ],
+  "quality_statuses": [
+    "OBSERVED",
+    "VALIDATED",
+    "QUARANTINED",
+    "MISSING",
+    "NOT_PROVIDED",
+    "STALE",
+    "CONFLICT",
+    "NOT_APPLICABLE",
+    "UNKNOWN",
+    "NOT_READY",
+    "READY"
+  ],
+  "common_controls": {
+    "preserve_raw_observations": true,
+    "preserve_provider_native_ids": true,
+    "preserve_raw_response_and_record_hashes": true,
+    "preserve_retrieval_timestamps_utc": true,
+    "preserve_source_time_zone": true,
+    "no_missing_value_imputation": true,
+    "no_zero_substitution_for_missing_metrics": true,
+    "no_silent_window_extension": true,
+    "no_missing_component_weight_renormalization": true,
+    "no_automatic_fuzzy_identity_links": true,
+    "no_source_independence_assumption_without_upstream_lineage": true,
+    "require_activity_specific_rights_for_collection": true,
+    "require_downstream_use_approval_for_model_features": true
+  },
+  "freshness_policy": {
+    "source_specific": true,
+    "max_age_must_be_based_on_documented_source_update_frequency": true,
+    "source_update_timestamp_missing": "UNKNOWN_NOT_FRESH",
+    "stale_data_must_not_be_used_as_current_feature": true,
+    "retrieved_at_utc_must_not_be_mistaken_for_source_updated_at_utc": true,
+    "no_universal_ttl_assumed": true
+  },
+  "contracts": {
+    "standings": {
+      "layer": 6,
+      "status": "SPECIFIED_NOT_IMPLEMENTED",
+      "grain": "one row per team per competition, season and standings snapshot",
+      "required_identity": [
+        "competition_id",
+        "season_id",
+        "team_id",
+        "team_name",
+        "snapshot_as_of_utc"
+      ],
+      "required_fields": [
+        "rank",
+        "played",
+        "won",
+        "drawn",
+        "lost",
+        "goals_for",
+        "goals_against",
+        "goal_difference",
+        "points"
+      ],
+      "optional_fields": [
+        "home_played",
+        "home_won",
+        "home_drawn",
+        "home_lost",
+        "home_goals_for",
+        "home_goals_against",
+        "home_points",
+        "away_played",
+        "away_won",
+        "away_drawn",
+        "away_lost",
+        "away_goals_for",
+        "away_goals_against",
+        "away_points"
+      ],
+      "validations": [
+        "one row per canonical team within a competition/season/snapshot after identity validation",
+        "rank, played, W/D/L, GF/GA/GD and points must be preserved as published",
+        "played must equal won plus drawn plus lost when the competition's table definition supports that check",
+        "goal_difference must equal goals_for minus goals_against when both source fields are present",
+        "points arithmetic must only be checked when the competition scoring rules and deductions are known",
+        "snapshot must be season-scoped and carry an as-of timestamp",
+        "home/away splits must not be synthesized from overall standings"
+      ],
+      "freshness": "Use source-published updated/as-of time. If absent, freshness is UNKNOWN; do not infer currentness from retrieval time.",
+      "feature_use": "Standings may support team context and strength-of-schedule inputs only after source rights, identity, season and freshness gates pass.",
+      "acceptance": "Official source and season confirmed; full official team set reconciled; required fields and table arithmetic checked; provenance complete; freshness known; no unresolved identity or source conflict."
+    },
+    "team_performance": {
+      "layer": 6,
+      "status": "SPECIFIED_NOT_IMPLEMENTED",
+      "grain": "one team-side record per completed fixture",
+      "required_identity": [
+        "competition_id",
+        "season_id",
+        "fixture_id",
+        "team_id",
+        "opponent_team_id",
+        "kickoff_utc"
+      ],
+      "required_fields": [
+        "home_or_away",
+        "goals_for",
+        "goals_against",
+        "result",
+        "explicit_final_lifecycle",
+        "source_provenance"
+      ],
+      "optional_fields": [
+        "possession_pct",
+        "shots",
+        "shots_on_target",
+        "corners",
+        "passes_completed",
+        "pass_accuracy_pct",
+        "xg",
+        "other_source_defined_metrics"
+      ],
+      "rolling_window": {
+        "exact_match_count": 10,
+        "latest_5_weight": 0.6,
+        "previous_5_weight": 0.4,
+        "only_explicitly_final_matches": true,
+        "if_fewer_than_10": "NOT_READY",
+        "silent_window_extension": false,
+        "missing_match_imputation": false
+      },
+      "validations": [
+        "fixture identity must be exact and season-scoped",
+        "only explicit final lifecycle states enter completed-match windows",
+        "home/away context must be retained for every match",
+        "opponent-strength values must reference a versioned standings/rating snapshot",
+        "source corrections must be stored as overlays without overwriting raw observations"
+      ],
+      "feature_use": "Feeds recent form, goals scored, goals conceded, home/away and strength-of-schedule features under the agreed model weights.",
+      "acceptance": "Ten completed matches available for the required window; every match identity and final state validated; all required metrics present; opponent-strength snapshot versioned; freshness and provenance pass."
+    },
+    "match_statistics": {
+      "layer": 7,
+      "status": "SPECIFIED_NOT_IMPLEMENTED",
+      "grain": "one fixture-side/statistic observation per team and match",
+      "required_identity": [
+        "competition_id",
+        "season_id",
+        "fixture_id",
+        "team_id",
+        "opponent_team_id",
+        "kickoff_utc"
+      ],
+      "optional_metrics_with_units": {
+        "possession_pct": "percent 0-100",
+        "passes_attempted": "count",
+        "passes_completed": "count",
+        "pass_accuracy_pct": "percent 0-100",
+        "shots": "count",
+        "shots_on_target": "count",
+        "shots_off_target": "count",
+        "corners": "count",
+        "fouls": "count",
+        "yellow_cards": "count",
+        "red_cards": "count",
+        "saves": "count",
+        "offsides": "count",
+        "xg": "provider-defined expected-goals value; preserve provider definition/version"
+      },
+      "validations": [
+        "only use post-match statistics with explicit final match lifecycle",
+        "preserve provider metric name, unit, definition and period",
+        "home and away values must remain separately attributable",
+        "missing or unsupported metrics must be NOT_PROVIDED or MISSING, never zero",
+        "record metric-level completeness and conflicts by fixture/provider",
+        "do not combine incompatible metric definitions or units"
+      ],
+      "acceptance": "Fixture identity, final state, units, metric definitions and raw provenance validated; field-level coverage measured; missingness explicit; source rights approved for intended analytics/model use."
+    },
+    "player_information_and_availability": {
+      "layer": 8,
+      "status": "SPECIFIED_NOT_IMPLEMENTED",
+      "grain": "one player status observation per player/team/source/time",
+      "required_identity": [
+        "competition_id",
+        "season_id",
+        "team_id",
+        "player_id",
+        "player_name",
+        "observed_at_utc",
+        "source_url"
+      ],
+      "availability_statuses": [
+        "AVAILABLE",
+        "INJURED",
+        "SUSPENDED",
+        "DOUBTFUL",
+        "OUT",
+        "NOT_REPORTED",
+        "UNKNOWN"
+      ],
+      "optional_fields": [
+        "status_effective_at_utc",
+        "status_valid_until_utc",
+        "injury_or_suspension_detail_if_publicly_reported",
+        "official_lineup_role",
+        "minutes_played"
+      ],
+      "validations": [
+        "prefer official club, league or competition statements",
+        "provider injury/status feeds require separate activity-rights and lineage review",
+        "absence from a lineup must not be interpreted as injury or unavailability",
+        "unpublished status remains UNKNOWN or NOT_REPORTED",
+        "status must retain observed time and source effective/valid time when provided",
+        "player identity must be exact; no automatic fuzzy roster merges"
+      ],
+      "freshness": "Use source-specific publication/update time and validity window. If no validity is published, status freshness is UNKNOWN after the source-specific review interval.",
+      "feature_use": "May contribute to the agreed 5% player-availability component only when explicit, current and validated; otherwise the component is NOT_READY.",
+      "acceptance": "Official or rights-cleared source; exact player/team identity; explicit status; valid timestamp; source provenance; no inference from omission; downstream use approved."
+    }
+  },
+  "model_contract": {
+    "weights": {
+      "recent_form": 0.2,
+      "goals_scored": 0.1,
+      "goals_conceded": 0.1,
+      "home_away": 0.1,
+      "strength_of_schedule": 0.15,
+      "player_availability": 0.05,
+      "tactical_analysis": 0.3,
+      "tactical_components": {
+        "playing_style": 0.06,
+        "defensive_structure": 0.07,
+        "attacking_approach": 0.07,
+        "tactical_compatibility": 0.1
+      }
+    },
+    "tactical_performance_window": {
+      "matches": 10,
+      "latest_5_weight": 0.6,
+      "previous_5_weight": 0.4
+    },
+    "missing_component_policy": "NOT_READY; do not impute and do not renormalize remaining weights",
+    "model_weight_changes_authorized": false
+  },
+  "layer_acceptance": {
+    "6": "NOT_COMPLETE — specification only; no new rights-cleared standings/team-performance collection validated",
+    "7": "NOT_COMPLETE — specification only; field-level match-statistics coverage and definitions not validated",
+    "8": "NOT_COMPLETE — specification only; no rights-cleared, official player-availability dataset validated"
+  },
+  "coverage_dimensions": [
+    "competition",
+    "season",
+    "source",
+    "data_type",
+    "date_range",
+    "unique_fixtures_or_teams_or_players",
+    "validated_count",
+    "missing_fields",
+    "conflict_count",
+    "freshness_status",
+    "rights_status",
+    "upstream_lineage_status"
+  ],
+  "gates": {
+    "source_collection_requires": "COLLECTION_APPROVED for the specific source/activity",
+    "model_feature_use_requires": "DOWNSTREAM_USE_APPROVED for the specific source/activity",
+    "quarantined_data_may_not_enter_canonical_or_model_layers": true,
+    "no_provider_promotion_from_score_agreement_alone": true
+  }
+}
