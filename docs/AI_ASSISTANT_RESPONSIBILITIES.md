@@ -68,7 +68,7 @@ The engine is the sole owner of football data acquisition and delivery:
 - Canonical football storage in CockroachDB.
 - A stable, versioned, read-only data interface for the prediction app.
 
-The engine must not calculate match outcome probabilities, change prediction weights, train the prediction model, or own the app's prediction ledger.
+The engine must remain independently runnable and useful without the prediction app. App integration is a later, read-only consumer relationship; it must not become a runtime dependency of data collection. The engine must not calculate match outcome probabilities, change prediction weights, train the prediction model, or own the app's prediction ledger.
 
 ### football-prediction-app
 
@@ -110,7 +110,7 @@ For every provider, the assistant must:
 
 API Ninjas and API-Football are technical evaluation candidates. Their adapters must be engine-owned; the prediction app must consume their data through the engine contract.
 
-- API Ninjas: start with the documented free-plan competition set and current-season behavior. Do not infer plan access from the larger league catalogue. Verify actual fixture, standings, club, and squad response shapes separately.
+- API Ninjas: its current documentation is internally inconsistent: the overview says free keys cover current-season data in every competition, while the free-plan FAQ names eight competitions. Probe OpenFooty's 20 target competitions individually and record actual account responses; do not assume either statement is universally true. Verify fixture, standings, club, and squad response shapes separately.
 - API-Football: verify the account's actual competition/season coverage rather than assuming that a displayed list of five competitions is the complete API catalogue. Inspect the per-league `coverage` metadata before requesting lineups, statistics, injuries, or other optional data.
 - Neither provider is primary by default. Provider priority must be based on measured coverage, freshness, identity quality, independent corroboration, and failure behavior.
 - Do not spend quota on repeated broad discovery calls. Cache metadata, batch where supported, and use a request-budget guard.
