@@ -26,13 +26,13 @@ jobs:
           python-version: "3.12"
 
       - name: Download retained API Ninjas trial artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: api-ninjas-multidate-trial-46052427098
-          repository: ${{ github.repository }}
-          run-id: 46052427098
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          path: artifacts/api-ninjas
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 46052427098 \
+            --repo "${{ github.repository }}" \
+            --name api-ninjas-multidate-trial-46052427098 \
+            --dir artifacts/api-ninjas
 
       - name: Build season-scoped identity queue
         env:
