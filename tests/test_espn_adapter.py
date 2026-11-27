@@ -275,3 +275,21 @@ def test_collect_window_enforces_total_request_budget(tmp_path):
             retrieved_at=datetime(2026, 11, 23, 20, 0, tzinfo=timezone.utc),
             control_path=controls,
         )
+
+def test_espn_workflow_uses_bounded_blacksmith_runner_and_durable_natural_run_publication():
+    from pathlib import Path
+
+    workflow = (
+        Path(__file__).resolve().parents[1]
+        / ".github"
+        / "workflows"
+        / "layer4-espn-fixture-quarantine.yml"
+    ).read_text(encoding="utf-8")
+    assert 'cron: "30 20 * * *"' in workflow
+    assert "OPENFOOTY_RUNNER_LABELS" in workflow
+    assert "contents: write" in workflow
+    assert "retention-days: 90" in workflow
+    assert "github.event_name == 'schedule'" in workflow
+    assert "diagnostics/espn/runs" in workflow
+    assert "git push origin diagnostics-reports" in workflow
+
