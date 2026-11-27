@@ -118,3 +118,25 @@ This section supersedes earlier status statements above where they conflict.
 ### Governing private-use policy
 
 Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. Source activity/rights metadata is informational; source ON/OFF switches gate new retrieval only. Record-level quality gates determine feature readiness. Public redistribution, resale, sublicensing and commercial deployment remain separate. Technical access controls and rate limits must still be respected.
+
+
+---
+
+## Superseding execution update — 27 November 2026, 07:15 UTC
+
+- **DataSportsAPI standings/squads:** corrected feature collector run [#45955383797](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/45955383797) completed 40 calls: 13 seasons, 13 standings and 14 sampled squads. It captured 403 players, 34 listed injuries and one suspension entry. Injury timestamps range from fresh to older than 30 days; no quota headers were returned. These are provider observations, not full team coverage.
+- **Official standings validation:** same-day official comparisons matched Bundesliga 18/18 and Serie A 20/20 rows exactly; LaLiga's current page matched the top four (4/4). Total 42/42 same-day rows, zero conflicts. A full 20-row LaLiga page crawled three days earlier also matched but is excluded from the same-day denominator. See [official standings audit](DATASPORTSAPI_STANDINGS_OFFICIAL_AUDIT_2026-11-27.md).
+- **Fixture statistics collector:** PR #799 added a collector that downloads the latest successful scheduled qualification artifact and selects 11 recent finished, scored fixtures across 11 target competitions. Its first run [#45956486656](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/45956486656) skipped because the script omitted environment-key loading; it sent zero provider calls. [PR #800](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/800) fixes this and adds a regression test.
+- **Request budget:** scheduled caps are 45 fixture qualification + 40 standings/squad + up to 12 fixture statistics = 97 calls/day, below the conservative prior 100/day reference. On 27 November the first invalid league-name request adds one, so the maximum if all 11 statistics calls run is 97 total provider calls for the day (45 + 1 + 40 + 11).
+
+### Updated priorities
+
+1. **Complete the fixture-statistics collection fix.** Merge #800 only after CI passes; inspect the corrected 11-fixture artifact, field coverage and raw hashes.
+2. **Expand official standings validation** from the current 42 same-day rows across three competitions to the remaining ten DataSportsAPI tables.
+3. **Officially validate match statistics** field-by-field on the completed fixtures selected by the new Layer 7 collector. Preserve source-native names and values; do not infer missing values as zero.
+4. **Build repeated availability timelines.** Repeat squad snapshots and FPL snapshots; validate injury freshness and pre-kickoff chronology. One-team-per-competition snapshots are not full coverage; inferred absence rows remain unlabelled.
+5. **Expand standings/team performance/player statistics coverage** across the 20 targets, reporting per-competition and per-field missingness.
+6. **Continue upstream lineage and source independence review.** Provider upstream labels do not establish per-record origin.
+7. **Keep prediction integration gated.** No model-weight changes, imputation, missing-component weight renormalization, scoring, training or prediction until all required feature and calibration gates pass.
+
+Public accessibility remains blanket permission for private internal use; activity/rights metadata is informational, while technical access controls and rate limits must be respected. Record-level quality determines model readiness.
