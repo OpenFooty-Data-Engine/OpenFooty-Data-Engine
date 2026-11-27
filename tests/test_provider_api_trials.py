@@ -6,6 +6,8 @@ from urllib.error import HTTPError
 
 import pytest
 
+from scripts import qualify_api_trials
+
 from openfooty.provider_api_trials import (
     APIFootballClient,
     APINinjasClient,
@@ -147,3 +149,42 @@ def test_api_football_rate_limit_payload_stops_as_429():
     with pytest.raises(ProviderAPIError) as error:
         client.leagues(season=2024)
     assert error.value.status_code == 429
+
+
+
+def test_api_ninjas_multidate_probe_tracks_duplicate_ids_and_utc_kickoffs(monkeypatch):
+    monkeypatch.setenv("API_NINJAS_API_KEY", "test-key")
+
+    class FakeClient:
+        TARGET_COMPETITIONS = ("epl",)
+        DOCUMENTED_FREE_COMPETITIONS = ("epl",)
+
+        def __init__(self, *, api_key, budget, timeout):
+            self.requests_attempted = 0
+            self.evidence = []
+            self.budget = budget
+
+        def matches(self, *, league, date):
+            self.requests_attempted += 1
+            return [{
+                "game_id": "epl-20261128-ars-che",
+                "league": "epl",
+                "date": date,
+                "start_time": "2026-11-28T15:00:00Z",
+                "status": "scheduled",
+                "home_team": {"team_id": "soccer-arsenal", "name": "Arsenal"},
+                "away_team": {"team_id": "soccer-chelsea", "name": "Chelsea"},
+            }]
+
+    monkeypatch.setattr(qualify_api_trials, "APINinjasClient", FakeClient)
+    result = qualify_api_trials._api_ninjas_probe(["2026-11-28", "2026-11-29"])
+
+    assert result["status"] == "completed"
+    assert result["requests_attempted"] == 2
+    assert result["observation_count"] == 2
+    assert result["unique_provider_fixture_ids"] == 1
+    assert result["duplicate_provider_fixture_ids_across_queries"] == [
+        "epl-20261128-ars-che"
+    ]
+    assert result["qualification_checks"]["missing_or_non_utc_kickoffs"] == 0
+    assert result["qualification_checks"]["missing_home_or_away_team_ids"] == 0
