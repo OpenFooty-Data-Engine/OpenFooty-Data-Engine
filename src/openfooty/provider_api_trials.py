@@ -226,8 +226,14 @@ class APIFootballClient(_JSONClient):
         payload = self._request(endpoint, params)
         if not isinstance(payload, dict):
             raise ProviderAPIError(self.provider, "expected a JSON object response")
-        if payload.get("errors"):
-            raise ProviderAPIError(self.provider, f"API returned errors: {payload['errors']}")
+        errors = payload.get("errors")
+        if errors:
+            is_rate_limited = isinstance(errors, dict) and bool(errors.get("rateLimit"))
+            raise ProviderAPIError(
+                self.provider,
+                f"API returned errors: {errors}",
+                status_code=429 if is_rate_limited else None,
+            )
         return payload
 
     def status(self, **params: Any) -> dict[str, Any]:
