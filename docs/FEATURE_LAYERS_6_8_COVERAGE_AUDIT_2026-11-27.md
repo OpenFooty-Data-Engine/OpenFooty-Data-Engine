@@ -1,0 +1,48 @@
+# Feature Layers 6–8 coverage audit — 27 November 2026
+
+**Decision:** `INTERNAL_ARCHIVE_COVERAGE_ONLY_NOT_PRODUCTION_VALIDATED`
+
+## Source and scope
+
+- Retained 11footy EPL archive `11footy-2026-11-10`; no new network download.
+- Archive SHA-256: `1611ac251fbb98f1abe4ea1a4e7b5f8dcd77906f7a6c1b57f62108d7b1c08d7f`.
+- Scope: 480 played matches across 2025/26 (380) and 2026/27 (100), ending 8 November 2026.
+- Upstream per-record lineage is unresolved. This affects independence/confidence, not the project's blanket private-use permission.
+
+## Layer 6 — standings and team performance
+
+- 960 standings rows: 38 snapshots × 20 teams for 2025/26 and 10 snapshots × 20 teams for 2026/27.
+- Zero duplicate `season_id + after_matchday + team_id` keys.
+- Zero points-formula conflicts (`3 × wins + draws − deductions`).
+- Position ties occur in four 2025/26 snapshots and three 2026/27 snapshots; tie-break ordering has not been independently adjudicated.
+- **Status:** internal coverage and points consistency pass; official table validation and fresh current-season coverage remain pending.
+
+## Layer 7 — match statistics
+
+- Feed layer: 960 team-match rows across all 480 matches, no duplicate match/team keys, and zero nulls across 14 core fields.
+- Report layer: 960 rows, but advanced defensive/possession/passing fields are 100% null. Do not blend it with the feed layer.
+- Tracked shots: 11,885 rows across 468 matches; tracked xG has zero nulls. Twelve matches have no tracked-shot rows; keep those features null.
+- Commentary shots: 1,318 rows across 410 matches; xG is null for all commentary rows. Keep this layer separate.
+- Match events: 41,033 rows across all 480 matches (31,486 play-by-play; 9,547 summary). Keep layers separate.
+- Team sheets: 960 rows across all 480 matches.
+- **Status:** internal feed-layer coverage pass; official field-definition/value validation remains pending.
+
+## Layer 8 — player information and availability
+
+- Player match statistics: 19,189 rows across all 480 matches. Minutes, goals, assists, shots and shots-on-target are complete; key passes are 26.1% missing, saves 89.7% missing, and shots faced 5% missing.
+- 323 retained player-absence rows across the two seasons are all `kind=unknown`, `certainty=inferred`, and have one source each (277 inferred from team sheets; 46 from roster evidence). They are **not** injury or suspension ground truth.
+- FPL snapshot (Premier League only): two retained snapshots, 674 unique players across 20 teams. The 26 November snapshot has 283/674 missing news timestamps, zero future news timestamps, and no missing minutes/starts. Latest-snapshot raw status-code counts: a=482, d=13, i=67, n=1, s=5, u=106.
+- **Status:** player availability impact is not ready. Two snapshots and incomplete news timestamps are insufficient to validate pre-kickoff status changes or team impact.
+
+## DataSportsAPI feature-snapshot pilot
+
+The first run (GitHub Actions run 45954871259) stopped after one HTTP 400 because the collector reversed the numeric league-ID/name mapping. It made no retry and sent no standings or squad requests. The raw error and hash are preserved in artifact 15178242269. PR 796 corrects the mapping and adds a regression test. The corrected run remains capped at 40 calls; combined with the fixture collector's 45-call cap, the conservative local daily budget is 85.
+
+## Decisions
+
+- No feature layer is activated for prediction from this archive-only coverage review.
+- No source is promoted, no model weights are changed, and no missing component is imputed or renormalized.
+- Public accessibility remains blanket permission for private internal use; source switches gate new retrieval only. Record-level data quality determines feature readiness.
+- Next evidence: official standings snapshots, official match-statistics comparisons, repeated pre-kickoff FPL snapshots, and independent multi-competition validation.
+
+Machine-readable detail: `data/verification/feature_layers_6_8_coverage_audit_2026-11-27.json`.

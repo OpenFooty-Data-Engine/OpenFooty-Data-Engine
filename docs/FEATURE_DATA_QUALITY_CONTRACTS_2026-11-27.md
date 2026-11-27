@@ -73,3 +73,15 @@ The agreed tactical/performance window remains ten matches, latest five weighted
 - Layer 6, 7 and 8 remain NOT_COMPLETE until implementation, official-source validation, field-level coverage, freshness, missingness, record-level quality and regression tests all pass.
 
 The machine-readable version is `data/feature_data_quality_contracts_2026-11-27.json`.
+
+
+## Observed archive coverage — 27 November 2026
+
+The retained 11footy EPL archive contains 480 played matches across the current and immediately preceding seasons. It is an internal coverage audit, not official field validation or source promotion.
+
+- Layer 6: 960 standings rows across 38 prior-season and 10 current-season snapshots; 20 teams per snapshot; no duplicate season/matchday/team keys or points-formula conflicts. Position ties remain and require official tie-break validation.
+- Layer 7: feed-layer team statistics cover 480/480 matches with 960 unique team-match rows and no nulls across 14 core fields. The report layer has 100% missingness in the advanced fields. Tracked shots have 11,885 rows and xG is complete for tracked rows, but 12 matches have no tracked-shot rows. Commentary rows remain separate.
+- Layer 8: player-match statistics cover 480 matches with 19,189 rows; key passes are 26.1% missing, saves 89.7% missing, and shots faced 5% missing. The 323 inferred absence rows are not injury/suspension labels. The FPL snapshot archive has two snapshots; 283/674 latest-snapshot records lack news timestamps.
+- The DataSportsAPI feature snapshot pilot is capped at 40 calls/day. Its first run stopped after one HTTP 400 from a reversed league-ID mapping; PR 796 contains the correction. No feature snapshot data is claimed until its corrected artifact is reviewed.
+
+The full report and machine-readable audit are in FEATURE_LAYERS_6_8_COVERAGE_AUDIT_2026-11-27.md and data/verification/feature_layers_6_8_coverage_audit_2026-11-27.json.

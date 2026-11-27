@@ -87,3 +87,34 @@ These are activity-window statuses, not claims of permanent provider non-coverag
 - Source observations stay quarantined until established quality, rights and reconciliation gates pass.
 - Public accessibility remains the owner's rule for private internal use, while technical access controls and rate limits must still be respected. Public redistribution/commercial deployment is separate.
 - No paid API, paid trial, card entry or quota override was used for the work summarized here.
+
+
+---
+
+## Superseding execution update — 27 November 2026
+
+This section supersedes earlier status statements above where they conflict.
+
+### Verified updates
+
+- PRs #780, #781 and #782 are merged. The 2026/27 official-context alias register now contains 110 official event contexts across 16 target competitions and 343 provider-team aliases. All 68 manual alias candidate pairs have official event context across 51 fixtures; zero remain pending. This remains evidence-only: no automatic canonical links or merges.
+- The 27 November natural free-tier provider qualification run [#45939359065](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/45939359065) completed successfully and published artifact 15172465291. It used the existing bounded provider workflow; no extra fixture-provider calls were made.
+- PR #791 added date-balanced pagination. PR #792 added a 30-match official completed-result audit with 55 provider observations (25 DataSportsAPI and 30 Highlightly), zero score conflicts, and five absent DataSportsAPI observations explicitly counted as missing coverage. This is separate from the earlier 30-result football-data.org sample.
+- PR #793 aligned the feature data contracts with the blanket private-use policy. PR #794 documented the tactical compatibility formula validation; the candidate is inconclusive and no compatibility score is emitted.
+- The retained 11footy EPL archive supports an internal Layers 6–8 coverage audit: 960 standings rows across 48 snapshots; 960 complete feed-layer team-stat rows across 480 matches; 11,885 tracked shots across 468 matches; and 19,189 player-match-stat rows across 480 matches. These are one-source archive observations, not official validation.
+- The 323 11footy absence rows are all unknown/inferred from one source and are not accepted as injury/suspension ground truth. The FPL archive has two snapshots and 674 unique player IDs; 283/674 records in the latest snapshot lack news timestamps.
+- PR #795 added a bounded DataSportsAPI standings/squad snapshot workflow (40 calls maximum, 6.1-second spacing, no retries on 401/403/429). Its first run stopped after one HTTP 400 because the league-ID mapping was reversed; no standings or squad calls were sent. [PR #796](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/796) corrects this and adds a regression test. Do not count feature snapshots as collected until the corrected run artifact is inspected.
+
+### Updated execution priorities
+
+1. **Fix and verify DataSportsAPI feature snapshots.** Merge #796 only after CI passes; inspect the corrected natural push-triggered artifact for 2026/27 season IDs, standings source/group metadata, squad injury/suspension fields, response hashes and rate-limit headers. The feature cap is 40; combined conservative daily budget is 85 with the existing 45-call fixture qualification.
+2. **Officially validate standings.** Compare representative final and in-season tables with official competition tables, preserving group/tie-break rules and exact snapshot dates.
+3. **Officially validate match statistics.** Sample completed fixtures across competitions and compare each field to official match reports. Do not treat the existing score-only audits as statistics validation.
+4. **Build a reliable availability timeline.** Continue timestamped FPL snapshots for the Premier League and DataSportsAPI squad snapshots for mapped competitions. Null injury fields are not fitness clearances; inferred absence rows are not injury labels. No team-impact score until pre-kickoff history and official evidence support it.
+5. **Expand current-season feature coverage.** Measure standings, team performance, match statistics and player performance by competition, provider, date and field. Keep nulls and provider layers separate.
+6. **Continue source independence and lineage review.** No provider is considered independent until upstream origins are evidenced. Provider contact still requires owner authorization.
+7. **Keep model integration gated.** Tactical compatibility remains inconclusive; player availability impact is not ready. Preserve all agreed weights and the ten-match latest-five 60% / preceding-five 40% split. No imputation or missing-component weight renormalization.
+
+### Governing private-use policy
+
+Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. Source activity/rights metadata is informational; source ON/OFF switches gate new retrieval only. Record-level quality gates determine feature readiness. Public redistribution, resale, sublicensing and commercial deployment remain separate. Technical access controls and rate limits must still be respected.
