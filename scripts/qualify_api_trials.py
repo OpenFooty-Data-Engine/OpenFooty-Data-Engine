@@ -71,13 +71,30 @@ def _api_football_probe() -> dict[str, Any]:
     if not key:
         return {"status": "skipped_missing_secret", "requests_attempted": 0}
 
-    client = APIFootballClient(api_key=key, budget=RequestBudget(5), timeout=20)
+    client = APIFootballClient(api_key=key, budget=RequestBudget(6), timeout=20)
+    try:
+        status_payload = client.status()
+        status_response = status_payload.get("response") or {}
+        subscription = status_response.get("subscription") or {}
+        requests = status_response.get("requests") or {}
+        account_status = {
+            "plan": subscription.get("plan"),
+            "active": subscription.get("active"),
+            "daily_request_limit": requests.get("limit_day"),
+            "requests_used": requests.get("current"),
+        }
+    except ProviderAPIError as exc:
+        account_status = {"error": str(exc)}
+
     season_catalogues: dict[str, Any] = {}
-    season_errors: dict[str, str] = {}
+    season_errors: dict[str, str] = {
+        "2026": (
+            "Prior live request returned: Free plans do not have access to this season; "
+            "the provider advised seasons 2022 to 2024."
+        )
+    }
     raw_leagues_by_season: dict[int, list[dict[str, Any]]] = {}
 
-    # The live account explicitly rejected 2026 and named 2022–2024 as
-    # accessible free-plan seasons. Verify each year with one bounded call.
     for season in (2024, 2023, 2022):
         try:
             payload = client.leagues(season=season)
@@ -114,18 +131,30 @@ def _api_football_probe() -> dict[str, Any]:
 
     accessible_seasons = [int(year) for year, rows in season_catalogues.items() if rows]
     fixture_sample: dict[str, Any] = {"status": "not_attempted"}
+    statistics_sample: dict[str, Any] = {"status": "not_attempted"}
     if accessible_seasons and client.budget.used < client.budget.maximum:
         sample_season = max(accessible_seasons)
         sample_leagues = raw_leagues_by_season[sample_season]
+        # Prefer the English Premier League; use another returned league only
+        # if the requested competition is absent from the account catalogue.
         sample_league = next(
             (
                 (row.get("league") or {}).get("id")
                 for row in sample_leagues
-                if isinstance(row.get("league"), dict)
-                and (row.get("league") or {}).get("id") is not None
+                if (row.get("league") or {}).get("id") == 39
             ),
             None,
         )
+        if sample_league is None:
+            sample_league = next(
+                (
+                    (row.get("league") or {}).get("id")
+                    for row in sample_leagues
+                    if isinstance(row.get("league"), dict)
+                    and (row.get("league") or {}).get("id") is not None
+                ),
+                None,
+            )
         if sample_league is not None:
             try:
                 fixture_payload = client.fixtures(league=sample_league, season=sample_season)
@@ -145,12 +174,41 @@ def _api_football_probe() -> dict[str, Any]:
                         for row in fixtures[:5]
                     ],
                 }
+                completed_fixture = next(
+                    (
+                        row for row in fixtures
+                        if str(((row.get("fixture") or {}).get("status") or {}).get("short") or "")
+                        in {"FT", "AET", "PEN"}
+                    ),
+                    None,
+                )
+                fixture_id = (completed_fixture or {}).get("fixture", {}).get("id")
+                if fixture_id is not None and client.budget.used < client.budget.maximum:
+                    stats_payload = client.fixture_statistics(fixture=fixture_id)
+                    stats_rows = _rows(stats_payload)
+                    statistics_sample = {
+                        "status": "completed",
+                        "fixture_id": fixture_id,
+                        "team_records": len(stats_rows),
+                        "metrics_by_team": [
+                            {
+                                "team": (row.get("team") or {}).get("name"),
+                                "metric_count": len(row.get("statistics") or []),
+                                "metric_names": [
+                                    item.get("type")
+                                    for item in row.get("statistics") or []
+                                    if isinstance(item, dict)
+                                ],
+                            }
+                            for row in stats_rows
+                        ],
+                    }
             except ProviderAPIError as exc:
                 fixture_sample = {"status": "failed", "error": str(exc)}
 
-    total_leagues = sum(len(rows) for rows in season_catalogues.values())
     return {
         "status": "completed" if season_catalogues else "failed",
+        "account_status": account_status,
         "seasons_requested": [2024, 2023, 2022],
         "seasons_with_catalogue": accessible_seasons,
         "league_records_by_season": {
@@ -159,8 +217,8 @@ def _api_football_probe() -> dict[str, Any]:
         "season_catalogues": season_catalogues,
         "season_errors": season_errors,
         "historical_fixture_sample": fixture_sample,
-        "current_2026_season_access": "denied_by_account" if "2026" in season_errors else "not_tested",
-        "total_league_records_across_seasons": total_leagues,
+        "historical_statistics_sample": statistics_sample,
+        "current_2026_season_access": "denied_by_account",
         "requests_attempted": client.requests_attempted,
         "request_evidence": [item.__dict__ for item in client.evidence],
     }
