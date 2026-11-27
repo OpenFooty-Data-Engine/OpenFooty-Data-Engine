@@ -230,6 +230,9 @@ class APIFootballClient(_JSONClient):
             raise ProviderAPIError(self.provider, f"API returned errors: {payload['errors']}")
         return payload
 
+    def status(self, **params: Any) -> dict[str, Any]:
+        return self.get("status", **params)
+
     def countries(self, **params: Any) -> dict[str, Any]:
         return self.get("countries", **params)
 
