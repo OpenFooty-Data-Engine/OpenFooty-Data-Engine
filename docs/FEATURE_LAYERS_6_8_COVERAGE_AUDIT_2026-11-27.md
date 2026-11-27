@@ -123,3 +123,8 @@ Layer 6–8 remain partial. None of these audits authorizes canonical ingestion,
 ## Additional partial official standings comparison — Premier League, 27 November 2026
 
 The official Premier League Matchweek 11 reporting page exposes the top eleven rows and position, played, goal difference and points. All 11 positions and 44 scalar values match the DataSportsAPI snapshot exactly. The remaining nine rows and the other table fields are not claimed as checked. The official page does not expose a precise as-of timestamp, so this is not timestamp-locked. See [the audit](verification/DATASPORTSAPI_PREMIER_LEAGUE_STANDINGS_PARTIAL_2026-11-27.md) and [machine-readable evidence](../data/verification/datasportsapi_premier_league_standings_official_partial_2026-11-27.json).
+
+
+## Superseding Premier League standings comparison — full table, 27 November 2026
+
+The official Premier League Matchweek 11 reporting excerpt exposes all 20 rows. DataSportsAPI matches all 20 positions and 80 scalar values across position, played, goal difference and points. This supersedes the earlier top-11/44-value partial comparison, while retaining that earlier audit as a historical first pass. The official page does not expose a precise as-of timestamp and does not show W/D/L or GF/GA in the excerpt. See [full-table audit](verification/DATASPORTSAPI_PREMIER_LEAGUE_STANDINGS_FULL_2026-11-27.md) and [machine-readable evidence](../data/verification/datasportsapi_premier_league_standings_official_full_2026-11-27.json).
