@@ -9,7 +9,7 @@ def test_feature_data_quality_contracts_preserve_model_and_missingness_rules():
             encoding="utf-8"
         )
     )
-    assert spec["status"] == "SPECIFIED_NOT_IMPLEMENTED"
+    assert spec["status"] == "SPECIFIED_WITH_EXISTING_PARTIAL_IMPLEMENTATION_NOT_COMPLETE"
     assert spec["target_layers"] == [6, 7, 8]
     controls = spec["common_controls"]
     assert controls["no_missing_value_imputation"] is True
@@ -36,4 +36,4 @@ def test_feature_data_quality_contracts_preserve_model_and_missingness_rules():
     assert weights["tactical_analysis"] == 0.30
     assert round(sum(weights["tactical_components"].values()), 2) == 0.30
     assert spec["model_contract"]["missing_component_policy"].startswith("NOT_READY")
-    assert all(value.startswith("NOT_COMPLETE") for value in spec["layer_acceptance"].values())
+    assert all(value.startswith("PARTIAL IMPLEMENTATION") for value in spec["layer_acceptance"].values())
