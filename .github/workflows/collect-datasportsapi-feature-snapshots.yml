@@ -4,13 +4,6 @@ on:
   schedule:
     - cron: "0 4 * * *"
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - ".github/workflows/collect-datasportsapi-feature-snapshots.yml"
-      - "src/openfooty/datasportsapi_feature_snapshots.py"
-      - "data/identity/team_aliases_2026-27.json"
-      - "config/source_controls.json"
 
 permissions:
   contents: read
