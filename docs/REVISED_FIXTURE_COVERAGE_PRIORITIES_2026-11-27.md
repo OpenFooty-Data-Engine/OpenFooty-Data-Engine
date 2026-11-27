@@ -164,3 +164,30 @@ Merged evidence PR [#812](https://github.com/OpenFooty-Data-Engine/OpenFooty-Dat
 6. Keep upstream lineage and provider independence separate from score/metric agreement. Preserve all agreed model weights and the 10-match 60/40 form split; prediction remains gated.
 
 No canonical source promotion, feature activation, training, prediction or model-weight change follows from these audits.
+
+
+## Superseding evidence update — 27 November 2026, 10:30 UTC
+
+### Layer 6 — UEFA Europa League standings
+
+- PR [#817](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/817) is merged. UEFA's 26 November official league-phase table matches the DataSportsAPI 27 November snapshot for the top eight and bottom twelve rows: 20/20 rows and 180/180 values exact across position, played, W/D/L, goals for/against, goal difference and points.
+- The middle 16 of 36 rows were not compared. The official table is one day older than the provider snapshot, so this is a recent partial-table check, not a same-instant full-table certification.
+
+### Layer 7 — xG comparability
+
+- PR [#819](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/819) is merged. Bundesliga's official xGoals for Schalke–Stuttgart are 1.45–1.42, while DataSportsAPI expectedGoals are 1.83–2.46. The model definitions are not established as equivalent. This is recorded as an unresolved model-method difference, not an adjudicated provider error.
+- Do not combine or calibrate xG across providers until methodology, shot inputs and definitions are known. The earlier 34/40 field-level match count remains the exact-match tally for the three directly comparable fixtures; the xG comparison is outside that denominator.
+
+### Layer 8 — player availability
+
+- PR [#818](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/818) is merged. One snapshot covers 14 teams across 14 competitions and 403 unique provider player IDs. It contains 34 injury records (29 out, five dayToDay) and one suspension.
+- All 34 injury records have since, expected-return and updatedAt values, but 17 updates are older than seven days and six older than fourteen days; oldest is 78.46 days. The 369 players without an injury object are unknown/not reported, not available.
+- No repeated snapshots, official pre-kickoff validation or player-impact scoring are established. Layer 8 remains partial.
+
+### Next execution order
+
+1. Verify the 28 November natural date-balanced provider run and repaired statistics/feature-snapshot workflows; no manual provider dispatch or quota override.
+2. Extend official standings validation to additional active competitions, ensuring the provider and official table refer to compatible as-of times and full/partial row scopes.
+3. Expand official match-statistics comparisons and document metric-definition differences, especially xG.
+4. Collect repeated player-availability snapshots, measure changes, and corroborate status with official pre-kickoff sources. Unknown and stale values stay explicit.
+5. Continue provider upstream-lineage/independence evidence and chronological model evaluation; no prediction activation or weight changes.
