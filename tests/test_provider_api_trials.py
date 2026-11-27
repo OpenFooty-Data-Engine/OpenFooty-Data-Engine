@@ -106,3 +106,12 @@ def test_http_429_is_not_retried():
 def test_missing_key_fails_before_network():
     with pytest.raises(ProviderAPIError, match="API key is missing"):
         APIFootballClient(api_key="", budget=RequestBudget(1))
+
+def test_api_ninjas_error_payload_is_not_treated_as_empty_success():
+    client = APINinjasClient(
+        api_key="test-key",
+        budget=RequestBudget(1),
+        opener=lambda request, timeout: FakeResponse({"error": "invalid league"}),
+    )
+    with pytest.raises(ProviderAPIError, match="invalid league"):
+        client.matches(league="not-a-league")
