@@ -253,7 +253,6 @@ def test_highlightly_paginates_dates_round_robin(monkeypatch, tmp_path):
 
     def fake_opener(request, timeout):
         calls.append(request.full_url)
-        query = parse_qs(urlparse(request.full_url).query)
         body = {
             "data": [{}],
             "pagination": {"totalCount": 2},
