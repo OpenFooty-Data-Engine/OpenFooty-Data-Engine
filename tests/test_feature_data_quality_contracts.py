@@ -34,6 +34,6 @@ def test_feature_data_quality_contracts_preserve_model_and_missingness_rules():
     assert weights["strength_of_schedule"] == 0.15
     assert weights["player_availability"] == 0.05
     assert weights["tactical_analysis"] == 0.30
-    assert sum(weights["tactical_components"].values()) == 0.30
+    assert round(sum(weights["tactical_components"].values()), 2) == 0.30
     assert spec["model_contract"]["missing_component_policy"].startswith("NOT_READY")
     assert all(value.startswith("NOT_COMPLETE") for value in spec["layer_acceptance"].values())
