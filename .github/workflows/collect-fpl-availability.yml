@@ -50,6 +50,15 @@ jobs:
             --output-dir diagnostics \
             --season-label "2026/27"
 
+      - name: Compare latest verified FPL availability snapshots
+        if: always() && steps.collect.outcome == 'success'
+        env:
+          PYTHONPATH: src
+        run: |
+          python scripts/audit_fpl_availability_changes.py \
+            --archive-dir "$RUNNER_TEMP/fpl-availability-archive" \
+            --output-dir diagnostics
+
       - name: Commit snapshot to private archive branch
         if: always() && steps.collect.outcome == 'success'
         run: |
@@ -68,7 +77,7 @@ jobs:
       - name: Publish aggregate collection report
         if: always()
         run: |
-          for report in diagnostics/fpl_availability_collection_*.md; do
+          for report in diagnostics/fpl_availability_collection_*.md diagnostics/fpl_availability_change_audit_*.md; do
             if [ -f "$report" ]; then
               cat "$report" >> "$GITHUB_STEP_SUMMARY"
             fi
@@ -82,6 +91,8 @@ jobs:
           path: |
             diagnostics/fpl_availability_collection_*.json
             diagnostics/fpl_availability_collection_*.md
+            diagnostics/fpl_availability_change_audit_*.json
+            diagnostics/fpl_availability_change_audit_*.md
           if-no-files-found: warn
           retention-days: 90
 
