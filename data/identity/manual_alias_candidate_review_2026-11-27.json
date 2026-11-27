@@ -1,0 +1,602 @@
+{
+  "schema_version": 1,
+  "generated_from": {
+    "workflow_run_id": 45939359065,
+    "artifact_id": "15172465291",
+    "generated_at_utc": "2026-11-27T04:25:49Z",
+    "generator_source": "src/openfooty/provider_artifact_reconciliation.py"
+  },
+  "scope": {
+    "target_season": "2026-27",
+    "candidate_generator": "_manual_review_candidates",
+    "candidates_are_suggestions_only": true,
+    "automatic_fuzzy_linking_authorized": false,
+    "previous_review": "data/identity/manual_alias_candidate_review_2026-11-26.json",
+    "current_run_candidate_pair_rows": 81,
+    "exact_pair_rows_already_in_previous_review": 56,
+    "new_unique_candidate_pairs": 25
+  },
+  "summary": {
+    "candidate_pairs": 25,
+    "official_context_confirmed": 25,
+    "pending_official_event_evidence": 0,
+    "confirmed_unique_event_contexts": 25,
+    "confirmed_by_competition": {
+      "2. Bundesliga": 3,
+      "Bundesliga": 2,
+      "Eredivisie": 2,
+      "La Liga": 5,
+      "Premier League": 10,
+      "Segunda División": 1,
+      "Serie A": 2
+    },
+    "pending_by_competition": {},
+    "automatic_links_created": 0,
+    "canonical_ids_assigned": 0
+  },
+  "candidate_pairs": [
+    {
+      "candidate_id": "alias-candidate-069",
+      "competition": "2. Bundesliga",
+      "kickoff_utc": "2026-11-28T12:00:00Z",
+      "left": {
+        "provider": "datasportsapi",
+        "event_id": "1221776"
+      },
+      "right": {
+        "provider": "highlightly",
+        "event_id": "1341388683"
+      },
+      "generator_reason": "REVIEW_ONE_TEAM_NAME_VARIANT",
+      "home_name_similarity": 0.9032,
+      "away_name_similarity": 1,
+      "status": "OFFICIAL_CONTEXT_CONFIRMED_SEASON_SCOPED_REGISTER_ONLY",
+      "official_event_index": 33,
+      "official_fixture_label": "SG Dynamo Dresden v FC St. Pauli",
+      "official_source_url": "https://www.bundesliga.com/en/2bundesliga/news/second-division-matchday-13-highlights-heidenheim-nuremberg-hertha-berlin-40129",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_4_2026-11-27.json",
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-070",
+      "competition": "2. Bundesliga",
+      "kickoff_utc": "2026-11-28T12:00:00Z",
+      "left": {
+        "provider": "datasportsapi",
+        "event_id": "1221777"
+      },
+      "right": {
+        "provider": "highlightly",
+        "event_id": "1341386130"
+      },
+      "generator_reason": "REVIEW_ONE_TEAM_NAME_VARIANT",
+      "home_name_similarity": 0.6957,
+      "away_name_similarity": 1,
+      "status": "OFFICIAL_CONTEXT_CONFIRMED_SEASON_SCOPED_REGISTER_ONLY",
+      "official_event_index": 32,
+      "official_fixture_label": "Hertha BSC v Karlsruher SC",
+      "official_source_url": "https://www.bundesliga.com/en/2bundesliga/news/second-division-matchday-13-highlights-heidenheim-nuremberg-hertha-berlin-40129",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_4_2026-11-27.json",
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-071",
+      "competition": "2. Bundesliga",
+      "kickoff_utc": "2026-11-28T12:00:00Z",
+      "left": {
+        "provider": "datasportsapi",
+        "event_id": "1221778"
+      },
+      "right": {
+        "provider": "highlightly",
+        "event_id": "1341386981"
+      },
+      "generator_reason": "REVIEW_ONE_TEAM_NAME_VARIANT",
+      "home_name_similarity": 1,
+      "away_name_similarity": 0.9444,
+      "status": "OFFICIAL_CONTEXT_CONFIRMED_SEASON_SCOPED_REGISTER_ONLY",
+      "official_event_index": 34,
+      "official_fixture_label": "Holstein Kiel v 1. FC Kaiserslautern",
+      "official_source_url": "https://www.bundesliga.com/en/2bundesliga/news/second-division-matchday-13-highlights-heidenheim-nuremberg-hertha-berlin-40129",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_4_2026-11-27.json",
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-072",
+      "competition": "Bundesliga",
+      "kickoff_utc": "2026-11-29T16:30:00Z",
+      "left": {
+        "provider": "highlightly",
+        "event_id": "1340523216"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "565871"
+      },
+      "generator_reason": "REVIEW_ONE_TEAM_NAME_VARIANT",
+      "home_name_similarity": 0.8824,
+      "away_name_similarity": 1,
+      "status": "OFFICIAL_CONTEXT_CONFIRMED_SEASON_SCOPED_REGISTER_ONLY",
+      "official_event_index": 96,
+      "official_fixture_label": "TSG Hoffenheim v FC Augsburg",
+      "official_source_url": "https://products.bundesliga.com/fixtures",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_4_2026-11-27.json",
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-073",
+      "competition": "Bundesliga",
+      "kickoff_utc": "2026-11-29T18:30:00Z",
+      "left": {
+        "provider": "highlightly",
+        "event_id": "1340521514"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "565872"
+      },
+      "generator_reason": "REVIEW_ONE_TEAM_NAME_VARIANT",
+      "home_name_similarity": 1,
+      "away_name_similarity": 0.9143,
+      "status": "OFFICIAL_CONTEXT_CONFIRMED_SEASON_SCOPED_REGISTER_ONLY",
+      "official_event_index": 110,
+      "official_fixture_label": "Borussia Dortmund v Bayer 04 Leverkusen",
+      "official_source_url": "https://products.bundesliga.com/fixtures",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_4_2026-11-27.json",
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-074",
+      "competition": "Eredivisie",
+      "kickoff_utc": "2026-11-29T11:15:00Z",
+      "left": {
+        "provider": "highlightly",
+        "event_id": "1320952769"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "558827"
+      },
+      "generator_reason": "REVIEW_ONE_TEAM_NAME_VARIANT",
+      "home_name_similarity": 1,
+      "away_name_similarity": 0.8235,
+      "status": "OFFICIAL_CONTEXT_CONFIRMED_SEASON_SCOPED_REGISTER_ONLY",
+      "official_event_index": 82,
+      "official_fixture_label": "ADO Den Haag v FC Utrecht",
+      "official_source_url": "https://www.knvb.nl/competities/eredivisie/programma",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_4_2026-11-27.json",
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-075",
+      "competition": "Eredivisie",
+      "kickoff_utc": "2026-11-29T13:30:00Z",
+      "left": {
+        "provider": "highlightly",
+        "event_id": "1320957875"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "558821"
+      },
+      "generator_reason": "REVIEW_ONE_TEAM_NAME_VARIANT",
+      "home_name_similarity": 1,
+      "away_name_similarity": 0.8696,
+      "status": "OFFICIAL_CONTEXT_CONFIRMED_SEASON_SCOPED_REGISTER_ONLY",
+      "official_event_index": 111,
+      "official_fixture_label": "Fortuna Sittard v sc Heerenveen",
+      "official_source_url": "https://www.knvb.nl/competities/eredivisie/programma",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_4_2026-11-27.json",
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-076",
+      "competition": "La Liga",
+      "kickoff_utc": "2026-11-29T13:00:00Z",
+      "left": {
+        "provider": "highlightly",
+        "event_id": "1336472456"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "564761"
+      },
+      "generator_reason": "REVIEW_BOTH_TEAM_NAMES_SIMILAR",
+      "home_name_similarity": 0.8421,
+      "away_name_similarity": 0.8235,
+      "status": "OFFICIAL_CONTEXT_CONFIRMED_SEASON_SCOPED_REGISTER_ONLY",
+      "official_event_index": 23,
+      "official_fixture_label": "Valencia CF v CA Osasuna",
+      "official_source_url": "https://www.laliga.com/laliga-easports/resultados",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_4_2026-11-27.json",
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-077",
+      "competition": "La Liga",
+      "kickoff_utc": "2026-11-29T15:15:00Z",
+      "left": {
+        "provider": "highlightly",
+        "event_id": "1336466499"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "564766"
+      },
+      "generator_reason": "REVIEW_BOTH_TEAM_NAMES_SIMILAR",
+      "home_name_similarity": 0.9268,
+      "away_name_similarity": 0.8571,
+      "status": "OFFICIAL_CONTEXT_CONFIRMED_SEASON_SCOPED_REGISTER_ONLY",
+      "official_event_index": 103,
+      "official_fixture_label": "RC Deportivo v FC Barcelona",
+      "official_source_url": "https://www.laliga.com/laliga-easports/resultados",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_4_2026-11-27.json",
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-078",
+      "competition": "La Liga",
+      "kickoff_utc": "2026-11-29T17:30:00Z",
+      "left": {
+        "provider": "highlightly",
+        "event_id": "1336465648"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "564758"
+      },
+      "generator_reason": "REVIEW_BOTH_TEAM_NAMES_SIMILAR",
+      "home_name_similarity": 0.8966,
+      "away_name_similarity": 0.8696,
+      "status": "OFFICIAL_CONTEXT_CONFIRMED_SEASON_SCOPED_REGISTER_ONLY",
+      "official_event_index": 112,
+      "official_fixture_label": "Celta v Villarreal CF",
+      "official_source_url": "https://www.laliga.com/laliga-easports/resultados",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_4_2026-11-27.json",
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-079",
+      "competition": "La Liga",
+      "kickoff_utc": "2026-11-29T20:00:00Z",
+      "left": {
+        "provider": "highlightly",
+        "event_id": "1336471605"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "564764"
+      },
+      "generator_reason": "REVIEW_ONE_TEAM_NAME_VARIANT",
+      "home_name_similarity": 0.7222,
+      "away_name_similarity": 1,
+      "status": "OFFICIAL_CONTEXT_CONFIRMED_SEASON_SCOPED_REGISTER_ONLY",
+      "official_event_index": 113,
+      "official_fixture_label": "Real Sociedad v Sevilla FC",
+      "official_source_url": "https://www.laliga.com/laliga-easports/resultados",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_4_2026-11-27.json",
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-080",
+      "competition": "La Liga",
+      "kickoff_utc": "2026-12-02T20:30:00Z",
+      "left": {
+        "provider": "highlightly",
+        "event_id": "1336543089"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "564857"
+      },
+      "generator_reason": "REVIEW_BOTH_TEAM_NAMES_SIMILAR",
+      "home_name_similarity": 0.8571,
+      "away_name_similarity": 0.7895,
+      "status": "OFFICIAL_CONTEXT_CONFIRMED_SEASON_SCOPED_REGISTER_ONLY",
+      "official_event_index": 114,
+      "official_fixture_label": "FC Barcelona v Atlético de Madrid",
+      "official_source_url": "https://iaas-public-front-pro.laliga.com/en-US/match/temporada-2026-2027-laliga-ea-sports-fc-barcelona-atletico-de-madrid-23",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_4_2026-11-27.json",
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-081",
+      "competition": "Premier League",
+      "kickoff_utc": "2026-11-29T12:00:00Z",
+      "left": {
+        "provider": "highlightly",
+        "event_id": "1325416264"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "560656"
+      },
+      "generator_reason": "REVIEW_BOTH_TEAM_NAMES_SIMILAR",
+      "home_name_similarity": 0.8235,
+      "away_name_similarity": 0.8571,
+      "status": "OFFICIAL_CONTEXT_CONFIRMED_SEASON_SCOPED_REGISTER_ONLY",
+      "official_event_index": 4,
+      "official_fixture_label": "Everton v Liverpool",
+      "official_source_url": "https://www.premierleague.com/en/news/4675097/all-380-fixtures-for-2026-27",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_4_2026-11-27.json",
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-082",
+      "competition": "Premier League",
+      "kickoff_utc": "2026-11-29T14:05:00Z",
+      "left": {
+        "provider": "highlightly",
+        "event_id": "1325417115"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "560657"
+      },
+      "generator_reason": "REVIEW_BOTH_TEAM_NAMES_SIMILAR",
+      "home_name_similarity": 0.8,
+      "away_name_similarity": 0.8462,
+      "status": "OFFICIAL_CONTEXT_CONFIRMED_SEASON_SCOPED_REGISTER_ONLY",
+      "official_event_index": 106,
+      "official_fixture_label": "Fulham v AFC Bournemouth",
+      "official_source_url": "https://www.premierleague.com/en/news/4675097/all-380-fixtures-for-2026-27",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_4_2026-11-27.json",
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-083",
+      "competition": "Premier League",
+      "kickoff_utc": "2026-11-29T14:05:00Z",
+      "left": {
+        "provider": "highlightly",
+        "event_id": "1325415413"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "560661"
+      },
+      "generator_reason": "REVIEW_BOTH_TEAM_NAMES_SIMILAR",
+      "home_name_similarity": 0.9032,
+      "away_name_similarity": 0.8182,
+      "status": "OFFICIAL_CONTEXT_CONFIRMED_SEASON_SCOPED_REGISTER_ONLY",
+      "official_event_index": 105,
+      "official_fixture_label": "Crystal Palace v Hull City",
+      "official_source_url": "https://www.premierleague.com/en/news/4675097/all-380-fixtures-for-2026-27",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_4_2026-11-27.json",
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-084",
+      "competition": "Premier League",
+      "kickoff_utc": "2026-11-29T16:30:00Z",
+      "left": {
+        "provider": "highlightly",
+        "event_id": "1325413711"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "560654"
+      },
+      "generator_reason": "REVIEW_BOTH_TEAM_NAMES_SIMILAR",
+      "home_name_similarity": 0.8235,
+      "away_name_similarity": 0.9091,
+      "status": "OFFICIAL_CONTEXT_CONFIRMED_SEASON_SCOPED_REGISTER_ONLY",
+      "official_event_index": 108,
+      "official_fixture_label": "Arsenal v Manchester City",
+      "official_source_url": "https://www.premierleague.com/en/news/4675097/all-380-fixtures-for-2026-27",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_4_2026-11-27.json",
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-085",
+      "competition": "Premier League",
+      "kickoff_utc": "2026-12-02T19:30:00Z",
+      "left": {
+        "provider": "highlightly",
+        "event_id": "1325427327"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "560663"
+      },
+      "generator_reason": "REVIEW_BOTH_TEAM_NAMES_SIMILAR",
+      "home_name_similarity": 0.8571,
+      "away_name_similarity": 0.8333,
+      "status": "OFFICIAL_CONTEXT_CONFIRMED_SEASON_SCOPED_REGISTER_ONLY",
+      "official_event_index": 115,
+      "official_fixture_label": "Liverpool v Sunderland",
+      "official_source_url": "https://www.premierleague.com/en/news/4743152/fixture-amendments-for-premier-league-matches-in-december",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_4_2026-11-27.json",
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-086",
+      "competition": "Premier League",
+      "kickoff_utc": "2026-12-02T19:30:00Z",
+      "left": {
+        "provider": "highlightly",
+        "event_id": "1325426476"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "560664"
+      },
+      "generator_reason": "REVIEW_BOTH_TEAM_NAMES_SIMILAR",
+      "home_name_similarity": 0.8182,
+      "away_name_similarity": 0.9189,
+      "status": "OFFICIAL_CONTEXT_CONFIRMED_SEASON_SCOPED_REGISTER_ONLY",
+      "official_event_index": 116,
+      "official_fixture_label": "Hull City v Nottingham Forest",
+      "official_source_url": "https://www.premierleague.com/en/news/4743152/fixture-amendments-for-premier-league-matches-in-december",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_4_2026-11-27.json",
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-087",
+      "competition": "Premier League",
+      "kickoff_utc": "2026-12-02T19:30:00Z",
+      "left": {
+        "provider": "highlightly",
+        "event_id": "1325424774"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "560665"
+      },
+      "generator_reason": "REVIEW_BOTH_TEAM_NAMES_SIMILAR",
+      "home_name_similarity": 0.8235,
+      "away_name_similarity": 0.9032,
+      "status": "OFFICIAL_CONTEXT_CONFIRMED_SEASON_SCOPED_REGISTER_ONLY",
+      "official_event_index": 117,
+      "official_fixture_label": "Chelsea v Crystal Palace",
+      "official_source_url": "https://www.premierleague.com/en/news/4743152/fixture-amendments-for-premier-league-matches-in-december",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_4_2026-11-27.json",
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-088",
+      "competition": "Premier League",
+      "kickoff_utc": "2026-12-02T20:15:00Z",
+      "left": {
+        "provider": "highlightly",
+        "event_id": "1325429029"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "560670"
+      },
+      "generator_reason": "REVIEW_BOTH_TEAM_NAMES_SIMILAR",
+      "home_name_similarity": 0.9143,
+      "away_name_similarity": 0.9189,
+      "status": "OFFICIAL_CONTEXT_CONFIRMED_SEASON_SCOPED_REGISTER_ONLY",
+      "official_event_index": 118,
+      "official_fixture_label": "Newcastle United v Manchester United",
+      "official_source_url": "https://www.premierleague.com/en/news/4743152/fixture-amendments-for-premier-league-matches-in-december",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_4_2026-11-27.json",
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-089",
+      "competition": "Premier League",
+      "kickoff_utc": "2026-12-02T20:15:00Z",
+      "left": {
+        "provider": "highlightly",
+        "event_id": "1325423923"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "560667"
+      },
+      "generator_reason": "REVIEW_BOTH_TEAM_NAMES_SIMILAR",
+      "home_name_similarity": 0.8571,
+      "away_name_similarity": 0.8235,
+      "status": "OFFICIAL_CONTEXT_CONFIRMED_SEASON_SCOPED_REGISTER_ONLY",
+      "official_event_index": 119,
+      "official_fixture_label": "Brentford v Arsenal",
+      "official_source_url": "https://www.premierleague.com/en/news/4743152/fixture-amendments-for-premier-league-matches-in-december",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_4_2026-11-27.json",
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-090",
+      "competition": "Premier League",
+      "kickoff_utc": "2026-12-02T20:15:00Z",
+      "left": {
+        "provider": "highlightly",
+        "event_id": "1325422221"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "560666"
+      },
+      "generator_reason": "REVIEW_BOTH_TEAM_NAMES_SIMILAR",
+      "home_name_similarity": 0.88,
+      "away_name_similarity": 0.8235,
+      "status": "OFFICIAL_CONTEXT_CONFIRMED_SEASON_SCOPED_REGISTER_ONLY",
+      "official_event_index": 120,
+      "official_fixture_label": "Aston Villa v Everton",
+      "official_source_url": "https://www.premierleague.com/en/news/4743152/fixture-amendments-for-premier-league-matches-in-december",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_4_2026-11-27.json",
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-091",
+      "competition": "Segunda División",
+      "kickoff_utc": "2026-11-28T13:00:00Z",
+      "left": {
+        "provider": "datasportsapi",
+        "event_id": "1221732"
+      },
+      "right": {
+        "provider": "highlightly",
+        "event_id": "1336106526"
+      },
+      "generator_reason": "REVIEW_ONE_TEAM_NAME_VARIANT",
+      "home_name_similarity": 0.8696,
+      "away_name_similarity": 1,
+      "status": "OFFICIAL_CONTEXT_CONFIRMED_SEASON_SCOPED_REGISTER_ONLY",
+      "official_event_index": 37,
+      "official_fixture_label": "UD Las Palmas v FC Andorra",
+      "official_source_url": "https://www.laliga.com/laliga-hypermotion/resultados",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_4_2026-11-27.json",
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-092",
+      "competition": "Serie A",
+      "kickoff_utc": "2026-11-29T17:00:00Z",
+      "left": {
+        "provider": "highlightly",
+        "event_id": "1319226941"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "558512"
+      },
+      "generator_reason": "REVIEW_ONE_TEAM_NAME_VARIANT",
+      "home_name_similarity": 1,
+      "away_name_similarity": 0.7692,
+      "status": "OFFICIAL_CONTEXT_CONFIRMED_SEASON_SCOPED_REGISTER_ONLY",
+      "official_event_index": 109,
+      "official_fixture_label": "Roma v Monza",
+      "official_source_url": "https://www.legaseriea.it/serie-a/news/le-designazioni-arbitrali-della-13a",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_4_2026-11-27.json",
+      "linked_or_merged": false
+    },
+    {
+      "candidate_id": "alias-candidate-093",
+      "competition": "Serie A",
+      "kickoff_utc": "2026-11-30T19:45:00Z",
+      "left": {
+        "provider": "highlightly",
+        "event_id": "1319227792"
+      },
+      "right": {
+        "provider": "football_data",
+        "event_id": "558510"
+      },
+      "generator_reason": "REVIEW_ONE_TEAM_NAME_VARIANT",
+      "home_name_similarity": 0.6957,
+      "away_name_similarity": 1,
+      "status": "OFFICIAL_CONTEXT_CONFIRMED_SEASON_SCOPED_REGISTER_ONLY",
+      "official_event_index": 121,
+      "official_fixture_label": "Cagliari Calcio v AC Milan",
+      "official_source_url": "https://www.legaseriea.it/serie-a/news/le-designazioni-arbitrali-della-13a",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_4_2026-11-27.json",
+      "linked_or_merged": false
+    }
+  ],
+  "reassessed_on_utc_date": "2026-11-27",
+  "reassessment": {
+    "method": "Exact provider-native event IDs must appear together in one season-scoped official event-register entry with the same target competition, ordered home/away teams and exact UTC kickoff. No similarity threshold is used for confirmation.",
+    "official_register": "data/identity/team_aliases_2026-27.json",
+    "official_event_contexts_reviewed": 122,
+    "no_new_provider_requests": true,
+    "latest_audit": "data/verification/official_fixture_audit_expansion_4_2026-11-27.json",
+    "prior_review_pairs": 68,
+    "current_run_pairs": 81,
+    "overlapping_prior_pairs": 56,
+    "new_unique_pairs": 25,
+    "all_new_pairs_officially_confirmed": true
+  }
+}
