@@ -28,43 +28,143 @@ def _rows(payload: Any) -> list[dict[str, Any]]:
     return []
 
 
-def _api_ninjas_probe(target_date: str) -> dict[str, Any]:
+def _api_ninjas_probe(target_dates: list[str]) -> dict[str, Any]:
     key = os.getenv("API_NINJAS_API_KEY")
     if not key:
         return {"status": "skipped_missing_secret", "requests_attempted": 0}
-    client = APINinjasClient(api_key=key, budget=RequestBudget(21), timeout=20)
-    by_competition: dict[str, Any] = {}
+    client = APINinjasClient(
+        api_key=key,
+        budget=RequestBudget(len(target_dates) * len(APINinjasClient.TARGET_COMPETITIONS)),
+        timeout=20,
+    )
+    by_date: dict[str, Any] = {}
+    aggregate: dict[str, Counter[str]] = {
+        league: Counter() for league in client.TARGET_COMPETITIONS
+    }
+    observations: list[dict[str, Any]] = []
     errors: list[str] = []
-    for league in client.TARGET_COMPETITIONS:
-        try:
-            payload = client.matches(league=league, date=target_date)
-            rows = _rows(payload)
-            status_counts = Counter(str(row.get("status") or "unknown").casefold() for row in rows)
-            by_competition[league] = {
-                "rows_returned": len(rows),
-                "identified_rows": sum(bool(row.get("game_id") or row.get("id")) for row in rows),
-                "scheduled_rows": sum(
-                    str(row.get("status") or "").casefold() in {"scheduled", "not started", "ns"}
-                    for row in rows
-                ),
-                "status_counts": dict(status_counts),
-            }
-        except ProviderAPIError as exc:
-            errors.append(f"{league}: {exc}")
-            if exc.status_code == 429:
-                break
+    rate_limited = False
+
+    for target_date in target_dates:
+        by_competition: dict[str, Any] = {}
+        for league in client.TARGET_COMPETITIONS:
+            try:
+                payload = client.matches(league=league, date=target_date)
+                rows = _rows(payload)
+                status_counts = Counter(
+                    str(row.get("status") or "unknown").casefold() for row in rows
+                )
+                date_mismatches = 0
+                missing_or_non_utc_kickoffs = 0
+                missing_team_ids = 0
+                for row in rows:
+                    aggregate[league][str(row.get("status") or "unknown").casefold()] += 1
+                    returned_date = row.get("date")
+                    if returned_date and returned_date != target_date:
+                        date_mismatches += 1
+                    kickoff = row.get("start_time")
+                    try:
+                        parsed_kickoff = datetime.fromisoformat(
+                            str(kickoff).replace("Z", "+00:00")
+                        )
+                        if (
+                            parsed_kickoff.tzinfo is None
+                            or parsed_kickoff.utcoffset() != timedelta(0)
+                        ):
+                            missing_or_non_utc_kickoffs += 1
+                    except (TypeError, ValueError):
+                        missing_or_non_utc_kickoffs += 1
+                    home_id = (row.get("home_team") or {}).get("team_id")
+                    away_id = (row.get("away_team") or {}).get("team_id")
+                    if not home_id or not away_id:
+                        missing_team_ids += 1
+                    game_id = row.get("game_id") or row.get("id")
+                    if game_id:
+                        observations.append({
+                            "game_id": str(game_id),
+                            "league": row.get("league") or league,
+                            "queried_date": target_date,
+                            "provider_date": returned_date,
+                            "start_time": kickoff,
+                            "status": row.get("status"),
+                            "home_team_id": home_id,
+                            "home_team": (row.get("home_team") or {}).get("name"),
+                            "away_team_id": away_id,
+                            "away_team": (row.get("away_team") or {}).get("name"),
+                            "original_date": row.get("original_date"),
+                            "updated_at": row.get("updated_at"),
+                        })
+                by_competition[league] = {
+                    "rows_returned": len(rows),
+                    "identified_rows": sum(
+                        bool(row.get("game_id") or row.get("id")) for row in rows
+                    ),
+                    "scheduled_rows": status_counts.get("scheduled", 0),
+                    "status_counts": dict(status_counts),
+                    "provider_date_mismatches": date_mismatches,
+                    "missing_or_non_utc_kickoffs": missing_or_non_utc_kickoffs,
+                    "missing_home_or_away_team_ids": missing_team_ids,
+                }
+            except ProviderAPIError as exc:
+                errors.append(f"{target_date} {league}: {exc}")
+                if exc.status_code == 429:
+                    rate_limited = True
+                    break
+        by_date[target_date] = by_competition
+        if rate_limited:
+            break
+
+    ids = [item["game_id"] for item in observations]
+    duplicate_ids = sorted(
+        game_id for game_id, count in Counter(ids).items() if count > 1
+    )
+    totals = Counter()
+    for competition_counts in aggregate.values():
+        totals.update(competition_counts)
     return {
-        "status": "completed_with_errors" if errors else "completed",
-        "target_date_provider_local_calendar": target_date,
-        "competitions_requested": len(client.TARGET_COMPETITIONS),
+        "status": (
+            "rate_limited" if rate_limited
+            else "completed_with_errors" if errors
+            else "completed"
+        ),
+        "target_dates_provider_local_calendar": target_dates,
+        "dates_completed": list(by_date),
+        "competitions_requested_per_date": len(client.TARGET_COMPETITIONS),
         "documented_free_faq_competitions": list(client.DOCUMENTED_FREE_COMPETITIONS),
-        "competitions_returned": len(by_competition),
-        "by_competition": by_competition,
+        "by_date": by_date,
+        "aggregate_status_counts_by_competition": {
+            league: dict(counts) for league, counts in aggregate.items()
+        },
+        "aggregate_status_counts": dict(totals),
+        "observation_count": len(observations),
+        "unique_provider_fixture_ids": len(set(ids)),
+        "duplicate_provider_fixture_ids_across_queries": duplicate_ids,
+        "observations": observations,
         "errors": errors,
         "requests_attempted": client.requests_attempted,
         "request_evidence": [item.__dict__ for item in client.evidence],
+        "qualification_checks": {
+            "provider_native_kickoff_claim": "API Ninjas documentation states start_time is UTC",
+            "provider_date_semantics": "league home timezone; varies by competition",
+            "date_mismatches": sum(
+                value.get("provider_date_mismatches", 0)
+                for day in by_date.values() for value in day.values()
+            ),
+            "missing_or_non_utc_kickoffs": sum(
+                value.get("missing_or_non_utc_kickoffs", 0)
+                for day in by_date.values() for value in day.values()
+            ),
+            "missing_home_or_away_team_ids": sum(
+                value.get("missing_home_or_away_team_ids", 0)
+                for day in by_date.values() for value in day.values()
+            ),
+            "fixture_lifecycle": (
+                "not established by a single multi-date collection; requires repeated "
+                "snapshots of the same fixture across time"
+            ),
+            "identity_reconciliation": "pending independent canonical-team matching",
+        },
     }
-
 
 def _api_football_probe() -> dict[str, Any]:
     key = os.getenv("API_FOOTBALL_API_KEY") or os.getenv("APISPORTS_API_KEY")
@@ -258,14 +358,18 @@ def main() -> int:
     )
     parser.add_argument("--output", default="diagnostics/api_provider_trial.json")
     args = parser.parse_args()
-    date.fromisoformat(args.date)
+    first_date = date.fromisoformat(args.date)
+    target_dates = [
+        (first_date + timedelta(days=offset)).isoformat()
+        for offset in range(args.date_count)
+    ]
 
     report: dict[str, Any] = {
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "scope": "bounded, non-persistent technical qualification only",
     }
     if "api_ninjas" in args.providers:
-        report["api_ninjas"] = _api_ninjas_probe(args.date)
+        report["api_ninjas"] = _api_ninjas_probe(target_dates)
     if "api_football" in args.providers:
         report["api_football"] = _api_football_probe()
     report["promotion"] = {
