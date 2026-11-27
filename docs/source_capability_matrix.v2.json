@@ -449,11 +449,47 @@
           "requests_per_minute": 10,
           "fixture_summary_endpoint": "/v2/fixtures/summary"
         },
-        "retrieval_date": "2026-11-26",
+        "retrieval_date": "2026-11-27",
         "official_fixture_sample": {
           "unique_fixture_observations": 30,
           "official_event_and_exact_utc_kickoff_matches": 30,
           "audit": "data/verification/official_fixture_audit_2026-11-26.json"
+        },
+        "official_result_sample": {
+          "fixtures": 30,
+          "score_pairs_checked": 30,
+          "exact_official_score_matches": 30,
+          "conflicts": 0,
+          "competitions": [
+            "Premier League",
+            "Bundesliga",
+            "Serie B",
+            "La Liga",
+            "Premiership"
+          ],
+          "audit": "data/verification/datasportsapi_highlightly_official_result_audit_2026-11-27.json",
+          "decision": "PASS_FOR_SAMPLED_OFFICIAL_SCORE_VALIDATION_ONLY",
+          "official_kickoff_utc_verified": false,
+          "scope": "Stratified 30-fixture score sample; ordered teams, competition, date and score checked; no provider promotion."
+        },
+        "recent_result_window": {
+          "target_recent_records": 75,
+          "explicit_final_score_pairs": 66,
+          "postponed_without_score": 9,
+          "target_competitions": 11,
+          "recent_dates_observed": [
+            "2026-11-20",
+            "2026-11-21"
+          ],
+          "unqueried_recent_dates": [
+            "2026-11-22",
+            "2026-11-23",
+            "2026-11-24",
+            "2026-11-25",
+            "2026-11-26"
+          ],
+          "audit": "data/verification/recent_result_window_audit_2026-11-27.json",
+          "note": "Target-competition subset only; do not use provider-global score-pair totals as completed target results."
         }
       },
       "implementation": {
@@ -493,7 +529,9 @@
         "https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/45877780398",
         "https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/45878728295",
         "https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/blob/main/docs/PROVIDER_COMPETITION_IDENTITY_CROSSWALK_2026-11-26.md",
-        "https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/blob/main/docs/SERIE_B_MATCHDAY14_KICKOFF_ADJUDICATION_2026-11-26.md"
+        "https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/blob/main/docs/SERIE_B_MATCHDAY14_KICKOFF_ADJUDICATION_2026-11-26.md",
+        "https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/blob/main/data/verification/datasportsapi_highlightly_official_result_audit_2026-11-27.json",
+        "https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/blob/main/data/verification/recent_result_window_audit_2026-11-27.json"
       ],
       "control": {
         "enabled": true,
@@ -1389,11 +1427,47 @@
           "pagination": "limit/offset",
           "plan_metadata": "response includes plan.tier and plan.message"
         },
-        "retrieval_date": "2026-11-26",
+        "retrieval_date": "2026-11-27",
         "official_fixture_sample": {
           "unique_fixture_observations": 19,
           "official_event_and_exact_utc_kickoff_matches": 19,
           "audit": "data/verification/official_fixture_audit_2026-11-26.json"
+        },
+        "official_result_sample": {
+          "fixtures": 30,
+          "score_pairs_checked": 30,
+          "exact_official_score_matches": 30,
+          "conflicts": 0,
+          "competitions": [
+            "Premier League",
+            "Bundesliga",
+            "Serie B",
+            "La Liga",
+            "Premiership"
+          ],
+          "audit": "data/verification/datasportsapi_highlightly_official_result_audit_2026-11-27.json",
+          "decision": "PASS_FOR_SAMPLED_OFFICIAL_SCORE_VALIDATION_ONLY",
+          "official_kickoff_utc_verified": false,
+          "scope": "Stratified 30-fixture score sample; ordered teams, competition, date and score checked; no provider promotion."
+        },
+        "recent_result_window": {
+          "target_recent_records": 105,
+          "explicit_final_score_pairs": 105,
+          "postponed_without_score": 0,
+          "target_competitions": 12,
+          "recent_dates_observed": [
+            "2026-11-20",
+            "2026-11-21",
+            "2026-11-22"
+          ],
+          "unqueried_recent_dates": [
+            "2026-11-23",
+            "2026-11-24",
+            "2026-11-25",
+            "2026-11-26"
+          ],
+          "audit": "data/verification/recent_result_window_audit_2026-11-27.json",
+          "note": "Target-competition subset only; do not use provider-global score-pair totals as completed target results."
         }
       },
       "implementation": {
@@ -1433,7 +1507,9 @@
         "https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/45877780398",
         "https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/45878728295",
         "https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/blob/main/docs/PROVIDER_COMPETITION_IDENTITY_CROSSWALK_2026-11-26.md",
-        "https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/blob/main/docs/SERIE_B_MATCHDAY14_KICKOFF_ADJUDICATION_2026-11-26.md"
+        "https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/blob/main/docs/SERIE_B_MATCHDAY14_KICKOFF_ADJUDICATION_2026-11-26.md",
+        "https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/blob/main/data/verification/datasportsapi_highlightly_official_result_audit_2026-11-27.json",
+        "https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/blob/main/data/verification/recent_result_window_audit_2026-11-27.json"
       ],
       "control": {
         "enabled": true,

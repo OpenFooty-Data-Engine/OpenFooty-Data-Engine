@@ -191,3 +191,14 @@ No canonical source promotion, feature activation, training, prediction or model
 3. Expand official match-statistics comparisons and document metric-definition differences, especially xG.
 4. Collect repeated player-availability snapshots, measure changes, and corroborate status with official pre-kickoff sources. Unknown and stale values stay explicit.
 5. Continue provider upstream-lineage/independence evidence and chronological model evaluation; no prediction activation or weight changes.
+
+
+## Superseding completed-result validation update — 27 November 2026, 10:35 UTC
+
+[PR #822](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/822) is merged. The same 30 official fixtures across Premier League, Bundesliga, Serie B, La Liga and Scottish Premiership were checked against DataSportsAPI and Highlightly:
+- DataSportsAPI: 30/30 exact official score pairs, zero conflicts.
+- Highlightly: 30/30 exact official score pairs, zero conflicts.
+- 60 provider observations across 30 official fixtures; both providers have explicit final lifecycle states in the sampled rows.
+- Official UTC kickoff was not verified for every league source; this is a score-validation sample, not full schedule validation.
+
+The source capability matrix now records this sample separately for each provider. Both remain quarantined; the per-record/per-match upstream lineage and provider independence gates remain unresolved. The earlier football-data.org 30/30 sample remains separate.
