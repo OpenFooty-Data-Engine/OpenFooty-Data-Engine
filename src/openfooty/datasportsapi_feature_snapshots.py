@@ -2,40 +2,17 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import os
-import re
-import time
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.error import HTTPError, URLError
-from urllib.request import Request, urlopen
 
 from . import source_control
-from .free_tier_provider_qualification import DATASPORTS_COMPETITION_IDS
+from .free_tier_provider_qualification import Client, DATASPORTS_COMPETITION_IDS
 
-API_ROOT = "https://api.datasportsapi.com/v2"
-USER_AGENT = "OpenFooty-Data-Engine/0.1 (+https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine)"
 MAX_REQUESTS = 40
 RATE_GAP_SECONDS = 6.1
-TIMEOUT_SECONDS = 25
-RATE_HEADERS = ("X-RateLimit-Limit", "X-RateLimit-Remaining", "X-RateLimit-Reset",
-                "Retry-After", "Date", "Content-Type")
-
-
-def _slug(value: str) -> str:
-    return re.sub(r"[^a-z0-9]+", "-", str(value).casefold()).strip("-") or "item"
-
-
-def _utc_now() -> datetime:
-    return datetime.now(timezone.utc)
-
-
-def _json_write(path: Path, value: object) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def load_team_targets(path: str | Path | None = None, *, teams_per_competition: int = 1) -> list[dict[str, str]]:
@@ -79,16 +56,9 @@ def _count_standing_rows(value: object) -> int:
     return 0
 
 
-def _headers_subset(headers: object) -> dict[str, str]:
-    result = {}
-    for name in RATE_HEADERS:
-        try:
-            value = headers.get(name)
-        except AttributeError:
-            value = None
-        if value is not None:
-            result[name.lower()] = str(value)
-    return result
+def _json_write(path: Path, value: object) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def collect_feature_snapshots(
@@ -97,11 +67,10 @@ def collect_feature_snapshots(
     *,
     league_ids: dict[str, str] | None = None,
     team_targets: list[dict[str, str]] | None = None,
-    opener=urlopen,
-    sleep_fn=time.sleep,
-    now_fn=_utc_now,
+    opener=None,
     max_requests: int = MAX_REQUESTS,
     gap_seconds: float = RATE_GAP_SECONDS,
+    now_fn=lambda: datetime.now(timezone.utc),
 ) -> dict:
     """Collect current standings and sampled squads without retries or canonical ingestion."""
     output = Path(output_dir)
@@ -157,74 +126,22 @@ def collect_feature_snapshots(
         (output / "report.md").write_text("# DataSportsAPI feature snapshots\n\nSkipped: source switch is OFF; no request was sent.\n", encoding="utf-8")
         return report
 
-    last_request_at = None
-
-    def request(endpoint: str, request_name: str, url: str):
-        nonlocal last_request_at
-        if report["requests_attempted"] >= max_requests:
-            report["stop_reason"] = "REQUEST_BUDGET_EXHAUSTED"
-            return None
-        if last_request_at is not None:
-            sleep_fn(gap_seconds)
-        last_request_at = now_fn()
-        report["requests_attempted"] += 1
-        report["requests_by_endpoint"][endpoint] += 1
-        req = Request(url, headers={
-            "Authorization": f"Bearer {api_key}",
-            "User-Agent": USER_AGENT,
-            "Accept": "application/json",
-        })
-        status, headers, body, error = 0, {}, b"", None
-        try:
-            response = opener(req, timeout=TIMEOUT_SECONDS)
-            status = int(getattr(response, "status", getattr(response, "code", 200)))
-            headers = getattr(response, "headers", {})
-            body = response.read()
-            close = getattr(response, "close", None)
-            if callable(close):
-                close()
-        except HTTPError as exc:
-            status, headers, body = int(exc.code), exc.headers or {}, exc.read()
-            error = f"HTTP_{status}"
-        except (URLError, TimeoutError, OSError) as exc:
-            error = f"NETWORK_ERROR:{type(exc).__name__}"
-            report["stop_reason"] = error
-
-        retrieved_at = now_fn().isoformat().replace("+00:00", "Z")
-        digest = hashlib.sha256(body).hexdigest()
-        raw_name = f"{report['requests_attempted']:02d}_{_slug(request_name)}.json"
-        (raw_dir / raw_name).write_bytes(body)
-        manifest = {
-            "endpoint": endpoint,
-            "request_name": request_name,
-            "request_url": url,
-            "retrieved_at_utc": retrieved_at,
-            "http_status": status,
-            "body_bytes": len(body),
-            "sha256": digest,
-            "raw_file": f"raw/{raw_name}",
-            "response_headers": _headers_subset(headers),
-        }
-        if error:
-            manifest["error"] = error
-        report["raw_response_manifest"].append(manifest)
-        if status in (401, 403, 429):
-            report["stop_reason"] = f"HTTP_{status}_NO_RETRY"
-            return None
-        if report["stop_reason"]:
-            return None
-        if not 200 <= status < 300:
-            return {"_http_status": status, "_error": error or f"HTTP_{status}"}
-        try:
-            return json.loads(body.decode("utf-8"))
-        except (UnicodeDecodeError, json.JSONDecodeError):
-            manifest["parse_error"] = "INVALID_JSON"
-            return {"_http_status": status, "_error": "INVALID_JSON"}
-
+    client_kwargs = {"gap": gap_seconds, "source_id": "datasportsapi"}
+    if opener is not None:
+        client_kwargs["opener"] = opener
+    client = Client("datasportsapi", raw_dir, max_requests, **client_kwargs)
     selected_seasons: dict[str, dict] = {}
+
+    def request(endpoint: str, name: str, url: str):
+        before = client.calls
+        payload = client.get(name, url, {"Authorization": f"Bearer {api_key}"})
+        if client.calls > before:
+            report["requests_by_endpoint"][endpoint] += 1
+        return payload
+
     for competition, league_id in sorted(league_ids.items()):
         payload = request("seasons", f"seasons_{competition}_{league_id}",
-                          f"{API_ROOT}/leagues/{league_id}/seasons")
+                          f"https://api.datasportsapi.com/v2/leagues/{league_id}/seasons")
         if payload is None:
             break
         data = payload.get("data") if isinstance(payload, dict) else None
@@ -233,7 +150,8 @@ def collect_feature_snapshots(
                                               "status": "INVALID_SEASONS_RESPONSE"})
             continue
         candidates = [row for row in data if isinstance(row, dict)
-                      and row.get("startYear") == 2026 and row.get("endYear") == 2027]
+                      and int(row.get("startYear") or 0) == 2026
+                      and int(row.get("endYear") or 0) == 2027]
         if len(candidates) == 1:
             season = candidates[0]
             selected_seasons[competition] = season
@@ -248,11 +166,11 @@ def collect_feature_snapshots(
                                               "status": "AMBIGUOUS_2026_27_SEASONS"})
 
     for competition, season in sorted(selected_seasons.items()):
-        if report["stop_reason"]:
+        if client.stop_reason:
             break
         league_id = str(league_ids[competition])
         season_id = str(season["id"])
-        url = f"{API_ROOT}/leagues/{league_id}/standings?season={season_id}&group=all"
+        url = f"https://api.datasportsapi.com/v2/leagues/{league_id}/standings?season={season_id}&group=all"
         payload = request("standings", f"standings_{competition}_{season_id}", url)
         if payload is None:
             break
@@ -271,11 +189,11 @@ def collect_feature_snapshots(
         })
 
     for team in sorted(team_targets, key=lambda row: (row["competition"], row["provider_team_id"])):
-        if report["stop_reason"]:
+        if client.stop_reason:
             break
         team_id = str(team["provider_team_id"])
         payload = request("squad", f"squad_{team['competition']}_{team_id}",
-                          f"{API_ROOT}/teams/{team_id}/squad")
+                          f"https://api.datasportsapi.com/v2/teams/{team_id}/squad")
         if payload is None:
             break
         data = payload.get("data") if isinstance(payload, dict) else None
@@ -309,6 +227,12 @@ def collect_feature_snapshots(
             "injury_status_counts": dict(sorted(injury_statuses.items())),
             "suspension_entries": suspension_entries, "players": players})
 
+    report["requests_attempted"] = client.calls
+    report["stop_reason"] = client.stop_reason
+    report["raw_response_manifest"] = [
+        {**row, "raw_file": f"raw/{row['raw_file']}" if row.get("raw_file") else None}
+        for row in client.responses
+    ]
     report["summary"] = {
         "mapped_leagues": len(league_ids),
         "current_seasons_found": len(selected_seasons),
@@ -319,7 +243,7 @@ def collect_feature_snapshots(
         "players_with_listed_injury": sum(row.get("players_with_listed_injury", 0) for row in report["squad_snapshots"]),
         "suspension_entries": sum(row.get("suspension_entries", 0) for row in report["squad_snapshots"]),
     }
-    if report["stop_reason"]:
+    if client.stop_reason:
         report["status"] = "PARTIAL_STOPPED"
     elif (report["summary"]["current_seasons_found"] < len(league_ids)
           or report["summary"]["standings_snapshots_observed"] < len(selected_seasons)
