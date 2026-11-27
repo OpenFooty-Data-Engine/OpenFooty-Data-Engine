@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
   actions: read
 
 jobs:
@@ -18,7 +18,6 @@ jobs:
       - name: Check out candidate branch
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.head_ref || github.ref_name }}
           fetch-depth: 0
 
       - name: Set up Python
@@ -100,17 +99,6 @@ jobs:
               "\n".join(lines), encoding="utf-8"
           )
           PY
-
-      - name: Commit generated queue to this PR branch
-        if: github.event_name != 'workflow_dispatch'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f data/verification/api_ninjas_team_identity_queue_2026-11-27.json docs/verification/API_NINJAS_TEAM_IDENTITY_QUEUE_2026-11-27.md
-          if ! git diff --cached --quiet; then
-            git commit -m "data: publish API Ninjas team identity candidate queue"
-            git push
-          fi
 
       - name: Upload generated queue
         uses: actions/upload-artifact@v4
