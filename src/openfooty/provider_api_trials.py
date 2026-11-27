@@ -12,6 +12,7 @@ import os
 import threading
 import time
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from typing import Any, Mapping
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
@@ -87,7 +88,8 @@ class _JSONClient:
         self._clock = clock
         self._sleeper = sleeper
         self._last_request_at: float | None = None
-        self.evidence: list[RequestEvidence] = []\n        self.requests_attempted = 0
+        self.evidence: list[RequestEvidence] = []
+        self.requests_attempted = 0
 
     def _headers(self) -> dict[str, str]:
         raise NotImplementedError
@@ -102,7 +104,8 @@ class _JSONClient:
         if query:
             url = f"{url}?{query}"
 
-        request_number, remaining = self.budget.reserve()\n        self.requests_attempted += 1
+        request_number, remaining = self.budget.reserve()
+        self.requests_attempted += 1
         if self._last_request_at is not None and self.minimum_interval:
             elapsed = self._clock() - self._last_request_at
             wait = self.minimum_interval - elapsed
@@ -116,7 +119,6 @@ class _JSONClient:
                 body = response.read()
                 status = getattr(response, "status", 200)
         except HTTPError as exc:
-            # Preserve a hash and status for failed HTTP responses; never retry.
             error_body = exc.read()
             self.evidence.append(RequestEvidence(
                 provider=self.provider,
@@ -141,7 +143,7 @@ class _JSONClient:
         self.evidence.append(RequestEvidence(
             provider=self.provider,
             url=url,
-            retrieved_at_epoch=time.time(),
+            retrieved_at_utc=datetime.now(timezone.utc).isoformat(),
             http_status=int(status),
             response_sha256=digest,
             response_bytes=len(body),
@@ -149,10 +151,9 @@ class _JSONClient:
             remaining_budget=remaining,
         ))
         try:
-            payload = json.loads(body.decode("utf-8"))
+            return json.loads(body.decode("utf-8"))
         except (UnicodeDecodeError, json.JSONDecodeError) as exc:
             raise ProviderAPIError(self.provider, "response was not valid UTF-8 JSON") from exc
-        return payload
 
 
 class APINinjasClient(_JSONClient):
@@ -160,13 +161,10 @@ class APINinjasClient(_JSONClient):
 
     provider = "api_ninjas"
     DEFAULT_BASE_URL = "https://api.api-ninjas.com/v1"
-    # Eight leagues explicitly named in the provider's free-plan FAQ.
     DOCUMENTED_FREE_COMPETITIONS = (
         "epl", "laliga", "bundesliga", "seriea",
         "ligue1", "ucl", "uel", "mls",
     )
-    # OpenFooty's 20 target competitions; the qualification probe tests these
-    # individually because the provider page is inconsistent about free-tier scope.
     TARGET_COMPETITIONS = (
         "epl", "championship", "laliga", "laliga2", "bundesliga",
         "bundesliga2", "seriea", "serieb", "ligue1", "ligue2",
@@ -207,7 +205,7 @@ class APINinjasClient(_JSONClient):
 
 
 class APIFootballClient(_JSONClient):
-    """API-Football v3 client with account-season coverage left to live evidence."""
+    """API-Football v3 client; account-season coverage is determined live."""
 
     provider = "api_football"
     DEFAULT_BASE_URL = "https://v3.football.api-sports.io"
@@ -222,18 +220,14 @@ class APIFootballClient(_JSONClient):
         )
 
     def _headers(self) -> dict[str, str]:
-        return {
-            "x-apisports-key": self.api_key,
-            "Accept": "application/json",
-        }
+        return {"x-apisports-key": self.api_key, "Accept": "application/json"}
 
     def get(self, endpoint: str, **params: Any) -> dict[str, Any]:
         payload = self._request(endpoint, params)
         if not isinstance(payload, dict):
             raise ProviderAPIError(self.provider, "expected a JSON object response")
-        errors = payload.get("errors")
-        if errors:
-            raise ProviderAPIError(self.provider, f"API returned errors: {errors}")
+        if payload.get("errors"):
+            raise ProviderAPIError(self.provider, f"API returned errors: {payload['errors']}")
         return payload
 
     def countries(self, **params: Any) -> dict[str, Any]:
