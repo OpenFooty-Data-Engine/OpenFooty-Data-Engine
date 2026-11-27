@@ -71,3 +71,8 @@ PR #803 fixes the nested parser, adds a regression test for value and ratio metr
 ## Updated Layer 7 decision
 
 Layer 7 now has a bounded provider statistics sample and a parser correction in review. Official metric-definition/value validation and broader field-level coverage remain open. No feature activation or prediction use is enabled.
+
+
+## Official field-level match-statistics validation — 27 November 2026
+
+The retained DataSportsAPI statistics for Newcastle United 2–2 Arsenal were checked against the Premier League's official Matchweek 11 live reporting. The official report gives first-half shots/on-target as Newcastle 3/0 and Arsenal 11/3, and second-half values as Newcastle 9/3 and Arsenal 2/1. DataSportsAPI matches all 12 home/away scalar values across `totalShots` and `shotsOnGoal`, for first half, second half and the full match. Full-match official values are derived by summing the two published halves. This is one fixture and two metric families only; the remaining fields and fixtures are not thereby validated. See [the machine-readable audit](../data/verification/datasportsapi_official_match_statistics_audit_2026-11-27.json).
