@@ -76,3 +76,8 @@ Layer 7 now has a bounded provider statistics sample and a parser correction in 
 ## Official field-level match-statistics validation — 27 November 2026
 
 The retained DataSportsAPI statistics for Newcastle United 2–2 Arsenal were checked against the Premier League's official Matchweek 11 live reporting. The official report gives first-half shots/on-target as Newcastle 3/0 and Arsenal 11/3, and second-half values as Newcastle 9/3 and Arsenal 2/1. DataSportsAPI matches all 12 home/away scalar values across `totalShots` and `shotsOnGoal`, for first half, second half and the full match. Full-match official values are derived by summing the two published halves. This is one fixture and two metric families only; the remaining fields and fixtures are not thereby validated. See [the machine-readable audit](../data/verification/datasportsapi_official_match_statistics_audit_2026-11-27.json).
+
+
+## Additional official standings comparison — 27 November 2026
+
+A further 52 DataSportsAPI standings rows were compared against official DFL/Bundesliga, LALIGA and UEFA table snapshots: 2. Bundesliga 18/18 exact; LaLiga Hypermotion 19/22 exact with three row conflicts; UEFA Conference League 12/12 exact for the 12 official positions exposed in the available snapshot. Overall, 49/52 rows are exact. The LaLiga Hypermotion conflicts concern Albacete BP, R. Sociedad B (rank only) and AD Ceuta FC. The official pages did not expose exact as-of timestamps; all three conflicts remain unresolved and raw provider data is unchanged. See [the full comparison audit](../data/verification/datasportsapi_standings_official_expansion_2026-11-27.json).

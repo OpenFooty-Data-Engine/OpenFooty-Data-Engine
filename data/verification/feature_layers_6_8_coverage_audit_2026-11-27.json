@@ -36,7 +36,8 @@
     "notes": [
       "Current season archive is stale after 8 November 2026.",
       "Position ties are retained; exact official tie-break ordering has not been independently adjudicated.",
-      "One league and one source only."
+      "One league and one source only.",
+      "Additional official comparison: 49/52 rows exact across 2. Bundesliga (18/18), LaLiga Hypermotion (19/22) and UEFA Conference League (12/12 selected positions). Three LaLiga rows remain time-adjudication conflicts."
     ],
     "datasportsapi_current_season": {
       "workflow_run_id": 45955383797,
@@ -336,6 +337,41 @@
     "conflicts": 0,
     "full_match_official_values": "DERIVED_FROM_PUBLISHED_FIRST_AND_SECOND_HALF_COUNTS",
     "scope": "SINGLE_FIXTURE_TWO_METRIC_FAMILIES_ONLY",
+    "feature_activation": false
+  },
+  "datasportsapi_standings_official_expansion": {
+    "audit_file": "data/verification/datasportsapi_standings_official_expansion_2026-11-27.json",
+    "workflow_run_id": 45955383797,
+    "artifact_id": 15179070900,
+    "rows_compared": 52,
+    "competitions": 3,
+    "exact_rows": 49,
+    "conflicts": 3,
+    "per_competition": {
+      "2. Bundesliga": {
+        "rows": 18,
+        "exact": 18,
+        "conflicts": 0
+      },
+      "LaLiga Hypermotion": {
+        "rows": 22,
+        "exact": 19,
+        "conflicts": 3
+      },
+      "UEFA Conference League": {
+        "rows": 12,
+        "exact": 12,
+        "conflicts": 0,
+        "provider_table_rows": 36
+      }
+    },
+    "conflict_teams": [
+      "Albacete BP",
+      "R. Sociedad B",
+      "AD Ceuta FC"
+    ],
+    "official_publisher_as_of_timestamp": "NOT_EXPOSED",
+    "raw_data_changed": false,
     "feature_activation": false
   }
 }
