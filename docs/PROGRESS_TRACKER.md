@@ -1,3 +1,24 @@
+## 28 November 2026 — GOAL API Ligue 2 bounded trial audited
+
+- Manual workflow [#46128369947](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/46128369947) completed successfully; artifact [15256249078](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/46128369947/artifacts/15256249078). 11/20 requests returned HTTP 200. Exact competition/country resolution selected French Ligue 2 2026/27 after distinguishing three exact-name Ligue 2 leagues across France, Algeria and Tunisia.
+- Nine fixture observations, nine unique provider IDs, zero duplicate IDs, zero missing required fields, zero invalid/non-UTC kickoffs, zero query-date mismatches and zero truncated date pages. All nine raw response SHA-256 hashes were independently recomputed and matched the manifest. Artifact ZIP SHA-256 also matches GitHub's artifact digest.
+- The official LFP 2026/27 Matchday 14 schedule lists nine ordered pairings; GOAL returned all nine (9/9), including Rodez–Reims, which was absent from the retained Highlightly capture.
+- GOAL and Highlightly share eight ordered pairings; all eight UTC kickoff instants match exactly (8/8). GOAL's additional Rodez–Reims observation reports 2026-12-07 19:45Z. The cited LFP schedule confirms the pairing and matchweek, but does not independently establish that exact kickoff.
+- This is positive single-competition technical evidence, not broad provider qualification. Upstream lineage/independence remains unknown. GOAL's terms say the service does not grant rights in underlying sports data and users must obtain any required rights-holder authorization; public-app permission is not established.
+- Report: [GOAL API Ligue 2 trial audit](verification/GOAL_API_LIGUE2_TRIAL_2026-11-28.md); machine ledger: [JSON](../data/verification/goal_api_ligue2_trial_2026-11-28.json). Raw payloads and response headers remain in GitHub Actions artifact 15256249078.
+- **Decision: QUARANTINED_TECHNICAL_CANDIDATE.** No canonical ingestion, provider-priority change, independent-corroboration credit, training, prediction use or model-weight change.
+
+### Next execution priorities
+
+1. Inspect the first natural post-merge Layer 4 run on 29 November for lifecycle-aware reconciliation, per-date coverage, pagination, exact identities, conflicts, raw hashes and publication. The 28 November capture predates PR #857; do not manually dispatch the daily workflow.
+2. Inspect the first natural 28-team Layer 8 snapshot and adjacent audit on 29 November. Preserve unknown/stale injury and suspension states; do not infer player clearance from absent records.
+3. Inspect the next Layer 7 fixture-statistics snapshot and continue official field-definition and upstream-lineage validation. The 10-fixture/eight-competition sample-size milestone is met, not full Layer 7 qualification.
+4. Keep GOAL API quarantined while researching upstream feed lineage, repeated-snapshot freshness/lifecycle, coverage beyond Ligue 2, and rights-holder/publication authorization. Do not spend more requests on this bounded trial.
+5. Continue Football Charts qualification against retained official/provider evidence, especially timezone/date-boundary handling, lifecycle and exact fixture identity. Exclude provider model predictions.
+6. Keep model integration disabled until all applicable data, chronology, calibration and governance gates pass. Preserve the agreed weights and ten-match latest-five 60% / preceding-five 40% tactical split; no imputation or missing-component weight renormalization.
+
+---
+
 ## 28 November 2026 — Football Charts free-tier fixture candidate: first natural capture
 
 - Natural scheduled run [#46120703887](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/46120703887) completed successfully; artifact [15253072821](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/46120703887/artifacts/15253072821), SHA-256 `96b1bb43e89f8f2bd7227d706440a1cd934cea442f87e8627c725169c60d657d`.
