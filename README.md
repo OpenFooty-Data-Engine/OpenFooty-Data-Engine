@@ -52,7 +52,7 @@ pytest
 
 ## First source: OpenFootball
 
-The catalogue registers eight 2026/27 domestic competitions from the CC0/public-domain OpenFootball project: Premier League, Championship, Bundesliga, La Liga, Serie A, Ligue 1, Eredivisie, and Primeira Liga. Files are retrieved from public Git repositories without a sports API key or GitHub API token. All eight JSON files have passed live retrieval, parser, and integrity checks. The source remains `parser_tested`, not `active`, until repeated freshness monitoring and independent identity/coverage corroboration are completed.
+The catalogue registers eight 2026/27 domestic competitions from the CC0/public-domain OpenFootball project: Premier League, Championship, Bundesliga, La Liga, Serie A, Ligue 1, Eredivisie, and Primeira Liga. Files are retrieved from public Git repositories without a sports API key or GitHub API token. The source is approved for private internal canonical ingestion, but source-level approval does not verify every fixture's identity, kickoff or lifecycle and does not make any row prediction-ready.
 
 List the configured competitions:
 
@@ -68,7 +68,7 @@ openfooty collect-openfootball
 
 By default, the Git cache is stored under `data/cache/sources`; exact source bytes and normalized observation envelopes are retained under `data/quarantine/openfootball`. This command does not write canonical CSV datasets or derive standings/performance.
 
-Canonical promotion is a separate command:
+Canonical promotion remains separate from retrieval. The scheduled and manually dispatched **Collect Football Data** workflow runs this promotion command after a successful OpenFootball collection; it can also be run manually from a local checkout:
 
 ```bash
 openfooty promote-staged-openfootball
