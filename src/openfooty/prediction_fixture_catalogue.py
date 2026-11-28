@@ -181,7 +181,33 @@ def main() -> int:
     parser.add_argument("--output", default="fixture_catalogue_response.json")
     args = parser.parse_args()
     request = json.loads(Path(args.request).read_text(encoding="utf-8"))
-    response = build_fixture_catalogue(request, data_dir=args.data_dir)
+    try:
+        response = build_fixture_catalogue(request, data_dir=args.data_dir)
+    except (FixtureCatalogueError, OSError, ValueError) as error:
+        request_id = request.get("request_id") if isinstance(request, dict) else None
+        if not isinstance(request_id, str) or not REQUEST_ID_PATTERN.fullmatch(request_id):
+            raise
+        generated = datetime.now(timezone.utc)
+        start = generated.date()
+        days = request.get("window_days", 7) if isinstance(request.get("window_days", 7), int) else 7
+        days = min(14, max(1, days))
+        response = {
+            "contract_version": CONTRACT_VERSION,
+            "request_id": request_id,
+            "generated_at_utc": generated.isoformat(timespec="seconds").replace("+00:00", "Z"),
+            "source_calendar_window": {
+                "start_date": start.isoformat(),
+                "end_date": (start + timedelta(days=days)).isoformat(),
+                "window_days": days,
+            },
+            "response_status": "ERROR",
+            "fixtures": [],
+            "diagnostics": {
+                "matched_count": 0, "returned_count": 0, "truncated": False,
+                "warnings": ["Stored fixture catalogue lookup failed closed; no provider request was attempted."],
+            },
+            "error": {"code": "STORED_CATALOGUE_UNAVAILABLE", "message": str(error)},
+        }
     Path(args.output).write_text(json.dumps(response, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(response, indent=2))
     return 0
