@@ -296,7 +296,7 @@ def test_promotion_creates_schema_only_results_and_statistics_inputs(tmp_path):
     envelope = staging.retain(
         provider_source_id="openfootball_football_json",
         source_url="https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
-        retrieved_at_utc="2026-11-28T10:00:00Z",
+        retrieved_at_utc="2026-11-23T10:00:00Z",
         competition_id="eng-pl",
         season_id="eng-pl:2026-27",
         raw_payload=b'{"matches":[]}',
