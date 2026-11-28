@@ -1,3 +1,4 @@
+import csv
 import hashlib
 import json
 
@@ -7,6 +8,7 @@ from openfooty.csv_store import CsvStore
 from openfooty.promotion import PromotionError, promote_staged_observations, validate_promotion_batch
 from openfooty.quarantine import QuarantineStore, registry_source_id
 from openfooty.source_control import SourceControlError
+from openfooty.schemas import SCHEMAS
 
 
 def _controls(path, *, status="DOWNSTREAM_USE_APPROVED"):
@@ -284,3 +286,32 @@ def test_authorized_promotion_uses_multi_dataset_transaction(tmp_path):
     assert decision["transactional_write"] is True
     assert decision["write_performed"] is True
     assert canonical.read("competitions")[0]["competition_id"] == "eng-pl"
+
+
+
+def test_promotion_creates_schema_only_results_and_statistics_inputs(tmp_path):
+    staging_root = tmp_path / "staging"
+    staging = QuarantineStore(staging_root)
+    controls = _controls(tmp_path / "controls.json")
+    envelope = staging.retain(
+        provider_source_id="openfootball_football_json",
+        source_url="https://github.com/openfootball/football.json/blob/master/2026-27/en.1.json",
+        retrieved_at_utc="2026-11-28T10:00:00Z",
+        competition_id="eng-pl",
+        season_id="eng-pl:2026-27",
+        raw_payload=b'{"matches":[]}',
+        normalized_records={"competitions": [_record()]},
+        control_path=str(controls),
+    )
+    store = CsvStore(tmp_path / "processed")
+    result = promote_staged_observations(
+        [envelope], store, staging_root=staging_root, control_path=str(controls)
+    )
+    assert result["write_performed"] is True
+    for dataset in ("results", "match_statistics"):
+        path = tmp_path / "processed" / f"{dataset}.csv"
+        assert path.is_file()
+        with path.open(encoding="utf-8", newline="") as handle:
+            reader = csv.DictReader(handle)
+            assert reader.fieldnames == list(SCHEMAS[dataset])
+            assert list(reader) == []
