@@ -136,3 +136,24 @@ Official references: [Saudi Pro League Matchweek 13 fixture list](https://www.sp
 ### Engineering implication
 
 The reconciliation layer must classify lifecycle state before calculating active upcoming-fixture coverage. Preserve every provider-native status and raw row, but fail closed for unknown states and exclude postponed/cancelled/abandoned records from the active fixture catalogue. The current report supplies the evidence; this lifecycle-aware aggregation remains an implementation task.
+
+## Ligue 2 — official Matchday 14 coverage cross-check
+
+The official LFP 2026/27 calendar lists nine Ligue 2 Matchday 14 fixtures for the weekend of 4 December 2026. The eight Highlightly fixture observations in this capture match eight of those nine ordered pairings. **Rodez Aveyron Football – Stade de Reims** is present in the official calendar but absent from the Highlightly capture.
+
+| Official Matchday 14 pairing | Highlightly observation |
+|---|---|
+| FC Annecy – Stade Lavallois | Matched |
+| US Boulogne CO – Pau FC | Matched |
+| Clermont Foot 63 – FC Metz | Matched |
+| Dijon FCO – FC Sochaux-Montbéliard | Matched |
+| USL Dunkerque – Red Star FC | Matched |
+| Grenoble Foot 38 – En Avant Guingamp | Matched |
+| Montpellier Hérault SC – FC Nantes | Matched |
+| AS Saint-Étienne – AS Nancy Lorraine | Matched |
+| Rodez Aveyron Football – Stade de Reims | **Not observed** |
+
+The LFP calendar source confirms the matchweek and pairings but does not provide exact kickoff times in this listing. This cross-check validates fixture identity and identifies a missing provider observation; it does not adjudicate kickoff timestamps. Ligue 2 remains a single-provider observation set in the primary capture.
+
+Official references: [LFP 2026/27 Ligue 2 calendar](https://www.lfp.fr/article/ligue-2-bkt-le-calendrier-de-la-saison-2026-2027) and [official calendar PDF](https://www.lfp.fr/assets/L2_BKT_2627_CALENDRIER_1_b72bdd1ad8.pdf).
+
