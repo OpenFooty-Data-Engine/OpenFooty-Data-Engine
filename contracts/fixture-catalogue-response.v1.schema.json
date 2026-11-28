@@ -53,7 +53,8 @@
     "response_status": {
       "enum": [
         "CATALOGUE_AVAILABLE",
-        "NO_FIXTURES_FOUND"
+        "NO_FIXTURES_FOUND",
+        "ERROR"
       ]
     },
     "fixtures": {
@@ -88,6 +89,22 @@
           "items": {
             "type": "string"
           }
+        }
+      }
+    },
+    "error": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "message"
+      ],
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
         }
       }
     }
