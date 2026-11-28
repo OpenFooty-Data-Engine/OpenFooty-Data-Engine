@@ -35,7 +35,7 @@ def test_layer6_consolidation_keeps_temporal_and_scope_denominators_separate():
     ]
     assert europa["field_values_compared"] == 180
     assert europa["exact_field_values"] == 180
-    assert "middle 16 positions were not compared" in " ".join(europa["limitations"])
+    assert "middle 16 positions were not compared" in " ".join(europa["limitations"]).lower()
 
     assert audit["decision"]["layer6_status"] == "PARTIAL"
     assert audit["decision"]["standings_feature_activated"] is False
