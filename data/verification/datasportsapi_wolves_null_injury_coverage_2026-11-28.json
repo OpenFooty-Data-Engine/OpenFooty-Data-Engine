@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "audit_id": "datasportsapi-wolves-null-injury-coverage-2026-11-28",
+  "generated_at_utc": "2026-11-28T18:02:08Z",
+  "decision": {
+    "layer8_status": "INCOMPLETE",
+    "this_fixture_positive_corroboration": true,
+    "this_fixture_availability_coverage_mismatch": true,
+    "canonical_ingestion": false,
+    "feature_activation": false,
+    "player_impact_score_enabled": false,
+    "training_enabled": false,
+    "prediction_enabled": false,
+    "model_weights_changed": false
+  },
+  "source_artifact": {
+    "provider": "DataSportsAPI",
+    "workflow_run_id": 46109721054,
+    "artifact_id": 15248712565,
+    "archive_sha256": "38e4c9434c7335416e74e986b0fad2eeb35435de8c8627f23fe9cd704e5b4790",
+    "raw_file": "raw/squad_Championship_201967.raw",
+    "raw_sha256": "c50769a20bf4933b8eeb79549796ecf5c1e13a4e108d347937bfe0ea2f778b8f",
+    "retrieved_at_utc": "2026-11-28T04:58:14.626296Z",
+    "response_status": 200
+  },
+  "fixture": {
+    "competition": "EFL Championship",
+    "canonical_team": "Wolverhampton Wanderers",
+    "provider_team_id": "201967",
+    "provider_event_id": "1221667",
+    "opponent": "Lincoln City",
+    "kickoff_utc": "2026-11-28T12:30:00Z",
+    "snapshot_lead_seconds": 27105.373704
+  },
+  "official_evidence": {
+    "publisher": "Wolverhampton Wanderers FC",
+    "pre_match_team_news_1_url": "https://www.wolves.co.uk/news/features/20261124-the-preview-wolves-vs-derby/",
+    "pre_match_team_news_1_date": "2026-11-24",
+    "pre_match_team_news_2_url": "https://www.wolves.co.uk/news/features/20261127-the-preview-lincoln-vs-wolves/",
+    "pre_match_team_news_2_date": "2026-11-27",
+    "injury_update_url": "https://www.wolves.co.uk/news/mens-first-team/20261014-injury-update-jimenez-set-for-surgery/",
+    "injury_update_date": "2026-10-14",
+    "post_match_report_url": "https://www.wolves.co.uk/news/mens-first-team/20261128-report-lincoln-0-0-wolves/",
+    "retrieved_at_utc": "2026-11-28T18:02:08Z",
+    "official_pre_match_absentee_count": 2,
+    "official_pre_match_long_term_absentees_repeated": true,
+    "official_injury_update_knee_surgery_and_january_return": true
+  },
+  "comparison": {
+    "provider_squad_player_count": 28,
+    "provider_players_with_injury_object": 1,
+    "provider_injury_status_counts": {
+      "out": 1
+    },
+    "provider_players_without_injury_object": 27,
+    "provider_suspension_entries": 0,
+    "provider_positive_injury_records_correlated_with_official_update": 1,
+    "provider_null_injury_records_contradicted_by_official_pre_match_update": 1,
+    "other_null_injury_records_not_assessed": 26,
+    "raw_manifest_hash_verified": true,
+    "archive_hash_matches_retained_audit": true
+  },
+  "interpretation": {
+    "provider_positive_injury_record_status_corroborated": true,
+    "provider_exact_expected_return_date_verified": false,
+    "one_null_injury_record_is_officially_listed_as_long_term_absent": true,
+    "null_injury_means_confirmed_fit": false,
+    "other_null_injury_records_unknown_not_reported": true,
+    "suspension_completeness_verified": false,
+    "source_independence_established": false
+  },
+  "privacy_boundary": {
+    "player_names_emitted": false,
+    "player_ids_emitted": false,
+    "injury_descriptions_emitted": false
+  }
+}
