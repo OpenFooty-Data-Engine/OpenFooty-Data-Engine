@@ -313,7 +313,7 @@ def test_cli_run_report_writes_manifest_and_markdown(tmp_path):
         item for item in manifest["steps"]
         if item["step_id"] == "openfootball_canonical_promotion"
     )
-    assert promotion["status"] == "success"
+    assert promotion["status"] == "SUCCESS"
     evidence_paths = {item["path"] for item in manifest["evidence"]}
     assert "fixtures.csv" in evidence_paths
     assert "match_statistics.csv" in evidence_paths
