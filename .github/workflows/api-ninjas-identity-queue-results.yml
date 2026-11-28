@@ -1,9 +1,6 @@
 name: API Ninjas identity queue results
 
 on:
-  pull_request:
-    types: [opened, reopened, synchronize]
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -12,7 +9,6 @@ permissions:
 
 jobs:
   build-identity-queue:
-    if: github.event_name == 'workflow_dispatch' || startsWith(github.head_ref, 'work/api-ninjas-identity-queue-results-')
     runs-on: ubuntu-latest
     steps:
       - name: Check out candidate branch
