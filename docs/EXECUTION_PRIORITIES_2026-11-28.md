@@ -293,3 +293,15 @@ No model-weight change, partial standard prediction, silent imputation or automa
 - The previous natural probe had 221 fixtures / 130 in seven days / peak 57 / 14 slug-date mismatches. The latest run has 248 / 138 / peak 53 / 21 mismatches. Volume increased, but the daily target and data-quality gates remain open.
 - The source remains QUARANTINE_ONLY. The free tier is personal/research only and cannot supply a public app feed; the provider requires a commercial plan for public apps. Detailed report: [natural-run audit](verification/FOOTBALL_CHARTS_NATURAL_PROBE_AUDIT_2026-11-28.md) and [machine-readable evidence](../data/verification/football_charts_natural_probe_audit_2026-11-28.json).
 - No manual dispatch, provider calls by the audit, canonical writes, identity promotion, feature activation, training, prediction or model-weight changes occurred.
+
+
+## Layer 4 — football-data.org free-tier source discovery (28 November 2026)
+
+- One documented unauthenticated catalogue request to GET /v4/competitions returned 192 competitions. No fixture endpoint or API key was used.
+- The current free-tier catalogue contains 12 competitions; 10 overlap the 20 OpenFooty targets, and 9 of those currently have active future schedules. The other free-tier active competition is Brazilian Série A; World Cup and European Championship seasons have ended.
+- The 12 free-tier competitions and codes are: CL, PPL, PL, DED, BL1, FL1, SA, PD, ELC, BSA, WC and EC. Missing OpenFooty targets include Segunda, 2. Bundesliga, Serie B, Ligue 2, UEL, UECL, Scottish Premiership, Süper Lig, Saudi Pro League and AFCON.
+- The v4 Match resource documents UTCDate, lifecycle statuses, dateFrom/dateTo and competition filters, and active-season match subresources include upcoming fixtures. Free tier has fixtures/results/tables, delayed schedules/scores and 10 requests/minute; it does not include lineups, squads or match statistics.
+- Terms require one application/domain per API key, confidential key handling, visible attribution (“Football data provided by the Football-Data.org API”), and prohibit referencing data on the customer's site after cancellation. Terms last updated 1 June 2018; user-retained snapshot treatment and current public-app use require provider clarification before production.
+- This is a strong complementary candidate, especially for UEFA Champions League coverage and UTC-stamped fixtures, but actual seven-day volume and contribution to the 90/day target are untested. The source remains DISCOVERED; catalogue-only technical check passed.
+- Detailed discovery report: [football-data.org free-tier assessment](FOOTBALL_DATA_ORG_FREE_TIER_DISCOVERY_2026-11-28.md) and [machine-readable evidence](../data/verification/football_data_org_free_tier_discovery_2026-11-28.json).
+- Next technical gate: a user-owned API key stored as a GitHub Actions secret, followed by one bounded 7-day fixture query across free-tier competitions, raw hash/provenance capture and official schedule reconciliation. Never put the key in code or chat.
