@@ -209,3 +209,11 @@ No model-weight change, partial standard prediction, silent imputation or automa
 - Continue Layer 8 source-contract, identity, timestamp and pre-kickoff validation. Do not call providers solely to manufacture sample size.
 - App readiness remains read-only and fail-closed. The three freshness settings are optional and have no defaults; do not populate them until an explicit age policy is approved. Missing tactical scores, home/away rating, availability impact score, and other model components still block standard prediction.
 - No canonical writes, source promotion, feature activation, training, prediction, ledger writes or model-weight changes were made in this checkpoint.
+
+
+### Layer 8 — retained Liverpool pre-kickoff official comparison (28 November)
+- The existing DataSportsAPI squad artifact #15248712565 was re-opened offline. Liverpool's retained squad response was retrieved at `2026-11-28T04:58:32.934948Z` for Everton v Liverpool, kickoff `2026-11-29T12:00:00Z` (31h 1m 27s pre-kickoff).
+- Four listed injury objects (Hugo Ekitiké, Cody Gakpo, Ryan Gravenberch, Víctor Muñoz) were compared with Liverpool FC's 27 November official pre-match team news. All four broad status descriptions are corroborated; Gravenberch and Muñoz remain uncertainty categories, not exact one-to-one labels.
+- Official team news reports no current Liverpool suspensions, corroborating the zero-entry observation for this single team/date only.
+- Raw squad response SHA-256 `739590d666e3c0d190c84b676accd2cd39909e8c397b2168949f02c227bf2d15`; archive SHA-256 `38e4c9434c7335416e74e986b0fad2eeb35435de8c8627f23fe9cd704e5b4790`. Detailed evidence is in [the Markdown audit](verification/DATASPORTSAPI_LIVERPOOL_PREMATCH_AVAILABILITY_AUDIT_2026-11-28.md) and [machine-readable audit](../data/verification/datasportsapi_liverpool_prematch_availability_2026-11-28.json).
+- This is one pre-kickoff team sample, not full feed qualification. Players without injury objects remain unknown/not reported, and provider source independence is not established. No impact score or feature activation.
