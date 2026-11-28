@@ -1,3 +1,13 @@
+## 28 November 2026 — 20-competition free-tier fixture coverage
+
+- Scheduled qualification run [#46106135919](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/46106135919) completed successfully for the 28 November–6 December UTC window.
+- The run queried DataSportsAPI, Highlightly and football-data.org. Initial qualification retained 10,394 observations with unique provider IDs and valid identity/time fields; 480 future target observations entered reconciliation.
+- The 20-competition matrix reports future observations in **14/20** targets, with 403 exact fixture identity groups, 72 exact cross-provider match groups, two kickoff conflict groups, 329 source-only groups and zero ambiguous duplicate groups.
+- The two Serie B kickoff conflicts (Juve Stabia–Benevento and Pisa–Sampdoria) remain held. Exact cross-provider matches are corroboration candidates, not official schedule verification or proof of independent upstream lineage.
+- UEFA Champions League, Europa League and Conference League had no observations in this capture window; FIFA World Cup 2026 is complete; AFCON 2027 finals fixtures await publication. Süper Lig also had no observations and remains an unresolved coverage question pending official-calendar review.
+- No daily fixture minimum applies. No canonical ingestion, source-priority change, training or prediction activation occurred.
+- Durable report: [Layer 4 20-competition coverage](verification/LAYER4_FREE_TIER_PROVIDER_COVERAGE_2026-11-28.md); machine-readable matrix: [JSON](../data/verification/layer4_free_tier_provider_coverage_2026-11-28.json). Raw response bodies and hashes remain in artifact [15247049886](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/46106135919).
+
 ## 27 November 2026 — Football Charts / ESPN candidate reconciliation
 
 - PR [#849](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/849) merged to `main` as `9a283599b28378af6f9631be793e4a594c78b25d`. The durable report is [Football Charts–ESPN reconciliation](FOOTBALL_CHARTS_ESPN_RECONCILIATION_2026-11-26.md), with machine-readable evidence at `data/verification/football_charts_espn_candidate_reconciliation_2026-11-26.json`.
