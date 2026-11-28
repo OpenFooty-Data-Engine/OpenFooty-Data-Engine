@@ -1,3 +1,11 @@
+## 28 November 2026 — lifecycle-aware fixture counts and Saudi schedule check
+
+- The 480 future identity/time-valid observations include 10 provider-marked postponed rows: nine Saudi Pro League and one Scottish Premiership. Active scheduled subset is 470.
+- Excluding postponed rows from active-fixture matching yields 393 active identity groups: 72 exact cross-provider groups, two kickoff conflicts, 319 source-only groups and zero ambiguous duplicates.
+- The official Saudi Pro League schedule verifies all 12 DataSportsAPI `notstarted` rows in the capture window by ordered pairing and exact UTC kickoff. Nine additional Saudi rows are marked `postponed` and remain history/evidence, not upcoming fixtures.
+- Next implementation priority: lifecycle-aware reconciliation. Preserve provider-native statuses, count active scheduled separately, exclude postponed/cancelled/abandoned and unknown states from the active fixture catalogue, and retain all raw provenance.
+- Official schedule: [Saudi Pro League fixtures](https://www.spl.com.sa/en/fixtures-results) and [2026/27 Matchweek 14 PDF](https://images.spl.com.sa/image/private/fl_attachment/prd/m54jmnwpd2embhoz8bvb.pdf).
+
 ## 28 November 2026 — official Serie B kickoff adjudication
 
 - The two raw DataSportsAPI/Highlightly kickoff conflicts in the 28 November qualification report were checked against the official Lega B Matchday 15 calendar.
