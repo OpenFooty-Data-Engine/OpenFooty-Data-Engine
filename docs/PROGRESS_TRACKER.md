@@ -1,3 +1,13 @@
+## 28 November 2026 — DataSportsAPI adjacent squad snapshot audit
+
+- Compared 27 November and 28 November snapshots for the same 14 sampled teams: 403→404 player records, 403 matched, one added, none removed.
+- Listed injury records changed 34→33; 18 matched players had an injury-record change (13 listed→listed, three listed→none, two none→listed). One status transition was `out → dayToDay`.
+- Suspension entries changed 1→0; one matched player's suspension record changed.
+- Latest injury timestamps: all 33 present; no future timestamps, missing expected-return values or expected-return dates before the snapshot.
+- Aggregate-only audit emits no player IDs, names or free-text injury descriptions. These remain provider observations, not verified availability.
+- Script and tests: `scripts/datasportsapi_squad_change_audit.py`, `tests/test_datasportsapi_squad_change_audit.py`. Report: [DataSportsAPI squad change audit](verification/DATASPORTSAPI_SQUAD_CHANGE_AUDIT_2026-11-28.md).
+- No canonical ingestion, impact scoring, training or prediction use.
+
 ## 28 November 2026 — Layer 7/8 recurring snapshot review
 
 - FPL adjacent snapshots: 674/674 player records matched, 77 had tracked changes, missing news timestamps 283→280, zero future-dated news timestamps and zero validation errors. Aggregate-only; no names, IDs or free-text news emitted.
