@@ -58,6 +58,8 @@ def _kickoff_utc(row: dict[str, str]) -> tuple[str | None, str | None]:
         local_date = date.fromisoformat(source_date)
         local_time = time.fromisoformat(source_time)
         zone = ZoneInfo(timezone_name)
+        if local_time.tzinfo is not None:
+            return None, "kickoff_time_must_be_local_clock_without_offset"
     except (ValueError, ZoneInfoNotFoundError):
         return None, "kickoff_timezone_or_clock_invalid"
     naive = datetime.combine(local_date, local_time)
@@ -208,7 +210,7 @@ def build_stored_prediction_response(
     for item in statistics:
         stats_by_fixture.setdefault(item.get("fixture_id", ""), []).append(item)
 
-    def profile(team_id: str, team_name: str, side: str) -> dict[str, Any]:
+    def profile(team_id: str, team_name: str) -> dict[str, Any]:
         history: list[tuple[str, dict[str, Any]]] = []
         for past in fixtures:
             if past.get("competition_id") != normalized["competition_id"] or past.get("season_id") != normalized["season_id"]:
@@ -278,8 +280,8 @@ def build_stored_prediction_response(
         "source_provenance": [provenance],
     }
     profiles = {
-        "home": profile(home_id, fixture["home_team"], "home"),
-        "away": profile(away_id, fixture["away_team"], "away"),
+        "home": profile(home_id, fixture["home_team"]),
+        "away": profile(away_id, fixture["away_team"]),
     }
     for side in ("home", "away"):
         if len(profiles[side]["recent_matches"]) < 10:
