@@ -11,7 +11,7 @@ from pathlib import Path
 from . import source_control
 from .free_tier_provider_qualification import Client, DATASPORTS_COMPETITION_IDS
 
-MAX_REQUESTS = 40
+MAX_REQUESTS = 54
 RATE_GAP_SECONDS = 6.1
 
 
@@ -78,7 +78,7 @@ def collect_feature_snapshots(
     raw_dir.mkdir(parents=True, exist_ok=True)
     api_key = (api_key if api_key is not None else os.environ.get("DATASPORTSAPI_API_KEY", "")).strip()
     league_ids = dict(league_ids or {name: league_id for league_id, name in DATASPORTS_COMPETITION_IDS.items()})
-    team_targets = list(team_targets if team_targets is not None else load_team_targets())
+    team_targets = list(team_targets if team_targets is not None else load_team_targets(teams_per_competition=teams_per_competition))
     report = {
         "schema_version": 1,
         "generated_at_utc": now_fn().isoformat().replace("+00:00", "Z"),
@@ -104,7 +104,7 @@ def collect_feature_snapshots(
         "squad_snapshots": [],
         "raw_response_manifest": [],
         "limitations": [
-            "The squad sample is one team per competition from the 2026/27 evidence-only alias register; it is not complete team coverage.",
+            "The squad sample is two teams per competition from the 2026/27 evidence-only alias register; it is not complete team coverage.",
             "A null injury field means no injury is listed by this source; it is not proof that a player is fit.",
             "An empty suspension list is not proof that no suspension exists outside provider coverage.",
             "Standings and squads are provider observations, not official validation or canonical ingestion.",
