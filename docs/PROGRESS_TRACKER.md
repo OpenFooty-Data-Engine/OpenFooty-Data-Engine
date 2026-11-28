@@ -1,3 +1,24 @@
+## 28 November 2026 — GOAL API multi-competition technical collection enabled
+
+- PR [#877](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/877) merged as [44cb192](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/commit/44cb192d0c0ea97714e484a2e7d69db657317ce3).
+- Added `src/openfooty/goal_api_fixture_collection.py`, offline tests, and a daily workflow at 03:47 UTC (06:47 EAT). It searches all 20 configured target competitions, requiring exact competition-name and configured-region matches.
+- The seven-day look-ahead covers eight UTC calendar dates. Baseline is 180 requests (20 league lookups + 160 date queries), with a 220-request hard cap, pacing, pagination integrity checks, raw JSON retention, SHA-256 manifests and no automatic retries.
+- Ambiguous/unresolved leagues, missing pagination metadata, malformed responses, HTTP errors and incomplete date pages remain explicit. Provider-native IDs and lifecycle values are preserved; no fuzzy mapping or inferred fixture absence.
+- First natural capture is scheduled for 29 November at 06:47 EAT. No live multi-competition result exists yet. The previous bounded Ligue 2 trial remains the only live GOAL evidence (9 fixtures; 9/9 official ordered pairings; 8/8 shared Highlightly kickoff matches).
+- GOAL is now enabled for recurring **technical fixture collection**, while observations remain quarantined. This workflow does not write to canonical tables, alter provider priority, grant independent-corroboration credit, train the model or create predictions. Legal/publication review is handled separately by the project owner and is not performed by this technical collector.
+- Validation on PR #877: 1,089 pytest tests passed; Ruff passed after two formatting fixes; API provider technical qualification and all applicable Buildkite/GitHub checks passed. No live GOAL calls were made by CI.
+
+### Updated execution priorities
+
+1. Inspect the first natural GOAL multi-competition artifact (29 November, 06:47 EAT): resolved competitions, coverage, fixture counts, lifecycle, pagination, UTC/date consistency, duplicate IDs and raw hashes.
+2. Inspect the first natural post-merge Layer 4 lifecycle reconciliation run (06:17 EAT) and compare it with GOAL's quarantined capture without treating the latter as independent corroboration.
+3. Inspect Layer 8's 28-team adjacent squad audit (07:00 EAT), preserving unknown/stale availability states.
+4. Inspect Layer 7 statistics snapshot (07:30 EAT) and continue metric-definition/official comparison.
+5. Continue technical GOAL coverage, repeated-snapshot freshness, fixture lifecycle and identity assessment. Do not hold technical collection pending legal review; keep the user's separate legal decision outside the collector.
+6. Keep canonical ingestion, training and prediction activation gated until the relevant technical/data-quality criteria are met. Preserve agreed model weights and no-imputation rules.
+
+---
+
 ## 28 November 2026 — GOAL API Ligue 2 bounded trial audited
 
 - Manual workflow [#46128369947](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/46128369947) completed successfully; artifact [15256249078](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/46128369947/artifacts/15256249078). 11/20 requests returned HTTP 200. Exact competition/country resolution selected French Ligue 2 2026/27 after distinguishing three exact-name Ligue 2 leagues across France, Algeria and Tunisia.
