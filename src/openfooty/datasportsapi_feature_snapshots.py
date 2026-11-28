@@ -67,6 +67,7 @@ def collect_feature_snapshots(
     *,
     league_ids: dict[str, str] | None = None,
     team_targets: list[dict[str, str]] | None = None,
+    teams_per_competition: int = 2,
     opener=None,
     max_requests: int = MAX_REQUESTS,
     gap_seconds: float = RATE_GAP_SECONDS,
@@ -91,7 +92,10 @@ def collect_feature_snapshots(
             "rate_limit_policy": "10 requests/minute maximum; 6.1-second spacing; no retries",
             "existing_fixture_qualification_local_cap": 45,
             "feature_snapshot_local_cap": max_requests,
-            "combined_conservative_daily_budget": 45 + max_requests,
+            "squad_teams_per_competition": teams_per_competition,
+            "combined_qualification_and_feature_budget": 45 + max_requests,
+            "statistics_snapshot_additional_request_budget": 12,
+            "combined_with_statistics_snapshot_budget": 45 + max_requests + 12,
             "conservative_prior_daily_quota_reference": 100,
             "current_documented_free_daily_quota": 1000,
         },
@@ -289,8 +293,9 @@ def collect_feature_snapshots(
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", default="data/feature_snapshots/datasportsapi")
+    parser.add_argument("--teams-per-competition", type=int, default=2)
     args = parser.parse_args(argv)
-    report = collect_feature_snapshots(args.output_dir)
+    report = collect_feature_snapshots(args.output_dir, teams_per_competition=args.teams_per_competition)
     print(json.dumps({key: report.get(key) for key in ("status", "requests_attempted", "stop_reason", "summary")}, indent=2))
     return 0
 
