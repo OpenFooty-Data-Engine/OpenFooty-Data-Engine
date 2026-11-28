@@ -206,3 +206,15 @@ def test_missing_season_minutes_and_starts_are_counted_without_imputation(tmp_pa
     assert home["season_minutes_by_chance_next_round"] == {"25": 900}
     assert home["season_starts_by_chance_next_round"] == {"25": 10}
     assert report["team_impact_score"] is None
+
+
+@pytest.mark.parametrize("invalid_age", [True, False, 1.5, "3600", -1])
+def test_invalid_freshness_age_type_or_value_is_rejected(tmp_path, invalid_age):
+    _append(tmp_path, "2026-11-25T10:00:00Z")
+    with pytest.raises(ValueError, match="non-negative integer or None"):
+        build_pre_match_availability_observations(
+            tmp_path,
+            _target(),
+            canonical_team_to_fpl_id=_mapping(),
+            max_age_seconds=invalid_age,
+        )
