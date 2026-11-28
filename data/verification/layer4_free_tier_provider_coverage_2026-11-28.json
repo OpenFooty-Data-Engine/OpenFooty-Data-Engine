@@ -41,7 +41,14 @@
     "ambiguous_duplicate_groups": 0,
     "competitions_with_future_observations": 14,
     "combined_evidence_competitions_with_future_observations": 15,
-    "officially_adjudicated_kickoff_conflict_groups": 2
+    "officially_adjudicated_kickoff_conflict_groups": 2,
+    "active_scheduled_observations": 470,
+    "non_active_postponed_observations": 10,
+    "active_only_exact_identity_groups": 393,
+    "active_only_exact_cross_provider_match_groups": 72,
+    "active_only_kickoff_conflict_groups": 2,
+    "active_only_source_only_groups": 319,
+    "active_only_ambiguous_duplicate_groups": 0
   },
   "competition_activity": [
     {
@@ -50,7 +57,8 @@
       "activity_status": "OBSERVED_IN_WINDOW",
       "provider_count": 3,
       "target_observation_count": 71,
-      "exact_cross_provider_match_groups": 12
+      "exact_cross_provider_match_groups": 12,
+      "active_scheduled_observation_count": 71
     },
     {
       "competition_id": "eng-championship",
@@ -58,7 +66,8 @@
       "activity_status": "OBSERVED_IN_WINDOW",
       "provider_count": 3,
       "target_observation_count": 56,
-      "exact_cross_provider_match_groups": 3
+      "exact_cross_provider_match_groups": 3,
+      "active_scheduled_observation_count": 56
     },
     {
       "competition_id": "esp-la-liga",
@@ -66,7 +75,8 @@
       "activity_status": "OBSERVED_IN_WINDOW",
       "provider_count": 3,
       "target_observation_count": 44,
-      "exact_cross_provider_match_groups": 7
+      "exact_cross_provider_match_groups": 7,
+      "active_scheduled_observation_count": 44
     },
     {
       "competition_id": "esp-segunda-division",
@@ -74,7 +84,8 @@
       "activity_status": "OBSERVED_IN_WINDOW",
       "provider_count": 2,
       "target_observation_count": 28,
-      "exact_cross_provider_match_groups": 3
+      "exact_cross_provider_match_groups": 3,
+      "active_scheduled_observation_count": 28
     },
     {
       "competition_id": "de-bundesliga",
@@ -82,7 +93,8 @@
       "activity_status": "OBSERVED_IN_WINDOW",
       "provider_count": 3,
       "target_observation_count": 39,
-      "exact_cross_provider_match_groups": 8
+      "exact_cross_provider_match_groups": 8,
+      "active_scheduled_observation_count": 39
     },
     {
       "competition_id": "de-2-bundesliga",
@@ -90,7 +102,8 @@
       "activity_status": "OBSERVED_IN_WINDOW",
       "provider_count": 2,
       "target_observation_count": 26,
-      "exact_cross_provider_match_groups": 5
+      "exact_cross_provider_match_groups": 5,
+      "active_scheduled_observation_count": 26
     },
     {
       "competition_id": "it-serie-a",
@@ -98,7 +111,8 @@
       "activity_status": "OBSERVED_IN_WINDOW",
       "provider_count": 3,
       "target_observation_count": 36,
-      "exact_cross_provider_match_groups": 11
+      "exact_cross_provider_match_groups": 11,
+      "active_scheduled_observation_count": 36
     },
     {
       "competition_id": "it-serie-b",
@@ -106,7 +120,8 @@
       "activity_status": "OBSERVED_IN_WINDOW",
       "provider_count": 2,
       "target_observation_count": 36,
-      "exact_cross_provider_match_groups": 10
+      "exact_cross_provider_match_groups": 10,
+      "active_scheduled_observation_count": 36
     },
     {
       "competition_id": "fr-ligue-1",
@@ -114,7 +129,8 @@
       "activity_status": "OBSERVED_IN_WINDOW",
       "provider_count": 3,
       "target_observation_count": 37,
-      "exact_cross_provider_match_groups": 4
+      "exact_cross_provider_match_groups": 4,
+      "active_scheduled_observation_count": 37
     },
     {
       "competition_id": "fr-ligue-2",
@@ -122,7 +138,8 @@
       "activity_status": "OBSERVED_IN_WINDOW",
       "provider_count": 1,
       "target_observation_count": 8,
-      "exact_cross_provider_match_groups": 0
+      "exact_cross_provider_match_groups": 0,
+      "active_scheduled_observation_count": 8
     },
     {
       "competition_id": "uefa-champions-league",
@@ -130,7 +147,8 @@
       "activity_status": "NO_TARGET_OBSERVATIONS_IN_WINDOW",
       "provider_count": 0,
       "target_observation_count": 0,
-      "exact_cross_provider_match_groups": 0
+      "exact_cross_provider_match_groups": 0,
+      "active_scheduled_observation_count": 0
     },
     {
       "competition_id": "uefa-europa-league",
@@ -138,7 +156,8 @@
       "activity_status": "NO_TARGET_OBSERVATIONS_IN_WINDOW",
       "provider_count": 0,
       "target_observation_count": 0,
-      "exact_cross_provider_match_groups": 0
+      "exact_cross_provider_match_groups": 0,
+      "active_scheduled_observation_count": 0
     },
     {
       "competition_id": "uefa-conference-league",
@@ -146,7 +165,8 @@
       "activity_status": "NO_TARGET_OBSERVATIONS_IN_WINDOW",
       "provider_count": 0,
       "target_observation_count": 0,
-      "exact_cross_provider_match_groups": 0
+      "exact_cross_provider_match_groups": 0,
+      "active_scheduled_observation_count": 0
     },
     {
       "competition_id": "nl-eredivisie",
@@ -154,7 +174,8 @@
       "activity_status": "OBSERVED_IN_WINDOW",
       "provider_count": 2,
       "target_observation_count": 22,
-      "exact_cross_provider_match_groups": 0
+      "exact_cross_provider_match_groups": 0,
+      "active_scheduled_observation_count": 22
     },
     {
       "competition_id": "pt-primeira-liga",
@@ -162,7 +183,8 @@
       "activity_status": "OBSERVED_IN_WINDOW",
       "provider_count": 2,
       "target_observation_count": 21,
-      "exact_cross_provider_match_groups": 0
+      "exact_cross_provider_match_groups": 0,
+      "active_scheduled_observation_count": 21
     },
     {
       "competition_id": "sco-premiership",
@@ -170,7 +192,8 @@
       "activity_status": "OBSERVED_IN_WINDOW",
       "provider_count": 2,
       "target_observation_count": 35,
-      "exact_cross_provider_match_groups": 9
+      "exact_cross_provider_match_groups": 9,
+      "active_scheduled_observation_count": 34
     },
     {
       "competition_id": "tr-super-lig",
@@ -178,7 +201,8 @@
       "activity_status": "NO_TARGET_OBSERVATIONS_IN_WINDOW",
       "provider_count": 0,
       "target_observation_count": 0,
-      "exact_cross_provider_match_groups": 0
+      "exact_cross_provider_match_groups": 0,
+      "active_scheduled_observation_count": 7
     },
     {
       "competition_id": "saudi-pro-league",
@@ -186,7 +210,8 @@
       "activity_status": "OBSERVED_IN_WINDOW",
       "provider_count": 1,
       "target_observation_count": 21,
-      "exact_cross_provider_match_groups": 0
+      "exact_cross_provider_match_groups": 0,
+      "active_scheduled_observation_count": 12
     },
     {
       "competition_id": "fifa-world-cup",
@@ -194,7 +219,8 @@
       "activity_status": "COMPLETED_NO_UPCOMING_FIXTURES",
       "provider_count": 0,
       "target_observation_count": 0,
-      "exact_cross_provider_match_groups": 0
+      "exact_cross_provider_match_groups": 0,
+      "active_scheduled_observation_count": 0
     },
     {
       "competition_id": "afcon",
@@ -202,7 +228,8 @@
       "activity_status": "WAITING_FOR_FINALS_DRAW_AND_MATCH_SCHEDULE",
       "provider_count": 0,
       "target_observation_count": 0,
-      "exact_cross_provider_match_groups": 0
+      "exact_cross_provider_match_groups": 0,
+      "active_scheduled_observation_count": 0
     }
   ],
   "kickoff_conflicts": [
@@ -245,7 +272,9 @@
     "Team-name alias suggestions remain manual review only; no fuzzy identity mapping.",
     "TFF official Matchweek 13 schedule confirms seven Süper Lig fixtures inside the capture window despite zero provider observations.",
     "The primary three-provider capture has no Süper Lig rows, but a separate API Ninjas trial matches all seven official TFF fixtures for 28–30 November; this does not establish coverage for the remainder of the capture window.",
-    "Both raw Serie B kickoff conflicts were adjudicated against the official Lega B schedule: DataSportsAPI matches both official UTC instants; Highlightly conflicts. The raw observations remain preserved."
+    "Both raw Serie B kickoff conflicts were adjudicated against the official Lega B schedule: DataSportsAPI matches both official UTC instants; Highlightly conflicts. The raw observations remain preserved.",
+    "Lifecycle audit: 10 of 480 future-dated observations are postponed (nine Saudi Pro League, one Scottish Premiership); do not expose them as active upcoming fixtures.",
+    "Official Saudi Pro League schedule confirms all 12 DataSportsAPI notstarted fixtures in the capture window; nine additional DataSportsAPI rows are provider-marked postponed."
   ],
   "reproducibility": {
     "workflow_run_id": 46106135919,
@@ -319,6 +348,48 @@
       "exact_utc_kickoff_matches": 7,
       "canonical_team_ids_assigned": 0,
       "automatic_identity_promotion": false
+    }
+  },
+  "lifecycle_audit": {
+    "selected_identity_time_valid_future_observations": 480,
+    "active_scheduled_observations": 470,
+    "non_active_observations": 10,
+    "non_active_status_counts": {
+      "postponed": 10
+    },
+    "non_active_by_competition": {
+      "Saudi Pro League": 9,
+      "Premiership": 1
+    },
+    "active_only_exact_identity_groups": 393,
+    "active_only_exact_cross_provider_match_groups": 72,
+    "active_only_kickoff_conflict_groups": 2,
+    "active_only_source_only_groups": 319,
+    "active_only_ambiguous_duplicate_groups": 0,
+    "observed_active_status_values": [
+      "notstarted",
+      "not started",
+      "timed",
+      "scheduled"
+    ],
+    "observed_non_active_status_values": [
+      "postponed"
+    ],
+    "policy": "Preserve all raw observations and provider-native statuses. Exclude postponed/cancelled/abandoned and unknown lifecycle states from active upcoming fixtures until independently resolved."
+  },
+  "official_schedule_cross_checks": {
+    "saudi_pro_league": {
+      "source": "Saudi Pro League official 2026/27 fixture schedule",
+      "source_urls": [
+        "https://www.spl.com.sa/en/fixtures-results",
+        "https://images.spl.com.sa/image/private/fl_attachment/prd/m54jmnwpd2embhoz8bvb.pdf"
+      ],
+      "datasportsapi_future_rows": 21,
+      "datasportsapi_notstarted_rows": 12,
+      "datasportsapi_postponed_rows": 9,
+      "official_active_fixtures_in_window": 12,
+      "exact_ordered_pairing_and_utc_kickoff_matches": 12,
+      "official_schedule_result": "12/12 active DataSportsAPI rows matched the official fixture schedule exactly."
     }
   }
 }
