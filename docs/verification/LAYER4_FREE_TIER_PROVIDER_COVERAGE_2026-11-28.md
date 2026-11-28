@@ -1,0 +1,77 @@
+# Layer 4 — 20-competition free-tier fixture coverage
+
+**Capture:** 28 November 2026 04:14 UTC  
+**Future window:** 28 November 2026 04:14 UTC to 6 December 2026 00:00 UTC (end exclusive)  
+**Decision:** retain as quarantine evidence; no canonical ingestion or prediction activation.
+
+## Summary
+
+- Registered competitions assessed: **20**.
+- Competitions with at least one future fixture observation: **14/20**.
+- Future observations selected for identity/time-valid reconciliation: **480** (DataSportsAPI 188, football-data.org 89, Highlightly 203).
+- Exact fixture identity groups: **403**.
+- Exact cross-provider match groups: **72**.
+- Kickoff conflict groups: **2**.
+- Source-only groups: **329**.
+- Ambiguous duplicate groups: **0**.
+- Initial provider qualification retained **10,394** observations across 10,394 unique provider IDs; all passed initial identity and time validity checks. These raw totals are not a deduplicated fixture count.
+- No minimum daily or per-competition fixture volume is an acceptance requirement.
+
+## Competition activity matrix
+
+| Competition | Activity in window | Providers | Observations | Exact shared groups |
+|---|---|---:|---:|---:|
+| Premier League | OBSERVED_IN_WINDOW | 3 | 71 | 12 |
+| Championship | OBSERVED_IN_WINDOW | 3 | 56 | 3 |
+| La Liga | OBSERVED_IN_WINDOW | 3 | 44 | 7 |
+| Segunda División | OBSERVED_IN_WINDOW | 2 | 28 | 3 |
+| Bundesliga | OBSERVED_IN_WINDOW | 3 | 39 | 8 |
+| 2. Bundesliga | OBSERVED_IN_WINDOW | 2 | 26 | 5 |
+| Serie A | OBSERVED_IN_WINDOW | 3 | 36 | 11 |
+| Serie B | OBSERVED_IN_WINDOW | 2 | 36 | 10 |
+| Ligue 1 | OBSERVED_IN_WINDOW | 3 | 37 | 4 |
+| Ligue 2 | OBSERVED_IN_WINDOW | 1 | 8 | 0 |
+| UEFA Champions League | NO_TARGET_OBSERVATIONS_IN_WINDOW | 0 | 0 | 0 |
+| UEFA Europa League | NO_TARGET_OBSERVATIONS_IN_WINDOW | 0 | 0 | 0 |
+| UEFA Conference League | NO_TARGET_OBSERVATIONS_IN_WINDOW | 0 | 0 | 0 |
+| Eredivisie | OBSERVED_IN_WINDOW | 2 | 22 | 0 |
+| Primeira Liga | OBSERVED_IN_WINDOW | 2 | 21 | 0 |
+| Premiership | OBSERVED_IN_WINDOW | 2 | 35 | 9 |
+| Süper Lig | NO_TARGET_OBSERVATIONS_IN_WINDOW | 0 | 0 | 0 |
+| Saudi Pro League | OBSERVED_IN_WINDOW | 1 | 21 | 0 |
+| FIFA World Cup | COMPLETED_NO_UPCOMING_FIXTURES | 0 | 0 | 0 |
+| Africa Cup of Nations | WAITING_FOR_FINALS_DRAW_AND_MATCH_SCHEDULE | 0 | 0 | 0 |
+
+## Kickoff conflicts — held
+
+Both conflicts involve Serie B. Neither kickoff is selected or corrected by this report.
+
+| Fixture | DataSportsAPI UTC | Highlightly UTC | Difference |
+|---|---|---|---:|
+| Juve Stabia – Benevento | 2026-12-05T18:30:00Z | 2026-12-05T14:00:00Z | 4h 30m |
+| Pisa – Sampdoria | 2026-12-04T19:30:00Z | 2026-12-05T14:00:00Z | 18h 30m |
+
+## Interpretation and controls
+
+- An exact cross-provider group is a corroboration candidate, not official schedule verification or proof that providers have independent upstream origins.
+- A source-only group is not automatically an error; absence from another provider is not evidence of a cancelled or missing fixture.
+- UEFA Champions League, Europa League and Conference League had no observations in this capture window. The 2026 FIFA World Cup is complete; AFCON 2027 finals fixtures await publication.
+- Süper Lig had no provider observations in this window. This is an unresolved source-coverage question until checked against the official schedule; it is not treated as proof of zero scheduled fixtures.
+- Ligue 2 had eight Highlightly observations but no independent provider match in this sample; it remains a single-source group for this window.
+- Team-name alias candidates remain manual-review suggestions only; no fuzzy matching or canonical IDs are created.
+- Provider IDs, UTC kickoff values, raw lifecycle labels, source URLs, retrieval timestamps, response hashes and record hashes are retained in the machine-readable report where supplied.
+- No canonical ingestion, source ranking change, model activation, training or prediction change was made.
+
+## Provider request allocation
+
+- DataSportsAPI: 30 upcoming-date requests and 15 recent-date requests; 6,283 total records, 13 target competitions.
+- Highlightly: 30 upcoming-date requests and 14 recent-date requests; 3,926 total records, 13 target competitions.
+- football-data.org: 1 competition catalogue, 1 upcoming matches and 1 recent matches request; 185 total records, 9 target competitions.
+
+## Reproducibility
+
+- GitHub Actions run: [46106135919](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/46106135919).
+- Artifact: `free-tier-provider-qualification-46106135919` (ID `15247049886`, retained 90 days).
+- Artifact ZIP SHA-256: `23b378e179963ee50ff8dc9b5a1057dfcdc7c75c965caf416a395e0b6e98d5d5`.
+- Machine-readable reconciliation JSON SHA-256: `2c6d56e324a9365438acce1a51ee276f52d628abf02b1ebf13a2b4a77b89b1e5`.
+- Original raw responses and qualification bundle remain in the GitHub Actions artifact; this report and JSON preserve the reconciled results.
