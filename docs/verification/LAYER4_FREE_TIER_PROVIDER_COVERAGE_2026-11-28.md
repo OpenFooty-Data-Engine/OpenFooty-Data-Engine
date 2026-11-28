@@ -7,7 +7,7 @@
 ## Summary
 
 - Registered competitions assessed: **20**.
-- Competitions with at least one future fixture observation: **14/20**.
+- Competitions with future observations in the primary three-provider capture: **14/20**. A separate API Ninjas trial adds seven TFF-matched Süper Lig fixtures, taking the combined retained evidence base to **15/20**.
 - Future observations selected for identity/time-valid reconciliation: **480** (DataSportsAPI 188, football-data.org 89, Highlightly 203).
 - Exact fixture identity groups: **403**.
 - Exact cross-provider match groups: **72**.
@@ -78,7 +78,7 @@ Both conflicts involve Serie B. Neither kickoff is selected or corrected by this
 
 ## Official calendar cross-check — Süper Lig
 
-The official Turkish Football Federation (TFF) 2026/27 Matchweek 13 schedule lists **seven fixtures inside this capture window**, while all three providers returned zero Süper Lig target observations. This confirms a provider-coverage gap; it is not a no-fixture period.
+The official Turkish Football Federation (TFF) 2026/27 Matchweek 13 schedule lists **seven fixtures inside this capture window**. The primary three-provider run returned zero Süper Lig observations, but a separate API Ninjas trial returned all seven. After matching the ordered pairings through explicit team-name variants and converting Türkiye local times (UTC+3) to UTC, the API Ninjas sample matches the official schedule **7/7**.
 
 | Date (Türkiye local time) | Kickoff | Fixture |
 |---|---:|---|
@@ -92,3 +92,11 @@ The official Turkish Football Federation (TFF) 2026/27 Matchweek 13 schedule lis
 
 Official reference: [TFF — 2026/27 Trendyol Süper Lig fixture list](https://www.tff.org/Default.aspx?hafta=1&hafta=15&hafta=17&hafta=18&hafta=19&hafta=29&hafta=34&hafta=5&hafta=6&hafta=7&hafta=8&hafta=9&kulupID=3604&pageId=198).
 
+
+### API Ninjas retained-trial evidence
+
+- Trial window: 28–30 November 2026; seven Süper Lig observations, all marked scheduled.
+- All seven have provider fixture IDs, team IDs and UTC kickoff timestamps; no missing team IDs or invalid UTC kickoff values were reported.
+- Official TFF ordered pairings and kickoff times matched 7/7 after the explicit team-name variants shown above. This is a manual cross-check, not automatic canonical identity resolution.
+- API Ninjas trial run [#46052427098](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/46052427098), artifact ID `15224309620`, ZIP SHA-256 `0f9d4e71291df3b7b82f0ff37e187ea55d6f66b4dc30a2ce945c0cf0d4ffe3f6`.
+- The primary three-provider matrix remains unchanged; the combined retained evidence base now has observations in 15/20 targets. This does not establish API Ninjas coverage for the rest of the eight-day window, independent upstream lineage, canonical team IDs, or source promotion.
