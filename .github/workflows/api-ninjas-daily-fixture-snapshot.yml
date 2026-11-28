@@ -42,6 +42,7 @@ jobs:
             --providers api_ninjas \
             --date "$match_date" \
             --date-count 1 \
+            --api-ninjas-project-targets \
             --output diagnostics/api_ninjas_daily_snapshot.json
       - name: Publish daily snapshot summary
         if: always()
@@ -67,7 +68,7 @@ jobs:
               f"- Requests attempted: {probe.get('requests_attempted', 0)} / 20 maximum",
               f"- Fixture observations: {probe.get('observation_count', 0)}",
               f"- Unique provider fixture IDs: {probe.get('unique_provider_fixture_ids', 0)}",
-              f"- Competitions with observations: {len(competitions)} / 21",
+              f"- Competitions with observations: {len(competitions)} / 20",
               f"- Date mismatches: {probe.get('qualification_checks', {}).get('date_mismatches', 'not reported')}",
               f"- Missing/non-UTC kickoffs: {probe.get('qualification_checks', {}).get('missing_or_non_utc_kickoffs', 'not reported')}",
               f"- Missing team IDs: {probe.get('qualification_checks', {}).get('missing_home_or_away_team_ids', 'not reported')}",
