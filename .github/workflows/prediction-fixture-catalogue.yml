@@ -1,0 +1,183 @@
+name: OpenFooty Stored Fixture Catalogue
+run-name: OpenFooty fixture catalogue - ${{ inputs.request_id }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      request_id:
+        description: "Unique catalogue request ID"
+        required: true
+        type: string
+      request_json:
+        description: "JSON object with request_id, search_term, competition_id, season_id, window_days"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: openfooty-catalogue-${{ inputs.request_id }}
+  cancel-in-progress: false
+
+jobs:
+  stored-fixture-catalogue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out engine
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install engine package
+        run: python -m pip install -e .
+
+      - name: Validate and preserve catalogue request
+        id: validate
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          from openfooty.prediction_fixture_catalogue import validate_catalogue_request
+
+          event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
+          inputs = event.get("inputs") or {}
+          request = json.loads(inputs.get("request_json", ""))
+          normalized = validate_catalogue_request(request)
+          if normalized["request_id"] != inputs.get("request_id"):
+              raise ValueError("request_id does not match workflow dispatch correlation ID")
+          # Persist only the public request fields; internal validation metadata is not sent downstream.
+          clean = {key: request[key] for key in (
+              "request_id", "search_term", "competition_id", "season_id", "window_days"
+          )}
+          Path("fixture_catalogue_request.json").write_text(
+              json.dumps(clean, indent=2) + chr(10), encoding="utf-8"
+          )
+          PY
+
+      - name: Locate latest successful canonical collection artifact
+        id: snapshot
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const runs = await github.rest.actions.listWorkflowRuns({
+              owner,
+              repo,
+              workflow_id: "collect-football-data.yml",
+              branch: "main",
+              status: "completed",
+              per_page: 20
+            });
+            const successful = runs.data.workflow_runs
+              .filter(run => run.conclusion === "success" && run.head_branch === "main")
+              .sort((a, b) => Date.parse(b.updated_at) - Date.parse(a.updated_at));
+            const latest = successful[0];
+            if (!latest) {
+              core.setOutput("available", "false");
+              core.setOutput("reason", "No successful main-branch collection run was found.");
+              return;
+            }
+            const ageHours = (Date.now() - Date.parse(latest.updated_at)) / 3600000;
+            if (!Number.isFinite(ageHours) || ageHours > 36) {
+              core.setOutput("available", "false");
+              core.setOutput("reason", "Latest successful collection artifact is older than 36 hours.");
+              core.notice("Stored snapshot rejected as stale: age_hours=" + ageHours.toFixed(2));
+              return;
+            }
+            const expectedName = "openfooty-csv-" + latest.id;
+            const artifacts = await github.rest.actions.listWorkflowRunArtifacts({
+              owner,
+              repo,
+              run_id: latest.id,
+              per_page: 100
+            });
+            const artifact = artifacts.data.artifacts.find(
+              item => item.name === expectedName && item.expired === false
+            );
+            if (!artifact) {
+              core.setOutput("available", "false");
+              core.setOutput("reason", "Latest successful collection run has no unexpired canonical CSV artifact.");
+              return;
+            }
+            core.setOutput("available", "true");
+            core.setOutput("run_id", String(latest.id));
+            core.setOutput("artifact_name", expectedName);
+            core.notice("Selected stored canonical snapshot from run " + latest.id +
+              "; age_hours=" + ageHours.toFixed(2));
+
+      - name: Download canonical CSV snapshot
+        if: steps.snapshot.outputs.available == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ steps.snapshot.outputs.artifact_name }}
+          path: snapshot
+          run-id: ${{ steps.snapshot.outputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Search stored fixture catalogue
+        if: always() && steps.validate.outcome == 'success'
+        env:
+          SNAPSHOT_AVAILABLE: ${{ steps.snapshot.outputs.available }}
+          SNAPSHOT_REASON: ${{ steps.snapshot.outputs.reason }}
+        run: |
+          if [ "$SNAPSHOT_AVAILABLE" = "true" ]; then
+            python -m openfooty.prediction_fixture_catalogue \
+              --request fixture_catalogue_request.json \
+              --data-dir snapshot/processed \
+              --output fixture_catalogue_response.json
+          else
+            python - <<'PY'
+            import json
+            import os
+            from datetime import datetime, timedelta, timezone
+            from pathlib import Path
+
+            request = json.loads(Path("fixture_catalogue_request.json").read_text(encoding="utf-8"))
+            now = datetime.now(timezone.utc)
+            days = request["window_days"]
+            response = {
+                "contract_version": "openfooty-fixture-catalogue-v1",
+                "request_id": request["request_id"],
+                "generated_at_utc": now.isoformat(timespec="seconds").replace("+00:00", "Z"),
+                "source_calendar_window": {
+                    "start_date": now.date().isoformat(),
+                    "end_date": (now.date() + timedelta(days=days)).isoformat(),
+                    "window_days": days
+                },
+                "response_status": "ERROR",
+                "fixtures": [],
+                "diagnostics": {
+                    "matched_count": 0,
+                    "returned_count": 0,
+                    "truncated": False,
+                    "warnings": ["Stored fixture catalogue lookup failed closed; no provider request was attempted."]
+                },
+                "error": {
+                    "code": "NO_FRESH_CANONICAL_SNAPSHOT",
+                    "message": os.environ.get("SNAPSHOT_REASON") or "No eligible canonical snapshot was found."
+                }
+            }
+            Path("fixture_catalogue_response.json").write_text(
+                json.dumps(response, indent=2) + chr(10), encoding="utf-8"
+            )
+            print(json.dumps(response, indent=2))
+            PY
+          fi
+
+      - name: Publish stored fixture catalogue response
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: prediction-catalogue-${{ github.run_id }}
+          path: |
+            fixture_catalogue_request.json
+            fixture_catalogue_response.json
+          if-no-files-found: warn
+          retention-days: 7
