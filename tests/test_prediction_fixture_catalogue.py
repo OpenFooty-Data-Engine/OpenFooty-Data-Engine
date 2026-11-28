@@ -176,3 +176,12 @@ def test_catalogue_cli_emits_structured_error_when_snapshot_is_unavailable(tmp_p
     assert response["response_status"] == "ERROR"
     assert response["error"]["code"] == "STORED_CATALOGUE_UNAVAILABLE"
     Draft202012Validator(SCHEMA).validate(response)
+
+
+
+def test_catalogue_workflow_uses_configured_current_season_for_snapshot_validation():
+    workflow = (
+        ROOT / ".github" / "workflows" / "prediction-fixture-catalogue.yml"
+    ).read_text(encoding="utf-8")
+    assert 'validate_canonical_fixture_snapshot("snapshot/processed")' in workflow
+    assert 'current_season="2026-27"' not in workflow
