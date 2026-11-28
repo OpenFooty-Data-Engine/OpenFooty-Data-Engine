@@ -719,6 +719,15 @@ def main() -> None:
                 "raw_bytes_observed": openfootball_metrics.get("raw_bytes_observed"),
             },
             {
+                "step_id": "openfootball_canonical_promotion",
+                "status": step_state(
+                    openfootball_enabled,
+                    os.environ.get("OPENFOOTBALL_PROMOTION_OUTCOME", "unknown"),
+                ),
+                "source_id": "openfootball",
+                "operation": "canonical_ingestion",
+            },
+            {
                 "step_id": "openligadb_collection",
                 "status": step_state(openligadb_enabled, os.environ.get("OPENLIGADB_OUTCOME", "unknown")),
                 "source_id": "openligadb",
@@ -753,6 +762,14 @@ def main() -> None:
             evidence.append("openfootball_collection_progress.json")
             if os.environ.get("OPENFOOTBALL_OUTCOME", "unknown").lower() == "success":
                 evidence.append("openfootball_fixture_change_report.json")
+            if os.environ.get("OPENFOOTBALL_PROMOTION_OUTCOME", "unknown").lower() == "success":
+                evidence.extend([
+                    "openfootball_promotion_report.json",
+                    "fixtures.csv",
+                    "teams.csv",
+                    "results.csv",
+                    "match_statistics.csv",
+                ])
         if openligadb_enabled:
             evidence.extend([
                 "openligadb_collection_report.json",
