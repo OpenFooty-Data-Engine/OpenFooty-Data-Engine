@@ -14,7 +14,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from .schemas import SCHEMAS
+from .schemas import SCHEMAS, SCHEMA_VERSION
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_SEASON_SCOPE = ROOT / "config" / "season_scope.json"
@@ -34,7 +34,7 @@ def _read_dataset(root: Path, name: str) -> list[dict[str, str]]:
         expected = list(SCHEMAS[name])
         if reader.fieldnames != expected:
             raise CanonicalSnapshotError(
-                f"{name}.csv header does not match schema v{6}: expected {expected}, got {reader.fieldnames}"
+                f"{name}.csv header does not match schema v{SCHEMA_VERSION}: expected {expected}, got {reader.fieldnames}"
             )
         rows = list(reader)
     if not rows:
