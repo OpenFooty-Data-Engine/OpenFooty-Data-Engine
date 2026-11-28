@@ -6,6 +6,7 @@ import pytest
 from openfooty.prediction_request import (
     PredictionRequestError,
     build_preflight_response,
+    main,
     validate_request,
 )
 
@@ -235,3 +236,21 @@ def test_stored_data_prediction_does_not_require_on_demand_collection_or_network
     }
     assert response["provider_requests_attempted"] == 0
     assert response["collection_started"] is False
+
+
+
+def test_cli_exports_validated_request_for_downstream_stored_lookup(tmp_path, monkeypatch):
+    import sys
+
+    request_path = tmp_path / "request.json"
+    response_path = tmp_path / "preflight.json"
+    monkeypatch.setenv("OPENFOOTY_REQUEST_JSON", json.dumps(valid_request()))
+    monkeypatch.delenv("GITHUB_EVENT_PATH", raising=False)
+    monkeypatch.setattr(
+        sys, "argv",
+        ["prediction_request", "--output", str(response_path),
+         "--request-output", str(request_path)],
+    )
+    assert main() == 0
+    assert json.loads(request_path.read_text(encoding="utf-8")) == valid_request()
+    assert json.loads(response_path.read_text(encoding="utf-8"))["request_status"] == "BLOCKED_NOT_PREDICTION_READY"
