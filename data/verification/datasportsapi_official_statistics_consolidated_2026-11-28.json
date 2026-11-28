@@ -21,7 +21,7 @@
       "conflicting_scalar_values": 9
     },
     "added_fixtures": 4,
-    "total_fixtures": 10,
+    "total_fixtures": 11,
     "unique_competitions": 8,
     "added_metric_families": [
       "possession",
@@ -42,23 +42,23 @@
     ]
   },
   "totals": {
-    "comparison_records": 68,
-    "exact_records": 57,
-    "rounded_records": 3,
+    "comparison_records": 75,
+    "exact_records": 63,
+    "rounded_records": 4,
     "conflicting_records": 8,
-    "scalar_values": 131,
-    "exact_scalar_values": 112,
-    "rounded_scalar_values": 6,
+    "scalar_values": 145,
+    "exact_scalar_values": 124,
+    "rounded_scalar_values": 8,
     "conflicting_scalar_values": 13
   },
   "added_fixture_totals": {
-    "comparison_records": 35,
-    "exact_records": 31,
-    "rounded_records": 2,
+    "comparison_records": 42,
+    "exact_records": 37,
+    "rounded_records": 3,
     "conflicting_records": 2,
-    "scalar_values": 70,
-    "exact_scalar_values": 62,
-    "rounded_scalar_values": 4,
+    "scalar_values": 84,
+    "exact_scalar_values": 73,
+    "rounded_scalar_values": 6,
     "conflicting_scalar_values": 4
   },
   "source_retrieval": {
@@ -75,6 +75,13 @@
       "raw_archive_sha256": "0fa7c493e854216ab593587a67de3116f8f00a3e3ff6ecaab06bddf10c8f9dcf",
       "raw_responses": 12,
       "raw_response_manifest_hashes_verified": 12
+    },
+    "southampton_official_comparison": {
+      "workflow_run_id": 46112318603,
+      "artifact_id": 15250780488,
+      "raw_response_path": "raw/fixture_statistics_1221666.raw",
+      "raw_sha256": "ace198f10b53f6a0d9c07d27d7e68693dfa8f2f416225e311855fda6eadfedc4",
+      "archive_sha256": "0fa7c493e854216ab593587a67de3116f8f00a3e3ff6ecaab06bddf10c8f9dcf"
     }
   },
   "fixtures": [
@@ -676,6 +683,125 @@
           "reason": "The official page's shot subcategory layout was not unambiguously mappable to the provider's totalShots/shotsOnGoal fields."
         }
       ]
+    },
+    {
+      "competition": "Championship",
+      "home_team": "Southampton",
+      "away_team": "Middlesbrough",
+      "provider_event_id": "1221666",
+      "provider_competition_id": "168200",
+      "home_team_id": "18637",
+      "away_team_id": "16951",
+      "kickoff_utc": "2026-11-27T20:00:00Z",
+      "official_local_kickoff": "2026-11-27 20:00 GMT",
+      "score": "2-0",
+      "raw_sha256": "ace198f10b53f6a0d9c07d27d7e68693dfa8f2f416225e311855fda6eadfedc4",
+      "official_match_statistics_url": "https://saintsfc.com/match-reports/2026-11-27-southampton-vs-middlesbrough/",
+      "official_schedule_url": "https://www.efl.com/news/2026/november/27/manning-and-azaz-goals-see-southampton-beat-middlesbrough/",
+      "comparison_records": 7,
+      "exact_records": 6,
+      "rounded_records": 1,
+      "conflicting_records": 0,
+      "scalar_values": 14,
+      "exact_scalar_values": 12,
+      "rounded_scalar_values": 2,
+      "conflicting_scalar_values": 0,
+      "metrics": [
+        {
+          "metric_key": "shotsOnGoal",
+          "label": "Shots on target",
+          "provider": [
+            5,
+            4
+          ],
+          "official": [
+            5,
+            4
+          ],
+          "status": "EXACT"
+        },
+        {
+          "metric_key": "totalShots",
+          "label": "Shot attempts",
+          "provider": [
+            12,
+            19
+          ],
+          "official": [
+            12,
+            19
+          ],
+          "status": "EXACT"
+        },
+        {
+          "metric_key": "cornerKicks",
+          "label": "Corners",
+          "provider": [
+            6,
+            6
+          ],
+          "official": [
+            6,
+            6
+          ],
+          "status": "EXACT"
+        },
+        {
+          "metric_key": "saves",
+          "label": "Saves",
+          "provider": [
+            4,
+            3
+          ],
+          "official": [
+            4,
+            3
+          ],
+          "status": "EXACT"
+        },
+        {
+          "metric_key": "fouls",
+          "label": "Fouls",
+          "provider": [
+            11,
+            15
+          ],
+          "official": [
+            11,
+            15
+          ],
+          "status": "EXACT"
+        },
+        {
+          "metric_key": "yellowCards",
+          "label": "Yellow cards",
+          "provider": [
+            5,
+            5
+          ],
+          "official": [
+            5,
+            5
+          ],
+          "status": "EXACT",
+          "note": "Official match report lists five booked Southampton players and five booked Middlesbrough players."
+        },
+        {
+          "metric_key": "ballPossession",
+          "label": "Possession",
+          "provider": [
+            45,
+            55
+          ],
+          "official": [
+            45.2,
+            54.8
+          ],
+          "status": "ROUNDED",
+          "note": "Provider displays whole percentages; official source displays one decimal place."
+        }
+      ],
+      "excluded_metrics": []
     }
   ],
   "controls": {
@@ -695,6 +821,7 @@
     "Metric labels with unresolved scope or denominator differences are excluded rather than inferred.",
     "Two Empoli–Pisa pass-count differences remain explicit conflicts; no source was overwritten or corrected.",
     "Official page values are snapshots retrieved on 28 November 2026; later upstream edits may change page presentation.",
-    "The two archives were collected on different dates and remain separately provenance-linked."
+    "The two archives were collected on different dates and remain separately provenance-linked.",
+    "Southampton–Middlesbrough adds one 27 November 2026 Championship fixture from the retained 28 November artifact. Its seven comparisons are six exact and one rounded; this remains one-match corroboration and does not qualify untested metric families or upstream lineage."
   ]
 }
