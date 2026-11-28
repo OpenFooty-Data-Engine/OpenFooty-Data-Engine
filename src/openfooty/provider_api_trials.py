@@ -172,6 +172,15 @@ class APINinjasClient(_JSONClient):
         "scottishpremiership", "superlig", "saudiproleague",
         "worldcup", "afcon",
     )
+    # Exact 20-competition OpenFooty registry; MLS remains available in the
+    # generic provider trial but is not part of this project's target matrix.
+    PROJECT_TARGET_COMPETITIONS = (
+        "epl", "championship", "laliga", "laliga2", "bundesliga",
+        "bundesliga2", "seriea", "serieb", "ligue1", "ligue2",
+        "ucl", "uel", "uecl", "eredivisie", "primeiraliga",
+        "scottishpremiership", "superlig", "saudiproleague",
+        "worldcup", "afcon",
+    )
 
     def __init__(self, *, api_key: str | None = None, budget: RequestBudget, **kwargs: Any):
         key = api_key or os.getenv("API_NINJAS_API_KEY")
