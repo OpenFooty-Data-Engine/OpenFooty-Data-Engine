@@ -151,3 +151,43 @@ def test_unrelated_team_names_do_not_become_alias_candidates(tmp_path):
     result = reconcile_artifact(updated_artifact, targets)
     assert result["exact_cross_provider_match_groups"] == 0
     assert result["manual_review_candidate_pairs"] == 0
+
+
+
+def test_postponed_lifecycle_rows_are_retained_but_excluded_from_active_matching(tmp_path):
+    artifact, targets = _artifact(tmp_path)
+    updated_artifact = tmp_path / "postponed-fixture.zip"
+    with zipfile.ZipFile(artifact, "r") as source:
+        report = json.loads(source.read("qualification_report.json"))
+        report["providers"]["highlightly"]["records"][0]["lifecycle_raw"] = {
+            "description": "Postponed"
+        }
+        with zipfile.ZipFile(updated_artifact, "w") as destination:
+            for item in source.infolist():
+                if item.filename == "qualification_report.json":
+                    continue
+                destination.writestr(item, source.read(item.filename))
+            destination.writestr("qualification_report.json", json.dumps(report))
+    result = reconcile_artifact(updated_artifact, targets)
+    assert result["selected_identity_time_valid_observations"] == 2
+    assert result["active_scheduled_observations"] == 1
+    assert result["non_active_lifecycle_observations"] == 1
+    assert result["exact_identity_group_count"] == 1
+    assert result["exact_cross_provider_match_groups"] == 0
+    assert result["source_only_groups"] == 1
+    assert result["lifecycle_held_records"][0]["lifecycle_classification"] == "POSTPONED"
+    row = result["competition_activity"][0]
+    assert row["target_observation_count"] == 2
+    assert row["active_scheduled_observation_count"] == 1
+    assert row["non_active_lifecycle_observation_count"] == 1
+
+
+def test_unknown_lifecycle_fails_closed():
+    from openfooty.provider_artifact_reconciliation import classify_lifecycle
+
+    assert classify_lifecycle("notstarted") == "ACTIVE_SCHEDULED"
+    assert classify_lifecycle({"description": "Timed"}) == "ACTIVE_SCHEDULED"
+    assert classify_lifecycle("postponed") == "POSTPONED"
+    assert classify_lifecycle("cancelled") == "CANCELLED"
+    assert classify_lifecycle("in_progress") == "LIVE"
+    assert classify_lifecycle("provider-added-new-state") == "UNKNOWN"

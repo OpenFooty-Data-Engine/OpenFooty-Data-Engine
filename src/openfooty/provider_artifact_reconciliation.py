@@ -41,6 +41,41 @@ def _target_rows(path: Path) -> list[dict[str, str]]:
         "layer4_fixture_status": str(row.get("layer4_fixture_status", "")),
     } for row in config.get("competitions", [])]
 
+def lifecycle_label(value: object) -> str:
+    """Extract a readable provider-native lifecycle label without discarding the raw value."""
+    if isinstance(value, dict):
+        candidates = (
+            value.get("description"), value.get("status"),
+            value.get("state"), value.get("short"),
+        )
+        label = next(
+            (item for item in candidates if isinstance(item, str) and item.strip()),
+            None,
+        )
+        return str(label) if label is not None else json.dumps(value, sort_keys=True, ensure_ascii=False)
+    return str(value).strip() if value is not None and str(value).strip() else "unknown"
+
+
+def classify_lifecycle(value: object) -> str:
+    """Map provider-native lifecycle evidence to a fail-closed active/held class."""
+    key = name_key(lifecycle_label(value)).replace(" ", "")
+    if key in {"notstarted", "scheduled", "timed", "upcoming", "pending", "fixture", "ns"}:
+        return "ACTIVE_SCHEDULED"
+    if key in {"postponed", "postpone"}:
+        return "POSTPONED"
+    if key in {"cancelled", "canceled", "cancel"}:
+        return "CANCELLED"
+    if key in {"abandoned", "abandon"}:
+        return "ABANDONED"
+    if key in {"suspended", "suspend"}:
+        return "SUSPENDED"
+    if key in {"inprogress", "live"}:
+        return "LIVE"
+    if key in {"finished", "final", "completed", "ft", "aet", "pen"}:
+        return "COMPLETED"
+    return "UNKNOWN"
+
+
 def _raw_rows(provider: str, payload: object) -> list[dict[str, Any]]:
     if not isinstance(payload, dict):
         return []
@@ -171,7 +206,7 @@ def _manual_review_candidates(rows: list[dict[str, Any]]) -> list[dict[str, Any]
 
 
 def reconcile_artifact(archive_path: str | Path, targets_path: str | Path) -> dict[str, Any]:
-    """Reconcile exact ordered identities only; never infer aliases or promote data."""
+    """Reconcile active scheduled fixtures; preserve non-active lifecycle evidence separately."""
     archive_path, targets_path = Path(archive_path), Path(targets_path)
     with zipfile.ZipFile(archive_path) as archive:
         report = json.loads(archive.read("qualification_report.json"))
@@ -196,23 +231,45 @@ def reconcile_artifact(archive_path: str | Path, targets_path: str | Path) -> di
                 provider_counts[provider] += 1
                 provenance = _provenance(provider, row, index)
                 provenance["target_season"] = report.get("summary", {}).get("target_season")
+                provenance["lifecycle_classification"] = classify_lifecycle(row.get("lifecycle_raw"))
                 if not row.get("identity_valid") or not row.get("time_valid"):
                     invalid_target_rows[provider] += 1
                     continue
                 selected.append(provenance)
 
-    groups: dict[tuple[str, str, str, str], list[dict[str, Any]]] = defaultdict(list)
-    for row in selected:
-        identity = (
+    active_selected = [
+        row for row in selected
+        if row["lifecycle_classification"] == "ACTIVE_SCHEDULED"
+    ]
+    lifecycle_held_records = [
+        row for row in selected
+        if row["lifecycle_classification"] != "ACTIVE_SCHEDULED"
+    ]
+    lifecycle_class_counts = Counter(
+        row["lifecycle_classification"] for row in selected
+    )
+    lifecycle_raw_counts = Counter(
+        name_key(lifecycle_label(row.get("lifecycle_raw"))) or "unknown"
+        for row in selected
+    )
+
+    def identity_key(row: dict[str, Any]) -> tuple[str, str, str, str]:
+        return (
             str(row["target_competition"]),
-            str(report["summary"].get("target_season", "")),
+            str(row["target_season"]),
             name_key(row.get("home_team")),
             name_key(row.get("away_team")),
         )
-        groups[identity].append(row)
+
+    all_groups: dict[tuple[str, str, str, str], list[dict[str, Any]]] = defaultdict(list)
+    active_groups: dict[tuple[str, str, str, str], list[dict[str, Any]]] = defaultdict(list)
+    for row in selected:
+        all_groups[identity_key(row)].append(row)
+    for row in active_selected:
+        active_groups[identity_key(row)].append(row)
 
     cases = []
-    for identity, rows in sorted(groups.items()):
+    for identity, rows in sorted(active_groups.items()):
         by_provider: dict[str, list[dict[str, Any]]] = defaultdict(list)
         for row in rows:
             by_provider[str(row["provider"])].append(row)
@@ -220,7 +277,7 @@ def reconcile_artifact(archive_path: str | Path, targets_path: str | Path) -> di
         kickoffs = {parse_utc(row.get("kickoff_utc")) for row in rows}
         if any(len(provider_rows) > 1 for provider_rows in by_provider.values()):
             status = "AMBIGUOUS_DUPLICATE_IDENTITY"
-            reason = "one_or_more_providers_returned_multiple_rows_for_same_ordered_pairing"
+            reason = "one_or_more_providers_returned_multiple_active_rows_for_same_ordered_pairing"
         elif len(sources) == 1:
             status = "SOURCE_ONLY"
             reason = "ordered_pairing_observed_in_one_provider_only"
@@ -240,32 +297,46 @@ def reconcile_artifact(archive_path: str | Path, targets_path: str | Path) -> di
         })
 
     status_counts = Counter(case["status"] for case in cases)
-    manual_review_candidates = _manual_review_candidates(selected)
-    source_activity: dict[str, Counter[str]] = {row["name"]: Counter() for row in targets}
+    manual_review_candidates = _manual_review_candidates(active_selected)
+    all_source_activity: dict[str, Counter[str]] = {row["name"]: Counter() for row in targets}
+    active_source_activity: dict[str, Counter[str]] = {row["name"]: Counter() for row in targets}
+    non_active_activity: Counter[str] = Counter()
     for row in selected:
-        source_activity[str(row["target_competition"])][str(row["provider"])] += 1
+        competition = str(row["target_competition"])
+        all_source_activity[competition][str(row["provider"])] += 1
+        if row["lifecycle_classification"] == "ACTIVE_SCHEDULED":
+            active_source_activity[competition][str(row["provider"])] += 1
+        else:
+            non_active_activity[competition] += 1
     exact_by_competition: Counter[str] = Counter(
         case["identity_key"]["target_competition"]
         for case in cases if case["status"] == "EXACT_CROSS_PROVIDER_MATCH"
     )
     competition_matrix = []
     for target in targets:
-        activity = source_activity[target["name"]]
+        name = target["name"]
+        all_activity = all_source_activity[name]
+        active_activity = active_source_activity[name]
         competition_matrix.append({
             **target,
             "activity_status": (
-                "OBSERVED_IN_WINDOW" if activity
+                "OBSERVED_IN_WINDOW" if active_activity
+                else "NON_ACTIVE_ONLY_IN_WINDOW" if all_activity
                 else target["layer4_fixture_status"] or "NO_TARGET_OBSERVATIONS_IN_WINDOW"
             ),
-            "provider_observation_counts": dict(sorted(activity.items())),
-            "provider_count": len(activity),
-            "target_observation_count": sum(activity.values()),
-            "exact_cross_provider_match_groups": exact_by_competition[target["name"]],
+            "provider_observation_counts": dict(sorted(all_activity.items())),
+            "provider_count": len(all_activity),
+            "target_observation_count": sum(all_activity.values()),
+            "active_provider_observation_counts": dict(sorted(active_activity.items())),
+            "active_provider_count": len(active_activity),
+            "active_scheduled_observation_count": sum(active_activity.values()),
+            "non_active_lifecycle_observation_count": non_active_activity[name],
+            "exact_cross_provider_match_groups": exact_by_competition[name],
             "fixture_volume_is_acceptance_threshold": False,
         })
 
     return {
-        "report_version": "1",
+        "report_version": "2",
         "generated_at_utc": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
         "source_artifact": archive_path.name,
         "source_qualification_generated_at_utc": generated.isoformat().replace("+00:00", "Z"),
@@ -275,8 +346,13 @@ def reconcile_artifact(archive_path: str | Path, targets_path: str | Path) -> di
         "configured_target_competitions": len(targets),
         "provider_future_target_observation_counts": dict(sorted(provider_counts.items())),
         "selected_identity_time_valid_observations": len(selected),
+        "active_scheduled_observations": len(active_selected),
+        "non_active_lifecycle_observations": len(lifecycle_held_records),
+        "lifecycle_class_counts": dict(sorted(lifecycle_class_counts.items())),
+        "lifecycle_raw_counts": dict(sorted(lifecycle_raw_counts.items())),
         "excluded_invalid_target_observations": dict(sorted(invalid_target_rows.items())),
-        "exact_identity_group_count": len(cases),
+        "all_future_identity_group_count": len(all_groups),
+        "exact_identity_group_count": len(active_groups),
         "status_counts": dict(sorted(status_counts.items())),
         "exact_cross_provider_match_groups": status_counts["EXACT_CROSS_PROVIDER_MATCH"],
         "kickoff_conflict_groups": status_counts["KICKOFF_CONFLICT"],
@@ -284,11 +360,15 @@ def reconcile_artifact(archive_path: str | Path, targets_path: str | Path) -> di
         "source_only_groups": status_counts["SOURCE_ONLY"],
         "manual_review_candidate_pairs": len(manual_review_candidates),
         "manual_review_candidates": manual_review_candidates,
+        "lifecycle_held_records": lifecycle_held_records,
         "competition_activity": competition_matrix,
         "cases": cases,
         "matching_policy": (
-            "Exact normalized target competition, season, ordered home/away names and exact UTC instant. "
-            "No fuzzy matching, alias inference, kickoff tolerance, reschedule inference or source ranking."
+            "Exact normalized target competition, season, ordered home/away names and exact UTC instant "
+            "among ACTIVE_SCHEDULED lifecycle states only. Provider-native raw status is preserved. "
+            "Postponed, cancelled, abandoned, suspended, live, completed and unknown states are held "
+            "outside the active upcoming-fixture catalogue. No fuzzy matching, alias inference, kickoff "
+            "tolerance, reschedule inference or source ranking."
         ),
         "canonical_promotion_authorized": False,
         "prediction_use_authorized": False,
@@ -297,6 +377,7 @@ def reconcile_artifact(archive_path: str | Path, targets_path: str | Path) -> di
             "A cross-provider exact match is corroboration, not proof that either source is independently authoritative.",
             "No-observation status describes this bounded window only; it does not establish that a competition is inactive or unsupported.",
             "Source response hashes and per-record hashes are retained as provenance; all rows remain quarantine-only.",
+            "Unknown lifecycle values fail closed and are held for review rather than treated as scheduled.",
         ],
     }
 
@@ -307,8 +388,11 @@ def render_markdown(report: dict[str, Any]) -> str:
         f"- Qualification snapshot: {report['source_qualification_generated_at_utc']}",
         f"- Future window: {report['window_start_exclusive_utc']} to {report['window_end_exclusive_utc']} (end exclusive)",
         f"- Configured target competitions: {report['configured_target_competitions']}",
-        f"- Selected identity/time-valid observations: {report['selected_identity_time_valid_observations']}",
-        f"- Exact identity groups: {report['exact_identity_group_count']}",
+        f"- Future identity/time-valid observations: {report['selected_identity_time_valid_observations']}",
+        f"- Active scheduled observations: {report['active_scheduled_observations']}",
+        f"- Non-active lifecycle observations held: {report['non_active_lifecycle_observations']}",
+        f"- All future identity groups (including held lifecycle rows): {report['all_future_identity_group_count']}",
+        f"- Active fixture identity groups: {report['exact_identity_group_count']}",
         f"- Exact cross-provider match groups: {report['exact_cross_provider_match_groups']}",
         f"- Kickoff conflict groups: {report['kickoff_conflict_groups']}",
         f"- Ambiguous duplicate groups: {report['ambiguous_duplicate_groups']}",
@@ -320,15 +404,38 @@ def render_markdown(report: dict[str, Any]) -> str:
     for provider, count in report["provider_future_target_observation_counts"].items():
         lines.append(f"| {provider} | {count} |")
     lines += [
-        "", "## Competition activity", "",
-        "| Competition | Region | Activity in window | Providers | Observations | Exact shared groups |",
-        "|---|---|---|---:|---:|---:|",
+        "", "## Lifecycle status audit", "",
+        "| Lifecycle class | Observations |", "|---|---:|",
+    ]
+    for status, count in report["lifecycle_class_counts"].items():
+        lines.append(f"| {status} | {count} |")
+    lines += [
+        "", "Provider-native raw lifecycle values are retained in the JSON evidence. Only "
+        "recognized active scheduled states enter exact fixture matching. Postponed, cancelled, "
+        "abandoned, suspended, live, completed and unknown states remain held outside the active "
+        "upcoming-fixture catalogue.", "",
+        "## Competition activity", "",
+        "| Competition | Activity in window | Providers | All observations | Active scheduled | Held lifecycle | Exact shared groups |",
+        "|---|---|---:|---:|---:|---:|---:|",
     ]
     for row in report["competition_activity"]:
         lines.append(
-            f"| {row['name']} | {row['region']} | {row['activity_status']} | "
-            f"{row['provider_count']} | {row['target_observation_count']} | "
+            f"| {row['name']} | {row['activity_status']} | {row['provider_count']} | "
+            f"{row['target_observation_count']} | {row['active_scheduled_observation_count']} | "
+            f"{row['non_active_lifecycle_observation_count']} | "
             f"{row['exact_cross_provider_match_groups']} |"
+        )
+    lines += [
+        "", "## Held lifecycle records", "",
+        "| Competition | Provider | Fixture | Kickoff UTC | Raw status | Classification |",
+        "|---|---|---|---|---|---|",
+    ]
+    for row in report["lifecycle_held_records"]:
+        raw = lifecycle_label(row.get("lifecycle_raw"))
+        lines.append(
+            f"| {row['target_competition']} | {row['provider']} | "
+            f"{row.get('home_team')} – {row.get('away_team')} | "
+            f"{row.get('kickoff_utc')} | {raw} | {row['lifecycle_classification']} |"
         )
     lines += [
         "", "## Manual-review alias candidates", "",

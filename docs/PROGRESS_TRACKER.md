@@ -1,3 +1,10 @@
+## 28 November 2026 — lifecycle-aware fixture reconciliation
+
+- Evidence from the 28 November free-tier capture shows 480 future identity/time-valid observations, of which 470 are active scheduled and 10 are provider-marked postponed (nine Saudi Pro League, one Scottish Premiership).
+- Active-only matching yields 393 identity groups: 72 exact cross-provider matches, two kickoff conflicts, 319 source-only groups and zero ambiguous duplicate groups. The all-observation group count (403) remains separately visible.
+- This change preserves every raw provider lifecycle value and row-level provenance, but only recognized active scheduled states enter the upcoming-fixture matching catalogue. Postponed, cancelled, abandoned, suspended, live, completed and unknown states are held; unknown states fail closed.
+- Implementation: PR [#857](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/857). Supporting official schedule and lifecycle evidence: merged PR [#854](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/854).
+
 ## 28 November 2026 — CI repair applied to Layer 4 evidence PR
 
 - PR [#856](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/856) merged successfully after all GitHub Actions and Buildkite checks passed.
