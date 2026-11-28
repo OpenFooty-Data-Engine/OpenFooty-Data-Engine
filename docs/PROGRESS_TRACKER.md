@@ -1,3 +1,10 @@
+## 28 November 2026 — Layer 8 squad sampling and audit automation
+
+- PR [#865](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/865) merged: DataSportsAPI squad sampling now defaults to two teams per competition (28 sampled teams from the current 14 alias-register groups), with a 54-request local cap and unchanged 6.1-second pacing/no-retry rate-limit handling.
+- PR [#866](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/866) merged: aggregate-only adjacent squad audit module and tests.
+- PR [#867](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/867) automates the comparison against the latest prior snapshot in the append-only archive, and includes JSON/Markdown diagnostics in the Actions artifact and archive.
+- No player-level identifiers or free-text injury descriptions are emitted by the audit. Provider injury/suspension observations remain unverified; no prediction/training use or canonical ingestion.
+
 ## 28 November 2026 — DataSportsAPI adjacent squad snapshot audit
 
 - Compared 27 November and 28 November snapshots for the same 14 sampled teams: 403→404 player records, 403 matched, one added, none removed.
