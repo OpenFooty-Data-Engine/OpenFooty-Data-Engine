@@ -12,7 +12,12 @@
     "date_fixtures_endpoint": "GET /fixtures/date/:date?leagueId=&limit=&offset=",
     "kickoff_field": "kickoffUtc",
     "status_field": "matchStatus",
-    "pagination_fields": ["total", "limit", "offset", "hasMore"],
+    "pagination_fields": [
+      "total",
+      "limit",
+      "offset",
+      "hasMore"
+    ],
     "official_docs": "https://goal-api.com/documentation"
   },
   "free_tier": {
@@ -37,7 +42,11 @@
     "date_window_days": 7,
     "baseline_requests": 160,
     "hard_request_cap": 220,
-    "stop_on_statuses": [401, 403, 429],
+    "stop_on_statuses": [
+      401,
+      403,
+      429
+    ],
     "retry_policy": "No blind retries",
     "quarantine_only": true
   },
@@ -45,7 +54,7 @@
     "The 20 OpenFooty target competitions have not all been checked against provider coverage.",
     "The public Ligue 2 coverage count does not prove that Rodez–Reims or any particular fixture is present in the live API response.",
     "Upstream feed lineage and independence from current providers are not established.",
-    "No API key was available for live testing; no requests were performed."
+    "No live API key was supplied to this qualification session; GitHub Actions secret presence is not established."
   ],
   "promotion": {
     "canonical_ingestion": false,
