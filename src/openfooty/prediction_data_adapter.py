@@ -65,10 +65,13 @@ def _kickoff_utc(row: dict[str, str]) -> tuple[str | None, str | None]:
     naive = datetime.combine(local_date, local_time)
     first = naive.replace(tzinfo=zone, fold=0)
     second = naive.replace(tzinfo=zone, fold=1)
+    first_round_trip = first.astimezone(timezone.utc).astimezone(zone).replace(tzinfo=None)
+    second_round_trip = second.astimezone(timezone.utc).astimezone(zone).replace(tzinfo=None)
+    if first_round_trip != naive and second_round_trip != naive:
+        return None, "kickoff_local_time_nonexistent"
     if first.utcoffset() != second.utcoffset():
         return None, "kickoff_local_time_ambiguous"
-    round_trip = first.astimezone(timezone.utc).astimezone(zone).replace(tzinfo=None)
-    if round_trip != naive:
+    if first_round_trip != naive:
         return None, "kickoff_local_time_nonexistent"
     return first.astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"), None
 
