@@ -1,0 +1,700 @@
+{
+  "schema_version": 1,
+  "report_date": "2026-11-28",
+  "generated_at_utc": "2026-11-28T08:23:32Z",
+  "purpose": "Layer 7 official fixture-statistics validation; compare retained DataSportsAPI raw observations with official league match-statistics pages.",
+  "decision": "TARGET_MET_FOR_FIXTURE_AND_COMPETITION_SAMPLE; METRIC_DEFINITION_AND_SOURCE_LINEAGE_QUALIFICATION_REMAINS_IN_PROGRESS",
+  "scope": {
+    "target_completed_fixtures": 10,
+    "target_competitions": 5,
+    "previous_consolidated_baseline": {
+      "report": "docs/verification/DATASPORTSAPI_OFFICIAL_STATISTICS_CONSOLIDATED_2026-11-27.md",
+      "fixtures": 6,
+      "competitions": 6,
+      "comparison_records": 33,
+      "exact_records": 26,
+      "rounded_records": 1,
+      "conflict_records": 6,
+      "scalar_values": 61,
+      "exact_scalar_values": 50,
+      "rounded_scalar_values": 2,
+      "conflicting_scalar_values": 9
+    },
+    "added_fixtures": 4,
+    "total_fixtures": 10,
+    "unique_competitions": 8,
+    "added_metric_families": [
+      "possession",
+      "passes",
+      "corners",
+      "offsides",
+      "fouls",
+      "saves",
+      "free_kicks_won",
+      "yellow_cards",
+      "total_shots",
+      "shots_on_target",
+      "shots_off_target",
+      "blocked_shots",
+      "big_chances",
+      "clearances",
+      "interceptions"
+    ]
+  },
+  "totals": {
+    "comparison_records": 68,
+    "exact_records": 57,
+    "rounded_records": 3,
+    "conflicting_records": 8,
+    "scalar_values": 131,
+    "exact_scalar_values": 112,
+    "rounded_scalar_values": 6,
+    "conflicting_scalar_values": 13
+  },
+  "added_fixture_totals": {
+    "comparison_records": 35,
+    "exact_records": 31,
+    "rounded_records": 2,
+    "conflicting_records": 2,
+    "scalar_values": 70,
+    "exact_scalar_values": 62,
+    "rounded_scalar_values": 4,
+    "conflicting_scalar_values": 4
+  },
+  "source_retrieval": {
+    "official_pages_retrieved_on_utc_date": "2026-11-28",
+    "raw_archive_2026_11_21": {
+      "workflow_run_id": 45956895120,
+      "artifact_id": 15178948035,
+      "raw_responses": 11,
+      "raw_response_manifest_hashes_verified": 11
+    },
+    "raw_archive_2026_11_27": {
+      "workflow_run_id": 46112318603,
+      "artifact_id": 15250780488,
+      "raw_archive_sha256": "0fa7c493e854216ab593587a67de3116f8f00a3e3ff6ecaab06bddf10c8f9dcf",
+      "raw_responses": 12,
+      "raw_response_manifest_hashes_verified": 12
+    }
+  },
+  "fixtures": [
+    {
+      "competition": "Ligue 1",
+      "home_team": "RC Lens",
+      "away_team": "Toulouse",
+      "provider_event_id": "237551",
+      "provider_competition_id": "195793",
+      "home_team_id": "14775",
+      "away_team_id": "237509",
+      "kickoff_utc": "2026-11-21T19:45:00Z",
+      "official_local_kickoff": "2026-11-21 20:45 CET",
+      "score": "1-1",
+      "raw_sha256": "a0f8a6b2742534ca840571fd2e4bec2d167d48594698afb8d4f87d152d1c4bbc",
+      "official_match_statistics_url": "https://ligue1.com/fr/match-sheet/l1_championship_match_73911/stats",
+      "official_schedule_url": "https://ligue1.com/fr/articles/l1_article_5839-programmation-tv-j10-j11-ligue-1-2026-2027",
+      "comparison_records": 5,
+      "exact_records": 5,
+      "rounded_records": 0,
+      "conflicting_records": 0,
+      "scalar_values": 10,
+      "exact_scalar_values": 10,
+      "rounded_scalar_values": 0,
+      "conflicting_scalar_values": 0,
+      "metrics": [
+        {
+          "metric_key": "ballPossession",
+          "label": "Possession",
+          "provider": [
+            60,
+            40
+          ],
+          "official": [
+            60,
+            40
+          ],
+          "status": "EXACT"
+        },
+        {
+          "metric_key": "passes",
+          "label": "Passes",
+          "provider": [
+            572,
+            396
+          ],
+          "official": [
+            572,
+            396
+          ],
+          "status": "EXACT"
+        },
+        {
+          "metric_key": "cornerKicks",
+          "label": "Corners",
+          "provider": [
+            9,
+            5
+          ],
+          "official": [
+            9,
+            5
+          ],
+          "status": "EXACT"
+        },
+        {
+          "metric_key": "offsides",
+          "label": "Offsides",
+          "provider": [
+            2,
+            0
+          ],
+          "official": [
+            2,
+            0
+          ],
+          "status": "EXACT"
+        },
+        {
+          "metric_key": "fouls",
+          "label": "Fouls",
+          "provider": [
+            11,
+            15
+          ],
+          "official": [
+            11,
+            15
+          ],
+          "status": "EXACT"
+        }
+      ],
+      "excluded_metrics": [
+        {
+          "metric_key": "expectedGoals",
+          "reason": "Numerical equality is not counted because xG model definitions and methodology equivalence are not established."
+        },
+        {
+          "metric_key": "totalShots",
+          "reason": "The official page's shot subcategory layout was not unambiguously mappable to the provider's totalShots/shotsOnGoal fields."
+        }
+      ]
+    },
+    {
+      "competition": "Serie B",
+      "home_team": "Empoli",
+      "away_team": "Pisa",
+      "provider_event_id": "1065024",
+      "provider_competition_id": "195923",
+      "home_team_id": "133298",
+      "away_team_id": "237021",
+      "kickoff_utc": "2026-11-21T18:30:00Z",
+      "official_local_kickoff": "2026-11-21 19:30 CET",
+      "score": "0-1",
+      "raw_sha256": "eea88c0846879ec32ee7713fa058a269fffa507422a29992756dcb249bb5569f",
+      "official_match_statistics_url": "https://www.legab.it/seriebkt/partita/2026-2027/stagione-regolare/empoli-vs-pisa",
+      "official_schedule_url": "https://www.legab.it/seriebkt/calendario/2026-2027/stagione-regolare/pisa",
+      "comparison_records": 12,
+      "exact_records": 9,
+      "rounded_records": 1,
+      "conflicting_records": 2,
+      "scalar_values": 24,
+      "exact_scalar_values": 18,
+      "rounded_scalar_values": 2,
+      "conflicting_scalar_values": 4,
+      "metrics": [
+        {
+          "metric_key": "ballPossession",
+          "label": "Possession",
+          "provider": [
+            58,
+            42
+          ],
+          "official": [
+            58.1,
+            41.9
+          ],
+          "status": "ROUNDED",
+          "note": "Provider displays whole percentages; official source displays one decimal place."
+        },
+        {
+          "metric_key": "saves",
+          "label": "Saves",
+          "provider": [
+            5,
+            3
+          ],
+          "official": [
+            5,
+            3
+          ],
+          "status": "EXACT"
+        },
+        {
+          "metric_key": "cornerKicks",
+          "label": "Corners",
+          "provider": [
+            5,
+            11
+          ],
+          "official": [
+            5,
+            11
+          ],
+          "status": "EXACT"
+        },
+        {
+          "metric_key": "freeKicks",
+          "label": "Free kicks won",
+          "provider": [
+            20,
+            13
+          ],
+          "official": [
+            20,
+            13
+          ],
+          "status": "EXACT"
+        },
+        {
+          "metric_key": "yellowCards",
+          "label": "Yellow cards",
+          "provider": [
+            2,
+            1
+          ],
+          "official": [
+            2,
+            1
+          ],
+          "status": "EXACT"
+        },
+        {
+          "metric_key": "offsides",
+          "label": "Offsides",
+          "provider": [
+            1,
+            0
+          ],
+          "official": [
+            1,
+            0
+          ],
+          "status": "EXACT"
+        },
+        {
+          "metric_key": "totalShots",
+          "label": "Total shots",
+          "provider": [
+            15,
+            16
+          ],
+          "official": [
+            15,
+            16
+          ],
+          "status": "EXACT"
+        },
+        {
+          "metric_key": "shotsOnGoal",
+          "label": "Shots on target",
+          "provider": [
+            3,
+            5
+          ],
+          "official": [
+            3,
+            5
+          ],
+          "status": "EXACT"
+        },
+        {
+          "metric_key": "shotsOffGoal",
+          "label": "Shots off target",
+          "provider": [
+            8,
+            7
+          ],
+          "official": [
+            8,
+            7
+          ],
+          "status": "EXACT"
+        },
+        {
+          "metric_key": "shotsBlocked",
+          "label": "Blocked shots",
+          "provider": [
+            4,
+            4
+          ],
+          "official": [
+            4,
+            4
+          ],
+          "status": "EXACT"
+        },
+        {
+          "metric_key": "accuratePasses",
+          "label": "Successful/accurate passes",
+          "provider": [
+            425,
+            294
+          ],
+          "official": [
+            427,
+            295
+          ],
+          "status": "CONFLICT",
+          "note": "Values differ; preserve both source observations."
+        },
+        {
+          "metric_key": "passes",
+          "label": "Total passes",
+          "provider": [
+            503,
+            369
+          ],
+          "official": [
+            505,
+            371
+          ],
+          "status": "CONFLICT",
+          "note": "Values differ; preserve both source observations."
+        }
+      ],
+      "excluded_metrics": [
+        {
+          "metric_key": "expectedGoals",
+          "reason": "Numerical equality is not counted because xG model definitions and methodology equivalence are not established."
+        },
+        {
+          "metric_key": "fouls",
+          "reason": "Official page reports free kicks won; this is not treated as the provider's fouls field."
+        }
+      ]
+    },
+    {
+      "competition": "Premier League",
+      "home_team": "Nottingham Forest",
+      "away_team": "Chelsea",
+      "provider_event_id": "235430",
+      "provider_competition_id": "195828",
+      "home_team_id": "17000",
+      "away_team_id": "169936",
+      "kickoff_utc": "2026-11-27T20:00:00Z",
+      "official_local_kickoff": "2026-11-27 20:00 GMT",
+      "score": "3-2",
+      "raw_sha256": "57788d172ef0f20ba1379e43b4cfc68e33ce6490f7d78ed80c1c8c64346d16f1",
+      "official_match_statistics_url": "https://www.premierleague.com/en/match/2645313/nottingham-forest-vs-chelsea/stats",
+      "official_schedule_url": "https://www.premierleague.com/en/news/4771399/ten-key-questions-for-matchweek-12s-fixtures/",
+      "comparison_records": 13,
+      "exact_records": 12,
+      "rounded_records": 1,
+      "conflicting_records": 0,
+      "scalar_values": 26,
+      "exact_scalar_values": 24,
+      "rounded_scalar_values": 2,
+      "conflicting_scalar_values": 0,
+      "metrics": [
+        {
+          "metric_key": "ballPossession",
+          "label": "Possession",
+          "provider": [
+            35,
+            65
+          ],
+          "official": [
+            34.9,
+            65.1
+          ],
+          "status": "ROUNDED",
+          "note": "Provider displays whole percentages; official source displays one decimal place."
+        },
+        {
+          "metric_key": "totalShots",
+          "label": "Total shots",
+          "provider": [
+            10,
+            9
+          ],
+          "official": [
+            10,
+            9
+          ],
+          "status": "EXACT"
+        },
+        {
+          "metric_key": "shotsOnGoal",
+          "label": "Shots on target",
+          "provider": [
+            7,
+            3
+          ],
+          "official": [
+            7,
+            3
+          ],
+          "status": "EXACT"
+        },
+        {
+          "metric_key": "shotsOffGoal",
+          "label": "Shots off target",
+          "provider": [
+            1,
+            3
+          ],
+          "official": [
+            1,
+            3
+          ],
+          "status": "EXACT"
+        },
+        {
+          "metric_key": "bigChances",
+          "label": "Big chances",
+          "provider": [
+            2,
+            2
+          ],
+          "official": [
+            2,
+            2
+          ],
+          "status": "EXACT"
+        },
+        {
+          "metric_key": "cornerKicks",
+          "label": "Corners",
+          "provider": [
+            1,
+            2
+          ],
+          "official": [
+            1,
+            2
+          ],
+          "status": "EXACT"
+        },
+        {
+          "metric_key": "saves",
+          "label": "Saves",
+          "provider": [
+            1,
+            4
+          ],
+          "official": [
+            1,
+            4
+          ],
+          "status": "EXACT"
+        },
+        {
+          "metric_key": "passes",
+          "label": "Total passes",
+          "provider": [
+            324,
+            598
+          ],
+          "official": [
+            324,
+            598
+          ],
+          "status": "EXACT"
+        },
+        {
+          "metric_key": "clearances",
+          "label": "Clearances",
+          "provider": [
+            32,
+            12
+          ],
+          "official": [
+            32,
+            12
+          ],
+          "status": "EXACT"
+        },
+        {
+          "metric_key": "interceptions",
+          "label": "Interceptions",
+          "provider": [
+            3,
+            11
+          ],
+          "official": [
+            3,
+            11
+          ],
+          "status": "EXACT"
+        },
+        {
+          "metric_key": "fouls",
+          "label": "Fouls",
+          "provider": [
+            15,
+            11
+          ],
+          "official": [
+            15,
+            11
+          ],
+          "status": "EXACT"
+        },
+        {
+          "metric_key": "offsides",
+          "label": "Offsides",
+          "provider": [
+            1,
+            0
+          ],
+          "official": [
+            1,
+            0
+          ],
+          "status": "EXACT"
+        },
+        {
+          "metric_key": "yellowCards",
+          "label": "Yellow cards",
+          "provider": [
+            2,
+            3
+          ],
+          "official": [
+            2,
+            3
+          ],
+          "status": "EXACT"
+        }
+      ],
+      "excluded_metrics": [
+        {
+          "metric_key": "expectedGoals",
+          "reason": "Numerical equality is not counted because xG model definitions and methodology equivalence are not established."
+        },
+        {
+          "metric_key": "tacklesWon",
+          "reason": "The official page reports counts and percentages while the provider field is a ratio; denominator-level equivalence was not established in this comparison."
+        }
+      ]
+    },
+    {
+      "competition": "Ligue 1",
+      "home_team": "Stade Brestois",
+      "away_team": "Paris FC",
+      "provider_event_id": "237667",
+      "provider_competition_id": "195793",
+      "home_team_id": "38211",
+      "away_team_id": "17016",
+      "kickoff_utc": "2026-11-27T19:45:00Z",
+      "official_local_kickoff": "2026-11-27 20:45 CET",
+      "score": "1-0",
+      "raw_sha256": "195696fc2759182faf94846372a0e3bc837637c7440af97f1da3091de19a5b93",
+      "official_match_statistics_url": "https://ligue1.com/fr/match-sheet/l1_championship_match_73922/stats",
+      "official_schedule_url": "https://ligue1.com/en/articles/l1_article_5843-programmation-tv-j12-ligue-1-2026-2027",
+      "comparison_records": 5,
+      "exact_records": 5,
+      "rounded_records": 0,
+      "conflicting_records": 0,
+      "scalar_values": 10,
+      "exact_scalar_values": 10,
+      "rounded_scalar_values": 0,
+      "conflicting_scalar_values": 0,
+      "metrics": [
+        {
+          "metric_key": "ballPossession",
+          "label": "Possession",
+          "provider": [
+            34,
+            66
+          ],
+          "official": [
+            34,
+            66
+          ],
+          "status": "EXACT"
+        },
+        {
+          "metric_key": "passes",
+          "label": "Passes",
+          "provider": [
+            339,
+            686
+          ],
+          "official": [
+            339,
+            686
+          ],
+          "status": "EXACT"
+        },
+        {
+          "metric_key": "cornerKicks",
+          "label": "Corners",
+          "provider": [
+            3,
+            5
+          ],
+          "official": [
+            3,
+            5
+          ],
+          "status": "EXACT"
+        },
+        {
+          "metric_key": "offsides",
+          "label": "Offsides",
+          "provider": [
+            1,
+            4
+          ],
+          "official": [
+            1,
+            4
+          ],
+          "status": "EXACT"
+        },
+        {
+          "metric_key": "fouls",
+          "label": "Fouls",
+          "provider": [
+            9,
+            14
+          ],
+          "official": [
+            9,
+            14
+          ],
+          "status": "EXACT"
+        }
+      ],
+      "excluded_metrics": [
+        {
+          "metric_key": "expectedGoals",
+          "reason": "Numerical equality is not counted because xG model definitions and methodology equivalence are not established."
+        },
+        {
+          "metric_key": "totalShots",
+          "reason": "The official page's shot subcategory layout was not unambiguously mappable to the provider's totalShots/shotsOnGoal fields."
+        }
+      ]
+    }
+  ],
+  "controls": {
+    "raw_provider_values_changed": false,
+    "conflicts_auto_corrected": false,
+    "missing_values_imputed": false,
+    "canonical_ingestion": false,
+    "provider_promotion": false,
+    "training_use": false,
+    "prediction_use": false,
+    "model_weights_changed": false,
+    "xg_metric_qualified": false
+  },
+  "limitations": [
+    "The 10-fixture/eight-competition sample target is met, but this does not validate every provider-native field or establish accuracy across all competitions.",
+    "Official and provider xG values are excluded from agreement counts until model definitions and calculation methodologies are documented and shown comparable.",
+    "Metric labels with unresolved scope or denominator differences are excluded rather than inferred.",
+    "Two Empoli–Pisa pass-count differences remain explicit conflicts; no source was overwritten or corrected.",
+    "Official page values are snapshots retrieved on 28 November 2026; later upstream edits may change page presentation.",
+    "The two archives were collected on different dates and remain separately provenance-linked."
+  ]
+}
