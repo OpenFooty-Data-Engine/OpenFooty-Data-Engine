@@ -24,7 +24,7 @@ jobs:
       - name: Install OpenFooty
         run: python -m pip install -e ".[dev]"
       - name: Run offline collector tests
-        run: pytest -q tests/test_datasportsapi_feature_snapshots.py
+        run: pytest -q tests/test_datasportsapi_feature_snapshots.py tests/test_datasportsapi_squad_change_audit.py
       - name: Collect bounded standings and squad snapshots
         id: collect
         env:
