@@ -75,3 +75,20 @@ Both conflicts involve Serie B. Neither kickoff is selected or corrected by this
 - Artifact ZIP SHA-256: `23b378e179963ee50ff8dc9b5a1057dfcdc7c75c965caf416a395e0b6e98d5d5`.
 - Machine-readable reconciliation JSON SHA-256: `2c6d56e324a9365438acce1a51ee276f52d628abf02b1ebf13a2b4a77b89b1e5`.
 - Original raw responses and qualification bundle remain in the GitHub Actions artifact; this report and JSON preserve the reconciled results.
+
+## Official calendar cross-check — Süper Lig
+
+The official Turkish Football Federation (TFF) 2026/27 Matchweek 13 schedule lists **seven fixtures inside this capture window**, while all three providers returned zero Süper Lig target observations. This confirms a provider-coverage gap; it is not a no-fixture period.
+
+| Date (Türkiye local time) | Kickoff | Fixture |
+|---|---:|---|
+| 28 November 2026 | 16:00 | Samsunspor – Gençlerbirliği |
+| 28 November 2026 | 19:00 | Gaziantep FK – Amed Sportif Faaliyetler |
+| 29 November 2026 | 13:30 | Arca Çorum FK – Kocaelispor |
+| 29 November 2026 | 16:00 | Eyüpspor – İstanbul Başakşehir |
+| 29 November 2026 | 19:00 | Fenerbahçe – Erzurumspor |
+| 30 November 2026 | 19:00 | Göztepe – Trabzonspor |
+| 30 November 2026 | 21:00 | Beşiktaş – Galatasaray |
+
+Official reference: [TFF — 2026/27 Trendyol Süper Lig fixture list](https://www.tff.org/Default.aspx?hafta=1&hafta=15&hafta=17&hafta=18&hafta=19&hafta=29&hafta=34&hafta=5&hafta=6&hafta=7&hafta=8&hafta=9&kulupID=3604&pageId=198).
+
