@@ -47,15 +47,13 @@ The app's readiness adapter is fail-closed and does not calculate scores, popula
 
 **Status:** adjacent snapshots now show changes, but this is not yet a reliable player-availability feature.
 
-The 27–28 November DataSportsAPI snapshots covered the same 14 sampled teams. The player count changed from 403 to 404; 18 matched players had an injury-record change; one injury status changed from `out` to `dayToDay`; suspension entries changed from one to zero. In the newer snapshot, 33 injury records had timestamps, but three were over 30 days old. FPL's adjacent snapshot comparison matched 674/674 player records and recorded 77 records with tracked-field changes.
+The 27–28 November DataSportsAPI snapshots covered the same 14 sampled teams and all 28 raw squad hashes verified. Across 403 matched player records, 18 injury objects changed (two added, three cleared, 13 updated); one suspension record changed. The player count rose from 403 to 404, with one addition and no removals. The newer snapshot had 33 injury objects and 371 players with no injury object (unknown/not reported). Six of 14 linked squad rows were captured before kickoff; eight were at/after kickoff. [PR #895](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/895) adds the reproducible aggregate-only comparison. FPL's adjacent snapshot audit separately matched 674/674 player records and recorded 77 records with tracked-field changes.
 
 **Next action:** continue natural snapshots, expand team/competition sampling, measure timestamp freshness and compare selected pre-kickoff records with official club/league announcements. Keep injury, suspension, predicted lineup, confirmed XI, bench and squad registration as separate evidence types. A missing injury object or empty suspension list means unknown/not reported, not available. No player-impact score is authorized by these snapshots alone.
 
 ## Priority 4 — Broaden statistics and standings validation (Layers 7 and 6)
 
-**Layer 7:** the 28 November consolidated DataSportsAPI audit now meets the sample-size milestone: 10 completed fixtures across eight competitions. It contains 68 metric comparison records (57 exact, three rounded, eight conflicts) and 131 scalar values (112 exact, six rounded, 13 conflicts).
-
-Next, validate field definitions, units, periods, home/away scope and ratio denominators. Preserve conflicts. Keep xG excluded where methodology is not proven equivalent. Do not promote the provider or activate model features solely because the sample-size gate is met.
+**Layer 7:** the official-comparison sample-size gate is met at 10 completed fixtures across eight competitions: 68 metric comparison records (57 exact, three rounded, eight conflicts) and 131 scalar values (112 exact, six rounded, 13 conflicts). [PR #894](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/894) adds a reproducible offline inventory of the retained 11-fixture DataSportsAPI artifact: 11/11 raw hashes verified, 1,433 observations, 50 provider-native keys (43 `value`, seven `ratio`). Ratio totals are present, but denominator meaning is unverified; units, period boundaries and official equivalence remain open. Preserve conflicts and keep xG excluded where methodology is not proven equivalent. Do not promote the provider or activate model features solely because sample-size gates are met.
 
 **Layer 6:** PR #892 has consolidated the retained 2026/27 standings evidence into a machine-readable index and Markdown report. Same-date evidence remains 42/42 exact (date-level, not same-instant); a separate undated expansion is 49/52 exact with three unresolved LaLiga Hypermotion conflicts. The other comparisons remain separately denominated because their temporal and field scopes differ. Layer 6 remains partial; continue with timestamp-compatible official tables, tie-break rules, deductions and postponed-match semantics.
 
@@ -97,3 +95,12 @@ No model-weight change, partial standard prediction, silent imputation or automa
 - Layer 7 sample-size gate is met at 10 fixtures/eight competitions, but metric-definition and upstream-lineage qualification remain open.
 - Layer 8 has adjacent FPL and DataSportsAPI snapshots, but no validated player-impact score or full-team availability coverage.
 - No manual natural collector dispatch, provider calls for these documentation/adapter changes, canonical promotion, model activation, prediction, training or weight change occurred.
+
+
+## Superseding independent-work update — 28 November 2026, 15:20 UTC
+
+- Engine PR [#894](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/894) merged the Layer 7 provider-native metric semantics inventory and offline replay tooling. CI passed 1,125 tests, Ruff and the offline API qualification job.
+- Engine PR [#895](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/895) merged the Layer 8 adjacent DataSportsAPI squad comparison. CI passed 1,125 tests, Ruff and the offline API qualification job after a test-discovered missing timezone import was fixed.
+- The 27–28 November squad comparison remains evidence-only: 18 injury object changes, one suspension change, and eight of the newer snapshot's 14 linked squad rows captured at/after kickoff.
+- Neither PR uses the natural Layer 4 fixture collection, issues provider requests, writes canonical data or activates a prediction feature.
+- Priority 1 remains the next natural Layer 4 acceptance. Priority 2 remains the app's live selected-fixture acceptance after that artifact exists. The app readiness panel still fails closed pending explicit freshness policy and complete feature evidence.
