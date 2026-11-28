@@ -1,0 +1,378 @@
+{
+  "schema_version": 1,
+  "report_id": "football_charts_natural_fixture_probe_audit_2026-11-28",
+  "generated_at_utc": "2026-11-28T18:03:36Z",
+  "run": {
+    "workflow": "Football Charts daily fixture quarantine probe",
+    "workflow_run_id": 46120703887,
+    "artifact_id": 15253072821,
+    "event": "schedule",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at_utc": "2026-11-28T07:19:56Z",
+    "commit_sha": "6e5011b5bba43dec9ce681f5eb6b898f1e29b1f9",
+    "report_generated_at_utc": "2026-11-28T07:20:05.388327Z",
+    "artifact_sha256": "96b1bb43e89f8f2bd7227d706440a1cd934cea442f87e8627c725169c60d657d"
+  },
+  "source": {
+    "source_id": "football-charts-free-api",
+    "publisher": "Football Charts / Damir Devetak",
+    "base_url": "https://api.football-charts.com/api/v1",
+    "source_switch_enabled": true,
+    "status": "QUARANTINE_ONLY",
+    "api_key_used": false,
+    "requests_attempted": 15,
+    "requests_succeeded": 15,
+    "requests_failed": 0,
+    "retries": 0,
+    "rate_limit_stop": false,
+    "attribution": "Data by football-charts.com",
+    "free_tier_use": "Personal/research only; public apps/sites/bots/channels require the provider's commercial plan.",
+    "private_internal_use_allowed_under_project_rule": true,
+    "public_app_feed_approved_under_free_tier": false
+  },
+  "coverage": {
+    "competitions_requested": 15,
+    "competitions_successful": 15,
+    "fixture_rows": 248,
+    "unique_fixture_keys": 248,
+    "duplicate_fixture_rows": 0,
+    "missing_required_field_counts": {},
+    "scheduled_fixtures": 248,
+    "fixtures_next_7_source_calendar_dates": 138,
+    "fixtures_next_30_source_calendar_dates": 248,
+    "daily_counts_next_7": {
+      "2026-11-28": 53,
+      "2026-11-29": 40,
+      "2026-11-30": 7,
+      "2026-12-01": 1,
+      "2026-12-02": 16,
+      "2026-12-03": 4,
+      "2026-12-04": 17
+    },
+    "peak_daily_count_next_7": 53,
+    "days_meeting_90_fixture_daily_target": 0,
+    "provider_native_kickoff_utc_count": 0,
+    "kickoff_utc_derived_from_documented_contract_count": 248,
+    "timezone_contract_documented": true,
+    "timezone_empirically_verified_all_rows": false,
+    "timezone_empirical_status": "PENDING_CROSS_COMPETITION_AND_DATE_BOUNDARY_CHECKS",
+    "model_predictions_present_count": 240,
+    "model_predictions_used": false,
+    "missing_catalogue_targets": [
+      "UEFA Champions League",
+      "UEFA Europa League",
+      "UEFA Conference League",
+      "FIFA World Cup",
+      "Africa Cup of Nations"
+    ]
+  },
+  "per_competition": [
+    {
+      "code": "premier",
+      "name": "Premier League",
+      "rows": 29,
+      "next_7_days": 19,
+      "raw_sha256": "d184c7105baea814267d132be8f52cb7f635c843f2f4dd5e3352c0a393c87d4e"
+    },
+    {
+      "code": "cha",
+      "name": "Championship",
+      "rows": 23,
+      "next_7_days": 12,
+      "raw_sha256": "4489830c1b9ce65fec6916c5646ceb83daee6c1336b233a7f4fbe14f7c8e5064"
+    },
+    {
+      "code": "spain1",
+      "name": "La Liga",
+      "rows": 19,
+      "next_7_days": 11,
+      "raw_sha256": "0e5e7f0d1b35c3ec90ce022dd0e2da38e47b1412ce08fd610483eb04069ac1b6"
+    },
+    {
+      "code": "spain2",
+      "name": "Segunda División",
+      "rows": 19,
+      "next_7_days": 9,
+      "raw_sha256": "d40228b8ee0006c1b0090a7ea71d5d9f4ec3274c3057ffa265f050e19577772f"
+    },
+    {
+      "code": "germany1",
+      "name": "Bundesliga",
+      "rows": 15,
+      "next_7_days": 8,
+      "raw_sha256": "f2c4f940ebd28efcfb813eb48b125bc3f717eb805bf6819ae789aaaffc6f6cb0"
+    },
+    {
+      "code": "germany2",
+      "name": "2. Bundesliga",
+      "rows": 14,
+      "next_7_days": 7,
+      "raw_sha256": "30299b54e953a9dae4d79016372700a9b879f0dd25d38f43a2e5c910a427e084"
+    },
+    {
+      "code": "italy1",
+      "name": "Serie A",
+      "rows": 19,
+      "next_7_days": 10,
+      "raw_sha256": "ab69cf53a0cbc3ad34cf78c7721c4996ce06b2628db83cd045f01b00c3fa0138"
+    },
+    {
+      "code": "italy2",
+      "name": "Serie B",
+      "rows": 16,
+      "next_7_days": 8,
+      "raw_sha256": "b65d2ce572b2aef34eda4dc1953d1dfe1b56be36297c6ae098dd120a3b6b2ba9"
+    },
+    {
+      "code": "france1",
+      "name": "Ligue 1",
+      "rows": 17,
+      "next_7_days": 9,
+      "raw_sha256": "5e78c073147c774c7d35cddd15d7019156dec4fb293fb61965bda69c56c9cb72"
+    },
+    {
+      "code": "france2",
+      "name": "Ligue 2",
+      "rows": 9,
+      "next_7_days": 5,
+      "raw_sha256": "7379f2f537cb4916150df00284bbf852c62844d39cd6510375caf35840c656ac"
+    },
+    {
+      "code": "holland1",
+      "name": "Eredivisie",
+      "rows": 17,
+      "next_7_days": 9,
+      "raw_sha256": "da087968fa3b6ad0e6b84ed360dd9230e788441dd7cc3ea5221673647338a5d8"
+    },
+    {
+      "code": "portugal1",
+      "name": "Primeira Liga",
+      "rows": 15,
+      "next_7_days": 8,
+      "raw_sha256": "28cbecd13e42b7f8471970e3554a12b16fd9debb60a8c6a9d6868d498a854904"
+    },
+    {
+      "code": "scot-premier",
+      "name": "Scottish Premiership",
+      "rows": 18,
+      "next_7_days": 12,
+      "raw_sha256": "bdca61cd156809d4ab987e8057419c06bcc87cf3f2de043871c3dcaa9c75ff52"
+    },
+    {
+      "code": "turkey1",
+      "name": "Süper Lig",
+      "rows": 10,
+      "next_7_days": 5,
+      "raw_sha256": "b1ea96424bb80c05662dac6f9e2a1d852554e2a47af48ff24521fda1498a07a8"
+    },
+    {
+      "code": "saudi1",
+      "name": "Saudi Pro League",
+      "rows": 8,
+      "next_7_days": 6,
+      "raw_sha256": "31e9f7388879d34fc19daa21d37de5e60dabd1d5e2490da85d76cd4c74ebf79c"
+    }
+  ],
+  "slug_match_date_mismatches": [
+    {
+      "competition": "Ligue 2",
+      "slug_date": "2026-12-04",
+      "match_date": "2026-12-05",
+      "time": "13:00",
+      "home": "Dunkerque",
+      "away": "Red Star"
+    },
+    {
+      "competition": "Ligue 2",
+      "slug_date": "2026-12-04",
+      "match_date": "2026-12-05",
+      "time": "13:00",
+      "home": "Montpellier",
+      "away": "Nantes"
+    },
+    {
+      "competition": "Ligue 2",
+      "slug_date": "2026-12-04",
+      "match_date": "2026-12-05",
+      "time": "19:45",
+      "home": "St Etienne",
+      "away": "Nancy"
+    },
+    {
+      "competition": "Ligue 2",
+      "slug_date": "2026-12-04",
+      "match_date": "2026-12-07",
+      "time": "19:45",
+      "home": "Rodez",
+      "away": "Reims"
+    },
+    {
+      "competition": "Serie B",
+      "slug_date": "2026-11-28",
+      "match_date": "2026-11-29",
+      "time": "14:00",
+      "home": "Modena",
+      "away": "Padova"
+    },
+    {
+      "competition": "Serie B",
+      "slug_date": "2026-11-28",
+      "match_date": "2026-11-29",
+      "time": "14:00",
+      "home": "Sudtirol",
+      "away": "Mantova"
+    },
+    {
+      "competition": "Serie B",
+      "slug_date": "2026-11-28",
+      "match_date": "2026-11-29",
+      "time": "16:15",
+      "home": "Sampdoria",
+      "away": "Cremonese"
+    },
+    {
+      "competition": "Serie B",
+      "slug_date": "2026-11-28",
+      "match_date": "2026-11-29",
+      "time": "18:30",
+      "home": "Arezzo",
+      "away": "Pisa"
+    },
+    {
+      "competition": "Saudi Pro League",
+      "slug_date": "2026-11-20",
+      "match_date": "2026-12-03",
+      "time": "14:40",
+      "home": "Al Shabab",
+      "away": "Al Ettifaq"
+    },
+    {
+      "competition": "Saudi Pro League",
+      "slug_date": "2026-11-20",
+      "match_date": "2026-12-03",
+      "time": "14:45",
+      "home": "Al Taawon",
+      "away": "Abha"
+    },
+    {
+      "competition": "Saudi Pro League",
+      "slug_date": "2026-11-20",
+      "match_date": "2026-12-03",
+      "time": "17:30",
+      "home": "Al Hilal",
+      "away": "Al Diriyah"
+    },
+    {
+      "competition": "Saudi Pro League",
+      "slug_date": "2026-11-20",
+      "match_date": "2026-12-04",
+      "time": "12:40",
+      "home": "Neom SC",
+      "away": "Al Kholood"
+    },
+    {
+      "competition": "Saudi Pro League",
+      "slug_date": "2026-11-20",
+      "match_date": "2026-12-04",
+      "time": "12:55",
+      "home": "Al Khaleej",
+      "away": "Al Ittihad"
+    },
+    {
+      "competition": "Saudi Pro League",
+      "slug_date": "2026-11-20",
+      "match_date": "2026-12-04",
+      "time": "17:30",
+      "home": "Al Nassr",
+      "away": "Al Qadisiya"
+    },
+    {
+      "competition": "Saudi Pro League",
+      "slug_date": "2026-11-20",
+      "match_date": "2026-12-05",
+      "time": "12:15",
+      "home": "Al Fayha",
+      "away": "Al Fateh"
+    },
+    {
+      "competition": "Saudi Pro League",
+      "slug_date": "2026-11-20",
+      "match_date": "2026-12-05",
+      "time": "14:40",
+      "home": "Al Riyadh",
+      "away": "Al Hazem"
+    },
+    {
+      "competition": "Segunda División",
+      "slug_date": "2026-11-29",
+      "match_date": "2026-11-28",
+      "time": "13:00",
+      "home": "Las Palmas",
+      "away": "Andorra"
+    },
+    {
+      "competition": "Segunda División",
+      "slug_date": "2026-11-29",
+      "match_date": "2026-11-28",
+      "time": "15:15",
+      "home": "Albacete",
+      "away": "Tenerife"
+    },
+    {
+      "competition": "Segunda División",
+      "slug_date": "2026-11-29",
+      "match_date": "2026-11-28",
+      "time": "15:15",
+      "home": "Eldense",
+      "away": "Girona"
+    },
+    {
+      "competition": "Segunda División",
+      "slug_date": "2026-11-29",
+      "match_date": "2026-11-28",
+      "time": "17:30",
+      "home": "Eibar",
+      "away": "Burgos CF"
+    },
+    {
+      "competition": "Segunda División",
+      "slug_date": "2026-11-29",
+      "match_date": "2026-11-28",
+      "time": "20:00",
+      "home": "Valladolid",
+      "away": "Real Sociedad B"
+    }
+  ],
+  "prior_probe_comparison": {
+    "previous_run_id": 45958438700,
+    "previous_total_fixtures": 221,
+    "previous_next_7_days": 130,
+    "previous_peak_daily_count": 57,
+    "previous_slug_date_mismatches": 14,
+    "delta_total_fixtures": 27,
+    "delta_next_7_days": 8,
+    "delta_peak_daily_count": -4,
+    "delta_slug_date_mismatches": 7
+  },
+  "decision": {
+    "source_status": "QUARANTINE_ONLY",
+    "canonical_ingestion": false,
+    "identity_promotion": false,
+    "training_enabled": false,
+    "prediction_enabled": false,
+    "source_promotion": false,
+    "reason": "Volume, competition coverage, empirical timezone validation, slug/date metadata and official fixture reconciliation remain insufficient for canonical or prediction use."
+  },
+  "controls": {
+    "provider_requests_made_by_audit": 0,
+    "manual_workflow_dispatch": false,
+    "raw_provider_artifact_modified": false,
+    "provider_model_predictions_used": false,
+    "canonical_writes": false,
+    "feature_activation": false,
+    "training": false,
+    "prediction": false,
+    "model_weights_changed": false
+  }
+}
