@@ -1,3 +1,24 @@
+## 28 November 2026 — Football Charts free-tier fixture candidate: first natural capture
+
+- Natural scheduled run [#46120703887](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/46120703887) completed successfully; artifact [15253072821](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/46120703887/artifacts/15253072821), SHA-256 `96b1bb43e89f8f2bd7227d706440a1cd934cea442f87e8627c725169c60d657d`.
+- The no-key collector made 15/15 successful requests across 15 domestic competitions, retaining 248 scheduled fixtures; 138 fall within the next seven source-calendar dates. Duplicate fixture rows: zero. This is descriptive candidate discovery only; no daily fixture minimum applies.
+- The provider's documented UTC contract was used to derive normalized kickoff UTC for all 248 rows because no row supplied a provider-native `kickoff_utc`. Cross-competition/date-boundary empirical timezone validation remains pending; original date/time values remain preserved.
+- 240 raw fixture rows contain provider model predictions; those values were not imported or used.
+- The provider catalogue omits five project targets: UEFA Champions League, UEFA Europa League, UEFA Conference League, FIFA World Cup and AFCON. It also advertises the no-key free tier as personal/research only, not for public apps/sites/bots/channels; public deployment therefore requires separate permission/plan or a different eligible source.
+- Raw responses and response headers are retained on the private `source-archive` branch at `football-charts/fixtures/2026-11-28/`. Dated report: [Markdown](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/blob/diagnostics-reports/diagnostics/football-charts/fixtures_2026-11-28_run_46120703887.md) and [JSON](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/blob/diagnostics-reports/diagnostics/football-charts/fixtures_2026-11-28_run_46120703887.json).
+- Status remains **CANDIDATE_ONLY**. No canonical ingestion, provider promotion, training, prediction or use of provider model probabilities. Next qualification work: compare exact ordered team pairings and kickoff instants against existing provider/official observations; empirically validate timezone handling across competitions and date boundaries; assess lifecycle/freshness and source lineage; resolve the five missing targets. Respect the provider's no-key limits (25 requests/day/IP, 20/minute; this collector used 15 requests, four-second spacing, no retries).
+
+### Updated execution priorities
+
+1. User launches the bounded GOAL API Ligue 2 manual trial; inspect raw evidence, hash manifest, exact Rodez–Reims coverage and stop/error behavior. GOAL remains a candidate until lineage, quality and competition scope are qualified.
+2. Inspect the first natural post-merge Layer 4 run and artifact for lifecycle-aware reconciliation; the 28 November capture predates PR #857.
+3. Qualify Football Charts against retained official/provider observations, especially UTC/date-boundary behavior, exact fixture identity, lifecycle and freshness. Keep it quarantined and exclude provider model predictions.
+4. Inspect the first 28-team Layer 8 natural snapshot and adjacent audit; then extend official injury/suspension and timestamp validation.
+5. Continue Layer 7 metric-definition and upstream-lineage work after the 10-fixture/eight-competition sample milestone; keep xG definitions separate unless equivalence is demonstrated.
+6. Keep all source observations quarantined and prediction/training disabled until every applicable quality and governance gate passes.
+
+---
+
 ## 28 November 2026 — GOAL API Ligue 2 bounded trial harness
 
 - Added a manual, quarantine-only technical trial for the GOAL API Ligue 2 candidate.
