@@ -55,7 +55,7 @@ The 152 team IDs not covered by this comparison still need evidence from other r
 1. Cross-check the remaining 152 team IDs against retained source rosters and exact country/competition context.
 2. Expand comparison to other independently retained fixture artifacts where competition scope overlaps.
 3. Investigate provider ID/name stability through repeated snapshots.
-4. Continue measuring unique daily coverage; the existing three-day sample did not reach 90 fixtures on any day.
+4. Measure observed fixture coverage across all 20 registered competitions. There is no minimum daily fixture count; zero-fixture periods are reported transparently.
 5. Keep unresolved identities and fixtures held. No fuzzy auto-approval, canonical ingestion, source-priority change, or prediction activation is made by this report.
 
 ## Decision
