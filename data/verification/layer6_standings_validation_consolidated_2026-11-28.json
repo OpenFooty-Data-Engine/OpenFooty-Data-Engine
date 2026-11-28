@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "audit_id": "layer6-standings-validation-consolidation-2026-11-28",
+  "generated_at_utc": "2026-11-28T15:00:00Z",
+  "season_scope": "2026/27",
+  "provider_snapshot": {
+    "provider": "DataSportsAPI",
+    "workflow_run_id": 45955383797,
+    "artifact_id": 15179070900,
+    "artifact_sha256": "39df028014f2886c3374e60205369ad4368ccbc2eee6ee374a0843c49d411f42",
+    "retrieved_at_utc": "2026-11-27T06:59:31.178112Z",
+    "upstream_per_record_lineage": "UNRESOLVED"
+  },
+  "comparison_sets": [
+    {
+      "audit_file": "data/verification/datasportsapi_standings_official_audit_2026-11-27.json",
+      "temporal_class": "same_utc_date_not_same_instant",
+      "rows_compared": 42,
+      "exact_rows": 42,
+      "conflicts": 0,
+      "competitions": {
+        "Bundesliga": {"rows": 18, "exact": 18, "table_scope": "full"},
+        "Serie A": {"rows": 20, "exact": 20, "table_scope": "full"},
+        "La Liga": {"rows": 4, "exact": 4, "table_scope": "official_top_four_only"}
+      },
+      "limitations": [
+        "Official page crawl timestamps are date-level, not exact capture times.",
+        "La Liga full-table comparison from a three-day-old official page is excluded from this denominator."
+      ]
+    },
+    {
+      "audit_file": "data/verification/datasportsapi_standings_official_expansion_2026-11-27.json",
+      "temporal_class": "official_as_of_timestamp_not_exposed",
+      "rows_compared": 52,
+      "exact_rows": 49,
+      "conflicts": 3,
+      "competitions": {
+        "2. Bundesliga": {"rows": 18, "exact": 18, "table_scope": "full"},
+        "LaLiga Hypermotion": {"rows": 22, "exact": 19, "table_scope": "full"},
+        "UEFA Conference League": {"rows": 12, "exact": 12, "table_scope": "sampled_positions_1_4_9_12_25_28"}
+      },
+      "unresolved_conflicts": [
+        {"competition": "LaLiga Hypermotion", "team": "Albacete BP", "reason": "played/results/points row differs; as-of time unresolved"},
+        {"competition": "LaLiga Hypermotion", "team": "R. Sociedad B", "reason": "position differs while row statistics match; as-of time unresolved"},
+        {"competition": "LaLiga Hypermotion", "team": "AD Ceuta FC", "reason": "played/WDL/goals/GD row differs; as-of time unresolved"}
+      ],
+      "limitations": [
+        "Official publisher as-of timestamps are not exposed.",
+        "UEFA Conference League comparison covers 12 of 36 provider rows; 24 rows were not compared."
+      ]
+    },
+    {
+      "audit_file": "data/verification/datasportsapi_standings_official_expansion_2_2026-11-27.json",
+      "temporal_class": "recent_pre_snapshot_or_as_of_unknown",
+      "rows_compared": 18,
+      "exact_rows": 18,
+      "conflicts": 0,
+      "competitions": {
+        "Premiership": {"rows": 12, "exact": 12, "table_scope": "full", "official_updated_at_utc": "2026-11-25T21:51:00Z", "field_scope": ["position", "played", "goal_difference", "points"]},
+        "Saudi Pro League": {"rows": 6, "exact": 6, "table_scope": "official_top_six_only", "official_updated_at_utc": null, "field_scope": ["position", "points", "played", "wins", "draws", "losses", "goal_difference"]}
+      },
+      "limitations": [
+        "SPFL official table predates the provider snapshot by approximately 33 hours.",
+        "Saudi Pro League official page exposes only six of 18 teams and no as-of timestamp.",
+        "SPFL table does not expose W/D/L or goals for/against."
+      ]
+    },
+    {
+      "audit_file": "data/verification/datasportsapi_uefa_europa_standings_official_2026-11-27.json",
+      "temporal_class": "official_published_previous_utc_date",
+      "rows_compared": 20,
+      "exact_rows": 20,
+      "conflicts": 0,
+      "field_values_compared": 180,
+      "exact_field_values": 180,
+      "competitions": {
+        "UEFA Europa League": {"rows": 20, "exact": 20, "table_scope": "top_eight_and_bottom_twelve_only"}
+      },
+      "limitations": [
+        "Official table was published 2026-11-26; provider snapshot was retrieved 2026-11-27.",
+        "Middle 16 positions were not compared."
+      ]
+    },
+    {
+      "audit_file": "data/verification/datasportsapi_premier_league_standings_official_full_2026-11-27.json",
+      "temporal_class": "official_as_of_timestamp_not_exposed",
+      "rows_compared": 20,
+      "exact_rows": 20,
+      "conflicts": 0,
+      "field_values_compared": 80,
+      "exact_field_values": 80,
+      "competitions": {
+        "Premier League": {"rows": 20, "exact": 20, "table_scope": "full", "field_scope": ["position", "played", "goal_difference", "points"]}
+      },
+      "limitations": [
+        "Official page does not expose a precise as-of timestamp.",
+        "Wins, draws, losses, goals for and goals against were not compared."
+      ]
+    },
+    {
+      "audit_file": "data/verification/datasportsapi_standings_official_audit_2026-11-27.json#older_laliga",
+      "temporal_class": "older_official_context_only",
+      "rows_compared": 20,
+      "exact_rows": 20,
+      "conflicts": 0,
+      "counted_in_same_day_denominator": false,
+      "competitions": {
+        "La Liga": {"rows": 20, "exact": 20, "table_scope": "full", "official_age_days": 3}
+      },
+      "limitations": [
+        "Three-day-old official snapshot is contextual only and is not combined with same-date comparisons."
+      ]
+    }
+  ],
+  "cross_set_aggregation": {
+    "performed": false,
+    "reason": "Comparison sets overlap in competition/teams and have different temporal and field scopes; summing their row counts would double-count or conflate incomparable observations.",
+    "same_date_rows": 42,
+    "same_date_exact_rows": 42,
+    "same_date_conflicts": 0
+  },
+  "known_semantics_and_gaps": [
+    "DataSportsAPI overall-table and tie-break metadata were null in the retained provider snapshot.",
+    "The 2025/26 archive contains position ties in four matchday snapshots; 2026/27 archive contains ties in three snapshots. Official tie-break ordering has not been independently adjudicated for those archived rows.",
+    "Two four-point arithmetic differences have explicit provider deduction notes in the existing audit trail; deductions must remain explicit and must not be treated as unexplained points-formula conflicts.",
+    "Postponed-match timing and split/group-table semantics require competition-specific official rules and as-of snapshots before adjudication.",
+    "Provider per-record upstream lineage remains unresolved."
+  ],
+  "decision": {
+    "layer6_status": "PARTIAL",
+    "standings_feature_activated": false,
+    "source_promoted": false,
+    "canonical_ingestion": false,
+    "training_enabled": false,
+    "prediction_enabled": false,
+    "model_weights_changed": false,
+    "raw_provider_observations_modified": false
+  }
+}
