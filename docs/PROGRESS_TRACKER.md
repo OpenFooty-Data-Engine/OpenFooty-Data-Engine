@@ -1,3 +1,10 @@
+## 28 November 2026 — Ligue 2 official calendar cross-check
+
+- The official LFP 2026/27 calendar lists nine Matchday 14 fixtures for the weekend of 4 December.
+- Highlightly supplied eight ordered pairings; all eight appear in the official calendar. Rodez Aveyron Football–Stade de Reims is the one official pairing not observed in the provider capture.
+- The LFP calendar listing does not adjudicate exact kickoff timestamps. Ligue 2 remains single-provider in the primary capture.
+- Evidence is included in the merged Layer 4 coverage report: [LFP calendar cross-check](verification/LAYER4_FREE_TIER_PROVIDER_COVERAGE_2026-11-28.md).
+
 ## 28 November 2026 — lifecycle-aware fixture reconciliation
 
 - Evidence from the 28 November free-tier capture shows 480 future identity/time-valid observations, of which 470 are active scheduled and 10 are provider-marked postponed (nine Saudi Pro League, one Scottish Premiership).
