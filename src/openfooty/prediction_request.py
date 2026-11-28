@@ -168,7 +168,7 @@ def main() -> int:
             request_path = Path(args.request_output)
             request_path.parent.mkdir(parents=True, exist_ok=True)
             request_path.write_text(
-                json.dumps(request, indent=2) + "\\n", encoding="utf-8"
+                json.dumps(request, indent=2) + "\n", encoding="utf-8"
             )
     except (json.JSONDecodeError, PredictionRequestError, OSError, ValueError) as error:
         response = {"schema_version": 1, "request_status": "REJECTED_INVALID_REQUEST",
