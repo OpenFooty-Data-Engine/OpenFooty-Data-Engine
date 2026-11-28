@@ -147,6 +147,8 @@ def build_preflight_response(
 def main() -> int:
     parser = argparse.ArgumentParser(description="Validate a prediction fixture request without source access.")
     parser.add_argument("--output", default="prediction_request_response.json")
+    parser.add_argument("--request-output", default=None,
+                        help="Optional path for the validated, normalized fixture request.")
     args = parser.parse_args()
     raw = os.environ.get("OPENFOOTY_REQUEST_JSON", "")
     dispatch_request_id = ""
@@ -162,6 +164,12 @@ def main() -> int:
         if dispatch_request_id and request["request_id"] != dispatch_request_id:
             raise PredictionRequestError("request_id does not match the workflow dispatch correlation ID.")
         response = build_preflight_response(request)
+        if args.request_output:
+            request_path = Path(args.request_output)
+            request_path.parent.mkdir(parents=True, exist_ok=True)
+            request_path.write_text(
+                json.dumps(request, indent=2) + "\\n", encoding="utf-8"
+            )
     except (json.JSONDecodeError, PredictionRequestError, OSError, ValueError) as error:
         response = {"schema_version": 1, "request_status": "REJECTED_INVALID_REQUEST",
                     "error": str(error), "collection_started": False, "data_returned": False,
