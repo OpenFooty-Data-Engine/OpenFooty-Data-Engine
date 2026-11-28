@@ -301,8 +301,12 @@ def build_pre_match_availability_observations(
             "training_use": False,
             "team_impact_score": None,
         }
-    if max_age_seconds is not None and max_age_seconds < 0:
-        raise ValueError("max_age_seconds must be non-negative or None")
+    if max_age_seconds is not None and (
+        isinstance(max_age_seconds, bool)
+        or not isinstance(max_age_seconds, int)
+        or max_age_seconds < 0
+    ):
+        raise ValueError("max_age_seconds must be a non-negative integer or None")
 
     mapping = {str(key): value for key, value in canonical_team_to_fpl_id.items()}
     if any(not isinstance(value, int) or isinstance(value, bool) for value in mapping.values()):
