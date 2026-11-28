@@ -1,5 +1,5 @@
 name: Prediction Model Fixture Request
-run-name: Prediction fixture request - \${{ inputs.request_id }}
+run-name: Prediction fixture request - ${{ inputs.request_id }}
 
 on:
   workflow_dispatch:
@@ -18,7 +18,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: prediction-fixture-\${{ inputs.request_id }}
+  group: prediction-fixture-${{ inputs.request_id }}
   cancel-in-progress: false
 
 jobs:
@@ -99,16 +99,16 @@ jobs:
         if: steps.snapshot.outputs.available == 'true'
         uses: actions/download-artifact@v4
         with:
-          name: \${{ steps.snapshot.outputs.artifact_name }}
+          name: ${{ steps.snapshot.outputs.artifact_name }}
           path: snapshot
-          run-id: \${{ steps.snapshot.outputs.run_id }}
-          github-token: \${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ steps.snapshot.outputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build read-only prediction data response
         if: always() && steps.validate.outcome == 'success'
         env:
-          SNAPSHOT_AVAILABLE: \${{ steps.snapshot.outputs.available }}
-          SNAPSHOT_REASON: \${{ steps.snapshot.outputs.reason }}
+          SNAPSHOT_AVAILABLE: ${{ steps.snapshot.outputs.available }}
+          SNAPSHOT_REASON: ${{ steps.snapshot.outputs.reason }}
         run: |
           if [ "$SNAPSHOT_AVAILABLE" = "true" ]; then
             python -m openfooty.prediction_data_adapter \
@@ -151,7 +151,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: prediction-request-\${{ github.run_id }}
+          name: prediction-request-${{ github.run_id }}
           path: |
             prediction_request_response.json
             prediction_fixture_request.json
