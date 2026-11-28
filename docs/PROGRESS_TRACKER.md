@@ -1,3 +1,12 @@
+## 28 November 2026 — GOAL API discovered for Layer 4 source gap
+
+- GOAL API is recorded as a technical candidate, not a qualified provider.
+- Its public France Ligue 2 coverage page lists 224 upcoming 2026/27 fixtures; this is a reason to test the source against the missing Rodez–Reims observation, not proof that this fixture is returned.
+- The official API documents league lookup, date-filtered fixtures, UTC kickoffUtc, status and pagination. The provider advertises a free 1,000-request/day plan.
+- No live API requests were made because GOAL_API_KEY is not configured. Upstream lineage/independence and full 20-competition coverage remain unverified.
+- Discovery report: [GOAL API Layer 4 source discovery](verification/GOAL_API_FIXTURE_SOURCE_DISCOVERY_2026-11-28.md).
+- Next step: run the bounded manual trial once GOAL_API_KEY is configured. No canonical ingestion, provider promotion or prediction use.
+
 ## 28 November 2026 — Bundesliga xG model-definition comparison expanded
 
 - Added a second official Bundesliga xGoals comparison: Werder Bremen 3–3 Borussia Mönchengladbach.
