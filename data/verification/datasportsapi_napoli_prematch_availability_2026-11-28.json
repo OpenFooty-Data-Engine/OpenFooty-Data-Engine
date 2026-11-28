@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "audit_id": "datasportsapi-napoli-prematch-availability-2026-11-28",
+  "generated_at_utc": "2026-11-28T17:05:00Z",
+  "source_artifact": {
+    "provider": "DataSportsAPI",
+    "workflow_run_id": 46109721054,
+    "artifact_id": 15248712565,
+    "archive_name": "datasportsapi-squads-15248712565.zip",
+    "archive_sha256": "38e4c9434c7335416e74e986b0fad2eeb35435de8c8627f23fe9cd704e5b4790",
+    "raw_file": "raw/squad_Serie A_38209.raw",
+    "raw_sha256": "c4f0d8d6b3644676334a2459010fa0337b407f2c7868c030ac861bb88baad882",
+    "response_status": 200,
+    "retrieved_at_utc": "2026-11-28T04:58:57.230041Z"
+  },
+  "fixture": {
+    "competition": "Serie A",
+    "provider_team_id": "38209",
+    "canonical_team": "Napoli",
+    "provider_event_id": "236700",
+    "home_team": "Sassuolo",
+    "away_team": "Napoli",
+    "kickoff_utc": "2026-11-29T14:00:00Z",
+    "snapshot_lead_seconds": 118862.769959
+  },
+  "official_evidence": {
+    "club": "SSC Napoli",
+    "callup_url": "https://sscnapoli.it/news/i-convocati-per-il-match-contro-il-sassuolo",
+    "callup_publication_date": "2026-11-28",
+    "training_report_url": "https://sscnapoli.it/news/report-allenamento-28-novembre",
+    "fixture_url": "https://sscnapoli.it/en/stagione/calendario/serie-a%3A%3AFootball_Match%3A%3A53fffff2c8374499a362c8feee55b4cd",
+    "league_calendar_url": "https://en.legaseriea.it/serie-a/fixtures-results",
+    "official_callup_count": 19
+  },
+  "comparison": {
+    "provider_squad_player_count": 31,
+    "provider_players_with_injury_object": 5,
+    "provider_injury_status_counts": {
+      "out": 5
+    },
+    "provider_players_without_injury_object": 26,
+    "provider_suspension_entries": 0,
+    "official_callup_names_matched_to_provider_roster": 19,
+    "official_callup_players_with_injury_object": 0,
+    "official_callup_players_without_injury_object": 19,
+    "provider_injury_object_players_absent_from_official_callup": 5,
+    "provider_no_injury_object_players_absent_from_official_callup": 7,
+    "raw_manifest_hash_verified": true,
+    "archive_hash_matches_retained_audit": true
+  },
+  "interpretation": {
+    "official_callup_is_matchday_squad_selection": true,
+    "official_callup_confirms_starting_xi": false,
+    "absence_from_callup_proves_injury": false,
+    "null_injury_means_confirmed_fit": false,
+    "positive_injury_records_directionally_corroborated_by_callup_absence": true,
+    "suspension_completeness_independently_verified": false,
+    "source_independence_established": false
+  },
+  "decision": {
+    "layer8_status": "INCOMPLETE",
+    "this_fixture_positive_prematch_corroboration": true,
+    "canonical_ingestion": false,
+    "feature_activation": false,
+    "player_impact_score_enabled": false,
+    "training_enabled": false,
+    "prediction_enabled": false,
+    "model_weights_changed": false
+  },
+  "privacy_boundary": {
+    "player_names_emitted": false,
+    "player_ids_emitted": false,
+    "injury_descriptions_emitted": false
+  }
+}
