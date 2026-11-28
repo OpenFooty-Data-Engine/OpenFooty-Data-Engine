@@ -47,7 +47,7 @@ The app's readiness adapter is fail-closed and does not calculate scores, popula
 
 **Status:** adjacent snapshots now show changes, but this is not yet a reliable player-availability feature.
 
-The 27–28 November DataSportsAPI snapshots covered the same 14 sampled teams and all 28 raw squad hashes verified. Across 403 matched player records, 18 injury objects changed (two added, three cleared, 13 updated); one suspension record changed. The player count rose from 403 to 404, with one addition and no removals. The newer snapshot had 33 injury objects and 371 players with no injury object (unknown/not reported). Six of 14 linked squad rows were captured before kickoff; eight were at/after kickoff. [PR #895](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/895) adds the reproducible aggregate-only comparison. FPL's adjacent snapshot audit separately matched 674/674 player records and recorded 77 records with tracked-field changes.
+The 27–28 November DataSportsAPI snapshots covered the same 14 sampled teams and all 28 raw squad hashes verified. Across 403 matched player records, 18 injury objects changed (two added, three cleared, 13 updated); one suspension record changed. The player count rose from 403 to 404, with one addition and no removals. The newer snapshot had 33 injury objects and 371 players with no injury object (unknown/not reported). Six of 14 linked squad rows were captured before kickoff; eight were at/after kickoff. [PR #896](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/896) adds the reproducible aggregate-only comparison. FPL's adjacent snapshot audit separately matched 674/674 player records and recorded 77 records with tracked-field changes.
 
 **Next action:** continue natural snapshots, expand team/competition sampling, measure timestamp freshness and compare selected pre-kickoff records with official club/league announcements. Keep injury, suspension, predicted lineup, confirmed XI, bench and squad registration as separate evidence types. A missing injury object or empty suspension list means unknown/not reported, not available. No player-impact score is authorized by these snapshots alone.
 
@@ -99,8 +99,18 @@ No model-weight change, partial standard prediction, silent imputation or automa
 
 ## Superseding independent-work update — 28 November 2026, 15:20 UTC
 
-- Engine PR [#894](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/894) merged the Layer 7 provider-native metric semantics inventory and offline replay tooling. CI passed 1,125 tests, Ruff and the offline API qualification job.
+- Engine PR [#894](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/894) merged the Layer 7 provider-native metric semantics inventory and offline replay tooling. Its final successful Tests and API provider technical trial runs completed; the test job passed.
 - Engine PR [#895](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/895) merged the Layer 8 adjacent DataSportsAPI squad comparison. CI passed 1,125 tests, Ruff and the offline API qualification job after a test-discovered missing timezone import was fixed.
 - The 27–28 November squad comparison remains evidence-only: 18 injury object changes, one suspension change, and eight of the newer snapshot's 14 linked squad rows captured at/after kickoff.
 - Neither PR uses the natural Layer 4 fixture collection, issues provider requests, writes canonical data or activates a prediction feature.
 - Priority 1 remains the next natural Layer 4 acceptance. Priority 2 remains the app's live selected-fixture acceptance after that artifact exists. The app readiness panel still fails closed pending explicit freshness policy and complete feature evidence.
+
+
+## Superseding independent-work update — 28 November 2026, 15:23 UTC
+
+- Corrected the Layer 8 PR reference to [#896](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/896); the earlier #895 reference was incorrect.
+- Layer 7 PR #894 merge commit: `984f0216a9b1efde9230e39b8a615a94d009761a`. Final successful Tests run: [#46158470012](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/46158470012); API provider technical trial: [#46158470039](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/46158470039).
+- Layer 8 PR #896 merge commit: `667836eb114c6557dacb8425adbb657a17920afb`. Final successful Tests run: [#46158979458](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/46158979458); API provider technical trial: [#46158979466](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/46158979466).
+- The retained Layer 8 artifacts were re-opened and raw squad manifest hashes independently rechecked: 14/14 in each snapshot. The comparator totals reproduce: 403 matched player records, one added, none removed, 18 injury-object transitions and one suspension-record change.
+- The Layer 8 comparison output remains aggregate-only and does not expose player names, IDs or injury descriptions.
+- Both PRs are engine-only evidence tooling; no provider calls, canonical promotion, model activation, prediction, training or model-weight change occurred.
