@@ -5,21 +5,6 @@ on:
     branches:
       - main
     types: [opened, synchronize, reopened]
-  workflow_dispatch:
-    inputs:
-      match_date:
-        description: First calendar date to inspect (YYYY-MM-DD)
-        required: false
-        type: string
-      date_count:
-        description: Consecutive dates to inspect (maximum 3; up to 63 API Ninjas requests)
-        required: true
-        default: "3"
-        type: choice
-        options:
-          - "1"
-          - "2"
-          - "3"
 
 permissions:
   contents: read
@@ -39,21 +24,3 @@ jobs:
         run: pytest -q tests/test_provider_api_trials.py
       - name: Compile provider client and qualification runner
         run: python -m compileall -q src/openfooty/provider_api_trials.py scripts/qualify_api_trials.py
-      - name: Run bounded API Ninjas multi-date trial
-        if: github.event_name == 'workflow_dispatch'
-        env:
-          API_NINJAS_API_KEY: ${{ secrets.API_NINJAS_API_KEY }}
-        run: |
-          args=(--providers api_ninjas --date-count "${{ inputs.date_count }}")
-          if [ -n "${{ inputs.match_date }}" ]; then
-            args+=(--date "${{ inputs.match_date }}")
-          fi
-          python scripts/qualify_api_trials.py "${args[@]}"
-      - name: Upload sanitized qualification report
-        if: always() && github.event_name == 'workflow_dispatch'
-        uses: actions/upload-artifact@v4
-        with:
-          name: api-ninjas-multidate-trial-${{ github.run_id }}
-          path: diagnostics/api_provider_trial.json
-          if-no-files-found: ignore
-          retention-days: 30
