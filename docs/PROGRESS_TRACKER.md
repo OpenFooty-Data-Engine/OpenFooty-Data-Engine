@@ -1,3 +1,9 @@
+## 28 November 2026 — CI repair applied to Layer 4 evidence PR
+
+- PR [#856](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/856) merged successfully after all GitHub Actions and Buildkite checks passed.
+- API provider pull-request qualification is now offline-only; the bounded API Ninjas live probe and artifact upload are isolated in a manual workflow.
+- Revalidation of this report PR is being triggered against the updated base. No fixture evidence or conclusions changed.
+
 ## 28 November 2026 — lifecycle-aware fixture counts and Saudi schedule check
 
 - The 480 future identity/time-valid observations include 10 provider-marked postponed rows: nine Saudi Pro League and one Scottish Premiership. Active scheduled subset is 470.
