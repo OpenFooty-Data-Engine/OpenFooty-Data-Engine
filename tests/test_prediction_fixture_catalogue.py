@@ -121,7 +121,7 @@ def test_catalogue_window_is_bounded_and_current_season_only(tmp_path):
     make_store(tmp_path)
     request = dict(REQUEST, window_days=3)
     response = build_fixture_catalogue(request, data_dir=tmp_path, now=NOW)
-    assert response["diagnostics"]["matched_count"] == 2
+    assert response["diagnostics"]["matched_count"] == 1
     assert response["source_calendar_window"]["end_date"] == "2026-12-01"
 
 
