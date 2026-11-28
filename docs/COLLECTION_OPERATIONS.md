@@ -22,9 +22,10 @@ GitHub Actions workflow: `.github/workflows/collect-football-data.yml`
 - Performs a shallow public Git clone; no sports API key or GitHub API token is required.
 - Retries transient Git transport/process failures up to three total attempts per Git command, with bounded 1- and 2-second delays; permanent validation/parser failures are not retried.
 - Uses a shared concurrency group so scheduled and manually triggered runs do not overlap. OpenLigaDB retrieval is currently disabled by the source-control switch; its historical cache and observations remain available but no new requests should be made.
-- Writes normalized CSV files under `data/processed/`.
-- Derives provisional standings and team-performance snapshots from completed results.
-- Uploads the normalized CSV files and `collection_audit.json` as a workflow artifact retained for 90 days.
+- Collects OpenFootball payloads and normalized observations into source-specific quarantine; the collector itself does not write canonical CSV datasets.
+- After successful collection, runs the explicit raw-hash, source-identity, batch-integrity and natural-key-checked promotion command to publish canonical competitions, seasons, teams, fixtures and results under `data/processed/`.
+- Ensures `results.csv` and `match_statistics.csv` exist as schema-only files when a source has no observations for those datasets; empty files do not represent imputed statistics.
+- Uploads canonical CSV datasets, the promotion decision report, retained quarantine evidence and run diagnostics as a workflow artifact retained for 90 days.
 - Runs an integrity audit for expected fixture counts, duplicate identifiers, fixture/team/result relationships, derived-stat consistency, required provenance, and timezone preservation. The collector exits unsuccessfully when audit errors are detected.
 - The freshness audit reports the latest completed-result date and past-dated fixtures without results per competition. It emits a warning when the latest result is more than 21 days old; this warning does not fail collection, but it prevents source promotion to `validated` or `active` without review.
 - Uses a concurrency group so scheduled and manually triggered runs do not overlap. The daily natural schedule remains 22:40 UTC / 01:40 EAT; the ESPN quarantine workflow has its own 20:30 UTC / 23:30 EAT schedule.
