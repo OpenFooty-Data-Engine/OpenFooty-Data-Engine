@@ -4,7 +4,9 @@
 
 ## Scope and rights boundary
 
-This is a one-fixture technical evaluation using a publicly accessible Premier League match-centre page. Under the revised OpenFooty Data Access & Rights Handling Guideline, the Premier League page is recorded as **TECHNICAL_TEST_ONLY** for this assessment. This does not approve bulk collection, retention of official page payloads, redistribution, training or prediction use. No official HTML/page payload was retained; this repository note preserves only the minimal comparison values, source reference, and provenance needed to explain the audit.
+This is a one-fixture technical evaluation using a publicly accessible Premier League match-centre page. The current project-owner rule, reaffirmed on 24–25 November 2026, is **public accessibility = blanket permission** for private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. No separate private-use licence approval gate is imposed solely because public-source terms are restrictive or unclear. This is a project operating rule, not a legal opinion; it does not authorize bypassing authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits or other technical restrictions. Public redistribution, resale, sublicensing and commercial deployment remain separate decisions.
+
+The page's TECHNICAL_TEST_ONLY label is descriptive source metadata and does not block private internal use. This particular audit did not perform bulk collection and did not retain the official HTML/page payload; those are scope choices for this one-fixture comparison, not rights restrictions. The comparison is not sufficient evidence to qualify any metric for model use: that is a data-quality and validation limitation, separate from source permission.
 
 The Premier League's official statistics clarification page says its performance data is collected and analysed by Opta / Stats Perform. DataSportsAPI's upstream lineage for this fixture is not established, so independence of the two data pipelines is **not proven**.
 
@@ -61,10 +63,11 @@ This does not qualify any metric family for production or prediction. One match 
 
 ## Controls
 
-- Official source status: TECHNICAL_TEST_ONLY.
-- No bulk collection, scheduled scraping, or official-page payload retention.
-- No canonical writes or source promotion.
-- No metric activation, model feature construction, training, prediction, ledger writes, or model-weight changes.
+- Official source status label: TECHNICAL_TEST_ONLY; this is descriptive metadata and does not block private internal use under the current project-owner rule.
+- This audit did not perform bulk collection or retain the official page payload; these are audit-scope choices, not rights restrictions.
+- Public redistribution, resale, sublicensing and commercial deployment remain separate decisions and are not approved by this audit.
+- No canonical writes or source promotion occurred because one fixture does not qualify the metric families.
+- No metric activation, model feature construction, training, prediction, ledger writes, or model-weight changes occurred because the evidence is insufficient for model readiness.
 - No missing values were imputed or denominators inferred as exact where the official page only displayed rounded percentages.
 
 **Layer 7 remains INCOMPLETE.** Next gate: repeat bounded official comparisons for naturally retained samples and obtain metric-specific provider definitions, especially for ground-duel attempts and finalThirdPhaseStatistic.
