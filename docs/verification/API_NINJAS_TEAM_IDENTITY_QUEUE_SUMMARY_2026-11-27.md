@@ -34,3 +34,8 @@ A single exact candidate is only a manual-review lead, not a resolved identity. 
 ## Publication status
 
 The workflow successfully built the 238-team queue and rendered the Markdown report. Its commit step encountered concurrent pushes to the same branch and was rejected as non-fast-forward. A follow-up run is awaiting workflow approval. This committed record is deliberately summary-only; it does not pretend that the row-level JSON has been published.
+
+
+## CI workflow split
+
+PR qualification now validates the committed queue offline. Artifact download, regeneration and upload are isolated in the workflow_dispatch-only workflow. The separation follows the CI repair merged in [PR #856](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/856); no identity candidate or canonical mapping was changed.
