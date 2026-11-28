@@ -1,3 +1,11 @@
+## 28 November 2026 — GOAL API Ligue 2 bounded trial harness
+
+- Added a manual, quarantine-only technical trial for the GOAL API Ligue 2 candidate.
+- The trial resolves Ligue 2 by exact competition name and France country, then queries a bounded 7/10/14-day UTC date window.
+- It preserves raw response bodies/hashes and provider-native IDs, validates UTC kickoff/date consistency and status, and stops on 401/403/429 or local request cap without retry.
+- The Actions workflow requires the repository secret GOAL_API_KEY. If it is absent, the script emits SKIPPED_MISSING_API_KEY and makes zero requests.
+- No live provider requests have been made; GitHub secret presence has not been inspected; the 20-competition scope remains unqualified. No canonical ingestion, provider promotion, independent-corroboration credit or prediction use.
+
 ## 28 November 2026 — GOAL API discovered for Layer 4 source gap
 
 - GOAL API is recorded as a technical candidate, not a qualified provider.
