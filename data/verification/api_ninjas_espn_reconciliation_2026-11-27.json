@@ -44,6 +44,8 @@
     "canonical_fixture_mappings_created": false,
     "canonical_ingestion": false,
     "prediction_use_enabled": false,
-    "daily_90_target_met": false
+    "minimum_daily_fixture_threshold": null,
+    "target_competition_count": 20,
+    "coverage_rule": "Collect whatever upcoming fixtures are available across the 20 registered competitions; no minimum per day."
   }
 }
