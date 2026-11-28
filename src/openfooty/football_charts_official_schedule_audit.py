@@ -326,11 +326,12 @@ def audit_official_schedule(
         ],
         "comparisons": comparisons,
         "time_semantics": {
-            "api_openapi_explicitly_documents_timezone": False,
+            "api_openapi_explicitly_documents_timezone": True,
             "interpretation": "UTC",
             "basis": [
-                "The same publisher's pinned 2026.10 historical dataset card declares match_date and time as UTC and adds kickoff_utc.",
-                "All matched fixtures in this 44-row official sample have exact kickoff-instant agreement when the API time field is interpreted as UTC.",
+                "The current Football Charts developer page and OpenAPI description state that API dates and times are UTC.",
+                "The same publisher's pinned 2026.10 historical dataset card independently declares match_date and time as UTC and adds kickoff_utc.",
+                "All matched fixtures in this bounded official sample have exact kickoff-instant agreement when the API time field is interpreted as UTC.",
             ],
             "sample_status": (
                 "SAMPLE_CONFIRMED_UTC"
@@ -352,7 +353,7 @@ def audit_official_schedule(
         "limitations": [
             "This is a bounded five-competition schedule sample, not a full competition-season completeness audit.",
             "The three unmatched official fixtures are not assumed cancelled or rescheduled; they are source omissions in this snapshot.",
-            "The API OpenAPI schema does not explicitly define the timezone; UTC is supported by the same publisher's 2026.10 data card and the 44/44 matched sample.",
+            "The API-wide UTC contract is documented, but the scheduled endpoint row schema does not carry an explicit offset; the derived UTC field remains distinguishable from a provider-native kickoff_utc.",
             "Football Charts model_predictions fields are counted only as present and are never copied into comparison records or used as labels.",
             "Cross-source schedule agreement does not prove upstream data lineage or final-score accuracy.",
             "The API free tier is personal/research only; this candidate is not approved for public-app use.",

@@ -25,13 +25,14 @@ The catalogue does not contain UEFA Champions League, UEFA Europa League, UEFA C
 
 - Per-competition response status, fixture count, status counts, source calendar-date range and counts in the next seven and 30 source-calendar dates.
 - The aggregate seven-date fixture pool and a separate strict daily-volume check: peak fixtures per source-calendar date, dates meeting 90/day, and whether all seven dates reach 90. A 90-fixture seven-day pool is never treated as 90 fixtures per day.
-- Duplicate source fixture keys, missing team/date/time/status fields, and whether `kickoff_utc` is present.
+- Duplicate source fixture keys, missing team/date/time/status fields, provider-native `kickoff_utc` presence, and a separate normalized `kickoff_utc_derived_from_documented_contract` count.
 - Presence of provider `model_predictions` without copying or using their values.
 - Raw response byte size, SHA-256, HTTP status, ETag, Last-Modified, Date and Retry-After headers.
 
 ## Strict boundaries
 
-- The fixture payload supplies `match_date` and `time` but no verified timezone or `kickoff_utc`. The probe retains source values and performs no UTC conversion. Official schedule reconciliation is required before canonical fixture use.
+- The Football Charts developer page and OpenAPI description document that API dates and times are UTC. The scheduled fixture row still has no explicit offset and may not include a provider-native `kickoff_utc`; the probe therefore preserves raw `match_date`/`time` and separately derives `kickoff_utc_derived_from_documented_contract` under that published UTC contract.
+- Missing or malformed dates/times produce no derived kickoff. The derived field is never mislabeled as provider-native. Official schedule reconciliation across competitions and date boundaries is still required before canonical fixture use.
 - The source's provider model probabilities are never imported into OpenFooty's model features.
 - The free tier is personal/research only; it is not approved for a public app/site/bot/channel. A public deployment would require a separately qualified source or the provider's commercial plan.
 - No player data or free per-match xG/shots/passes/possession/cards are provided.
@@ -41,4 +42,4 @@ The catalogue does not contain UEFA Champions League, UEFA Europa League, UEFA C
 
 ## Qualification
 
-The source remains `QUARANTINE_ONLY`. It can be considered for secondary fixture discovery only after seven-day coverage, lifecycle, duplicate, identity and official kickoff-time reconciliation pass. If timezone semantics cannot be verified or the fixture pool is insufficient, replace it rather than infer missing values.
+The source remains `QUARANTINE_ONLY`. The UTC semantics are documented and a bounded official sample supports the interpretation, but full cross-competition/date-boundary, lifecycle, duplicate and identity qualification is still open. It can be considered for secondary fixture discovery only after those checks pass. Never infer missing or malformed time values.

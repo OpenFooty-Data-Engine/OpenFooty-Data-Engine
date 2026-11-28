@@ -109,6 +109,7 @@ def test_official_schedule_audit_matches_aliases_and_excludes_provider_predictio
     assert report["summary"]["missing_fixtures"] == 1
     assert report["summary"]["matched_kickoff_instants"] == 2
     assert report["summary"]["kickoff_mismatches"] == 0
+    assert report["time_semantics"]["api_openapi_explicitly_documents_timezone"] is True
     assert report["time_semantics"]["sample_status"] == "SAMPLE_CONFIRMED_UTC"
     assert report["football_charts_probe"]["provider_model_prediction_rows_excluded"] == 1
     assert all(not row["provider_model_predictions_used"] for row in report["comparisons"])
