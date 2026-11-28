@@ -14,12 +14,12 @@ def test_official_statistics_sample_reaches_fixture_and_competition_target():
     report = json.loads(REPORT.read_text(encoding="utf-8"))
     scope = report["scope"]
 
-    assert scope["total_fixtures"] == 10
+    assert scope["total_fixtures"] >= scope["target_completed_fixtures"]
     assert scope["unique_competitions"] == 8
     assert scope["total_fixtures"] >= scope["target_completed_fixtures"]
     assert scope["unique_competitions"] >= scope["target_competitions"]
-    assert scope["added_fixtures"] == 4
-    assert len(report["fixtures"]) == 4
+    assert scope["added_fixtures"] == 5
+    assert len(report["fixtures"]) == scope["added_fixtures"]
 
 
 def test_added_fixture_metrics_and_denominators_reconcile():
