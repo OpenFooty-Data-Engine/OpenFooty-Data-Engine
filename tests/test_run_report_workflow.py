@@ -19,3 +19,19 @@ def test_durable_report_publication_uses_values_from_current_step_process():
     assert "run report ID does not match GitHub run ID" in publication_step
     assert 'cp "publication/$report_dir/run_$report_id.json"' in publication_step
     assert 'cp "publication/$report_dir/run_$report_id.md"' in publication_step
+
+
+
+def test_openfootball_promotion_runs_after_quarantine_collection_and_is_reported():
+    workflow = WORKFLOW.read_text(encoding="utf-8")
+    collect = workflow.index("      - name: Collect configured OpenFootball competitions")
+    promote = workflow.index(
+        "      - name: Promote integrity-validated OpenFootball observations to canonical datasets"
+    )
+    compare = workflow.index("      - name: Compare retained OpenFootball fixture snapshot")
+    assert collect < promote < compare
+    promotion_step = workflow[promote:compare]
+    assert "steps.collect_openfootball.outcome == 'success'" in promotion_step
+    assert "openfooty promote-staged-openfootball" in promotion_step
+    assert "openfootball_promotion_report.json" in promotion_step
+    assert "OPENFOOTBALL_PROMOTION_OUTCOME: ${{ steps.promote_openfootball.outcome }}" in workflow

@@ -243,6 +243,7 @@ def test_cli_run_report_omits_evidence_for_disabled_source(tmp_path):
         "JOB_STATUS": "success",
         "OPENFOOTBALL_ENABLED": "true",
         "OPENFOOTBALL_OUTCOME": "success",
+        "OPENFOOTBALL_PROMOTION_OUTCOME": "skipped",
         "OPENLIGADB_ENABLED": "false",
         "OPENLIGADB_OUTCOME": "skipped",
         "COVERAGE_OUTCOME": "success",
@@ -278,6 +279,11 @@ def test_cli_run_report_writes_manifest_and_markdown(tmp_path):
         "endpoint_calls_failed": 0,
         "records_observed": 90,
     }), encoding="utf-8")
+    for name in (
+        "openfootball_promotion_report.json", "fixtures.csv", "teams.csv",
+        "results.csv", "match_statistics.csv",
+    ):
+        (data_dir / name).write_text("evidence\\n", encoding="utf-8")
     output = tmp_path / "reports"
     env = os.environ.copy()
     env.update({
@@ -290,6 +296,7 @@ def test_cli_run_report_writes_manifest_and_markdown(tmp_path):
         "JOB_STATUS": "success",
         "OPENFOOTBALL_ENABLED": "true",
         "OPENFOOTBALL_OUTCOME": "success",
+        "OPENFOOTBALL_PROMOTION_OUTCOME": "success",
         "OPENLIGADB_ENABLED": "true",
         "OPENLIGADB_OUTCOME": "success",
         "COVERAGE_OUTCOME": "success",
@@ -302,6 +309,14 @@ def test_cli_run_report_writes_manifest_and_markdown(tmp_path):
     assert result.returncode == 0, result.stderr
     manifest = json.loads((output / "run_local.json").read_text(encoding="utf-8"))
     assert manifest["status"] == "SUCCEEDED"
+    promotion = next(
+        item for item in manifest["steps"]
+        if item["step_id"] == "openfootball_canonical_promotion"
+    )
+    assert promotion["status"] == "SUCCESS"
+    evidence_paths = {item["path"] for item in manifest["evidence"]}
+    assert "fixtures.csv" in evidence_paths
+    assert "match_statistics.csv" in evidence_paths
     by_id = {item["source_id"]: item for item in manifest["sources"]}
     assert by_id["openfootball"]["activity_permissions"]["prediction"] is True
     assert by_id["openligadb"]["activity_permissions"]["prediction"] is True

@@ -76,6 +76,12 @@ jobs:
         if: steps.openfootball_gate.outputs.enabled == 'true'
         run: openfooty collect-openfootball
         id: collect_openfootball
+      - name: Promote integrity-validated OpenFootball observations to canonical datasets
+        id: promote_openfootball
+        if: steps.openfootball_gate.outputs.enabled == 'true' && steps.collect_openfootball.outcome == 'success'
+        run: |
+          set -o pipefail
+          openfooty promote-staged-openfootball | tee data/processed/openfootball_promotion_report.json
       - name: Compare retained OpenFootball fixture snapshot
         id: openfootball_diff
         if: steps.openfootball_gate.outputs.enabled == 'true' && steps.collect_openfootball.outcome == 'success'
@@ -120,6 +126,7 @@ jobs:
           OPENFOOTBALL_ENABLED: ${{ steps.openfootball_gate.outputs.enabled }}
           OPENFOOTBALL_OUTCOME: ${{ steps.collect_openfootball.outcome }}
           OPENFOOTBALL_DIFF_OUTCOME: ${{ steps.openfootball_diff.outcome }}
+          OPENFOOTBALL_PROMOTION_OUTCOME: ${{ steps.promote_openfootball.outcome }}
           OPENLIGADB_ENABLED: ${{ steps.openligadb_gate.outputs.enabled }}
           OPENLIGADB_OUTCOME: ${{ steps.collect_openligadb.outcome }}
           COVERAGE_OUTCOME: ${{ steps.coverage_report.outcome }}
