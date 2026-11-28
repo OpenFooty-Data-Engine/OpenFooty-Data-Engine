@@ -13,7 +13,7 @@
 
 ## Priority 1 — Verify lifecycle-aware fixture collection on the next natural run
 
-**Status:** implementation merged; post-merge natural-run verification pending.
+**Status:** implementation merged; next natural run is scheduled for 29 November 2026 at 01:40 EAT (22:40 UTC on 28 November). Post-merge natural-run verification is still pending.
 
 The 28 November Layer 4 capture (run [46106135919](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/46106135919), artifact `15247049886`) predates the lifecycle-aware reconciliation merge (PR #857). It recorded 480 identity/time-valid future observations, of which 470 were classified active scheduled and 10 postponed; after excluding postponed rows, 393 active identity groups remained. The report also records 72 exact cross-provider groups, two kickoff conflicts subsequently adjudicated against the official Lega B calendar, 319 source-only groups and zero ambiguous duplicate groups.
 
@@ -31,7 +31,7 @@ The 28 November report found 137 manual-review team-name candidate pairs across 
 
 ## Priority 2 — Complete the live fixture catalogue acceptance path
 
-**Status:** versioned catalogue and selected-fixture response workflows exist; app-side panel is read-only; live credential-gated smoke test and data-quality activation remain open.
+**Status:** versioned catalogue and selected-fixture response workflows exist; app-side selected-fixture panel now displays the strict component readiness report (app PRs #616 and #617 merged). Live credential-gated smoke test and data-quality activation remain open.
 
 The engine exposes:
 - `openfooty-fixture-catalogue-v1` for stored current-season fixture candidates.
@@ -41,7 +41,7 @@ Both workflows read the latest successful canonical CSV artifact, enforce a maxi
 
 **Next action:** after `OPENFOOTY_GITHUB_TOKEN` is configured in Streamlit Secrets (never pasted into chat), run the app's catalogue search and selected-fixture inspection. Verify request correlation, exact artifact/run identity, snapshot age, row-level provenance, lifecycle, kickoff UTC and response validation. A candidate returning `DATA_AVAILABLE` is not automatically prediction-ready.
 
-Then add cross-repository acceptance coverage for stale artifacts, duplicate/ambiguous fixture identities, unknown lifecycle, invalid UTC, missing required features, source conflicts and blocked readiness. Do not replace the existing fixture selector or enable model execution until these tests and the full readiness gate pass.
+The app's readiness adapter is fail-closed and does not calculate scores, populate model inputs, call the model or write the ledger. Missing freshness policy, availability impact score, approved home/away score and tactical evidence remain blockers. Next, after natural collection publishes a usable artifact, inspect a real stored fixture end-to-end and verify request correlation, artifact identity, row provenance and the readiness report. Add cross-repository acceptance for stale artifacts, duplicate/ambiguous identities, unknown lifecycle, invalid UTC, missing features and conflicts. Do not enable model execution until every agreed component is validated.
 
 ## Priority 3 — Deepen player-availability evidence (Layer 8)
 
@@ -57,7 +57,7 @@ The 27–28 November DataSportsAPI snapshots covered the same 14 sampled teams. 
 
 Next, validate field definitions, units, periods, home/away scope and ratio denominators. Preserve conflicts. Keep xG excluded where methodology is not proven equivalent. Do not promote the provider or activate model features solely because the sample-size gate is met.
 
-**Layer 6:** continue official standings comparisons with matching competition, season, row scope and as-of time. Resolve existing table conflicts only with compatible, timestamped official evidence. Keep undated or partial official tables explicitly partial.
+**Layer 6:** PR #892 has consolidated the retained 2026/27 standings evidence into a machine-readable index and Markdown report. Same-date evidence remains 42/42 exact (date-level, not same-instant); a separate undated expansion is 49/52 exact with three unresolved LaLiga Hypermotion conflicts. The other comparisons remain separately denominated because their temporal and field scopes differ. Layer 6 remains partial; continue with timestamp-compatible official tables, tie-break rules, deductions and postponed-match semantics.
 
 ## Priority 5 — Maintain source coverage and provenance without duplicating collection
 
@@ -87,3 +87,13 @@ No model-weight change, partial standard prediction, silent imputation or automa
 - [28 Nov DataSportsAPI official statistics audit](verification/DATASPORTSAPI_OFFICIAL_STATISTICS_CONSOLIDATED_2026-11-28.md)
 - [Fixture catalogue v1](PREDICTION_FIXTURE_CATALOGUE_V1.md)
 - [Prediction model trigger integration](PREDICTION_MODEL_TRIGGER_INTEGRATION.md)
+
+
+## Superseding execution update — 28 November 2026, 15:00 UTC
+
+- App PR [#616](https://github.com/OpenFooty-Data-Engine/football-prediction-app/pull/616) merged the read-only v1 readiness assessment. Its CI passed 1,149 tests and app smoke checks.
+- App PR [#617](https://github.com/OpenFooty-Data-Engine/football-prediction-app/pull/617) merged the selected-fixture panel wiring. It displays the readiness report from the exact engine response and preflight request ID; prediction execution and ledger writes remain disabled. Live fixture acceptance awaits the next natural engine artifact.
+- Engine PR [#892](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/892) merged the Layer 6 evidence consolidation. Layer 6 remains partial; the report does not combine overlapping comparison denominators or resolve undated conflicts.
+- Layer 7 sample-size gate is met at 10 fixtures/eight competitions, but metric-definition and upstream-lineage qualification remain open.
+- Layer 8 has adjacent FPL and DataSportsAPI snapshots, but no validated player-impact score or full-team availability coverage.
+- No manual natural collector dispatch, provider calls for these documentation/adapter changes, canonical promotion, model activation, prediction, training or weight change occurred.
