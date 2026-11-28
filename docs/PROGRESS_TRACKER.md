@@ -1,3 +1,10 @@
+## 28 November 2026 — lifecycle-aware fixture reconciliation
+
+- Evidence from the 28 November free-tier capture shows 480 future identity/time-valid observations, of which 470 are active scheduled and 10 are provider-marked postponed (nine Saudi Pro League, one Scottish Premiership).
+- Active-only matching yields 393 identity groups: 72 exact cross-provider matches, two kickoff conflicts, 319 source-only groups and zero ambiguous duplicate groups. The all-observation group count (403) remains separately visible.
+- This change preserves every raw provider lifecycle value and row-level provenance, but only recognized active scheduled states enter the upcoming-fixture matching catalogue. Postponed, cancelled, abandoned, suspended, live, completed and unknown states are held; unknown states fail closed.
+- Implementation proposal: PR [#855](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/855). Supporting official schedule and lifecycle evidence: PR [#854](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/854).
+
 ## 27 November 2026 — Football Charts / ESPN candidate reconciliation
 
 - PR [#849](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/849) merged to `main` as `9a283599b28378af6f9631be793e4a594c78b25d`. The durable report is [Football Charts–ESPN reconciliation](FOOTBALL_CHARTS_ESPN_RECONCILIATION_2026-11-26.md), with machine-readable evidence at `data/verification/football_charts_espn_candidate_reconciliation_2026-11-26.json`.
