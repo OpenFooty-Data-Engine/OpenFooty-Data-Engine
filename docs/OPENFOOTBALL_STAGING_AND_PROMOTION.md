@@ -19,7 +19,7 @@ matching or inference is performed.
 
 ## Promotion boundary
 
-`promote-staged-openfootball` is a separate operation. Before any canonical write,
+`promote-staged-openfootball` is a separate operation from retrieval. The scheduled and manually dispatched **Collect Football Data** workflow invokes it only after the OpenFootball collector succeeds. Before any canonical write,
 it verifies every raw payload hash, validates the source mapping and staged status,
 checks the complete batch's record integrity and natural keys, and refuses
 conflicting natural keys rather than silently overwriting them.
@@ -29,6 +29,8 @@ permission for private internal canonical ingestion. Legacy activity-permission
 flags and lifecycle labels do not veto that private use. The source-control layer
 also retains global/source ON/OFF switches for new network retrieval; an OFF
 switch does not erase or block offline use of already-retained observations.
+
+The workflow captures the promotion decision in `data/processed/openfootball_promotion_report.json` and publishes the canonical CSV snapshot in the run artifact. The read-only fixture catalogue selects only a fresh successful run and independently validates non-empty `fixtures.csv` and `teams.csv` before serving candidates. The prediction-data adapter also requires `results.csv` and `match_statistics.csv`; when a source has no rows for either dataset, promotion preserves any existing rows or creates a header-only schema file. A header-only file represents no observations, not zero-valued match data.
 
 A successful promotion is not a prediction-readiness decision. Every row must
 still pass the applicable identity, competition/season, score, kickoff, chronology,
