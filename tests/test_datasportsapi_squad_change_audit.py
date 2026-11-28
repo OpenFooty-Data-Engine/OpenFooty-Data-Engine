@@ -69,3 +69,13 @@ def test_rejects_duplicate_team_ids():
     with pytest.raises(ValueError, match="Duplicate team snapshot"):
         audit_snapshots(snapshot("2026-11-27T06:00:00Z", duplicate),
                         snapshot("2026-11-28T06:00:00Z", duplicate))
+
+def test_render_markdown_includes_aggregate_counts_without_player_identifiers():
+    from openfooty.datasportsapi_squad_change_audit import render_markdown
+
+    old = snapshot("2026-11-27T06:00:00Z", [team("10", [player("1")])])
+    new = snapshot("2026-11-28T06:00:00Z", [team("10", [player("1")])])
+    rendered = render_markdown(audit_snapshots(old, new))
+    assert "Player records" in rendered
+    assert "Aggregate-only diagnostics" in rendered
+    assert "Player 1" not in rendered
