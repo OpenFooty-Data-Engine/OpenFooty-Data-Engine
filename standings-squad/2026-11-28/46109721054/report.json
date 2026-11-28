@@ -1,0 +1,4196 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-11-28T04:55:23.128336Z",
+  "provider": "datasportsapi",
+  "target_season": "2026/2027",
+  "status": "COMPLETED",
+  "request_budget": {
+    "max_requests": 40,
+    "rate_gap_seconds": 6.1,
+    "rate_limit_policy": "10 requests/minute maximum; 6.1-second spacing; no retries",
+    "existing_fixture_qualification_local_cap": 45,
+    "feature_snapshot_local_cap": 40,
+    "combined_conservative_daily_budget": 85,
+    "conservative_prior_daily_quota_reference": 100,
+    "current_documented_free_daily_quota": 1000
+  },
+  "source_permission": {
+    "source_id": "datasportsapi",
+    "source_enabled": true,
+    "global_enabled": true,
+    "status": "QUARANTINE_ONLY",
+    "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
+    "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. Source switches gate new network retrieval; quality/readiness gates remain separate. Do not bypass technical access controls. Public redistribution and commercial use remain separate.",
+    "activity_permissions": {
+      "discovery": true,
+      "technical_evaluation": true,
+      "quarantine_retention": true,
+      "collection_retention": true,
+      "canonical_ingestion": true,
+      "analytics": true,
+      "training": true,
+      "evaluation": true,
+      "prediction": true,
+      "redistribution": false,
+      "commercial_use": false
+    },
+    "model_readiness": {
+      "training": false,
+      "prediction": false
+    }
+  },
+  "requests_attempted": 40,
+  "requests_by_endpoint": {
+    "seasons": 13,
+    "standings": 13,
+    "squad": 14
+  },
+  "stop_reason": null,
+  "season_results": [
+    {
+      "competition": "2. Bundesliga",
+      "league_id": "132906",
+      "season_id": "132933",
+      "season_name": "2. Bundesliga 26/27",
+      "status": "CURRENT_SEASON_FOUND"
+    },
+    {
+      "competition": "Bundesliga",
+      "league_id": "195937",
+      "season_id": "236096",
+      "season_name": "Bundesliga 26/27",
+      "status": "CURRENT_SEASON_FOUND"
+    },
+    {
+      "competition": "Championship",
+      "league_id": "168200",
+      "season_id": "168199",
+      "season_name": "Championship 26/27",
+      "status": "CURRENT_SEASON_FOUND"
+    },
+    {
+      "competition": "La Liga",
+      "league_id": "4408",
+      "season_id": "172814",
+      "season_name": "LaLiga 26/27",
+      "status": "CURRENT_SEASON_FOUND"
+    },
+    {
+      "competition": "Ligue 1",
+      "league_id": "195793",
+      "season_id": "200387",
+      "season_name": "Ligue 1 26/27",
+      "status": "CURRENT_SEASON_FOUND"
+    },
+    {
+      "competition": "Premier League",
+      "league_id": "195828",
+      "season_id": "200386",
+      "season_name": "Premier League 26/27",
+      "status": "CURRENT_SEASON_FOUND"
+    },
+    {
+      "competition": "Premiership",
+      "league_id": "130128",
+      "season_id": "130098",
+      "season_name": "Premiership 26/27",
+      "status": "CURRENT_SEASON_FOUND"
+    },
+    {
+      "competition": "Saudi Pro League",
+      "league_id": "195250",
+      "season_id": "195236",
+      "season_name": "Saudi Pro League 26/27",
+      "status": "CURRENT_SEASON_FOUND"
+    },
+    {
+      "competition": "Segunda División",
+      "league_id": "172802",
+      "season_id": "172816",
+      "season_name": "LaLiga 2 26/27",
+      "status": "CURRENT_SEASON_FOUND"
+    },
+    {
+      "competition": "Serie A",
+      "league_id": "195910",
+      "season_id": "219410",
+      "season_name": "Serie A 26/27",
+      "status": "CURRENT_SEASON_FOUND"
+    },
+    {
+      "competition": "Serie B",
+      "league_id": "195923",
+      "season_id": "200388",
+      "season_name": "Serie B 26/27",
+      "status": "CURRENT_SEASON_FOUND"
+    },
+    {
+      "competition": "UEFA Conference League",
+      "league_id": "38322",
+      "season_id": "38339",
+      "season_name": "UEFA Conference League 26/27",
+      "status": "CURRENT_SEASON_FOUND"
+    },
+    {
+      "competition": "UEFA Europa League",
+      "league_id": "43443",
+      "season_id": "43442",
+      "season_name": "UEFA Europa League 26/27",
+      "status": "CURRENT_SEASON_FOUND"
+    }
+  ],
+  "standings_snapshots": [
+    {
+      "competition": "2. Bundesliga",
+      "league_id": "132906",
+      "season_id": "132933",
+      "status": "OBSERVED",
+      "data_items": 1,
+      "standing_rows": 18,
+      "source": "upstream",
+      "overall": null,
+      "group_count": null,
+      "reported_count": 1,
+      "tie_break_rule": null,
+      "score_unit": null
+    },
+    {
+      "competition": "Bundesliga",
+      "league_id": "195937",
+      "season_id": "236096",
+      "status": "OBSERVED",
+      "data_items": 1,
+      "standing_rows": 18,
+      "source": "upstream",
+      "overall": null,
+      "group_count": null,
+      "reported_count": 1,
+      "tie_break_rule": null,
+      "score_unit": null
+    },
+    {
+      "competition": "Championship",
+      "league_id": "168200",
+      "season_id": "168199",
+      "status": "OBSERVED",
+      "data_items": 1,
+      "standing_rows": 24,
+      "source": "upstream",
+      "overall": null,
+      "group_count": null,
+      "reported_count": 1,
+      "tie_break_rule": null,
+      "score_unit": null
+    },
+    {
+      "competition": "La Liga",
+      "league_id": "4408",
+      "season_id": "172814",
+      "status": "OBSERVED",
+      "data_items": 1,
+      "standing_rows": 20,
+      "source": "upstream",
+      "overall": null,
+      "group_count": null,
+      "reported_count": 1,
+      "tie_break_rule": null,
+      "score_unit": null
+    },
+    {
+      "competition": "Ligue 1",
+      "league_id": "195793",
+      "season_id": "200387",
+      "status": "OBSERVED",
+      "data_items": 1,
+      "standing_rows": 18,
+      "source": "upstream",
+      "overall": null,
+      "group_count": null,
+      "reported_count": 1,
+      "tie_break_rule": null,
+      "score_unit": null
+    },
+    {
+      "competition": "Premier League",
+      "league_id": "195828",
+      "season_id": "200386",
+      "status": "OBSERVED",
+      "data_items": 1,
+      "standing_rows": 20,
+      "source": "upstream",
+      "overall": null,
+      "group_count": null,
+      "reported_count": 1,
+      "tie_break_rule": null,
+      "score_unit": null
+    },
+    {
+      "competition": "Premiership",
+      "league_id": "130128",
+      "season_id": "130098",
+      "status": "OBSERVED",
+      "data_items": 1,
+      "standing_rows": 12,
+      "source": "upstream",
+      "overall": null,
+      "group_count": null,
+      "reported_count": 1,
+      "tie_break_rule": null,
+      "score_unit": null
+    },
+    {
+      "competition": "Saudi Pro League",
+      "league_id": "195250",
+      "season_id": "195236",
+      "status": "OBSERVED",
+      "data_items": 1,
+      "standing_rows": 18,
+      "source": "upstream",
+      "overall": null,
+      "group_count": null,
+      "reported_count": 1,
+      "tie_break_rule": null,
+      "score_unit": null
+    },
+    {
+      "competition": "Segunda División",
+      "league_id": "172802",
+      "season_id": "172816",
+      "status": "OBSERVED",
+      "data_items": 1,
+      "standing_rows": 22,
+      "source": "upstream",
+      "overall": null,
+      "group_count": null,
+      "reported_count": 1,
+      "tie_break_rule": null,
+      "score_unit": null
+    },
+    {
+      "competition": "Serie A",
+      "league_id": "195910",
+      "season_id": "219410",
+      "status": "OBSERVED",
+      "data_items": 1,
+      "standing_rows": 20,
+      "source": "upstream",
+      "overall": null,
+      "group_count": null,
+      "reported_count": 1,
+      "tie_break_rule": null,
+      "score_unit": null
+    },
+    {
+      "competition": "Serie B",
+      "league_id": "195923",
+      "season_id": "200388",
+      "status": "OBSERVED",
+      "data_items": 1,
+      "standing_rows": 20,
+      "source": "upstream",
+      "overall": null,
+      "group_count": null,
+      "reported_count": 1,
+      "tie_break_rule": null,
+      "score_unit": null
+    },
+    {
+      "competition": "UEFA Conference League",
+      "league_id": "38322",
+      "season_id": "38339",
+      "status": "OBSERVED",
+      "data_items": 1,
+      "standing_rows": 36,
+      "source": "upstream",
+      "overall": null,
+      "group_count": null,
+      "reported_count": 1,
+      "tie_break_rule": null,
+      "score_unit": null
+    },
+    {
+      "competition": "UEFA Europa League",
+      "league_id": "43443",
+      "season_id": "43442",
+      "status": "OBSERVED",
+      "data_items": 1,
+      "standing_rows": 36,
+      "source": "upstream",
+      "overall": null,
+      "group_count": null,
+      "reported_count": 1,
+      "tie_break_rule": null,
+      "score_unit": null
+    }
+  ],
+  "squad_snapshots": [
+    {
+      "competition": "2. Bundesliga",
+      "provider_team_id": "168263",
+      "provider_name": "1. FC Heidenheim",
+      "canonical_display_name": "1. FC Heidenheim",
+      "event_id": "1221774",
+      "kickoff_utc": "2026-11-27T17:30:00Z",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "status": "OBSERVED",
+      "player_count": 27,
+      "players_with_listed_injury": 3,
+      "players_without_listed_injury": 24,
+      "injury_status_counts": {
+        "out": 3
+      },
+      "suspension_entries": 0,
+      "players": [
+        {
+          "player_id": "675151",
+          "player_name": "Budu Zivzivadze",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "765129",
+          "player_name": "Alessandro Vogt",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "675354",
+          "player_name": "Mikkel Kaufmann",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "675453",
+          "player_name": "Christian Conteh",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "675340",
+          "player_name": "Sirlord Conteh",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "675355",
+          "player_name": "Maximilian Breunig",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "975078",
+          "player_name": "Yannik Wagner",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "675145",
+          "player_name": "Mathias Honsak",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "675338",
+          "player_name": "Jan Schöppner",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "675147",
+          "player_name": "Luca Kerber",
+          "position": "midfielder",
+          "injury": {
+            "description": "Muscle Injury",
+            "status": "out",
+            "since": "2026-11-06",
+            "expectedReturn": "2026-11-30",
+            "updatedAt": "2026-11-15T08:00:53.000Z"
+          },
+          "suspensions": []
+        },
+        {
+          "player_id": "675336",
+          "player_name": "Julian Niehues",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "975079",
+          "player_name": "Marko Zrilic",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "887330",
+          "player_name": "Marcel Costly",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "975080",
+          "player_name": "Paul Hennrich",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "975082",
+          "player_name": "Oualid Mhamdi",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "975083",
+          "player_name": "Leart Paqarada",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "675168",
+          "player_name": "Patrick Mainka",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "975084",
+          "player_name": "Michael Heule",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "675167",
+          "player_name": "Tim Siersleben",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "675136",
+          "player_name": "Jonas Föhrenbach",
+          "position": "defender",
+          "injury": {
+            "description": "Shin Injury",
+            "status": "out",
+            "since": "2026-11-19",
+            "expectedReturn": "2026-12-31",
+            "updatedAt": "2026-11-27T08:02:23.000Z"
+          },
+          "suspensions": []
+        },
+        {
+          "player_id": "675337",
+          "player_name": "Marnon Busch",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "675488",
+          "player_name": "Adam Kölle",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "1427414",
+          "player_name": "Tim Radöhl",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "975085",
+          "player_name": "Frank Feller",
+          "position": "goalkeeper",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "975086",
+          "player_name": "Thomas Dähne",
+          "position": "goalkeeper",
+          "injury": {
+            "description": "Abdominal Injury",
+            "status": "out",
+            "since": "2026-11-19",
+            "expectedReturn": "2026-12-31",
+            "updatedAt": "2026-11-27T08:02:23.000Z"
+          },
+          "suspensions": []
+        },
+        {
+          "player_id": "975087",
+          "player_name": "Paul Tschernuth",
+          "position": "goalkeeper",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "975088",
+          "player_name": "Felix Mark",
+          "position": "goalkeeper",
+          "injury": null,
+          "suspensions": []
+        }
+      ]
+    },
+    {
+      "competition": "Bundesliga",
+      "provider_team_id": "169937",
+      "provider_name": "Borussia M'gladbach",
+      "canonical_display_name": "Borussia Mönchengladbach",
+      "event_id": "236287",
+      "kickoff_utc": "2026-11-27T19:30:00Z",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "status": "OBSERVED",
+      "player_count": 30,
+      "players_with_listed_injury": 5,
+      "players_without_listed_injury": 25,
+      "injury_status_counts": {
+        "dayToDay": 1,
+        "out": 4
+      },
+      "suspension_entries": 0,
+      "players": [
+        {
+          "player_id": "675278",
+          "player_name": "Tim Kleindienst",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "675178",
+          "player_name": "Shuto Machino",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "675022",
+          "player_name": "Nicolas-Gerrit Kühn",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "675507",
+          "player_name": "Isac Lidberg",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "772520",
+          "player_name": "Iaia Manco Danfa",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "675478",
+          "player_name": "Wael Mohya",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "675479",
+          "player_name": "Jens Castrop",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "675477",
+          "player_name": "Hugo Bolin",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "675279",
+          "player_name": "Florian Neuhaus",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "675281",
+          "player_name": "Kevin Stöger",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "675274",
+          "player_name": "Franck Honorat",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "287909",
+          "player_name": "Robin Hack",
+          "position": "midfielder",
+          "injury": {
+            "description": "Muscle Injury",
+            "status": "dayToDay",
+            "since": "2026-11-26",
+            "expectedReturn": "2026-12-11",
+            "updatedAt": "2026-11-28T04:01:04.000Z"
+          },
+          "suspensions": []
+        },
+        {
+          "player_id": "700584",
+          "player_name": "Zento Uno",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "772521",
+          "player_name": "Enzo Leopold",
+          "position": "midfielder",
+          "injury": {
+            "description": "Cruciate Ligament Injury",
+            "status": "out",
+            "since": "2026-09-02",
+            "expectedReturn": "2027-05-31",
+            "updatedAt": "2026-09-09T20:01:12.000Z"
+          },
+          "suspensions": []
+        },
+        {
+          "player_id": "675535",
+          "player_name": "Mathieu Nguefack",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "772522",
+          "player_name": "Fritz Fleck",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "675476",
+          "player_name": "Kevin Diks",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "672945",
+          "player_name": "Ko Itakura",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "675308",
+          "player_name": "Joe Scally",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "675508",
+          "player_name": "Daiki Hashioka",
+          "position": "defender",
+          "injury": {
+            "description": "Muscle Injury",
+            "status": "out",
+            "since": "2026-11-05",
+            "expectedReturn": "2026-12-03",
+            "updatedAt": "2026-11-28T04:00:59.000Z"
+          },
+          "suspensions": []
+        },
+        {
+          "player_id": "675275",
+          "player_name": "Fabio Chiarodia",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "675506",
+          "player_name": "Jan Leszczyński",
+          "position": "defender",
+          "injury": {
+            "description": "Meniscus Injury",
+            "status": "out",
+            "since": "2026-10-16",
+            "expectedReturn": "2026-12-10",
+            "updatedAt": "2026-10-23T16:01:31.000Z"
+          },
+          "suspensions": []
+        },
+        {
+          "player_id": "677073",
+          "player_name": "Yukhym Konoplya",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "675276",
+          "player_name": "Lukas Ullrich",
+          "position": "defender",
+          "injury": {
+            "description": "Broken Collarbone",
+            "status": "out",
+            "since": "2026-11-06",
+            "expectedReturn": "2026-12-10",
+            "updatedAt": "2026-11-14T12:01:07.000Z"
+          },
+          "suspensions": []
+        },
+        {
+          "player_id": "675306",
+          "player_name": "Philipp Sander",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "675536",
+          "player_name": "David Herold",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "675309",
+          "player_name": "Moritz Nicolas",
+          "position": "goalkeeper",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "675394",
+          "player_name": "Daniel Batz",
+          "position": "goalkeeper",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "772519",
+          "player_name": "Jan Olschowsky",
+          "position": "goalkeeper",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "974760",
+          "player_name": "Tobias Sippel",
+          "position": "goalkeeper",
+          "injury": null,
+          "suspensions": []
+        }
+      ]
+    },
+    {
+      "competition": "Championship",
+      "provider_team_id": "201967",
+      "provider_name": "Wolverhampton",
+      "canonical_display_name": "Wolverhampton Wanderers",
+      "event_id": "1221667",
+      "kickoff_utc": "2026-11-28T12:30:00Z",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "status": "OBSERVED",
+      "player_count": 28,
+      "players_with_listed_injury": 1,
+      "players_without_listed_injury": 27,
+      "injury_status_counts": {
+        "out": 1
+      },
+      "suspension_entries": 0,
+      "players": [
+        {
+          "player_id": "280526",
+          "player_name": "Raúl Jiménez",
+          "position": "forward",
+          "injury": {
+            "description": "Knee Injury",
+            "status": "out",
+            "since": "2026-09-19",
+            "expectedReturn": "2027-01-10",
+            "updatedAt": "2026-11-13T08:02:39.000Z"
+          },
+          "suspensions": []
+        },
+        {
+          "player_id": "283758",
+          "player_name": "Bertrand Traoré",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "290605",
+          "player_name": "Mateus Mané",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "290614",
+          "player_name": "Adam Armstrong",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "290619",
+          "player_name": "Enso González",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "294321",
+          "player_name": "Tawanda Chirewa",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "673510",
+          "player_name": "Rafiki Saïd",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "281106",
+          "player_name": "Sean Neave",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "962251",
+          "player_name": "Nathan Fraser",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "290604",
+          "player_name": "Jean-Ricner Bellegarde",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "290601",
+          "player_name": "André",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "290618",
+          "player_name": "Jackson Tchatchoua",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "294322",
+          "player_name": "Fer López",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "294324",
+          "player_name": "Marshall Munetsi",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "290602",
+          "player_name": "Rodrigo Gomes",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "290607",
+          "player_name": "Hugo Bueno",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "674481",
+          "player_name": "Jordan James",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "674646",
+          "player_name": "Boubacar Traoré",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "674797",
+          "player_name": "Tommy Doyle",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "281113",
+          "player_name": "Kieran Trippier",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "290617",
+          "player_name": "Ladislav Krejčí",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "677220",
+          "player_name": "Nasser Djiga",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "672375",
+          "player_name": "Ghislain Konan",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "290611",
+          "player_name": "Yerson Mosquera",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "290613",
+          "player_name": "Toti Gomes",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "290621",
+          "player_name": "José Sá",
+          "position": "goalkeeper",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "962254",
+          "player_name": "João Virgínia",
+          "position": "goalkeeper",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "281112",
+          "player_name": "John Ruddy",
+          "position": "goalkeeper",
+          "injury": null,
+          "suspensions": []
+        }
+      ]
+    },
+    {
+      "competition": "La Liga",
+      "provider_team_id": "4419",
+      "provider_name": "Atlético Madrid",
+      "canonical_display_name": "Atlético de Madrid",
+      "event_id": "237224",
+      "kickoff_utc": "2026-11-28T17:30:00Z",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "status": "OBSERVED",
+      "player_count": 27,
+      "players_with_listed_injury": 2,
+      "players_without_listed_injury": 25,
+      "injury_status_counts": {
+        "out": 2
+      },
+      "suspension_entries": 0,
+      "players": [
+        {
+          "player_id": "4464",
+          "player_name": "Julián Alvarez",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "253049",
+          "player_name": "Ademola Lookman",
+          "position": "forward",
+          "injury": {
+            "description": "Knee Injury",
+            "status": "out",
+            "since": "2026-11-14",
+            "expectedReturn": "2027-01-10",
+            "updatedAt": "2026-11-25T08:02:51.000Z"
+          },
+          "suspensions": []
+        },
+        {
+          "player_id": "295218",
+          "player_name": "Jonathan David",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "4463",
+          "player_name": "Alexander Sørloth",
+          "position": "forward",
+          "injury": {
+            "description": "Muscle Injury",
+            "status": "out",
+            "since": "2026-11-26",
+            "expectedReturn": "2026-12-10",
+            "updatedAt": "2026-11-28T04:00:59.000Z"
+          },
+          "suspensions": []
+        },
+        {
+          "player_id": "674535",
+          "player_name": "Kang-in Lee",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "4459",
+          "player_name": "Giuliano Simeone",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "4462",
+          "player_name": "Alex Baena",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "675349",
+          "player_name": "Alejandro Grimaldo",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "677547",
+          "player_name": "Obed Vargas",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "4478",
+          "player_name": "Pablo Barrios",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "4466",
+          "player_name": "Johnny Cardoso",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "671938",
+          "player_name": "Morten Hjulmand",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "4461",
+          "player_name": "Koke",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "677526",
+          "player_name": "Rodrigo Mendoza",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "889900",
+          "player_name": "Arnau Ortiz",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "889901",
+          "player_name": "Jorge Castillo",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "284042",
+          "player_name": "Cristian Romero",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "4455",
+          "player_name": "Marcos Llorente",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "4456",
+          "player_name": "Marc Pubill",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "4465",
+          "player_name": "Robin Le Normand",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "4457",
+          "player_name": "Dávid Hancko",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "677580",
+          "player_name": "Dani Martinez",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "295237",
+          "player_name": "Javier Gil",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "889903",
+          "player_name": "Romeo Hueso",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "4470",
+          "player_name": "Juan Musso",
+          "position": "goalkeeper",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "4454",
+          "player_name": "Jan Oblak",
+          "position": "goalkeeper",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "889904",
+          "player_name": "Salvi Esquivel",
+          "position": "goalkeeper",
+          "injury": null,
+          "suspensions": []
+        }
+      ]
+    },
+    {
+      "competition": "Ligue 1",
+      "provider_team_id": "17016",
+      "provider_name": "Paris FC",
+      "canonical_display_name": "Paris FC",
+      "event_id": "237667",
+      "kickoff_utc": "2026-11-27T19:45:00Z",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "status": "OBSERVED",
+      "player_count": 25,
+      "players_with_listed_injury": 1,
+      "players_without_listed_injury": 24,
+      "injury_status_counts": {
+        "out": 1
+      },
+      "suspension_entries": 0,
+      "players": [
+        {
+          "player_id": "285455",
+          "player_name": "Lassine Sinayoko",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "674464",
+          "player_name": "Moses Simon",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "674579",
+          "player_name": "Luca Koleosho",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "674587",
+          "player_name": "Jean-Philippe Krasso",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "674638",
+          "player_name": "Pablo Pagis",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "674645",
+          "player_name": "Jonathan Ikoné",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "674689",
+          "player_name": "Omar Sissoko",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "674576",
+          "player_name": "Ilan Kebbal",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "674688",
+          "player_name": "Patrick Zabi",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "674641",
+          "player_name": "Adama Camara",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "674584",
+          "player_name": "Maxime López",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "674616",
+          "player_name": "Rudy Matondo",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "674391",
+          "player_name": "Pierre Lees Melou",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "674578",
+          "player_name": "Vincent Marchetti",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "674644",
+          "player_name": "Samir Chergui",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "674580",
+          "player_name": "Hamari Traoré",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "674640",
+          "player_name": "Moustapha Mbow",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "284166",
+          "player_name": "Diego Coppola",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "672095",
+          "player_name": "Otávio",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "727422",
+          "player_name": "Emmanuel Mbemba",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "674492",
+          "player_name": "Nhoa Sangui",
+          "position": "defender",
+          "injury": {
+            "description": "Thigh Injury",
+            "status": "out",
+            "since": "2026-08-15",
+            "expectedReturn": "2026-11-30",
+            "updatedAt": "2026-11-18T12:02:10.000Z"
+          },
+          "suspensions": []
+        },
+        {
+          "player_id": "674642",
+          "player_name": "Thibault De Smet",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "975769",
+          "player_name": "Yoan Koré",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "674586",
+          "player_name": "Kevin Trapp",
+          "position": "goalkeeper",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "674663",
+          "player_name": "Obed Nkambadio",
+          "position": "goalkeeper",
+          "injury": null,
+          "suspensions": []
+        }
+      ]
+    },
+    {
+      "competition": "Premier League",
+      "provider_team_id": "57363",
+      "provider_name": "Liverpool FC",
+      "canonical_display_name": "Liverpool",
+      "event_id": "235408",
+      "kickoff_utc": "2026-11-29T12:00:00Z",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "status": "OBSERVED",
+      "player_count": 31,
+      "players_with_listed_injury": 4,
+      "players_without_listed_injury": 27,
+      "injury_status_counts": {
+        "dayToDay": 2,
+        "out": 2
+      },
+      "suspension_entries": 0,
+      "players": [
+        {
+          "player_id": "252867",
+          "player_name": "Bradley Barcola",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "261044",
+          "player_name": "Alexander Isak",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "280270",
+          "player_name": "Hugo Ekitiké",
+          "position": "forward",
+          "injury": {
+            "description": "Achilles Tendon Injury",
+            "status": "out",
+            "since": "2026-04-14",
+            "expectedReturn": "2027-01-10",
+            "updatedAt": "2026-09-11T12:01:09.000Z"
+          },
+          "suspensions": []
+        },
+        {
+          "player_id": "261038",
+          "player_name": "Rio Ngumoha",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "280269",
+          "player_name": "Federico Chiesa",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "280243",
+          "player_name": "Lewis Koumas",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "677690",
+          "player_name": "Jayden Danns",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "261030",
+          "player_name": "Florian Wirtz",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "280239",
+          "player_name": "Dominik Szoboszlai",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "261032",
+          "player_name": "Alexis Mac Allister",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "261039",
+          "player_name": "Cody Gakpo",
+          "position": "midfielder",
+          "injury": {
+            "description": "Muscle Injury",
+            "status": "out",
+            "since": "2026-11-22",
+            "expectedReturn": "2026-11-30",
+            "updatedAt": "2026-11-28T04:00:46.000Z"
+          },
+          "suspensions": []
+        },
+        {
+          "player_id": "261029",
+          "player_name": "Víctor Muñoz",
+          "position": "midfielder",
+          "injury": {
+            "description": "Knock Injury",
+            "status": "dayToDay",
+            "since": "2026-11-25",
+            "expectedReturn": "2026-12-10",
+            "updatedAt": "2026-11-28T04:01:07.000Z"
+          },
+          "suspensions": []
+        },
+        {
+          "player_id": "261034",
+          "player_name": "Ryan Gravenberch",
+          "position": "midfielder",
+          "injury": {
+            "description": "Heel Injury",
+            "status": "dayToDay",
+            "since": "2026-11-21",
+            "expectedReturn": "2026-12-06",
+            "updatedAt": "2026-11-28T04:00:46.000Z"
+          },
+          "suspensions": []
+        },
+        {
+          "player_id": "280256",
+          "player_name": "Wataru Endo",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "261031",
+          "player_name": "Trey Nyoni",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "280257",
+          "player_name": "James McConnell",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "764904",
+          "player_name": "Luke Chambers",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "4505",
+          "player_name": "Ronald Araújo",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "280242",
+          "player_name": "Virgil van Dijk",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "261035",
+          "player_name": "Jeremie Frimpong",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "261037",
+          "player_name": "Miloš Kerkez",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "261033",
+          "player_name": "Jérémy Jacquet",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "280258",
+          "player_name": "Conor Bradley",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "261036",
+          "player_name": "Kostas Tsimikas",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "280259",
+          "player_name": "Giovanni Leoni",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "280260",
+          "player_name": "Joe Gomez",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "261041",
+          "player_name": "Alisson",
+          "position": "goalkeeper",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "280255",
+          "player_name": "Giorgi Mamardashvili",
+          "position": "goalkeeper",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "280290",
+          "player_name": "Freddie Woodman",
+          "position": "goalkeeper",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "672935",
+          "player_name": "Vítězslav Jaroš",
+          "position": "goalkeeper",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "764906",
+          "player_name": "Harvey Davies",
+          "position": "goalkeeper",
+          "injury": null,
+          "suspensions": []
+        }
+      ]
+    },
+    {
+      "competition": "Premiership",
+      "provider_team_id": "130241",
+      "provider_name": "Aberdeen",
+      "canonical_display_name": "Aberdeen",
+      "event_id": "657939",
+      "kickoff_utc": "2026-11-28T15:00:00Z",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "status": "OBSERVED",
+      "player_count": 28,
+      "players_with_listed_injury": 7,
+      "players_without_listed_injury": 21,
+      "injury_status_counts": {
+        "out": 7
+      },
+      "suspension_entries": 0,
+      "players": [
+        {
+          "player_id": "292531",
+          "player_name": "Ayoub Mouloua",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "292530",
+          "player_name": "Kevin Nisbet",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "292538",
+          "player_name": "Mitchy Ntelo",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "292539",
+          "player_name": "Toyosi Olusanya",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "292540",
+          "player_name": "Lewis Smith",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "957693",
+          "player_name": "Andrew Fasanya",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "924681",
+          "player_name": "Ante Palaversa",
+          "position": "midfielder",
+          "injury": {
+            "description": "Illness",
+            "status": "out",
+            "since": "2026-11-27",
+            "expectedReturn": "2026-12-11",
+            "updatedAt": "2026-11-28T04:00:37.000Z"
+          },
+          "suspensions": []
+        },
+        {
+          "player_id": "292527",
+          "player_name": "Stuart Armstrong",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "292535",
+          "player_name": "Connor Ronan",
+          "position": "midfielder",
+          "injury": {
+            "description": "Knee Injury",
+            "status": "out",
+            "since": "2026-11-21",
+            "expectedReturn": "2026-12-31",
+            "updatedAt": "2026-11-28T04:00:37.000Z"
+          },
+          "suspensions": []
+        },
+        {
+          "player_id": "292528",
+          "player_name": "Aremu Afeez",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "292536",
+          "player_name": "Tony Yogane",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "675859",
+          "player_name": "Hicham Mahou",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "292542",
+          "player_name": "Emmanuel Gyamfi",
+          "position": "midfielder",
+          "injury": {
+            "description": "Thigh Injury",
+            "status": "out",
+            "since": "2026-10-31",
+            "expectedReturn": "2026-12-10",
+            "updatedAt": "2026-11-13T16:01:04.000Z"
+          },
+          "suspensions": []
+        },
+        {
+          "player_id": "292541",
+          "player_name": "Bradley Lyons",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "292529",
+          "player_name": "Alexander Briedl",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "292537",
+          "player_name": "Findlay Marshall",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "292543",
+          "player_name": "Kristers Tobers",
+          "position": "defender",
+          "injury": {
+            "description": "Knee Injury",
+            "status": "out",
+            "since": "2026-10-31",
+            "expectedReturn": "2026-12-10",
+            "updatedAt": "2026-11-13T16:01:03.000Z"
+          },
+          "suspensions": []
+        },
+        {
+          "player_id": "292524",
+          "player_name": "Mats Knoester",
+          "position": "defender",
+          "injury": {
+            "description": "Tendon Injury",
+            "status": "out",
+            "since": "2026-10-26",
+            "expectedReturn": "2026-12-10",
+            "updatedAt": "2026-11-13T16:01:04.000Z"
+          },
+          "suspensions": []
+        },
+        {
+          "player_id": "292525",
+          "player_name": "Gavin Molloy",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "292534",
+          "player_name": "Jack Milne",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "292533",
+          "player_name": "Nicky Devlin",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "957695",
+          "player_name": "Mitchel Frame",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "957696",
+          "player_name": "Daniel Happe",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "292526",
+          "player_name": "Nesta Guinness-Walker",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "292523",
+          "player_name": "Lewis Mayo",
+          "position": "defender",
+          "injury": {
+            "description": "Foot Injury",
+            "status": "out",
+            "since": "2026-10-26",
+            "expectedReturn": "2026-11-30",
+            "updatedAt": "2026-11-13T16:01:03.000Z"
+          },
+          "suspensions": []
+        },
+        {
+          "player_id": "292522",
+          "player_name": "Chris Cadden",
+          "position": "defender",
+          "injury": {
+            "description": "Hamstring Injury",
+            "status": "out",
+            "since": "2026-10-31",
+            "expectedReturn": "2026-12-10",
+            "updatedAt": "2026-11-13T16:01:03.000Z"
+          },
+          "suspensions": []
+        },
+        {
+          "player_id": "292521",
+          "player_name": "Marius Müller",
+          "position": "goalkeeper",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "924682",
+          "player_name": "Daniel Klein",
+          "position": "goalkeeper",
+          "injury": null,
+          "suspensions": []
+        }
+      ]
+    },
+    {
+      "competition": "Saudi Pro League",
+      "provider_team_id": "224377",
+      "provider_name": "Al-Khaleej",
+      "canonical_display_name": "Al-Khaleej",
+      "event_id": "1085949",
+      "kickoff_utc": "2026-11-27T12:15:00Z",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json",
+      "status": "OBSERVED",
+      "player_count": 36,
+      "players_with_listed_injury": 0,
+      "players_without_listed_injury": 36,
+      "injury_status_counts": {},
+      "suspension_entries": 0,
+      "players": [
+        {
+          "player_id": "932710",
+          "player_name": "Musa Barrow",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "674343",
+          "player_name": "Joshua King",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "1086388",
+          "player_name": "Fahad Al-Rashidi",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "1086406",
+          "player_name": "Saleh Al-Amri",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "1086600",
+          "player_name": "Thamer Al Khaibri",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "1086744",
+          "player_name": "Mateo Benegas",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "1086411",
+          "player_name": "Hussain Ahmed Al Issa",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "1381608",
+          "player_name": "Wilson Diogo",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "674510",
+          "player_name": "Angelo Fulgini",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "673891",
+          "player_name": "Miguel Crespo",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "677355",
+          "player_name": "Omar Mascarell",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "1086409",
+          "player_name": "Nawaf Al Sadi",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "1086407",
+          "player_name": "Majed Omar Kanabah",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "1086613",
+          "player_name": "Mansour Hamzi",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "1086415",
+          "player_name": "Abdoulie Mboge",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "1086416",
+          "player_name": "Bader Munshi",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "1381609",
+          "player_name": "Ali Abdoulraouf Alabdrabalnabi",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "1381610",
+          "player_name": "Mansour Hamzi",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "1381611",
+          "player_name": "Ali Abdulraouf",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "1381612",
+          "player_name": "Sultan Salem Al-Dossary",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "673565",
+          "player_name": "Boubakar Kouyaté",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "1086405",
+          "player_name": "Rebocho",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "1086694",
+          "player_name": "Fawaz Al-Sagour",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "1381613",
+          "player_name": "Abdullah Al-Amar",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "1381614",
+          "player_name": "Fawaz Al-Sqoor",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "1086404",
+          "player_name": "Mohammed Al-Khabrani",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "1086410",
+          "player_name": "Abdullah Al-Hafith",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "1086403",
+          "player_name": "Ahmad Asiri",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "1086402",
+          "player_name": "Saeed Al Hamsal",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "1086408",
+          "player_name": "Hamad Al-Jayzani",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "1086414",
+          "player_name": "Ali Al Shaafi",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "1381615",
+          "player_name": "Ahmed Asiri",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "1381616",
+          "player_name": "Raed Firas Al-Shanqiti",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "1075747",
+          "player_name": "Anthony Moris",
+          "position": "goalkeeper",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "1086802",
+          "player_name": "Mohammed Al Ibrahim",
+          "position": "goalkeeper",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "1086413",
+          "player_name": "Marwan Al-Haidari",
+          "position": "goalkeeper",
+          "injury": null,
+          "suspensions": []
+        }
+      ]
+    },
+    {
+      "competition": "Segunda División",
+      "provider_team_id": "73342",
+      "provider_name": "Leganés",
+      "canonical_display_name": "CD Leganés",
+      "event_id": "932728",
+      "kickoff_utc": "2026-11-27T19:30:00Z",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2026-11-26.json",
+      "status": "OBSERVED",
+      "player_count": 27,
+      "players_with_listed_injury": 0,
+      "players_without_listed_injury": 27,
+      "injury_status_counts": {},
+      "suspension_entries": 0,
+      "players": [
+        {
+          "player_id": "674958",
+          "player_name": "Álvaro Morata",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "932765",
+          "player_name": "Patrick Soko",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "932770",
+          "player_name": "Suleiman El Haddadi",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "677508",
+          "player_name": "Álex Sancris",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "976153",
+          "player_name": "Álex Millán",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "976152",
+          "player_name": "Unax del Cura",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "976154",
+          "player_name": "Jorge Martínez",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "672049",
+          "player_name": "Ismael Gharbi",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "291966",
+          "player_name": "Yassine Kechta",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "932766",
+          "player_name": "Amadou Diawara",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "932768",
+          "player_name": "Naim García",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "677349",
+          "player_name": "Dani Rodríguez",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "932772",
+          "player_name": "Andrés Campos",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "672556",
+          "player_name": "Zico Buurmeester",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "976155",
+          "player_name": "Miguel Atienza",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "976156",
+          "player_name": "Sulaiman Mulumba",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "932767",
+          "player_name": "Marvel",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "676382",
+          "player_name": "Álvaro Tejero",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "932771",
+          "player_name": "Javi Montero",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "976158",
+          "player_name": "Enric Franquesa",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "677418",
+          "player_name": "Rubén Peña",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "976159",
+          "player_name": "Rubén Pulido",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "976160",
+          "player_name": "Ignasi Miquel",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "976161",
+          "player_name": "Lalo Aguilar",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "976162",
+          "player_name": "Diego Pérez",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "932764",
+          "player_name": "Luca Zidane",
+          "position": "goalkeeper",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "976163",
+          "player_name": "Raúl Fernández",
+          "position": "goalkeeper",
+          "injury": null,
+          "suspensions": []
+        }
+      ]
+    },
+    {
+      "competition": "Serie A",
+      "provider_team_id": "38209",
+      "provider_name": "SSC Napoli",
+      "canonical_display_name": "Napoli",
+      "event_id": "236700",
+      "kickoff_utc": "2026-11-29T14:00:00Z",
+      "evidence_audit": "data/verification/official_fixture_audit_2026-11-26.json",
+      "status": "OBSERVED",
+      "player_count": 31,
+      "players_with_listed_injury": 5,
+      "players_without_listed_injury": 26,
+      "injury_status_counts": {
+        "out": 5
+      },
+      "suspension_entries": 0,
+      "players": [
+        {
+          "player_id": "285727",
+          "player_name": "Rasmus Højlund",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "672865",
+          "player_name": "Noa Lang",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "674824",
+          "player_name": "David Neres",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "285728",
+          "player_name": "Alisson Santos",
+          "position": "forward",
+          "injury": {
+            "description": "Thigh Injury",
+            "status": "out",
+            "since": "2026-10-17",
+            "expectedReturn": "2026-12-10",
+            "updatedAt": "2026-11-25T20:03:00.000Z"
+          },
+          "suspensions": []
+        },
+        {
+          "player_id": "675026",
+          "player_name": "Antonio Vergara",
+          "position": "forward",
+          "injury": {
+            "description": "Thigh Injury",
+            "status": "out",
+            "since": "2026-11-21",
+            "expectedReturn": "2026-12-10",
+            "updatedAt": "2026-11-28T04:01:30.000Z"
+          },
+          "suspensions": []
+        },
+        {
+          "player_id": "675056",
+          "player_name": "Giovane",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "281170",
+          "player_name": "Lorenzo Lucca",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "958497",
+          "player_name": "Milton Pereyra",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "285725",
+          "player_name": "Kevin De Bruyne",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "285731",
+          "player_name": "Scott McTominay",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "285723",
+          "player_name": "Frank Anguissa",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "285726",
+          "player_name": "Matteo Politano",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "285724",
+          "player_name": "Stanislav Lobotka",
+          "position": "midfielder",
+          "injury": {
+            "description": "Ankle Injury",
+            "status": "out",
+            "since": "2026-10-29",
+            "expectedReturn": "2026-12-31",
+            "updatedAt": "2026-11-05T16:01:25.000Z"
+          },
+          "suspensions": []
+        },
+        {
+          "player_id": "674975",
+          "player_name": "Billy Gilmour",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "285722",
+          "player_name": "Leonardo Spinazzola",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "675093",
+          "player_name": "Costantino Favasuli",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "958499",
+          "player_name": "Andrea Chiummariello",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "283766",
+          "player_name": "Benoît Badiashile",
+          "position": "defender",
+          "injury": {
+            "description": "Muscle Injury",
+            "status": "out",
+            "since": "2026-10-24",
+            "expectedReturn": "2026-12-10",
+            "updatedAt": "2026-11-02T16:01:21.000Z"
+          },
+          "suspensions": []
+        },
+        {
+          "player_id": "285720",
+          "player_name": "Giovanni Di Lorenzo",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "285721",
+          "player_name": "Amir Rrahmani",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "285729",
+          "player_name": "Alessandro Buongiorno",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "674884",
+          "player_name": "Mathías Olivera",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "4613",
+          "player_name": "Rafa Marín",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "677672",
+          "player_name": "Sam Beukema",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "285730",
+          "player_name": "Luca Marianucci",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "958501",
+          "player_name": "Claudio Lieto",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "675018",
+          "player_name": "Vanja Milinković-Savić",
+          "position": "goalkeeper",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "285719",
+          "player_name": "Alex Meret",
+          "position": "goalkeeper",
+          "injury": {
+            "description": "Back Injury",
+            "status": "out",
+            "since": "2026-11-20",
+            "expectedReturn": "2027-01-10",
+            "updatedAt": "2026-11-27T16:02:29.000Z"
+          },
+          "suspensions": []
+        },
+        {
+          "player_id": "958502",
+          "player_name": "Nikita Contini",
+          "position": "goalkeeper",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "1220525",
+          "player_name": "David Spinelli",
+          "position": "goalkeeper",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "958503",
+          "player_name": "Claudio Pugliese",
+          "position": "goalkeeper",
+          "injury": null,
+          "suspensions": []
+        }
+      ]
+    },
+    {
+      "competition": "Serie B",
+      "provider_team_id": "132995",
+      "provider_name": "Ascoli",
+      "canonical_display_name": "Ascoli",
+      "event_id": "1221756",
+      "kickoff_utc": "2026-11-28T14:00:00Z",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json",
+      "status": "OBSERVED",
+      "player_count": 29,
+      "players_with_listed_injury": 1,
+      "players_without_listed_injury": 28,
+      "injury_status_counts": {
+        "out": 1
+      },
+      "suspension_entries": 0,
+      "players": [
+        {
+          "player_id": "928946",
+          "player_name": "Matteo Brunori",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "928949",
+          "player_name": "Gabriele Gori",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "973929",
+          "player_name": "Amine Chakir",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "677686",
+          "player_name": "Giacomo De Pieri",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "928945",
+          "player_name": "Sergiu Perciun",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "928948",
+          "player_name": "Simone D'Uffizi",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "928950",
+          "player_name": "Matteo Ricci",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "928951",
+          "player_name": "Tommaso Milanese",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "928952",
+          "player_name": "Andrea Silipo",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "928953",
+          "player_name": "Samuele Damiani",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "928955",
+          "player_name": "Andrea Oliveri",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "928958",
+          "player_name": "Giovanni Corradini",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "973930",
+          "player_name": "Gennaro Acampora",
+          "position": "midfielder",
+          "injury": {
+            "description": "Unknown",
+            "status": "out",
+            "since": "2026-11-21",
+            "expectedReturn": "2026-12-20",
+            "updatedAt": "2026-11-28T04:01:26.000Z"
+          },
+          "suspensions": []
+        },
+        {
+          "player_id": "973931",
+          "player_name": "Don Bolsius",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "973932",
+          "player_name": "Luca Lo Scalzo",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "973933",
+          "player_name": "Antonio Russo",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "677551",
+          "player_name": "Federico Gattoni",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "928947",
+          "player_name": "Abdoul Guiebre",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "928954",
+          "player_name": "Lorenzo Venuti",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "928956",
+          "player_name": "Marcos Curado",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "928957",
+          "player_name": "Nicholas Rizzo",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "973934",
+          "player_name": "Manuel Alagna",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "973935",
+          "player_name": "Manuel Nicoletti",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "973936",
+          "player_name": "Filippo Diamanti",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "973937",
+          "player_name": "Samuele Vitale",
+          "position": "goalkeeper",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "973938",
+          "player_name": "Gian Marco Crespi",
+          "position": "goalkeeper",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "973939",
+          "player_name": "Rok Bržan",
+          "position": "goalkeeper",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "973940",
+          "player_name": "Matteo Raffaelli",
+          "position": "goalkeeper",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "973941",
+          "player_name": "Rocco Dente",
+          "position": "goalkeeper",
+          "injury": null,
+          "suspensions": []
+        }
+      ]
+    },
+    {
+      "competition": "Süper Lig",
+      "provider_team_id": "172689",
+      "provider_name": "Alanyaspor",
+      "canonical_display_name": "Corendon Alanyaspor",
+      "event_id": "661774",
+      "kickoff_utc": "2026-11-27T17:00:00Z",
+      "evidence_audit": "data/verification/official_fixture_audit_turkey_2026-11-26.json",
+      "status": "OBSERVED",
+      "player_count": 27,
+      "players_with_listed_injury": 0,
+      "players_without_listed_injury": 27,
+      "injury_status_counts": {},
+      "suspension_entries": 0,
+      "players": [
+        {
+          "player_id": "674148",
+          "player_name": "Meschak Elia",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "674077",
+          "player_name": "Ianis Hagi",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "674314",
+          "player_name": "Omar Ben Ali",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "673784",
+          "player_name": "Hwang Ui-Jo",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "700024",
+          "player_name": "Iván Cédric",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "673783",
+          "player_name": "Arda Usluoğlu",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "674076",
+          "player_name": "Ibrahim Kaya",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "673940",
+          "player_name": "Maestro",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "1292721",
+          "player_name": "Emre Demir",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "673808",
+          "player_name": "Florent Hadergjonaj",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "765720",
+          "player_name": "Paolo Fernandes",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "673790",
+          "player_name": "Gaius Makouta",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "674084",
+          "player_name": "Ruan Pereira Duarte",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "673973",
+          "player_name": "Baran Ali Gezek",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "673802",
+          "player_name": "Yusuf Özdemir",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "674177",
+          "player_name": "İzzet Çelik",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "1295988",
+          "player_name": "Şahin Dik",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "673781",
+          "player_name": "Enes Keskin",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "1295989",
+          "player_name": "Arouna Soro",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "673795",
+          "player_name": "Fidan Aliti",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "673801",
+          "player_name": "Nuno Lima",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "673799",
+          "player_name": "Fatih Aksoy",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "1295990",
+          "player_name": "Bilal Demirağ",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "674233",
+          "player_name": "Bedirhan Özyurt",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "674147",
+          "player_name": "Paulo Victor",
+          "position": "goalkeeper",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "674036",
+          "player_name": "Mert Furkan Bayram",
+          "position": "goalkeeper",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "1295991",
+          "player_name": "Mahmut Can Kara",
+          "position": "goalkeeper",
+          "injury": null,
+          "suspensions": []
+        }
+      ]
+    },
+    {
+      "competition": "UEFA Conference League",
+      "provider_team_id": "195273",
+      "provider_name": "Atalanta",
+      "canonical_display_name": "Atalanta",
+      "event_id": "247102",
+      "kickoff_utc": "2026-11-26T20:00:00Z",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json",
+      "status": "OBSERVED",
+      "player_count": 27,
+      "players_with_listed_injury": 1,
+      "players_without_listed_injury": 26,
+      "injury_status_counts": {
+        "out": 1
+      },
+      "suspension_entries": 0,
+      "players": [
+        {
+          "player_id": "276437",
+          "player_name": "Charles De Ketelaere",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "276460",
+          "player_name": "Kamaldeen Sulemana",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "276446",
+          "player_name": "Gianluca Scamacca",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "4475",
+          "player_name": "Giacomo Raspadori",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "276456",
+          "player_name": "Nikola Krstović",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "276485",
+          "player_name": "Jonathan Rowe",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "299539",
+          "player_name": "Franck Kessié",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "276436",
+          "player_name": "Nicola Zalewski",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "276445",
+          "player_name": "Éderson",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "276443",
+          "player_name": "Mario Pašalić",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "276450",
+          "player_name": "Lazar Samardžić",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "276451",
+          "player_name": "Eljif Elmas",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "276452",
+          "player_name": "Raoul Bellanova",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "276439",
+          "player_name": "Davide Zappacosta",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "276444",
+          "player_name": "Gianluca Gaetano",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "276455",
+          "player_name": "Lorenzo Bernasconi",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "276440",
+          "player_name": "Odilon Kossounou",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "276442",
+          "player_name": "Sead Kolašinac",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "276441",
+          "player_name": "Giorgio Scalvini",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "276459",
+          "player_name": "Isak Hien",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "276461",
+          "player_name": "Thomas Kristensen",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "276449",
+          "player_name": "Relja Obrić",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "276438",
+          "player_name": "Marco Carnesecchi",
+          "position": "goalkeeper",
+          "injury": {
+            "description": "Meniscus Injury",
+            "status": "out",
+            "since": "2026-11-22",
+            "expectedReturn": "2027-01-31",
+            "updatedAt": "2026-11-28T04:01:30.000Z"
+          },
+          "suspensions": []
+        },
+        {
+          "player_id": "276447",
+          "player_name": "Marco Sportiello",
+          "position": "goalkeeper",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "1366199",
+          "player_name": "Piotr Pardel",
+          "position": "goalkeeper",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "958487",
+          "player_name": "Mattia Sonzogni",
+          "position": "goalkeeper",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "867638",
+          "player_name": "Thomas Pompei",
+          "position": "goalkeeper",
+          "injury": null,
+          "suspensions": []
+        }
+      ]
+    },
+    {
+      "competition": "UEFA Europa League",
+      "provider_team_id": "112235",
+      "provider_name": "AC Sparta Praha",
+      "canonical_display_name": "AC Sparta Praha",
+      "event_id": "669867",
+      "kickoff_utc": "2026-11-26T20:00:00Z",
+      "evidence_audit": "data/verification/official_fixture_audit_expansion_2_2026-11-26.json",
+      "status": "OBSERVED",
+      "player_count": 31,
+      "players_with_listed_injury": 3,
+      "players_without_listed_injury": 28,
+      "injury_status_counts": {
+        "dayToDay": 1,
+        "out": 2
+      },
+      "suspension_entries": 0,
+      "players": [
+        {
+          "player_id": "959740",
+          "player_name": "Joao Grimaldo",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "672131",
+          "player_name": "John Mercado",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "676044",
+          "player_name": "Jonatan Braut Brunes",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "681335",
+          "player_name": "Ebrima Singhateh",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "675853",
+          "player_name": "Matyáš Vojta",
+          "position": "forward",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "291967",
+          "player_name": "Adam Karabec",
+          "position": "midfielder",
+          "injury": {
+            "description": "Knock Injury",
+            "status": "out",
+            "since": "2026-09-29",
+            "expectedReturn": "2026-11-30",
+            "updatedAt": "2026-11-19T08:00:53.000Z"
+          },
+          "suspensions": []
+        },
+        {
+          "player_id": "673330",
+          "player_name": "Josimar Alcócer",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "681082",
+          "player_name": "Matěj Jurásek",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "681279",
+          "player_name": "Sivert Mannsverk",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "674768",
+          "player_name": "Andy Irving",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "681280",
+          "player_name": "Hugo Sochurek",
+          "position": "midfielder",
+          "injury": {
+            "description": "Illness",
+            "status": "dayToDay",
+            "since": "2026-11-25",
+            "expectedReturn": "2026-12-10",
+            "updatedAt": "2026-11-28T04:01:16.000Z"
+          },
+          "suspensions": []
+        },
+        {
+          "player_id": "681409",
+          "player_name": "Santiago Eneme",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "674904",
+          "player_name": "Magnus Andersen",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "681164",
+          "player_name": "Roman Macek",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "675857",
+          "player_name": "Patrik Vydra",
+          "position": "midfielder",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "674374",
+          "player_name": "Ki-Jana Hoever",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "867608",
+          "player_name": "Tobias Kvalvagnes Guddal",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "673442",
+          "player_name": "Loïc Mbe Soh",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "959742",
+          "player_name": "Viktor Vitályos",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "675269",
+          "player_name": "Pavel Kadeřábek",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "677636",
+          "player_name": "Jaroslav Zelený",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "677639",
+          "player_name": "Elias Cobbaut",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "959743",
+          "player_name": "Uchenna Aririerisim",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "677633",
+          "player_name": "Matěj Ryneš",
+          "position": "defender",
+          "injury": {
+            "description": "Unknown",
+            "status": "out",
+            "since": "2026-10-10",
+            "expectedReturn": "2026-11-30",
+            "updatedAt": "2026-11-19T08:00:51.000Z"
+          },
+          "suspensions": []
+        },
+        {
+          "player_id": "867609",
+          "player_name": "Adam Ševinský",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "677634",
+          "player_name": "Martin Suchomel",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "959744",
+          "player_name": "Jakub Martinec",
+          "position": "defender",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "959746",
+          "player_name": "Krisztián Hegyi",
+          "position": "goalkeeper",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "681065",
+          "player_name": "Jakub Surovčík",
+          "position": "goalkeeper",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "959747",
+          "player_name": "Sebastian Zajac",
+          "position": "goalkeeper",
+          "injury": null,
+          "suspensions": []
+        },
+        {
+          "player_id": "959749",
+          "player_name": "Štěpán Dyntar",
+          "position": "goalkeeper",
+          "injury": null,
+          "suspensions": []
+        }
+      ]
+    }
+  ],
+  "raw_response_manifest": [
+    {
+      "name": "seasons_2. Bundesliga_132906",
+      "url": "https://api.datasportsapi.com/v2/leagues/132906/seasons",
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-28T04:55:23.715906Z",
+      "body_bytes": 1754,
+      "sha256": "a13cf57971f5c5635198346de105e6381c36bc414a9510bafbb1773ab5343d9f",
+      "raw_file": "raw/seasons_2. Bundesliga_132906.raw",
+      "response_headers": {
+        "date": "Sat, 28 Nov 2026 04:55:23 GMT",
+        "content-type": "application/json; charset=utf-8"
+      },
+      "transport_error": null
+    },
+    {
+      "name": "seasons_Bundesliga_195937",
+      "url": "https://api.datasportsapi.com/v2/leagues/195937/seasons",
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-28T04:55:29.464343Z",
+      "body_bytes": 4989,
+      "sha256": "325549b1878c458e3153fb07d0614f7ffdf544b77f6c623745ec159048e79e21",
+      "raw_file": "raw/seasons_Bundesliga_195937.raw",
+      "response_headers": {
+        "date": "Sat, 28 Nov 2026 04:55:29 GMT",
+        "content-type": "application/json; charset=utf-8"
+      },
+      "transport_error": null
+    },
+    {
+      "name": "seasons_Championship_168200",
+      "url": "https://api.datasportsapi.com/v2/leagues/168200/seasons",
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-28T04:55:35.813792Z",
+      "body_bytes": 1810,
+      "sha256": "bc40d6af7828810151e8995ed05d4648caff1125208f9f60089dc49fb990fc7e",
+      "raw_file": "raw/seasons_Championship_168200.raw",
+      "response_headers": {
+        "date": "Sat, 28 Nov 2026 04:55:35 GMT",
+        "content-type": "application/json; charset=utf-8"
+      },
+      "transport_error": null
+    },
+    {
+      "name": "seasons_La Liga_4408",
+      "url": "https://api.datasportsapi.com/v2/leagues/4408/seasons",
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-28T04:55:41.634063Z",
+      "body_bytes": 5065,
+      "sha256": "c0532118d0da040e22d2e7250fc1fdc4d21e4a04ef4c4698cb4a6652cd806f7c",
+      "raw_file": "raw/seasons_La Liga_4408.raw",
+      "response_headers": {
+        "date": "Sat, 28 Nov 2026 04:55:41 GMT",
+        "content-type": "application/json; charset=utf-8"
+      },
+      "transport_error": null
+    },
+    {
+      "name": "seasons_Ligue 1_195793",
+      "url": "https://api.datasportsapi.com/v2/leagues/195793/seasons",
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-28T04:55:47.970029Z",
+      "body_bytes": 4914,
+      "sha256": "0e43605f39a0dc4a05fbf2fd76cb36abb091955431d0271ea0cd35b1f8d5a9d8",
+      "raw_file": "raw/seasons_Ligue 1_195793.raw",
+      "response_headers": {
+        "date": "Sat, 28 Nov 2026 04:55:47 GMT",
+        "content-type": "application/json; charset=utf-8"
+      },
+      "transport_error": null
+    },
+    {
+      "name": "seasons_Premier League_195828",
+      "url": "https://api.datasportsapi.com/v2/leagues/195828/seasons",
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-28T04:55:54.098381Z",
+      "body_bytes": 3215,
+      "sha256": "bc84cad0d1cdf8b0b614ed5c651cca5bb3a6cc509116890d92b885ab6bf6c9b9",
+      "raw_file": "raw/seasons_Premier League_195828.raw",
+      "response_headers": {
+        "date": "Sat, 28 Nov 2026 04:55:54 GMT",
+        "content-type": "application/json; charset=utf-8"
+      },
+      "transport_error": null
+    },
+    {
+      "name": "seasons_Premiership_130128",
+      "url": "https://api.datasportsapi.com/v2/leagues/130128/seasons",
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-28T04:55:59.915649Z",
+      "body_bytes": 1720,
+      "sha256": "689b70e51d5ed6b53a692f51c9b54534a2f95c4ecc0fde37e3a0ed7cace0a6de",
+      "raw_file": "raw/seasons_Premiership_130128.raw",
+      "response_headers": {
+        "date": "Sat, 28 Nov 2026 04:55:59 GMT",
+        "content-type": "application/json; charset=utf-8"
+      },
+      "transport_error": null
+    },
+    {
+      "name": "seasons_Saudi Pro League_195250",
+      "url": "https://api.datasportsapi.com/v2/leagues/195250/seasons",
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-28T04:56:06.288357Z",
+      "body_bytes": 1517,
+      "sha256": "e7385919c7746fe9197e521b2e61dd83c512512e5a848137c22e75861bd193d5",
+      "raw_file": "raw/seasons_Saudi Pro League_195250.raw",
+      "response_headers": {
+        "date": "Sat, 28 Nov 2026 04:56:06 GMT",
+        "content-type": "application/json; charset=utf-8"
+      },
+      "transport_error": null
+    },
+    {
+      "name": "seasons_Segunda División_172802",
+      "url": "https://api.datasportsapi.com/v2/leagues/172802/seasons",
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-28T04:56:12.124656Z",
+      "body_bytes": 1709,
+      "sha256": "7563a919b5ce64b2b06dc668993f111a3b3c13e868611cbd268ddd8202d27d5c",
+      "raw_file": "raw/seasons_Segunda División_172802.raw",
+      "response_headers": {
+        "date": "Sat, 28 Nov 2026 04:56:12 GMT",
+        "content-type": "application/json; charset=utf-8"
+      },
+      "transport_error": null
+    },
+    {
+      "name": "seasons_Serie A_195910",
+      "url": "https://api.datasportsapi.com/v2/leagues/195910/seasons",
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-28T04:56:18.253547Z",
+      "body_bytes": 5258,
+      "sha256": "edddf0d65e5891c603346cd5ef22607306e21bef5a92140c98c8971a71271e06",
+      "raw_file": "raw/seasons_Serie A_195910.raw",
+      "response_headers": {
+        "date": "Sat, 28 Nov 2026 04:56:18 GMT",
+        "content-type": "application/json; charset=utf-8"
+      },
+      "transport_error": null
+    },
+    {
+      "name": "seasons_Serie B_195923",
+      "url": "https://api.datasportsapi.com/v2/leagues/195923/seasons",
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-28T04:56:24.596391Z",
+      "body_bytes": 1626,
+      "sha256": "caac6da61ab93b3dfd2e99eb8914b7da44db7b82f9acc72da438ff99d37768dc",
+      "raw_file": "raw/seasons_Serie B_195923.raw",
+      "response_headers": {
+        "date": "Sat, 28 Nov 2026 04:56:24 GMT",
+        "content-type": "application/json; charset=utf-8"
+      },
+      "transport_error": null
+    },
+    {
+      "name": "seasons_UEFA Conference League_38322",
+      "url": "https://api.datasportsapi.com/v2/leagues/38322/seasons",
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-28T04:56:30.397406Z",
+      "body_bytes": 643,
+      "sha256": "98573047d7380b276feb3ce9bc4978aab052f61ab59062a164acd10f1f64b8df",
+      "raw_file": "raw/seasons_UEFA Conference League_38322.raw",
+      "response_headers": {
+        "date": "Sat, 28 Nov 2026 04:56:30 GMT",
+        "content-type": "application/json; charset=utf-8"
+      },
+      "transport_error": null
+    },
+    {
+      "name": "seasons_UEFA Europa League_43443",
+      "url": "https://api.datasportsapi.com/v2/leagues/43443/seasons",
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-28T04:56:36.515887Z",
+      "body_bytes": 1724,
+      "sha256": "ce4a39c58498fda9d98173e7b23b09eedbcd0ca46cf4b1f591206741cf8462db",
+      "raw_file": "raw/seasons_UEFA Europa League_43443.raw",
+      "response_headers": {
+        "date": "Sat, 28 Nov 2026 04:56:36 GMT",
+        "content-type": "application/json; charset=utf-8"
+      },
+      "transport_error": null
+    },
+    {
+      "name": "standings_2. Bundesliga_132933",
+      "url": "https://api.datasportsapi.com/v2/leagues/132906/standings?season=132933&group=all",
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-28T04:56:43.408106Z",
+      "body_bytes": 14317,
+      "sha256": "046087721e4813bec47a3c9eda3cf7fce0d370b33e81a9c793c008305a3c1100",
+      "raw_file": "raw/standings_2. Bundesliga_132933.raw",
+      "response_headers": {
+        "date": "Sat, 28 Nov 2026 04:56:43 GMT",
+        "content-type": "application/json; charset=utf-8"
+      },
+      "transport_error": null
+    },
+    {
+      "name": "standings_Bundesliga_236096",
+      "url": "https://api.datasportsapi.com/v2/leagues/195937/standings?season=236096&group=all",
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-28T04:56:49.472587Z",
+      "body_bytes": 14357,
+      "sha256": "127b1838e30b02a54063c48f5c5f508625b3e998d97bdd09e2f5f693b3ee2a34",
+      "raw_file": "raw/standings_Bundesliga_236096.raw",
+      "response_headers": {
+        "date": "Sat, 28 Nov 2026 04:56:49 GMT",
+        "content-type": "application/json; charset=utf-8"
+      },
+      "transport_error": null
+    },
+    {
+      "name": "standings_Championship_168199",
+      "url": "https://api.datasportsapi.com/v2/leagues/168200/standings?season=168199&group=all",
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-28T04:56:55.617611Z",
+      "body_bytes": 19011,
+      "sha256": "33b61abb589d12957f81d8637aae1c38c926d055d57eea75beb875e3cca38aa9",
+      "raw_file": "raw/standings_Championship_168199.raw",
+      "response_headers": {
+        "date": "Sat, 28 Nov 2026 04:56:55 GMT",
+        "content-type": "application/json; charset=utf-8"
+      },
+      "transport_error": null
+    },
+    {
+      "name": "standings_La Liga_172814",
+      "url": "https://api.datasportsapi.com/v2/leagues/4408/standings?season=172814&group=all",
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-28T04:57:01.798848Z",
+      "body_bytes": 15774,
+      "sha256": "f254dfb788083b020e916eab5726d072282661f7da6cca034c2c09de260ced44",
+      "raw_file": "raw/standings_La Liga_172814.raw",
+      "response_headers": {
+        "date": "Sat, 28 Nov 2026 04:57:01 GMT",
+        "content-type": "application/json; charset=utf-8"
+      },
+      "transport_error": null
+    },
+    {
+      "name": "standings_Ligue 1_200387",
+      "url": "https://api.datasportsapi.com/v2/leagues/195793/standings?season=200387&group=all",
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-28T04:57:07.696650Z",
+      "body_bytes": 14265,
+      "sha256": "69ac0256ef6d8d0033a45f3b324f0a9a0955cf9a6e6dc787549c4f216b7df0f5",
+      "raw_file": "raw/standings_Ligue 1_200387.raw",
+      "response_headers": {
+        "date": "Sat, 28 Nov 2026 04:57:07 GMT",
+        "content-type": "application/json; charset=utf-8"
+      },
+      "transport_error": null
+    },
+    {
+      "name": "standings_Premier League_200386",
+      "url": "https://api.datasportsapi.com/v2/leagues/195828/standings?season=200386&group=all",
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-28T04:57:13.641579Z",
+      "body_bytes": 15764,
+      "sha256": "55fc937ee5ff2d243719f3735a0121453da0d738a8b82033b8c60a4230f3976e",
+      "raw_file": "raw/standings_Premier League_200386.raw",
+      "response_headers": {
+        "date": "Sat, 28 Nov 2026 04:57:13 GMT",
+        "content-type": "application/json; charset=utf-8"
+      },
+      "transport_error": null
+    },
+    {
+      "name": "standings_Premiership_130098",
+      "url": "https://api.datasportsapi.com/v2/leagues/130128/standings?season=130098&group=all",
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-28T04:57:19.338112Z",
+      "body_bytes": 9695,
+      "sha256": "aa01e725100d5c1f46202642582509c92a5d0a055f0a148a7e2a6d6f07037b8e",
+      "raw_file": "raw/standings_Premiership_130098.raw",
+      "response_headers": {
+        "date": "Sat, 28 Nov 2026 04:57:19 GMT",
+        "content-type": "application/json; charset=utf-8"
+      },
+      "transport_error": null
+    },
+    {
+      "name": "standings_Saudi Pro League_195236",
+      "url": "https://api.datasportsapi.com/v2/leagues/195250/standings?season=195236&group=all",
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-28T04:57:25.986406Z",
+      "body_bytes": 14214,
+      "sha256": "da470dbd24e471327ab6ee05e41d9c40935b297ec8c2eb713713d4a91048cc4c",
+      "raw_file": "raw/standings_Saudi Pro League_195236.raw",
+      "response_headers": {
+        "date": "Sat, 28 Nov 2026 04:57:25 GMT",
+        "content-type": "application/json; charset=utf-8"
+      },
+      "transport_error": null
+    },
+    {
+      "name": "standings_Segunda División_172816",
+      "url": "https://api.datasportsapi.com/v2/leagues/172802/standings?season=172816&group=all",
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-28T04:57:31.879803Z",
+      "body_bytes": 17303,
+      "sha256": "37dfcdbe5a8dd42a250aa0a9c30719ef5729824120dd8265a79872f10132825a",
+      "raw_file": "raw/standings_Segunda División_172816.raw",
+      "response_headers": {
+        "date": "Sat, 28 Nov 2026 04:57:31 GMT",
+        "content-type": "application/json; charset=utf-8"
+      },
+      "transport_error": null
+    },
+    {
+      "name": "standings_Serie A_219410",
+      "url": "https://api.datasportsapi.com/v2/leagues/195910/standings?season=219410&group=all",
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-28T04:57:38.090318Z",
+      "body_bytes": 15589,
+      "sha256": "82afb4debb78645ecc018191019ab78fbaad5ba990aca769bde03a83baab0ca6",
+      "raw_file": "raw/standings_Serie A_219410.raw",
+      "response_headers": {
+        "date": "Sat, 28 Nov 2026 04:57:38 GMT",
+        "content-type": "application/json; charset=utf-8"
+      },
+      "transport_error": null
+    },
+    {
+      "name": "standings_Serie B_200388",
+      "url": "https://api.datasportsapi.com/v2/leagues/195923/standings?season=200388&group=all",
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-28T04:57:44.978216Z",
+      "body_bytes": 15806,
+      "sha256": "1758a4f5debf99ee5065d309c21c8e186908cd3c515fcedf4058f7eece350fd9",
+      "raw_file": "raw/standings_Serie B_200388.raw",
+      "response_headers": {
+        "date": "Sat, 28 Nov 2026 04:57:44 GMT",
+        "content-type": "application/json; charset=utf-8"
+      },
+      "transport_error": null
+    },
+    {
+      "name": "standings_UEFA Conference League_38339",
+      "url": "https://api.datasportsapi.com/v2/leagues/38322/standings?season=38339&group=all",
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-28T04:57:49.927365Z",
+      "body_bytes": 28014,
+      "sha256": "bb6385ea77a6ee550ff05586989443f15ab2e3c19094d779ec8e2c778d92960a",
+      "raw_file": "raw/standings_UEFA Conference League_38339.raw",
+      "response_headers": {
+        "date": "Sat, 28 Nov 2026 04:57:49 GMT",
+        "content-type": "application/json; charset=utf-8"
+      },
+      "transport_error": null
+    },
+    {
+      "name": "standings_UEFA Europa League_43442",
+      "url": "https://api.datasportsapi.com/v2/leagues/43443/standings?season=43442&group=all",
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-28T04:57:56.412324Z",
+      "body_bytes": 28367,
+      "sha256": "8b42db782123ad3f0fa0a3fe7c5184788caf607cd2c64f5f73776418c98ef93b",
+      "raw_file": "raw/standings_UEFA Europa League_43442.raw",
+      "response_headers": {
+        "date": "Sat, 28 Nov 2026 04:57:56 GMT",
+        "content-type": "application/json; charset=utf-8"
+      },
+      "transport_error": null
+    },
+    {
+      "name": "squad_2. Bundesliga_168263",
+      "url": "https://api.datasportsapi.com/v2/teams/168263/squad",
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-28T04:58:02.760302Z",
+      "body_bytes": 26202,
+      "sha256": "16d6e70d21ff6b041be9f42fb3b4c61d42c0dc885f174807d0682604c82e7cca",
+      "raw_file": "raw/squad_2. Bundesliga_168263.raw",
+      "response_headers": {
+        "date": "Sat, 28 Nov 2026 04:58:02 GMT",
+        "content-type": "application/json; charset=utf-8"
+      },
+      "transport_error": null
+    },
+    {
+      "name": "squad_Bundesliga_169937",
+      "url": "https://api.datasportsapi.com/v2/teams/169937/squad",
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-28T04:58:09.153275Z",
+      "body_bytes": 29747,
+      "sha256": "716d91017582c751cfc6a9e08a41aaea69a15870c769fded2fc53db1629f82d3",
+      "raw_file": "raw/squad_Bundesliga_169937.raw",
+      "response_headers": {
+        "date": "Sat, 28 Nov 2026 04:58:09 GMT",
+        "content-type": "application/json; charset=utf-8"
+      },
+      "transport_error": null
+    },
+    {
+      "name": "squad_Championship_201967",
+      "url": "https://api.datasportsapi.com/v2/teams/201967/squad",
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-28T04:58:14.626296Z",
+      "body_bytes": 26747,
+      "sha256": "c50769a20bf4933b8eeb79549796ecf5c1e13a4e108d347937bfe0ea2f778b8f",
+      "raw_file": "raw/squad_Championship_201967.raw",
+      "response_headers": {
+        "date": "Sat, 28 Nov 2026 04:58:14 GMT",
+        "content-type": "application/json; charset=utf-8"
+      },
+      "transport_error": null
+    },
+    {
+      "name": "squad_La Liga_4419",
+      "url": "https://api.datasportsapi.com/v2/teams/4419/squad",
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-28T04:58:20.788483Z",
+      "body_bytes": 25666,
+      "sha256": "6093120094dcde119893a5ad39f2aeead3ee19012679a53043ea282d135d65d5",
+      "raw_file": "raw/squad_La Liga_4419.raw",
+      "response_headers": {
+        "date": "Sat, 28 Nov 2026 04:58:20 GMT",
+        "content-type": "application/json; charset=utf-8"
+      },
+      "transport_error": null
+    },
+    {
+      "name": "squad_Ligue 1_17016",
+      "url": "https://api.datasportsapi.com/v2/teams/17016/squad",
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-28T04:58:27.020083Z",
+      "body_bytes": 24037,
+      "sha256": "abede8200582c593e9569823fc272edb796c8be0f73278aadfb7db0433bdbf27",
+      "raw_file": "raw/squad_Ligue 1_17016.raw",
+      "response_headers": {
+        "date": "Sat, 28 Nov 2026 04:58:27 GMT",
+        "content-type": "application/json; charset=utf-8"
+      },
+      "transport_error": null
+    },
+    {
+      "name": "squad_Premier League_57363",
+      "url": "https://api.datasportsapi.com/v2/teams/57363/squad",
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-28T04:58:32.934948Z",
+      "body_bytes": 30416,
+      "sha256": "739590d666e3c0d190c84b676accd2cd39909e8c397b2168949f02c227bf2d15",
+      "raw_file": "raw/squad_Premier League_57363.raw",
+      "response_headers": {
+        "date": "Sat, 28 Nov 2026 04:58:32 GMT",
+        "content-type": "application/json; charset=utf-8"
+      },
+      "transport_error": null
+    },
+    {
+      "name": "squad_Premiership_130241",
+      "url": "https://api.datasportsapi.com/v2/teams/130241/squad",
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-28T04:58:38.886191Z",
+      "body_bytes": 27136,
+      "sha256": "c9e3ddd4361e9b02725ec07d8f40a02567809952016b867603caa6224f4617b9",
+      "raw_file": "raw/squad_Premiership_130241.raw",
+      "response_headers": {
+        "date": "Sat, 28 Nov 2026 04:58:38 GMT",
+        "content-type": "application/json; charset=utf-8"
+      },
+      "transport_error": null
+    },
+    {
+      "name": "squad_Saudi Pro League_224377",
+      "url": "https://api.datasportsapi.com/v2/teams/224377/squad",
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-28T04:58:44.745623Z",
+      "body_bytes": 32224,
+      "sha256": "8daa66883a8d59cae59e15e27f585c67e690a66532585cf7951fa2f04652c916",
+      "raw_file": "raw/squad_Saudi Pro League_224377.raw",
+      "response_headers": {
+        "date": "Sat, 28 Nov 2026 04:58:44 GMT",
+        "content-type": "application/json; charset=utf-8"
+      },
+      "transport_error": null
+    },
+    {
+      "name": "squad_Segunda División_73342",
+      "url": "https://api.datasportsapi.com/v2/teams/73342/squad",
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-28T04:58:50.856648Z",
+      "body_bytes": 24924,
+      "sha256": "00e995fe5029ee015c2239c6d5af6c07ff9eaccb49deb1cd35add9753d25d8ee",
+      "raw_file": "raw/squad_Segunda División_73342.raw",
+      "response_headers": {
+        "date": "Sat, 28 Nov 2026 04:58:50 GMT",
+        "content-type": "application/json; charset=utf-8"
+      },
+      "transport_error": null
+    },
+    {
+      "name": "squad_Serie A_38209",
+      "url": "https://api.datasportsapi.com/v2/teams/38209/squad",
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-28T04:58:57.230041Z",
+      "body_bytes": 29989,
+      "sha256": "c4f0d8d6b3644676334a2459010fa0337b407f2c7868c030ac861bb88baad882",
+      "raw_file": "raw/squad_Serie A_38209.raw",
+      "response_headers": {
+        "date": "Sat, 28 Nov 2026 04:58:57 GMT",
+        "content-type": "application/json; charset=utf-8"
+      },
+      "transport_error": null
+    },
+    {
+      "name": "squad_Serie B_132995",
+      "url": "https://api.datasportsapi.com/v2/teams/132995/squad",
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-28T04:59:03.286696Z",
+      "body_bytes": 27294,
+      "sha256": "4ca936fd4d52249bc654dd829e342afa1601ec2f49970fd733d1c92cf24fc682",
+      "raw_file": "raw/squad_Serie B_132995.raw",
+      "response_headers": {
+        "date": "Sat, 28 Nov 2026 04:59:03 GMT",
+        "content-type": "application/json; charset=utf-8"
+      },
+      "transport_error": null
+    },
+    {
+      "name": "squad_Süper Lig_172689",
+      "url": "https://api.datasportsapi.com/v2/teams/172689/squad",
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-28T04:59:09.461590Z",
+      "body_bytes": 25899,
+      "sha256": "92edddea4b95b9b8d33f0ab53ccf2738e53ea1ae4db2d3a6566183b8d4873d43",
+      "raw_file": "raw/squad_Süper Lig_172689.raw",
+      "response_headers": {
+        "date": "Sat, 28 Nov 2026 04:59:09 GMT",
+        "content-type": "application/json; charset=utf-8"
+      },
+      "transport_error": null
+    },
+    {
+      "name": "squad_UEFA Conference League_195273",
+      "url": "https://api.datasportsapi.com/v2/teams/195273/squad",
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-28T04:59:15.816895Z",
+      "body_bytes": 26249,
+      "sha256": "f68feaf58e52dc460a92d28dda29afb554de05f8270d964d6f09b21082202d37",
+      "raw_file": "raw/squad_UEFA Conference League_195273.raw",
+      "response_headers": {
+        "date": "Sat, 28 Nov 2026 04:59:15 GMT",
+        "content-type": "application/json; charset=utf-8"
+      },
+      "transport_error": null
+    },
+    {
+      "name": "squad_UEFA Europa League_112235",
+      "url": "https://api.datasportsapi.com/v2/teams/112235/squad",
+      "http_status": 200,
+      "retrieved_at_utc": "2026-11-28T04:59:21.803251Z",
+      "body_bytes": 30033,
+      "sha256": "e8e35cd34b2c21daf7f8dddbbfc87b4edfb7d2f11aa1a39f3e50315fff568555",
+      "raw_file": "raw/squad_UEFA Europa League_112235.raw",
+      "response_headers": {
+        "date": "Sat, 28 Nov 2026 04:59:21 GMT",
+        "content-type": "application/json; charset=utf-8"
+      },
+      "transport_error": null
+    }
+  ],
+  "limitations": [
+    "The squad sample is one team per competition from the 2026/27 evidence-only alias register; it is not complete team coverage.",
+    "A null injury field means no injury is listed by this source; it is not proof that a player is fit.",
+    "An empty suspension list is not proof that no suspension exists outside provider coverage.",
+    "Standings and squads are provider observations, not official validation or canonical ingestion.",
+    "No player-to-team impact score, model feature activation, training or prediction is performed."
+  ],
+  "summary": {
+    "mapped_leagues": 13,
+    "current_seasons_found": 13,
+    "standings_snapshots_observed": 13,
+    "squad_teams_requested": 14,
+    "squad_teams_observed": 14,
+    "players_observed": 404,
+    "players_with_listed_injury": 33,
+    "suspension_entries": 0
+  }
+}
