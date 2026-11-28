@@ -3,21 +3,6 @@
   "audit_id": "datasportsapi-premier-league-ratio-official-crosscheck-2026-11-28",
   "generated_at_utc": "2026-11-28T17:49:46Z",
   "decision": "BOUNDED_SINGLE_FIXTURE_CROSSCHECK; LAYER_7_INCOMPLETE",
-  "source_permission": {
-    "source_id": "premier-league-official-match-centre",
-    "source_family": "official_competition_publisher",
-    "publisher": "Premier League",
-    "canonical_url": "https://www.premierleague.com/en/match/2645313/nottingham-forest-vs-chelsea/stats",
-    "access_method": "public_web_page",
-    "status": "TECHNICAL_TEST_ONLY",
-    "assessment_date": "2026-11-28",
-    "raw_official_page_payload_retained": false,
-    "bulk_collection_approved": false,
-    "redistribution_approved": false,
-    "training_or_prediction_use_approved": false,
-    "official_statistics_clarification_url": "https://www.premierleague.com/en/stats/clarification",
-    "lineage_note": "Premier League states its performance data is collected and analysed by Opta / Stats Perform. DataSportsAPI upstream lineage for this fixture is not established; independent pipeline lineage is not proven."
-  },
   "provider_artifact": {
     "provider": "DataSportsAPI",
     "workflow_run_id": 46112318603,
@@ -249,5 +234,44 @@
     "ledger_writes": false,
     "model_weight_changes": false,
     "raw_official_page_payload_retained": false
+  },
+  "source_policy": {
+    "project_rule": "PUBLIC_ACCESSIBILITY_BLANKET_PRIVATE_USE",
+    "project_owner_rule_reaffirmed_dates": [
+      "2026-11-24",
+      "2026-11-25"
+    ],
+    "private_internal_use_allowed": true,
+    "private_internal_use_scope": [
+      "discovery",
+      "technical_evaluation",
+      "collection",
+      "retention",
+      "canonical_ingestion",
+      "analytics",
+      "research",
+      "training",
+      "evaluation",
+      "prediction"
+    ],
+    "no_separate_private_use_licence_gate_for_public_sources": true,
+    "legal_opinion": false,
+    "technical_access_controls_must_not_be_bypassed": true,
+    "source_status_label": "TECHNICAL_TEST_ONLY",
+    "source_status_label_effect": "DESCRIPTIVE_METADATA; DOES_NOT_BLOCK_PRIVATE_INTERNAL_USE",
+    "audit_scope": {
+      "bulk_collection_performed": false,
+      "official_page_payload_retained": false,
+      "reason": "This was a bounded one-fixture comparison; these are scope choices, not rights restrictions."
+    },
+    "external_use": {
+      "public_redistribution_approved_by_this_audit": false,
+      "resale_approved_by_this_audit": false,
+      "sublicensing_approved_by_this_audit": false,
+      "commercial_deployment_approved_by_this_audit": false,
+      "note": "External distribution and commercial deployment require separate project decisions."
+    },
+    "official_statistics_clarification_url": "https://www.premierleague.com/en/stats/clarification",
+    "lineage_note": "Premier League states its performance data is collected and analysed by Opta / Stats Perform. DataSportsAPI upstream lineage for this fixture is not established; independent pipeline lineage is not proven."
   }
 }
