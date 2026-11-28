@@ -30,7 +30,7 @@ jobs:
         run: python -m pip install -e ".[dev]"
       - name: Run offline API Ninjas adapter tests
         run: pytest -q tests/test_provider_api_trials.py
-      - name: Collect one-day snapshot across 21 competition codes
+      - name: Collect one-day snapshot across 20 project competition codes
         env:
           API_NINJAS_API_KEY: ${{ secrets.API_NINJAS_API_KEY }}
         run: |
@@ -64,7 +64,7 @@ jobs:
               f"- Generated UTC: {report.get('generated_at_utc')}",
               f"- Provider date(s): {', '.join(probe.get('target_dates_provider_local_calendar', []))}",
               f"- Status: {probe.get('status')}",
-              f"- Requests attempted: {probe.get('requests_attempted', 0)} / 21 maximum",
+              f"- Requests attempted: {probe.get('requests_attempted', 0)} / 20 maximum",
               f"- Fixture observations: {probe.get('observation_count', 0)}",
               f"- Unique provider fixture IDs: {probe.get('unique_provider_fixture_ids', 0)}",
               f"- Competitions with observations: {len(competitions)} / 21",
