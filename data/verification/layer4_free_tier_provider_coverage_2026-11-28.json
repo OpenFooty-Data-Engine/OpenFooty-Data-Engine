@@ -233,7 +233,8 @@
     "Cross-provider exact matches are candidates, not official schedule verification or proof of independent upstream origin.",
     "Süper Lig had no observations in this window; check official schedule before classifying zero activity.",
     "No-observation competitions are not automatically unsupported or permanently inactive.",
-    "Team-name alias suggestions remain manual review only; no fuzzy identity mapping."
+    "Team-name alias suggestions remain manual review only; no fuzzy identity mapping.",
+    "TFF official Matchweek 13 schedule confirms seven Süper Lig fixtures inside the capture window despite zero provider observations."
   ],
   "reproducibility": {
     "workflow_run_id": 46106135919,
@@ -241,5 +242,58 @@
     "artifact_name": "free-tier-provider-qualification-46106135919",
     "artifact_zip_sha256": "23b378e179963ee50ff8dc9b5a1057dfcdc7c75c965caf416a395e0b6e98d5d5",
     "full_reconciliation_sha256": "2c6d56e324a9365438acce1a51ee276f52d628abf02b1ebf13a2b4a77b89b1e5"
+  },
+  "official_schedule_gap": {
+    "competition": "Süper Lig",
+    "source": "Turkish Football Federation (TFF)",
+    "source_url": "https://www.tff.org/Default.aspx?hafta=1&hafta=15&hafta=17&hafta=18&hafta=19&hafta=29&hafta=34&hafta=5&hafta=6&hafta=7&hafta=8&hafta=9&kulupID=3604&pageId=198",
+    "source_matchweek": 13,
+    "provider_observations": 0,
+    "official_future_fixtures_in_capture_window": 7,
+    "fixtures": [
+      {
+        "date_local": "2026-11-28",
+        "time_local": "16:00",
+        "home": "Samsunspor",
+        "away": "Gençlerbirliği"
+      },
+      {
+        "date_local": "2026-11-28",
+        "time_local": "19:00",
+        "home": "Gaziantep FK",
+        "away": "Amed Sportif Faaliyetler"
+      },
+      {
+        "date_local": "2026-11-29",
+        "time_local": "13:30",
+        "home": "Arca Çorum FK",
+        "away": "Kocaelispor"
+      },
+      {
+        "date_local": "2026-11-29",
+        "time_local": "16:00",
+        "home": "Eyüpspor",
+        "away": "İstanbul Başakşehir"
+      },
+      {
+        "date_local": "2026-11-29",
+        "time_local": "19:00",
+        "home": "Fenerbahçe",
+        "away": "Erzurumspor"
+      },
+      {
+        "date_local": "2026-11-30",
+        "time_local": "19:00",
+        "home": "Göztepe",
+        "away": "Trabzonspor"
+      },
+      {
+        "date_local": "2026-11-30",
+        "time_local": "21:00",
+        "home": "Beşiktaş",
+        "away": "Galatasaray"
+      }
+    ],
+    "interpretation": "Confirmed provider coverage gap for this capture window; not a zero-fixture period."
   }
 }
