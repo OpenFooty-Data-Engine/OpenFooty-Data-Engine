@@ -17,6 +17,8 @@ RATE_GAP_SECONDS = 6.1
 
 def load_team_targets(path: str | Path | None = None, *, teams_per_competition: int = 1) -> list[dict[str, str]]:
     """Select a deterministic sample from the evidence-only 2026/27 alias register."""
+    if teams_per_competition < 1:
+        raise ValueError("teams_per_competition must be at least 1")
     root = Path(__file__).resolve().parents[2]
     register_path = Path(path) if path else root / "data" / "identity" / "team_aliases_2026-27.json"
     register = json.loads(register_path.read_text(encoding="utf-8"))
