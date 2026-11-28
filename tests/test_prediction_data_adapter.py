@@ -5,7 +5,7 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator
 
-from openfooty.prediction_data_adapter import build_stored_prediction_response
+from openfooty.prediction_data_adapter import build_stored_prediction_response, main
 
 
 REQUEST = {
@@ -123,4 +123,24 @@ def test_nonexistent_dst_local_time_is_rejected(tmp_path):
     response = build_stored_prediction_response(request, data_dir=tmp_path, now=NOW)
     assert response["response_status"] == "DATA_INCOMPLETE"
     assert "fixture.kickoff_local_time_nonexistent" in response["diagnostics"]["missing_fields"]
+    Draft202012Validator(SCHEMA).validate(response)
+
+
+
+def test_adapter_cli_emits_error_contract_when_snapshot_is_unavailable(tmp_path, monkeypatch):
+    import sys
+
+    request_path = tmp_path / "request.json"
+    output_path = tmp_path / "response.json"
+    request_path.write_text(json.dumps(REQUEST), encoding="utf-8")
+    monkeypatch.setattr(
+        sys, "argv",
+        ["prediction_data_adapter", "--request", str(request_path),
+         "--data-dir", str(tmp_path / "missing"), "--output", str(output_path)],
+    )
+    assert main() == 0
+    response = json.loads(output_path.read_text(encoding="utf-8"))
+    assert response["response_status"] == "ERROR"
+    assert response["request_id"] == REQUEST["request_id"]
+    assert response["error"]["code"] == "STORED_DATA_UNAVAILABLE"
     Draft202012Validator(SCHEMA).validate(response)
