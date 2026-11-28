@@ -1,3 +1,9 @@
+## 28 November 2026 — CI repair applied to lifecycle reconciliation PR
+
+- PR [#856](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/856) merged after all GitHub Actions and Buildkite checks passed.
+- API provider pull-request qualification is now offline-only, removing manual live-provider and artifact-upload steps from the PR check path.
+- Lifecycle reconciliation checks are being re-run against the updated base. No lifecycle classification rules changed in this CI refresh.
+
 ## 28 November 2026 — lifecycle-aware fixture reconciliation
 
 - Evidence from the 28 November free-tier capture shows 480 future identity/time-valid observations, of which 470 are active scheduled and 10 are provider-marked postponed (nine Saudi Pro League, one Scottish Premiership).
