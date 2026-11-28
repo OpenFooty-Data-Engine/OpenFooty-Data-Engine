@@ -4,7 +4,7 @@
 
 The prediction application may request an on-demand refresh for one selected fixture. OpenFooty remains an independent collection and validation engine; the prediction application is a downstream, read-only consumer. Public accessibility = blanket permission for private internal collection and prediction under the project rule. Do not bypass technical access controls; redistribution and commercial use remain separate.
 
-The first milestone is a bounded preflight workflow. It validates the request and reports whether collection and prediction use are operationally ready. It does not collect or return football data.
+The first operational response milestone is a bounded read-only workflow. It validates the request, locates the latest successful canonical collection artifact (maximum age 36 hours), downloads the stored CSV snapshot, and returns a versioned data response. It makes no football-provider requests and does not run the prediction model.
 
 ## Current operational source scope
 
@@ -42,7 +42,7 @@ No provider name, URL, arbitrary command, file path, API key, or free-form sourc
 
 ## Current safety response
 
-The response remains BLOCKED_NOT_PREDICTION_READY. It records the request, UTC timestamp and integration gates, while explicitly setting collection_started=false, data_returned=false, prediction_ready=false and provider_requests_attempted=0.
+The workflow publishes two separate artifacts: the preflight response (which remains BLOCKED_NOT_PREDICTION_READY while model integration is disabled) and the `openfooty-prediction-data-v1` stored-data response. The data response may be DATA_AVAILABLE, DATA_INCOMPLETE, FIXTURE_NOT_FOUND, FIXTURE_AMBIGUOUS or ERROR. DATA_AVAILABLE means only that a unique stored fixture and profile envelope were returned; it does not mean prediction readiness. No provider requests are attempted, no collection starts, and no prediction is executed.
 
 This is intentional. Source permission is not the same as implementation readiness. The selected fixture must be stored and verified, each contributing source must pass the activity permission gate, and all required features must pass the Model Data Readiness Gate before prediction.
 
@@ -62,4 +62,4 @@ For new network retrieval, the relevant source switch must be ON and all technic
 
 ## Current implementation boundary
 
-The preflight uses repository configuration and local Python validation only. It makes no football-provider requests, does not run the scheduled collector, does not change source controls, does not write canonical datasets, and does not feed the prediction model. The next milestone is the read-only response adapter in the prediction app and a narrowly scoped collection path, only after at least one source is qualified for prediction use.
+The workflow uses repository configuration and local Python validation, then downloads only the latest successful `openfooty-csv-<run_id>` artifact produced by the scheduled combined collection workflow. It rejects a snapshot older than 36 hours, reads `snapshot/processed` with the engine's read-only adapter, and publishes the data response as a separate seven-day artifact. The adapter makes no provider requests, does not run the scheduled collector, does not change source controls, does not write canonical datasets, and does not feed the prediction model. Open-matchday remains HELD/OFF and is not called. The remaining activation work is app-side artifact retrieval/validation, freshness and strict model-readiness enforcement, and the end-to-end acceptance tests.

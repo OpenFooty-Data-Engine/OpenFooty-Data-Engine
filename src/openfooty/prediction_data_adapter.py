@@ -319,7 +319,18 @@ def main() -> int:
     parser.add_argument("--output", default="prediction_data_response.json")
     args = parser.parse_args()
     request = json.loads(Path(args.request).read_text(encoding="utf-8"))
-    response = build_stored_prediction_response(request, data_dir=args.data_dir)
+    try:
+        response = build_stored_prediction_response(request, data_dir=args.data_dir)
+    except (StoredPredictionDataError, OSError, ValueError) as error:
+        request_id = request.get("request_id") if isinstance(request, dict) else None
+        if not isinstance(request_id, str) or len(request_id) < 8:
+            raise
+        response = _response(
+            request_id, "ERROR", now=datetime.now(timezone.utc),
+            missing=["canonical_snapshot"],
+            warnings=["Stored-data lookup failed closed; no provider request was attempted."],
+        )
+        response["error"] = {"code": "STORED_DATA_UNAVAILABLE", "message": str(error)}
     Path(args.output).write_text(json.dumps(response, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(response, indent=2))
     return 0
