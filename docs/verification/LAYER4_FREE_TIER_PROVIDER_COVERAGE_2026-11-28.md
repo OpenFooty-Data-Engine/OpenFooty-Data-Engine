@@ -135,7 +135,7 @@ Official references: [Saudi Pro League Matchweek 13 fixture list](https://www.sp
 
 ### Engineering implication
 
-The reconciliation layer must classify lifecycle state before calculating active upcoming-fixture coverage. Preserve every provider-native status and raw row, but fail closed for unknown states and exclude postponed/cancelled/abandoned records from the active fixture catalogue. The current report supplies the evidence; this lifecycle-aware aggregation remains an implementation task.
+The reconciliation layer now classifies lifecycle state before calculating active upcoming-fixture coverage (PR #857). It preserves every provider-native status and raw row, excludes postponed/cancelled/abandoned records from the active catalogue, and fails closed for unknown states. The 28 November capture predates the merge; live verification against the next scheduled post-merge capture remains pending.
 
 ## Ligue 2 — official Matchday 14 coverage cross-check
 
