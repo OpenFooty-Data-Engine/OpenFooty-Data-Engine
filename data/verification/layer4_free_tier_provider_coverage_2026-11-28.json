@@ -39,7 +39,8 @@
     "kickoff_conflict_groups": 2,
     "source_only_groups": 329,
     "ambiguous_duplicate_groups": 0,
-    "competitions_with_future_observations": 14
+    "competitions_with_future_observations": 14,
+    "combined_evidence_competitions_with_future_observations": 15
   },
   "competition_activity": [
     {
@@ -231,10 +232,10 @@
   },
   "limitations": [
     "Cross-provider exact matches are candidates, not official schedule verification or proof of independent upstream origin.",
-    "Süper Lig had no observations in this window; check official schedule before classifying zero activity.",
     "No-observation competitions are not automatically unsupported or permanently inactive.",
     "Team-name alias suggestions remain manual review only; no fuzzy identity mapping.",
-    "TFF official Matchweek 13 schedule confirms seven Süper Lig fixtures inside the capture window despite zero provider observations."
+    "TFF official Matchweek 13 schedule confirms seven Süper Lig fixtures inside the capture window despite zero provider observations.",
+    "The primary three-provider capture has no Süper Lig rows, but a separate API Ninjas trial matches all seven official TFF fixtures for 28–30 November; this does not establish coverage for the remainder of the capture window."
   ],
   "reproducibility": {
     "workflow_run_id": 46106135919,
@@ -294,6 +295,20 @@
         "away": "Galatasaray"
       }
     ],
-    "interpretation": "Confirmed provider coverage gap for this capture window; not a zero-fixture period."
+    "interpretation": "Confirmed provider coverage gap for this capture window; not a zero-fixture period.",
+    "primary_capture_provider_observations": 0,
+    "api_ninjas_observations": 7,
+    "api_ninjas_exact_schedule_matches": 7,
+    "coverage_status": "API_NINJAS_MATCHES_OFFICIAL_TFF_SCHEDULE_FOR_2026-11-28_TO_2026-11-30; PRIMARY_THREE_PROVIDER_CAPTURE_HAS_NO_ROWS",
+    "api_ninjas_trial": {
+      "workflow_run_id": 46052427098,
+      "artifact_id": 15224309620,
+      "artifact_zip_sha256": "0f9d4e71291df3b7b82f0ff37e187ea55d6f66b4dc30a2ce945c0cf0d4ffe3f6",
+      "observations": 7,
+      "official_pairing_matches": 7,
+      "exact_utc_kickoff_matches": 7,
+      "canonical_team_ids_assigned": 0,
+      "automatic_identity_promotion": false
+    }
   }
 }
