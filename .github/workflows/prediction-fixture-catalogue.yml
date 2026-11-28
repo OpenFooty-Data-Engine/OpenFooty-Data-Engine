@@ -52,7 +52,6 @@ jobs:
           normalized = validate_catalogue_request(request)
           if normalized["request_id"] != inputs.get("request_id"):
               raise ValueError("request_id does not match workflow dispatch correlation ID")
-          # Persist only the public request fields; internal validation metadata is not sent downstream.
           clean = {key: request[key] for key in (
               "request_id", "search_term", "competition_id", "season_id", "window_days"
           )}
@@ -122,54 +121,54 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Search stored fixture catalogue
-        if: always() && steps.validate.outcome == 'success'
+        if: steps.validate.outcome == 'success' && steps.snapshot.outputs.available == 'true'
+        run: |
+          python -m openfooty.prediction_fixture_catalogue \
+            --request fixture_catalogue_request.json \
+            --data-dir snapshot/processed \
+            --output fixture_catalogue_response.json
+
+      - name: Write unavailable-snapshot response
+        if: steps.validate.outcome == 'success' && steps.snapshot.outputs.available != 'true'
         env:
-          SNAPSHOT_AVAILABLE: ${{ steps.snapshot.outputs.available }}
           SNAPSHOT_REASON: ${{ steps.snapshot.outputs.reason }}
         run: |
-          if [ "$SNAPSHOT_AVAILABLE" = "true" ]; then
-            python -m openfooty.prediction_fixture_catalogue \
-              --request fixture_catalogue_request.json \
-              --data-dir snapshot/processed \
-              --output fixture_catalogue_response.json
-          else
-            python - <<'PY'
-            import json
-            import os
-            from datetime import datetime, timedelta, timezone
-            from pathlib import Path
+          python - <<'PY'
+          import json
+          import os
+          from datetime import datetime, timedelta, timezone
+          from pathlib import Path
 
-            request = json.loads(Path("fixture_catalogue_request.json").read_text(encoding="utf-8"))
-            now = datetime.now(timezone.utc)
-            days = request["window_days"]
-            response = {
-                "contract_version": "openfooty-fixture-catalogue-v1",
-                "request_id": request["request_id"],
-                "generated_at_utc": now.isoformat(timespec="seconds").replace("+00:00", "Z"),
-                "source_calendar_window": {
-                    "start_date": now.date().isoformat(),
-                    "end_date": (now.date() + timedelta(days=days)).isoformat(),
-                    "window_days": days
-                },
-                "response_status": "ERROR",
-                "fixtures": [],
-                "diagnostics": {
-                    "matched_count": 0,
-                    "returned_count": 0,
-                    "truncated": False,
-                    "warnings": ["Stored fixture catalogue lookup failed closed; no provider request was attempted."]
-                },
-                "error": {
-                    "code": "NO_FRESH_CANONICAL_SNAPSHOT",
-                    "message": os.environ.get("SNAPSHOT_REASON") or "No eligible canonical snapshot was found."
-                }
-            }
-            Path("fixture_catalogue_response.json").write_text(
-                json.dumps(response, indent=2) + chr(10), encoding="utf-8"
-            )
-            print(json.dumps(response, indent=2))
-            PY
-          fi
+          request = json.loads(Path("fixture_catalogue_request.json").read_text(encoding="utf-8"))
+          now = datetime.now(timezone.utc)
+          days = request["window_days"]
+          response = {
+              "contract_version": "openfooty-fixture-catalogue-v1",
+              "request_id": request["request_id"],
+              "generated_at_utc": now.isoformat(timespec="seconds").replace("+00:00", "Z"),
+              "source_calendar_window": {
+                  "start_date": now.date().isoformat(),
+                  "end_date": (now.date() + timedelta(days=days)).isoformat(),
+                  "window_days": days
+              },
+              "response_status": "ERROR",
+              "fixtures": [],
+              "diagnostics": {
+                  "matched_count": 0,
+                  "returned_count": 0,
+                  "truncated": False,
+                  "warnings": ["Stored fixture catalogue lookup failed closed; no provider request was attempted."]
+              },
+              "error": {
+                  "code": "NO_FRESH_CANONICAL_SNAPSHOT",
+                  "message": os.environ.get("SNAPSHOT_REASON") or "No eligible canonical snapshot was found."
+              }
+          }
+          Path("fixture_catalogue_response.json").write_text(
+              json.dumps(response, indent=2) + chr(10), encoding="utf-8"
+          )
+          print(json.dumps(response, indent=2))
+          PY
 
       - name: Publish stored fixture catalogue response
         if: always()
