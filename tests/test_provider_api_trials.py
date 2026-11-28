@@ -216,3 +216,38 @@ def test_api_ninjas_rate_limit_marks_date_partial_and_stops(monkeypatch):
     assert result["requests_attempted"] == 2
     assert result["dates_attempted"] == ["2026-11-28"]
     assert result["dates_completed"] == []
+
+
+def test_api_ninjas_project_target_competition_codes_match_registry_scope():
+    codes = APINinjasClient.PROJECT_TARGET_COMPETITIONS
+    assert len(codes) == 20
+    assert len(set(codes)) == 20
+    assert "mls" not in codes
+    assert set(codes).issubset(set(APINinjasClient.TARGET_COMPETITIONS))
+
+
+def test_api_ninjas_probe_accepts_explicit_project_competition_codes(monkeypatch):
+    monkeypatch.setenv("API_NINJAS_API_KEY", "test-key")
+    seen = []
+
+    class FakeClient:
+        TARGET_COMPETITIONS = ("epl", "laliga")
+        DOCUMENTED_FREE_COMPETITIONS = ("epl",)
+
+        def __init__(self, *, api_key, budget, timeout):
+            self.requests_attempted = 0
+            self.evidence = []
+            self.budget = budget
+
+        def matches(self, *, league, date):
+            seen.append((league, date))
+            self.requests_attempted += 1
+            return []
+
+    monkeypatch.setattr(qualify_api_trials, "APINinjasClient", FakeClient)
+    result = qualify_api_trials._api_ninjas_probe(
+        ["2026-11-28"], competition_codes=("epl", "laliga")
+    )
+    assert result["competitions_requested_per_date"] == 2
+    assert result["competition_codes_requested"] == ["epl", "laliga"]
+    assert seen == [("epl", "2026-11-28"), ("laliga", "2026-11-28")]
