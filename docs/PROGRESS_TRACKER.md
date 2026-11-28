@@ -1,3 +1,28 @@
+## 28 November 2026 — Layer 7 and Layer 8 natural collection evidence
+
+### DataSportsAPI standings and squad snapshots
+
+Scheduled run [#46109721054](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/46109721054) completed at 04:55 UTC. It used 40/40 bounded requests: 13 current-season lookups, 13 standings snapshots and 14 squad snapshots. All 13 mapped competitions returned a standings snapshot; 14 sampled teams returned squads containing 404 player records, 33 listed injury entries and zero suspension entries. This is a one-team-per-competition sample, not complete squad coverage. A missing injury entry is not a fitness clearance; zero suspension entries does not prove absence of suspensions. No canonical ingestion, player-impact score, training or prediction use occurred. Artifact [15248712565](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/46109721054), SHA-256 `38e4c9434c7335416e74e986b0fad2eeb35435de8c8627f23fe9cd704e5b4790`.
+
+### DataSportsAPI match-statistics snapshots
+
+Scheduled run [#46112318603](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/46112318603) completed at 05:29 UTC. It used 12/12 requests across 12 recent finished fixtures, returning 1,565 provider-native statistic entries and 51 distinct metric keys. Coverage includes possession, shots, passing, defensive actions, goalkeeper metrics and expected-goal fields where supplied. These remain provider observations; this run did not independently validate metric definitions or official values. The existing official-validation ledger remains separate and still needs the 10-fixture/five-competition target. No canonical ingestion or prediction use occurred. Artifact [15250780488](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/46112318603), SHA-256 `0fa7c493e854216ab593587a67de3116f8f00a3e3ff6ecaab06bddf10c8f9dcf`.
+
+### FPL availability snapshots
+
+Latest scheduled FPL collection [#46083824704](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/46083824704), retrieved 27 November at 23:40 UTC, retained 674 player records across 20 Premier League teams. Adjacent-snapshot comparison matched all 674 records, with 77 records showing at least one tracked field change, zero additions/removals, 13 status changes, 14 next-round chance changes, six news timestamp changes and 280 missing news timestamps in the newer snapshot. No future news timestamps or validation errors were found. The report is aggregate-only and does not emit player IDs, names or free-text news. Changes are source observations, not verified availability. Artifact [15238646262](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/46083824704), SHA-256 `68eb941fec91ddbb3b7f67b5af7c114ffa6c72dac9a8f713bb354aa1597bec9e`.
+
+### Layer 4 lifecycle implementation — live verification pending
+
+The 28 November free-tier qualification [#46106135919](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/46106135919) ran before lifecycle-aware reconciliation PR [#857](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/857) was merged. Its 480-row evidence base is therefore a pre-implementation capture. The active-only classifier and tests are now on `main`; the next scheduled qualification is the first live post-merge validation. Until that run succeeds and its artifact is inspected, classify the code as merged/unit-tested but live-verified pending.
+
+### Next work
+
+1. Inspect the next post-merge Layer 4 qualification artifact and verify active/postponed/unknown lifecycle totals against raw rows.
+2. Extend player availability beyond the current one-team-per-competition DataSportsAPI sample; separately validate injury and suspension evidence and timestamp freshness.
+3. Expand official statistics validation toward at least 10 fixtures across five competitions, keeping provider-native metric definitions distinct.
+4. Keep all observations quarantined until identity, provenance, freshness and quality gates pass.
+
 ## 28 November 2026 — source replacement and natural collection reliability recheck
 
 ### ESPN seven-competition quarantine run
