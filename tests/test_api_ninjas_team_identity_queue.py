@@ -104,3 +104,17 @@ def test_alias_evidence_is_scoped_to_competition():
     )
     item = next(row for row in report["items"] if row["provider_team_id"] == "ninjas-alpha")
     assert item["resolution_status"] == "no_exact_official_name_candidate"
+
+
+def test_repeated_team_observations_never_assign_canonical_identity():
+    rows = [
+        _row("ninjas-alpha", "Alpha FC", game_id="fixture-1"),
+        _row("ninjas-alpha", "Alpha FC", game_id="fixture-2"),
+    ]
+    report = build_team_identity_queue(_trial(rows), _aliases())
+    item = next(row for row in report["items"] if row["provider_team_id"] == "ninjas-alpha")
+    assert item["resolution_status"] == "single_official_name_candidate_manual_review"
+    assert item["canonical_team_id"] is None
+    assert item["automatic_promotion"] is False
+    assert report["canonical_team_ids_assigned"] == 0
+    assert report["automatic_identity_promotions"] == 0
