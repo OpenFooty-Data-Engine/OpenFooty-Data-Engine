@@ -1,3 +1,11 @@
+## 28 November 2026 — Bundesliga xG model-definition comparison expanded
+
+- Added a second official Bundesliga xGoals comparison: Werder Bremen 3–3 Borussia Mönchengladbach.
+- DataSportsAPI expectedGoals: 1.47–2.71; official Bundesliga xGoals: 2.52–3.09.
+- Combined with Schalke–Stuttgart, two fixtures show differing values; the xG model definitions are not proven equivalent. This is not an adjudicated provider error or a direct accuracy score.
+- Report: [two-fixture xG model-definition comparison](verification/DATASPORTSAPI_BUNDESLIGA_XG_TWO_FIXTURE_COMPARISON_2026-11-28.md).
+- No xG feature activation, training, prediction or model-weight change.
+
 ## 28 November 2026 — Layer 8 squad sampling and audit automation
 
 - PR [#865](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/865) merged: DataSportsAPI squad sampling now defaults to two teams per competition (28 sampled teams from the current 14 alias-register groups), with a 54-request local cap and unchanged 6.1-second pacing/no-retry rate-limit handling.
