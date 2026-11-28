@@ -135,3 +135,32 @@ def test_default_competition_mapping_uses_numeric_provider_league_ids(tmp_path):
     requested_ids = {url.split("/leagues/")[1].split("/")[0] for url in calls}
     assert requested_ids == set(DATASPORTS_COMPETITION_IDS)
     assert all(league_id.isdigit() for league_id in requested_ids)
+
+def test_load_team_targets_selects_two_unique_teams_per_competition_when_requested(tmp_path):
+    path = tmp_path / "aliases.json"
+    aliases = []
+    for competition, ids in (("Premier League", ("1", "2", "3")),
+                             ("La Liga", ("4", "5"))):
+        for index, team_id in enumerate(ids):
+            aliases.append({
+                "provider": "datasportsapi", "competition": competition,
+                "provider_team_id": team_id, "provider_name": f"Provider {team_id}",
+                "canonical_display_name": f"Team {team_id}", "event_id": f"fixture-{index}",
+                "kickoff_utc": f"2026-11-{29 + index:02d}T12:00:00Z",
+            })
+    path.write_text(json.dumps({"aliases": aliases}), encoding="utf-8")
+    rows = load_team_targets(path, teams_per_competition=2)
+    counts = {}
+    for row in rows:
+        counts[row["competition"]] = counts.get(row["competition"], 0) + 1
+    assert counts == {"La Liga": 2, "Premier League": 2}
+    assert len({(row["competition"], row["provider_team_id"]) for row in rows}) == 4
+
+
+def test_load_team_targets_rejects_non_positive_sample_size(tmp_path):
+    path = tmp_path / "aliases.json"
+    path.write_text(json.dumps({"aliases": []}), encoding="utf-8")
+    import pytest
+    with pytest.raises(ValueError, match="teams_per_competition"):
+        load_team_targets(path, teams_per_competition=0)
+

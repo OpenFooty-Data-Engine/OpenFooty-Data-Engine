@@ -11,12 +11,14 @@ from pathlib import Path
 from . import source_control
 from .free_tier_provider_qualification import Client, DATASPORTS_COMPETITION_IDS
 
-MAX_REQUESTS = 40
+MAX_REQUESTS = 54
 RATE_GAP_SECONDS = 6.1
 
 
 def load_team_targets(path: str | Path | None = None, *, teams_per_competition: int = 1) -> list[dict[str, str]]:
     """Select a deterministic sample from the evidence-only 2026/27 alias register."""
+    if teams_per_competition < 1:
+        raise ValueError("teams_per_competition must be at least 1")
     root = Path(__file__).resolve().parents[2]
     register_path = Path(path) if path else root / "data" / "identity" / "team_aliases_2026-27.json"
     register = json.loads(register_path.read_text(encoding="utf-8"))
@@ -67,6 +69,7 @@ def collect_feature_snapshots(
     *,
     league_ids: dict[str, str] | None = None,
     team_targets: list[dict[str, str]] | None = None,
+    teams_per_competition: int = 2,
     opener=None,
     max_requests: int = MAX_REQUESTS,
     gap_seconds: float = RATE_GAP_SECONDS,
@@ -78,7 +81,7 @@ def collect_feature_snapshots(
     raw_dir.mkdir(parents=True, exist_ok=True)
     api_key = (api_key if api_key is not None else os.environ.get("DATASPORTSAPI_API_KEY", "")).strip()
     league_ids = dict(league_ids or {name: league_id for league_id, name in DATASPORTS_COMPETITION_IDS.items()})
-    team_targets = list(team_targets if team_targets is not None else load_team_targets())
+    team_targets = list(team_targets if team_targets is not None else load_team_targets(teams_per_competition=teams_per_competition))
     report = {
         "schema_version": 1,
         "generated_at_utc": now_fn().isoformat().replace("+00:00", "Z"),
@@ -91,7 +94,10 @@ def collect_feature_snapshots(
             "rate_limit_policy": "10 requests/minute maximum; 6.1-second spacing; no retries",
             "existing_fixture_qualification_local_cap": 45,
             "feature_snapshot_local_cap": max_requests,
-            "combined_conservative_daily_budget": 45 + max_requests,
+            "squad_teams_per_competition": teams_per_competition,
+            "combined_qualification_and_feature_budget": 45 + max_requests,
+            "statistics_snapshot_additional_request_budget": 12,
+            "combined_with_statistics_snapshot_budget": 45 + max_requests + 12,
             "conservative_prior_daily_quota_reference": 100,
             "current_documented_free_daily_quota": 1000,
         },
@@ -104,7 +110,7 @@ def collect_feature_snapshots(
         "squad_snapshots": [],
         "raw_response_manifest": [],
         "limitations": [
-            "The squad sample is one team per competition from the 2026/27 evidence-only alias register; it is not complete team coverage.",
+            "The squad sample is two teams per competition from the 2026/27 evidence-only alias register; it is not complete team coverage.",
             "A null injury field means no injury is listed by this source; it is not proof that a player is fit.",
             "An empty suspension list is not proof that no suspension exists outside provider coverage.",
             "Standings and squads are provider observations, not official validation or canonical ingestion.",
@@ -289,8 +295,9 @@ def collect_feature_snapshots(
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", default="data/feature_snapshots/datasportsapi")
+    parser.add_argument("--teams-per-competition", type=int, default=2)
     args = parser.parse_args(argv)
-    report = collect_feature_snapshots(args.output_dir)
+    report = collect_feature_snapshots(args.output_dir, teams_per_competition=args.teams_per_competition)
     print(json.dumps({key: report.get(key) for key in ("status", "requests_attempted", "stop_reason", "summary")}, indent=2))
     return 0
 
