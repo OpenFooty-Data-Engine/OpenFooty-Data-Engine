@@ -274,7 +274,8 @@
     "The primary three-provider capture has no Süper Lig rows, but a separate API Ninjas trial matches all seven official TFF fixtures for 28–30 November; this does not establish coverage for the remainder of the capture window.",
     "Both raw Serie B kickoff conflicts were adjudicated against the official Lega B schedule: DataSportsAPI matches both official UTC instants; Highlightly conflicts. The raw observations remain preserved.",
     "Lifecycle audit: 10 of 480 future-dated observations are postponed (nine Saudi Pro League, one Scottish Premiership); do not expose them as active upcoming fixtures.",
-    "Official Saudi Pro League schedule confirms all 12 DataSportsAPI notstarted fixtures in the capture window; nine additional DataSportsAPI rows are provider-marked postponed."
+    "Official Saudi Pro League schedule confirms all 12 DataSportsAPI notstarted fixtures in the capture window; nine additional DataSportsAPI rows are provider-marked postponed.",
+    "Official LFP Ligue 2 Matchday 14 calendar confirms eight Highlightly pairings and identifies Rodez–Reims as an official fixture absent from the capture; exact kickoff times are not verified by that calendar listing."
   ],
   "reproducibility": {
     "workflow_run_id": 46106135919,
@@ -391,6 +392,23 @@
       "official_active_fixtures_in_window": 12,
       "exact_ordered_pairing_and_utc_kickoff_matches": 12,
       "official_schedule_result": "12/12 active DataSportsAPI rows matched the official fixture schedule exactly."
+    },
+    "ligue_2": {
+      "source": "LFP official 2026/27 Ligue 2 calendar",
+      "source_urls": [
+        "https://www.lfp.fr/article/ligue-2-bkt-le-calendrier-de-la-saison-2026-2027",
+        "https://www.lfp.fr/assets/L2_BKT_2627_CALENDRIER_1_b72bdd1ad8.pdf"
+      ],
+      "matchday": 14,
+      "official_matchday_fixture_count": 9,
+      "provider": "Highlightly",
+      "provider_observations_in_capture": 8,
+      "official_ordered_pairing_matches": 8,
+      "official_fixtures_not_observed": [
+        "Rodez Aveyron Football – Stade de Reims"
+      ],
+      "kickoff_time_adjudication": false,
+      "interpretation": "Eight of nine official ordered pairings were observed; one fixture is missing from the provider capture. The official calendar listing does not adjudicate exact kickoff timestamps."
     }
   }
 }
