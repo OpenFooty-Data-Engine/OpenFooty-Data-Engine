@@ -241,7 +241,7 @@ def render_markdown(report: dict[str, Any]) -> str:
               "or guarantees of availability. Missing injury data is not fitness clearance; no player-level "
               "identifiers, names or free-text descriptions are emitted. No canonical ingestion, training "
               "or prediction use is enabled.", ""]
-    return "\\n".join(lines)
+    return "\n".join(lines)
 
 
 def main() -> None:
@@ -257,6 +257,9 @@ def main() -> None:
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    markdown_output = Path(args.markdown_output) if args.markdown_output else output.with_suffix(".md")
+    markdown_output.parent.mkdir(parents=True, exist_ok=True)
+    markdown_output.write_text(render_markdown(report), encoding="utf-8")
     print(json.dumps({"coverage": report["coverage"], "changes": report["changes"],
                       "timestamp_quality": report["newer_snapshot_injury_timestamp_quality"]}, indent=2))
 
