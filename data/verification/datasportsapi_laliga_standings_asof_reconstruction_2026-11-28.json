@@ -1,0 +1,412 @@
+{
+  "schema_version": 1,
+  "audit_id": "datasportsapi-laliga-standings-asof-reconstruction-2026-11-28",
+  "generated_at_utc": "2026-11-28T17:57:09Z",
+  "decision": "THREE_PREVIOUS_ROW_DISCREPANCIES_RESOLVED; LAYER_6_PARTIAL",
+  "provider_snapshot": {
+    "provider": "DataSportsAPI",
+    "workflow_run_id": 45955383797,
+    "artifact_id": 15179070900,
+    "archive_sha256": "b549c4b19057f14c448191afc6ebe2601925cc24ad463862e037b1efc335e80b",
+    "raw_file": "raw/standings_Segunda División_172816.raw",
+    "raw_retrieved_at_utc": "2026-11-27T07:01:40.547612Z",
+    "raw_sha256": "f7be0d8a23caf7db4b0babb61b417476a3333f03193d784f066f3726b0680d47",
+    "competition": "Segunda División",
+    "season": "2026/27",
+    "rows": {
+      "real_sociedad_b": {
+        "position": 19,
+        "played": 15,
+        "wins": 3,
+        "draws": 4,
+        "losses": 8,
+        "points": 13
+      },
+      "albacete": {
+        "position": 20,
+        "played": 15,
+        "wins": 4,
+        "draws": 1,
+        "losses": 10,
+        "points": 13
+      },
+      "ad_ceuta": {
+        "position": 22,
+        "played": 15,
+        "wins": 1,
+        "draws": 2,
+        "losses": 12,
+        "points": 5
+      }
+    }
+  },
+  "official_sources": {
+    "retrieved_at_utc": "2026-11-28T17:57:09Z",
+    "albacete_results_url": "https://www.laliga.com/en-US/clubs/albacete-bp/results",
+    "ad_ceuta_results_url": "https://www.laliga.com/en-US/clubs/ad-ceuta-fc/results",
+    "head_to_head_url": "https://www.laliga.com/en-US/match/temporada-2026-2027-laliga-hypermotion-albacete-bp-r-sociedad-b-2",
+    "rff_circular_84_url": "https://rfef.es/sites/default/files/pdf/circulares/1._Circular_84_-_CNL_Primera_y_Segunda_Division___Anexo.pdf?cb=6df81e55",
+    "access_method": "official public LALIGA club-results and match pages; match results filtered by dates before provider retrieval",
+    "no_exact_table_capture_timestamp": true
+  },
+  "asof_cutoff_utc": "2026-11-27T07:01:40.547612Z",
+  "reconstruction": {
+    "albacete": {
+      "league_matches_before_cutoff": [
+        {
+          "date": "2026-08-16",
+          "home": "UD Las Palmas",
+          "away": "Albacete BP",
+          "home_score": 2,
+          "away_score": 1,
+          "albacete_result": "L",
+          "competition": "LALIGA HYPERMOTION"
+        },
+        {
+          "date": "2026-08-22",
+          "home": "Albacete BP",
+          "away": "Real Sociedad B",
+          "home_score": 1,
+          "away_score": 2,
+          "albacete_result": "L",
+          "competition": "LALIGA HYPERMOTION"
+        },
+        {
+          "date": "2026-08-29",
+          "home": "Albacete BP",
+          "away": "Real Oviedo",
+          "home_score": 0,
+          "away_score": 1,
+          "albacete_result": "L",
+          "competition": "LALIGA HYPERMOTION"
+        },
+        {
+          "date": "2026-09-06",
+          "home": "CD Castellón",
+          "away": "Albacete BP",
+          "home_score": 2,
+          "away_score": 0,
+          "albacete_result": "L",
+          "competition": "LALIGA HYPERMOTION"
+        },
+        {
+          "date": "2026-09-12",
+          "home": "Granada CF",
+          "away": "Albacete BP",
+          "home_score": 1,
+          "away_score": 1,
+          "albacete_result": "D",
+          "competition": "LALIGA HYPERMOTION"
+        },
+        {
+          "date": "2026-09-18",
+          "home": "Albacete BP",
+          "away": "Córdoba CF",
+          "home_score": 1,
+          "away_score": 2,
+          "albacete_result": "L",
+          "competition": "LALIGA HYPERMOTION"
+        },
+        {
+          "date": "2026-09-25",
+          "home": "Girona FC",
+          "away": "Albacete BP",
+          "home_score": 2,
+          "away_score": 0,
+          "albacete_result": "L",
+          "competition": "LALIGA HYPERMOTION"
+        },
+        {
+          "date": "2026-10-03",
+          "home": "Albacete BP",
+          "away": "SD Eibar",
+          "home_score": 1,
+          "away_score": 3,
+          "albacete_result": "L",
+          "competition": "LALIGA HYPERMOTION"
+        },
+        {
+          "date": "2026-10-12",
+          "home": "Real Valladolid CF",
+          "away": "Albacete BP",
+          "home_score": 5,
+          "away_score": 0,
+          "albacete_result": "L",
+          "competition": "LALIGA HYPERMOTION"
+        },
+        {
+          "date": "2026-10-17",
+          "home": "Real Sporting",
+          "away": "Albacete BP",
+          "home_score": 2,
+          "away_score": 1,
+          "albacete_result": "L",
+          "competition": "LALIGA HYPERMOTION"
+        },
+        {
+          "date": "2026-10-25",
+          "home": "Albacete BP",
+          "away": "CD Eldense",
+          "home_score": 2,
+          "away_score": 0,
+          "albacete_result": "W",
+          "competition": "LALIGA HYPERMOTION"
+        },
+        {
+          "date": "2026-10-31",
+          "home": "Albacete BP",
+          "away": "CE Sabadell",
+          "home_score": 2,
+          "away_score": 1,
+          "albacete_result": "W",
+          "competition": "LALIGA HYPERMOTION"
+        },
+        {
+          "date": "2026-11-07",
+          "home": "CD Leganés",
+          "away": "Albacete BP",
+          "home_score": 1,
+          "away_score": 3,
+          "albacete_result": "W",
+          "competition": "LALIGA HYPERMOTION"
+        },
+        {
+          "date": "2026-11-16",
+          "home": "Albacete BP",
+          "away": "Celta Fortuna",
+          "home_score": 1,
+          "away_score": 0,
+          "albacete_result": "W",
+          "competition": "LALIGA HYPERMOTION"
+        },
+        {
+          "date": "2026-11-22",
+          "home": "Burgos CF",
+          "away": "Albacete BP",
+          "home_score": 1,
+          "away_score": 0,
+          "albacete_result": "L",
+          "competition": "LALIGA HYPERMOTION"
+        }
+      ],
+      "excluded_copa_del_rey": [
+        {
+          "date": "2026-11-12",
+          "home": "Calvo Sotelo",
+          "away": "Albacete BP",
+          "score": "0-3",
+          "reason": "domestic cup; not a league match"
+        }
+      ],
+      "excluded_after_cutoff": [
+        {
+          "date": "2026-11-28",
+          "home": "Albacete BP",
+          "away": "CD Tenerife",
+          "score": "4-0",
+          "reason": "played after provider snapshot cutoff"
+        }
+      ],
+      "played": 15,
+      "wins": 4,
+      "draws": 1,
+      "losses": 10,
+      "points": 13,
+      "points_calculation": "3*4 + 1 = 13",
+      "matches_count_verified": true,
+      "exact_match_to_provider": true,
+      "earlier_official_conflict_explanation": "The older 14-played, 4-2-9, 14-point table preceded the 22 November 1-0 loss to Burgos."
+    },
+    "ad_ceuta": {
+      "league_matches_before_cutoff": [
+        {
+          "date": "2026-08-15",
+          "home": "FC Andorra",
+          "away": "AD Ceuta FC",
+          "home_score": 5,
+          "away_score": 1,
+          "ceuta_result": "L",
+          "competition": "LALIGA HYPERMOTION"
+        },
+        {
+          "date": "2026-08-22",
+          "home": "AD Ceuta FC",
+          "away": "UD Las Palmas",
+          "home_score": 0,
+          "away_score": 2,
+          "ceuta_result": "L",
+          "competition": "LALIGA HYPERMOTION"
+        },
+        {
+          "date": "2026-08-30",
+          "home": "RCD Mallorca",
+          "away": "AD Ceuta FC",
+          "home_score": 3,
+          "away_score": 0,
+          "ceuta_result": "L",
+          "competition": "LALIGA HYPERMOTION"
+        },
+        {
+          "date": "2026-09-05",
+          "home": "AD Ceuta FC",
+          "away": "Celta Fortuna",
+          "home_score": 0,
+          "away_score": 2,
+          "ceuta_result": "L",
+          "competition": "LALIGA HYPERMOTION"
+        },
+        {
+          "date": "2026-09-11",
+          "home": "Burgos CF",
+          "away": "AD Ceuta FC",
+          "home_score": 3,
+          "away_score": 1,
+          "ceuta_result": "L",
+          "competition": "LALIGA HYPERMOTION"
+        },
+        {
+          "date": "2026-09-20",
+          "home": "AD Ceuta FC",
+          "away": "Real Valladolid CF",
+          "home_score": 1,
+          "away_score": 1,
+          "ceuta_result": "D",
+          "competition": "LALIGA HYPERMOTION"
+        },
+        {
+          "date": "2026-09-26",
+          "home": "AD Ceuta FC",
+          "away": "Real Sociedad B",
+          "home_score": 3,
+          "away_score": 1,
+          "ceuta_result": "W",
+          "competition": "LALIGA HYPERMOTION"
+        },
+        {
+          "date": "2026-10-04",
+          "home": "CD Castellón",
+          "away": "AD Ceuta FC",
+          "home_score": 1,
+          "away_score": 1,
+          "ceuta_result": "D",
+          "competition": "LALIGA HYPERMOTION"
+        },
+        {
+          "date": "2026-10-10",
+          "home": "AD Ceuta FC",
+          "away": "CE Sabadell",
+          "home_score": 1,
+          "away_score": 2,
+          "ceuta_result": "L",
+          "competition": "LALIGA HYPERMOTION"
+        },
+        {
+          "date": "2026-10-18",
+          "home": "AD Ceuta FC",
+          "away": "Real Oviedo",
+          "home_score": 1,
+          "away_score": 2,
+          "ceuta_result": "L",
+          "competition": "LALIGA HYPERMOTION"
+        },
+        {
+          "date": "2026-10-25",
+          "home": "Cádiz CF",
+          "away": "AD Ceuta FC",
+          "home_score": 3,
+          "away_score": 1,
+          "ceuta_result": "L",
+          "competition": "LALIGA HYPERMOTION"
+        },
+        {
+          "date": "2026-11-01",
+          "home": "AD Ceuta FC",
+          "away": "Real Sporting",
+          "home_score": 0,
+          "away_score": 2,
+          "ceuta_result": "L",
+          "competition": "LALIGA HYPERMOTION"
+        },
+        {
+          "date": "2026-11-07",
+          "home": "Córdoba CF",
+          "away": "AD Ceuta FC",
+          "home_score": 3,
+          "away_score": 0,
+          "ceuta_result": "L",
+          "competition": "LALIGA HYPERMOTION"
+        },
+        {
+          "date": "2026-11-15",
+          "home": "CD Tenerife",
+          "away": "AD Ceuta FC",
+          "home_score": 2,
+          "away_score": 0,
+          "ceuta_result": "L",
+          "competition": "LALIGA HYPERMOTION"
+        },
+        {
+          "date": "2026-11-23",
+          "home": "AD Ceuta FC",
+          "away": "UD Almería",
+          "home_score": 2,
+          "away_score": 3,
+          "ceuta_result": "L",
+          "competition": "LALIGA HYPERMOTION"
+        }
+      ],
+      "excluded_copa_del_rey": [
+        {
+          "date": "2026-10-29",
+          "home": "UD Poblense",
+          "away": "AD Ceuta FC",
+          "score": "1-2",
+          "reason": "domestic cup; not a league match"
+        }
+      ],
+      "excluded_after_cutoff": [],
+      "played": 15,
+      "wins": 1,
+      "draws": 2,
+      "losses": 12,
+      "points": 5,
+      "points_calculation": "3*1 + 2 = 5",
+      "matches_count_verified": true,
+      "exact_match_to_provider": true,
+      "earlier_official_conflict_explanation": "The older 14-played, 5-point table preceded the 23 November 2-3 loss to Almería."
+    },
+    "real_sociedad_b_albacete_tiebreak": {
+      "official_result_date": "2026-08-22",
+      "home": "Albacete BP",
+      "away": "Real Sociedad B",
+      "score": "1-2",
+      "provider_points_equal": true,
+      "provider_positions": {
+        "real_sociedad_b": 19,
+        "albacete": 20
+      },
+      "rff_circular_article": "17",
+      "rule": "For two clubs level on points, head-to-head goal difference is the first criterion.",
+      "result": "Provider ordering is consistent with the official head-to-head result.",
+      "full_table_position_independently_reconstructed": false
+    }
+  },
+  "limitations": [
+    "This is a reconstruction from official dated match results, not an official table snapshot captured at the exact provider retrieval instant.",
+    "No exact timestamp is exposed for the LALIGA club-results pages, but match dates and the provider cutoff determine which league results are included.",
+    "The audit covers the three previously disputed rows only, not all 22 Segunda División teams.",
+    "DataSportsAPI upstream per-record lineage remains unverified.",
+    "Other competition standings coverage, deductions, tie-break metadata and postponed-match semantics remain separate Layer 6 gates."
+  ],
+  "controls": {
+    "provider_requests_made": 0,
+    "raw_provider_observations_modified": false,
+    "canonical_standings_modified": false,
+    "correction_overlay_created": false,
+    "source_promoted": false,
+    "model_features_changed": false,
+    "training": false,
+    "prediction": false,
+    "model_weights_changed": false
+  }
+}
