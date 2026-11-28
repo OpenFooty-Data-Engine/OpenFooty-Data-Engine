@@ -1,3 +1,11 @@
+## 28 November 2026 — Layer 7/8 recurring snapshot review
+
+- FPL adjacent snapshots: 674/674 player records matched, 77 had tracked changes, missing news timestamps 283→280, zero future-dated news timestamps and zero validation errors. Aggregate-only; no names, IDs or free-text news emitted.
+- DataSportsAPI squad/standings: 40/40 requests; standings 13/13 mapped leagues; sampled squads 14/14 teams; 404 players, 33 with listed injury, zero suspension entries. One sampled squad per selected competition is not full coverage.
+- DataSportsAPI fixture statistics: 12/12 responses, 12 fixtures across 12 competitions, 1,565 statistic entries and 51 provider-native fields. This is field availability, not official metric validation.
+- Reports: [Layer 7/8 snapshot review](verification/LAYER7_8_SNAPSHOT_REVIEW_2026-11-28.md) and machine-readable evidence JSON.
+- No canonical ingestion, prediction activation, training use or model-weight change. Missing values remain missing.
+
 ## 28 November 2026 — Layer 7 and Layer 8 natural collection evidence
 
 ### DataSportsAPI standings and squad snapshots
