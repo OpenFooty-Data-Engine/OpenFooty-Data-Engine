@@ -217,3 +217,12 @@ No model-weight change, partial standard prediction, silent imputation or automa
 - Official team news reports no current Liverpool suspensions, corroborating the zero-entry observation for this single team/date only.
 - Raw squad response SHA-256 `739590d666e3c0d190c84b676accd2cd39909e8c397b2168949f02c227bf2d15`; archive SHA-256 `38e4c9434c7335416e74e986b0fad2eeb35435de8c8627f23fe9cd704e5b4790`. Detailed evidence is in [the Markdown audit](verification/DATASPORTSAPI_LIVERPOOL_PREMATCH_AVAILABILITY_AUDIT_2026-11-28.md) and [machine-readable audit](../data/verification/datasportsapi_liverpool_prematch_availability_2026-11-28.json).
 - This is one pre-kickoff team sample, not full feed qualification. Players without injury objects remain unknown/not reported, and provider source independence is not established. No impact score or feature activation.
+
+
+## Superseding independent-work update — 28 November 2026, 16:50 UTC
+
+- Replayed retained DataSportsAPI statistics artifact [run #46112318603](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/46112318603), artifact #15250780488, offline. Archive SHA-256: `0fa7c493e854216ab593587a67de3116f8f00a3e3ff6ecaab06bddf10c8f9dcf`; all 12 raw response manifest hashes independently verified.
+- New Layer 7 ratio-integrity audit covers 228 ratio observations, seven provider-native keys and 456 home/away side values. No invalid numerator/denominator bounds were found; all 456 percentage displays were parseable, with maximum arithmetic/display difference 0.5 percentage points. One `accurateCrosses` observation is `0/0` and remains a no-attempt case, not a 0% performance observation.
+- Across six ratio keys with full-match and both-half data, 144/144 side-level numerator and denominator sums reconcile exactly. `finalThirdPhaseStatistic` is present only for `all`, so half-period additivity is not testable for it.
+- Added offline replay script, synthetic regression tests, Markdown report and machine-readable evidence ledger in the proposed PR. This is arithmetic/period integrity only: metric-specific denominator populations, official equivalence and upstream independence remain unqualified. Layer 7 remains INCOMPLETE.
+- No provider requests, canonical writes, source promotion, feature activation, training, prediction, ledger writes or model-weight changes occurred.
