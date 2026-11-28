@@ -226,3 +226,12 @@ No model-weight change, partial standard prediction, silent imputation or automa
 - Across six ratio keys with full-match and both-half data, 144/144 side-level numerator and denominator sums reconcile exactly. `finalThirdPhaseStatistic` is present only for `all`, so half-period additivity is not testable for it.
 - Added offline replay script, synthetic regression tests, Markdown report and machine-readable evidence ledger in the proposed PR. This is arithmetic/period integrity only: metric-specific denominator populations, official equivalence and upstream independence remain unqualified. Layer 7 remains INCOMPLETE.
 - No provider requests, canonical writes, source promotion, feature activation, training, prediction, ledger writes or model-weight changes occurred.
+
+
+## Layer 6 — current official LALIGA table re-check (28 November 2026, 16:13 UTC)
+
+- The current official LALIGA table reports AD Ceuta at 15 played / 5 points, matching the retained DataSportsAPI row; the earlier official 14-played comparison is stale relative to the current official page.
+- The current official table reports Albacete at 15 played, 4 wins, 1 draw, 10 losses and 13 points. This matches the retained provider row's W/D/L/points, but does not reconstruct the exact table state at the provider retrieval time (`2026-11-27T07:01:40.547612Z`).
+- The official Burgos–Albacete Matchday 15 page provides a matchday-scoped intermediate state (14 played, 4-1-9, 13 points). The official current table includes a later matchday. The official page still has no exact publisher as-of timestamp.
+- This narrows the earlier apparent AD Ceuta and Albacete row conflicts to a historical as-of/scope reconciliation problem; no standings row is changed or promoted. Layer 6 remains partial until the historical state can be matched at the same instant or by a timestamped matchday snapshot.
+- Evidence was recorded in engine issue [#891](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/issues/891); official pages: https://www.laliga.com/en-US/laliga-hypermotion/standing ; https://www.laliga.com/en-US/match/temporada-2026-2027-laliga-hypermotion-granada-cf-ad-ceuta-fc-16 ; https://www.laliga.com/en-IN/match/temporada-2026-2027-laliga-hypermotion-burgos-cf-albacete-bp-15 .
