@@ -1,15 +1,48 @@
-## 28 November 2026 — CI repair applied to lifecycle reconciliation PR
-
-- PR [#856](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/856) merged after all GitHub Actions and Buildkite checks passed.
-- API provider pull-request qualification is now offline-only, removing manual live-provider and artifact-upload steps from the PR check path.
-- Lifecycle reconciliation checks are being re-run against the updated base. No lifecycle classification rules changed in this CI refresh.
-
 ## 28 November 2026 — lifecycle-aware fixture reconciliation
 
 - Evidence from the 28 November free-tier capture shows 480 future identity/time-valid observations, of which 470 are active scheduled and 10 are provider-marked postponed (nine Saudi Pro League, one Scottish Premiership).
 - Active-only matching yields 393 identity groups: 72 exact cross-provider matches, two kickoff conflicts, 319 source-only groups and zero ambiguous duplicate groups. The all-observation group count (403) remains separately visible.
 - This change preserves every raw provider lifecycle value and row-level provenance, but only recognized active scheduled states enter the upcoming-fixture matching catalogue. Postponed, cancelled, abandoned, suspended, live, completed and unknown states are held; unknown states fail closed.
-- Implementation proposal: PR [#855](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/855). Supporting official schedule and lifecycle evidence: PR [#854](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/854).
+- Implementation: PR [#855](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/855). Supporting official schedule and lifecycle evidence: merged PR [#854](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/854).
+
+## 28 November 2026 — CI repair applied to Layer 4 evidence PR
+
+- PR [#856](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/856) merged successfully after all GitHub Actions and Buildkite checks passed.
+- API provider pull-request qualification is now offline-only; the bounded API Ninjas live probe and artifact upload are isolated in a manual workflow.
+- Revalidation of this report PR is being triggered against the updated base. No fixture evidence or conclusions changed.
+
+## 28 November 2026 — lifecycle-aware fixture counts and Saudi schedule check
+
+- The 480 future identity/time-valid observations include 10 provider-marked postponed rows: nine Saudi Pro League and one Scottish Premiership. Active scheduled subset is 470.
+- Excluding postponed rows from active-fixture matching yields 393 active identity groups: 72 exact cross-provider groups, two kickoff conflicts, 319 source-only groups and zero ambiguous duplicates.
+- The official Saudi Pro League schedule verifies all 12 DataSportsAPI `notstarted` rows in the capture window by ordered pairing and exact UTC kickoff. Nine additional Saudi rows are marked `postponed` and remain history/evidence, not upcoming fixtures.
+- Next implementation priority: lifecycle-aware reconciliation. Preserve provider-native statuses, count active scheduled separately, exclude postponed/cancelled/abandoned and unknown states from the active fixture catalogue, and retain all raw provenance.
+- Official schedule: [Saudi Pro League fixtures](https://www.spl.com.sa/en/fixtures-results) and [2026/27 Matchweek 14 PDF](https://images.spl.com.sa/image/private/fl_attachment/prd/m54jmnwpd2embhoz8bvb.pdf).
+
+## 28 November 2026 — official Serie B kickoff adjudication
+
+- The two raw DataSportsAPI/Highlightly kickoff conflicts in the 28 November qualification report were checked against the official Lega B Matchday 15 calendar.
+- Juve Stabia–Benevento: official 5 December 19:30 CET = 18:30 UTC; DataSportsAPI matches exactly, Highlightly is 4h30 early.
+- Pisa–Sampdoria: official 4 December 20:30 CET = 19:30 UTC; DataSportsAPI matches exactly, Highlightly is 18h30 late.
+- Raw provider observations remain unchanged. The official adjudication is record-specific and does not change global provider priority.
+- Official sources: [Lega B Matchday 15](https://www.legab.it/seriebkt/calendario/2026-2027/stagione-regolare/15), [Juve Stabia schedule](https://www.legab.it/seriebkt/calendario/2026-2027/stagione-regolare/juve-stabia).
+
+## 28 November 2026 — API Ninjas / TFF Süper Lig cross-check
+
+- The primary DataSportsAPI/Highlightly/football-data.org eight-day capture has zero Süper Lig observations.
+- A separate retained API Ninjas trial returned seven scheduled Süper Lig fixtures for 28–30 November. All seven ordered pairings and UTC kickoff instants match the official TFF Matchweek 13 schedule after explicit team-name variant review and Türkiye UTC+3 conversion.
+- This raises combined retained fixture-observation coverage to 15/20 targets while leaving the primary three-provider matrix at 14/20. No canonical team IDs were assigned and no provider/source priority was changed.
+- Evidence: API Ninjas run [#46052427098](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/46052427098), artifact [15224309620](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/46052427098); official [TFF Matchweek 13 fixture list](https://www.tff.org/Default.aspx?hafta=1&hafta=15&hafta=17&hafta=18&hafta=19&hafta=29&hafta=34&hafta=5&hafta=6&hafta=7&hafta=8&hafta=9&kulupID=3604&pageId=198).
+
+## 28 November 2026 — 20-competition free-tier fixture coverage
+
+- Scheduled qualification run [#46106135919](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/46106135919) completed successfully for the 28 November–6 December UTC window.
+- The run queried DataSportsAPI, Highlightly and football-data.org. Initial qualification retained 10,394 observations with unique provider IDs and valid identity/time fields; 480 future target observations entered reconciliation.
+- The 20-competition matrix reports future observations in **14/20** targets, with 403 exact fixture identity groups, 72 exact cross-provider match groups, two kickoff conflict groups, 329 source-only groups and zero ambiguous duplicate groups.
+- The two Serie B kickoff conflicts (Juve Stabia–Benevento and Pisa–Sampdoria) remain held. Exact cross-provider matches are corroboration candidates, not official schedule verification or proof of independent upstream lineage.
+- UEFA Champions League, Europa League and Conference League had no observations in this capture window; FIFA World Cup 2026 is complete; AFCON 2027 finals fixtures await publication. Süper Lig also had no observations and remains an unresolved coverage question pending official-calendar review.
+- No daily fixture minimum applies. No canonical ingestion, source-priority change, training or prediction activation occurred.
+- Durable report: [Layer 4 20-competition coverage](verification/LAYER4_FREE_TIER_PROVIDER_COVERAGE_2026-11-28.md); machine-readable matrix: [JSON](../data/verification/layer4_free_tier_provider_coverage_2026-11-28.json). Raw response bodies and hashes remain in artifact [15247049886](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/46106135919).
 
 ## 27 November 2026 — Football Charts / ESPN candidate reconciliation
 
