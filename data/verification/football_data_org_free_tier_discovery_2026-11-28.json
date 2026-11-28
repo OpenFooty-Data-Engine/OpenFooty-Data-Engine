@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "audit_id": "football-data-org-free-tier-discovery-2026-11-28",
+  "generated_at_utc": "2026-11-28T18:11:13Z",
+  "source": {
+    "source_id": "football-data-org",
+    "publisher": "Freitag Web Tec UG",
+    "api_version": "v4",
+    "base_url": "https://api.football-data.org/v4",
+    "source_state": "DISCOVERED",
+    "catalogue_probe_state": "TECHNICAL_TEST_ONLY",
+    "catalogue_probe": {
+      "endpoint": "GET /v4/competitions",
+      "authenticated": false,
+      "requests_made": 1,
+      "response_count": 192,
+      "retrieval_date_utc": "2026-11-28",
+      "fixture_endpoints_requested": false,
+      "api_key_used": false
+    }
+  },
+  "free_tier": {
+    "price_eur_per_month": 0,
+    "competition_count": 12,
+    "request_limit_per_minute": 10,
+    "fixtures_available": true,
+    "results_available": true,
+    "league_tables_available": true,
+    "schedules_delayed": true,
+    "scores_delayed": true,
+    "lineups_and_substitutions_available": false,
+    "goal_scorers_available": false,
+    "cards_available": false,
+    "squads_available": false,
+    "match_statistics_available": false,
+    "attribution_required": "Football data provided by the Football-Data.org API",
+    "public_app_usage_status": "CLARIFICATION_REQUIRED_BEFORE_PRODUCTION"
+  },
+  "competitions": [
+    {
+      "id": 2001,
+      "code": "CL",
+      "name": "UEFA Champions League",
+      "active_season": true,
+      "target_competition": true,
+      "season_start": "2026-09-08",
+      "season_end": "2027-01-27"
+    },
+    {
+      "id": 2017,
+      "code": "PPL",
+      "name": "Primeira Liga",
+      "active_season": true,
+      "target_competition": true,
+      "season_start": "2026-08-08",
+      "season_end": "2027-05-16"
+    },
+    {
+      "id": 2021,
+      "code": "PL",
+      "name": "Premier League",
+      "active_season": true,
+      "target_competition": true,
+      "season_start": "2026-08-21",
+      "season_end": "2027-05-30"
+    },
+    {
+      "id": 2003,
+      "code": "DED",
+      "name": "Eredivisie",
+      "active_season": true,
+      "target_competition": true,
+      "season_start": "2026-08-07",
+      "season_end": "2027-05-23"
+    },
+    {
+      "id": 2002,
+      "code": "BL1",
+      "name": "Bundesliga",
+      "active_season": true,
+      "target_competition": true,
+      "season_start": "2026-08-28",
+      "season_end": "2027-05-22"
+    },
+    {
+      "id": 2015,
+      "code": "FL1",
+      "name": "Ligue 1",
+      "active_season": true,
+      "target_competition": true,
+      "season_start": "2026-08-22",
+      "season_end": "2027-05-29"
+    },
+    {
+      "id": 2019,
+      "code": "SA",
+      "name": "Serie A",
+      "active_season": true,
+      "target_competition": true,
+      "season_start": "2026-08-23",
+      "season_end": "2027-05-30"
+    },
+    {
+      "id": 2014,
+      "code": "PD",
+      "name": "Primera Division / La Liga",
+      "active_season": true,
+      "target_competition": true,
+      "season_start": "2026-08-16",
+      "season_end": "2027-05-30"
+    },
+    {
+      "id": 2016,
+      "code": "ELC",
+      "name": "Championship",
+      "active_season": true,
+      "target_competition": true,
+      "season_start": "2026-08-14",
+      "season_end": "2027-05-01"
+    },
+    {
+      "id": 2013,
+      "code": "BSA",
+      "name": "Campeonato Brasileiro Série A",
+      "active_season": true,
+      "target_competition": false,
+      "season_start": "2026-01-28",
+      "season_end": "2026-12-02"
+    },
+    {
+      "id": 2000,
+      "code": "WC",
+      "name": "FIFA World Cup",
+      "active_season": false,
+      "target_competition": true,
+      "season_start": "2026-06-11",
+      "season_end": "2026-07-19"
+    },
+    {
+      "id": 2018,
+      "code": "EC",
+      "name": "European Championship",
+      "active_season": false,
+      "target_competition": false,
+      "season_start": "2024-06-14",
+      "season_end": "2024-07-14"
+    }
+  ],
+  "coverage_summary": {
+    "free_tier_competitions": 12,
+    "overlap_with_20_openfooty_targets": 10,
+    "target_competitions_with_active_future_seasons": 9,
+    "extra_active_non_target_competitions": 1,
+    "not_covered_targets": [
+      "Segunda División",
+      "2. Bundesliga",
+      "Serie B",
+      "Ligue 2",
+      "UEFA Europa League",
+      "UEFA Conference League",
+      "Scottish Premiership",
+      "Süper Lig",
+      "Saudi Pro League",
+      "Africa Cup of Nations"
+    ]
+  },
+  "api_contract": {
+    "match_resource": "/v4/matches",
+    "competition_match_subresource": "/v4/competitions/{id}/matches",
+    "utc_field": "utcDate",
+    "status_values": [
+      "SCHEDULED",
+      "LIVE",
+      "IN_PLAY",
+      "PAUSED",
+      "FINISHED",
+      "POSTPONED",
+      "SUSPENDED",
+      "CANCELLED"
+    ],
+    "filters": [
+      "competitions",
+      "status",
+      "stage",
+      "group",
+      "dateFrom",
+      "dateTo"
+    ],
+    "date_filter_format": "YYYY-MM-DD",
+    "match_metadata": [
+      "competition",
+      "season",
+      "homeTeam",
+      "awayTeam",
+      "matchday",
+      "stage",
+      "group",
+      "lastUpdated"
+    ],
+    "active_season_future_matches_included": true,
+    "pagination_limit_parameter_documented": true,
+    "offset_parameter_documented": false,
+    "fixture_request_tested": false,
+    "utc_empirical_validation": false
+  },
+  "terms": {
+    "last_updated": "2018-06-01",
+    "api_key_single_application": true,
+    "single_web_domain_scope": true,
+    "key_must_be_confidential": true,
+    "key_may_not_be_stored_in_open_source_repository": true,
+    "attribution_required": true,
+    "no_accuracy_or_availability_warranty": true,
+    "post_cancellation_site_reference_prohibited": true,
+    "provider_account_and_provider_stored_data_deleted_on_cancellation": true,
+    "user_retained_snapshot_policy": "UNCLEAR; PROVIDER_CLARIFICATION_REQUIRED",
+    "current_terms_confirmed": false
+  },
+  "qualification": {
+    "source_independence_established": false,
+    "seven_day_fixture_volume_verified": false,
+    "ninety_fixtures_per_day_verified": false,
+    "lifecycle_completeness_verified": false,
+    "update_latency_verified": false,
+    "duplicate_and_identity_validation_done": false,
+    "official_schedule_reconciliation_done": false,
+    "public_app_usage_approved": false,
+    "canonical_ingestion": false,
+    "source_promotion": false
+  },
+  "controls": {
+    "api_key_requested": false,
+    "api_key_stored": false,
+    "fixture_requests_made": 0,
+    "canonical_writes": false,
+    "source_promotion": false,
+    "feature_activation": false,
+    "training": false,
+    "prediction": false,
+    "model_weights_changed": false
+  }
+}
