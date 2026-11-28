@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-11-28T05:29:30.550509Z",
+  "layer8": {
+    "fpl": {
+      "workflow_run_id": 46083824704,
+      "artifact_id": 15238646262,
+      "artifact_sha256": "68eb941fec91ddbb3b7f67b5af7c114ffa6c72dac9a8f713bb354aa1597bec9e",
+      "snapshot_retrieved_at_utc": "2026-11-27T23:40:56.257186Z",
+      "teams": 20,
+      "player_records": 674,
+      "unique_player_ids": 674,
+      "adjacent_snapshot_comparison": {
+        "older_snapshot_utc": "2026-11-26T23:42:40.265763Z",
+        "newer_snapshot_utc": "2026-11-27T23:40:56.257186Z",
+        "matched_player_records": 674,
+        "records_added": 0,
+        "records_removed": 0,
+        "players_with_any_tracked_change": 77,
+        "field_change_counts": {
+          "status": 13,
+          "chance_of_playing_this_round": 48,
+          "chance_of_playing_next_round": 14,
+          "news_added_utc": 6,
+          "minutes": 30,
+          "starts": 22
+        },
+        "status_code_transitions": {
+          "a -> d": 4,
+          "a -> i": 1,
+          "d -> a": 2,
+          "d -> i": 1,
+          "i -> a": 1,
+          "i -> d": 4
+        },
+        "missing_news_timestamps_older": 283,
+        "missing_news_timestamps_newer": 280,
+        "future_news_timestamps_newer": 0,
+        "validation_errors_newer": 0
+      },
+      "privacy_boundary": {
+        "player_ids_emitted": false,
+        "player_names_emitted": false,
+        "free_text_news_emitted": false
+      },
+      "prediction_use": false,
+      "training_use": false
+    },
+    "datasportsapi_squad_and_standings": {
+      "workflow_run_id": 46109721054,
+      "artifact_id": 15248712565,
+      "artifact_sha256": "38e4c9434c7335416e74e986b0fad2eeb35435de8c8627f23fe9cd704e5b4790",
+      "retrieved_at_utc": "2026-11-28T04:55:23.128336Z",
+      "requests_attempted": 40,
+      "requests_succeeded": 40,
+      "mapped_leagues": 13,
+      "current_seasons_found": 13,
+      "standings_snapshots_observed": 13,
+      "sampled_squad_teams_requested": 14,
+      "sampled_squad_teams_observed": 14,
+      "players_observed": 404,
+      "players_with_listed_injury": 33,
+      "suspension_entries": 0,
+      "canonical_ingestion": false,
+      "prediction_use": false,
+      "training_use": false
+    }
+  },
+  "layer7": {
+    "datasportsapi_fixture_statistics": {
+      "workflow_run_id": 46112318603,
+      "artifact_id": 15250780488,
+      "artifact_sha256": "0fa7c493e854216ab593587a67de3116f8f00a3e3ff6ecaab06bddf10c8f9dcf",
+      "retrieved_at_utc": "2026-11-28T05:29:30.550509Z",
+      "requests_attempted": 12,
+      "statistics_responses_observed": 12,
+      "fixtures_selected": 12,
+      "fixtures_with_statistic_entries": 12,
+      "statistic_entries": 1565,
+      "unique_source_statistic_fields": 51,
+      "competitions": [
+        "2. Bundesliga", "Bundesliga", "Championship", "La Liga", "Ligue 1",
+        "Premier League", "Saudi Pro League", "Segunda División", "Serie A",
+        "Serie B", "UEFA Conference League", "UEFA Europa League"
+      ],
+      "canonical_ingestion": false,
+      "prediction_use": false,
+      "training_use": false
+    }
+  },
+  "decision": "EVIDENCE_ONLY_QUARANTINE",
+  "interpretation": "The snapshots demonstrate recurring collection and field availability. They do not establish official injury/suspension truth, player availability, metric comparability, canonical ingestion or model readiness. Missing values remain missing."
+}
