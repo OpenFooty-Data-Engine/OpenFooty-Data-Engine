@@ -31,7 +31,7 @@ The 28 November report found 137 manual-review team-name candidate pairs across 
 
 ## Priority 2 — Complete the live fixture catalogue acceptance path
 
-**Status:** versioned catalogue and selected-fixture response workflows exist; app-side selected-fixture panel now displays the strict component readiness report (app PRs #616 and #617 merged). Live credential-gated smoke test and data-quality activation remain open.
+**Status:** versioned catalogue and selected-fixture response workflows exist; app-side selected-fixture panel now displays the strict component readiness report (app PRs #616, #617 and #619 merged). Live credential-gated smoke test and data-quality activation remain open.
 
 The engine exposes:
 - `openfooty-fixture-catalogue-v1` for stored current-season fixture candidates.
@@ -41,7 +41,7 @@ Both workflows read the latest successful canonical CSV artifact, enforce a maxi
 
 **Next action:** after `OPENFOOTY_GITHUB_TOKEN` is configured in Streamlit Secrets (never pasted into chat), run the app's catalogue search and selected-fixture inspection. Verify request correlation, exact artifact/run identity, snapshot age, row-level provenance, lifecycle, kickoff UTC and response validation. A candidate returning `DATA_AVAILABLE` is not automatically prediction-ready.
 
-The app's readiness adapter is fail-closed and does not calculate scores, populate model inputs, call the model or write the ledger. Missing freshness policy, availability impact score, approved home/away score and tactical evidence remain blockers. Next, after natural collection publishes a usable artifact, inspect a real stored fixture end-to-end and verify request correlation, artifact identity, row provenance and the readiness report. Add cross-repository acceptance for stale artifacts, duplicate/ambiguous identities, unknown lifecycle, invalid UTC, missing features and conflicts. Do not enable model execution until every agreed component is validated.
+The app's readiness adapter is fail-closed and does not calculate scores, populate model inputs, call the model or write the ledger. Separate caller-supplied freshness limits are required for fixture, availability and recent-match history evidence; the UI currently lacks an agreed history limit and therefore remains fail-closed. Availability impact score, approved home/away score and tactical evidence also remain blockers. Next, after natural collection publishes a usable artifact, inspect a real stored fixture end-to-end and verify request correlation, artifact identity, row provenance and the readiness report. Add cross-repository acceptance for stale artifacts, duplicate/ambiguous identities, unknown lifecycle, invalid UTC, missing features and conflicts. Do not enable model execution until every agreed component is validated.
 
 ## Priority 3 — Deepen player-availability evidence (Layer 8)
 
@@ -170,3 +170,12 @@ No model-weight change, partial standard prediction, silent imputation or automa
 - The official LALIGA match page confirms Albacete BP 1–2 Real Sociedad B on 22 August 2026 (Matchday 2): https://www.laliga.com/en-US/match/temporada-2026-2027-laliga-hypermotion-albacete-bp-r-sociedad-b-2.
 - The retained provider table has both clubs on 13 points and ranks Real Sociedad B above Albacete, consistent with the Article 17 head-to-head result. The official LALIGA table has Albacete on 14 and Real Sociedad B on 13, so the official ordering is not a points tie-break case.
 - The conflict is narrowed to the Albacete W/D/L and points row (provider 4-1-10 / 13; official 4-2-9 / 14). The official standings page still lacks an exact publisher as-of timestamp, so the row remains a temporal/source conflict; no correction or promotion is made.
+
+
+## Independent-work checkpoint — 28 November 2026, 15:56 UTC
+
+- App PR [#619](https://github.com/OpenFooty-Data-Engine/football-prediction-app/pull/619) merged as `c06b3032cb045c1321ea3e96a3919354b4557cb1`. Exact head `335d39e2e964b130d52edab946998e964b91ce7e` passed app Python 3.11 checks [#46162217716](https://github.com/OpenFooty-Data-Engine/football-prediction-app/actions/runs/46162217716). Strict readiness now requires caller-supplied age limits for fixture, availability and every recent-match history observation; stale/future history is blocked. No age threshold is hardcoded.
+- Engine PR [#905](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/905) merged as `40a894e61dec4ed9254deddb226b36d129bfaa19` after Tests and offline API technical trial passed. It records current DataSportsAPI schema semantics: null injury means no injury is listed; empty suspensions may mean none or not listed; the match-statistics `injuries` key is a different-provider live statistic with undefined player-level meaning.
+- Engine PR [#906](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/906) merged as `7cb3f81e0a98f5ec1af5189f329bfe79c84fbfb1` after exact-head Tests [#46162291214](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/46162291214) and API provider technical trial [#46162291272](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/46162291272) passed. Official LALIGA confirms Albacete 1–2 Real Sociedad B on 22 August 2026. Provider's equal 13-point ordering is consistent with the head-to-head result; official table has Albacete 14 and Real Sociedad B 13, so the conflict is a points/WDL mismatch, not an Article 17 tie-break dispute. As-of reconciliation remains open.
+- Engine PR [#904](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/904) and PR [#905](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/905) are merged. The exact Circular 84 rule audit and updated Layer 8 provider-schema boundaries are on main.
+- No natural Layer 4 collection was dispatched. No new provider API requests, canonical writes, source promotion, feature activation, training, prediction or model-weight changes occurred.
