@@ -41,18 +41,24 @@ def _target_rows(path: Path) -> list[dict[str, str]]:
         "layer4_fixture_status": str(row.get("layer4_fixture_status", "")),
     } for row in config.get("competitions", [])]
 
-def classify_lifecycle(value: object) -> str:
-    """Map provider-native lifecycle evidence to a fail-closed active/held class."""
+def lifecycle_label(value: object) -> str:
+    """Extract a readable provider-native lifecycle label without discarding the raw value."""
     if isinstance(value, dict):
         candidates = (
             value.get("description"), value.get("status"),
             value.get("state"), value.get("short"),
         )
-        value = next(
+        label = next(
             (item for item in candidates if isinstance(item, str) and item.strip()),
             None,
         )
-    key = name_key(value).replace(" ", "")
+        return str(label) if label is not None else json.dumps(value, sort_keys=True, ensure_ascii=False)
+    return str(value).strip() if value is not None and str(value).strip() else "unknown"
+
+
+def classify_lifecycle(value: object) -> str:
+    """Map provider-native lifecycle evidence to a fail-closed active/held class."""
+    key = name_key(lifecycle_label(value)).replace(" ", "")
     if key in {"notstarted", "scheduled", "timed", "upcoming", "pending", "fixture", "ns"}:
         return "ACTIVE_SCHEDULED"
     if key in {"postponed", "postpone"}:
@@ -243,7 +249,7 @@ def reconcile_artifact(archive_path: str | Path, targets_path: str | Path) -> di
         row["lifecycle_classification"] for row in selected
     )
     lifecycle_raw_counts = Counter(
-        name_key(row.get("lifecycle_raw")) or "unknown"
+        name_key(lifecycle_label(row.get("lifecycle_raw"))) or "unknown"
         for row in selected
     )
 
@@ -425,9 +431,7 @@ def render_markdown(report: dict[str, Any]) -> str:
         "|---|---|---|---|---|---|",
     ]
     for row in report["lifecycle_held_records"]:
-        raw = row.get("lifecycle_raw")
-        if isinstance(raw, dict):
-            raw = raw.get("description") or raw.get("status") or raw
+        raw = lifecycle_label(row.get("lifecycle_raw"))
         lines.append(
             f"| {row['target_competition']} | {row['provider']} | "
             f"{row.get('home_team')} – {row.get('away_team')} | "
