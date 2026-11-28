@@ -26,11 +26,53 @@ jobs:
       - name: Run offline collector tests
         run: pytest -q tests/test_datasportsapi_feature_snapshots.py
       - name: Collect bounded standings and squad snapshots
+        id: collect
         env:
           DATASPORTSAPI_API_KEY: ${{ secrets.DATASPORTSAPI_API_KEY }}
         run: |
           python -m openfooty.datasportsapi_feature_snapshots \
             --output-dir data/feature_snapshots/datasportsapi
+      - name: Compare against latest archived squad snapshot
+        if: steps.collect.outcome == 'success'
+        env:
+          ARCHIVE_BRANCH: datasportsapi-feature-snapshot-archive
+          SOURCE_DIR: data/feature_snapshots/datasportsapi
+        run: |
+          set -euo pipefail
+          archive_path="$RUNNER_TEMP/datasportsapi-squad-prior-archive"
+          if ! git ls-remote --exit-code --heads origin "$ARCHIVE_BRANCH" >/dev/null 2>&1; then
+            echo "No prior squad archive exists; adjacent comparison is skipped."
+            exit 0
+          fi
+          git fetch origin "$ARCHIVE_BRANCH:refs/remotes/origin/$ARCHIVE_BRANCH"
+          git worktree add --detach "$archive_path" "origin/$ARCHIVE_BRANCH"
+          previous="$(python - "$archive_path/standings-squad" "$SOURCE_DIR/snapshots.json" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          archive_root = Path(sys.argv[1])
+          current = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))["generated_at_utc"]
+          candidates = []
+          for path in archive_root.glob("*/*/snapshots.json"):
+              try:
+                  stamp = json.loads(path.read_text(encoding="utf-8")).get("generated_at_utc")
+              except (OSError, json.JSONDecodeError):
+                  continue
+              if stamp and stamp < current:
+                  candidates.append((stamp, path))
+          print(str(max(candidates, key=lambda row: row[0])[1]) if candidates else "")
+          PY
+          )"
+          if [ -n "$previous" ]; then
+            python -m openfooty.datasportsapi_squad_change_audit \
+              "$previous" "$SOURCE_DIR/snapshots.json" \
+              --output "$SOURCE_DIR/squad_change_audit.json" \
+              --markdown-output "$SOURCE_DIR/squad_change_audit.md"
+          else
+            echo "No earlier archived squad snapshot found; adjacent comparison is skipped."
+          fi
+          git worktree remove --force "$archive_path"
       - name: Publish snapshot summary
         if: always()
         run: |
@@ -38,6 +80,9 @@ jobs:
             cat data/feature_snapshots/datasportsapi/report.md >> "$GITHUB_STEP_SUMMARY"
           else
             echo "No feature snapshot report was produced; inspect preceding logs." >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ -s data/feature_snapshots/datasportsapi/squad_change_audit.md ]; then
+            cat data/feature_snapshots/datasportsapi/squad_change_audit.md >> "$GITHUB_STEP_SUMMARY"
           fi
       - name: Upload raw responses, hashes and feature snapshots
         if: always()
