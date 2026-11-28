@@ -11,7 +11,7 @@
 - Future observations selected for identity/time-valid reconciliation: **480** (DataSportsAPI 188, football-data.org 89, Highlightly 203).
 - Exact fixture identity groups: **403**.
 - Exact cross-provider match groups: **72**.
-- Kickoff conflict groups: **2**.
+- Raw kickoff conflict groups: **2**; both are now adjudicated against the official Lega B calendar, which confirms DataSportsAPI's UTC times and identifies Highlightly's values as conflicting.
 - Source-only groups: **329**.
 - Ambiguous duplicate groups: **0**.
 - Initial provider qualification retained **10,394** observations across 10,394 unique provider IDs; all passed initial identity and time validity checks. These raw totals are not a deduplicated fixture count.
@@ -42,14 +42,16 @@
 | FIFA World Cup | COMPLETED_NO_UPCOMING_FIXTURES | 0 | 0 | 0 |
 | Africa Cup of Nations | WAITING_FOR_FINALS_DRAW_AND_MATCH_SCHEDULE | 0 | 0 | 0 |
 
-## Kickoff conflicts — held
+## Official adjudication — two Serie B kickoff conflicts
 
-Both conflicts involve Serie B. Neither kickoff is selected or corrected by this report.
+The raw disagreements remain preserved. The official Lega B calendar independently confirms the DataSportsAPI instant for both fixtures; Highlightly's timestamps conflict with the published schedule.
 
-| Fixture | DataSportsAPI UTC | Highlightly UTC | Difference |
-|---|---|---|---:|
-| Juve Stabia – Benevento | 2026-12-05T18:30:00Z | 2026-12-05T14:00:00Z | 4h 30m |
-| Pisa – Sampdoria | 2026-12-04T19:30:00Z | 2026-12-05T14:00:00Z | 18h 30m |
+| Fixture | Official Italy local kickoff | Official UTC | DataSportsAPI UTC | Highlightly UTC | Adjudication |
+|---|---|---|---|---|---|
+| Juve Stabia – Benevento | 5 Dec, 19:30 CET | 2026-12-05T18:30:00Z | 2026-12-05T18:30:00Z | 2026-12-05T14:00:00Z | DataSportsAPI exact; Highlightly 4h 30m early |
+| Pisa – Sampdoria | 4 Dec, 20:30 CET | 2026-12-04T19:30:00Z | 2026-12-04T19:30:00Z | 2026-12-05T14:00:00Z | DataSportsAPI exact; Highlightly 18h 30m late |
+
+Official references: [Lega B Matchday 15 calendar](https://www.legab.it/seriebkt/calendario/2026-2027/stagione-regolare/15) and [Juve Stabia fixture calendar](https://www.legab.it/seriebkt/calendario/2026-2027/stagione-regolare/juve-stabia).
 
 ## Interpretation and controls
 
