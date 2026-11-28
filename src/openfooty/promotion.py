@@ -143,6 +143,13 @@ def promote_staged_observations(
             merged[key] = {**merged.get(key, {}), **record}
         replacement_sets[dataset] = list(merged.values())
 
+    # Downstream read-only adapters require these datasets to exist even when a
+    # source has no observations for them. Preserve existing rows and create a
+    # schema-only CSV when the dataset has never been populated.
+    for dataset in ("results", "match_statistics"):
+        if dataset not in replacement_sets:
+            replacement_sets[dataset] = store.read(dataset)
+
     # The store stages all files and can recover an interrupted multi-file commit.
     store.write_many_atomic(replacement_sets)
     return {**decision, "write_performed": True, "transactional_write": True}
