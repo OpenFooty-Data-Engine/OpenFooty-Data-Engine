@@ -9,6 +9,7 @@ from jsonschema import Draft202012Validator
 from openfooty.prediction_fixture_catalogue import (
     FixtureCatalogueError,
     build_fixture_catalogue,
+    main,
     validate_catalogue_request,
 )
 
@@ -35,7 +36,7 @@ def write_csv(root, name, fields, rows):
         writer.writerows(rows)
 
 
-def make_store(root):
+def make_store(root, timezone_value=""):
     teams = [
         {"team_id": "ars", "name": "Arsenal"},
         {"team_id": "che", "name": "Chelsea"},
@@ -60,7 +61,7 @@ def make_store(root):
             **common, "fixture_id": "future-1", "competition_id": "eng-pl",
             "season_id": "eng-pl:2026-27", "home_team_id": "ars",
             "away_team_id": "che", "kickoff_date": "2026-12-01",
-            "kickoff_time_local": "20:00", "kickoff_timezone": "",
+            "kickoff_time_local": "20:00", "kickoff_timezone": timezone_value,
             "status": "scheduled", "venue": "", "round": "15",
         },
         {
@@ -145,3 +146,33 @@ def test_invalid_catalogue_requests_are_rejected(changes):
     request.update(changes)
     with pytest.raises(FixtureCatalogueError):
         validate_catalogue_request(request)
+
+
+
+def test_explicit_timezone_can_produce_utc_but_never_prediction_readiness(tmp_path):
+    make_store(tmp_path, timezone_value="Europe/London")
+    request = dict(REQUEST, search_term="Arsenal")
+    response = build_fixture_catalogue(request, data_dir=tmp_path, now=NOW)
+    fixture = response["fixtures"][0]
+    assert fixture["kickoff_at_utc"] == "2026-12-01T20:00:00Z"
+    assert fixture["lifecycle_status"] == "unknown"
+    assert fixture["prediction_ready"] is False
+    Draft202012Validator(SCHEMA).validate(response)
+
+
+def test_catalogue_cli_emits_structured_error_when_snapshot_is_unavailable(tmp_path, monkeypatch):
+    import sys
+
+    request_path = tmp_path / "request.json"
+    output_path = tmp_path / "response.json"
+    request_path.write_text(json.dumps(REQUEST), encoding="utf-8")
+    monkeypatch.setattr(
+        sys, "argv",
+        ["prediction_fixture_catalogue", "--request", str(request_path),
+         "--data-dir", str(tmp_path / "missing"), "--output", str(output_path)],
+    )
+    assert main() == 0
+    response = json.loads(output_path.read_text(encoding="utf-8"))
+    assert response["response_status"] == "ERROR"
+    assert response["error"]["code"] == "STORED_CATALOGUE_UNAVAILABLE"
+    Draft202012Validator(SCHEMA).validate(response)
