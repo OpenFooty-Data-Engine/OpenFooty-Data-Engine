@@ -189,3 +189,23 @@ No model-weight change, partial standard prediction, silent imputation or automa
 - This is current-page corroboration, not a historical as-of reconstruction. The official standings page does not expose an exact publisher timestamp, so the historical 27 November comparison remains unresolved pending timestamp-compatible evidence.
 - Evidence: https://www.laliga.com/en-US/laliga-hypermotion/standing ; https://www.laliga.com/en-US/match/temporada-2026-2027-laliga-hypermotion-granada-cf-ad-ceuta-fc-16 ; https://www.laliga.com/en-IN/match/temporada-2026-2027-laliga-hypermotion-burgos-cf-albacete-bp-15 .
 - No provider values, standings rows, canonical records or model features were changed. Layer 6 remains partial pending timestamp-compatible reconciliation.
+
+
+## Independent execution checkpoint — 28 November 2026 (after PR #908)
+
+### Completed
+- Engine PR [#908](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/908) merged as `62874046818e69780f57b411ce21b06b59c77856` after exact-head Tests run `46164030021` and API provider technical trial `46164030078` both passed. It records the current official LALIGA standings cross-check while preserving the historical as-of limitation.
+- App PR [#620](https://github.com/OpenFooty-Data-Engine/football-prediction-app/pull/620) merged as `4ebd12eb3e482edbd99280ea3a60891f872b58c3` after Python 3.11 checks run `46164963869` passed. The app now accepts explicit operator-supplied freshness limits for fixture, availability and recent-history evidence. No defaults are selected; missing limits still block readiness.
+- Layer 7 issue [#834](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/issues/834) records a provider-contract clarification: DataSportsAPI documents ratio `value` as successes and `total` as attempts; keys ending in `Percentage` instead expose a 0–100 share. The metric-specific denominator population remains unverified, as do official metric equivalence and upstream independence.
+
+### In progress
+- Engine PR [#909](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/909) tightens FPL availability freshness threshold validation to a non-negative integer or `None`. It rejects booleans, fractional seconds, strings and negative values. CI is pending on exact head `cc1a433e54d4e3a8f623fbed6db823b000c0c093`.
+- Layer 7 remains in progress: 11 completed fixtures across eight competitions, 75 metric comparisons (63 exact, four rounded, eight conflicts), 145 scalar values (124 exact, eight rounded, 13 conflicts). No unqualified metric family is promoted.
+- Layer 8 remains descriptive evidence only. The latest DataSportsAPI sample contains post-kickoff snapshots for 8/14 linked fixtures; only six are pre-kickoff. No player-impact score is authorized.
+
+### Natural-collection boundary and next actions
+- No natural Layer 4 collector was manually dispatched. Wait for its scheduled run and validate the artifact as a separate acceptance gate.
+- Continue independent Layer 7 work using retained raw artifacts and official pages; preserve all conflicts and source-native fields.
+- Continue Layer 8 source-contract, identity, timestamp and pre-kickoff validation. Do not call providers solely to manufacture sample size.
+- App readiness remains read-only and fail-closed. The three freshness settings are optional and have no defaults; do not populate them until an explicit age policy is approved. Missing tactical scores, home/away rating, availability impact score, and other model components still block standard prediction.
+- No canonical writes, source promotion, feature activation, training, prediction, ledger writes or model-weight changes were made in this checkpoint.
