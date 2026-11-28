@@ -40,7 +40,8 @@
     "source_only_groups": 329,
     "ambiguous_duplicate_groups": 0,
     "competitions_with_future_observations": 14,
-    "combined_evidence_competitions_with_future_observations": 15
+    "combined_evidence_competitions_with_future_observations": 15,
+    "officially_adjudicated_kickoff_conflict_groups": 2
   },
   "competition_activity": [
     {
@@ -211,7 +212,11 @@
       "away": "Benevento",
       "datasportsapi_kickoff_utc": "2026-12-05T18:30:00Z",
       "highlightly_kickoff_utc": "2026-12-05T14:00:00Z",
-      "held": true
+      "official_local_kickoff": "2026-12-05 19:30 CET",
+      "official_kickoff_utc": "2026-12-05T18:30:00Z",
+      "official_source": "https://www.legab.it/seriebkt/calendario/2026-2027/stagione-regolare/juve-stabia",
+      "adjudication": "DATASPORTSAPI_MATCHES_OFFICIAL; HIGHLIGHTLY_4H30_EARLY",
+      "raw_conflict_preserved": true
     },
     {
       "competition": "Serie B",
@@ -219,7 +224,11 @@
       "away": "Sampdoria",
       "datasportsapi_kickoff_utc": "2026-12-04T19:30:00Z",
       "highlightly_kickoff_utc": "2026-12-05T14:00:00Z",
-      "held": true
+      "official_local_kickoff": "2026-12-04 20:30 CET",
+      "official_kickoff_utc": "2026-12-04T19:30:00Z",
+      "official_source": "https://www.legab.it/seriebkt/calendario/2026-2027/stagione-regolare/15",
+      "adjudication": "DATASPORTSAPI_MATCHES_OFFICIAL; HIGHLIGHTLY_18H30_LATE",
+      "raw_conflict_preserved": true
     }
   ],
   "decisions": {
@@ -235,7 +244,8 @@
     "No-observation competitions are not automatically unsupported or permanently inactive.",
     "Team-name alias suggestions remain manual review only; no fuzzy identity mapping.",
     "TFF official Matchweek 13 schedule confirms seven Süper Lig fixtures inside the capture window despite zero provider observations.",
-    "The primary three-provider capture has no Süper Lig rows, but a separate API Ninjas trial matches all seven official TFF fixtures for 28–30 November; this does not establish coverage for the remainder of the capture window."
+    "The primary three-provider capture has no Süper Lig rows, but a separate API Ninjas trial matches all seven official TFF fixtures for 28–30 November; this does not establish coverage for the remainder of the capture window.",
+    "Both raw Serie B kickoff conflicts were adjudicated against the official Lega B schedule: DataSportsAPI matches both official UTC instants; Highlightly conflicts. The raw observations remain preserved."
   ],
   "reproducibility": {
     "workflow_run_id": 46106135919,
