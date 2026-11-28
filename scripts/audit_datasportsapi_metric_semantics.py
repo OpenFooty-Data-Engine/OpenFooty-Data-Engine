@@ -140,7 +140,8 @@ def audit_archive(archive_path: str | Path) -> dict:
             "away_display_classes": dict(sorted(item["away_display_classes"].items())),
             "semantic_qualification": "UNQUALIFIED_PROVIDER_NATIVE_ONLY",
             "denominator_semantics": (
-                "NUMERATOR_AND_TOTAL_FIELDS_PRESENT_BUT_MEANING_UNVERIFIED"
+                "API_DOCS_CONFIRM_VALUE_OVER_TOTAL_RATIO_STRUCTURE; "
+                "METRIC_SPECIFIC_DENOMINATOR_POPULATION_UNVERIFIED"
                 if "ratio" in kinds
                 else "NOT_EXPOSED_OR_NOT_APPLICABLE_IN_RETAINED_PAYLOADS"
             ),
@@ -178,6 +179,8 @@ def audit_archive(archive_path: str | Path) -> dict:
             "artifact_name": archive_path.name,
             "artifact_sha256": archive_sha,
             "provider_retrieval_window_utc": "2026-11-27",
+            "statistics_contract_documentation": "https://datasportsapi.com/docs/fixtures/statistics/",
+            "documentation_checked_on_utc": "2026-11-28",
         },
         "summary": summary,
         "fixtures": sorted(fixtures, key=lambda row: row["provider_event_id"]),
@@ -185,6 +188,8 @@ def audit_archive(archive_path: str | Path) -> dict:
         "raw_hash_checks": sorted(raw_hash_checks, key=lambda row: row["raw_file"]),
         "limitations": [
             "This inventory describes retained provider-native response structure only.",
+            "The published statistics contract documents ratio values as a numerator in value and a denominator in total, with a fraction-and-percentage display example.",
+            "The contract example does not define the metric-specific population counted by total for every ratio key.",
             "Display suffixes and metric labels are not independently validated unit definitions.",
             "A ratio kind and populated total field do not prove the denominator's football meaning.",
             "The higherIs field is recorded as provider metadata, not accepted as a model utility direction.",
