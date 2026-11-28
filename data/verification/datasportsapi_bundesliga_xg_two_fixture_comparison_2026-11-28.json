@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "audit_id": "datasportsapi-bundesliga-xg-two-fixture-comparison-2026-11-28",
+  "generated_at_utc": "2026-11-28T07:24:00Z",
+  "decision": "NOT_COMPARABLE_WITHOUT_MODEL_DEFINITION",
+  "fixtures": [
+    {
+      "competition": "Bundesliga",
+      "home": "FC Schalke 04",
+      "away": "VfB Stuttgart",
+      "score": "0-0",
+      "kickoff_utc": "2026-11-21T17:30:00Z",
+      "provider_event_id": "236438",
+      "provider_metric_key": "expectedGoals",
+      "provider_values": {"home": 1.83, "away": 2.46},
+      "official_metric_label": "xGoals",
+      "official_source_url": "https://www.bundesliga.com/en/bundesliga/news/schalke-vfb-stuttgart-match-report-highlights-matchday-10-40089",
+      "official_values": {"home": 1.45, "away": 1.42},
+      "provider_minus_official": {"home": 0.38, "away": 1.04},
+      "raw_file": "raw/fixture_statistics_236438.raw",
+      "raw_sha256": "ae352710e1886908424daf65cbaf22c4eb67d906c93c5cd436381e31dbfdf191",
+      "provider_artifact_run_id": 45956895120,
+      "provider_artifact_id": 15178948035
+    },
+    {
+      "competition": "Bundesliga",
+      "home": "SV Werder Bremen",
+      "away": "Borussia Mönchengladbach",
+      "score": "3-3",
+      "kickoff_utc": "2026-11-27T18:30:00Z",
+      "provider_event_id": "236287",
+      "provider_metric_key": "expectedGoals",
+      "provider_values": {"home": 1.47, "away": 2.71},
+      "official_metric_label": "xGoals",
+      "official_source_url": "https://www.bundesliga.com/en/bundesliga/news/werder-bremen-borussia-monchengladbach-match-report-highlights-matchday-11-40169",
+      "official_values": {"home": 2.52, "away": 3.09},
+      "provider_minus_official": {"home": -1.05, "away": -0.38},
+      "raw_file": "raw/fixture_statistics_236287.raw",
+      "raw_sha256": "709522b6717b3eec9d6ecfbac5a9c8039636689c36315c5671851797443f71b5",
+      "provider_artifact_run_id": 46112318603,
+      "provider_artifact_id": 15250780488,
+      "provider_artifact_sha256": "0fa7c493e854216ab593587a67de3116f8f00a3e3ff6ecaab06bddf10c8f9dcf"
+    }
+  ],
+  "interpretation": "Numerical differences are observed, but DataSportsAPI expectedGoals and Bundesliga xGoals are not proven to share a model definition. Treat this as unresolved model-method comparability, not an adjudicated provider error.",
+  "model_readiness": {
+    "expected_goals_cross_provider_comparable": false,
+    "feature_activation": false,
+    "training": false,
+    "prediction": false
+  }
+}
