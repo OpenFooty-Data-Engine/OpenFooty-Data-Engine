@@ -384,7 +384,7 @@
           "$ref": "#/$defs/utcTimestamp"
         },
         "source_updated_at_utc": {
-          "$ref": "#/$defs/utcTimestamp"
+          "$ref": "#/$defs/nullableUtcTimestamp"
         },
         "payload_sha256": {
           "type": [
@@ -431,6 +431,14 @@
           }
         }
       }
+    },
+    "nullableUtcTimestamp": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "pattern": "Z$"
     }
   }
 }
