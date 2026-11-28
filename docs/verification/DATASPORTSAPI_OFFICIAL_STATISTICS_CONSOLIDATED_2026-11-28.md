@@ -21,11 +21,11 @@
 | Rounded scalar values | 8 |
 | Conflicting scalar values | 13 |
 
-The previous six-fixture baseline contributed 33 metric records and 61 scalar values (26 exact, 1 rounded, 6 conflict records; 50 exact, 2 rounded, 9 conflicting scalars). Five new fixtures add 42 records and 84 scalar values (37 exact, 3 rounded, 2 conflict records; 73 exact, 6 rounded, 4 conflicting scalars).
+The previous six-fixture baseline contributed 33 metric records and 61 scalar values (26 exact, 1 rounded, 6 conflict records; 50 exact, 2 rounded, 9 conflicting scalars). Five new fixtures add 42 records and 84 scalar values (37 exact, 3 rounded, 2 conflict records; 74 exact, 6 rounded, 4 conflicting scalars).
 
 Machine-readable ledger: [datasportsapi_official_statistics_consolidated_2026-11-28.json](../../data/verification/datasportsapi_official_statistics_consolidated_2026-11-28.json).
 
-## Four new official comparisons
+## Five new official comparisons
 
 ### RC Lens 1–1 Toulouse — Ligue 1
 
