@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "audit_type": "datasportsapi_adjacent_squad_snapshot_change_audit",
+  "source_snapshots": [
+    {"workflow_run_id": 45955383797, "artifact_id": 15179070900, "artifact_sha256": "b549c4b19057f14c448191afc6ebe2601925cc24ad463862e037b1efc335e80b", "generated_at_utc": "2026-11-27T06:59:31.178112Z"},
+    {"workflow_run_id": 46109721054, "artifact_id": 15248712565, "artifact_sha256": "38e4c9434c7335416e74e986b0fad2eeb35435de8c8627f23fe9cd704e5b4790", "generated_at_utc": "2026-11-28T04:55:23.128336Z"}
+  ],
+  "snapshots": {"older_team_count": 14, "newer_team_count": 14, "matched_team_count": 14, "teams_added": 0, "teams_removed": 0},
+  "coverage": {
+    "older_player_records": 403, "newer_player_records": 404, "matched_player_records": 403,
+    "player_records_added": 1, "player_records_removed_within_matched_teams": 0,
+    "player_records_in_newly_sampled_teams": 0, "player_records_in_removed_teams": 0,
+    "older_players_with_listed_injury": 34, "newer_players_with_listed_injury": 33,
+    "older_suspension_entries": 1, "newer_suspension_entries": 0
+  },
+  "changes": {
+    "matched_players_with_injury_record_change": 18,
+    "injury_presence_transition_counts": {"listed -> listed": 13, "listed -> none": 3, "none -> listed": 2},
+    "injury_field_change_counts": {"description": 1, "expectedReturn": 1, "status": 1, "updatedAt": 13},
+    "injury_status_transition_counts": {"out -> dayToDay": 1},
+    "matched_players_with_suspension_record_change": 1
+  },
+  "newer_snapshot_injury_timestamp_quality": {
+    "updated_at_age_buckets": {"up_to_7_days": 17, "8_to_14_days": 5, "15_to_30_days": 8, "over_30_days": 3},
+    "missing_updated_at_count": 0, "future_updated_at_count": 0,
+    "missing_or_invalid_expected_return_count": 0, "expected_return_before_snapshot_count": 0
+  },
+  "team_changes": [
+    {"competition": "Premiership", "team": "Aberdeen", "older_player_count": 28, "newer_player_count": 28, "older_listed_injury_count": 5, "newer_listed_injury_count": 7, "older_suspension_entry_count": 0, "newer_suspension_entry_count": 0},
+    {"competition": "2. Bundesliga", "team": "1. FC Heidenheim", "older_player_count": 26, "newer_player_count": 27, "older_listed_injury_count": 3, "newer_listed_injury_count": 3, "older_suspension_entry_count": 0, "newer_suspension_entry_count": 0},
+    {"competition": "Bundesliga", "team": "Borussia Mönchengladbach", "older_player_count": 30, "newer_player_count": 30, "older_listed_injury_count": 6, "newer_listed_injury_count": 5, "older_suspension_entry_count": 0, "newer_suspension_entry_count": 0},
+    {"competition": "Süper Lig", "team": "Corendon Alanyaspor", "older_player_count": 27, "newer_player_count": 27, "older_listed_injury_count": 2, "newer_listed_injury_count": 0, "older_suspension_entry_count": 1, "newer_suspension_entry_count": 0}
+  ],
+  "privacy_boundary": {"player_ids_emitted": false, "player_names_emitted": false, "free_text_injury_descriptions_emitted": false, "player_level_records_emitted": false},
+  "canonical_ingestion": false, "prediction_use": false, "training_use": false
+}
