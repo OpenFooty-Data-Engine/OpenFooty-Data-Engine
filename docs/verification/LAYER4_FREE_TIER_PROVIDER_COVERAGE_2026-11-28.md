@@ -8,7 +8,7 @@
 
 - Registered competitions assessed: **20**.
 - Competitions with future observations in the primary three-provider capture: **14/20**. A separate API Ninjas trial adds seven TFF-matched Süper Lig fixtures, taking the combined retained evidence base to **15/20**.
-- Future observations selected for identity/time-valid reconciliation: **480** (DataSportsAPI 188, football-data.org 89, Highlightly 203).
+- Future observations selected for identity/time-valid reconciliation: **480** (DataSportsAPI 188, football-data.org 89, Highlightly 203). A lifecycle audit classifies **470 as active scheduled** and **10 as postponed**.
 - Exact fixture identity groups: **403**.
 - Exact cross-provider match groups: **72**.
 - Raw kickoff conflict groups: **2**; both are now adjudicated against the official Lega B calendar, which confirms DataSportsAPI's UTC times and identifies Highlightly's values as conflicting.
@@ -102,3 +102,37 @@ Official reference: [TFF — 2026/27 Trendyol Süper Lig fixture list](https://w
 - Official TFF ordered pairings and kickoff times matched 7/7 after the explicit team-name variants shown above. This is a manual cross-check, not automatic canonical identity resolution.
 - API Ninjas trial run [#46052427098](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/46052427098), artifact ID `15224309620`, ZIP SHA-256 `0f9d4e71291df3b7b82f0ff37e187ea55d6f66b4dc30a2ce945c0cf0d4ffe3f6`.
 - The primary three-provider matrix remains unchanged; the combined retained evidence base now has observations in 15/20 targets. This does not establish API Ninjas coverage for the rest of the eight-day window, independent upstream lineage, canonical team IDs, or source promotion.
+
+## Lifecycle audit and Saudi Pro League official cross-check
+
+The 480 identity/time-valid future observations include provider-native lifecycle states. They are not all active upcoming fixtures.
+
+- Active scheduled states observed: `notstarted`, `not started`, `timed`, `scheduled` — **470 observations**.
+- Non-active postponed state: **10 observations** — nine Saudi Pro League and one Scottish Premiership.
+- Excluding postponed rows from active-fixture matching gives **393 active identity groups**: 72 exact cross-provider groups, two kickoff conflicts, 319 source-only groups and zero ambiguous duplicate groups.
+- The original 480-observation and 403-group totals remain preserved as the full future-dated observation audit. Postponed rows remain in provenance and lifecycle history, but must not be shown as upcoming fixtures.
+
+### Saudi Pro League — official schedule verification
+
+DataSportsAPI returned 21 future-dated Saudi Pro League rows: **12 `notstarted` and nine `postponed`**. The official Saudi Pro League 2026/27 schedule lists 12 active fixtures in this window. All 12 `notstarted` rows match the official ordered pairings and UTC kickoffs exactly.
+
+| UTC kickoff | Fixture |
+|---|---|
+| 2026-11-28 12:15Z | Al-Hazem – Al-Nassr |
+| 2026-11-28 14:20Z | Al-Ettifaq – Al-Hilal |
+| 2026-11-28 17:30Z | Al-Ahli – Al-Taawoun |
+| 2026-12-03 14:40Z | Al-Shabab – Al-Ettifaq |
+| 2026-12-03 14:45Z | Al-Taawoun – Abha |
+| 2026-12-03 17:30Z | Al-Hilal – Diriyah |
+| 2026-12-04 12:40Z | NEOM – Al-Kholood |
+| 2026-12-04 12:55Z | Al-Khaleej – Al-Ittihad |
+| 2026-12-04 15:15Z | Al-Ahli – Al-Faisaly |
+| 2026-12-04 17:30Z | Al-Nassr – Al-Qadsiah |
+| 2026-12-05 12:15Z | Al-Fayha – Al-Fateh |
+| 2026-12-05 14:40Z | Al-Riyadh – Al-Hazem |
+
+Official references: [Saudi Pro League Matchweek 13 fixture list](https://www.spl.com.sa/en/fixtures-results) and [official 2026/27 Matchweek 14 schedule PDF](https://images.spl.com.sa/image/private/fl_attachment/prd/m54jmnwpd2embhoz8bvb.pdf).
+
+### Engineering implication
+
+The reconciliation layer must classify lifecycle state before calculating active upcoming-fixture coverage. Preserve every provider-native status and raw row, but fail closed for unknown states and exclude postponed/cancelled/abandoned records from the active fixture catalogue. The current report supplies the evidence; this lifecycle-aware aggregation remains an implementation task.
