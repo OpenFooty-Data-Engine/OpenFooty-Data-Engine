@@ -1,0 +1,80 @@
+# RFEF Circular 84 — 2026/27 Primera and Segunda División standings rules
+
+## Source identity and effective period
+
+- Issuer: Real Federación Española de Fútbol (RFEF).
+- Circular: No. 84, season 2026/27.
+- Title: *Normas Reguladoras y Bases de Competición de los Campeonatos Nacionales de Liga de Primera y Segunda División*.
+- Official circular index: https://rfef.es/es/federacion/normativas-y-circulares/circulares?page=4
+- Exact official PDF: https://rfef.es/sites/default/files/pdf/circulares/1._Circular_84_-_CNL_Primera_y_Segunda_Division___Anexo.pdf?cb=6df81e55
+- Index notification date: 30 June 2026.
+- Approval stated in the PDF: Comisión Delegada de la Asamblea General, 18 June 2026.
+- Entry into force stated in the PDF: 1 July 2026; remains in force until the end of the season.
+
+This document records the current-season official rules relevant to standings interpretation. It does not itself validate a provider snapshot or establish the as-of time of an official standings page.
+
+## Segunda División / LaLiga Hypermotion
+
+### Article 14 — regular league system
+
+The regular league has 42 matchdays, with clubs playing each other home and away. Points are awarded as three for a win, one for a draw and zero for a defeat. Final regular-season classification is based on points. Positions 3–6 qualify for the promotion play-off.
+
+### Article 17 — final-classification tie-breaks
+
+For **two clubs level on points**, the order is exclusive and sequential:
+
+1. Greater goal difference in matches between the two clubs.
+2. Greater overall competition goal difference.
+3. More goals scored overall.
+4. Better fair-play classification.
+5. A match at a neutral venue designated by RFEF, after hearing LALIGA and the affected clubs and seeking consensus.
+
+For **more than two clubs level on points**, the order is:
+
+1. Points obtained in matches among the tied clubs only (mini-table). The clause states that if all clubs have different points in this mini-table, no further criteria are applied. It proceeds to the second criterion only if two clubs remain level on points in this mini-table.
+2. Greater goal difference in matches among the tied clubs.
+3. Greater overall competition goal difference.
+4. More goals scored overall.
+5. Better fair-play classification.
+6. A neutral-venue match designated by RFEF after hearing LALIGA and the affected clubs.
+
+The multi-club wording above is intentionally transcribed as written. This audit does not infer additional recursive mini-table behaviour beyond the clause.
+
+### Article 16 — filial and dependent teams
+
+A filial/dependent team cannot be in the same division as its parent/first team. If a parent team is relegated into the division occupied by its filial/dependent team, the latter is relegated to the next lower category.
+
+If a filial/dependent team finishes first or second in Segunda, it may be declared champion for honorary purposes but cannot be promoted. If it finishes in a position that would grant automatic promotion or a play-off place, it cannot be promoted or enter the play-off; the available place passes to the next best-ranked eligible club.
+
+### Article 18 — exclusion and non-appearance
+
+A club excluded after two non-appearances, except where caused by force majeure, or a club that withdraws, is treated as a non-participant, placed last with zero points and counted among the relegation places, with other applicable federation consequences.
+
+This is a specific exclusion/withdrawal consequence, not a general discretionary points-deduction schedule.
+
+### Article 31 and force majeure — postponed or suspended matches
+
+Where a match is suspended before it begins or before it is completed, the away team must remain in or sufficiently near the locality so that, if the cause ends, the match can be played within the following 24 hours. If the cause persists, LALIGA determines a new date after hearing the affected clubs and RFEF.
+
+The extraordinary force-majeure provision states that the competition bases may be modified during the season only for force majeure, through the specified Comisión Delegada de la Asamblea de la RFEF process on a unanimous proposal from the coordination-convention monitoring commission.
+
+## Application to the retained 27 November 2026 standings comparison
+
+The retained provider snapshot for LaLiga Hypermotion was retrieved at `2026-11-27T07:01:40.547612Z`. The official LALIGA page used in the comparison did not expose an exact publisher as-of timestamp. Therefore, the current-season tie-break rules are now known, but the temporal equivalence of the compared table states is not.
+
+The three existing differences remain unresolved:
+
+- **Albacete BP:** official 19th, 14 points; provider 20th, 13 points.
+- **Real Sociedad B:** official 20th, 13 points; provider 19th, 13 points.
+- **AD Ceuta FC:** official 22nd, played 14, 5 points; provider 22nd, played 15, 5 points.
+
+The Albacete / Real Sociedad B ordering would require verified head-to-head match results in the applicable 2026/27 regular-season scope before Article 17 can be applied. The differing points and W/D/L/goal totals also require temporal/source reconciliation; a tie-break rule alone does not explain those statistical differences. AD Ceuta's played-count difference cannot be resolved by a tie-break rule.
+
+No rows have been adjudicated, overwritten, or promoted. Official page timestamp gaps, provider per-record upstream lineage, and any separate LALIGA/RFEF amendments or decisions remain relevant limitations. This document does not establish the absence of other applicable regulations.
+
+## Controls
+
+- No provider calls were made for this research.
+- No raw standings artifact or provider observation was changed.
+- No canonical ingestion, source promotion, standings feature activation, training, prediction, or model-weight change occurred.
+- Layer 6 remains **PARTIAL** pending as-of reconciliation, head-to-head evidence where required, complete treatment of deductions/postponements and independent provenance.
