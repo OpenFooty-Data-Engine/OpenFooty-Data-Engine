@@ -1,0 +1,53 @@
+name: GOAL API multi-competition fixture quarantine capture
+
+on:
+  schedule:
+    - cron: "47 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: goal-api-multicomp-fixture-capture
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install OpenFooty
+        run: python -m pip install -e ".[dev]"
+      - name: Run offline GOAL adapter tests
+        run: pytest -q tests/test_goal_api_fixture_collection.py
+      - name: Collect GOAL API target fixtures into quarantine
+        env:
+          GOAL_API_KEY: ${{ secrets.GOAL_API_KEY }}
+        run: |
+          python -m openfooty.goal_api_fixture_collection \
+            --days 7 \
+            --request-cap 220 \
+            --targets config/target_competitions.toml \
+            --output-dir "data/goal_api_trials/multi_competition/$GITHUB_RUN_ID"
+      - name: Publish collection summary
+        if: always()
+        run: |
+          REPORT="data/goal_api_trials/multi_competition/$GITHUB_RUN_ID/report.md"
+          if [ -s "$REPORT" ]; then
+            cat "$REPORT" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No GOAL API report was generated; inspect preceding logs." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload raw responses, hashes and reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: goal-api-multicomp-fixtures-$GITHUB_RUN_ID
+          path: data/goal_api_trials/multi_competition/$GITHUB_RUN_ID/
+          if-no-files-found: warn
+          retention-days: 90
