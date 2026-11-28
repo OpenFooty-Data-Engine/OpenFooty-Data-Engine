@@ -1,6 +1,16 @@
 """Daily GOAL API multi-competition fixture capture; quarantine only."""
 from __future__ import annotations
-import argparse, hashlib, json, os, re, time, tomllib, unicodedata, urllib.error, urllib.parse, urllib.request
+import argparse
+import hashlib
+import json
+import os
+import re
+import time
+import tomllib
+import unicodedata
+import urllib.error
+import urllib.parse
+import urllib.request
 from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
