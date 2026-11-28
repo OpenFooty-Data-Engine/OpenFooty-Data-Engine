@@ -281,3 +281,15 @@ No model-weight change, partial standard prediction, silent imputation or automa
 - Official 14 October injury update corroborates the positive knee-injury record and a broad January return window; the exact provider expected-return date is not independently confirmed. The 28 November match report also confirms the unavailable player was not in the matchday squad.
 - This sample shows that null injury is not equivalent to fit/available. Detailed aggregate-only evidence: [Wolves audit](verification/DATASPORTSAPI_WOLVES_NULL_INJURY_COVERAGE_AUDIT_2026-11-28.md) and [machine-readable audit](../data/verification/datasportsapi_wolves_null_injury_coverage_2026-11-28.json).
 - No new provider request, canonical write, source promotion, feature activation, training, prediction or model-weight change occurred. Layer 8 remains INCOMPLETE.
+
+
+## Layer 4 — Football Charts natural probe run 6 (28 November 2026)
+
+- Natural scheduled run [#46120703887](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/46120703887) completed successfully; artifact #15253072821, archive SHA-256 96b1bb43e89f8f2bd7227d706440a1cd934cea442f87e8627c725169c60d657d. All 15 raw payload hashes verified offline; all 15/15 requests succeeded; no duplicates or missing required fields.
+- The run contains 248 unique fixtures, 138 in the next seven source-calendar dates, and a peak day of 53. **No day reaches 90 fixtures**, so the 90-unique-fixtures/day acceptance target remains unmet.
+- Five of 20 target competitions remain absent (three UEFA competitions, FIFA World Cup, AFCON). The feed contains 240 provider model_predictions values; all remain excluded.
+- Provider OpenAPI documents UTC dates/times; 248 provisional UTC values were derived under that contract, but empirical timezone verification remains pending. The raw API has no provider-native kickoff_utc field.
+- There are 21 slug-date vs match_date discrepancies across Saudi Pro League (8), Segunda División (5), Ligue 2 (4) and Serie B (4). They remain unresolved; neither field is silently selected as authoritative.
+- The previous natural probe had 221 fixtures / 130 in seven days / peak 57 / 14 slug-date mismatches. The latest run has 248 / 138 / peak 53 / 21 mismatches. Volume increased, but the daily target and data-quality gates remain open.
+- The source remains QUARANTINE_ONLY. The free tier is personal/research only and cannot supply a public app feed; the provider requires a commercial plan for public apps. Detailed report: [natural-run audit](verification/FOOTBALL_CHARTS_NATURAL_PROBE_AUDIT_2026-11-28.md) and [machine-readable evidence](../data/verification/football_charts_natural_probe_audit_2026-11-28.json).
+- No manual dispatch, provider calls by the audit, canonical writes, identity promotion, feature activation, training, prediction or model-weight changes occurred.
