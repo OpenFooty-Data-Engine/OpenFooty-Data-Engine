@@ -134,9 +134,7 @@ jobs:
           )
 
           try:
-              report = validate_canonical_fixture_snapshot(
-                  "snapshot/processed", current_season="2026-27"
-              )
+              report = validate_canonical_fixture_snapshot("snapshot/processed")
           except (CanonicalSnapshotError, OSError, ValueError) as error:
               report = {"valid": False, "reason": str(error)}
           Path("canonical_snapshot_validation.json").write_text(
