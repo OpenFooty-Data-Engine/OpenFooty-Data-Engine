@@ -194,11 +194,62 @@ def audit_snapshots(older: dict[str, Any], newer: dict[str, Any]) -> dict[str, A
     }
 
 
+
+def render_markdown(report: dict[str, Any]) -> str:
+    coverage = report["coverage"]
+    changes = report["changes"]
+    quality = report["newer_snapshot_injury_timestamp_quality"]
+    lines = [
+        "# DataSportsAPI adjacent squad snapshot audit", "",
+        f"- Older snapshot: {report['snapshots']['older_generated_at_utc']}",
+        f"- Newer snapshot: {report['snapshots']['newer_generated_at_utc']}",
+        f"- Teams matched: {report['snapshots']['matched_team_count']}/{report['snapshots']['older_team_count']} older teams",
+        f"- Player records: {coverage['older_player_records']} → {coverage['newer_player_records']}",
+        f"- Matched player records: {coverage['matched_player_records']}",
+        f"- Player records added/removed within matched teams: {coverage['player_records_added']}/{coverage['player_records_removed_within_matched_teams']}",
+        f"- Listed injury records: {coverage['older_players_with_listed_injury']} → {coverage['newer_players_with_listed_injury']}",
+        f"- Suspension entries: {coverage['older_suspension_entries']} → {coverage['newer_suspension_entries']}",
+        f"- Matched players with injury-record changes: {changes['matched_players_with_injury_record_change']}",
+        f"- Matched players with suspension-record changes: {changes['matched_players_with_suspension_record_change']}",
+        "", "## Injury record changes", "",
+        "| Transition | Count |", "|---|---:|",
+    ]
+    for name, count in changes["injury_presence_transition_counts"].items():
+        lines.append(f"| {name} | {count} |")
+    lines += ["", "## Injury timestamp quality", "",
+              "| Check | Count |", "|---|---:|"]
+    lines.extend([
+        f"| Missing updatedAt | {quality['missing_updated_at_count']} |",
+        f"| Future updatedAt | {quality['future_updated_at_count']} |",
+        f"| Missing/invalid expectedReturn | {quality['missing_or_invalid_expected_return_count']} |",
+        f"| expectedReturn before snapshot | {quality['expected_return_before_snapshot_count']} |",
+    ])
+    lines += ["", "## Team-level changes", "",
+              "| Competition | Team | Squad size | Listed injuries | Suspension entries |",
+              "|---|---|---:|---:|---:|"]
+    for team in report["team_changes"]:
+        if (team["players_added"] or team["players_removed"]
+                or team["older_listed_injury_count"] != team["newer_listed_injury_count"]
+                or team["older_suspension_entry_count"] != team["newer_suspension_entry_count"]):
+            lines.append(
+                f"| {team['competition']} | {team['team']} | "
+                f"{team['older_player_count']} → {team['newer_player_count']} | "
+                f"{team['older_listed_injury_count']} → {team['newer_listed_injury_count']} | "
+                f"{team['older_suspension_entry_count']} → {team['newer_suspension_entry_count']} |"
+            )
+    lines += ["", "Aggregate-only diagnostics. Provider observations are not verified injury/suspension truth "
+              "or guarantees of availability. Missing injury data is not fitness clearance; no player-level "
+              "identifiers, names or free-text descriptions are emitted. No canonical ingestion, training "
+              "or prediction use is enabled.", ""]
+    return "\\n".join(lines)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("older_snapshots_json")
     parser.add_argument("newer_snapshots_json")
     parser.add_argument("--output", default="diagnostics/datasportsapi_squad_change_audit.json")
+    parser.add_argument("--markdown-output")
     args = parser.parse_args()
     older = json.loads(Path(args.older_snapshots_json).read_text(encoding="utf-8"))
     newer = json.loads(Path(args.newer_snapshots_json).read_text(encoding="utf-8"))
