@@ -1,0 +1,253 @@
+{
+  "schema_version": 1,
+  "audit_id": "datasportsapi-premier-league-ratio-official-crosscheck-2026-11-28",
+  "generated_at_utc": "2026-11-28T17:49:46Z",
+  "decision": "BOUNDED_SINGLE_FIXTURE_CROSSCHECK; LAYER_7_INCOMPLETE",
+  "source_permission": {
+    "source_id": "premier-league-official-match-centre",
+    "source_family": "official_competition_publisher",
+    "publisher": "Premier League",
+    "canonical_url": "https://www.premierleague.com/en/match/2645313/nottingham-forest-vs-chelsea/stats",
+    "access_method": "public_web_page",
+    "status": "TECHNICAL_TEST_ONLY",
+    "assessment_date": "2026-11-28",
+    "raw_official_page_payload_retained": false,
+    "bulk_collection_approved": false,
+    "redistribution_approved": false,
+    "training_or_prediction_use_approved": false,
+    "official_statistics_clarification_url": "https://www.premierleague.com/en/stats/clarification",
+    "lineage_note": "Premier League states its performance data is collected and analysed by Opta / Stats Perform. DataSportsAPI upstream lineage for this fixture is not established; independent pipeline lineage is not proven."
+  },
+  "provider_artifact": {
+    "provider": "DataSportsAPI",
+    "workflow_run_id": 46112318603,
+    "artifact_id": 15250780488,
+    "archive_sha256": "0fa7c493e854216ab593587a67de3116f8f00a3e3ff6ecaab06bddf10c8f9dcf",
+    "raw_file": "raw/fixture_statistics_235430.raw",
+    "raw_retrieved_at_utc": "2026-11-28T05:30:02.284779Z",
+    "raw_sha256": "57788d172ef0f20ba1379e43b4cfc68e33ce6490f7d78ed80c1c8c64346d16f1",
+    "provider_event_id": "235430"
+  },
+  "fixture": {
+    "competition": "Premier League",
+    "matchweek": 12,
+    "home_team": "Nottingham Forest",
+    "away_team": "Chelsea",
+    "kickoff_utc": "2026-11-27T20:00:00Z",
+    "final_score": [
+      3,
+      2
+    ]
+  },
+  "official_observation": {
+    "page_retrieved_at_utc": "2026-11-28T17:49:46Z",
+    "total_crosses": {
+      "home": 7,
+      "away": 17
+    },
+    "crosses_completed_percentage": {
+      "home": 14,
+      "away": 24
+    },
+    "long_passes": {
+      "home": 59,
+      "away": 60
+    },
+    "long_passes_completed_percentage": {
+      "home": 46,
+      "away": 42
+    },
+    "tackles_won": {
+      "home": 14,
+      "away": 8
+    },
+    "tackles_won_percentage": {
+      "home": 67,
+      "away": 53
+    },
+    "total_dribbles": {
+      "home": 11,
+      "away": 23
+    },
+    "successful_dribbles": {
+      "home": 5,
+      "away": 12
+    },
+    "aerial_duels_won": {
+      "home": 14,
+      "away": 9
+    },
+    "total_duels_won": {
+      "home": 49,
+      "away": 51
+    }
+  },
+  "comparisons": [
+    {
+      "provider_key": "accurateCrosses",
+      "provider_home": {
+        "value": 1,
+        "total": 7,
+        "display": "1/7 (14%)"
+      },
+      "provider_away": {
+        "value": 4,
+        "total": 17,
+        "display": "4/17 (24%)"
+      },
+      "official_attempts": {
+        "home": 7,
+        "away": 17
+      },
+      "official_percentage": {
+        "home": 14,
+        "away": 24
+      },
+      "status": "ATTEMPTS_AND_ROUNDED_PERCENT_MATCH; SUCCESS_COUNTS_IMPLIED"
+    },
+    {
+      "provider_key": "accurateLongBalls",
+      "provider_home": {
+        "value": 27,
+        "total": 59,
+        "display": "27/59 (46%)"
+      },
+      "provider_away": {
+        "value": 25,
+        "total": 60,
+        "display": "25/60 (42%)"
+      },
+      "official_attempts": {
+        "home": 59,
+        "away": 60
+      },
+      "official_percentage": {
+        "home": 46,
+        "away": 42
+      },
+      "status": "ATTEMPTS_AND_ROUNDED_PERCENT_MATCH; SUCCESS_COUNTS_IMPLIED"
+    },
+    {
+      "provider_key": "tacklesWon",
+      "provider_home": {
+        "value": 14,
+        "total": 21,
+        "display": "67%"
+      },
+      "provider_away": {
+        "value": 8,
+        "total": 15,
+        "display": "53%"
+      },
+      "official_won": {
+        "home": 14,
+        "away": 8
+      },
+      "official_percentage": {
+        "home": 67,
+        "away": 53
+      },
+      "status": "WON_COUNTS_AND_ROUNDED_PERCENT_MATCH; ATTEMPTS_NOT_DIRECTLY_PUBLISHED"
+    },
+    {
+      "provider_key": "successfulDribbles",
+      "provider_home": {
+        "value": 5,
+        "total": 11,
+        "display": "5/11 (45%)"
+      },
+      "provider_away": {
+        "value": 12,
+        "total": 23,
+        "display": "12/23 (52%)"
+      },
+      "official_total": {
+        "home": 11,
+        "away": 23
+      },
+      "official_successful": {
+        "home": 5,
+        "away": 12
+      },
+      "status": "EXACT_NUMERATOR_AND_DENOMINATOR_MATCH"
+    },
+    {
+      "provider_key": "aerialDuelsWon",
+      "provider_home": {
+        "value": 14,
+        "total": 23,
+        "display": "14/23 (61%)"
+      },
+      "provider_away": {
+        "value": 9,
+        "total": 23,
+        "display": "9/23 (39%)"
+      },
+      "official_won": {
+        "home": 14,
+        "away": 9
+      },
+      "status": "WON_COUNTS_MATCH; ATTEMPTS_UNVERIFIED"
+    },
+    {
+      "provider_key": "groundDuelsWon",
+      "provider_home": {
+        "value": 35,
+        "total": 77,
+        "display": "35/77 (45%)"
+      },
+      "provider_away": {
+        "value": 42,
+        "total": 77,
+        "display": "42/77 (55%)"
+      },
+      "official_total_duels_won": {
+        "home": 49,
+        "away": 51
+      },
+      "official_aerial_duels_won": {
+        "home": 14,
+        "away": 9
+      },
+      "derived_official_ground_duels_won": {
+        "home": 35,
+        "away": 42
+      },
+      "status": "DERIVED_WON_COUNTS_MATCH_IF_DUEL_PARTITION_IS_EXHAUSTIVE; ATTEMPTS_UNVERIFIED"
+    },
+    {
+      "provider_key": "finalThirdPhaseStatistic",
+      "provider_home": {
+        "value": 54,
+        "total": 87,
+        "display": "54/87 (62%)"
+      },
+      "provider_away": {
+        "value": 74,
+        "total": 109,
+        "display": "74/109 (68%)"
+      },
+      "status": "NO_DIRECT_OFFICIAL_EQUIVALENT_LOCATED"
+    }
+  ],
+  "limitations": [
+    "One fixture and one competition only.",
+    "DataSportsAPI upstream lineage is not established; source independence is not proven.",
+    "Official cross and long-pass success counts are implied by rounded percentages, not separately printed.",
+    "Official tackles-won attempts are not directly published.",
+    "Official aerial-duel attempts are not published.",
+    "Ground-duel numerator comparison is derived from total duels won minus aerial duels won and depends on exhaustive category partition.",
+    "No direct official equivalent was found for finalThirdPhaseStatistic.",
+    "No broad metric qualification, completeness or prediction readiness is inferred."
+  ],
+  "controls": {
+    "canonical_ingestion": false,
+    "source_promotion": false,
+    "feature_activation": false,
+    "training": false,
+    "prediction": false,
+    "ledger_writes": false,
+    "model_weight_changes": false,
+    "raw_official_page_payload_retained": false
+  }
+}
