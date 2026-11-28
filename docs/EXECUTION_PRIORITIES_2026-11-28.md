@@ -138,7 +138,7 @@ No model-weight change, partial standard prediction, silent imputation or automa
 - No natural Layer 4 collector dispatch, provider calls, canonical writes, source promotion, feature activation, training, prediction or model-weight changes occurred in this independent-work update.
 
 
-## Superseding independent evidence update — 28 November 2026, 15:55 UTC
+## Superseding independent evidence update — 28 November 2026, 15:45 UTC
 
 - Engine PR [#902](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/902) merged as `00c9a77501d557000d67ae9ddb407bc522e4f260` after exact-head CI verification: Tests [#46160886851](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/46160886851) and API provider technical trial [#46160886865](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/46160886865) both passed.
 - Layer 7 was extended using only the retained DataSportsAPI artifact, with no provider request. Southampton 2–0 Middlesbrough (Championship, fixture `1221666`) was compared with Southampton FC's official match report/statistics. Six home/away metrics matched exactly (shots on target, shot attempts, corners, saves, fouls, yellow cards); possession differed only by displayed precision (45/55 versus 45.2/54.8).
