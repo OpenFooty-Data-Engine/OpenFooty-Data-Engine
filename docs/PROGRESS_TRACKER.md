@@ -1,3 +1,11 @@
+## 28 November 2026 — official Serie B kickoff adjudication
+
+- The two raw DataSportsAPI/Highlightly kickoff conflicts in the 28 November qualification report were checked against the official Lega B Matchday 15 calendar.
+- Juve Stabia–Benevento: official 5 December 19:30 CET = 18:30 UTC; DataSportsAPI matches exactly, Highlightly is 4h30 early.
+- Pisa–Sampdoria: official 4 December 20:30 CET = 19:30 UTC; DataSportsAPI matches exactly, Highlightly is 18h30 late.
+- Raw provider observations remain unchanged. The official adjudication is record-specific and does not change global provider priority.
+- Official sources: [Lega B Matchday 15](https://www.legab.it/seriebkt/calendario/2026-2027/stagione-regolare/15), [Juve Stabia schedule](https://www.legab.it/seriebkt/calendario/2026-2027/stagione-regolare/juve-stabia).
+
 ## 28 November 2026 — API Ninjas / TFF Süper Lig cross-check
 
 - The primary DataSportsAPI/Highlightly/football-data.org eight-day capture has zero Süper Lig observations.
