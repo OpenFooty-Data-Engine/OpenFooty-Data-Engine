@@ -73,7 +73,8 @@ def test_missing_pagination_metadata_is_not_complete(tmp_path):
     assert result["summary"]["incomplete_date_queries"]==1
 
 def test_http_429_stops_without_retry(tmp_path):
-    class RateLimited(FakeResponse): status=429
+    class RateLimited(FakeResponse):
+        status = 429
     calls=[]
     def opener(request,timeout=25):
         calls.append(request.full_url)
