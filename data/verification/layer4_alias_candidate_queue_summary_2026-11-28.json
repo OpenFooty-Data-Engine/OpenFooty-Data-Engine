@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-11-28T04:14:10.952016Z",
+  "source": {
+    "workflow_run_id": 46106135919,
+    "artifact_id": 15247049886,
+    "artifact_sha256": "23b378e179963ee50ff8dc9b5a1057dfcdc7c75c965caf416a395e0b6e98d5d5",
+    "source_commit": "ee2c2c9217193321e1a2e3a6a3208863dff0beb5"
+  },
+  "scope": {
+    "target_competitions": 20,
+    "candidate_pairs": 137,
+    "zero_minute_kickoff_delta_pairs": 137,
+    "official_context_reviewed": 0,
+    "canonical_team_ids_assigned": 0,
+    "canonical_fixture_ids_assigned": 0,
+    "automatic_promotions": 0
+  },
+  "reason_counts": {
+    "one_team_name_variant": 71,
+    "both_team_names_similar": 66
+  },
+  "competition_counts": {
+    "Premier League": 37,
+    "Bundesliga": 19,
+    "La Liga": 17,
+    "Championship": 16,
+    "Ligue 1": 13,
+    "2. Bundesliga": 8,
+    "Premiership": 8,
+    "Segunda División": 8,
+    "Serie A": 6,
+    "Primeira Liga": 3,
+    "Eredivisie": 2
+  },
+  "provider_pair_counts": {
+    "datasportsapi+highlightly": 61,
+    "football_data+highlightly": 35,
+    "datasportsapi+football_data": 41
+  },
+  "lifecycle_qualification": "Not evaluated by this snapshot; source commit predates lifecycle-aware reconciliation merge.",
+  "decision": "MANUAL_REVIEW_ONLY_NOT_LINKED"
+}
