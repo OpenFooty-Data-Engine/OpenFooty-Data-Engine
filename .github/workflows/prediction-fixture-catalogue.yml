@@ -120,8 +120,36 @@ jobs:
           run-id: ${{ steps.snapshot.outputs.run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Validate canonical fixture snapshot contents
+        id: canonical_validation
+        if: steps.snapshot.outputs.available == 'true'
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          from openfooty.prediction_canonical_snapshot import (
+              CanonicalSnapshotError,
+              validate_canonical_fixture_snapshot,
+          )
+
+          try:
+              report = validate_canonical_fixture_snapshot(
+                  "snapshot/processed", current_season="2026-27"
+              )
+          except (CanonicalSnapshotError, OSError, ValueError) as error:
+              report = {"valid": False, "reason": str(error)}
+          Path("canonical_snapshot_validation.json").write_text(
+              json.dumps(report, indent=2) + chr(10), encoding="utf-8"
+          )
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write("valid=" + str(report.get("valid", False)).lower() + chr(10))
+              output.write("reason=" + str(report.get("reason", "Canonical snapshot validation failed.").replace(chr(10), " ")) + chr(10))
+          print(json.dumps(report, indent=2))
+          PY
+
       - name: Search stored fixture catalogue
-        if: steps.validate.outcome == 'success' && steps.snapshot.outputs.available == 'true'
+        if: steps.validate.outcome == 'success' && steps.snapshot.outputs.available == 'true' && steps.canonical_validation.outputs.valid == 'true'
         run: |
           python -m openfooty.prediction_fixture_catalogue \
             --request fixture_catalogue_request.json \
@@ -129,9 +157,9 @@ jobs:
             --output fixture_catalogue_response.json
 
       - name: Write unavailable-snapshot response
-        if: steps.validate.outcome == 'success' && steps.snapshot.outputs.available != 'true'
+        if: steps.validate.outcome == 'success' && (steps.snapshot.outputs.available != 'true' || steps.canonical_validation.outputs.valid != 'true')
         env:
-          SNAPSHOT_REASON: ${{ steps.snapshot.outputs.reason }}
+          SNAPSHOT_REASON: ${{ steps.snapshot.outputs.reason || steps.canonical_validation.outputs.reason }}
         run: |
           python - <<'PY'
           import json
@@ -161,7 +189,7 @@ jobs:
               },
               "error": {
                   "code": "NO_FRESH_CANONICAL_SNAPSHOT",
-                  "message": os.environ.get("SNAPSHOT_REASON") or "No eligible canonical snapshot was found."
+                  "message": os.environ.get("SNAPSHOT_REASON") or "No eligible, non-empty canonical fixture snapshot was found."
               }
           }
           Path("fixture_catalogue_response.json").write_text(
