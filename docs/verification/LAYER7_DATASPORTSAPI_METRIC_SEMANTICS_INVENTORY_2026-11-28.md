@@ -17,11 +17,11 @@ The archived report's derived summary still says zero statistic entries. The raw
 | Provider-native kind | Distinct keys | Interpretation |
 |---|---:|---|
 | `value` | 43 | Provider labels this a value; unit/definition still needs qualification |
-| `ratio` | 7 | Numerator and `total` are populated, but denominator meaning is not established |
+| `ratio` | 7 | Provider supplies a numerator in `value` and denominator in `total`; the metric-specific denominator population remains unverified |
 
 The seven `ratio` keys are: `accurateCrosses`, `accurateLongBalls`, `aerialDuelsWon`, `finalThirdPhaseStatistic`, `groundDuelsWon`, `successfulDribbles` and `tacklesWon`.
 
-All seven ratio keys have home and away totals in the retained observations. This establishes field presence only; it does not establish what each denominator counts or whether two providers use the same event definition.
+All seven ratio keys have home and away totals in the retained observations. The provider's published [match-statistics contract](https://datasportsapi.com/docs/fixtures/statistics/) demonstrates the ratio structure with `value` as the numerator and `total` as the denominator (for example, long balls completed out of attempted long balls). This clarifies the generic response shape; it does **not** establish the metric-specific population counted by `total` for each of the seven keys, nor prove equivalence with another provider's event definitions.
 
 No metric key changes provider kind within this 11-fixture sample. The provider's `higherIs` metadata is retained as source metadata, not adopted as a model utility direction.
 
@@ -44,10 +44,11 @@ python scripts/audit_datasportsapi_metric_semantics.py \
   --output diagnostics/datasportsapi_metric_semantics_inventory.json
 ```
 
-The script verifies each raw payload hash and emits the full per-key inventory: provider key/name/kind, groups, periods, fixture and observation counts, home/away value types, total-field coverage and display classes.
+The script verifies each raw payload hash and emits the full per-key inventory: provider key/name/kind, groups, periods, fixture and observation counts, home/away value types, total-field coverage and display classes. It also records the provider documentation URL and the date on which its generic ratio structure was checked.
 
 ## Decision
 
 - Layer 7 metric semantics remain **INCOMPLETE**.
+- The generic ratio value/total structure is documented; metric-specific denominator populations and official equivalence remain unresolved.
 - No official equivalence, accuracy, completeness or prediction readiness is claimed.
 - No provider calls, canonical ingestion, feature activation, scoring, training, prediction or model-weight changes occurred.

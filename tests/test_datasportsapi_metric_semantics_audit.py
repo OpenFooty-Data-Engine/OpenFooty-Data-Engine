@@ -72,8 +72,12 @@ def test_metric_semantics_audit_preserves_ratio_denominator_and_native_shape(tmp
     assert ratio["home_total_present_observations"] == 1
     assert ratio["away_total_present_observations"] == 1
     assert ratio["denominator_semantics"] == (
-        "NUMERATOR_AND_TOTAL_FIELDS_PRESENT_BUT_MEANING_UNVERIFIED"
+        "API_DOCS_CONFIRM_VALUE_OVER_TOTAL_RATIO_STRUCTURE; "
+        "METRIC_SPECIFIC_DENOMINATOR_POPULATION_UNVERIFIED"
     )
     assert count["metric_key"] == "passes"
     assert count["home_total_present_observations"] == 0
+    assert report["source"]["statistics_contract_documentation"].endswith(
+        "/docs/fixtures/statistics/"
+    )
     assert report["decision"]["prediction_enabled"] is False
