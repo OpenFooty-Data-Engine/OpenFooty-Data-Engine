@@ -1,3 +1,10 @@
+## 28 November 2026 — API Ninjas / TFF Süper Lig cross-check
+
+- The primary DataSportsAPI/Highlightly/football-data.org eight-day capture has zero Süper Lig observations.
+- A separate retained API Ninjas trial returned seven scheduled Süper Lig fixtures for 28–30 November. All seven ordered pairings and UTC kickoff instants match the official TFF Matchweek 13 schedule after explicit team-name variant review and Türkiye UTC+3 conversion.
+- This raises combined retained fixture-observation coverage to 15/20 targets while leaving the primary three-provider matrix at 14/20. No canonical team IDs were assigned and no provider/source priority was changed.
+- Evidence: API Ninjas run [#46052427098](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/46052427098), artifact [15224309620](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/46052427098); official [TFF Matchweek 13 fixture list](https://www.tff.org/Default.aspx?hafta=1&hafta=15&hafta=17&hafta=18&hafta=19&hafta=29&hafta=34&hafta=5&hafta=6&hafta=7&hafta=8&hafta=9&kulupID=3604&pageId=198).
+
 ## 28 November 2026 — 20-competition free-tier fixture coverage
 
 - Scheduled qualification run [#46106135919](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/46106135919) completed successfully for the 28 November–6 December UTC window.
