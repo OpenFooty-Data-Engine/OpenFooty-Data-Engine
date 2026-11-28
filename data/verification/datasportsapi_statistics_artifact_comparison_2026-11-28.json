@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "audit_id": "datasportsapi-statistics-adjacent-artifact-structure-comparison-2026-11-28",
+  "comparison_type": "RETAINED_ARTIFACT_STRUCTURAL_COMPARISON",
+  "source_artifacts": [
+    {"provider":"DataSportsAPI","workflow_run_id":45956895120,"artifact_id":15178948035,"archive_sha256":"ab82c084cabbb1930b29e19f0c7481c6223fe60c7b3c0f2ab885357d0b3b7eba","retrieval_date_utc":"2026-11-27","fixtures":11,"raw_hashes_verified":"11/11","observations":1433,"distinct_metric_keys":50},
+    {"provider":"DataSportsAPI","workflow_run_id":46112318603,"artifact_id":15250780488,"archive_sha256":"0fa7c493e854216ab593587a67de3116f8f00a3e3ff6ecaab06bddf10c8f9dcf","retrieval_date_utc":"2026-11-28","fixtures":12,"raw_hashes_verified":"12/12","observations":1565,"distinct_metric_keys":51}
+  ],
+  "summary":{"shared_metric_keys":50,"newly_observed_keys_in_later_sample":["injuries"],"keys_absent_from_later_sample":[],"observation_delta":132,"raw_hashes_verified_total":23,"raw_hash_failures_total":0},
+  "newly_observed_metric_details":{"injuries":{"provider_metric_names":["Injuries"],"provider_kinds":["value"],"groups":["matchOverview"],"periods":["all"],"observation_count":4,"fixture_count":4,"semantic_status":"UNQUALIFIED_PROVIDER_NATIVE_ONLY","availability_mapping_permitted":false}},
+  "limitations":[
+    "The two archives contain distinct fixture IDs and are separate retained samples, not paired observations of the same matches.",
+    "The comparison identifies a key observed in the later sample but not the earlier sample; it does not prove the provider introduced a new metric.",
+    "The injuries key is a provider-native match-statistics label observed in four of twelve later-sample fixtures. Its operational definition, source of truth, unit and relationship (if any) to player availability are not established.",
+    "A zero value or missing injuries key is not evidence of player fitness or availability.",
+    "No official metric equivalence, source lineage, accuracy, completeness or prediction readiness is inferred.",
+    "No canonical writes, provider calls, source promotion, feature activation, training, prediction or model-weight changes occurred."
+  ],
+  "decision":{"layer7_status":"INCOMPLETE","injuries_metric_eligible_for_player_availability":false,"feature_activation":false,"prediction_use":false,"training_use":false}
+}
