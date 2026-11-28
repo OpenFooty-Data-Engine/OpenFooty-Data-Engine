@@ -40,7 +40,7 @@ Upstream feed lineage and independence from existing providers have not been est
 ## Current state
 
 - Discovery: completed.
-- API key: not yet configured in OpenFooty Actions.
+- API key: no key was supplied to this qualification session; the presence of a GitHub Actions secret was not inspected.
 - Live API requests: none performed.
 - 20-competition coverage: not qualified.
 - Fixture identity and lifecycle: not qualified.
