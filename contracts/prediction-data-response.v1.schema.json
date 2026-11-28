@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://openfooty.example/contracts/prediction-data-response.v1.schema.json",
+  "$id": "urn:openfooty:contracts:prediction-data-response:v1",
   "title": "OpenFooty prediction data response",
   "description": "Read-only, stored-data response from OpenFooty Data Engine to the prediction app. DATA_AVAILABLE does not imply model readiness.",
   "type": "object",
