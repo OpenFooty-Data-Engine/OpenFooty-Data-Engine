@@ -61,3 +61,8 @@ The 152 team IDs not covered by this comparison still need evidence from other r
 ## Decision
 
 API Ninjas remains a **promising, unqualified future-fixture candidate**. This report changes no canonical data, model weights, prediction behaviour, or production source priority.
+
+
+## CI revalidation
+
+The pull-request workflow for API provider qualification was separated from the manual API Ninjas probe in [PR #856](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/856), now merged. The live API call and artifact upload remain manual; pull-request qualification is offline. No reconciliation result or source ranking was changed by this CI repair.
