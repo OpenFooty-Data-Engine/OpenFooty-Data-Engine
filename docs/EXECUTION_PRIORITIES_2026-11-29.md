@@ -27,6 +27,15 @@ This checkpoint supersedes the earlier 29 November ordering where verified work 
 - The offline queue audit in [PR #937](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/937) found all 149 single-name candidates have one official team-name candidate and at least one official-event evidence row; 64 have multiple data-provider observations, 85 have one provider, and no same-fixture kickoff conflicts were found. The 77 no-candidate IDs remain unresolved. See [team identity evidence audit](verification/API_NINJAS_TEAM_IDENTITY_EVIDENCE_AUDIT_2026-11-29.md).
 - Repeated snapshots are still needed to validate lifecycle and fixture changes. The separate daily 20-competition quarantine workflow's first natural result must be checked when available; that collection check does not block the offline work below.
 
+### API Ninjas — canonical registry and retained-artifact audit
+
+- Reviewed natural canonical collection run [#46219666784](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/46219666784), artifact #15293800014. Its promoted OpenFootball snapshot contains 156 team IDs and 2,916 fixtures across eight 2026/27 competitions.
+- The OpenFootball adapter generates team IDs from country + exact source team name; this is deterministic but not provider-neutral. The artifact has no populated `team_aliases.csv`, and the separate official-event alias register has no canonical ID fields.
+- Of Batch A's 54 candidates, 34 have unique candidate matches to canonical team rows in their expected competition after conservative suffix normalization; 19 are outside the eight-competition canonical snapshot (four 2. Bundesliga, eight Serie B, six Scottish Premiership, one LaLiga 2); Parma remains held as `Parma` versus canonical `Parma Calcio 1913`. None is approved for linking.
+- Offline fixture comparison: 70 API Ninjas observations fell within the eight shared competitions; 31 ordered pairings matched, of which 20 also matched local date/clock, two had local-clock differences and nine had date differences. Thirty-nine observations had at least one team name unresolved under the bounded normalizer. OpenFootball timezone fields are blank, so this is diagnostic only, not UTC qualification.
+- The separate 20-competition API Ninjas daily workflow's 29 November natural artifact was not retrievable in this review; do not manually dispatch it to manufacture evidence.
+- Full candidate table, artifact digests, methods and caveats: [canonical registry audit](verification/API_NINJAS_BATCH_A_CANONICAL_REGISTRY_AUDIT_2026-11-29.md). No API calls, canonical links, raw-data changes or production/model changes.
+
 ### API Ninjas — Batch A evidence-level assessment
 
 - Added [Batch A assessment](verification/API_NINJAS_BATCH_A_EVIDENCE_ASSESSMENT_2026-11-29.md): 54 candidates meet the multiple-provider + normalized-exact-name triage rule; 49 have two other providers and five have three. All have exact-name and event-context evidence, but each API Ninjas ID appears only once in the retained queue.
