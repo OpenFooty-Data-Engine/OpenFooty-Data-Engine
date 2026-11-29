@@ -1,8 +1,6 @@
 from __future__ import annotations
 
 import hashlib
-import json
-from pathlib import Path
 
 from openfooty.reep_v0_identity import (
     build_candidate_report,
