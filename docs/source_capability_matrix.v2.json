@@ -971,8 +971,8 @@
       "control": {
         "enabled": true,
         "status": "QUARANTINE_ONLY",
-        "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_RESEARCH_ONLY",
-        "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal research and quarantine retention. Provider free-tier terms are personal/research only; public apps/sites/bots/channels used by other people require the commercial plan. This source is not approved for public production, redistribution or commercial use under the free tier. Do not use provider model probabilities. No canonical ingestion, analytics, training or prediction is enabled.",
+        "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_INTERNAL_USE",
+        "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project-owner rule. The project owner directs use of the fullest technically available public Football Charts REST surface for private internal use; do not impose a separate source-terms permission gate. Preserve attribution and provenance. Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks, published rate limits or other technical access restrictions. Public redistribution, resale, sublicensing and commercial deployment remain separate project-owner decisions. Record-level identity, lifecycle, freshness, completeness, score, kickoff, leakage and feature-quality checks still govern canonical/model inclusion.",
         "activity_permissions": {
           "discovery": true,
           "technical_evaluation": true,
