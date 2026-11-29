@@ -5,6 +5,7 @@ These checks enforce cross-field invariants that JSON Schema alone cannot expres
 """
 from __future__ import annotations
 
+from datetime import datetime
 from typing import Any
 
 
@@ -56,6 +57,43 @@ def validate_prediction_response_v2(response: dict[str, Any]) -> dict[str, Any]:
         )
         if not required:
             raise PredictionContractV2Error("selection_ready contradicts fixture evidence fields")
+    profiles = response.get("team_profiles")
+    if not isinstance(profiles, dict):
+        raise PredictionContractV2Error("team_profiles must be an object")
+    for side in ("home", "away"):
+        profile = profiles.get(side)
+        if profile is None:
+            continue
+        if not isinstance(profile, dict):
+            raise PredictionContractV2Error(f"{side} team profile must be an object or null")
+        matches = profile.get("recent_matches")
+        count = profile.get("history_match_count")
+        complete = profile.get("history_complete")
+        if (
+            profile.get("profile_version") != "openfooty-canonical-team-history-profile-v1"
+            or not isinstance(matches, list)
+            or len(matches) > 10
+            or isinstance(count, bool)
+            or not isinstance(count, int)
+            or count != len(matches)
+            or complete is not (count == 10)
+        ):
+            raise PredictionContractV2Error(f"{side} team history count/completeness metadata is inconsistent")
+        fixture_ids = [item.get("source_fixture_id") for item in matches if isinstance(item, dict)]
+        if len(fixture_ids) != len(matches) or len(set(fixture_ids)) != len(fixture_ids):
+            raise PredictionContractV2Error(f"{side} team history contains malformed or duplicate fixture identities")
+        try:
+            kickoffs = [
+                datetime.fromisoformat(item["kickoff_at_utc"].replace("Z", "+00:00"))
+                for item in matches
+            ]
+        except (KeyError, TypeError, ValueError):
+            raise PredictionContractV2Error(f"{side} team history contains an invalid kickoff timestamp") from None
+        if any(value.tzinfo is None or value.utcoffset() is None for value in kickoffs):
+            raise PredictionContractV2Error(f"{side} team history kickoffs must be timezone-aware")
+        if any(left >= right for left, right in zip(kickoffs, kickoffs[1:])):
+            raise PredictionContractV2Error(f"{side} team history must be strictly oldest-to-newest")
+
     if response.get("response_status") != "DATA_AVAILABLE":
         if fixture is not None or selection_ready or action_ready:
             raise PredictionContractV2Error("non-available response cannot expose a ready fixture")
