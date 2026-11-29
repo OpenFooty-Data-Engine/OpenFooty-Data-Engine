@@ -118,7 +118,10 @@ jobs:
           git -C diagnostics-reports config user.name "github-actions[bot]"
           git -C diagnostics-reports config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git -C diagnostics-reports add "diagnostics/football-charts/fixtures_${DATE}_run_${GITHUB_RUN_ID}.json" "diagnostics/football-charts/fixtures_${DATE}_run_${GITHUB_RUN_ID}.md"
+          if [ -f data/quarantine/football-charts-results/probe_report.json ]; then
+            git -C diagnostics-reports add "diagnostics/football-charts/results_${DATE}_run_${GITHUB_RUN_ID}.json" "diagnostics/football-charts/results_${DATE}_run_${GITHUB_RUN_ID}.md"
+          fi
           if ! git -C diagnostics-reports diff --cached --quiet; then
-            git -C diagnostics-reports commit -m "diagnostics: Football Charts fixture probe $DATE run $GITHUB_RUN_ID"
+            git -C diagnostics-reports commit -m "diagnostics: Football Charts collection reports $DATE run $GITHUB_RUN_ID"
             git -C diagnostics-reports push origin diagnostics-reports
           fi
