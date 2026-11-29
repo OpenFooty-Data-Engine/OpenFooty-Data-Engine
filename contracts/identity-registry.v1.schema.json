@@ -1,0 +1,482 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:openfooty:identity-registry:v1",
+  "title": "OpenFooty provider-neutral team identity registry snapshot",
+  "description": "Versioned identity metadata contract. This registry is additive and separate from schema-v6 football datasets.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "registry_version",
+    "generated_at_utc",
+    "canonical_teams",
+    "source_links",
+    "alias_evidence",
+    "team_competition_memberships",
+    "identity_events"
+  ],
+  "properties": {
+    "registry_version": {
+      "const": "openfooty-team-identity-registry-v1"
+    },
+    "generated_at_utc": {
+      "$ref": "#/$defs/utcTimestamp"
+    },
+    "canonical_teams": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/canonicalTeam"
+      }
+    },
+    "source_links": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/sourceLink"
+      }
+    },
+    "alias_evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/aliasEvidence"
+      }
+    },
+    "team_competition_memberships": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/membership"
+      }
+    },
+    "identity_events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/identityEvent"
+      }
+    }
+  },
+  "$defs": {
+    "uuid": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    },
+    "utcTimestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "nullableTimestamp": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "evidenceRefs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "nullableString": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "canonicalTeam": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "canonical_team_id",
+        "canonical_name",
+        "country_alpha2",
+        "association_scope",
+        "gender",
+        "age_group",
+        "team_scope",
+        "canonical_club_id",
+        "identity_status",
+        "created_at_utc",
+        "created_by",
+        "identity_evidence_refs",
+        "reviewed_at_utc",
+        "reviewer_id"
+      ],
+      "properties": {
+        "canonical_team_id": {
+          "$ref": "#/$defs/uuid"
+        },
+        "canonical_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "country_alpha2": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[A-Z]{2}$"
+        },
+        "association_scope": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "gender": {
+          "enum": [
+            "men",
+            "women",
+            "mixed",
+            "unknown"
+          ]
+        },
+        "age_group": {
+          "type": "string",
+          "minLength": 1
+        },
+        "team_scope": {
+          "enum": [
+            "first_team",
+            "reserve",
+            "academy",
+            "youth",
+            "development",
+            "other",
+            "unknown"
+          ]
+        },
+        "canonical_club_id": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "identity_status": {
+          "enum": [
+            "source_seeded_unreviewed",
+            "evidence_reviewed",
+            "disputed",
+            "retired"
+          ]
+        },
+        "created_at_utc": {
+          "$ref": "#/$defs/utcTimestamp"
+        },
+        "created_by": {
+          "type": "string",
+          "minLength": 1
+        },
+        "identity_evidence_refs": {
+          "$ref": "#/$defs/evidenceRefs",
+          "minItems": 1
+        },
+        "reviewed_at_utc": {
+          "$ref": "#/$defs/nullableTimestamp"
+        },
+        "reviewer_id": {
+          "$ref": "#/$defs/nullableString"
+        }
+      }
+    },
+    "sourceLink": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "link_id",
+        "source_id",
+        "source_team_id",
+        "source_competition_id",
+        "source_season_id",
+        "canonical_team_id",
+        "observed_team_name",
+        "link_status",
+        "decision_basis",
+        "evidence_refs",
+        "created_at_utc",
+        "created_by",
+        "reviewer_id",
+        "decided_at_utc"
+      ],
+      "properties": {
+        "link_id": {
+          "$ref": "#/$defs/uuid"
+        },
+        "source_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_team_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_competition_id": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "source_season_id": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "canonical_team_id": {
+          "$ref": "#/$defs/uuid"
+        },
+        "observed_team_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "link_status": {
+          "enum": [
+            "candidate",
+            "approved",
+            "rejected",
+            "superseded"
+          ]
+        },
+        "decision_basis": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_refs": {
+          "$ref": "#/$defs/evidenceRefs"
+        },
+        "created_at_utc": {
+          "$ref": "#/$defs/utcTimestamp"
+        },
+        "created_by": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reviewer_id": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "decided_at_utc": {
+          "$ref": "#/$defs/nullableTimestamp"
+        }
+      }
+    },
+    "aliasEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "alias_id",
+        "canonical_team_id",
+        "source_id",
+        "source_team_id",
+        "alias",
+        "competition_id",
+        "season_id",
+        "relationship_type",
+        "decision_status",
+        "upstream_lineage_status",
+        "evidence_refs",
+        "created_at_utc",
+        "created_by",
+        "reviewer_id",
+        "decided_at_utc"
+      ],
+      "properties": {
+        "alias_id": {
+          "$ref": "#/$defs/uuid"
+        },
+        "canonical_team_id": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_team_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "alias": {
+          "type": "string",
+          "minLength": 1
+        },
+        "competition_id": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "season_id": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "relationship_type": {
+          "enum": [
+            "official_alias",
+            "renamed_name",
+            "abbreviation",
+            "transliteration",
+            "spelling_variant",
+            "other"
+          ]
+        },
+        "decision_status": {
+          "enum": [
+            "candidate",
+            "accepted",
+            "rejected",
+            "disputed"
+          ]
+        },
+        "upstream_lineage_status": {
+          "enum": [
+            "independent",
+            "shared_upstream",
+            "unknown",
+            "not_assessed"
+          ]
+        },
+        "evidence_refs": {
+          "$ref": "#/$defs/evidenceRefs"
+        },
+        "created_at_utc": {
+          "$ref": "#/$defs/utcTimestamp"
+        },
+        "created_by": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reviewer_id": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "decided_at_utc": {
+          "$ref": "#/$defs/nullableTimestamp"
+        }
+      }
+    },
+    "membership": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "membership_id",
+        "canonical_team_id",
+        "competition_id",
+        "season_id",
+        "membership_status",
+        "source_id",
+        "evidence_refs",
+        "created_at_utc",
+        "created_by",
+        "reviewer_id",
+        "decided_at_utc"
+      ],
+      "properties": {
+        "membership_id": {
+          "$ref": "#/$defs/uuid"
+        },
+        "canonical_team_id": {
+          "$ref": "#/$defs/uuid"
+        },
+        "competition_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "season_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "membership_status": {
+          "enum": [
+            "candidate",
+            "confirmed",
+            "rejected",
+            "disputed",
+            "withdrawn"
+          ]
+        },
+        "source_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_refs": {
+          "$ref": "#/$defs/evidenceRefs"
+        },
+        "created_at_utc": {
+          "$ref": "#/$defs/utcTimestamp"
+        },
+        "created_by": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reviewer_id": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "decided_at_utc": {
+          "$ref": "#/$defs/nullableTimestamp"
+        }
+      }
+    },
+    "identityEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event_id",
+        "entity_type",
+        "entity_id",
+        "event_type",
+        "occurred_at_utc",
+        "actor_id",
+        "reason",
+        "evidence_refs",
+        "previous_status",
+        "new_status"
+      ],
+      "properties": {
+        "event_id": {
+          "$ref": "#/$defs/uuid"
+        },
+        "entity_type": {
+          "enum": [
+            "team",
+            "source_link",
+            "alias",
+            "membership"
+          ]
+        },
+        "entity_id": {
+          "$ref": "#/$defs/uuid"
+        },
+        "event_type": {
+          "enum": [
+            "created",
+            "evidence_added",
+            "approved",
+            "rejected",
+            "disputed",
+            "superseded",
+            "retired",
+            "corrected"
+          ]
+        },
+        "occurred_at_utc": {
+          "$ref": "#/$defs/utcTimestamp"
+        },
+        "actor_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_refs": {
+          "$ref": "#/$defs/evidenceRefs"
+        },
+        "previous_status": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "new_status": {
+          "$ref": "#/$defs/nullableString"
+        }
+      }
+    }
+  }
+}
