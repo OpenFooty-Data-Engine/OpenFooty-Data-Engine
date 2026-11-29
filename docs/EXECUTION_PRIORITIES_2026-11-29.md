@@ -15,8 +15,11 @@ This checkpoint supersedes the earlier 27 November execution ordering where late
 
 ### API Ninjas
 - PR [#862](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/862) is merged as `e411e137d6ed695d1634a12f2188d5dc07da202c`.
-- Unidentifiable provider rows are retained with explicit missing-ID status, and successful/error response bodies are retained with independently verifiable SHA-256 and byte-count metadata.
-- The collector remains quarantine-only. No live API Ninjas request, canonical ingestion, provider activation, prediction or training was performed by the merge.
+- The 27 November three-date trial [#46052427098](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/actions/runs/46052427098) completed 63 requests across 21 provider competition codes, returning 119 observations with 119 unique fixture IDs, 238 distinct team IDs, no missing team IDs/kickoffs, no date mismatches, no duplicate IDs and no request errors/rate limits.
+- A limited ESPN comparison found 43 exact ordered-team/UTC-kickoff matches across five competitions, with zero kickoff conflicts among those matched fixtures. It cross-checked 86 team IDs; 152 were not covered by that sample.
+- The season-scoped identity queue classified 149 of 238 team IDs as single-name candidates for manual review, 77 with no exact candidate in the bounded alias register, and 12 outside that register (MLS). There were zero provider ID/name conflicts and zero ambiguous candidates. No canonical IDs were assigned.
+- All 119 observations carried provider status `scheduled`, but lifecycle remains unestablished without repeated snapshots. The new daily workflow is limited to the 20 registered project competitions (excluding MLS), capped at 20 requests, and remains quarantine-only. Its first natural scheduled artifact is the next operational check.
+- Technical qualification remains **promising but incomplete**: identity review, repeated-snapshot lifecycle validation, and broader independent fixture corroboration remain open. No canonical ingestion, provider activation, source-priority change, training or prediction use has occurred. See [API Ninjas technical qualification checkpoint](API_NINJAS_TECHNICAL_QUALIFICATION_2026-11-29.md).
 - The project owner retains all legal/source-rights decisions.
 
 ### Layer 8 — FPL and squad evidence
