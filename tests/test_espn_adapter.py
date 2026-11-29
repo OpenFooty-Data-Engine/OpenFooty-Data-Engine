@@ -385,7 +385,7 @@ def test_espn_workflow_uses_bounded_blacksmith_runner_and_durable_natural_run_pu
     assert 'cron: "30 20 * * *"' in workflow
     assert "OPENFOOTY_RUNNER_LABELS" in workflow
     assert "contents: write" in workflow
-    assert "retention-days: 90" in workflow
+    assert "retention-days: 7" in workflow
     assert "github.event_name == 'schedule'" in workflow
     assert "diagnostics/espn/runs" in workflow
     assert "git push origin diagnostics-reports" in workflow
