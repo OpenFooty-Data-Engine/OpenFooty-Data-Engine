@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "audit_id": "layer8-retained-prematch-availability-aggregate-2026-11-29",
+  "generated_at_utc": "2026-11-29T07:45:00Z",
+  "scope": "Offline aggregate replay of four retained DataSportsAPI pre-match squad audits.",
+  "source_archive": {
+    "workflow_run_id": 46109721054,
+    "artifact_id": 15248712565,
+    "archive_sha256": "38e4c9434c7335416e74e986b0fad2eeb35435de8c8627f23fe9cd704e5b4790"
+  },
+  "totals": {
+    "teams": 4,
+    "fixtures": 4,
+    "competitions": 4,
+    "squad_player_records": 118,
+    "players_with_injury_object": 17,
+    "players_without_injury_object": 101,
+    "suspension_entries": 0
+  },
+  "fixtures": [
+    {"team":"Aberdeen","competition":"Scottish Premiership","provider_event_id":"657939","kickoff_utc":"2026-11-28T15:00:00Z","squad_player_records":28,"players_with_injury_object":7,"players_without_injury_object":21,"suspension_entries":0,"raw_file":"raw/squad_Premiership_130241.raw","raw_sha256":"c9e3ddd4361e9b02725ec07d8f40a02567809952016b867603caa6224f4617b9"},
+    {"team":"Liverpool FC","competition":"Premier League","provider_event_id":"235408","kickoff_utc":"2026-11-29T12:00:00Z","squad_player_records":31,"players_with_injury_object":4,"players_without_injury_object":27,"suspension_entries":0,"raw_file":"raw/squad_Premier League_57363.raw","raw_sha256":"739590d666e3c0d190c84b676accd2cd39909e8c397b2168949f02c227bf2d15"},
+    {"team":"Napoli","competition":"Serie A","provider_event_id":"236700","kickoff_utc":"2026-11-29T14:00:00Z","squad_player_records":31,"players_with_injury_object":5,"players_without_injury_object":26,"suspension_entries":0,"raw_file":"raw/squad_Serie A_38209.raw","raw_sha256":"c4f0d8d6b3644676334a2459010fa0337b407f2c7868c030ac861bb88baad882"},
+    {"team":"Wolverhampton Wanderers","competition":"EFL Championship","provider_event_id":"1221667","kickoff_utc":"2026-11-28T12:30:00Z","squad_player_records":28,"players_with_injury_object":1,"players_without_injury_object":27,"suspension_entries":0,"raw_file":"raw/squad_Championship_201967.raw","raw_sha256":"c50769a20bf4933b8eeb79549796ecf5c1e13a4e108d347937bfe0ea2f778b8f"}
+  ],
+  "official_comparison": {
+    "aberdeen":{"positive_records_correlated":3,"positive_records_not_assessed":4,"null_injury_records_unknown":21},
+    "liverpool":{"positive_records_reviewed":4,"provider_status_counts":{"out":2,"dayToDay":2},"official_assessment_counts":{"broad_long_term_recovery_corroboration":1,"official_ruled_out":1,"official_doubt_or_likely_unavailable":1,"official_injury_under_assessment":1}},
+    "napoli":{"official_callup_names_matched":19,"injury_object_players_absent_from_callup":5,"null_injury_object_players_in_callup":19,"null_injury_object_players_absent_from_callup":7,"absence_from_callup_proves_injury":false},
+    "wolves":{"positive_records_correlated":1,"null_injury_records_contradicted_by_official_update":1,"other_null_records_not_assessed":26}
+  },
+  "interpretation": {
+    "null_injury_object_means_fit": false,
+    "absence_from_matchday_callup_proves_injury": false,
+    "matchday_callup_confirms_starting_xi": false,
+    "provider_expected_return_is_confirmed_return_date": false,
+    "suspension_completeness_verified": false,
+    "provider_upstream_independence_established": false,
+    "player_impact_score_validated": false,
+    "layer8_prediction_ready": false
+  },
+  "privacy":{"player_names_exported":false,"free_text_injury_descriptions_exported":false},
+  "controls":{"provider_requests":0,"canonical_ingestion":false,"feature_activation":false,"training":false,"prediction":false,"model_weights_changed":false},
+  "decision":"LAYER8_PARTIAL"
+}
