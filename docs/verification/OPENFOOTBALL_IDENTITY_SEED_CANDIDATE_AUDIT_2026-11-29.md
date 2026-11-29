@@ -10,7 +10,7 @@
 
 The retained OpenFootball team rows are eligible for an **offline source-seeded candidate inventory**, but not for automatic cross-provider identity approval.
 
-This report does not mint canonical UUIDs, create source links, approve aliases, confirm competition membership, or write to the registry. The 156 records remain `source_seeded_unreviewed_candidate`. The detailed row-level candidate report is generated as `openfootball_identity_seed_candidates_2026-11-29.json` by the companion builder script.
+This report does not mint canonical UUIDs, create source links, approve aliases, confirm competition membership, or write to the registry. The 156 records remain `source_seeded_unreviewed_candidate`. The companion builder script can emit a row-level candidate report as `openfootball_identity_seed_candidates_2026-11-29.json` on demand.
 
 ## 2. Artifact integrity and collection result
 
