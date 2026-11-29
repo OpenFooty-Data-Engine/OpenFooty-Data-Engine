@@ -84,6 +84,8 @@ def _base():
 
 def test_builds_fixture_focused_queue_with_entity_gate_and_status_separation():
     register, queue = _base()
+    # Fixture identity can be resolved while its separate status remains uncertain.
+    register["entities"][-1]["status_verification_outcome"] = "uncertain"
     queue["items"].append({
         "entity_type": "fixture_status",
         "source_id": "sportsapipro",
