@@ -60,11 +60,26 @@ def test_retained_layer7_reports_reproduce_consolidated_denominators():
     report = build_audit(Path("."))
     assert report["totals"] == {
         "fixtures": 11,
-        "competitions": 8,
+        "competitions": 9,
         "comparison_records": 75,
         "exact_records": 63,
         "rounded_records": 4,
         "conflict_records": 8,
         "metric_families": 17,
     }
-    assert report["totals_match_consolidated_report"] is True
+    assert report["comparison_denominators_match_consolidated_report"] is True
+    assert report["competition_count_matches_consolidated_report"] is False
+    assert report["consolidated_report_competitions"] == 8
+
+
+def test_laliga_hypermotion_is_not_collapsed_into_top_flight():
+    from openfooty.layer7_metric_family_coverage import _fixture_identity
+
+    fixture = {
+        "competition": "Segunda División / LALIGA HYPERMOTION",
+        "provider_event_id": "1065000",
+    }
+    key, competition = _fixture_identity(fixture, "fallback")
+    assert key == "datasportsapi:1065000"
+    assert competition == "LaLiga Hypermotion"
+    assert competition != "La Liga"
