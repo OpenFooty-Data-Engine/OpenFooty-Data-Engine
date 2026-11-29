@@ -1,6 +1,6 @@
 # Layer 4 — 30 upcoming fixtures official schedule audit (29 November 2026)
 
-**Status:** targeted upcoming-fixture acceptance sample completed.  
+**Status:** targeted 30-fixture identity sample completed; official kickoff-time verification is 29/30, with one broadcaster-only time confirmation.  
 **Window:** 29 November–6 December 2026.  
 **Sample:** 30 unique fixture candidates across five competitions, selected from 66 exact football-data.org/OpenFootball candidate overlaps. This is a purposive acceptance sample, not a statistically representative accuracy estimate.
 
@@ -34,7 +34,7 @@ The sample satisfies the minimum **30 upcoming fixtures across five competitions
 
 All times below are source-reported local schedule times except the football-data.org column, which is UTC. For Swansea City–Cardiff City, the retrieved EFL source confirms the fixture but does not publish the kickoff time; the 12:00 GMT time is independently listed by Sky Sports and is not counted as an official-time verification. Football Charts values are retained provider clock strings, treated as UTC only under its documented contract; empirical UTC semantics remain a qualification limitation.
 
-| Date | Competition | Fixture | Official local time | football-data.org UTC | Football Charts | OpenFootball local | OpenFootball clock |
+| Date | Competition | Fixture | Official local time / broadcaster fallback | football-data.org UTC | Football Charts | OpenFootball local | OpenFootball clock |
 |---|---|---|---:|---:|---:|---:|---|
 | 29 Nov | Championship | Swansea City–Cardiff City | Not stated in retrieved EFL page (Sky Sports: 12:00 GMT) | 12:00 | — | 12:00 | Broadcaster-only time match |
 | 29 Nov | Bundesliga | SC Freiburg–RB Leipzig | 15:30 CET | 14:30 | 14:30 | 15:30 | Match |
