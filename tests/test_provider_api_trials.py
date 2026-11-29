@@ -231,7 +231,7 @@ def test_api_ninjas_project_target_competition_codes_match_registry_scope():
     assert set(mapping) == registry_ids
     assert len(codes) == len(set(codes)) == 20
     assert "mls" not in codes
-    assert set(codes).issubset(set(APINinjasClient.TARGET_COMPETITIONS)
+    assert set(codes).issubset(set(APINinjasClient.TARGET_COMPETITIONS))
 
 
 def test_api_ninjas_probe_rejects_explicit_empty_competition_scope(monkeypatch):
