@@ -276,3 +276,63 @@ def test_highlightly_paginates_dates_round_robin(monkeypatch, tmp_path):
     assert result["requests_by_window"] == {"upcoming": 16, "recent": 14}
     assert result["unqueried_dates"] == []
     assert result["date_coverage"][today.isoformat()]["requests"] == 2
+
+
+def test_football_data_effective_request_cap_is_reported(monkeypatch, tmp_path):
+    from openfooty import free_tier_provider_qualification as qualification
+
+    calls = []
+    monkeypatch.setenv("FOOTBALL_DATA_API_TOKEN", "test-token")
+    monkeypatch.setattr(qualification, "FOOTBALL_DATA_GAP", 0)
+    monkeypatch.setattr(qualification, "FOOTBALL_DATA_CAP", 2)
+    monkeypatch.setitem(
+        qualification.REQUEST_ALLOCATION,
+        "football_data",
+        {"catalogue": 1, "upcoming": 1},
+    )
+    today = datetime.now(timezone.utc).date()
+    monkeypatch.setattr(
+        qualification,
+        "football_data_date_windows",
+        lambda: [("upcoming", today, today + timedelta(days=7))],
+    )
+
+    catalogue = {
+        "competitions": [{
+            "id": 2021,
+            "code": "PL",
+            "name": "Premier League",
+            "area": {"name": "England"},
+            "currentSeason": {"id": 2502, "startDate": "2026-08-01"},
+        }]
+    }
+    matches = {
+        "matches": [{
+            "id": 987654,
+            "competition": {"id": 2021, "name": "Premier League"},
+            "area": {"name": "England"},
+            "homeTeam": {"id": 1, "name": "Home FC"},
+            "awayTeam": {"id": 2, "name": "Away FC"},
+            "utcDate": (today + timedelta(days=1)).isoformat() + "T18:00:00Z",
+            "status": "TIMED",
+            "season": {"id": 2502},
+            "score": {"fullTime": {"home": None, "away": None}},
+        }],
+        "resultSet": {"count": 1},
+    }
+    payloads = [catalogue, matches]
+
+    def fake_opener(request, timeout):
+        calls.append(request.full_url)
+        return _FakeResponse(json.dumps(payloads[len(calls) - 1]).encode())
+
+    result = qualification.qualify_football_data(tmp_path, TARGETS, opener=fake_opener)
+
+    assert len(calls) == 2
+    assert result["requests_attempted"] == 2
+    assert result["request_cap"] == 2
+    assert result["request_allocation"] == {"catalogue": 1, "upcoming": 1}
+    assert result["requests_by_window"] == {
+        "catalogue": 1, "upcoming": 1, "recent": 0
+    }
+    assert "maximum 2 calls" in result["rate_limit_policy"]
