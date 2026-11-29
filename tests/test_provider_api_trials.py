@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import json
+import tomllib
+from pathlib import Path
 from io import BytesIO
 from urllib.error import HTTPError
 
@@ -219,11 +221,25 @@ def test_api_ninjas_rate_limit_marks_date_partial_and_stops(monkeypatch):
 
 
 def test_api_ninjas_project_target_competition_codes_match_registry_scope():
+    registry_path = Path(__file__).parents[1] / "config" / "target_competitions.toml"
+    registry = tomllib.loads(registry_path.read_text(encoding="utf-8"))
+    registry_ids = {item["competition_id"] for item in registry["competitions"]}
+    mapping = APINinjasClient.PROJECT_COMPETITION_CODES
     codes = APINinjasClient.PROJECT_TARGET_COMPETITIONS
-    assert len(codes) == 20
-    assert len(set(codes)) == 20
+
+    assert len(registry_ids) == registry["target_count"] == 20
+    assert set(mapping) == registry_ids
+    assert len(codes) == len(set(codes)) == 20
     assert "mls" not in codes
-    assert set(codes).issubset(set(APINinjasClient.TARGET_COMPETITIONS))
+    assert set(codes).issubset(set(APINinjasClient.TARGET_COMPETITIONS)
+
+
+def test_api_ninjas_probe_rejects_explicit_empty_competition_scope(monkeypatch):
+    monkeypatch.setenv("API_NINJAS_API_KEY", "test-key")
+    with pytest.raises(ValueError, match="non-empty unique sequence"):
+        qualify_api_trials._api_ninjas_probe(
+            ["2026-11-28"], competition_codes=[]
+        )
 
 
 def test_api_ninjas_probe_accepts_explicit_project_competition_codes(monkeypatch):
