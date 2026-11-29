@@ -13,6 +13,7 @@ from openfooty.reep_v0_identity import (
     build_candidate_report,
     read_csv_rows,
     render_markdown,
+    sha256_file,
     verify_snapshot_files,
 )
 from openfooty.source_control import require_source_operation
@@ -56,6 +57,7 @@ def run_audit(output_dir: Path, candidate_path: Path, source_controls_path: Path
         seasons = read_csv_rows(snapshot_dir / "seasons.csv")
         candidate_payload = json.loads(candidate_path.read_text(encoding="utf-8"))
         report = build_candidate_report(teams, names, competitions, seasons, candidate_payload, source_manifest)
+        report["candidate_input_file_sha256"] = sha256_file(candidate_path)
         (output_dir / "reep_v0_identity_candidate_crosswalk.json").write_text(
             json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
         )
