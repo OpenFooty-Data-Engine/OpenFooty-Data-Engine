@@ -223,3 +223,22 @@ def test_prediction_response_v2_never_marks_action_ready(tmp_path, monkeypatch):
     response = build(tmp_path, monkeypatch)
     assert response["prediction_action_ready"] is False
     assert response["model_readiness"]["approved_evidence_ref"] is None
+
+
+def test_missing_history_datasets_remain_explicit_without_failing_fixture_envelope(tmp_path, monkeypatch):
+    data_dir, paths = setup_inputs(tmp_path, monkeypatch)
+    (data_dir / "results.csv").unlink()
+    (data_dir / "match_statistics.csv").unlink()
+
+    response = build_prediction_response_v2(
+        request(), data_dir=data_dir, team_registry_path=paths["team"],
+        fixture_registry_path=paths["fixture"], schedule_evidence_path=paths["schedule"],
+        freshness_limit_hours=36,
+        now=datetime.fromisoformat(NOW.replace("Z", "+00:00")),
+    )
+
+    assert response["response_status"] == "DATA_AVAILABLE"
+    assert response["team_profiles"]["home"]["recent_matches"] == []
+    assert "team_history.results_dataset" in response["diagnostics"]["missing_fields"]
+    assert "team_history.match_statistics_dataset" in response["diagnostics"]["missing_fields"]
+    assert "team_profiles_home_history_incomplete" in response["diagnostics"]["blockers"]
