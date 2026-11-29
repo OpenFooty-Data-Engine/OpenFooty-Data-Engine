@@ -29,7 +29,7 @@ EXPECTED = {
     "conflict_records": 8,
     "metric_families": 17,
 }
-CONSOLIDATED_REPORTED_COMPETITIONS = 8
+CONSOLIDATED_REPORTED_COMPETITIONS = 9
 
 
 def _status(value: object) -> str:

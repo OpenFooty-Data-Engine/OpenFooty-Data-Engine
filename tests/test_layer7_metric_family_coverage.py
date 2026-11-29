@@ -68,8 +68,8 @@ def test_retained_layer7_reports_reproduce_consolidated_denominators():
         "metric_families": 17,
     }
     assert report["comparison_denominators_match_consolidated_report"] is True
-    assert report["competition_count_matches_consolidated_report"] is False
-    assert report["consolidated_report_competitions"] == 8
+    assert report["competition_count_matches_consolidated_report"] is True
+    assert report["consolidated_report_competitions"] == 9
 
 
 def test_laliga_hypermotion_is_not_collapsed_into_top_flight():
