@@ -267,3 +267,53 @@ def test_short_target_team_history_keeps_schedule_strength_null():
     assert home["opponent_ratings_complete"] is False
     assert home["weighted_strength_of_schedule"] is None
 
+
+
+def test_strength_of_schedule_v1_schema_and_semantics_accept_builder_output():
+    from openfooty.strength_of_schedule_contract import (
+        validate_strength_of_schedule_feature,
+    )
+
+    feature = build_strength_of_schedule_features(
+        _history(), [_target()],
+        current_season_id="2026-27",
+        previous_season_id="2025-26",
+    )[0]
+    validated = validate_strength_of_schedule_feature(feature)
+    assert validated == feature
+    assert validated["home_team"]["weighted_strength_of_schedule"] == 0.6
+    assert validated["away_team"]["weighted_strength_of_schedule"] is None
+
+
+def test_strength_of_schedule_contract_rejects_value_when_opponent_history_incomplete():
+    from openfooty.strength_of_schedule_contract import (
+        StrengthOfScheduleContractError,
+        validate_strength_of_schedule_feature,
+    )
+
+    rows = [row for row in _history() if row["match_id"] != "O9-prior-0"]
+    feature = build_strength_of_schedule_features(
+        rows, [_target()],
+        current_season_id="2026-27",
+        previous_season_id="2025-26",
+    )[0]
+    feature["home_team"]["weighted_strength_of_schedule"] = 0.5
+    with pytest.raises(StrengthOfScheduleContractError, match="contradicts evidence completeness"):
+        validate_strength_of_schedule_feature(feature)
+
+
+def test_strength_of_schedule_contract_rejects_opponent_history_temporal_leakage():
+    from openfooty.strength_of_schedule_contract import (
+        StrengthOfScheduleContractError,
+        validate_strength_of_schedule_feature,
+    )
+
+    feature = build_strength_of_schedule_features(
+        _history(), [_target()],
+        current_season_id="2026-27",
+        previous_season_id="2025-26",
+    )[0]
+    rating = feature["home_team"]["opponents"][0]["opponent_strength"]
+    rating["provenance"][0]["kickoff_utc"] = rating["as_of_kickoff_utc"]
+    with pytest.raises(StrengthOfScheduleContractError, match="same-time or future"):
+        validate_strength_of_schedule_feature(feature)
