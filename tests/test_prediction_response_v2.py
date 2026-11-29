@@ -99,7 +99,7 @@ def source_fixture(**changes) -> dict:
     return {**row, **changes}
 
 
-def setup_inputs(tmp_path: Path, monkeypatch, *, include_registries=True, fixture_changes=None):
+def setup_inputs(tmp_path: Path, monkeypatch, *, include_registries=True, fixture_changes=None, include_history=False):
     import openfooty.prediction_response_v2 as producer
 
     monkeypatch.setattr(producer, "validate_request", lambda request: dict(request))
@@ -114,17 +114,51 @@ def setup_inputs(tmp_path: Path, monkeypatch, *, include_registries=True, fixtur
         writer.writeheader()
         writer.writerows(teams)
     row = source_fixture(**(fixture_changes or {}))
+    fixture_rows = [row]
+    result_fields = [
+        "source_id", "fixture_id", "home_score", "away_score", "result_status",
+        "source_url", "retrieved_at_utc", "parser_version", "source_record_id",
+    ]
+    statistic_fields = [
+        "source_id", "fixture_id", "team_id", "statistic", "value",
+        "source_url", "retrieved_at_utc", "parser_version", "source_record_id",
+    ]
+    result_rows = []
+    statistic_rows = []
+    if include_history:
+        for index in range(1, 11):
+            fixture_id = f"past-{index:02d}"
+            fixture_rows.append(source_fixture(
+                fixture_id=fixture_id, record_hash=f"{index:064x}",
+                kickoff_date=f"2026-11-{index:02d}", status="finished",
+            ))
+            result_rows.append({
+                "source_id": SOURCE, "fixture_id": fixture_id,
+                "home_score": str(index % 4), "away_score": str((index + 1) % 3),
+                "result_status": "final", "source_url": "https://example.org/results",
+                "retrieved_at_utc": NOW, "parser_version": "1.0",
+                "source_record_id": f"result-{index:02d}",
+            })
+            for team_id in ("home", "away"):
+                statistic_rows.append({
+                    "source_id": SOURCE, "fixture_id": fixture_id,
+                    "team_id": team_id, "statistic": "shots",
+                    "value": str(10 + index), "source_url": "https://example.org/stats",
+                    "retrieved_at_utc": NOW, "parser_version": "1.0",
+                    "source_record_id": f"stats-{team_id}-{index:02d}",
+                })
     with (data_dir / "fixtures.csv").open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=row.keys())
         writer.writeheader()
-        writer.writerow(row)
-
-    for name, fields in (
-        ("results", ["fixture_id", "home_score", "away_score", "result_status", "source_id", "retrieved_at_utc"]),
-        ("match_statistics", ["fixture_id", "team_id", "statistic", "value", "source_id", "retrieved_at_utc"]),
-    ):
-        with (data_dir / f"{name}.csv").open("w", newline="", encoding="utf-8") as handle:
-            csv.DictWriter(handle, fieldnames=fields).writeheader()
+        writer.writerows(fixture_rows)
+    with (data_dir / "results.csv").open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=result_fields)
+        writer.writeheader()
+        writer.writerows(result_rows)
+    with (data_dir / "match_statistics.csv").open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=statistic_fields)
+        writer.writeheader()
+        writer.writerows(statistic_rows)
 
     paths = {
         "team": tmp_path / "team-registry.json",
@@ -242,3 +276,33 @@ def test_missing_history_datasets_remain_explicit_without_failing_fixture_envelo
     assert "team_history.results_dataset" in response["diagnostics"]["missing_fields"]
     assert "team_history.match_statistics_dataset" in response["diagnostics"]["missing_fields"]
     assert "team_profiles_home_history_incomplete" in response["diagnostics"]["blockers"]
+
+
+def test_complete_engine_response_contains_ten_verified_histories_for_both_teams(tmp_path, monkeypatch):
+    import openfooty.prediction_response_v2 as producer
+
+    data_dir, paths = setup_inputs(tmp_path, monkeypatch, include_history=True)
+    response = producer.build_prediction_response_v2(
+        request(), data_dir=data_dir, team_registry_path=paths["team"],
+        fixture_registry_path=paths["fixture"], schedule_evidence_path=paths["schedule"],
+        freshness_limit_hours=36, now=datetime.fromisoformat(NOW.replace("Z", "+00:00")),
+        snapshot_metadata={"run_id": "history-test-run", "artifact_id": "history-test-artifact", "head_sha": "a" * 40},
+    )
+    schema_path = Path(__file__).resolve().parents[1] / "contracts" / "prediction-data-response.v2.schema.json"
+    schema = json.loads(schema_path.read_text(encoding="utf-8"))
+    Draft202012Validator(schema, format_checker=FormatChecker()).validate(response)
+
+    for side in ("home", "away"):
+        profile = response["team_profiles"][side]
+        assert profile["history_match_count"] == 10
+        assert profile["history_complete"] is True
+        assert len(profile["recent_matches"]) == 10
+        assert [row["source_fixture_id"] for row in profile["recent_matches"]] == [
+            f"past-{index:02d}" for index in range(1, 11)
+        ]
+        assert all(len(row["source_provenance"]) >= 2 for row in profile["recent_matches"])
+        assert all(row["statistics"] == {"shots": float(10 + index)} for index, row in enumerate(profile["recent_matches"], 1))
+
+    assert response["fixture_readiness"]["selection_ready"] is True
+    assert response["prediction_action_ready"] is False
+    assert response["model_readiness"]["status"] == "blocked"
