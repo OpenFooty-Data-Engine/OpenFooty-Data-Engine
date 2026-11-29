@@ -1,0 +1,1688 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-11-29T15:55:00Z",
+  "discovery_source": {
+    "name": "withqwerty/open-football",
+    "url": "https://github.com/withqwerty/open-football",
+    "commit": "f292bebc567fc5c61842324da9ea0a2392399e31",
+    "commit_date": "2026-11-28T15:37:48Z",
+    "readme_url": "https://github.com/withqwerty/open-football/blob/f292bebc567fc5c61842324da9ea0a2392399e31/README.md",
+    "license_metadata": "CC0 1.0 for the curated index; linked resources retain their own source-declared terms."
+  },
+  "project_use_rule": "Public visibility is blanket permission under the project owner's rule. Source-declared terms are retained as metadata, not used as a legal permission gate. Continue to respect technical access controls, credentials, rate limits, and privacy-sensitive field exclusions. This catalogue is discovery metadata, not production readiness or canonical-ingestion approval.",
+  "entries": [
+    {
+      "source_id": "statsbomb-open-data",
+      "name": "StatsBomb Open Data",
+      "url": "https://github.com/statsbomb/open-data",
+      "kind": "event_data",
+      "data_source": true,
+      "data_types": [
+        "match events",
+        "lineups",
+        "selected 360 data"
+      ],
+      "coverage": "Selected competitions and seasons; historical open match samples.",
+      "refresh_cadence": "Repository releases/updates.",
+      "access_status": "public_repository",
+      "source_declared_terms": [
+        "Custom attribution terms described by source index; metadata only."
+      ],
+      "technical_constraints": [
+        "Competition and season coverage is selective; not a complete live fixture feed."
+      ],
+      "privacy_scope": [],
+      "priority": "P1",
+      "priority_reason": "Best open event-data foundation for tactical feature development and validation.",
+      "next_step": "Pin a repository commit; inventory competition/season/match coverage; build a read-only event parser and tactical feature audit.",
+      "engine_status": "DISCOVERED_NOT_ADAPTED",
+      "discovery_origin": "withqwerty/open-football README @ f292bebc567fc5c61842324da9ea0a2392399e31",
+      "evidence_refs": [
+        "https://github.com/statsbomb/open-data",
+        "https://github.com/withqwerty/open-football/tree/f292bebc567fc5c61842324da9ea0a2392399e31"
+      ]
+    },
+    {
+      "source_id": "wyscout-pappalardo",
+      "name": "Wyscout Pappalardo Event Dataset",
+      "url": "https://figshare.com/collections/Soccer_match_event_dataset/4415000",
+      "kind": "event_data",
+      "data_source": true,
+      "data_types": [
+        "match events"
+      ],
+      "coverage": "Historical event data: major European leagues, World Cup 2018 and Euro 2016 samples.",
+      "refresh_cadence": "Static research dataset.",
+      "access_status": "public_dataset",
+      "source_declared_terms": [
+        "CC BY 4.0 as listed by source index; metadata only."
+      ],
+      "technical_constraints": [
+        "Historical sample; no current-season fixture coverage."
+      ],
+      "privacy_scope": [],
+      "priority": "P2",
+      "priority_reason": "Useful independent event-data source for tactical model research.",
+      "next_step": "Verify release files and schema; compare event definitions with StatsBomb and engine contracts.",
+      "engine_status": "DISCOVERED_NOT_ADAPTED",
+      "discovery_origin": "withqwerty/open-football README @ f292bebc567fc5c61842324da9ea0a2392399e31",
+      "evidence_refs": [
+        "https://figshare.com/collections/Soccer_match_event_dataset/4415000",
+        "https://github.com/withqwerty/open-football/tree/f292bebc567fc5c61842324da9ea0a2392399e31"
+      ]
+    },
+    {
+      "source_id": "wyscout-repackage",
+      "name": "Wyscout Dataset Repackage",
+      "url": "https://github.com/koenvo/wyscout-soccer-match-event-dataset",
+      "kind": "event_data",
+      "data_source": true,
+      "data_types": [
+        "match events"
+      ],
+      "coverage": "Repackaged Wyscout event dataset.",
+      "refresh_cadence": "Repository snapshot.",
+      "access_status": "public_repository",
+      "source_declared_terms": [
+        "Source-index licence metadata applies to the original dataset; preserve attribution metadata."
+      ],
+      "technical_constraints": [
+        "Repackaging may alter file structure; verify provenance and hashes."
+      ],
+      "privacy_scope": [],
+      "priority": "P2",
+      "priority_reason": "Provides an alternate retrieval format for the same historical event source.",
+      "next_step": "Compare contents and hashes with Figshare original; avoid double-counting identical matches.",
+      "engine_status": "DISCOVERED_NOT_ADAPTED",
+      "discovery_origin": "withqwerty/open-football README @ f292bebc567fc5c61842324da9ea0a2392399e31",
+      "evidence_refs": [
+        "https://github.com/koenvo/wyscout-soccer-match-event-dataset",
+        "https://github.com/withqwerty/open-football/tree/f292bebc567fc5c61842324da9ea0a2392399e31"
+      ]
+    },
+    {
+      "source_id": "impect-open-data",
+      "name": "Impect Open Data",
+      "url": "https://github.com/ImpectAPI/open-data",
+      "kind": "event_data",
+      "data_source": true,
+      "data_types": [
+        "events",
+        "packing",
+        "packing-xG",
+        "possession value",
+        "player KPIs"
+      ],
+      "coverage": "2023/24 Bundesliga open-data season.",
+      "refresh_cadence": "Static season dataset.",
+      "access_status": "public_repository",
+      "source_declared_terms": [
+        "Source-declared terms to be retained as metadata; no permission gate."
+      ],
+      "technical_constraints": [
+        "One competition-season; specialist metrics need semantic mapping."
+      ],
+      "privacy_scope": [],
+      "priority": "P1",
+      "priority_reason": "High-value tactical metrics for playing style, attacking approach and defensive structure.",
+      "next_step": "Inventory schema and metric definitions; build metric dictionary and a season-level feature audit.",
+      "engine_status": "DISCOVERED_NOT_ADAPTED",
+      "discovery_origin": "withqwerty/open-football README @ f292bebc567fc5c61842324da9ea0a2392399e31",
+      "evidence_refs": [
+        "https://github.com/ImpectAPI/open-data",
+        "https://github.com/withqwerty/open-football/tree/f292bebc567fc5c61842324da9ea0a2392399e31"
+      ]
+    },
+    {
+      "source_id": "dynasty-scouting-league-2024",
+      "name": "Dynasty Scouting League 2024",
+      "url": "https://github.com/Afriskaut/dynasty-scouting-league-2024-open-data",
+      "kind": "event_data",
+      "data_source": true,
+      "data_types": [
+        "events",
+        "lineups",
+        "match metadata"
+      ],
+      "coverage": "Selected 2024 scouting-league matches.",
+      "refresh_cadence": "Static research dataset.",
+      "access_status": "public_repository",
+      "source_declared_terms": [
+        "Source-declared terms not stated in index; metadata retained."
+      ],
+      "technical_constraints": [
+        "Limited competition coverage; confirm schema and provenance."
+      ],
+      "privacy_scope": [],
+      "priority": "P3",
+      "priority_reason": "Useful parser and tactical feature test data.",
+      "next_step": "Inspect files and determine whether its event schema can test the common event model.",
+      "engine_status": "DISCOVERED_NOT_ADAPTED",
+      "discovery_origin": "withqwerty/open-football README @ f292bebc567fc5c61842324da9ea0a2392399e31",
+      "evidence_refs": [
+        "https://github.com/Afriskaut/dynasty-scouting-league-2024-open-data",
+        "https://github.com/withqwerty/open-football/tree/f292bebc567fc5c61842324da9ea0a2392399e31"
+      ]
+    },
+    {
+      "source_id": "wosostats",
+      "name": "wosostats",
+      "url": "https://github.com/amj2012/wosostats",
+      "kind": "results_fixtures",
+      "data_source": true,
+      "data_types": [
+        "women's match results",
+        "hand-logged statistics"
+      ],
+      "coverage": "Women's football observations across selected competitions.",
+      "refresh_cadence": "Dormant/irregular repository updates.",
+      "access_status": "public_repository",
+      "source_declared_terms": [
+        "Source-declared terms not stated in index; metadata retained."
+      ],
+      "technical_constraints": [
+        "Hand-logged data; freshness and completeness require validation."
+      ],
+      "privacy_scope": [],
+      "priority": "P3",
+      "priority_reason": "Potential women's-football coverage expansion.",
+      "next_step": "Inspect latest commit and validate match identifiers, dates and provenance.",
+      "engine_status": "DISCOVERED_NOT_ADAPTED",
+      "discovery_origin": "withqwerty/open-football README @ f292bebc567fc5c61842324da9ea0a2392399e31",
+      "evidence_refs": [
+        "https://github.com/amj2012/wosostats",
+        "https://github.com/withqwerty/open-football/tree/f292bebc567fc5c61842324da9ea0a2392399e31"
+      ]
+    },
+    {
+      "source_id": "skillcorner-open-data",
+      "name": "SkillCorner Open Data",
+      "url": "https://github.com/SkillCorner/opendata",
+      "kind": "tracking_data",
+      "data_source": true,
+      "data_types": [
+        "broadcast tracking",
+        "dynamic events",
+        "physical aggregates",
+        "3D body pose"
+      ],
+      "coverage": "20 A-League 2024/25 matches; additional aggregate and body-pose samples.",
+      "refresh_cadence": "Repository releases; source index notes v3 format since Sep 2026.",
+      "access_status": "public_repository",
+      "source_declared_terms": [
+        "MIT as listed by source index; metadata only."
+      ],
+      "technical_constraints": [
+        "Limited match sample; tracking coordinates and event semantics need calibration."
+      ],
+      "privacy_scope": [],
+      "priority": "P1",
+      "priority_reason": "Strong tactical and off-ball movement evidence for defensive structure and attacking approach.",
+      "next_step": "Pin commit; inventory match list, coordinate system, dynamic-event schema and aggregate definitions.",
+      "engine_status": "DISCOVERED_NOT_ADAPTED",
+      "discovery_origin": "withqwerty/open-football README @ f292bebc567fc5c61842324da9ea0a2392399e31",
+      "evidence_refs": [
+        "https://github.com/SkillCorner/opendata",
+        "https://github.com/withqwerty/open-football/tree/f292bebc567fc5c61842324da9ea0a2392399e31"
+      ]
+    },
+    {
+      "source_id": "metrica-sports-sample-data",
+      "name": "Metrica Sports Sample Data",
+      "url": "https://github.com/metrica-sports/sample-data",
+      "kind": "tracking_data",
+      "data_source": true,
+      "data_types": [
+        "synchronised player tracking",
+        "ball tracking",
+        "event data"
+      ],
+      "coverage": "Three anonymised matches in CSV, EPTS and JSON formats.",
+      "refresh_cadence": "Static sample repository.",
+      "access_status": "public_repository",
+      "source_declared_terms": [
+        "Source-declared terms not stated in index; metadata retained."
+      ],
+      "technical_constraints": [
+        "Small sample; use primarily for parser and tracking validation."
+      ],
+      "privacy_scope": [],
+      "priority": "P2",
+      "priority_reason": "Useful for validating tracking ingestion and coordinate transformations.",
+      "next_step": "Build a minimal parser and compare event/tracking synchronisation.",
+      "engine_status": "DISCOVERED_NOT_ADAPTED",
+      "discovery_origin": "withqwerty/open-football README @ f292bebc567fc5c61842324da9ea0a2392399e31",
+      "evidence_refs": [
+        "https://github.com/metrica-sports/sample-data",
+        "https://github.com/withqwerty/open-football/tree/f292bebc567fc5c61842324da9ea0a2392399e31"
+      ]
+    },
+    {
+      "source_id": "idsse-data",
+      "name": "IDSSE-data",
+      "url": "https://github.com/spoho-datascience/idsse-data",
+      "kind": "tracking_data",
+      "data_source": true,
+      "data_types": [
+        "TRACAB tracking",
+        "DFL event data"
+      ],
+      "coverage": "Seven Bundesliga/2. Bundesliga matches.",
+      "refresh_cadence": "Static research dataset.",
+      "access_status": "public_repository",
+      "source_declared_terms": [
+        "CC BY 4.0 as listed by source index; metadata only."
+      ],
+      "technical_constraints": [
+        "Small sample; source-specific tracking coordinate system."
+      ],
+      "privacy_scope": [],
+      "priority": "P2",
+      "priority_reason": "Adds independent tracking/event examples for tactical feature tests.",
+      "next_step": "Inspect schema, match coverage and coordinate conventions.",
+      "engine_status": "DISCOVERED_NOT_ADAPTED",
+      "discovery_origin": "withqwerty/open-football README @ f292bebc567fc5c61842324da9ea0a2392399e31",
+      "evidence_refs": [
+        "https://github.com/spoho-datascience/idsse-data",
+        "https://github.com/withqwerty/open-football/tree/f292bebc567fc5c61842324da9ea0a2392399e31"
+      ]
+    },
+    {
+      "source_id": "pff-fc-2022-world-cup",
+      "name": "PFF FC 2022 World Cup",
+      "url": "https://www.blog.fc.pff.com/blog/pff-fc-release-2022-world-cup-data",
+      "kind": "event_data",
+      "data_source": true,
+      "data_types": [
+        "broadcast tracking",
+        "events",
+        "play-by-play grades"
+      ],
+      "coverage": "All 64 matches of the 2022 men's World Cup, access by request.",
+      "refresh_cadence": "Access request; no public bulk endpoint verified.",
+      "access_status": "access_request_required",
+      "source_declared_terms": [
+        "Access terms to be recorded if/when data is supplied."
+      ],
+      "technical_constraints": [
+        "Do not attempt to bypass the publisher's access-request process."
+      ],
+      "privacy_scope": [],
+      "priority": "P3",
+      "priority_reason": "Specialist high-resolution tournament data if access is granted.",
+      "next_step": "Keep discovered; use only a publicly downloadable sample or owner-provided access.",
+      "engine_status": "DISCOVERED_NOT_ADAPTED",
+      "discovery_origin": "withqwerty/open-football README @ f292bebc567fc5c61842324da9ea0a2392399e31",
+      "evidence_refs": [
+        "https://www.blog.fc.pff.com/blog/pff-fc-release-2022-world-cup-data",
+        "https://github.com/withqwerty/open-football/tree/f292bebc567fc5c61842324da9ea0a2392399e31"
+      ]
+    },
+    {
+      "source_id": "last-row",
+      "name": "Last Row",
+      "url": "https://github.com/Friends-of-Tracking-Data-FoTD/Last-Row",
+      "kind": "tracking_data",
+      "data_source": true,
+      "data_types": [
+        "2D player tracking",
+        "ball tracking",
+        "goal sequences"
+      ],
+      "coverage": "19 Liverpool goal sequences at 20 fps.",
+      "refresh_cadence": "Static research repository.",
+      "access_status": "public_repository",
+      "source_declared_terms": [
+        "Permissive but unlicensed, with source credit as listed by source index; metadata only."
+      ],
+      "technical_constraints": [
+        "Very small, team-specific sample."
+      ],
+      "privacy_scope": [],
+      "priority": "P3",
+      "priority_reason": "Useful tactical sequence examples and tracking parser tests.",
+      "next_step": "Inspect sequence schema and use only for exploratory feature validation.",
+      "engine_status": "DISCOVERED_NOT_ADAPTED",
+      "discovery_origin": "withqwerty/open-football README @ f292bebc567fc5c61842324da9ea0a2392399e31",
+      "evidence_refs": [
+        "https://github.com/Friends-of-Tracking-Data-FoTD/Last-Row",
+        "https://github.com/withqwerty/open-football/tree/f292bebc567fc5c61842324da9ea0a2392399e31"
+      ]
+    },
+    {
+      "source_id": "alfheim-tromso",
+      "name": "Alfheim / Tromsø IL (Simula)",
+      "url": "https://datasets.simula.no/alfheim/",
+      "kind": "tracking_data",
+      "data_source": true,
+      "data_types": [
+        "ZXY player tracking",
+        "stitched broadcast panorama"
+      ],
+      "coverage": "Three Tromsø home matches from 2013.",
+      "refresh_cadence": "Static research dataset.",
+      "access_status": "public_dataset",
+      "source_declared_terms": [
+        "Research/citation terms as listed by source index; metadata only."
+      ],
+      "technical_constraints": [
+        "Small and dated sample; verify exact download and coordinate schema."
+      ],
+      "privacy_scope": [],
+      "priority": "P3",
+      "priority_reason": "Useful for testing high-frequency tracking ingestion.",
+      "next_step": "Inspect public files and document coordinate system and match metadata.",
+      "engine_status": "DISCOVERED_NOT_ADAPTED",
+      "discovery_origin": "withqwerty/open-football README @ f292bebc567fc5c61842324da9ea0a2392399e31",
+      "evidence_refs": [
+        "https://datasets.simula.no/alfheim/",
+        "https://github.com/withqwerty/open-football/tree/f292bebc567fc5c61842324da9ea0a2392399e31"
+      ]
+    },
+    {
+      "source_id": "soccermon",
+      "name": "SoccerMon",
+      "url": "https://zenodo.org/records/10033832",
+      "kind": "research_dataset",
+      "data_source": true,
+      "data_types": [
+        "GPS positional data",
+        "athlete wellness reports",
+        "athlete load reports"
+      ],
+      "coverage": "Norwegian women's Toppserien across two seasons.",
+      "refresh_cadence": "Static research dataset.",
+      "access_status": "public_dataset_sensitive_fields",
+      "source_declared_terms": [
+        "CC BY 4.0 as listed by source index; metadata only."
+      ],
+      "technical_constraints": [
+        "Separate positional files from wellness/load fields before any use."
+      ],
+      "privacy_scope": [
+        "Do not ingest athlete wellness or load reports into the prediction pipeline; positional data only if cleanly separable."
+      ],
+      "priority": "P3",
+      "priority_reason": "Potential positional-data research source, but sensitive wellness fields are out of scope.",
+      "next_step": "Inspect field separation; exclude wellness/load reports and any individual health-related fields.",
+      "engine_status": "DISCOVERED_NOT_ADAPTED",
+      "discovery_origin": "withqwerty/open-football README @ f292bebc567fc5c61842324da9ea0a2392399e31",
+      "evidence_refs": [
+        "https://zenodo.org/records/10033832",
+        "https://github.com/withqwerty/open-football/tree/f292bebc567fc5c61842324da9ea0a2392399e31"
+      ]
+    },
+    {
+      "source_id": "football-data-co-uk",
+      "name": "football-data.co.uk",
+      "url": "https://www.football-data.co.uk/",
+      "kind": "results_fixtures",
+      "data_source": true,
+      "data_types": [
+        "results",
+        "match statistics",
+        "opening/closing odds"
+      ],
+      "coverage": "Approximately 25 leagues in CSV/Excel; weekly updates.",
+      "refresh_cadence": "Weekly.",
+      "access_status": "public_website_downloads",
+      "source_declared_terms": [
+        "Source terms not stated in index; metadata retained."
+      ],
+      "technical_constraints": [
+        "Odds are benchmark-only unless separately approved as model features; preserve source date and league coverage."
+      ],
+      "privacy_scope": [],
+      "priority": "P1",
+      "priority_reason": "Broad historical results and match statistics useful for form, goals and external evaluation.",
+      "next_step": "Inventory current files and coverage; build a league-season completeness report.",
+      "engine_status": "DISCOVERED_NOT_ADAPTED",
+      "discovery_origin": "withqwerty/open-football README @ f292bebc567fc5c61842324da9ea0a2392399e31",
+      "evidence_refs": [
+        "https://www.football-data.co.uk/",
+        "https://github.com/withqwerty/open-football/tree/f292bebc567fc5c61842324da9ea0a2392399e31"
+      ]
+    },
+    {
+      "source_id": "footballcsv",
+      "name": "footballcsv",
+      "url": "https://github.com/footballcsv",
+      "kind": "results_fixtures",
+      "data_source": true,
+      "data_types": [
+        "league results"
+      ],
+      "coverage": "England, Spain, Germany, Austria, MLS and additional competitions.",
+      "refresh_cadence": "Repository updates vary by league.",
+      "access_status": "public_repository",
+      "source_declared_terms": [
+        "CC0 as listed by source index; metadata only."
+      ],
+      "technical_constraints": [
+        "League files may have different date and team-name conventions."
+      ],
+      "privacy_scope": [],
+      "priority": "P1",
+      "priority_reason": "Broad public-domain results source for historical form and fixture corroboration.",
+      "next_step": "Pin repositories and build a normalised coverage/identity audit.",
+      "engine_status": "DISCOVERED_NOT_ADAPTED",
+      "discovery_origin": "withqwerty/open-football README @ f292bebc567fc5c61842324da9ea0a2392399e31",
+      "evidence_refs": [
+        "https://github.com/footballcsv",
+        "https://github.com/withqwerty/open-football/tree/f292bebc567fc5c61842324da9ea0a2392399e31"
+      ]
+    },
+    {
+      "source_id": "football-json",
+      "name": "football.json (openfootball)",
+      "url": "https://github.com/openfootball/football.json",
+      "kind": "results_fixtures",
+      "data_source": true,
+      "data_types": [
+        "fixtures",
+        "results"
+      ],
+      "coverage": "Major European leagues from 2010/11 onward.",
+      "refresh_cadence": "Repository updates by competition/season.",
+      "access_status": "public_repository",
+      "source_declared_terms": [
+        "CC0 as listed by source index; metadata only."
+      ],
+      "technical_constraints": [
+        "Fixture schedules can be incomplete or stale; validate kickoff and lifecycle."
+      ],
+      "privacy_scope": [],
+      "priority": "P1",
+      "priority_reason": "Useful public fixture/result source and cross-check for future schedules.",
+      "next_step": "Compare current-season fixtures with official schedules and engine natural snapshots.",
+      "engine_status": "DISCOVERED_NOT_ADAPTED",
+      "discovery_origin": "withqwerty/open-football README @ f292bebc567fc5c61842324da9ea0a2392399e31",
+      "evidence_refs": [
+        "https://github.com/openfootball/football.json",
+        "https://github.com/withqwerty/open-football/tree/f292bebc567fc5c61842324da9ea0a2392399e31"
+      ]
+    },
+    {
+      "source_id": "openfootball-world",
+      "name": "openfootball/world",
+      "url": "https://github.com/openfootball/world",
+      "kind": "results_fixtures",
+      "data_source": true,
+      "data_types": [
+        "league results"
+      ],
+      "coverage": "Selected African and Asian leagues.",
+      "refresh_cadence": "Repository updates vary.",
+      "access_status": "public_repository",
+      "source_declared_terms": [
+        "CC0 as listed by source index; metadata only."
+      ],
+      "technical_constraints": [
+        "Coverage is selective by country and season."
+      ],
+      "privacy_scope": [],
+      "priority": "P2",
+      "priority_reason": "Expands non-European league history and coverage.",
+      "next_step": "Inventory country-season coverage and map competitions to engine targets.",
+      "engine_status": "DISCOVERED_NOT_ADAPTED",
+      "discovery_origin": "withqwerty/open-football README @ f292bebc567fc5c61842324da9ea0a2392399e31",
+      "evidence_refs": [
+        "https://github.com/openfootball/world",
+        "https://github.com/withqwerty/open-football/tree/f292bebc567fc5c61842324da9ea0a2392399e31"
+      ]
+    },
+    {
+      "source_id": "openfootball-south-america",
+      "name": "openfootball/south-america",
+      "url": "https://github.com/openfootball/south-america",
+      "kind": "results_fixtures",
+      "data_source": true,
+      "data_types": [
+        "league results"
+      ],
+      "coverage": "Brazilian, Argentine and Colombian leagues.",
+      "refresh_cadence": "Repository updates vary.",
+      "access_status": "public_repository",
+      "source_declared_terms": [
+        "CC0 as listed by source index; metadata only."
+      ],
+      "technical_constraints": [
+        "Coverage and date conventions vary by competition."
+      ],
+      "privacy_scope": [],
+      "priority": "P2",
+      "priority_reason": "Adds South American results and potential future competition expansion.",
+      "next_step": "Inventory seasons and compare club identity against canonical registry.",
+      "engine_status": "DISCOVERED_NOT_ADAPTED",
+      "discovery_origin": "withqwerty/open-football README @ f292bebc567fc5c61842324da9ea0a2392399e31",
+      "evidence_refs": [
+        "https://github.com/openfootball/south-america",
+        "https://github.com/withqwerty/open-football/tree/f292bebc567fc5c61842324da9ea0a2392399e31"
+      ]
+    },
+    {
+      "source_id": "openfootball-worldcup",
+      "name": "openfootball/worldcup",
+      "url": "https://github.com/openfootball/worldcup",
+      "kind": "results_fixtures",
+      "data_source": true,
+      "data_types": [
+        "World Cup fixtures",
+        "World Cup results"
+      ],
+      "coverage": "Men's World Cups 1930–2026, including 2026 fixtures.",
+      "refresh_cadence": "Tournament updates.",
+      "access_status": "public_repository",
+      "source_declared_terms": [
+        "CC0 as listed by source index; metadata only."
+      ],
+      "technical_constraints": [
+        "Tournament-only; distinguish men's and women's competition scope."
+      ],
+      "privacy_scope": [],
+      "priority": "P2",
+      "priority_reason": "Historical international tournament data and fixture validation.",
+      "next_step": "Audit 2026 fixture dates/statuses and map national-team identities.",
+      "engine_status": "DISCOVERED_NOT_ADAPTED",
+      "discovery_origin": "withqwerty/open-football README @ f292bebc567fc5c61842324da9ea0a2392399e31",
+      "evidence_refs": [
+        "https://github.com/openfootball/worldcup",
+        "https://github.com/withqwerty/open-football/tree/f292bebc567fc5c61842324da9ea0a2392399e31"
+      ]
+    },
+    {
+      "source_id": "schochastics-football-data",
+      "name": "schochastics/football-data",
+      "url": "https://github.com/schochastics/football-data",
+      "kind": "historical_results",
+      "data_source": true,
+      "data_types": [
+        "match results"
+      ],
+      "coverage": "1.2M+ results across 207 domestic leagues and 20 international tournaments, 1888–2023.",
+      "refresh_cadence": "Static parquet releases.",
+      "access_status": "public_repository",
+      "source_declared_terms": [
+        "ODC-BY as listed by source index; metadata only."
+      ],
+      "technical_constraints": [
+        "Historical endpoint 2023; large parquet files; map league/team identities."
+      ],
+      "privacy_scope": [],
+      "priority": "P1",
+      "priority_reason": "Large historical base for long-run team strength and form priors.",
+      "next_step": "Pin release; inspect parquet schema and build competition-season coverage report.",
+      "engine_status": "DISCOVERED_NOT_ADAPTED",
+      "discovery_origin": "withqwerty/open-football README @ f292bebc567fc5c61842324da9ea0a2392399e31",
+      "evidence_refs": [
+        "https://github.com/schochastics/football-data",
+        "https://github.com/withqwerty/open-football/tree/f292bebc567fc5c61842324da9ea0a2392399e31"
+      ]
+    },
+    {
+      "source_id": "international-results",
+      "name": "international_results",
+      "url": "https://github.com/martj42/international_results",
+      "kind": "historical_results",
+      "data_source": true,
+      "data_types": [
+        "men's international results",
+        "shootouts",
+        "goalscorers"
+      ],
+      "coverage": "49,000+ men's full internationals since 1872.",
+      "refresh_cadence": "Repository updates vary.",
+      "access_status": "public_repository",
+      "source_declared_terms": [
+        "CC0 as listed by source index; metadata only."
+      ],
+      "technical_constraints": [
+        "National-team domain; not club prediction input."
+      ],
+      "privacy_scope": [],
+      "priority": "P2",
+      "priority_reason": "Useful for international match history and tournament research.",
+      "next_step": "Build a separate national-team competition namespace and validate date/score records.",
+      "engine_status": "DISCOVERED_NOT_ADAPTED",
+      "discovery_origin": "withqwerty/open-football README @ f292bebc567fc5c61842324da9ea0a2392399e31",
+      "evidence_refs": [
+        "https://github.com/martj42/international_results",
+        "https://github.com/withqwerty/open-football/tree/f292bebc567fc5c61842324da9ea0a2392399e31"
+      ]
+    },
+    {
+      "source_id": "engsoccerdata",
+      "name": "engsoccerdata",
+      "url": "https://github.com/jalapic/engsoccerdata",
+      "kind": "historical_results",
+      "data_source": true,
+      "data_types": [
+        "English league results"
+      ],
+      "coverage": "English top four tiers from 1888 plus selected other leagues/competitions.",
+      "refresh_cadence": "R package/CSV updates vary.",
+      "access_status": "public_repository",
+      "source_declared_terms": [
+        "GPL (>=2) as listed by source index; metadata only."
+      ],
+      "technical_constraints": [
+        "Historical source; mixed file formats and team-name variants."
+      ],
+      "privacy_scope": [],
+      "priority": "P2",
+      "priority_reason": "Deep English football history for historical form and identity validation.",
+      "next_step": "Inventory CSVs and map club aliases without auto-accepting identities.",
+      "engine_status": "DISCOVERED_NOT_ADAPTED",
+      "discovery_origin": "withqwerty/open-football README @ f292bebc567fc5c61842324da9ea0a2392399e31",
+      "evidence_refs": [
+        "https://github.com/jalapic/engsoccerdata",
+        "https://github.com/withqwerty/open-football/tree/f292bebc567fc5c61842324da9ea0a2392399e31"
+      ]
+    },
+    {
+      "source_id": "fjelstul-english",
+      "name": "Fjelstul English Football Database",
+      "url": "https://github.com/jfjelstul/englishfootball",
+      "kind": "historical_results",
+      "data_source": true,
+      "data_types": [
+        "matches",
+        "appearances",
+        "standings"
+      ],
+      "coverage": "208,028 Premier League and EFL matches, 1888–2024.",
+      "refresh_cadence": "Static database releases.",
+      "access_status": "public_repository",
+      "source_declared_terms": [
+        "CC BY-SA 4.0 as listed by source index; metadata only."
+      ],
+      "technical_constraints": [
+        "Historical coverage ends 2024; detailed team/player identity mapping required."
+      ],
+      "privacy_scope": [],
+      "priority": "P1",
+      "priority_reason": "High-value English league history and standings for strength-of-schedule research.",
+      "next_step": "Inspect CSV/R schema; reconcile match IDs, teams and seasons.",
+      "engine_status": "DISCOVERED_NOT_ADAPTED",
+      "discovery_origin": "withqwerty/open-football README @ f292bebc567fc5c61842324da9ea0a2392399e31",
+      "evidence_refs": [
+        "https://github.com/jfjelstul/englishfootball",
+        "https://github.com/withqwerty/open-football/tree/f292bebc567fc5c61842324da9ea0a2392399e31"
+      ]
+    },
+    {
+      "source_id": "fjelstul-worldcup",
+      "name": "Fjelstul World Cup Database",
+      "url": "https://github.com/jfjelstul/worldcup",
+      "kind": "historical_results",
+      "data_source": true,
+      "data_types": [
+        "World Cup matches",
+        "goals",
+        "bookings",
+        "squads"
+      ],
+      "coverage": "Men's and women's World Cup history.",
+      "refresh_cadence": "Static database releases.",
+      "access_status": "public_repository",
+      "source_declared_terms": [
+        "CC BY-SA 4.0 as listed by source index; metadata only."
+      ],
+      "technical_constraints": [
+        "Tournament-only; maintain separate men's/women's competition identifiers."
+      ],
+      "privacy_scope": [],
+      "priority": "P2",
+      "priority_reason": "Historical tournament context and national-team identity evidence.",
+      "next_step": "Inspect schema and compare with OpenFootball World Cup records.",
+      "engine_status": "DISCOVERED_NOT_ADAPTED",
+      "discovery_origin": "withqwerty/open-football README @ f292bebc567fc5c61842324da9ea0a2392399e31",
+      "evidence_refs": [
+        "https://github.com/jfjelstul/worldcup",
+        "https://github.com/withqwerty/open-football/tree/f292bebc567fc5c61842324da9ea0a2392399e31"
+      ]
+    },
+    {
+      "source_id": "ewf-database",
+      "name": "English Women's Football Database",
+      "url": "https://github.com/probjects/ewf-database",
+      "kind": "historical_results",
+      "data_source": true,
+      "data_types": [
+        "matches",
+        "appearances",
+        "standings"
+      ],
+      "coverage": "Women's Super League from 2011 and Championship from 2014.",
+      "refresh_cadence": "Static database releases.",
+      "access_status": "public_repository",
+      "source_declared_terms": [
+        "CC BY-SA 4.0 as listed by source index; metadata only."
+      ],
+      "technical_constraints": [
+        "Women's competitions; preserve gender/competition scope explicitly."
+      ],
+      "privacy_scope": [],
+      "priority": "P2",
+      "priority_reason": "Adds women's league history and possible future model coverage.",
+      "next_step": "Inventory seasons, match completeness and club identity.",
+      "engine_status": "DISCOVERED_NOT_ADAPTED",
+      "discovery_origin": "withqwerty/open-football README @ f292bebc567fc5c61842324da9ea0a2392399e31",
+      "evidence_refs": [
+        "https://github.com/probjects/ewf-database",
+        "https://github.com/withqwerty/open-football/tree/f292bebc567fc5c61842324da9ea0a2392399e31"
+      ]
+    },
+    {
+      "source_id": "european-soccer-database",
+      "name": "European Soccer Database",
+      "url": "https://www.kaggle.com/datasets/hugomathien/soccer",
+      "kind": "historical_results",
+      "data_source": true,
+      "data_types": [
+        "matches",
+        "events",
+        "lineups",
+        "player/team attributes",
+        "odds"
+      ],
+      "coverage": "25,000+ matches across 11 European leagues, 2008–2016.",
+      "refresh_cadence": "Static SQLite dataset.",
+      "access_status": "public_dataset",
+      "source_declared_terms": [
+        "ODbL as listed by source index; metadata only."
+      ],
+      "technical_constraints": [
+        "Historical dataset; mixed upstream origins; inspect database grain and provenance."
+      ],
+      "privacy_scope": [],
+      "priority": "P2",
+      "priority_reason": "Historical event/lineup/player attributes for model research.",
+      "next_step": "Inspect SQLite schema and provenance; compare overlap with other historical datasets.",
+      "engine_status": "DISCOVERED_NOT_ADAPTED",
+      "discovery_origin": "withqwerty/open-football README @ f292bebc567fc5c61842324da9ea0a2392399e31",
+      "evidence_refs": [
+        "https://www.kaggle.com/datasets/hugomathien/soccer",
+        "https://github.com/withqwerty/open-football/tree/f292bebc567fc5c61842324da9ea0a2392399e31"
+      ]
+    },
+    {
+      "source_id": "brazilianfootball-data",
+      "name": "BrazilianFootball/Data",
+      "url": "https://github.com/BrazilianFootball/Data",
+      "kind": "historical_results",
+      "data_source": true,
+      "data_types": [
+        "matches",
+        "official match-docket fields"
+      ],
+      "coverage": "Approximately 11,000 Brazil matches, Série A–D and Copa do Brasil, 2013–2025.",
+      "refresh_cadence": "Repository updates vary.",
+      "access_status": "public_repository",
+      "source_declared_terms": [
+        "MIT as listed by source index; metadata only."
+      ],
+      "technical_constraints": [
+        "Brazilian competition scope; confirm match docket completeness."
+      ],
+      "privacy_scope": [],
+      "priority": "P2",
+      "priority_reason": "Potential expansion into Brazilian competitions and historical results.",
+      "next_step": "Inventory files, competition coverage and club identity.",
+      "engine_status": "DISCOVERED_NOT_ADAPTED",
+      "discovery_origin": "withqwerty/open-football README @ f292bebc567fc5c61842324da9ea0a2392399e31",
+      "evidence_refs": [
+        "https://github.com/BrazilianFootball/Data",
+        "https://github.com/withqwerty/open-football/tree/f292bebc567fc5c61842324da9ea0a2392399e31"
+      ]
+    },
+    {
+      "source_id": "vereinsweg-data",
+      "name": "vereinsweg.de data",
+      "url": "https://www.vereinsweg.de/daten/",
+      "kind": "historical_results",
+      "data_source": true,
+      "data_types": [
+        "club season histories",
+        "competitive matches"
+      ],
+      "coverage": "Season histories for 129 German clubs, league tier, position, titles and matches.",
+      "refresh_cadence": "Website data pages.",
+      "access_status": "public_website",
+      "source_declared_terms": [
+        "Mixed per-record terms as listed by source index; metadata only."
+      ],
+      "technical_constraints": [
+        "Per-record source lineage is mixed; retain record-level provenance."
+      ],
+      "privacy_scope": [],
+      "priority": "P3",
+      "priority_reason": "German club historical context and identity evidence.",
+      "next_step": "Inspect public JSON/CSV and preserve per-record provenance labels.",
+      "engine_status": "DISCOVERED_NOT_ADAPTED",
+      "discovery_origin": "withqwerty/open-football README @ f292bebc567fc5c61842324da9ea0a2392399e31",
+      "evidence_refs": [
+        "https://www.vereinsweg.de/daten/",
+        "https://github.com/withqwerty/open-football/tree/f292bebc567fc5c61842324da9ea0a2392399e31"
+      ]
+    },
+    {
+      "source_id": "transfermarkt-datasets",
+      "name": "Transfermarkt datasets (dcaribou)",
+      "url": "https://github.com/dcaribou/transfermarkt-datasets",
+      "kind": "player_availability",
+      "data_source": true,
+      "data_types": [
+        "games",
+        "players",
+        "appearances",
+        "market values",
+        "lineups",
+        "transfers"
+      ],
+      "coverage": "88,000+ games and 50,000+ players; mainly top-flight competitions.",
+      "refresh_cadence": "Updates paused since July 2026.",
+      "access_status": "public_repository",
+      "source_declared_terms": [
+        "CC0 as listed by source index; metadata only."
+      ],
+      "technical_constraints": [
+        "Updates paused July 2026; no injury feed implied by the listed tables."
+      ],
+      "privacy_scope": [],
+      "priority": "P1",
+      "priority_reason": "Player/team identity, appearances and transfer context; useful but not a direct injury source.",
+      "next_step": "Pin latest snapshot; inspect table grain and build team/player ID candidate crosswalks.",
+      "engine_status": "DISCOVERED_NOT_ADAPTED",
+      "discovery_origin": "withqwerty/open-football README @ f292bebc567fc5c61842324da9ea0a2392399e31",
+      "evidence_refs": [
+        "https://github.com/dcaribou/transfermarkt-datasets",
+        "https://github.com/withqwerty/open-football/tree/f292bebc567fc5c61842324da9ea0a2392399e31"
+      ]
+    },
+    {
+      "source_id": "fantasy-premier-league",
+      "name": "Fantasy-Premier-League",
+      "url": "https://github.com/vaastav/Fantasy-Premier-League",
+      "kind": "player_availability",
+      "data_source": true,
+      "data_types": [
+        "historical FPL player data",
+        "fixtures",
+        "player status"
+      ],
+      "coverage": "Historical Premier League fantasy data from 2016/17 onward.",
+      "refresh_cadence": "Updated a few times per season.",
+      "access_status": "public_repository",
+      "source_declared_terms": [
+        "Non-standard licence as listed by source index; metadata only."
+      ],
+      "technical_constraints": [
+        "Premier League only; fantasy fields are not equivalent to clinical injury evidence."
+      ],
+      "privacy_scope": [],
+      "priority": "P1",
+      "priority_reason": "Useful player availability and squad-status candidate source for the Premier League.",
+      "next_step": "Inventory latest season schema and compare player statuses with official club announcements.",
+      "engine_status": "DISCOVERED_NOT_ADAPTED",
+      "discovery_origin": "withqwerty/open-football README @ f292bebc567fc5c61842324da9ea0a2392399e31",
+      "evidence_refs": [
+        "https://github.com/vaastav/Fantasy-Premier-League",
+        "https://github.com/withqwerty/open-football/tree/f292bebc567fc5c61842324da9ea0a2392399e31"
+      ]
+    },
+    {
+      "source_id": "fpl-id-map",
+      "name": "FPL-ID-Map",
+      "url": "https://github.com/ChrisMusson/FPL-ID-Map",
+      "kind": "identity_crosswalk",
+      "data_source": true,
+      "data_types": [
+        "FPL player IDs",
+        "Opta IDs",
+        "FBref IDs",
+        "Transfermarkt IDs",
+        "Understat IDs",
+        "WhoScored IDs"
+      ],
+      "coverage": "Player ID crosswalk across major football providers.",
+      "refresh_cadence": "Repository updates vary.",
+      "access_status": "public_repository",
+      "source_declared_terms": [
+        "Source terms not stated in index; metadata retained."
+      ],
+      "technical_constraints": [
+        "Player-only crosswalk; candidate evidence only until identity review."
+      ],
+      "privacy_scope": [],
+      "priority": "P1",
+      "priority_reason": "Connects player availability and statistics sources without name-only joins.",
+      "next_step": "Pin commit; audit crosswalk uniqueness and create unreviewed player-link candidates.",
+      "engine_status": "DISCOVERED_NOT_ADAPTED",
+      "discovery_origin": "withqwerty/open-football README @ f292bebc567fc5c61842324da9ea0a2392399e31",
+      "evidence_refs": [
+        "https://github.com/ChrisMusson/FPL-ID-Map",
+        "https://github.com/withqwerty/open-football/tree/f292bebc567fc5c61842324da9ea0a2392399e31"
+      ]
+    },
+    {
+      "source_id": "fbref",
+      "name": "FBref",
+      "url": "https://fbref.com/",
+      "kind": "advanced_stats",
+      "data_source": true,
+      "data_types": [
+        "results",
+        "tables",
+        "team statistics",
+        "player statistics",
+        "match statistics"
+      ],
+      "coverage": "Hundreds of competitions and a large historical archive; advanced stats stopped Jan 2026.",
+      "refresh_cadence": "Website tables updated by competition.",
+      "access_status": "public_website_csv_export",
+      "source_declared_terms": [
+        "Source terms metadata to be preserved; no project permission gate."
+      ],
+      "technical_constraints": [
+        "Advanced Opta-derived fields stopped January 2026; do not assume current xG/progressive-pass coverage."
+      ],
+      "privacy_scope": [],
+      "priority": "P1",
+      "priority_reason": "Broad team/player/match statistics for form, goals and performance features.",
+      "next_step": "Inventory current public CSV tables by target competition and document field freshness.",
+      "engine_status": "DISCOVERED_NOT_ADAPTED",
+      "discovery_origin": "withqwerty/open-football README @ f292bebc567fc5c61842324da9ea0a2392399e31",
+      "evidence_refs": [
+        "https://fbref.com/",
+        "https://github.com/withqwerty/open-football/tree/f292bebc567fc5c61842324da9ea0a2392399e31"
+      ]
+    },
+    {
+      "source_id": "understat",
+      "name": "Understat",
+      "url": "https://understat.com/",
+      "kind": "advanced_stats",
+      "data_source": true,
+      "data_types": [
+        "shot-level events",
+        "xG",
+        "shot locations"
+      ],
+      "coverage": "Top six European leagues, shot-level xG.",
+      "refresh_cadence": "Website updates by match/season.",
+      "access_status": "public_website",
+      "source_declared_terms": [
+        "Source terms metadata to be preserved; no project permission gate."
+      ],
+      "technical_constraints": [
+        "Coverage limited to top six leagues; use conservative request pacing and stop on access errors."
+      ],
+      "privacy_scope": [],
+      "priority": "P1",
+      "priority_reason": "Shot-level xG supports attacking approach and defensive performance analysis.",
+      "next_step": "Probe public pages without bypassing technical controls; map match/team IDs and validate xG semantics.",
+      "engine_status": "DISCOVERED_NOT_ADAPTED",
+      "discovery_origin": "withqwerty/open-football README @ f292bebc567fc5c61842324da9ea0a2392399e31",
+      "evidence_refs": [
+        "https://understat.com/",
+        "https://github.com/withqwerty/open-football/tree/f292bebc567fc5c61842324da9ea0a2392399e31"
+      ]
+    },
+    {
+      "source_id": "club-elo",
+      "name": "Club Elo",
+      "url": "http://clubelo.com/",
+      "kind": "advanced_stats",
+      "data_source": true,
+      "data_types": [
+        "daily club Elo ratings"
+      ],
+      "coverage": "European clubs, historical ratings back to 1939.",
+      "refresh_cadence": "Daily ratings; keyless CSV API.",
+      "access_status": "public_http_csv_api",
+      "source_declared_terms": [
+        "Source terms not stated in index; metadata retained."
+      ],
+      "technical_constraints": [
+        "Source index lists HTTP-only API; no credentials or secrets should be sent over HTTP."
+      ],
+      "privacy_scope": [],
+      "priority": "P1",
+      "priority_reason": "Direct input to opponent strength and strength-of-schedule features.",
+      "next_step": "Verify endpoint schema and date semantics; build daily rating snapshots and team-identity candidate mapping.",
+      "engine_status": "DISCOVERED_NOT_ADAPTED",
+      "discovery_origin": "withqwerty/open-football README @ f292bebc567fc5c61842324da9ea0a2392399e31",
+      "evidence_refs": [
+        "http://clubelo.com/",
+        "https://github.com/withqwerty/open-football/tree/f292bebc567fc5c61842324da9ea0a2392399e31"
+      ]
+    },
+    {
+      "source_id": "american-soccer-analysis",
+      "name": "American Soccer Analysis",
+      "url": "https://www.americansocceranalysis.com/",
+      "kind": "advanced_stats",
+      "data_source": true,
+      "data_types": [
+        "xG",
+        "goals added",
+        "xPass",
+        "advanced team/player metrics"
+      ],
+      "coverage": "MLS, NWSL and USL competitions.",
+      "refresh_cadence": "Public app/API updates by season.",
+      "access_status": "public_api",
+      "source_declared_terms": [
+        "Source terms metadata to be preserved; no project permission gate."
+      ],
+      "technical_constraints": [
+        "US competitions only; map team and player identifiers."
+      ],
+      "privacy_scope": [],
+      "priority": "P2",
+      "priority_reason": "Advanced performance metrics for US competition expansion.",
+      "next_step": "Inspect public API docs and determine whether target competitions overlap project scope.",
+      "engine_status": "DISCOVERED_NOT_ADAPTED",
+      "discovery_origin": "withqwerty/open-football README @ f292bebc567fc5c61842324da9ea0a2392399e31",
+      "evidence_refs": [
+        "https://www.americansocceranalysis.com/",
+        "https://github.com/withqwerty/open-football/tree/f292bebc567fc5c61842324da9ea0a2392399e31"
+      ]
+    },
+    {
+      "source_id": "kloppy",
+      "name": "kloppy",
+      "url": "https://github.com/PySport/kloppy",
+      "kind": "tooling",
+      "data_source": false,
+      "data_types": [
+        "event-data loaders",
+        "tracking-data loaders",
+        "provider standardisation"
+      ],
+      "coverage": "Python library supporting 16+ event/tracking providers.",
+      "refresh_cadence": "Software releases.",
+      "access_status": "tool_only",
+      "source_declared_terms": [
+        "BSD-3-Clause as listed by source index; metadata only."
+      ],
+      "technical_constraints": [
+        "Tooling, not a source dataset; pin package version and test provider formats."
+      ],
+      "privacy_scope": [],
+      "priority": "TOOLING",
+      "priority_reason": "Could standardise StatsBomb/Wyscout/Impect/SkillCorner/Metrica ingestion.",
+      "next_step": "Evaluate parsers against selected source samples and engine canonical event contract.",
+      "engine_status": "TOOLING_NOT_DATA",
+      "discovery_origin": "withqwerty/open-football README @ f292bebc567fc5c61842324da9ea0a2392399e31",
+      "evidence_refs": [
+        "https://github.com/PySport/kloppy",
+        "https://github.com/withqwerty/open-football/tree/f292bebc567fc5c61842324da9ea0a2392399e31"
+      ]
+    },
+    {
+      "source_id": "socceraction",
+      "name": "socceraction",
+      "url": "https://github.com/ML-KULeuven/socceraction",
+      "kind": "tooling",
+      "data_source": false,
+      "data_types": [
+        "SPADL representation",
+        "xT",
+        "VAEP action-value models"
+      ],
+      "coverage": "Python tooling for event-based action valuation.",
+      "refresh_cadence": "Software releases.",
+      "access_status": "tool_only",
+      "source_declared_terms": [
+        "Software terms metadata to be checked from repository; no data permission gate."
+      ],
+      "technical_constraints": [
+        "Tooling, not a dataset; model semantics require validation before use."
+      ],
+      "privacy_scope": [],
+      "priority": "TOOLING",
+      "priority_reason": "Supports event normalisation and action-value feature experiments.",
+      "next_step": "Evaluate SPADL conversion and xT/VAEP outputs on StatsBomb and Wyscout samples.",
+      "engine_status": "TOOLING_NOT_DATA",
+      "discovery_origin": "withqwerty/open-football README @ f292bebc567fc5c61842324da9ea0a2392399e31",
+      "evidence_refs": [
+        "https://github.com/ML-KULeuven/socceraction",
+        "https://github.com/withqwerty/open-football/tree/f292bebc567fc5c61842324da9ea0a2392399e31"
+      ]
+    },
+    {
+      "source_id": "mplsoccer",
+      "name": "mplsoccer",
+      "url": "https://github.com/andrewRowlinson/mplsoccer",
+      "kind": "tooling",
+      "data_source": false,
+      "data_types": [
+        "pitch plotting",
+        "radars",
+        "heatmaps",
+        "StatsBomb loaders"
+      ],
+      "coverage": "Python visualisation library.",
+      "refresh_cadence": "Software releases.",
+      "access_status": "tool_only",
+      "source_declared_terms": [
+        "MIT as listed by source index; metadata only."
+      ],
+      "technical_constraints": [
+        "Tooling, not a source dataset."
+      ],
+      "privacy_scope": [],
+      "priority": "TOOLING",
+      "priority_reason": "Useful for tactical diagnostics and model evidence visualisation.",
+      "next_step": "Use only in offline analysis/reporting; do not couple visuals to prediction decisions.",
+      "engine_status": "TOOLING_NOT_DATA",
+      "discovery_origin": "withqwerty/open-football README @ f292bebc567fc5c61842324da9ea0a2392399e31",
+      "evidence_refs": [
+        "https://github.com/andrewRowlinson/mplsoccer",
+        "https://github.com/withqwerty/open-football/tree/f292bebc567fc5c61842324da9ea0a2392399e31"
+      ]
+    },
+    {
+      "source_id": "campos",
+      "name": "Campos",
+      "url": "https://github.com/withqwerty/campos",
+      "kind": "tooling",
+      "data_source": false,
+      "data_types": [
+        "football charts",
+        "React components",
+        "provider adapters"
+      ],
+      "coverage": "React charting components for football data.",
+      "refresh_cadence": "Software releases.",
+      "access_status": "tool_only",
+      "source_declared_terms": [
+        "Source terms metadata to be verified from repository; no data permission gate."
+      ],
+      "technical_constraints": [
+        "Tooling, not a source dataset; provider adapters require contract review."
+      ],
+      "privacy_scope": [],
+      "priority": "TOOLING",
+      "priority_reason": "Potential front-end visualisation components for the app.",
+      "next_step": "Review component API and licensing metadata before app integration.",
+      "engine_status": "TOOLING_NOT_DATA",
+      "discovery_origin": "withqwerty/open-football README @ f292bebc567fc5c61842324da9ea0a2392399e31",
+      "evidence_refs": [
+        "https://github.com/withqwerty/campos",
+        "https://github.com/withqwerty/open-football/tree/f292bebc567fc5c61842324da9ea0a2392399e31"
+      ]
+    },
+    {
+      "source_id": "pysport-index",
+      "name": "PySport open-source index",
+      "url": "https://opensource.pysport.org/?sports=Soccer",
+      "kind": "meta_catalogue",
+      "data_source": false,
+      "data_types": [
+        "open-source data tools",
+        "parsers",
+        "analytics libraries"
+      ],
+      "coverage": "Directory of approximately 44 open-source soccer tools.",
+      "refresh_cadence": "Directory updates.",
+      "access_status": "catalogue_only",
+      "source_declared_terms": [
+        "Catalogue source terms metadata; no data permission gate."
+      ],
+      "technical_constraints": [
+        "Meta-catalogue, not match data."
+      ],
+      "privacy_scope": [],
+      "priority": "META",
+      "priority_reason": "Discover additional parsers, metrics and visualisation tools.",
+      "next_step": "Review periodically for new high-value tools and datasets.",
+      "engine_status": "META_CATALOGUE",
+      "discovery_origin": "withqwerty/open-football README @ f292bebc567fc5c61842324da9ea0a2392399e31",
+      "evidence_refs": [
+        "https://opensource.pysport.org/?sports=Soccer",
+        "https://github.com/withqwerty/open-football/tree/f292bebc567fc5c61842324da9ea0a2392399e31"
+      ]
+    },
+    {
+      "source_id": "edd-webster-football-analytics",
+      "name": "Edd Webster football_analytics",
+      "url": "https://github.com/eddwebster/football_analytics",
+      "kind": "meta_catalogue",
+      "data_source": false,
+      "data_types": [
+        "football analytics resources",
+        "datasets",
+        "methods",
+        "tools"
+      ],
+      "coverage": "Curated football analytics resource index.",
+      "refresh_cadence": "Repository updates.",
+      "access_status": "catalogue_only",
+      "source_declared_terms": [
+        "Source terms metadata to be retained."
+      ],
+      "technical_constraints": [
+        "Meta-catalogue, not match data."
+      ],
+      "privacy_scope": [],
+      "priority": "META",
+      "priority_reason": "Discover datasets and methods relevant to model layers.",
+      "next_step": "Review for new sources and link them to the source catalogue.",
+      "engine_status": "META_CATALOGUE",
+      "discovery_origin": "withqwerty/open-football README @ f292bebc567fc5c61842324da9ea0a2392399e31",
+      "evidence_refs": [
+        "https://github.com/eddwebster/football_analytics",
+        "https://github.com/withqwerty/open-football/tree/f292bebc567fc5c61842324da9ea0a2392399e31"
+      ]
+    },
+    {
+      "source_id": "reep-register-v1",
+      "name": "The Reep Register",
+      "url": "https://github.com/withqwerty/reep",
+      "kind": "identity_crosswalk",
+      "data_source": true,
+      "data_types": [
+        "team identities",
+        "player identities",
+        "coach identities",
+        "provider bridges",
+        "Wikidata IDs"
+      ],
+      "coverage": "Current v1 identity register maps entities across 40+ providers; separate public release and API surfaces.",
+      "refresh_cadence": "Release snapshots; current v1 release discovered 2026-11-23.1.",
+      "access_status": "public_download_and_credentialed_api",
+      "source_declared_terms": [
+        "Current release terms metadata to be recorded from the published release."
+      ],
+      "technical_constraints": [
+        "Keep v1 separate from frozen v0; public download manifest/checksum qualification remains pending."
+      ],
+      "privacy_scope": [],
+      "priority": "P1",
+      "priority_reason": "High-value cross-provider identity evidence for teams and players.",
+      "next_step": "Complete current v1 release download and manifest verification; do not mix v0/v1 IDs.",
+      "engine_status": "REGISTERED_V1_DOWNLOAD_QUALIFICATION_PENDING",
+      "discovery_origin": "withqwerty/open-football README @ f292bebc567fc5c61842324da9ea0a2392399e31",
+      "evidence_refs": [
+        "https://github.com/withqwerty/reep",
+        "https://github.com/withqwerty/open-football/tree/f292bebc567fc5c61842324da9ea0a2392399e31"
+      ]
+    },
+    {
+      "source_id": "wikidata-dumps",
+      "name": "Wikidata dumps",
+      "url": "https://dumps.wikimedia.org/wikidatawiki/entities/",
+      "kind": "identity_crosswalk",
+      "data_source": true,
+      "data_types": [
+        "Wikidata QIDs",
+        "football entity metadata",
+        "external IDs"
+      ],
+      "coverage": "Full entity dumps including clubs, players, coaches and provider identifiers.",
+      "refresh_cadence": "Regular dump releases.",
+      "access_status": "public_dump",
+      "source_declared_terms": [
+        "CC0 for structured data as listed by source index; metadata only."
+      ],
+      "technical_constraints": [
+        "Very large dumps; query relevant football entities or use targeted public APIs where available."
+      ],
+      "privacy_scope": [],
+      "priority": "P1",
+      "priority_reason": "Independent identity anchor for team/player crosswalk evidence.",
+      "next_step": "Build a targeted football entity extract; never auto-accept provider links.",
+      "engine_status": "DISCOVERED_NOT_ADAPTED",
+      "discovery_origin": "withqwerty/open-football README @ f292bebc567fc5c61842324da9ea0a2392399e31",
+      "evidence_refs": [
+        "https://dumps.wikimedia.org/wikidatawiki/entities/",
+        "https://github.com/withqwerty/open-football/tree/f292bebc567fc5c61842324da9ea0a2392399e31"
+      ]
+    },
+    {
+      "source_id": "quickstatements",
+      "name": "QuickStatements",
+      "url": "https://quickstatements.toolforge.org/",
+      "kind": "tooling",
+      "data_source": false,
+      "data_types": [
+        "Wikidata batch editing"
+      ],
+      "coverage": "Tool for batch-editing Wikidata statements.",
+      "refresh_cadence": "Service availability.",
+      "access_status": "tool_only",
+      "source_declared_terms": [
+        "Tooling terms metadata; not a data source."
+      ],
+      "technical_constraints": [
+        "Writes to Wikidata; no edits without explicit user approval."
+      ],
+      "privacy_scope": [],
+      "priority": "TOOLING",
+      "priority_reason": "Potentially useful for contributing verified football IDs back to Wikidata.",
+      "next_step": "Keep read-only in this project unless user explicitly requests external edits.",
+      "engine_status": "TOOLING_NOT_DATA",
+      "discovery_origin": "withqwerty/open-football README @ f292bebc567fc5c61842324da9ea0a2392399e31",
+      "evidence_refs": [
+        "https://quickstatements.toolforge.org/",
+        "https://github.com/withqwerty/open-football/tree/f292bebc567fc5c61842324da9ea0a2392399e31"
+      ]
+    },
+    {
+      "source_id": "soccernet",
+      "name": "SoccerNet",
+      "url": "https://www.soccer-net.org/",
+      "kind": "video_labels",
+      "data_source": true,
+      "data_types": [
+        "action spotting labels",
+        "tracking labels",
+        "re-identification",
+        "jersey numbers",
+        "camera calibration",
+        "game-state reconstruction"
+      ],
+      "coverage": "Large benchmark spanning 550+ broadcast games and around 13 tasks.",
+      "refresh_cadence": "Annual challenges and dataset releases.",
+      "access_status": "public_labels_only_video_requires_nda",
+      "source_declared_terms": [
+        "Source terms metadata to be preserved."
+      ],
+      "technical_constraints": [
+        "Use public labels only; raw broadcast video access requires NDA and must not be bypassed."
+      ],
+      "privacy_scope": [],
+      "priority": "P3",
+      "priority_reason": "Potential research labels for video-derived tactical features.",
+      "next_step": "Inventory public labels and determine if any can validate event/tactical outputs without raw video.",
+      "engine_status": "DISCOVERED_NOT_ADAPTED",
+      "discovery_origin": "withqwerty/open-football README @ f292bebc567fc5c61842324da9ea0a2392399e31",
+      "evidence_refs": [
+        "https://www.soccer-net.org/",
+        "https://github.com/withqwerty/open-football/tree/f292bebc567fc5c61842324da9ea0a2392399e31"
+      ]
+    },
+    {
+      "source_id": "soccernet-devkit",
+      "name": "SoccerNet DevKit",
+      "url": "https://github.com/SilvioGiancola/SoccerNetv2-DevKit",
+      "kind": "tooling",
+      "data_source": false,
+      "data_types": [
+        "video dataset loaders",
+        "evaluation tools"
+      ],
+      "coverage": "Development toolkit for SoccerNet benchmarks.",
+      "refresh_cadence": "Software releases.",
+      "access_status": "tool_only",
+      "source_declared_terms": [
+        "Repository software terms metadata."
+      ],
+      "technical_constraints": [
+        "Tooling, not match data; raw video access remains separate."
+      ],
+      "privacy_scope": [],
+      "priority": "TOOLING",
+      "priority_reason": "Could support future SoccerNet label evaluation.",
+      "next_step": "Review loader compatibility and use only publicly accessible labels.",
+      "engine_status": "TOOLING_NOT_DATA",
+      "discovery_origin": "withqwerty/open-football README @ f292bebc567fc5c61842324da9ea0a2392399e31",
+      "evidence_refs": [
+        "https://github.com/SilvioGiancola/SoccerNetv2-DevKit",
+        "https://github.com/withqwerty/open-football/tree/f292bebc567fc5c61842324da9ea0a2392399e31"
+      ]
+    },
+    {
+      "source_id": "3d-shot-posture",
+      "name": "3D Shot Posture Dataset",
+      "url": "https://github.com/calvinyeungck/3D-Shot-Posture-Dataset",
+      "kind": "research_dataset",
+      "data_source": true,
+      "data_types": [
+        "2D body pose",
+        "3D body pose",
+        "shot movement annotations"
+      ],
+      "coverage": "Shot-movement posture annotations; CVPR 2024 dataset.",
+      "refresh_cadence": "Static research repository.",
+      "access_status": "public_repository",
+      "source_declared_terms": [
+        "Apache-2.0 as listed by source index; metadata only."
+      ],
+      "technical_constraints": [
+        "Specialist biomechanics dataset; not a live match-performance source."
+      ],
+      "privacy_scope": [],
+      "priority": "P3",
+      "priority_reason": "Potential exploratory shooting-technique research, not core fixture prediction.",
+      "next_step": "Inspect fields and decide whether any aggregate-only feature is relevant.",
+      "engine_status": "DISCOVERED_NOT_ADAPTED",
+      "discovery_origin": "withqwerty/open-football README @ f292bebc567fc5c61842324da9ea0a2392399e31",
+      "evidence_refs": [
+        "https://github.com/calvinyeungck/3D-Shot-Posture-Dataset",
+        "https://github.com/withqwerty/open-football/tree/f292bebc567fc5c61842324da9ea0a2392399e31"
+      ]
+    },
+    {
+      "source_id": "football-logos",
+      "name": "football-logos",
+      "url": "https://github.com/Leo4815162342/football-logos",
+      "kind": "assets",
+      "data_source": true,
+      "data_types": [
+        "club crests",
+        "national-team crests"
+      ],
+      "coverage": "3,000+ SVG/PNG crests organised by country and tournament.",
+      "refresh_cadence": "Repository updates.",
+      "access_status": "public_repository",
+      "source_declared_terms": [
+        "Asset terms metadata to be preserved."
+      ],
+      "technical_constraints": [
+        "UI assets only; not model data."
+      ],
+      "privacy_scope": [],
+      "priority": "P3",
+      "priority_reason": "Useful for fixture cards and app presentation.",
+      "next_step": "Inspect asset provenance and map logos only after canonical team identity is reviewed.",
+      "engine_status": "DISCOVERED_NOT_ADAPTED",
+      "discovery_origin": "withqwerty/open-football README @ f292bebc567fc5c61842324da9ea0a2392399e31",
+      "evidence_refs": [
+        "https://github.com/Leo4815162342/football-logos",
+        "https://github.com/withqwerty/open-football/tree/f292bebc567fc5c61842324da9ea0a2392399e31"
+      ]
+    },
+    {
+      "source_id": "analytics-handbook",
+      "name": "The Analytics Handbook",
+      "url": "https://github.com/devinpleuler/analytics-handbook",
+      "kind": "meta_catalogue",
+      "data_source": false,
+      "data_types": [
+        "tutorials",
+        "notebooks",
+        "open-data examples"
+      ],
+      "coverage": "Hands-on football analytics learning material.",
+      "refresh_cadence": "Repository updates.",
+      "access_status": "catalogue_only",
+      "source_declared_terms": [
+        "MIT as listed by source index; metadata only."
+      ],
+      "technical_constraints": [
+        "Methodology/tooling, not a source dataset."
+      ],
+      "privacy_scope": [],
+      "priority": "META",
+      "priority_reason": "Method references for event and tactical feature development.",
+      "next_step": "Extract reproducible methods and test on qualified data sources.",
+      "engine_status": "META_CATALOGUE",
+      "discovery_origin": "withqwerty/open-football README @ f292bebc567fc5c61842324da9ea0a2392399e31",
+      "evidence_refs": [
+        "https://github.com/devinpleuler/analytics-handbook",
+        "https://github.com/withqwerty/open-football/tree/f292bebc567fc5c61842324da9ea0a2392399e31"
+      ]
+    },
+    {
+      "source_id": "awesome-soccer-analytics",
+      "name": "awesome-soccer-analytics",
+      "url": "https://github.com/matiasmascioto/awesome-soccer-analytics",
+      "kind": "meta_catalogue",
+      "data_source": false,
+      "data_types": [
+        "datasets",
+        "tools",
+        "analytics resources"
+      ],
+      "coverage": "Curated soccer analytics resource list.",
+      "refresh_cadence": "Repository updates.",
+      "access_status": "catalogue_only",
+      "source_declared_terms": [
+        "CC0 as listed by source index; metadata only."
+      ],
+      "technical_constraints": [
+        "Meta-catalogue, not match data."
+      ],
+      "privacy_scope": [],
+      "priority": "META",
+      "priority_reason": "Additional source discovery beyond the primary index.",
+      "next_step": "Review periodically for newly released datasets.",
+      "engine_status": "META_CATALOGUE",
+      "discovery_origin": "withqwerty/open-football README @ f292bebc567fc5c61842324da9ea0a2392399e31",
+      "evidence_refs": [
+        "https://github.com/matiasmascioto/awesome-soccer-analytics",
+        "https://github.com/withqwerty/open-football/tree/f292bebc567fc5c61842324da9ea0a2392399e31"
+      ]
+    },
+    {
+      "source_id": "rsssf",
+      "name": "RSSSF",
+      "url": "https://www.rsssf.org/",
+      "kind": "historical_reference",
+      "data_source": true,
+      "data_types": [
+        "historical results",
+        "tables",
+        "records"
+      ],
+      "coverage": "Worldwide historical football records and competition tables.",
+      "refresh_cadence": "Volunteer-maintained archive.",
+      "access_status": "browse_only",
+      "source_declared_terms": [
+        "Source terms metadata to be retained."
+      ],
+      "technical_constraints": [
+        "Browse-only; no bulk export. Use targeted manual verification, not bulk scraping."
+      ],
+      "privacy_scope": [],
+      "priority": "P2",
+      "priority_reason": "Useful for independent historical validation and competition context.",
+      "next_step": "Use for targeted manual cross-checks and record source URL/date for each observation.",
+      "engine_status": "DISCOVERED_NOT_ADAPTED",
+      "discovery_origin": "withqwerty/open-football README @ f292bebc567fc5c61842324da9ea0a2392399e31",
+      "evidence_refs": [
+        "https://www.rsssf.org/",
+        "https://github.com/withqwerty/open-football/tree/f292bebc567fc5c61842324da9ea0a2392399e31"
+      ]
+    },
+    {
+      "source_id": "nutmeg",
+      "name": "Nutmeg",
+      "url": "https://nutmeg.withqwerty.com",
+      "kind": "tooling",
+      "data_source": false,
+      "data_types": [
+        "AI skills",
+        "MCP server",
+        "football provider knowledge"
+      ],
+      "coverage": "Agent skills and MCP workflows for football data providers.",
+      "refresh_cadence": "Service updates.",
+      "access_status": "tool_only",
+      "source_declared_terms": [
+        "Service terms metadata to be reviewed."
+      ],
+      "technical_constraints": [
+        "Tooling/agent interface, not match data."
+      ],
+      "privacy_scope": [],
+      "priority": "TOOLING",
+      "priority_reason": "Potential helper for source discovery and provider documentation.",
+      "next_step": "Evaluate whether it adds reproducible evidence beyond engine-native tools.",
+      "engine_status": "TOOLING_NOT_DATA",
+      "discovery_origin": "withqwerty/open-football README @ f292bebc567fc5c61842324da9ea0a2392399e31",
+      "evidence_refs": [
+        "https://nutmeg.withqwerty.com",
+        "https://github.com/withqwerty/open-football/tree/f292bebc567fc5c61842324da9ea0a2392399e31"
+      ]
+    },
+    {
+      "source_id": "football-docs",
+      "name": "football-docs",
+      "url": "https://github.com/withqwerty/football-docs",
+      "kind": "documentation",
+      "data_source": false,
+      "data_types": [
+        "provider API documentation",
+        "qualifier IDs",
+        "coordinate systems",
+        "metric definitions"
+      ],
+      "coverage": "Searchable football provider documentation as an MCP server.",
+      "refresh_cadence": "Repository updates.",
+      "access_status": "tool_only",
+      "source_declared_terms": [
+        "Repository terms metadata to be retained."
+      ],
+      "technical_constraints": [
+        "Documentation source, not match data; verify provider docs against official docs."
+      ],
+      "privacy_scope": [],
+      "priority": "TOOLING",
+      "priority_reason": "Useful for schema/metric semantics across providers.",
+      "next_step": "Use to accelerate adapter research, retaining official provider docs as primary evidence.",
+      "engine_status": "TOOLING_NOT_DATA",
+      "discovery_origin": "withqwerty/open-football README @ f292bebc567fc5c61842324da9ea0a2392399e31",
+      "evidence_refs": [
+        "https://github.com/withqwerty/football-docs",
+        "https://github.com/withqwerty/open-football/tree/f292bebc567fc5c61842324da9ea0a2392399e31"
+      ]
+    },
+    {
+      "source_id": "open-football-index",
+      "name": "Open Football Data Index",
+      "url": "https://github.com/withqwerty/open-football",
+      "kind": "meta_catalogue",
+      "data_source": false,
+      "data_types": [
+        "football data source index",
+        "coverage notes",
+        "source links",
+        "licence metadata"
+      ],
+      "coverage": "Curated public index of open football datasets and tools.",
+      "refresh_cadence": "Pinned snapshot commit 2026-11-28.",
+      "access_status": "catalogue_only",
+      "source_declared_terms": [
+        "CC0 1.0 for the curated index itself; linked resources carry their own metadata."
+      ],
+      "technical_constraints": [
+        "The index is discovery metadata, not match data; source-specific access controls remain separate."
+      ],
+      "privacy_scope": [],
+      "priority": "META",
+      "priority_reason": "Provides broad discovery coverage for the OpenFooty source catalogue.",
+      "next_step": "Refresh the index periodically and evaluate newly listed sources.",
+      "engine_status": "DISCOVERY_SOURCE",
+      "discovery_origin": "withqwerty/open-football README @ f292bebc567fc5c61842324da9ea0a2392399e31",
+      "evidence_refs": [
+        "https://github.com/withqwerty/open-football",
+        "https://github.com/withqwerty/open-football/tree/f292bebc567fc5c61842324da9ea0a2392399e31"
+      ]
+    }
+  ]
+}
