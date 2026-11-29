@@ -107,7 +107,7 @@ def test_builds_fixture_focused_queue_with_entity_gate_and_status_separation():
     assert summary["fixture_count"] == 1
     assert summary["identity_gate_ready_count"] == 1
     assert summary["fixture_status_review_required_count"] == 1
-    assert output["guardrails"]["identity_decisions_performed"] is False
+    assert output["guardrails"]["fixture_identity_decisions_performed"] is False
 
 
 def test_unresolved_team_identity_blocks_fixture_identity_gate():
