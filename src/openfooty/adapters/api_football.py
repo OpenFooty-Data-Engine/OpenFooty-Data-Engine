@@ -89,6 +89,7 @@ class APIFootballClient:
         self.last_quota: dict[str, Any] = {}
         self.last_raw_sha256: str | None = None
         self._last_request_at: float | None = None
+        self._reserved_data_requests = 0
 
     def _require(self, operation: str) -> None:
         if self.source_controls_path is None:
@@ -132,6 +133,10 @@ class APIFootballClient:
     ) -> dict[str, Any]:
         self._require(operation)
         if count_as_data:
+            if self._reserved_data_requests < 1:
+                raise APIFootballQuotaError("Call status() and ensure_free_tier_budget() before data requests.")
+            if self.data_request_count >= self._reserved_data_requests:
+                raise APIFootballQuotaError("Reserved API-Football data request budget is exhausted.")
             if self.data_request_count >= self.max_requests_per_run:
                 raise APIFootballQuotaError(
                     f"Per-run API-Football cap reached ({self.max_requests_per_run} data requests)."
@@ -256,6 +261,7 @@ class APIFootballClient:
             raise APIFootballQuotaError(
                 f"Only {daily_remaining} API-Football requests remain; {required_daily} are reserved for status plus data."
             )
+        self._reserved_data_requests = requests_needed
         return dict(self.last_quota)
 
     def _request(self, endpoint: str, params: dict[str, Any] | None = None) -> list[dict[str, Any]]:
