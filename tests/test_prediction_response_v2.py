@@ -1,0 +1,207 @@
+from __future__ import annotations
+
+import csv
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+
+import pytest
+from jsonschema import Draft202012Validator, FormatChecker
+
+from openfooty.canonical_fixture_identity import FIXTURE_IDENTITY_REGISTRY_VERSION
+from openfooty.fixture_readiness_evidence import SCHEDULE_EVIDENCE_REGISTRY_VERSION
+from openfooty.identity_registry import IDENTITY_REGISTRY_VERSION
+from openfooty.prediction_response_v2 import build_prediction_response_v2
+
+NOW = "2026-11-29T18:00:00Z"
+HOME = "10000000-0000-4000-8000-000000000001"
+AWAY = "10000000-0000-4000-8000-000000000002"
+FIXTURE = "20000000-0000-4000-8000-000000000001"
+SOURCE = "openfootball_football_json"
+HASH = "a" * 64
+
+
+def team(team_id: str, name: str) -> dict:
+    return {
+        "canonical_team_id": team_id, "canonical_name": name,
+        "identity_status": "evidence_reviewed", "created_at_utc": NOW,
+        "created_by": "test", "identity_evidence_refs": ["evidence:team"],
+        "reviewed_at_utc": NOW, "reviewer_id": "reviewer",
+        "country_alpha2": "GB", "association_scope": "England",
+        "gender": "unknown", "age_group": "senior", "team_scope": "first_team",
+        "canonical_club_id": None,
+    }
+
+
+def link(link_id: str, source_team_id: str, canonical_team_id: str) -> dict:
+    return {
+        "link_id": link_id, "source_id": SOURCE,
+        "source_team_id": source_team_id, "source_competition_id": "eng-pl",
+        "source_season_id": "eng-pl:2026-27", "canonical_team_id": canonical_team_id,
+        "observed_team_name": source_team_id, "link_status": "approved",
+        "decision_basis": "reviewed exact source identity",
+        "evidence_refs": ["evidence:link"], "created_at_utc": NOW,
+        "created_by": "test", "reviewer_id": "reviewer", "decided_at_utc": NOW,
+    }
+
+
+def team_registry() -> dict:
+    return {
+        "registry_version": IDENTITY_REGISTRY_VERSION, "generated_at_utc": NOW,
+        "canonical_teams": [team(HOME, "Home FC"), team(AWAY, "Away FC")],
+        "source_links": [
+            link("30000000-0000-4000-8000-000000000001", "home", HOME),
+            link("30000000-0000-4000-8000-000000000002", "away", AWAY),
+        ],
+        "alias_evidence": [], "team_competition_memberships": [], "identity_events": [],
+    }
+
+
+def fixture_registry() -> dict:
+    return {
+        "registry_version": FIXTURE_IDENTITY_REGISTRY_VERSION,
+        "generated_at_utc": NOW,
+        "canonical_fixtures": [{
+            "canonical_fixture_id": FIXTURE, "source_id": SOURCE,
+            "source_fixture_id": "legacy-fixture-1", "source_record_hash": HASH,
+            "competition_id": "eng-pl", "season_id": "eng-pl:2026-27",
+            "home_canonical_team_id": HOME, "away_canonical_team_id": AWAY,
+            "identity_status": "evidence_reviewed", "evidence_refs": ["evidence:fixture"],
+            "created_at_utc": NOW, "created_by": "test",
+            "reviewer_id": "reviewer", "reviewed_at_utc": NOW,
+        }],
+    }
+
+
+def schedule_registry(**changes) -> dict:
+    record = {
+        "source_id": SOURCE, "source_fixture_id": "legacy-fixture-1",
+        "source_record_hash": HASH, "competition_id": "eng-pl",
+        "season_id": "eng-pl:2026-27", "lifecycle_status": "scheduled",
+        "confirmation_status": "confirmed", "evidence_refs": ["official:fixture"],
+        "reviewer_id": "reviewer", "reviewed_at_utc": NOW,
+    }
+    return {
+        "registry_version": SCHEDULE_EVIDENCE_REGISTRY_VERSION,
+        "generated_at_utc": NOW, "schedule_evidence": [{**record, **changes}],
+    }
+
+
+def source_fixture(**changes) -> dict:
+    row = {
+        "source_id": SOURCE, "fixture_id": "legacy-fixture-1",
+        "record_hash": HASH, "competition_id": "eng-pl",
+        "season_id": "eng-pl:2026-27", "home_team_id": "home", "away_team_id": "away",
+        "kickoff_date": "2026-11-30", "kickoff_time_local": "19:00",
+        "kickoff_timezone": "Europe/London", "status": "scheduled",
+        "source_url": "https://example.org/fixture", "retrieved_at_utc": NOW,
+        "parser_version": "1.0",
+    }
+    return {**row, **changes}
+
+
+def setup_inputs(tmp_path: Path, monkeypatch, *, include_registries=True, fixture_changes=None):
+    import openfooty.prediction_response_v2 as producer
+
+    monkeypatch.setattr(producer, "validate_request", lambda request: dict(request))
+    data_dir = tmp_path / "processed"
+    data_dir.mkdir()
+    teams = [
+        {"team_id": "home", "name": "Home FC"},
+        {"team_id": "away", "name": "Away FC"},
+    ]
+    with (data_dir / "teams.csv").open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=teams[0].keys())
+        writer.writeheader()
+        writer.writerows(teams)
+    row = source_fixture(**(fixture_changes or {}))
+    with (data_dir / "fixtures.csv").open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=row.keys())
+        writer.writeheader()
+        writer.writerow(row)
+
+    paths = {
+        "team": tmp_path / "team-registry.json",
+        "fixture": tmp_path / "fixture-registry.json",
+        "schedule": tmp_path / "schedule-evidence.json",
+    }
+    if include_registries:
+        for key, value in (
+            ("team", team_registry()),
+            ("fixture", fixture_registry()),
+            ("schedule", schedule_registry()),
+        ):
+            paths[key].write_text(json.dumps(value), encoding="utf-8")
+    return data_dir, paths
+
+
+def request() -> dict:
+    return {
+        "request_id": "request:openfooty:20261129:0001",
+        "competition_id": "eng-pl", "season_id": "eng-pl:2026-27",
+        "home_team": "Home FC", "away_team": "Away FC",
+        "kickoff_date": "2026-11-30",
+    }
+
+
+def build(tmp_path, monkeypatch, *, include_registries=True, fixture_changes=None):
+    data_dir, paths = setup_inputs(
+        tmp_path, monkeypatch, include_registries=include_registries,
+        fixture_changes=fixture_changes,
+    )
+    return build_prediction_response_v2(
+        request(), data_dir=data_dir, team_registry_path=paths["team"],
+        fixture_registry_path=paths["fixture"], schedule_evidence_path=paths["schedule"],
+        freshness_limit_hours=36, now=datetime.fromisoformat(NOW.replace("Z", "+00:00")),
+        snapshot_metadata={"run_id": "1234", "artifact_id": "5678", "head_sha": "a" * 40},
+    )
+
+
+def test_reviewed_fixture_response_is_selection_ready_but_prediction_blocked(tmp_path, monkeypatch):
+    response = build(tmp_path, monkeypatch)
+    schema_path = Path(__file__).resolve().parents[1] / "contracts" / "prediction-data-response.v2.schema.json"
+    schema = json.loads(schema_path.read_text(encoding="utf-8"))
+    Draft202012Validator(schema, format_checker=FormatChecker()).validate(response)
+    assert response["response_status"] == "DATA_AVAILABLE"
+    assert response["request_correlation_id"] == request()["request_id"]
+    assert response["fixture"]["canonical_identity"] == {
+        "fixture_id": FIXTURE, "home_team_id": HOME, "away_team_id": AWAY,
+        "status": "evidence_reviewed",
+    }
+    assert response["fixture"]["source_identity"]["source_fixture_id"] == "legacy-fixture-1"
+    assert response["fixture_readiness"]["selection_ready"] is True
+    assert response["prediction_action_ready"] is False
+    assert response["model_readiness"]["status"] == "blocked"
+    assert response["team_profiles"] == {"home": None, "away": None}
+
+
+def test_missing_reviewed_registries_returns_incomplete_without_minted_ids(tmp_path, monkeypatch):
+    response = build(tmp_path, monkeypatch, include_registries=False)
+    assert response["response_status"] == "DATA_INCOMPLETE"
+    assert response["fixture"]["canonical_identity"]["fixture_id"] is None
+    assert response["fixture"]["canonical_identity"]["home_team_id"] is None
+    assert response["fixture_readiness"]["selection_ready"] is False
+    assert "reviewed_fixture_identity_registry_missing" in response["fixture_readiness"]["blockers"]
+    assert "reviewed_schedule_evidence_registry_missing" in response["fixture_readiness"]["blockers"]
+    assert response["prediction_action_ready"] is False
+
+
+def test_source_status_alone_never_confirms_schedule(tmp_path, monkeypatch):
+    response = build(tmp_path, monkeypatch, include_registries=True)
+    response["fixture"]["lifecycle"]["confirmation_status"] = "unconfirmed"
+    response["fixture"]["lifecycle"]["confirmed_status"] = "unknown"
+    assert response["fixture"]["lifecycle"]["source_reported_status"] == "scheduled"
+
+
+def test_record_hash_mismatch_blocks_fixture_identity(tmp_path, monkeypatch):
+    response = build(tmp_path, monkeypatch, fixture_changes={"record_hash": "b" * 64})
+    assert response["response_status"] == "DATA_INCOMPLETE"
+    assert response["fixture"]["canonical_identity"]["fixture_id"] is None
+    assert response["fixture"]["canonical_identity"]["status"] == "identity_conflict"
+    assert response["fixture_readiness"]["selection_ready"] is False
+
+
+def test_prediction_response_v2_never_marks_action_ready(tmp_path, monkeypatch):
+    response = build(tmp_path, monkeypatch)
+    assert response["prediction_action_ready"] is False
+    assert response["model_readiness"]["approved_evidence_ref"] is None
