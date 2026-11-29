@@ -151,6 +151,31 @@ def build_audit(root: Path, inputs: tuple[str, ...] = DEFAULT_INPUTS) -> dict[st
             key=lambda item: (-len(item[1]["fixture_keys"]), item[0]),
         )
     ]
+    metric_dictionary = [
+        {
+            "provider_native_key": key,
+            "observed_fixture_count": len(value["fixture_keys"]),
+            "observed_competitions": sorted(value["competitions"]),
+            "comparison_records": value["records"],
+            "comparison_status_counts": {
+                "exact": value["exact"],
+                "rounded": value["rounded"],
+                "conflict": value["conflict"],
+            },
+            "definition_status": "unqualified",
+            "unit": "not established by retained comparison ledger",
+            "period_scope": "not normalized in this coverage aggregate; inspect source report rows",
+            "team_side_scope": "home/away values are source-specific; not certified by this aggregate",
+            "denominator": "not established; do not derive ratios from this entry",
+            "semantic_notes": [
+                "This entry records observed key coverage only, not field equivalence.",
+                "Exact numerical agreement does not qualify a definition or upstream lineage.",
+                "Missing values, conflicts and rounding remain distinct and are not repaired.",
+            ],
+        }
+        for key, value in sorted(by_metric.items())
+    ]
+
     totals = {
         "fixtures": len(by_fixture),
         "competitions": len({row["competition"] for row in rows}),
@@ -180,6 +205,7 @@ def build_audit(root: Path, inputs: tuple[str, ...] = DEFAULT_INPUTS) -> dict[st
             "LaLiga Hypermotion are separate competitions."
         ),
         "metric_families": metric_families,
+        "metric_dictionary": metric_dictionary,
         "fixture_records": [
             {"fixture_key": key, **value}
             for key, value in sorted(by_fixture.items())
@@ -237,6 +263,24 @@ def render_markdown(report: dict[str, Any]) -> str:
             f"{item['records']} | {item['exact']} | {item['rounded']} | {item['conflict']} |"
         )
     lines.extend([
+        "",
+        "## Metric dictionary (qualification status)",
+        "",
+        "| Provider-native key | Fixtures | Competitions | Records | Exact | Rounded | Conflicts | Definition status |",
+        "|---|---:|---:|---:|---:|---:|---:|---|",
+    ])
+    for item in report["metric_dictionary"]:
+        lines.append(
+            f"| {item['provider_native_key']} | {item['observed_fixture_count']} | "
+            f"{len(item['observed_competitions'])} | {item['comparison_records']} | "
+            f"{item['comparison_status_counts']['exact']} | "
+            f"{item['comparison_status_counts']['rounded']} | "
+            f"{item['comparison_status_counts']['conflict']} | "
+            f"{item['definition_status']} |"
+        )
+    lines.extend([
+        "",
+        "The dictionary deliberately leaves unit, period scope, team-side scope and denominator unqualified unless those properties are established by the retained source report. The coverage aggregate does not normalize them. Consult the source rows before any semantic mapping; do not infer ratios or promote a key from agreement counts.",
         "",
         "## Interpretation",
         "",
