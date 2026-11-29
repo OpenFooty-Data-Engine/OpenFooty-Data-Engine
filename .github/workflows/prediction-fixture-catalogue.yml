@@ -105,9 +105,15 @@ jobs:
               core.setOutput("reason", "Latest successful collection run has no unexpired canonical CSV artifact.");
               return;
             }
-            core.setOutput("available", "true");
             core.setOutput("run_id", String(latest.id));
+            core.setOutput("head_sha", latest.head_sha || "");
+            core.setOutput("created_at", latest.created_at || "");
+            core.setOutput("updated_at", latest.updated_at || "");
+            core.setOutput("age_hours", ageHours.toFixed(3));
+            core.setOutput("available", "true");
             core.setOutput("artifact_name", expectedName);
+            core.setOutput("artifact_id", String(artifact.id));
+            core.setOutput("artifact_digest", artifact.digest || "");
             core.notice("Selected stored canonical snapshot from run " + latest.id +
               "; age_hours=" + ageHours.toFixed(2));
 
@@ -195,6 +201,30 @@ jobs:
           )
           print(json.dumps(response, indent=2))
           PY
+
+      - name: Attach exact canonical source snapshot provenance
+        if: always() && steps.validate.outcome == 'success'
+        env:
+          SNAPSHOT_AVAILABLE: ${{ steps.snapshot.outputs.available }}
+          CANONICAL_VALID: ${{ steps.canonical_validation.outputs.valid }}
+          SNAPSHOT_REASON: ${{ steps.snapshot.outputs.reason || steps.canonical_validation.outputs.reason }}
+          SNAPSHOT_RUN_ID: ${{ steps.snapshot.outputs.run_id }}
+          SNAPSHOT_HEAD_SHA: ${{ steps.snapshot.outputs.head_sha }}
+          SNAPSHOT_CREATED_AT: ${{ steps.snapshot.outputs.created_at }}
+          SNAPSHOT_UPDATED_AT: ${{ steps.snapshot.outputs.updated_at }}
+          SNAPSHOT_ARTIFACT_ID: ${{ steps.snapshot.outputs.artifact_id }}
+          SNAPSHOT_ARTIFACT_NAME: ${{ steps.snapshot.outputs.artifact_name }}
+          SNAPSHOT_ARTIFACT_DIGEST: ${{ steps.snapshot.outputs.artifact_digest }}
+          SNAPSHOT_AGE_HOURS: ${{ steps.snapshot.outputs.age_hours }}
+        run: |
+          if [[ "${SNAPSHOT_AVAILABLE,,}" == "true" && "${CANONICAL_VALID,,}" == "true" ]]; then
+            export SNAPSHOT_STATUS="validated"
+          elif [[ "${SNAPSHOT_AVAILABLE,,}" == "true" ]]; then
+            export SNAPSHOT_STATUS="invalid"
+          else
+            export SNAPSHOT_STATUS="unavailable"
+          fi
+          python -m openfooty.snapshot_provenance --response fixture_catalogue_response.json
 
       - name: Publish stored fixture catalogue response
         if: always()
