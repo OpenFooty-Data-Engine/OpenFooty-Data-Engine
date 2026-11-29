@@ -26,9 +26,10 @@ COMPETITIONS_GIT_BLOB_SHA1 = "bd6defcc115c97094e12d07fea152da42e999151"
 ATTRIBUTION_TEXT = "StatsBomb Open Data"
 MEDIA_PACK_URL = "https://statsbomb.com/media-pack/"
 TARGET_ALIASES = {
-    "1. bundesliga": "Bundesliga",
-    "fa womens super league": "Women's Super League",
+    "1 bundesliga": "Bundesliga",
+    "fa women s super league": "Women's Super League",
     "major league soccer": "MLS",
+    "europa league": "UEFA Europa League",
     "fifa world cup": "FIFA World Cup",
     "fifa u20 world cup": "FIFA U20 World Cup",
     "african cup of nations": "African Cup of Nations",
@@ -50,7 +51,7 @@ class StatsBombAuditError(RuntimeError):
 
 
 def git_blob_sha1_bytes(payload: bytes) -> str:
-    header = f"blob {len(payload)}\\0".encode("ascii")
+    header = f"blob {len(payload)}\0".encode("ascii")
     return hashlib.sha1(header + payload).hexdigest()
 
 
@@ -252,6 +253,7 @@ class StatsBombOpenDataAuditor:
             raise StatsBombAuditError("StatsBomb public repository request failed or timed out; no automatic retry.") from exc
 
     def _fetch(self, url: str) -> bytes:
+        self._require("download")
         if self._last_fetch_at is not None and self.request_gap_seconds > 0:
             self.sleep_fn(self.request_gap_seconds)
         self._last_fetch_at = time.monotonic()
@@ -335,8 +337,8 @@ class StatsBombOpenDataAuditor:
             if matches is None:
                 continue
             existing = latest_by_competition.get(name)
-            year = max([int(value) for value in re.findall(r"\\d{4}", str(row.get("season_name") or ""))] or [0])
-            existing_year = max([int(value) for value in re.findall(r"\\d{4}", str(existing[0].get("season_name") or ""))] or [0]) if existing else -1
+            year = max([int(value) for value in re.findall(r"\d{4}", str(row.get("season_name") or ""))] or [0])
+            existing_year = max([int(value) for value in re.findall(r"\d{4}", str(existing[0].get("season_name") or ""))] or [0]) if existing else -1
             if existing is None or year >= existing_year:
                 latest_by_competition[name] = (row, matches)
 
@@ -439,7 +441,7 @@ class StatsBombOpenDataAuditor:
         }
         output_dir.mkdir(parents=True, exist_ok=True)
         (output_dir / "statsbomb_open_data_audit.json").write_text(
-            json.dumps(report, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8"
+            json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
         )
         (output_dir / "statsbomb_open_data_audit.md").write_text(
             render_markdown(report), encoding="utf-8"
@@ -506,7 +508,6 @@ def render_markdown(report: dict[str, Any]) -> str:
 
 def main() -> int:
     import argparse
-    import sys
 
     parser = argparse.ArgumentParser(description="Audit pinned StatsBomb Open Data competition, match and event coverage.")
     parser.add_argument("--output-dir", type=Path, default=Path("artifacts/statsbomb"))
@@ -518,12 +519,12 @@ def main() -> int:
     except Exception as exc:  # noqa: BLE001
         args.output_dir.mkdir(parents=True, exist_ok=True)
         (args.output_dir / "run_status.json").write_text(
-            json.dumps({"status": "FAILED", "source_id": SOURCE_ID, "error_type": type(exc).__name__, "error": str(exc)}, indent=2) + "\\n",
+            json.dumps({"status": "FAILED", "source_id": SOURCE_ID, "error_type": type(exc).__name__, "error": str(exc)}, indent=2) + "\n",
             encoding="utf-8",
         )
         raise
     (args.output_dir / "run_status.json").write_text(
-        json.dumps({"status": "SUCCESS", "source_id": SOURCE_ID, "summary": report["summary"]}, indent=2) + "\\n",
+        json.dumps({"status": "SUCCESS", "source_id": SOURCE_ID, "summary": report["summary"]}, indent=2) + "\n",
         encoding="utf-8",
     )
     print(json.dumps(report["summary"], indent=2))
@@ -531,5 +532,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    import sys
     raise SystemExit(main())
