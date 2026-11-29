@@ -224,6 +224,22 @@
                     "commercial_use"
                   ]
                 }
+              },
+              "model_readiness": {
+                "type": "object",
+                "required": [
+                  "training",
+                  "prediction"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "training": {
+                    "type": "boolean"
+                  },
+                  "prediction": {
+                    "type": "boolean"
+                  }
+                }
               }
             }
           },
