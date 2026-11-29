@@ -23,7 +23,7 @@ This is the project's governing operating assumption. It is not an independent l
 4. Public access must be real and documented. A source with no public-access evidence remains unapproved for data use until a public route is verified.
 5. Do not bypass authentication, credentials, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits or other technical access controls.
 6. Permission does not imply data quality. Record-level identity, exact competition/season/team scope, kickoff UTC, lifecycle, freshness, completeness, provenance, upstream lineage, temporal leakage and feature readiness remain separate technical checks.
-7. Preserve source-declared licence/terms text and attribution as metadata and provenance; under this project rule, those declarations do not create a source-use permission veto.
+7. Preserve source-declared licence/terms text and attribution in the matrix's `source_declared_terms` field as metadata and provenance. `access_restrictions` and `next_evidence` describe technical constraints and data-quality work, not permission vetoes.
 
 ## Source control implementation
 
@@ -36,3 +36,8 @@ This is the project's governing operating assumption. It is not an independent l
 ## Non-goals
 
 This policy does not authorize bypassing technical controls, inventing missing data, creating speculative identity links, changing model weights, using post-kickoff information in pre-match features, or making predictions when required model components are missing.
+
+
+## Metadata separation
+
+Source-declared licence, terms, non-commercial, redistribution and similar notices are retained in `source_declared_terms` as source metadata. They are not repeated as blockers in `access_restrictions` or `next_evidence`. Those fields are reserved for technical access limits, provider quotas, missing endpoints, upstream-lineage uncertainty, data freshness, identity, lifecycle, provenance and quality gates.
