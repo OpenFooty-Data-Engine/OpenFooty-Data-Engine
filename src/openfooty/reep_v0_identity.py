@@ -160,12 +160,12 @@ def _season_crosswalk(season_rows: list[dict[str, str]], candidate_payload: dict
             for match in competition_matches.get(competition_id, {}).get("candidate_matches", [])
             if match.get("reep_v0_competition_id")
         }
-        target_digits = re.sub(r"\\D", "", target_name)
+        target_digits = re.sub(r"\D", "", target_name)
         matches = []
         # A season label is not globally unique. Never search the full season
         # catalogue when the target competition has no Reep competition ID.
         for row in season_rows:
-            actual_digits = re.sub(r"\\D", "", row.get("name") or "")
+            actual_digits = re.sub(r"\D", "", row.get("name") or "")
             same_competition = bool(competition_ids) and row.get("competition_reep_id") in competition_ids
             if same_competition and target_digits and actual_digits and (
                 target_digits == actual_digits
