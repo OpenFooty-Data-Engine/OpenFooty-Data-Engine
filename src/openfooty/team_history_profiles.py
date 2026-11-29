@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 from datetime import datetime
+from math import isfinite
 from typing import Any
 
 from .identity_registry import validate_identity_registry_snapshot
@@ -62,10 +63,12 @@ def build_team_history_profile(
 
     result_rows: dict[str, list[dict[str, str]]] = defaultdict(list)
     for row in results:
-        result_rows[row.get("fixture_id", "")].append(row)
+        if row.get("source_id") == source_id:
+            result_rows[row.get("fixture_id", "")].append(row)
     stats_rows: dict[str, list[dict[str, str]]] = defaultdict(list)
     for row in statistics:
-        stats_rows[row.get("fixture_id", "")].append(row)
+        if row.get("source_id") == source_id:
+            stats_rows[row.get("fixture_id", "")].append(row)
 
     history: list[tuple[str, dict[str, Any]]] = []
     fixture_id_counts: dict[str, int] = defaultdict(int)
@@ -156,6 +159,9 @@ def build_team_history_profile(
             provenance = _provenance(stat)
             if not stat_name or provenance is None:
                 diagnostics.append("history_statistic_provenance_or_name_missing")
+                continue
+            if not isfinite(value):
+                invalid.append({"field": "history.statistics", "reason": f"Non-finite statistic value for fixture {fixture_id}."})
                 continue
             if stat_name in stat_values:
                 invalid.append({"field": "history.statistics", "reason": f"Duplicate statistic {stat_name!r} for fixture {fixture_id}."})
