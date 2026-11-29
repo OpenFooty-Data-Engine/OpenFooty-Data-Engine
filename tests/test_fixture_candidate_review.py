@@ -38,8 +38,8 @@ def report_row(**changes):
     row = {
         "competition_id": "eng-pl",
         "date": "2026-12-02",
-        "official_home_name": "Home FC",
-        "official_away_name": "Away FC",
+        "home": "Home FC",
+        "away": "Away FC",
         "football_data_event_id": "event-1",
         "openfootball_fixture_id": "openfootball:fixture:one",
         "official_local_time": "19:30",
