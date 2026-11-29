@@ -76,7 +76,7 @@ jobs:
               },
           }
           (output / "probe_report.json").write_text(
-              json.dumps(report, indent=2) + "\\n", encoding="utf-8"
+              json.dumps(report, indent=2) + "\n", encoding="utf-8"
           )
           lines = [
               "# football-data.org seven-day fixture probe",
@@ -94,7 +94,7 @@ jobs:
               "Decision: QUARANTINE_ONLY_NOT_PROMOTED. No canonical writes, training, predictions or model changes.",
               "Raw response bodies, retrieval timestamps, safe response headers and SHA-256 hashes are retained in this artifact.",
           ]
-          (output / "probe_report.md").write_text("\\n".join(lines) + "\\n", encoding="utf-8")
+          (output / "probe_report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
           print(json.dumps({
               "status": provider.get("status"),
               "requests_attempted": provider.get("requests_attempted", 0),
