@@ -105,6 +105,8 @@ def test_reviewed_fixture_projects_only_after_both_team_links_and_fixture_review
 def test_candidate_or_unreviewed_team_links_never_resolve():
     registry = team_registry()
     registry["source_links"][0]["link_status"] = "candidate"
+    registry["source_links"][0]["reviewer_id"] = None
+    registry["source_links"][0]["decided_at_utc"] = None
     result = project(teams=registry)
     row = result["records"][0]
     assert row["canonical_fixture_id"] is None
