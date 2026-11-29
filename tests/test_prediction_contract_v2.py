@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 import pytest
-from jsonschema import Draft202012Validator, FormatChecker
+from jsonschema import Draft202012Validator, FormatChecker, ValidationError
 
 from openfooty.prediction_contract_v2 import (
     PredictionContractV2Error,
@@ -181,7 +181,7 @@ def test_history_schema_rejects_unrecognized_match_fields():
     item["team_profiles"]["home"] = history_profile([match])
     root = Path(__file__).resolve().parents[1]
     schema = json.loads((root / "contracts" / "prediction-data-response.v2.schema.json").read_text())
-    with pytest.raises(Exception):
+    with pytest.raises(ValidationError):
         Draft202012Validator(schema, format_checker=FormatChecker()).validate(item)
 
 
