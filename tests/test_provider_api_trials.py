@@ -1,6 +1,10 @@
 from __future__ import annotations
 
+import base64
+import hashlib
 import json
+import tomllib
+from pathlib import Path
 from io import BytesIO
 from urllib.error import HTTPError
 
@@ -51,7 +55,9 @@ def test_api_ninjas_uses_documented_header_and_endpoint():
     assert result[0]["game_id"] == "epl-20261127-ars-che"
     assert seen["url"].endswith("/soccermatches?league=epl&season=2026")
     assert seen["headers"]["X-api-key"] == "test-key"
-    assert client.evidence[0].response_sha256
+    raw = base64.b64decode(client.evidence[0].response_body_base64)
+    assert hashlib.sha256(raw).hexdigest() == client.evidence[0].response_sha256
+    assert len(raw) == client.evidence[0].response_bytes
     assert client.evidence[0].remaining_budget == 1
 
 
@@ -216,3 +222,103 @@ def test_api_ninjas_rate_limit_marks_date_partial_and_stops(monkeypatch):
     assert result["requests_attempted"] == 2
     assert result["dates_attempted"] == ["2026-11-28"]
     assert result["dates_completed"] == []
+
+
+def test_api_ninjas_project_target_competition_codes_match_registry_scope():
+    registry_path = Path(__file__).parents[1] / "config" / "target_competitions.toml"
+    registry = tomllib.loads(registry_path.read_text(encoding="utf-8"))
+    registry_ids = {item["competition_id"] for item in registry["competitions"]}
+    mapping = APINinjasClient.PROJECT_COMPETITION_CODES
+    codes = APINinjasClient.PROJECT_TARGET_COMPETITIONS
+
+    assert len(registry_ids) == registry["target_count"] == 20
+    assert set(mapping) == registry_ids
+    assert len(codes) == len(set(codes)) == 20
+    assert "mls" not in codes
+    assert set(codes).issubset(set(APINinjasClient.TARGET_COMPETITIONS))
+
+
+def test_api_ninjas_probe_rejects_explicit_empty_competition_scope(monkeypatch):
+    monkeypatch.setenv("API_NINJAS_API_KEY", "test-key")
+    with pytest.raises(ValueError, match="non-empty unique sequence"):
+        qualify_api_trials._api_ninjas_probe(
+            ["2026-11-28"], competition_codes=[]
+        )
+
+
+def test_api_ninjas_probe_accepts_explicit_project_competition_codes(monkeypatch):
+    monkeypatch.setenv("API_NINJAS_API_KEY", "test-key")
+    seen = []
+
+    class FakeClient:
+        TARGET_COMPETITIONS = ("epl", "laliga")
+        DOCUMENTED_FREE_COMPETITIONS = ("epl",)
+
+        def __init__(self, *, api_key, budget, timeout):
+            self.requests_attempted = 0
+            self.evidence = []
+            self.budget = budget
+
+        def matches(self, *, league, date):
+            seen.append((league, date))
+            self.requests_attempted += 1
+            return []
+
+    monkeypatch.setattr(qualify_api_trials, "APINinjasClient", FakeClient)
+    result = qualify_api_trials._api_ninjas_probe(
+        ["2026-11-28"], competition_codes=("epl", "laliga")
+    )
+    assert result["competitions_requested_per_date"] == 2
+    assert result["competition_codes_requested"] == ["epl", "laliga"]
+    assert seen == [("epl", "2026-11-28"), ("laliga", "2026-11-28")]
+
+
+def test_api_ninjas_probe_preserves_rows_without_fixture_ids(monkeypatch):
+    monkeypatch.setenv("API_NINJAS_API_KEY", "test-key")
+    source_row = {
+        "league": "epl",
+        "date": "2026-11-28",
+        "start_time": "2026-11-28T15:00:00Z",
+        "status": "scheduled",
+        "home_team": {"name": "Arsenal"},
+        "away_team": {"name": "Chelsea"},
+    }
+
+    class FakeClient:
+        TARGET_COMPETITIONS = ("epl",)
+        DOCUMENTED_FREE_COMPETITIONS = ("epl",)
+
+        def __init__(self, *, api_key, budget, timeout):
+            self.requests_attempted = 0
+            self.evidence = []
+            self.budget = budget
+
+        def matches(self, *, league, date):
+            self.requests_attempted += 1
+            return [source_row]
+
+    monkeypatch.setattr(qualify_api_trials, "APINinjasClient", FakeClient)
+    result = qualify_api_trials._api_ninjas_probe(["2026-11-28"])
+
+    assert result["observation_count"] == 1
+    assert result["unique_provider_fixture_ids"] == 0
+    assert result["observations"][0]["game_id"] is None
+    assert result["observations"][0]["identity_status"] == "missing_provider_fixture_id"
+    assert result["observations"][0]["raw_provider_row"] == source_row
+
+
+def test_http_error_evidence_preserves_verifiable_raw_body():
+    body = b'{"error":"rate limited"}'
+
+    def opener(request, timeout):
+        raise HTTPError(request.full_url, 429, "Too Many Requests", {}, BytesIO(body))
+
+    client = APINinjasClient(api_key="test-key", budget=RequestBudget(1), opener=opener)
+    with pytest.raises(ProviderAPIError):
+        client.matches(league="epl")
+
+    evidence = client.evidence[0]
+    raw = base64.b64decode(evidence.response_body_base64)
+    assert raw == body
+    assert hashlib.sha256(raw).hexdigest() == evidence.response_sha256
+    assert len(raw) == evidence.response_bytes
