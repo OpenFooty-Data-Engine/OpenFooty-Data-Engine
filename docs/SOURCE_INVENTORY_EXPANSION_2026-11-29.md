@@ -46,3 +46,16 @@ The previous project audit recorded six competitions and 300 observations: 150 m
 2. Port API-Football, Sportmonks and API Ninjas adapters from the app into the engine using free-tier budgets only.
 3. Port OpenScores historical observations to the engine without future fixture discovery or automatic identity linking.
 4. Build the LiveScoreFootball quarantine collector; capture at least three natural snapshots and compare against official schedules and existing providers.
+
+
+## Reep v0 frozen GitHub snapshot — separate from v1
+
+A second, distinct Reep source namespace is registered for the public frozen GitHub snapshot:
+
+- Repository commit: `0ec59faa5d81615b7a8200ae6121023a3bc14ce3`
+- Data version: `2026.25`
+- Generated: `2026-06-21T08:36:25.920481+00:00`
+- Counts: 45,337 teams; 212 competitions; 1,200 seasons; 27,591 aliases; 398,181 custom IDs
+- Files: `teams.csv` (4,142,417 bytes), `names.csv` (1,577,542 bytes), `competitions.csv` (14,029 bytes), `seasons.csv` (61,002 bytes), `meta.json` (323 bytes)
+
+The five files are pinned to the repository commit and verified by Git blob SHA-1 plus a locally computed SHA-256 before parsing. The v0 identifiers are not interchangeable with current Reep v1. This snapshot is used only to create candidate identity evidence for OpenFooty's 156 official-list team candidates; no canonical links or aliases are accepted automatically.
