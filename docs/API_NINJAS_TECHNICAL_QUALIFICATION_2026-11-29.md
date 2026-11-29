@@ -38,9 +38,9 @@ The client retained raw request/response evidence, including response status, re
 The retained ESPN comparison covered five competitions and 72 ESPN observations:
 
 - 43 exact ordered home/away pairing plus UTC-kickoff matches.
-- Zero kickoff conflicts among those matched pairs.
+- Zero kickoff conflicts among those matched pairs; all 43 matched rows also had `scheduled` status in both feeds.
 - 76 API Ninjas fixtures were not represented in this ESPN sample.
-- 86 provider team IDs were corroborated by exact names in matched fixtures.
+- 86 distinct API Ninjas team IDs were corroborated by exact names and one-to-one ESPN team IDs in the matched fixtures.
 - 152 provider team IDs were not cross-checked by this ESPN sample.
 
 This is limited provider-to-provider corroboration, not proof of complete fixture identity, upstream independence, or canonical identity. No canonical fixture/team mappings were created.
@@ -65,7 +65,9 @@ A single exact candidate is not a resolved identity. The 77 no-candidate cases a
 
 PR #862 added the separate daily snapshot workflow for exactly the 20 registered project competitions, with a maximum of 20 requests per scheduled run. It excludes MLS, performs no retries, and retains the daily report/artifact for 90 days. This workflow is quarantine-only.
 
-The three-date technical trial is complete. The first naturally scheduled 20-competition daily snapshot remains the next collection check; do not manufacture evidence by manually dispatching it. The existing identity-queue workflow now produces a downloadable artifact rather than pushing generated files from concurrent workflow runs; the earlier publication failures were branch-push races, not identity-queue calculation failures.
+PR [#930](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/930) is merged as `5a26cd5b11003f2acafea19451b384fc72842c3c`. It adds a hard technical gate: the scheduled/manual workflow makes no provider request unless the repository variable `API_NINJAS_QUARANTINE_ENABLED` is explicitly set to `true`. When unset or false, the run records `SKIPPED_SOURCE_SWITCH_OFF`, reports zero requests, and uploads the skip evidence. This is only a network-retrieval switch; it does not make or change a legal/source-rights decision. The project owner must set the variable after completing their own source-use review before daily collection can proceed.
+
+The three-date technical trial is complete. The first naturally scheduled 20-competition daily snapshot remains the next collection check once the repository variable is enabled; do not manufacture evidence by manually dispatching it. The existing identity-queue workflow now produces a downloadable artifact rather than pushing generated files from concurrent workflow runs; the earlier publication failures were branch-push races, not identity-queue calculation failures.
 
 ## Technical decision
 
