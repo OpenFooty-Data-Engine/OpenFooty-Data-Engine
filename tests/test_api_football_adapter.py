@@ -165,7 +165,7 @@ def test_request_gap_and_per_run_cap_are_enforced(tmp_path):
     client.fixtures_by_date("2026-11-30")
     client.fixtures_by_date("2026-12-01")
     assert sleeps == [6.2, 6.2]
-    with pytest.raises(APIFootballQuotaError, match="per-run API-Football cap"):
+    with pytest.raises(APIFootballQuotaError, match="Per-run API-Football cap"):
         client.fixtures_by_date("2026-12-02")
     assert len(calls) == 3
     assert calls[0].endswith("/status")
@@ -187,7 +187,8 @@ def test_api_key_is_not_leaked_in_provider_error(tmp_path):
     client = APIFootballClient(
         "test-secret",
         opener=lambda request, timeout: FakeResponse(status_payload if request.full_url.endswith("/status") else payload),
-        request_gap_seconds=0,
+        request_gap_seconds=6.2,
+        sleep_fn=lambda _delay: None,
         source_controls_path=path,
     )
     client.status()
