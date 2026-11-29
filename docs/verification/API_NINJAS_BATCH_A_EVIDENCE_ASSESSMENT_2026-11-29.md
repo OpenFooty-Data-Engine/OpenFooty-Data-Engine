@@ -25,7 +25,7 @@ Name normalization is used only to reproduce the already-defined triage cohort. 
 | Single official publisher per candidate | Yes, all |
 | Distinct other-provider native IDs represented | Yes, one per provider in each candidate |
 
-The evidence labels comprise 51 candidate rows with `same_event_and_exact_utc_kickoff`, 12 with `same_ordered_event_and_exact_utc_kickoff`, plus candidates with both labels because their evidence spans multiple official fixture contexts.
+The evidence labels comprise 51 candidates carrying `same_event_and_exact_utc_kickoff` and 12 carrying `same_ordered_event_and_exact_utc_kickoff`; nine candidates carry both labels because their evidence spans multiple official fixture contexts. The union is 54 candidates, not 63.
 
 Competition distribution:
 
