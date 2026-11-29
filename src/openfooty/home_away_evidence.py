@@ -100,6 +100,9 @@ def _team_evidence(
                 raise HomeAwayEvidenceError("history provenance rows must be objects")
             source_id = str(source.get("source_id") or "").strip()
             source_record_id = str(source.get("source_record_id") or "").strip()
+            if not source_record_id and evidence_index == 0:
+                # The retained fixture row source_fixture_id is its exact native record key.
+                source_record_id = fixture_id
             source_url = str(source.get("source_url") or "").strip()
             if not source_id or not source_record_id or not source_url.startswith("https://"):
                 raise HomeAwayEvidenceError("history provenance requires source IDs and HTTPS URLs")
