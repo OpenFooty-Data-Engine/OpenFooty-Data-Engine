@@ -67,7 +67,6 @@ All times below are source-reported local schedule times except the football-dat
 | 5 Dec | Premier League | Brentford–Manchester City | 20:00 GMT | 20:00 | 20:00 | 15:00 | Mismatch |
 | 5 Dec | Ligue 1 | Paris FC–Le Mans | 20:45 CET | 19:45 | 19:45 | — | Missing |
 
-**Correction to the table:** the 30-row acceptance sample is 15 Premier League + 9 Bundesliga + 4 Championship + 1 Ligue 1 + 1 Serie A. The fixture rows above are organized by date and competition; the extra Bristol City–Swansea row is shown only as an explicit exclusion note and is not counted. The Roma–Monza row is part of the 30.
 
 ## OpenFootball kickoff-clock decision
 
