@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -22,7 +23,6 @@ from .prediction_fixture_catalogue import (
     _read_csv,
     build_fixture_catalogue,
 )
-from .prediction_request import PredictionRequestError
 
 CONTRACT_VERSION = "openfooty-fixture-selection-catalogue-v2"
 CANONICAL_NAMESPACE = "openfooty-canonical-uuid-v1"
