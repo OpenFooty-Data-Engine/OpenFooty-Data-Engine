@@ -1,0 +1,122 @@
+name: Probe football-data.org seven-day fixtures
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: football-data-org-seven-day-probe
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out engine
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install OpenFooty
+        run: python -m pip install -e .
+      - name: Run isolated seven-day football-data.org probe
+        id: probe
+        env:
+          FOOTBALL_DATA_API_TOKEN: ${{ secrets.FOOTBALL_DATA_API_KEY }}
+        run: |
+          python - <<'PY'
+          import json
+          import sys
+          from datetime import datetime, timedelta, timezone
+          from pathlib import Path
+
+          import openfooty.free_tier_provider_qualification as qualification
+
+          output = Path("data/qualification/football-data-org-seven-day")
+          output.mkdir(parents=True, exist_ok=True)
+          today = datetime.now(timezone.utc).date()
+          end = today + timedelta(days=7)
+
+          # Reuse the audited adapter while limiting this run to the upcoming
+          # seven-day horizon. No other provider adapters or recent-results
+          # window are invoked.
+          qualification.football_data_date_windows = lambda: [("upcoming", today, end)]
+          provider = qualification.qualify_football_data(
+              output, qualification.load_target_definitions()
+          )
+          report = {
+              "report_version": "1",
+              "generated_at_utc": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+              "source": "football-data.org",
+              "secret_name": "FOOTBALL_DATA_API_KEY",
+              "requested_scope": {
+                  "season": "2026-27",
+                  "date_from_utc": today.isoformat(),
+                  "date_to_utc": end.isoformat(),
+                  "inclusive_calendar_dates": 8,
+                  "lookahead_days_after_today": 7,
+                  "providers_invoked": ["football_data"],
+                  "request_cap": 2,
+                  "request_allocation": {"catalogue": 1, "upcoming_fixtures": 1},
+              },
+              "provider_result": provider,
+              "decision": "QUARANTINE_ONLY_NOT_PROMOTED",
+              "guardrails": {
+                  "raw_responses_hashed": True,
+                  "authentication_headers_persisted": False,
+                  "canonical_ingestion": False,
+                  "source_promotion": False,
+                  "training": False,
+                  "prediction": False,
+                  "model_changes": False,
+              },
+          }
+          (output / "probe_report.json").write_text(
+              json.dumps(report, indent=2) + "\\n", encoding="utf-8"
+          )
+          lines = [
+              "# football-data.org seven-day fixture probe",
+              "",
+              f"- Generated: {report['generated_at_utc']}",
+              f"- UTC date range: {today.isoformat()} through {end.isoformat()} (inclusive)",
+              f"- Status: {provider.get('status')}",
+              f"- Requests attempted: {provider.get('requests_attempted', 0)} / 2",
+              f"- Records: {provider.get('record_count', 0)}",
+              f"- Target competitions observed: {provider.get('target_competitions_observed_count', 0)}",
+              f"- Identity-valid records: {provider.get('identity_valid_records', 0)}",
+              f"- Time-valid records: {provider.get('time_valid_records', 0)}",
+              f"- Pagination truncated: {provider.get('pagination_truncated', {})}",
+              "",
+              "Decision: QUARANTINE_ONLY_NOT_PROMOTED. No canonical writes, training, predictions or model changes.",
+              "Raw response bodies, retrieval timestamps, safe response headers and SHA-256 hashes are retained in this artifact.",
+          ]
+          (output / "probe_report.md").write_text("\\n".join(lines) + "\\n", encoding="utf-8")
+          print(json.dumps({
+              "status": provider.get("status"),
+              "requests_attempted": provider.get("requests_attempted", 0),
+              "record_count": provider.get("record_count", 0),
+              "target_competitions_observed_count": provider.get("target_competitions_observed_count", 0),
+              "stop_reason": provider.get("stop_reason"),
+          }, indent=2))
+          if provider.get("status") == "SKIPPED_SECRET_MISSING":
+              sys.exit("FOOTBALL_DATA_API_KEY was not available to this workflow.")
+      - name: Publish probe summary
+        if: always()
+        run: |
+          if [ -s data/qualification/football-data-org-seven-day/probe_report.md ]; then
+            cat data/qualification/football-data-org-seven-day/probe_report.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No probe report was produced; inspect the preceding step." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload raw responses and probe report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: football-data-org-seven-day-probe-${{ github.run_id }}
+          path: data/qualification/football-data-org-seven-day/
+          if-no-files-found: warn
+          retention-days: 90
