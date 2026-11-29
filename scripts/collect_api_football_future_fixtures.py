@@ -1,16 +1,14 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
-from collections import Counter, defaultdict
+from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
 from openfooty.adapters.api_football import (
     APIFootballClient,
-    APIFootballError,
     DEFAULT_MAX_REQUESTS_PER_RUN,
 )
 from openfooty.free_tier_provider_qualification import load_target_definitions, target_for_competition
@@ -237,17 +235,25 @@ def main() -> int:
     parser.add_argument("--days", type=int, default=7)
     parser.add_argument("--output-dir", type=Path, default=Path("artifacts/api-football"))
     args = parser.parse_args()
-    with APIFootballClient(max_requests_per_run=DEFAULT_MAX_REQUESTS_PER_RUN) as client:
-        report = collect_window(
-            start_date=args.start_date,
-            days=args.days,
-            client=client,
-            targets=load_target_definitions(),
-            output_dir=args.output_dir,
+    try:
+        with APIFootballClient(max_requests_per_run=DEFAULT_MAX_REQUESTS_PER_RUN) as client:
+            report = collect_window(
+                start_date=args.start_date,
+                days=args.days,
+                client=client,
+                targets=load_target_definitions(),
+                output_dir=args.output_dir,
+            )
+        (args.output_dir / "api_football_future_fixtures.md").write_text(
+            render_markdown(report), encoding="utf-8"
         )
-    (args.output_dir / "api_football_future_fixtures.md").write_text(
-        render_markdown(report), encoding="utf-8"
-    )
+    except Exception as exc:  # noqa: BLE001
+        args.output_dir.mkdir(parents=True, exist_ok=True)
+        (args.output_dir / "run_status.json").write_text(
+            json.dumps({"status": "FAILED", "source_id": SOURCE_ID, "error_type": type(exc).__name__, "error": str(exc)}, indent=2) + "\\n",
+            encoding="utf-8",
+        )
+        raise
     print(json.dumps(report["summary"], indent=2))
     return 0
 
