@@ -4437,10 +4437,10 @@
         "evidence": "Repository README identifies JSON export structure and requests StatsBomb attribution/logo for published research; audit pins exact commit and verifies tree blob hashes plus SHA-256."
       },
       "model_use": {
-        "training": "NOT_READY_TECHNICAL_QUALIFICATION",
+        "training": "NOT_READY_SCOPE_EXCLUDED",
         "evaluation": "PERMITTED_UNDER_PUBLIC_VISIBILITY_OWNER_RULE",
-        "prediction": "NOT_READY_TECHNICAL_QUALIFICATION",
-        "reason": "Public visibility is blanket permission under the project owner's rule; the event dataset remains historical/selective and must pass match coverage, chronology, schema, identity and feature-readiness checks before training or prediction."
+        "prediction": "NOT_READY_SCOPE_EXCLUDED",
+        "reason": "Public visibility is blanket permission under the project owner's rule; training and prediction remain technically excluded until match coverage, chronology, schema, identity and feature-readiness checks pass."
       },
       "next_evidence": [
         "Run the pinned full inventory and verify every downloaded match-list file against GitHub tree byte size and Git blob SHA-1; compute SHA-256.",
@@ -4458,7 +4458,7 @@
         "https://statsbomb.com/media-pack/"
       ],
       "source_declared_terms": [
-        "README source metadata: when publishing, sharing or distributing research/analysis/insights based on the dataset, state StatsBomb as the data source and use the logo from the Media Pack. Retained as metadata under the project owner's public-visibility rule."
+        "README source metadata: when publishing, sharing or distributing research/analysis/insights based on the dataset, state StatsBomb as the data source and use the logo from the Media Pack. Retained as metadata; not a project permission gate under the project owner's public-visibility rule."
       ]
     },
     {
