@@ -70,9 +70,28 @@ def _lookup(
             "reason": "The fixture observation does not contain this source-native identifier.",
         }
     exact = index.get((source_id, native_key, country_key))
-    if exact is None and country_key:
-        # Country scope can be absent from an otherwise unambiguous non-team entity.
-        exact = index.get((source_id, native_key, ""))
+    if exact is None:
+        # Preserve a held multi-country identity entry when the requested fixture
+        # country is one of its explicitly retained candidate scopes.
+        candidates = [
+            value for (candidate_source, candidate_id, candidate_scope), value in index.items()
+            if candidate_source == source_id
+            and candidate_id == native_key
+            and (
+                not candidate_scope
+                or not country_key
+                or country_key in candidate_scope.split("|")
+            )
+        ]
+        if len(candidates) == 1:
+            exact = candidates[0]
+        elif len(candidates) > 1:
+            return {
+                "source_native_id": native_key,
+                "resolution_status": "ambiguous",
+                "canonical_id": None,
+                "reason": "Multiple country-scoped identity entries match this source-native identifier.",
+            }
     if exact is None:
         return {
             "source_native_id": native_key,
