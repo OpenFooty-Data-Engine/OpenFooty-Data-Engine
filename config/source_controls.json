@@ -1861,8 +1861,33 @@
         "credentialed_access_evidence": [
           "https://v3.football.api-sports.io/"
         ],
-        "owner_authorization_basis": "Existing app-side API-Football provider integration and owner instruction to use all sources to the fullest; free-tier access only."
-      }
+        "owner_authorization_basis": "Existing app-side API-Football integration and owner instruction to use all sources to the fullest; free-tier access only.",
+        "source_family": "API-Football",
+        "publisher_operator": "API-Sports",
+        "canonical_source_url": "https://api-football.com/",
+        "data_categories": [
+          "fixtures",
+          "results",
+          "standings",
+          "events",
+          "lineups",
+          "statistics",
+          "injuries",
+          "transfers"
+        ],
+        "competitions_covered": [
+          "Free-tier competitions/seasons; verify current account entitlement"
+        ],
+        "access_method": "Bearer/API key authentication; owner-configured API key; free tier only.",
+        "retrieval_date": "2026-11-29",
+        "reviewer": "OpenFooty automation",
+        "review_date": "2026-11-29",
+        "next_review_trigger": "Before enabling new network retrieval or promoting data; re-check source coverage, credentials, quotas, freshness, upstream lineage and record-level quality.",
+        "raw_evidence_location": null,
+        "retrieval_timestamp_utc": null,
+        "payload_sha256": null
+      },
+      "notes": "Credentialed API provider. Existing app-side integration; engine adapter not yet integrated. Free tier only."
     },
     "sportmonks": {
       "enabled": false,
@@ -1897,8 +1922,33 @@
         "credentialed_access_evidence": [
           "https://api.sportmonks.com/v3/football/"
         ],
-        "owner_authorization_basis": "Existing app-side Sportmonks provider integration and owner instruction to use all sources to the fullest; free-plan competitions only, no paid tier."
-      }
+        "owner_authorization_basis": "Existing app-side Sportmonks integration and owner instruction to use all sources to the fullest; free-plan competitions only, no paid tier.",
+        "source_family": "Sportmonks Football API",
+        "publisher_operator": "Sportmonks",
+        "canonical_source_url": "https://www.sportmonks.com/",
+        "data_categories": [
+          "fixtures",
+          "results",
+          "standings",
+          "statistics",
+          "lineups",
+          "injuries",
+          "players",
+          "teams"
+        ],
+        "competitions_covered": [
+          "Free plan lists Denmark Superliga and Scotland Premiership; verify current account entitlement"
+        ],
+        "access_method": "Bearer API key; free plan only; current account competition entitlement must be checked.",
+        "retrieval_date": "2026-11-29",
+        "reviewer": "OpenFooty automation",
+        "review_date": "2026-11-29",
+        "next_review_trigger": "Before enabling new network retrieval or promoting data; re-check source coverage, credentials, quotas, freshness, upstream lineage and record-level quality.",
+        "raw_evidence_location": null,
+        "retrieval_timestamp_utc": null,
+        "payload_sha256": null
+      },
+      "notes": "Credentialed API provider. Existing app-side integration; engine adapter not yet integrated. Free plan only; no paid tier."
     },
     "api-ninjas": {
       "enabled": false,
@@ -1937,8 +1987,30 @@
         "credentialed_access_evidence": [
           "https://api.api-ninjas.com/v1/football"
         ],
-        "owner_authorization_basis": "Existing API Ninjas app-side integration and owner instruction to use all sources to the fullest; respect the previously observed daily allowance and no unbudgeted calls."
-      }
+        "owner_authorization_basis": "Existing API Ninjas app-side integration and owner instruction to use all sources to the fullest; respect the previously observed daily allowance.",
+        "source_family": "API Ninjas Football API",
+        "publisher_operator": "API Ninjas",
+        "canonical_source_url": "https://api-ninjas.com/",
+        "data_categories": [
+          "fixtures",
+          "scores",
+          "teams",
+          "competitions",
+          "historical_results"
+        ],
+        "competitions_covered": [
+          "Current-season football coverage as available under configured plan"
+        ],
+        "access_method": "API key header; previous 63-call trial exhausted the remaining daily allowance; no new requests until quota reset/budget is verified.",
+        "retrieval_date": "2026-11-29",
+        "reviewer": "OpenFooty automation",
+        "review_date": "2026-11-29",
+        "next_review_trigger": "Before enabling new network retrieval or promoting data; re-check source coverage, credentials, quotas, freshness, upstream lineage and record-level quality.",
+        "raw_evidence_location": null,
+        "retrieval_timestamp_utc": null,
+        "payload_sha256": null
+      },
+      "notes": "Credentialed API provider. Previous trial completed; engine adapter pending. Quota exhausted in the prior trial."
     },
     "openscores": {
       "enabled": false,
@@ -1977,8 +2049,31 @@
         "credentialed_access_evidence": [
           "https://api.openscores.ai/mcp/"
         ],
-        "owner_authorization_basis": "Existing OpenScores adapter and user instruction to use this source for historical/catalogue observations only."
-      }
+        "owner_authorization_basis": "Existing OpenScores adapter and user instruction to use this source for historical/catalogue observations only.",
+        "source_family": "OpenScores",
+        "publisher_operator": "OpenScores",
+        "canonical_source_url": "https://api.openscores.ai/mcp/",
+        "data_categories": [
+          "historical_fixture_observations",
+          "results",
+          "team_catalogue",
+          "competition_catalogue",
+          "season_catalogue",
+          "provider_entity_observations"
+        ],
+        "competitions_covered": [
+          "Six competitions in the previous audit"
+        ],
+        "access_method": "Bearer API key in OPENSCORES_API_KEY; historical observations only.",
+        "retrieval_date": "2026-11-29",
+        "reviewer": "OpenFooty automation",
+        "review_date": "2026-11-29",
+        "next_review_trigger": "Before enabling new network retrieval or promoting data; re-check source coverage, credentials, quotas, freshness, upstream lineage and record-level quality.",
+        "raw_evidence_location": null,
+        "retrieval_timestamp_utc": null,
+        "payload_sha256": null
+      },
+      "notes": "Credentialed historical-observation source. Historical/catalogue observations only; no future fixture discovery."
     },
     "reep-register": {
       "enabled": false,
@@ -2021,8 +2116,31 @@
           "https://github.com/withqwerty/reep"
         ],
         "credentialed_access_evidence": [],
-        "owner_authorization_basis": ""
-      }
+        "owner_authorization_basis": null,
+        "source_family": "Reep Register",
+        "publisher_operator": "Reep Register",
+        "canonical_source_url": "https://www.reep.football/data/",
+        "data_categories": [
+          "team_entities",
+          "provider_id_bridges",
+          "team_name_aliases",
+          "competition_ids",
+          "season_ids",
+          "redirects"
+        ],
+        "competitions_covered": [
+          "212 competitions in release 2026-11-23.1"
+        ],
+        "access_method": "Free public CSV/Parquet/DuckDB download; hosted API requires a bearer key.",
+        "retrieval_date": "2026-11-29",
+        "reviewer": "OpenFooty automation",
+        "review_date": "2026-11-29",
+        "next_review_trigger": "Before enabling new network retrieval or promoting data; re-check source coverage, credentials, quotas, freshness, upstream lineage and record-level quality.",
+        "raw_evidence_location": null,
+        "retrieval_timestamp_utc": null,
+        "payload_sha256": null
+      },
+      "notes": "Public identity-crosswalk dataset. Use only for candidate identity evidence; never auto-create canonical links."
     },
     "livescorefootball-api": {
       "enabled": false,
@@ -2064,8 +2182,31 @@
           "https://github.com/rezarahiminia/livescoreFootball"
         ],
         "credentialed_access_evidence": [],
-        "owner_authorization_basis": ""
-      }
+        "owner_authorization_basis": null,
+        "source_family": "LiveScoreFootball public API",
+        "publisher_operator": "LiveScoreFootball/worldcup26.ir",
+        "canonical_source_url": "https://worldcup26.ir/football-api",
+        "data_categories": [
+          "fixtures",
+          "live_scores",
+          "results",
+          "standings",
+          "play_by_play",
+          "team_catalogue"
+        ],
+        "competitions_covered": [
+          "35 active club competitions reported by API metadata; public page advertises 33"
+        ],
+        "access_method": "Public HTTP API; no API key observed; respect public rate limits.",
+        "retrieval_date": "2026-11-29",
+        "reviewer": "OpenFooty automation",
+        "review_date": "2026-11-29",
+        "next_review_trigger": "Before enabling new network retrieval or promoting data; re-check source coverage, credentials, quotas, freshness, upstream lineage and record-level quality.",
+        "raw_evidence_location": null,
+        "retrieval_timestamp_utc": null,
+        "payload_sha256": null
+      },
+      "notes": "Public aggregator mirror. One live technical probe; keep quarantine-only and do not count as independent source or production coverage."
     }
   },
   "global": {
