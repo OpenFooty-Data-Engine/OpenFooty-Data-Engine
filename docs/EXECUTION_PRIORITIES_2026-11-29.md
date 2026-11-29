@@ -24,6 +24,7 @@ This checkpoint supersedes the earlier 29 November ordering where verified work 
 - The project owner has authorized API Ninjas use for intended project purposes; app PR #623 removes obsolete app-side acknowledgement gates. This is not a claim that technical qualification is complete.
 - The retained 27 November trial returned 119 observations from 63 requests across 21 competition codes, with unique fixture IDs and complete team IDs/UTC kickoffs. A limited ESPN comparison found 43 exact fixture/time matches across five competitions.
 - Identity review remains open: 149 team IDs are single-name candidates for manual review, 77 have no exact candidate in the bounded alias register, and 12 belong to MLS outside the 20-competition project registry. No canonical team IDs were assigned.
+- The offline queue audit in [PR #937](https://github.com/OpenFooty-Data-Engine/OpenFooty-Data-Engine/pull/937) found all 149 single-name candidates have one official team-name candidate and at least one official-event evidence row; 64 have multiple data-provider observations, 85 have one provider, and no same-fixture kickoff conflicts were found. The 77 no-candidate IDs remain unresolved. See [team identity evidence audit](verification/API_NINJAS_TEAM_IDENTITY_EVIDENCE_AUDIT_2026-11-29.md).
 - Repeated snapshots are still needed to validate lifecycle and fixture changes. The separate daily 20-competition quarantine workflow's first natural result must be checked when available; that collection check does not block the offline work below.
 
 ### Layer 8 — FPL availability evidence
@@ -35,9 +36,9 @@ This checkpoint supersedes the earlier 29 November ordering where verified work 
 - Layer 8 remains partial. Null/stale fields remain unknown. No player-impact score or 5% model feature is active.
 
 ### Layer 7 — match statistics
-- Retained official-comparison sample: 10 completed fixtures across eight competitions.
-- Consolidated denominator: 68 metric comparisons (57 exact, 3 rounded, 8 conflicts) and 131 scalar values (112 exact, 6 rounded, 13 conflicts).
-- Units, periods, team-side scope, denominator populations, official field equivalence and provider upstream lineage remain incomplete. xG remains excluded where methodology equivalence is not established. No feature activation or training use follows from these audits.
+- The retained official-comparison sample is 11 completed fixtures across eight competitions; the 10-fixture / five-competition sample-size gate is satisfied.
+- Latest consolidated denominator (28 November): 75 metric comparison records (63 exact, 4 rounded, 8 conflicts) and 145 scalar values (124 exact, 8 rounded, 13 conflicts). See docs/verification/DATASPORTSAPI_OFFICIAL_STATISTICS_CONSOLIDATED_2026-11-28.md and data/verification/datasportsapi_official_statistics_consolidated_2026-11-28.json.
+- Layer 7 remains in progress: units, periods, team-side scope, denominator populations, official field equivalence and provider upstream lineage remain incomplete. xG remains excluded where methodology equivalence is not established. No feature activation or training use follows from these audits.
 
 ### Layer 6 — standings
 - Three disputed Segunda rows were reconstructed from dated official results. Broader competition coverage and per-record lineage remain incomplete.
