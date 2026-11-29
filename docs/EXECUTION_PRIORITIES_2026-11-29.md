@@ -123,3 +123,41 @@ This checkpoint supersedes the earlier 29 November ordering where verified work 
 - Preserve the agreed weights: recent form 20%, goals scored 10%, goals conceded 10%, home/away 10%, strength of schedule 15%, player availability 5%, tactical analysis 30% (playing style 6%, defensive structure 7%, attacking approach 7%, tactical compatibility 10%).
 - Preserve the ten-match history with latest five weighted 60% and previous five weighted 40%.
 - Audit milestones do not authorize model-weight changes, training, predictions or ledger writes. Provider promotion remains subject to the separate technical gates and owner decisions.
+
+
+---
+
+## Superseding execution update — 29 November 2026, 13:15 UTC
+
+This addendum supersedes earlier identity counts and ordering above where newer retained evidence changes the status. It does not alter the project's data-use rule, source switches, model, or production behaviour.
+
+### Canonical team identity — latest verified state
+
+- The identity registry v1 schema, offline validators, source-seed candidate builder and persisted review queue are merged through PRs #964–#971. The 156 OpenFootball teams have opaque UUID-backed candidate rows, while schema-v6 legacy IDs and fixture references remain unchanged.
+- PR #972 added official competition-list candidate evidence for all 156 teams across eight 2026/27 competitions: 156 candidate matches, 55 normalized-exact and 101 explicit name variants. This is still evidence discovery, not approved membership or identity.
+- PR #973 is merged as `0a4103256dcc36ef27e9d7e2cf642a93e9587c5e`. Its targeted official club-profile evidence packet covers seven candidates: Inter, Milan, Napoli, Académico de Viseu, Celta, R. Racing Club and RC Deportivo. All seven remain pending manual reviewer confirmation. The evidence explicitly preserves the distinction between a football club and its SAD corporate entity.
+- Current identity decisions remain: **0** canonical identity decisions, **0** accepted aliases, **0** confirmed memberships and **0** provider links. All 156 rows remain pending; no fuzzy or automatic mapping is authorized.
+- API Ninjas Issue #958 remains open. An offline re-check of retained trial artifact #15224309620 found 119 distinct fixtures and 238 distinct native team IDs; every native team ID appears in exactly one fixture in that artifact. Therefore zero Batch A IDs satisfy the required two-distinct-fixture observation gate. No additional API Ninjas requests were made; the previous 63-call trial's budget remains exhausted.
+
+### Future-fixture source coverage — preserve separate source roles
+
+- Continue to use football-data.org, Football Charts API, ESPN and any other source that passes the agreed public-access/internal-use and technical-quality rules. Keep provider-native observations, source IDs, timestamps, hashes, lifecycle and provenance separate; do not treat a source's missing row as cancellation or count observations as unique fixtures.
+- The 28 November football-data.org capture contributed 89 future observations across nine target competitions. It is a useful complementary schedule source, but its actual deduplicated contribution and completeness must be measured over natural snapshots.
+- The 28 November Football Charts natural run contained 248 unique fixtures, 138 within the next seven source-calendar dates and a peak of 53 on one date. Five of 20 target competitions were absent. Its UTC contract is documented, but empirical timezone/date-boundary and lifecycle qualification remain incomplete. It does not yet meet the 90-unique-fixtures/day target.
+- ESPN's natural collector remains a separate quarantine source; validate its natural artifacts and official schedule reconciliation before promotion. Aggregators and mirrors do not count as independent upstream origins.
+- Do not manually dispatch scheduled collectors to manufacture natural-run acceptance evidence. Continue to retain raw responses, sidecars, run metadata and hashes.
+
+### Updated execution order
+
+1. **P1 — complete identity evidence and review.** Continue official club/association profile checks for the remaining 94 variants and the 101-row variant set as a whole; distinguish suffix-only display variants from shortened names and legal-entity differences. Keep each row pending until exact season, competition, country/association and senior/reserve/youth/women's scope are supported. No provider links or aliases until a reviewer decision is recorded.
+2. **P1 — qualify future-fixture coverage and lifecycle.** Reconcile natural football-data.org, Football Charts and ESPN observations using exact competition, season, ordered teams and valid UTC instants. Measure unique fixtures per UTC date and competition, not raw observation counts. Continue the 90/day and 20-target-competition coverage gates; qualify postponed/cancelled/abandoned and kickoff-change transitions from repeated snapshots.
+3. **P1 — keep API Ninjas quarantined.** Do not spend more requests without a separately approved budget. Use only already-retained artifacts until repeated native IDs, exact scope, lineage and explicit mapping decisions are available.
+4. **P1 — preserve the app boundary.** The app's stored-fixture search/read-only bridge has passed a blocked `DATA_INCOMPLETE` acceptance test. Do not route production predictions through the engine until identity, kickoff/timezone, lifecycle, feature completeness and end-to-end parity pass. Prediction must remain a user-selected stored future fixture workflow.
+5. **P2 — finish Layer 7/8/6 qualification.** Continue offline statistics semantics, prospective availability and standings time-scope audits. Missing/stale evidence remains unknown; no feature activation or team-impact score is justified.
+6. **P3 — operational reliability.** Keep PR #653 open until CircleCI reports the shared pytest/Ruff result for the exact same commit SHA as GitHub Actions. Do not enable a paid runner or service to force parity.
+
+### Governing invariants
+
+- Publicly accessible data may be used for the project's private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the owner's agreed rule. Do not bypass authentication, paywalls, CAPTCHAs, anti-bot controls, IP blocks or rate limits. Public redistribution and commercial/public-facing use remain separate.
+- Engine owns source collection, raw evidence, provenance, normalization, identity, lifecycle and canonical data; the app consumes engine data read-only.
+- Preserve the agreed weights and ten-match 60/40 history split. No imputation, silent weight redistribution, speculative identity links, training, prediction or ledger changes from evidence-only audits.
