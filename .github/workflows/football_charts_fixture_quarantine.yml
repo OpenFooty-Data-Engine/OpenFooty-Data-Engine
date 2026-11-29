@@ -74,10 +74,14 @@ jobs:
           git -C source-archive config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # The repository-wide .gitignore excludes raw/; force-add this private archive.
           git -C source-archive add "football-charts/fixtures/$DATE/probe_report.json" "football-charts/fixtures/$DATE/probe_report.md"
-          git -C source-archive add -f "football-charts/fixtures/$DATE/raw"
+          if find "source-archive/football-charts/fixtures/$DATE/raw" -type f -print -quit | grep -q .; then
+            git -C source-archive add -f "football-charts/fixtures/$DATE/raw"
+          fi
           if [ -f data/quarantine/football-charts-results/probe_report.json ]; then
             git -C source-archive add "football-charts/results/$DATE/probe_report.json" "football-charts/results/$DATE/probe_report.md"
-            git -C source-archive add -f "football-charts/results/$DATE/raw"
+            if find "source-archive/football-charts/results/$DATE/raw" -type f -print -quit | grep -q .; then
+              git -C source-archive add -f "football-charts/results/$DATE/raw"
+            fi
           fi
           fixture_expected="$(python -c 'import json; print(json.load(open("data/quarantine/football-charts-fixtures/probe_report.json"))["source"]["requests_succeeded"])')"
           fixture_payloads="$(git -C source-archive ls-files --stage -- "football-charts/fixtures/$DATE/raw" | grep -v 'headers' | wc -l)"
