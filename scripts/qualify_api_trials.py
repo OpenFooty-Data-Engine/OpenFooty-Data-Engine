@@ -35,7 +35,10 @@ def _api_ninjas_probe(
     key = os.getenv("API_NINJAS_API_KEY")
     if not key:
         return {"status": "skipped_missing_secret", "requests_attempted": 0}
-    leagues = tuple(competition_codes or APINinjasClient.TARGET_COMPETITIONS)
+    leagues = (
+        tuple(APINinjasClient.TARGET_COMPETITIONS)
+        if competition_codes is None else tuple(competition_codes)
+    )
     if not leagues or len(set(leagues)) != len(leagues):
         raise ValueError("competition_codes must be a non-empty unique sequence")
     unknown = set(leagues) - set(APINinjasClient.TARGET_COMPETITIONS)
