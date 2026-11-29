@@ -1,0 +1,976 @@
+{
+  "evidence": [
+    {
+      "available": true,
+      "path": "current_season_coverage.json",
+      "sha256": "c76ba648203437a587e1574581d312ccb2d47ed260e468bc59e842a54400e981",
+      "size_bytes": 50473
+    },
+    {
+      "available": true,
+      "path": "fixtures.csv",
+      "sha256": "6ca0eff09cbce92fde793682831c02ee609543e2f7580772155d7b59fa36d726",
+      "size_bytes": 1116958
+    },
+    {
+      "available": true,
+      "path": "match_statistics.csv",
+      "sha256": "2ef4f6ded34255504457773730128511fdd1d669015ddbb5ff1a504c850b4682",
+      "size_bytes": 123
+    },
+    {
+      "available": true,
+      "path": "openfootball_collection_progress.json",
+      "sha256": "ec8653987c872421cd0be806ddabfbc1f95f643ca5ca19ba0fc93318438480a8",
+      "size_bytes": 2333
+    },
+    {
+      "available": true,
+      "path": "openfootball_fixture_change_report.json",
+      "sha256": "f9cc3713d59a72507e93a1fa9f76ea069f9b0404a69044e4d8b1b93005f70e22",
+      "size_bytes": 2498
+    },
+    {
+      "available": true,
+      "path": "openfootball_promotion_report.json",
+      "sha256": "75ce7ab7e0b62b7cdeddc4ba1b36db00ba13029abf964ccc6216d0c9d40f06bf",
+      "size_bytes": 158
+    },
+    {
+      "available": true,
+      "path": "results.csv",
+      "sha256": "5ee84db1350a679d985ea0a7ad7a67cb04ed79c74e75a32768360582be402d36",
+      "size_bytes": 109981
+    },
+    {
+      "available": true,
+      "path": "teams.csv",
+      "sha256": "44cf9c69bf49bdebc9c54b1f802d8eeb6ff4ebaad082420ba93e49014c0cfde3",
+      "size_bytes": 40297
+    }
+  ],
+  "generated_at_utc": "2026-11-29T03:17:33.884559+00:00",
+  "limitations": [
+    "A step marked skipped is not a successful empty collection.",
+    "Request and record counts remain null when step-level instrumentation did not report them; missing counts are never converted to zero.",
+    "OpenLigaDB request counts represent logical endpoint calls; retries internal to its HTTP fetcher are not counted separately.",
+    "Project policy: public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. Public redistribution and commercial use remain separate.",
+    "The activity_permissions and model_readiness fields are retained as source metadata for compatibility and audit. They are informational and do not gate private internal use; record-level quality, freshness, identity, chronology and feature-readiness checks still apply.",
+    "A source switch controls new network retrieval only; it does not block offline use of retained public observations. Never bypass logins, paywalls, CAPTCHAs, anti-bot controls, IP blocks, rate limits or other technical access restrictions.",
+    "Historical reports may contain superseded policy wording; use the current project policy and dated source evidence."
+  ],
+  "parser_version": "0.1.0",
+  "report_id": "46219666784",
+  "run": {
+    "commit_sha": "ed93a14cdff2eaa5c273f6d608fed216520a5504",
+    "event": "schedule",
+    "finished_at_utc": "2026-11-29T03:17:33.884552+00:00",
+    "job_status": "SUCCESS",
+    "ref": "refs/heads/main",
+    "run_attempt": 1,
+    "run_id": "46219666784",
+    "started_at_utc": null,
+    "workflow": "Collect Football Data"
+  },
+  "schema_version": 2,
+  "sources": [
+    {
+      "activity_permissions": {
+        "analytics": false,
+        "canonical_ingestion": false,
+        "collection_retention": false,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": false,
+        "prediction": false,
+        "quarantine_retention": false,
+        "redistribution": false,
+        "technical_evaluation": true,
+        "training": false
+      },
+      "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. No per-source operation allowlist or HELD/REJECTED/QUARANTINE_ONLY/TECHNICAL_TEST_ONLY label blocks private use. Source switches gate new network retrieval only; they do not block offline use of retained data. Activity-permission and model_readiness flags are informational, not private-use gates. Do not bypass technical access controls. Public redistribution and commercial use remain separate. The public release archive is available. The repository displays a CC BY-NC 4.0 notice, but publisher authority over upstream records and table-level lineage remain unverified. The manual release-download switch is OFF, so no new network download occurs while it remains OFF. Keep release integrity, source lineage and row-level quality checks visible.",
+      "enabled": false,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "CC_BY_NC_4_0_NOTICE_UPSTREAM_AUTHORITY_UNRESOLVED",
+      "source_id": "11footy",
+      "status": "TECHNICAL_TEST_ONLY"
+    },
+    {
+      "activity_permissions": {
+        "analytics": false,
+        "canonical_ingestion": false,
+        "collection_retention": false,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": false,
+        "prediction": false,
+        "quarantine_retention": false,
+        "redistribution": false,
+        "technical_evaluation": false,
+        "training": false
+      },
+      "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. No per-source operation allowlist or HELD/REJECTED/QUARANTINE_ONLY/TECHNICAL_TEST_ONLY label blocks private use. Source switches gate new network retrieval only; they do not block offline use of retained data. Activity-permission and model_readiness flags are informational, not private-use gates. Do not bypass technical access controls. Public redistribution and commercial use remain separate. Public CAF/host pages are available. Competition identity, schedule and result evidence still require record-level verification.",
+      "enabled": false,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "SOURCE_SPECIFIC_RIGHTS_NOT_REVIEWED",
+      "source_id": "caf_afcon_2027",
+      "status": "DISCOVERED"
+    },
+    {
+      "activity_permissions": {
+        "analytics": false,
+        "canonical_ingestion": false,
+        "collection_retention": false,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": false,
+        "prediction": false,
+        "quarantine_retention": true,
+        "redistribution": false,
+        "technical_evaluation": true,
+        "training": false
+      },
+      "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. Source switches gate new network retrieval; quality/readiness gates remain separate. Do not bypass technical access controls. Public redistribution and commercial use remain separate.",
+      "enabled": true,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
+      "source_id": "datasportsapi",
+      "status": "QUARANTINE_ONLY"
+    },
+    {
+      "activity_permissions": {
+        "analytics": true,
+        "canonical_ingestion": true,
+        "collection_retention": true,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": true,
+        "prediction": true,
+        "quarantine_retention": true,
+        "redistribution": false,
+        "technical_evaluation": true,
+        "training": true
+      },
+      "approved_use_scope": "Public accessibility = blanket permission for private internal collection, retention, analysis, training, evaluation and prediction under the project-owner rule. This source is enabled for private quarantine collection only at its current data-quality stage. Public redistribution and commercial use remain separate.",
+      "enabled": true,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
+      "source_id": "espn",
+      "status": "QUARANTINE_ONLY"
+    },
+    {
+      "activity_permissions": {
+        "analytics": false,
+        "canonical_ingestion": false,
+        "collection_retention": false,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": false,
+        "prediction": false,
+        "quarantine_retention": false,
+        "redistribution": false,
+        "technical_evaluation": false,
+        "training": false
+      },
+      "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. No per-source operation allowlist or HELD/REJECTED/QUARANTINE_ONLY/TECHNICAL_TEST_ONLY label blocks private use. Source switches gate new network retrieval only; they do not block offline use of retained data. Activity-permission and model_readiness flags are informational, not private-use gates. Do not bypass technical access controls. Public redistribution and commercial use remain separate. Official public FIFA World Cup pages are available. Manual verification is currently used while no automated adapter is implemented; preserve source links and exact timestamps.",
+      "enabled": false,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "OFFICIAL_SOURCE_REUSE_TERMS_NOT_ESTABLISHED",
+      "source_id": "fifa-world-cup-2026",
+      "status": "ASSESSMENT_REQUIRED"
+    },
+    {
+      "activity_permissions": {
+        "analytics": false,
+        "canonical_ingestion": false,
+        "collection_retention": false,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": false,
+        "prediction": false,
+        "quarantine_retention": true,
+        "redistribution": false,
+        "technical_evaluation": true,
+        "training": false
+      },
+      "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal research and quarantine retention. Provider free-tier terms are personal/research only; public apps/sites/bots/channels used by other people require the commercial plan. This source is not approved for public production, redistribution or commercial use under the free tier. Do not use provider model probabilities. No canonical ingestion, analytics, training or prediction is enabled.",
+      "enabled": true,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_RESEARCH_ONLY",
+      "source_id": "football-charts-free-api",
+      "status": "QUARANTINE_ONLY"
+    },
+    {
+      "activity_permissions": {
+        "analytics": false,
+        "canonical_ingestion": false,
+        "collection_retention": false,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": false,
+        "prediction": false,
+        "quarantine_retention": false,
+        "redistribution": false,
+        "technical_evaluation": true,
+        "training": false
+      },
+      "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. No per-source operation allowlist or HELD/REJECTED/QUARANTINE_ONLY/TECHNICAL_TEST_ONLY label blocks private use. Source switches gate new network retrieval only; they do not block offline use of retained data. Activity-permission and model_readiness flags are informational, not private-use gates. Do not bypass technical access controls. Public redistribution and commercial use remain separate. Public CSV files are accessible. Preserve source URL, snapshot, hash and row-level source lineage; keep the current network switch as the only new-retrieval control.",
+      "enabled": false,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "PERSONAL_RESEARCH_SCOPE_AUTOMATION_AND_MODEL_TRAINING_RESTRICTED",
+      "source_id": "football-data-co-uk",
+      "status": "TECHNICAL_TEST_ONLY"
+    },
+    {
+      "activity_permissions": {
+        "analytics": false,
+        "canonical_ingestion": false,
+        "collection_retention": false,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": false,
+        "prediction": false,
+        "quarantine_retention": true,
+        "redistribution": false,
+        "technical_evaluation": true,
+        "training": false
+      },
+      "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. Source switches gate new network retrieval; quality/readiness gates remain separate. Do not bypass technical access controls. Public redistribution and commercial use remain separate.",
+      "enabled": true,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
+      "source_id": "football-data-org",
+      "status": "QUARANTINE_ONLY"
+    },
+    {
+      "activity_permissions": {
+        "analytics": true,
+        "canonical_ingestion": false,
+        "collection_retention": true,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": true,
+        "prediction": true,
+        "quarantine_retention": true,
+        "redistribution": false,
+        "technical_evaluation": true,
+        "training": true
+      },
+      "approved_use_scope": "Public accessibility = blanket permission for private internal collection, retention, analytics, research, training, evaluation and prediction. This source is limited to private internal use; public redistribution and commercial use are separate decisions. Do not bypass technical access controls. Record-level freshness, completeness and feature-quality gates remain mandatory.",
+      "enabled": true,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
+      "source_id": "fpl",
+      "status": "QUARANTINE_ONLY"
+    },
+    {
+      "activity_permissions": {
+        "analytics": false,
+        "canonical_ingestion": false,
+        "collection_retention": false,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": false,
+        "prediction": false,
+        "quarantine_retention": true,
+        "redistribution": false,
+        "technical_evaluation": true,
+        "training": false
+      },
+      "approved_use_scope": "Public accessibility = blanket permission for private internal discovery, collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. Source switches gate new network retrieval; quality/readiness gates remain separate. Do not bypass technical access controls. Public redistribution and commercial use remain separate.",
+      "enabled": true,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
+      "source_id": "highlightly",
+      "status": "QUARANTINE_ONLY"
+    },
+    {
+      "activity_permissions": {
+        "analytics": false,
+        "canonical_ingestion": false,
+        "collection_retention": false,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": false,
+        "prediction": false,
+        "quarantine_retention": false,
+        "redistribution": false,
+        "technical_evaluation": false,
+        "training": false
+      },
+      "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. No per-source operation allowlist or HELD/REJECTED/QUARANTINE_ONLY/TECHNICAL_TEST_ONLY label blocks private use. Source switches gate new network retrieval only; they do not block offline use of retained data. Activity-permission and model_readiness flags are informational, not private-use gates. Do not bypass technical access controls. Public redistribution and commercial use remain separate. Official public Lega B pages are available. Competition identity, season coverage and schedule evidence still require validation.",
+      "enabled": false,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "SOURCE_SPECIFIC_RIGHTS_NOT_REVIEWED",
+      "source_id": "lega_b_serie_b",
+      "status": "HELD"
+    },
+    {
+      "activity_permissions": {
+        "analytics": false,
+        "canonical_ingestion": false,
+        "collection_retention": false,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": false,
+        "prediction": false,
+        "quarantine_retention": false,
+        "redistribution": false,
+        "technical_evaluation": false,
+        "training": false
+      },
+      "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. No per-source operation allowlist or HELD/REJECTED/QUARANTINE_ONLY/TECHNICAL_TEST_ONLY label blocks private use. Source switches gate new network retrieval only; they do not block offline use of retained data. Activity-permission and model_readiness flags are informational, not private-use gates. Do not bypass technical access controls. Public redistribution and commercial use remain separate. Official public LFP pages are available. Competition identity, season coverage and schedule evidence still require validation.",
+      "enabled": false,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "SOURCE_SPECIFIC_RIGHTS_NOT_REVIEWED",
+      "source_id": "lfp_ligue_2",
+      "status": "HELD"
+    },
+    {
+      "activity_permissions": {
+        "analytics": true,
+        "canonical_ingestion": true,
+        "collection_retention": true,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": true,
+        "prediction": true,
+        "quarantine_retention": true,
+        "redistribution": false,
+        "technical_evaluation": true,
+        "training": true
+      },
+      "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. No per-source operation allowlist or HELD/REJECTED/QUARANTINE_ONLY/TECHNICAL_TEST_ONLY lifecycle label blocks private use. Source switches gate new network retrieval only; they do not block offline use of retained data. Activity-permission and model_readiness flags are informational, not private-use gates. Do not bypass technical access controls. Public redistribution and commercial use remain separate. Public GitHub release; mixed-source compilation. Per-row upstream lineage, native fixture IDs, timezone identifier and explicit status are not provided in fixture CSVs. The existing scheduled collector is bounded to 17 allowlisted 2026/27 competition files and stores only raw/normalized quarantine evidence. No direct upstream provider requests.",
+      "enabled": false,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "PUBLIC_ACCESSIBLE_MIXED_SOURCE_COMPILATION_UPSTREAM_LINEAGE_UNVERIFIED",
+      "source_id": "open-matchday",
+      "status": "HELD"
+    },
+    {
+      "activity_permissions": {
+        "analytics": false,
+        "canonical_ingestion": false,
+        "collection_retention": false,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": false,
+        "prediction": false,
+        "quarantine_retention": false,
+        "redistribution": false,
+        "technical_evaluation": false,
+        "training": false
+      },
+      "approved_use_scope": "Public-access evidence is not currently recorded for this source. Do not infer blanket permission until a genuinely public data route is established. Existing source-specific technical and network constraints remain.",
+      "enabled": false,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "UPSTREAM_LINEAGE_AND_REUSE_RIGHTS_UNVERIFIED",
+      "source_id": "openfootapi",
+      "status": "ASSESSMENT_REQUIRED"
+    },
+    {
+      "activity_permissions": {
+        "analytics": true,
+        "canonical_ingestion": true,
+        "collection_retention": true,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": true,
+        "prediction": true,
+        "quarantine_retention": true,
+        "redistribution": false,
+        "technical_evaluation": true,
+        "training": true
+      },
+      "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. No per-source operation allowlist or HELD/REJECTED/QUARANTINE_ONLY/TECHNICAL_TEST_ONLY label blocks private use. Source switches gate new network retrieval only; they do not block offline use of retained data. Activity-permission and model_readiness flags are informational, not private-use gates. Do not bypass technical access controls. Public redistribution and commercial use remain separate. CC0 1.0; preserve source provenance. Public redistribution and commercial deployment remain separate project decisions.",
+      "enabled": true,
+      "model_readiness": {
+        "prediction": true,
+        "training": true
+      },
+      "rights_status": "CC0_1_0_DATA_LICENSE_VERIFIED",
+      "source_id": "openfootball",
+      "status": "DOWNSTREAM_USE_APPROVED"
+    },
+    {
+      "activity_permissions": {
+        "analytics": false,
+        "canonical_ingestion": false,
+        "collection_retention": false,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": false,
+        "prediction": false,
+        "quarantine_retention": true,
+        "redistribution": false,
+        "technical_evaluation": true,
+        "training": false
+      },
+      "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. No per-source operation allowlist or HELD/REJECTED/QUARANTINE_ONLY/TECHNICAL_TEST_ONLY label blocks private use. Source switches gate new network retrieval only; they do not block offline use of retained data. Activity-permission and model_readiness flags are informational, not private-use gates. Do not bypass technical access controls. Public redistribution and commercial use remain separate. Public GitHub repository with CC0-1.0 files. Keep Football.TXT separate from football.json. The source switch controls new retrieval only; preserve provenance and row-level quality.",
+      "enabled": true,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "CC0_1_0_REPOSITORY_LICENSE_VERIFIED_PER_ENTRY",
+      "source_id": "openfootball_football_txt",
+      "status": "QUARANTINE_ONLY"
+    },
+    {
+      "activity_permissions": {
+        "analytics": true,
+        "canonical_ingestion": true,
+        "collection_retention": true,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": true,
+        "prediction": true,
+        "quarantine_retention": true,
+        "redistribution": false,
+        "technical_evaluation": true,
+        "training": true
+      },
+      "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. This source is separately licensed CC0 1.0. Source switches gate new network retrieval only; they do not block offline use. Record-level quality and model qualification remain separate gates. Public redistribution and commercial deployment remain separate project decisions.",
+      "enabled": true,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "CC0_1_0_REPOSITORY_LICENSE_VERIFIED",
+      "source_id": "openfootball_worldcup_2026",
+      "status": "QUARANTINE_ONLY"
+    },
+    {
+      "activity_permissions": {
+        "analytics": true,
+        "canonical_ingestion": true,
+        "collection_retention": true,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": true,
+        "prediction": true,
+        "quarantine_retention": true,
+        "redistribution": false,
+        "technical_evaluation": true,
+        "training": true
+      },
+      "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. No per-source operation allowlist or HELD/REJECTED/QUARANTINE_ONLY/TECHNICAL_TEST_ONLY label blocks private use. Source switches gate new network retrieval only; they do not block offline use of retained data. Activity-permission and model_readiness flags are informational, not private-use gates. Do not bypass technical access controls. Public redistribution and commercial use remain separate. ODbL 1.0; preserve attribution and share-alike if a modified database is publicly redistributed. API fair-use conditions include caching, staggered requests, a meaningful User-Agent and backoff.",
+      "enabled": false,
+      "model_readiness": {
+        "prediction": true,
+        "training": true
+      },
+      "rights_status": "ODBL_1_0_DATA_LICENSE_AND_API_FAIR_USE_TERMS_REVIEWED",
+      "source_id": "openligadb",
+      "status": "DOWNSTREAM_USE_APPROVED"
+    },
+    {
+      "activity_permissions": {
+        "analytics": false,
+        "canonical_ingestion": false,
+        "collection_retention": false,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": false,
+        "prediction": false,
+        "quarantine_retention": false,
+        "redistribution": false,
+        "technical_evaluation": false,
+        "training": false
+      },
+      "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. No per-source operation allowlist or HELD/REJECTED/QUARANTINE_ONLY/TECHNICAL_TEST_ONLY label blocks private use. Source switches gate new network retrieval only; they do not block offline use of retained data. Activity-permission and model_readiness flags are informational, not private-use gates. Do not bypass technical access controls. Public redistribution and commercial use remain separate. The compilation is publicly available. The 75-competition dataset is mixed-source and its per-row attribution is incomplete. 3. Liga completed results are the only narrowed candidate; goal-event and later fixture limitations remain documented.",
+      "enabled": false,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "PUBLISHER_AND_UPSTREAM_RIGHTS_UNRESOLVED",
+      "source_id": "openplay",
+      "status": "ASSESSMENT_REQUIRED"
+    },
+    {
+      "activity_permissions": {
+        "analytics": true,
+        "canonical_ingestion": true,
+        "collection_retention": true,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": true,
+        "prediction": true,
+        "quarantine_retention": true,
+        "redistribution": false,
+        "technical_evaluation": true,
+        "training": true
+      },
+      "approved_use_scope": "Public accessibility = blanket permission for private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction under the project-owner rule. Source lifecycle labels and activity-permission flags do not create private-use permission vetoes. Technical access controls must not be bypassed. This historical 2025/26 dataset is not a future-fixture feed. Record-level identity, completeness, event-score, freshness and leakage checks remain mandatory. Public redistribution and commercial use remain separate.",
+      "enabled": false,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
+      "source_id": "openplay_event_dataset",
+      "status": "TECHNICAL_TEST_ONLY"
+    },
+    {
+      "activity_permissions": {
+        "analytics": false,
+        "canonical_ingestion": false,
+        "collection_retention": false,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": false,
+        "prediction": false,
+        "quarantine_retention": false,
+        "redistribution": false,
+        "technical_evaluation": false,
+        "training": false
+      },
+      "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. No per-source operation allowlist or HELD/REJECTED/QUARANTINE_ONLY/TECHNICAL_TEST_ONLY label blocks private use. Source switches gate new network retrieval only; they do not block offline use of retained data. Activity-permission and model_readiness flags are informational, not private-use gates. Do not bypass technical access controls. Public redistribution and commercial use remain separate. Official public RFEF/competition pages are available. Fixture identity, season coverage and exact kickoff evidence still require validation.",
+      "enabled": false,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "SOURCE_SPECIFIC_RIGHTS_NOT_REVIEWED",
+      "source_id": "rfef_segunda",
+      "status": "DISCOVERED"
+    },
+    {
+      "activity_permissions": {
+        "analytics": false,
+        "canonical_ingestion": false,
+        "collection_retention": false,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": false,
+        "prediction": false,
+        "quarantine_retention": false,
+        "redistribution": false,
+        "technical_evaluation": false,
+        "training": false
+      },
+      "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. No per-source operation allowlist or HELD/REJECTED/QUARANTINE_ONLY/TECHNICAL_TEST_ONLY label blocks private use. Source switches gate new network retrieval only; they do not block offline use of retained data. Activity-permission and model_readiness flags are informational, not private-use gates. Do not bypass technical access controls. Public redistribution and commercial use remain separate. Official public Saudi Pro League pages are available. Mirror rows require independent official reconciliation; 117 future-dated mirror rows remain unconfirmed.",
+      "enabled": false,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "SOURCE_SPECIFIC_RIGHTS_NOT_REVIEWED",
+      "source_id": "saudi_pro_league",
+      "status": "HELD"
+    },
+    {
+      "activity_permissions": {
+        "analytics": false,
+        "canonical_ingestion": false,
+        "collection_retention": false,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": false,
+        "prediction": false,
+        "quarantine_retention": false,
+        "redistribution": false,
+        "technical_evaluation": false,
+        "training": false
+      },
+      "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. No per-source operation allowlist or HELD/REJECTED/QUARANTINE_ONLY/TECHNICAL_TEST_ONLY label blocks private use. Source switches gate new network retrieval only; they do not block offline use of retained data. Activity-permission and model_readiness flags are informational, not private-use gates. Do not bypass technical access controls. Public redistribution and commercial use remain separate. Public SPL Fantasy pages/mirror are available but are not official fixture authority. Use only as corroboration and keep records separate until independently verified.",
+      "enabled": false,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "UPSTREAM_SOURCE_RIGHTS_UNRESOLVED",
+      "source_id": "spl-fantasy-mirror",
+      "status": "HELD"
+    },
+    {
+      "activity_permissions": {
+        "analytics": false,
+        "canonical_ingestion": false,
+        "collection_retention": false,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": false,
+        "prediction": false,
+        "quarantine_retention": true,
+        "redistribution": false,
+        "technical_evaluation": true,
+        "training": false
+      },
+      "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. No per-source operation allowlist or HELD/REJECTED/QUARANTINE_ONLY/TECHNICAL_TEST_ONLY label blocks private use. Source switches gate new network retrieval only; they do not block offline use of retained data. Activity-permission and model_readiness flags are informational, not private-use gates. Do not bypass technical access controls. Public redistribution and commercial use remain separate. Public API documentation/data route is available. Provider identity and upstream lineage remain unresolved; preserve source IDs and record-level provenance and do not globally remap entities.",
+      "enabled": true,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "PRIVATE_AUDIT_RETENTION_SCOPE_REVIEWED_UPSTREAM_LINEAGE_UNRESOLVED",
+      "source_id": "sportsapipro",
+      "status": "QUARANTINE_ONLY"
+    },
+    {
+      "activity_permissions": {
+        "analytics": true,
+        "canonical_ingestion": true,
+        "collection_retention": true,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": true,
+        "prediction": true,
+        "quarantine_retention": true,
+        "redistribution": false,
+        "technical_evaluation": true,
+        "training": true
+      },
+      "approved_use_scope": "Public accessibility = blanket permission for private internal collection, retention, analysis, training, evaluation and prediction under the project-owner rule. This source is enabled for private quarantine collection only at its current data-quality stage. Public redistribution and commercial use remain separate.",
+      "enabled": true,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
+      "source_id": "sportsevents24",
+      "status": "QUARANTINE_ONLY"
+    },
+    {
+      "activity_permissions": {
+        "analytics": false,
+        "canonical_ingestion": false,
+        "collection_retention": false,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": false,
+        "prediction": false,
+        "quarantine_retention": false,
+        "redistribution": false,
+        "technical_evaluation": false,
+        "training": false
+      },
+      "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. No per-source operation allowlist or HELD/REJECTED/QUARANTINE_ONLY/TECHNICAL_TEST_ONLY label blocks private use. Source switches gate new network retrieval only; they do not block offline use of retained data. Activity-permission and model_readiness flags are informational, not private-use gates. Do not bypass technical access controls. Public redistribution and commercial use remain separate. Public API documentation/data route is available. Provider identity, fixture coverage, source provenance and lifecycle need record-level verification.",
+      "enabled": false,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "SOURCE_SPECIFIC_RIGHTS_NOT_REVIEWED",
+      "source_id": "sportstatsapi-saudi",
+      "status": "DISCOVERED"
+    },
+    {
+      "activity_permissions": {
+        "analytics": true,
+        "canonical_ingestion": true,
+        "collection_retention": true,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": true,
+        "prediction": true,
+        "quarantine_retention": true,
+        "redistribution": false,
+        "technical_evaluation": true,
+        "training": true
+      },
+      "approved_use_scope": "Public accessibility = blanket permission for private internal collection, retention, analysis, training, evaluation and prediction under the project-owner rule. StatsBomb Open Data is a historical tactical research dataset, not a current-season feed; record-level coverage and quality must be validated before feature use. Public redistribution and commercial use remain separate.",
+      "enabled": true,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
+      "source_id": "statsbomb",
+      "status": "TECHNICAL_TEST_ONLY"
+    },
+    {
+      "activity_permissions": {
+        "analytics": true,
+        "canonical_ingestion": true,
+        "collection_retention": true,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": true,
+        "prediction": true,
+        "quarantine_retention": true,
+        "redistribution": false,
+        "technical_evaluation": true,
+        "training": true
+      },
+      "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. No per-source lifecycle or permission label blocks private use. Source switches gate new network retrieval only; record-level identity, freshness, completeness, lifecycle, leakage and feature-quality checks determine usable data. Do not bypass authentication or technical access controls. Public redistribution and commercial use remain separate.",
+      "enabled": true,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "PUBLIC_ACCESS_PROJECT_RULE_PRIVATE_USE",
+      "source_id": "strikerapi",
+      "status": "QUARANTINE_ONLY"
+    },
+    {
+      "activity_permissions": {
+        "analytics": false,
+        "canonical_ingestion": false,
+        "collection_retention": false,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": false,
+        "prediction": false,
+        "quarantine_retention": false,
+        "redistribution": false,
+        "technical_evaluation": false,
+        "training": false
+      },
+      "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. No per-source operation allowlist or HELD/REJECTED/QUARANTINE_ONLY/TECHNICAL_TEST_ONLY label blocks private use. Source switches gate new network retrieval only; they do not block offline use of retained data. Activity-permission and model_readiness flags are informational, not private-use gates. Do not bypass technical access controls. Public redistribution and commercial use remain separate. Public website and API documentation are available; API requests require a key. Do not make API requests without a configured key. Offline public data remains privately usable.",
+      "enabled": false,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "PROJECT_NO_KEY_CONSTRAINT_FAILS_SHARED_PUBLIC_KEY_REQUIRED",
+      "source_id": "thesportsdb",
+      "status": "REJECTED"
+    },
+    {
+      "activity_permissions": {
+        "analytics": false,
+        "canonical_ingestion": false,
+        "collection_retention": false,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": false,
+        "prediction": false,
+        "quarantine_retention": false,
+        "redistribution": false,
+        "technical_evaluation": false,
+        "training": false
+      },
+      "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. No per-source operation allowlist or HELD/REJECTED/QUARANTINE_ONLY/TECHNICAL_TEST_ONLY label blocks private use. Source switches gate new network retrieval only; they do not block offline use of retained data. Activity-permission and model_readiness flags are informational, not private-use gates. Do not bypass technical access controls. Public redistribution and commercial use remain separate. Official public match pages are available. Prefer first-party evidence for exact fixtures, results and kickoff changes; no API adapter is currently implemented.",
+      "enabled": false,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "OFFICIAL_SITE_ACCESS_AND_REUSE_SCOPE_REVIEW_REQUIRED",
+      "source_id": "uefa",
+      "status": "ASSESSMENT_REQUIRED"
+    },
+    {
+      "activity_permissions": {
+        "analytics": false,
+        "canonical_ingestion": false,
+        "collection_retention": false,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": false,
+        "prediction": false,
+        "quarantine_retention": false,
+        "redistribution": false,
+        "technical_evaluation": false,
+        "training": false
+      },
+      "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. No per-source operation allowlist or HELD/REJECTED/QUARANTINE_ONLY/TECHNICAL_TEST_ONLY label blocks private use. Source switches gate new network retrieval only; they do not block offline use of retained data. Activity-permission and model_readiness flags are informational, not private-use gates. Do not bypass technical access controls. Public redistribution and commercial use remain separate. Public Belgian football match pages are available. Fixture identity, schedule time and source provenance still require record-level validation.",
+      "enabled": false,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "PUBLISHER_AUTOMATION_AND_REUSE_RIGHTS_REVIEW_REQUIRED",
+      "source_id": "voetbalinbelgie",
+      "status": "ASSESSMENT_REQUIRED"
+    },
+    {
+      "activity_permissions": {
+        "analytics": false,
+        "canonical_ingestion": false,
+        "collection_retention": false,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": false,
+        "prediction": false,
+        "quarantine_retention": false,
+        "redistribution": false,
+        "technical_evaluation": false,
+        "training": false
+      },
+      "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. No per-source operation allowlist or HELD/REJECTED/QUARANTINE_ONLY/TECHNICAL_TEST_ONLY label blocks private use. Source switches gate new network retrieval only; they do not block offline use of retained data. Activity-permission and model_readiness flags are informational, not private-use gates. Do not bypass technical access controls. Public redistribution and commercial use remain separate. Official public FIFA/host pages are available for manual verification. No API adapter is currently implemented; retain exact source links and verify fixture/result identity at record level.",
+      "enabled": false,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "UPSTREAM_LINEAGE_AND_REUSE_RIGHTS_UNVERIFIED",
+      "source_id": "worldcup26",
+      "status": "ASSESSMENT_REQUIRED"
+    },
+    {
+      "activity_permissions": {
+        "analytics": true,
+        "canonical_ingestion": true,
+        "collection_retention": true,
+        "commercial_use": false,
+        "discovery": true,
+        "evaluation": true,
+        "prediction": true,
+        "quarantine_retention": true,
+        "redistribution": false,
+        "technical_evaluation": true,
+        "training": true
+      },
+      "approved_use_scope": "Public accessibility = blanket permission for OpenFooty's private internal collection, retention, canonical ingestion, analytics, research, training, evaluation and prediction. The reviewed xGTables pages disclose public download access and attribution to Understat but no explicit reuse licence. Public redistribution and commercial deployment remain separate project decisions. Source switches gate new network retrieval only; offline use is not blocked. Record-level quality, provenance and model qualification remain separate gates.",
+      "enabled": true,
+      "model_readiness": {
+        "prediction": false,
+        "training": false
+      },
+      "rights_status": "PUBLICLY_ACCESSIBLE_PRIVATE_INTERNAL_USE_ONLY_NO_EXPLICIT_REUSE_LICENSE_IDENTIFIED",
+      "source_id": "xgtables_understat_archive",
+      "status": "QUARANTINE_ONLY"
+    }
+  ],
+  "status": "PARTIAL",
+  "steps": [
+    {
+      "fixture_records_observed": null,
+      "operation": "reporting",
+      "raw_bytes_observed": null,
+      "records_held": null,
+      "records_observed": null,
+      "records_stale": null,
+      "records_verified": null,
+      "requests_attempted": null,
+      "requests_failed": null,
+      "requests_succeeded": null,
+      "result_records_observed": null,
+      "source_files_attempted": null,
+      "source_files_failed": null,
+      "source_files_succeeded": null,
+      "source_id": null,
+      "status": "SUCCESS",
+      "step_id": "current_season_coverage",
+      "team_records_observed": null
+    },
+    {
+      "fixture_records_observed": null,
+      "operation": "canonical_ingestion",
+      "raw_bytes_observed": null,
+      "records_held": null,
+      "records_observed": null,
+      "records_stale": null,
+      "records_verified": null,
+      "requests_attempted": null,
+      "requests_failed": null,
+      "requests_succeeded": null,
+      "result_records_observed": null,
+      "source_files_attempted": null,
+      "source_files_failed": null,
+      "source_files_succeeded": null,
+      "source_id": "openfootball",
+      "status": "SUCCESS",
+      "step_id": "openfootball_canonical_promotion",
+      "team_records_observed": null
+    },
+    {
+      "fixture_records_observed": 2916,
+      "operation": "collection",
+      "raw_bytes_observed": 394101,
+      "records_held": null,
+      "records_observed": 3529,
+      "records_stale": null,
+      "records_verified": null,
+      "requests_attempted": null,
+      "requests_failed": null,
+      "requests_succeeded": null,
+      "result_records_observed": 441,
+      "source_files_attempted": 8,
+      "source_files_failed": 0,
+      "source_files_succeeded": 8,
+      "source_id": "openfootball",
+      "status": "SUCCESS",
+      "step_id": "openfootball_collection",
+      "team_records_observed": 156
+    },
+    {
+      "fixture_records_observed": null,
+      "operation": "collection",
+      "raw_bytes_observed": null,
+      "records_held": null,
+      "records_observed": null,
+      "records_stale": null,
+      "records_verified": null,
+      "requests_attempted": null,
+      "requests_failed": null,
+      "requests_succeeded": null,
+      "result_records_observed": null,
+      "source_files_attempted": null,
+      "source_files_failed": null,
+      "source_files_succeeded": null,
+      "source_id": "openligadb",
+      "status": "SKIPPED",
+      "step_id": "openligadb_collection",
+      "team_records_observed": null
+    }
+  ],
+  "summary": {
+    "evidence_files_available": 8,
+    "evidence_files_missing": 0,
+    "fixture_records_observed": 2916,
+    "provider_requests_attempted": null,
+    "provider_requests_failed": null,
+    "provider_requests_succeeded": null,
+    "raw_bytes_observed": 394101,
+    "records_held": null,
+    "records_observed": 3529,
+    "records_stale": null,
+    "records_verified": null,
+    "result_records_observed": 441,
+    "source_files_attempted": 8,
+    "source_files_failed": 0,
+    "source_files_succeeded": 8,
+    "steps_cancelled": 0,
+    "steps_failed": 0,
+    "steps_skipped": 1,
+    "steps_succeeded": 3,
+    "steps_total": 4,
+    "team_records_observed": 156
+  }
+}
