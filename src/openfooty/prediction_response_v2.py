@@ -45,6 +45,13 @@ def _read_csv(path: Path) -> list[dict[str, str]]:
         return list(reader)
 
 
+def _read_csv_if_present(path: Path) -> list[dict[str, str]]:
+    """Read an optional retained dataset; absence remains explicit downstream."""
+    if not path.is_file():
+        return []
+    return _read_csv(path)
+
+
 def _read_json(path: Path) -> dict[str, Any] | None:
     if not path.is_file():
         return None
@@ -160,8 +167,10 @@ def build_prediction_response_v2(
     root = Path(data_dir)
     fixtures = _read_csv(root / "fixtures.csv")
     teams = _read_csv(root / "teams.csv")
-    results = _read_csv(root / "results.csv")
-    statistics = _read_csv(root / "match_statistics.csv")
+    results_missing = not (root / "results.csv").is_file()
+    statistics_missing = not (root / "match_statistics.csv").is_file()
+    results = _read_csv_if_present(root / "results.csv")
+    statistics = _read_csv_if_present(root / "match_statistics.csv")
     team_names: dict[str, list[dict[str, str]]] = {}
     for team in teams:
         name = (team.get("name") or "").strip().casefold()
@@ -332,6 +341,10 @@ def build_prediction_response_v2(
         },
     )
     response["fixture_readiness"]["selection_ready"] = selection_ready
+    if results_missing:
+        response["diagnostics"]["missing_fields"].append("team_history.results_dataset")
+    if statistics_missing:
+        response["diagnostics"]["missing_fields"].append("team_history.match_statistics_dataset")
 
     # Team histories are independent evidence projections. They are returned
     # only for teams whose source identities resolve through reviewed links.
