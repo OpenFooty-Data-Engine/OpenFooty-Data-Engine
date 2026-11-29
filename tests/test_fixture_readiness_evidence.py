@@ -7,7 +7,6 @@ import pytest
 from jsonschema import Draft202012Validator, FormatChecker
 
 from openfooty.fixture_readiness_evidence import (
-    READINESS_ASSESSMENT_VERSION,
     SCHEDULE_EVIDENCE_REGISTRY_VERSION,
     FixtureReadinessError,
     build_fixture_readiness_assessment,
