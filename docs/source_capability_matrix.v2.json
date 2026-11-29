@@ -5151,10 +5151,29 @@
       "observed_evidence": {
         "access": "API key required; existing app-side adapter observed; official free plan documents 100 requests/day and 10 requests/minute, with season/competition coverage varying by plan.",
         "future_fixture_support": "Documented fixtures endpoints; not yet collected by engine.",
-        "current_account_entitlement": "Not yet verified in engine."
+        "current_account_entitlement": "Not yet verified in engine.",
+        "free_plan": {
+          "price_usd_per_month": 0,
+          "requests_per_day": 100,
+          "requests_per_minute": 10,
+          "competitions": "All competitions/endpoints; free plan limited by available seasons",
+          "source_docs": [
+            "https://www.api-football.com/pricing/",
+            "https://www.api-football.com/news/post/how-ratelimit-works",
+            "https://www.api-football.com/documentation-v3"
+          ]
+        },
+        "engine_adapter": {
+          "module": "src/openfooty/adapters/api_football.py",
+          "collector": "scripts/collect_api_football_future_fixtures.py",
+          "max_date_requests_per_run": 7,
+          "minimum_request_gap_seconds": 6.2,
+          "source_switch_enabled": false,
+          "credential_secret": "APISPORTS_API_KEY"
+        }
       },
       "implementation": {
-        "status": "APP_SIDE_ADAPTER_ONLY",
+        "status": "ENGINE_ADAPTER_AND_QUARANTINE_COLLECTOR_IMPLEMENTED; LIVE_PROBE_PENDING",
         "canonical_ingestion": false,
         "model_inputs": false
       },
@@ -5171,7 +5190,10 @@
       ],
       "source_declared_terms": [],
       "next_evidence": [
-        "Port the app adapter into the engine; verify current free-tier competition/season entitlement; capture a seven-day fixture window and compare identity, UTC kickoff and lifecycle against official schedules."
+        "Configure APISPORTS_API_KEY in GitHub Actions and explicitly enable the api-football source switch before any live call.",
+        "Use the /status endpoint to confirm the account is on the Free plan and has at least seven daily requests remaining.",
+        "Capture a seven-day UTC fixture window using at most seven date requests; respect the 10/minute cap and stop on HTTP 429 without retry.",
+        "Reconcile fixture identity, UTC kickoff and lifecycle against official schedules and independent providers; do not promote to canonical ingestion or model inputs until parity gates pass."
       ],
       "evidence_refs": [
         "https://api-football.com/documentation-v3",
