@@ -81,7 +81,7 @@ def test_paid_plan_is_rejected_before_any_data_request(tmp_path):
     path = enabled_source_controls(tmp_path)
     calls = []
     payload = {"errors": [], "response": {"subscription": {"plan": "Pro", "active": True}, "requests": {"current": 1, "limit_day": 7500}}}
-    client = APIFootballClient("test-secret", opener=lambda *a, **k: (calls.append(1) or FakeResponse(payload)), request_gap_seconds=0, source_controls_path=path)
+    client = APIFootballClient("test-secret", opener=lambda *a, **k: (calls.append(1) or FakeResponse(payload)), request_gap_seconds=6.2, sleep_fn=lambda _delay: None, source_controls_path=path)
     client.status()
     with pytest.raises(APIFootballQuotaError, match="does not use paid tiers"):
         client.ensure_free_tier_budget(7)
@@ -99,7 +99,7 @@ def test_fixtures_by_date_normalizes_utc_and_tracks_paging_and_hash(tmp_path):
             return FakeResponse(status_payload, headers)
         captured.append((request.full_url, request.get_header("X-apisports-key"), timeout))
         return FakeResponse(payload, headers)
-    client = APIFootballClient("test-secret", opener=opener, request_gap_seconds=0, source_controls_path=path)
+    client = APIFootballClient("test-secret", opener=opener, request_gap_seconds=6.2, sleep_fn=lambda _delay: None, source_controls_path=path)
     client.status()
     client.ensure_free_tier_budget(1)
     rows = client.fixtures_by_date("2026-11-30", timezone="UTC")
@@ -118,7 +118,7 @@ def test_fixtures_by_date_normalizes_utc_and_tracks_paging_and_hash(tmp_path):
 def test_source_switch_blocks_network_request_before_opener(tmp_path):
     path = enabled_source_controls(tmp_path, enabled=False)
     calls = []
-    client = APIFootballClient("test-secret", opener=lambda *a, **k: calls.append(1), request_gap_seconds=0, source_controls_path=path)
+    client = APIFootballClient("test-secret", opener=lambda *a, **k: calls.append(1), request_gap_seconds=6.2, sleep_fn=lambda _delay: None, source_controls_path=path)
     with pytest.raises(SourceControlError):
         client.fixtures_by_date("2026-11-30")
     assert calls == []
@@ -132,7 +132,7 @@ def test_rate_limit_stops_without_retry(tmp_path):
         if request.full_url.endswith("/status"):
             return FakeResponse({"errors": [], "response": {"subscription": {"plan": "Free", "active": True}, "requests": {"current": 0, "limit_day": 100}}})
         raise HTTPError(request.full_url, 429, "Too Many Requests", {}, BytesIO(b""))
-    client = APIFootballClient("test-secret", opener=opener, request_gap_seconds=0, source_controls_path=path)
+    client = APIFootballClient("test-secret", opener=opener, request_gap_seconds=6.2, sleep_fn=lambda _delay: None, source_controls_path=path)
     client.status()
     client.ensure_free_tier_budget(1)
     with pytest.raises(APIFootballRateLimitError, match="do not retry"):
@@ -173,7 +173,7 @@ def test_request_gap_and_per_run_cap_are_enforced(tmp_path):
 def test_free_tier_daily_remaining_must_cover_planned_window(tmp_path):
     path = enabled_source_controls(tmp_path)
     payload = {"errors": [], "response": {"subscription": {"plan": "Free", "active": True}, "requests": {"current": 98, "limit_day": 100}}}
-    client = APIFootballClient("test-secret", opener=lambda *a, **k: FakeResponse(payload), request_gap_seconds=0, source_controls_path=path)
+    client = APIFootballClient("test-secret", opener=lambda *a, **k: FakeResponse(payload), request_gap_seconds=6.2, sleep_fn=lambda _delay: None, source_controls_path=path)
     client.status()
     with pytest.raises(APIFootballQuotaError, match="Only 2"):
         client.ensure_free_tier_budget(7)
