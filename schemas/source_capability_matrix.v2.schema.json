@@ -190,6 +190,40 @@
                     "type": "boolean"
                   }
                 }
+              },
+              "owner_authorized_use": {
+                "type": "boolean"
+              },
+              "excluded_operations": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "discovery",
+                    "local_audit",
+                    "qualification",
+                    "technical_evaluation",
+                    "collection",
+                    "quarantine_collection",
+                    "quarantine_retention",
+                    "live_probe",
+                    "refresh",
+                    "download",
+                    "reconciliation",
+                    "future_fixture_discovery",
+                    "canonical_ingestion",
+                    "analytics",
+                    "noncommercial_research",
+                    "evaluation",
+                    "training",
+                    "prediction",
+                    "redistribution",
+                    "public_release",
+                    "resale",
+                    "sublicensing",
+                    "commercial_use"
+                  ]
+                }
               }
             }
           },
