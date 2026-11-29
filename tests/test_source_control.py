@@ -280,7 +280,7 @@ def test_publicly_accessible_registry_sources_are_permitted_for_all_uses():
         assert operation_is_allowed(source_id, "commercial_use", path=controls), source_id
 
 
-def test_openligadb_has_odbl_scope_and_model_use_permission():
+def test_openligadb_source_terms_remain_metadata_under_owner_blanket_use_rule():
     from pathlib import Path
 
     controls = Path(__file__).resolve().parents[1] / "config" / "source_controls.json"
@@ -288,7 +288,8 @@ def test_openligadb_has_odbl_scope_and_model_use_permission():
     assert source["status"] == "DOWNSTREAM_USE_APPROVED"
     assert source["rights_status"].startswith("ODBL_1_0")
     assert source["activity_permissions"]["prediction"] is True
-    assert "fair-use" in source["approved_use_scope"]
+    assert "public redistribution" in source["approved_use_scope"].lower()
+    assert "commercial use" in source["approved_use_scope"].lower()
     assert "share-alike" in source["approved_use_scope"]
 
 
@@ -332,13 +333,13 @@ def test_fpl_public_source_allows_private_quarantine_collection_only():
 
 
 def test_owner_authorized_credentialed_source_allows_offline_use_but_network_switch_gates_collection(tmp_path):
-    path = tmp_path / "controls.json"
-    payload = make_config(
+    path = make_config(
         tmp_path,
         status="DISCOVERED",
         enabled=False,
         activity_permissions={key: True for key in PERMISSION_KEYS},
     )
+    payload = json.loads(path.read_text(encoding="utf-8"))
     payload["sources"]["example"]["owner_authorized_use"] = True
     payload["sources"]["example"]["source_register"] = {
         "public_access_evidence": [],
@@ -355,13 +356,13 @@ def test_owner_authorized_credentialed_source_allows_offline_use_but_network_swi
 
 
 def test_explicit_source_scope_exclusion_blocks_future_fixture_discovery(tmp_path):
-    path = tmp_path / "controls.json"
-    payload = make_config(
+    path = make_config(
         tmp_path,
         status="DOWNSTREAM_USE_APPROVED",
         enabled=True,
         activity_permissions={key: True for key in PERMISSION_KEYS},
     )
+    payload = json.loads(path.read_text(encoding="utf-8"))
     payload["sources"]["example"]["owner_authorized_use"] = True
     payload["sources"]["example"]["excluded_operations"] = ["future_fixture_discovery"]
     payload["sources"]["example"]["source_register"] = {
