@@ -239,12 +239,69 @@ def test_compare_snapshots_flags_added_missing_kickoff_status_and_identity_chang
         "missing_from_current_window": 1,
         "kickoff_changed": 1,
         "status_changed": 1,
+        "score_changed": 0,
         "time_valid_changed": 1,
         "identity_changed": 1,
     }
     assert diff["missing_event_ids_not_cancellation"] == ["missing"]
     assert diff["missing_means_cancelled"] is False
     assert diff["automatic_corrections"] == 0
+
+
+def test_compare_snapshots_detects_lifecycle_state_change_with_same_status_type():
+    from openfooty.adapters.espn import compare_snapshots
+
+    previous_row = {
+        "source_event_id": "same",
+        "status_type": "STATUS_UNRECOGNIZED",
+        "status_state": "pre",
+        "status_completed": False,
+        "status": "unknown",
+        "status_classification_basis": "unmapped_status_type",
+    }
+    current_row = {
+        **previous_row,
+        "status_state": "in",
+        "status": "live",
+        "status_classification_basis": "provider_state",
+    }
+    diff = compare_snapshots({"fixtures": [previous_row]}, [current_row])
+
+    assert diff["counts"]["status_changed"] == 1
+    change = diff["status_changed"][0]
+    assert change["previous_status_type"] == change["current_status_type"]
+    assert change["previous_status_state"] == "pre"
+    assert change["current_status_state"] == "in"
+    assert change["previous_status"] == "unknown"
+    assert change["current_status"] == "live"
+
+
+def test_compare_snapshots_detects_score_changes_without_status_change():
+    from openfooty.adapters.espn import compare_snapshots
+
+    previous_row = {
+        "source_event_id": "same",
+        "status_type": "STATUS_FIRST_HALF",
+        "status_state": "in",
+        "status_completed": False,
+        "status": "live",
+        "status_classification_basis": "status_type",
+        "home_score": "0",
+        "away_score": "0",
+    }
+    current_row = {**previous_row, "home_score": "1"}
+
+    diff = compare_snapshots({"fixtures": [previous_row]}, [current_row])
+
+    assert diff["counts"]["status_changed"] == 0
+    assert diff["counts"]["score_changed"] == 1
+    assert diff["score_changed"] == [{
+        "source_event_id": "same",
+        "previous_home_score": "0",
+        "current_home_score": "1",
+        "previous_away_score": "0",
+        "current_away_score": "0",
+    }]
 
 
 def test_compare_snapshots_requires_previous_fixture_list():
@@ -319,6 +376,7 @@ def test_compare_snapshots_compares_only_when_season_competitions_and_window_mat
         "missing_from_current_window": 0,
         "kickoff_changed": 0,
         "status_changed": 0,
+        "score_changed": 0,
         "time_valid_changed": 0,
         "identity_changed": 0,
     }
