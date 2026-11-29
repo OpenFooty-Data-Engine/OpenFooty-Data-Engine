@@ -44,6 +44,8 @@ jobs:
           # Reuse the audited adapter while limiting this run to the upcoming
           # seven-day horizon. No other provider adapters or recent-results
           # window are invoked.
+          qualification.FOOTBALL_DATA_CAP = 2
+          qualification.REQUEST_ALLOCATION["football_data"] = {"catalogue": 1, "upcoming": 1}
           qualification.football_data_date_windows = lambda: [("upcoming", today, end)]
           provider = qualification.qualify_football_data(
               output, qualification.load_target_definitions()
