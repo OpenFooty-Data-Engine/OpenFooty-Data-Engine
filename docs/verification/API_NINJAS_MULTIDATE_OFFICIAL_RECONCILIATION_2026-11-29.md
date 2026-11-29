@@ -19,7 +19,7 @@ The four `original_date` differences are not errors in the current kickoff date:
 
 After excluding the one off-window Turkish fixture and the one unnecessary MLS conditional Game 3, **28 fixtures remain genuinely scheduled within the requested dates** in this sample. This is not a representative sample of API Ninjas' overall coverage.
 
-<badge>QUARANTINE ONLY — NOT PROMOTED</badge>
+**QUARANTINE ONLY — NOT PROMOTED**
 
 No canonical ingestion, production provider-priority change, prediction use, training, ledger write or model setting change is authorized by this report.
 
