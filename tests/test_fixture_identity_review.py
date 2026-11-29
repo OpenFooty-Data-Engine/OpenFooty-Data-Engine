@@ -67,7 +67,7 @@ def _base():
             _entity("team", 1, "team:home"),
             _entity("team", 2, "team:away"),
             _entity("competition", 10, "competition:pl"),
-            _entity("country", "GB", "country:GB", country=""),
+            _entity("country", "GB", "country:GB", country="GB"),
             _fixture(),
         ],
     }
