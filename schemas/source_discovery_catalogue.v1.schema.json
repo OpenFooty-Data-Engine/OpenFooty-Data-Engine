@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:openfooty:source-discovery-catalogue:v1",
+  "title": "OpenFooty source discovery catalogue v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_at_utc",
+    "discovery_source",
+    "project_use_rule",
+    "entries"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "generated_at_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "discovery_source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "url",
+        "commit",
+        "commit_date",
+        "readme_url",
+        "license_metadata"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "commit_date": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "readme_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "license_metadata": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "project_use_rule": {
+      "type": "string",
+      "minLength": 1
+    },
+    "entries": {
+      "type": "array",
+      "minItems": 50,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source_id",
+          "name",
+          "url",
+          "kind",
+          "data_source",
+          "data_types",
+          "coverage",
+          "refresh_cadence",
+          "access_status",
+          "source_declared_terms",
+          "technical_constraints",
+          "privacy_scope",
+          "priority",
+          "priority_reason",
+          "next_step",
+          "engine_status",
+          "discovery_origin",
+          "evidence_refs"
+        ],
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "kind": {
+            "enum": [
+              "event_data",
+              "tracking_data",
+              "results_fixtures",
+              "historical_results",
+              "historical_reference",
+              "player_availability",
+              "advanced_stats",
+              "identity_crosswalk",
+              "video_labels",
+              "research_dataset",
+              "assets",
+              "tooling",
+              "meta_catalogue",
+              "documentation"
+            ]
+          },
+          "data_source": {
+            "type": "boolean"
+          },
+          "data_types": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "coverage": {
+            "type": "string",
+            "minLength": 1
+          },
+          "refresh_cadence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "access_status": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_declared_terms": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "technical_constraints": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "privacy_scope": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "priority": {
+            "enum": [
+              "P1",
+              "P2",
+              "P3",
+              "TOOLING",
+              "META"
+            ]
+          },
+          "priority_reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "next_step": {
+            "type": "string",
+            "minLength": 1
+          },
+          "engine_status": {
+            "type": "string",
+            "minLength": 1
+          },
+          "discovery_origin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "minItems": 1
+          }
+        }
+      }
+    }
+  }
+}
