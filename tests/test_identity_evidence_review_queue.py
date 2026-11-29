@@ -175,3 +175,141 @@ def test_official_profile_evidence_does_not_make_identity_decision():
     )
     assert result["rows"][0]["official_evidence_review_status"] == "pending_manual_reviewer_confirmation"
     assert result["rows"][0].get("identity_decision") is None
+
+
+def minimal_profile_reference_queue():
+    queue = minimal_queue_for_profile_test()
+    queue["rows"].append({
+        "legacy_team_id": "legacy-2",
+        "canonical_team_id": "00000000-0000-4000-8000-000000000002",
+        "competition_id": "eng-pl",
+        "season_id": "eng-pl:2026-27",
+        "team_name_exact": "Other FC",
+        "identity_decision": "not_reviewed",
+        "provider_link_creation_allowed": False,
+        "membership_confirmation_allowed": False,
+        "alias_acceptance_allowed": False,
+        "official_evidence_source_count": 0,
+        "independent_source_families": [],
+    })
+    queue["rows"][0].update({
+        "identity_decision": "not_reviewed",
+        "provider_link_creation_allowed": False,
+        "membership_confirmation_allowed": False,
+        "alias_acceptance_allowed": False,
+        "official_evidence_source_count": 0,
+        "independent_source_families": [],
+    })
+    return queue
+
+
+def minimal_profile_reference_index():
+    return {
+        "official_profile_urls_discovered": 3,
+        "official_profile_pages_extracted": 3,
+        "profile_url_matches": 2,
+        "unique_candidate_teams_covered": 1,
+        "unmatched_or_ambiguous": [{"official_profile_url": "https://example.org/unmatched"}],
+        "profiles": [
+            {
+                "official_profile_url": "https://www.laliga.com/clubs/example",
+                "official_profile_slug": "example",
+                "official_profile_name_hint": "Example FC",
+                "match_status": "unique_candidate_match",
+                "evidence_status": "profile_page_successfully_extracted",
+                "candidate_matches": [{
+                    "legacy_team_id": "legacy-1",
+                    "canonical_team_id": "00000000-0000-4000-8000-000000000001",
+                    "candidate_name": "Example FC",
+                    "competition_id": "es-laliga",
+                    "season_id": "es-laliga:2026-27",
+                }],
+            },
+            {
+                "official_profile_url": "https://www.laliga.com/clubs/example-alt",
+                "official_profile_slug": "example-alt",
+                "official_profile_name_hint": "Example FC",
+                "match_status": "unique_candidate_match",
+                "evidence_status": "profile_page_successfully_extracted",
+                "candidate_matches": [{
+                    "legacy_team_id": "legacy-1",
+                    "canonical_team_id": "00000000-0000-4000-8000-000000000001",
+                    "candidate_name": "Example FC",
+                    "competition_id": "es-laliga",
+                    "season_id": "es-laliga:2026-27",
+                }],
+            },
+            {
+                "official_profile_url": "https://example.org/unmatched",
+                "official_profile_slug": "unmatched",
+                "official_profile_name_hint": "Unmatched FC",
+                "match_status": "unmatched",
+                "evidence_status": "profile_page_successfully_extracted",
+                "candidate_matches": [],
+            },
+        ],
+    }
+
+
+def test_profile_reference_index_attaches_urls_without_approving_identity():
+    from build_identity_evidence_review_queue import attach_official_profile_reference_index
+
+    queue = minimal_profile_reference_queue()
+    index = minimal_profile_reference_index()
+    result = attach_official_profile_reference_index(
+        queue, index, reference_index_path="profile-index.json"
+    )
+    row = result["rows"][0]
+    assert row["official_profile_reference_count"] == 2
+    assert len(row["official_profile_references"]) == 2
+    assert row["official_profile_reference_status"] == "pending_manual_identity_and_scope_review"
+    assert result["rows"][1].get("official_profile_references") is None
+    assert result["summary"]["official_profile_reference_urls_attached"] == 2
+    assert result["summary"]["official_profile_reference_teams_covered"] == 1
+    assert result["summary"]["official_profile_reference_teams_uncovered"] == 1
+    assert result["summary"]["official_profile_reference_unmatched_or_ambiguous"] == 1
+    assert result["official_profile_reference_integration"]["identity_decisions_made"] == 0
+    assert result["official_profile_reference_integration"]["official_evidence_source_counts_changed"] is False
+    for item in result["rows"]:
+        assert item["identity_decision"] == "not_reviewed"
+        assert item["provider_link_creation_allowed"] is False
+        assert item["membership_confirmation_allowed"] is False
+        assert item["alias_acceptance_allowed"] is False
+        assert item["official_evidence_source_count"] == 0
+        assert item["independent_source_families"] == []
+
+
+def test_profile_reference_scope_mismatch_fails_closed():
+    from build_identity_evidence_review_queue import attach_official_profile_reference_index
+
+    queue = minimal_profile_reference_queue()
+    index = minimal_profile_reference_index()
+    index["profiles"][0]["candidate_matches"][0]["season_id"] = "wrong-season"
+    with pytest.raises(ValueError, match="scope mismatch"):
+        attach_official_profile_reference_index(
+            queue, index, reference_index_path="profile-index.json"
+        )
+
+
+def test_profile_reference_unknown_candidate_fails_closed():
+    from build_identity_evidence_review_queue import attach_official_profile_reference_index
+
+    queue = minimal_profile_reference_queue()
+    index = minimal_profile_reference_index()
+    index["profiles"][0]["candidate_matches"][0]["legacy_team_id"] = "unknown"
+    with pytest.raises(ValueError, match="unknown candidate"):
+        attach_official_profile_reference_index(
+            queue, index, reference_index_path="profile-index.json"
+        )
+
+
+def test_profile_reference_count_mismatch_fails_closed():
+    from build_identity_evidence_review_queue import attach_official_profile_reference_index
+
+    queue = minimal_profile_reference_queue()
+    index = minimal_profile_reference_index()
+    index["profile_url_matches"] = 99
+    with pytest.raises(ValueError, match="count does not match"):
+        attach_official_profile_reference_index(
+            queue, index, reference_index_path="profile-index.json"
+        )
