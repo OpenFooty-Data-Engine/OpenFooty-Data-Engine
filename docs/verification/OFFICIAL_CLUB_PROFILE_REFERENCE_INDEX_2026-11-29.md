@@ -31,3 +31,17 @@ The official competition-list candidate audit remains separate evidence for 2026
 - Keep every identity decision pending manual review.
 - Do not create aliases, memberships, or provider links from name similarity alone.
 - No production writes, model changes, prediction execution, or ledger changes.
+
+
+## Joined identity-review queue
+
+The 29 November extracted profile index is now attached to the persisted 156-row identity evidence review queue by exact legacy team ID, canonical UUID, competition, season and candidate name.
+
+- 106 official profile references attached to 103 distinct candidate teams.
+- 53 of 156 candidates still have no extracted club-profile reference.
+- 1 unmatched/ambiguous profile remains explicit.
+- The seven previously targeted official evidence packets remain intact.
+
+These entries are navigational profile references only. They do not increase the independent-source-family count, qualify legal-entity equivalence, resolve senior/reserve/youth/women's scope, or approve an identity. All 156 rows remain `evidence_pending` / `not_reviewed`; all provider-link, membership-confirmation and alias-acceptance permissions remain false.
+
+The offline builder accepts the retained index through `--official-profile-index`. It checks exact candidate scope and published index totals, preserves unmatched rows, and fails closed on unknown or mismatched candidates.
