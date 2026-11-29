@@ -284,8 +284,8 @@ def build_candidate_report(
             counts["multiple_match_candidates"] += 1
         if any(item.get("wikidata_qid") for item in candidate_matches):
             counts["candidates_with_wikidata_qid"] += 1
-        for field in ("key_sportmonks", "key_api_football", "key_fbref", "key_clubelo", "key_espn", "key_transfermarkt"):
-            if any(item["provider_ids"].get(field) for item in candidate_matches):
+        for field in PROVIDER_FIELDS:
+            if field != "key_wikidata" and any(item["provider_ids"].get(field) for item in candidate_matches):
                 provider_coverage[field] += 1
 
         rows.append({
@@ -329,7 +329,7 @@ def build_candidate_report(
         "source_generated_at": REEP_V0_GENERATED_AT,
         "source_meta": source_manifest.get("meta", {}),
         "source_files": source_manifest.get("files", {}),
-        "candidate_input_sha256": candidate_payload.get("source_artifact_sha256"),
+        "candidate_source_artifact_sha256": candidate_payload.get("source_artifact_sha256"),
         "summary": summary,
         "competition_crosswalk_candidates": competition_crosswalk,
         "season_crosswalk_candidates": _season_crosswalk(seasons, candidate_payload, competition_crosswalk),
