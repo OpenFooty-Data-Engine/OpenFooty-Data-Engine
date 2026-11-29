@@ -166,7 +166,8 @@ def test_request_gap_and_per_run_cap_are_enforced(tmp_path):
     assert sleeps == [6.2, 6.2]
     with pytest.raises(APIFootballQuotaError, match="per-run API-Football cap"):
         client.fixtures_by_date("2026-12-02")
-    assert len(calls) == 2
+    assert len(calls) == 3
+    assert calls[0].endswith("/status")
 
 
 def test_free_tier_daily_remaining_must_cover_planned_window(tmp_path):
