@@ -1,0 +1,119 @@
+name: Verified package build
+
+on:
+  workflow_run:
+    workflows: ["Tests"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: openfooty-package-build-${{ github.event.workflow_run.head_sha || github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build and smoke-test installable package
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the exact tested commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install build frontend
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install build
+
+      - name: Build wheel
+        run: python -m build --wheel --outdir dist
+
+      - name: Install built wheel in a clean virtual environment
+        run: |
+          python -m venv .build-venv
+          .build-venv/bin/python -m pip install --no-deps dist/*.whl
+          .build-venv/bin/openfooty --help
+          .build-venv/bin/openfooty-extract-public-source --help
+          .build-venv/bin/openfooty-elevenfooty-archive --help
+
+      - name: Create checksummed build report
+        env:
+          TESTED_COMMIT: ${{ github.event.workflow_run.head_sha || github.sha }}
+          SOURCE_TEST_RUN_ID: ${{ github.event.workflow_run.id || 'manual' }}
+          SOURCE_TEST_RUN_URL: ${{ github.event.workflow_run.html_url || '' }}
+          BUILD_RUN_ID: ${{ github.run_id }}
+        run: |
+          python - <<'PY'
+          import hashlib
+          import json
+          import platform
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          wheels = sorted(Path("dist").glob("*.whl"))
+          if len(wheels) != 1:
+              raise SystemExit(f"Expected exactly one wheel, found {len(wheels)}")
+
+          wheel = wheels[0]
+          digest = hashlib.sha256(wheel.read_bytes()).hexdigest()
+          Path("dist/SHA256SUMS").write_text(
+              f"{digest}  {wheel.name}\n", encoding="utf-8"
+          )
+          report = {
+              "schema_version": 1,
+              "status": "PASS",
+              "built_at_utc": datetime.now(timezone.utc).isoformat(),
+              "commit_sha": __import__("os").environ["TESTED_COMMIT"],
+              "python_version": platform.python_version(),
+              "wheel": wheel.name,
+              "wheel_sha256": digest,
+              "clean_environment_install": True,
+              "entrypoint_smoke_checks": [
+                  "openfooty --help",
+                  "openfooty-extract-public-source --help",
+                  "openfooty-elevenfooty-archive --help",
+              ],
+              "source_test_run_id": __import__("os").environ["SOURCE_TEST_RUN_ID"],
+              "source_test_run_url": __import__("os").environ["SOURCE_TEST_RUN_URL"],
+              "build_run_id": __import__("os").environ["BUILD_RUN_ID"],
+              "publication": "artifact_only_no_package_index_release",
+              "network_collection_performed": False,
+              "provider_requests_performed": False,
+              "production_data_written": False,
+          }
+          Path("dist/build-report.json").write_text(
+              json.dumps(report, indent=2) + "\n", encoding="utf-8"
+          )
+          with Path(__import__("os").environ["GITHUB_STEP_SUMMARY"]).open("a", encoding="utf-8") as out:
+              out.write("## OpenFooty verified package build\n\n")
+              out.write("- Result: **PASS**\n")
+              out.write(f"- Commit: `{report['commit_sha']}`\n")
+              out.write(f"- Wheel: `{wheel.name}`\n")
+              out.write(f"- SHA-256: `{digest}`\n")
+              out.write("- Clean virtual-environment install and all three CLI help checks passed.\n")
+              out.write("- Artifact only; no package-index publication or provider collection.\n")
+          print(json.dumps(report, indent=2))
+          PY
+
+      - name: Upload verified wheel and build report
+        uses: actions/upload-artifact@v4
+        with:
+          name: openfooty-verified-build-${{ github.run_id }}-attempt-${{ github.run_attempt }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 90
