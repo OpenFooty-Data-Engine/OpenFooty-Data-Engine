@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "audit_id": "layer6-standings-validation-update-2026-11-29",
+  "generated_at_utc": "2026-11-29T07:17:00Z",
+  "season_scope": "2026/27",
+  "provider_snapshot": {
+    "provider": "DataSportsAPI",
+    "workflow_run_id": 45955383797,
+    "artifact_id": 15179070900,
+    "artifact_sha256": "39df028014f2886c3374e60205369ad4368ccbc2eee6ee374a0843c49d411f42",
+    "retrieved_at_utc": "2026-11-27T06:59:31.178112Z",
+    "upstream_per_record_lineage": "UNRESOLVED"
+  },
+  "comparison_sets": [
+    {"id":"same_date_official","rows":42,"exact":42,"conflicts":0,"temporal_class":"same_utc_date_not_same_instant","competitions":{"Bundesliga":18,"Serie A":20,"La Liga top four":4}},
+    {"id":"official_expansion","rows":52,"direct_exact":49,"previously_unresolved_rows":3,"adjudicated_rows":3,"unresolved_rows_after_adjudication":0,"temporal_class":"official_as_of_timestamp_not_exposed","competitions":{"2. Bundesliga":18,"LaLiga Hypermotion":22,"UEFA Conference League sampled positions":12}},
+    {"id":"spfl_spl_expansion","rows":18,"exact":18,"conflicts":0,"temporal_class":"recent_pre_snapshot_or_as_of_unknown","competitions":{"Scottish Premiership":12,"Saudi Pro League top six":6}},
+    {"id":"uefa_europa","rows":20,"exact_rows":20,"field_values":180,"exact_field_values":180,"temporal_class":"official_published_previous_utc_date","table_scope":"top_eight_and_bottom_twelve_only"},
+    {"id":"premier_league_full_table","rows":20,"exact_rows":20,"field_values":80,"exact_field_values":80,"temporal_class":"official_as_of_timestamp_not_exposed","field_scope":["position","played","goal_difference","points"]},
+    {"id":"older_laliga_context","rows":20,"exact_rows":20,"counted_in_same_date_denominator":false,"temporal_class":"older_official_context_only","official_age_days":3}
+  ],
+  "adjudications": [
+    {"competition":"LaLiga Hypermotion","team":"Albacete BP","provider":{"played":15,"wins":4,"draws":1,"losses":10,"points":13},"official_reconstructed":{"played":15,"wins":4,"draws":1,"losses":10,"points":13},"status":"RESOLVED_EXACT"},
+    {"competition":"LaLiga Hypermotion","team":"AD Ceuta FC","provider":{"played":15,"wins":1,"draws":2,"losses":12,"points":5},"official_reconstructed":{"played":15,"wins":1,"draws":2,"losses":12,"points":5},"status":"RESOLVED_EXACT"},
+    {"competition":"LaLiga Hypermotion","team":"Real Sociedad B","provider":{"played":15,"wins":3,"draws":4,"losses":8,"points":13,"position":19},"official_reconstructed":{"played":15,"wins":3,"draws":4,"losses":8,"points":13,"head_to_head_above_albacete":true},"status":"RESOLVED_ROW_AND_RULE_CONSISTENT"}
+  ],
+  "known_semantics_and_gaps": [
+    "Provider per-record upstream lineage remains unresolved.",
+    "DataSportsAPI overall-table and tie-break metadata were null.",
+    "Position ties require competition-specific official tie-break evidence.",
+    "Two four-point arithmetic differences have explicit provider deduction notes.",
+    "Postponed-match timing, split/group-table scope and publisher as-of timestamps remain incomplete."
+  ],
+  "cross_set_aggregation": {
+    "performed": false,
+    "reason": "Comparison sets overlap in competition and teams and have different temporal and field scopes."
+  },
+  "decision": {
+    "layer6_status": "PARTIAL",
+    "three_laliga_hypermotion_discrepancies_resolved": true,
+    "source_promoted": false,
+    "canonical_ingestion": false,
+    "training_enabled": false,
+    "prediction_enabled": false,
+    "model_weights_changed": false,
+    "raw_provider_observations_modified": false
+  }
+}
