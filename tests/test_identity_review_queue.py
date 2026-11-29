@@ -130,3 +130,27 @@ def test_candidate_link_for_already_reviewed_team_is_rejected():
 def test_review_queue_requires_explicit_utc_generation_timestamp():
     with pytest.raises(IdentityReviewQueueError, match="explicit UTC"):
         build_identity_review_queue(_snapshot(), generated_at_utc="")
+
+
+def test_checked_in_openfootball_queue_is_regenerable_and_contains_no_approvals():
+    root = Path(__file__).resolve().parents[1]
+    seed_dir = root / "data" / "identity" / "openfootball_seed_2026-11-29"
+    snapshot = json.loads(
+        (seed_dir / "identity_registry.v1.snapshot.json").read_text(encoding="utf-8")
+    )
+    checked_in = json.loads(
+        (seed_dir / "team_identity_review_queue.v1.json").read_text(encoding="utf-8")
+    )
+    regenerated = build_identity_review_queue(
+        snapshot, generated_at_utc=checked_in["generated_at_utc"]
+    )
+    schema = json.loads(
+        (root / "contracts" / "team-identity-review-queue.v1.schema.json").read_text(encoding="utf-8")
+    )
+    Draft202012Validator(schema, format_checker=FormatChecker()).validate(checked_in)
+    assert checked_in == regenerated
+    assert checked_in["summary"]["candidate_count"] == 156
+    assert checked_in["summary"]["source_scope_group_count"] == 8
+    assert checked_in["summary"]["review_decisions_made"] == 0
+    assert checked_in["summary"]["identity_approvals_made"] == 0
+    assert all(row["link_status"] == "candidate" for row in checked_in["records"])
