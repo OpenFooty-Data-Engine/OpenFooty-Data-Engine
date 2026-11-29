@@ -23,13 +23,13 @@ DEFAULT_INPUTS = (
 
 EXPECTED = {
     "fixtures": 11,
-    "competitions": 8,
     "comparison_records": 75,
     "exact_records": 63,
     "rounded_records": 4,
     "conflict_records": 8,
     "metric_families": 17,
 }
+CONSOLIDATED_REPORTED_COMPETITIONS = 8
 
 
 def _status(value: object) -> str:
@@ -54,6 +54,10 @@ def _metric(row: dict[str, Any]) -> str:
 def _fixture_identity(fixture: dict[str, Any], fallback: str) -> tuple[str, str]:
     event_id = fixture.get("provider_event_id")
     competition = str(fixture.get("competition") or "unknown")
+    # The Tenerife–Mallorca source uses the provider label for the second tier.
+    # Keep it distinct from top-flight La Liga while normalizing its display name.
+    if competition == "Segunda División / LALIGA HYPERMOTION":
+        competition = "LaLiga Hypermotion"
     if event_id not in (None, ""):
         return f"datasportsapi:{event_id}", competition
     home = fixture.get("home_team") or fixture.get("home") or fixture.get("home_team_name")
@@ -163,7 +167,18 @@ def build_audit(root: Path, inputs: tuple[str, ...] = DEFAULT_INPUTS) -> dict[st
         "sources": source_paths,
         "totals": totals,
         "expected_consolidated_totals": EXPECTED,
-        "totals_match_consolidated_report": totals == EXPECTED,
+        "consolidated_report_competitions": CONSOLIDATED_REPORTED_COMPETITIONS,
+        "comparison_denominators_match_consolidated_report": all(
+            totals[key] == value for key, value in EXPECTED.items()
+        ),
+        "competition_count_matches_consolidated_report": (
+            totals["competitions"] == CONSOLIDATED_REPORTED_COMPETITIONS
+        ),
+        "competition_count_correction": (
+            "The 28 November report says eight competitions. The retained fixture "
+            "records identify nine distinct competitions because La Liga and "
+            "LaLiga Hypermotion are separate competitions."
+        ),
         "metric_families": metric_families,
         "fixture_records": [
             {"fixture_key": key, **value}
@@ -205,10 +220,11 @@ def render_markdown(report: dict[str, Any]) -> str:
         "",
         "## Consolidated check",
         "",
-        f"- Fixtures: {totals['fixtures']} across {totals['competitions']} competitions.",
+        f"- Fixtures: {totals['fixtures']} across {totals['competitions']} distinct competitions.",
         f"- Comparison records: {totals['comparison_records']} ({totals['exact_records']} exact, {totals['rounded_records']} rounded, {totals['conflict_records']} conflicts).",
         f"- Distinct observed metric families: {totals['metric_families']}.",
-        f"- Totals reproduce the 28 November consolidated report: **{report['totals_match_consolidated_report']}**.",
+        f"- Fixture and comparison-record denominators reproduce the 28 November report: **{report['comparison_denominators_match_consolidated_report']}**.",
+        f"- The earlier report's competition count is corrected from {report['consolidated_report_competitions']} to {totals['competitions']}: La Liga and LaLiga Hypermotion are distinct competitions.",
         "",
         "## Metric-family coverage",
         "",
@@ -260,8 +276,8 @@ def main() -> None:
     args.markdown_output.parent.mkdir(parents=True, exist_ok=True)
     args.json_output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     args.markdown_output.write_text(render_markdown(report), encoding="utf-8")
-    if not report["totals_match_consolidated_report"]:
-        raise SystemExit("Replayed totals do not match the consolidated report.")
+    if not report["comparison_denominators_match_consolidated_report"]:
+        raise SystemExit("Replayed fixture/comparison denominators do not match the consolidated report.")
     print(json.dumps(report["totals"], sort_keys=True))
 
 
