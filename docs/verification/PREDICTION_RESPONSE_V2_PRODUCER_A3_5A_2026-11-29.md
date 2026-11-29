@@ -18,7 +18,7 @@ Canonical fixture and team UUIDs are emitted only from the reviewed team identit
 
 The producer requires an explicit positive freshness limit (the workflow supplies 36 hours) and preserves the source row's HTTPS URL, retrieval timestamp and parser version. It attaches collection run, artifact and commit lineage where available. It does not reinterpret the row hash as a raw-payload hash.
 
-If any registry is absent, an empty in-memory evidence view is used only to produce an explicitly blocked response. The missing registry is named in diagnostics; no identity, schedule approval, kickoff or freshness evidence is invented. A found but non-ready fixture returns `DATA_INCOMPLETE`; a ready fixture returns `DATA_AVAILABLE` with `fixture_readiness.selection_ready=true`.
+If any registry is absent, an empty in-memory evidence view is used only to produce an explicitly blocked response. The missing registry is named in diagnostics; no identity, schedule approval, kickoff or freshness evidence is invented. A found exact fixture envelope returns `DATA_AVAILABLE`; the independent `fixture_readiness.selection_ready` flag remains false unless all identity, schedule, kickoff, provenance and freshness gates pass. Thus `DATA_AVAILABLE` never implies selection or prediction readiness.
 
 ## Prediction remains blocked
 
